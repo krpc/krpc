@@ -745,6 +745,16 @@
 
    
 
+   .. function:: SparseEnum int_to_sparse_enum(int32_t x)
+
+
+
+      :Parameters:
+
+
+
+   
+
    .. function:: std::string join_with_at_sign(std::string first_value, std::string from)
 
       Returns *first_value* and *from* joined by an at
@@ -942,6 +952,16 @@
    .. function:: int32_t set_level_call()
 
       A procedure named after the C++ call helper of the setter of Level.
+
+
+   
+
+   .. function:: int32_t sparse_enum_to_int(SparseEnum x)
+
+
+
+      :Parameters:
+
 
 
    
@@ -1849,6 +1869,28 @@
       .. warning:: Deprecated. Use :enumerator:`PartlyDeprecatedEnum::value_a` instead.
 
       Partly deprecated enum ValueB documentation string.
+
+
+
+.. namespace:: krpc::services::TestService
+.. enum-struct:: SparseEnum
+
+   Enum with sparse, unordered and negative values.
+
+
+   .. enumerator:: value_a
+
+
+
+
+   .. enumerator:: value_b
+
+
+
+
+   .. enumerator:: value_c
+
+
 
 
 

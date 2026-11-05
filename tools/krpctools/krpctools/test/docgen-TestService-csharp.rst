@@ -739,6 +739,16 @@
 
       :Game Scenes: All
 
+   .. function:: SparseEnum IntToSparseEnum(int x)
+
+
+
+      :parameters:
+
+
+
+      :Game Scenes: All
+
    .. function:: string JoinWithAtSign(string firstValue, string from)
 
       Returns *firstValue* and *from* joined by an at
@@ -933,6 +943,16 @@
    .. function:: int SetLevelCall()
 
       A procedure named after the C++ call helper of the setter of Level.
+
+
+      :Game Scenes: All
+
+   .. function:: int SparseEnumToInt(SparseEnum x)
+
+
+
+      :parameters:
+
 
 
       :Game Scenes: All
@@ -1831,6 +1851,27 @@
       .. warning:: Deprecated. Use :value:`PartlyDeprecatedEnum.ValueA` instead.
 
       Partly deprecated enum ValueB documentation string.
+
+
+
+.. enum:: SparseEnum
+
+   Enum with sparse, unordered and negative values.
+
+
+   .. enumerator:: ValueA
+
+
+
+
+   .. enumerator:: ValueB
+
+
+
+
+   .. enumerator:: ValueC
+
+
 
 
 

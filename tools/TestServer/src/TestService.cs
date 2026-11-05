@@ -540,6 +540,30 @@ namespace TestServer
         }
 
         /// <summary>
+        /// Enum with sparse, unordered and negative values.
+        /// </summary>
+        [KRPCEnum]
+        [Serializable]
+        public enum SparseEnum
+        {
+            ValueA = 2,
+            ValueB = -1,
+            ValueC = 100
+        }
+
+        [KRPCProcedure]
+        public static int SparseEnumToInt (SparseEnum x)
+        {
+            return (int)x;
+        }
+
+        [KRPCProcedure]
+        public static SparseEnum IntToSparseEnum (int x)
+        {
+            return (SparseEnum)x;
+        }
+
+        /// <summary>
         /// Struct documentation string.
         /// </summary>
         [KRPCStruct]

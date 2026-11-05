@@ -828,6 +828,17 @@ Service documentation string.
 
 
 
+.. staticmethod:: int_to_sparse_enum(x)
+
+
+
+   :param int x:
+   :rtype: :class:`SparseEnum`
+   
+
+
+
+
 .. staticmethod:: join_with_at_sign(first_value, from)
 
    Returns *first_value* and *from* joined by an at
@@ -1065,6 +1076,17 @@ Service documentation string.
 
    A procedure named after the C++ call helper of the setter of Level.
 
+   :rtype: int
+   
+
+
+
+
+.. staticmethod:: sparse_enum_to_int(x)
+
+
+
+   :param SparseEnum x:
    :rtype: int
    
 
@@ -2009,6 +2031,27 @@ Service documentation string.
       .. warning:: Deprecated. Use :attr:`PartlyDeprecatedEnum.value_a` instead.
 
       Partly deprecated enum ValueB documentation string.
+
+
+
+.. class:: SparseEnum
+
+   Enum with sparse, unordered and negative values.
+
+
+   .. data:: value_a
+
+
+
+
+   .. data:: value_b
+
+
+
+
+   .. data:: value_c
+
+
 
 
 

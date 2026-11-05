@@ -896,6 +896,18 @@ Service documentation string.
 
 
 
+.. http:post:: /test-service/int-to-sparse-enum
+
+
+
+
+   :reqjson int32 x:
+   :resjson TestService.SparseEnum value:
+
+
+
+
+
 .. http:post:: /test-service/join-with-at-sign
 
    Returns *first_value* and *from* joined by an at
@@ -1149,6 +1161,18 @@ Service documentation string.
    A procedure named after the C++ call helper of the setter of Level.
 
 
+   :resjson int32 value:
+
+
+
+
+
+.. http:post:: /test-service/sparse-enum-to-int
+
+
+
+
+   :reqjson TestService.SparseEnum x:
    :resjson int32 value:
 
 
@@ -2553,6 +2577,28 @@ Passed and returned as the name of one of its values:
    .. warning:: Deprecated. Use ``"value_a"`` instead.
 
    Partly deprecated enum ValueB documentation string.
+
+
+
+.. _http-TestService.SparseEnum:
+
+.. rubric:: SparseEnum
+
+Enum with sparse, unordered and negative values.
+
+Passed and returned as the name of one of its values:
+
+
+``"value_a"``
+
+
+
+``"value_b"``
+
+
+
+``"value_c"``
+
 
 
 

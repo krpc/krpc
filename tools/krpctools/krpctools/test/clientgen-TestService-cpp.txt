@@ -158,6 +158,15 @@ class TestService : public ::krpc::RemoteService {
   };
 
   /**
+   * Enum with sparse, unordered and negative values.
+   */
+  enum struct SparseEnum {
+    value_a = 2,
+    value_b = -1,
+    value_c = 100
+  };
+
+  /**
    * Enum documentation string.
    */
   enum struct TestEnum {
@@ -440,6 +449,8 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::services::TestService::TestFlags int_to_flags(::std::int32_t x);
 
+  ::krpc::services::TestService::SparseEnum int_to_sparse_enum(::std::int32_t x);
+
   /**
    * Returns first_value and from joined by an at
    * sign, e.g. `name@host`. The parameter names are:
@@ -499,6 +510,8 @@ class TestService : public ::krpc::RemoteService {
    * A procedure named after the C++ call helper of the setter of Level.
    */
   ::std::int32_t set_level_call();
+
+  ::std::int32_t sparse_enum_to_int(::krpc::services::TestService::SparseEnum x);
 
   ::std::string string_default(::std::string x);
 
@@ -775,6 +788,8 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Stream<::krpc::services::TestService::TestFlags> int_to_flags_stream(::std::int32_t x);
 
+  ::krpc::Stream<::krpc::services::TestService::SparseEnum> int_to_sparse_enum_stream(::std::int32_t x);
+
   ::krpc::Stream<::std::string> join_with_at_sign_stream(::std::string first_value, ::std::string from);
 
   ::krpc::Stream<::std::int32_t> level_stream_stream();
@@ -812,6 +827,8 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::Stream<::std::set<::std::int32_t>> set_default_stream(::std::set<::std::int32_t> x);
 
   ::krpc::Stream<::std::int32_t> set_level_call_stream();
+
+  ::krpc::Stream<::std::int32_t> sparse_enum_to_int_stream(::krpc::services::TestService::SparseEnum x);
 
   ::krpc::Stream<::std::string> string_default_stream(::std::string x);
 
@@ -1021,6 +1038,8 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::schema::ProcedureCall int_to_flags_call(::std::int32_t x);
 
+  ::krpc::schema::ProcedureCall int_to_sparse_enum_call(::std::int32_t x);
+
   ::krpc::schema::ProcedureCall join_with_at_sign_call(::std::string first_value, ::std::string from);
 
   ::krpc::schema::ProcedureCall level_stream_call();
@@ -1058,6 +1077,8 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::schema::ProcedureCall set_default_call(::std::set<::std::int32_t> x);
 
   ::krpc::schema::ProcedureCall set_level_call_call();
+
+  ::krpc::schema::ProcedureCall sparse_enum_to_int_call(::krpc::services::TestService::SparseEnum x);
 
   ::krpc::schema::ProcedureCall string_default_call(::std::string x);
 
@@ -1279,6 +1300,8 @@ class TestService : public ::krpc::RemoteService {
 
   static ::krpc::schema::ProcedureCall int_to_flags_call_template();
 
+  static ::krpc::schema::ProcedureCall int_to_sparse_enum_call_template();
+
   static ::krpc::schema::ProcedureCall join_with_at_sign_call_template();
 
   static ::krpc::schema::ProcedureCall level_stream_call_template();
@@ -1316,6 +1339,8 @@ class TestService : public ::krpc::RemoteService {
   static ::krpc::schema::ProcedureCall set_default_call_template();
 
   static ::krpc::schema::ProcedureCall set_level_call_call_template();
+
+  static ::krpc::schema::ProcedureCall sparse_enum_to_int_call_template();
 
   static ::krpc::schema::ProcedureCall string_default_call_template();
 
@@ -2781,6 +2806,10 @@ namespace encoder {
     return krpc::encoder::encode(static_cast<::std::int32_t>(value));
   }
 
+  inline std::string encode(const services::TestService::SparseEnum& value) {
+    return krpc::encoder::encode(static_cast<::std::int32_t>(value));
+  }
+
   inline std::string encode(const services::TestService::TestEnum& value) {
     return krpc::encoder::encode(static_cast<::std::int32_t>(value));
   }
@@ -2906,6 +2935,12 @@ namespace decoder {
     ::std::int32_t x;
     decode(x, data, connection);
     value = static_cast<services::TestService::PartlyDeprecatedEnum>(x);
+  }
+
+  inline void decode(services::TestService::SparseEnum& value, const std::string& data, ::krpc::Connection* connection) {
+    ::std::int32_t x;
+    decode(x, data, connection);
+    value = static_cast<services::TestService::SparseEnum>(x);
   }
 
   inline void decode(services::TestService::TestEnum& value, const std::string& data, ::krpc::Connection* connection) {
@@ -3821,6 +3856,16 @@ inline ::krpc::services::TestService::TestFlags TestService::int_to_flags(::std:
   return _result;
 }
 
+inline ::krpc::services::TestService::SparseEnum TestService::int_to_sparse_enum(::std::int32_t x) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(x));
+  auto _data = this->_connection.invoke("TestService", "IntToSparseEnum", _args, ::krpc::Connection::Returns::value);
+  ::krpc::services::TestService::SparseEnum _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
 inline ::std::string TestService::join_with_at_sign(::std::string first_value, ::std::string from) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(2);
@@ -3981,6 +4026,16 @@ inline ::std::set<::std::int32_t> TestService::set_default(::std::set<::std::int
 
 inline ::std::int32_t TestService::set_level_call() {
   auto _data = this->_connection.invoke("TestService", "SetLevelCall", {}, ::krpc::Connection::Returns::value);
+  ::std::int32_t _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::int32_t TestService::sparse_enum_to_int(::krpc::services::TestService::SparseEnum x) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(x));
+  auto _data = this->_connection.invoke("TestService", "SparseEnumToInt", _args, ::krpc::Connection::Returns::value);
   ::std::int32_t _result{};
   ::krpc::decoder::decode_result(_result, _data, &this->_connection);
   return _result;
@@ -4823,6 +4878,13 @@ inline ::krpc::Stream<::krpc::services::TestService::TestFlags> TestService::int
   return ::krpc::Stream<::krpc::services::TestService::TestFlags>(this->_connection, this->_connection.build_call("TestService", "IntToFlags", _args));
 }
 
+inline ::krpc::Stream<::krpc::services::TestService::SparseEnum> TestService::int_to_sparse_enum_stream(::std::int32_t x) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(x));
+  return ::krpc::Stream<::krpc::services::TestService::SparseEnum>(this->_connection, this->_connection.build_call("TestService", "IntToSparseEnum", _args));
+}
+
 inline ::krpc::Stream<::std::string> TestService::join_with_at_sign_stream(::std::string first_value, ::std::string from) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(2);
@@ -4938,6 +5000,13 @@ inline ::krpc::Stream<::std::set<::std::int32_t>> TestService::set_default_strea
 
 inline ::krpc::Stream<::std::int32_t> TestService::set_level_call_stream() {
   return ::krpc::Stream<::std::int32_t>(this->_connection, this->_connection.build_call("TestService", "SetLevelCall"));
+}
+
+inline ::krpc::Stream<::std::int32_t> TestService::sparse_enum_to_int_stream(::krpc::services::TestService::SparseEnum x) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(x));
+  return ::krpc::Stream<::std::int32_t>(this->_connection, this->_connection.build_call("TestService", "SparseEnumToInt", _args));
 }
 
 inline ::krpc::Stream<::std::string> TestService::string_default_stream(::std::string x = "foo") {
@@ -5636,6 +5705,13 @@ inline ::krpc::schema::ProcedureCall TestService::int_to_flags_call(::std::int32
   return this->_connection.build_call("TestService", "IntToFlags", _args);
 }
 
+inline ::krpc::schema::ProcedureCall TestService::int_to_sparse_enum_call(::std::int32_t x) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(x));
+  return this->_connection.build_call("TestService", "IntToSparseEnum", _args);
+}
+
 inline ::krpc::schema::ProcedureCall TestService::join_with_at_sign_call(::std::string first_value, ::std::string from) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(2);
@@ -5751,6 +5827,13 @@ inline ::krpc::schema::ProcedureCall TestService::set_default_call(::std::set<::
 
 inline ::krpc::schema::ProcedureCall TestService::set_level_call_call() {
   return this->_connection.build_call("TestService", "SetLevelCall");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::sparse_enum_to_int_call(::krpc::services::TestService::SparseEnum x) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(x));
+  return this->_connection.build_call("TestService", "SparseEnumToInt", _args);
 }
 
 inline ::krpc::schema::ProcedureCall TestService::string_default_call(::std::string x = "foo") {
@@ -6277,6 +6360,10 @@ inline ::krpc::schema::ProcedureCall TestService::int_to_flags_call_template() {
   return ::krpc::Connection::build_call("TestService", "IntToFlags");
 }
 
+inline ::krpc::schema::ProcedureCall TestService::int_to_sparse_enum_call_template() {
+  return ::krpc::Connection::build_call("TestService", "IntToSparseEnum");
+}
+
 inline ::krpc::schema::ProcedureCall TestService::join_with_at_sign_call_template() {
   return ::krpc::Connection::build_call("TestService", "JoinWithAtSign");
 }
@@ -6351,6 +6438,10 @@ inline ::krpc::schema::ProcedureCall TestService::set_default_call_template() {
 
 inline ::krpc::schema::ProcedureCall TestService::set_level_call_call_template() {
   return ::krpc::Connection::build_call("TestService", "SetLevelCall");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::sparse_enum_to_int_call_template() {
+  return ::krpc::Connection::build_call("TestService", "SparseEnumToInt");
 }
 
 inline ::krpc::schema::ProcedureCall TestService::string_default_call_template() {

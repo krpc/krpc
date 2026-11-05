@@ -77,7 +77,11 @@ local function from_value(value)
     end
     return objects[value.object.handle]
   elseif case == 'enum' then
-    return service_type(value.enum)(value.enum.value or 0)
+    local typ = service_type(value.enum)
+    if (value.enum.member or '') ~= '' then
+      return typ[member_name(value.enum.member)]
+    end
+    return typ(value.enum.value or 0)
   elseif case == 'list' or case == 'tuple' then
     local result = List{}
     for i, x in ipairs(value[case].items or {}) do

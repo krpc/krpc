@@ -27,6 +27,7 @@ from krpc.types import (
 )
 from krpc.utils import snake_case
 
+from ..lang.cnano import enum_value_macro
 from ..lang.cpp import CppLanguage, helper_names
 from ..lang.cpp import type_name as cpp_type_name
 from ..lang.csharp import CsharpLanguage, service_accessor
@@ -98,6 +99,20 @@ class DispatchGenerator(Generator):
                 is None
             ],
             "includes": self.includes(),
+            "enums": [
+                {
+                    "name": name,
+                    "class": self.class_type(self._service, name),
+                    "members": [
+                        {
+                            "remote_name": x["name"],
+                            "constant": self.enum_constant(name, x["name"]),
+                        }
+                        for x in enumeration["values"]
+                    ],
+                }
+                for name, enumeration in sorted(self._get_defs("enumerations"))
+            ],
         }
 
     def parse_context(self, context):
@@ -267,6 +282,14 @@ class DispatchGenerator(Generator):
 
     def enum(self, typ):
         raise NotImplementedError
+
+    def enum_constant(self, enum_name, value_name):
+        """The member of an enum of the service, in full, given the names the server gives
+        them"""
+        return "%s.%s" % (
+            self.class_type(self._service, enum_name),
+            self.language.parse_enum_value_name(value_name),
+        )
 
     def struct(self, typ, struct):
         raise NotImplementedError
@@ -573,7 +596,13 @@ class JavaDispatchGenerator(DispatchGenerator):
     def enum(self, typ):
         cls = self.class_type(typ.protobuf_type.service, typ.protobuf_type.name)
         return {
-            "arg": "Values.argEnum(%s::fromValue)" % cls,
+            "arg": "Values.argEnum(%s::fromValue, %sDispatch::member%s%s)"
+            % (
+                cls,
+                typ.protobuf_type.service,
+                typ.protobuf_type.service,
+                typ.protobuf_type.name,
+            ),
             "result": "Values::resultEnum",
             "boxed": cls,
         }
@@ -722,6 +751,12 @@ class CppDispatchGenerator(DispatchGenerator):
     def class_type(self, service, name):
         return "::krpc::services::%s::%s" % (service, cpp_type_name(name))
 
+    def enum_constant(self, enum_name, value_name):
+        return "%s::%s" % (
+            self.class_type(self._service, enum_name),
+            self.language.parse_enum_value_name(value_name),
+        )
+
     def _nullable(self, typ, tag):
         if typ.nullable:
             return {"tag": "Optional<%s>" % tag}
@@ -834,6 +869,11 @@ class CnanoDispatchGenerator(DispatchGenerator, CnanoGenerator):
     def class_type(self, service, name):
         return "krpc_%s_%s_t" % (service, name)
 
+    def enum_constant(self, enum_name, value_name):
+        return enum_value_macro(
+            self._service, enum_name, self.language.parse_enum_value_name(value_name)
+        )
+
     def convert(self, typ):
         tag = self._tag(typ, False)
         element = self._tag(typ, True)
@@ -853,7 +893,9 @@ class CnanoDispatchGenerator(DispatchGenerator, CnanoGenerator):
         if isinstance(typ, ClassType):
             return "Object"
         if isinstance(typ, EnumerationType):
-            return "Enum<%s>" % self._parse_type(typ, in_collection)["ctype"]
+            ctype = self._parse_type(typ, in_collection)["ctype"]
+            cls = self.class_type(typ.protobuf_type.service, typ.protobuf_type.name)
+            return "Enum<%s>" % (ctype if ctype == cls else "%s, %s" % (ctype, cls))
         if isinstance(typ, (ListType, SetType)):
             item = self.convert(typ.value_type)
             return "%s<%s, %s>" % (

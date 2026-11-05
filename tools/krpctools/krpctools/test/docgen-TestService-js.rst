@@ -914,6 +914,18 @@ Service documentation string.
 
 
 
+.. function:: intToSparseEnum(x)
+
+
+
+   :param x:
+   :type x: ``number``
+   :rtype: :class:`TestService.SparseEnum`
+   
+
+
+
+
 .. function:: joinWithAtSign(firstValue, from)
 
    Returns *firstValue* and *from* joined by an at
@@ -1171,6 +1183,18 @@ Service documentation string.
 
    A procedure named after the C++ call helper of the setter of Level.
 
+   :rtype: ``number``
+   
+
+
+
+
+.. function:: sparseEnumToInt(x)
+
+
+
+   :param x:
+   :type x: :class:`TestService.SparseEnum`
    :rtype: ``number``
    
 
@@ -2192,6 +2216,27 @@ Service documentation string.
       .. warning:: Deprecated. Use :attr:`TestService.PartlyDeprecatedEnum.valueA` instead.
 
       Partly deprecated enum ValueB documentation string.
+
+
+
+.. class:: SparseEnum
+
+   Enum with sparse, unordered and negative values.
+
+
+   .. attribute:: valueA
+
+
+
+
+   .. attribute:: valueB
+
+
+
+
+   .. attribute:: valueC
+
+
 
 
 

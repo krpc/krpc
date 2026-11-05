@@ -3,11 +3,23 @@
 
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 #include "dispatch_values.hpp"
 
 {% macro pass(p) %}{% if p.optional %}{{ p.name }} ? &*{{ p.name }} : nullptr{% elif p.by_pointer %}&{{ p.name }}{% else %}{{ p.name }}{% endif %}{% endmacro %}
 namespace krpc_conformance {
+{% for enum in enums %}
+
+template <>
+struct EnumMembers<{{ enum.class }}> {
+  static constexpr std::pair<const char*, {{ enum.class }}> members[] = {
+    {% for member in enum.members %}
+    {"{{ member.remote_name }}", {{ member.constant }}},
+    {% endfor %}
+  };
+};
+{% endfor %}
 {% for struct in structs %}
 
 struct {{ service_name }}_{{ struct.name }} {

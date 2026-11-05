@@ -3,10 +3,22 @@
 
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 #include "dispatch_values.hpp"
 
 namespace krpc_conformance {
+{% for enum in enums %}
+
+template <>
+struct EnumMembers<{{ enum.class }}> {
+  static constexpr std::pair<const char*, {{ enum.class }}> members[] = {
+    {% for member in enum.members %}
+    {"{{ member.remote_name }}", {{ member.constant }}},
+    {% endfor %}
+  };
+};
+{% endfor %}
 {% for struct in structs %}
 
 struct {{ service_name }}_{{ struct.name }} {
