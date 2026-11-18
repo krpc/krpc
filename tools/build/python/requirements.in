@@ -20,6 +20,9 @@ hatchling
 openapi-spec-validator==0.9.0
 pytest
 pytest-xdist
+# Arranging the games of a run with -n in a grid on the screen
+pymonctl
+pywinctl
 ruff==0.17.5
 
 # The kRPC for KSA in-game tests: the gRPC client and its code generator, and image

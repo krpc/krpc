@@ -27,8 +27,9 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-# Running the in-game tests on several games at once, with pytest -n
-parallel = ["pytest-xdist >= 3.8"]
+# Running the in-game tests on several games at once on Linux, with pytest -n, with their
+# windows arranged in a grid
+parallel = ["pytest-xdist >= 3.8", "pymonctl >= 0.92", "pywinctl >= 0.4"]
 
 [project.urls]
 Homepage = "https://krpc.github.io/krpc"

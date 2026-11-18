@@ -497,7 +497,9 @@ py_pyright_test(
         "//client/python:krpc_lib",
         "@krpc_pypi//jinja2",
         "@krpc_pypi//protobuf",
+        "@krpc_pypi//pymonctl",
         "@krpc_pypi//pytest",
         "@krpc_pypi//pytest_xdist",
+        "@krpc_pypi//pywinctl",
     ],
 )

@@ -853,6 +853,20 @@ version = "3.8"
 hold = "the oldest supported pytest-xdist"
 at = ['tools/krpctools/pyproject.toml: "pytest-xdist >= {version}"']
 
+# The oldest pywinctl the parallel extra of krpctools supports, to arrange the game windows
+[[dep]]
+name = "pywinctl-floor"
+version = "0.4"
+hold = "the oldest supported pywinctl"
+at = ['tools/krpctools/pyproject.toml: "pywinctl >= {version}"']
+
+# The oldest pymonctl the parallel extra of krpctools supports, to find the monitors
+[[dep]]
+name = "pymonctl-floor"
+version = "0.92"
+hold = "the oldest supported pymonctl"
+at = ['tools/krpctools/pyproject.toml: "pymonctl >= {version}"']
+
 # ----------------------- KSP ------------------------------------------------------------
 
 # The stub assemblies the mod compiles against

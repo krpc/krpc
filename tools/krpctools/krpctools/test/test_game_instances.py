@@ -8,6 +8,7 @@ from importlib.resources import files
 from krpctools.game import install
 from krpctools.game.ksp import KSP
 from krpctools.game.ksp.game import server_settings
+from krpctools.game.windows import positions
 
 
 def _shipped_settings():
@@ -148,6 +149,40 @@ class TestCopyInstall(unittest.TestCase):
         self.write(os.path.join(self.install, "buildID.txt"), "another build")
         KSP(directory=self.install).use_instance(1, os.path.join(self.dir, "copies"))
         self.assertFalse(os.path.exists(os.path.join(copy, "marker")))
+
+
+class TestWindowPositions(unittest.TestCase):
+    def test_one_window_at_the_corner(self):
+        self.assertEqual([(10, 20)], positions(1, (960, 720), (10, 20, 3840, 2120)))
+
+    def test_grid_fits(self):
+        # Four 960x720 windows fit side by side or in two rows. Two rows leave more room.
+        self.assertEqual(
+            [(0, 40), (960, 40), (0, 760), (960, 760)],
+            positions(4, (960, 720), (0, 40, 3840, 2120)),
+        )
+
+    def test_six_windows_in_two_rows_of_three(self):
+        # On a 4K monitor below a 40 pixel panel
+        self.assertEqual(
+            [(0, 40), (960, 40), (1920, 40), (0, 760), (960, 760), (1920, 760)],
+            positions(6, (960, 720), (0, 40, 3840, 2080)),
+        )
+
+    def test_grid_shape_follows_the_area(self):
+        self.assertEqual(
+            [(0, 0), (100, 0), (200, 0)], positions(3, (100, 100), (0, 0, 1000, 100))
+        )
+
+    def test_windows_overlap_on_a_small_area(self):
+        # Three columns of 960 on 1920: each column steps by 480, and the last one ends
+        # at the edge
+        self.assertEqual(
+            [(0, 0), (480, 0), (960, 0)], positions(3, (960, 720), (0, 0, 1920, 720))
+        )
+
+    def test_window_larger_than_the_area(self):
+        self.assertEqual([(0, 0), (0, 0)], positions(2, (2000, 2000), (0, 0, 100, 100)))
 
 
 class TestGameSettings(unittest.TestCase):

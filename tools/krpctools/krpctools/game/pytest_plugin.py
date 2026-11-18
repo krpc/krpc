@@ -93,6 +93,12 @@ def add_options(group, launching=True):
         help="the address of the game's server (default: 127.0.0.1)",
     )
     group.addoption(
+        "--game-monitor",
+        metavar="NAME",
+        help="with -n, the monitor the game windows are arranged on, such as DP-2 "
+        "(default: the primary monitor)",
+    )
+    group.addoption(
         "--game-copies",
         metavar="DIR",
         help="with -n, the directory of the copies of the install the games after the "
@@ -114,6 +120,7 @@ def options(get):
         "game_settings": False if get("keep_game_settings") else None,
         "address": get("address"),
         "copies": get("game_copies"),
+        "monitor": get("game_monitor"),
     }
 
 
@@ -140,6 +147,7 @@ def pytest_configure(config):
         index = int(workerinput["workerid"][2:])
         if index < workerinput["workercount"] and not config.option.collectonly:
             settings["instance"] = index
+            settings["instances"] = workerinput["workercount"]
     elif _workers(config):
         if not sys.platform.startswith("linux"):
             raise pytest.UsageError("-n runs the games on Linux only")

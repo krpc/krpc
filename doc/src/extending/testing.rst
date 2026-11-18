@@ -96,6 +96,9 @@ on its own loopback address, such as ``127.0.0.2``, and its own local socket.
 Each game takes one test class at a time, and keeps to its mod set while that set has classes
 left. A game that crashes stays down, and the other games run its tests.
 
+The game windows form a grid on the primary monitor, or on the monitor ``--game-monitor`` names,
+under X11.
+
 Options
 -------
 
@@ -127,6 +130,8 @@ Options
      - The address of the game's server. Plugin only.
    * - ``--game-copies``
      - The directory of the install's copies for ``-n``. Plugin only.
+   * - ``--game-monitor``
+     - The monitor of the game windows for ``-n``, such as ``DP-2``. Plugin only.
 
 Downloads are cached in the user cache directory, such as ``~/.cache/krpctools``, so a repeat
 install needs no network.

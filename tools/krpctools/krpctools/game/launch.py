@@ -15,7 +15,7 @@ import time
 
 import krpc
 
-from . import install
+from . import install, windows
 
 # Progress messages (installing, launching, the mod set in use) go to this logger at INFO.
 # pytest shows them with log_cli; outside pytest, INFO is dropped by default.
@@ -92,7 +92,15 @@ def launch(game, mods, args=None):
     if not game.stops_at_exit:
         atexit.register(stop, game)
         game.stops_at_exit = True
-    return wait_for_server(game)
+    pid = game.process.pid
+    cell = game.window_cell
+    if cell is not None:
+        windows.place_in_background(pid, cell[0], cell[1], game.monitor)
+    connection = wait_for_server(game)
+    if cell is not None:
+        # Again, in case the game moved its window as it applied its settings
+        windows.place(pid, cell[0], cell[1], game.monitor, timeout=10)
+    return connection
 
 
 def terminate(game, process):

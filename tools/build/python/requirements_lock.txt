@@ -407,6 +407,12 @@ docutils==0.22.4 \
     #   pydata-sphinx-theme
     #   sphinx
     #   sphinx-tabs
+ewmhlib==0.2 \
+    --hash=sha256:f5b07d8cfd4c7734462ee744c32d490f2f3233fa7ab354240069344208d2f6f5
+    # via
+    #   pymonctl
+    #   pywinbox
+    #   pywinctl
 execnet==2.1.2 \
     --hash=sha256:63d83bfdd9a23e35b9c6a3261412324f964c2ec8dcd8d3c6916ee9373e0befcd \
     --hash=sha256:67fba928dd5a544b783f6056f449e5e3931a5c378b128bc18501f7ea79e296ec
@@ -1128,6 +1134,11 @@ pyjwt[crypto]==2.15.1 \
     --hash=sha256:42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193 \
     --hash=sha256:4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8
     # via pygithub
+pymonctl==0.92 \
+    --hash=sha256:2495d8dab78f9a7dbce37e74543e60b8bd404a35c3108935697dda7768611b5a
+    # via
+    #   -r tools/build/python/requirements.in
+    #   pywinctl
 pynacl==1.6.2 \
     --hash=sha256:018494d6d696ae03c7e656e5e74cdfd8ea1326962cc401bcf018f1ed8436811c \
     --hash=sha256:04316d1fc625d860b6c162fff704eb8426b1a8bcd3abacea11142cbd99a6b574 \
@@ -1173,6 +1184,14 @@ python-dotenv==1.2.4 \
     --hash=sha256:42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc \
     --hash=sha256:f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0
     # via pydantic-settings
+python-xlib==0.33 \
+    --hash=sha256:55af7906a2c75ce6cb280a584776080602444f75815a7aff4d287bb2d7018b32 \
+    --hash=sha256:c3534038d42e0df2f1392a1b30a15a4ff5fdc2b86cfa94f072bf11b10a164398
+    # via
+    #   ewmhlib
+    #   pymonctl
+    #   pywinbox
+    #   pywinctl
 pyvips==3.2.0 \
     --hash=sha256:5fa47cdce4e7f450747c118c12fde913e0710850c6015d8ec4f5af490003a347
     # via -r tools/build/python/requirements.in
@@ -1188,6 +1207,12 @@ pyvips-binary==8.18.7 \
     --hash=sha256:ef4688e2a3599ab7e6dd102ef93700c225935e7c48a7aa8218c59c45b4c64cf9 \
     --hash=sha256:f6594910e8f4db8e004ef35022df740d595a5288c2d999e1bd9ad0b4ba59673a \
     --hash=sha256:f7678611d18b7b40e2a90062412b7efc49d436fe21d9bfd4f82ac8e09285693f
+    # via -r tools/build/python/requirements.in
+pywinbox==0.7 \
+    --hash=sha256:8b2506a8dd7afa0a910b368762adfac885274132ef9151b0c81b0d2c6ffd6f83
+    # via pywinctl
+pywinctl==0.4.1 \
+    --hash=sha256:4d875e22969e1c6239d8c73156193630aaab876366167b8d97716f956384b089
     # via -r tools/build/python/requirements.in
 pyyaml==6.0.3 \
     --hash=sha256:00c4bdeba853cc34e7dd471f16b4114f4162dc03e6b7afcc2128711f0eca823c \
@@ -1445,7 +1470,9 @@ ruff==0.17.5 \
 six==1.17.0 \
     --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274 \
     --hash=sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81
-    # via rfc3339-validator
+    # via
+    #   python-xlib
+    #   rfc3339-validator
 snowballstemmer==3.1.1 \
     --hash=sha256:7e207fa178741da09cdee59d3ecec3827ad5f92b1fc5c9ff3755b639f71f5752 \
     --hash=sha256:e07bbc54a0d798fe6010a12398422e62a8bfbba95c394fd0956ef58cb4d3e260
@@ -1599,11 +1626,15 @@ typing-extensions==4.16.0 \
     # via
     #   anyio
     #   beautifulsoup4
+    #   ewmhlib
     #   grpcio
     #   pydantic
     #   pydantic-core
     #   pydantic-settings
     #   pygithub
+    #   pymonctl
+    #   pywinbox
+    #   pywinctl
     #   referencing
     #   starlette
     #   typing-inspection

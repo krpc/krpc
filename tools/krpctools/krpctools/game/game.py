@@ -116,6 +116,11 @@ class Game:
         self.server_address = None
         # The path of the server's local socket, or None for the server's default
         self.local_socket_path = None
+        # The game's cell in the grid of game windows, as (index, count), or None to leave
+        # the window where it opens
+        self.window_cell = None
+        # The monitor the grid of game windows is on, by name, or None for the primary one
+        self.monitor = None
         # Whether install replaces the game's settings with those the tests run with
         self.game_settings = True
         # Whether ensure launches a game when no server is reachable
@@ -157,11 +162,13 @@ class Game:
         """The game's name in messages."""
         return self.name.upper()
 
-    def use_instance(self, index, copies=None):
-        """Run as game index of several running at once. Game 0 runs from the install, with
+    def use_instance(self, index, copies=None, count=1):
+        """Run as game index of count running at once. Game 0 runs from the install, with
         the server at its defaults. Each other game runs from a copy of the install, in the
         directory copies or else beside the install with -copies appended, with the server at
-        its own loopback address and local socket."""
+        its own loopback address and local socket. The windows of the games form a grid."""
+        if count > 1:
+            self.window_cell = (index, count)
         if index == 0:
             return
         install = self.game_dir()
@@ -400,11 +407,12 @@ def current():
             "No game to test against. Pass --game, or register one from conftest.py."
         )
     instance = _options.pop("instance", None)
+    instances = _options.pop("instances", 1)
     copies = _options.pop("copies", None)
     apply(_game, _options)
     _options.clear()
     if instance is not None:
-        _game.use_instance(instance, copies)
+        _game.use_instance(instance, copies, instances)
     return _game
 
 
