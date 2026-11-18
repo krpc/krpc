@@ -33,8 +33,11 @@ namespace KRPC.Debug
         {
             if (body == null)
                 throw new ArgumentNullException (nameof (body));
-            SetShipOrbit (body.InternalBody, body.InternalBody.Radius + altitude, 0, 0, 0, 0, 0);
-            throw new YieldException<Action> (() => WaitForTeleport (0));
+            WhenReady (() => {
+                SetShipOrbit (
+                    body.InternalBody, body.InternalBody.Radius + altitude, 0, 0, 0, 0, 0);
+                throw new YieldException<Action> (() => WaitForTeleport (0));
+            });
         }
 
         /// <summary>
@@ -57,14 +60,17 @@ namespace KRPC.Debug
         {
             if (body == null)
                 throw new ArgumentNullException (nameof (body));
-            SetShipOrbit (
-                body.InternalBody, SignedSemiMajorAxis (semiMajorAxis, eccentricity), eccentricity,
-                GeometryExtensions.ToDegrees (inclination),
-                GeometryExtensions.ToDegrees (longitudeOfAscendingNode),
-                GeometryExtensions.ToDegrees (argumentOfPeriapsis),
-                MeanAnomalyNow (
-                    body.InternalBody, semiMajorAxis, eccentricity, meanAnomalyAtEpoch, epoch));
-            throw new YieldException<Action> (() => WaitForTeleport (0));
+            WhenReady (() => {
+                SetShipOrbit (
+                    body.InternalBody, SignedSemiMajorAxis (semiMajorAxis, eccentricity),
+                    eccentricity,
+                    GeometryExtensions.ToDegrees (inclination),
+                    GeometryExtensions.ToDegrees (longitudeOfAscendingNode),
+                    GeometryExtensions.ToDegrees (argumentOfPeriapsis),
+                    MeanAnomalyNow (
+                        body.InternalBody, semiMajorAxis, eccentricity, meanAnomalyAtEpoch, epoch));
+                throw new YieldException<Action> (() => WaitForTeleport (0));
+            });
         }
 
         /// <summary>
@@ -774,6 +780,18 @@ namespace KRPC.Debug
             internalVessel.Translate (worldPosition - centerOfMass);
             ZeroAngularVelocity (internalVessel);
             internalVessel.ChangeWorldVelocity (speed * flightPath - internalVessel.srf_velocity);
+        }
+
+        // Run the teleport once the active vessel is ready to move: in flight, off rails, and no
+        // longer easing onto the surface after a launch. The ease-in can outlast the ticks
+        // LaunchVessel waits for. A teleport during the ease-in leaves the vessel flagged as
+        // landed in orbit, on rails for good.
+        static void WhenReady (Action teleport)
+        {
+            var active = FlightGlobals.ActiveVessel;
+            if (!FlightGlobals.ready || active == null || active.packed || active.easingInToSurface)
+                throw new YieldException<Action> (() => WhenReady (teleport));
+            teleport ();
         }
 
         // A teleported vessel is packed (on rails) until the game settles the scene around its new

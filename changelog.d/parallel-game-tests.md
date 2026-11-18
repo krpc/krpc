@@ -1,3 +1,7 @@
+## service/Debug
+
+- Fix `SetCircularOrbit` and `SetOrbit` never returning when called just after a launch (#1427)
+
 ## tools/krpctools
 
 - Testing against a live game
