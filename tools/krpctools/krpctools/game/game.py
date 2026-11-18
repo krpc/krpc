@@ -8,8 +8,10 @@ installing in :mod:`krpctools.game.install`.
 """
 
 import copy
+import getpass
 import importlib
 import os
+import shutil
 
 import krpc
 
@@ -109,6 +111,11 @@ class Game:
                 }
             self.mods[mod.id] = mod
         self.address = address
+        # The address of the server's TCP/IP, WebSockets and HTTP servers, or None for the
+        # server's default
+        self.server_address = None
+        # The path of the server's local socket, or None for the server's default
+        self.local_socket_path = None
         # Whether ensure launches a game when no server is reachable
         self.auto_launch = True
         # Whether install checks that the install holds only the known set
@@ -147,6 +154,53 @@ class Game:
     def title(self):
         """The game's name in messages."""
         return self.name.upper()
+
+    def use_instance(self, index, copies=None):
+        """Run as game index of several running at once. Game 0 runs from the install, with
+        the server at its defaults. Each other game runs from a copy of the install, in the
+        directory copies or else beside the install with -copies appended, with the server at
+        its own loopback address and local socket."""
+        if index == 0:
+            return
+        install = self.game_dir()
+        copies = copies or install + "-copies"
+        directory = os.path.join(os.path.abspath(copies), str(index))
+        self.copy_install(directory)
+        self.directory = directory
+        self.address = self.server_address = "127.0.0.%d" % (index + 1)
+        # The same directories as the server's default socket path
+        runtime = os.environ.get("XDG_RUNTIME_DIR")
+        name = "krpc-%d.sock" % index
+        if not runtime:
+            runtime = "/tmp"
+            name = "krpc-%s-%d.sock" % (getpass.getuser(), index)
+        self.local_socket_path = os.path.join(runtime, name)
+
+    def copy_excluded(self, directory, names):
+        """The names in a directory of the install that a copy leaves out, as for
+        shutil.copytree's ignore."""
+        return []
+
+    def copy_current(self, destination):
+        """Whether a copy of the install at destination can be reused."""
+        return os.path.isdir(destination)
+
+    def copy_install(self, destination):
+        """Copy the install to destination, for another game to run from. A copy made
+        earlier is kept while copy_current holds."""
+        if not self.copy_current(destination):
+            shutil.rmtree(destination, ignore_errors=True)
+            partial = destination + ".partial"
+            shutil.rmtree(partial, ignore_errors=True)
+            shutil.copytree(
+                self.game_dir(), partial, symlinks=True, ignore=self.copy_excluded
+            )
+            os.replace(partial, destination)
+        self.update_copy(destination)
+
+    def update_copy(self, destination):
+        """Bring a copy of the install at destination up to date with the files a user
+        changes, such as the game's settings."""
 
     def log_path(self):
         """The log the game writes, followed by krpc-game run."""
@@ -327,8 +381,12 @@ def current():
         raise RuntimeError(
             "No game to test against. Pass --game, or register one from conftest.py."
         )
+    instance = _options.pop("instance", None)
+    copies = _options.pop("copies", None)
     apply(_game, _options)
     _options.clear()
+    if instance is not None:
+        _game.use_instance(instance, copies)
     return _game
 
 

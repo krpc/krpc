@@ -19,6 +19,7 @@ cogapp==3.6.1
 hatchling
 openapi-spec-validator==0.9.0
 pytest
+pytest-xdist
 ruff==0.17.5
 
 # The kRPC for KSA in-game tests: the gRPC client and its code generator, and image

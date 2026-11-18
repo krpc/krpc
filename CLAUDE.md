@@ -202,6 +202,8 @@ bazel run //tools/game:test-ksp -- -k test_camera_mode                          
    states, the craft name) and the `run-ksp` command. Copy the saved
    `$KSP_DIR/saves/krpctest/Ships/VAB/<Name>.craft` into `service/<Service>/test/craft/`. Do not
    hand-write `.craft` files.
+ * `-n N` runs on N games at once, Linux only. Game K > 0 runs from `$KSP_DIR-copies/K`, with
+   its server at `127.0.0.(K+1)` and the local socket `krpc-K.sock`. Builds kRPC once, up front.
 
 ### Documentation examples
 

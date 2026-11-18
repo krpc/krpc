@@ -845,6 +845,14 @@ version = "9"
 hold = "the oldest supported pytest"
 at = ['tools/krpctools/pyproject.toml: "pytest >= {version}"']
 
+# The oldest pytest-xdist the parallel extra of krpctools supports, for in-game tests run on
+# several games at once
+[[dep]]
+name = "pytest-xdist-floor"
+version = "3.8"
+hold = "the oldest supported pytest-xdist"
+at = ['tools/krpctools/pyproject.toml: "pytest-xdist >= {version}"']
+
 # ----------------------- KSP ------------------------------------------------------------
 
 # The stub assemblies the mod compiles against

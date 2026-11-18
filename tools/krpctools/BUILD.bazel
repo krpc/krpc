@@ -292,7 +292,7 @@ py_test(
     size = "medium",
     src = ":krpctools-test",
     tests = ["krpctools/test"],
-    deps = deps,
+    deps = deps + ["@krpc_pypi//pytest_xdist"],
 )
 
 # Runs krpctoolstest with each golden check rewriting its golden file in the source tree. Run it
@@ -305,7 +305,7 @@ py_test(
     tags = ["manual"],
     tests = ["krpctools/test"],
     visibility = ["//:__pkg__"],
-    deps = deps,
+    deps = deps + ["@krpc_pypi//pytest_xdist"],
 )
 
 # The names of client/conformance/names.json, which Starlark cannot read, and the snake case
@@ -497,5 +497,6 @@ py_pyright_test(
         "@krpc_pypi//jinja2",
         "@krpc_pypi//protobuf",
         "@krpc_pypi//pytest",
+        "@krpc_pypi//pytest_xdist",
     ],
 )

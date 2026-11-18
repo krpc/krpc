@@ -7,11 +7,18 @@ so the game restarts at most once per mod set.
 The game comes from ``--game``, or from a suite's ``conftest.py``, which builds the game
 object and passes it to :func:`krpctools.game.game.register`. The test classes are
 ``krpctools.game.testcase.TestCase`` subclasses, which launch the game from ``setUpClass``.
+
+With pytest-xdist, ``-n N`` runs the tests on N games at once, as :mod:`.parallel` describes.
 """
+
+import sys
 
 import pytest
 
-from . import game
+from . import game, scheduling
+
+# The pytest cache key of the tests' recorded durations, by node ID
+DURATIONS = "krpctools/game/durations"
 
 
 def _mod_source(name, source):
@@ -78,6 +85,13 @@ def add_options(group, launching=True):
         metavar="ADDRESS",
         help="the address of the game's server (default: 127.0.0.1)",
     )
+    group.addoption(
+        "--game-copies",
+        metavar="DIR",
+        help="with -n, the directory of the copies of the install the games after the "
+        "first run from, made as needed (default: the install directory with -copies "
+        "appended)",
+    )
 
 
 def options(get):
@@ -91,7 +105,16 @@ def options(get):
         "check_install": False if get("skip_install_check") else None,
         "install_mods": False if get("skip_mod_install") else None,
         "address": get("address"),
+        "copies": get("game_copies"),
     }
+
+
+def _workers(config):
+    """The number of games the run tests on at once: xdist's worker count, or 0 without
+    xdist."""
+    if not config.pluginmanager.hasplugin("xdist"):
+        return 0
+    return config.getoption("numprocesses", None) or 0
 
 
 def pytest_addoption(parser):
@@ -99,21 +122,70 @@ def pytest_addoption(parser):
 
 
 def pytest_configure(config):
+    settings = options(config.getoption)
+    workerinput = getattr(config, "workerinput", None)
+    if workerinput is not None:
+        # An xdist worker drives the game of its index, gw<index>. A worker past the count
+        # replaces one that crashed, and the scheduler gives it no tests. A worker that only
+        # collects needs no copy of the install.
+        index = int(workerinput["workerid"][2:])
+        if index < workerinput["workercount"] and not config.option.collectonly:
+            settings["instance"] = index
+    elif _workers(config):
+        if not sys.platform.startswith("linux"):
+            raise pytest.UsageError("-n runs the games on Linux only")
+        if settings["auto_launch"] is False:
+            raise pytest.UsageError(
+                "-n launches its games, so --no-launch does not apply"
+            )
+        if settings["address"] is not None:
+            raise pytest.UsageError(
+                "-n gives each game its own address, so --address does not apply"
+            )
+        from . import parallel
+
+        config.pluginmanager.register(
+            parallel.Plugin(_cached(config, DURATIONS)),
+            "krpctools-game-parallel",
+        )
     try:
-        game.configure(**options(config.getoption))
+        game.configure(**settings)
     except ValueError as ex:
         raise pytest.UsageError(str(ex)) from ex
 
 
+@pytest.hookimpl(tryfirst=True)
 def pytest_collection_finish(session):
+    # An xdist worker writes the tests it collected for the scheduler, before xdist sends
+    # their node IDs
+    workerinput = getattr(session.config, "workerinput", None)
+    if workerinput is not None:
+        _write_tests(workerinput, session.items)
     # Every conftest.py has registered its game by now. Resolving the game here reports a bad
     # option once, in place of an error in each test class.
     if not any(_needs_game(item) for item in session.items):
         return
     try:
         game.current()
-    except (ValueError, RuntimeError, ImportError, AttributeError) as ex:
+    except (ValueError, RuntimeError, ImportError, AttributeError, OSError) as ex:
         raise pytest.UsageError(str(ex)) from ex
+
+
+def _write_tests(workerinput, items):
+    from . import parallel
+
+    directory = workerinput.get(parallel.TESTS_DIRECTORY)
+    if directory is None:
+        return
+    tests = [
+        scheduling.Test(
+            item.nodeid,
+            tuple(_mods(item)),
+            item.get_closest_marker("slow") is not None,
+        )
+        for item in items
+    ]
+    parallel.write_tests(directory, workerinput["workerid"], tests)
 
 
 def _needs_game(item):
@@ -129,6 +201,38 @@ def pytest_collection_modifyitems(items):
     # Stock tests first, then each distinct mod set. The sort is stable, so tests move only
     # as much as needed to keep each mod set together.
     items.sort(key=lambda item: (bool(_mods(item)), _mods(item)))
+
+
+# The duration of each test this run, by node ID
+_durations = {}
+
+
+def pytest_runtest_logreport(report):
+    # The controller records how long each test took, setup and teardown included, for the
+    # scheduler of a later run with -n
+    _durations[report.nodeid] = _durations.get(report.nodeid, 0.0) + report.duration
+
+
+def pytest_sessionfinish(session):
+    config = session.config
+    cache = _cache(config)
+    if getattr(config, "workerinput", None) is not None or cache is None:
+        return
+    if _durations:
+        durations = cache.get(DURATIONS, {})
+        durations.update(_durations)
+        cache.set(DURATIONS, durations)
+        _durations.clear()
+
+
+def _cache(config):
+    # The cache is missing with -p no:cacheprovider
+    return getattr(config, "cache", None)
+
+
+def _cached(config, key):
+    cache = _cache(config)
+    return cache.get(key, {}) if cache is not None else {}
 
 
 def pytest_report_collectionfinish(items):

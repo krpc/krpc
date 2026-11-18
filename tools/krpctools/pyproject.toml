@@ -26,6 +26,10 @@ classifiers = [
     "Topic :: Internet",
 ]
 
+[project.optional-dependencies]
+# Running the in-game tests on several games at once, with pytest -n
+parallel = ["pytest-xdist >= 3.8"]
+
 [project.urls]
 Homepage = "https://krpc.github.io/krpc"
 

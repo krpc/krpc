@@ -75,6 +75,23 @@ Run the suite with the plugin loaded:
 The plugin orders the tests by the mods they require, so the game restarts at most once per mod
 set. The run restarts, and installs into, only a game it launched.
 
+Several Games at Once
+---------------------
+
+On Linux, ``-n`` runs the tests on several games at once. It needs the ``parallel`` extra:
+
+.. code-block:: sh
+
+   pip install "krpctools[parallel]"
+   pytest -p krpctools.game.pytest_plugin -n 4
+
+The first game runs from the install. Each other game runs from a copy of the install, made on
+the first run in the install directory with ``-copies`` appended. The server of each copy listens
+on its own loopback address, such as ``127.0.0.2``, and its own local socket.
+
+Each game takes one test class at a time, and keeps to its mod set while that set has classes
+left. A game that crashes stays down, and the other games run its tests.
+
 Options
 -------
 
@@ -102,6 +119,8 @@ Options
      - Runs the tests against a game already running. Plugin only.
    * - ``--address``
      - The address of the game's server. Plugin only.
+   * - ``--game-copies``
+     - The directory of the install's copies for ``-n``. Plugin only.
 
 Downloads are cached in the user cache directory, such as ``~/.cache/krpctools``, so a repeat
 install needs no network.

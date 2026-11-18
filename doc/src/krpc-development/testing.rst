@@ -138,6 +138,15 @@ The third-party mods the tests install are pinned in ``service/registry.bzl``. T
 with.
 To test against a local build of one, pass ``--mod NAME PATH`` to either command.
 
+On Linux, ``-n`` runs the tests on several games at once:
+
+.. code-block:: bash
+
+   bazel run //tools/game:test-ksp -- -n 4 service/SpaceCenter/test
+
+The games after the first run from copies of the install, beside it in ``KSP_DIR`` with
+``-copies`` appended. :doc:`/extending/testing` describes how the games share the tests.
+
 .. note::
 
    A test run that is killed, not interrupted, leaves the game running. Stop it with
