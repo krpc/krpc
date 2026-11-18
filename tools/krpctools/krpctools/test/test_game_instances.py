@@ -5,6 +5,7 @@ import unittest
 import unittest.mock
 from importlib.resources import files
 
+from krpctools.game import install
 from krpctools.game.ksp import KSP
 from krpctools.game.ksp.game import server_settings
 
@@ -147,6 +148,51 @@ class TestCopyInstall(unittest.TestCase):
         self.write(os.path.join(self.install, "buildID.txt"), "another build")
         KSP(directory=self.install).use_instance(1, os.path.join(self.dir, "copies"))
         self.assertFalse(os.path.exists(os.path.join(copy, "marker")))
+
+
+class TestGameSettings(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        with open(os.path.join(self.dir, "settings.cfg"), "w", encoding="utf-8") as f:
+            f.write("the player's settings")
+        self.ksp = KSP(directory=self.dir)
+
+    def tearDown(self):
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def settings(self):
+        with open(os.path.join(self.dir, "settings.cfg"), encoding="utf-8") as f:
+            return f.read()
+
+    def test_installs_the_tests_settings(self):
+        self.ksp.install_game_settings()
+        self.assertIn("SCREEN_RESOLUTION_WIDTH = 960", self.settings())
+
+    def test_first_install_keeps_the_players_settings(self):
+        self.ksp.install_game_settings()
+        self.ksp.install_game_settings()
+        with open(os.path.join(self.dir, "settings.cfg.bak"), encoding="utf-8") as f:
+            self.assertEqual("the player's settings", f.read())
+
+    def test_keep_game_settings(self):
+        self.ksp.game_settings = False
+        with (
+            unittest.mock.patch.object(KSP, "install_krpc"),
+            unittest.mock.patch.object(KSP, "install_addon"),
+            unittest.mock.patch.object(
+                KSP, "krpc_source", return_value=(self.dir, None)
+            ),
+        ):
+            self.ksp.install_mods = False
+            self.ksp.check_install = False
+            install.install(self.ksp)
+        self.assertEqual("the player's settings", self.settings())
+
+    def test_keep_game_settings_restores_the_players_settings(self):
+        self.ksp.install_game_settings()
+        self.ksp.restore_game_settings()
+        self.assertEqual("the player's settings", self.settings())
+        self.assertFalse(os.path.exists(os.path.join(self.dir, "settings.cfg.bak")))
 
 
 if __name__ == "__main__":

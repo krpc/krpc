@@ -116,6 +116,8 @@ class Game:
         self.server_address = None
         # The path of the server's local socket, or None for the server's default
         self.local_socket_path = None
+        # Whether install replaces the game's settings with those the tests run with
+        self.game_settings = True
         # Whether ensure launches a game when no server is reachable
         self.auto_launch = True
         # Whether install checks that the install holds only the known set
@@ -259,6 +261,13 @@ class Game:
     def install_addon(self):
         """Install the game's test add-on, and the server settings the tests run with."""
         raise NotImplementedError
+
+    def install_game_settings(self):
+        """Install the game's own settings the tests run with, such as the graphics
+        quality and the window size."""
+
+    def restore_game_settings(self):
+        """Restore the player's own settings, which install_game_settings set aside."""
 
     def install_mod(self, mod, path):
         """Install a mod from its fetched source at path. The default for Mod.install."""

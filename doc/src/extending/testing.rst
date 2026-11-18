@@ -19,6 +19,10 @@ then launches KSP, loads the ``krpctest`` save, created blank on the first run, 
 game's kRPC log lines. ``krpc-game stop``, from another terminal, stops the game.
 ``krpc-game install`` installs without launching.
 
+The install also replaces the game's ``settings.cfg`` with the settings the tests run with: low
+graphics quality, a 960x720 window and no sound. The first install moves your own settings to
+``settings.cfg.bak``, and ``--keep-game-settings`` puts them back.
+
 To test against another kRPC release, install the krpctools of the same version. ``--krpc``
 installs a kRPC archive such as a local build. The bundled test add-on is built against the
 release, so it may fail to load with another build.
@@ -115,6 +119,8 @@ Options
      - Allows mods outside the requested set in GameData.
    * - ``--skip-mod-install``
      - Leaves the installed mods as they are.
+   * - ``--keep-game-settings``
+     - Runs the game with your own ``settings.cfg``.
    * - ``--no-launch``
      - Runs the tests against a game already running. Plugin only.
    * - ``--address``

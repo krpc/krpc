@@ -67,6 +67,13 @@ def add_options(group, launching=True):
         "mods, to launch with an unmanaged mod installed",
     )
     group.addoption(
+        "--keep-game-settings",
+        action="store_true",
+        default=False,
+        help="leave the game's own settings, such as its graphics and window size, in "
+        "place of installing those the tests run with",
+    )
+    group.addoption(
         "--skip-mod-install",
         action="store_true",
         default=False,
@@ -104,6 +111,7 @@ def options(get):
         "auto_launch": False if get("no_launch") else None,
         "check_install": False if get("skip_install_check") else None,
         "install_mods": False if get("skip_mod_install") else None,
+        "game_settings": False if get("keep_game_settings") else None,
         "address": get("address"),
         "copies": get("game_copies"),
     }

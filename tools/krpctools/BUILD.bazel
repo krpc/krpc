@@ -123,6 +123,7 @@ filegroup(
         "krpctools/game/ksp/mods/**",
         "krpctools/game/ksp/saves/*.sfs",
     ]) + [
+        "krpctools/game/ksp/game-settings.cfg",
         "krpctools/game/ksp/settings.cfg",
         ":ksp-registry",
     ],

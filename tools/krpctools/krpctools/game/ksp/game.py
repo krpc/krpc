@@ -260,6 +260,23 @@ class KSP(game.Game):
             raise RuntimeError("This copy of krpctools has no TestingTools add-on")
         return paths
 
+    def game_settings_file(self):
+        """The game's settings the tests run with: low graphics quality, a small window and
+        no sound, so several games fit on one machine."""
+        return _resource("game-settings.cfg")
+
+    def install_game_settings(self):
+        path = os.path.join(self.game_dir(), "settings.cfg")
+        # The first install keeps the player's own settings
+        if os.path.exists(path) and not os.path.exists(path + ".bak"):
+            os.replace(path, path + ".bak")
+        shutil.copy(self.game_settings_file(), path)
+
+    def restore_game_settings(self):
+        path = os.path.join(self.game_dir(), "settings.cfg")
+        if os.path.exists(path + ".bak"):
+            os.replace(path + ".bak", path)
+
     def settings_file(self):
         """The server settings the tests run with, which start the server on load."""
         return _resource("settings.cfg")
