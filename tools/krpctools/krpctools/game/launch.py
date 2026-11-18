@@ -96,6 +96,14 @@ def _merge_memory():
 def launch(game, mods, args=None):
     """Install the mods, launch the game and wait for its server. The game is owned by this
     run, so it may be restarted or stopped."""
+    start = time.monotonic()
+    try:
+        return _launch(game, mods, args)
+    finally:
+        game.launch_seconds += time.monotonic() - start
+
+
+def _launch(game, mods, args):
     log.info("installing kRPC (mods: %s)", ", ".join(sorted(mods)) or "none")
     game.install(sorted(mods))
     if args is None:

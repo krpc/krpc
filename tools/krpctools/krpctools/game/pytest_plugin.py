@@ -285,11 +285,29 @@ def pytest_collection_modifyitems(items):
 # The duration of each test this run, by node ID
 _durations = {}
 
+# The time spent launching the game that earlier reports already carry, in seconds
+_launch_reported = 0.0
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_makereport(item, call):
+    # A report carries the time its phase spent launching the game. xdist sends the
+    # attribute to the controller with the rest of the report.
+    global _launch_reported  # noqa: PLW0603
+    report = yield
+    the_game = game.registered()
+    if the_game is not None and the_game.launch_seconds > _launch_reported:
+        report.krpctools_game_launch = the_game.launch_seconds - _launch_reported
+        _launch_reported = the_game.launch_seconds
+    return report
+
 
 def pytest_runtest_logreport(report):
     # The controller records how long each test took, setup and teardown included, for the
-    # scheduler of a later run with -n
-    _durations[report.nodeid] = _durations.get(report.nodeid, 0.0) + report.duration
+    # scheduler of a later run with -n. A game launch is left out, as it falls on whichever
+    # test runs first on a game.
+    duration = report.duration - getattr(report, "krpctools_game_launch", 0.0)
+    _durations[report.nodeid] = _durations.get(report.nodeid, 0.0) + max(0.0, duration)
 
 
 # The peak memory of the games this run, in MiB, by mod set

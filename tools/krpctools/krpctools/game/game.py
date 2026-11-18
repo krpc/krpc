@@ -132,6 +132,8 @@ class Game:
         self.memory_peaks = {}
         # The mods of the game this run launched, while it runs with its server up
         self.running_mods = None
+        # The time this run spent installing and launching the game, in seconds
+        self.launch_seconds = 0.0
         # Whether ensure launches a game when no server is reachable
         self.auto_launch = True
         # Whether install checks that the install holds only the known set
