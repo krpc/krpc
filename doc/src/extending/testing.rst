@@ -96,6 +96,10 @@ on its own loopback address, such as ``127.0.0.2``, and its own local socket.
 Each game takes one test class at a time, and keeps to its mod set while that set has classes
 left. A game that crashes stays down, and the other games run its tests.
 
+The run starts no more games than fit in the available memory, and a game waits to launch until
+the memory it needs is free. A game needs 4 GB, or the peak an earlier run recorded for its mod
+set.
+
 The game windows form a grid on the primary monitor, or on the monitor ``--game-monitor`` names,
 under X11.
 

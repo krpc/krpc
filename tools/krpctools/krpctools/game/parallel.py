@@ -17,10 +17,13 @@ import pytest
 from xdist.report import report_collection_diff
 from xdist.workermanage import parse_tx_spec_config
 
-from . import scheduling
+from . import memory, scheduling
 
 # The keys of the values the controller and the workers pass in workerinput and workeroutput
 TESTS_DIRECTORY = "krpctools_game_tests"
+MEMORY_ESTIMATES = "krpctools_game_memory"
+MEMORY_CLAIMS = "krpctools_game_claims"
+MEMORY_PEAKS = "krpctools_game_peaks"
 PREPARED = "krpctools_game_prepared"
 
 
@@ -241,8 +244,10 @@ class Scheduling:
 class Plugin:
     """The xdist hooks of the controller, registered only when the tests run with xdist."""
 
-    def __init__(self, durations):
+    def __init__(self, durations, estimates, peaks):
         self._durations = durations
+        self._estimates = estimates
+        self._peaks = peaks
         # Whether the controller prepared the game, or else each worker prepares its own
         self.prepared = False
         self._directory = tempfile.mkdtemp(prefix="krpctools-game-")
@@ -251,6 +256,14 @@ class Plugin:
     def pytest_configure_node(self, node):
         node.workerinput[TESTS_DIRECTORY] = self._directory
         node.workerinput[PREPARED] = self.prepared
+        node.workerinput[MEMORY_ESTIMATES] = self._estimates
+        node.workerinput[MEMORY_CLAIMS] = os.path.join(self._directory, "claims.json")
+
+    def pytest_testnodedown(self, node):
+        # The peak memory of each worker's games, for the next run's estimates
+        memory.merge(
+            self._peaks, getattr(node, "workeroutput", {}).get(MEMORY_PEAKS, {})
+        )
 
     @pytest.hookimpl(tryfirst=True)
     def pytest_xdist_make_scheduler(self, config, log):

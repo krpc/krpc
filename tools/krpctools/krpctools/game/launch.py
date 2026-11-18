@@ -6,6 +6,7 @@ started elsewhere is never stopped or reinstalled.
 """
 
 import atexit
+import contextlib
 import ctypes
 import logging
 import os
@@ -16,7 +17,7 @@ import time
 
 import krpc
 
-from . import install, windows
+from . import install, memory, windows
 
 # Progress messages (installing, launching, the mod set in use) go to this logger at INFO.
 # pytest shows them with log_cli; outside pytest, INFO is dropped by default.
@@ -99,22 +100,34 @@ def launch(game, mods, args=None):
     game.install(sorted(mods))
     if args is None:
         args = game.test_arguments()
-    log.info("launching %s", game.title())
-    _merge_memory()
-    game.process = subprocess.Popen(
-        game.launch_command(args),
-        cwd=game.game_dir(),
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-    if not game.stops_at_exit:
-        atexit.register(stop, game)
-        game.stops_at_exit = True
-    pid = game.process.pid
-    cell = game.window_cell
-    if cell is not None:
-        windows.place_in_background(pid, cell[0], cell[1], game.monitor)
-    connection = wait_for_server(game)
+    # The game claims the memory it needs while it loads, as its memory does not show as in
+    # use until then
+    claim = contextlib.nullcontext(lambda pid: None)
+    if game.memory_claims is not None:
+        claim = memory.claim(
+            game.memory_claims, memory.need(game.memory_estimates, mods)
+        )
+    with claim as started:
+        log.info("launching %s", game.title())
+        _merge_memory()
+        game.process = subprocess.Popen(
+            game.launch_command(args),
+            cwd=game.game_dir(),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        started(game.process.pid)
+        if not game.stops_at_exit:
+            atexit.register(stop, game)
+            game.stops_at_exit = True
+        pid = game.process.pid
+        cell = game.window_cell
+        if cell is not None:
+            windows.place_in_background(pid, cell[0], cell[1], game.monitor)
+        connection = wait_for_server(game)
+    # The peak memory of a game counts once it has loaded, as one stopped while loading
+    # used less than it needs
+    game.running_mods = list(mods)
     if cell is not None:
         # Again, in case the game moved its window as it applied its settings
         windows.place(pid, cell[0], cell[1], game.monitor, timeout=10)
@@ -139,10 +152,23 @@ def terminate(game, process):
         game.kill_all()
 
 
+def running_peak(game):
+    """The peak memory of the game this run launched, in MiB, by its mod set key, or an
+    empty dict when there is no such game or its memory cannot be told."""
+    if game.process is None or game.running_mods is None:
+        return {}
+    value = memory.peak(game.process.pid)
+    if value is None:
+        return {}
+    return {memory.mods_key(game.running_mods): value}
+
+
 def stop(game):
     """Stop the game this run launched. A game started elsewhere is left running."""
     if game.process is None:
         return
+    memory.merge(game.memory_peaks, running_peak(game))
+    game.running_mods = None
     process = game.process
     game.process = None
     game.connection = None

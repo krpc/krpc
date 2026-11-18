@@ -123,6 +123,15 @@ class Game:
         self.monitor = None
         # Whether install replaces the game's settings with those the tests run with
         self.game_settings = True
+        # The peak memory of earlier games by mod set, in MiB, which sizes a launch
+        self.memory_estimates = {}
+        # The file of memory claims shared by the games of a run with -n, or None to launch
+        # without claiming memory
+        self.memory_claims = None
+        # The peak memory of the games this game object ran, in MiB, by mod set
+        self.memory_peaks = {}
+        # The mods of the game this run launched, while it runs with its server up
+        self.running_mods = None
         # Whether ensure launches a game when no server is reachable
         self.auto_launch = True
         # Whether install checks that the install holds only the known set

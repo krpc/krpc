@@ -15,10 +15,13 @@ import sys
 
 import pytest
 
-from . import game, scheduling
+from . import game, memory, scheduling
 
 # The pytest cache key of the tests' recorded durations, by node ID
 DURATIONS = "krpctools/game/durations"
+
+# The pytest cache key of the games' recorded peak memory in MiB, by mod set
+MEMORY = "krpctools/game/memory"
 
 
 def _mod_source(name, source):
@@ -148,6 +151,10 @@ def pytest_configure(config):
         if index < workerinput["workercount"] and not config.option.collectonly:
             settings["instance"] = index
             settings["instances"] = workerinput["workercount"]
+            from . import parallel
+
+            settings["memory_estimates"] = workerinput.get(parallel.MEMORY_ESTIMATES)
+            settings["memory_claims"] = workerinput.get(parallel.MEMORY_CLAIMS)
     elif _workers(config):
         if not sys.platform.startswith("linux"):
             raise pytest.UsageError("-n runs the games on Linux only")
@@ -161,7 +168,9 @@ def pytest_configure(config):
             )
         from . import parallel
 
-        plugin = parallel.Plugin(_cached(config, DURATIONS))
+        estimates = _cached(config, MEMORY)
+        _fit_to_memory(config, estimates)
+        plugin = parallel.Plugin(_cached(config, DURATIONS), estimates, peaks)
         config.pluginmanager.register(plugin, "krpctools-game-parallel")
     try:
         game.configure(**settings)
@@ -183,6 +192,30 @@ def _prepare(config, spec):
         raise pytest.UsageError(str(ex)) from ex
     the_game.prepare()
     return True
+
+
+# Why the run starts fewer games than -n asks for, reported in the header
+_capped = []
+
+
+def _fit_to_memory(config, estimates):
+    # Start no more games than fit in memory. xdist starts one worker per entry of --tx,
+    # which -n sets.
+    count = _workers(config)
+    fit, free = memory.fitting(count, estimates)
+    if fit >= count or config.option.tx != ["popen"] * count:
+        return
+    config.option.numprocesses = fit
+    config.option.tx = ["popen"] * fit
+    _capped.append(
+        "krpctools.game: starting %d games in place of %d, as %d MiB is available and "
+        "each game needs %d MiB, with %d MiB kept free"
+        % (fit, count, free, memory.need(estimates), memory.RESERVE)
+    )
+
+
+def pytest_report_header():
+    return list(_capped)
 
 
 @pytest.hookimpl(tryfirst=True)
@@ -258,16 +291,34 @@ def pytest_runtest_logreport(report):
     _durations[report.nodeid] = _durations.get(report.nodeid, 0.0) + report.duration
 
 
+# The peak memory of the games this run, in MiB, by mod set
+peaks = {}
+
+
 def pytest_sessionfinish(session):
     config = session.config
+    # The peak memory of the game still running, which an xdist worker sends to the
+    # controller with its results
+    the_game = game.registered()
+    if the_game is not None:
+        from . import launch
+
+        memory.merge(peaks, the_game.memory_peaks)
+        memory.merge(peaks, launch.running_peak(the_game))
+    workeroutput = getattr(config, "workeroutput", None)
+    if workeroutput is not None:
+        from . import parallel
+
+        workeroutput[parallel.MEMORY_PEAKS] = dict(peaks)
+        return
     cache = _cache(config)
-    if getattr(config, "workerinput", None) is not None or cache is None:
+    if cache is None:
         return
     if _durations:
-        durations = cache.get(DURATIONS, {})
-        durations.update(_durations)
-        cache.set(DURATIONS, durations)
+        _update_cache(cache, DURATIONS, _durations)
         _durations.clear()
+    if peaks:
+        _update_cache(cache, MEMORY, peaks)
 
 
 def _cache(config):
@@ -278,6 +329,12 @@ def _cache(config):
 def _cached(config, key):
     cache = _cache(config)
     return cache.get(key, {}) if cache is not None else {}
+
+
+def _update_cache(cache, key, values):
+    cached = cache.get(key, {})
+    cached.update(values)
+    cache.set(key, cached)
 
 
 def pytest_report_collectionfinish(items):
