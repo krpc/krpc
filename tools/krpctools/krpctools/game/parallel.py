@@ -19,8 +19,9 @@ from xdist.workermanage import parse_tx_spec_config
 
 from . import scheduling
 
-# The workerinput key naming the directory the workers write their tests to
+# The keys of the values the controller and the workers pass in workerinput and workeroutput
 TESTS_DIRECTORY = "krpctools_game_tests"
+PREPARED = "krpctools_game_prepared"
 
 
 def write_tests(directory, workerid, tests):
@@ -242,11 +243,14 @@ class Plugin:
 
     def __init__(self, durations):
         self._durations = durations
+        # Whether the controller prepared the game, or else each worker prepares its own
+        self.prepared = False
         self._directory = tempfile.mkdtemp(prefix="krpctools-game-")
         self._scheduling = None
 
     def pytest_configure_node(self, node):
         node.workerinput[TESTS_DIRECTORY] = self._directory
+        node.workerinput[PREPARED] = self.prepared
 
     @pytest.hookimpl(tryfirst=True)
     def pytest_xdist_make_scheduler(self, config, log):

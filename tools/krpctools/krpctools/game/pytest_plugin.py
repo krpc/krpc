@@ -124,6 +124,7 @@ def pytest_addoption(parser):
 def pytest_configure(config):
     settings = options(config.getoption)
     workerinput = getattr(config, "workerinput", None)
+    plugin = None
     if workerinput is not None:
         # An xdist worker drives the game of its index, gw<index>. A worker past the count
         # replaces one that crashed, and the scheduler gives it no tests. A worker that only
@@ -144,14 +145,28 @@ def pytest_configure(config):
             )
         from . import parallel
 
-        config.pluginmanager.register(
-            parallel.Plugin(_cached(config, DURATIONS)),
-            "krpctools-game-parallel",
-        )
+        plugin = parallel.Plugin(_cached(config, DURATIONS))
+        config.pluginmanager.register(plugin, "krpctools-game-parallel")
     try:
         game.configure(**settings)
     except ValueError as ex:
         raise pytest.UsageError(str(ex)) from ex
+    if plugin is not None:
+        plugin.prepared = _prepare(config, settings["game"])
+
+
+def _prepare(config, spec):
+    # The controller prepares what the games install before the workers start, which they
+    # find in its environment. A game registered from a conftest.py is known only to the
+    # workers, as the controller collects no tests, so each worker prepares its own.
+    if config.option.collectonly or (spec is None and game.registered() is None):
+        return False
+    try:
+        the_game = game.current()
+    except (ValueError, RuntimeError, ImportError, AttributeError) as ex:
+        raise pytest.UsageError(str(ex)) from ex
+    the_game.prepare()
+    return True
 
 
 @pytest.hookimpl(tryfirst=True)
@@ -166,9 +181,23 @@ def pytest_collection_finish(session):
     if not any(_needs_game(item) for item in session.items):
         return
     try:
-        game.current()
+        the_game = game.current()
     except (ValueError, RuntimeError, ImportError, AttributeError, OSError) as ex:
         raise pytest.UsageError(str(ex)) from ex
+    if _prepares(session.config):
+        the_game.prepare()
+
+
+def _prepares(config):
+    # Whether this is a worker whose controller did not prepare the game
+    from . import parallel
+
+    workerinput = getattr(config, "workerinput", None)
+    return (
+        workerinput is not None
+        and not workerinput.get(parallel.PREPARED, True)
+        and not config.option.collectonly
+    )
 
 
 def _write_tests(workerinput, items):

@@ -176,6 +176,10 @@ class Game:
             name = "krpc-%s-%d.sock" % (getpass.getuser(), index)
         self.local_socket_path = os.path.join(runtime, name)
 
+    def prepare(self):
+        """Prepare what the games of a run with -n install, once before they start. A game
+        built from source builds it here, so the games do not each build it."""
+
     def copy_excluded(self, directory, names):
         """The names in a directory of the install that a copy leaves out, as for
         shutil.copytree's ignore."""
@@ -358,6 +362,11 @@ def load(spec):
     if isinstance(game, type):
         game = game()
     return game
+
+
+def registered():
+    """The game the tests run against, or None before one is chosen."""
+    return _game
 
 
 def register(game):
