@@ -6,6 +6,7 @@ started elsewhere is never stopped or reinstalled.
 """
 
 import atexit
+import ctypes
 import logging
 import os
 import subprocess
@@ -75,6 +76,22 @@ def _matches(game, required, installed):
     return required <= installed <= set(install.requirements(game, required))
 
 
+# prctl's option that lets the kernel merge a process's identical pages with those of other
+# processes, which its children and the programs it starts keep
+_PR_SET_MEMORY_MERGE = 67
+
+
+def _merge_memory():
+    # Several games hold largely the same assets, so on Linux each one starts with its
+    # memory open to kernel same-page merging (KSM). The test process opts in, and the game
+    # it starts keeps the setting. This saves memory only while KSM runs, which
+    # /sys/kernel/mm/ksm/run turns on. A kernel without the option fails the call, which is
+    # ignored.
+    if sys.platform.startswith("linux"):
+        libc = ctypes.CDLL(None, use_errno=True)
+        libc.prctl(_PR_SET_MEMORY_MERGE, 1, 0, 0, 0)
+
+
 def launch(game, mods, args=None):
     """Install the mods, launch the game and wait for its server. The game is owned by this
     run, so it may be restarted or stopped."""
@@ -83,6 +100,7 @@ def launch(game, mods, args=None):
     if args is None:
         args = game.test_arguments()
     log.info("launching %s", game.title())
+    _merge_memory()
     game.process = subprocess.Popen(
         game.launch_command(args),
         cwd=game.game_dir(),
