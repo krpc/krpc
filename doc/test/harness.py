@@ -28,6 +28,9 @@ OCEAN = [(0, -60), (0, -40), (0, -20), (10, -50)]
 
 class ExampleTestCase(TestCase, ExampleRunner):
     languages = LANGUAGES
+    # Each test restores the setup before it runs
+    independent_tests = True
+
     setup: ClassVar[Setup]
     # What the setup leaves, to tell whether an example changed it
     _vessel: ClassVar[object] = None

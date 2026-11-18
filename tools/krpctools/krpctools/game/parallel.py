@@ -33,7 +33,7 @@ def write_tests(directory, workerid, tests):
     partial = path + ".partial"
     with open(partial, "w", encoding="utf-8") as f:
         json.dump(
-            [[test.nodeid, list(test.mods), test.slow] for test in tests],
+            [[test.nodeid, list(test.mods), test.slow, test.split] for test in tests],
             f,
         )
     os.replace(partial, path)
@@ -43,8 +43,8 @@ def read_tests(directory, workerid):
     """The tests the worker wrote to the directory, by node ID."""
     with open(os.path.join(directory, workerid + ".json"), encoding="utf-8") as f:
         return {
-            nodeid: scheduling.Test(nodeid, tuple(mods), slow)
-            for nodeid, mods, slow in json.load(f)
+            nodeid: scheduling.Test(nodeid, tuple(mods), slow, split)
+            for nodeid, mods, slow, split in json.load(f)
         }
 
 
@@ -166,7 +166,7 @@ class Scheduling:
         tests = [known.get(nodeid) or scheduling.Test(nodeid) for nodeid in collection]
         self.collection = collection
         self._positions = {nodeid: i for i, nodeid in enumerate(collection)}
-        self._scopes = {test.nodeid: scheduling.scope(test) for test in tests}
+        self._scopes = scheduling.scopes(tests)
         for test in tests:
             self._waiting.setdefault(self._scopes[test.nodeid], []).append(test.nodeid)
         self._units = {

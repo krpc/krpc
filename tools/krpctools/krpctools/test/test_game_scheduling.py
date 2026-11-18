@@ -35,6 +35,25 @@ class TestUnits(unittest.TestCase):
             scheduling.SLOW_ESTIMATE + scheduling.DEFAULT_ESTIMATE, units[0].estimate
         )
 
+    def test_split_class_in_chunks(self):
+        size = scheduling.CHUNK_SIZE
+        tests = [Test("a.py::A::test_%d" % i, split=True) for i in range(size + 1)]
+        units = scheduling.units(tests, {})
+        self.assertEqual(["a.py::A[0]", "a.py::A[1]"], [unit.scope for unit in units])
+        self.assertEqual(size * scheduling.DEFAULT_ESTIMATE, units[0].estimate)
+        self.assertEqual(scheduling.DEFAULT_ESTIMATE, units[1].estimate)
+
+    def test_slow_test_of_a_split_class_is_its_own_unit(self):
+        tests = [
+            Test("a.py::A::test_1", slow=True, split=True),
+            Test("a.py::A::test_2", split=True),
+        ]
+        units = scheduling.units(tests, {})
+        self.assertEqual(
+            ["a.py::A::test_1", "a.py::A[0]"], [unit.scope for unit in units]
+        )
+        self.assertEqual(scheduling.SLOW_ESTIMATE, units[0].estimate)
+
     def test_recorded_durations(self):
         tests = [Test("a.py::A::test_1"), Test("a.py::A::test_2")]
         units = scheduling.units(tests, {"a.py::A::test_1": 7.0})

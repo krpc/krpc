@@ -260,6 +260,7 @@ def _write_tests(workerinput, items):
             item.nodeid,
             tuple(_mods(item)),
             item.get_closest_marker("slow") is not None,
+            getattr(getattr(item, "cls", None), "independent_tests", False),
         )
         for item in items
     ]

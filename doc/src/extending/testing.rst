@@ -94,7 +94,10 @@ the first run in the install directory with ``-copies`` appended. The server of 
 on its own loopback address, such as ``127.0.0.2``, and its own local socket.
 
 Each game takes one test class at a time, and keeps to its mod set while that set has classes
-left. A game that crashes stays down, and the other games run its tests.
+left. A class that sets ``independent_tests = True`` is split across the games in chunks of ten
+tests, as each of its tests sets up the game state it needs. When the test process of a game
+crashes, the games still running take its remaining tests. When no game is left to take them,
+the run fails and lists the tests left without a game.
 
 The run starts no more games than fit in the available memory, and a game waits to launch until
 the memory it needs is free. A game needs 4 GB, or the peak an earlier run recorded for its mod

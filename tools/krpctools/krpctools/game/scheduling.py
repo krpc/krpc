@@ -1,9 +1,10 @@
 """Choosing the work each game runs, when several games run the tests at once.
 
-The tests are split into units: a test class, or a single slow test. Each game, driven by one
-worker, needs a restart to change mod set, so the units are grouped by mod set. A worker takes
-the longest unit of its game's mod set. Once that set has none left, the worker moves to the set
-with the most work left per worker already on it, the set that would otherwise finish last.
+The tests are split into units: a test class, a chunk of a class whose tests each set up what
+they need, or a single slow test. Each game, driven by one worker, needs a restart to change
+mod set, so the units are grouped by mod set. A worker takes the longest unit of its game's mod
+set. Once that set has none left, the worker moves to the set with the most work left per
+worker already on it, the set that would otherwise finish last.
 """
 
 from __future__ import annotations
@@ -17,6 +18,9 @@ DEFAULT_ESTIMATE = 10.0
 # The estimated duration of a slow test with no recorded duration, in seconds
 SLOW_ESTIMATE = 300.0
 
+# The number of tests in a unit of a class that may be split
+CHUNK_SIZE = 10
+
 
 @dataclass(frozen=True)
 class Test:
@@ -27,11 +31,28 @@ class Test:
     mods: tuple[str, ...] = ()
     # Whether the test is marked slow
     slow: bool = False
+    # Whether its class may be split across games, as each test sets up what it needs
+    split: bool = False
 
 
-def scope(test: Test) -> str:
-    """The unit a test belongs to: its class or module."""
-    return test.nodeid.rsplit("::", 1)[0]
+def scopes(tests: Iterable[Test]) -> dict[str, str]:
+    """The unit each test belongs to, by node ID. A test of a class that may be split is in
+    a chunk of its class, or a unit of its own when slow. Any other test is in its class or
+    module."""
+    found = {}
+    # The number of tests seen in each class that may be split
+    seen: dict[str, int] = {}
+    for test in tests:
+        parent = test.nodeid.rsplit("::", 1)[0]
+        if not test.split:
+            found[test.nodeid] = parent
+        elif test.slow:
+            found[test.nodeid] = test.nodeid
+        else:
+            index = seen.get(parent, 0)
+            seen[parent] = index + 1
+            found[test.nodeid] = "%s[%d]" % (parent, index // CHUNK_SIZE)
+    return found
 
 
 def estimate(test: Test, durations: Mapping[str, float]) -> float:
@@ -53,9 +74,11 @@ class Unit:
 
 def units(tests: Iterable[Test], durations: Mapping[str, float]) -> list[Unit]:
     """The units of the tests, in collection order."""
+    tests = list(tests)
+    keys = scopes(tests)
     found: dict[str, Unit] = {}
     for test in tests:
-        key = scope(test)
+        key = keys[test.nodeid]
         unit = found.get(key)
         if unit is None:
             found[key] = Unit(key, test.mods, estimate(test, durations))
