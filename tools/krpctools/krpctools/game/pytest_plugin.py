@@ -311,6 +311,10 @@ def pytest_sessionfinish(session):
         from . import parallel
 
         workeroutput[parallel.MEMORY_PEAKS] = dict(peaks)
+        # The worker has no more tests, though xdist keeps its process until the whole run
+        # ends, so its game stops now
+        if the_game is not None:
+            the_game.stop()
         return
     cache = _cache(config)
     if cache is None:
