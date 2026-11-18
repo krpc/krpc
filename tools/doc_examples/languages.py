@@ -78,6 +78,7 @@ class Languages:
         cnano: str = "compile-scripts-cnano",
         lua: str = "run-scripts-lua",
         csharp: str = "compile-scripts-csharp-exes",
+        preload: str | None = None,
     ):
         self.scripts = REPO / package.removeprefix("//") / "src" / "scripts"
 
@@ -100,6 +101,8 @@ class Languages:
             "csharp": Language(target(csharp), _dotnet),
             "js": Language(lambda _: js_runner, _node),
         }
+        # The library that moves the examples' connections to the game, built only on Linux
+        self._preload = preload
         # The built example binaries, by target
         self._executables: dict[str, pathlib.Path] = {}
 
@@ -113,6 +116,8 @@ class Languages:
                 if (target := self.languages[language].target) is not None
             }
         )
+        if self._preload is not None and sys.platform.startswith("linux"):
+            targets.append(self._preload)
         if not targets:
             return
         subprocess.check_call(["bazel", "build", *targets], cwd=REPO)
@@ -138,6 +143,11 @@ class Languages:
             label, _, path = line.partition("\t")
             # The label as cquery prints it, //doc:name or @@//doc:name
             self._executables["//" + label.partition("//")[2]] = root / path
+
+    def preload(self) -> pathlib.Path:
+        """The library that moves the examples' connections to the game."""
+        assert self._preload is not None
+        return self._executables[self._preload]
 
     def command(self, language: str, path: pathlib.PurePath) -> Command:
         spec = self.languages[language]

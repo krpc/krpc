@@ -107,6 +107,13 @@ class ExampleRunner(_Base):
                 "Printed %s, the game gives %s. %s" % (got, want, message),
             )
 
+    @classmethod
+    def redirect(cls) -> dict[str, str]:
+        """The environment that moves an example's connections to the game the test runs
+        against. A game's test case overrides it when its server can be away from the
+        default address."""
+        return {}
+
     def run_command(
         self,
         example: Example,
@@ -121,7 +128,9 @@ class ExampleRunner(_Base):
         clients = {client.id for client in self.connect().krpc.clients}
         # Whether the example runs to its end, for a runner that has to stop the program then
         env = dict(
-            command.env, KRPC_EXAMPLE_MODE="exit" if isinstance(mode, Exit) else "loop"
+            command.env,
+            KRPC_EXAMPLE_MODE="exit" if isinstance(mode, Exit) else "loop",
+            **self.redirect(),
         )
         process = runner.Process(command.argv, env, cwd)
         connected = True

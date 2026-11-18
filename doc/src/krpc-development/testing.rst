@@ -167,6 +167,10 @@ A run with no path runs them too, slow flights included, which takes several hou
 ``-m "not example"`` to run only the tests in ``service/*/test/``. The examples run on Linux
 only, and are skipped on Windows.
 
+The examples connect to the server's default address. With ``-n``, the tests load
+``doc/test/redirect_connect.c`` into each example with ``LD_PRELOAD``, which moves its connections
+to its game.
+
 An example passes when it exits with code 0, or for an example that runs until stopped, when it
 is still running and printing after a few seconds. It must write nothing to its error output.
 Some examples also check the game afterward, such as a launch reaching orbit.
