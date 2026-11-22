@@ -139,6 +139,8 @@ namespace TestServer
             if (result.GetValue (quietOption))
                 Logger.Level = Logger.Severity.Warning;
             bool serverDebug = result.GetValue (serverDebugOption);
+            // The timers of the macOS runners in CI wake late
+            TimedWaits.Shared.Enabled = true;
             bool framePacing = !result.GetValue (noFramePacingOption);
             var loop = new GameLoop (
                 framePacing ? result.GetValue (frameLimitOption) : 0,
