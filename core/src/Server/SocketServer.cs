@@ -25,6 +25,9 @@ namespace KRPC.Server
         List<SocketClient> accepted = new List<SocketClient> ();
         List<SocketClient> adding = new List<SocketClient> ();
 
+        // How long the listener thread waits for a connection before checking for a stop
+        const int ListenPollMicroseconds = 100000;
+
         /// <summary>
         /// A server whose log lines start with the given name.
         /// </summary>
@@ -74,6 +77,9 @@ namespace KRPC.Server
             listenerFailed = false;
             try {
                 listener = Listen ();
+                // A client that resets between the poll and the accept leaves no connection to
+                // accept, and a blocked accept would miss a stop
+                listener.Blocking = false;
             } catch (SocketException exn) {
                 throw StartFailed ("socket error '" + exn.SocketErrorCode + "': " + exn.Message);
             } catch (IOException exn) {
@@ -98,10 +104,11 @@ namespace KRPC.Server
                 return;
             Logger.WriteLine (LogName + ": stop requested", Logger.Severity.Debug);
             stopping = true;
-            listener.Close ();
-            // The thread ends once its accept throws, so the stop goes on without it
+            // The thread ends at its next poll, so the socket closes after it. On macOS, closing
+            // a socket leaves an accept blocked on it, and the close does not return.
             if (!listenerThread.Join (3000))
                 Logger.WriteLine (LogName + ": failed to stop the listener thread (timed out after 3 seconds)", Logger.Severity.Error);
+            listener.Close ();
             lock (acceptedLock) {
                 foreach (var client in accepted)
                     Disconnect (client, false);
@@ -164,11 +171,19 @@ namespace KRPC.Server
         void ListenerThread ()
         {
             try {
-                while (true) {
-                    // Block until a client connects to the server
-                    var socket = listener.Accept ();
+                while (!stopping) {
+                    if (!listener.Poll (ListenPollMicroseconds, SelectMode.SelectRead))
+                        continue;
+                    Socket socket;
+                    try {
+                        socket = listener.Accept ();
+                    } catch (SocketException e) when (e.SocketErrorCode == SocketError.WouldBlock) {
+                        continue;
+                    }
                     SocketClient client;
                     try {
+                        // On macOS an accepted socket inherits the listener's non-blocking mode
+                        socket.Blocking = true;
                         client = Accepted (socket);
                     } catch (Exception e) {
                         // A client that fails to set up, such as one that resets as it
@@ -183,8 +198,9 @@ namespace KRPC.Server
                     // Ends the server's wait for calls, so that its update adds the client
                     Arrivals.Set ();
                 }
+                Logger.WriteLine (LogName + ".Listener: stopped", Logger.Severity.Debug);
             } catch (Exception e) {
-                // Stop closes the socket to end the blocking accept, which then throws
+                // A stop that timed out closes the socket, which fails the poll
                 if (stopping) {
                     Logger.WriteLine (LogName + ".Listener: stopped", Logger.Severity.Debug);
                 } else {
