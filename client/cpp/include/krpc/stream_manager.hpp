@@ -109,6 +109,10 @@ class StreamManager {
       false, without it, once the connection is closing, as the closing thread can hold it while it
       joins the dispatcher thread. */
   bool lock(RecursiveMutex* mutex);
+  /** Lock a stream's condition, as lock does, once the waiters its last value woke have taken it
+      back. The condition is free while the dispatcher thread waits for them, so that a close can
+      stop the wait. */
+  bool lock_to_announce(StreamImpl* stream);
   /** The exception an error is thrown as. */
   std::exception_ptr error_ptr(const schema::Error& error) const;
   std::shared_ptr<detail::ExceptionThrowers> throwers;

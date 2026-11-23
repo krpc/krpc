@@ -105,6 +105,16 @@ uint64_t StreamImpl::get_seen_version() const {
   return it == seen.end() ? 0 : it->second;
 }
 
+bool StreamImpl::is_handed_over() const {
+  std::lock_guard<std::mutex> guard(woken_mutex);
+  return woken == 0;
+}
+
+void StreamImpl::await_handover() {
+  std::unique_lock<std::mutex> guard(woken_mutex);
+  handed_over.wait_for(guard, std::chrono::milliseconds(50), [this] { return woken == 0; });
+}
+
 void StreamImpl::announce(const std::string& data, bool is_null, uint64_t version) {
   {
     std::lock_guard<std::recursive_mutex> guard(*update_lock);
@@ -112,6 +122,11 @@ void StreamImpl::announce(const std::string& data, bool is_null, uint64_t versio
     announced_is_null = is_null;
     announced_version = version;
     announced.store(true);
+  }
+  if (waiters > 0) {
+    wakes++;
+    std::lock_guard<std::mutex> guard(woken_mutex);
+    woken = waiters;
   }
   condition.notify_all();
 }
@@ -203,12 +218,30 @@ bool StreamImpl::wait(double timeout, const std::function<bool()>& done) {
                   std::chrono::duration_cast<std::chrono::steady_clock::duration>(duration);
   while (!done()) {
     throw_if_ended();
-    if (infinite) {
+    if (!infinite && std::chrono::steady_clock::now() >= deadline) return false;
+    // Counted as a waiter for an announce to wake, until the condition is taken back
+    struct Waiting {
+      explicit Waiting(StreamImpl* stream) : stream(stream), generation(stream->wakes) {
+        stream->waiters++;
+      }
+      Waiting(const Waiting&) = delete;
+      Waiting& operator=(const Waiting&) = delete;
+      ~Waiting() {
+        stream->waiters--;
+        if (generation == stream->wakes) return;
+        std::lock_guard<std::mutex> guard(stream->woken_mutex);
+        if (stream->woken == 0) return;
+        stream->woken--;
+        // The last woken waiter to take the condition back lets the next value through
+        if (stream->woken == 0) stream->handed_over.notify_all();
+      }
+      StreamImpl* stream;
+      uint64_t generation;
+    } waiting(this);
+    if (infinite)
       condition.wait();
-      continue;
-    }
-    if (std::chrono::steady_clock::now() >= deadline) return false;
-    condition.wait_until(deadline);
+    else
+      condition.wait_until(deadline);
   }
   return true;
 }

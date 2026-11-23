@@ -1,3 +1,5 @@
+import threading
+import time
 import unittest
 from unittest import mock
 
@@ -44,6 +46,24 @@ class TestStream(ServerTestCase, unittest.TestCase):
             with self.assertRaisesRegex(krpc.error.ConnectionError, "remove failed"):
                 with self.conn.add_stream(self.conn.test_service.float_to_string, 1):
                     pass
+
+    def test_close_with_a_woken_waiter_and_the_condition_held(self) -> None:
+        conn = self.connect()
+        stream = conn.add_stream(conn.test_service.counter, "woken waiter")
+        stream()
+        condition = stream.condition
+        # A waiter that is woken and never takes the condition back, so the dispatcher
+        # thread waits for it
+        with condition:
+            condition._waiting += 1  # pyright: ignore[reportAttributeAccessIssue]
+            condition.wake_waiters()  # pyright: ignore[reportAttributeAccessIssue]
+            condition._waiting -= 1  # pyright: ignore[reportAttributeAccessIssue]
+        time.sleep(0.2)
+        with condition:
+            closer = threading.Thread(target=conn.close, daemon=True)
+            closer.start()
+            closer.join(5)
+            self.assertFalse(closer.is_alive())
 
 
 if __name__ == "__main__":

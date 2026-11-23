@@ -245,6 +245,22 @@ namespace KRPC.Client
         }
 
         /// <summary>
+        /// Take a stream's condition on the dispatcher thread, as EnterCondition does, once the
+        /// waiters its last value woke have taken it back. The condition is free while the
+        /// dispatcher thread waits for them, so that a close can stop the wait.
+        /// </summary>
+        bool EnterToAnnounce (StreamImpl stream)
+        {
+            while (EnterCondition (stream.Condition)) {
+                if (stream.HandedOver || closeRequested)
+                    return true;
+                Monitor.Exit (stream.Condition);
+                stream.AwaitHandover ();
+            }
+            return false;
+        }
+
+        /// <summary>
         /// The error that ends a stream once the connection closes. Its inner exception is the
         /// error that closed the connection, if it failed, and it carries that error's
         /// disconnect reason.
@@ -380,14 +396,15 @@ namespace KRPC.Client
         {
             foreach (var change in changes) {
                 var stream = change.Stream;
-                var entered = EnterCondition (stream.Condition);
+                var entered = change.EndCallbacks == null ?
+                    EnterToAnnounce (stream) : EnterCondition (stream.Condition);
                 if (entered) {
                     try {
                         if (change.EndCallbacks == null)
                             stream.Announce (change.Value, change.Version);
                         else
                             stream.AnnounceEnding ();
-                        Monitor.PulseAll (stream.Condition);
+                        stream.WakeWaiters ();
                     } finally {
                         Monitor.Exit (stream.Condition);
                     }
