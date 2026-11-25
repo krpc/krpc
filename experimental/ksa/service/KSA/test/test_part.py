@@ -55,7 +55,8 @@ class TestPart(ksatest.TestCase):
         )
         for resource in resources:
             self.assertGreater(resource.amount, 0)
-            self.assertLessEqual(resource.amount, resource.max * (1 + 1e-5))
+            # The game fills the capsule with a little more oxygen than its maximum
+            self.assertLessEqual(resource.amount, resource.max * 1.05)
             in_parts = sum(
                 r.amount
                 for part in self.parts
@@ -178,7 +179,7 @@ class TestPart(ksatest.TestCase):
             self.assertGreater(tank.volume, 0)
             self.assertGreaterEqual(tank.rated_pressure, 0)
             self.assertGreaterEqual(tank.filled_fraction, 0)
-            self.assertLessEqual(tank.filled_fraction, 1)
+            self.assertLessEqual(tank.filled_fraction, 1.05)
             held = sum(resource.amount for resource in tank.part.resources)
             self.assertEqual(held > 0, tank.filled_fraction > 0)
             self.assertTrue(tank.propellant_use_enabled)

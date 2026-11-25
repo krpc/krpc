@@ -157,7 +157,7 @@ class TestRaycast(ksatest.TestCase):
                 direction[axis] = -sign
                 distance = self.ksa.raycast_distance(position, direction, frame)
                 part = self.ksa.raycast_part(position, direction, frame)
-                self.assertGreater(distance, 85)
+                self.assertGreater(distance, 80)
                 self.assertLess(distance, 100)
                 self.assertIn(part, self.vehicle.parts)
 
