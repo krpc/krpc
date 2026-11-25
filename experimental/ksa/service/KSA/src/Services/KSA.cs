@@ -277,7 +277,8 @@ namespace KRPC.KSA.Services
         /// </summary>
         /// <param name="name">Name of the save.</param>
         /// <remarks>
-        /// Throws an exception if the save does not exist.
+        /// Throws an exception if the save does not exist, or was made in a star system that
+        /// the running one does not contain.
         /// </remarks>
         [KRPCProcedure]
         [KRPCNotStreamable]
@@ -286,6 +287,15 @@ namespace KRPC.KSA.Services
             var save = FindSave (name);
             if (save == null)
                 throw new ArgumentException ("Save '" + name + "' not found");
+            // The game loads a save from another system only after switching systems, or
+            // restarting
+            if (save is UncompressedSave uncompressed && uncompressed.MetaData.Systems.Length > 0) {
+                var system = uncompressed.MetaData.Systems[0];
+                var plan = SaveSystemSwap.PlanLoad (system);
+                if (plan != SaveLoadPlan.Load && plan != SaveLoadPlan.LoadIntoRunning)
+                    throw new InvalidOperationException (
+                        "Save '" + name + "' was made in star system '" + system + "', which is not the running one");
+            }
             return Operation.Of (LoadSave (save));
         }
 

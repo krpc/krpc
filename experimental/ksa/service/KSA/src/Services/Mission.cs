@@ -63,12 +63,11 @@ namespace KRPC.KSA.Services
             get { return MissionPicker.ComputeLegs (Plan); }
         }
 
-        // The legs left, counted down from the vehicle's launch, as the life support window's
-        // "as planned" timing does
+        // The legs left, as the life support window's "as planned" timing counts them
         internal MissionLegs RemainingLegs {
             get {
-                var v = vehicle.InternalVehicle;
-                return MissionProgress.FromLaunch (PlannedLegs, Universe.GetElapsedTime () - v.LaunchGameTime);
+                return MissionProgress.AsPlanned (
+                    PlannedLegs, Universe.GetElapsedTime (), vehicle.InternalVehicle.LaunchGameTime, Plan);
             }
         }
 
@@ -201,9 +200,12 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
-        /// The time left in the mission as planned, counted from the vehicle's launch, in
-        /// seconds.
+        /// The time left in the mission, in seconds.
         /// </summary>
+        /// <remarks>
+        /// Each leg is timed as planned, counted from the vehicle's launch, until the vehicle
+        /// arrives, leaves or returns home. The real times are used from then on.
+        /// </remarks>
         [KRPCProperty]
         public float TimeLeft {
             get { return (float)RemainingLegs.Total.Seconds (); }
@@ -214,7 +216,9 @@ namespace KRPC.KSA.Services
         /// number until it has.
         /// </summary>
         /// <remarks>
-        /// The game records the arrival for a mission to another body.
+        /// The game records the arrival for a mission to another body: on entering its sphere
+        /// of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+        /// landing.
         /// </remarks>
         [KRPCProperty]
         public double ArrivalUT {

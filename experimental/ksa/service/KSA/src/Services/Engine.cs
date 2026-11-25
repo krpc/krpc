@@ -231,7 +231,7 @@ namespace KRPC.KSA.Services
                 var moles = Part.InternalVehicle.Parts.Moles.States;
                 float mass = 0;
                 foreach (var rocket in engine.Rockets.OfType<SolidRocket> ())
-                    mass += rocket.Motor.ComputeGrainMass (moles);
+                    mass += rocket.Core.ComputeGrainMass (moles);
                 return mass;
             }
         }
@@ -248,8 +248,12 @@ namespace KRPC.KSA.Services
                     return 0;
                 float pressure = 0;
                 foreach (var rocket in engine.Rockets) {
-                    foreach (var core in rocket.Cores)
+                    foreach (var core in rocket.Cores) {
+                        // The gas generator drives the turbopumps, and is not a combustion chamber
+                        if (core is GasGeneratorCore)
+                            continue;
                         pressure = Math.Max (pressure, states.GetState (core).Conditions.Core.Pressure);
+                    }
                 }
                 return pressure;
             }

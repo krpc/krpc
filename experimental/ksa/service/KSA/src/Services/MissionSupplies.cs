@@ -11,8 +11,8 @@ namespace KRPC.KSA.Services
     /// the life support window shows it. Obtained from <see cref="HabitatZone.MissionSupplies"/>.
     /// </summary>
     /// <remarks>
-    /// The check takes the legs left in the mission as planned, counted from the vehicle's
-    /// launch, and the kittens planned for each leg. The times are from now.
+    /// The check takes the legs left in the mission, as <see cref="Mission.TimeLeft"/> counts
+    /// them, and the kittens planned for each leg. The times are from now.
     /// </remarks>
     [KRPCClass (Service = "KSA")]
     public class MissionSupplies : Equatable<MissionSupplies>, IGameObjectState
