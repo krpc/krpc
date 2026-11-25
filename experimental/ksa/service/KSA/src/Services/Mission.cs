@@ -233,5 +233,17 @@ namespace KRPC.KSA.Services
         public double DepartureUT {
             get { return Plan.LeftAt?.Seconds () ?? double.NaN; }
         }
+
+        /// <summary>
+        /// The universal time the vehicle landed or splashed down at home, in seconds. Not a
+        /// number until it has.
+        /// </summary>
+        /// <remarks>
+        /// The game records the return for a return trip to another body.
+        /// </remarks>
+        [KRPCProperty]
+        public double ReturnUT {
+            get { return Plan.ReturnedAt?.Seconds () ?? double.NaN; }
+        }
     }
 }

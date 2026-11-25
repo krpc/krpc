@@ -483,6 +483,11 @@ KSA.Engine.MaxVacuumThrust
 KSA.Engine.ChamberPressure
 KSA.Engine.Solid
 KSA.Engine.GrainMass
+KSA.Engine.Cycle
+KSA.EngineCycle
+KSA.EngineCycle.NotModeled
+KSA.EngineCycle.PressureFed
+KSA.EngineCycle.GasGenerator
 KSA.Gimbal
 KSA.Gimbal.Part
 KSA.Gimbal.AngleY
@@ -601,6 +606,7 @@ KSA.Mission.TotalTime
 KSA.Mission.TimeLeft
 KSA.Mission.ArrivalUT
 KSA.Mission.DepartureUT
+KSA.Mission.ReturnUT
 KSA.MissionDestination
 KSA.MissionDestination.None
 KSA.MissionDestination.LowOrbit

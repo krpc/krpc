@@ -27,6 +27,7 @@ class TestSolidBooster(ksatest.TestCase):
     def test_booster(self):
         engine = self.engine
         self.assertTrue(engine.solid)
+        self.assertEqual(self.ksa.EngineCycle.not_modeled, engine.cycle)
         self.assertFalse(engine.active)
         grain = engine.grain_mass
         self.assertGreater(grain, 0)
@@ -62,6 +63,10 @@ class TestEnginePerformance(ksatest.TestCase):
         self.assertTrue(engines)
         for engine in engines:
             self.assertFalse(engine.solid)
+            self.assertIn(
+                engine.cycle,
+                (self.ksa.EngineCycle.pressure_fed, self.ksa.EngineCycle.gas_generator),
+            )
             with self.assertRaises(RuntimeError):
                 _ = engine.grain_mass
             self.assertEqual(0, engine.chamber_pressure)

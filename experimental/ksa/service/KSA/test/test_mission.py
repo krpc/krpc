@@ -63,6 +63,7 @@ class TestMission(ksatest.TestCase):
         self.assertAlmostEqual(2 * DAY, mission.stay, delta=1)
         self.assertTrue(math.isnan(mission.arrival_ut))
         self.assertTrue(math.isnan(mission.departure_ut))
+        self.assertTrue(math.isnan(mission.return_ut))
 
     def test_legs(self):
         mission = self.mission

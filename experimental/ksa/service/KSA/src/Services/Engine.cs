@@ -217,6 +217,26 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
+        /// How the engine feeds propellant to its combustion chamber.
+        /// </summary>
+        [KRPCProperty]
+        public EngineCycle Cycle {
+            get {
+                _ = Part.InternalPart;
+                if (engine.Rockets.Length == 0)
+                    return EngineCycle.NotModeled;
+                switch (engine.Rockets[0].Cycle) {
+                case global::KSA.EngineCycle.PressureFed:
+                    return EngineCycle.PressureFed;
+                case global::KSA.EngineCycle.GasGenerator:
+                    return EngineCycle.GasGenerator;
+                default:
+                    return EngineCycle.NotModeled;
+                }
+            }
+        }
+
+        /// <summary>
         /// The mass of the propellant grain of a solid rocket motor, in kilograms.
         /// </summary>
         /// <remarks>
