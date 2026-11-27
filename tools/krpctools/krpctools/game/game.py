@@ -147,6 +147,8 @@ class Game:
         self.unsatisfiable = set()
         # Whether stop runs at exit
         self.stops_at_exit = False
+        # Whether the game this run launches is killed when the test process dies
+        self.stops_with_process = False
 
     # Locations
 
@@ -177,7 +179,9 @@ class Game:
         """Run as game index of count running at once. Game 0 runs from the install, with
         the server at its defaults. Each other game runs from a copy of the install, in the
         directory copies or else beside the install with -copies appended, with the server at
-        its own loopback address and local socket. The windows of the games form a grid."""
+        its own loopback address and local socket. The windows of the games form a grid.
+        The game dies with the test process, as a game left running keeps its address."""
+        self.stops_with_process = True
         if count > 1:
             self.window_cell = (index, count)
         if index == 0:

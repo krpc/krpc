@@ -149,8 +149,8 @@ The games after the first run from copies of the install, beside it in ``KSP_DIR
 
 .. note::
 
-   A test run that is killed, not interrupted, leaves the game running. Stop it with
-   ``pkill -f KSP.x86_64``, or ``taskkill /f /im KSP_x64.exe`` on Windows.
+   A test run without ``-n`` that is killed, not interrupted, leaves the game running. Stop
+   it with ``pkill -f KSP.x86_64``, or ``taskkill /f /im KSP_x64.exe`` on Windows.
 
 Documentation Examples in the Game
 ----------------------------------

@@ -10,6 +10,7 @@ import contextlib
 import ctypes
 import logging
 import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -93,6 +94,16 @@ def _merge_memory():
         libc.prctl(_PR_SET_MEMORY_MERGE, 1, 0, 0, 0)
 
 
+def _launch_command(game, args):
+    command = game.launch_command(args)
+    # On Linux, setpriv from util-linux sets the game to be killed when this process dies,
+    # and becomes the game, keeping its process ID
+    setpriv = shutil.which("setpriv") if sys.platform.startswith("linux") else None
+    if game.stops_with_process and setpriv is not None:
+        return [setpriv, "--pdeathsig", "KILL", "--", *command]
+    return command
+
+
 def launch(game, mods, args=None):
     """Install the mods, launch the game and wait for its server. The game is owned by this
     run, so it may be restarted or stopped."""
@@ -119,7 +130,7 @@ def _launch(game, mods, args):
         log.info("launching %s", game.title())
         _merge_memory()
         game.process = subprocess.Popen(
-            game.launch_command(args),
+            _launch_command(game, args),
             cwd=game.game_dir(),
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,

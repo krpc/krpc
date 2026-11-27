@@ -94,6 +94,7 @@ class TestCopyInstall(unittest.TestCase):
             self.ksp.use_instance(2, os.path.join(self.dir, "copies"))
         self.assertEqual("127.0.0.3", self.ksp.address)
         self.assertEqual("127.0.0.3", self.ksp.server_address)
+        self.assertTrue(self.ksp.stops_with_process)
         self.assertEqual("/run/user/1/krpc-2.sock", self.ksp.local_socket_path)
 
     def test_instance_socket_without_a_runtime_directory(self):
