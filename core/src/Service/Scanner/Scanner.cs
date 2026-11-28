@@ -284,26 +284,20 @@ namespace KRPC.Service.Scanner
             var context = "service " + service.Name;
             // The names each member takes and its procedures, by scope and then by member
             var scopes = new Dictionary<string, Dictionary<string, KeyValuePair<string[], List<string>>>> ();
-            foreach (var procedure in service.Procedures.Keys.OrderBy (x => x, StringComparer.Ordinal)) {
-                // A procedure name is a member name, after its class name and get, set or static
-                var parts = procedure.Split ('_').ToList ();
-                var scope = service.Name;
-                if (parts.Count > 1 && parts [0] != "get" && parts [0] != "set") {
-                    scope += "." + parts [0];
-                    parts.RemoveAt (0);
-                }
-                var member = parts [parts.Count - 1];
-                var property = parts [0] == "get" || parts [0] == "set";
+            foreach (var procedure in service.Procedures.Values.OrderBy (x => x.Name, StringComparer.Ordinal)) {
+                var scope = procedure.ClassName == null ? service.Name : service.Name + "." + procedure.ClassName;
+                var member = procedure.MemberName;
+                var property = procedure.IsProperty;
                 var names = property ? new [] { member, "Get" + member, "Set" + member } : new [] { member };
                 Dictionary<string, KeyValuePair<string[], List<string>>> members;
                 if (!scopes.TryGetValue (scope, out members))
                     scopes [scope] = members = new Dictionary<string, KeyValuePair<string[], List<string>>> ();
                 // The getter and setter of a property are one member
-                var kind = property ? " (property)" : parts [0] == "static" ? " (static)" : string.Empty;
+                var kind = property ? " (property)" : procedure.Kind == ProcedureKind.StaticMethod ? " (static)" : string.Empty;
                 var key = scope + "." + member + kind;
                 if (!members.ContainsKey (key))
                     members [key] = new KeyValuePair<string[], List<string>> (names, new List<string> ());
-                members [key].Value.Add (procedure);
+                members [key].Value.Add (procedure.Name);
             }
             var removed = new HashSet<string> ();
             foreach (var members in scopes.OrderBy (x => x.Key, StringComparer.Ordinal).Select (x => x.Value)) {
@@ -452,10 +446,9 @@ namespace KRPC.Service.Scanner
         /// </summary>
         internal static void RemoveMembersOfMissingClasses (ServiceSignature service)
         {
-            foreach (var name in service.Procedures.Keys.ToList ()) {
-                var parts = name.Split ('_');
-                if (parts.Length > 1 && parts [0] != "get" && parts [0] != "set" && !service.Classes.ContainsKey (parts [0]))
-                    service.Procedures.Remove (name);
+            foreach (var procedure in service.Procedures.Values.ToList ()) {
+                if (procedure.ClassName != null && !service.Classes.ContainsKey (procedure.ClassName))
+                    service.Procedures.Remove (procedure.Name);
             }
         }
 

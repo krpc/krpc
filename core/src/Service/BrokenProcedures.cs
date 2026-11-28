@@ -35,7 +35,7 @@ namespace KRPC.Service
         {
             var core = typeof (BrokenProcedures).Assembly;
             var procedures = services.SelectMany (service => service.Procedures.Values.Select (
-                procedure => new KeyValuePair<string, MethodBase> (DisplayName (service.Name, procedure.Name), procedure.Handler.Method)));
+                procedure => new KeyValuePair<string, MethodBase> (DisplayName (service.Name, procedure), procedure.Handler.Method)));
             return Find (procedures, AppDomain.CurrentDomain.GetAssemblies ().Where (x => x != core && !x.IsDynamic && Reflection.CanDeclare (x, core)));
         }
 
@@ -55,11 +55,11 @@ namespace KRPC.Service
             return result.ToList ();
         }
 
-        // A procedure name without its get_, set_ and static_ parts, e.g. Part_get_Mass is Part.Mass
-        static string DisplayName (string service, string procedure)
+        // A procedure by its member, e.g. Part_get_Mass is Part.Mass
+        static string DisplayName (string service, ProcedureSignature procedure)
         {
-            var names = procedure.Split ('_').Where (x => x != "get" && x != "set" && x != "static");
-            return service + "." + string.Join (".", names.ToArray ());
+            var cls = procedure.ClassName == null ? string.Empty : procedure.ClassName + ".";
+            return service + "." + cls + procedure.MemberName;
         }
 
         sealed class Checker

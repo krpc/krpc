@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using KRPC.Service.Scanner;
 using KRPC.Utils;
 
 namespace KRPC.Server.HTTP
@@ -19,7 +20,8 @@ namespace KRPC.Server.HTTP
             All = new List<Route> ();
             foreach (var service in services.Services_) {
                 foreach (var procedure in service.Procedures) {
-                    var route = Create (service.Name, procedure);
+                    var signature = Service.Services.Instance.Signatures [service.Name].Procedures [procedure.Name];
+                    var route = Create (service.Name, procedure, signature);
                     if (route == null)
                         continue;
                     Dictionary<string, Route> methods;
@@ -51,7 +53,7 @@ namespace KRPC.Server.HTTP
             return Naming.SnakeCase (name).Replace ('_', '-');
         }
 
-        static Route Create (string service, Schema.KRPC.Procedure procedure)
+        static Route Create (string service, Schema.KRPC.Procedure procedure, ProcedureSignature signature)
         {
             if (procedure.Internal)
                 return null;
@@ -61,32 +63,21 @@ namespace KRPC.Server.HTTP
             if (procedure.Parameters.Any (x => x.Type == null || !Codec.Supported (x.Type)))
                 return null;
 
-            // The kind of procedure, from its name
-            var parts = procedure.Name.Split ('_');
-            var prefix = "/" + KebabCase (service) + "/";
-            Route route;
-            if (parts.Length == 1)
-                route = new Route (service, procedure, "POST", prefix + KebabCase (parts [0]), false, false);
-            else if (parts.Length == 2 && (parts [0] == "get" || parts [0] == "set"))
-                route = new Route (service, procedure, parts [0] == "get" ? "GET" : "PUT",
-                    prefix + KebabCase (parts [1]), false, parts [0] == "set");
-            else if (parts.Length == 2)
-                route = new Route (service, procedure, "POST",
-                    prefix + KebabCase (parts [0]) + "/{id}/" + KebabCase (parts [1]), true, false);
-            else if (parts.Length == 3 && parts [1] == "static")
-                route = new Route (service, procedure, "POST",
-                    prefix + KebabCase (parts [0]) + "/" + KebabCase (parts [2]), false, false);
-            else if (parts.Length == 3 && (parts [1] == "get" || parts [1] == "set"))
-                route = new Route (service, procedure, parts [1] == "get" ? "GET" : "PUT",
-                    prefix + KebabCase (parts [0]) + "/{id}/" + KebabCase (parts [2]), true, parts [1] == "set");
-            else
-                return null;
+            var kind = signature.Kind;
+            var getter = kind == ProcedureKind.Getter;
+            var setter = kind == ProcedureKind.Setter;
+            var instance = signature.ClassName != null && kind != ProcedureKind.StaticMethod;
+            var path = "/" + KebabCase (service) + "/";
+            if (signature.ClassName != null)
+                path += KebabCase (signature.ClassName) + (instance ? "/{id}/" : "/");
+            path += KebabCase (signature.MemberName);
+            var route = new Route (service, procedure, getter ? "GET" : setter ? "PUT" : "POST", path, instance, setter);
 
-            var first = route.Instance ? 1 : 0;
+            var first = instance ? 1 : 0;
             if (procedure.Parameters.Count < first)
                 return null;
             for (int i = first; i < procedure.Parameters.Count; i++)
-                route.Parameters [route.Setter ? "value" : Naming.SnakeCase (procedure.Parameters [i].Name)] = i;
+                route.Parameters [setter ? "value" : Naming.SnakeCase (procedure.Parameters [i].Name)] = i;
             return route;
         }
 

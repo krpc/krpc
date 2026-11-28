@@ -32,7 +32,7 @@ namespace KRPC.Test.Service
         {
             var handler = new ProcedureHandler (typeof(ProcedureSignatureTest).GetMethod (method), false);
             return new ProcedureSignature (
-                service, method, 1, string.Empty, handler, GameScene.All, false, string.Empty,
+                service, ProcedureKind.Method, null, method, 1, string.Empty, handler, GameScene.All, false, string.Empty,
                 isInternal);
         }
 
@@ -60,6 +60,22 @@ namespace KRPC.Test.Service
         {
             var exn = Assert.Throws<ServiceException> (() => Signature ("ReturnsAStream", true, "TestService"));
             StringAssert.Contains ("TestService.ReturnsAStream is internal", exn.Message);
+        }
+
+        [TestCase ("ProcedureNoArgsNoReturn", ProcedureKind.Method, null, "ProcedureNoArgsNoReturn")]
+        [TestCase ("get_PropertyWithGet", ProcedureKind.Getter, null, "PropertyWithGet")]
+        [TestCase ("set_PropertyWithSet", ProcedureKind.Setter, null, "PropertyWithSet")]
+        [TestCase ("TestClass_FloatToString", ProcedureKind.Method, "TestClass", "FloatToString")]
+        [TestCase ("TestClass_static_StaticMethod", ProcedureKind.StaticMethod, "TestClass", "StaticMethod")]
+        [TestCase ("TestClass_get_IntProperty", ProcedureKind.Getter, "TestClass", "IntProperty")]
+        [TestCase ("TestClass_set_IntProperty", ProcedureKind.Setter, "TestClass", "IntProperty")]
+        public void KindOfEachNameForm (string name, ProcedureKind kind, string className, string memberName)
+        {
+            var procedure = Services.Instance.Signatures ["TestService"].Procedures [name];
+            Assert.AreEqual (kind, procedure.Kind);
+            Assert.AreEqual (className, procedure.ClassName);
+            Assert.AreEqual (memberName, procedure.MemberName);
+            Assert.AreEqual (name, ProcedureSignature.EncodeName (kind, className, memberName));
         }
     }
 }
