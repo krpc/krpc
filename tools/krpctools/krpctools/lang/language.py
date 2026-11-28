@@ -61,24 +61,25 @@ def special_value_name(value, typ):
     return None
 
 
+def narrow_float32(value):
+    """The value rounded to the nearest 32-bit float."""
+    return struct.unpack("<f", struct.pack("<f", value))[0]
+
+
 def float32_literal(value):
-    """The shortest decimal text that round-trips to the same 32-bit float."""
-    text = repr(value)
+    """Decimal text with the fewest significant digits that reads as the same 32-bit float."""
     for precision in range(1, 10):
-        candidate = "%.*g" % (precision, value)
+        candidate = float("%.*g" % (precision, value))
         try:
-            narrowed = struct.unpack("<f", struct.pack("<f", float(candidate)))[0]
+            narrowed = narrow_float32(candidate)
         except OverflowError:
             # Rounding took the text past the largest float, as it does for the four
             # digits of 3.403e+38, so it is not this value however it is read
             continue
         if narrowed == value:
-            text = candidate
-            break
-    # Text that names no fractional part and carries no exponent would read as an integer
-    if "." not in text and "e" not in text:
-        text += ".0"
-    return text
+            # Python float text, which keeps the .0 of a whole number
+            return repr(candidate)
+    return repr(float(value))
 
 
 class Language:

@@ -764,12 +764,13 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_FloatSpecialDefaults(krpc_connection_t connection, krpc_list_float_t * returnValue, float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction)
+.. function:: krpc_error_t krpc_TestService_FloatSpecialDefaults(krpc_connection_t connection, krpc_list_float_t * returnValue, float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction, float whole)
 
    Procedure whose defaults are the special values of float, plus a finite fraction
-   that no float can hold exactly.
+   that no float can hold exactly and a whole number.
 
    :Parameters:
+
 
 
 

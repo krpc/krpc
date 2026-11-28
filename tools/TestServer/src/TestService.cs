@@ -1374,7 +1374,7 @@ namespace TestServer
 
         /// <summary>
         /// Procedure whose defaults are the special values of float, plus a finite fraction
-        /// that no float can hold exactly.
+        /// that no float can hold exactly and a whole number.
         /// </summary>
         [KRPCProcedure]
         public static IList<float> FloatSpecialDefaults (
@@ -1383,10 +1383,11 @@ namespace TestServer
             float negativeInfinity = float.NegativeInfinity,
             float maximum = float.MaxValue,
             float lowest = float.MinValue,
-            float fraction = 0.1f)
+            float fraction = 0.1f,
+            float whole = 10f)
         {
             return new List<float> {
-                nan, infinity, negativeInfinity, maximum, lowest, fraction
+                nan, infinity, negativeInfinity, maximum, lowest, fraction, whole
             };
         }
 

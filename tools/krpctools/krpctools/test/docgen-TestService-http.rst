@@ -722,7 +722,7 @@ Service documentation string.
 .. http:post:: /test-service/float-special-defaults
 
    Procedure whose defaults are the special values of float, plus a finite fraction
-   that no float can hold exactly.
+   that no float can hold exactly and a whole number.
 
 
    :reqjson float nan: Optional, defaults to ``"NaN"``.
@@ -731,6 +731,7 @@ Service documentation string.
    :reqjson float maximum: Optional, defaults to ``3.4028235e+38``.
    :reqjson float lowest: Optional, defaults to ``-3.4028235e+38``.
    :reqjson float fraction: Optional, defaults to ``0.1``.
+   :reqjson float whole: Optional, defaults to ``10.0``.
    :resjson list<float> value:
 
 

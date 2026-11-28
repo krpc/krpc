@@ -67,6 +67,7 @@ DEFAULTS = {
             values.FLOAT_MAX,
             -values.FLOAT_MAX,
             values.single(0.1),
+            10.0,
         ],
     ),
     "sint32-extremes": ("Int32SpecialDefaults", [2**31 - 1, -(2**31)]),

@@ -433,10 +433,10 @@
       :param TestFlags x:
    
 
-   .. method:: java.util.List<Float> floatSpecialDefaults(float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction)
+   .. method:: java.util.List<Float> floatSpecialDefaults(float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction, float whole)
 
       Procedure whose defaults are the special values of float, plus a finite fraction
-      that no float can hold exactly.
+      that no float can hold exactly and a whole number.
 
       :param float nan:
       :param float infinity:
@@ -444,6 +444,7 @@
       :param float maximum:
       :param float lowest:
       :param float fraction:
+      :param float whole:
    
 
    .. method:: String floatToString(float value)

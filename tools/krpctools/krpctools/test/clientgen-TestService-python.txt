@@ -1243,10 +1243,10 @@ class TestService(metaclass=_DeclaredClass):
     def flags_to_int(self, x: TestFlags) -> _builtins.int:
         raise _declaration("TestService", None)
 
-    def float_special_defaults(self, nan: _builtins.float = _builtins.float("nan"), infinity: _builtins.float = _builtins.float("inf"), negative_infinity: _builtins.float = -_builtins.float("inf"), maximum: _builtins.float = _limits.FLOAT_MAX, lowest: _builtins.float = _limits.FLOAT_LOWEST, fraction: _builtins.float = 0.1) -> _List[_builtins.float]:
+    def float_special_defaults(self, nan: _builtins.float = _builtins.float("nan"), infinity: _builtins.float = _builtins.float("inf"), negative_infinity: _builtins.float = -_builtins.float("inf"), maximum: _builtins.float = _limits.FLOAT_MAX, lowest: _builtins.float = _limits.FLOAT_LOWEST, fraction: _builtins.float = 0.1, whole: _builtins.float = 10.0) -> _List[_builtins.float]:
         """
         Procedure whose defaults are the special values of float, plus a finite fraction
-        that no float can hold exactly.
+        that no float can hold exactly and a whole number.
         """
         raise _declaration("TestService", None)
 

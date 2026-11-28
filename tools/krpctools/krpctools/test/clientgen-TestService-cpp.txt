@@ -401,9 +401,9 @@ class TestService : public ::krpc::RemoteService {
 
   /**
    * Procedure whose defaults are the special values of float, plus a finite fraction
-   * that no float can hold exactly.
+   * that no float can hold exactly and a whole number.
    */
-  ::std::vector<float> float_special_defaults(float nan, float infinity, float negative_infinity, float maximum, float lowest, float fraction);
+  ::std::vector<float> float_special_defaults(float nan, float infinity, float negative_infinity, float maximum, float lowest, float fraction, float whole);
 
   /**
    * Procedure documentation string.
@@ -742,7 +742,7 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Stream<::std::int32_t> flags_to_int_stream(::krpc::services::TestService::TestFlags x);
 
-  ::krpc::Stream<::std::vector<float>> float_special_defaults_stream(float nan, float infinity, float negative_infinity, float maximum, float lowest, float fraction);
+  ::krpc::Stream<::std::vector<float>> float_special_defaults_stream(float nan, float infinity, float negative_infinity, float maximum, float lowest, float fraction, float whole);
 
   ::krpc::Stream<::std::string> float_to_string_stream(float value);
 
@@ -986,7 +986,7 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::schema::ProcedureCall flags_to_int_call(::krpc::services::TestService::TestFlags x);
 
-  ::krpc::schema::ProcedureCall float_special_defaults_call(float nan, float infinity, float negative_infinity, float maximum, float lowest, float fraction);
+  ::krpc::schema::ProcedureCall float_special_defaults_call(float nan, float infinity, float negative_infinity, float maximum, float lowest, float fraction, float whole);
 
   ::krpc::schema::ProcedureCall float_to_string_call(float value);
 
@@ -3662,15 +3662,16 @@ inline ::std::int32_t TestService::flags_to_int(::krpc::services::TestService::T
   return _result;
 }
 
-inline ::std::vector<float> TestService::float_special_defaults(float nan = ::std::numeric_limits<float>::quiet_NaN(), float infinity = ::std::numeric_limits<float>::infinity(), float negative_infinity = -::std::numeric_limits<float>::infinity(), float maximum = (::std::numeric_limits<float>::max)(), float lowest = ::std::numeric_limits<float>::lowest(), float fraction = 0.1f) {
+inline ::std::vector<float> TestService::float_special_defaults(float nan = ::std::numeric_limits<float>::quiet_NaN(), float infinity = ::std::numeric_limits<float>::infinity(), float negative_infinity = -::std::numeric_limits<float>::infinity(), float maximum = (::std::numeric_limits<float>::max)(), float lowest = ::std::numeric_limits<float>::lowest(), float fraction = 0.1f, float whole = 10.0f) {
   ::std::vector<::krpc::encoder::Value> _args;
-  _args.reserve(6);
+  _args.reserve(7);
   _args.push_back(::krpc::encoder::encode_arg(nan));
   _args.push_back(::krpc::encoder::encode_arg(infinity));
   _args.push_back(::krpc::encoder::encode_arg(negative_infinity));
   _args.push_back(::krpc::encoder::encode_arg(maximum));
   _args.push_back(::krpc::encoder::encode_arg(lowest));
   _args.push_back(::krpc::encoder::encode_arg(fraction));
+  _args.push_back(::krpc::encoder::encode_arg(whole));
   auto _data = this->_connection.invoke("TestService", "FloatSpecialDefaults", _args, ::krpc::Connection::Returns::value);
   ::std::vector<float> _result{};
   ::krpc::decoder::decode_result(_result, _data, &this->_connection);
@@ -4695,15 +4696,16 @@ inline ::krpc::Stream<::std::int32_t> TestService::flags_to_int_stream(::krpc::s
   return ::krpc::Stream<::std::int32_t>(this->_connection, this->_connection.build_call("TestService", "FlagsToInt", _args));
 }
 
-inline ::krpc::Stream<::std::vector<float>> TestService::float_special_defaults_stream(float nan = ::std::numeric_limits<float>::quiet_NaN(), float infinity = ::std::numeric_limits<float>::infinity(), float negative_infinity = -::std::numeric_limits<float>::infinity(), float maximum = (::std::numeric_limits<float>::max)(), float lowest = ::std::numeric_limits<float>::lowest(), float fraction = 0.1f) {
+inline ::krpc::Stream<::std::vector<float>> TestService::float_special_defaults_stream(float nan = ::std::numeric_limits<float>::quiet_NaN(), float infinity = ::std::numeric_limits<float>::infinity(), float negative_infinity = -::std::numeric_limits<float>::infinity(), float maximum = (::std::numeric_limits<float>::max)(), float lowest = ::std::numeric_limits<float>::lowest(), float fraction = 0.1f, float whole = 10.0f) {
   ::std::vector<::krpc::encoder::Value> _args;
-  _args.reserve(6);
+  _args.reserve(7);
   _args.push_back(::krpc::encoder::encode_arg(nan));
   _args.push_back(::krpc::encoder::encode_arg(infinity));
   _args.push_back(::krpc::encoder::encode_arg(negative_infinity));
   _args.push_back(::krpc::encoder::encode_arg(maximum));
   _args.push_back(::krpc::encoder::encode_arg(lowest));
   _args.push_back(::krpc::encoder::encode_arg(fraction));
+  _args.push_back(::krpc::encoder::encode_arg(whole));
   return ::krpc::Stream<::std::vector<float>>(this->_connection, this->_connection.build_call("TestService", "FloatSpecialDefaults", _args));
 }
 
@@ -5500,15 +5502,16 @@ inline ::krpc::schema::ProcedureCall TestService::flags_to_int_call(::krpc::serv
   return this->_connection.build_call("TestService", "FlagsToInt", _args);
 }
 
-inline ::krpc::schema::ProcedureCall TestService::float_special_defaults_call(float nan = ::std::numeric_limits<float>::quiet_NaN(), float infinity = ::std::numeric_limits<float>::infinity(), float negative_infinity = -::std::numeric_limits<float>::infinity(), float maximum = (::std::numeric_limits<float>::max)(), float lowest = ::std::numeric_limits<float>::lowest(), float fraction = 0.1f) {
+inline ::krpc::schema::ProcedureCall TestService::float_special_defaults_call(float nan = ::std::numeric_limits<float>::quiet_NaN(), float infinity = ::std::numeric_limits<float>::infinity(), float negative_infinity = -::std::numeric_limits<float>::infinity(), float maximum = (::std::numeric_limits<float>::max)(), float lowest = ::std::numeric_limits<float>::lowest(), float fraction = 0.1f, float whole = 10.0f) {
   ::std::vector<::krpc::encoder::Value> _args;
-  _args.reserve(6);
+  _args.reserve(7);
   _args.push_back(::krpc::encoder::encode_arg(nan));
   _args.push_back(::krpc::encoder::encode_arg(infinity));
   _args.push_back(::krpc::encoder::encode_arg(negative_infinity));
   _args.push_back(::krpc::encoder::encode_arg(maximum));
   _args.push_back(::krpc::encoder::encode_arg(lowest));
   _args.push_back(::krpc::encoder::encode_arg(fraction));
+  _args.push_back(::krpc::encoder::encode_arg(whole));
   return this->_connection.build_call("TestService", "FloatSpecialDefaults", _args);
 }
 

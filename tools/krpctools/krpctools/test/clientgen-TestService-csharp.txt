@@ -847,10 +847,10 @@ namespace KRPC.Client.Services.TestService
 
         /// <summary>
         /// Procedure whose defaults are the special values of float, plus a finite fraction
-        /// that no float can hold exactly.
+        /// that no float can hold exactly and a whole number.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "FloatSpecialDefaults", typeof(_TypeSpecs))]
-        public global::System.Collections.Generic.IList<float> FloatSpecialDefaults (float nan = float.NaN, float infinity = float.PositiveInfinity, float negativeInfinity = float.NegativeInfinity, float maximum = float.MaxValue, float lowest = float.MinValue, float fraction = 0.1f)
+        public global::System.Collections.Generic.IList<float> FloatSpecialDefaults (float nan = float.NaN, float infinity = float.PositiveInfinity, float negativeInfinity = float.NegativeInfinity, float maximum = float.MaxValue, float lowest = float.MinValue, float fraction = 0.1f, float whole = 10.0f)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
                 global::KRPC.Client.Encoder.Encode (nan, _TypeSpecs.Spec0),
@@ -858,7 +858,8 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (negativeInfinity, _TypeSpecs.Spec0),
                 global::KRPC.Client.Encoder.Encode (maximum, _TypeSpecs.Spec0),
                 global::KRPC.Client.Encoder.Encode (lowest, _TypeSpecs.Spec0),
-                global::KRPC.Client.Encoder.Encode (fraction, _TypeSpecs.Spec0)
+                global::KRPC.Client.Encoder.Encode (fraction, _TypeSpecs.Spec0),
+                global::KRPC.Client.Encoder.Encode (whole, _TypeSpecs.Spec0)
             };
             var _result = connection.Invoke ("TestService", "FloatSpecialDefaults", _args);
             return (global::System.Collections.Generic.IList<float>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec61, connection);

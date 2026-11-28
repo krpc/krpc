@@ -504,10 +504,10 @@ Service documentation string.
 
 
 
-.. staticmethod:: float_special_defaults(nan?: number, infinity?: number, negative_infinity?: number, maximum?: number, lowest?: number, fraction?: number): List
+.. staticmethod:: float_special_defaults(nan?: number, infinity?: number, negative_infinity?: number, maximum?: number, lowest?: number, fraction?: number, whole?: number): List
 
    Procedure whose defaults are the special values of float, plus a finite fraction
-   that no float can hold exactly.
+   that no float can hold exactly and a whole number.
 
    :param nan: Defaults to ``0/0``.
    :param infinity: Defaults to ``math.huge``.
@@ -515,6 +515,7 @@ Service documentation string.
    :param maximum: Defaults to ``krpc.limits.FLOAT_MAX``.
    :param lowest: Defaults to ``krpc.limits.FLOAT_LOWEST``.
    :param fraction: Defaults to ``0.1``.
+   :param whole: Defaults to ``10.0``.
 
 
 
