@@ -19,6 +19,10 @@ then launches KSP, loads the ``krpctest`` save, created blank on the first run, 
 game's kRPC log lines. ``krpc-game stop``, from another terminal, stops the game.
 ``krpc-game install`` installs without launching.
 
+The install also replaces the game's ``settings.cfg`` with the settings the tests run with: low
+graphics quality, a 960x720 window and no sound. The first install moves your own settings to
+``settings.cfg.bak``, and ``--keep-game-settings`` puts them back.
+
 To test against another kRPC release, install the krpctools of the same version. ``--krpc``
 installs a kRPC archive such as a local build. The bundled test add-on is built against the
 release, so it may fail to load with another build.
@@ -75,6 +79,33 @@ Run the suite with the plugin loaded:
 The plugin orders the tests by the mods they require, so the game restarts at most once per mod
 set. The run restarts, and installs into, only a game it launched.
 
+Several Games at Once
+---------------------
+
+On Linux, ``-n`` runs the tests on several games at once. It needs the ``parallel`` extra:
+
+.. code-block:: sh
+
+   pip install "krpctools[parallel]"
+   pytest -p krpctools.game.pytest_plugin -n 4
+
+The first game runs from the install. Each other game runs from a copy of the install, made on
+the first run in the install directory with ``-copies`` appended. The server of each copy listens
+on its own loopback address, such as ``127.0.0.2``, and its own local socket.
+
+Each game takes one test class at a time, and keeps to its mod set while that set has classes
+left. A class that sets ``independent_tests = True`` is split across the games in chunks of ten
+tests, as each of its tests sets up the game state it needs. When the test process of a game
+crashes, the games still running take its remaining tests. When no game is left to take them,
+the run fails and lists the tests left without a game.
+
+The run starts no more games than fit in the available memory, and a game waits to launch until
+the memory it needs is free. A game needs 4 GB, or the peak an earlier run recorded for its mod
+set.
+
+The game windows form a grid on the primary monitor, or on the monitor ``--game-monitor`` names,
+under X11.
+
 Options
 -------
 
@@ -98,10 +129,16 @@ Options
      - Allows mods outside the requested set in GameData.
    * - ``--skip-mod-install``
      - Leaves the installed mods as they are.
+   * - ``--keep-game-settings``
+     - Runs the game with your own ``settings.cfg``.
    * - ``--no-launch``
      - Runs the tests against a game already running. Plugin only.
    * - ``--address``
      - The address of the game's server. Plugin only.
+   * - ``--game-copies``
+     - The directory of the install's copies for ``-n``. Plugin only.
+   * - ``--game-monitor``
+     - The monitor of the game windows for ``-n``, such as ``DP-2``. Plugin only.
 
 Downloads are cached in the user cache directory, such as ``~/.cache/krpctools``, so a repeat
 install needs no network.

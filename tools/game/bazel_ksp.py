@@ -13,9 +13,14 @@ from krpctools.game.ksp import KSP
 # game with. KRPC.Benchmark is the benchmark service, which TestServer also loads, so an
 # in-game measurement and a game-less one are the same measurement.
 _ADDON_TARGETS = [
-    "//tools/TestingTools",
+    "//tools/TestingTools:TestingTools",
     "//tools/benchmarks:KRPC.Benchmark.net472",
 ]
+
+# The environment variables that carry the outputs of build() to each game of the run, so the
+# games of a run with -n install the same build without calling Bazel
+_KRPC_VARIABLE = "KRPC_TEST_KRPC_ARCHIVE"
+_ADDON_VARIABLE = "KRPC_TEST_ADDON_FILES"
 
 
 def repo_root():
@@ -37,36 +42,67 @@ def repo_root():
     return path
 
 
-class BazelKSP(KSP):
-    """KSP with the kRPC release archive and the add-on from `bazel build`."""
-
-    def _outputs(self, target):
-        # rules_dotnet writes outputs to a configuration-specific directory, so ask Bazel
-        # for their paths
-        output = subprocess.check_output(
-            ["bazel", "cquery", "--output=files", target], cwd=repo_root(), text=True
-        )
-        return [
-            os.path.join(repo_root(), line)
-            for line in output.splitlines()
-            if line.strip()
+def _outputs(targets):
+    # rules_dotnet writes outputs to a configuration-specific directory, so ask Bazel for
+    # their paths
+    output = subprocess.check_output(
+        [
+            "bazel",
+            "cquery",
+            "--output=starlark",
+            "--starlark:expr="
+            'str(target.label) + "\\t" + " ".join('
+            "[f.path for f in target.files.to_list()])",
+            "set(%s)" % " ".join(targets),
+        ],
+        cwd=repo_root(),
+        text=True,
+    )
+    outputs = {}
+    for line in output.splitlines():
+        label, _, paths = line.partition("\t")
+        # The label as cquery prints it, //tools/name:name or @@//tools/name:name
+        outputs["//" + label.partition("//")[2]] = [
+            os.path.join(repo_root(), path) for path in paths.split()
         ]
+    return outputs
+
+
+def build(krpc=True):
+    """Build the add-on, and kRPC unless krpc is false, and record their paths in the
+    environment for every game the run installs into."""
+    targets = list(_ADDON_TARGETS)
+    if krpc:
+        targets.append("//:krpc")
+    subprocess.check_call(["bazel", "build", *targets], cwd=repo_root())
+    outputs = _outputs(targets)
+    if krpc:
+        # The archive's name embeds the version
+        os.environ[_KRPC_VARIABLE] = outputs["//:krpc"][-1]
+    os.environ[_ADDON_VARIABLE] = os.pathsep.join(
+        path for target in _ADDON_TARGETS for path in outputs[target]
+    )
+
+
+class BazelKSP(KSP):
+    """KSP with the kRPC release archive and the add-on from `bazel build`: the build from
+    prepare, or else a build at each install."""
+
+    def prepare(self):
+        build(krpc=self.krpc is None)
 
     def install(self, mods=()):
-        targets = list(_ADDON_TARGETS)
-        if self.krpc is None:
-            targets.append("//:krpc")
-        subprocess.check_call(["bazel", "build", *targets], cwd=repo_root())
+        if _ADDON_VARIABLE not in os.environ:
+            self.prepare()
         super().install(mods)
 
     def krpc_source(self):
         if self.krpc is not None:
             return self.krpc, None
-        # The archive's name embeds the version
-        return self._outputs("//:krpc")[-1], None
+        return os.environ[_KRPC_VARIABLE], None
 
     def addon_files(self):
-        return [path for target in _ADDON_TARGETS for path in self._outputs(target)]
+        return os.environ[_ADDON_VARIABLE].split(os.pathsep)
 
     def run_command(self, mods):
         return (

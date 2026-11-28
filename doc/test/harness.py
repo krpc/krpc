@@ -5,15 +5,22 @@ from __future__ import annotations
 
 import os
 import shutil
+import sys
 from typing import ClassVar
 
+import krpc
 from doc.test.spec import Flight, Orbit, Pad, Setup, Splashed
 from krpctools.game.ksp import TestCase
 from tools.doc_examples.harness import ExampleRunner
 from tools.doc_examples.languages import REPO, Languages
 
 # The languages of the examples in doc/src/scripts
-LANGUAGES = Languages("//doc", "//doc/test:run-example-js", cnano="run-scripts-cnano")
+LANGUAGES = Languages(
+    "//doc",
+    "//doc/test:run-example-js",
+    cnano="run-scripts-cnano",
+    preload="//doc/test:redirect_connect.so",
+)
 
 # Points east of the space center, the first with deep water used for a splashed vessel
 OCEAN = [(0, -60), (0, -40), (0, -20), (10, -50)]
@@ -21,6 +28,9 @@ OCEAN = [(0, -60), (0, -40), (0, -20), (10, -50)]
 
 class ExampleTestCase(TestCase, ExampleRunner):
     languages = LANGUAGES
+    # Each test restores the setup before it runs
+    independent_tests = True
+
     setup: ClassVar[Setup]
     # What the setup leaves, to tell whether an example changed it
     _vessel: ClassVar[object] = None
@@ -178,3 +188,23 @@ class ExampleTestCase(TestCase, ExampleRunner):
         control.abort = False
         if not isinstance(self.setup.placement, Pad):
             self.place(self.setup.placement)
+
+    @classmethod
+    def redirect(cls) -> dict[str, str]:
+        """The environment that moves an example's connections to the game, when it is
+        one of several with its server away from the default address and local socket."""
+        game = cls.game()
+        if game.address == "127.0.0.1" and game.local_socket_path is None:
+            return {}
+        if not sys.platform.startswith("linux"):
+            raise RuntimeError(
+                "The examples reach a game away from the default address on Linux only"
+            )
+        env = {
+            "LD_PRELOAD": str(cls.languages.preload()),
+            "KRPC_TEST_ADDRESS": game.address,
+        }
+        if game.local_socket_path is not None:
+            env["KRPC_TEST_LOCALSOCKET_FROM"] = krpc._default_path()
+            env["KRPC_TEST_LOCALSOCKET_TO"] = game.local_socket_path
+        return env

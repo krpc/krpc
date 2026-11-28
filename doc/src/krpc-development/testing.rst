@@ -138,10 +138,19 @@ The third-party mods the tests install are pinned in ``service/registry.bzl``. T
 with.
 To test against a local build of one, pass ``--mod NAME PATH`` to either command.
 
+On Linux, ``-n`` runs the tests on several games at once:
+
+.. code-block:: bash
+
+   bazel run //tools/game:test-ksp -- -n 4 service/SpaceCenter/test
+
+The games after the first run from copies of the install, beside it in ``KSP_DIR`` with
+``-copies`` appended. :doc:`/extending/testing` describes how the games share the tests.
+
 .. note::
 
-   A test run that is killed, not interrupted, leaves the game running. Stop it with
-   ``pkill -f KSP.x86_64``, or ``taskkill /f /im KSP_x64.exe`` on Windows.
+   A test run without ``-n`` that is killed, not interrupted, leaves the game running. Stop
+   it with ``pkill -f KSP.x86_64``, or ``taskkill /f /im KSP_x64.exe`` on Windows.
 
 Documentation Examples in the Game
 ----------------------------------
@@ -157,6 +166,10 @@ test is marked ``example`` and its language, and the long flights ``slow``. Sele
 A run with no path runs them too, slow flights included, which takes several hours. Pass
 ``-m "not example"`` to run only the tests in ``service/*/test/``. The examples run on Linux
 only, and are skipped on Windows.
+
+The examples connect to the server's default address. With ``-n``, the tests load
+``doc/test/redirect_connect.c`` into each example with ``LD_PRELOAD``, which moves its connections
+to its game.
 
 An example passes when it exits with code 0, or for an example that runs until stopped, when it
 is still running and printing after a few seconds. It must write nothing to its error output.

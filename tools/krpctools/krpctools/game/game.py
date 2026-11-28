@@ -8,8 +8,10 @@ installing in :mod:`krpctools.game.install`.
 """
 
 import copy
+import getpass
 import importlib
 import os
+import shutil
 
 import krpc
 
@@ -109,6 +111,29 @@ class Game:
                 }
             self.mods[mod.id] = mod
         self.address = address
+        # The address of the server's TCP/IP, WebSockets and HTTP servers, or None for the
+        # server's default
+        self.server_address = None
+        # The path of the server's local socket, or None for the server's default
+        self.local_socket_path = None
+        # The game's cell in the grid of game windows, as (index, count), or None to leave
+        # the window where it opens
+        self.window_cell = None
+        # The monitor the grid of game windows is on, by name, or None for the primary one
+        self.monitor = None
+        # Whether install replaces the game's settings with those the tests run with
+        self.game_settings = True
+        # The peak memory of earlier games by mod set, in MiB, which sizes a launch
+        self.memory_estimates = {}
+        # The file of memory claims shared by the games of a run with -n, or None to launch
+        # without claiming memory
+        self.memory_claims = None
+        # The peak memory of the games this game object ran, in MiB, by mod set
+        self.memory_peaks = {}
+        # The mods of the game this run launched, while it runs with its server up
+        self.running_mods = None
+        # The time this run spent installing and launching the game, in seconds
+        self.launch_seconds = 0.0
         # Whether ensure launches a game when no server is reachable
         self.auto_launch = True
         # Whether install checks that the install holds only the known set
@@ -122,6 +147,8 @@ class Game:
         self.unsatisfiable = set()
         # Whether stop runs at exit
         self.stops_at_exit = False
+        # Whether the game this run launches is killed when the test process dies
+        self.stops_with_process = False
 
     # Locations
 
@@ -147,6 +174,61 @@ class Game:
     def title(self):
         """The game's name in messages."""
         return self.name.upper()
+
+    def use_instance(self, index, copies=None, count=1):
+        """Run as game index of count running at once. Game 0 runs from the install, with
+        the server at its defaults. Each other game runs from a copy of the install, in the
+        directory copies or else beside the install with -copies appended, with the server at
+        its own loopback address and local socket. The windows of the games form a grid.
+        The game dies with the test process, as a game left running keeps its address."""
+        self.stops_with_process = True
+        if count > 1:
+            self.window_cell = (index, count)
+        if index == 0:
+            return
+        install = self.game_dir()
+        copies = copies or install + "-copies"
+        directory = os.path.join(os.path.abspath(copies), str(index))
+        self.copy_install(directory)
+        self.directory = directory
+        self.address = self.server_address = "127.0.0.%d" % (index + 1)
+        # The same directories as the server's default socket path
+        runtime = os.environ.get("XDG_RUNTIME_DIR")
+        name = "krpc-%d.sock" % index
+        if not runtime:
+            runtime = "/tmp"
+            name = "krpc-%s-%d.sock" % (getpass.getuser(), index)
+        self.local_socket_path = os.path.join(runtime, name)
+
+    def prepare(self):
+        """Prepare what the games of a run with -n install, once before they start. A game
+        built from source builds it here, so the games do not each build it."""
+
+    def copy_excluded(self, directory, names):
+        """The names in a directory of the install that a copy leaves out, as for
+        shutil.copytree's ignore."""
+        return []
+
+    def copy_current(self, destination):
+        """Whether a copy of the install at destination can be reused."""
+        return os.path.isdir(destination)
+
+    def copy_install(self, destination):
+        """Copy the install to destination, for another game to run from. A copy made
+        earlier is kept while copy_current holds."""
+        if not self.copy_current(destination):
+            shutil.rmtree(destination, ignore_errors=True)
+            partial = destination + ".partial"
+            shutil.rmtree(partial, ignore_errors=True)
+            shutil.copytree(
+                self.game_dir(), partial, symlinks=True, ignore=self.copy_excluded
+            )
+            os.replace(partial, destination)
+        self.update_copy(destination)
+
+    def update_copy(self, destination):
+        """Bring a copy of the install at destination up to date with the files a user
+        changes, such as the game's settings."""
 
     def log_path(self):
         """The log the game writes, followed by krpc-game run."""
@@ -201,6 +283,13 @@ class Game:
     def install_addon(self):
         """Install the game's test add-on, and the server settings the tests run with."""
         raise NotImplementedError
+
+    def install_game_settings(self):
+        """Install the game's own settings the tests run with, such as the graphics
+        quality and the window size."""
+
+    def restore_game_settings(self):
+        """Restore the player's own settings, which install_game_settings set aside."""
 
     def install_mod(self, mod, path):
         """Install a mod from its fetched source at path. The default for Mod.install."""
@@ -306,6 +395,11 @@ def load(spec):
     return game
 
 
+def registered():
+    """The game the tests run against, or None before one is chosen."""
+    return _game
+
+
 def register(game):
     """Make game the one the tests run against. A suite's conftest.py calls this."""
     global _game  # noqa: PLW0603
@@ -327,8 +421,13 @@ def current():
         raise RuntimeError(
             "No game to test against. Pass --game, or register one from conftest.py."
         )
+    instance = _options.pop("instance", None)
+    instances = _options.pop("instances", 1)
+    copies = _options.pop("copies", None)
     apply(_game, _options)
     _options.clear()
+    if instance is not None:
+        _game.use_instance(instance, copies, instances)
     return _game
 
 

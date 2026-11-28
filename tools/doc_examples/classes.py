@@ -7,13 +7,18 @@ its language, and slow for a long flight."""
 
 from __future__ import annotations
 
+import contextlib
+import hashlib
+import os
 import re
-from collections.abc import Callable, Iterable, Mapping
+import tempfile
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from typing import Any
 
 import pytest
 
 from tools.doc_examples.harness import ExampleRunner
+from tools.doc_examples.languages import REPO
 from tools.doc_examples.listing import Entry, find
 from tools.doc_examples.spec import Example, example_path
 
@@ -73,6 +78,24 @@ def example_classes(
     return classes
 
 
+@contextlib.contextmanager
+def _build_lock() -> Iterator[None]:
+    # The workers of a run with -n each build the examples, and take turns. Bazel runs one
+    # command at a time, and the turns keep its waiting messages out of the output. The
+    # builds after the first find every example built.
+    try:
+        import fcntl
+    except ImportError:
+        yield
+        return
+    # One lock per checkout, as each has its own Bazel server
+    checkout = hashlib.sha256(str(REPO).encode()).hexdigest()[:16]
+    path = os.path.join(tempfile.gettempdir(), "krpc-doc-test-%s.lock" % checkout)
+    with open(path, "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def build_examples(session: pytest.Session) -> None:
     """Builds the binaries of the selected examples once, before the game starts, so a
     compile error fails the run early. For a pytest_collection_finish hook."""
@@ -87,5 +110,6 @@ def build_examples(session: pytest.Session) -> None:
             continue
         languages = cls.languages
         by_languages.setdefault(id(languages), (languages, []))[1].append(example)
-    for languages, selected in by_languages.values():
-        languages.build(selected)
+    with _build_lock():
+        for languages, selected in by_languages.values():
+            languages.build(selected)

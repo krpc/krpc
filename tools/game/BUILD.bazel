@@ -27,6 +27,8 @@ py_binary(
     deps = [
         ":bazel_ksp",
         "@krpc_pypi//pytest",
+        "@krpc_pypi//pytest_xdist",
+        "@krpc_pypi//pywinctl",
     ],
 )
 

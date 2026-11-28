@@ -148,6 +148,10 @@ def install(game, mods=()):
     ids = requirements(game, mods)
     game.install_krpc(fetch(*game.krpc_source()))
     game.install_addon()
+    if game.game_settings:
+        game.install_game_settings()
+    else:
+        game.restore_game_settings()
     if game.install_mods:
         for mod_id, mod in game.mods.items():
             if mod_id not in ids:

@@ -1,4 +1,4 @@
-load("@rules_cc//cc:defs.bzl", "cc_library")
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
 load("//tools/build:python.bzl", "py_pyright_test", "py_ruff_test")
 load("//tools/doc_examples:defs.bzl", "example_js_runner")
@@ -66,6 +66,17 @@ cc_library(
     srcs = ["cnano_redirect.c"],
     visibility = ["//doc:__pkg__"],
     deps = ["//client/cnano:krpc_cnano_print_errors"],
+)
+
+# Moves the examples' connections to the game a test runs against, when several games run the
+# tests at once. The harness loads it into each example with LD_PRELOAD.
+cc_binary(
+    name = "redirect_connect.so",
+    testonly = True,
+    srcs = ["redirect_connect.c"],
+    linkopts = ["-ldl"],
+    linkshared = True,
+    target_compatible_with = ["@platforms//os:linux"],
 )
 
 # Runs a JavaScript example against the game's WebSockets server

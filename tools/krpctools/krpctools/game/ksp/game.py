@@ -3,6 +3,7 @@
 import glob
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -43,6 +44,14 @@ _BASELINE_GAMEDATA = frozenset(
         "ModuleManager.TechTree",
     }
 )
+
+
+# The stock GameData folders, which a copy of the install takes. The install step adds kRPC and
+# the mods to each copy.
+_STOCK_GAMEDATA = frozenset({"Squad", "SquadExpansion"})
+
+# What a copy of the install leaves out at its top level: what the game writes as it runs
+_COPY_EXCLUDED = frozenset({"KSP.log", "Logs", "Screenshots"})
 
 
 def _is_module_manager_dll(entry):
@@ -251,6 +260,23 @@ class KSP(game.Game):
             raise RuntimeError("This copy of krpctools has no TestingTools add-on")
         return paths
 
+    def game_settings_file(self):
+        """The game's settings the tests run with: low graphics quality, a small window and
+        no sound, so several games fit on one machine."""
+        return _resource("game-settings.cfg")
+
+    def install_game_settings(self):
+        path = os.path.join(self.game_dir(), "settings.cfg")
+        # The first install keeps the player's own settings
+        if os.path.exists(path) and not os.path.exists(path + ".bak"):
+            os.replace(path, path + ".bak")
+        shutil.copy(self.game_settings_file(), path)
+
+    def restore_game_settings(self):
+        path = os.path.join(self.game_dir(), "settings.cfg")
+        if os.path.exists(path + ".bak"):
+            os.replace(path + ".bak", path)
+
     def settings_file(self):
         """The server settings the tests run with, which start the server on load."""
         return _resource("settings.cfg")
@@ -276,9 +302,14 @@ class KSP(game.Game):
         for path in self.addon_files():
             shutil.copy(path, krpc)
         os.makedirs(os.path.join(krpc, "PluginData"), exist_ok=True)
-        shutil.copy(
-            self.settings_file(), os.path.join(krpc, "PluginData", "settings.cfg")
-        )
+        with open(self.settings_file(), encoding="utf-8") as f:
+            settings = server_settings(
+                f.read(), self.server_address, self.local_socket_path
+            )
+        with open(
+            os.path.join(krpc, "PluginData", "settings.cfg"), "w", encoding="utf-8"
+        ) as f:
+            f.write(settings)
         normalize_permissions(krpc)
 
     def install_mod(self, mod, path):
@@ -339,6 +370,43 @@ class KSP(game.Game):
                 % (gamedata, ", ".join(unexpected))
             )
 
+    # Copies of the install
+
+    def copy_excluded(self, directory, names):
+        directory = os.path.normpath(directory)
+        if directory == os.path.normpath(self.game_dir()):
+            return [name for name in names if name in _COPY_EXCLUDED]
+        if directory == os.path.normpath(self.gamedata()):
+            return [name for name in names if name not in _STOCK_GAMEDATA]
+        return []
+
+    def copy_current(self, destination):
+        # A copy is of the game version it was made from
+        build = os.path.join(destination, "buildID.txt")
+        if not os.path.isfile(build):
+            return False
+        with (
+            open(build, "rb") as f,
+            open(os.path.join(self.game_dir(), "buildID.txt"), "rb") as g,
+        ):
+            return f.read() == g.read()
+
+    def update_copy(self, destination):
+        # The graphics and other game settings, which the game writes on its first launch
+        settings = os.path.join(self.game_dir(), "settings.cfg")
+        if os.path.exists(settings):
+            shutil.copy(settings, os.path.join(destination, "settings.cfg"))
+        # The craft in each save, such as the stock craft a test lists
+        saves = os.path.join(self.game_dir(), "saves")
+        for name in sorted(os.listdir(saves)) if os.path.isdir(saves) else []:
+            ships = os.path.join(saves, name, "Ships")
+            if os.path.isdir(ships):
+                shutil.copytree(
+                    ships,
+                    os.path.join(destination, "saves", name, "Ships"),
+                    dirs_exist_ok=True,
+                )
+
     # Launching
 
     def launch_command(self, args=()):
@@ -357,7 +425,8 @@ class KSP(game.Game):
         if sys.platform == "win32":
             command = ["taskkill", "/f", "/im", _EXECUTABLE]
         else:
-            command = ["pkill", "-f", "KSP[.]x86_64"]
+            # The games run from this install, which leaves those of its copies running
+            command = ["pkill", "-f", "^" + re.escape(self.executable())]
         try:
             subprocess.call(command)
         except OSError:
@@ -445,3 +514,25 @@ class KSP(game.Game):
         from krpc.ksp import KSPConnection
 
         return KSPConnection
+
+
+def server_settings(text, address, local_socket_path):
+    """The server settings file text, with each TCP/IP, WebSockets and HTTP server at address,
+    and the local socket server at local_socket_path, each when it is not None."""
+    if address is not None:
+        text = re.sub(
+            r"(key = (?:tcpip|ws|http)_address\s*value = )\S+",
+            lambda match: match.group(1) + address,
+            text,
+        )
+    if local_socket_path is not None:
+        text = re.sub(
+            r"(protocol = ProtocolBuffersOverLocalSocket\s*settings\s*)\{\s*\}",
+            lambda match: (
+                match.group(1)
+                + "{\n\t\t\t\tItem\n\t\t\t\t{\n\t\t\t\t\tkey = localsocket_path\n"
+                + "\t\t\t\t\tvalue = %s\n\t\t\t\t}\n\t\t\t}" % local_socket_path
+            ),
+            text,
+        )
+    return text

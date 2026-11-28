@@ -26,6 +26,10 @@ namespace KRPC.Debug
         /// <summary>
         /// Move the active vessel onto a circular orbit around a body.
         /// </summary>
+        /// <remarks>
+        /// Throws an exception if the vessel is not ready to move, or does not come off rails,
+        /// within a minute.
+        /// </remarks>
         /// <param name="body">Body to orbit.</param>
         /// <param name="altitude">Altitude of the orbit, in meters above sea level.</param>
         [KRPCProcedure (GameScene = GameScene.Flight)]
@@ -33,14 +37,21 @@ namespace KRPC.Debug
         {
             if (body == null)
                 throw new ArgumentNullException (nameof (body));
-            SetShipOrbit (body.InternalBody, body.InternalBody.Radius + altitude, 0, 0, 0, 0, 0);
-            throw new YieldException<Action> (() => WaitForTeleport (0));
+            WhenReady (() => {
+                SetShipOrbit (
+                    body.InternalBody, body.InternalBody.Radius + altitude, 0, 0, 0, 0, 0);
+                throw new YieldException<Action> (() => WaitForTeleport (0));
+            });
         }
 
         /// <summary>
         /// Move the active vessel onto the orbit with the given orbital elements. The angles use
         /// the same units and conventions as <see cref="SpaceCenter.Services.Orbit"/>.
         /// </summary>
+        /// <remarks>
+        /// Throws an exception if the vessel is not ready to move, or does not come off rails,
+        /// within a minute.
+        /// </remarks>
         /// <param name="body">Body to orbit.</param>
         /// <param name="semiMajorAxis">Semi-major axis of the orbit, in meters.</param>
         /// <param name="eccentricity">Eccentricity of the orbit.</param>
@@ -57,14 +68,17 @@ namespace KRPC.Debug
         {
             if (body == null)
                 throw new ArgumentNullException (nameof (body));
-            SetShipOrbit (
-                body.InternalBody, SignedSemiMajorAxis (semiMajorAxis, eccentricity), eccentricity,
-                GeometryExtensions.ToDegrees (inclination),
-                GeometryExtensions.ToDegrees (longitudeOfAscendingNode),
-                GeometryExtensions.ToDegrees (argumentOfPeriapsis),
-                MeanAnomalyNow (
-                    body.InternalBody, semiMajorAxis, eccentricity, meanAnomalyAtEpoch, epoch));
-            throw new YieldException<Action> (() => WaitForTeleport (0));
+            WhenReady (() => {
+                SetShipOrbit (
+                    body.InternalBody, SignedSemiMajorAxis (semiMajorAxis, eccentricity),
+                    eccentricity,
+                    GeometryExtensions.ToDegrees (inclination),
+                    GeometryExtensions.ToDegrees (longitudeOfAscendingNode),
+                    GeometryExtensions.ToDegrees (argumentOfPeriapsis),
+                    MeanAnomalyNow (
+                        body.InternalBody, semiMajorAxis, eccentricity, meanAnomalyAtEpoch, epoch));
+                throw new YieldException<Action> (() => WaitForTeleport (0));
+            });
         }
 
         /// <summary>
@@ -108,6 +122,7 @@ namespace KRPC.Debug
         /// <remarks>
         /// The pitch, heading and roll match those reported by the vessel's
         /// <see cref="SpaceCenter.Services.Flight"/>.
+        /// Throws an exception if the vessel does not come off rails within a minute of the move.
         /// </remarks>
         /// <param name="body">Body to fly over.</param>
         /// <param name="latitude">Latitude in degrees.</param>
@@ -161,6 +176,7 @@ namespace KRPC.Debug
         /// <remarks>
         /// This is the inverse of <see cref="SpaceCenter.Services.Vessel.Position"/> in the same
         /// reference frame.
+        /// Throws an exception if the vessel does not come off rails within a minute of the move.
         /// </remarks>
         /// <param name="position">Position of the vessel's center of mass, in meters.</param>
         /// <param name="referenceFrame">Reference frame the position is in. Defaults to the
@@ -190,6 +206,7 @@ namespace KRPC.Debug
         /// <remarks>
         /// This is the inverse of <see cref="SpaceCenter.Services.Vessel.Velocity"/> in the same
         /// reference frame.
+        /// Throws an exception if the vessel does not come off rails within a minute of the move.
         /// </remarks>
         /// <param name="velocity">Velocity in <unit>m/s</unit>.</param>
         /// <param name="referenceFrame">Reference frame the velocity is in. Defaults to the
@@ -776,22 +793,58 @@ namespace KRPC.Debug
             internalVessel.ChangeWorldVelocity (speed * flightPath - internalVessel.srf_velocity);
         }
 
+        // Run the teleport once the active vessel is ready to move: in flight, off rails, and no
+        // longer easing onto the surface after a launch. The ease-in can outlast the ticks
+        // LaunchVessel waits for. A teleport during the ease-in leaves the vessel flagged as
+        // landed in orbit, on rails for good.
+        static void WhenReady (Action teleport, float? started = null)
+        {
+            var since = started ?? Time.time;
+            var active = FlightGlobals.ActiveVessel;
+            if (!FlightGlobals.ready || active == null || active.packed || active.easingInToSurface) {
+                // A vessel on rails in time warp is never ready
+                throw Retry (
+                    since, "The vessel was not ready to move within a minute of the call",
+                    () => WhenReady (teleport, since));
+            }
+            teleport ();
+        }
+
         // A teleported vessel is packed (on rails) until the game settles the scene around its new
         // position. Wait for the active vessel to unpack, then a few more ticks for the physics to
         // start, so that the RPC returns with the vessel in its new state. The settled action
         // runs once the physics has started, and the RPC returns a tick later, once the game has
         // updated the vessel's position and velocity from it.
-        static void WaitForTeleport (int tick, Action settled = null)
+        static void WaitForTeleport (int tick, Action settled = null, float? started = null)
         {
+            var since = started ?? Time.time;
             var active = FlightGlobals.ActiveVessel;
-            if (active == null || active.packed)
-                throw new YieldException<Action> (() => WaitForTeleport (0, settled));
+            if (active == null || active.packed) {
+                // A vessel that stays packed would hold the call open for good
+                throw Retry (
+                    since, "The vessel did not come off rails within a minute of the move",
+                    () => WaitForTeleport (0, settled, since));
+            }
             if (tick < 10)
-                throw new YieldException<Action> (() => WaitForTeleport (tick + 1, settled));
+                throw new YieldException<Action> (
+                    () => WaitForTeleport (tick + 1, settled, since));
             if (settled != null) {
                 settled ();
-                throw new YieldException<Action> (() => WaitForTeleport (tick));
+                throw new YieldException<Action> (() => WaitForTeleport (tick, null, since));
             }
+        }
+
+        // How long a teleport may wait for the vessel before the call fails, in seconds of
+        // Unity's game time, which stops while the game is paused
+        const float TeleportTimeout = 60;
+
+        // The exception that runs the wait again next tick, or fails the call with the message
+        // once the wait has taken too long
+        static Exception Retry (float started, string message, Action wait)
+        {
+            if (Time.time - started > TeleportTimeout)
+                return new InvalidOperationException (message);
+            return new YieldException<Action> (wait);
         }
 
         // The vessel is placed with its lowest point just clear of the terrain, then falls the last

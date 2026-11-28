@@ -23,6 +23,10 @@ class TestCase(AssertionsMixin):
     # to run without one.
     game_required = True
 
+    # Whether each test sets up the game state it needs, so a run with -n may split the class
+    # across games
+    independent_tests = False
+
     def __init_subclass__(cls, **kwargs):
         # Ensure the game before a subclass's setUpClass, which most tests override without
         # calling super()
