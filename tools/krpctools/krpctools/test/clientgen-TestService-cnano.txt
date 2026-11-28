@@ -2024,15 +2024,15 @@ static inline krpc_error_t krpc_TestService_FlagsToInt_call_template(krpc_schema
 
 /**
  * Procedure whose defaults are the special values of float, plus a finite fraction
- * that no float can hold exactly.
+ * that no float can hold exactly and a whole number.
  */
-static inline krpc_error_t krpc_TestService_FloatSpecialDefaults(krpc_connection_t connection, krpc_list_float_t * returnValue, float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction);
+static inline krpc_error_t krpc_TestService_FloatSpecialDefaults(krpc_connection_t connection, krpc_list_float_t * returnValue, float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction, float whole);
 
 /**
  * Fills in the call krpc_TestService_FloatSpecialDefaults() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_FloatSpecialDefaults_call(krpc_schema_ProcedureCall * procedureCall, float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction);
+static inline krpc_error_t krpc_TestService_FloatSpecialDefaults_call(krpc_schema_ProcedureCall * procedureCall, float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction, float whole);
 
 /**
  * Fills in the call template of krpc_TestService_FloatSpecialDefaults(), which names the procedure and carries no
@@ -9231,16 +9231,17 @@ static inline krpc_error_t krpc_TestService_FlagsToInt_call_template(krpc_schema
   return krpc_procedure_call(procedureCall, 857051661, 3196409400, 0);
 }
 
-static inline krpc_error_t krpc_TestService_FloatSpecialDefaults(krpc_connection_t connection, krpc_list_float_t * returnValue, float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction) {
+static inline krpc_error_t krpc_TestService_FloatSpecialDefaults(krpc_connection_t connection, krpc_list_float_t * returnValue, float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction, float whole) {
   krpc_call_t _call;
-  krpc_argument_t _arguments[6];
-  KRPC_CHECK(krpc_call(&_call, 857051661, 142464965, 6, _arguments));
+  krpc_argument_t _arguments[7];
+  KRPC_CHECK(krpc_call(&_call, 857051661, 142464965, 7, _arguments));
   KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_float, &nan));
   KRPC_CHECK(krpc_add_argument(&_call, 1, &krpc_encode_callback_float, &infinity));
   KRPC_CHECK(krpc_add_argument(&_call, 2, &krpc_encode_callback_float, &negativeInfinity));
   KRPC_CHECK(krpc_add_argument(&_call, 3, &krpc_encode_callback_float, &maximum));
   KRPC_CHECK(krpc_add_argument(&_call, 4, &krpc_encode_callback_float, &lowest));
   KRPC_CHECK(krpc_add_argument(&_call, 5, &krpc_encode_callback_float, &fraction));
+  KRPC_CHECK(krpc_add_argument(&_call, 6, &krpc_encode_callback_float, &whole));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
@@ -9253,14 +9254,15 @@ static inline krpc_error_t krpc_TestService_FloatSpecialDefaults(krpc_connection
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_FloatSpecialDefaults_call(krpc_schema_ProcedureCall * procedureCall, float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction) {
-  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 142464965, 6));
+static inline krpc_error_t krpc_TestService_FloatSpecialDefaults_call(krpc_schema_ProcedureCall * procedureCall, float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction, float whole) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 142464965, 7));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_float, &nan));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 1, &krpc_encode_callback_float, &infinity));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 2, &krpc_encode_callback_float, &negativeInfinity));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 3, &krpc_encode_callback_float, &maximum));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 4, &krpc_encode_callback_float, &lowest));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 5, &krpc_encode_callback_float, &fraction));
+  KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 6, &krpc_encode_callback_float, &whole));
   return KRPC_OK;
 }
 

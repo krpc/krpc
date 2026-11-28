@@ -732,18 +732,19 @@ public class TestService extends krpc.client.RemoteService {
 
     /**
      * Procedure whose defaults are the special values of float, plus a finite fraction
-     * that no float can hold exactly.
+     * that no float can hold exactly and a whole number.
      */
     @java.lang.SuppressWarnings({ "unchecked" })
     @krpc.client.RPCInfo(service = "TestService", procedure = "FloatSpecialDefaults", types = _Types.class)
-    public java.util.List<java.lang.Float> floatSpecialDefaults(float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction) {
+    public java.util.List<java.lang.Float> floatSpecialDefaults(float nan, float infinity, float negativeInfinity, float maximum, float lowest, float fraction, float whole) {
         com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
             krpc.client.Encoder.encode(nan, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT)),
             krpc.client.Encoder.encode(infinity, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT)),
             krpc.client.Encoder.encode(negativeInfinity, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT)),
             krpc.client.Encoder.encode(maximum, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT)),
             krpc.client.Encoder.encode(lowest, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT)),
-            krpc.client.Encoder.encode(fraction, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT))
+            krpc.client.Encoder.encode(fraction, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT)),
+            krpc.client.Encoder.encode(whole, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT))
         };
         krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "FloatSpecialDefaults", _args);
         return (java.util.List<java.lang.Float>) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createList(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT)), this.connection);
@@ -3940,7 +3941,7 @@ public class TestService extends krpc.client.RemoteService {
             RETURN_TYPES.put("FlagsToInt", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
             PARAMETER_TYPES.put("FlagsToInt", new krpc.schema.KRPC.Type[] { krpc.client.Types.createEnumeration("TestService", "TestFlags") });
             RETURN_TYPES.put("FloatSpecialDefaults", krpc.client.Types.createList(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT)));
-            PARAMETER_TYPES.put("FloatSpecialDefaults", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT) });
+            PARAMETER_TYPES.put("FloatSpecialDefaults", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT) });
             RETURN_TYPES.put("FloatToString", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("FloatToString", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT) });
             RETURN_TYPES.put("HexStringToBytes", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BYTES));

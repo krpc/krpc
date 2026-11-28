@@ -729,10 +729,10 @@ Service documentation string.
 
 
 
-.. function:: floatSpecialDefaults([nan[, infinity[, negativeInfinity[, maximum[, lowest[, fraction]]]]]])
+.. function:: floatSpecialDefaults([nan[, infinity[, negativeInfinity[, maximum[, lowest[, fraction[, whole]]]]]]])
 
    Procedure whose defaults are the special values of float, plus a finite fraction
-   that no float can hold exactly.
+   that no float can hold exactly and a whole number.
 
    :param nan: Defaults to ``NaN``.
    :type nan: ``number``
@@ -746,6 +746,8 @@ Service documentation string.
    :type lowest: ``number``
    :param fraction: Defaults to ``0.1``.
    :type fraction: ``number``
+   :param whole: Defaults to ``10.0``.
+   :type whole: ``number``
    :rtype: ``Array`` of ``number``
    
 

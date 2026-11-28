@@ -119,10 +119,10 @@ export interface Service extends RemoteService<"TestService"> {
   flagsToInt(x: TestFlags): Promise<number>;
   /**
    * Procedure whose defaults are the special values of float, plus a finite fraction
-   * that no float can hold exactly.
+   * that no float can hold exactly and a whole number.
    */
-  floatSpecialDefaults(nan?: number, infinity?: number, negativeInfinity?: number, maximum?: number, lowest?: number, fraction?: number): Promise<number[]>;
-  floatSpecialDefaults(options: { nan?: number; infinity?: number; negativeInfinity?: number; maximum?: number; lowest?: number; fraction?: number }): Promise<number[]>;
+  floatSpecialDefaults(nan?: number, infinity?: number, negativeInfinity?: number, maximum?: number, lowest?: number, fraction?: number, whole?: number): Promise<number[]>;
+  floatSpecialDefaults(options: { nan?: number; infinity?: number; negativeInfinity?: number; maximum?: number; lowest?: number; fraction?: number; whole?: number }): Promise<number[]>;
   /** Procedure documentation string. */
   floatToString(value: number): Promise<string>;
   hexStringToBytes(value: string): Promise<Uint8Array>;
@@ -1047,10 +1047,10 @@ export declare namespace Server {
     flagsToInt(x: TestFlags): number;
     /**
      * Procedure whose defaults are the special values of float, plus a finite fraction
-     * that no float can hold exactly.
+     * that no float can hold exactly and a whole number.
      */
-    floatSpecialDefaults(nan?: number, infinity?: number, negativeInfinity?: number, maximum?: number, lowest?: number, fraction?: number): number[];
-    floatSpecialDefaults(options: { nan?: number; infinity?: number; negativeInfinity?: number; maximum?: number; lowest?: number; fraction?: number }): number[];
+    floatSpecialDefaults(nan?: number, infinity?: number, negativeInfinity?: number, maximum?: number, lowest?: number, fraction?: number, whole?: number): number[];
+    floatSpecialDefaults(options: { nan?: number; infinity?: number; negativeInfinity?: number; maximum?: number; lowest?: number; fraction?: number; whole?: number }): number[];
     /** Procedure documentation string. */
     floatToString(value: number): string;
     hexStringToBytes(value: string): Uint8Array;

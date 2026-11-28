@@ -590,12 +590,13 @@
 
       :Game Scenes: All
 
-   .. function:: System.Collections.Generic.IList<float> FloatSpecialDefaults(float nan = float.NaN, float infinity = float.PositiveInfinity, float negativeInfinity = float.NegativeInfinity, float maximum = float.MaxValue, float lowest = float.MinValue, float fraction = 0.1f)
+   .. function:: System.Collections.Generic.IList<float> FloatSpecialDefaults(float nan = float.NaN, float infinity = float.PositiveInfinity, float negativeInfinity = float.NegativeInfinity, float maximum = float.MaxValue, float lowest = float.MinValue, float fraction = 0.1f, float whole = 10.0f)
 
       Procedure whose defaults are the special values of float, plus a finite fraction
-      that no float can hold exactly.
+      that no float can hold exactly and a whole number.
 
       :parameters:
+
 
 
 
