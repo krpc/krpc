@@ -1,4 +1,3 @@
-using KRPC.Service.Messages;
 using KRPC.Utils;
 
 namespace KRPC.Server.HTTP
@@ -6,7 +5,7 @@ namespace KRPC.Server.HTTP
     /// <summary>
     /// The calls of an HTTP server's session, one request per HTTP request.
     /// </summary>
-    sealed class SessionStream : IMessageStream
+    sealed class SessionStream : CallQueue
     {
         readonly Server server;
 
@@ -15,35 +14,20 @@ namespace KRPC.Server.HTTP
             server = httpServer;
         }
 
-        public bool DataAvailable {
-            get { return server.HasRequest; }
-        }
-
-        public Request Read ()
+        protected override void Poll ()
         {
-            return server.TakeRequest ();
+            server.ReadRequests ();
         }
 
-        public void Write (Response value)
-        {
-            server.Respond (value);
-        }
-
-        // An HTTP request cannot add a stream, so there are no updates to send
-        public void Write (StreamUpdate value)
-        {
-        }
-
-        public void StreamRemoved (ulong id)
-        {
-        }
-
-        public void Disconnect (DisconnectReason reason, string message)
+        public override void Disconnect (DisconnectReason reason, string message)
         {
             Logger.WriteLine ("HTTP: " + message, Logger.Severity.Warning);
         }
 
-        public void Close ()
+        /// <summary>
+        /// Does nothing. The session ends when the server stops.
+        /// </summary>
+        public override void Close ()
         {
         }
     }

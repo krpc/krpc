@@ -86,8 +86,8 @@ namespace KRPC.KSA.Grpc
         {
             var name = context.RequestHeaders.GetValue ("krpc-client-name") ?? string.Empty;
             var client = server.GetClient (context.GetHttpContext ().Connection.Id, name, context.Peer);
-            var call = new PendingCall (procedure, request);
-            client.Enqueue (call);
+            var call = new PendingCall (client.GrpcStream, procedure, request);
+            client.GrpcStream.Enqueue (call);
             // Note: the call runs to completion in game even when the client cancels it or its
             // deadline passes, and the response is dropped
             return call.Result;

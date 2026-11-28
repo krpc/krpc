@@ -47,13 +47,38 @@ namespace KRPC.Server.HTTP
         /// </summary>
         public event EventHandler<ClientDisconnectedEventArgs<IMessageStream>> OnClientDisconnected;
 
-        sealed class Pending
+        // An HTTP request for a procedure, answered on its connection
+        sealed class HttpCall : Call
         {
-            public Schema.KRPC.Request Request;
-            public Route Route;
-            public Connection Connection;
-            public Connection.Slot Slot;
-            public long Arrived;
+            readonly Server server;
+            readonly Schema.KRPC.Request request;
+            readonly Route route;
+            readonly Connection connection;
+            readonly Connection.Slot slot;
+
+            public HttpCall (Server server, Schema.KRPC.Request request, Route route, Connection connection, Connection.Slot slot, long arrived) : base (arrived)
+            {
+                this.server = server;
+                this.request = request;
+                this.route = route;
+                this.connection = connection;
+                this.slot = slot;
+            }
+
+            public override Request Decode ()
+            {
+                return request.ToMessage ();
+            }
+
+            public override void Complete (Response response)
+            {
+                server.Respond (route, connection, slot, response);
+            }
+
+            // The server stopped, and closed the connection with it
+            public override void Abort ()
+            {
+            }
         }
 
         readonly TCPServer tcpServer;
@@ -63,9 +88,6 @@ namespace KRPC.Server.HTTP
         Session session;
         bool sessionStarted;
         Definitions definitions;
-        ulong nextId = 1;
-        readonly Queue<Pending> queued = new Queue<Pending> ();
-        readonly Dictionary<ulong, Pending> running = new Dictionary<ulong, Pending> ();
 
         /// <summary>
         /// Create a server that accepts HTTP connections through a TCP/IP server. Web pages
@@ -101,8 +123,8 @@ namespace KRPC.Server.HTTP
                 sessionStarted = false;
                 EventHandlerExtensions.Invoke (OnClientDisconnected, this, new ClientDisconnectedEventArgs<IMessageStream> (session));
             }
-            queued.Clear ();
-            running.Clear ();
+            if (session != null)
+                session.Stream.End ();
             tcpServer.Stop ();
             connections.Clear ();
         }
@@ -202,40 +224,23 @@ namespace KRPC.Server.HTTP
             return ReferenceEquals (client, session) && sessionStarted;
         }
 
-        // The core polls this while it waits for calls, so a request that arrives during an
-        // update runs in that update
-        internal bool HasRequest {
-            get {
-                if (queued.Count == 0 && Running)
-                    ReadConnections ();
-                return queued.Count > 0;
-            }
+        internal void ReadRequests ()
+        {
+            if (Running)
+                ReadConnections ();
         }
 
-        internal Request TakeRequest ()
+        void Respond (Route route, Connection connection, Connection.Slot slot, Response response)
         {
-            var pending = queued.Dequeue ();
-            running [pending.Request.Id] = pending;
-            var request = pending.Request.ToMessage ();
-            request.Arrived = pending.Arrived;
-            return request;
-        }
-
-        internal void Respond (Response response)
-        {
-            Pending pending;
-            if (!running.TryGetValue (response.Id, out pending))
-                return;
-            running.Remove (response.Id);
             int status;
             string body;
             try {
-                Render (pending.Route, response, out status, out body);
+                Render (route, response, out status, out body);
             } catch (System.Exception e) {
                 status = 500;
                 body = ErrorBody (string.Empty, string.Empty, "Failed to encode the result: " + e.Message, string.Empty);
             }
-            pending.Connection.Complete (pending.Slot, BuildResponse (status, body, pending.Slot));
+            connection.Complete (slot, BuildResponse (status, body, slot));
         }
 
         // Requests a connection may have waiting for their responses. A pipelining client past
@@ -298,18 +303,13 @@ namespace KRPC.Server.HTTP
             if (route.Instance)
                 call.Arguments.Add (new Schema.KRPC.Argument { Position = 0, Value = Codec.EncodeObject (id) });
             AddArguments (route, ParseBody (request), call);
-            var message = new Schema.KRPC.Request { Id = nextId++ };
+            var message = new Schema.KRPC.Request ();
             message.Calls.Add (call);
             // When the bytes arrived, not when they were parsed, so that a request parsed in a
             // later update does not measure the wait for that update as the caller's turnaround
             var arrived = connection.Client.Stream.LastArrival;
-            queued.Enqueue (new Pending {
-                Request = message,
-                Route = route,
-                Connection = connection,
-                Slot = slot,
-                Arrived = arrived != 0 ? arrived : Stopwatch.GetTimestamp ()
-            });
+            session.Stream.Enqueue (new HttpCall (
+                this, message, route, connection, slot, arrived != 0 ? arrived : Stopwatch.GetTimestamp ()));
         }
 
         // A host name other than the machine's own is how a DNS rebinding attack reaches the

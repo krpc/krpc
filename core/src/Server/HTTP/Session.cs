@@ -28,7 +28,11 @@ namespace KRPC.Server.HTTP
             get { return server.Address; }
         }
 
-        public IMessageStream Stream {
+        public SessionStream Stream {
+            get { return stream; }
+        }
+
+        IMessageStream IClient<IMessageStream>.Stream {
             get { return stream; }
         }
 

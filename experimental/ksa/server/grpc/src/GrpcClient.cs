@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Grpc.Core;
@@ -13,44 +11,58 @@ namespace KRPC.KSA.Grpc
     /// <summary>
     /// A call waiting for the server core to run it.
     /// </summary>
-    sealed class PendingCall
+    sealed class PendingCall : Call
     {
         readonly TaskCompletionSource<byte[]> result =
             new TaskCompletionSource<byte[]> (TaskCreationOptions.RunContinuationsAsynchronously);
+        readonly GrpcStream stream;
+        readonly ProcedureSignature procedure;
+        readonly byte[] message;
 
-        public PendingCall (ProcedureSignature procedure, byte[] message)
+        public PendingCall (GrpcStream stream, ProcedureSignature procedure, byte[] message) : base (Stopwatch.GetTimestamp ())
         {
-            Procedure = procedure;
-            Message = message;
-            Arrived = Stopwatch.GetTimestamp ();
+            this.stream = stream;
+            this.procedure = procedure;
+            this.message = message;
         }
-
-        /// <summary>
-        /// The <see cref="Stopwatch.GetTimestamp"/> at which the call arrived.
-        /// </summary>
-        public long Arrived { get; }
-
-        public ProcedureSignature Procedure { get; }
-
-        public byte[] Message { get; }
-
-        /// <summary>
-        /// The decoded request, set on the game thread.
-        /// </summary>
-        public Request Request { get; set; }
 
         public Task<byte[]> Result {
             get { return result.Task; }
         }
 
-        public void Complete (byte[] response)
+        public override Request Decode ()
         {
-            result.TrySetResult (response);
+            var request = ProtoCodec.DecodeRequest (procedure, message);
+            stream.AddRead (message.Length);
+            return request;
         }
 
-        public void Fail (StatusCode code, string message, Metadata trailers = null)
+        public override void Complete (Response response)
         {
-            result.TrySetException (new RpcException (new global::Grpc.Core.Status (code, message), trailers ?? new Metadata ()));
+            try {
+                var encoded = ProcedureMethods.EncodeResponse (procedure, response, out var status);
+                if (status != null) {
+                    Fail (status.Value.Code, status.Value.Message, status.Value.Trailers);
+                } else {
+                    stream.AddWritten (encoded.Length);
+                    result.TrySetResult (encoded);
+                }
+            } catch (System.Exception e) {
+                Fail (StatusCode.Internal, "Failed to encode the response: " + e.Message);
+            }
+        }
+
+        public override void Abort ()
+        {
+            if (stream.Denied)
+                Fail (StatusCode.PermissionDenied, "The server denied the connection");
+            else
+                Fail (StatusCode.Unavailable, "The client disconnected");
+        }
+
+        void Fail (StatusCode code, string text, Metadata trailers = null)
+        {
+            result.TrySetException (new RpcException (new global::Grpc.Core.Status (code, text), trailers ?? new Metadata ()));
         }
     }
 
@@ -93,16 +105,10 @@ namespace KRPC.KSA.Grpc
         }
 
         /// <summary>
-        /// Queue a call. Called from a Kestrel thread.
+        /// Whether the server denied the connection.
         /// </summary>
-        public void Enqueue (PendingCall call)
-        {
-            stream.Incoming.Enqueue (call);
-            // The game thread may have drained the queue before the call reached it
-            if (state == State.Denied || state == State.Closed)
-                FailQueued ();
-            else
-                Arrivals.Set ();
+        public bool Denied {
+            get { return state == State.Denied; }
         }
 
         public void Allow ()
@@ -113,7 +119,7 @@ namespace KRPC.KSA.Grpc
         public void Deny ()
         {
             state = State.Denied;
-            FailQueued ();
+            stream.End ();
         }
 
         /// <summary>
@@ -140,19 +146,8 @@ namespace KRPC.KSA.Grpc
         /// </summary>
         internal void End ()
         {
-            if (state != State.Denied)
-                state = State.Closed;
-            stream.FailInFlight ();
-            FailQueued ();
-        }
-
-        void FailQueued ()
-        {
-            var (code, message) = state == State.Denied
-                ? (StatusCode.PermissionDenied, "The server denied the connection")
-                : (StatusCode.Unavailable, "The client disconnected");
-            while (stream.Incoming.TryDequeue (out var call))
-                call.Fail (code, message);
+            Disconnect ();
+            stream.End ();
         }
 
         public bool Equals (IClient<IMessageStream> other)
@@ -172,84 +167,37 @@ namespace KRPC.KSA.Grpc
     }
 
     /// <summary>
-    /// The requests and responses of a client. The server core reads and writes it on the game
-    /// thread, one request at a time, so responses arrive in request order.
+    /// The calls of a client, with the bytes they read and wrote.
     /// </summary>
-    sealed class GrpcStream : IMessageStream
+    sealed class GrpcStream : CallQueue
     {
         readonly GrpcClient client;
-        readonly Queue<PendingCall> inFlight = new Queue<PendingCall> ();
 
         public GrpcStream (GrpcClient client)
         {
             this.client = client;
         }
 
-        public ConcurrentQueue<PendingCall> Incoming { get; } = new ConcurrentQueue<PendingCall> ();
-
-        /// <summary>
-        /// Whether a call is ready to read. Decodes the next call, and fails any that do not
-        /// decode, as the object store is only safe to use on the game thread.
-        /// </summary>
-        public bool DataAvailable {
-            get {
-                while (Incoming.TryPeek (out var call)) {
-                    if (call.Request != null)
-                        return true;
-                    try {
-                        call.Request = ProtoCodec.DecodeRequest (call.Procedure, call.Message);
-                        return true;
-                    } catch (System.Exception e) {
-                        Incoming.TryDequeue (out _);
-                        call.Fail (StatusCode.InvalidArgument, "Failed to decode the request: " + e.Message);
-                    }
-                }
-                return false;
-            }
-        }
-
-        public Request Read ()
-        {
-            if (!DataAvailable || !Incoming.TryDequeue (out var call))
-                throw new InvalidOperationException ("No request to read");
-            inFlight.Enqueue (call);
-            BytesRead += (ulong)call.Message.Length;
-            call.Request.Arrived = call.Arrived;
-            return call.Request;
-        }
-
-        public void Write (Response value)
-        {
-            if (inFlight.Count == 0)
-                return;
-            var call = inFlight.Dequeue ();
-            try {
-                var message = ProcedureMethods.EncodeResponse (call.Procedure, value, out var status);
-                if (status != null) {
-                    call.Fail (status.Value.Code, status.Value.Message, status.Value.Trailers);
-                } else {
-                    BytesWritten += (ulong)message.Length;
-                    call.Complete (message);
-                }
-            } catch (System.Exception e) {
-                call.Fail (StatusCode.Internal, "Failed to encode the response: " + e.Message);
-            }
-        }
-
-        public void FailInFlight ()
-        {
-            while (inFlight.Count > 0)
-                inFlight.Dequeue ().Fail (StatusCode.Unavailable, "The client disconnected");
-        }
-
-        public void Close ()
-        {
-            client.Close ();
-        }
-
         public ulong BytesRead { get; private set; }
 
         public ulong BytesWritten { get; private set; }
+
+        /// <summary>
+        /// Whether the server denied the client's connection.
+        /// </summary>
+        public bool Denied {
+            get { return client.Denied; }
+        }
+
+        public void AddRead (int bytes)
+        {
+            BytesRead += (ulong)bytes;
+        }
+
+        public void AddWritten (int bytes)
+        {
+            BytesWritten += (ulong)bytes;
+        }
 
         public void ClearStats ()
         {
@@ -257,16 +205,12 @@ namespace KRPC.KSA.Grpc
             BytesWritten = 0;
         }
 
-        // The gRPC methods leave out the KRPC service's streams, so no stream updates are sent
-        public void Write (StreamUpdate value)
+        public override void Close ()
         {
+            client.Close ();
         }
 
-        public void StreamRemoved (ulong id)
-        {
-        }
-
-        public void Disconnect (DisconnectReason reason, string message)
+        public override void Disconnect (DisconnectReason reason, string message)
         {
             client.Close ();
         }
