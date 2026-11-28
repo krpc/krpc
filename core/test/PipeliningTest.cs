@@ -47,7 +47,7 @@ namespace KRPC.Test
             updateTime = new PinnedUpdateTime ();
             var tcpServer = new TCPServer (IPAddress.Loopback, 0);
             server = new KRPC.Server.Server (
-                Guid.NewGuid (), Protocol.ProtocolBuffersOverTCP, "Pipelining",
+                Guid.NewGuid (), KRPC.Server.TCP.Protocol.ProtocolId, "Pipelining",
                 new KRPC.Server.Delimited.Server (tcpServer));
             core.OnClientRequestingConnection += Approve;
             core.Add (server);

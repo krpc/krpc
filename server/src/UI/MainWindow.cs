@@ -69,16 +69,6 @@ namespace KRPC.UI
         const string protocolText = "Protocol";
         const string addressText = "Address";
         const string originsText = "Origins";
-        const string sameOriginText = "Same origin only";
-        const string noWebPagesText = "No web pages";
-        // The name of each protocol, indexed by its Protocol value
-        internal static readonly string[] protocolNames = {
-            "Protobuf over TCP/IP",
-            "Protobuf over WebSockets",
-            "Protobuf over SerialIO",
-            "Protobuf over local socket",
-            "JSON over HTTP"
-        };
         const string unknownClientNameText = "<unknown>";
         const string noClientsConnectedText = "No clients connected";
         const string serverNotRunningText = "Server not running";
@@ -279,7 +269,8 @@ namespace KRPC.UI
             else
                 editServers [server.Id].DrawName ();
             // An HTTP server's requests share one internal client, so it lists no clients
-            var listsClients = server.Protocol != Protocol.JSONOverHTTP;
+            var protocol = Configuration.GetProtocol (server.Protocol);
+            var listsClients = protocol.ListsClients;
             var clients = listsClients ? server.Clients.Count () : 0;
             if (clients > 0) {
                 GUILayout.FlexibleSpace ();
@@ -304,10 +295,10 @@ namespace KRPC.UI
             if (editingServer) {
                 editServers [server.Id].Draw ();
             } else if (expanded) {
-                DrawServerInfoRow (protocolText, protocolNames [(int)server.Protocol]);
+                DrawServerInfoRow (protocolText, protocol.DisplayName);
                 DrawServerInfoRow (addressText, server.Address);
-                if (server.Protocol == Protocol.JSONOverHTTP || server.Protocol == Protocol.ProtocolBuffersOverWebsockets)
-                    DrawServerInfoRow (originsText, AllowedOriginsText (server));
+                if (protocol.AllowedOriginsKey != null)
+                    DrawServerInfoRow (originsText, AllowedOriginsText (server, protocol));
                 DrawServerInfoLines (server.Info);
                 if (listsClients)
                     DrawClients (server);
@@ -353,24 +344,14 @@ namespace KRPC.UI
 
         // The origins a server allows, from its saved settings. The text is cached by
         // protocol and setting, as the window is drawn every frame.
-        string AllowedOriginsText (KRPC.Server.Server server)
+        string AllowedOriginsText (KRPC.Server.Server server, ProtocolDescriptor protocol)
         {
             var saved = config.Configuration.Servers.FirstOrDefault (x => x.Id == server.Id);
-            var setting = Configuration.Server.DefaultAllowedOrigins (server.Protocol);
-            if (saved != null) {
-                string value;
-                if (saved.Settings.TryGetValue (Configuration.Server.SettingsPrefix (server.Protocol) + "allowed_origins", out value))
-                    setting = value;
-            }
-            var key = server.Protocol + ":" + setting;
+            var settings = saved != null ? saved.Settings : new Dictionary<string, string> ();
+            var key = server.Protocol + ":" + protocol.Value (settings, protocol.AllowedOriginsKey);
             string text;
             if (!allowedOriginsTexts.TryGetValue (key, out text)) {
-                text = server.Protocol == Protocol.JSONOverHTTP ? sameOriginText : noWebPagesText;
-                if (KRPC.Server.AllowedOrigins.IsValid (setting)) {
-                    var origins = new KRPC.Server.AllowedOrigins (setting);
-                    if (!origins.None)
-                        text = origins.ToString ();
-                }
+                text = protocol.AllowedOriginsText (settings);
                 allowedOriginsTexts [key] = text;
             }
             return text;
@@ -450,7 +431,7 @@ namespace KRPC.UI
         void DrawAddServer ()
         {
             if (GUILayout.Button (addServerText, buttonStyle)) {
-                var server = config.Configuration.NewServer (Protocol.ProtocolBuffersOverTCP);
+                var server = config.Configuration.NewServer (Configuration.Protocols [0]);
                 config.Configuration.Servers.Add (server);
                 config.Save ();
                 core.Add (server.Create ());

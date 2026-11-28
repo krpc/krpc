@@ -1,16 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Net;
+using System.Linq;
 using KRPC.Server;
-using KRPC.Server.TCP;
-using KRPC.Utils;
 using Logger = KRPC.Utils.Logger;
-#if NET
-using SerialPorts = System.IO.Ports;
-#else
-using SerialPorts = KRPC.IO.Ports;
-#endif
 
 namespace KRPC
 {
@@ -52,6 +45,54 @@ namespace KRPC
             TickHoldTimeout = 1000000;
         }
 
+        static readonly List<ProtocolDescriptor> protocols = new List<ProtocolDescriptor> ();
+        static readonly IList<ProtocolDescriptor> readOnlyProtocols = protocols.AsReadOnly ();
+
+        /// <summary>
+        /// Add a protocol the game's servers can use, or replace the protocol with its id.
+        /// A game registers its protocols before it loads its settings, as a protocol gives
+        /// the default settings of its servers.
+        /// </summary>
+        public static void RegisterProtocol (ProtocolDescriptor protocol)
+        {
+            var index = protocols.FindIndex (x => x.Id == protocol.Id);
+            if (index >= 0)
+                protocols [index] = protocol;
+            else
+                protocols.Add (protocol);
+        }
+
+        /// <summary>
+        /// Register the protocols built into kRPC: TCP/IP, WebSockets, serial IO, local
+        /// socket and HTTP.
+        /// </summary>
+        public static void RegisterBuiltInProtocols ()
+        {
+            RegisterProtocol (new KRPC.Server.TCP.Protocol ());
+            RegisterProtocol (new KRPC.Server.WebSockets.Protocol ());
+            RegisterProtocol (new KRPC.Server.SerialIO.Protocol ());
+            RegisterProtocol (new KRPC.Server.LocalSocket.Protocol ());
+            RegisterProtocol (new KRPC.Server.HTTP.Protocol ());
+        }
+
+        /// <summary>
+        /// The registered protocols, in the order they were registered.
+        /// </summary>
+        public static IList<ProtocolDescriptor> Protocols {
+            get { return readOnlyProtocols; }
+        }
+
+        /// <summary>
+        /// The registered protocol with the given id, or null if there is none.
+        /// </summary>
+        public static ProtocolDescriptor GetProtocol (string id)
+        {
+            foreach (var protocol in protocols)
+                if (protocol.Id == id)
+                    return protocol;
+            return null;
+        }
+
         /// <summary>
         /// Per-server configuration options
         /// </summary>
@@ -68,9 +109,9 @@ namespace KRPC
             public string Name { get; set; }
 
             /// <summary>
-            /// Protocol the server uses
+            /// The id of the protocol the server uses
             /// </summary>
-            public Protocol Protocol { get; set; }
+            public string Protocol { get; set; }
 
             /// <summary>
             /// Additional configration settings, specific to the protocol.
@@ -78,178 +119,84 @@ namespace KRPC
             public IDictionary<string, string> Settings { get; set; }
 
             /// <summary>
-            /// The serial port settings a server takes when its settings leave them out.
+            /// Construct a server with a new id and no protocol or settings
             /// </summary>
-            public static readonly IReadOnlyDictionary<string, string> SerialDefaults =
-                new System.Collections.ObjectModel.ReadOnlyDictionary<string, string> (
-                    new Dictionary<string, string> {
-                        { "serialio_baud_rate", "9600" },
-                        { "serialio_data_bits", "8" },
-                        { "serialio_parity", "None" },
-                        { "serialio_stop_bits", "One" },
-                        { "serialio_flow_control", "None" }
-                    });
-
-            string SerialSetting (string key)
+            public Server ()
             {
-                return Settings.GetValueOrDefault (key, SerialDefaults [key]);
+                Id = Guid.NewGuid ();
+                Settings = new Dictionary<string, string> ();
             }
 
             /// <summary>
-            /// Construct default settings for a TCP/IP server
+            /// Construct a server of the protocol, with its default name and settings
             /// </summary>
-            public Server() : this (Protocol.ProtocolBuffersOverTCP)
+            public Server (ProtocolDescriptor protocol) : this ()
             {
+                Name = protocol.Name;
+                Protocol = protocol.Id;
+                Settings = protocol.Defaults ();
             }
 
             /// <summary>
-            /// Construct default settings for a TCP/IP, WebSockets or HTTP server, which listens
-            /// on the loopback address and the protocol's default port
+            /// The server's protocol, or null if no game or mod registered it.
             /// </summary>
-            public Server(Protocol protocol)
-            {
-                var prefix = SettingsPrefix (protocol);
-                if (prefix == null)
-                    throw new ArgumentException ("No default settings for " + protocol, nameof (protocol));
-                Id = Guid.NewGuid();
-                Name = protocol == Protocol.ProtocolBuffersOverWebsockets ? "WebSockets Server" :
-                    protocol == Protocol.JSONOverHTTP ? "HTTP Server" : "TCP/IP Server";
-                Protocol = protocol;
-                Settings = new Dictionary<string, string>{
-                    {prefix + "address", IPAddress.Loopback.ToString()},
-                    {prefix + "port", DefaultPort (protocol).ToString (CultureInfo.InvariantCulture)}};
-                if (protocol == Protocol.ProtocolBuffersOverWebsockets)
-                    Settings [prefix + "allowed_origins"] = DefaultAllowedOrigins (protocol);
+            public ProtocolDescriptor Descriptor {
+                get { return GetProtocol (Protocol); }
             }
 
             /// <summary>
-            /// The origins a server of the protocol allows when its settings leave them out:
-            /// pages served from a loopback address for WebSockets, and none for HTTP, which allows
-            /// the pages it serves itself.
-            /// </summary>
-            public static string DefaultAllowedOrigins (Protocol protocol)
-            {
-                return protocol == Protocol.ProtocolBuffersOverWebsockets ? "localhost" : string.Empty;
-            }
-
-            /// <summary>
-            /// The prefix of the address and port settings of a protocol that listens on a
-            /// TCP/IP port, or null for any other protocol.
-            /// </summary>
-            public static string SettingsPrefix (Protocol protocol)
-            {
-                switch (protocol) {
-                case Protocol.ProtocolBuffersOverTCP:
-                    return "tcpip_";
-                case Protocol.ProtocolBuffersOverWebsockets:
-                    return "ws_";
-                case Protocol.JSONOverHTTP:
-                    return "http_";
-                default:
-                    return null;
-                }
-            }
-
-            /// <summary>
-            /// The origins whose web pages may connect to the server. An invalid setting allows
-            /// none, as the server then fails safe.
-            /// </summary>
-            KRPC.Server.AllowedOrigins AllowedOrigins ()
-            {
-                var setting = Settings.GetValueOrDefault (
-                    SettingsPrefix (Protocol) + "allowed_origins", DefaultAllowedOrigins (Protocol));
-                try {
-                    return new KRPC.Server.AllowedOrigins (setting);
-                } catch (ArgumentException e) {
-                    Logger.WriteLine ("Server '" + Name + "' has invalid allowed origins, allowing none: " + e.Message, Logger.Severity.Warning);
-                    return new KRPC.Server.AllowedOrigins (null);
-                }
-            }
-
-            /// <summary>
-            /// Create a server instance from this configuration
+            /// Create a server instance from this configuration. Throws an exception if its
+            /// protocol is not registered.
             /// </summary>
             public KRPC.Server.Server Create ()
             {
-                IMessageServer messageServer = null;
-
-                var serverProtocol = Protocol;
-                var prefix = SettingsPrefix (serverProtocol);
-                if (prefix != null) {
-                    var serverAddress = IPAddress.Loopback;
-                    IPAddress.TryParse(Settings.GetValueOrDefault(prefix + "address", IPAddress.Loopback.ToString()), out serverAddress);
-                    ushort port = 0;
-                    ushort.TryParse(Settings.GetValueOrDefault(prefix + "port", DefaultPort (serverProtocol).ToString (CultureInfo.InvariantCulture)), out port);
-                    var tcpServer = new TCPServer (serverAddress, port);
-                    if (serverProtocol == Protocol.ProtocolBuffersOverTCP)
-                        messageServer = new KRPC.Server.Delimited.Server (tcpServer);
-                    else if (serverProtocol == Protocol.ProtocolBuffersOverWebsockets)
-                        messageServer = new KRPC.Server.WebSockets.Server (tcpServer, AllowedOrigins ());
-                    else
-                        messageServer = new KRPC.Server.HTTP.Server (tcpServer, AllowedOrigins ());
-                } else if (serverProtocol == Protocol.ProtocolBuffersOverLocalSocket) {
-                    var socketServer = new KRPC.Server.LocalSocket.LocalSocketServer (
-                        Settings.GetValueOrDefault ("localsocket_path", KRPC.Server.LocalSocket.LocalSocketServer.DefaultPath ()));
-                    messageServer = new KRPC.Server.Delimited.Server (socketServer);
-                } else {
-                    uint baudRate = 0;
-                    ushort dataBits = 0;
-                    SerialPorts.Parity parity;
-                    SerialPorts.StopBits stopBits;
-                    SerialPorts.Handshake flowControl;
-                    uint.TryParse (SerialSetting ("serialio_baud_rate"), out baudRate);
-                    ushort.TryParse (SerialSetting ("serialio_data_bits"), out dataBits);
-                    Enum.TryParse<SerialPorts.Parity> (SerialSetting ("serialio_parity"), out parity);
-                    Enum.TryParse<SerialPorts.StopBits> (SerialSetting ("serialio_stop_bits"), out stopBits);
-                    var flowControlName = SerialSetting ("serialio_flow_control");
-                    if (flowControlName == "RequestToSend")
-                        flowControl = SerialPorts.Handshake.RequestToSend;
-                    else {
-                        flowControl = SerialPorts.Handshake.None;
-                        if (flowControlName != "None")
-                            Logger.WriteLine ("Unsupported serialio_flow_control '" + flowControlName +
-                                              "', using None", Logger.Severity.Warning);
+                var descriptor = Descriptor;
+                if (descriptor == null)
+                    throw new InvalidOperationException ("The protocol " + Protocol + " is not available");
+                if (descriptor.AllowedOriginsKey != null) {
+                    try {
+                        new AllowedOrigins (descriptor.Value (Settings, descriptor.AllowedOriginsKey));
+                    } catch (ArgumentException e) {
+                        Logger.WriteLine ("Server '" + Name + "' has invalid allowed origins, allowing none: " + e.Message, Logger.Severity.Warning);
                     }
-                    var serialServer = new KRPC.Server.SerialIO.ByteServer(
-                        Settings.GetValueOrDefault("serialio_port", string.Empty),
-                        baudRate, dataBits, parity, stopBits, flowControl);
-                    messageServer = new KRPC.Server.SerialIO.Server (serialServer);
                 }
-                return new KRPC.Server.Server (Id, serverProtocol, Name, messageServer);
-            }
-        }
-
-        /// <summary>
-        /// The port a server of the protocol listens on by default: 50000 for TCP/IP,
-        /// 50001 for WebSockets and 50003 for HTTP. Zero for a protocol with no port.
-        /// </summary>
-        public static ushort DefaultPort (Protocol protocol)
-        {
-            switch (protocol) {
-            case Protocol.ProtocolBuffersOverTCP:
-                return 50000;
-            case Protocol.ProtocolBuffersOverWebsockets:
-                return 50001;
-            case Protocol.JSONOverHTTP:
-                return 50003;
-            default:
-                return 0;
+                return new KRPC.Server.Server (Id, Protocol, Name, descriptor.Create (Settings));
             }
         }
 
         /// <summary>
         /// The servers of a new configuration: a TCP/IP server and a WebSockets server, each
-        /// on the loopback address and its protocol's default port
+        /// on the loopback address and its protocol's default port. A protocol that is not
+        /// registered is left out.
         /// </summary>
         public static IList<Server> DefaultServers ()
         {
-            return new List<Server> {
-                new Server (Protocol.ProtocolBuffersOverTCP),
-                new Server (Protocol.ProtocolBuffersOverWebsockets)
-            };
+            return new [] { KRPC.Server.TCP.Protocol.ProtocolId, KRPC.Server.WebSockets.Protocol.ProtocolId }
+                .Select (GetProtocol).Where (x => x != null).Select (x => new Server (x)).ToList ();
         }
 
         private readonly List<Server> servers = new List<Server> ();
+
+        /// <summary>
+        /// Create the servers whose protocols are registered. A server whose protocol is not
+        /// registered, or that fails to create, is logged and left out.
+        /// </summary>
+        public IList<KRPC.Server.Server> CreateServers ()
+        {
+            var result = new List<KRPC.Server.Server> ();
+            foreach (var server in servers) {
+                if (server.Descriptor == null) {
+                    Logger.WriteLine ("Server '" + server.Name + "' uses the protocol " + server.Protocol + ", which is not available", Logger.Severity.Warning);
+                    continue;
+                }
+                try {
+                    result.Add (server.Create ());
+                } catch (Exception e) {
+                    Logger.WriteLine ("Failed to create server '" + server.Name + "': " + e, Logger.Severity.Error);
+                }
+            }
+            return result;
+        }
 
         /// <summary>
         /// Configuration for all of the servers
@@ -262,7 +209,7 @@ namespace KRPC
         /// Default settings for a new server of the protocol, named "Server" and numbered
         /// when a server already has that name
         /// </summary>
-        public Server NewServer (Protocol protocol)
+        public Server NewServer (ProtocolDescriptor protocol)
         {
             var server = new Server (protocol) { Name = "Server" };
             for (var i = 2; servers.Exists (x => x.Name == server.Name); i++)

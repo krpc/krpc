@@ -15,12 +15,6 @@ namespace KRPC.KSA.UI
     /// </summary>
     sealed class MainWindow : ConsoleWindow
     {
-        internal const string ProtobufOverTcpText = "Protobuf over TCP";
-        internal const string ProtobufOverWebSocketsText = "Protobuf over WebSockets";
-        internal const string ProtobufOverSerialIOText = "Protobuf over SerialIO";
-        internal const string ProtobufOverLocalSocketText = "Protobuf over local socket";
-        internal const string JsonOverHttpText = "JSON over HTTP";
-        internal const string GrpcText = "gRPC";
         const string UnknownClientNameText = "<unknown>";
         const string MicrosecondsUnitText = "us";
         const string FramesPerSecondUnitText = "fps";
@@ -67,11 +61,11 @@ namespace KRPC.KSA.UI
                 ConsoleWidgets.Rule ();
             }
             if (ConsoleWidgets.Button ("Add server")) {
-                var server = config.Configuration.NewServer (Protocol.ProtocolBuffersOverTCP);
+                var server = config.Configuration.NewServer (Configuration.Protocols [0]);
                 config.Configuration.Servers.Add (server);
                 config.Configuration.ExpandedServers.Add (server.Id);
                 config.Save ();
-                core.Add (addon.CreateServer (server));
+                core.Add (server.Create ());
             }
             if (Errors.Count > 0) {
                 ConsoleWidgets.Rule ();
@@ -142,10 +136,11 @@ namespace KRPC.KSA.UI
             if (edit != null) {
                 edit.Draw ();
             } else if (expanded) {
-                ConsoleWidgets.Readout ("Protocol", ProtocolName (server.Protocol));
+                var protocol = Configuration.GetProtocol (server.Protocol);
+                ConsoleWidgets.Readout ("Protocol", protocol.DisplayName);
                 DrawServerInfoLines (server.Address);
-                if (server.Protocol == Protocol.ProtocolBuffersOverWebsockets || server.Protocol == Protocol.JSONOverHTTP)
-                    ConsoleWidgets.Readout ("Origins", AllowedOriginsText (server));
+                if (protocol.AllowedOriginsKey != null)
+                    ConsoleWidgets.Readout ("Origins", protocol.AllowedOriginsText (config.Configuration.GetServer (server.Id).Settings));
                 DrawServerInfoLines (server.Info);
                 DrawClients (server);
             }
@@ -166,7 +161,7 @@ namespace KRPC.KSA.UI
                     var newServer = edit.Save (Errors);
                     if (newServer != null) {
                         try {
-                            core.Replace (addon.CreateServer (newServer));
+                            core.Replace (newServer.Create ());
                             editServers.Remove (server.Id);
                             config.Configuration.ReplaceServer (newServer);
                             config.Save ();
@@ -198,36 +193,6 @@ namespace KRPC.KSA.UI
             }
             ImGui.EndDisabled ();
             ImGui.PopID ();
-        }
-
-        internal static string ProtocolName (Protocol protocol)
-        {
-            switch (protocol) {
-            case Protocol.ProtocolBuffersOverTCP:
-                return ProtobufOverTcpText;
-            case Protocol.ProtocolBuffersOverWebsockets:
-                return ProtobufOverWebSocketsText;
-            case Protocol.ProtocolBuffersOverLocalSocket:
-                return ProtobufOverLocalSocketText;
-            case Protocol.JSONOverHTTP:
-                return JsonOverHttpText;
-            case ConfigurationFile.GrpcProtocol:
-                return GrpcText;
-            default:
-                return ProtobufOverSerialIOText;
-            }
-        }
-
-        // The origins a WebSockets or HTTP server allows, from its saved settings
-        string AllowedOriginsText (Server.Server server)
-        {
-            var key = Configuration.Server.SettingsPrefix (server.Protocol) + "allowed_origins";
-            if (!config.Configuration.GetServer (server.Id).Settings.TryGetValue (key, out var setting))
-                setting = Configuration.Server.DefaultAllowedOrigins (server.Protocol);
-            var origins = new AllowedOrigins (AllowedOrigins.IsValid (setting) ? setting : null);
-            if (!origins.None)
-                return origins.ToString ();
-            return server.Protocol == Protocol.JSONOverHTTP ? "Same origin only" : "No web pages";
         }
 
         // Split a multi-line server detail, such as Server.Address or Server.Info, into

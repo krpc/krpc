@@ -204,7 +204,7 @@ namespace TestServer
                 if (serverType == "protobuf") {
                     tcpServer = new TCPServer (bindAddress, tcpipPort);
                     var messageServer = new KRPC.Server.Delimited.Server (tcpServer);
-                    server = new Server (Guid.NewGuid (), Protocol.ProtocolBuffersOverTCP, "TestServer", messageServer);
+                    server = new Server (Guid.NewGuid (), KRPC.Server.TCP.Protocol.ProtocolId, "TestServer", messageServer);
                 } else if (serverType == "websockets") {
                     websocketsServer = new TCPServer (bindAddress, websocketsPort);
                     KRPC.Server.AllowedOrigins origins;
@@ -215,7 +215,7 @@ namespace TestServer
                         return;
                     }
                     var messageServer = new KRPC.Server.WebSockets.Server (websocketsServer, origins);
-                    server = new Server (Guid.NewGuid (), Protocol.ProtocolBuffersOverWebsockets, "TestServer", messageServer);
+                    server = new Server (Guid.NewGuid (), KRPC.Server.WebSockets.Protocol.ProtocolId, "TestServer", messageServer);
                 } else if (serverType == "http") {
                     httpServer = new TCPServer (bindAddress, httpPort);
                     KRPC.Server.AllowedOrigins origins;
@@ -226,16 +226,16 @@ namespace TestServer
                         return;
                     }
                     var messageServer = new KRPC.Server.HTTP.Server (httpServer, origins);
-                    server = new Server (Guid.NewGuid (), Protocol.JSONOverHTTP, "TestServer", messageServer);
+                    server = new Server (Guid.NewGuid (), KRPC.Server.HTTP.Protocol.ProtocolId, "TestServer", messageServer);
                 } else if (serverType == "serialio") {
                     serialServer = new KRPC.Server.SerialIO.ByteServer (
                         serialioPort, baudRate, dataBits, parity, stopBits, flowControl);
                     var messageServer = new KRPC.Server.SerialIO.Server (serialServer);
-                    server = new Server (Guid.NewGuid (), Protocol.ProtocolBuffersOverSerialIO, "TestServer", messageServer);
+                    server = new Server (Guid.NewGuid (), KRPC.Server.SerialIO.Protocol.ProtocolId, "TestServer", messageServer);
                 } else if (serverType == "localsocket") {
                     socketServer = new KRPC.Server.LocalSocket.LocalSocketServer (localsocketPath);
                     var messageServer = new KRPC.Server.Delimited.Server (socketServer);
-                    server = new Server (Guid.NewGuid (), Protocol.ProtocolBuffersOverLocalSocket, "TestServer", messageServer);
+                    server = new Server (Guid.NewGuid (), KRPC.Server.LocalSocket.Protocol.ProtocolId, "TestServer", messageServer);
                 } else {
                     Logger.WriteLine ("Server type '" + serverType + "' not supported", Logger.Severity.Error);
                     return;

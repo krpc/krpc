@@ -24,11 +24,11 @@ namespace KRPC.KSA.Grpc
     public sealed class GrpcServer : IMessageServer
     {
         /// <summary>
-        /// Create a server core server for gRPC clients.
+        /// Create a server for gRPC clients, listening on the given address and port.
         /// </summary>
-        public static KRPC.Server.Server Create (Guid id, Protocol protocol, string name, IPAddress address, ushort port)
+        public static IMessageServer Create (IPAddress address, ushort port)
         {
-            return new KRPC.Server.Server (id, protocol, name, new GrpcServer (address, port));
+            return new GrpcServer (address, port);
         }
 
         /// <summary>

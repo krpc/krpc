@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Net;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
@@ -40,7 +38,6 @@ namespace KRPC.KSA
         Core core;
         ConfigurationFile config;
         ClientRequestingConnectionEventArgs connectionRequest;
-        GrpcLoadContext grpcContext;
         // Whether the server was updated before the solver step of the current frame
         bool updatedThisFrame;
         double unpausedSpeed = 1.0;
@@ -70,15 +67,13 @@ namespace KRPC.KSA
 
             core = Core.Instance;
             core.Version = typeof (Addon).Assembly.InformationalVersion ();
+            // The protocols give the default settings, so they come before the file
+            Configuration.RegisterBuiltInProtocols ();
+            Configuration.RegisterProtocol (new GrpcProtocol (modDirectory));
             config = new ConfigurationFile (ConfigurationFile.DefaultPath);
             config.Load ();
-            foreach (var server in config.Configuration.Servers) {
-                try {
-                    core.Add (CreateServer (server));
-                } catch (Exception e) {
-                    Logger.WriteLine ("Failed to create server '" + server.Name + "': " + e, Logger.Severity.Error);
-                }
-            }
+            foreach (var server in config.Configuration.CreateServers ())
+                core.Add (server);
             core.OnClientRequestingConnection += OnClientRequestingConnection;
 
             CallContext.GameScene = GameScene.None;
@@ -529,30 +524,6 @@ namespace KRPC.KSA
                     break;
                 }
             };
-        }
-
-        /// <summary>
-        /// Create a server from its settings. Throws an exception if the server is a gRPC
-        /// server and the platform has no ASP.NET Core build in the mod.
-        /// </summary>
-        internal KRPC.Server.Server CreateServer (Configuration.Server config)
-        {
-            return config.Protocol == ConfigurationFile.GrpcProtocol ? CreateGrpcServer (config) : config.Create ();
-        }
-
-        /// <summary>
-        /// Create a gRPC server, from the grpc folder of the mod.
-        /// </summary>
-        KRPC.Server.Server CreateGrpcServer (Configuration.Server config)
-        {
-            grpcContext ??= new GrpcLoadContext (
-                Path.Combine (modDirectory, "grpc"), AssemblyLoadContext.GetLoadContext (typeof (Addon).Assembly));
-            var type = grpcContext.LoadFromAssemblyName (new AssemblyName ("KRPC.KSA.Grpc")).GetType ("KRPC.KSA.Grpc.GrpcServer");
-            var address = IPAddress.Parse (config.Settings.GetValueOrDefault ("grpc_address", IPAddress.Loopback.ToString ()));
-            var port = ushort.Parse (config.Settings.GetValueOrDefault ("grpc_port", "50002"), CultureInfo.InvariantCulture);
-            return (KRPC.Server.Server)type.GetMethod ("Create").Invoke (
-                null, BindingFlags.DoNotWrapExceptions, null,
-                new object [] { config.Id, config.Protocol, config.Name, address, port }, CultureInfo.InvariantCulture);
         }
 
         /// <summary>

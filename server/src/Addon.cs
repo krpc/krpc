@@ -58,8 +58,8 @@ namespace KRPC
                 core = Core.Instance;
                 core.Version = typeof (Addon).Assembly.InformationalVersion ();
                 config = ConfigurationFile.Instance;
-                foreach (var server in config.Configuration.Servers)
-                    core.Add (server.Create ());
+                foreach (var server in config.Configuration.CreateServers ())
+                    core.Add (server);
             }
 
             Service.CallContext.IsPaused = () => IsPaused;

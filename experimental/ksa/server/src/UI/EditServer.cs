@@ -25,15 +25,8 @@ namespace KRPC.KSA.UI
             LocalSocketServer.MaximumPathLength + " bytes";
         const string InvalidOriginsText =
             "Origins must be \"*\", or a comma-separated list of \"localhost\" and origins such as \"http://example.com:8080\"";
-        static readonly Protocol [] Protocols = {
-            Protocol.ProtocolBuffersOverTCP,
-            Protocol.ProtocolBuffersOverWebsockets,
-            Protocol.ProtocolBuffersOverSerialIO,
-            Protocol.ProtocolBuffersOverLocalSocket,
-            Protocol.JSONOverHTTP,
-            ConfigurationFile.GrpcProtocol
-        };
-        static readonly string [] ProtocolNames = Protocols.Select (MainWindow.ProtocolName).ToArray ();
+        static readonly IList<ProtocolDescriptor> Protocols = Configuration.Protocols;
+        static readonly string [] ProtocolNames = Protocols.Select (x => x.DisplayName).ToArray ();
         static readonly string [] ParityOptions = { "None", "Odd", "Even", "Mark", "Space" };
         static readonly string [] StopBitsOptions = { "None", "One", "Two", "OnePointFive" };
         // The setting values, and the names the combo box shows for them
@@ -42,7 +35,7 @@ namespace KRPC.KSA.UI
 
         readonly Guid id;
         readonly List<string> availableAddresses;
-        Protocol protocol;
+        ProtocolDescriptor protocol;
         string name;
         bool manualAddress;
         readonly Dictionary<string, string> settings;
@@ -51,7 +44,7 @@ namespace KRPC.KSA.UI
         {
             id = server.Id;
             name = server.Name;
-            protocol = server.Protocol;
+            protocol = server.Descriptor;
             settings = new Dictionary<string, string> (server.Settings);
 
             var interfaceAddresses = NetworkInformation.LocalIPAddresses.Select (x => x.ToString ()).ToList ();
@@ -74,22 +67,19 @@ namespace KRPC.KSA.UI
         public void Draw ()
         {
             DrawTextRow ("Name", "name", ref name, true);
-            var selected = Array.IndexOf (Protocols, protocol);
+            var selected = Protocols.IndexOf (protocol);
             if (ConsoleWindow.DrawComboRow ("Protocol", "protocol", ProtocolNames, ref selected)) {
                 protocol = Protocols [selected];
                 // Each protocol has its own address setting
                 manualAddress = IsManualAddress ();
             }
 
-            if (Configuration.Server.SettingsPrefix (protocol) != null) {
+            if (protocol is PortProtocol) {
                 DrawAddress ();
-                DrawSettingRow ("Port", Prefix + "port", Configuration.DefaultPort (protocol).ToString (CultureInfo.InvariantCulture), ValidPort, true);
+                DrawSettingRow ("Port", Prefix + "port", protocol.GetSetting (Prefix + "port").Default, ValidPort, true);
                 if (HasOrigins)
-                    DrawSettingRow ("Origins", Prefix + "allowed_origins", Configuration.Server.DefaultAllowedOrigins (protocol), AllowedOrigins.IsValid);
-            } else if (protocol == ConfigurationFile.GrpcProtocol) {
-                DrawAddress ();
-                DrawSettingRow ("Port", Prefix + "port", "50002", ValidPort, true);
-            } else if (protocol == Protocol.ProtocolBuffersOverLocalSocket) {
+                    DrawSettingRow ("Origins", Prefix + "allowed_origins", protocol.GetSetting (Prefix + "allowed_origins").Default, AllowedOrigins.IsValid);
+            } else if (protocol is KRPC.Server.LocalSocket.Protocol) {
                 DrawSettingRow ("Socket", Prefix + "path", LocalSocketServer.DefaultPath (), ValidPath);
             } else {
                 DrawSettingRow ("Port", Prefix + "port", new System.IO.Ports.SerialPort ().PortName, x => x.Length > 0);
@@ -101,26 +91,17 @@ namespace KRPC.KSA.UI
             }
         }
 
-        // The prefix of the protocol's setting keys
+        // The prefix of the protocol's setting keys, e.g. tcpip_
         string Prefix {
             get {
-                var prefix = Configuration.Server.SettingsPrefix (protocol);
-                if (prefix != null)
-                    return prefix;
-                switch (protocol) {
-                case Protocol.ProtocolBuffersOverLocalSocket:
-                    return "localsocket_";
-                case ConfigurationFile.GrpcProtocol:
-                    return "grpc_";
-                default:
-                    return "serialio_";
-                }
+                var key = protocol.Settings [0].Key;
+                return key.Substring (0, key.IndexOf ('_') + 1);
             }
         }
 
         // Whether the protocol takes the origins of the web pages that may connect
         bool HasOrigins {
-            get { return protocol == Protocol.ProtocolBuffersOverWebsockets || protocol == Protocol.JSONOverHTTP; }
+            get { return protocol.AllowedOriginsKey != null; }
         }
 
         void DrawAddress ()
@@ -204,7 +185,7 @@ namespace KRPC.KSA.UI
             errors.Clear ();
             var prefix = Prefix;
             string [] keys;
-            if (Configuration.Server.SettingsPrefix (protocol) != null || protocol == ConfigurationFile.GrpcProtocol) {
+            if (protocol is PortProtocol) {
                 if (!ValidAddress (settings [prefix + "address"]))
                     errors.Add (InvalidAddressText);
                 if (!ValidPort (settings [prefix + "port"]))
@@ -215,7 +196,7 @@ namespace KRPC.KSA.UI
                         errors.Add (InvalidOriginsText);
                     keys = new [] { "address", "port", "allowed_origins" };
                 }
-            } else if (protocol == Protocol.ProtocolBuffersOverLocalSocket) {
+            } else if (protocol is KRPC.Server.LocalSocket.Protocol) {
                 if (!ValidPath (settings [prefix + "path"]))
                     errors.Add (InvalidPathText);
                 keys = new [] { "path" };
@@ -232,7 +213,7 @@ namespace KRPC.KSA.UI
                 return null;
             return new Configuration.Server {
                 Id = id,
-                Protocol = protocol,
+                Protocol = protocol.Id,
                 Name = name,
                 Settings = keys.ToDictionary (x => prefix + x, x => settings [prefix + x])
             };

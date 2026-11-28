@@ -56,7 +56,7 @@ namespace KRPC.UI
         string[] flowControlNames = { "None", "RTS/CTS" };
 
         // Editable fields
-        Protocol protocol;
+        ProtocolDescriptor protocol;
         string name;
         IDictionary<string, string> settings;
         bool manualAddress;
@@ -90,7 +90,7 @@ namespace KRPC.UI
             originsFieldName = "origins " + id;
 
             name = server.Name;
-            protocol = server.Protocol;
+            protocol = server.Descriptor;
             settings = new Dictionary<string,string>(server.Settings);
 
             // Get list of available addresses for drop down
@@ -114,16 +114,13 @@ namespace KRPC.UI
             GUILayout.Label (text, window.labelStyle, GUILayout.Width (labelWidth * GameSettings.UI_SCALE));
         }
 
-        // The prefix of the address and port keys, which differs between TCP/IP, WebSockets and HTTP
-        string SettingsPrefix {
-            get { return Configuration.Server.SettingsPrefix (protocol); }
-        }
+        static readonly string[] protocolNames = Configuration.Protocols.Select (x => x.DisplayName).ToArray ();
 
         public void Draw ()
         {
             GUILayout.BeginHorizontal ();
             DrawFieldLabel (protocolLabelText);
-            var selectedProtocol = (Protocol)GUILayoutExtensions.ComboBox (protocolComboId, (int)protocol, MainWindow.protocolNames, window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle);
+            var selectedProtocol = Configuration.Protocols [GUILayoutExtensions.ComboBox (protocolComboId, Configuration.Protocols.IndexOf (protocol), protocolNames, window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle)];
             GUILayout.EndHorizontal ();
             // Each protocol has its own address setting, and an address the combo box does
             // not list selects "Manual" without the flag
@@ -132,9 +129,9 @@ namespace KRPC.UI
                 manualAddress = false;
             }
 
-            if (SettingsPrefix != null) {
-                var addressKey = SettingsPrefix + "address";
-                var portKey = SettingsPrefix + "port";
+            if (protocol is PortProtocol) {
+                var addressKey = protocol.Settings [0].Key;
+                var portKey = protocol.Settings [1].Key;
                 GUILayout.BeginHorizontal();
                 DrawFieldLabel (addressLabelText);
                 if (!settings.ContainsKey(addressKey))
@@ -175,25 +172,25 @@ namespace KRPC.UI
                 GUILayout.BeginHorizontal();
                 DrawFieldLabel (portLabelText);
                 if (!settings.ContainsKey(portKey))
-                    settings[portKey] = Configuration.DefaultPort (protocol).ToString (CultureInfo.InvariantCulture);
+                    settings[portKey] = protocol.GetSetting (portKey).Default;
                 settings[portKey] = GUILayoutExtensions.FilterDigits (
                     GUILayoutExtensions.ValidatedTextField (settings[portKey], portMaxLength, window.stretchyTextFieldStyle,
                         ValidPort (settings[portKey]), window.errorColor));
                 GUILayout.EndHorizontal();
 
-                if (protocol != Protocol.ProtocolBuffersOverTCP) {
-                    var originsKey = SettingsPrefix + "allowed_origins";
+                if (protocol.AllowedOriginsKey != null) {
+                    var originsKey = protocol.AllowedOriginsKey;
                     GUILayout.BeginHorizontal();
                     DrawFieldLabel (originsLabelText);
                     if (!settings.ContainsKey(originsKey))
-                        settings[originsKey] = Configuration.Server.DefaultAllowedOrigins (protocol);
+                        settings[originsKey] = protocol.GetSetting (originsKey).Default;
                     settings[originsKey] = GUILayoutExtensions.ValidatedScrollingTextField (
                         originsFieldName, settings[originsKey], ref originsScroll,
                         originsMaxLength, window.stretchyTextFieldStyle,
                         KRPC.Server.AllowedOrigins.IsValid (settings[originsKey]), window.errorColor);
                     GUILayout.EndHorizontal();
                 }
-            } else if (protocol == Protocol.ProtocolBuffersOverLocalSocket) {
+            } else if (protocol is KRPC.Server.LocalSocket.Protocol) {
                 GUILayout.BeginHorizontal();
                 DrawFieldLabel (pathLabelText);
                 if (!settings.ContainsKey("localsocket_path"))
@@ -204,14 +201,12 @@ namespace KRPC.UI
                     ValidPath (settings["localsocket_path"]), window.errorColor);
                 GUILayout.EndHorizontal();
             } else {
-                foreach (var setting in Configuration.Server.SerialDefaults)
+                foreach (var setting in protocol.Settings)
                     if (!settings.ContainsKey (setting.Key))
-                        settings [setting.Key] = setting.Value;
+                        settings [setting.Key] = setting.Default;
 
                 GUILayout.BeginHorizontal();
                 DrawFieldLabel (portLabelText);
-                if (!settings.ContainsKey("serialio_port"))
-                    settings["serialio_port"] = new KRPC.IO.Ports.SerialPort ().PortName;
                 settings["serialio_port"] = GUILayoutExtensions.ValidatedScrollingTextField (
                     portNameFieldName, settings["serialio_port"], ref portNameScroll,
                     portNameMaxLength, window.stretchyTextFieldStyle,
@@ -291,24 +286,24 @@ namespace KRPC.UI
         {
             window.Errors.Clear();
             IList<string> allowedKeys = null;
-            if (SettingsPrefix != null)
+            if (protocol is PortProtocol)
             {
-                var addressKey = SettingsPrefix + "address";
-                var portKey = SettingsPrefix + "port";
+                var addressKey = protocol.Settings [0].Key;
+                var portKey = protocol.Settings [1].Key;
                 if (!ValidAddress (settings[addressKey]))
                     window.Errors.Add(invalidAddressText);
                 if (!ValidPort (settings[portKey]))
                     window.Errors.Add(invalidPortText);
                 allowedKeys = new List<string> { addressKey, portKey };
-                if (protocol != Protocol.ProtocolBuffersOverTCP) {
-                    var originsKey = SettingsPrefix + "allowed_origins";
+                if (protocol.AllowedOriginsKey != null) {
+                    var originsKey = protocol.AllowedOriginsKey;
                     string origins;
                     settings.TryGetValue (originsKey, out origins);
                     if (!KRPC.Server.AllowedOrigins.IsValid (origins))
                         window.Errors.Add(invalidOriginsText);
                     allowedKeys.Add (originsKey);
                 }
-            } else if (protocol == Protocol.ProtocolBuffersOverLocalSocket) {
+            } else if (protocol is KRPC.Server.LocalSocket.Protocol) {
                 if (!ValidPath (settings["localsocket_path"]))
                     window.Errors.Add(invalidPathText);
                 allowedKeys = new List<string> { "localsocket_path" };
@@ -330,7 +325,7 @@ namespace KRPC.UI
                 return null;
             return new Configuration.Server {
                 Id = id,
-                Protocol = protocol,
+                Protocol = protocol.Id,
                 Name = name,
                 Settings = new Dictionary<string, string>(settings)
             };

@@ -19,7 +19,7 @@ namespace KRPC.Server
         /// <summary>
         /// Protocol of the server.
         /// </summary>
-        public Protocol Protocol { get; private set; }
+        public string Protocol { get; private set; }
 
         /// <summary>
         /// Name of the server.
@@ -46,7 +46,7 @@ namespace KRPC.Server
         /// <summary>
         /// Construct a server, from a message server instance.
         /// </summary>
-        public Server (Guid id, Protocol protocol, string name, IMessageServer innerServer)
+        public Server (Guid id, string protocol, string name, IMessageServer innerServer)
         {
             Id = id;
             Protocol = protocol;

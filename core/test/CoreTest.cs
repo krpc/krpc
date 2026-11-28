@@ -33,7 +33,7 @@ namespace KRPC.Test
                     messageServer.Raise (x => x.OnStopped += null, EventArgs.Empty);
                 });
                 Server = new KRPC.Server.Server (
-                    Guid.NewGuid (), Protocol.ProtocolBuffersOverTCP, "TestServer",
+                    Guid.NewGuid (), KRPC.Server.TCP.Protocol.ProtocolId, "TestServer",
                     messageServer.Object);
             }
 
