@@ -19,7 +19,7 @@ namespace KRPC.Test
         [OneTimeSetUp]
         public void RegisterProtocols ()
         {
-            Configuration.RegisterBuiltInProtocols ();
+            Configuration.ResetProtocols ();
         }
 
         [Test]
@@ -113,6 +113,44 @@ namespace KRPC.Test
             Configuration.RegisterProtocol (protocol);
             Assert.AreEqual (count, Configuration.Protocols.Count);
             Assert.AreSame (protocol, Configuration.GetProtocol ("ProtocolBuffersOverTCP"));
+        }
+
+        [KRPCProtocol]
+        public sealed class ModProtocol : ProtocolDescriptor
+        {
+            public override string Id {
+                get { return "TestModProtocol"; }
+            }
+
+            public override string DisplayName {
+                get { return "Test mod protocol"; }
+            }
+
+            public override string Name {
+                get { return "Test Server"; }
+            }
+
+            public override IList<Setting> Settings {
+                get { return new List<Setting> (); }
+            }
+
+            public override IMessageServer Create (IDictionary<string, string> settings)
+            {
+                throw new NotSupportedException ();
+            }
+        }
+
+        [Test]
+        public void CompleteRegistrationAddsModProtocols ()
+        {
+            try {
+                Configuration.CompleteProtocolRegistration ();
+                Assert.IsInstanceOf<ModProtocol> (Configuration.GetProtocol ("TestModProtocol"));
+                // A protocol registered after the settings loaded would leave its servers unavailable
+                Assert.Throws<InvalidOperationException> (() => Configuration.RegisterProtocol (new KRPC.Server.TCP.Protocol ()));
+            } finally {
+                Configuration.ResetProtocols ();
+            }
         }
 
         [Test]

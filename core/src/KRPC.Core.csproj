@@ -70,6 +70,7 @@
     <Compile Include="Server\IMessageStream.cs" />
     <Compile Include="Server\IServer.cs" />
     <Compile Include="Server\IStream.cs" />
+    <Compile Include="Server\KRPCProtocolAttribute.cs" />
     <Compile Include="Server\Message\MalformedRequestException.cs" />
     <Compile Include="Server\Message\NoRequestException.cs" />
     <Compile Include="Server\Message\Client.cs" />
@@ -129,6 +130,7 @@
     <Compile Include="Server\TCP\PortProtocol.cs" />
     <Compile Include="Server\TCP\Protocol.cs" />
     <Compile Include="Server\TCP\TCPServer.cs" />
+    <Compile Include="Server\Transport\ServerCore.cs" />
     <Compile Include="Server\WebSockets\Connection.cs" />
     <Compile Include="Server\WebSockets\ConnectionRequest.cs" />
     <Compile Include="Server\WebSockets\Frame.cs" />

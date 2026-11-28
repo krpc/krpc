@@ -32,6 +32,11 @@ namespace KRPC.Service.Scanner
         public string MemberName { get; private set; }
 
         /// <summary>
+        /// The name of the service the procedure is in.
+        /// </summary>
+        public string Service { get; private set; }
+
+        /// <summary>
         /// Name of the procedure including the service it is in.
         /// I.e. ServiceName.ProcedureName
         /// </summary>
@@ -101,6 +106,7 @@ namespace KRPC.Service.Scanner
             ClassName = className;
             MemberName = memberName;
             Name = EncodeName (kind, className, memberName);
+            Service = serviceName;
             FullyQualifiedName = serviceName + "." + Name;
             Id = TypeUtils.GetId (Name, id);
             Documentation = DocumentationUtils.ResolveCrefs (documentation);

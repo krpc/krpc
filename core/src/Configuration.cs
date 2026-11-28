@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using KRPC.Server;
+using KRPC.Utils;
 using Logger = KRPC.Utils.Logger;
 
 namespace KRPC
@@ -47,14 +48,20 @@ namespace KRPC
 
         static readonly List<ProtocolDescriptor> protocols = new List<ProtocolDescriptor> ();
         static readonly IList<ProtocolDescriptor> readOnlyProtocols = protocols.AsReadOnly ();
+        static bool protocolsComplete;
 
         /// <summary>
         /// Add a protocol the game's servers can use, or replace the protocol with its id.
         /// A game registers its protocols before it loads its settings, as a protocol gives
-        /// the default settings of its servers.
+        /// the default settings of its servers. Throws an exception after
+        /// <see cref="CompleteProtocolRegistration"/>.
         /// </summary>
         public static void RegisterProtocol (ProtocolDescriptor protocol)
         {
+            if (protocolsComplete)
+                throw new InvalidOperationException (
+                    "The protocol " + protocol.Id + " was registered after the settings loaded. " +
+                    "Mark the protocol with KRPCProtocol, so the game registers it in time");
             var index = protocols.FindIndex (x => x.Id == protocol.Id);
             if (index >= 0)
                 protocols [index] = protocol;
@@ -73,6 +80,41 @@ namespace KRPC
             RegisterProtocol (new KRPC.Server.SerialIO.Protocol ());
             RegisterProtocol (new KRPC.Server.LocalSocket.Protocol ());
             RegisterProtocol (new KRPC.Server.HTTP.Protocol ());
+        }
+
+        /// <summary>
+        /// Register the protocols that mods mark with <see cref="KRPCProtocolAttribute"/>,
+        /// and end registration. A game calls it just before it loads its settings. A protocol
+        /// that cannot be created is left out, and the problem is logged.
+        /// </summary>
+        public static void CompleteProtocolRegistration ()
+        {
+            foreach (var type in Reflection.GetTypesWith<KRPCProtocolAttribute> ()) {
+                if (!typeof (ProtocolDescriptor).IsAssignableFrom (type) || type.IsAbstract || type.GetConstructor (Type.EmptyTypes) == null) {
+                    Logger.WriteLine ("The protocol " + type + " is not a ProtocolDescriptor with a public parameterless constructor", Logger.Severity.Error);
+                    continue;
+                }
+                try {
+                    var protocol = (ProtocolDescriptor)Activator.CreateInstance (type);
+                    if (GetProtocol (protocol.Id) != null)
+                        Logger.WriteLine ("The protocol " + type + " replaces the protocol " + protocol.Id, Logger.Severity.Warning);
+                    RegisterProtocol (protocol);
+                } catch (Exception e) {
+                    var error = e is System.Reflection.TargetInvocationException && e.InnerException != null ? e.InnerException : e;
+                    Logger.WriteLine ("Failed to create the protocol " + type + ": " + error, Logger.Severity.Error);
+                }
+            }
+            protocolsComplete = true;
+        }
+
+        /// <summary>
+        /// Return the registry to the built-in protocols, open for registration, for the tests.
+        /// </summary>
+        internal static void ResetProtocols ()
+        {
+            protocols.Clear ();
+            protocolsComplete = false;
+            RegisterBuiltInProtocols ();
         }
 
         /// <summary>

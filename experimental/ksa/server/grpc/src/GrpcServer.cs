@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Net;
 using Grpc.AspNetCore.Server.Model;
 using KRPC.Server;
+using KRPC.Server.Transport;
 using KRPC.Service.Messages;
 using KRPC.Utils;
 using Microsoft.AspNetCore.Builder;
@@ -205,7 +206,7 @@ namespace KRPC.KSA.Grpc
             if (connections.TryRemove (connectionId, out var client)) {
                 client.Disconnect ();
                 disconnecting.Enqueue (client);
-                Arrivals.Set ();
+                ServerCore.Wake ();
             }
         }
 
@@ -216,7 +217,7 @@ namespace KRPC.KSA.Grpc
         {
             client.End ();
             disconnecting.Enqueue (client);
-            Arrivals.Set ();
+            ServerCore.Wake ();
         }
 
         /// <summary>

@@ -74,6 +74,7 @@
     <Compile Include="Server\TCP\AssumptionsTest.cs" />
     <Compile Include="Server\TCP\NetworkInformationTest.cs" />
     <Compile Include="Server\TCP\TCPServerTest.cs" />
+    <Compile Include="Server\Transport\ServerCoreTest.cs" />
     <Compile Include="Server\TestClient.cs" />
     <Compile Include="Server\TestStream.cs" />
     <Compile Include="Server\WebSockets\FrameTest.cs" />

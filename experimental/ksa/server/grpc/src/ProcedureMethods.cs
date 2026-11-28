@@ -3,6 +3,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Grpc.AspNetCore.Server.Model;
 using Grpc.Core;
+using KRPC.Server.Transport;
 using KRPC.Service;
 using KRPC.Service.Messages;
 using KRPC.Service.Scanner;
@@ -42,7 +43,7 @@ namespace KRPC.KSA.Grpc
         public void OnServiceMethodDiscovery (ServiceMethodProviderContext<Service> context)
         {
             Count = 0;
-            foreach (var service in KRPC.Service.Services.Instance.Signatures.Values) {
+            foreach (var service in ServerCore.Services) {
                 // The KRPC service's streams, events and expressions have no unary form
                 if (service.Name == "KRPC")
                     continue;

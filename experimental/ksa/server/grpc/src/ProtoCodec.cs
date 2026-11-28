@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Google.Protobuf;
+using KRPC.Server.Transport;
 using KRPC.Service;
 using KRPC.Service.Messages;
 using KRPC.Service.Scanner;
@@ -45,16 +46,9 @@ namespace KRPC.KSA.Grpc
             public ByteString Bytes { get; }
         }
 
-        /// <summary>
-        /// The structures of every service, by their types.
-        /// </summary>
-        static readonly Lazy<Dictionary<Type, StructSignature>> structs = new Lazy<Dictionary<Type, StructSignature>> (
-            () => KRPC.Service.Services.Instance.Signatures.Values
-                .SelectMany (x => x.Structs.Values).ToDictionary (x => x.UnderlyingType));
-
         static StructSignature Struct (TypeSpec spec)
         {
-            return structs.Value [spec.Type];
+            return ServerCore.Struct (spec.Type);
         }
 
         static PropertyInfo Property (StructSignature signature, StructFieldSignature field)
@@ -103,7 +97,7 @@ namespace KRPC.KSA.Grpc
             case TypeKind.Struct:
                 // A structure's fields are the fields of its own message, as a request's are
                 return (topLevel || !spec.Nullable) &&
-                    structs.Value.ContainsKey (spec.Type) && Struct (spec).Fields.All (x => IsSupported (x.Spec, true));
+                    Struct (spec) is { } signature && signature.Fields.All (x => IsSupported (x.Spec, true));
             case TypeKind.List:
             case TypeKind.Set:
                 return !spec.Nullable && IsElement (spec.Types [0]);
@@ -163,10 +157,7 @@ namespace KRPC.KSA.Grpc
         public static Request DecodeRequest (ProcedureSignature procedure, byte[] message)
         {
             var fields = ReadFields (ByteString.CopyFrom (message));
-            var service = procedure.FullyQualifiedName.Substring (
-                0, procedure.FullyQualifiedName.Length - procedure.Name.Length - 1);
-            var call = new ProcedureCall (service, procedure.Name);
-            call.CachedSignature = procedure;
+            var call = new ProcedureCall (procedure);
             for (int i = 0; i < procedure.Parameters.Count; i++) {
                 var parameter = procedure.Parameters [i];
                 if (!fields.TryGetValue (i + 1, out var raws)) {
@@ -255,7 +246,7 @@ namespace KRPC.KSA.Grpc
                 output.WriteBytes (ByteString.CopyFrom ((byte[])value));
                 break;
             case TypeKind.Class:
-                var id = value == null ? 0 : ObjectStore.Instance.AddInstance (value);
+                var id = value == null ? 0 : ServerCore.AddObject (value);
                 WriteMessageField (output, field, message => {
                     if (id != 0) {
                         message.WriteTag (1, WireType.Varint);
@@ -452,7 +443,7 @@ namespace KRPC.KSA.Grpc
                 Expect (raw, WireType.LengthDelimited, spec);
                 var idField = Field (ReadFields (raw.Bytes), 1);
                 var id = idField == null ? 0 : idField [idField.Count - 1].Number;
-                return id == 0 ? null : ObjectStore.Instance.GetInstance (id);
+                return id == 0 ? null : ServerCore.GetObject (id);
             case TypeKind.Tuple:
                 Expect (raw, WireType.LengthDelimited, spec);
                 var fields = ReadFields (raw.Bytes);

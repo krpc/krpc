@@ -13,6 +13,11 @@ namespace KRPC.Service
     sealed class Services
     {
         internal IDictionary<string, ServiceSignature> Signatures { get; private set; }
+
+        /// <summary>
+        /// The structures of every service, by their types.
+        /// </summary>
+        internal IDictionary<Type, StructSignature> StructsByType { get; private set; }
         internal IDictionary<uint, ServiceSignature> ServicesById { get; private set; }
         internal IDictionary<string, IDictionary<uint, ProcedureSignature>> ProceduresById { get; private set; }
         internal IDictionary<Type, Type> MappedExceptionTypes { get; private set; }
@@ -49,6 +54,7 @@ namespace KRPC.Service
                 Logger.WriteLine (error, Logger.Severity.Error);
             foreach (var warning in warnings)
                 Logger.WriteLine (warning, Logger.Severity.Warning);
+            StructsByType = Signatures.Values.SelectMany (x => x.Structs.Values).ToDictionary (x => x.UnderlyingType);
             ServicesById = new Dictionary<uint, ServiceSignature> ();
             ProceduresById = new Dictionary<string, IDictionary<uint, ProcedureSignature>> ();
             foreach (var service in Signatures.Values) {
