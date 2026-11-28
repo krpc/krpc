@@ -75,6 +75,24 @@ namespace KRPC.Server
         }
 
         /// <summary>
+        /// The value of each setting, or its default when the settings leave it out. A key
+        /// that is not a setting of the protocol is left out.
+        /// </summary>
+        public IDictionary<string, string> Values (IDictionary<string, string> settings)
+        {
+            return Settings.ToDictionary (x => x.Key, x => settings.GetValueOrDefault (x.Key, x.Default));
+        }
+
+        /// <summary>
+        /// The error text of each setting whose value is not valid.
+        /// </summary>
+        public IList<string> Errors (IDictionary<string, string> settings)
+        {
+            return Settings.Where (x => !x.IsValid (settings.GetValueOrDefault (x.Key, x.Default)))
+                .Select (x => x.ErrorText).ToList ();
+        }
+
+        /// <summary>
         /// The default value of each setting.
         /// </summary>
         public IDictionary<string, string> Defaults ()

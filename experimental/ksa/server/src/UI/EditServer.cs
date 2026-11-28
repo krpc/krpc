@@ -1,11 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
-using System.Net;
-using Brutal.ImGuiApi;
 using KRPC.Server;
-using KRPC.Server.LocalSocket;
 using KRPC.Server.TCP;
 using KSA;
 
@@ -16,28 +12,15 @@ namespace KRPC.KSA.UI
     /// </summary>
     sealed class EditServer
     {
-        const string LocalhostText = "localhost";
-        const string AnyText = "Any";
-        const string ManualText = "Manual";
-        const string InvalidAddressText = "Invalid IP address. Must be in dot-decimal notation, e.g. \"192.168.1.0\"";
-        static readonly string InvalidPathText =
-            "Socket path must not be empty, and must take at most " +
-            LocalSocketServer.MaximumPathLength + " bytes";
-        const string InvalidOriginsText =
-            "Origins must be \"*\", or a comma-separated list of \"localhost\" and origins such as \"http://example.com:8080\"";
         static readonly IList<ProtocolDescriptor> Protocols = Configuration.Protocols;
         static readonly string [] ProtocolNames = Protocols.Select (x => x.DisplayName).ToArray ();
-        static readonly string [] ParityOptions = { "None", "Odd", "Even", "Mark", "Space" };
-        static readonly string [] StopBitsOptions = { "None", "One", "Two", "OnePointFive" };
-        // The setting values, and the names the combo box shows for them
-        static readonly string [] FlowControlOptions = { "None", "RequestToSend" };
-        static readonly string [] FlowControlNames = { "None", "RTS/CTS" };
 
         readonly Guid id;
-        readonly List<string> availableAddresses;
+        readonly AddressChoices addressChoices = new AddressChoices ();
         ProtocolDescriptor protocol;
         string name;
-        bool manualAddress;
+        // The keys of the address settings entered by hand
+        readonly HashSet<string> manualAddresses = new HashSet<string> ();
         readonly Dictionary<string, string> settings;
 
         public EditServer (Configuration.Server server)
@@ -46,135 +29,46 @@ namespace KRPC.KSA.UI
             name = server.Name;
             protocol = server.Descriptor;
             settings = new Dictionary<string, string> (server.Settings);
-
-            var interfaceAddresses = NetworkInformation.LocalIPAddresses.Select (x => x.ToString ()).ToList ();
-            interfaceAddresses.Remove (IPAddress.Loopback.ToString ());
-            interfaceAddresses.Remove (IPAddress.Any.ToString ());
-            availableAddresses = new List<string> { LocalhostText, AnyText };
-            availableAddresses.AddRange (interfaceAddresses);
-            availableAddresses.Add (ManualText);
-            manualAddress = IsManualAddress ();
-        }
-
-        // Whether the address of the protocol is one the address combo box does not list
-        bool IsManualAddress ()
-        {
-            var address = settings.GetValueOrDefault (Prefix + "address", IPAddress.Loopback.ToString ());
-            return !availableAddresses.Contains (address) && address != IPAddress.Loopback.ToString () &&
-                address != IPAddress.Any.ToString ();
         }
 
         public void Draw ()
         {
-            DrawTextRow ("Name", "name", ref name, true);
+            ConsoleWindow.DrawTextRow ("Name", "name", ref name, false, false);
             var selected = Protocols.IndexOf (protocol);
-            if (ConsoleWindow.DrawComboRow ("Protocol", "protocol", ProtocolNames, ref selected)) {
+            if (ConsoleWindow.DrawComboRow ("Protocol", "protocol", ProtocolNames, ref selected))
                 protocol = Protocols [selected];
-                // Each protocol has its own address setting
-                manualAddress = IsManualAddress ();
-            }
-
-            if (protocol is PortProtocol) {
-                DrawAddress ();
-                DrawSettingRow ("Port", Prefix + "port", protocol.GetSetting (Prefix + "port").Default, ValidPort, true);
-                if (HasOrigins)
-                    DrawSettingRow ("Origins", Prefix + "allowed_origins", protocol.GetSetting (Prefix + "allowed_origins").Default, AllowedOrigins.IsValid);
-            } else if (protocol is KRPC.Server.LocalSocket.Protocol) {
-                DrawSettingRow ("Socket", Prefix + "path", LocalSocketServer.DefaultPath (), ValidPath);
-            } else {
-                DrawSettingRow ("Port", Prefix + "port", new System.IO.Ports.SerialPort ().PortName, x => x.Length > 0);
-                DrawSettingRow ("Baud rate", Prefix + "baud_rate", "9600", ValidBaudRate, true);
-                DrawSettingRow ("Data bits", Prefix + "data_bits", "8", ValidDataBits, true);
-                DrawOptionRow ("Parity", Prefix + "parity", "None", ParityOptions);
-                DrawOptionRow ("Stop bits", Prefix + "stop_bits", "One", StopBitsOptions);
-                DrawOptionRow ("Flow control", Prefix + "flow_control", "None", FlowControlOptions, FlowControlNames);
+            foreach (var setting in protocol.Settings) {
+                var value = settings.GetValueOrDefault (setting.Key, setting.Default);
+                switch (setting.Kind) {
+                case SettingKind.Address:
+                    value = DrawAddress (setting, value);
+                    break;
+                case SettingKind.Choice:
+                    var option = Math.Max (0, setting.Options.IndexOf (value));
+                    ConsoleWindow.DrawComboRow (setting.Label, setting.Key, setting.OptionNames, ref option);
+                    value = setting.Options [option];
+                    break;
+                default:
+                    ConsoleWindow.DrawTextRow (setting.Label, setting.Key, ref value, !setting.IsValid (value), setting.Kind == SettingKind.Integer);
+                    break;
+                }
+                settings [setting.Key] = value;
             }
         }
 
-        // The prefix of the protocol's setting keys, e.g. tcpip_
-        string Prefix {
-            get {
-                var key = protocol.Settings [0].Key;
-                return key.Substring (0, key.IndexOf ('_') + 1);
+        string DrawAddress (Setting setting, string address)
+        {
+            var selected = manualAddresses.Contains (setting.Key) ? addressChoices.Manual : addressChoices.IndexOf (address);
+            var changed = ConsoleWindow.DrawComboRow (setting.Label, setting.Key, addressChoices.Names, ref selected);
+            var listed = addressChoices.Address (selected);
+            if (listed == null) {
+                manualAddresses.Add (setting.Key);
+                ConsoleWindow.DrawTextRow ("Manual " + setting.Label.ToLowerInvariant (), "manual_" + setting.Key, ref address, !setting.IsValid (address), false);
+            } else if (changed) {
+                manualAddresses.Remove (setting.Key);
+                address = listed;
             }
-        }
-
-        // Whether the protocol takes the origins of the web pages that may connect
-        bool HasOrigins {
-            get { return protocol.AllowedOriginsKey != null; }
-        }
-
-        void DrawAddress ()
-        {
-            var address = settings.GetValueOrDefault (Prefix + "address", IPAddress.Loopback.ToString ());
-            int selected;
-            if (!manualAddress && address == IPAddress.Loopback.ToString ())
-                selected = 0;
-            else if (!manualAddress && address == IPAddress.Any.ToString ())
-                selected = 1;
-            else if (!manualAddress && availableAddresses.Contains (address))
-                selected = availableAddresses.IndexOf (address);
-            else
-                selected = availableAddresses.Count - 1;
-            if (ConsoleWindow.DrawComboRow ("Address", "address", availableAddresses, ref selected)) {
-                manualAddress = selected == availableAddresses.Count - 1;
-                if (selected == 0)
-                    address = IPAddress.Loopback.ToString ();
-                else if (selected == 1)
-                    address = IPAddress.Any.ToString ();
-                else if (!manualAddress)
-                    address = availableAddresses [selected];
-            }
-            if (manualAddress)
-                DrawTextRow ("Manual address", "manual_address", ref address, ValidAddress (address));
-            settings [Prefix + "address"] = address;
-        }
-
-        void DrawSettingRow (string label, string key, string defaultValue, Func<string, bool> valid, bool number = false)
-        {
-            if (!settings.TryGetValue (key, out var value))
-                value = defaultValue;
-            DrawTextRow (label, key, ref value, valid (value), number);
-            settings [key] = value;
-        }
-
-        void DrawOptionRow (string label, string key, string defaultValue, IList<string> options, IList<string> names = null)
-        {
-            var selected = Math.Max (0, options.IndexOf (settings.GetValueOrDefault (key, defaultValue)));
-            ConsoleWindow.DrawComboRow (label, key, names ?? options, ref selected);
-            settings [key] = options [selected];
-        }
-
-        static void DrawTextRow (string label, string id, ref string value, bool valid, bool number = false)
-        {
-            ConsoleWindow.DrawTextRow (label, id, ref value, !valid, number);
-        }
-
-        static bool ValidAddress (string value)
-        {
-            return IPAddress.TryParse (value, out _);
-        }
-
-        static bool ValidPort (string value)
-        {
-            return ushort.TryParse (value, NumberStyles.None, CultureInfo.InvariantCulture, out _);
-        }
-
-        static bool ValidPath (string value)
-        {
-            // The limit is on the bytes the path takes in a socket address
-            return value.Length > 0 && LocalSocketServer.PathLength (value) <= LocalSocketServer.MaximumPathLength;
-        }
-
-        static bool ValidBaudRate (string value)
-        {
-            return uint.TryParse (value, NumberStyles.None, CultureInfo.InvariantCulture, out _);
-        }
-
-        static bool ValidDataBits (string value)
-        {
-            return ushort.TryParse (value, NumberStyles.None, CultureInfo.InvariantCulture, out var dataBits) &&
-                dataBits >= 5 && dataBits <= 8;
+            return address;
         }
 
         /// <summary>
@@ -183,39 +77,15 @@ namespace KRPC.KSA.UI
         public Configuration.Server Save (IList<string> errors)
         {
             errors.Clear ();
-            var prefix = Prefix;
-            string [] keys;
-            if (protocol is PortProtocol) {
-                if (!ValidAddress (settings [prefix + "address"]))
-                    errors.Add (InvalidAddressText);
-                if (!ValidPort (settings [prefix + "port"]))
-                    errors.Add ("Port must be between 0 and 65535");
-                keys = new [] { "address", "port" };
-                if (HasOrigins) {
-                    if (!AllowedOrigins.IsValid (settings [prefix + "allowed_origins"]))
-                        errors.Add (InvalidOriginsText);
-                    keys = new [] { "address", "port", "allowed_origins" };
-                }
-            } else if (protocol is KRPC.Server.LocalSocket.Protocol) {
-                if (!ValidPath (settings [prefix + "path"]))
-                    errors.Add (InvalidPathText);
-                keys = new [] { "path" };
-            } else {
-                if (settings [prefix + "port"].Length == 0)
-                    errors.Add ("Port name is empty");
-                if (!ValidBaudRate (settings [prefix + "baud_rate"]))
-                    errors.Add ("Baud rate is not an integer");
-                if (!ValidDataBits (settings [prefix + "data_bits"]))
-                    errors.Add ("Data bits must be between 5 and 8 inclusive");
-                keys = new [] { "port", "baud_rate", "data_bits", "parity", "stop_bits", "flow_control" };
-            }
+            foreach (var error in protocol.Errors (settings))
+                errors.Add (error);
             if (errors.Count > 0)
                 return null;
             return new Configuration.Server {
                 Id = id,
                 Protocol = protocol.Id,
                 Name = name,
-                Settings = keys.ToDictionary (x => prefix + x, x => settings [prefix + x])
+                Settings = protocol.Values (settings)
             };
         }
     }

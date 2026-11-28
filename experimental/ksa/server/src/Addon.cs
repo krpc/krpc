@@ -109,11 +109,7 @@ namespace KRPC.KSA
 
             if (config.Configuration.AutoStartServers) {
                 Logger.WriteLine ("Auto-starting server");
-                try {
-                    core.StartAll ();
-                } catch (ServerException e) {
-                    Logger.WriteLine ("Failed to auto-start servers: " + e, Logger.Severity.Error);
-                }
+                StartAllServers ();
             }
 
             CheckGameVersion ();
@@ -162,6 +158,24 @@ namespace KRPC.KSA
         /// The kRPC window, created on the first UI frame.
         /// </summary>
         internal MainWindow MainWindow { get; private set; }
+
+        /// <summary>
+        /// Errors from the last start of each server or save of its settings, by server id.
+        /// </summary>
+        internal Dictionary<Guid, List<string>> Errors { get; } = new Dictionary<Guid, List<string>> ();
+
+        /// <summary>
+        /// The errors of a server, added to <see cref="Errors"/> when it has none.
+        /// </summary>
+        internal List<string> ServerErrors (Guid id)
+        {
+            if (!Errors.TryGetValue (id, out var errors)) {
+                errors = new List<string> ();
+                Errors [id] = errors;
+            }
+            return errors;
+        }
+
 
         /// <summary>
         /// The server statistics window, created on the first UI frame.
@@ -214,8 +228,8 @@ namespace KRPC.KSA
             try {
                 server.Start ();
             } catch (ServerException e) {
-                Logger.WriteLine ("Server exception: " + e.Message, Logger.Severity.Error);
-                MainWindow?.Errors.Add (e.Message);
+                Logger.WriteLine ("Failed to start server '" + server.Name + "': " + e.Message, Logger.Severity.Error);
+                ServerErrors (server.Id).Add (e.Message);
             }
         }
 
@@ -234,7 +248,7 @@ namespace KRPC.KSA
         /// </summary>
         internal void StartAllServers ()
         {
-            MainWindow?.Errors.Clear ();
+            Errors.Clear ();
             foreach (var server in core.Servers) {
                 if (!server.Running)
                     StartServer (server);

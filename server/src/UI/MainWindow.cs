@@ -21,7 +21,10 @@ namespace KRPC.UI
 
         public ClientDisconnectDialog ClientDisconnectDialog { get; set; }
 
-        public List<string> Errors { get; private set; }
+        /// <summary>
+        /// Errors from the last start of each server or save of its settings, by server id.
+        /// </summary>
+        public Dictionary<Guid, IList<string>> Errors { get; } = new Dictionary<Guid, IList<string>> ();
 
         public event EventHandler<ServerEventArgs> OnStartServerPressed;
         public event EventHandler<ServerEventArgs> OnStopServerPressed;
@@ -151,7 +154,6 @@ namespace KRPC.UI
             comboOptionsStyle = GUILayoutExtensions.ComboOptionsStyle ();
             comboOptionStyle = GUILayoutExtensions.ComboOptionStyle ();
 
-            Errors = new List<string> ();
             ShowRateSettings ();
             tickHoldTimeout = config.Configuration.TickHoldTimeout.ToString (CultureInfo.CurrentCulture);
         }
@@ -200,22 +202,19 @@ namespace KRPC.UI
             DrawStartServer();
             GUILayoutExtensions.Separator(separatorStyle);
 
-            var servers = core.Servers.ToList();
-            foreach (var server in servers) {
-                DrawServer(server);
+            // The servers in the order of the configuration, which lists the unavailable ones too
+            var servers = core.Servers.ToDictionary (x => x.Id);
+            foreach (var saved in config.Configuration.Servers.ToList ()) {
+                Server.Server server;
+                if (servers.TryGetValue (saved.Id, out server))
+                    DrawServer (server);
+                else
+                    DrawUnavailableServer (saved);
                 GUILayoutExtensions.Separator(separatorStyle);
             }
 
             DrawAddServer();
             GUILayoutExtensions.Separator(separatorStyle);
-
-            if (Errors.Any()) {
-                foreach (var error in Errors) {
-                    GUILayout.Label(error, errorLabelStyle);
-                    rows++;
-                }
-                GUILayoutExtensions.Separator(separatorStyle);
-            }
 
             DrawAdvancedServerOptions();
             DrawShowInfoWindow();
@@ -249,48 +248,10 @@ namespace KRPC.UI
         {
             var running = server.Running;
             var editingServer = editServers.ContainsKey (server.Id);
-            var expandedServers = config.Configuration.ExpandedServers;
-            var expanded = expandedServers.Contains (server.Id);
-
-            GUILayout.BeginHorizontal ();
-            var icons = Icons.Instance;
-            // Vertically center the expand/collapse arrow in the row. It is shorter than
-            // the activity light and name, and would otherwise sit at the top. A fixed top
-            // space keeps the column from grabbing the window's spare height and pushing
-            // the arrow onto its own line
-            GUILayout.BeginVertical (GUILayout.Width (20));
-            GUILayout.Space (Mathf.Max (0f, (Style.lineHeight - 16f) / 2f));
-            GUILayout.Label (new GUIContent (expanded ? icons.ButtonCollapse : icons.ButtonExpand, expanded ? "Collapse" : "Expand"),
-                expandStyle, GUILayout.MaxWidth (20), GUILayout.MaxHeight (20));
-            GUILayout.EndVertical ();
-            GUILayoutExtensions.Light (running, lightStyle);
-            if (!editingServer)
-                GUILayout.Label (server.Name, labelStyle);
-            else
-                editServers [server.Id].DrawName ();
-            // An HTTP server's requests share one internal client, so it lists no clients
             var protocol = Configuration.GetProtocol (server.Protocol);
             var listsClients = protocol.ListsClients;
             var clients = listsClients ? server.Clients.Count () : 0;
-            if (clients > 0) {
-                GUILayout.FlexibleSpace ();
-                GUILayout.Label (clients.ToString (CultureInfo.CurrentCulture) + (clients == 1 ? " client" : " clients"), labelStyle);
-            }
-            GUILayout.EndHorizontal ();
-
-            // Expand/collapse when the header row is clicked. Skipped while editing, where
-            // the row holds the name text field.
-            if (!editingServer && Event.current.type == EventType.MouseDown &&
-                GUILayoutUtility.GetLastRect ().Contains (Event.current.mousePosition)) {
-                if (expanded)
-                    expandedServers.Remove (server.Id);
-                else
-                    expandedServers.Add (server.Id);
-                config.Save ();
-                expanded = !expanded;
-                Resized = true;
-                Event.current.Use ();
-            }
+            var expanded = DrawServerHeader (server.Id, server.Name, running, clients);
 
             if (editingServer) {
                 editServers [server.Id].Draw ();
@@ -307,7 +268,7 @@ namespace KRPC.UI
             GUILayout.BeginHorizontal();
             GUI.enabled = !editingServer;
             if (GUILayout.Button(running ? stopServerText : startServerText, buttonStyle)) {
-                Errors.Clear();
+                Errors.Remove(server.Id);
                 Resized = true;
                 EventHandlerExtensions.Invoke(running ? OnStopServerPressed : OnStartServerPressed, this, new ServerEventArgs(server));
             }
@@ -336,10 +297,89 @@ namespace KRPC.UI
                 config.Configuration.RemoveServer(server.Id);
                 config.Save();
                 core.Remove(server.Id);
+                Errors.Remove(server.Id);
                 Resized = true;
             }
             GUI.enabled = true;
             GUILayout.EndHorizontal ();
+            IList<string> errors;
+            if (Errors.TryGetValue (server.Id, out errors))
+                foreach (var error in errors)
+                    DrawError (error);
+        }
+
+        // The header row of a server: the expand arrow, the activity light, the name and
+        // the number of clients. Returns whether the server is expanded.
+        bool DrawServerHeader (Guid id, string name, bool running, int clients)
+        {
+            var editingServer = editServers.ContainsKey (id);
+            var expandedServers = config.Configuration.ExpandedServers;
+            var expanded = expandedServers.Contains (id);
+
+            GUILayout.BeginHorizontal ();
+            var icons = Icons.Instance;
+            // Vertically center the expand/collapse arrow in the row. It is shorter than
+            // the activity light and name, and would otherwise sit at the top. A fixed top
+            // space keeps the column from grabbing the window's spare height and pushing
+            // the arrow onto its own line
+            GUILayout.BeginVertical (GUILayout.Width (20));
+            GUILayout.Space (Mathf.Max (0f, (Style.lineHeight - 16f) / 2f));
+            GUILayout.Label (new GUIContent (expanded ? icons.ButtonCollapse : icons.ButtonExpand, expanded ? "Collapse" : "Expand"),
+                expandStyle, GUILayout.MaxWidth (20), GUILayout.MaxHeight (20));
+            GUILayout.EndVertical ();
+            GUILayoutExtensions.Light (running, lightStyle);
+            if (!editingServer)
+                GUILayout.Label (name, labelStyle);
+            else
+                editServers [id].DrawName ();
+            if (clients > 0) {
+                GUILayout.FlexibleSpace ();
+                GUILayout.Label (clients.ToString (CultureInfo.CurrentCulture) + (clients == 1 ? " client" : " clients"), labelStyle);
+            }
+            GUILayout.EndHorizontal ();
+
+            // Expand/collapse when the header row is clicked. Skipped while editing, where
+            // the row holds the name text field.
+            if (!editingServer && Event.current.type == EventType.MouseDown &&
+                GUILayoutUtility.GetLastRect ().Contains (Event.current.mousePosition)) {
+                if (expanded)
+                    expandedServers.Remove (id);
+                else
+                    expandedServers.Add (id);
+                config.Save ();
+                expanded = !expanded;
+                Resized = true;
+                Event.current.Use ();
+            }
+            return expanded;
+        }
+
+        // A server with no running server, as its protocol is not available or creating it
+        // failed. It can only be removed.
+        void DrawUnavailableServer (Configuration.Server server)
+        {
+            if (DrawServerHeader (server.Id, server.Name, false, 0)) {
+                DrawServerInfoRow (protocolText, server.ProtocolText);
+            }
+
+            GUILayout.BeginHorizontal ();
+            GUI.enabled = false;
+            GUILayout.Button (startServerText, buttonStyle);
+            GUILayout.Button (editServerText, buttonStyle);
+            GUI.enabled = true;
+            if (GUILayout.Button (removeServerText, buttonStyle)) {
+                config.Configuration.RemoveServer (server.Id);
+                config.Save ();
+                Resized = true;
+            }
+            GUILayout.EndHorizontal ();
+            DrawError (server.UnavailableText);
+        }
+
+        void DrawError (string error)
+        {
+            GUILayout.Label (error, errorLabelStyle);
+            rows++;
         }
 
         // The origins a server allows, from its saved settings. The text is cached by

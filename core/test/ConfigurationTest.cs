@@ -158,6 +158,18 @@ namespace KRPC.Test
         }
 
         [Test]
+        public void ValuesAndErrors ()
+        {
+            var tcp = new KRPC.Server.TCP.Protocol ();
+            var settings = new Dictionary<string, string> { { "tcpip_port", "70000" }, { "other", "x" } };
+            CollectionAssert.AreEquivalent (
+                new Dictionary<string, string> { { "tcpip_address", "127.0.0.1" }, { "tcpip_port", "70000" } },
+                tcp.Values (settings));
+            CollectionAssert.AreEqual (new [] { "Port must be between 0 and 65535" }, tcp.Errors (settings));
+            CollectionAssert.IsEmpty (tcp.Errors (new Dictionary<string, string> ()));
+        }
+
+        [Test]
         public void HTTPServer ()
         {
             var config = new Configuration.Server (new KRPC.Server.HTTP.Protocol ());

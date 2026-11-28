@@ -145,6 +145,24 @@ namespace KRPC
             }
 
             /// <summary>
+            /// The protocol's display name, or its id when the protocol is not available.
+            /// </summary>
+            public string ProtocolText {
+                get {
+                    var descriptor = Descriptor;
+                    return descriptor == null ? Protocol : descriptor.DisplayName;
+                }
+            }
+
+            /// <summary>
+            /// The error a server window shows for a server with no running server: its
+            /// protocol is not available, or creating it failed.
+            /// </summary>
+            public string UnavailableText {
+                get { return Descriptor == null ? "Protocol not available" : "Failed to create the server, see the log"; }
+            }
+
+            /// <summary>
             /// Create a server instance from this configuration. Throws an exception if its
             /// protocol is not registered.
             /// </summary>

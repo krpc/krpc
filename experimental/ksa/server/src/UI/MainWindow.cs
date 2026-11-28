@@ -34,11 +34,6 @@ namespace KRPC.KSA.UI
         string maxCallWait;
         string tickHoldTimeout;
 
-        /// <summary>
-        /// Errors from the last start of a server or save of its settings.
-        /// </summary>
-        public List<string> Errors { get; } = new List<string> ();
-
         public MainWindow (Addon addon, Core core, ConfigurationFile config)
             : base ("kRPC", "KRPC-SRV", new float2 (400, 520), config.Configuration.MainWindowVisible,
                 config.Configuration.MainWindowPosition)
@@ -56,8 +51,13 @@ namespace KRPC.KSA.UI
         {
             DrawStartServer ();
             ConsoleWidgets.Rule ();
-            foreach (var server in core.Servers.ToList ()) {
-                DrawServer (server);
+            // The servers in the order of the configuration, which lists the unavailable ones too
+            var servers = core.Servers.ToDictionary (x => x.Id);
+            foreach (var saved in config.Configuration.Servers.ToList ()) {
+                if (servers.TryGetValue (saved.Id, out var server))
+                    DrawServer (server);
+                else
+                    DrawUnavailableServer (saved);
                 ConsoleWidgets.Rule ();
             }
             if (ConsoleWidgets.Button ("Add server")) {
@@ -66,11 +66,6 @@ namespace KRPC.KSA.UI
                 config.Configuration.ExpandedServers.Add (server.Id);
                 config.Save ();
                 core.Add (server.Create ());
-            }
-            if (Errors.Count > 0) {
-                ConsoleWidgets.Rule ();
-                foreach (var error in Errors)
-                    ImGui.TextColored (ConsoleStyle.Danger, error);
             }
             ConsoleWidgets.Rule ();
             DrawSettings ();
@@ -90,7 +85,7 @@ namespace KRPC.KSA.UI
             var label = (running ? "Stop server" : "Start server") + (core.Servers.Count > 1 ? "s" : string.Empty);
             ImGui.BeginDisabled (editServers.Count > 0);
             if (running ? ConsoleWidgets.DangerButton (label) : ConsoleWidgets.PositiveButton (label)) {
-                Errors.Clear ();
+                addon.Errors.Clear ();
                 foreach (var server in core.Servers) {
                     if (server.Running == running) {
                         if (running)
@@ -109,45 +104,28 @@ namespace KRPC.KSA.UI
             editServers.TryGetValue (server.Id, out var edit);
             ImGui.PushID (server.Id.ToString ());
 
+            var protocol = Configuration.GetProtocol (server.Protocol);
+            var clients = protocol.ListsClients ? server.Clients.Count () : 0;
+            var expanded = running ?
+                DrawServerHeader (server.Id, server.Name, "ONLINE", ConsoleStyle.Positive, clients) :
+                DrawServerHeader (server.Id, server.Name, "OFFLINE", ConsoleStyle.TextMuted, clients);
             var expandedServers = config.Configuration.ExpandedServers;
-            var wasExpanded = expandedServers.Contains (server.Id);
-            ImGui.SetNextItemOpen (wasExpanded);
-            var expanded = ImGui.CollapsingHeader (server.Name + "###header");
-            if (expanded != wasExpanded) {
-                if (expanded)
-                    expandedServers.Add (server.Id);
-                else
-                    expandedServers.Remove (server.Id);
-                config.Save ();
-            }
-            var statusWidth = ImGui.CalcTextSize ("OFFLINE").X;
-            var clients = server.Clients.Count ();
-            if (clients > 0) {
-                var text = clients.ToString (CultureInfo.InvariantCulture) + (clients == 1 ? " client" : " clients");
-                ImGui.SameLine (ImGui.GetContentRegionAvail ().X - statusWidth - ImGui.CalcTextSize (text + "  ").X);
-                ImGui.TextColored (ConsoleStyle.TextMuted, text);
-            }
-            ImGui.SameLine (ImGui.GetContentRegionAvail ().X - statusWidth);
-            if (running)
-                ImGui.TextColored (ConsoleStyle.Positive, "ONLINE");
-            else
-                ImGui.TextColored (ConsoleStyle.TextMuted, "OFFLINE");
 
             if (edit != null) {
                 edit.Draw ();
             } else if (expanded) {
-                var protocol = Configuration.GetProtocol (server.Protocol);
                 ConsoleWidgets.Readout ("Protocol", protocol.DisplayName);
                 DrawServerInfoLines (server.Address);
                 if (protocol.AllowedOriginsKey != null)
                     ConsoleWidgets.Readout ("Origins", protocol.AllowedOriginsText (config.Configuration.GetServer (server.Id).Settings));
                 DrawServerInfoLines (server.Info);
-                DrawClients (server);
+                if (protocol.ListsClients)
+                    DrawClients (server);
             }
 
             ImGui.BeginDisabled (edit != null);
             if (ConsoleWidgets.Button (running ? "Stop" : "Start")) {
-                Errors.Clear ();
+                addon.Errors.Remove (server.Id);
                 if (running)
                     addon.StopServer (server);
                 else
@@ -158,7 +136,7 @@ namespace KRPC.KSA.UI
             ImGui.BeginDisabled (running);
             if (ConsoleWidgets.Button (edit != null ? "Save" : "Edit")) {
                 if (edit != null) {
-                    var newServer = edit.Save (Errors);
+                    var newServer = edit.Save (addon.ServerErrors (server.Id));
                     if (newServer != null) {
                         try {
                             core.Replace (newServer.Create ());
@@ -166,11 +144,11 @@ namespace KRPC.KSA.UI
                             config.Configuration.ReplaceServer (newServer);
                             config.Save ();
                         } catch (Exception e) {
-                            Errors.Add (e.Message);
+                            addon.ServerErrors (server.Id).Add (e.Message);
                         }
                     }
                 } else {
-                    Errors.Clear ();
+                    addon.Errors.Remove (server.Id);
                     editServers [server.Id] = new EditServer (config.Configuration.GetServer (server.Id));
                     if (expandedServers.Add (server.Id))
                         config.Save ();
@@ -180,7 +158,7 @@ namespace KRPC.KSA.UI
             if (edit != null) {
                 ImGui.SameLine ();
                 if (ConsoleWidgets.Button ("Cancel")) {
-                    Errors.Clear ();
+                    addon.Errors.Remove (server.Id);
                     editServers.Remove (server.Id);
                 }
             }
@@ -190,8 +168,59 @@ namespace KRPC.KSA.UI
                 config.Configuration.RemoveServer (server.Id);
                 config.Save ();
                 core.Remove (server.Id);
+                addon.Errors.Remove (server.Id);
             }
             ImGui.EndDisabled ();
+            if (addon.Errors.TryGetValue (server.Id, out var errors))
+                foreach (var error in errors)
+                    ImGui.TextColored (ConsoleStyle.Danger, error);
+            ImGui.PopID ();
+        }
+
+        // The collapsing header of a server, with its status and number of clients at the
+        // right. Returns whether the server is expanded.
+        bool DrawServerHeader (Guid id, string name, string status, float4 statusColor, int clients)
+        {
+            var expandedServers = config.Configuration.ExpandedServers;
+            var wasExpanded = expandedServers.Contains (id);
+            ImGui.SetNextItemOpen (wasExpanded);
+            var expanded = ImGui.CollapsingHeader ((name ?? string.Empty) + "###header");
+            if (expanded != wasExpanded) {
+                if (expanded)
+                    expandedServers.Add (id);
+                else
+                    expandedServers.Remove (id);
+                config.Save ();
+            }
+            var statusWidth = ImGui.CalcTextSize ("OFFLINE").X;
+            if (clients > 0) {
+                var text = clients.ToString (CultureInfo.InvariantCulture) + (clients == 1 ? " client" : " clients");
+                ImGui.SameLine (ImGui.GetContentRegionAvail ().X - statusWidth - ImGui.CalcTextSize (text + "  ").X);
+                ImGui.TextColored (ConsoleStyle.TextMuted, text);
+            }
+            ImGui.SameLine (ImGui.GetContentRegionAvail ().X - statusWidth);
+            ImGui.TextColored (statusColor, status);
+            return expanded;
+        }
+
+        // A server with no running server, as its protocol is not available or creating it
+        // failed. Its status is ERROR, and it can only be removed.
+        void DrawUnavailableServer (Configuration.Server server)
+        {
+            ImGui.PushID (server.Id.ToString ());
+            if (DrawServerHeader (server.Id, server.Name, "ERROR", ConsoleStyle.Danger, 0))
+                ConsoleWidgets.Readout ("Protocol", server.ProtocolText);
+            ImGui.BeginDisabled (true);
+            ConsoleWidgets.Button ("Start");
+            ImGui.SameLine ();
+            ConsoleWidgets.Button ("Edit");
+            ImGui.EndDisabled ();
+            ImGui.SameLine ();
+            if (ConsoleWidgets.DangerButton ("Remove")) {
+                config.Configuration.RemoveServer (server.Id);
+                config.Save ();
+            }
+            ImGui.TextColored (ConsoleStyle.Danger, server.UnavailableText);
             ImGui.PopID ();
         }
 

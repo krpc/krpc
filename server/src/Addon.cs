@@ -90,18 +90,28 @@ namespace KRPC
             sceneLoadRequested = false;
             GameStateChanged ();
 
-            // Auto-start the server, if required
-            if (config.Configuration.AutoStartServers && core.Servers.Any (server => !server.Running)) {
-                Utils.Logger.WriteLine ("Auto-starting server");
-                try {
-                    core.StartAll ();
-                } catch (ServerException e) {
-                    Utils.Logger.WriteLine ("Failed to auto-start servers:" + e, Utils.Logger.Severity.Error);
-                }
-            }
-
             // (Re)create the UI
             InitUI ();
+
+            // Auto-start the servers, if required, after the UI exists to show their errors
+            if (config.Configuration.AutoStartServers && core.Servers.Any (server => !server.Running)) {
+                Utils.Logger.WriteLine ("Auto-starting server");
+                foreach (var server in core.Servers.Where (server => !server.Running).ToList ())
+                    StartServer (server);
+            }
+        }
+
+        /// <summary>
+        /// Start a server, showing a failure under the server in the main window.
+        /// </summary>
+        void StartServer (Server.Server server)
+        {
+            try {
+                server.Start ();
+            } catch (ServerException exn) {
+                Utils.Logger.WriteLine ("Failed to start server '" + server.Name + "': " + exn.Message, Utils.Logger.Severity.Error);
+                mainWindow.Errors [server.Id] = new [] { exn.Message };
+            }
         }
 
         void InitUI ()
@@ -172,14 +182,7 @@ namespace KRPC
         void InitEvents ()
         {
             // Main window events
-            mainWindow.OnStartServerPressed += (s, e) => {
-                try {
-                    e.Server.Start ();
-                } catch (ServerException exn) {
-                    Utils.Logger.WriteLine ("Server exception: " + exn.Message, Utils.Logger.Severity.Error);
-                    mainWindow.Errors.Add (exn.Message);
-                }
-            };
+            mainWindow.OnStartServerPressed += (s, e) => StartServer (e.Server);
             mainWindow.OnStopServerPressed += (s, e) => {
                 e.Server.Stop ();
                 clientConnectingDialog.Close ();

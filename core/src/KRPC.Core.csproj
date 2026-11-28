@@ -122,6 +122,7 @@
     <Compile Include="Server\ProtocolBuffers\MessageEnvelope.cs" />
     <Compile Include="Server\ProtocolBuffers\StreamUpdateMessage.cs" />
     <Compile Include="Server\SerialIO\Connection.cs" />
+    <Compile Include="Server\TCP\AddressChoices.cs" />
     <Compile Include="Server\TCP\NetworkInformation.cs" />
     <Compile Include="Server\TCP\PortProtocol.cs" />
     <Compile Include="Server\TCP\Protocol.cs" />
