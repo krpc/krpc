@@ -78,6 +78,7 @@ py_binary(
         "@krpc_pypi//grpcio",
         "@krpc_pypi//pillow",
         "@krpc_pypi//pytest",
+        "@krpc_pypi//pytest_xdist",
     ],
 )
 
