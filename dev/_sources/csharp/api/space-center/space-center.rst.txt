@@ -374,7 +374,7 @@ Service
 
          Outside the flight scene, this is the highest factor.
 
-   .. function:: void WarpTo(double ut, float maxRailsRate = 1e+05f, float maxPhysicsRate = 2.0f)
+   .. function:: void WarpTo(double ut, float maxRailsRate = 100000.0f, float maxPhysicsRate = 2.0f)
 
       Uses time acceleration to warp forward to a time in the future, specified
       by universal time *ut*. This call blocks until the desired

@@ -551,7 +551,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    :param ut: The universal time to warp to, in seconds.
    :type ut: ``number``
-   :param maxRailsRate: The maximum warp rate in regular "on-rails" time warp. Defaults to ``1e+05``.
+   :param maxRailsRate: The maximum warp rate in regular "on-rails" time warp. Defaults to ``100000.0``.
    :type maxRailsRate: ``number``
    :param maxPhysicsRate: The maximum warp rate in physical time warp. Defaults to ``2.0``.
    :type maxPhysicsRate: ``number``

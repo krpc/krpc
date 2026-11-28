@@ -578,7 +578,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
    :reqjson double ut: The universal time to warp to, in seconds.
-   :reqjson float max_rails_rate: The maximum warp rate in regular "on-rails" time warp. Optional, defaults to ``1e+05``.
+   :reqjson float max_rails_rate: The maximum warp rate in regular "on-rails" time warp. Optional, defaults to ``100000.0``.
    :reqjson float max_physics_rate: The maximum warp rate in physical time warp. Optional, defaults to ``2.0``.
 
 
