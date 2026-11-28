@@ -15,15 +15,21 @@ namespace KRPC.Service.Messages
 
         public string StackTrace { get; private set; }
 
-        public Error (string description, string stackTrace)
+        /// <summary>
+        /// The kind of error, for the status code a transport gives it.
+        /// </summary>
+        public ErrorCategory Category { get; private set; }
+
+        public Error (string description, string stackTrace, ErrorCategory category = ErrorCategory.Internal)
         {
             Service = string.Empty;
             Exception = string.Empty;
             Description = description;
             StackTrace = stackTrace;
+            Category = category;
         }
 
-        public Error (string service, string exception, uint serviceId, uint exceptionId, string description, string stackTrace)
+        public Error (string service, string exception, uint serviceId, uint exceptionId, string description, string stackTrace, ErrorCategory category = ErrorCategory.Internal)
         {
             Service = service;
             Exception = exception;
@@ -31,6 +37,7 @@ namespace KRPC.Service.Messages
             ExceptionId = exceptionId;
             Description = description;
             StackTrace = stackTrace;
+            Category = category;
         }
     }
 }

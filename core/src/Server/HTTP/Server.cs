@@ -7,6 +7,7 @@ using System.Net;
 using System.Text;
 using KRPC.Server.ProtocolBuffers;
 using KRPC.Server.TCP;
+using KRPC.Service;
 using KRPC.Service.Messages;
 using KRPC.Utils;
 
@@ -229,7 +230,7 @@ namespace KRPC.Server.HTTP
             int status;
             string body;
             try {
-                Render (pending.Route, response.ToProtobufMessage (), out status, out body);
+                Render (pending.Route, response, out status, out body);
             } catch (System.Exception e) {
                 status = 500;
                 body = ErrorBody (string.Empty, string.Empty, "Failed to encode the result: " + e.Message, string.Empty);
@@ -426,26 +427,35 @@ namespace KRPC.Server.HTTP
             }
         }
 
-        void Render (Route route, Schema.KRPC.Response response, out int status, out string body)
+        void Render (Route route, Response response, out int status, out string body)
         {
-            var error = response.Error;
-            Schema.KRPC.ProcedureResult result = null;
-            if (error == null) {
-                result = response.Results [0];
-                error = result.Error;
-            }
+            var error = response.HasError ? response.Error : response.Results [0].Error;
             if (error != null) {
-                // An argument the procedure rejects is the caller's error
-                status = error.Service == "KRPC" && error.Exception.StartsWith ("Argument", StringComparison.Ordinal) ? 400 : 500;
+                status = Status (error.Category);
                 body = ErrorBody (error.Service, error.Exception, error.Description, error.StackTrace);
                 return;
             }
+            var result = response.Results [0].ToProtobufMessage ();
             status = 200;
             var returnType = route.Procedure.ReturnType;
             if (returnType == null || returnType.Code == Schema.KRPC.Type.Types.TypeCode.None)
                 body = "{}";
             else
                 body = Json.Write (Routes.Entries ("value", result.IsNull ? null : definitions.Codec.Decode (result.Value, returnType)));
+        }
+
+        static int Status (ErrorCategory category)
+        {
+            switch (category) {
+            case ErrorCategory.InvalidArgument:
+                return 400;
+            case ErrorCategory.FailedPrecondition:
+                return 409;
+            case ErrorCategory.NotFound:
+                return 404;
+            default:
+                return 500;
+            }
         }
 
         static string ErrorBody (string service, string name, string description, string stackTrace)
@@ -510,6 +520,8 @@ namespace KRPC.Server.HTTP
                 return "Not Found";
             case 405:
                 return "Method Not Allowed";
+            case 409:
+                return "Conflict";
             case 413:
                 return "Content Too Large";
             case 415:

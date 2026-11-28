@@ -131,9 +131,11 @@ The status is:
      - A request from a web page whose origin the server does not allow, or for another host name.
        See `Allowed Origins`_.
    * - 404
-     - The path does not map to a procedure.
+     - The path does not map to a procedure, or an object in it no longer exists.
    * - 405
      - The path does not accept the HTTP method, such as a ``POST`` to a property.
+   * - 409
+     - A call the game's current state does not allow.
    * - 413
      - A body larger than 16 MiB.
    * - 415

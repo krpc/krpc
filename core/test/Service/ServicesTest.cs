@@ -61,6 +61,12 @@ namespace KRPC.Test.Service
             Assert.AreEqual (description, result.Error.Description);
         }
 
+        static void CheckError (string name, string description, ErrorCategory category, ProcedureResult result)
+        {
+            CheckError (name, description, result);
+            Assert.AreEqual (category, result.Error.Category);
+        }
+
         [SetUp]
         public void SetUp ()
         {
@@ -71,14 +77,14 @@ namespace KRPC.Test.Service
         public void NonExistantService ()
         {
             CheckError (String.Empty, "Service \"NonExistantService\" not found",
-                        Run (Call ("NonExistantService", "NonExistantProcedure")));
+                        ErrorCategory.NotFound, Run (Call ("NonExistantService", "NonExistantProcedure")));
         }
 
         [Test]
         public void NonExistantProcedure ()
         {
             CheckError (String.Empty, "Procedure \"NonExistantProcedure\" not found, " +
-                        "in service \"TestService\"",
+                        "in service \"TestService\"", ErrorCategory.NotFound,
                         Run (Call ("TestService", "NonExistantProcedure")));
         }
 
@@ -125,7 +131,7 @@ namespace KRPC.Test.Service
             CheckError (String.Empty, "Incorrect argument type for parameter value in " +
                         "TestService.CreateTestObject. Expected an argument of type System.String, " +
                         "got System.Int32",
-                        Run (request));
+                        ErrorCategory.InvalidArgument, Run (request));
             mock.Verify (x => x.CreateTestObject (It.IsAny<string> ()), Times.Never ());
         }
 
@@ -138,6 +144,7 @@ namespace KRPC.Test.Service
             CheckError (String.Empty, "Incorrect value returned by TestService.ProcedureNoArgsReturns. " +
                         "Expected a non-null value of type System.String, got null, " +
                         "but the procedure is not marked as nullable.",
+                        ErrorCategory.Internal,
                         Run (Call ("TestService", "ProcedureNoArgsReturns")));
             mock.Verify (x => x.ProcedureNoArgsReturns (), Times.Once ());
         }
@@ -301,6 +308,7 @@ namespace KRPC.Test.Service
             CheckError (String.Empty, "Incorrect argument type for parameter obj in " +
                         "TestService.DeleteTestObject. Expected an argument of type " +
                         "KRPC.Test.Service.TestService+TestClass, got null",
+                        ErrorCategory.InvalidArgument,
                         Run (Call ("TestService", "DeleteTestObject", Arg (0, null))));
             mock.Verify (x => x.DeleteTestObject (It.IsAny<TestService.TestClass> ()), Times.Never ());
         }
@@ -631,6 +639,7 @@ namespace KRPC.Test.Service
             TestService.Service = mock.Object;
             CheckError (String.Empty, "Argument not specified for parameter x in " +
                         "TestService.ProcedureThreeOptionalArgsNoReturn",
+                        ErrorCategory.InvalidArgument,
                         Run (Call ("TestService", "ProcedureThreeOptionalArgsNoReturn")));
             mock.Verify (x => x.ProcedureThreeOptionalArgsNoReturn (
                 It.IsAny<float> (), It.IsAny<string> (), It.IsAny<int> ()), Times.Never ());
@@ -805,6 +814,31 @@ namespace KRPC.Test.Service
             Assert.AreEqual (string.Empty, error.Exception);
             Assert.AreEqual (0, error.ServiceId);
             Assert.AreEqual (0, error.ExceptionId);
+        }
+
+        [TestCase (typeof (System.ArgumentException), ErrorCategory.InvalidArgument)]
+        [TestCase (typeof (System.ArgumentNullException), ErrorCategory.InvalidArgument)]
+        [TestCase (typeof (System.ArgumentOutOfRangeException), ErrorCategory.InvalidArgument)]
+        [TestCase (typeof (global::KRPC.Service.KRPC.ArgumentException), ErrorCategory.InvalidArgument)]
+        [TestCase (typeof (System.InvalidOperationException), ErrorCategory.FailedPrecondition)]
+        [TestCase (typeof (global::KRPC.Service.KRPC.InvalidOperationException), ErrorCategory.FailedPrecondition)]
+        [TestCase (typeof (global::KRPC.Service.KRPC.UnsupportedSceneException), ErrorCategory.FailedPrecondition)]
+        [TestCase (typeof (global::KRPC.Service.KRPC.ObjectNotLoadedException), ErrorCategory.FailedPrecondition)]
+        [TestCase (typeof (global::KRPC.Service.KRPC.ObjectDestroyedException), ErrorCategory.NotFound)]
+        [TestCase (typeof (System.NullReferenceException), ErrorCategory.Internal)]
+        [TestCase (typeof (System.Exception), ErrorCategory.Internal)]
+        [TestCase (typeof (TestExceptionWithAnId3), ErrorCategory.FailedPrecondition)]
+        public void HandleExceptionSetsTheCategory (Type type, ErrorCategory category)
+        {
+            var exn = (System.Exception)Activator.CreateInstance (type);
+            Assert.AreEqual (category, global::KRPC.Service.Services.Instance.HandleException (exn).Category);
+        }
+
+        [Test]
+        public void HandleExceptionCategorizesTheInnerExceptionOfAnRPCException ()
+        {
+            var exn = new RPCException ("outer", new System.ArgumentException ("inner"));
+            Assert.AreEqual (ErrorCategory.InvalidArgument, global::KRPC.Service.Services.Instance.HandleException (exn).Category);
         }
 
         [Test]

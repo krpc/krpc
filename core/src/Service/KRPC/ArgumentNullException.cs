@@ -5,7 +5,7 @@ namespace KRPC.Service.KRPC
     /// <summary>
     /// A null reference was passed to a method that does not accept it as a valid argument.
     /// </summary>
-    [KRPCException (Service = "KRPC", MappedException = typeof (System.ArgumentNullException))]
+    [KRPCException (Service = "KRPC", MappedException = typeof (System.ArgumentNullException), Category = ErrorCategory.InvalidArgument)]
     public sealed class ArgumentNullException : System.Exception
     {
         /// <summary>

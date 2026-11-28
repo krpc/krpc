@@ -8,9 +8,10 @@ namespace KRPC.Service
         {
         }
 
-        public RPCException (string message)
+        public RPCException (string message, ErrorCategory category = ErrorCategory.Internal)
         : base(message)
         {
+            Category = category;
         }
 
         public RPCException (Exception innerException)
@@ -22,5 +23,10 @@ namespace KRPC.Service
         : base(message, innerException)
         {
         }
+
+        /// <summary>
+        /// The kind of error, for an exception with no inner exception.
+        /// </summary>
+        public ErrorCategory Category { get; private set; }
     }
 }

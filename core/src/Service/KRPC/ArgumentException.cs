@@ -6,7 +6,7 @@ namespace KRPC.Service.KRPC
     /// A method was invoked where at least one of the passed arguments does not
     /// meet the parameter specification of the method.
     /// </summary>
-    [KRPCException (Service = "KRPC", MappedException = typeof (System.ArgumentException))]
+    [KRPCException (Service = "KRPC", MappedException = typeof (System.ArgumentException), Category = ErrorCategory.InvalidArgument)]
     public sealed class ArgumentException : System.Exception
     {
         /// <summary>

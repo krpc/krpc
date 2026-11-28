@@ -73,7 +73,7 @@ namespace KRPC.Test.Service
         public int Field { get; set; }
     }
 
-    [KRPCException (Service = "TestService3Name", Id = 23)]
+    [KRPCException (Service = "TestService3Name", Id = 23, Category = ErrorCategory.FailedPrecondition)]
     public class TestExceptionWithAnId3 : Exception
     {
     }
