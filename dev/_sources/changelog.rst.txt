@@ -25,6 +25,12 @@ Server
 
 
 
+Debug service
+^^^^^^^^^^^^^
+
+* Fix ``SetCircularOrbit`` and ``SetOrbit`` never returning when called just after a launch (:issue:`1427`)
+
+
 C++ client
 ^^^^^^^^^^
 
@@ -71,6 +77,11 @@ krpctools
 * Suffix the C# accessor of a service named as a member of the connection, such as ``Dispose``, with an underscore (:issue:`1413`)
 * Fix C++, C# and Java code for a class named ``Bound`` with static methods, which takes a trailing underscore (:issue:`1413`)
 * Separate the service with a double underscore in a C-nano enumeration value macro whose service is named as a prefix of the library, such as ``KRPC_ERROR__<ENUM>_<VALUE>`` (:issue:`1413`)
+* Testing against a live game
+
+  * Add ``-n`` to the pytest plugin, which runs the tests on several games at once on Linux (:issue:`1427`)
+  * Install low graphics settings and a small window with the game, unless ``--keep-game-settings`` is given (:issue:`1427`)
+
 
 
 v0.8.0

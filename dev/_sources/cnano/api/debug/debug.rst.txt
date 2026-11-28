@@ -32,6 +32,11 @@ options.
    :Game Scenes: Flight
 
 
+   .. note::
+
+      Throws an exception if the vessel is not ready to move, or does not come off rails,
+      within a minute.
+
 
 
 
@@ -53,6 +58,11 @@ options.
 
    :Game Scenes: Flight
 
+
+   .. note::
+
+      Throws an exception if the vessel is not ready to move, or does not come off rails,
+      within a minute.
 
 
 
@@ -101,6 +111,7 @@ options.
 
       The pitch, heading and roll match those reported by the vessel's
       :type:`krpc_SpaceCenter_Flight_t`.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
 
@@ -122,6 +133,7 @@ options.
 
       This is the inverse of :func:`krpc_SpaceCenter_Vessel_Position` in the same
       reference frame.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
 
@@ -144,6 +156,7 @@ options.
 
       This is the inverse of :func:`krpc_SpaceCenter_Vessel_Velocity` in the same
       reference frame.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
 

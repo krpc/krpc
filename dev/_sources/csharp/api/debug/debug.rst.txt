@@ -31,6 +31,12 @@ Service
 
       :Game Scenes: Flight
 
+
+      .. note::
+
+         Throws an exception if the vessel is not ready to move, or does not come off rails,
+         within a minute.
+
    .. function:: void SetOrbit(SpaceCenter.CelestialBody body, double semiMajorAxis, double eccentricity, double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis, double meanAnomalyAtEpoch, double epoch)
 
       Move the active vessel onto the orbit with the given orbital elements. The angles use
@@ -48,6 +54,12 @@ Service
        * **epoch** -- Universal time of the epoch, in seconds.
 
       :Game Scenes: Flight
+
+
+      .. note::
+
+         Throws an exception if the vessel is not ready to move, or does not come off rails,
+         within a minute.
 
    .. function:: void SetLanded(SpaceCenter.CelestialBody body, double latitude, double longitude, double altitude = 0.0)
 
@@ -89,6 +101,7 @@ Service
 
          The pitch, heading and roll match those reported by the vessel's
          :type:`SpaceCenter.Flight`.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
 
    .. function:: void SetPosition(System.Tuple<double,double,double> position, SpaceCenter.ReferenceFrame referenceFrame = null)
 
@@ -107,6 +120,7 @@ Service
 
          This is the inverse of :meth:`SpaceCenter.Vessel.Position` in the same
          reference frame.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
 
    .. function:: void SetVelocity(System.Tuple<double,double,double> velocity, SpaceCenter.ReferenceFrame referenceFrame = null)
 
@@ -126,6 +140,7 @@ Service
 
          This is the inverse of :meth:`SpaceCenter.Vessel.Velocity` in the same
          reference frame.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
 
    .. function:: void SetPitchHeadingRoll(double pitch, double heading, double roll, SpaceCenter.ReferenceFrame referenceFrame = null, SpaceCenter.Vessel vessel = null)
 

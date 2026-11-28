@@ -1757,6 +1757,11 @@ scenario to fly or a script to test, without flying there first.</p>
 <dd class="field-even"><p>Flight</p>
 </dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the vessel is not ready to move, or does not come off rails,
+within a minute.</p>
+</div>
 </dd></dl>
 
 <dl class="c function">
@@ -1781,6 +1786,11 @@ the same units and conventions as <a class="reference internal" href="../space-c
 <dd class="field-even"><p>Flight</p>
 </dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the vessel is not ready to move, or does not come off rails,
+within a minute.</p>
+</div>
 </dd></dl>
 
 <dl class="c function">
@@ -1831,7 +1841,8 @@ without flying the craft up from the runway.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The pitch, heading and roll match those reported by the vessel’s
-<a class="reference internal" href="../space-center/flight.html#c.krpc_SpaceCenter_Flight_t" title="krpc_SpaceCenter_Flight_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">krpc_SpaceCenter_Flight_t</span></code></a>.</p>
+<a class="reference internal" href="../space-center/flight.html#c.krpc_SpaceCenter_Flight_t" title="krpc_SpaceCenter_Flight_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">krpc_SpaceCenter_Flight_t</span></code></a>.
+Throws an exception if the vessel does not come off rails within a minute of the move.</p>
 </div>
 </dd></dl>
 
@@ -1854,7 +1865,8 @@ alongside another vessel, pass a position in that vessel’s reference frame.</p
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the inverse of <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_SpaceCenter_Vessel_Position()</span></code> in the same
-reference frame.</p>
+reference frame.
+Throws an exception if the vessel does not come off rails within a minute of the move.</p>
 </div>
 </dd></dl>
 
@@ -1878,7 +1890,8 @@ in orbit and in the atmosphere alike.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the inverse of <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_SpaceCenter_Vessel_Velocity()</span></code> in the same
-reference frame.</p>
+reference frame.
+Throws an exception if the vessel does not come off rails within a minute of the move.</p>
 </div>
 </dd></dl>
 

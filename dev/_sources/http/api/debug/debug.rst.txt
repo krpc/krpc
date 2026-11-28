@@ -26,6 +26,11 @@ options.
 
    Move the active vessel onto a circular orbit around a body.
 
+   .. note::
+
+      Throws an exception if the vessel is not ready to move, or does not come off rails,
+      within a minute.
+
 
    :reqjson SpaceCenter.CelestialBody body: Body to orbit.
    :reqjson double altitude: Altitude of the orbit, in meters above sea level.
@@ -38,6 +43,11 @@ options.
 
    Move the active vessel onto the orbit with the given orbital elements. The angles use
    the same units and conventions as :ref:`SpaceCenter.Orbit <http-SpaceCenter.Orbit>`.
+
+   .. note::
+
+      Throws an exception if the vessel is not ready to move, or does not come off rails,
+      within a minute.
 
 
    :reqjson SpaceCenter.CelestialBody body: Body to orbit.
@@ -79,6 +89,7 @@ options.
 
       The pitch, heading and roll match those reported by the vessel's
       :ref:`SpaceCenter.Flight <http-SpaceCenter.Flight>`.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
    :reqjson SpaceCenter.CelestialBody body: Body to fly over.
@@ -104,6 +115,7 @@ options.
 
       This is the inverse of :http:post:`/space-center/vessel/(id)/position` in the same
       reference frame.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
    :reqjson tuple<double, double, double> position: Position of the vessel's center of mass, in meters.
@@ -123,6 +135,7 @@ options.
 
       This is the inverse of :http:post:`/space-center/vessel/(id)/velocity` in the same
       reference frame.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
    :reqjson tuple<double, double, double> velocity: Velocity in :math:`\mathrm{m/s}`.

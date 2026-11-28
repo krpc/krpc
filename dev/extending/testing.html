@@ -608,6 +608,9 @@ mods each test class requires. Both run on Linux and Windows.</p>
 then launches KSP, loads the <code class="docutils literal notranslate"><span class="pre">krpctest</span></code> save, created blank on the first run, and prints the
 game’s kRPC log lines. <code class="docutils literal notranslate"><span class="pre">krpc-game</span> <span class="pre">stop</span></code>, from another terminal, stops the game.
 <code class="docutils literal notranslate"><span class="pre">krpc-game</span> <span class="pre">install</span></code> installs without launching.</p>
+<p>The install also replaces the game’s <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> with the settings the tests run with: low
+graphics quality, a 960x720 window and no sound. The first install moves your own settings to
+<code class="docutils literal notranslate"><span class="pre">settings.cfg.bak</span></code>, and <code class="docutils literal notranslate"><span class="pre">--keep-game-settings</span></code> puts them back.</p>
 <p>To test against another kRPC release, install the krpctools of the same version. <code class="docutils literal notranslate"><span class="pre">--krpc</span></code>
 installs a kRPC archive such as a local build. The bundled test add-on is built against the
 release, so it may fail to load with another build.</p>
@@ -682,6 +685,27 @@ time in a slow game. <code class="docutils literal notranslate"><span class="pre
 <p>The plugin orders the tests by the mods they require, so the game restarts at most once per mod
 set. The run restarts, and installs into, only a game it launched.</p>
 </section>
+<section id="several-games-at-once">
+<h2>Several Games at Once<a class="headerlink" href="#several-games-at-once" title="Link to this heading">#</a></h2>
+<p>On Linux, <code class="docutils literal notranslate"><span class="pre">-n</span></code> runs the tests on several games at once. It needs the <code class="docutils literal notranslate"><span class="pre">parallel</span></code> extra:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"krpctools[parallel]"</span>
+pytest<span class="w"> </span>-p<span class="w"> </span>krpctools.game.pytest_plugin<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span>
+</pre></div>
+</div>
+<p>The first game runs from the install. Each other game runs from a copy of the install, made on
+the first run in the install directory with <code class="docutils literal notranslate"><span class="pre">-copies</span></code> appended. The server of each copy listens
+on its own loopback address, such as <code class="docutils literal notranslate"><span class="pre">127.0.0.2</span></code>, and its own local socket.</p>
+<p>Each game takes one test class at a time, and keeps to its mod set while that set has classes
+left. A class that sets <code class="docutils literal notranslate"><span class="pre">independent_tests</span> <span class="pre">=</span> <span class="pre">True</span></code> is split across the games in chunks of ten
+tests, as each of its tests sets up the game state it needs. When the test process of a game
+crashes, the games still running take its remaining tests. When no game is left to take them,
+the run fails and lists the tests left without a game.</p>
+<p>The run starts no more games than fit in the available memory, and a game waits to launch until
+the memory it needs is free. A game needs 4 GB, or the peak an earlier run recorded for its mod
+set.</p>
+<p>The game windows form a grid on the primary monitor, or on the monitor <code class="docutils literal notranslate"><span class="pre">--game-monitor</span></code> names,
+under X11.</p>
+</section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">krpc-game</span></code> and the pytest plugin take these options:</p>
@@ -711,11 +735,20 @@ defaults to <code class="docutils literal notranslate"><span class="pre">ksp</sp
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--skip-mod-install</span></code></p></td>
 <td><p>Leaves the installed mods as they are.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-launch</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--keep-game-settings</span></code></p></td>
+<td><p>Runs the game with your own <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no-launch</span></code></p></td>
 <td><p>Runs the tests against a game already running. Plugin only.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--address</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--address</span></code></p></td>
 <td><p>The address of the game’s server. Plugin only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--game-copies</span></code></p></td>
+<td><p>The directory of the install’s copies for <code class="docutils literal notranslate"><span class="pre">-n</span></code>. Plugin only.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--game-monitor</span></code></p></td>
+<td><p>The monitor of the game windows for <code class="docutils literal notranslate"><span class="pre">-n</span></code>, such as <code class="docutils literal notranslate"><span class="pre">DP-2</span></code>. Plugin only.</p></td>
 </tr>
 </tbody>
 </table>
@@ -774,6 +807,7 @@ install needs no network.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-game">The Game</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-suites">Test Suites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#several-games-at-once">Several Games at Once</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#options">Options</a></li>
 </ul>
   </nav></div>

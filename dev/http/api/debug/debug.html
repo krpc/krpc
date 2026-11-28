@@ -1746,6 +1746,11 @@ scenario to fly or a script to test, without flying there first.</p>
 <dt class="sig sig-object http" id="post--debug-set-circular-orbit">
 <span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/debug/set-circular-orbit</span></span><a class="headerlink" href="#post--debug-set-circular-orbit" title="Link to this definition">#</a></dt>
 <dd><p>Move the active vessel onto a circular orbit around a body.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the vessel is not ready to move, or does not come off rails,
+within a minute.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Request JSON Object<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1761,6 +1766,11 @@ scenario to fly or a script to test, without flying there first.</p>
 <span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/debug/set-orbit</span></span><a class="headerlink" href="#post--debug-set-orbit" title="Link to this definition">#</a></dt>
 <dd><p>Move the active vessel onto the orbit with the given orbital elements. The angles use
 the same units and conventions as <a class="reference internal" href="../space-center/orbit.html#http-spacecenter-orbit"><span class="std std-ref">SpaceCenter.Orbit</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the vessel is not ready to move, or does not come off rails,
+within a minute.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Request JSON Object<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1804,7 +1814,8 @@ without flying the craft up from the runway.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The pitch, heading and roll match those reported by the vessel’s
-<a class="reference internal" href="../space-center/flight.html#http-spacecenter-flight"><span class="std std-ref">SpaceCenter.Flight</span></a>.</p>
+<a class="reference internal" href="../space-center/flight.html#http-spacecenter-flight"><span class="std std-ref">SpaceCenter.Flight</span></a>.
+Throws an exception if the vessel does not come off rails within a minute of the move.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Request JSON Object<span class="colon">:</span></dt>
@@ -1831,7 +1842,8 @@ alongside another vessel, pass a position in that vessel’s reference frame.</p
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the inverse of <a class="reference internal" href="../space-center/vessel.html#post--space-center-vessel-(id)-position" title="POST /space-center/vessel/(id)/position"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/space-center/vessel/(id)/position</span></code></a> in the same
-reference frame.</p>
+reference frame.
+Throws an exception if the vessel does not come off rails within a minute of the move.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Request JSON Object<span class="colon">:</span></dt>
@@ -1852,7 +1864,8 @@ in orbit and in the atmosphere alike.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the inverse of <a class="reference internal" href="../space-center/vessel.html#post--space-center-vessel-(id)-velocity" title="POST /space-center/vessel/(id)/velocity"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/space-center/vessel/(id)/velocity</span></code></a> in the same
-reference frame.</p>
+reference frame.
+Throws an exception if the vessel does not come off rails within a minute of the move.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Request JSON Object<span class="colon">:</span></dt>

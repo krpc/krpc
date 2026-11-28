@@ -31,6 +31,11 @@ options.
    :Game Scenes: Flight
 
 
+   .. note::
+
+      Throws an exception if the vessel is not ready to move, or does not come off rails,
+      within a minute.
+
 
 
 
@@ -49,6 +54,11 @@ options.
    :param float epoch: Universal time of the epoch, in seconds.
    :Game Scenes: Flight
 
+
+   .. note::
+
+      Throws an exception if the vessel is not ready to move, or does not come off rails,
+      within a minute.
 
 
 
@@ -91,6 +101,7 @@ options.
 
       The pitch, heading and roll match those reported by the vessel's
       :class:`SpaceCenter.Flight`.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
 
@@ -109,6 +120,7 @@ options.
 
       This is the inverse of :meth:`SpaceCenter.Vessel.position` in the same
       reference frame.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
 
@@ -128,6 +140,7 @@ options.
 
       This is the inverse of :meth:`SpaceCenter.Vessel.velocity` in the same
       reference frame.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
 

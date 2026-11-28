@@ -705,10 +705,16 @@ a craft.</p>
 <a class="reference internal" href="../user-guide/mods.html"><span class="doc">mods guide</span></a> lists the pinned versions as the versions kRPC is tested
 with.
 To test against a local build of one, pass <code class="docutils literal notranslate"><span class="pre">--mod</span> <span class="pre">NAME</span> <span class="pre">PATH</span></code> to either command.</p>
+<p>On Linux, <code class="docutils literal notranslate"><span class="pre">-n</span></code> runs the tests on several games at once:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>run<span class="w"> </span>//tools/game:test-ksp<span class="w"> </span>--<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span><span class="w"> </span>service/SpaceCenter/test
+</pre></div>
+</div>
+<p>The games after the first run from copies of the install, beside it in <code class="docutils literal notranslate"><span class="pre">KSP_DIR</span></code> with
+<code class="docutils literal notranslate"><span class="pre">-copies</span></code> appended. <a class="reference internal" href="../extending/testing.html"><span class="doc">In-Game Tests</span></a> describes how the games share the tests.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A test run that is killed, not interrupted, leaves the game running. Stop it with
-<code class="docutils literal notranslate"><span class="pre">pkill</span> <span class="pre">-f</span> <span class="pre">KSP.x86_64</span></code>, or <code class="docutils literal notranslate"><span class="pre">taskkill</span> <span class="pre">/f</span> <span class="pre">/im</span> <span class="pre">KSP_x64.exe</span></code> on Windows.</p>
+<p>A test run without <code class="docutils literal notranslate"><span class="pre">-n</span></code> that is killed, not interrupted, leaves the game running. Stop
+it with <code class="docutils literal notranslate"><span class="pre">pkill</span> <span class="pre">-f</span> <span class="pre">KSP.x86_64</span></code>, or <code class="docutils literal notranslate"><span class="pre">taskkill</span> <span class="pre">/f</span> <span class="pre">/im</span> <span class="pre">KSP_x64.exe</span></code> on Windows.</p>
 </div>
 </section>
 <section id="documentation-examples-in-the-game">
@@ -722,6 +728,9 @@ test is marked <code class="docutils literal notranslate"><span class="pre">exam
 <p>A run with no path runs them too, slow flights included, which takes several hours. Pass
 <code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">&quot;not</span> <span class="pre">example&quot;</span></code> to run only the tests in <code class="docutils literal notranslate"><span class="pre">service/*/test/</span></code>. The examples run on Linux
 only, and are skipped on Windows.</p>
+<p>The examples connect to the server’s default address. With <code class="docutils literal notranslate"><span class="pre">-n</span></code>, the tests load
+<code class="docutils literal notranslate"><span class="pre">doc/test/redirect_connect.c</span></code> into each example with <code class="docutils literal notranslate"><span class="pre">LD_PRELOAD</span></code>, which moves its connections
+to its game.</p>
 <p>An example passes when it exits with code 0, or for an example that runs until stopped, when it
 is still running and printing after a few seconds. It must write nothing to its error output.
 Some examples also check the game afterward, such as a launch reaching orbit.</p>

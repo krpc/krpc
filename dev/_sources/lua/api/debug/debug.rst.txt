@@ -29,6 +29,11 @@ options.
    :param body: Body to orbit.
    :param altitude: Altitude of the orbit, in meters above sea level.
 
+   .. note::
+
+      Throws an exception if the vessel is not ready to move, or does not come off rails,
+      within a minute.
+
 
 
 
@@ -45,6 +50,11 @@ options.
    :param argument_of_periapsis: Argument of periapsis, in radians.
    :param mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
    :param epoch: Universal time of the epoch, in seconds.
+
+   .. note::
+
+      Throws an exception if the vessel is not ready to move, or does not come off rails,
+      within a minute.
 
 
 
@@ -83,6 +93,7 @@ options.
 
       The pitch, heading and roll match those reported by the vessel's
       :class:`SpaceCenter.Flight`.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
 
@@ -99,6 +110,7 @@ options.
 
       This is the inverse of :meth:`SpaceCenter.Vessel.position` in the same
       reference frame.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
 
@@ -116,6 +128,7 @@ options.
 
       This is the inverse of :meth:`SpaceCenter.Vessel.velocity` in the same
       reference frame.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
 

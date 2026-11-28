@@ -1757,6 +1757,11 @@ scenario to fly or a script to test, without flying there first.</p>
 <dd class="field-even"><p>Flight</p>
 </dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the vessel is not ready to move, or does not come off rails,
+within a minute.</p>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -1781,6 +1786,11 @@ the same units and conventions as <a class="reference internal" href="../space-c
 <dd class="field-even"><p>Flight</p>
 </dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the vessel is not ready to move, or does not come off rails,
+within a minute.</p>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -1831,7 +1841,8 @@ without flying the craft up from the runway.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The pitch, heading and roll match those reported by the vessel’s
-<a class="reference internal" href="../space-center/flight.html#SpaceCenter.Flight" title="SpaceCenter.Flight"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpaceCenter.Flight</span></code></a>.</p>
+<a class="reference internal" href="../space-center/flight.html#SpaceCenter.Flight" title="SpaceCenter.Flight"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpaceCenter.Flight</span></code></a>.
+Throws an exception if the vessel does not come off rails within a minute of the move.</p>
 </div>
 </dd></dl>
 
@@ -1854,7 +1865,8 @@ alongside another vessel, pass a position in that vessel’s reference frame.</p
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the inverse of <a class="reference internal" href="../space-center/vessel.html#SpaceCenter.Vessel.position" title="SpaceCenter.Vessel.position"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SpaceCenter.Vessel.position()</span></code></a> in the same
-reference frame.</p>
+reference frame.
+Throws an exception if the vessel does not come off rails within a minute of the move.</p>
 </div>
 </dd></dl>
 
@@ -1878,7 +1890,8 @@ in orbit and in the atmosphere alike.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the inverse of <a class="reference internal" href="../space-center/vessel.html#SpaceCenter.Vessel.velocity" title="SpaceCenter.Vessel.velocity"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SpaceCenter.Vessel.velocity()</span></code></a> in the same
-reference frame.</p>
+reference frame.
+Throws an exception if the vessel does not come off rails within a minute of the move.</p>
 </div>
 </dd></dl>
 

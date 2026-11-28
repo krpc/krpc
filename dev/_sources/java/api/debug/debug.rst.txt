@@ -28,6 +28,12 @@ Service
       :param double altitude: Altitude of the orbit, in meters above sea level.
       :Game Scenes: Flight
 
+
+      .. note::
+
+         Throws an exception if the vessel is not ready to move, or does not come off rails,
+         within a minute.
+
    .. method:: void setOrbit(SpaceCenter.CelestialBody body, double semiMajorAxis, double eccentricity, double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis, double meanAnomalyAtEpoch, double epoch)
 
       Move the active vessel onto the orbit with the given orbital elements. The angles use
@@ -42,6 +48,12 @@ Service
       :param double meanAnomalyAtEpoch: Mean anomaly at epoch, in radians.
       :param double epoch: Universal time of the epoch, in seconds.
       :Game Scenes: Flight
+
+
+      .. note::
+
+         Throws an exception if the vessel is not ready to move, or does not come off rails,
+         within a minute.
 
    .. method:: void setLanded(SpaceCenter.CelestialBody body, double latitude, double longitude, double altitude)
 
@@ -77,6 +89,7 @@ Service
 
          The pitch, heading and roll match those reported by the vessel's
          :type:`SpaceCenter.Flight`.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
 
    .. method:: void setPosition(org.javatuples.Triplet<Double,Double,Double> position, SpaceCenter.ReferenceFrame referenceFrame)
 
@@ -92,6 +105,7 @@ Service
 
          This is the inverse of :meth:`SpaceCenter.Vessel.position(SpaceCenter.ReferenceFrame)` in the same
          reference frame.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
 
    .. method:: void setVelocity(org.javatuples.Triplet<Double,Double,Double> velocity, SpaceCenter.ReferenceFrame referenceFrame)
 
@@ -108,6 +122,7 @@ Service
 
          This is the inverse of :meth:`SpaceCenter.Vessel.velocity(SpaceCenter.ReferenceFrame)` in the same
          reference frame.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
 
    .. method:: void setPitchHeadingRoll(double pitch, double heading, double roll, SpaceCenter.ReferenceFrame referenceFrame, SpaceCenter.Vessel vessel)
 
