@@ -36,12 +36,14 @@ Outputs in `bazel-bin`, test logs in `bazel-testlogs`.
 ### Tests and lint
 
  * `bazel test //:test` — full non-game suite, including each package's linters: Python, C++, C,
-   Java, Lua (luacheck, `.luacheckrc`), Bazel (buildifier) and the docs. **A gate before proposing
-   a change.** `bazel test //...` does not work.
- * `bazel build //...` — **the second gate**: `//:test` does not build every target. Its log must
-   be clean, build progress messages only, with no warnings or other output.
+   Java, Lua (luacheck, `.luacheckrc`), Bazel (buildifier) and the docs. `bazel test //...` does
+   not work.
+ * **`tools/gates.py` runs the gates before proposing a change**: `bazel build //...`, whose log
+   must hold progress messages only, then `//:test`. Its last line is the verdict, `gates: PASS`
+   or `gates: FAIL`, with the commit. `--clean` starts from an empty output tree, as a cached
+   action hides its warnings.
  * **While iterating, run the targeted tests for the code being changed**, such as `//core:test`
-   or one client's `:conformance`. The two gates are the final pass before a pull request, and lint
+   or one client's `:conformance`. The gates are the final pass before a pull request, and lint
    is part of that pass, not the iteration loop. Run a formatter's own target first, such as
    `//client/cpp:clangformat` or `//client/conformance:ruff`, to catch formatting in seconds.
  * `//doc:linkcheck` — checks the docs' external links. It is in no suite, and runs with the
@@ -59,14 +61,14 @@ Outputs in `bazel-bin`, test logs in `bazel-testlogs`.
    diff.
  * Flags: `--test_output=streamed`, `--cache_test_results=false`, `--subcommands`,
    `--config=system-llvm` (C/C++ as CI). Bazel applies the `windows` config on a Windows host.
- * A full `//:test` takes several minutes, over the foreground Bash timeout. Start it with
-   `run_in_background` and wait for the completion notification, which carries the exit code.
-   Judge the result by the exit code, then `Read` the tail of the output file for the summary.
-   Do not re-run the suite just to see how it ended.
- * **Never pipe a gate**, as in `bazel test //:test | tail`. The pipeline's exit code is the last
-   command's, so failures pass unseen. Read the `Executed N out of M tests` line.
- * **A gate covers only the tree it ran on.** After any edit made after the gates, re-run
-   `bazel build //...`. `//:test` does not compile the doc examples.
+ * The gates and a full `//:test` take several minutes, over the foreground Bash timeout. Start
+   them with `run_in_background` and wait for the completion notification, which carries the exit
+   code. Judge the result by the exit code, then `Read` the tail of the output file for the
+   verdict or summary. Do not re-run the suite just to see how it ended.
+ * **Never pipe a gate**, as in `tools/gates.py | tail`. The pipeline's exit code is the last
+   command's, so failures pass unseen.
+ * **The gates cover only the tree they ran on.** After any edit made after the gates, re-run
+   them. `//:test` does not compile the doc examples.
  * Run **one bazel command at a time**. A second blocks on the server lock, printing
    `Another command … is running. Waiting for it to complete`, and also looks hung.
 

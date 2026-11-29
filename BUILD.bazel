@@ -198,8 +198,11 @@ test_suite(
         "//:changelog-fragments-test",
         "//:changelog-test",
         "//:csproj-test",
+        "//:gates-test",
+        "//:pyright-gates",
         "//:pyright-release",
         "//:pyright-version",
+        "//:ruff-gates",
         "//:ruff-release",
         "//:ruff-version",
         "//client/cnano:test",
@@ -323,6 +326,36 @@ py_pyright_test(
     name = "pyright-release",
     size = "medium",
     srcs = glob(["tools/release/*.py"]),
+    python_version = "3.12",
+)
+
+py_test(
+    name = "gates-test",
+    size = "small",
+    srcs = [
+        "tools/gates.py",
+        "tools/gates_test.py",
+    ],
+    imports = ["tools"],
+    main = "tools/gates_test.py",
+)
+
+py_ruff_test(
+    name = "ruff-gates",
+    size = "small",
+    srcs = [
+        "tools/gates.py",
+        "tools/gates_test.py",
+    ],
+)
+
+py_pyright_test(
+    name = "pyright-gates",
+    size = "small",
+    srcs = [
+        "tools/gates.py",
+        "tools/gates_test.py",
+    ],
     python_version = "3.12",
 )
 

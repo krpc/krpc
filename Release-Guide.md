@@ -72,9 +72,9 @@ release builds, with no `-dev` marker.
      npm and SpaceDock, and imports the GPG key. The PyPI and nuget.org keys get a format check
      only, as an upload is their only test.
    * The version is not already on npm or Maven Central, where it cannot be published again.
-7. `tools/release/20-build-and-test.py` - builds everything from a clean output tree and runs the
-   full headless test and lint suites, plus `//doc:linkcheck`, which needs network access. Every
-   test runs, with no cached results. Check the build log is clean, with no warnings. Pass
+7. `tools/release/20-build-and-test.py` - runs the gates, `tools/gates.py --clean`, plus
+   `//doc:linkcheck`, which needs network access. The gates build everything from a clean output
+   tree, fail on a build log with warnings, and run every test with no cached results. Pass
    `--expunge` to also discard the downloaded toolchains.
 
 ## 2. Tag
