@@ -25,7 +25,8 @@ The SpaceCenter service supports these mods:
 * ``Engine.ThrustReversed`` supports the thrust reversers of `Firespitter`_ and
   `KerbalActuators`_.
 * `KSPCommunityPartModules`_ 0.5 or later, or `kOS`_, provides the name tag in ``Part.Tag``.
-* `B9PartSwitch`_ switches a part's subtype when its field is set through ``PartField``.
+* `B9PartSwitch`_ switches a part's subtype in the editor when its field is set through
+  ``PartField``.
 * `TweakScale Rescaled`_ parts report their scaled masses, resources, thrust, torque and cost.
 * `RealAntennas`_ adds the link budget and targeting to ``Antenna``, and data rates to
   ``CommLink``.

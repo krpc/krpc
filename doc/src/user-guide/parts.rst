@@ -340,8 +340,9 @@ code, which stay the same across game versions and languages. The names the menu
 ``PartField.Type`` gives the type of a field, and the matching property reads and sets it, such as
 ``PartField.FloatValue``. ``PartField.Value`` reads any field as a string, and sets string fields
 only. Setting a field works as the right-click menu does, so the module reacts to the change, such
-as B9PartSwitch switching a part's subtype. ``PartField.Reset`` restores the value the field had
-when the part was loaded.
+as B9PartSwitch switching a part's subtype in the editor. Setting a field in flight throws an
+exception if the menu changes it only in the editor. ``PartField.Reset`` restores the value the
+field had when the part was loaded.
 
 ``PartEvent.Trigger`` clicks an event's button, and ``PartAction.Activated`` triggers an action as
 its action group does. ``Module.Config`` gives the module's configuration from the part's
