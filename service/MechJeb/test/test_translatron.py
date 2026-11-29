@@ -12,7 +12,7 @@ class TestTranslatron(MechJebTestCase):
 
     def test_invalid_mode(self):
         mj = self.mj
-        with self.assertRaises(mj.MJServiceException):
+        with self.assertRaises(ValueError):
             mj.translatron.mode = mj.TranslatronMode.direct
 
     def test_keep_vertical(self):

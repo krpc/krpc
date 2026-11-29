@@ -49,7 +49,7 @@ namespace KRPC.MechJeb
             get { return (SmartRCSMode)target.Get (Instance); }
             set {
                 if (value == SmartRCSMode.ZeroVelocity)
-                    throw new MJServiceException ("MechJeb has no ZeroVelocity mode");
+                    throw new ArgumentException ("MechJeb has no ZeroVelocity mode");
                 target.Set (Instance, (int)value);
                 engage (Instance);
             }

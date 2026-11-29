@@ -20,7 +20,7 @@ class TestSmartRCS(MechJebTestCase):
 
     def test_invalid_mode(self):
         mj = self.mj
-        with self.assertRaises(mj.MJServiceException):
+        with self.assertRaises(ValueError):
             mj.smart_rcs.mode = mj.SmartRCSMode.zero_velocity
 
 

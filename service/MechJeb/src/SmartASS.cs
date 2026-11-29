@@ -72,7 +72,7 @@ namespace KRPC.MechJeb
             get { return (SmartASSInterfaceMode)mode.Get (Instance); }
             set {
                 if (value == SmartASSInterfaceMode.Automatic)
-                    throw new MJServiceException ("Cannot set SmartASSInterfaceMode to Automatic");
+                    throw new ArgumentException ("Cannot set SmartASSInterfaceMode to Automatic");
                 mode.Set (Instance, (int)value);
             }
         }
@@ -87,7 +87,7 @@ namespace KRPC.MechJeb
             get { return (SmartASSAutopilotMode)target.Get (Instance); }
             set {
                 if (value == SmartASSAutopilotMode.Automatic)
-                    throw new MJServiceException ("Cannot set SmartASSAutopilotMode to Automatic");
+                    throw new ArgumentException ("Cannot set SmartASSAutopilotMode to Automatic");
                 target.Set (Instance, (int)value);
             }
         }
@@ -227,7 +227,7 @@ namespace KRPC.MechJeb
             get {
                 var index = Array.IndexOf (References, advReference.Get (Instance));
                 if (index < 0)
-                    throw new MJServiceException ("MechJeb's attitude reference has no equivalent in AttitudeReference");
+                    throw new InvalidOperationException ("MechJeb's attitude reference has no equivalent in AttitudeReference");
                 return (AttitudeReference)index;
             }
             set { advReference.Set (Instance, References [(int)value]); }

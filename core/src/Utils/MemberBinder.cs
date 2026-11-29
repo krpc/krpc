@@ -183,7 +183,7 @@ namespace KRPC.Utils
             if (value != null)
                 return value;
             if (required)
-                throw new ModMemberMissingException (mod, Member (name), Message (name));
+                throw new ModMemberMissingException (mod, Member (name));
             if (type != null) {
                 if (missing != null)
                     missing.Add (Member (name));
@@ -195,9 +195,9 @@ namespace KRPC.Utils
         T Stub<T> (string name) where T : class
         {
             var constructor = typeof (ModMemberMissingException)
-                .GetConstructor (new [] { typeof (string), typeof (string), typeof (string) });
+                .GetConstructor (new [] { typeof (string), typeof (string) });
             var exception = Expression.New (constructor,
-                Expression.Constant (mod), Expression.Constant (Member (name)), Expression.Constant (Message (name)));
+                Expression.Constant (mod), Expression.Constant (Member (name)));
             return (T)(object)Accessor.Missing (typeof (T), Message (name), exception);
         }
 
@@ -208,7 +208,7 @@ namespace KRPC.Utils
 
         string Message (string name)
         {
-            return mod + ": " + Member (name) + " is not available in the installed version";
+            return ModMemberMissingException.MessageFor (mod, Member (name));
         }
     }
 }

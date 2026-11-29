@@ -97,8 +97,17 @@ namespace KRPC.MechJeb
         {
             var module = getComputerModule (Core, name);
             if (module == null)
-                throw new MJServiceException ("MechJeb module " + name + " not found");
+                throw MemberMissing (name);
             return module;
+        }
+
+        /// <summary>
+        /// The exception for a module or operation of the given type name that the installed
+        /// MechJeb lacks.
+        /// </summary>
+        internal static ModMemberMissingException MemberMissing (string name)
+        {
+            return new ModMemberMissingException (ServiceInfo.Mods.MechJeb.Name, name);
         }
 
         /// <summary>
@@ -227,34 +236,6 @@ namespace KRPC.MechJeb
         [KRPCProperty]
         public static Utilities Utilities {
             get { return utilities; }
-        }
-    }
-
-    /// <summary>
-    /// A general error in the service.
-    /// </summary>
-    [KRPCException (Service = "MechJeb")]
-    public sealed class MJServiceException : Exception
-    {
-        /// <summary>
-        /// Create the exception.
-        /// </summary>
-        public MJServiceException ()
-        {
-        }
-
-        /// <summary>
-        /// Create the exception with a message.
-        /// </summary>
-        public MJServiceException (string message) : base (message)
-        {
-        }
-
-        /// <summary>
-        /// Create the exception with a message and an inner exception.
-        /// </summary>
-        public MJServiceException (string message, Exception innerException) : base (message, innerException)
-        {
         }
     }
 }

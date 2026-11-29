@@ -143,7 +143,7 @@ namespace KRPC.MechJeb.Maneuver
                 throw;
             } catch (Exception exn) {
                 if (operationException == null || !operationException.IsInstanceOfType (exn))
-                    throw new MJServiceException (exn.Message, exn);
+                    throw;
                 // Keep the message, as MechJeb's MakeNodes does
                 setErrorMessage (instance, exn.Message);
                 throw new OperationException (exn.Message);
@@ -154,10 +154,10 @@ namespace KRPC.MechJeb.Maneuver
             try {
                 foreach (var parameter in parameters)
                     nodes.Add (placeManeuverNode (vessel, orbit, dV (parameter), uT (parameter)));
-            } catch (Exception exn) {
+            } catch (Exception) {
                 foreach (var node in nodes)
                     node.RemoveSelf ();
-                throw new MJServiceException (exn.Message, exn);
+                throw;
             }
             return nodes.ConvertAll (node => new Node (vessel, node));
         }
