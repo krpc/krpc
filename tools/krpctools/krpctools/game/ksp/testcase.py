@@ -144,10 +144,6 @@ class TestCase(testcase.TestCase):
             craft = os.path.join(fixtures_path, name + ".craft")
             if os.path.exists(craft):
                 shutil.copy(craft, os.path.join(ships_path, name + ".craft"))
-                # Not every craft ships a loadmeta; copy it only when present.
-                loadmeta = os.path.join(fixtures_path, name + ".loadmeta")
-                if os.path.exists(loadmeta):
-                    shutil.copy(loadmeta, os.path.join(ships_path, name + ".loadmeta"))
                 return
         raise RuntimeError(
             "Failed to find craft in:\n" + "".join(f"  {x}\n" for x in fixtures_paths)

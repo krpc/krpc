@@ -180,12 +180,6 @@ namespace TestingTools
                 Directory.CreateDirectory(targetDirectory);
                 CopyFileIfDifferent(sourceCraft, targetCraft);
 
-                var sourceLoadMeta = Path.ChangeExtension(sourceCraft, ".loadmeta");
-                if (File.Exists(sourceLoadMeta)) {
-                    var targetLoadMeta = Path.Combine(targetDirectory, craftName + ".loadmeta");
-                    CopyFileIfDifferent(sourceLoadMeta, targetLoadMeta);
-                }
-
                 Debug.Log(
                     "[kRPC testing tools]: Staged " + options.CraftDirectory +
                     " craft \"" + craftName + "\" from " + sourceCraft);
