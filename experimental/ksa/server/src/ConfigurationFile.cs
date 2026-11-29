@@ -19,12 +19,6 @@ namespace KRPC.KSA
     /// </summary>
     sealed class ConfigurationFile
     {
-        /// <summary>
-        /// The protocol of a gRPC server. The server core has no gRPC protocol, so the value is
-        /// outside its enumeration, and names the server only in logs.
-        /// </summary>
-        public const Protocol GrpcProtocol = (Protocol)100;
-
         readonly string path;
         // Whether the file could not be read when the settings loaded, so saving would replace
         // the player's settings with the defaults
@@ -189,19 +183,16 @@ namespace KRPC.KSA
             });
         }
 
-        // A server, or null when its protocol is missing or unknown. A missing or invalid id takes
-        // a new one, and a missing or invalid name is null.
+        // A server, or null when its protocol is missing. A protocol no game or mod registered
+        // keeps its entry, which the server window shows as unavailable. A missing or invalid id
+        // takes a new one, and a missing or invalid name is null.
         static Configuration.Server ParseServer (TomlTable table)
         {
-            Protocol protocol;
-            var protocolName = Get<string> (table, "protocol", null, x => ((TomlString)x).Value);
-            if (protocolName == "gRPC")
-                protocol = GrpcProtocol;
-            else if (protocolName == null || !Enum.TryParse (protocolName, out protocol) || !Enum.IsDefined (protocol))
+            var protocol = Get<string> (table, "protocol", null, x => ((TomlString)x).Value);
+            if (protocol == null)
                 return null;
             var server = new Configuration.Server ();
             server.Protocol = protocol;
-            server.Settings = new Dictionary<string, string> ();
             server.Id = Get (table, "id", server.Id, x => new Guid (((TomlString)x).Value));
             server.Name = Get<string> (table, "name", null, x => ((TomlString)x).Value);
             foreach (var entry in table) {
@@ -262,9 +253,8 @@ namespace KRPC.KSA
                 toml.Append ("\n[[servers]]\n");
                 AppendValue (toml, "id", server.Id.ToString ());
                 AppendValue (toml, "name", server.Name);
-                toml.Append ("# ProtocolBuffersOverTCP, ProtocolBuffersOverWebsockets, ProtocolBuffersOverLocalSocket,\n");
-                toml.Append ("# ProtocolBuffersOverSerialIO, JSONOverHTTP or gRPC\n");
-                AppendValue (toml, "protocol", server.Protocol == GrpcProtocol ? "gRPC" : server.Protocol.ToString ());
+                toml.Append ("# " + string.Join (", ", Configuration.Protocols.Select (x => x.Id)) + "\n");
+                AppendValue (toml, "protocol", server.Protocol);
                 foreach (var setting in server.Settings) {
                     // Ports and the like are numbers, as in the shipped file
                     if (long.TryParse (setting.Value, NumberStyles.None, CultureInfo.InvariantCulture, out var number))

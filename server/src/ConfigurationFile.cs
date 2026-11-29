@@ -13,8 +13,11 @@ namespace KRPC
 
         public static ConfigurationFile Instance {
             get {
-                if (instance == null)
+                if (instance == null) {
+                    // The protocols give the default settings, so they come before the file
+                    Configuration.RegisterBuiltInProtocols ();
                     instance = new ConfigurationFile ("PluginData/settings.cfg", Configuration.Instance);
+                }
                 return instance;
             }
         }
@@ -37,7 +40,7 @@ namespace KRPC
             // A missing setting takes its default when the server is created.
             public Server ()
             {
-                BeforeSave (new Configuration.Server ());
+                BeforeSave (new Configuration.Server (new KRPC.Server.TCP.Protocol ()));
                 settings = new List<KeyValuePair> ();
             }
 
@@ -45,7 +48,7 @@ namespace KRPC
             {
                 id = server.Id.ToString ();
                 name = server.Name;
-                protocol = server.Protocol.ToString ();
+                protocol = server.Protocol;
                 settings = server.Settings.Select(x => new KeyValuePair { key = x.Key, value = Encode (x.Value)}).ToList();
             }
 
@@ -53,15 +56,9 @@ namespace KRPC
             {
                 server.Id = new Guid (id);
                 server.Name = name;
-                try {
-                    server.Protocol = (Protocol)Enum.Parse (typeof(Protocol), protocol);
-                } catch (ArgumentException) {
-                    Console.WriteLine (
-                        "[kRPC] Error parsing server protocol from configuration file. Got '" + protocol + "'. " +
-                        "Defaulting to " + Protocol.ProtocolBuffersOverTCP);
-                    server.Protocol = Protocol.ProtocolBuffersOverTCP;
-                    protocol = server.Protocol.ToString ();
-                }
+                // A protocol no game or mod registered keeps its entry, which the server
+                // window shows as unavailable
+                server.Protocol = protocol;
                 server.Settings = settings.ToDictionary(x => x.key, x => Decode (x.value));
             }
 

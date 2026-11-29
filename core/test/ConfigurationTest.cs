@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using KRPC.Server;
+using KRPC.Server.LocalSocket;
 using KRPC.Server.SerialIO;
 using NUnit.Framework;
 #if NET
@@ -14,6 +16,12 @@ namespace KRPC.Test
     [TestFixture]
     public class ConfigurationTest
     {
+        [OneTimeSetUp]
+        public void RegisterProtocols ()
+        {
+            Configuration.RegisterBuiltInProtocols ();
+        }
+
         [Test]
         public void DefaultConfig ()
         {
@@ -26,7 +34,7 @@ namespace KRPC.Test
         public void RemovingAServerForgetsItIsExpanded ()
         {
             var config = new Configuration ();
-            var server = config.NewServer (Protocol.ProtocolBuffersOverTCP);
+            var server = config.NewServer (new KRPC.Server.TCP.Protocol ());
             config.Servers.Add (server);
             config.ExpandedServers.Add (server.Id);
             config.RemoveServer (server.Id);
@@ -71,10 +79,10 @@ namespace KRPC.Test
         {
             var servers = Configuration.DefaultServers ();
             Assert.AreEqual (2, servers.Count);
-            Assert.AreEqual (Protocol.ProtocolBuffersOverTCP, servers [0].Protocol);
+            Assert.AreEqual ("ProtocolBuffersOverTCP", servers [0].Protocol);
             Assert.AreEqual ("127.0.0.1", servers [0].Settings ["tcpip_address"]);
             Assert.AreEqual ("50000", servers [0].Settings ["tcpip_port"]);
-            Assert.AreEqual (Protocol.ProtocolBuffersOverWebsockets, servers [1].Protocol);
+            Assert.AreEqual ("ProtocolBuffersOverWebsockets", servers [1].Protocol);
             Assert.AreEqual ("127.0.0.1", servers [1].Settings ["ws_address"]);
             Assert.AreEqual ("50001", servers [1].Settings ["ws_port"]);
             Assert.AreEqual ("localhost", servers [1].Settings ["ws_allowed_origins"]);
@@ -82,18 +90,89 @@ namespace KRPC.Test
         }
 
         [Test]
-        public void DefaultPort ()
+        public void BuiltInProtocols ()
         {
-            Assert.AreEqual (50000, Configuration.DefaultPort (Protocol.ProtocolBuffersOverTCP));
-            Assert.AreEqual (50001, Configuration.DefaultPort (Protocol.ProtocolBuffersOverWebsockets));
-            Assert.AreEqual (50003, Configuration.DefaultPort (Protocol.JSONOverHTTP));
-            Assert.AreEqual (0, Configuration.DefaultPort (Protocol.ProtocolBuffersOverLocalSocket));
+            CollectionAssert.AreEqual (
+                new [] { "ProtocolBuffersOverTCP", "ProtocolBuffersOverWebsockets", "ProtocolBuffersOverSerialIO",
+                         "ProtocolBuffersOverLocalSocket", "JSONOverHTTP" },
+                Configuration.Protocols.Select (x => x.Id));
+            Assert.AreEqual ("50000", new KRPC.Server.TCP.Protocol ().Defaults () ["tcpip_port"]);
+            Assert.AreEqual ("50001", new KRPC.Server.WebSockets.Protocol ().Defaults () ["ws_port"]);
+            Assert.AreEqual ("50003", new KRPC.Server.HTTP.Protocol ().Defaults () ["http_port"]);
+            Assert.AreEqual (LocalSocketServer.DefaultPath (), new KRPC.Server.LocalSocket.Protocol ().Defaults () ["localsocket_path"]);
+            Assert.AreEqual ("9600", new KRPC.Server.SerialIO.Protocol ().Defaults () ["serialio_baud_rate"]);
+            Assert.IsNull (new KRPC.Server.TCP.Protocol ().AllowedOriginsKey);
+            Assert.IsFalse (new KRPC.Server.HTTP.Protocol ().ListsClients);
+        }
+
+        [Test]
+        public void RegisteringAProtocolAgainReplacesIt ()
+        {
+            var count = Configuration.Protocols.Count;
+            var protocol = new KRPC.Server.TCP.Protocol ();
+            Configuration.RegisterProtocol (protocol);
+            Assert.AreEqual (count, Configuration.Protocols.Count);
+            Assert.AreSame (protocol, Configuration.GetProtocol ("ProtocolBuffersOverTCP"));
+        }
+
+        [Test]
+        public void UnregisteredProtocol ()
+        {
+            Assert.IsNull (Configuration.GetProtocol ("NoSuchProtocol"));
+            var config = new Configuration.Server { Name = "Unknown", Protocol = "NoSuchProtocol" };
+            Assert.IsNull (config.Descriptor);
+            Assert.Throws<InvalidOperationException> (() => config.Create ());
+        }
+
+        [TestCase ("tcpip_address", "127.0.0.1", true)]
+        [TestCase ("tcpip_address", "localhost", false)]
+        [TestCase ("tcpip_port", "65535", true)]
+        [TestCase ("tcpip_port", "65536", false)]
+        [TestCase ("tcpip_port", "-1", false)]
+        public void PortProtocolSettings (string key, string value, bool valid)
+        {
+            Assert.AreEqual (valid, new KRPC.Server.TCP.Protocol ().GetSetting (key).IsValid (value));
+        }
+
+        [TestCase ("serialio_data_bits", "5", true)]
+        [TestCase ("serialio_data_bits", "9", false)]
+        [TestCase ("serialio_baud_rate", "115200", true)]
+        [TestCase ("serialio_baud_rate", "fast", false)]
+        [TestCase ("serialio_parity", "Odd", true)]
+        [TestCase ("serialio_parity", "odd", false)]
+        [TestCase ("serialio_port", "", false)]
+        public void SerialProtocolSettings (string key, string value, bool valid)
+        {
+            Assert.AreEqual (valid, new KRPC.Server.SerialIO.Protocol ().GetSetting (key).IsValid (value));
+        }
+
+        [Test]
+        public void AllowedOriginsText ()
+        {
+            var http = new KRPC.Server.HTTP.Protocol ();
+            Assert.AreEqual ("Same origin only", http.AllowedOriginsText (new Dictionary<string, string> ()));
+            var ws = new KRPC.Server.WebSockets.Protocol ();
+            Assert.AreEqual ("No web pages", ws.AllowedOriginsText (new Dictionary<string, string> { { "ws_allowed_origins", "" } }));
+            Assert.AreEqual ("No web pages", ws.AllowedOriginsText (new Dictionary<string, string> { { "ws_allowed_origins", "localhost:8080" } }));
+            Assert.AreEqual (new AllowedOrigins ("localhost").ToString (), ws.AllowedOriginsText (new Dictionary<string, string> ()));
+        }
+
+        [Test]
+        public void ValuesAndErrors ()
+        {
+            var tcp = new KRPC.Server.TCP.Protocol ();
+            var settings = new Dictionary<string, string> { { "tcpip_port", "70000" }, { "other", "x" } };
+            CollectionAssert.AreEquivalent (
+                new Dictionary<string, string> { { "tcpip_address", "127.0.0.1" }, { "tcpip_port", "70000" } },
+                tcp.Values (settings));
+            CollectionAssert.AreEqual (new [] { "Port must be between 0 and 65535" }, tcp.Errors (settings));
+            CollectionAssert.IsEmpty (tcp.Errors (new Dictionary<string, string> ()));
         }
 
         [Test]
         public void HTTPServer ()
         {
-            var config = new Configuration.Server (Protocol.JSONOverHTTP);
+            var config = new Configuration.Server (new KRPC.Server.HTTP.Protocol ());
             Assert.AreEqual ("HTTP Server", config.Name);
             Assert.AreEqual ("127.0.0.1", config.Settings ["http_address"]);
             Assert.AreEqual ("50003", config.Settings ["http_port"]);
@@ -106,7 +185,7 @@ namespace KRPC.Test
         [Test]
         public void WebSocketsServerAllowedOrigins ()
         {
-            var config = new Configuration.Server (Protocol.ProtocolBuffersOverWebsockets);
+            var config = new Configuration.Server (new KRPC.Server.WebSockets.Protocol ());
             Assert.IsTrue (((KRPC.Server.WebSockets.Server)config.Create ().InnerServer).AllowedOrigins.Local);
             // A server saved before the setting existed allows pages from this machine
             config.Settings.Remove ("ws_allowed_origins");
@@ -118,7 +197,7 @@ namespace KRPC.Test
         [Test]
         public void HTTPServerAllowedOrigins ()
         {
-            var config = new Configuration.Server (Protocol.JSONOverHTTP);
+            var config = new Configuration.Server (new KRPC.Server.HTTP.Protocol ());
             config.Settings ["http_allowed_origins"] = "http://localhost:8080";
             var origins = ((KRPC.Server.HTTP.Server)config.Create ().InnerServer).AllowedOrigins;
             Assert.IsTrue (origins.Allows ("http://localhost:8080"));
@@ -134,18 +213,18 @@ namespace KRPC.Test
             var config = new Configuration ();
             foreach (var server in Configuration.DefaultServers ())
                 config.Servers.Add (server);
-            Assert.AreEqual ("Server", config.NewServer (Protocol.ProtocolBuffersOverTCP).Name);
-            config.Servers.Add (config.NewServer (Protocol.ProtocolBuffersOverTCP));
-            Assert.AreEqual ("Server 2", config.NewServer (Protocol.ProtocolBuffersOverWebsockets).Name);
-            config.Servers.Add (config.NewServer (Protocol.ProtocolBuffersOverTCP));
-            Assert.AreEqual ("Server 3", config.NewServer (Protocol.ProtocolBuffersOverTCP).Name);
+            Assert.AreEqual ("Server", config.NewServer (new KRPC.Server.TCP.Protocol ()).Name);
+            config.Servers.Add (config.NewServer (new KRPC.Server.TCP.Protocol ()));
+            Assert.AreEqual ("Server 2", config.NewServer (new KRPC.Server.WebSockets.Protocol ()).Name);
+            config.Servers.Add (config.NewServer (new KRPC.Server.TCP.Protocol ()));
+            Assert.AreEqual ("Server 3", config.NewServer (new KRPC.Server.TCP.Protocol ()).Name);
         }
 
         [Test]
         public void ServerWithoutPortSetting ()
         {
             // A server whose settings have no port listens on its protocol's default port
-            var config = new Configuration.Server (Protocol.ProtocolBuffersOverWebsockets);
+            var config = new Configuration.Server (new KRPC.Server.WebSockets.Protocol ());
             config.Settings.Remove ("ws_port");
             Assert.AreEqual ("ws://127.0.0.1:50001", config.Create ().Address);
         }
@@ -158,7 +237,7 @@ namespace KRPC.Test
             var config = new Configuration.Server {
                 Id = Guid.NewGuid (),
                 Name = "Serial",
-                Protocol = Protocol.ProtocolBuffersOverSerialIO,
+                Protocol = KRPC.Server.SerialIO.Protocol.ProtocolId,
                 Settings = settings
             };
             var server = config.Create ();
