@@ -69,11 +69,20 @@ class TestPartsControlSurface(TestCase):
         self.assertFalse(self.ctrlsrf.roll_enabled)
 
     def test_authority_limiter(self):
+        # The right-click menu slider shows the limit in degrees of deflection
+        module = next(
+            m for m in self.ctrlsrf.part.modules if m.name == "ModuleControlSurface"
+        )
+        slider = next(f for f in module.field_list if f.name == "authorityLimiterUI")
+        control_range = self.ctrlsrf.control_range
         self.assertEqual(100, self.ctrlsrf.authority_limiter)
+        self.assertAlmostEqual(control_range, slider.float_value, places=3)
         self.ctrlsrf.authority_limiter = 50
         self.assertEqual(50, self.ctrlsrf.authority_limiter)
+        self.assertAlmostEqual(control_range / 2, slider.float_value, places=3)
         self.ctrlsrf.authority_limiter = 100
         self.assertEqual(100, self.ctrlsrf.authority_limiter)
+        self.assertAlmostEqual(control_range, slider.float_value, places=3)
 
     def test_inverted(self):
         self.assertFalse(self.ctrlsrf.inverted)
