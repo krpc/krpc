@@ -536,11 +536,14 @@
 <ul>
 <li><p>Keep <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> when it cannot be read, such as while a sync tool holds it open, where the server failed to start (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Return status 409 from a JSON over HTTP server for a call the game state does not allow, and 404 for an object that no longer exists, where both were 500 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1429">#1429</a>)</p></li>
+<li><p>Keep a server in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> whose protocol is not available, where it became a TCP/IP server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
 </ul>
 </li>
 <li><p>Server windows</p>
 <ul>
 <li><p>Fix the address showing “Manual” after a server’s protocol changes (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
+<li><p>Show a server whose protocol is not available, or that failed to create, to be removed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
+<li><p>Show the error from starting a server under it, including on auto-start (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
 </ul>
 </li>
 <li><p>Writing services</p>

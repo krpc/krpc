@@ -19,10 +19,13 @@ Server
 
   * Keep ``settings.cfg`` when it cannot be read, such as while a sync tool holds it open, where the server failed to start (:issue:`1398`)
   * :breaking:`Breaking` Return status 409 from a JSON over HTTP server for a call the game state does not allow, and 404 for an object that no longer exists, where both were 500 (:issue:`1429`)
+  * Keep a server in ``settings.cfg`` whose protocol is not available, where it became a TCP/IP server (:issue:`1431`)
 
 * Server windows
 
   * Fix the address showing "Manual" after a server's protocol changes (:issue:`1398`)
+  * Show a server whose protocol is not available, or that failed to create, to be removed (:issue:`1431`)
+  * Show the error from starting a server under it, including on auto-start (:issue:`1431`)
 
 * Writing services
 
