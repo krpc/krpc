@@ -5,3 +5,4 @@
     with no gimbal (#1436)
   - Make `Experiment.Title` throw a clear error for an experiment with no definition, such as a
     Breaking Ground scanning arm (#1436)
+  - Fix the velocity of a part's reference frames throwing in the editor (#1436)
