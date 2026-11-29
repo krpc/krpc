@@ -6,7 +6,7 @@ namespace KRPC.Service.KRPC
     /// A method call was made to a method that is invalid
     /// given the current state of the object.
     /// </summary>
-    [KRPCException (Service = "KRPC", MappedException = typeof (System.InvalidOperationException))]
+    [KRPCException (Service = "KRPC", MappedException = typeof (System.InvalidOperationException), Category = ErrorCategory.FailedPrecondition)]
     public sealed class InvalidOperationException : System.Exception
     {
         /// <summary>

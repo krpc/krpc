@@ -138,8 +138,9 @@ The gRPC server provides procedures as unary calls:
 * **Calls run in game.** A call that waits, such as ``WarpTo``, holds up only the calls of its
   own connection. The game finishes a call even after the client cancels it or its deadline
   passes, and drops the response.
-* **Errors are status codes.** An argument error is ``INVALID_ARGUMENT``, an invalid operation
-  is ``FAILED_PRECONDITION`` and any other error is ``UNKNOWN``. The ``krpc-error-name`` and
+* **Errors are status codes.** An argument error is ``INVALID_ARGUMENT``. A call the game state
+  does not allow, such as an invalid operation, is ``FAILED_PRECONDITION``. An object that no
+  longer exists is ``NOT_FOUND``, and any other error is ``UNKNOWN``. The ``krpc-error-name`` and
   ``krpc-error-service`` trailers name the exception, as the other clients raise it.
 
 API Reference

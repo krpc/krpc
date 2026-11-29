@@ -11,7 +11,7 @@ namespace KRPC.Service.KRPC
     /// See <see cref="ObjectNotLoadedException"/> for a game object that exists but is not
     /// loaded.
     /// </remarks>
-    [KRPCException (Service = "KRPC")]
+    [KRPCException (Service = "KRPC", Category = ErrorCategory.NotFound)]
     public sealed class ObjectDestroyedException : System.Exception
     {
         /// <summary>

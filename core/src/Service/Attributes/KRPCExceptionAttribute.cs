@@ -26,5 +26,10 @@ namespace KRPC.Service.Attributes
         /// custom kRPC exception types.
         /// </remarks>
         public Type MappedException { get; set; }
+
+        /// <summary>
+        /// The kind of error, for the status code a transport gives it.
+        /// </summary>
+        public ErrorCategory Category { get; set; }
     }
 }

@@ -68,7 +68,7 @@ namespace KRPC.Service
                 service = GetServiceNameById (call.ServiceId);
             ServiceSignature serviceSignature;
             if (!Signatures.TryGetValue (service, out serviceSignature))
-                throw new RPCException ("Service \"" + service + "\" not found");
+                throw new RPCException ("Service \"" + service + "\" not found", ErrorCategory.NotFound);
             return serviceSignature;
         }
 
@@ -81,7 +81,7 @@ namespace KRPC.Service
                 procedure = GetProcedureNameById (service, call.ProcedureId);
             ProcedureSignature procedureSignature;
             if (!serviceSignature.Procedures.TryGetValue (procedure, out procedureSignature))
-                throw new RPCException ("Procedure \"" + procedure + "\" not found, in service \"" + service + "\"");
+                throw new RPCException ("Procedure \"" + procedure + "\" not found, in service \"" + service + "\"", ErrorCategory.NotFound);
             return procedureSignature;
         }
 
@@ -89,7 +89,7 @@ namespace KRPC.Service
         {
             ServiceSignature sig;
             if (!ServicesById.TryGetValue (id, out sig))
-                throw new RPCException ("Service with id " + id + " not found");
+                throw new RPCException ("Service with id " + id + " not found", ErrorCategory.NotFound);
             return sig.Name;
         }
 
@@ -97,10 +97,10 @@ namespace KRPC.Service
         {
             IDictionary<uint, ProcedureSignature> procedures;
             if (!ProceduresById.TryGetValue (service, out procedures))
-                throw new RPCException ("Service \"" + service + "\" not found");
+                throw new RPCException ("Service \"" + service + "\" not found", ErrorCategory.NotFound);
             ProcedureSignature sig;
             if (!procedures.TryGetValue (procedureId, out sig))
-                throw new RPCException ("Procedure with id " + procedureId + " not found");
+                throw new RPCException ("Procedure with id " + procedureId + " not found", ErrorCategory.NotFound);
             return sig.Name;
         }
 
@@ -246,7 +246,9 @@ namespace KRPC.Service
                 throw new ArgumentNullException (nameof (procedure));
             CheckRequiredMod (procedure);
             if ((CallContext.GameScene & procedure.GameScene) == 0)
-                throw new RPCException ("Procedure not available in game scene '" + GameSceneUtils.Name (CallContext.GameScene) + "'");
+                throw new RPCException (
+                    "Procedure not available in game scene '" + GameSceneUtils.Name (CallContext.GameScene) + "'",
+                    ErrorCategory.FailedPrecondition);
         }
 
         /// <summary>
@@ -422,11 +424,11 @@ namespace KRPC.Service
                 var parameter = procedure.Parameters[(int)position];
                 var type = parameter.Spec.Type;
                 if (value != null && !type.IsInstanceOfType (value))
-                    throw new RPCException (
+                    throw ArgumentError (
                         "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
                         "Expected an argument of type " + type + ", got " + value.GetType ());
                 if (value == null && !parameter.Spec.Nullable)
-                    throw new RPCException (
+                    throw ArgumentError (
                         "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
                         "Expected an argument of type " + type + ", got null");
                 if (hasInstance && position == 0)
@@ -445,7 +447,7 @@ namespace KRPC.Service
                 {
                     var parameter = procedure.Parameters[hasInstance ? i + 1 : i];
                     if (!parameter.HasDefaultValue)
-                        throw new RPCException ("Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName);
+                        throw ArgumentError ("Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName);
                     argumentBuffer[i] = parameter.DefaultValue;
                 }
             }
@@ -473,22 +475,27 @@ namespace KRPC.Service
                 if (!argumentSet [mask]) {
                     // If the argument is not set, set it to the default value
                     if (!parameter.HasDefaultValue)
-                        throw new RPCException ("Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName);
+                        throw ArgumentError ("Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName);
                     argumentValues [i] = parameter.DefaultValue;
                 } else if (value != null && !type.IsInstanceOfType (value)) {
                     // Check the type of the non-null argument value
-                    throw new RPCException (
+                    throw ArgumentError (
                         "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
                         "Expected an argument of type " + type + ", got " + value.GetType ());
                 } else if (value == null && !parameter.Spec.Nullable) {
                     // Reject a null argument for a parameter that is not nullable
-                    throw new RPCException (
+                    throw ArgumentError (
                         "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
                         "Expected an argument of type " + type + ", got null");
                 }
                 mask = BitVector32.CreateMask (mask);
             }
             return argumentValues;
+        }
+
+        static RPCException ArgumentError (string message)
+        {
+            return new RPCException (message, ErrorCategory.InvalidArgument);
         }
 
         /// <summary>
@@ -545,16 +552,20 @@ namespace KRPC.Service
             var type = mappedType ?? exn.GetType();
             Error error;
             if (Reflection.HasAttribute<KRPCExceptionAttribute>(type)) {
+                var category = Reflection.GetAttribute<KRPCExceptionAttribute>(type).Category;
                 var serviceName = TypeUtils.GetExceptionServiceName(type);
                 ServiceSignature service;
                 ExceptionSignature exception;
                 if (Signatures.TryGetValue(serviceName, out service) &&
                     service.Exceptions.TryGetValue(type.Name, out exception))
-                    error = new Error(serviceName, type.Name, service.Id, exception.Id, message, stackTrace);
+                    error = new Error(serviceName, type.Name, service.Id, exception.Id, message, stackTrace, category);
                 else
-                    error = new Error(serviceName, type.Name, 0, 0, message, stackTrace);
-            } else
-                error = new Error(message, stackTrace);
+                    error = new Error(serviceName, type.Name, 0, 0, message, stackTrace, category);
+            } else {
+                var rpcException = exn as RPCException;
+                var category = rpcException != null ? rpcException.Category : ErrorCategory.Internal;
+                error = new Error(message, stackTrace, category);
+            }
             return error;
         }
     }

@@ -138,6 +138,7 @@ namespace KRPC.Test.Service
             Assert.IsFalse (stream.Result.HasValue);
             Assert.IsTrue (stream.Result.HasError);
             StringAssert.Contains ("not available in game scene", stream.Result.Error.Description);
+            Assert.AreEqual (ErrorCategory.FailedPrecondition, stream.Result.Error.Category);
         }
 
         [Test]

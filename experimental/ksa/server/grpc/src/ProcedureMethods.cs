@@ -3,6 +3,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Grpc.AspNetCore.Server.Model;
 using Grpc.Core;
+using KRPC.Service;
 using KRPC.Service.Messages;
 using KRPC.Service.Scanner;
 using KRPC.Utils;
@@ -123,14 +124,15 @@ namespace KRPC.KSA.Grpc
         static (StatusCode, string, Metadata) ErrorStatus (Error error)
         {
             StatusCode code;
-            switch (error.Exception) {
-            case "ArgumentException":
-            case "ArgumentNullException":
-            case "ArgumentOutOfRangeException":
+            switch (error.Category) {
+            case ErrorCategory.InvalidArgument:
                 code = StatusCode.InvalidArgument;
                 break;
-            case "InvalidOperationException":
+            case ErrorCategory.FailedPrecondition:
                 code = StatusCode.FailedPrecondition;
+                break;
+            case ErrorCategory.NotFound:
+                code = StatusCode.NotFound;
                 break;
             default:
                 code = StatusCode.Unknown;

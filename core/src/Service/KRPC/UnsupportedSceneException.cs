@@ -5,7 +5,7 @@ namespace KRPC.Service.KRPC
     /// <summary>
     /// The procedure is not available in the current game scene.
     /// </summary>
-    [KRPCException (Service = "KRPC")]
+    [KRPCException (Service = "KRPC", Category = ErrorCategory.FailedPrecondition)]
     public sealed class UnsupportedSceneException : System.Exception
     {
         /// <summary>

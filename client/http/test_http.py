@@ -407,9 +407,26 @@ class TestErrors(TestCase):
 
     def test_invalid_operation(self) -> None:
         error = self.assert_error(
-            500, "POST", SERVICE + "/throw-invalid-operation-exception"
+            409, "POST", SERVICE + "/throw-invalid-operation-exception"
         )
         self.assertEqual("InvalidOperationException", error.name)
+
+    def test_removed_object(self) -> None:
+        obj = self.client.post(SERVICE + "/create-test-object", value="jeb")
+        self.client.post(SERVICE + "/remove-test-object", value=obj)
+        error = self.assert_error(
+            404, "POST", "%s/test-class/%d/get-value" % (SERVICE, obj)
+        )
+        self.assertEqual("ObjectDestroyedException", error.name)
+
+    def test_internal_error(self) -> None:
+        error = self.assert_error(
+            500,
+            "POST",
+            SERVICE + "/throw-mapped-exception",
+            {"name": "NullReferenceException"},
+        )
+        self.assertEqual("NullReferenceException", error.name)
 
     def test_unknown_path(self) -> None:
         self.assert_error(404, "GET", SERVICE + "/no-such-property")

@@ -149,6 +149,7 @@
     <Compile Include="Service\DocumentationException.cs" />
     <Compile Include="Service\DocumentationUtils.cs" />
     <Compile Include="Service\Enumerations.cs" />
+    <Compile Include="Service\ErrorCategory.cs" />
     <Compile Include="Service\Event.cs" />
     <Compile Include="Service\EventStream.cs" />
     <Compile Include="Service\FunctionStream.cs" />
@@ -192,6 +193,7 @@
     <Compile Include="Service\Messages\Enumeration.cs" />
     <Compile Include="Service\Messages\EnumerationValue.cs" />
     <Compile Include="Service\Messages\Error.cs" />
+
     <Compile Include="Service\Messages\Event.cs" />
     <Compile Include="Service\Messages\Exception.cs" />
     <Compile Include="Service\Messages\IMessage.cs" />

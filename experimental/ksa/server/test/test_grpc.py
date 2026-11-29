@@ -221,6 +221,28 @@ class TestGrpc(ksatest.TestCase):
             )
         self.assertEqual(grpc.StatusCode.INVALID_ARGUMENT, context.exception.code())
 
+    def test_missing_instance(self):
+        with self.assertRaises(grpc.RpcError) as context:
+            self.stub.Vehicle.GetName(pb.Vehicle.GetNameRequest())
+        self.assertEqual(grpc.StatusCode.INVALID_ARGUMENT, context.exception.code())
+
+    def test_invalid_operation(self):
+        vehicle = self.vehicle("Gemini7")
+        with self.assertRaises(grpc.RpcError) as context:
+            self.stub.Vehicle.Recover(pb.Vehicle.RecoverRequest(this=vehicle))
+        self.assertEqual(grpc.StatusCode.FAILED_PRECONDITION, context.exception.code())
+
+    def test_removed_object(self):
+        vehicle = self.vehicle("Gemini7")
+        ut = self.stub.KSA.GetUT(pb.KSA.GetUTRequest()).value
+        burn = self.stub.Vehicle.AddBurn(
+            pb.Vehicle.AddBurnRequest(this=vehicle, ut=ut + 3600, prograde=10)
+        ).value
+        self.stub.Burn.Remove(pb.Burn.RemoveRequest(this=burn))
+        with self.assertRaises(grpc.RpcError) as context:
+            self.stub.Burn.GetPrograde(pb.Burn.GetProgradeRequest(this=burn))
+        self.assertEqual(grpc.StatusCode.NOT_FOUND, context.exception.code())
+
     def test_connections_are_clients(self):
         # A connection's client is created by its first call
         self.stub.KSA.GetUT(pb.KSA.GetUTRequest())
