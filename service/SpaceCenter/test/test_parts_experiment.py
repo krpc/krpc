@@ -184,5 +184,21 @@ class TestPartsExperiment(TestCase):
             self.assertCountEqual([], self.pod.data)
 
 
+class TestPartsExperimentScanner(TestCase):
+    # The scanning arm runs a ROC experiment, which has a definition for each
+    # kind of ROC and none of its own
+    @classmethod
+    def setUpClass(cls):
+        parts = cls.launch("PartsExperimentScanner").parts
+        cls.scanner = parts.with_name("RobotArmScanner.S3")[0].experiment
+
+    def test_name(self):
+        self.assertEqual("ROCScience", self.scanner.name)
+
+    def test_title_raises(self):
+        with self.assertRaises(RuntimeError):
+            self.scanner.title
+
+
 if __name__ == "__main__":
     unittest.main()

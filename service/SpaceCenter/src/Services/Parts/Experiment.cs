@@ -83,11 +83,19 @@ namespace KRPC.SpaceCenter.Services.Parts
 
         /// <summary>
         /// Title of the experiment, as shown on the in-game UI.
+        /// Throws an exception if the game has no definition of the experiment, as for the
+        /// scanning arms of Breaking Ground.
         /// </summary>
         [KRPCProperty]
         public string Title
         {
-            get { return InternalExperiment.experiment.experimentTitle; }
+            get {
+                // Note: the module leaves its experiment unset when its deploy event is disabled.
+                var experiment = ResearchAndDevelopment.GetExperiment (Name);
+                if (experiment == null)
+                    throw new InvalidOperationException ("Experiment " + Name + " has no definition");
+                return experiment.experimentTitle;
+            }
         }
 
         /// <summary>
