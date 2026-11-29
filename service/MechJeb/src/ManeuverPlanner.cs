@@ -53,7 +53,7 @@ namespace KRPC.MechJeb
                 if (operation.GetType ().Name == name)
                     return operation;
             }
-            throw new MJServiceException ("MechJeb operation " + name + " not found");
+            throw MechJeb.MemberMissing (name);
         }
 
         /// <summary>

@@ -39,7 +39,7 @@ class TestSmartASS(MechJebTestCase):
         )
 
     def test_invalid_mode(self):
-        with self.assertRaises(self.mj.MJServiceException):
+        with self.assertRaises(ValueError):
             self.mj.smart_ass.autopilot_mode = self.mj.SmartASSAutopilotMode.automatic
 
 
