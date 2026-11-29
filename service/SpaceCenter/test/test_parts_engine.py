@@ -579,6 +579,23 @@ class TestPartsEngine(EngineTestBase, TestCase):
         self.assertRaises(RuntimeError, getattr, engine, "gimbal_actuation")
         self.assertRaises(RuntimeError, setattr, engine, "gimbal_actuation", (0, 0, 0))
 
+    def test_initial_thrust_not_gimballed(self):
+        # With no gimbal, the initial thrust is the current thrust
+        engine = self.get_engine("liquidEngine")  # LV-T30 "Reliant"
+        self.assertFalse(engine.gimballed)
+        ref = self.vessel.reference_frame
+        for thruster in engine.thrusters:
+            self.assertAlmostEqual(
+                thruster.thrust_position(ref),
+                thruster.initial_thrust_position(ref),
+                places=3,
+            )
+            self.assertAlmostEqual(
+                thruster.thrust_direction(ref),
+                thruster.initial_thrust_direction(ref),
+                places=3,
+            )
+
     def test_gimbal_override_released_on_disconnect(self):
         engine = self.get_engine("liquidEngine2")  # LV-T45 "Swivel"
         self.assertFalse(engine.gimbal_override)
