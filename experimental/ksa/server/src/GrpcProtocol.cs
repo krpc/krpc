@@ -11,6 +11,7 @@ namespace KRPC.KSA
     /// <summary>
     /// gRPC over HTTP/2, served by ASP.NET Core from the grpc folder of the mod.
     /// </summary>
+    [KRPCProtocol]
     sealed class GrpcProtocol : PortProtocol
     {
         /// <summary>
@@ -18,15 +19,14 @@ namespace KRPC.KSA
         /// </summary>
         public const string ProtocolId = "gRPC";
 
-        readonly string modDirectory;
+        static readonly string modDirectory = Path.GetDirectoryName (typeof (GrpcProtocol).Assembly.Location);
         GrpcLoadContext context;
 
         /// <summary>
-        /// The protocol, on port 50002 by default, loading ASP.NET Core from the given mod folder.
+        /// The protocol, on port 50002 by default.
         /// </summary>
-        public GrpcProtocol (string directory) : base ("grpc_", 50002)
+        public GrpcProtocol () : base ("grpc_", 50002)
         {
-            modDirectory = directory;
         }
 
         public override string Id {

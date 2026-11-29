@@ -28,7 +28,10 @@ namespace KRPC.Server
         /// </summary>
         public ClientConnectionRequest Request { get; private set; }
 
-        internal ClientRequestingConnectionEventArgs (IClient<TStream> client) : base (client)
+        /// <summary>
+        /// The event for the given client.
+        /// </summary>
+        public ClientRequestingConnectionEventArgs (IClient<TStream> client) : base (client)
         {
             Request = new ClientConnectionRequest ();
         }

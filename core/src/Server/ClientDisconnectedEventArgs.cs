@@ -16,7 +16,10 @@ namespace KRPC.Server
     public sealed class ClientDisconnectedEventArgs<TStream> : ClientEventArgs<TStream>
         where TStream : IStream
     {
-        internal ClientDisconnectedEventArgs (IClient<TStream> client) : base (client)
+        /// <summary>
+        /// The event for the given client.
+        /// </summary>
+        public ClientDisconnectedEventArgs (IClient<TStream> client) : base (client)
         {
         }
     }

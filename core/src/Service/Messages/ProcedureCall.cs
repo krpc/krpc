@@ -44,6 +44,14 @@ namespace KRPC.Service.Messages
             Arguments = new List<Argument> ();
         }
 
+        /// <summary>
+        /// A call to the given procedure, whose arguments are added to <see cref="Arguments"/>.
+        /// </summary>
+        public ProcedureCall (ProcedureSignature procedure) : this (procedure.Service, procedure.Name)
+        {
+            CachedSignature = procedure;
+        }
+
         public ProcedureCall (string service, uint serviceId, string procedure, uint procedureId)
         {
             Service = service;

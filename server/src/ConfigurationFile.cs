@@ -10,12 +10,18 @@ namespace KRPC
     sealed class ConfigurationFile : ConfigurationStorage
     {
         static ConfigurationFile instance;
+        static bool protocolsRegistered;
 
         public static ConfigurationFile Instance {
             get {
                 if (instance == null) {
-                    // The protocols give the default settings, so they come before the file
-                    Configuration.RegisterBuiltInProtocols ();
+                    // The protocols give the default settings, so they come before the file.
+                    // Registration ends once, though the load may fail and run again
+                    if (!protocolsRegistered) {
+                        Configuration.RegisterBuiltInProtocols ();
+                        Configuration.CompleteProtocolRegistration ();
+                        protocolsRegistered = true;
+                    }
                     instance = new ConfigurationFile ("PluginData/settings.cfg", Configuration.Instance);
                 }
                 return instance;
