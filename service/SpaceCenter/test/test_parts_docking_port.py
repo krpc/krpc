@@ -24,6 +24,17 @@ class TestPartsDockingPort(TestCase):
         self.assertFalse(self.port1.has_shield)
         self.assertFalse(self.port1.shielded)
 
+    def test_rotation_locked(self):
+        port = self.port1
+        self.assertTrue(port.can_rotate)
+        locked = port.rotation_locked
+        try:
+            for value in (not locked, locked):
+                port.rotation_locked = value
+                self.assertEqual(value, port.rotation_locked)
+        finally:
+            port.rotation_locked = locked
+
     def check_shielded(self, port):
         self.assertTrue(port.has_shield)
         self.assertTrue(port.shielded)
