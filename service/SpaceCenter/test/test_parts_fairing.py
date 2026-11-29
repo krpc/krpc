@@ -42,5 +42,21 @@ class TestPartsFairingProceduralFairings(TestCase):
             self.assertTrue(fairing.jettisoned)
 
 
+class TestPartsFairingProceduralFairingsUnstaged(TestCase):
+    # The sides have the "Fairing Decoupler" option off, which hides their jettison
+    # event in flight
+    mods = ["ProceduralFairings"]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parts = cls.launch("PartsFairingProceduralFairingsUnstaged").parts
+
+    def test_jettisoned(self):
+        sides = self.parts.with_name("KzProcFairingSide1")
+        self.assertEqual(2, len(sides))
+        for side in sides:
+            self.assertFalse(side.fairing.jettisoned)
+
+
 if __name__ == "__main__":
     unittest.main()

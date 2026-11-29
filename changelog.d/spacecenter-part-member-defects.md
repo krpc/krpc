@@ -8,3 +8,5 @@
   - Fix the velocity of a part's reference frames throwing in the editor (#1436)
   - Update the right-click menu slider when setting `ControlSurface.AuthorityLimiter` (#1436)
   - Run the docking port's own handler when setting `DockingPort.RotationLocked` (#1436)
+  - Fix `Fairing.Jettisoned` reading true for a ProceduralFairings fairing with its decoupler
+    option off (#1436)
