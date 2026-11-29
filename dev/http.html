@@ -1851,27 +1851,30 @@ procedure.</p></td>
 See <a class="reference internal" href="#allowed-origins">Allowed Origins</a>.</p></td>
 </tr>
 <tr class="row-even"><td><p>404</p></td>
-<td><p>The path does not map to a procedure.</p></td>
+<td><p>The path does not map to a procedure, or an object in it no longer exists.</p></td>
 </tr>
 <tr class="row-odd"><td><p>405</p></td>
 <td><p>The path does not accept the HTTP method, such as a <code class="docutils literal notranslate"><span class="pre">POST</span></code> to a property.</p></td>
 </tr>
-<tr class="row-even"><td><p>413</p></td>
+<tr class="row-even"><td><p>409</p></td>
+<td><p>A call the game’s current state does not allow.</p></td>
+</tr>
+<tr class="row-odd"><td><p>413</p></td>
 <td><p>A body larger than 16 MiB.</p></td>
 </tr>
-<tr class="row-odd"><td><p>415</p></td>
+<tr class="row-even"><td><p>415</p></td>
 <td><p>A body without the JSON content type.</p></td>
 </tr>
-<tr class="row-even"><td><p>431</p></td>
+<tr class="row-odd"><td><p>431</p></td>
 <td><p>A header larger than 16 KiB.</p></td>
 </tr>
-<tr class="row-odd"><td><p>500</p></td>
+<tr class="row-even"><td><p>500</p></td>
 <td><p>Any other exception from the procedure, or a failure to handle the request.</p></td>
 </tr>
-<tr class="row-even"><td><p>501</p></td>
+<tr class="row-odd"><td><p>501</p></td>
 <td><p>A request with <code class="docutils literal notranslate"><span class="pre">Transfer-Encoding</span></code>. Send <code class="docutils literal notranslate"><span class="pre">Content-Length</span></code> instead.</p></td>
 </tr>
-<tr class="row-odd"><td><p>505</p></td>
+<tr class="row-even"><td><p>505</p></td>
 <td><p>An HTTP version other than 1.0 or 1.1.</p></td>
 </tr>
 </tbody>

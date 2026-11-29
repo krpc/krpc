@@ -1103,7 +1103,7 @@ annotation.</p>
 
 <dl class="cs attribute">
 <dt class="sig sig-object cs" id="attribute-KRPCException">
-<span class="sig-name descname"><span class="pre">KRPCException</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="n"><span class="pre">Service</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Type" title="type: msdn ~&gt; System.Type"><span class="pre">Type</span></a><span class="w"> </span><span class="n"><span class="pre">MappedException</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.UInt32" title="type: msdn ~&gt; System.UInt32"><span class="pre">uint</span></a><span class="w"> </span><span class="n"><span class="pre">Id</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#attribute-KRPCException" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">KRPCException</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="n"><span class="pre">Service</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Type" title="type: msdn ~&gt; System.Type"><span class="pre">Type</span></a><span class="w"> </span><span class="n"><span class="pre">MappedException</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.UInt32" title="type: msdn ~&gt; System.UInt32"><span class="pre">uint</span></a><span class="w"> </span><span class="n"><span class="pre">Id</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span>, <a class="reference internal" href="#enum-KRPC.Service.ErrorCategory" title="enum: KRPC.Service.ErrorCategory"><span class="pre">KRPC.Service.ErrorCategory</span></a><span class="w"> </span><span class="n"><span class="pre">Category</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">KRPC.Service.ErrorCategory.Internal</span></span><span class="sig-paren">)</span><a class="headerlink" href="#attribute-KRPCException" title="Link to this definition">#</a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1112,6 +1112,9 @@ to the service that contains its definition.</p></li>
 <li><p><strong>MappedException</strong> – Optional type of an exception to map to this exception. For example,
 can be used to map a built-in C# exception type onto this kRPC exception type.</p></li>
 <li><p><strong>Id</strong> – Optional integer identifier for the exception, as for <a class="reference internal" href="#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a>.</p></li>
+<li><p><strong>Category</strong> – Optional kind of error, which sets the status code that a
+<a class="reference internal" href="../http.html"><span class="doc">JSON over HTTP</span></a> server returns for it. Defaults to
+<a class="reference internal" href="#enumerator-KRPC.Service.ErrorCategory.Internal" title="enumerator: KRPC.Service.ErrorCategory.Internal"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.ErrorCategory.Internal</span></code></a>.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1127,6 +1130,35 @@ service if it has its <code class="docutils literal notranslate"><span class="pr
 <li><p>The class must either be declared inside a <a class="reference internal" href="#attribute-KRPCService" title="attribute: KRPCService"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCService</span></code></a>, or have it’s <code class="docutils literal notranslate"><span class="pre">Service</span></code>
 parameter set to the name of the service it is part of.</p></li>
 </ul>
+</dd></dl>
+
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-KRPC.Service.ErrorCategory">
+<span class="property"><span class="k"><span class="pre">enum</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">KRPC.Service.ErrorCategory</span></span><a class="headerlink" href="#enum-KRPC.Service.ErrorCategory" title="Link to this definition">#</a></dt>
+<dd><dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Service.ErrorCategory.Internal">
+<span class="sig-name descname"><span class="pre">Internal</span></span><a class="headerlink" href="#enumerator-KRPC.Service.ErrorCategory.Internal" title="Link to this definition">#</a></dt>
+<dd><p>Any error not in another category, with status 500. This is the default.</p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Service.ErrorCategory.InvalidArgument">
+<span class="sig-name descname"><span class="pre">InvalidArgument</span></span><a class="headerlink" href="#enumerator-KRPC.Service.ErrorCategory.InvalidArgument" title="Link to this definition">#</a></dt>
+<dd><p>An argument the procedure rejects, with status 400.</p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Service.ErrorCategory.FailedPrecondition">
+<span class="sig-name descname"><span class="pre">FailedPrecondition</span></span><a class="headerlink" href="#enumerator-KRPC.Service.ErrorCategory.FailedPrecondition" title="Link to this definition">#</a></dt>
+<dd><p>A call the current game state does not allow, with status 409.</p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Service.ErrorCategory.NotFound">
+<span class="sig-name descname"><span class="pre">NotFound</span></span><a class="headerlink" href="#enumerator-KRPC.Service.ErrorCategory.NotFound" title="Link to this definition">#</a></dt>
+<dd><p>A service, procedure or object that does not exist, with status 404.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="cs attribute">

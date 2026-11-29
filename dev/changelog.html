@@ -535,11 +535,17 @@
 <li><p>Servers and settings</p>
 <ul>
 <li><p>Keep <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> when it cannot be read, such as while a sync tool holds it open, where the server failed to start (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return status 409 from a JSON over HTTP server for a call the game state does not allow, and 404 for an object that no longer exists, where both were 500 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1429">#1429</a>)</p></li>
 </ul>
 </li>
 <li><p>Server windows</p>
 <ul>
 <li><p>Fix the address showing “Manual” after a server’s protocol changes (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
+</ul>
+</li>
+<li><p>Writing services</p>
+<ul>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Category</span></code> to <code class="docutils literal notranslate"><span class="pre">KRPCException</span></code>, which sets the HTTP status code for the exception (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1429">#1429</a>)</p></li>
 </ul>
 </li>
 </ul>

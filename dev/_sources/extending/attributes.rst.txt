@@ -484,7 +484,7 @@ to add functionality to the kRPC server.
      :cs:attr:`KRPCProperty` attribute. A field whose type is ``Nullable<T>`` needs no
      annotation.
 
-.. cs:attribute:: KRPCException (string Service, Type MappedException, uint Id = 0)
+.. cs:attribute:: KRPCException (string Service, Type MappedException, uint Id = 0, KRPC.Service.ErrorCategory Category = KRPC.Service.ErrorCategory.Internal)
 
    :parameters:
 
@@ -493,6 +493,9 @@ to add functionality to the kRPC server.
     * **MappedException** -- Optional type of an exception to map to this exception. For example,
       can be used to map a built-in C# exception type onto this kRPC exception type.
     * **Id** -- Optional integer identifier for the exception, as for :cs:attr:`KRPCClass`.
+    * **Category** -- Optional kind of error, which sets the status code that a
+      :doc:`JSON over HTTP </http>` server returns for it. Defaults to
+      :cs:value:`KRPC.Service.ErrorCategory.Internal`.
 
    This `attribute <https://msdn.microsoft.com/en-us/library/aa287992.aspx>`_ is applied to
    an exception class type.
@@ -509,6 +512,24 @@ to add functionality to the kRPC server.
 
    * The class must either be declared inside a :cs:attr:`KRPCService`, or have it's ``Service``
      parameter set to the name of the service it is part of.
+
+.. cs:enum:: KRPC.Service.ErrorCategory
+
+   .. cs:enumerator:: Internal
+
+      Any error not in another category, with status 500. This is the default.
+
+   .. cs:enumerator:: InvalidArgument
+
+      An argument the procedure rejects, with status 400.
+
+   .. cs:enumerator:: FailedPrecondition
+
+      A call the current game state does not allow, with status 409.
+
+   .. cs:enumerator:: NotFound
+
+      A service, procedure or object that does not exist, with status 404.
 
 .. cs:attribute:: KRPCDefaultValue (Type ValueConstructor)
 

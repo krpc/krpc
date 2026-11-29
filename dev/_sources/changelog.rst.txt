@@ -18,10 +18,15 @@ Server
 * Servers and settings
 
   * Keep ``settings.cfg`` when it cannot be read, such as while a sync tool holds it open, where the server failed to start (:issue:`1398`)
+  * :breaking:`Breaking` Return status 409 from a JSON over HTTP server for a call the game state does not allow, and 404 for an object that no longer exists, where both were 500 (:issue:`1429`)
 
 * Server windows
 
   * Fix the address showing "Manual" after a server's protocol changes (:issue:`1398`)
+
+* Writing services
+
+  * Add ``Category`` to ``KRPCException``, which sets the HTTP status code for the exception (:issue:`1429`)
 
 
 
