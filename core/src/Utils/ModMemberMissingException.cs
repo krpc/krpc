@@ -10,10 +10,18 @@ namespace KRPC.Utils
         /// <summary>
         /// Create the exception for the member of the given mod.
         /// </summary>
-        public ModMemberMissingException (string mod, string member, string message) : base (message)
+        public ModMemberMissingException (string mod, string member) : base (MessageFor (mod, member))
         {
             Mod = mod;
             Member = member;
+        }
+
+        /// <summary>
+        /// The message for the member of the given mod.
+        /// </summary>
+        public static string MessageFor (string mod, string member)
+        {
+            return mod + ": " + member + " is not available in the installed version";
         }
 
         /// <summary>
