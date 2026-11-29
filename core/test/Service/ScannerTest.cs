@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KRPC.Service.Messages;
+using KRPC.Service.Scanner;
 using KRPC.Utils;
 using NUnit.Framework;
 
@@ -248,14 +249,33 @@ namespace KRPC.Test.Service
         static global::KRPC.Service.Scanner.ServiceSignature ServiceWithMemberNamesShared ()
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature ("TestNames", 1);
-            // The check reads the members of a scope from the procedure names
-            var procedure = global::KRPC.Service.Services.Instance.Signatures ["TestService"].Procedures ["ProcedureNoArgsNoReturn"];
-            foreach (var name in new [] {
-                "Foo", "FOO", "get_Values", "set_Values", "GetValues", "get_Name", "set_Name",
-                "get_Mode", "SetMode", "get_Speed", "get_GetSpeed",
-                "Cls_Bar", "Cls_get_BAR", "Cls_Baz", "Cls_static_Baz", "Cls_Qux", "Cls_get_Qux",
-                "Other_Bar", "Other_Baz" })
-                service.Procedures [name] = procedure;
+            // The check reads the members of a scope from the kind, class and member of each procedure
+            var handler = global::KRPC.Service.Services.Instance.Signatures ["TestService"].Procedures ["ProcedureNoArgsNoReturn"].Handler;
+            foreach (var member in new [] {
+                Tuple.Create (ProcedureKind.Method, (string)null, "Foo"),
+                Tuple.Create (ProcedureKind.Method, (string)null, "FOO"),
+                Tuple.Create (ProcedureKind.Getter, (string)null, "Values"),
+                Tuple.Create (ProcedureKind.Setter, (string)null, "Values"),
+                Tuple.Create (ProcedureKind.Method, (string)null, "GetValues"),
+                Tuple.Create (ProcedureKind.Getter, (string)null, "Name"),
+                Tuple.Create (ProcedureKind.Setter, (string)null, "Name"),
+                Tuple.Create (ProcedureKind.Getter, (string)null, "Mode"),
+                Tuple.Create (ProcedureKind.Method, (string)null, "SetMode"),
+                Tuple.Create (ProcedureKind.Getter, (string)null, "Speed"),
+                Tuple.Create (ProcedureKind.Getter, (string)null, "GetSpeed"),
+                Tuple.Create (ProcedureKind.Method, "Cls", "Bar"),
+                Tuple.Create (ProcedureKind.Getter, "Cls", "BAR"),
+                Tuple.Create (ProcedureKind.Method, "Cls", "Baz"),
+                Tuple.Create (ProcedureKind.StaticMethod, "Cls", "Baz"),
+                Tuple.Create (ProcedureKind.Method, "Cls", "Qux"),
+                Tuple.Create (ProcedureKind.Getter, "Cls", "Qux"),
+                Tuple.Create (ProcedureKind.Method, "Other", "Bar"),
+                Tuple.Create (ProcedureKind.Method, "Other", "Baz") }) {
+                var procedure = new ProcedureSignature (
+                    service.Name, member.Item1, member.Item2, member.Item3, 0, string.Empty, handler,
+                    global::KRPC.Service.GameScene.All, false, string.Empty);
+                service.Procedures [procedure.Name] = procedure;
+            }
             return service;
         }
 
@@ -397,7 +417,10 @@ namespace KRPC.Test.Service
             var cls = service.AddClass (classType);
             service.AddClassMethod (cls, classType, classType.GetMethod ("FloatToString"));
             // Another member of the class itself, whose name differs only in case
-            service.Procedures ["TestClass_FloatTostring"] = service.Procedures ["TestClass_FloatToString"];
+            var original = service.Procedures ["TestClass_FloatToString"];
+            service.Procedures ["TestClass_FloatTostring"] = new global::KRPC.Service.Scanner.ProcedureSignature (
+                service.Name, global::KRPC.Service.Scanner.ProcedureKind.Method, "TestClass", "FloatTostring", 0,
+                string.Empty, original.Handler, original.GameScene, false, string.Empty);
             service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("FLOATTOSTRING"));
             var errors = new List<string> ();
             global::KRPC.Service.Scanner.Scanner.CheckMemberNames (service, errors);

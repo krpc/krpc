@@ -188,7 +188,7 @@ namespace KRPC.Service.Scanner
             string deprecatedReason;
             var deprecated = TypeUtils.GetDeprecated (method, out deprecatedReason);
             AddProcedure (new ProcedureSignature (
-                Name, method.Name, TypeUtils.GetMethodId (method), method.GetDocumentation (),
+                Name, ProcedureKind.Method, null, method.Name, TypeUtils.GetMethodId (method), method.GetDocumentation (),
                 new ProcedureHandler (method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method)),
                 TypeUtils.GetProcedureGameScene(method, gameScene),
                 deprecated, deprecatedReason,
@@ -227,7 +227,8 @@ namespace KRPC.Service.Scanner
             string deprecatedReason;
             var deprecated = TypeUtils.GetPropertyDeprecated (property, method, out deprecatedReason);
             AddProcedure (new ProcedureSignature (
-                Name, method.Name, TypeUtils.GetPropertyId (property, isSetter), property.GetDocumentation (), handler,
+                Name, isSetter ? ProcedureKind.Setter : ProcedureKind.Getter, null, property.Name,
+                TypeUtils.GetPropertyId (property, isSetter), property.GetDocumentation (), handler,
                 TypeUtils.GetPropertyGameScene(property, gameScene),
                 deprecated, deprecatedReason,
                 requiredMod: GetPropertyRequiredMod (property)));
@@ -349,14 +350,14 @@ namespace KRPC.Service.Scanner
             if (!method.IsStatic) {
                 var handler = new ClassMethodHandler (classType, method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method));
                 AddProcedure (new ProcedureSignature (
-                    Name, cls + '_' + name, id, method.GetDocumentation (), handler,
+                    Name, ProcedureKind.Method, cls, name, id, method.GetDocumentation (), handler,
                     TypeUtils.GetMethodGameScene(classType, method, classGameScene),
                     deprecated, deprecatedReason,
                     requiredMod: TypeUtils.GetRequiredMod (method, classRequiredMods [cls])));
             } else {
                 var handler = new ClassStaticMethodHandler (method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method));
                 AddProcedure (new ProcedureSignature (
-                    Name, cls + "_static_" + name, id, method.GetDocumentation (), handler,
+                    Name, ProcedureKind.StaticMethod, cls, name, id, method.GetDocumentation (), handler,
                     TypeUtils.GetMethodGameScene(classType, method, classGameScene),
                     deprecated, deprecatedReason,
                     requiredMod: TypeUtils.GetRequiredMod (method, classRequiredMods [cls])));
@@ -398,7 +399,8 @@ namespace KRPC.Service.Scanner
             string deprecatedReason;
             var deprecated = TypeUtils.GetPropertyDeprecated (property, method, out deprecatedReason);
             AddProcedure (new ProcedureSignature (
-                Name, cls + '_' + method.Name, TypeUtils.GetClassPropertyId (classType, property, isSetter),
+                Name, isSetter ? ProcedureKind.Setter : ProcedureKind.Getter, cls, property.Name,
+                TypeUtils.GetClassPropertyId (classType, property, isSetter),
                 property.GetDocumentation (), handler,
                 TypeUtils.GetClassPropertyGameScene(classType, property, classGameScene),
                 deprecated, deprecatedReason,
@@ -418,7 +420,7 @@ namespace KRPC.Service.Scanner
             string deprecatedReason;
             var deprecated = TypeUtils.GetDeprecated (method, out deprecatedReason);
             AddExtensionProcedure (
-                cls + '_' + method.Name, TypeUtils.GetMethodId (method), method, method.GetDocumentation (),
+                ProcedureKind.Method, cls, method.Name, TypeUtils.GetMethodId (method), method, method.GetDocumentation (),
                 new ClassStaticMethodHandler (method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method), true),
                 TypeUtils.GetExtensionMethodGameScene (method, classGameScene),
                 deprecated, deprecatedReason, GetExtensionRequiredMod (cls, method));
@@ -435,12 +437,13 @@ namespace KRPC.Service.Scanner
             CheckClassExists (cls);
             var isSetter = TypeUtils.IsAnExtensionPropertySetter (method);
             var property = TypeUtils.GetExtensionPropertyName (method);
-            CheckOtherAccessor (cls + (isSetter ? "_get_" : "_set_") + property, method);
+            var kind = isSetter ? ProcedureKind.Setter : ProcedureKind.Getter;
+            CheckOtherAccessor (ProcedureSignature.EncodeName (OtherAccessor (kind), cls, property), method);
             var classGameScene = TypeUtils.GetClassGameScene (classType, gameScene);
             string deprecatedReason;
             var deprecated = TypeUtils.GetDeprecated (method, out deprecatedReason);
             AddExtensionProcedure (
-                cls + (isSetter ? "_set_" : "_get_") + property, TypeUtils.GetPropertyId (method, isSetter),
+                kind, cls, property, TypeUtils.GetPropertyId (method, isSetter),
                 method, method.GetDocumentation (),
                 new ClassStaticMethodHandler (method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method), true),
                 TypeUtils.GetExtensionPropertyGameScene (method, classGameScene),
@@ -487,10 +490,10 @@ namespace KRPC.Service.Scanner
             if (extensionMembers.ContainsKey (procedureName)) {
                 duplicateProcedures.Add (procedureName);
                 // An accessor takes the other accessor of its property with it
-                if (procedureName.Contains ("_get_"))
-                    duplicateProcedures.Add (procedureName.Replace ("_get_", "_set_"));
-                else if (procedureName.Contains ("_set_"))
-                    duplicateProcedures.Add (procedureName.Replace ("_set_", "_get_"));
+                var procedure = Procedures [procedureName];
+                if (procedure.IsProperty)
+                    duplicateProcedures.Add (ProcedureSignature.EncodeName (
+                        OtherAccessor (procedure.Kind), procedure.ClassName, procedure.MemberName));
             }
             Type owner;
             var declaredBy = extensionMembers.TryGetValue (procedureName, out owner) ? owner.ToString () : "the class itself";
@@ -499,14 +502,28 @@ namespace KRPC.Service.Scanner
                 Name + "." + procedureName + ", which is declared by " + declaredBy);
         }
 
-        void AddExtensionProcedure (string procedureName, uint id, MethodInfo method, string documentation,
+        // The getter of a setter, and the setter of a getter
+        static ProcedureKind OtherAccessor (ProcedureKind kind)
+        {
+            switch (kind) {
+            case ProcedureKind.Getter:
+                return ProcedureKind.Setter;
+            case ProcedureKind.Setter:
+                return ProcedureKind.Getter;
+            default:
+                throw new ArgumentException (kind + " is not a property accessor");
+            }
+        }
+
+        void AddExtensionProcedure (ProcedureKind kind, string cls, string member, uint id, MethodInfo method, string documentation,
                                     IProcedureHandler handler, GameScene procedureGameScene,
                                     bool deprecated, string deprecatedReason, ModRequirement procedureRequiredMod)
         {
+            var procedureName = ProcedureSignature.EncodeName (kind, cls, member);
             if (Procedures.ContainsKey (procedureName))
                 throw Clash (procedureName, method);
             AddProcedure (new ProcedureSignature (
-                Name, procedureName, id, documentation, handler,
+                Name, kind, cls, member, id, documentation, handler,
                 procedureGameScene, deprecated, deprecatedReason,
                 requiredMod: procedureRequiredMod));
             extensionMembers [procedureName] = method.DeclaringType;

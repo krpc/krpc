@@ -54,7 +54,7 @@ namespace KRPC.KSA.Grpc
                             Logger.Severity.Warning);
                         continue;
                     }
-                    var (holder, name) = GrpcName (service.Name, procedure.Name);
+                    var (holder, name) = GrpcName (service.Name, procedure);
                     var method = new Method<byte[], byte[]> (MethodType.Unary, package + holder + "Service", name, bytes, bytes);
                     var signature = procedure;
                     context.AddUnaryMethod (method, Array.Empty<object> (),
@@ -69,24 +69,16 @@ namespace KRPC.KSA.Grpc
         /// name, as protogen.py names them. C_get_Name is CService.GetName, C_static_Create is
         /// CService.Create and get_UT is the service's GetUT.
         /// </summary>
-        internal static (string Holder, string Name) GrpcName (string service, string procedure)
+        internal static (string Holder, string Name) GrpcName (string service, ProcedureSignature procedure)
         {
-            var parts = procedure.Split ('_');
-            var holder = service;
-            var i = 0;
-            if (parts.Length > 1 && parts [0] != "get" && parts [0] != "set") {
-                holder = parts [0];
-                i = 1;
-            }
-            switch (parts [i]) {
-            case "get":
-                return (holder, "Get" + parts [i + 1]);
-            case "set":
-                return (holder, "Set" + parts [i + 1]);
-            case "static":
-                return (holder, parts [i + 1]);
+            var holder = procedure.ClassName ?? service;
+            switch (procedure.Kind) {
+            case ProcedureKind.Getter:
+                return (holder, "Get" + procedure.MemberName);
+            case ProcedureKind.Setter:
+                return (holder, "Set" + procedure.MemberName);
             default:
-                return (holder, parts [i]);
+                return (holder, procedure.MemberName);
             }
         }
 

@@ -17,6 +17,21 @@ namespace KRPC.Service.Scanner
         public string Name { get; private set; }
 
         /// <summary>
+        /// The kind of member the procedure implements.
+        /// </summary>
+        public ProcedureKind Kind { get; private set; }
+
+        /// <summary>
+        /// The class the procedure is a member of, or null for a member of the service.
+        /// </summary>
+        public string ClassName { get; private set; }
+
+        /// <summary>
+        /// The name of the method or property, e.g. <c>Foo</c> for <c>Class_get_Foo</c>.
+        /// </summary>
+        public string MemberName { get; private set; }
+
+        /// <summary>
         /// Name of the procedure including the service it is in.
         /// I.e. ServiceName.ProcedureName
         /// </summary>
@@ -80,11 +95,14 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create a procedure signature. An id of 0 means the id is generated from the name.
         /// </summary>
-        internal ProcedureSignature (string serviceName, string procedureName, uint id, string documentation, IProcedureHandler handler, GameScene gameScene, bool deprecated, string deprecatedReason, bool isInternal = false, ModRequirement requiredMod = null)
+        internal ProcedureSignature (string serviceName, ProcedureKind kind, string className, string memberName, uint id, string documentation, IProcedureHandler handler, GameScene gameScene, bool deprecated, string deprecatedReason, bool isInternal = false, ModRequirement requiredMod = null)
         {
-            Name = procedureName;
+            Kind = kind;
+            ClassName = className;
+            MemberName = memberName;
+            Name = EncodeName (kind, className, memberName);
             FullyQualifiedName = serviceName + "." + Name;
-            Id = TypeUtils.GetId (procedureName, id);
+            Id = TypeUtils.GetId (Name, id);
             Documentation = DocumentationUtils.ResolveCrefs (documentation);
             Handler = handler;
             GameScene = gameScene;
@@ -112,6 +130,33 @@ namespace KRPC.Service.Scanner
                 ReturnSpec = TypeSpec.Create (
                     returnType, handler.ReturnIsNullable, handler.ReturnNullablePaths,
                     "the return value of " + FullyQualifiedName);
+            }
+        }
+
+        /// <summary>
+        /// The name of a procedure in the service definitions, e.g. <c>Class_get_Foo</c>.
+        /// </summary>
+        public static string EncodeName (ProcedureKind kind, string className, string memberName)
+        {
+            var prefix = className != null ? className + "_" : string.Empty;
+            switch (kind) {
+            case ProcedureKind.StaticMethod:
+                return prefix + "static_" + memberName;
+            case ProcedureKind.Getter:
+                return prefix + "get_" + memberName;
+            case ProcedureKind.Setter:
+                return prefix + "set_" + memberName;
+            default:
+                return prefix + memberName;
+            }
+        }
+
+        /// <summary>
+        /// Whether the procedure is the getter or setter of a property.
+        /// </summary>
+        public bool IsProperty {
+            get {
+                return Kind == ProcedureKind.Getter || Kind == ProcedureKind.Setter;
             }
         }
 
