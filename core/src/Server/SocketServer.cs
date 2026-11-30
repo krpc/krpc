@@ -14,8 +14,7 @@ namespace KRPC.Server
     {
         Socket listener;
         Thread listenerThread;
-        AutoResetEvent startedEvent;
-        volatile bool running;
+        bool running;
         volatile bool stopping;
 
         // Clients the listener thread has accepted, for the next update to add
@@ -60,19 +59,9 @@ namespace KRPC.Server
             Logger.WriteLine (LogName + ": starting", Logger.Severity.Debug);
             stopping = false;
             listener = Listen ();
-            startedEvent = new AutoResetEvent (false);
+            running = true;
             listenerThread = new Thread (ListenerThread);
             listenerThread.Start ();
-            startedEvent.WaitOne (500);
-            if (!running) {
-                Logger.WriteLine (LogName + ": failed to start server, timed out waiting for the listener to start", Logger.Severity.Error);
-                // Closing the socket ends the listener thread's blocking accept
-                stopping = true;
-                listener.Close ();
-                listenerThread.Join ();
-                listener = null;
-                throw new ServerException ("Failed to start server, timed out waiting for the listener to start");
-            }
             RaiseStarted ();
             Logger.WriteLine (LogName + ": started successfully", Logger.Severity.Debug);
             Logger.WriteLine (LogName + ": listening on " + Address, Logger.Severity.Debug);
@@ -141,8 +130,6 @@ namespace KRPC.Server
         void ListenerThread ()
         {
             try {
-                running = true;
-                startedEvent.Set ();
                 while (true) {
                     // Block until a client connects to the server
                     var socket = listener.Accept ();
