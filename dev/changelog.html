@@ -553,6 +553,20 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Move <code class="docutils literal notranslate"><span class="pre">ModAPI</span></code>, <code class="docutils literal notranslate"><span class="pre">ModBinder</span></code>, <code class="docutils literal notranslate"><span class="pre">MemberBinder</span></code> and the other mod integration types from the <code class="docutils literal notranslate"><span class="pre">KRPC.Utils</span></code> namespace to <code class="docutils literal notranslate"><span class="pre">KRPC.Mods</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1439">#1439</a>)</p></li>
 </ul>
 </li>
+<li><p>HTTP and WebSockets</p>
+<ul>
+<li><p>Refuse a WebSockets upgrade request whose header is over 16 KiB (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Parse a WebSockets upgrade request with the HTTP server’s rules (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Give the reason for a refused WebSockets upgrade in the body of the response (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Refuse a request whose header field name is not a token, such as one holding whitespace (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Close an HTTP connection only when its <code class="docutils literal notranslate"><span class="pre">Connection</span></code> field holds the <code class="docutils literal notranslate"><span class="pre">close</span></code> token (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Refuse a repeated set element, flags name or dictionary key in an HTTP call (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Send <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">Continue</span></code> for an <code class="docutils literal notranslate"><span class="pre">Expect</span></code> field that lists <code class="docutils literal notranslate"><span class="pre">100-continue</span></code> among other values (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Answer a WebSockets close frame with a one-byte payload with status 1002 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Refuse a WebSockets text message at its first frame, with status 1003 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Read a large WebSockets frame that arrives in many pieces without re-reading it each time (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="spacecenter-service">

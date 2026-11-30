@@ -616,7 +616,8 @@ protocol.</p>
 <p>Open a websockets connection to the server with the path <code class="docutils literal notranslate"><span class="pre">/</span></code>, for example
 <code class="docutils literal notranslate"><span class="pre">ws://127.0.0.1:50001/</span></code>. The upgrade request names no subprotocol. Then send the
 <a class="reference internal" href="messages.html#communication-protocol-handshake"><span class="std std-ref">connection handshake</span></a>. The upgrade and the
-<code class="docutils literal notranslate"><span class="pre">connection_request</span></code> together have 3 seconds to arrive, timed from the TCP connection.</p>
+<code class="docutils literal notranslate"><span class="pre">connection_request</span></code> together have 3 seconds to arrive, timed from the TCP connection. An upgrade
+request with a header over 16 KiB gets status 431.</p>
 <p>The connection carries the requests, the responses and the stream updates. To end it, send a
 <a class="reference internal" href="messages.html#communication-protocol-disconnect"><span class="std std-ref">disconnect</span></a> and then a close frame.</p>
 </section>

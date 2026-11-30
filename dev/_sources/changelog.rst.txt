@@ -33,6 +33,19 @@ Server
   * Add ``Category`` to ``KRPCException``, which sets the HTTP status code for the exception (:issue:`1429`)
   * :breaking:`Breaking` Move ``ModAPI``, ``ModBinder``, ``MemberBinder`` and the other mod integration types from the ``KRPC.Utils`` namespace to ``KRPC.Mods`` (:issue:`1439`)
 
+* HTTP and WebSockets
+
+  * Refuse a WebSockets upgrade request whose header is over 16 KiB (:issue:`1440`)
+  * Parse a WebSockets upgrade request with the HTTP server's rules (:issue:`1440`)
+  * Give the reason for a refused WebSockets upgrade in the body of the response (:issue:`1440`)
+  * Refuse a request whose header field name is not a token, such as one holding whitespace (:issue:`1440`)
+  * Close an HTTP connection only when its ``Connection`` field holds the ``close`` token (:issue:`1440`)
+  * Refuse a repeated set element, flags name or dictionary key in an HTTP call (:issue:`1440`)
+  * Send ``100 Continue`` for an ``Expect`` field that lists ``100-continue`` among other values (:issue:`1440`)
+  * Answer a WebSockets close frame with a one-byte payload with status 1002 (:issue:`1440`)
+  * Refuse a WebSockets text message at its first frame, with status 1003 (:issue:`1440`)
+  * Read a large WebSockets frame that arrives in many pieces without re-reading it each time (:issue:`1440`)
+
 
 
 SpaceCenter service
