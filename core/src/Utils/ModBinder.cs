@@ -28,12 +28,12 @@ namespace KRPC.Utils
         /// <summary>
         /// The name of the mod, used in the log and in the messages of missing members.
         /// </summary>
-        public string Name { get; private set; }
+        internal string Name { get; private set; }
 
         /// <summary>
         /// The mod's main assembly.
         /// </summary>
-        public Assembly Assembly { get; private set; }
+        internal Assembly Assembly { get; private set; }
 
         /// <summary>
         /// A binder whose types are required. A type that is not found throws a

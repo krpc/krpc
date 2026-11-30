@@ -36,7 +36,7 @@ namespace KRPC.Utils
         /// <summary>
         /// The name of the mod's main assembly.
         /// </summary>
-        public string AssemblyName { get; private set; }
+        internal string AssemblyName { get; private set; }
 
         /// <summary>
         /// Whether the game has loaded the mod's main assembly, whether or not the integration

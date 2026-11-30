@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace KRPC.Utils
@@ -16,7 +15,7 @@ namespace KRPC.Utils
     /// so nothing it points at is dereferenced, which is what an object standing for
     /// something the game can destroy needs.
     /// </remarks>
-    public struct Hash : IEquatable<Hash>
+    public struct Hash
     {
         // An arbitrary starting value, and an odd multiplier that spreads the bits folded
         // in so far clear of the field being added
@@ -66,44 +65,12 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Whether two hash codes are the same.
-        /// </summary>
-        public bool Equals (Hash other)
-        {
-            return value == other.value;
-        }
-
-        /// <summary>
-        /// Whether two hash codes are the same.
-        /// </summary>
-        public override bool Equals (object obj)
-        {
-            return obj is Hash && Equals ((Hash)obj);
-        }
-
-        /// <summary>
         /// The hash code built so far, so that hashing a hash gives the same answer as
         /// reading it.
         /// </summary>
         public override int GetHashCode ()
         {
             return value;
-        }
-
-        /// <summary>
-        /// Whether two hash codes are the same.
-        /// </summary>
-        public static bool operator == (Hash lhs, Hash rhs)
-        {
-            return lhs.Equals (rhs);
-        }
-
-        /// <summary>
-        /// Whether two hash codes differ.
-        /// </summary>
-        public static bool operator != (Hash lhs, Hash rhs)
-        {
-            return !lhs.Equals (rhs);
         }
     }
 }

@@ -69,12 +69,12 @@ namespace KRPC.Utils
         /// <summary>
         /// Returns all types with the specified attribute, from all assemblies.
         /// </summary>
-        public static IEnumerable<Type> GetTypesWith<TAttribute> (bool inherit = false)
+        public static IEnumerable<Type> GetTypesWith<TAttribute> ()
             where TAttribute : Attribute
         {
             var attributeAssembly = typeof(TAttribute).Assembly;
             foreach (var type in AllTypes (x => CanDeclare (x, attributeAssembly))) {
-                if (type.IsDefined (typeof(TAttribute), inherit))
+                if (type.IsDefined (typeof(TAttribute), false))
                     yield return type;
             }
         }
@@ -82,11 +82,11 @@ namespace KRPC.Utils
         /// <summary>
         /// Returns all methods within a given type that have the specified attribute.
         /// </summary>
-        public static IEnumerable<MethodInfo> GetMethodsWith<TAttribute> (Type cls, bool inherit = false)
+        public static IEnumerable<MethodInfo> GetMethodsWith<TAttribute> (Type cls)
             where TAttribute : Attribute
         {
             foreach (var method in cls.GetMethods ()) {
-                if (method.IsDefined (typeof(TAttribute), inherit)) {
+                if (method.IsDefined (typeof(TAttribute), false)) {
                     yield return method;
                 }
             }
@@ -136,14 +136,14 @@ namespace KRPC.Utils
         /// modded game untouched. A class that is not public is searched along with the rest, so
         /// that the caller can report the members it puts out of reach.
         /// </summary>
-        public static IEnumerable<MethodInfo> GetStaticClassMethodsWith<TAttribute> (bool inherit = false)
+        public static IEnumerable<MethodInfo> GetStaticClassMethodsWith<TAttribute> ()
             where TAttribute : Attribute
         {
             var attributeAssembly = typeof(TAttribute).Assembly;
             foreach (var type in AllTypes (x => CanDeclare (x, attributeAssembly))) {
                 if (!type.IsStatic ())
                     continue;
-                foreach (var method in GetMethodsWith<TAttribute> (type, inherit))
+                foreach (var method in GetMethodsWith<TAttribute> (type))
                     yield return method;
             }
         }
@@ -164,11 +164,11 @@ namespace KRPC.Utils
         /// <summary>
         /// Returns all properties within a given type that have the specified attribute.
         /// </summary>
-        public static IEnumerable<PropertyInfo> GetPropertiesWith<TAttribute> (Type cls, bool inherit = false)
+        public static IEnumerable<PropertyInfo> GetPropertiesWith<TAttribute> (Type cls)
             where TAttribute : Attribute
         {
             foreach (var property in cls.GetProperties ()) {
-                if (property.IsDefined (typeof(TAttribute), inherit)) {
+                if (property.IsDefined (typeof(TAttribute), false)) {
                     yield return property;
                 }
             }

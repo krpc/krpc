@@ -16,7 +16,7 @@ namespace KRPC.Utils
     {
         const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic;
 
-        static readonly ConditionalWeakTable<Delegate, string> missing = new ConditionalWeakTable<Delegate, string> ();
+        static readonly ConditionalWeakTable<Delegate, Type> missing = new ConditionalWeakTable<Delegate, Type> ();
 
         /// <summary>
         /// A getter for a field or property of <typeparamref name="TInstance"/>.
@@ -217,44 +217,10 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// The type of a field or property of <paramref name="type"/>, or null if there is no
-        /// such member.
-        /// </summary>
-        public static Type MemberType (Type type, string name)
-        {
-            var member = FindMember (type, name, BindingFlags.Instance) ?? FindMember (type, name, BindingFlags.Static);
-            var field = member as FieldInfo;
-            if (field != null)
-                return field.FieldType;
-            var property = member as PropertyInfo;
-            return property == null ? null : property.PropertyType;
-        }
-
-        /// <summary>
-        /// A delegate that throws a <see cref="MissingMemberException"/> with the message when
-        /// called, standing in for a member that was not found.
-        /// </summary>
-        public static TDelegate Missing<TDelegate> (string message) where TDelegate : class
-        {
-            return (TDelegate)(object)Missing (typeof (TDelegate), message);
-        }
-
-        /// <summary>
-        /// A delegate of type <paramref name="delegateType"/> that throws a
-        /// <see cref="MissingMemberException"/> with the message when called.
-        /// </summary>
-        public static Delegate Missing (Type delegateType, string message)
-        {
-            return Missing (delegateType, message, Expression.New (
-                typeof (MissingMemberException).GetConstructor (new [] { typeof (string) }),
-                Expression.Constant (message)));
-        }
-
-        /// <summary>
         /// A delegate of type <paramref name="delegateType"/> that throws the exception the
         /// expression creates when called.
         /// </summary>
-        internal static Delegate Missing (Type delegateType, string message, NewExpression exception)
+        internal static Delegate Missing (Type delegateType, NewExpression exception)
         {
             if (!typeof (Delegate).IsAssignableFrom (delegateType))
                 throw new ArgumentException ("Not a delegate type", nameof (delegateType));
@@ -262,17 +228,17 @@ namespace KRPC.Utils
             var parameters = invoke.GetParameters ().Select (p => Expression.Parameter (p.ParameterType, p.Name));
             var body = Expression.Throw (exception, invoke.ReturnType);
             var result = Expression.Lambda (delegateType, body, parameters).Compile ();
-            missing.Add (result, message);
+            missing.Add (result, delegateType);
             return result;
         }
 
         /// <summary>
-        /// Whether the delegate is null or was created by <see cref="Missing(Type, string)"/>.
+        /// Whether the delegate is null or stands in for a member that was not found.
         /// </summary>
         public static bool IsMissing (Delegate value)
         {
-            string message;
-            return value == null || missing.TryGetValue (value, out message);
+            Type delegateType;
+            return value == null || missing.TryGetValue (value, out delegateType);
         }
 
         static MethodInfo FindMethod (Type type, string name, BindingFlags kind, Type [] types)

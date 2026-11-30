@@ -114,7 +114,7 @@ namespace KRPC.Test.Utils
         [Test]
         public void MissingType ()
         {
-            var bind = new MemberBinder ("Mod", "Gone");
+            var bind = new MemberBinder ("Mod", null, "Gone", null, false);
             var get = bind.Getter<object, int> ("number");
             var error = Assert.Throws<ModMemberMissingException> (() => get (new Base ()));
             Assert.AreEqual ("Mod: Gone.number is not available in the installed version", error.Message);

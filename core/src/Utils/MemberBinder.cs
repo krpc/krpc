@@ -36,16 +36,6 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Create a binder for a type of the mod named <paramref name="mod"/> that was not found.
-        /// Every member is missing, and the messages name the type.
-        /// </summary>
-        public MemberBinder (string mod, string typeName)
-        {
-            this.mod = mod;
-            this.typeName = typeName;
-        }
-
-        /// <summary>
         /// Create a binder that adds the name of each missing member to
         /// <paramref name="missing"/>, or throws for it if <paramref name="required"/>.
         /// </summary>
@@ -198,7 +188,7 @@ namespace KRPC.Utils
                 .GetConstructor (new [] { typeof (string), typeof (string) });
             var exception = Expression.New (constructor,
                 Expression.Constant (mod), Expression.Constant (Member (name)));
-            return (T)(object)Accessor.Missing (typeof (T), Message (name), exception);
+            return (T)(object)Accessor.Missing (typeof (T), exception);
         }
 
         string Member (string name)
