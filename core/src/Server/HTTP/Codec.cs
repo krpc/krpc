@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Google.Protobuf;
@@ -22,10 +21,7 @@ namespace KRPC.Server.HTTP
     {
         readonly Dictionary<string, Named<Schema.KRPC.Enumeration>> enumerations = new Dictionary<string, Named<Schema.KRPC.Enumeration>> ();
         readonly Dictionary<string, Named<Schema.KRPC.Struct>> structs = new Dictionary<string, Named<Schema.KRPC.Struct>> ();
-        // A buffer per nesting depth, as a value's items are encoded while its own buffer is in
-        // use. A CodedOutputStream allocates 4 KiB, so we reuse them.
-        readonly List<Buffer> buffers = new List<Buffer> ();
-        int depth;
+        readonly EncodeBuffers buffers = new EncodeBuffers ();
 
         // An enumeration or struct, with the JSON names of its values or fields, in their order
         sealed class Named<T>
@@ -37,17 +33,6 @@ namespace KRPC.Server.HTTP
             {
                 Definition = definition;
                 Names = names.Select (Naming.SnakeCase).ToList ();
-            }
-        }
-
-        sealed class Buffer
-        {
-            internal readonly MemoryStream Memory = new MemoryStream ();
-            internal readonly CodedOutputStream Stream;
-
-            internal Buffer ()
-            {
-                Stream = new CodedOutputStream (Memory);
             }
         }
 
@@ -110,24 +95,16 @@ namespace KRPC.Server.HTTP
         // With present, the value follows the bool of a nullable value that is present
         ByteString Encode (object value, Type type, string what, bool present)
         {
-            if (depth == buffers.Count)
-                buffers.Add (new Buffer ());
-            var buffer = buffers [depth];
-            buffer.Memory.SetLength (0);
-            depth++;
+            var stream = buffers.Push ();
             try {
                 if (present)
-                    buffer.Stream.WriteBool (true);
-                Write (buffer.Stream, value, type, what);
-                buffer.Stream.Flush ();
+                    stream.WriteBool (true);
+                Write (stream, value, type, what);
             } catch {
-                // The stream may hold the bytes of the failed value, unflushed
-                buffers [depth - 1] = new Buffer ();
+                buffers.Abandon ();
                 throw;
-            } finally {
-                depth--;
             }
-            return ByteString.CopyFrom (buffer.Memory.GetBuffer (), 0, (int)buffer.Memory.Length);
+            return buffers.Pop ();
         }
 
         /// <summary>

@@ -87,6 +87,7 @@
     <Compile Include="Server\ReceiveBuffer.cs" />
     <Compile Include="Server\Setting.cs" />
     <Compile Include="Server\SettingKind.cs" />
+    <Compile Include="Server\ProtocolBuffers\EncodeBuffers.cs" />
     <Compile Include="Server\ProtocolBuffers\Encoder.cs" />
     <Compile Include="Server\ProtocolBuffers\MessageExtensions.cs" />
     <Compile Include="Server\ProtocolVersion.cs" />
