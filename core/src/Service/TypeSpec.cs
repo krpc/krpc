@@ -11,7 +11,7 @@ namespace KRPC.Service
     /// a value is, and nullability belongs to the positions the value is made of, so the two
     /// travel together wherever a value is encoded, decoded or described.
     /// </summary>
-    public sealed class TypeSpec
+    public sealed class TypeSpec : Equatable<TypeSpec>
     {
         readonly TypeSpec[] types;
 
@@ -250,11 +250,10 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Whether the given object is a spec for the same type, nullable at the same positions.
+        /// Whether the given spec is for the same type, nullable at the same positions.
         /// </summary>
-        public override bool Equals (object obj)
+        public override bool Equals (TypeSpec other)
         {
-            var other = obj as TypeSpec;
             if (ReferenceEquals (other, null) || DeclaredType != other.DeclaredType ||
                 Nullable != other.Nullable || types.Length != other.types.Length)
                 return false;
@@ -270,9 +269,9 @@ namespace KRPC.Service
         /// </summary>
         public override int GetHashCode ()
         {
-            var hash = DeclaredType.GetHashCode () * 31 + (Nullable ? 1 : 0);
+            var hash = Hash.Of (DeclaredType).And (Nullable);
             foreach (var type in types)
-                hash = hash * 31 + type.GetHashCode ();
+                hash = hash.And (type);
             return hash;
         }
 
