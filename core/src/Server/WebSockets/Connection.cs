@@ -206,15 +206,7 @@ namespace KRPC.Server.WebSockets
                     return read;
                 }
 
-                if (frame.Header.Rsv1 || frame.Header.Rsv2 || frame.Header.Rsv3)
-                    throw Fail (Frame.Close (1002), "RSV bit(s) set in frame header");
-                if (frame.Header.OpCode == OpCode.Continue && fragmentsOpCode == OpCode.Close)
-                    throw Fail (Frame.Close (1002), "message fragment received out of order");
-                if (frame.Header.OpCode != OpCode.Continue && !frame.Header.IsControl && fragmentsOpCode != OpCode.Close)
-                    throw Fail (Frame.Close (1002), "message start fragment received out of order");
-
-                if (!frame.Header.IsControl && fragmentsPayload.Length > int.MaxValue - frame.Payload.Length)
-                    throw Fail (Frame.Close (1009, "Message is too large"), "message is too large");
+                CheckFrame (frame);
 
                 // The op code of the frame, or of the message for a fragment after the first
                 var opCode = frame.Header.OpCode;
@@ -232,29 +224,7 @@ namespace KRPC.Server.WebSockets
                     return read;
                 }
 
-                if (!frame.Header.IsControl && frame.Header.OpCode != OpCode.Continue && !frame.Header.FinalFragment)
-                    fragmentsOpCode = frame.Header.OpCode;
-
-                // Handle fragmented non-control frames
-                byte[] payload = null;
-                if (!frame.Header.IsControl) {
-                    if (!frame.Header.FinalFragment) {
-                        // We haven't received the entire message yet
-                        fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
-                    } else if (fragmentsPayload.Length > 0) {
-                        // Payload for the entire message from the fragments
-                        fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
-                        payload = fragmentsPayload.ToArray ();
-                        fragmentsPayload.SetLength (0);
-                        fragmentsVerifiedPosition = 0;
-                    } else {
-                        // Unfragmented message
-                        payload = frame.Payload;
-                    }
-                    if (frame.Header.FinalFragment)
-                        fragmentsOpCode = OpCode.Close;
-                }
-
+                var payload = Assemble (frame);
                 read += frame.Length;
                 offset += frame.Length;
                 length -= frame.Length;
@@ -285,6 +255,42 @@ namespace KRPC.Server.WebSockets
                 }
             }
             return read;
+        }
+
+        void CheckFrame (Frame frame)
+        {
+            if (frame.Header.Rsv1 || frame.Header.Rsv2 || frame.Header.Rsv3)
+                throw Fail (Frame.Close (1002), "RSV bit(s) set in frame header");
+            if (frame.Header.OpCode == OpCode.Continue && fragmentsOpCode == OpCode.Close)
+                throw Fail (Frame.Close (1002), "message fragment received out of order");
+            if (frame.Header.OpCode != OpCode.Continue && !frame.Header.IsControl && fragmentsOpCode != OpCode.Close)
+                throw Fail (Frame.Close (1002), "message start fragment received out of order");
+            if (!frame.Header.IsControl && fragmentsPayload.Length > int.MaxValue - frame.Payload.Length)
+                throw Fail (Frame.Close (1009, "Message is too large"), "message is too large");
+        }
+
+        /// <summary>
+        /// Add a complete data frame to the message it is part of. Returns the payload of the
+        /// message once its last fragment arrives, or null.
+        /// </summary>
+        byte[] Assemble (Frame frame)
+        {
+            if (frame.Header.IsControl)
+                return null;
+            if (frame.Header.OpCode != OpCode.Continue && !frame.Header.FinalFragment)
+                fragmentsOpCode = frame.Header.OpCode;
+            if (!frame.Header.FinalFragment) {
+                fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
+                return null;
+            }
+            fragmentsOpCode = OpCode.Close;
+            if (fragmentsPayload.Length == 0)
+                return frame.Payload;
+            fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
+            var payload = fragmentsPayload.ToArray ();
+            fragmentsPayload.SetLength (0);
+            fragmentsVerifiedPosition = 0;
+            return payload;
         }
 
         /// <summary>
