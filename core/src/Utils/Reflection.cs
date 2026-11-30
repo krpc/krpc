@@ -12,9 +12,7 @@ namespace KRPC.Utils
         /// </summary>
         static IEnumerable<Assembly> Referencing (Assembly referenced)
         {
-            // Note: We skip Assembly-CSharp as it causes a crash when running nunit tests.
-            return AppDomain.CurrentDomain.GetAssemblies ()
-                .Where (x => !x.FullName.Contains ("Assembly-CSharp") && CanDeclare (x, referenced));
+            return AppDomain.CurrentDomain.GetAssemblies ().Where (x => CanDeclare (x, referenced));
         }
 
         /// <summary>
