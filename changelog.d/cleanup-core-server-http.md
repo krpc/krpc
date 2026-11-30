@@ -6,6 +6,7 @@
   - Give the reason for a refused WebSockets upgrade in the body of the response
   - Refuse a request whose header field name holds whitespace
   - Close an HTTP connection only when its `Connection` field holds the `close` token
+  - Refuse a repeated set element or dictionary key in an HTTP call
 
 ## experimental/ksa
 
@@ -15,3 +16,4 @@
   - Give the reason for a refused WebSockets upgrade in the body of the response
   - Refuse a request whose header field name holds whitespace
   - Close an HTTP connection only when its `Connection` field holds the `close` token
+  - Refuse a repeated set element or dictionary key in an HTTP call

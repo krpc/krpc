@@ -103,5 +103,47 @@ namespace KRPC.Test.Server.HTTP
             var e = Assert.Throws<RequestException> (() => codec.Encode (value, point, "x"));
             Assert.AreEqual ("x is missing field \"label\"", e.Message);
         }
+
+        static readonly Type intSet = new Type { Code = TypeCode.Set, Types_ = { new Type { Code = TypeCode.Sint32 } } };
+        static readonly Type intDictionary = new Type {
+            Code = TypeCode.Dictionary,
+            Types_ = { new Type { Code = TypeCode.Sint32 }, new Type { Code = TypeCode.String } }
+        };
+
+        [Test]
+        public void Set ()
+        {
+            var value = new List<object> { new JsonNumber ("1"), new JsonNumber ("2") };
+            CollectionAssert.AreEquivalent (new [] { 1, 2 }, (List<object>)RoundTrip (value, intSet));
+        }
+
+        [Test]
+        public void RepeatedSetElement ()
+        {
+            var value = new List<object> { new JsonNumber ("1"), new JsonNumber ("1") };
+            var e = Assert.Throws<RequestException> (() => codec.Encode (value, intSet, "x"));
+            Assert.AreEqual ("x has a repeated element", e.Message);
+        }
+
+        [Test]
+        public void DictionaryOfPairs ()
+        {
+            var value = new List<object> {
+                new List<object> { new JsonNumber ("1"), "a" },
+                new List<object> { new JsonNumber ("2"), "b" }
+            };
+            Assert.AreEqual (2, ((List<object>)RoundTrip (value, intDictionary)).Count);
+        }
+
+        [Test]
+        public void RepeatedDictionaryKey ()
+        {
+            var value = new List<object> {
+                new List<object> { new JsonNumber ("1"), "a" },
+                new List<object> { new JsonNumber ("1"), "b" }
+            };
+            var e = Assert.Throws<RequestException> (() => codec.Encode (value, intDictionary, "x"));
+            Assert.AreEqual ("x has a repeated key", e.Message);
+        }
     }
 }

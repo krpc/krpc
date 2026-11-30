@@ -222,8 +222,13 @@ namespace KRPC.Server.HTTP
             case TypeCode.Set:
                 var encodedSet = new Schema.KRPC.Set ();
                 var setElement = what + " element";
-                foreach (var item in ToList (value, what))
-                    encodedSet.Items.Add (EncodeItem (item, type.Types_ [0], setElement));
+                var elements = new HashSet<ByteString> ();
+                foreach (var item in ToList (value, what)) {
+                    var element = EncodeItem (item, type.Types_ [0], setElement);
+                    if (!elements.Add (element))
+                        throw Invalid (what, "has a repeated element");
+                    encodedSet.Items.Add (element);
+                }
                 encodedSet.WriteTo (stream);
                 break;
             case TypeCode.Dictionary:
@@ -269,12 +274,16 @@ namespace KRPC.Server.HTTP
                     });
                 }
             } else {
+                var keys = new HashSet<ByteString> ();
                 foreach (var item in ToList (value, what)) {
                     var pair = item as List<object>;
                     if (pair == null || pair.Count != 2)
                         throw Invalid (what, "must be a list of [key, value] pairs");
+                    var key = EncodeItem (pair [0], keyType, whatKey);
+                    if (!keys.Add (key))
+                        throw Invalid (what, "has a repeated key");
                     encoded.Entries.Add (new Schema.KRPC.DictionaryEntry {
-                        Key = EncodeItem (pair [0], keyType, whatKey),
+                        Key = key,
                         Value = EncodeItem (pair [1], valueType, whatValue)
                     });
                 }
