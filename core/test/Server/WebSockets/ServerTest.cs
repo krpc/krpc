@@ -484,6 +484,24 @@ namespace KRPC.Test.Server.WebSockets
         }
 
         [Test]
+        public void RequestsBeforeACloseFrameAreRead ()
+        {
+            var harness = Harness ();
+            harness.Upgrade ();
+            var client = harness.Handshake ();
+            harness.Send (MessageHarness.Request (1));
+            var close = Frame.Close (1000);
+            close.Header.MaskingKey = new byte[] { 1, 2, 3, 4 };
+            harness.SendBytes (close.ToBytes ());
+            // Read ahead on the game thread
+            harness.Server.Update ();
+            Assert.IsTrue (client.Connected);
+            Assert.AreEqual (1, client.Stream.Read ().Id);
+            Assert.IsFalse (client.Stream.DataAvailable);
+            Assert.IsFalse (client.Connected);
+        }
+
+        [Test]
         public void CloseFrameFromTheClientIsAnsweredThenClosed ()
         {
             var harness = Harness ();

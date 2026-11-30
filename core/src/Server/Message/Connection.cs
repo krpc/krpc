@@ -526,7 +526,11 @@ namespace KRPC.Server.Message
                 if (state == State.Session)
                     ParseAhead ();
             } catch (ServerException e) {
-                Fail (e);
+                // During a session, held behind the requests before it, as on the reader thread
+                if (state == State.Session)
+                    heldException = e;
+                else
+                    Fail (e);
             }
         }
 
