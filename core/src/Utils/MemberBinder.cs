@@ -163,8 +163,7 @@ namespace KRPC.Utils
         /// </summary>
         public TDelegate Constructor<TDelegate> () where TDelegate : class
         {
-            var constructor = type == null ? null : Accessor.Constructor<TDelegate> (type);
-            return Bind (constructor, "constructor");
+            return Bind (Accessor.Constructor<TDelegate> (type), "constructor");
         }
 
         T Bind<T> (T value, string name) where T : class

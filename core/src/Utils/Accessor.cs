@@ -86,8 +86,6 @@ namespace KRPC.Utils
         /// </summary>
         public static Action<TInstance, TValue> ReadOnlySetter<TInstance, TValue> (Type type, string name)
         {
-            if (type == null)
-                return null;
             FieldInfo field = null;
             for (var t = type; t != null && field == null; t = t.BaseType)
                 field = t.GetField (name, Flags | BindingFlags.Instance | BindingFlags.DeclaredOnly);
@@ -180,7 +178,7 @@ namespace KRPC.Utils
         /// </remarks>
         public static TDelegate Constructor<TDelegate> (Type type) where TDelegate : class
         {
-            if (type.IsAbstract)
+            if (type == null || type.IsAbstract)
                 return null;
             var invoke = typeof (TDelegate).GetMethod ("Invoke");
             var parameters = invoke.GetParameters ()

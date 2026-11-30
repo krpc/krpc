@@ -389,6 +389,9 @@ namespace KRPC.Test.Utils
             Assert.IsNull (Accessor.Setter<object, int> (null, "number"));
             Assert.IsNull (Accessor.StaticGetter<string> (null, "label"));
             Assert.IsNull (Accessor.Method<Func<object, string>> (null, "Describe"));
+            Assert.IsNull (Accessor.StaticSetter<string> (null, "label"));
+            Assert.IsNull (Accessor.ReadOnlySetter<object, int> (null, "number"));
+            Assert.IsNull (Accessor.Constructor<Func<object>> (null));
         }
 
         static T Missing<T> () where T : class

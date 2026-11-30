@@ -213,13 +213,7 @@ namespace KRPC
                 var descriptor = Descriptor;
                 if (descriptor == null)
                     throw new InvalidOperationException ("The protocol " + Protocol + " is not available");
-                if (descriptor.AllowedOriginsKey != null) {
-                    try {
-                        new AllowedOrigins (descriptor.Value (Settings, descriptor.AllowedOriginsKey));
-                    } catch (ArgumentException e) {
-                        Logger.WriteLine ("Server '" + Name + "' has invalid allowed origins, allowing none: " + e.Message, Logger.Severity.Warning);
-                    }
-                }
+                descriptor.LogInvalidAllowedOrigins (Name, Settings);
                 return new KRPC.Server.Server (Id, Protocol, Name, descriptor.Create (Settings));
             }
         }
