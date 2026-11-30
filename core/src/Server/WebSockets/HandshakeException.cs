@@ -1,4 +1,4 @@
-using HttpResponse = KRPC.Server.HttpProtocol.HttpResponse;
+using KRPC.Server.HttpProtocol;
 
 namespace KRPC.Server.WebSockets
 {

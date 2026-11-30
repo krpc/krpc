@@ -706,45 +706,51 @@ namespace KRPC.Test.Server.WebSockets
         }
 
         [Test]
-        public void ConnectionRequestWithLowerCaseVersion ()
+        public void InvalidConnectionRequestLowerCaseVersion ()
         {
-            CheckValidConnectionRequest (validRequest.Replace ("HTTP/1.1", "http/1.1"));
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("HTTP/1.1", "http/1.1"));
+            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\n", response);
         }
 
         [Test]
-        public void ConnectionRequestWithAbsoluteTarget ()
+        public void InvalidConnectionRequestAbsoluteTarget ()
         {
-            CheckValidConnectionRequest (validRequest.Replace ("GET / ", "GET http://localhost/ "));
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("GET / ", "GET http://localhost/ "));
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\n", response);
         }
 
         [Test]
         public void InvalidConnectionRequestEmptyVersion ()
         {
             var response = CheckInvalidConnectionRequest (validRequest.Replace ("GET / HTTP/1.1", "GET / "));
+            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\n", response);
+        }
+
+        [Test]
+        public void InvalidConnectionRequestHostFieldEmpty ()
+        {
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("Host: localhost\r\n", "Host:\r\n"));
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nHost field not set.", response);
+        }
+
+        [Test]
+        public void ConnectionRequestWithEmptyFieldValue ()
+        {
+            CheckValidConnectionRequest (validRequest.Replace ("Host: localhost\r\n", "Host: localhost\r\nX-Empty:\r\n"));
+        }
+
+        [Test]
+        public void InvalidConnectionRequestBareLineFeedInAField ()
+        {
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("Host: localhost\r\n", "Host: localhost\r\nX-Test: a\nb\r\n"));
             Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\n", response);
         }
 
         [Test]
-        public void InvalidConnectionRequestEmptyFieldValue ()
+        public void InvalidConnectionRequestHeaderTooLarge ()
         {
-            var response = CheckInvalidConnectionRequest (validRequest.Replace ("Host: localhost\r\n", "Host: localhost\r\nX-Empty:\r\n"));
-            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\n", response);
-        }
-
-        [Test]
-        public void ConnectionRequestWithBareLineFeedInAField ()
-        {
-            CheckValidConnectionRequest (validRequest.Replace ("Host: localhost\r\n", "Host: localhost\r\nX-Test: a\nb\r\n"));
-        }
-
-        [Test]
-        public void ConnectionRequestWithNoEndIsBufferedWithoutLimit ()
-        {
-            var harness = Harness ();
-            harness.SendBytes (Encoding.ASCII.GetBytes ("GET / HTTP/1.1\r\nX-Long: " + new string ('a', 20000)));
-            harness.Server.Update ();
-            Assert.AreEqual (0, harness.ReceiveBytes ().Length);
-            Assert.IsFalse (harness.Stream.HalfClosed);
+            var response = CheckInvalidConnectionRequest ("GET / HTTP/1.1\r\nX-Long: " + new string ('a', 20000));
+            Assert.AreEqual ("HTTP/1.1 431 Request Header Fields Too Large\r\n\r\n", response);
         }
 
         [Test]
@@ -752,7 +758,7 @@ namespace KRPC.Test.Server.WebSockets
         {
             var response = CheckInvalidConnectionRequest (RequestFrom ("http://a.example, http://b.example"));
             Assert.AreEqual ("HTTP/1.1 403 Forbidden\r\n\r\n" +
-                "Connections from http://a.example,http://b.example are not allowed. Add the origin to the server's allowed origins.", response);
+                "Connections from http://a.example, http://b.example are not allowed. Add the origin to the server's allowed origins.", response);
         }
 
         [Test]

@@ -1,8 +1,7 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Google.Protobuf;
+using KRPC.Server.HttpProtocol;
 using KRPC.Server.Message;
 using KRPC.Utils;
 using SchemaMessage = KRPC.Schema.KRPC.Message;
@@ -163,10 +162,9 @@ namespace KRPC.Server.WebSockets
         // Browsers apply no CORS to WebSockets, so we check the origin of a web page
         void CheckOrigin (HttpRequest request)
         {
-            IList<string> values;
-            if (!request.Headers.TryGetValue ("origin", out values))
+            var origin = request.Header ("origin");
+            if (origin == null)
                 return;
-            var origin = string.Join (",", values);
             if (!allowedOrigins.Allows (origin))
                 throw ConnectionRequest.Refuse (403,
                     "Connections from " + origin + " are not allowed. Add the origin to the server's allowed origins.");
@@ -174,20 +172,20 @@ namespace KRPC.Server.WebSockets
 
         int Upgrade (byte[] data, int offset, int length)
         {
-            var requestLength = ConnectionRequest.Length (data, offset, length);
-            if (requestLength == 0)
-                return 0;
+            HttpRequest request;
             try {
-                var request = ConnectionRequest.Read (data, offset, requestLength);
+                request = ConnectionRequest.Read (data, offset, length);
+                if (request == null)
+                    return 0;
                 CheckOrigin (request);
-                Stream.Write (ConnectionRequest.WriteResponse (request.Headers ["sec-websocket-key"].Single ()));
+                Stream.Write (ConnectionRequest.WriteResponse (request.Header ("sec-websocket-key")));
             } catch (HandshakeException e) {
                 Logger.WriteLine ("WebSockets handshake from " + Label + " failed: " + e.Response, Logger.Severity.Warning);
                 Stream.Write (e.Response.ToBytes ());
                 throw new ClientDisconnectedException ("WebSockets handshake failed");
             }
             upgraded = true;
-            return requestLength;
+            return request.Length;
         }
 
         protected override int Read (ref SchemaMessage message, byte[] data, int offset, int length)

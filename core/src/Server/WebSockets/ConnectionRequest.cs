@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using HttpResponse = KRPC.Server.HttpProtocol.HttpResponse;
+using KRPC.Server.HttpProtocol;
 
 namespace KRPC.Server.WebSockets
 {
@@ -12,32 +12,20 @@ namespace KRPC.Server.WebSockets
         static readonly SHA1 sha1 = SHA1.Create ();
 
         /// <summary>
-        /// The length of the HTTP request at the start of the data, up to and including the blank
-        /// line (\r\n\r\n) that terminates its headers, or zero if it has not all arrived.
-        /// </summary>
-        public static int Length (byte[] data, int offset, int length)
-        {
-            for (var i = offset; i + 3 < offset + length; i++) {
-                if (data [i] == (byte)'\r' && data [i + 1] == (byte)'\n' &&
-                    data [i + 2] == (byte)'\r' && data [i + 3] == (byte)'\n')
-                    return i + 4 - offset;
-            }
-            return 0;
-        }
-
-        /// <summary>
-        /// Parse and check a websockets connection request. Throws a HandshakeException holding
-        /// the response to send if the request is invalid.
+        /// Parse and check a websockets connection request at the start of the data, or return
+        /// null if it has not all arrived. Throws a HandshakeException holding the response to
+        /// send if the request is invalid.
         /// </summary>
         public static HttpRequest Read (byte[] data, int offset, int length)
         {
             HttpRequest request;
             try {
-                request = HttpRequest.FromBytes (data, offset, length);
-            } catch (MalformedHttpRequestException) {
-                throw Refuse (400);
+                request = HttpRequest.Read (data, offset, length);
+            } catch (RequestException e) {
+                throw Refuse (e.Status);
             }
-            CheckValid (request);
+            if (request != null)
+                CheckValid (request);
             return request;
         }
 
@@ -56,28 +44,31 @@ namespace KRPC.Server.WebSockets
 
         static void CheckValid (HttpRequest request)
         {
-            // Check request line
-            if (request.Protocol != "http/1.1")
+            // Check request line, and that each field is given once
+            if (request.RepeatedField)
+                throw Refuse (400);
+            if (request.Version != "HTTP/1.1")
                 throw Refuse (505);
-            if (request.URI.AbsolutePath != "/")
+            if (request.Path != "/")
                 throw Refuse (404);
-            if (request.Method != "get")
+            if (!string.Equals (request.Method, "GET", StringComparison.OrdinalIgnoreCase))
                 throw Refuse (405, "Expected a GET request.");
 
             // Check host field
-            if (!request.Headers.ContainsKey ("host"))
+            if (string.IsNullOrEmpty (request.Header ("host")))
                 throw Refuse (400, "Host field not set.");
 
             // Check upgrade field
-            if (!request.Headers.ContainsKey ("upgrade") || (SingleValue (request, "upgrade") ?? string.Empty).ToLowerInvariant () != "websocket")
+            if (!string.Equals (SingleValue (request, "upgrade"), "websocket", StringComparison.OrdinalIgnoreCase))
                 throw Refuse (400, "Upgrade field not set to websocket.");
 
             // Check connection field
-            if (!request.Headers.ContainsKey ("connection") || !request.Headers ["connection"].Contains ("upgrade", StringComparer.CurrentCultureIgnoreCase))
+            var connection = request.Header ("connection");
+            if (connection == null || !connection.Split (',').Any (x => x.Trim ().Equals ("upgrade", StringComparison.OrdinalIgnoreCase)))
                 throw Refuse (400, "Connection field not set to Upgrade.");
 
             // Check key field
-            if (!request.Headers.ContainsKey ("sec-websocket-key"))
+            if (request.Header ("sec-websocket-key") == null)
                 throw Refuse (400, "Sec-WebSocket-Key field not set.");
             try {
                 var key = Convert.FromBase64String (SingleValue (request, "sec-websocket-key") ?? string.Empty);
@@ -88,7 +79,7 @@ namespace KRPC.Server.WebSockets
             }
 
             // Check version field
-            if (!request.Headers.ContainsKey ("sec-websocket-version") || SingleValue (request, "sec-websocket-version") != "13") {
+            if (SingleValue (request, "sec-websocket-version") != "13") {
                 var response = new HttpResponse (426);
                 response.AddHeader ("Sec-WebSocket-Version", "13");
                 throw new HandshakeException (response);
@@ -109,12 +100,16 @@ namespace KRPC.Server.WebSockets
         }
 
         /// <summary>
-        /// The value of a header field holding one value, or null if it holds several.
+        /// The value of a header field holding one value, or null if it is missing or holds
+        /// a comma-separated list.
         /// </summary>
-        static string SingleValue (HttpRequest request, string key)
+        static string SingleValue (HttpRequest request, string name)
         {
-            var values = request.Headers [key];
-            return values.Count == 1 ? values [0] : null;
+            var field = request.Header (name);
+            if (field == null)
+                return null;
+            var values = field.Split (',');
+            return values.Length == 1 ? values [0].Trim () : null;
         }
     }
 }
