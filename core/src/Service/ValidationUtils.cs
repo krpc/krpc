@@ -201,7 +201,7 @@ namespace KRPC.Service
             ValidateIdentifier (type.Name);
             if (!((type.IsPublic || type.IsNestedPublic) && !type.IsStatic ()))
                 throw new ServiceException ("KRPCClass " + type + " is not public non-static");
-            ValidateTypePlacement (type, attribute, "KRPCClass", "KRPCClass");
+            ValidateTypePlacement (type, attribute, "KRPCClass");
             ValidateDeclaringService (type);
         }
 
@@ -229,18 +229,17 @@ namespace KRPC.Service
                 throw new ServiceException ("KRPCEnum " + type + " has underlying type " + Enum.GetUnderlyingType (type) + "; but only int is supported");
             if (Enumerations.IsFlags (type))
                 Enumerations.ValidateFlags (type);
-            // Note: the nested kind is KRPCClass, so its message names a class (a recorded defect)
-            ValidateTypePlacement (type, attribute, "KRPCEnum", "KRPCClass");
+            ValidateTypePlacement (type, attribute, "KRPCEnum");
             ValidateDeclaringService (type);
         }
 
         /// <summary>
         /// Check the given class, enumeration, structure or exception type is declared inside
         /// a kRPC service if its attribute does not name the service, and otherwise that the name
-        /// is a valid identifier and the type is not declared inside a kRPC service. The two
-        /// kinds name the attribute in the two messages.
+        /// is a valid identifier and the type is not declared inside a kRPC service. The kind
+        /// names the attribute in the messages.
         /// </summary>
-        static void ValidateTypePlacement (Type type, ITypeAttribute attribute, string kind, string nestedKind)
+        static void ValidateTypePlacement (Type type, ITypeAttribute attribute, string kind)
         {
             var declaringType = type.DeclaringType;
             if (attribute.Service == null) {
@@ -251,7 +250,7 @@ namespace KRPC.Service
             ValidateIdentifier (attribute.Service);
             while (declaringType != null) {
                 if (Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
-                    throw new ServiceException (nestedKind + " " + type + " is declared inside a KRPCService, but has the service name explicitly set");
+                    throw new ServiceException (kind + " " + type + " is declared inside a KRPCService, but has the service name explicitly set");
                 declaringType = declaringType.DeclaringType;
             }
         }
@@ -277,7 +276,7 @@ namespace KRPC.Service
                 throw new ServiceException ("KRPCStruct " + type + " is not public");
             if (type.IsGenericType)
                 throw new ServiceException ("KRPCStruct " + type + " is generic");
-            ValidateTypePlacement (type, attribute, "KRPCStruct", "KRPCStruct");
+            ValidateTypePlacement (type, attribute, "KRPCStruct");
             ValidateStructFields (type);
             ValidateDeclaringService (type);
         }
@@ -470,7 +469,7 @@ namespace KRPC.Service
             ValidateIdentifier (type.Name);
             if (!((type.IsPublic || type.IsNestedPublic) && !type.IsStatic ()))
                 throw new ServiceException ("KRPCException " + type + " is not public non-static");
-            ValidateTypePlacement (type, attribute, "KRPCException", "KRPCException");
+            ValidateTypePlacement (type, attribute, "KRPCException");
             ValidateDeclaringService (type);
         }
     }

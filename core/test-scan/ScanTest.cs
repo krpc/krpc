@@ -42,5 +42,15 @@ namespace KRPC.Test.Scan
             Assert.IsFalse (services.ContainsKey ("ServiceInAService"));
             AssertError ("ServiceInAService", message);
         }
+
+        [Test]
+        public void EnumerationThatNamesItsServiceInAService ()
+        {
+            const string message = "KRPCEnum KRPC.Test.Scan.OuterService+EnumThatNamesItsService is declared inside a KRPCService, but has the service name explicitly set";
+            var exn = Assert.Throws<ServiceException> (
+                () => ValidationUtils.ValidateKRPCEnum (typeof(OuterService.EnumThatNamesItsService)));
+            Assert.AreEqual (message, exn.Message);
+            AssertError ("OuterService", message);
+        }
     }
 }

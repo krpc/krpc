@@ -321,7 +321,7 @@ namespace KRPC.Service
                 return Reflection.GetAttribute<KRPCMethodAttribute> (member).Nullable;
             if (Reflection.HasAttribute<KRPCPropertyAttribute> (member))
                 return Reflection.GetAttribute<KRPCPropertyAttribute> (member).Nullable;
-            throw new ArgumentException ("member is not a kRPC procedure, attribute or property", nameof(member));
+            throw new ArgumentException ("member is not a kRPC procedure, method or property", nameof(member));
         }
 
         /// <summary>

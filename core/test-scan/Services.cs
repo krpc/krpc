@@ -21,5 +21,11 @@ namespace KRPC.Test.Scan
         public static class ServiceInAService
         {
         }
+
+        [KRPCEnum (Service = "OuterService")]
+        public enum EnumThatNamesItsService
+        {
+            Value
+        }
     }
 }

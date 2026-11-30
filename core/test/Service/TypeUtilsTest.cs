@@ -312,6 +312,14 @@ namespace KRPC.Test.Service
         }
 
         [Test]
+        public void GetNullableOfAMemberWithoutAnAttribute ()
+        {
+            var exn = Assert.Throws<ArgumentException> (
+                () => AttributeUtils.GetNullable (typeof(object).GetMethod ("ToString")));
+            StringAssert.StartsWith ("member is not a kRPC procedure, method or property", exn.Message);
+        }
+
+        [Test]
         public void GetClassProcedureIds ()
         {
             var cls = typeof(ValidProcedureIds);
