@@ -159,17 +159,17 @@ namespace KRPC.Service
             return signature;
         }
 
-        /// <summary>
-        /// Executes a procedure call and returns the result.
-        /// Throws YieldException, containing a continuation, if the call yields.
-        /// Throws RPCException if the call fails.
-        /// </summary>
-
+        // The decoded arguments of the call being run, with a buffer reused for each arity
         static object instanceBuffer;
         static object[] argumentBuffer;
         const int argumentBufferCacheSize = 16;
         readonly static object[][] argumentBuffers = Enumerable.Range(0, argumentBufferCacheSize).Select(i => new object[i]).ToArray();
 
+        /// <summary>
+        /// Executes a procedure call and returns the result.
+        /// Throws YieldException, containing a continuation, if the call yields.
+        /// Throws RPCException if the call fails.
+        /// </summary>
         public ProcedureResult ExecuteCall (ProcedureSignature procedure, ProcedureCall call)
         {
             try

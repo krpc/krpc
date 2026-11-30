@@ -6,7 +6,7 @@ using KRPC.Utils;
 namespace KRPC.Service.Scanner
 {
     /// <summary>
-    /// Signature information for an exception, including class name and documentation.
+    /// Signature information for an exception, including its name and documentation.
     /// </summary>
     public sealed class ExceptionSignature
     {
@@ -16,8 +16,7 @@ namespace KRPC.Service.Scanner
         public string Name { get; private set; }
 
         /// <summary>
-        /// Name of the exception including the service it is in.
-        /// I.e. ServiceName.ClassName
+        /// Name of the exception including the service it is in, e.g. ServiceName.ExceptionName.
         /// </summary>
         public string FullyQualifiedName { get; private set; }
 

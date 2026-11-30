@@ -34,8 +34,6 @@ namespace KRPC.Service
                     if (continuation ())
                         Trigger ();
                 } catch (System.Exception e) {
-                    // An object that is not loaded, or a procedure not available in the scene,
-                    // holds the event
                     if (canBeHeld && Services.IsHeld (e))
                         return;
                     if (HasUnsentFiring)

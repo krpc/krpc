@@ -58,7 +58,7 @@ namespace KRPC.Service.Scanner
         internal IProcedureHandler Handler { get; private set; }
 
         /// <summary>
-        /// Which game scene(s) the service should be available during
+        /// The game scenes in which the procedure is available.
         /// </summary>
         public GameScene GameScene { get; private set; }
 
@@ -123,7 +123,6 @@ namespace KRPC.Service.Scanner
             var returnType = handler.ReturnType;
             HasReturnType = (returnType != typeof(void));
             if (HasReturnType) {
-                // Check it's a valid return type
                 if (!TypeUtils.IsAValidType (returnType))
                     throw new ServiceException (returnType + " is not a valid Procedure return type, " + "in " + FullyQualifiedName);
                 // A stream or an event is returned only as the whole value, and a stream only by an

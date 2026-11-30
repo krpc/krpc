@@ -31,7 +31,7 @@ namespace KRPC.Service.Scanner
         public IList<EnumerationValueSignature> Values { get; private set; }
 
         /// <summary>
-        /// Documentation for the procedure
+        /// Documentation for the enumeration.
         /// </summary>
         public string Documentation { get; private set; }
 

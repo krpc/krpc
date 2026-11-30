@@ -39,8 +39,6 @@ namespace KRPC.Service
                 RanWithNoValue ();
                 return;
             }
-            // An encoding error, such as a null element in a list of objects, fails only this
-            // stream. The update sends this encoding.
             ByteString encoded = null;
             if (!ReferenceEquals (value, null)) {
                 try {
@@ -50,7 +48,6 @@ namespace KRPC.Service
                     return;
                 }
             }
-            // Compare by the encoding, as a collection changed in place is the same object
             if (result.HasValue && Equals (encoded, result.EncodedValue))
                 return;
             result.Reset ();

@@ -34,8 +34,8 @@ namespace KRPC.Service
                 }
                 catch (TargetInvocationException e)
                 {
-                    // DynamicInvoke wraps whatever the continuation threw. Rethrow the
-                    // original, so that a yield reads as a yield and an error keeps its
+                    // DynamicInvoke wraps the exception the continuation threw. We rethrow
+                    // the original, so a yield stays a YieldException and an error keeps its
                     // type and message.
                     if (e.InnerException == null)
                         throw;

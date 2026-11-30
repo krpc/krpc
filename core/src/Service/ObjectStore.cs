@@ -31,7 +31,7 @@ namespace KRPC.Service
         /// <summary>
         /// Register an instance with the object store, associating a unique object
         /// identifier with the instance that can be passed to clients.
-        /// If the instance has already been added, this just returns it's object identifier.
+        /// If the instance has already been added, this just returns its object identifier.
         /// A null is not an instance: it belongs to the position a value sits in.
         /// </summary>
         public ulong AddInstance (object obj)
@@ -109,7 +109,7 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Get an instance by it's unique object identifier.
+        /// Get an instance by its unique object identifier.
         /// </summary>
         public object GetInstance (ulong id)
         {

@@ -38,7 +38,6 @@ namespace KRPC.Service.Scanner
             Name = parameter.Name;
             TypeUtils.ValidateName (Name, "a parameter of " + fullProcedureName);
 
-            // Check the parameter type is valid
             if (!TypeUtils.IsAValidType (parameter.Type))
                 throw new ServiceException (parameter.Type + " is not a valid Procedure parameter type, in " + fullProcedureName);
             if (TypeUtils.HoldsAStream (parameter.Type))

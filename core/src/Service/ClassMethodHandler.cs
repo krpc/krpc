@@ -8,9 +8,7 @@ using KRPC.Service.Attributes;
 namespace KRPC.Service
 {
     /// <summary>
-    /// Used to invoke a class method with the KRPCMethod attribute.
-    /// Invoke() gets the instance of the class using the guid
-    /// (which is always the first parameter) and runs the method.
+    /// Invokes a class method with the KRPCMethod attribute, on the instance a call passes.
     /// </summary>
     sealed class ClassMethodHandler : IProcedureHandler
     {
@@ -34,8 +32,7 @@ namespace KRPC.Service
         public MethodInfo Method { get; private set; }
 
         /// <summary>
-        /// Invokes a method on an object. The first parameter must be the object's instance,
-        /// and the remaining parameters are passed to the method.
+        /// Invokes the method on the given instance, with the given arguments.
         /// </summary>
         public object Invoke (object instance, object[] arguments)
         {

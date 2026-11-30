@@ -19,12 +19,10 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Resolve crefs in a deprecation reason (an [Obsolete] attribute message).
-        /// The message is an XML text fragment. Unlike doc comments, the compiler does not
-        /// resolve crefs in attribute strings, so unqualified references are permitted and
-        /// resolved against the declaring type: a member name, a Type.Member pair, or a type
-        /// name (in addition to the fully-qualified compiler form). Messages containing no
-        /// markup are returned unchanged.
+        /// Resolve the crefs in a deprecation reason, the XML text of an [Obsolete] message.
+        /// A cref in an attribute string stays as written, so we resolve it against the
+        /// declaring type. It is a member name, a Type.Member pair, a type name, or the
+        /// fully-qualified compiler form. A message with no markup is returned as it is.
         /// </summary>
         public static string ResolveDeprecationReason (string reason, Type context)
         {
@@ -165,10 +163,10 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Find a KRPC-attributed type by (possibly partially qualified) name. Matches the
-        /// context type itself, then types in the context's assembly by simple name, then by
-        /// dotted full-name suffix, then a fully-qualified name in any loaded assembly.
-        /// Throws if the name is ambiguous within the context's assembly.
+        /// Find a kRPC type by its name, which may be partly qualified. The search tries the
+        /// context type, then the kRPC types in the context's assembly, by name or by the end
+        /// of their full name. It then tries the full name, as <see cref="FindType(string)"/>
+        /// does. Throws an exception if the name is ambiguous in the context's assembly.
         /// </summary>
         static Type FindType (Type context, string name)
         {

@@ -149,8 +149,8 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// The fields of every structure type they have been asked for. Encoding a structure
-        /// value needs them, which happens once per stream update per value.
+        /// The fields of every structure type they have been asked for. A structure is
+        /// validated from its fields before the specs of its fields can be built.
         /// </summary>
         static readonly IDictionary<Type, IList<PropertyInfo>> structFields = new Dictionary<Type, IList<PropertyInfo>> ();
 
@@ -194,7 +194,7 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Returns true if the given type can be used as a kRPC list collection type.
+        /// Returns true if the given type can be used as a kRPC set collection type.
         /// </summary>
         public static bool IsASetCollectionType (Type type)
         {
@@ -662,13 +662,10 @@ namespace KRPC.Service
             if (!Reflection.HasAttribute<KRPCServiceAttribute> (type))
                 throw new ArgumentException (type + " does not have KRPCService attribute");
             var attribute = Reflection.GetAttribute<KRPCServiceAttribute> (type);
-            // Note: Type must already be a class, due to AttributeUsage definition
-            // Validate the identifier. If Name is specified, use that as the identifier.
             ValidateIdentifier (attribute.Name ?? type.Name);
-            // Check it's public static
             if (!((type.IsPublic || type.IsNestedPublic) && type.IsStatic ()))
                 throw new ServiceException ("KRPCService " + type + " is not public static");
-            // Check it's not nested inside another KRPCServiceAttribute
+            // Check it's not nested inside another KRPCService
             var declaringType = type.DeclaringType;
             while (declaringType != null) {
                 if (Reflection.HasAttribute<KRPCServiceAttribute> (type))
@@ -688,13 +685,9 @@ namespace KRPC.Service
         {
             if (!Reflection.HasAttribute<KRPCProcedureAttribute> (method))
                 throw new ArgumentException (method + " does not have KRPCProcedure attribute");
-            // Note: Type must already be a method, due to AttributeUsage definition
-            // Validate the identifier.
             ValidateIdentifier (method.Name);
-            // Check the method is public static
             if (!(method.IsPublic && method.IsStatic))
                 throw new ServiceException ("KRPCProcedure " + method + " is not public static");
-            // Check its defined directly in a KRPCServiceAttribute
             var declaringType = method.DeclaringType;
             if (declaringType == null || !Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
                 throw new ServiceException ("KRPCProcedure " + method + " is not declared inside a KRPCService");
@@ -711,13 +704,9 @@ namespace KRPC.Service
         {
             if (!Reflection.HasAttribute<KRPCPropertyAttribute> (property))
                 throw new ArgumentException (property + " does not have KRPCProperty attribute");
-            // Note: Type must already be a property, due to AttributeUsage definition
-            // Validate the identifier.
             ValidateIdentifier (property.Name);
-            // Check it's public static
             if (!(property.IsPublic () && property.IsStatic ()))
                 throw new ServiceException ("KRPCProperty " + property + " is not public static");
-            // Check the method is defined directly inside a KRPCService
             var declaringType = property.DeclaringType;
             if (declaringType == null || !Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
                 throw new ServiceException ("KRPCProperty " + property + " is not declared inside a KRPCService");
@@ -729,18 +718,15 @@ namespace KRPC.Service
         /// 1. Must have KRPCClass attribute
         /// 2. Must have a valid identifier
         /// 3. Must be a public non-static class
-        /// 4. Must be declared inside a kRPC service if it doesn't have the service explicity set
-        /// 5. Must not be declared inside a kRPC service if it does have the service explicity set
+        /// 4. Must be declared inside a kRPC service if it doesn't have the service explicitly set
+        /// 5. Must not be declared inside a kRPC service if it does have the service explicitly set
         /// </summary>
         public static void ValidateKRPCClass (Type type)
         {
             if (!Reflection.HasAttribute<KRPCClassAttribute> (type))
                 throw new ArgumentException (type + " does not have KRPCClass attribute");
             var attribute = Reflection.GetAttribute<KRPCClassAttribute> (type);
-            // Note: Type must already be a class, due to AttributeUsage definition
-            // Validate the identifier.
             ValidateIdentifier (type.Name);
-            // Check it's public non-static
             if (!((type.IsPublic || type.IsNestedPublic) && !type.IsStatic ()))
                 throw new ServiceException ("KRPCClass " + type + " is not public non-static");
             // If it doesn't have the Service property set, check the class is defined directly inside a KRPCService
@@ -764,8 +750,8 @@ namespace KRPC.Service
         /// 2. Must have a valid identifier
         /// 3. Must be a public enum
         /// 4. Underlying type must be a 32-bit signed integer (int)
-        /// 5. Must be declared inside a kRPC service if it doesn't have the service explicity set
-        /// 6. Must not be declared inside a kRPC service if it does have the service explicity set
+        /// 5. Must be declared inside a kRPC service if it doesn't have the service explicitly set
+        /// 6. Must not be declared inside a kRPC service if it does have the service explicitly set
         /// 7. A flags enumeration must have values that are 0, a single bit, or a union of single
         ///    bits it declares, and no negative value
         /// </summary>
@@ -774,13 +760,9 @@ namespace KRPC.Service
             if (!Reflection.HasAttribute<KRPCEnumAttribute> (type))
                 throw new ArgumentException (type + " does not have KRPCEnum attribute");
             var attribute = Reflection.GetAttribute<KRPCEnumAttribute> (type);
-            // Note: Type must already be an enum, due to AttributeUsage definition
-            // Validate the identifier.
             ValidateIdentifier (type.Name);
-            // Check it's public
             if (!(type.IsPublic || type.IsNestedPublic))
                 throw new ServiceException ("KRPCEnum " + type + " is not public");
-            // Check the underlying type is an int
             if (Enum.GetUnderlyingType (type) != typeof(int))
                 throw new ServiceException ("KRPCEnum " + type + " has underlying type " + Enum.GetUnderlyingType (type) + "; but only int is supported");
             if (Enumerations.IsFlags (type))
@@ -789,7 +771,7 @@ namespace KRPC.Service
             var declaringType = type.DeclaringType;
             if (attribute.Service == null && (declaringType == null || !Reflection.HasAttribute<KRPCServiceAttribute> (declaringType)))
                 throw new ServiceException ("KRPCEnum " + type + " is not declared inside a KRPCService");
-            // If it does have the Service property set, check the class isn't defined in a KRPCService
+            // If it does have the Service property set, check the enum isn't defined in a KRPCService
             if (attribute.Service != null) {
                 ValidateIdentifier (attribute.Service);
                 while (declaringType != null) {
@@ -805,8 +787,8 @@ namespace KRPC.Service
         /// 1. Must have KRPCStruct attribute
         /// 2. Must have a valid identifier
         /// 3. Must be a public non-generic value type
-        /// 4. Must be declared inside a kRPC service if it doesn't have the service explicity set
-        /// 5. Must not be declared inside a kRPC service if it does have the service explicity set
+        /// 4. Must be declared inside a kRPC service if it doesn't have the service explicitly set
+        /// 5. Must not be declared inside a kRPC service if it does have the service explicitly set
         /// 6. Must have valid fields, see <see cref="ValidateStructFields"/>
         /// </summary>
         public static void ValidateKRPCStruct (Type type)
@@ -814,10 +796,8 @@ namespace KRPC.Service
             if (!Reflection.HasAttribute<KRPCStructAttribute> (type))
                 throw new ArgumentException (type + " does not have KRPCStruct attribute");
             var attribute = Reflection.GetAttribute<KRPCStructAttribute> (type);
-            // Note: Type must already be a struct, due to AttributeUsage definition
-            // Validate the identifier.
+            // Note: AttributeUsage already restricts KRPCStruct to value types
             ValidateIdentifier (type.Name);
-            // Check it's public and not generic
             if (!(type.IsPublic || type.IsNestedPublic))
                 throw new ServiceException ("KRPCStruct " + type + " is not public");
             if (type.IsGenericType)
@@ -920,13 +900,10 @@ namespace KRPC.Service
         {
             if (!Reflection.HasAttribute<KRPCMethodAttribute> (method))
                 throw new ArgumentException (method + " does not have KRPCMethod attribute");
-            // Note: Type must already be a method, due to AttributeUsage definition
-            // Validate the identifier.
             ValidateIdentifier (method.Name);
-            // Check it's public non-static
             if (!method.IsPublic)
                 throw new ServiceException ("KRPCMethod " + method + " is not public");
-            // Check the method is defined in a KRPCClass
+            // Check the method is declared in the KRPCClass or a base of it
             ValidateKRPCClass (cls);
             var declaringType = method.DeclaringType;
             if (declaringType == null || !declaringType.IsAssignableFrom (cls))
@@ -944,13 +921,10 @@ namespace KRPC.Service
         {
             if (!Reflection.HasAttribute<KRPCPropertyAttribute> (property))
                 throw new ArgumentException (property + " does not have KRPCProperty attribute");
-            // Note: Type must already be a property, due to AttributeUsage definition
-            // Validate the identifier.
             ValidateIdentifier (property.Name);
-            // Check it's not static
             if (!(property.IsPublic () && !property.IsStatic ()))
                 throw new ServiceException ("KRPCProperty " + property + " is not public non-static");
-            // Check the method is defined in a KRPCClass
+            // Check the property is declared in the KRPCClass or a base of it
             ValidateKRPCClass (cls);
             var declaringType = property.DeclaringType;
             if (declaringType == null || !declaringType.IsAssignableFrom (cls))
@@ -1055,18 +1029,15 @@ namespace KRPC.Service
         /// 1. Must have KRPCException attribute
         /// 2. Must have a valid identifier
         /// 3. Must be a public non-static class
-        /// 4. Must be declared inside a kRPC service if it doesn't have the service explicity set
-        /// 5. Must not be declared inside a kRPC service if it does have the service explicity set
+        /// 4. Must be declared inside a kRPC service if it doesn't have the service explicitly set
+        /// 5. Must not be declared inside a kRPC service if it does have the service explicitly set
         /// </summary>
         public static void ValidateKRPCException (Type type)
         {
             if (!Reflection.HasAttribute<KRPCExceptionAttribute> (type))
                 throw new ArgumentException (type + " does not have KRPCException attribute");
             var attribute = Reflection.GetAttribute<KRPCExceptionAttribute> (type);
-            // Note: Type must already be a class, due to AttributeUsage definition
-            // Validate the identifier.
             ValidateIdentifier (type.Name);
-            // Check it's public non-static
             if (!((type.IsPublic || type.IsNestedPublic) && !type.IsStatic ()))
                 throw new ServiceException ("KRPCException " + type + " is not public non-static");
             // If it doesn't have the Service property set, check the class is defined directly inside a KRPCService

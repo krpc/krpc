@@ -49,8 +49,7 @@ namespace KRPC.Service
                     SetError (e);
                 return;
             }
-            // An object that is not loaded, or a procedure not available in the scene, holds
-            // the stream at its last value
+            // A held stream keeps its last value
             if (result.HasError && Services.IsHeld (result.Error)) {
                 Restore (wasSet, oldValue, oldSpec, oldEncodedValue);
                 return;

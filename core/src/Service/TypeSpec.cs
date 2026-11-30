@@ -7,9 +7,9 @@ using KRPC.Utils;
 namespace KRPC.Service
 {
     /// <summary>
-    /// A type together with which of the positions inside it can hold null. A C# type says what
-    /// a value is, and nullability belongs to the positions the value is made of, so the two
-    /// travel together wherever a value is encoded, decoded or described.
+    /// A type, with the positions inside it that can hold null. Nullability belongs to the
+    /// positions a value is made of. The spec carries it wherever a value is encoded, decoded
+    /// or described.
     /// </summary>
     public sealed class TypeSpec : Equatable<TypeSpec>
     {
@@ -47,8 +47,8 @@ namespace KRPC.Service
         public bool Nullable { get; private set; }
 
         /// <summary>
-        /// What the type is on the wire. Worked out here, once, as the answer costs
-        /// reflection and every value encoded or decoded needs it.
+        /// What the type is on the wire. It is computed once, when the spec is built, as it
+        /// costs reflection.
         /// </summary>
         public TypeKind Kind { get; private set; }
 
@@ -66,8 +66,8 @@ namespace KRPC.Service
 
         /// <summary>
         /// Whether a value of the type holds no object of a class and no message, at any
-        /// position inside it. Such a value decodes off the game thread, as it needs no lookup
-        /// in the object store and nothing else holds the value the decoder builds.
+        /// position inside it. Such a value decodes off the game thread, as decoding it needs no
+        /// lookup in the object store and builds a value only the call refers to.
         /// </summary>
         internal bool HoldsOnlyValues {
             get {

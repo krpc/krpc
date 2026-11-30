@@ -3,7 +3,8 @@ using System.Collections.Specialized;
 namespace KRPC.Service.Scanner
 {
     /// <summary>
-    /// Signature information for an enumeration type, including name, values and documentation.
+    /// Signature information for a value of an enumeration, including its name, number and
+    /// documentation.
     /// </summary>
     public sealed class EnumerationValueSignature
     {
