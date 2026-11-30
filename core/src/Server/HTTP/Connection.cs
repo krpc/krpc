@@ -66,9 +66,7 @@ namespace KRPC.Server.HTTP
             if (request == null)
                 return null;
             if (!request.ReadBody (buffer, 0, length)) {
-                var expect = request.Header ("expect");
-                if (!continued && slots.Count == 0 && expect != null &&
-                    expect.Equals ("100-continue", StringComparison.OrdinalIgnoreCase)) {
+                if (!continued && slots.Count == 0 && request.HasToken ("expect", "100-continue")) {
                     continued = true;
                     Send (continueResponse);
                 }

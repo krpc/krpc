@@ -108,6 +108,13 @@ namespace KRPC.Test.Server.HTTP
         }
 
         [Test]
+        public void ContinueForAnExpectList ()
+        {
+            Assert.AreEqual ("HTTP/1.1 100 Continue\r\n\r\n",
+                Send ("POST /a HTTP/1.1\r\nHost: localhost\r\nContent-Length: 2\r\nExpect: 100-continue\r\nExpect: 100-continue\r\n\r\n"));
+        }
+
+        [Test]
         public void MalformedRequestLine ()
         {
             Assert.AreEqual (Error ("400 Bad Request", "Malformed request line"), Send ("GET foo HTTP/1.1\r\nHost: localhost\r\n\r\n"));
