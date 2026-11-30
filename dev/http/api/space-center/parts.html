@@ -5323,7 +5323,8 @@ to action groups in the in-game editor.</p>
 <p>A field of a part module. Obtained by calling <a class="reference internal" href="#get--space-center-module-(id)-field-list" title="GET /space-center/module/(id)/field-list"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/module/(id)/field-list</span></code></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Setting a field runs the callbacks that the right-click menu of the part runs.</p>
+<p>Setting a field runs the callbacks that the right-click menu of the part runs.
+Setting a field in flight throws an exception if the menu changes it only in the editor.</p>
 </div>
 <p>A <code class="docutils literal notranslate"><span class="pre">PartField</span></code> object is passed and returned as its identifier, a number. A path that acts on
 an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
@@ -9865,7 +9866,9 @@ an object takes it as <code class="docutils literal notranslate"><span class="pr
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-experiment-(id)-title">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/experiment/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/title</span></span><a class="headerlink" href="#get--space-center-experiment-(id)-title" title="Link to this definition">#</a></dt>
-<dd><p>Title of the experiment, as shown on the in-game UI.</p>
+<dd><p>Title of the experiment, as shown on the in-game UI.
+Throws an exception if the game has no definition of the experiment, as for the
+scanning arms of Breaking Ground.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

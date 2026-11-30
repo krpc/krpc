@@ -1755,6 +1755,7 @@ Module
    .. note::
 
       Setting a field runs the callbacks that the right-click menu of the part runs.
+      Setting a field in flight throws an exception if the menu changes it only in the editor.
 
    .. attribute:: module
 
@@ -3838,6 +3839,8 @@ Experiment
    .. attribute:: title
 
       Title of the experiment, as shown on the in-game UI.
+      Throws an exception if the game has no definition of the experiment, as for the
+      scanning arms of Breaking Ground.
 
       :Attribute: Read-only, cannot be set
       :rtype: str

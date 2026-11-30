@@ -3726,7 +3726,8 @@ to action groups in the in-game editor.</p>
 <dd><p>A field of a part module. Obtained by calling <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_SpaceCenter_Module_FieldList()</span></code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Setting a field runs the callbacks that the right-click menu of the part runs.</p>
+<p>Setting a field runs the callbacks that the right-click menu of the part runs.
+Setting a field in flight throws an exception if the menu changes it only in the editor.</p>
 </div>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.krpc_SpaceCenter_PartField_t.KRPC_CLASS_SPACECENTER_PARTFIELD">
@@ -6589,7 +6590,9 @@ given specific impulse.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_SpaceCenter_Experiment_t.krpc_SpaceCenter_Experiment_Title">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_SpaceCenter_Experiment_Title</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_SpaceCenter_Experiment_t" title="krpc_SpaceCenter_Experiment_t"><span class="n"><span class="pre">krpc_SpaceCenter_Experiment_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_SpaceCenter_Experiment_t.krpc_SpaceCenter_Experiment_Title" title="Link to this definition">#</a><br /></dt>
-<dd><p>Title of the experiment, as shown on the in-game UI.</p>
+<dd><p>Title of the experiment, as shown on the in-game UI.
+Throws an exception if the game has no definition of the experiment, as for the
+scanning arms of Breaking Ground.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>

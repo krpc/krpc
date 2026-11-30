@@ -4125,7 +4125,8 @@ to action groups in the in-game editor.</p>
 <dd><p>A field of a part module. Obtained by calling <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Module.FieldList" title="property: KRPC.Client.Services.SpaceCenter.Module.FieldList"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Module.FieldList</span></code></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Setting a field runs the callbacks that the right-click menu of the part runs.</p>
+<p>Setting a field runs the callbacks that the right-click menu of the part runs.
+Setting a field in flight throws an exception if the menu changes it only in the editor.</p>
 </div>
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.PartField.Module">
@@ -6831,7 +6832,9 @@ given specific impulse.</p>
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Experiment.Title">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Title</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Experiment.Title" title="Link to this definition">#</a></dt>
-<dd><p>Title of the experiment, as shown on the in-game UI.</p>
+<dd><p>Title of the experiment, as shown on the in-game UI.
+Throws an exception if the game has no definition of the experiment, as for the
+scanning arms of Breaking Ground.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>

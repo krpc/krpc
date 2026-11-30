@@ -1342,8 +1342,9 @@ code, which stay the same across game versions and languages. The names the menu
 <p><code class="docutils literal notranslate"><span class="pre">PartField.Type</span></code> gives the type of a field, and the matching property reads and sets it, such as
 <code class="docutils literal notranslate"><span class="pre">PartField.FloatValue</span></code>. <code class="docutils literal notranslate"><span class="pre">PartField.Value</span></code> reads any field as a string, and sets string fields
 only. Setting a field works as the right-click menu does, so the module reacts to the change, such
-as B9PartSwitch switching a part’s subtype. <code class="docutils literal notranslate"><span class="pre">PartField.Reset</span></code> restores the value the field had
-when the part was loaded.</p>
+as B9PartSwitch switching a part’s subtype in the editor. Setting a field in flight throws an
+exception if the menu changes it only in the editor. <code class="docutils literal notranslate"><span class="pre">PartField.Reset</span></code> restores the value the
+field had when the part was loaded.</p>
 <p><code class="docutils literal notranslate"><span class="pre">PartEvent.Trigger</span></code> clicks an event’s button, and <code class="docutils literal notranslate"><span class="pre">PartAction.Activated</span></code> triggers an action as
 its action group does. <code class="docutils literal notranslate"><span class="pre">Module.Config</span></code> gives the module’s configuration from the part’s
 configuration file, for values the module does not expose as fields.</p>

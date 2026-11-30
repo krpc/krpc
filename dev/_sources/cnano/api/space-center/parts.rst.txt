@@ -1542,6 +1542,7 @@ Module
    .. note::
 
       Setting a field runs the callbacks that the right-click menu of the part runs.
+      Setting a field in flight throws an exception if the menu changes it only in the editor.
 
    .. macro:: KRPC_CLASS_SPACECENTER_PARTFIELD
 
@@ -3480,6 +3481,8 @@ Experiment
    .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Title(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Experiment_t instance)
 
       Title of the experiment, as shown on the in-game UI.
+      Throws an exception if the game has no definition of the experiment, as for the
+      scanning arms of Breaking Ground.
 
       :Game Scenes: Flight
 

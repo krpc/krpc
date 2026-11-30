@@ -3695,7 +3695,8 @@ to action groups in the in-game editor.</p>
 <dd><p>A field of a part module. Obtained by calling <a class="reference internal" href="#krpc.client.services.SpaceCenter.Module.getFieldList()" title="krpc.client.services.SpaceCenter.Module.getFieldList()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Module.getFieldList()</span></code></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Setting a field runs the callbacks that the right-click menu of the part runs.</p>
+<p>Setting a field runs the callbacks that the right-click menu of the part runs.
+Setting a field in flight throws an exception if the menu changes it only in the editor.</p>
 </div>
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.PartField.getModule()">
@@ -6458,7 +6459,9 @@ given specific impulse.</p>
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Experiment.getTitle()">
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a> <span class="sig-name descname"><span class="pre">getTitle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Experiment.getTitle()" title="Link to this definition">#</a></dt>
-<dd><p>Title of the experiment, as shown on the in-game UI.</p>
+<dd><p>Title of the experiment, as shown on the in-game UI.
+Throws an exception if the game has no definition of the experiment, as for the
+scanning arms of Breaking Ground.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>

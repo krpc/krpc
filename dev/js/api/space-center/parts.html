@@ -4753,7 +4753,8 @@ to action groups in the in-game editor.</p>
 <dd><p>A field of a part module. Obtained by calling <a class="reference internal" href="#SpaceCenter.Module.getFieldList" title="SpaceCenter.Module.getFieldList"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.Module.getFieldList()</span></code></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Setting a field runs the callbacks that the right-click menu of the part runs.</p>
+<p>Setting a field runs the callbacks that the right-click menu of the part runs.
+Setting a field in flight throws an exception if the menu changes it only in the editor.</p>
 </div>
 <dl class="js method">
 <dt class="sig sig-object js" id="SpaceCenter.PartField.getModule">
@@ -8370,7 +8371,9 @@ given specific impulse.</p>
 <dl class="js method">
 <dt class="sig sig-object js" id="SpaceCenter.Experiment.getTitle">
 <span class="sig-prename descclassname"><span class="n"><span class="pre">Experiment</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getTitle</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#SpaceCenter.Experiment.getTitle" title="Link to this definition">#</a></dt>
-<dd><p>Title of the experiment, as shown on the in-game UI.</p>
+<dd><p>Title of the experiment, as shown on the in-game UI.
+Throws an exception if the game has no definition of the experiment, as for the
+scanning arms of Breaking Ground.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Property<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Read-only, cannot be set</p>
