@@ -93,10 +93,7 @@ namespace KRPC.Server
         /// </summary>
         public static Setting Port (string key, ushort defaultValue)
         {
-            return new Setting (
-                key, "Port", SettingKind.Integer, defaultValue.ToString (CultureInfo.InvariantCulture), 5,
-                value => ushort.TryParse (value, NumberStyles.None, CultureInfo.InvariantCulture, out _),
-                "Port must be between 0 and 65535");
+            return Integer (key, "Port", defaultValue, 0, ushort.MaxValue, "Port must be between 0 and 65535");
         }
 
         /// <summary>

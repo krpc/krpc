@@ -30,6 +30,18 @@ namespace KRPC.Server.ProtocolBuffers
         public static Schema.KRPC.ProcedureResult ToProtobufMessage (this ProcedureResult procedureResult)
         {
             var result = new Schema.KRPC.ProcedureResult ();
+            Fill (result, procedureResult);
+            return result;
+        }
+
+        /// <summary>
+        /// Set the fields of a wire result, which may be reused, from a procedure result.
+        /// </summary>
+        public static void Fill (Schema.KRPC.ProcedureResult result, ProcedureResult procedureResult)
+        {
+            result.Value = Google.Protobuf.ByteString.Empty;
+            result.IsNull = false;
+            result.Error = null;
             if (procedureResult.HasValue) {
                 if (procedureResult.Value == null)
                     result.IsNull = true;
@@ -39,7 +51,6 @@ namespace KRPC.Server.ProtocolBuffers
             }
             if (procedureResult.HasError)
                 result.Error = procedureResult.Error.ToProtobufMessage ();
-            return result;
         }
 
         public static Schema.KRPC.Error ToProtobufMessage (this Error error)

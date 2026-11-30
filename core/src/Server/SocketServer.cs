@@ -30,7 +30,8 @@ namespace KRPC.Server
         }
 
         /// <summary>
-        /// Open the listening socket. Throws a <see cref="ServerException"/> if it cannot be
+        /// Open the listening socket. Throws a <see cref="ServerException"/>,
+        /// <see cref="SocketException"/> or <see cref="System.IO.IOException"/> if it cannot be
         /// opened.
         /// </summary>
         protected abstract Socket Listen ();
@@ -58,7 +59,13 @@ namespace KRPC.Server
             }
             Logger.WriteLine (LogName + ": starting", Logger.Severity.Debug);
             stopping = false;
-            listener = Listen ();
+            try {
+                listener = Listen ();
+            } catch (SocketException exn) {
+                throw StartFailed ("socket error '" + exn.SocketErrorCode + "': " + exn.Message);
+            } catch (System.IO.IOException exn) {
+                throw StartFailed (exn.Message);
+            }
             running = true;
             listenerThread = new Thread (ListenerThread);
             listenerThread.Start ();
@@ -125,6 +132,12 @@ namespace KRPC.Server
         /// </summary>
         public override bool Running {
             get { return running; }
+        }
+
+        ServerException StartFailed (string message)
+        {
+            Logger.WriteLine (LogName + ": failed to start server; " + message, Logger.Severity.Error);
+            return new ServerException (message);
         }
 
         void ListenerThread ()

@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.Net.Sockets;
 using System.Text;
-using KRPC.Utils;
 
 namespace KRPC.Server.LocalSocket
 {
@@ -76,22 +75,13 @@ namespace KRPC.Server.LocalSocket
                 throw new ServerException (
                     "Socket path takes " + pathLength + " bytes, which is longer " +
                     "than the " + MaximumPathLength + " a socket path may be");
-            try {
-                var directory = Path.GetDirectoryName (ListenPath);
-                if (!string.IsNullOrEmpty (directory))
-                    Directory.CreateDirectory (directory);
-                ClearStaleSocketFile ();
-                var listener = new Socket (AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
-                UnixSocket.BindAndListen (listener, ListenPath, 16);
-                return listener;
-            } catch (SocketException exn) {
-                string socketError = "socket error '" + exn.SocketErrorCode + "': " + exn.Message;
-                Logger.WriteLine ("LocalSocketServer: failed to start server; " + socketError, Logger.Severity.Error);
-                throw new ServerException (socketError);
-            } catch (IOException exn) {
-                Logger.WriteLine ("LocalSocketServer: failed to start server; " + exn.Message, Logger.Severity.Error);
-                throw new ServerException (exn.Message);
-            }
+            var directory = Path.GetDirectoryName (ListenPath);
+            if (!string.IsNullOrEmpty (directory))
+                Directory.CreateDirectory (directory);
+            ClearStaleSocketFile ();
+            var listener = new Socket (AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
+            UnixSocket.BindAndListen (listener, ListenPath, 16);
+            return listener;
         }
 
         // A unix socket has no remote address, so the path the client connected to is what

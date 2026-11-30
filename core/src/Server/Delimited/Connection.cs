@@ -20,12 +20,7 @@ namespace KRPC.Server.Delimited
         protected override int Read (ref SchemaMessage message, byte[] data, int length)
         {
             int prefixLength;
-            int size;
-            try {
-                size = DecodeMessageLength (data, length, out prefixLength);
-            } catch (System.InvalidOperationException e) {
-                throw new MalformedRequestException (e.Message, System.Math.Min (length, 5));
-            }
+            var size = DecodeMessageLength (data, length, out prefixLength);
             if (prefixLength == 0)
                 return 0;
             if (size > int.MaxValue - prefixLength)
@@ -49,7 +44,8 @@ namespace KRPC.Server.Delimited
         /// <summary>
         /// Decode the varint length prefix at the start of the data, and set
         /// <paramref name="prefixLength"/> to the bytes it takes. Sets it to zero if the data
-        /// holds only part of the prefix.
+        /// holds only part of the prefix. Throws a MalformedRequestException, dropping the five
+        /// bytes examined, if the prefix is not a valid length.
         /// </summary>
         static int DecodeMessageLength (byte[] data, int length, out int prefixLength)
         {
@@ -63,14 +59,14 @@ namespace KRPC.Server.Delimited
                 int b = data [i];
                 // The fifth byte holds bits 28 to 34, of which only 28 to 30 fit a positive int
                 if (i == 4 && b > 0x07)
-                    throw new InvalidOperationException ("Message length prefix is out of range");
+                    throw new MalformedRequestException ("Message length prefix is out of range", 5);
                 result |= (b & 0x7f) << (7 * i);
                 if ((b & 0x80) == 0) {
                     prefixLength = i + 1;
                     return result;
                 }
             }
-            throw new InvalidOperationException ("Message length prefix is not a valid varint");
+            throw new MalformedRequestException ("Message length prefix is not a valid varint", 5);
         }
     }
 }

@@ -2,7 +2,6 @@ using System;
 using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
-using KRPC.Utils;
 
 namespace KRPC.Server.TCP
 {
@@ -56,13 +55,7 @@ namespace KRPC.Server.TCP
         protected override Socket Listen ()
         {
             var listener = new TcpListener (ListenAddress, ListenPort);
-            try {
-                listener.Start ();
-            } catch (SocketException exn) {
-                string socketError = "socket error '" + exn.SocketErrorCode + "': " + exn.Message;
-                Logger.WriteLine ("TCPServer: failed to start server; " + socketError, Logger.Severity.Error);
-                throw new ServerException (socketError);
-            }
+            listener.Start ();
             actualPort = (ushort)((IPEndPoint)listener.LocalEndpoint).Port;
             return listener.Server;
         }

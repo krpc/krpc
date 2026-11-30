@@ -139,16 +139,13 @@ namespace KRPC.Server
             if (size == 0)
                 return;
             lock (sendLock) {
-                if (writeError != null)
-                    throw writeError;
-                if (closed || halfCloseQueued)
-                    throw new ClientDisconnectedException ();
+                CheckWritable ();
                 // Sending here saves waking the writer thread, the common case of a response
                 // to a client that reads
                 if (unsentBytes == 0 && size <= MaxDirectBytes && Writable ()) {
                     try {
                         stream.Write (buffer, offset, size);
-                    } catch (Exception e) when (e is IOException || e is ObjectDisposedException || e is SocketException) {
+                    } catch (Exception e) when (IsSocketFailure (e)) {
                         writeError = new ServerException (e.Message);
                         throw writeError;
                     }
@@ -159,16 +156,22 @@ namespace KRPC.Server
             var chunk = new byte [size];
             Array.Copy (buffer, offset, chunk, 0, size);
             lock (sendLock) {
-                if (writeError != null)
-                    throw writeError;
-                if (closed || halfCloseQueued)
-                    throw new ClientDisconnectedException ();
+                CheckWritable ();
                 if (unsentBytes + size > MaxUnsentBytes)
                     throw new ServerException ("The client left more than " + MaxUnsentBytes + " bytes unread");
                 unsent.Enqueue (chunk);
                 unsentBytes += size;
                 Monitor.Pulse (sendLock);
             }
+        }
+
+        // Called with the send lock held
+        void CheckWritable ()
+        {
+            if (writeError != null)
+                throw writeError;
+            if (closed || halfCloseQueued)
+                throw new ClientDisconnectedException ();
         }
 
         public Action Received {
@@ -250,9 +253,7 @@ namespace KRPC.Server
                         handler ();
                     Arrivals.Set ();
                 }
-            } catch (IOException) {
-            } catch (ObjectDisposedException) {
-            } catch (SocketException) {
+            } catch (Exception e) when (IsSocketFailure (e)) {
             }
             lock (receivedLock)
                 readEnded = true;
@@ -276,7 +277,7 @@ namespace KRPC.Server
                 }
                 try {
                     stream.Write (data, 0, data.Length);
-                } catch (Exception e) when (e is IOException || e is ObjectDisposedException || e is SocketException) {
+                } catch (Exception e) when (IsSocketFailure (e)) {
                     lock (sendLock)
                         writeError = new ServerException (e.Message);
                     return;
@@ -302,6 +303,12 @@ namespace KRPC.Server
                 offset += chunk.Length;
             }
             return data;
+        }
+
+        // The exceptions a read or write throws when the connection fails or is closed
+        static bool IsSocketFailure (Exception e)
+        {
+            return e is IOException || e is ObjectDisposedException || e is SocketException;
         }
 
         bool Writable ()

@@ -72,7 +72,12 @@ namespace KRPC.Server
         /// </summary>
         public string Value (IDictionary<string, string> settings, string key)
         {
-            return settings.GetValueOrDefault (key, GetSetting (key).Default);
+            return ValueOf (settings, GetSetting (key));
+        }
+
+        static string ValueOf (IDictionary<string, string> settings, Setting setting)
+        {
+            return settings.GetValueOrDefault (setting.Key, setting.Default);
         }
 
         /// <summary>
@@ -81,7 +86,7 @@ namespace KRPC.Server
         /// </summary>
         public IDictionary<string, string> Values (IDictionary<string, string> settings)
         {
-            return Settings.ToDictionary (x => x.Key, x => settings.GetValueOrDefault (x.Key, x.Default));
+            return Settings.ToDictionary (x => x.Key, x => ValueOf (settings, x));
         }
 
         /// <summary>
@@ -89,7 +94,7 @@ namespace KRPC.Server
         /// </summary>
         public IList<string> Errors (IDictionary<string, string> settings)
         {
-            return Settings.Where (x => !x.IsValid (settings.GetValueOrDefault (x.Key, x.Default)))
+            return Settings.Where (x => !x.IsValid (ValueOf (settings, x)))
                 .Select (x => x.ErrorText).ToList ();
         }
 

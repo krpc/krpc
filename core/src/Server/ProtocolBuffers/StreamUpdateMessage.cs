@@ -33,17 +33,7 @@ namespace KRPC.Server.ProtocolBuffers
                     protoResult.Result = new Schema.KRPC.ProcedureResult ();
                     cache [r.Id] = protoResult;
                 }
-                var pr = protoResult.Result;
-                pr.Value = ByteString.Empty;
-                pr.IsNull = false;
-                pr.Error = null;
-                if (r.Result.HasValue) {
-                    if (r.Result.Value == null)
-                        pr.IsNull = true;
-                    else
-                        pr.Value = r.Result.EncodedValue ?? Encoder.Encode (r.Result.Value, r.Result.Spec);
-                } else if (r.Result.HasError)
-                    pr.Error = r.Result.Error.ToProtobufMessage ();
+                MessageExtensions.Fill (protoResult.Result, r.Result);
                 results.Add (protoResult);
             }
         }

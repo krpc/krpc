@@ -313,7 +313,7 @@ namespace KRPC.Server.Message
         /// </summary>
         public bool Poll (Client client)
         {
-            if (state != State.Session || client != session)
+            if (client != Session)
                 return false;
             if (!inbox.IsEmpty)
                 return true;
@@ -413,7 +413,7 @@ namespace KRPC.Server.Message
         /// </summary>
         public void Write (Client client, Response response)
         {
-            if (state != State.Session || client != session)
+            if (client != Session)
                 return;
             // Held back while the client has more requests queued, to go out with their
             // responses in one send
@@ -425,7 +425,7 @@ namespace KRPC.Server.Message
         /// </summary>
         public void Write (Client client, StreamUpdate update)
         {
-            if (state != State.Session || client != session)
+            if (client != Session)
                 return;
             streamUpdate.Set (update);
             TryWrite (envelope.Set (SchemaMessage.StreamUpdateFieldNumber, streamUpdate));
@@ -445,7 +445,7 @@ namespace KRPC.Server.Message
         public void Disconnect (Client client, DisconnectReason reason, string message)
         {
             lock (receiveLock) {
-                if (state != State.Session || client != session)
+                if (client != Session)
                     return;
                 End ((Reason)reason, message);
             }
@@ -479,8 +479,7 @@ namespace KRPC.Server.Message
                 EndWith (null);
                 return;
             } catch (ServerException e) {
-                Logger.WriteLine ("Connection from " + Label + " failed: " + e.Message, Logger.Severity.Warning);
-                CloseNow ();
+                Fail (e);
                 return;
             }
             if (message != null || buffer.Length == 0)
@@ -537,9 +536,14 @@ namespace KRPC.Server.Message
                 if (state == State.Session)
                     ParseAhead ();
             } catch (ServerException e) {
-                Logger.WriteLine ("Connection from " + Label + " failed: " + e.Message, Logger.Severity.Warning);
-                CloseNow ();
+                Fail (e);
             }
+        }
+
+        void Fail (ServerException e)
+        {
+            Logger.WriteLine ("Connection from " + Label + " failed: " + e.Message, Logger.Severity.Warning);
+            CloseNow ();
         }
 
         /// <summary>
@@ -616,8 +620,6 @@ namespace KRPC.Server.Message
             var response = new ConnectionResponse ();
             response.Status = status;
             response.Message = message;
-            if (!EndsByClosing && status == Status.Timeout)
-                buffer.Clear ();
             EndWith (envelope.Set (SchemaMessage.ConnectionResponseFieldNumber, response));
         }
 
@@ -625,10 +627,6 @@ namespace KRPC.Server.Message
         {
             var severity = reason == Reason.ServerStopped || reason == Reason.Removed ? Logger.Severity.Info : Logger.Severity.Warning;
             Logger.WriteLine ("Ending the session of client " + session.Label () + ": " + message, severity);
-            // A stalled partial message on a serial line is dropped, so that the line reads
-            // what follows as a new message
-            if (!EndsByClosing && reason == Reason.Timeout)
-                buffer.Clear ();
             EndWith (DisconnectMessage (reason, message));
         }
 
@@ -755,9 +753,7 @@ namespace KRPC.Server.Message
                 lock (outputLock)
                     Write (message);
             } catch (ServerException e) {
-                Logger.WriteLine ("Failed to write to " + Label + ": " + e.Message, Logger.Severity.Warning);
-                lock (receiveLock)
-                    CloseNow ();
+                WriteFailed (e);
                 return false;
             }
             if (holdBack && unsent.Length < MaxHeldBackBytes)
@@ -771,11 +767,16 @@ namespace KRPC.Server.Message
                 SendOutput ();
                 return true;
             } catch (ServerException e) {
-                Logger.WriteLine ("Failed to write to " + Label + ": " + e.Message, Logger.Severity.Warning);
-                lock (receiveLock)
-                    CloseNow ();
+                WriteFailed (e);
                 return false;
             }
+        }
+
+        void WriteFailed (ServerException e)
+        {
+            Logger.WriteLine ("Failed to write to " + Label + ": " + e.Message, Logger.Severity.Warning);
+            lock (receiveLock)
+                CloseNow ();
         }
 
         /// <summary>
@@ -795,6 +796,10 @@ namespace KRPC.Server.Message
             if (!received && (buffer.Length > 0 || PartialMessage) && stallTimer.ElapsedSeconds () > StallTimeout) {
                 stalled = true;
                 stallTimer.Reset ();
+                // A stalled partial message on a serial line is dropped, so that the line reads
+                // what follows as a new message
+                if (!EndsByClosing)
+                    buffer.Clear ();
             }
             return null;
         }
