@@ -1064,18 +1064,21 @@ UNDECODABLE_ARGUMENTS = {
 }
 
 
-def argument_error_of(server, call):
-    """Send the call between two valid calls, and return the ``ArgumentException`` it fails
-    with, having checked the other two ran."""
+def error_of(server, call, service, exception):
+    """Send the call between two valid calls, and return the error it fails with, having
+    checked the exception it names and that the other two ran."""
     valid = raw.procedure_call("TestService", "Int32ToString", b"\x02")
     first, failed, last = raw.request(server, valid, call, valid)
-    assert (failed.error.service, failed.error.exception) == (
-        "KRPC",
-        "ArgumentException",
-    )
+    assert (failed.error.service, failed.error.exception) == (service, exception)
     assert not first.HasField("error") and first.value == b"\x011"
     assert not last.HasField("error") and last.value == b"\x011"
     return failed.error
+
+
+def argument_error_of(server, call):
+    """Send the call between two valid calls, and return the ``ArgumentException`` it fails
+    with, having checked the other two ran."""
+    return error_of(server, call, "KRPC", "ArgumentException")
 
 
 @pytest.mark.parametrize("case", list(UNDECODABLE_ARGUMENTS))
@@ -1110,6 +1113,18 @@ def test_duplicate_argument_position_fails_its_call(server):
     error = argument_error_of(server, call)
     assert "position 0" in error.description
     assert "TestService.Int32ToString" in error.description
+
+
+def test_error_after_a_yield_fails_its_call(server):
+    """A call that yields on the server and then throws fails with the exception, in the
+    ``error`` field of its result, as a call that throws without yielding does. The other
+    calls in the request run, and their results stay in order."""
+    # Yields three times
+    call = raw.procedure_call(
+        "TestService", "ThrowCustomExceptionAfterYielding", b"\x06"
+    )
+    error = error_of(server, call, "TestService", "CustomException")
+    assert error.description == "A custom kRPC exception"
 
 
 @profile("concurrency")

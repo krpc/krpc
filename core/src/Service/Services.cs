@@ -276,25 +276,14 @@ namespace KRPC.Service
                 result.Error = HandleException (e);
                 return;
             }
-            result.Reset ();
-            if (procedure.HasReturnType) {
-                try {
-                    CheckReturnValue (procedure, returnValue);
-                } catch (RPCException e) {
-                    result.Error = HandleException (e);
-                    return;
-                }
-                result.Spec = procedure.ReturnSpec;
-                result.Value = returnValue;
-            }
+            SetReturnValue (procedure, returnValue, result);
         }
 
         /// <summary>
-        /// Runs the continuation of a procedure call that yielded, and writes its result into an
-        /// existing ProcedureResult.
+        /// Runs the continuation of a procedure call that yielded, and writes its result, or
+        /// the error if the call fails, into an existing ProcedureResult.
         /// Throws YieldException, containing a continuation, if the call yields again. The result
         /// is unchanged.
-        /// Throws RPCException if the continuation throws an exception or returns an invalid value.
         /// </summary>
         internal void ExecuteCallInto (ProcedureSignature procedure, Func<object> continuation, ProcedureResult result)
         {
@@ -304,11 +293,23 @@ namespace KRPC.Service
             } catch (YieldException) {
                 throw;
             } catch (System.Exception e) {
-                throw new RPCException (e);
+                result.Reset ();
+                result.Error = HandleException (e);
+                return;
             }
+            SetReturnValue (procedure, returnValue, result);
+        }
+
+        void SetReturnValue (ProcedureSignature procedure, object returnValue, ProcedureResult result)
+        {
             result.Reset ();
             if (procedure.HasReturnType) {
-                CheckReturnValue (procedure, returnValue);
+                try {
+                    CheckReturnValue (procedure, returnValue);
+                } catch (RPCException e) {
+                    result.Error = HandleException (e);
+                    return;
+                }
                 result.Spec = procedure.ReturnSpec;
                 result.Value = returnValue;
             }
@@ -442,8 +443,6 @@ namespace KRPC.Service
         /// </summary>
         internal static bool IsHeld (System.Exception exn)
         {
-            if (exn is RPCException && exn.InnerException != null)
-                exn = exn.InnerException;
             return exn is KRPC.ObjectNotLoadedException || exn is KRPC.UnsupportedSceneException;
         }
 
@@ -461,8 +460,6 @@ namespace KRPC.Service
         /// </summary>
         internal Error HandleException(System.Exception exn)
         {
-            if (exn is RPCException && exn.InnerException != null)
-                exn = exn.InnerException;
             var message = exn.Message;
             var verboseErrors = Configuration.Instance.VerboseErrors;
             // An exception that was never thrown has no stack trace

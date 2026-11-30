@@ -997,6 +997,14 @@ Service documentation string.
 
 
 
+.. staticmethod:: throw_custom_exception_after_yielding(yields: number): number
+
+   Throws a :class:`TestService.CustomException` after yielding the given number of times.
+
+
+
+
+
 .. staticmethod:: throw_custom_exception_later(): number
 
 

@@ -1130,6 +1130,16 @@
          :prop:`TestClass.StringPropertyPrivateGet`, :value:`TestEnum.ValueA` and
          :prop:`TestStruct.IntField`.
 
+   .. function:: int ThrowCustomExceptionAfterYielding(int yields)
+
+      Throws a :type:`CustomException` after yielding the given number of times.
+
+      :parameters:
+
+
+
+      :Game Scenes: All
+
    .. function:: int ThrowCustomExceptionLater()
 
 

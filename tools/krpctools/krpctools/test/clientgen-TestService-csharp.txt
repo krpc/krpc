@@ -1374,6 +1374,19 @@ namespace KRPC.Client.Services.TestService
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
         }
 
+        /// <summary>
+        /// Throws a <see cref="global::KRPC.Client.Services.TestService.CustomException" /> after yielding the given number of times.
+        /// </summary>
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "ThrowCustomExceptionAfterYielding", typeof(_TypeSpecs))]
+        public int ThrowCustomExceptionAfterYielding (int yields)
+        {
+            var _args = new global::Google.Protobuf.ByteString[] {
+                global::KRPC.Client.Encoder.Encode (yields, _TypeSpecs.Spec1)
+            };
+            var _result = connection.Invoke ("TestService", "ThrowCustomExceptionAfterYielding", _args);
+            return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
+        }
+
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "ThrowCustomExceptionLater", typeof(_TypeSpecs))]
         public int ThrowCustomExceptionLater ()
         {

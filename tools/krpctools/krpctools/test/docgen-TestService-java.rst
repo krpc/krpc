@@ -849,6 +849,13 @@
          :meth:`TestClass.setStringPropertyPrivateGet(String)`, :field:`TestEnum.VALUE_A` and
          :meth:`TestStruct.getIntField()`.
 
+   .. method:: int throwCustomExceptionAfterYielding(int yields)
+
+      Throws a :type:`CustomException` after yielding the given number of times.
+
+      :param int yields:
+   
+
    .. method:: int throwCustomExceptionLater()
 
 

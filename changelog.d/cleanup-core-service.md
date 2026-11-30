@@ -13,6 +13,8 @@
   to load every service
 - Fail only the call that throws an exception type left out of its service, in place of the
   whole request
+- Fail only the call that throws after waiting for a later update, in place of the whole
+  request
 
 ## experimental/ksa
 
@@ -30,3 +32,5 @@
     to load every service
   - Fail only the call that throws an exception type left out of its service, in place of the
     whole request
+  - Fail only the call that throws after waiting for a later update, in place of the whole
+    request

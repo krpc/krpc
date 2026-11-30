@@ -49,12 +49,6 @@ namespace KRPC.Service
             } catch (YieldException<ProcedureCallContinuation> e) {
                 continuation = e.Value;
                 return;
-            } catch (System.Exception e) {
-                if (Services.IsHeld (e))
-                    Restore (wasSet, oldValue, oldSpec, oldEncodedValue);
-                else
-                    SetError (e);
-                return;
             }
             // A held stream keeps its last value
             if (result.HasError && Services.IsHeld (result.Error)) {
