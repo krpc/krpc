@@ -26,12 +26,16 @@ namespace KRPC.Server.TCP
         /// Returns the IPv4 address of all local network interfaces.
         /// </summary>
         public static IEnumerable<IPAddress> LocalIPAddresses {
+            get { return IPv4Addresses.Select (x => x.Address); }
+        }
+
+        // The IPv4 addresses of the local network interfaces
+        static IEnumerable<UnicastIPAddressInformation> IPv4Addresses {
             get {
                 foreach (var adapter in Interfaces) {
-                    foreach (UnicastIPAddressInformation unicastIPAddressInformation in adapter.GetIPProperties().UnicastAddresses) {
-                        if (unicastIPAddressInformation.Address.AddressFamily == AddressFamily.InterNetwork) {
-                            yield return unicastIPAddressInformation.Address;
-                        }
+                    foreach (var information in adapter.GetIPProperties ().UnicastAddresses) {
+                        if (information.Address.AddressFamily == AddressFamily.InterNetwork)
+                            yield return information;
                     }
                 }
             }
@@ -42,15 +46,9 @@ namespace KRPC.Server.TCP
         /// </summary>
         public static IPAddress GetSubnetMask (IPAddress address)
         {
-            foreach (NetworkInterface adapter in NetworkInterface.GetAllNetworkInterfaces()) {
-                foreach (UnicastIPAddressInformation unicastIPAddressInformation in adapter.GetIPProperties().UnicastAddresses) {
-                    var unicastAddress = unicastIPAddressInformation.Address;
-                    if (unicastAddress.AddressFamily == AddressFamily.InterNetwork) {
-                        if (address.Equals (unicastAddress)) {
-                            return unicastIPAddressInformation.IPv4Mask;
-                        }
-                    }
-                }
+            foreach (var information in IPv4Addresses) {
+                if (address.Equals (information.Address))
+                    return information.IPv4Mask;
             }
             throw new ArgumentException ("Network interface with IPv4 address " + address + " does not exist.");
         }

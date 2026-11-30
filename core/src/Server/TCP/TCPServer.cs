@@ -87,7 +87,7 @@ namespace KRPC.Server.TCP
             get {
                 if (IPAddress.IsLoopback (ListenAddress))
                     return "Local clients only";
-                if (ListenAddress == IPAddress.Any)
+                if (ListenAddress.Equals (IPAddress.Any))
                     return "Any client";
                 try {
                     var subnet = NetworkInformation.GetSubnetMask (ListenAddress);
