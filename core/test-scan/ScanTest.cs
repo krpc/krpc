@@ -67,5 +67,15 @@ namespace KRPC.Test.Scan
             Assert.IsTrue (errors.Any (x => x.Service == "TupleTypes" &&
                 x.Message.EndsWith (" is not a valid Procedure parameter type, in TupleTypes.TakesEightItems", System.StringComparison.Ordinal)));
         }
+
+        [TestCase ("WithoutCreate",
+            "The default value of parameter x of KRPC.Test.Scan.DefaultValues.WithoutCreate cannot be created, as KRPC.Test.Scan.NoCreate has no public static method Create that takes no arguments")]
+        [TestCase ("CreateThrows",
+            "The default value of parameter x of KRPC.Test.Scan.DefaultValues.CreateThrows cannot be created, as KRPC.Test.Scan.ThrowingCreate.Create threw System.InvalidOperationException: No value")]
+        public void DefaultValueThatCannotBeCreated (string procedure, string message)
+        {
+            Assert.IsFalse (services ["DefaultValues"].Procedures.ContainsKey (procedure));
+            AssertError ("DefaultValues", message);
+        }
     }
 }

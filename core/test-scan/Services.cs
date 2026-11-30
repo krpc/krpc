@@ -48,4 +48,30 @@ namespace KRPC.Test.Scan
         {
         }
     }
+
+    public static class NoCreate
+    {
+    }
+
+    public static class ThrowingCreate
+    {
+        public static int Create ()
+        {
+            throw new InvalidOperationException ("No value");
+        }
+    }
+
+    [KRPCService]
+    public static class DefaultValues
+    {
+        [KRPCProcedure]
+        public static void WithoutCreate ([KRPCDefaultValue (typeof(NoCreate))] int x)
+        {
+        }
+
+        [KRPCProcedure]
+        public static void CreateThrows ([KRPCDefaultValue (typeof(ThrowingCreate))] int x)
+        {
+        }
+    }
 }

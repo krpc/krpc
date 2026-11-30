@@ -5,6 +5,8 @@
   service from inside a service
 - Refuse a parameter or return type from `KRPC.Service.Messages` that the server cannot send
 - Refuse a tuple of more than seven items as a parameter or return type
+- Leave out a procedure whose `KRPCDefaultValue` cannot be created, in place of failing to load
+  every service
 
 ## experimental/ksa
 
@@ -14,3 +16,5 @@
     service from inside a service
   - Refuse a parameter or return type from `KRPC.Service.Messages` that the server cannot send
   - Refuse a tuple of more than seven items as a parameter or return type
+  - Leave out a procedure whose `KRPCDefaultValue` cannot be created, in place of failing to load
+    every service
