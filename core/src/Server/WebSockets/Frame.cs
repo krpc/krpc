@@ -16,10 +16,6 @@ namespace KRPC.Server.WebSockets
         /// </summary>
         public int ReceivedLength { get; private set; }
 
-        // The data a partial frame was read from, and the position of its payload in it
-        byte[] data;
-        int payloadIndex;
-
         public byte[] MaskedPayload {
             get {
                 if (!Header.Masked)
@@ -89,31 +85,13 @@ namespace KRPC.Server.WebSockets
             frame.IsPartial = count < (int)frame.Header.Length;
             frame.ReceivedLength = frame.IsPartial ? count : (int)frame.Header.Length;
             // A partial frame is read again as more of it arrives, so its payload is unmasked
-            // only on request
-            if (frame.IsPartial) {
-                frame.data = data;
-                frame.payloadIndex = index;
-            } else {
-                frame.Payload = Unmask (data, index, frame.ReceivedLength, frame.Header.MaskingKey);
+            // only once all of it has
+            if (!frame.IsPartial) {
+                frame.Payload = new byte [frame.ReceivedLength];
+                for (int i = 0; i < frame.Payload.Length; i++)
+                    frame.Payload [i] = (byte)(data [index + i] ^ frame.Header.MaskingKey [i % 4]);
             }
             return frame;
-        }
-
-        /// <summary>
-        /// The payload of a partial frame received so far, unmasked. Read it before the data
-        /// the frame was read from changes.
-        /// </summary>
-        public byte[] ReceivedPayload ()
-        {
-            return Unmask (data, payloadIndex, ReceivedLength, Header.MaskingKey);
-        }
-
-        static byte[] Unmask (byte[] data, int index, int count, byte[] maskingKey)
-        {
-            var payload = new byte [count];
-            for (int i = 0; i < count; i++)
-                payload [i] = (byte)(data [index + i] ^ maskingKey [i % 4]);
-            return payload;
         }
 
         /// <summary>

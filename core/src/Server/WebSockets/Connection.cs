@@ -45,11 +45,6 @@ namespace KRPC.Server.WebSockets
         /// </summary>
         readonly MemoryStream fragmentsPayload = new MemoryStream ();
 
-        /// <summary>
-        /// The position up to which a text message's fragments are valid UTF-8.
-        /// </summary>
-        int fragmentsVerifiedPosition;
-
         readonly AllowedOrigins allowedOrigins;
 
         public Connection (Server server, IClient<IByteStream> client) : base (server, client)
@@ -212,17 +207,8 @@ namespace KRPC.Server.WebSockets
                 if (opCode == OpCode.Continue)
                     opCode = fragmentsOpCode;
 
-                // Partial payload received
-                if (frame.IsPartial) {
-                    // Check that partially received text frames are valid UTF8
-                    if (opCode == OpCode.Text) {
-                        var received = frame.ReceivedPayload ();
-                        fragmentsPayload.Write (received, 0, received.Length);
-                        CheckFragmentsUTF8 ();
-                        fragmentsPayload.SetLength (fragmentsPayload.Length - received.Length);
-                    }
+                if (frame.IsPartial)
                     return read;
-                }
 
                 var payload = Assemble (frame);
                 read += frame.Length;
@@ -238,14 +224,6 @@ namespace KRPC.Server.WebSockets
                             throw new MalformedRequestException (e.Message, read);
                         }
                         return read;
-                    }
-                } else if (opCode == OpCode.Text) {
-                    if (frame.Header.FinalFragment) {
-                        if (!Text.IsValidUTF8 (payload, 0, payload.Length))
-                            throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
-                        throw Fail (Frame.Close (1003, "Text frames are not permitted"), "text frames are not permitted");
-                    } else if (fragmentsPayload.Length > 0) {
-                        fragmentsVerifiedPosition = CheckFragmentsUTF8 ();
                     }
                 } else if (opCode == OpCode.Ping) {
                     // Send pong with copy of ping's payload
@@ -265,6 +243,9 @@ namespace KRPC.Server.WebSockets
                 throw Fail (Frame.Close (1002), "message fragment received out of order");
             if (frame.Header.OpCode != OpCode.Continue && !frame.Header.IsControl && fragmentsOpCode != OpCode.Close)
                 throw Fail (Frame.Close (1002), "message start fragment received out of order");
+            // A message is a protobuf message, so a text message is refused at its first frame
+            if (frame.Header.OpCode == OpCode.Text)
+                throw Fail (Frame.Close (1003, "Text frames are not permitted"), "text frames are not permitted");
             if (!frame.Header.IsControl && fragmentsPayload.Length > int.MaxValue - frame.ReceivedLength)
                 throw Fail (Frame.Close (1009, "Message is too large"), "message is too large");
         }
@@ -289,21 +270,7 @@ namespace KRPC.Server.WebSockets
             fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
             var payload = fragmentsPayload.ToArray ();
             fragmentsPayload.SetLength (0);
-            fragmentsVerifiedPosition = 0;
             return payload;
-        }
-
-        /// <summary>
-        /// Check that the fragments of a text message are valid UTF-8, but for a character cut
-        /// off at their end. Returns the position up to which they are valid.
-        /// </summary>
-        int CheckFragmentsUTF8 ()
-        {
-            var length = (int)fragmentsPayload.Length;
-            int truncatedCharLength;
-            if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, length - fragmentsVerifiedPosition, out truncatedCharLength))
-                throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
-            return length - truncatedCharLength;
         }
 
         /// <summary>
