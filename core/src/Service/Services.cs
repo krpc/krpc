@@ -20,6 +20,8 @@ namespace KRPC.Service
         readonly IDictionary<uint, ServiceSignature> servicesById;
         readonly IDictionary<string, IDictionary<uint, ProcedureSignature>> proceduresById;
         readonly IDictionary<Type, Type> mappedExceptionTypes;
+        // The service of each exception type, for the exceptions the scan kept
+        readonly IDictionary<Type, ServiceSignature> exceptionServices;
         internal IList<ScanError> Errors { get; private set; }
         internal IList<string> Warnings { get; private set; }
 
@@ -56,8 +58,11 @@ namespace KRPC.Service
             StructsByType = Signatures.Values.SelectMany (x => x.Structs.Values).ToDictionary (x => x.UnderlyingType);
             servicesById = new Dictionary<uint, ServiceSignature> ();
             proceduresById = new Dictionary<string, IDictionary<uint, ProcedureSignature>> ();
+            exceptionServices = new Dictionary<Type, ServiceSignature> ();
             foreach (var service in Signatures.Values) {
                 servicesById [service.Id] = service;
+                foreach (var exception in service.Exceptions.Values)
+                    exceptionServices [exception.UnderlyingType] = service;
                 var procedures = new Dictionary<uint, ProcedureSignature> ();
                 foreach (var procedure in service.Procedures.Values)
                     procedures [procedure.Id] = procedure;
@@ -464,18 +469,12 @@ namespace KRPC.Service
             var stackTrace = verboseErrors ? exn.StackTrace ?? string.Empty : string.Empty;
             var type = GetMappedExceptionType(exn.GetType());
             Error error;
-            if (Reflection.HasAttribute<KRPCExceptionAttribute>(type)) {
+            ServiceSignature service;
+            // An exception type the scan left out is reported as an unmapped exception
+            if (exceptionServices.TryGetValue(type, out service)) {
                 var category = Reflection.GetAttribute<KRPCExceptionAttribute>(type).Category;
-                // The exception may be one the scan left out
-                ValidationUtils.ValidateKRPCException(type);
-                var serviceName = AttributeUtils.GetExceptionServiceName(type);
-                ServiceSignature service;
-                ExceptionSignature exception;
-                if (Signatures.TryGetValue(serviceName, out service) &&
-                    service.Exceptions.TryGetValue(type.Name, out exception))
-                    error = new Error(serviceName, type.Name, service.Id, exception.Id, message, stackTrace, category);
-                else
-                    error = new Error(serviceName, type.Name, 0, 0, message, stackTrace, category);
+                var exception = service.Exceptions[type.Name];
+                error = new Error(service.Name, type.Name, service.Id, exception.Id, message, stackTrace, category);
             } else {
                 var rpcException = exn as RPCException;
                 var category = rpcException != null ? rpcException.Category : ErrorCategory.Internal;

@@ -105,4 +105,29 @@ namespace KRPC.Test.Scan
             }
         }
     }
+
+    // A kRPC exception the scan leaves out, as it is not public
+    [KRPCException (Service = "DroppedException")]
+    class NotPublicException : Exception
+    {
+        public NotPublicException (string message) : base (message)
+        {
+        }
+    }
+
+    [KRPCService]
+    public static class DroppedException
+    {
+        [KRPCProcedure]
+        public static int Value ()
+        {
+            return 42;
+        }
+
+        [KRPCProcedure]
+        public static void Throw ()
+        {
+            throw new NotPublicException ("Not public");
+        }
+    }
 }

@@ -11,6 +11,8 @@
   in place of failing to load every service
 - Report CDATA in the documentation of a member as an error in that member, in place of failing
   to load every service
+- Fail only the call that throws an exception type left out of its service, in place of the
+  whole request
 
 ## experimental/ksa
 
@@ -26,3 +28,5 @@
     in place of failing to load every service
   - Report CDATA in the documentation of a member as an error in that member, in place of failing
     to load every service
+  - Fail only the call that throws an exception type left out of its service, in place of the
+    whole request
