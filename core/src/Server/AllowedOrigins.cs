@@ -99,7 +99,7 @@ namespace KRPC.Server
                 return false;
             if (Local && IsLocal (origin))
                 return true;
-            return origins.Contains (origin.ToLowerInvariant ());
+            return origins.Contains (origin);
         }
 
         // An origin whose host is this machine, by name or loopback address

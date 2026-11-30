@@ -24,11 +24,7 @@ namespace KRPC.Server.HTTP
                     var route = Create (service.Name, procedure, signature);
                     if (route == null)
                         continue;
-                    Dictionary<string, Route> methods;
-                    if (!routes.TryGetValue (route.Path, out methods)) {
-                        methods = new Dictionary<string, Route> ();
-                        routes [route.Path] = methods;
-                    }
+                    var methods = routes.GetOrAdd (route.Path, x => new Dictionary<string, Route> ());
                     if (methods.ContainsKey (route.Method)) {
                         Logger.WriteLine ("HTTP: " + service.Name + "." + procedure.Name + " has the same path as " +
                             service.Name + "." + methods [route.Method].Procedure.Name + ", " + route.Path, Logger.Severity.Warning);

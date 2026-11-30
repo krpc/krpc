@@ -142,8 +142,6 @@ namespace KRPC.Server.HTTP
 
         void Write (CodedOutputStream stream, object value, Type type, string what)
         {
-            if (value == null)
-                throw Invalid (what, "cannot be null");
             switch (type.Code) {
             case TypeCode.Double:
                 stream.WriteDouble (ToDouble (value, what));
@@ -295,16 +293,18 @@ namespace KRPC.Server.HTTP
         static decimal ToInteger (object value, decimal minimum, decimal maximum, string what)
         {
             var number = value as JsonNumber;
-            var text = number == null ? null : number.Text;
+            if (number == null)
+                throw Invalid (what, "must be an integer");
+            var text = number.Text;
             // Most integers have no fraction or exponent, and need no pattern
             long plain;
-            if (text != null && long.TryParse (text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out plain)) {
+            if (long.TryParse (text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out plain)) {
                 if (plain < minimum || plain > maximum)
                     throw Invalid (what, "is out of range");
                 return plain;
             }
-            var match = text == null ? null : integerPattern.Match (text);
-            if (match == null || !match.Success || !IsInteger (match))
+            var match = integerPattern.Match (text);
+            if (!match.Success || !IsInteger (match))
                 throw Invalid (what, "must be an integer");
             decimal result;
             if (!decimal.TryParse (text, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint | NumberStyles.AllowExponent, CultureInfo.InvariantCulture, out result) ||
@@ -381,7 +381,7 @@ namespace KRPC.Server.HTTP
         /// </summary>
         public object Decode (ByteString value, Type type)
         {
-            var stream = new CodedInputStream (value.ToByteArray ());
+            var stream = value.CreateCodedInput ();
             switch (type.Code) {
             case TypeCode.Double:
                 return stream.ReadDouble ();
