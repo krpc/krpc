@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -13,17 +14,12 @@ namespace KRPC.Server.WebSockets
 
         /// <summary>
         /// Parse and check a websockets connection request at the start of the data, or return
-        /// null if it has not all arrived. Throws a HandshakeException holding the response to
-        /// send if the request is invalid.
+        /// null if it has not all arrived. Throws a <see cref="RequestException"/> if the request
+        /// is invalid.
         /// </summary>
         public static HttpRequest Read (byte[] data, int offset, int length)
         {
-            HttpRequest request;
-            try {
-                request = HttpRequest.Read (data, offset, length);
-            } catch (RequestException e) {
-                throw Refuse (e.Status);
-            }
+            var request = HttpRequest.Read (data, offset, length);
             if (request != null)
                 CheckValid (request);
             return request;
@@ -46,57 +42,59 @@ namespace KRPC.Server.WebSockets
         {
             // Check request line, and that each field is given once
             if (request.RepeatedField)
-                throw Refuse (400);
+                throw new RequestException (400, string.Empty);
             if (request.Version != "HTTP/1.1")
-                throw Refuse (505);
+                throw new RequestException (505, string.Empty);
             if (request.Path != "/")
-                throw Refuse (404);
+                throw new RequestException (404, string.Empty);
             if (!string.Equals (request.Method, "GET", StringComparison.OrdinalIgnoreCase))
-                throw Refuse (405, "Expected a GET request.");
+                throw new RequestException (405, "Expected a GET request.");
 
             // Check host field
             if (string.IsNullOrEmpty (request.Header ("host")))
-                throw Refuse (400, "Host field not set.");
+                throw new RequestException (400, "Host field not set.");
 
             // Check upgrade field
             if (!string.Equals (SingleValue (request, "upgrade"), "websocket", StringComparison.OrdinalIgnoreCase))
-                throw Refuse (400, "Upgrade field not set to websocket.");
+                throw new RequestException (400, "Upgrade field not set to websocket.");
 
             // Check connection field
             var connection = request.Header ("connection");
             if (connection == null || !connection.Split (',').Any (x => x.Trim ().Equals ("upgrade", StringComparison.OrdinalIgnoreCase)))
-                throw Refuse (400, "Connection field not set to Upgrade.");
+                throw new RequestException (400, "Connection field not set to Upgrade.");
 
             // Check key field
             if (request.Header ("sec-websocket-key") == null)
-                throw Refuse (400, "Sec-WebSocket-Key field not set.");
+                throw new RequestException (400, "Sec-WebSocket-Key field not set.");
             try {
                 var key = Convert.FromBase64String (SingleValue (request, "sec-websocket-key") ?? string.Empty);
                 if (key.Length != 16)
-                    throw Refuse (400, "Failed to decode Sec-WebSocket-Key\nExpected 16 bytes, got " + key.Length + " bytes.");
+                    throw new RequestException (400, "Failed to decode Sec-WebSocket-Key\nExpected 16 bytes, got " + key.Length + " bytes.");
             } catch (FormatException) {
-                throw Refuse (400, "Failed to decode Sec-WebSocket-Key\nNot a valid base64 string.");
+                throw new RequestException (400, "Failed to decode Sec-WebSocket-Key\nNot a valid base64 string.");
             }
 
             // Check version field
             if (SingleValue (request, "sec-websocket-version") != "13") {
-                var response = new HttpResponse (426);
-                response.AddHeader ("Sec-WebSocket-Version", "13");
-                throw new HandshakeException (response);
+                throw new RequestException (426, string.Empty) {
+                    Headers = { new KeyValuePair<string, string> ("Sec-WebSocket-Version", "13") }
+                };
             }
 
             // Note: Sec-WebSocket-Protocol and Sec-WebSocket-Extensions fields are ignored
         }
 
         /// <summary>
-        /// The refusal of a connection, with a status and an optional message as its body.
+        /// The response refusing a connection, with the message as its body.
         /// </summary>
-        internal static HandshakeException Refuse (int status, string message = null)
+        public static HttpResponse Refusal (RequestException exception)
         {
-            var response = new HttpResponse (status);
-            if (message != null)
-                response.Body = Encoding.ASCII.GetBytes (message);
-            return new HandshakeException (response);
+            var response = new HttpResponse (exception.Status);
+            foreach (var header in exception.Headers)
+                response.AddHeader (header.Key, header.Value);
+            if (exception.Message.Length > 0)
+                response.Body = Encoding.ASCII.GetBytes (exception.Message);
+            return response;
         }
 
         /// <summary>

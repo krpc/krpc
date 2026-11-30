@@ -144,7 +144,6 @@
     <Compile Include="Server\WebSockets\ConnectionRequest.cs" />
     <Compile Include="Server\WebSockets\Frame.cs" />
     <Compile Include="Server\WebSockets\FramingException.cs" />
-    <Compile Include="Server\WebSockets\HandshakeException.cs" />
     <Compile Include="Server\WebSockets\Header.cs" />
     <Compile Include="Server\WebSockets\OpCode.cs" />
     <Compile Include="Server\WebSockets\Server.cs" />

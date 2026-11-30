@@ -108,7 +108,9 @@ namespace KRPC.Server.HTTP
             Route route;
             if (!methods.TryGetValue (method, out route)) {
                 var allowed = Methods (methods);
-                throw new RequestException (405, path + " takes " + allowed) { Allow = allowed };
+                throw new RequestException (405, path + " takes " + allowed) {
+                    Headers = { new KeyValuePair<string, string> ("Allow", allowed) }
+                };
             }
             return route;
         }

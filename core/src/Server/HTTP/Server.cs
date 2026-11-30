@@ -287,7 +287,9 @@ namespace KRPC.Server.HTTP
             }
             if (fixedPath) {
                 if (request.Method != "GET")
-                    throw new RequestException (405, path + " takes GET") { Allow = "GET" };
+                    throw new RequestException (405, path + " takes GET") {
+                        Headers = { new KeyValuePair<string, string> ("Allow", "GET") }
+                    };
                 // The root is a health check, with an empty body
                 var body = path == "/" ? null :
                     definitions.OpenApi.Replace (Json.Write (OpenApi.ServerUrl), Json.Write ("http://" + host));
@@ -472,8 +474,8 @@ namespace KRPC.Server.HTTP
         static HttpResponse Response (RequestException exception, Connection.Slot slot)
         {
             var response = Response (exception.Status, ErrorBody (exception.Message), slot);
-            if (exception.Allow != null)
-                response.AddHeader ("Allow", exception.Allow);
+            foreach (var header in exception.Headers)
+                response.AddHeader (header.Key, header.Value);
             return response;
         }
 

@@ -166,7 +166,7 @@ namespace KRPC.Server.WebSockets
             if (origin == null)
                 return;
             if (!allowedOrigins.Allows (origin))
-                throw ConnectionRequest.Refuse (403,
+                throw new RequestException (403,
                     "Connections from " + origin + " are not allowed. Add the origin to the server's allowed origins.");
         }
 
@@ -179,9 +179,10 @@ namespace KRPC.Server.WebSockets
                     return 0;
                 CheckOrigin (request);
                 Stream.Write (ConnectionRequest.WriteResponse (request.Header ("sec-websocket-key")));
-            } catch (HandshakeException e) {
-                Logger.WriteLine ("WebSockets handshake from " + Label + " failed: " + e.Response, Logger.Severity.Warning);
-                Stream.Write (e.Response.ToBytes ());
+            } catch (RequestException e) {
+                var response = ConnectionRequest.Refusal (e);
+                Logger.WriteLine ("WebSockets handshake from " + Label + " failed: " + response, Logger.Severity.Warning);
+                Stream.Write (response.ToBytes ());
                 throw new ClientDisconnectedException ("WebSockets handshake failed");
             }
             upgraded = true;

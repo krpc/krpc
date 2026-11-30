@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace KRPC.Server.HttpProtocol
 {
@@ -10,13 +11,14 @@ namespace KRPC.Server.HttpProtocol
         public RequestException (int status, string message) : base (message)
         {
             Status = status;
+            Headers = new List<KeyValuePair<string, string>> ();
         }
 
         public int Status { get; private set; }
 
         /// <summary>
-        /// The methods the path takes, for a 405 response.
+        /// Header fields for the response, such as the methods a 405 response allows.
         /// </summary>
-        public string Allow { get; set; }
+        public IList<KeyValuePair<string, string>> Headers { get; private set; }
     }
 }

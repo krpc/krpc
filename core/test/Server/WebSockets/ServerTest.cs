@@ -489,7 +489,7 @@ namespace KRPC.Test.Server.WebSockets
         public void InvalidConnectionRequestGarbage ()
         {
             var response = CheckInvalidConnectionRequest ("deadbeef\r\n\r\n");
-            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nMalformed request line", response);
         }
 
         [Test]
@@ -518,7 +518,7 @@ namespace KRPC.Test.Server.WebSockets
                                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n" +
                                "Sec-WebSocket-Version: 13\r\n\r\n"
                            );
-            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\nUnsupported version HTTP/2", response);
         }
 
         [Test]
@@ -709,21 +709,21 @@ namespace KRPC.Test.Server.WebSockets
         public void InvalidConnectionRequestLowerCaseVersion ()
         {
             var response = CheckInvalidConnectionRequest (validRequest.Replace ("HTTP/1.1", "http/1.1"));
-            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\nUnsupported version http/1.1", response);
         }
 
         [Test]
         public void InvalidConnectionRequestAbsoluteTarget ()
         {
             var response = CheckInvalidConnectionRequest (validRequest.Replace ("GET / ", "GET http://localhost/ "));
-            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nMalformed request line", response);
         }
 
         [Test]
         public void InvalidConnectionRequestEmptyVersion ()
         {
             var response = CheckInvalidConnectionRequest (validRequest.Replace ("GET / HTTP/1.1", "GET / "));
-            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\nUnsupported version ", response);
         }
 
         [Test]
@@ -743,14 +743,14 @@ namespace KRPC.Test.Server.WebSockets
         public void InvalidConnectionRequestBareLineFeedInAField ()
         {
             var response = CheckInvalidConnectionRequest (validRequest.Replace ("Host: localhost\r\n", "Host: localhost\r\nX-Test: a\nb\r\n"));
-            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nMalformed header field", response);
         }
 
         [Test]
         public void InvalidConnectionRequestHeaderTooLarge ()
         {
             var response = CheckInvalidConnectionRequest ("GET / HTTP/1.1\r\nX-Long: " + new string ('a', 20000));
-            Assert.AreEqual ("HTTP/1.1 431 Request Header Fields Too Large\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 431 Request Header Fields Too Large\r\n\r\nThe request header is larger than 16384 bytes", response);
         }
 
         [Test]
