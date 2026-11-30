@@ -39,12 +39,12 @@ namespace KRPC.Server
         /// <summary>
         /// Whether every origin is allowed.
         /// </summary>
-        public bool Any { get; private set; }
+        internal bool Any { get; private set; }
 
         /// <summary>
         /// Whether a page served from a loopback address is allowed, on any port.
         /// </summary>
-        public bool Local { get; private set; }
+        internal bool Local { get; private set; }
 
         /// <summary>
         /// Whether the origins allow no page from another origin.
@@ -56,7 +56,7 @@ namespace KRPC.Server
         /// <summary>
         /// Whether the setting is valid: each entry is <c>*</c> or an origin.
         /// </summary>
-        public static bool IsValid (string setting)
+        internal static bool IsValid (string setting)
         {
             return Entries (setting).All (x => x == "*" || x == "localhost" || Canonical (x) != null);
         }

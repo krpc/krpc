@@ -168,7 +168,7 @@ namespace KRPC.Server.HTTP
         /// <summary>
         /// The origins whose web pages may call the server.
         /// </summary>
-        public AllowedOrigins AllowedOrigins {
+        internal AllowedOrigins AllowedOrigins {
             get { return allowedOrigins; }
         }
 

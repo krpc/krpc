@@ -17,7 +17,7 @@ namespace KRPC.Server.WebSockets
         /// The origins whose web pages may connect. A client that is not a web page sends no
         /// origin, and may always connect.
         /// </summary>
-        public AllowedOrigins AllowedOrigins { get; private set; }
+        internal AllowedOrigins AllowedOrigins { get; private set; }
 
         /// <summary>
         /// Server address.
