@@ -33,7 +33,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create a parameter signature for a reflected parameter.
         /// </summary>
-        public ParameterSignature (string fullProcedureName, ProcedureParameter parameter)
+        internal ParameterSignature (string fullProcedureName, ProcedureParameter parameter)
         {
             Name = parameter.Name;
             TypeUtils.ValidateName (Name, "a parameter of " + fullProcedureName);
@@ -90,7 +90,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The values of the signature in a service definition.
         /// </summary>
-        public OrderedDictionary Serialize ()
+        internal OrderedDictionary Serialize ()
         {
             var result = new OrderedDictionary ();
             result ["name"] = Name;

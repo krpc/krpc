@@ -55,7 +55,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The method that implements the procedure.
         /// </summary>
-        public IProcedureHandler Handler { get; private set; }
+        internal IProcedureHandler Handler { get; private set; }
 
         /// <summary>
         /// Which game scene(s) the service should be available during
@@ -142,7 +142,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The name of a procedure in the service definitions, e.g. <c>Class_get_Foo</c>.
         /// </summary>
-        public static string EncodeName (ProcedureKind kind, string className, string memberName)
+        internal static string EncodeName (ProcedureKind kind, string className, string memberName)
         {
             var prefix = className != null ? className + "_" : string.Empty;
             switch (kind) {
@@ -169,7 +169,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The values of the signature in a service definition.
         /// </summary>
-        public OrderedDictionary Serialize ()
+        internal OrderedDictionary Serialize ()
         {
             var result = new OrderedDictionary ();
             result ["id"] = Id;

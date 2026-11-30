@@ -2,14 +2,13 @@ using System;
 using System.Diagnostics;
 using Google.Protobuf;
 using KRPC.Service.Messages;
-using KRPC.Utils;
 
 namespace KRPC.Service
 {
     /// <summary>
     /// A stream.
     /// </summary>
-    public abstract class Stream
+    abstract class Stream
     {
         internal StreamResult StreamResult { get; private set; }
 
@@ -66,8 +65,6 @@ namespace KRPC.Service
         protected Stream ()
         {
             StreamResult = new StreamResult ();
-            rate = 0;
-            delay = 0;
             Now = () => clock.Elapsed.TotalMilliseconds;
         }
 
@@ -80,7 +77,6 @@ namespace KRPC.Service
         /// The update rate of the stream in Hz.
         /// </summary>
         public float Rate {
-          get { return rate; }
           set {
               var newDelay = value == 0 ? 0 : 1000.0f / value;
               // Count the new period from the last run, so a new rate applies at once
@@ -111,8 +107,7 @@ namespace KRPC.Service
         /// <summary>
         /// Implements the actual stream update.
         /// </summary>
-        public virtual void UpdateInternal() {
-        }
+        public abstract void UpdateInternal();
 
         /// <summary>
         /// Set the result to an error, which ends the stream once it is sent.

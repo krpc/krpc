@@ -562,7 +562,7 @@ namespace KRPC.Service.Scanner
         /// Get mapping from exception types to kRPC exception types, from every valid kRPC
         /// exception. The scan reports the ones that are not valid.
         /// </summary>
-        public static IDictionary<Type, Type> GetMappedExceptionTypes()
+        internal static IDictionary<Type, Type> GetMappedExceptionTypes()
         {
             var exceptions = new List<Type> ();
             foreach (var exnType in Reflection.GetTypesWith<KRPCExceptionAttribute> ()) {

@@ -18,9 +18,9 @@ namespace KRPC.Service
         /// The structures of every service, by their types.
         /// </summary>
         internal IDictionary<Type, StructSignature> StructsByType { get; private set; }
-        internal IDictionary<uint, ServiceSignature> ServicesById { get; private set; }
-        internal IDictionary<string, IDictionary<uint, ProcedureSignature>> ProceduresById { get; private set; }
-        internal IDictionary<Type, Type> MappedExceptionTypes { get; private set; }
+        IDictionary<uint, ServiceSignature> ServicesById { get; set; }
+        IDictionary<string, IDictionary<uint, ProcedureSignature>> ProceduresById { get; set; }
+        IDictionary<Type, Type> MappedExceptionTypes { get; set; }
         internal IList<string> Errors { get; private set; }
         internal IList<string> Warnings { get; private set; }
 
@@ -110,7 +110,7 @@ namespace KRPC.Service
             return sig.Name;
         }
 
-        public Type GetMappedExceptionType (Type exnType)
+        Type GetMappedExceptionType (Type exnType)
         {
             Type mappedType;
             return MappedExceptionTypes.TryGetValue (exnType, out mappedType) ? mappedType : exnType;
@@ -398,7 +398,7 @@ namespace KRPC.Service
         /// <summary>
         /// Set the arguments for a procedure handler from a list of argument messages.
         /// </summary>
-        public void SetArguments(ProcedureSignature procedure, IList<Argument> arguments)
+        void SetArguments(ProcedureSignature procedure, IList<Argument> arguments)
         {
             instanceBuffer = null;
             argumentBuffer = null;

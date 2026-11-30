@@ -11,13 +11,13 @@ namespace KRPC.Service
         /// <summary>
         /// The continuation to run to continue the work.
         /// </summary>
-        public object UntypedValue { get; set; }
+        internal object UntypedValue { get; set; }
 
         /// <summary>
         /// Call the continuation value as a zero-arg delegate, returning its return
         /// value as an object (or null if no return value).
         /// </summary>
-        public object CallUntyped()
+        internal object CallUntyped()
         {
             var value = UntypedValue;
             var action = value as Action;

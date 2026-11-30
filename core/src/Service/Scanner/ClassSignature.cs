@@ -47,7 +47,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create a class signature
         /// </summary>
-        public ClassSignature (string serviceName, string className, Type classType, string documentation, bool deprecated, string deprecatedReason)
+        internal ClassSignature (string serviceName, string className, Type classType, string documentation, bool deprecated, string deprecatedReason)
         {
             Name = className;
             FullyQualifiedName = serviceName + "." + Name;
@@ -61,7 +61,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The values of the signature in a service definition.
         /// </summary>
-        public OrderedDictionary Serialize ()
+        internal OrderedDictionary Serialize ()
         {
             var result = new OrderedDictionary ();
             result ["id"] = Id;

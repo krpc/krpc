@@ -38,20 +38,20 @@ namespace KRPC.Service
         /// <summary>
         /// Why kRPC cannot run, or null if it can.
         /// </summary>
-        public static Exception Failure { get; private set; }
+        static Exception Failure { get; set; }
 
         /// <summary>
         /// The errors in the services. Each left out the members it names, and the members that
         /// use them.
         /// </summary>
-        public static IList<string> Errors {
+        internal static IList<string> Errors {
             get { return Failure == null ? Services.Instance.Errors : new List<string> ().AsReadOnly (); }
         }
 
         /// <summary>
         /// The warnings about the services, which left their members in.
         /// </summary>
-        public static IList<string> Warnings {
+        internal static IList<string> Warnings {
             get { return Failure == null ? Services.Instance.Warnings : new List<string> ().AsReadOnly (); }
         }
 

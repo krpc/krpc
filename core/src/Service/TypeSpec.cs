@@ -187,7 +187,7 @@ namespace KRPC.Service
         /// the type can hold a null. The two need not be the same type, so a value converted
         /// to another type keeps the nullability of the positions the conversion leaves alone.
         /// </summary>
-        public static TypeSpec Create (Type type, TypeSpec like)
+        internal static TypeSpec Create (Type type, TypeSpec like)
         {
             var positions = PositionsOf (System.Nullable.GetUnderlyingType (type) ?? type);
             var containedTypes = new TypeSpec [positions.Count];
@@ -205,7 +205,7 @@ namespace KRPC.Service
         /// The same type, nullable or not at the outermost position. A value type moves
         /// between T and Nullable&lt;T&gt;.
         /// </summary>
-        public TypeSpec WithNullable (bool nullable)
+        internal TypeSpec WithNullable (bool nullable)
         {
             if (nullable == Nullable)
                 return this;
@@ -219,7 +219,7 @@ namespace KRPC.Service
         /// A spec nullable at each position where either of the given ones is. Both must
         /// describe the same type, apart from a value type nullable in only one of them.
         /// </summary>
-        public static TypeSpec Join (TypeSpec a, TypeSpec b)
+        internal static TypeSpec Join (TypeSpec a, TypeSpec b)
         {
             if (a.Type != b.Type || a.types.Length != b.types.Length)
                 throw new ArgumentException ("Cannot join " + a.DeclaredType + " and " + b.DeclaredType);
@@ -236,7 +236,7 @@ namespace KRPC.Service
         /// <summary>
         /// Whether no position is nullable in this spec that is not nullable in the given one.
         /// </summary>
-        public bool IsNoMoreNullableThan (TypeSpec other)
+        internal bool IsNoMoreNullableThan (TypeSpec other)
         {
             if (Nullable && !other.Nullable)
                 return false;

@@ -54,7 +54,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create a structure signature
         /// </summary>
-        public StructSignature (string serviceName, string structName, Type structType, IList<StructFieldSignature> fields, string documentation, bool deprecated, string deprecatedReason)
+        internal StructSignature (string serviceName, string structName, Type structType, IList<StructFieldSignature> fields, string documentation, bool deprecated, string deprecatedReason)
         {
             Name = structName;
             FullyQualifiedName = serviceName + "." + Name;
@@ -69,7 +69,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The values of the signature in a service definition.
         /// </summary>
-        public OrderedDictionary Serialize ()
+        internal OrderedDictionary Serialize ()
         {
             var result = new OrderedDictionary ();
             result ["id"] = Id;

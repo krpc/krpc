@@ -101,7 +101,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create a service signature from a C# type annotated with the KRPCService attribute
         /// </summary>
-        public ServiceSignature (Type type, uint id)
+        internal ServiceSignature (Type type, uint id)
         {
             TypeUtils.ValidateKRPCService (type);
             Name = TypeUtils.GetServiceName (type);
@@ -123,7 +123,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create a service with the given name.
         /// </summary>
-        public ServiceSignature (string name, uint id)
+        internal ServiceSignature (string name, uint id)
         {
             TypeUtils.ValidateIdentifier (name);
             Name = name;
@@ -183,7 +183,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Add a procedure to the service for the given method annotated with the KRPCProcedure attribute.
         /// </summary>
-        public void AddProcedure (MethodInfo method)
+        internal void AddProcedure (MethodInfo method)
         {
             TypeUtils.ValidateKRPCProcedure (method);
             string deprecatedReason;
@@ -200,7 +200,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Add a property to the service for the given property annotated with the KRPCProperty attribute.
         /// </summary>
-        public void AddProperty (PropertyInfo property)
+        internal void AddProperty (PropertyInfo property)
         {
             TypeUtils.ValidateKRPCProperty (property);
             var getter = property.GetGetMethod ();
@@ -250,7 +250,7 @@ namespace KRPC.Service.Scanner
         /// Add a class to the service for the given class type annotated with the KRPCClass attribute.
         /// Returns the name of the class.
         /// </summary>
-        public string AddClass (Type classType)
+        internal string AddClass (Type classType)
         {
             TypeUtils.ValidateKRPCClass (classType);
             TypeUtils.ValidateKRPCProcedureIds (classType);
@@ -269,7 +269,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Add an enum to the service for the given enum type annotated with the KRPCEnum attribute.
         /// </summary>
-        public void AddEnum (Type enumType)
+        internal void AddEnum (Type enumType)
         {
             TypeUtils.ValidateKRPCEnum (enumType);
             var name = enumType.Name;
@@ -291,7 +291,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Add a structure to the service for the given struct type annotated with the KRPCStruct attribute.
         /// </summary>
-        public void AddStruct (Type structType)
+        internal void AddStruct (Type structType)
         {
             TypeUtils.ValidateKRPCStruct (structType);
             var name = structType.Name;
@@ -315,7 +315,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Add an exception to the service for the given exception type annotated with the KRPCException attribute.
         /// </summary>
-        public void AddException (Type exnType)
+        internal void AddException (Type exnType)
         {
             TypeUtils.ValidateKRPCException (exnType);
             var name = exnType.Name;
@@ -331,7 +331,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Add a class method to the given class in the given service for the given class type annotated with the KRPCClass attribute.
         /// </summary>
-        public void AddClassMethod (Type classType, MethodInfo method)
+        internal void AddClassMethod (Type classType, MethodInfo method)
         {
             TypeUtils.ValidateKRPCMethod (classType, method);
             var cls = classType.Name;
@@ -362,7 +362,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Add a class property to the given class in the given service for the given property annotated with the KRPCProperty attribute.
         /// </summary>
-        public void AddClassProperty (Type classType, PropertyInfo property)
+        internal void AddClassProperty (Type classType, PropertyInfo property)
         {
             TypeUtils.ValidateKRPCClassProperty (classType, property);
             var cls = classType.Name;
@@ -406,7 +406,7 @@ namespace KRPC.Service.Scanner
         /// Add an extension method to the given class in the given service for the given
         /// method annotated with the KRPCMethod attribute.
         /// </summary>
-        public void AddClassExtensionMethod (Type classType, MethodInfo method)
+        internal void AddClassExtensionMethod (Type classType, MethodInfo method)
         {
             TypeUtils.ValidateKRPCExtensionMethod (method);
             var cls = classType.Name;
@@ -425,7 +425,7 @@ namespace KRPC.Service.Scanner
         /// Add one accessor of an extension property to the given class in the given service
         /// for the given method annotated with the KRPCProperty attribute.
         /// </summary>
-        public void AddClassExtensionProperty (Type classType, MethodInfo method)
+        internal void AddClassExtensionProperty (Type classType, MethodInfo method)
         {
             TypeUtils.ValidateKRPCExtensionProperty (method);
             var cls = classType.Name;

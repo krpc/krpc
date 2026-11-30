@@ -54,7 +54,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create an exception signature
         /// </summary>
-        public ExceptionSignature (string serviceName, string className, Type exnType, string documentation, bool deprecated, string deprecatedReason)
+        internal ExceptionSignature (string serviceName, string className, Type exnType, string documentation, bool deprecated, string deprecatedReason)
         {
             Name = className;
             FullyQualifiedName = serviceName + "." + Name;
@@ -70,7 +70,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The values of the signature in a service definition.
         /// </summary>
-        public OrderedDictionary Serialize ()
+        internal OrderedDictionary Serialize ()
         {
             var result = new OrderedDictionary ();
             result ["id"] = Id;

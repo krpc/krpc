@@ -10,7 +10,7 @@ namespace KRPC.Service
     /// <summary>
     /// Information about a procedure parameter.
     /// </summary>
-    public sealed class ProcedureParameter
+    sealed class ProcedureParameter
     {
         /// <summary>
         /// The type the parameter is declared with, which a Nullable&lt;T&gt; keeps.

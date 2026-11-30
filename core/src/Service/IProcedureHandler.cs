@@ -8,7 +8,7 @@ namespace KRPC.Service
     /// <summary>
     /// Use to invoke the method that implements an RPC
     /// </summary>
-    public interface IProcedureHandler
+    interface IProcedureHandler
     {
         /// <summary>
         /// Whether the RPC is a class instance method or a

@@ -58,7 +58,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create an enumeration signature
         /// </summary>
-        public EnumerationSignature (string serviceName, string enumName, Type enumType, IList<EnumerationValueSignature> values, string documentation, bool deprecated, string deprecatedReason)
+        internal EnumerationSignature (string serviceName, string enumName, Type enumType, IList<EnumerationValueSignature> values, string documentation, bool deprecated, string deprecatedReason)
         {
             Name = enumName;
             FullyQualifiedName = serviceName + "." + Name;
@@ -74,7 +74,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The values of the signature in a service definition.
         /// </summary>
-        public OrderedDictionary Serialize ()
+        internal OrderedDictionary Serialize ()
         {
             var result = new OrderedDictionary ();
             result ["id"] = Id;
