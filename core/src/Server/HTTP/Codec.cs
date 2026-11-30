@@ -390,8 +390,13 @@ namespace KRPC.Server.HTTP
             if (!definition.Flags)
                 return EnumerationValue (definition, names, ToString (value, what), what);
             var result = 0;
-            foreach (var name in ToList (value, what))
-                result |= EnumerationValue (definition, names, ToString (name, what), what);
+            var seen = new HashSet<string> ();
+            foreach (var item in ToList (value, what)) {
+                var name = ToString (item, what);
+                if (!seen.Add (name))
+                    throw Invalid (what, "has a repeated element");
+                result |= EnumerationValue (definition, names, name, what);
+            }
             return result;
         }
 

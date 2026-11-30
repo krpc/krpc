@@ -77,6 +77,13 @@ namespace KRPC.Test.Server.HTTP
         }
 
         [Test]
+        public void RepeatedFlagsName ()
+        {
+            var e = Assert.Throws<RequestException> (() => codec.Encode (new List<object> { "low_bit", "low_bit" }, options, "x"));
+            Assert.AreEqual ("x has a repeated element", e.Message);
+        }
+
+        [Test]
         public void Struct ()
         {
             var value = new Dictionary<string, object> { { "x_coordinate", new JsonNumber ("3") }, { "label", "a" } };
