@@ -425,6 +425,38 @@ namespace KRPC.Test.Server.Delimited
         }
 
         [Test]
+        public void MalformedMessageReadOnTheReaderThread ()
+        {
+            var harness = Harness ();
+            var client = harness.Handshake ();
+            harness.Send (MessageHarness.Request (1));
+            harness.SendBytes (new byte[] { 0x03, 0xff, 0xff, 0xff });
+            harness.Stream.Received ();
+            Assert.IsTrue (client.Connected);
+            Assert.AreEqual (1, client.Stream.Read ().Id);
+            Assert.IsFalse (client.Stream.DataAvailable);
+            CheckDisconnect (harness, Reason.MalformedMessage);
+        }
+
+        [Test]
+        public void FailedReadOnTheReaderThreadEndsTheConnection ()
+        {
+            var harness = Harness ();
+            var client = harness.Handshake ();
+            harness.Send (MessageHarness.Request (1));
+            harness.Stream.Received ();
+            harness.Send (MessageHarness.Request (2));
+            harness.Stream.FailReads = true;
+            harness.Stream.Received ();
+            Assert.IsTrue (client.Connected);
+            Assert.AreEqual (1, client.Stream.Read ().Id);
+            Assert.IsFalse (client.Stream.DataAvailable);
+            Assert.IsFalse (client.Connected);
+            Assert.IsTrue (harness.Stream.Closed);
+            Assert.IsFalse (harness.Stream.HalfClosed);
+        }
+
+        [Test]
         public void QueuedRequestsAreDroppedWhenTheByteClientDisconnects ()
         {
             var harness = Harness ();
