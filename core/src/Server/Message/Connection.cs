@@ -44,14 +44,14 @@ namespace KRPC.Server.Message
         // The most bytes read ahead into the buffer, as one message larger than this is read
         // only once the requests before it have run
         const int ReadAheadBytes = BUFFER_INITIAL_SIZE;
-        const int BUFFER_INCREASE_SIZE = 1024 * 1024;
+        // The most bytes the buffer holds, under the largest array a runtime allows
+        const int MaxBufferBytes = int.MaxValue - 1024 * 1024;
         const double HANDSHAKE_TIMEOUT = 3;
         const double CLOSING_TIMEOUT = 1;
 
         readonly Server server;
         State state;
-        byte[] buffer = new byte [BUFFER_INITIAL_SIZE];
-        int bufferSize;
+        readonly ReceiveBuffer buffer = new ReceiveBuffer (BUFFER_INITIAL_SIZE, MaxBufferBytes);
         readonly Stopwatch handshakeTimer = Stopwatch.StartNew ();
         readonly Stopwatch stallTimer = new Stopwatch ();
         readonly Stopwatch closingTimer = new Stopwatch ();
@@ -597,7 +597,7 @@ namespace KRPC.Server.Message
             response.Status = status;
             response.Message = message;
             if (!EndsByClosing && status == Status.Timeout)
-                bufferSize = 0;
+                buffer.Clear ();
             EndWith (envelope.Set (SchemaMessage.ConnectionResponseFieldNumber, response));
         }
 
@@ -608,7 +608,7 @@ namespace KRPC.Server.Message
             // A stalled partial message on a serial line is dropped, so that the line reads
             // what follows as a new message
             if (!EndsByClosing && reason == Reason.Timeout)
-                bufferSize = 0;
+                buffer.Clear ();
             EndWith (DisconnectMessage (reason, message));
         }
 
@@ -704,13 +704,11 @@ namespace KRPC.Server.Message
             bool closed;
             try {
                 while (true) {
-                    Consume (Discard (buffer, bufferSize, out closed));
+                    buffer.Consume (Discard (buffer.Data, buffer.Length, out closed));
                     if (closed || !Stream.DataAvailable || closingTimer.ElapsedSeconds () > CLOSING_TIMEOUT)
                         break;
-                    var read = Stream.Read (buffer, bufferSize, buffer.Length - bufferSize);
-                    if (read == 0)
+                    if (!buffer.Fill (Stream, buffer.Data.Length))
                         break;
-                    bufferSize += read;
                 }
             } catch (ServerException) {
                 CloseNow ();
@@ -772,7 +770,7 @@ namespace KRPC.Server.Message
             var message = Decode ();
             if (message != null)
                 return message;
-            if (!received && (bufferSize > 0 || PartialMessage) && stallTimer.ElapsedSeconds () > StallTimeout) {
+            if (!received && (buffer.Length > 0 || PartialMessage) && stallTimer.ElapsedSeconds () > StallTimeout) {
                 stalled = true;
                 stallTimer.Reset ();
             }
@@ -783,27 +781,12 @@ namespace KRPC.Server.Message
         /// Read the bytes that have arrived into the buffer, restarting the stall clock if there
         /// were any. Returns whether any arrived.
         /// </summary>
-        bool ReadAvailable (int limit = 0)
+        bool ReadAvailable (int limit = int.MaxValue)
         {
-            var received = false;
-            while (Stream.DataAvailable && (limit == 0 || bufferSize < limit)) {
-                if (bufferSize == buffer.Length) {
-                    if (buffer.Length > int.MaxValue - BUFFER_INCREASE_SIZE) {
-                        bufferSize = 0;
-                        throw new MalformedRequestException ("The message is too large");
-                    }
-                    var newBuffer = new byte [buffer.Length + BUFFER_INCREASE_SIZE];
-                    Array.Copy (buffer, newBuffer, bufferSize);
-                    buffer = newBuffer;
-                }
-                var space = buffer.Length - bufferSize;
-                if (limit > 0)
-                    space = Math.Min (space, limit - bufferSize);
-                var read = Stream.Read (buffer, bufferSize, space);
-                if (read == 0)
-                    break;
-                bufferSize += read;
-                received = true;
+            var received = buffer.Fill (Stream, limit);
+            if (limit >= buffer.Capacity && buffer.Length == buffer.Capacity && Stream.DataAvailable) {
+                buffer.Clear ();
+                throw new MalformedRequestException ("The message is too large");
             }
             if (received) {
                 lastArrival = Stream.LastArrival;
@@ -818,35 +801,25 @@ namespace KRPC.Server.Message
         /// </summary>
         SchemaMessage Decode ()
         {
-            while (bufferSize > 0) {
+            while (buffer.Length > 0) {
                 SchemaMessage message = null;
                 int read;
                 try {
-                    read = Read (ref message, buffer, bufferSize);
+                    read = Read (ref message, buffer.Data, buffer.Length);
                 } catch (MalformedRequestException e) {
                     // Malformed bytes are always dropped, so that a serial line reads on
-                    Consume (e.BytesRead > 0 ? e.BytesRead : bufferSize);
+                    buffer.Consume (e.BytesRead > 0 ? e.BytesRead : buffer.Length);
                     throw;
                 }
-                if (read > bufferSize)
+                if (read > buffer.Length)
                     throw new InvalidOperationException ("Read too many bytes");
-                Consume (read);
+                buffer.Consume (read);
                 if (message != null)
                     return message;
                 if (read == 0)
                     break;
             }
             return null;
-        }
-
-        void Consume (int read)
-        {
-            if (read >= bufferSize)
-                bufferSize = 0;
-            else if (read > 0) {
-                Array.Copy (buffer, read, buffer, 0, bufferSize - read);
-                bufferSize -= read;
-            }
         }
     }
 }
