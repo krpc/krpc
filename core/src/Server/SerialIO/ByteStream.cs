@@ -63,6 +63,12 @@ namespace KRPC.Server.SerialIO
             }
         }
 
+        // A serial line has no write side of its own, and its connection never ends by
+        // closing, so this is never called
+        public void HalfClose ()
+        {
+        }
+
         public ulong BytesRead { get; private set; }
 
         public ulong BytesWritten { get; private set; }

@@ -46,13 +46,6 @@ namespace KRPC.Server.Delimited
             codedOutputStream.Flush ();
         }
 
-        protected override void HalfClose ()
-        {
-            var stream = Stream as IHalfClosableStream;
-            if (stream != null)
-                stream.HalfClose ();
-        }
-
         /// <summary>
         /// Decode the varint length prefix at the start of the data, and set
         /// <paramref name="prefixLength"/> to the bytes it takes. Sets it to zero if the data

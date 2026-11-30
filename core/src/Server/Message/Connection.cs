@@ -226,7 +226,10 @@ namespace KRPC.Server.Message
         /// <summary>
         /// Close the write side of the connection.
         /// </summary>
-        protected abstract void HalfClose ();
+        protected virtual void HalfClose ()
+        {
+            Stream.HalfClose ();
+        }
 
         /// <summary>
         /// Discard bytes received while the connection drains. Returns the number of bytes
@@ -686,7 +689,10 @@ namespace KRPC.Server.Message
                 state = State.Handshake;
                 return;
             }
-            TryHalfClose ();
+            try {
+                HalfClose ();
+            } catch (ServerException) {
+            }
             state = State.Closing;
             closingTimer.Reset ();
             closingTimer.Start ();
@@ -805,14 +811,6 @@ namespace KRPC.Server.Message
                 lock (receiveLock)
                     CloseNow ();
                 return false;
-            }
-        }
-
-        void TryHalfClose ()
-        {
-            try {
-                HalfClose ();
-            } catch (ServerException) {
             }
         }
 

@@ -13,7 +13,7 @@ namespace KRPC.Server
     /// game thread queues. The game thread writes to the socket itself only a small write the
     /// socket reports room for, so a client that stops reading cannot stall the game.
     /// </summary>
-    sealed class SocketStream : IByteStream, IHalfClosableStream, IReaderThreadStream
+    sealed class SocketStream : IByteStream, IReaderThreadStream
     {
         const int ChunkSize = 64 * 1024;
 

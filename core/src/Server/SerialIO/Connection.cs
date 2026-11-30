@@ -22,9 +22,5 @@ namespace KRPC.Server.SerialIO
         protected override bool EndsByClosing {
             get { return false; }
         }
-
-        protected override void HalfClose ()
-        {
-        }
     }
 }

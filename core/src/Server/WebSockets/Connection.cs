@@ -76,13 +76,10 @@ namespace KRPC.Server.WebSockets
 
         protected override void HalfClose ()
         {
-            if (upgraded) {
+            if (upgraded)
                 WriteClose (Frame.Close (1000));
-            } else {
-                var stream = Stream as IHalfClosableStream;
-                if (stream != null)
-                    stream.HalfClose ();
-            }
+            else
+                base.HalfClose ();
         }
 
         void WriteClose (Frame closeFrame)

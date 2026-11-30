@@ -4,7 +4,7 @@ using KRPC.Server;
 
 namespace KRPC.Test.Server
 {
-    sealed class TestStream : IByteStream, IHalfClosableStream, IReaderThreadStream, IDisposable
+    sealed class TestStream : IByteStream, IReaderThreadStream, IDisposable
     {
         MemoryStream outputStream;
         MemoryStream inputStream;

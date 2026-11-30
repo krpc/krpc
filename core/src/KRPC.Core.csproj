@@ -73,7 +73,6 @@
     <Compile Include="Server\ClientRequestingConnectionEventArgs.cs" />
     <Compile Include="Server\DisconnectReason.cs" />
     <Compile Include="Server\IClient.cs" />
-    <Compile Include="Server\IHalfClosableStream.cs" />
     <Compile Include="Server\IReaderThreadStream.cs" />
     <Compile Include="Server\IMessageStream.cs" />
     <Compile Include="Server\IServer.cs" />

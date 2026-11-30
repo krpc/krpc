@@ -145,11 +145,7 @@ namespace KRPC.Server.HTTP
                     var next = slots.Dequeue ();
                     client.Stream.Write (next.Response);
                     if (next.Close) {
-                        var stream = client.Stream as IHalfClosableStream;
-                        if (stream != null)
-                            stream.HalfClose ();
-                        else
-                            client.Close ();
+                        client.Stream.HalfClose ();
                         slots.Clear ();
                     }
                 }
