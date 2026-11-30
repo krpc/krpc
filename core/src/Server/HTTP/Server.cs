@@ -6,7 +6,6 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using KRPC.Server.ProtocolBuffers;
-using KRPC.Server.TCP;
 using KRPC.Service;
 using KRPC.Service.Messages;
 using KRPC.Utils;
@@ -81,7 +80,7 @@ namespace KRPC.Server.HTTP
             }
         }
 
-        readonly TCPServer tcpServer;
+        readonly IServer<IByteStream> byteServer;
         readonly AllowedOrigins allowedOrigins;
         readonly Dictionary<IClient<IByteStream>, Connection> connections = new Dictionary<IClient<IByteStream>, Connection> ();
         readonly List<Connection> updating = new List<Connection> ();
@@ -90,17 +89,17 @@ namespace KRPC.Server.HTTP
         Definitions definitions;
 
         /// <summary>
-        /// Create a server that accepts HTTP connections through a TCP/IP server. Web pages
+        /// Create a server that accepts HTTP connections through a byte server. Web pages
         /// from <paramref name="origins"/> may call it, besides pages it serves itself.
         /// </summary>
-        public Server (TCPServer server, AllowedOrigins origins = null)
+        public Server (IServer<IByteStream> server, AllowedOrigins origins = null)
         {
-            tcpServer = server;
+            byteServer = server;
             allowedOrigins = origins ?? new AllowedOrigins (null);
-            tcpServer.OnStarted += (s, e) => OnStarted?.Invoke (this, EventArgs.Empty);
-            tcpServer.OnStopped += (s, e) => OnStopped?.Invoke (this, EventArgs.Empty);
-            tcpServer.OnClientConnected += (s, e) => connections [e.Client] = new Connection (e.Client);
-            tcpServer.OnClientDisconnected += (s, e) => connections.Remove (e.Client);
+            byteServer.OnStarted += (s, e) => OnStarted?.Invoke (this, EventArgs.Empty);
+            byteServer.OnStopped += (s, e) => OnStopped?.Invoke (this, EventArgs.Empty);
+            byteServer.OnClientConnected += (s, e) => connections [e.Client] = new Connection (e.Client);
+            byteServer.OnClientDisconnected += (s, e) => connections.Remove (e.Client);
         }
 
         /// <summary>
@@ -109,7 +108,7 @@ namespace KRPC.Server.HTTP
         public void Start ()
         {
             definitions = Definitions.Instance;
-            tcpServer.Start ();
+            byteServer.Start ();
             session = new Session (this);
             sessionStarted = false;
         }
@@ -125,7 +124,7 @@ namespace KRPC.Server.HTTP
             }
             if (session != null)
                 session.Stream.End ();
-            tcpServer.Stop ();
+            byteServer.Stop ();
             connections.Clear ();
         }
 
@@ -134,7 +133,7 @@ namespace KRPC.Server.HTTP
         /// </summary>
         public void Update ()
         {
-            tcpServer.Update ();
+            byteServer.Update ();
             if (!Running)
                 return;
             if (!sessionStarted) {
@@ -163,7 +162,7 @@ namespace KRPC.Server.HTTP
         /// The URL the server listens on.
         /// </summary>
         public string Address {
-            get { return "http://" + tcpServer.Address; }
+            get { return "http://" + byteServer.Address; }
         }
 
         /// <summary>
@@ -177,14 +176,14 @@ namespace KRPC.Server.HTTP
         /// Which clients can reach the server.
         /// </summary>
         public string Info {
-            get { return tcpServer.Info; }
+            get { return byteServer.Info; }
         }
 
         /// <summary>
         /// Whether the server is running.
         /// </summary>
         public bool Running {
-            get { return tcpServer.Running; }
+            get { return byteServer.Running; }
         }
 
         /// <summary>
@@ -201,14 +200,14 @@ namespace KRPC.Server.HTTP
         /// The bytes read from every connection.
         /// </summary>
         public ulong BytesRead {
-            get { return tcpServer.BytesRead; }
+            get { return byteServer.BytesRead; }
         }
 
         /// <summary>
         /// The bytes written to every connection.
         /// </summary>
         public ulong BytesWritten {
-            get { return tcpServer.BytesWritten; }
+            get { return byteServer.BytesWritten; }
         }
 
         /// <summary>
@@ -216,7 +215,7 @@ namespace KRPC.Server.HTTP
         /// </summary>
         public void ClearStats ()
         {
-            tcpServer.ClearStats ();
+            byteServer.ClearStats ();
         }
 
         internal bool IsSession (Session client)
