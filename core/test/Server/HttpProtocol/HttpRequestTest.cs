@@ -30,7 +30,7 @@ namespace KRPC.Test.Server.HttpProtocol
                 "GET /path/to/resource?arg=value HTTP/1.1\r\n" +
                 "Header1: Value1\r\n" +
                 "Header2:Value2\r\n" +
-                "Header3 : Value3, Value4\r\n" +
+                "Header3: Value3, Value4\r\n" +
                 "HEADER1: Value5\r\n" +
                 "Empty:");
             Assert.AreEqual ("GET", request.Method);
@@ -99,6 +99,11 @@ namespace KRPC.Test.Server.HttpProtocol
         [TestCase (":Value")]
         [TestCase ("Key: a\nb")]
         [TestCase ("Key: a\rb")]
+        [TestCase ("Key : Value")]
+        [TestCase (" Key: Value")]
+        [TestCase ("\tKey: Value")]
+        [TestCase ("A Key: Value")]
+        [TestCase (" : Value")]
         public void MalformedHeaderField (string field)
         {
             CheckMalformed (400, "Malformed header field", "GET / HTTP/1.1\r\n" + field);

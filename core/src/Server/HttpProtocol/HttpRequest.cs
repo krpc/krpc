@@ -14,6 +14,7 @@ namespace KRPC.Server.HttpProtocol
         internal const int MaxBodyBytes = 16 * 1024 * 1024;
 
         static readonly char[] lineBreaks = { '\r', '\n' };
+        static readonly char[] notInName = { '\r', '\n', ' ', '\t' };
 
         HttpRequest (string method, string target, string version, IDictionary<string, string> headers, bool repeatedField, int length)
         {
@@ -166,10 +167,11 @@ namespace KRPC.Server.HttpProtocol
             var repeated = false;
             for (int i = 1; i < lines.Length; i++) {
                 var colon = lines [i].IndexOf (':');
-                // A bare CR or LF would end the line early in a response header that echoes the value
-                if (colon <= 0 || lines [i].IndexOfAny (lineBreaks) >= 0)
+                // A bare CR or LF would end the line early in a response header that echoes the value.
+                // RFC 9112 refuses whitespace in a name, which a proxy may read as another field.
+                if (colon <= 0 || lines [i].IndexOfAny (lineBreaks) >= 0 || lines [i].IndexOfAny (notInName, 0, colon) >= 0)
                     throw new RequestException (400, "Malformed header field");
-                var name = lines [i].Substring (0, colon).Trim ().ToLowerInvariant ();
+                var name = lines [i].Substring (0, colon).ToLowerInvariant ();
                 var value = lines [i].Substring (colon + 1).Trim ();
                 string existing;
                 if (headers.TryGetValue (name, out existing)) {

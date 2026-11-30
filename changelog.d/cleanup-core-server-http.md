@@ -4,6 +4,7 @@
   - Refuse a WebSockets upgrade request whose header is over 16 KiB
   - Parse a WebSockets upgrade request with the HTTP server's rules
   - Give the reason for a refused WebSockets upgrade in the body of the response
+  - Refuse a request whose header field name holds whitespace
   - Close an HTTP connection only when its `Connection` field holds the `close` token
 
 ## experimental/ksa
@@ -12,4 +13,5 @@
   - Refuse a WebSockets upgrade request whose header is over 16 KiB
   - Parse a WebSockets upgrade request with the HTTP server's rules
   - Give the reason for a refused WebSockets upgrade in the body of the response
+  - Refuse a request whose header field name holds whitespace
   - Close an HTTP connection only when its `Connection` field holds the `close` token
