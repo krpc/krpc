@@ -8,16 +8,23 @@ namespace KRPC.Utils
     static class Reflection
     {
         /// <summary>
-        /// The types of the assemblies that pass the filter. An assembly whose types fail to
-        /// load is skipped, as reading an attribute of one of its types can throw, and
-        /// GetUnloadableAssemblies reports it.
+        /// The assemblies that can declare an attribute of the given assembly.
         /// </summary>
-        static IEnumerable<Type> AllTypes (Func<Assembly, bool> include)
+        static IEnumerable<Assembly> Referencing (Assembly referenced)
         {
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies()) {
-                // Note: We skip Assembly-CSharp as it causes a crash when running nunit tests.
-                if (assembly.FullName.Contains ("Assembly-CSharp") || !include (assembly))
-                    continue;
+            // Note: We skip Assembly-CSharp as it causes a crash when running nunit tests.
+            return AppDomain.CurrentDomain.GetAssemblies ()
+                .Where (x => !x.FullName.Contains ("Assembly-CSharp") && CanDeclare (x, referenced));
+        }
+
+        /// <summary>
+        /// The types of the assemblies that can declare an attribute of the given assembly. An
+        /// assembly whose types fail to load is skipped, as reading an attribute of one of its
+        /// types can throw, and GetUnloadableAssemblies reports it.
+        /// </summary>
+        static IEnumerable<Type> AllTypes (Assembly referenced)
+        {
+            foreach (var assembly in Referencing (referenced)) {
                 Type[] types;
                 try {
                     types = assembly.GetTypes ();
@@ -55,7 +62,7 @@ namespace KRPC.Utils
             if (typeIndexes.TryGetValue (referenced, out entry) && entry.Key == assemblyCount)
                 return entry.Value;
             var index = new Dictionary<string, Type> ();
-            foreach (var type in AllTypes (x => CanDeclare (x, referenced))) {
+            foreach (var type in AllTypes (referenced)) {
                 if (type.FullName == null)
                     continue;
                 var name = type.FullName.Replace ('+', '.');
@@ -73,7 +80,7 @@ namespace KRPC.Utils
             where TAttribute : Attribute
         {
             var attributeAssembly = typeof(TAttribute).Assembly;
-            foreach (var type in AllTypes (x => CanDeclare (x, attributeAssembly))) {
+            foreach (var type in AllTypes (attributeAssembly)) {
                 if (type.IsDefined (typeof(TAttribute), false))
                     yield return type;
             }
@@ -115,9 +122,7 @@ namespace KRPC.Utils
         /// </summary>
         public static IEnumerable<KeyValuePair<Assembly, string>> GetUnloadableAssemblies (Assembly referenced)
         {
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies ()) {
-                if (assembly.FullName.Contains ("Assembly-CSharp") || !CanDeclare (assembly, referenced))
-                    continue;
+            foreach (var assembly in Referencing (referenced)) {
                 string reason = null;
                 try {
                     assembly.GetTypes ();
@@ -140,7 +145,7 @@ namespace KRPC.Utils
             where TAttribute : Attribute
         {
             var attributeAssembly = typeof(TAttribute).Assembly;
-            foreach (var type in AllTypes (x => CanDeclare (x, attributeAssembly))) {
+            foreach (var type in AllTypes (attributeAssembly)) {
                 if (!type.IsStatic ())
                     continue;
                 foreach (var method in GetMethodsWith<TAttribute> (type))
@@ -155,7 +160,7 @@ namespace KRPC.Utils
         public static IEnumerable<Type> GetSubclasses<T> ()
         {
             var baseAssembly = typeof(T).Assembly;
-            foreach (var type in AllTypes (x => CanDeclare (x, baseAssembly))) {
+            foreach (var type in AllTypes (baseAssembly)) {
                 if (type.IsClass && !type.IsAbstract && type.IsSubclassOf (typeof(T)))
                     yield return type;
             }

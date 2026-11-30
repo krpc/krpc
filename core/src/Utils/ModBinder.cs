@@ -54,11 +54,11 @@ namespace KRPC.Utils
             var name = fullName.Substring (fullName.LastIndexOfAny (new [] { '.', '+' }) + 1);
             if (type != null)
                 return new MemberBinder (Name, type, type.Name, missing, false);
+            var error = new ModTypeMissingException (Name, name);
             if (required)
-                throw new ModTypeMissingException (Name, name);
+                throw error;
             missing.Add (name);
-            Logger.WriteLine (Name + ": type " + name + " is not available in the installed version",
-                Logger.Severity.Warning);
+            Logger.WriteLine (error.Message, Logger.Severity.Warning);
             return new MemberBinder (Name, null, name, missing, false);
         }
 

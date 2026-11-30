@@ -282,10 +282,7 @@ namespace KRPC
         /// </summary>
         public Server GetServer (Guid id)
         {
-            foreach (var server in servers)
-                if (server.Id == id)
-                    return server;
-            throw new KeyNotFoundException ();
+            return servers [IndexOf (id)];
         }
 
         /// <summary>
@@ -293,13 +290,7 @@ namespace KRPC
         /// </summary>
         public void ReplaceServer (Server newServer)
         {
-            for (var i = 0; i < servers.Count; i++) {
-                if (servers [i].Id == newServer.Id) {
-                    servers [i] = newServer;
-                    return;
-                }
-            }
-            throw new KeyNotFoundException ();
+            servers [IndexOf (newServer.Id)] = newServer;
         }
 
         /// <summary>
@@ -307,13 +298,15 @@ namespace KRPC
         /// </summary>
         public void RemoveServer (Guid id)
         {
-            for (var i = 0; i < servers.Count; i++) {
-                if (servers [i].Id == id) {
-                    servers.RemoveAt (i);
-                    ExpandedServers.Remove (id);
-                    return;
-                }
-            }
+            servers.RemoveAt (IndexOf (id));
+            ExpandedServers.Remove (id);
+        }
+
+        int IndexOf (Guid id)
+        {
+            for (var i = 0; i < servers.Count; i++)
+                if (servers [i].Id == id)
+                    return i;
             throw new KeyNotFoundException ();
         }
 

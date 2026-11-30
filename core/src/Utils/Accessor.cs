@@ -53,14 +53,8 @@ namespace KRPC.Utils
         public static Action<TValue> StaticSetter<TValue> (Type type, string name)
         {
             var value = Expression.Parameter (typeof (TValue), "value");
-            var member = Member (null, type, name);
-            if (member == null || !CanWrite (member.Member))
-                return null;
-            var converted = Convert (value, member.Type);
-            if (converted == null)
-                return null;
-            var body = Expression.Assign (member, converted);
-            return Expression.Lambda<Action<TValue>> (body, value).Compile ();
+            var body = Assign (Member (null, type, name), value);
+            return body == null ? null : Expression.Lambda<Action<TValue>> (body, value).Compile ();
         }
 
         /// <summary>
@@ -79,14 +73,8 @@ namespace KRPC.Utils
         {
             var instance = Expression.Parameter (typeof (TInstance), "instance");
             var value = Expression.Parameter (typeof (TValue), "value");
-            var member = Member (instance, type, name);
-            if (member == null || !CanWrite (member.Member))
-                return null;
-            var converted = Convert (value, member.Type);
-            if (converted == null)
-                return null;
-            var body = Expression.Assign (member, converted);
-            return Expression.Lambda<Action<TInstance, TValue>> (body, instance, value).Compile ();
+            var body = Assign (Member (instance, type, name), value);
+            return body == null ? null : Expression.Lambda<Action<TInstance, TValue>> (body, instance, value).Compile ();
         }
 
         /// <summary>
@@ -290,6 +278,18 @@ namespace KRPC.Utils
                     return property;
             }
             return null;
+        }
+
+        /// <summary>
+        /// An assignment of the value to the member, or null if the member is missing or
+        /// read-only, or the value does not convert to its type.
+        /// </summary>
+        static Expression Assign (MemberExpression member, ParameterExpression value)
+        {
+            if (member == null || !CanWrite (member.Member))
+                return null;
+            var converted = Convert (value, member.Type);
+            return converted == null ? null : Expression.Assign (member, converted);
         }
 
         static bool CanWrite (MemberInfo member)

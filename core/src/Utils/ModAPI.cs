@@ -207,10 +207,10 @@ namespace KRPC.Utils
             try {
                 Bind (new ModBinder (Name, main.Assembly, others, missingMembers));
             } catch (ModTypeMissingException exn) {
-                Fail ("type " + exn.Type + " is not available in the installed version");
+                Fail (exn.Reason);
                 return;
             } catch (ModMemberMissingException exn) {
-                Fail (exn.Member + " is not available in the installed version");
+                Fail (exn.Reason);
                 return;
             } catch (Exception exn) {
                 // A bug in the integration, logged with its stack trace

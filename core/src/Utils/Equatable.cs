@@ -48,11 +48,7 @@ namespace KRPC.Utils
         /// </summary>
         public static bool operator != (Equatable<T> lhs, Equatable<T> rhs)
         {
-            if (ReferenceEquals (lhs, null) || ReferenceEquals (rhs, null))
-                return !ReferenceEquals (lhs, rhs);
-            if (ReferenceEquals (lhs, rhs))
-                return false;
-            return !(lhs.Equals (rhs));
+            return !(lhs == rhs);
         }
     }
 }

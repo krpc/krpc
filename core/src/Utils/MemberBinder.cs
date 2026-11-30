@@ -110,14 +110,7 @@ namespace KRPC.Utils
         /// </summary>
         public Field<TInstance, TValue> Field<TInstance, TValue> (string name)
         {
-            var get = Accessor.Getter<TInstance, TValue> (type, name);
-            if (get == null) {
-                var missingGet = Bind<Func<TInstance, TValue>> (null, name);
-                var missingSet = Stub<Action<TInstance, TValue>> (name);
-                return new Field<TInstance, TValue> (missingGet, missingSet);
-            }
-            var set = Bind (Accessor.Setter<TInstance, TValue> (type, name), name);
-            return new Field<TInstance, TValue> (get, set);
+            return Field (name, Accessor.Setter<TInstance, TValue>);
         }
 
         /// <summary>
@@ -126,13 +119,19 @@ namespace KRPC.Utils
         /// </summary>
         public Field<TInstance, TValue> ReadOnlyField<TInstance, TValue> (string name)
         {
+            return Field (name, Accessor.ReadOnlySetter<TInstance, TValue>);
+        }
+
+        Field<TInstance, TValue> Field<TInstance, TValue> (
+            string name, Func<Type, string, Action<TInstance, TValue>> setter)
+        {
             var get = Accessor.Getter<TInstance, TValue> (type, name);
             if (get == null) {
                 var missingGet = Bind<Func<TInstance, TValue>> (null, name);
                 var missingSet = Stub<Action<TInstance, TValue>> (name);
                 return new Field<TInstance, TValue> (missingGet, missingSet);
             }
-            var set = Bind (Accessor.ReadOnlySetter<TInstance, TValue> (type, name), name);
+            var set = Bind (setter (type, name), name);
             return new Field<TInstance, TValue> (get, set);
         }
 
@@ -172,12 +171,13 @@ namespace KRPC.Utils
         {
             if (value != null)
                 return value;
+            var error = new ModMemberMissingException (mod, Member (name));
             if (required)
-                throw new ModMemberMissingException (mod, Member (name));
+                throw error;
             if (type != null) {
                 if (missing != null)
-                    missing.Add (Member (name));
-                Logger.WriteLine (Message (name), Logger.Severity.Warning);
+                    missing.Add (error.Member);
+                Logger.WriteLine (error.Message, Logger.Severity.Warning);
             }
             return Stub<T> (name);
         }
@@ -194,11 +194,6 @@ namespace KRPC.Utils
         string Member (string name)
         {
             return typeName == null ? name : typeName + (name == "constructor" ? " " : ".") + name;
-        }
-
-        string Message (string name)
-        {
-            return ModMemberMissingException.MessageFor (mod, Member (name));
         }
     }
 }
