@@ -34,8 +34,8 @@ namespace KRPC.Server
 
         /// <summary>
         /// Open the listening socket. Throws a <see cref="ServerException"/>,
-        /// <see cref="SocketException"/> or <see cref="System.IO.IOException"/> if it cannot be
-        /// opened.
+        /// <see cref="SocketException"/>, <see cref="IOException"/> or
+        /// <see cref="UnauthorizedAccessException"/> if it cannot be opened.
         /// </summary>
         protected abstract Socket Listen ();
 
@@ -61,6 +61,15 @@ namespace KRPC.Server
                 return;
             }
             Logger.WriteLine (LogName + ": starting", Logger.Severity.Debug);
+            // A listener thread that outlived its stop would close the new socket as it ends
+            if (listenerThread != null && listenerThread.IsAlive)
+                throw StartFailed ("The listener thread of the last run has not stopped");
+            // Clients the last run's listener accepted after its stop
+            lock (acceptedLock) {
+                foreach (var client in accepted)
+                    Disconnect (client, false);
+                accepted.Clear ();
+            }
             stopping = false;
             listenerFailed = false;
             try {
@@ -68,6 +77,8 @@ namespace KRPC.Server
             } catch (SocketException exn) {
                 throw StartFailed ("socket error '" + exn.SocketErrorCode + "': " + exn.Message);
             } catch (IOException exn) {
+                throw StartFailed (exn.Message);
+            } catch (UnauthorizedAccessException exn) {
                 throw StartFailed (exn.Message);
             }
             running = true;
@@ -88,8 +99,9 @@ namespace KRPC.Server
             Logger.WriteLine (LogName + ": stop requested", Logger.Severity.Debug);
             stopping = true;
             listener.Close ();
+            // The thread ends once its accept throws, so the stop goes on without it
             if (!listenerThread.Join (3000))
-                throw new ServerException ("Failed to stop the listener thread (timed out after 3 seconds)");
+                Logger.WriteLine (LogName + ": failed to stop the listener thread (timed out after 3 seconds)", Logger.Severity.Error);
             lock (acceptedLock) {
                 foreach (var client in accepted)
                     Disconnect (client, false);

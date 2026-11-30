@@ -73,7 +73,12 @@ namespace KRPC.Server.LocalSocket
                 Directory.CreateDirectory (directory);
             ClearStaleSocketFile ();
             var listener = new Socket (AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
-            UnixSocket.BindAndListen (listener, ListenPath, 16);
+            try {
+                UnixSocket.BindAndListen (listener, ListenPath, 16);
+            } catch {
+                listener.Close ();
+                throw;
+            }
             return listener;
         }
 
