@@ -141,12 +141,6 @@ namespace KRPC.Server.SerialIO
             } catch (IOException) {
                 Stop ();
                 return;
-            } catch (TimeoutException) {
-                Stop ();
-                return;
-            } catch (ObjectDisposedException) {
-                Stop ();
-                return;
             }
 
             if (client != null && !client.Connected) {

@@ -54,8 +54,6 @@ namespace KRPC.Server.LocalSocket
         /// </summary>
         public static void BindAndListen (Socket socket, string path, int backlog)
         {
-            if (socket == null)
-                throw new ArgumentNullException (nameof (socket));
             if (!NeedsWinsock) {
                 socket.Bind (new UnixEndPoint (path));
                 socket.Listen (backlog);
@@ -71,8 +69,6 @@ namespace KRPC.Server.LocalSocket
         /// </summary>
         public static void BindAndListenThroughWinsock (Socket socket, string path, int backlog)
         {
-            if (socket == null)
-                throw new ArgumentNullException (nameof (socket));
             var address = Address (path);
             if (WinsockBind (socket.Handle, address, address.Length) == Failed)
                 throw new SocketException (WinsockLastError ());
@@ -85,8 +81,6 @@ namespace KRPC.Server.LocalSocket
         /// </summary>
         public static void Connect (Socket socket, string path)
         {
-            if (socket == null)
-                throw new ArgumentNullException (nameof (socket));
             if (!NeedsWinsock) {
                 socket.Connect (new UnixEndPoint (path));
                 return;
@@ -99,8 +93,6 @@ namespace KRPC.Server.LocalSocket
         /// </summary>
         public static void ConnectThroughWinsock (Socket socket, string path)
         {
-            if (socket == null)
-                throw new ArgumentNullException (nameof (socket));
             var address = Address (path);
             if (WinsockConnect (socket.Handle, address, address.Length) == Failed)
                 throw new SocketException (WinsockLastError ());

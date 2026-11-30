@@ -18,10 +18,6 @@ namespace KRPC.Server.SerialIO
                     return port != null && port.IsOpen && port.BytesAvailable > 0;
                 } catch (IOException) {
                     return false;
-                } catch (TimeoutException) {
-                    return false;
-                } catch (ObjectDisposedException) {
-                    return false;
                 }
             }
         }
@@ -47,10 +43,6 @@ namespace KRPC.Server.SerialIO
                 return size;
             } catch (IOException e) {
                 throw new ServerException (e.Message);
-            } catch (TimeoutException e) {
-                throw new ServerException (e.Message);
-            } catch (ObjectDisposedException) {
-                throw new ClientDisconnectedException ();
             }
         }
 
@@ -68,10 +60,6 @@ namespace KRPC.Server.SerialIO
                 BytesWritten += (ulong)size;
             } catch (IOException e) {
                 throw new ServerException (e.Message);
-            } catch (TimeoutException e) {
-                throw new ServerException (e.Message);
-            } catch (ObjectDisposedException) {
-                throw new ClientDisconnectedException ();
             }
         }
 
