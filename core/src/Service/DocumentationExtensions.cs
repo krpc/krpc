@@ -5,31 +5,30 @@ using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Xml;
+using KRPC.Utils;
 
-namespace KRPC.Utils
+namespace KRPC.Service
 {
     static class DocumentationExtensions
     {
-        static IDictionary<string, XmlNode> documentation = new Dictionary<string, XmlNode> ();
+        static readonly IDictionary<string, XmlNode> documentation = new Dictionary<string, XmlNode> ();
 
         /// <summary>
-        /// Remove indentiation from a multi-line string, where the first line
+        /// Remove indentation from a multi-line string, where the first line
         /// is not indented, and following lines are indented.
         /// </summary>
         static string Dedent (string content)
         {
-            var lines = content.Split (new char[]{'\n'});
+            var lines = content.Split ('\n');
             if (lines.Length == 1)
                 return lines [0].Trim ();
             var indent = int.MaxValue;
             for (int i = 1; i < lines.Length; i++) {
-                var newindex = 0;
                 for (var j = 0; j < lines [i].Length; j++) {
                     if (lines [i] [j] != ' ') {
-                        indent = Math.Min (indent, newindex);
+                        indent = Math.Min (indent, j);
                         break;
                     }
-                    newindex++;
                 }
             }
             if (indent == int.MaxValue)
@@ -50,15 +49,12 @@ namespace KRPC.Utils
             if (membersNode == null)
                 return string.Empty;
             var name = GetDocumentationName (member);
-            var it = membersNode.ChildNodes.GetEnumerator ();
-            while (it.MoveNext ()) {
-                var node = (XmlNode)it.Current;
+            foreach (XmlNode node in membersNode.ChildNodes) {
                 var attr = node.Attributes.GetNamedItem ("name");
                 if (attr != null && attr.Value == name) {
                     var content = string.Empty;
-                    var descnode = node.GetEnumerator ();
-                    while (descnode.MoveNext ())
-                        content += Dedent (((XmlNode)descnode.Current).OuterXml.Replace ("\r\n", "\n")) + "\n";
+                    foreach (XmlNode child in node)
+                        content += Dedent (child.OuterXml.Replace ("\r\n", "\n")) + "\n";
                     return "<doc>\n" + content.TrimEnd (null) + "\n</doc>";
                 }
             }
@@ -67,22 +63,22 @@ namespace KRPC.Utils
 
         static XmlNode GetDocumentation (string assemblyPath)
         {
-            var path = Path.GetDirectoryName (assemblyPath) + Path.DirectorySeparatorChar + Path.GetFileNameWithoutExtension (assemblyPath) + ".xml";
-            if (!documentation.ContainsKey (path)) {
-                if (!File.Exists (path)) {
-                    Logger.WriteLine ("No documentation found for " + assemblyPath + " at " + path, Logger.Severity.Warning);
-                    documentation [path] = null;
-                } else {
-                    Logger.WriteLine ("Loading documentation for " + assemblyPath + " from " + path);
-                    var document = new XmlDocument ();
-                    document.Load (path);
-                    var membersNodes = document.DocumentElement.GetElementsByTagName ("members");
-                    if (membersNodes.Count == 0)
-                        Logger.WriteLine ("Failed to load documentation for " + assemblyPath + " from " + path);
-                    documentation [path] = membersNodes.Item (0);
-                }
+            return documentation.GetOrAdd (Path.ChangeExtension (assemblyPath, ".xml"), path => Load (assemblyPath, path));
+        }
+
+        static XmlNode Load (string assemblyPath, string path)
+        {
+            if (!File.Exists (path)) {
+                Logger.WriteLine ("No documentation found for " + assemblyPath + " at " + path, Logger.Severity.Warning);
+                return null;
             }
-            return documentation [path];
+            Logger.WriteLine ("Loading documentation for " + assemblyPath + " from " + path);
+            var document = new XmlDocument ();
+            document.Load (path);
+            var membersNodes = document.DocumentElement.GetElementsByTagName ("members");
+            if (membersNodes.Count == 0)
+                Logger.WriteLine ("Failed to load documentation for " + assemblyPath + " from " + path);
+            return membersNodes.Item (0);
         }
 
         internal static string GetDocumentationName (MemberInfo member)
@@ -102,7 +98,7 @@ namespace KRPC.Utils
 
             case MemberTypes.Method:
                 prefix = 'M';
-                var parameters = string.Join (",", ((MethodBase)member).GetParameters ().Select (x => ParameterName (x)).ToArray ());
+                var parameters = string.Join (",", ((MethodBase)member).GetParameters ().Select (x => TypeName (x.ParameterType)).ToArray ());
                 if (!string.IsNullOrEmpty (parameters))
                     name += "(" + parameters + ")";
                 break;
@@ -130,11 +126,6 @@ namespace KRPC.Utils
             name = name.Remove (name.IndexOf ('`'));
             var typeArguments = "{" + string.Join (",", type.GetGenericArguments ().Select (x => TypeName (x)).ToArray ()) + "}";
             return name + typeArguments;
-        }
-
-        static string ParameterName (ParameterInfo parameter)
-        {
-            return TypeName (parameter.ParameterType);
         }
     }
 }

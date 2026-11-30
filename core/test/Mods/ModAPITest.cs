@@ -1,17 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using KRPC.Mods;
 using KRPC.Service;
 using KRPC.Utils;
 using NUnit.Framework;
 
-namespace KRPC.Test.Utils
+namespace KRPC.Test.Mods
 {
     [TestFixture]
     public class ModAPITest
     {
         const string Assembly = "KRPC.Core.Test";
-        const string Target = "KRPC.Test.Utils.ModAPITest+ModTarget";
+        const string Target = "KRPC.Test.Mods.ModAPITest+ModTarget";
 
         static class ModTarget
         {

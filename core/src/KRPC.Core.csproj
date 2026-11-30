@@ -48,10 +48,18 @@
     <Compile Include="..\InternalsVisibleTo.cs">
       <Link>InternalsVisibleTo.cs</Link>
     </Compile>
-    <Compile Include="CallWait.cs" />
     <Compile Include="Configuration.cs" />
-    <Compile Include="FrameBudget.cs" />
     <Compile Include="Core.cs" />
+    <Compile Include="Mods\Field.cs" />
+    <Compile Include="Mods\IModAssemblies.cs" />
+    <Compile Include="Mods\MemberBinder.cs" />
+    <Compile Include="Mods\ModAPI.cs" />
+    <Compile Include="Mods\ModBinder.cs" />
+    <Compile Include="Mods\ModMemberMissingException.cs" />
+    <Compile Include="Mods\ModRequirement.cs" />
+    <Compile Include="Mods\ModTypeMissingException.cs" />
+    <Compile Include="Scheduling\CallWait.cs" />
+    <Compile Include="Scheduling\FrameBudget.cs" />
     <Compile Include="Server\Arrivals.cs" />
     <Compile Include="Server\ClientActivityEventArgs.cs" />
     <Compile Include="Server\ClientConnectedEventArgs.cs" />
@@ -160,6 +168,7 @@
     <Compile Include="Service\ClassMethodHandler.cs" />
     <Compile Include="Service\ClassStaticMethodHandler.cs" />
     <Compile Include="Service\DocumentationException.cs" />
+    <Compile Include="Service\DocumentationExtensions.cs" />
     <Compile Include="Service\DocumentationUtils.cs" />
     <Compile Include="Service\Enumerations.cs" />
     <Compile Include="Service\ErrorCategory.cs" />
@@ -260,23 +269,12 @@
     <Compile Include="Utils\Accessor.cs" />
     <Compile Include="Utils\AssemblyExtensions.cs" />
     <Compile Include="Utils\DictionaryExtensions.cs" />
-    <Compile Include="Utils\DocumentationExtensions.cs" />
-    <Compile Include="Utils\DynamicBuffer.cs" />
     <Compile Include="Utils\Equatable.cs" />
-    <Compile Include="Utils\EventHandlerExtensions.cs" />
     <Compile Include="Utils\ExponentialMovingAverage.cs" />
-    <Compile Include="Utils\Field.cs" />
     <Compile Include="Utils\GameObjectState.cs" />
     <Compile Include="Utils\Hash.cs" />
     <Compile Include="Utils\IGameObjectState.cs" />
-    <Compile Include="Utils\IModAssemblies.cs" />
     <Compile Include="Utils\Logger.cs" />
-    <Compile Include="Utils\MemberBinder.cs" />
-    <Compile Include="Utils\ModAPI.cs" />
-    <Compile Include="Utils\ModRequirement.cs" />
-    <Compile Include="Utils\ModBinder.cs" />
-    <Compile Include="Utils\ModMemberMissingException.cs" />
-    <Compile Include="Utils\ModTypeMissingException.cs" />
     <Compile Include="Utils\Naming.cs" />
     <Compile Include="Utils\Reflection.cs" />
     <Compile Include="Utils\StopwatchExtensions.cs" />

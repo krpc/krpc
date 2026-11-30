@@ -8,16 +8,21 @@ namespace KRPC.Utils
     static class Reflection
     {
         /// <summary>
-        /// The types of the assemblies that pass the filter. An assembly whose types fail to
-        /// load is skipped, as reading an attribute of one of its types can throw, and
-        /// GetUnloadableAssemblies reports it.
+        /// The assemblies that can declare an attribute of the given assembly.
         /// </summary>
-        static IEnumerable<Type> AllTypes (Func<Assembly, bool> include)
+        static IEnumerable<Assembly> Referencing (Assembly referenced)
         {
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies()) {
-                // Note: We skip Assembly-CSharp as it causes a crash when running nunit tests.
-                if (assembly.FullName.Contains ("Assembly-CSharp") || !include (assembly))
-                    continue;
+            return AppDomain.CurrentDomain.GetAssemblies ().Where (x => CanDeclare (x, referenced));
+        }
+
+        /// <summary>
+        /// The types of the assemblies that can declare an attribute of the given assembly. An
+        /// assembly whose types fail to load is skipped, as reading an attribute of one of its
+        /// types can throw, and GetUnloadableAssemblies reports it.
+        /// </summary>
+        static IEnumerable<Type> AllTypes (Assembly referenced)
+        {
+            foreach (var assembly in Referencing (referenced)) {
                 Type[] types;
                 try {
                     types = assembly.GetTypes ();
@@ -55,7 +60,7 @@ namespace KRPC.Utils
             if (typeIndexes.TryGetValue (referenced, out entry) && entry.Key == assemblyCount)
                 return entry.Value;
             var index = new Dictionary<string, Type> ();
-            foreach (var type in AllTypes (x => CanDeclare (x, referenced))) {
+            foreach (var type in AllTypes (referenced)) {
                 if (type.FullName == null)
                     continue;
                 var name = type.FullName.Replace ('+', '.');
@@ -69,12 +74,12 @@ namespace KRPC.Utils
         /// <summary>
         /// Returns all types with the specified attribute, from all assemblies.
         /// </summary>
-        public static IEnumerable<Type> GetTypesWith<TAttribute> (bool inherit = false)
+        public static IEnumerable<Type> GetTypesWith<TAttribute> ()
             where TAttribute : Attribute
         {
             var attributeAssembly = typeof(TAttribute).Assembly;
-            foreach (var type in AllTypes (x => CanDeclare (x, attributeAssembly))) {
-                if (type.IsDefined (typeof(TAttribute), inherit))
+            foreach (var type in AllTypes (attributeAssembly)) {
+                if (type.IsDefined (typeof(TAttribute), false))
                     yield return type;
             }
         }
@@ -82,11 +87,11 @@ namespace KRPC.Utils
         /// <summary>
         /// Returns all methods within a given type that have the specified attribute.
         /// </summary>
-        public static IEnumerable<MethodInfo> GetMethodsWith<TAttribute> (Type cls, bool inherit = false)
+        public static IEnumerable<MethodInfo> GetMethodsWith<TAttribute> (Type cls)
             where TAttribute : Attribute
         {
             foreach (var method in cls.GetMethods ()) {
-                if (method.IsDefined (typeof(TAttribute), inherit)) {
+                if (method.IsDefined (typeof(TAttribute), false)) {
                     yield return method;
                 }
             }
@@ -115,9 +120,7 @@ namespace KRPC.Utils
         /// </summary>
         public static IEnumerable<KeyValuePair<Assembly, string>> GetUnloadableAssemblies (Assembly referenced)
         {
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies ()) {
-                if (assembly.FullName.Contains ("Assembly-CSharp") || !CanDeclare (assembly, referenced))
-                    continue;
+            foreach (var assembly in Referencing (referenced)) {
                 string reason = null;
                 try {
                     assembly.GetTypes ();
@@ -136,14 +139,14 @@ namespace KRPC.Utils
         /// modded game untouched. A class that is not public is searched along with the rest, so
         /// that the caller can report the members it puts out of reach.
         /// </summary>
-        public static IEnumerable<MethodInfo> GetStaticClassMethodsWith<TAttribute> (bool inherit = false)
+        public static IEnumerable<MethodInfo> GetStaticClassMethodsWith<TAttribute> ()
             where TAttribute : Attribute
         {
             var attributeAssembly = typeof(TAttribute).Assembly;
-            foreach (var type in AllTypes (x => CanDeclare (x, attributeAssembly))) {
+            foreach (var type in AllTypes (attributeAssembly)) {
                 if (!type.IsStatic ())
                     continue;
-                foreach (var method in GetMethodsWith<TAttribute> (type, inherit))
+                foreach (var method in GetMethodsWith<TAttribute> (type))
                     yield return method;
             }
         }
@@ -155,7 +158,7 @@ namespace KRPC.Utils
         public static IEnumerable<Type> GetSubclasses<T> ()
         {
             var baseAssembly = typeof(T).Assembly;
-            foreach (var type in AllTypes (x => CanDeclare (x, baseAssembly))) {
+            foreach (var type in AllTypes (baseAssembly)) {
                 if (type.IsClass && !type.IsAbstract && type.IsSubclassOf (typeof(T)))
                     yield return type;
             }
@@ -164,19 +167,19 @@ namespace KRPC.Utils
         /// <summary>
         /// Returns all properties within a given type that have the specified attribute.
         /// </summary>
-        public static IEnumerable<PropertyInfo> GetPropertiesWith<TAttribute> (Type cls, bool inherit = false)
+        public static IEnumerable<PropertyInfo> GetPropertiesWith<TAttribute> (Type cls)
             where TAttribute : Attribute
         {
             foreach (var property in cls.GetProperties ()) {
-                if (property.IsDefined (typeof(TAttribute), inherit)) {
+                if (property.IsDefined (typeof(TAttribute), false)) {
                     yield return property;
                 }
             }
         }
 
         /// <summary>
-        /// Return attribute of type T for the given member. Does not follow inheritance.
-        /// Throws ArgumentException if there is no attribute, or more than one attribute.
+        /// The member's attribute of type T, not inherited. Throws an exception if the member
+        /// does not have exactly one.
         /// </summary>
         public static T GetAttribute<T> (ICustomAttributeProvider member)
         {
@@ -187,8 +190,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Return every attribute of type T for the given member, in the order they are
-        /// declared. Does not follow inheritance.
+        /// The member's attributes of type T, not inherited, in the order they are declared.
         /// </summary>
         public static IEnumerable<T> GetAttributes<T> (ICustomAttributeProvider member)
         {
@@ -196,7 +198,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Return true if member has the attribute of type T. Does not follow inheritance.
+        /// Whether the member has one attribute of type T, not inherited.
         /// </summary>
         public static bool HasAttribute<T> (ICustomAttributeProvider member)
         {
@@ -204,7 +206,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Extension method to check if a type is static.
+        /// Whether the type is a static class.
         /// </summary>
         public static bool IsStatic (this Type type)
         {
@@ -212,7 +214,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Extension method to check if a property is static.
+        /// Whether the property is static.
         /// </summary>
         public static bool IsStatic (this PropertyInfo property)
         {
@@ -220,7 +222,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Extension method to check if a property is public.
+        /// Whether the property is public.
         /// </summary>
         public static bool IsPublic (this PropertyInfo property)
         {
@@ -228,7 +230,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Returns true if the given type is an instance of the given generic type.
+        /// Whether the type is, derives from or implements a construction of the generic type.
         /// </summary>
         public static bool IsGenericType (Type type, Type genericType)
         {

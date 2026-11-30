@@ -1,6 +1,7 @@
 using System;
+using KRPC.Mods;
 
-namespace KRPC.Utils
+namespace KRPC.Mods
 {
     /// <summary>
     /// A member of a mod that kRPC binds to is not in the installed version of the mod.
@@ -10,18 +11,24 @@ namespace KRPC.Utils
         /// <summary>
         /// Create the exception for the member of the given mod.
         /// </summary>
-        public ModMemberMissingException (string mod, string member) : base (MessageFor (mod, member))
+        public ModMemberMissingException (string mod, string member)
         {
             Mod = mod;
             Member = member;
         }
 
         /// <summary>
-        /// The message for the member of the given mod.
+        /// The message without the name of the mod.
         /// </summary>
-        public static string MessageFor (string mod, string member)
-        {
-            return mod + ": " + member + " is not available in the installed version";
+        internal string Reason {
+            get { return Member + " is not available in the installed version"; }
+        }
+
+        /// <summary>
+        /// The name of the mod, then the reason.
+        /// </summary>
+        public override string Message {
+            get { return Mod + ": " + Reason; }
         }
 
         /// <summary>

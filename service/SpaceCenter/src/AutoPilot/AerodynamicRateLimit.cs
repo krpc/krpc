@@ -1,7 +1,7 @@
 using System;
+using KRPC.Mods;
 using KRPC.SpaceCenter.ExtensionMethods;
 using KRPC.SpaceCenter.ExternalAPI;
-using KRPC.Utils;
 using UnityEngine;
 
 namespace KRPC.SpaceCenter.AutoPilot

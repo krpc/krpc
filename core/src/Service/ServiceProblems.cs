@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using KRPC.Mods;
 using KRPC.Utils;
 
 namespace KRPC.Service

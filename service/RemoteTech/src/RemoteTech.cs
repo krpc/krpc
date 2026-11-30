@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using KRPC.Mods;
 using KRPC.Service;
 using KRPC.Service.Attributes;
-using KRPC.Utils;
 using API = KRPC.SpaceCenter.ExternalAPI.RemoteTech;
 
 namespace KRPC.RemoteTech

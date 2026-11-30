@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using KRPC.Mods;
+using KRPC.Utils;
 
-namespace KRPC.Utils
+namespace KRPC.Mods
 {
     /// <summary>
     /// Compiled delegates for the members of a type from another mod, built with
@@ -33,16 +35,6 @@ namespace KRPC.Utils
             this.mod = mod;
             this.type = type;
             typeName = type == null ? null : type.Name;
-        }
-
-        /// <summary>
-        /// Create a binder for a type of the mod named <paramref name="mod"/> that was not found.
-        /// Every member is missing, and the messages name the type.
-        /// </summary>
-        public MemberBinder (string mod, string typeName)
-        {
-            this.mod = mod;
-            this.typeName = typeName;
         }
 
         /// <summary>
@@ -120,14 +112,7 @@ namespace KRPC.Utils
         /// </summary>
         public Field<TInstance, TValue> Field<TInstance, TValue> (string name)
         {
-            var get = Accessor.Getter<TInstance, TValue> (type, name);
-            if (get == null) {
-                var missingGet = Bind<Func<TInstance, TValue>> (null, name);
-                var missingSet = Stub<Action<TInstance, TValue>> (name);
-                return new Field<TInstance, TValue> (missingGet, missingSet);
-            }
-            var set = Bind (Accessor.Setter<TInstance, TValue> (type, name), name);
-            return new Field<TInstance, TValue> (get, set);
+            return Field (name, Accessor.Setter<TInstance, TValue>);
         }
 
         /// <summary>
@@ -136,13 +121,19 @@ namespace KRPC.Utils
         /// </summary>
         public Field<TInstance, TValue> ReadOnlyField<TInstance, TValue> (string name)
         {
+            return Field (name, Accessor.ReadOnlySetter<TInstance, TValue>);
+        }
+
+        Field<TInstance, TValue> Field<TInstance, TValue> (
+            string name, Func<Type, string, Action<TInstance, TValue>> setter)
+        {
             var get = Accessor.Getter<TInstance, TValue> (type, name);
             if (get == null) {
                 var missingGet = Bind<Func<TInstance, TValue>> (null, name);
                 var missingSet = Stub<Action<TInstance, TValue>> (name);
                 return new Field<TInstance, TValue> (missingGet, missingSet);
             }
-            var set = Bind (Accessor.ReadOnlySetter<TInstance, TValue> (type, name), name);
+            var set = Bind (setter (type, name), name);
             return new Field<TInstance, TValue> (get, set);
         }
 
@@ -174,20 +165,20 @@ namespace KRPC.Utils
         /// </summary>
         public TDelegate Constructor<TDelegate> () where TDelegate : class
         {
-            var constructor = type == null ? null : Accessor.Constructor<TDelegate> (type);
-            return Bind (constructor, "constructor");
+            return Bind (Accessor.Constructor<TDelegate> (type), "constructor");
         }
 
         T Bind<T> (T value, string name) where T : class
         {
             if (value != null)
                 return value;
+            var error = new ModMemberMissingException (mod, Member (name));
             if (required)
-                throw new ModMemberMissingException (mod, Member (name));
+                throw error;
             if (type != null) {
                 if (missing != null)
-                    missing.Add (Member (name));
-                Logger.WriteLine (Message (name), Logger.Severity.Warning);
+                    missing.Add (error.Member);
+                Logger.WriteLine (error.Message, Logger.Severity.Warning);
             }
             return Stub<T> (name);
         }
@@ -198,17 +189,12 @@ namespace KRPC.Utils
                 .GetConstructor (new [] { typeof (string), typeof (string) });
             var exception = Expression.New (constructor,
                 Expression.Constant (mod), Expression.Constant (Member (name)));
-            return (T)(object)Accessor.Missing (typeof (T), Message (name), exception);
+            return (T)(object)Accessor.Missing (typeof (T), exception);
         }
 
         string Member (string name)
         {
             return typeName == null ? name : typeName + (name == "constructor" ? " " : ".") + name;
-        }
-
-        string Message (string name)
-        {
-            return ModMemberMissingException.MessageFor (mod, Member (name));
         }
     }
 }

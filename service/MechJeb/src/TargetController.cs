@@ -1,7 +1,7 @@
 using System;
+using KRPC.Mods;
 using KRPC.Service.Attributes;
 using KRPC.SpaceCenter.ExtensionMethods;
-using KRPC.Utils;
 using Tuple3 = System.Tuple<double, double, double>;
 
 namespace KRPC.MechJeb

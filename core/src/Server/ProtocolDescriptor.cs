@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using KRPC.Utils;
@@ -111,6 +112,20 @@ namespace KRPC.Server
                 return null;
             var origins = AllowedOrigins (settings);
             return origins.None ? NoOriginsText : origins.ToString ();
+        }
+
+        /// <summary>
+        /// Log a warning for an invalid allowed origins setting of the named server.
+        /// </summary>
+        internal void LogInvalidAllowedOrigins (string server, IDictionary<string, string> settings)
+        {
+            if (AllowedOriginsKey == null)
+                return;
+            try {
+                new KRPC.Server.AllowedOrigins (Value (settings, AllowedOriginsKey));
+            } catch (ArgumentException e) {
+                Logger.WriteLine ("Server '" + server + "' has invalid allowed origins, allowing none: " + e.Message, Logger.Severity.Warning);
+            }
         }
 
         /// <summary>

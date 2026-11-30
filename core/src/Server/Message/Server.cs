@@ -52,8 +52,8 @@ namespace KRPC.Server.Message
         protected Server (IServer<IByteStream> innerServer)
         {
             InnerServer = innerServer;
-            InnerServer.OnStarted += (s, e) => EventHandlerExtensions.Invoke (OnStarted, this);
-            InnerServer.OnStopped += (s, e) => EventHandlerExtensions.Invoke (OnStopped, this);
+            InnerServer.OnStarted += (s, e) => OnStarted?.Invoke (this, EventArgs.Empty);
+            InnerServer.OnStopped += (s, e) => OnStopped?.Invoke (this, EventArgs.Empty);
             InnerServer.OnClientConnected += (s, e) => connections [e.Client] = CreateConnection (e.Client);
             InnerServer.OnClientDisconnected += HandleClientDisconnected;
         }
@@ -197,7 +197,7 @@ namespace KRPC.Server.Message
 
         internal void SessionStarted (Client client)
         {
-            EventHandlerExtensions.Invoke (OnClientConnected, this, new ClientConnectedEventArgs<IMessageStream> (client));
+            OnClientConnected?.Invoke (this, new ClientConnectedEventArgs<IMessageStream> (client));
         }
 
         /// <summary>
@@ -216,7 +216,7 @@ namespace KRPC.Server.Message
             var ended = endedSessions.ToArray ();
             endedSessions.Clear ();
             foreach (var client in ended)
-                EventHandlerExtensions.Invoke (OnClientDisconnected, this, new ClientDisconnectedEventArgs<IMessageStream> (client));
+                OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs<IMessageStream> (client));
         }
 
         void HandleClientDisconnected (object sender, ClientEventArgs<IByteStream> args)

@@ -87,7 +87,7 @@ namespace KRPC.Server.SerialIO
                 throw new ServerException(exn.GetType() + ": " + exn.Message, exn);
             }
             Logger.WriteLine ("SerialIO.Server: started successfully", Logger.Severity.Debug);
-            EventHandlerExtensions.Invoke (OnStarted, this);
+            OnStarted?.Invoke (this, EventArgs.Empty);
         }
 
         /// <summary>
@@ -100,7 +100,7 @@ namespace KRPC.Server.SerialIO
             Logger.WriteLine ("SerialIO.Server: stop requested", Logger.Severity.Debug);
             Close ();
             Logger.WriteLine ("SerialIO.Server: stopped successfully", Logger.Severity.Debug);
-            EventHandlerExtensions.Invoke (OnStopped, this);
+            OnStopped?.Invoke (this, EventArgs.Empty);
         }
 
         void Close ()
@@ -135,7 +135,7 @@ namespace KRPC.Server.SerialIO
                         "SerialIO.Server[" + Address + "]: client connected",
                         Logger.Severity.Debug);
                     client = new ByteClient (port);
-                    EventHandlerExtensions.Invoke (OnClientConnected, this, new ClientConnectedEventArgs<IByteStream> (client));
+                    OnClientConnected?.Invoke (this, new ClientConnectedEventArgs<IByteStream> (client));
                     return;
                 }
             } catch (IOException) {
@@ -260,7 +260,7 @@ namespace KRPC.Server.SerialIO
             closedClientsBytesWritten += stream.BytesWritten;
             _client.Close ();
             if (!noEvent)
-                EventHandlerExtensions.Invoke (OnClientDisconnected, this, new ClientDisconnectedEventArgs<IByteStream> (_client));
+                OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs<IByteStream> (_client));
             Logger.WriteLine ("SerialIO.Server: connection from " + label + " closed", Logger.Severity.Debug);
         }
     }

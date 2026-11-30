@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using KRPC.Utils;
 
-namespace KRPC
+namespace KRPC.Scheduling
 {
     /// <summary>
     /// Whether, and how long, the server waits for a client's next call. It keeps the client's

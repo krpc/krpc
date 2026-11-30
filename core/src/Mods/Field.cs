@@ -1,6 +1,8 @@
 using System;
+using KRPC.Mods;
+using KRPC.Utils;
 
-namespace KRPC.Utils
+namespace KRPC.Mods
 {
     /// <summary>
     /// A getter and setter for a field or property, from <see cref="Accessor"/>.

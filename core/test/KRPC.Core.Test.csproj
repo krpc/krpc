@@ -23,13 +23,15 @@
     <Compile Include="$(bazel-bin)\core\TestAssemblyInfo.cs">
       <Link>TestAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="CallWaitTest.cs" />
     <Compile Include="CallWaitUpdateTest.cs" />
     <Compile Include="ConfigurationTest.cs" />
     <Compile Include="CoreTest.cs" />
-    <Compile Include="FrameBudgetTest.cs" />
+    <Compile Include="Mods\MemberBinderTest.cs" />
+    <Compile Include="Mods\ModAPITest.cs" />
     <Compile Include="PinnedUpdateTime.cs" />
     <Compile Include="PipeliningTest.cs" />
+    <Compile Include="Scheduling\CallWaitTest.cs" />
+    <Compile Include="Scheduling\FrameBudgetTest.cs" />
     <Compile Include="ScriptedClient.cs" />
     <Compile Include="Service\FunctionStreamTest.cs" />
     <Compile Include="Service\KRPC\ExpressionTest.Collections.cs" />
@@ -85,6 +87,7 @@
     <Compile Include="Service\BrokenProceduresTest.cs" />
     <Compile Include="Service\ClassMethodHandlerTest.cs" />
     <Compile Include="Service\ClassStaticMethodHandlerTest.cs" />
+    <Compile Include="Service\DocumentationExtensionsTest.cs" />
     <Compile Include="Service\DocumentationUtilsTest.cs" />
     <Compile Include="Service\EnumerationsTest.cs" />
     <Compile Include="Service\EventStreamTest.cs" />
@@ -118,14 +121,11 @@
     <Compile Include="TestingTools.cs" />
     <Compile Include="Utils\AccessorTest.cs" />
     <Compile Include="Utils\DictionaryExtensionsTest.cs" />
-    <Compile Include="Utils\DocumentationExtensionsTest.cs" />
-    <Compile Include="Utils\DynamicBufferTest.cs" />
     <Compile Include="Utils\EquatableTest.cs" />
     <Compile Include="Utils\HashTest.cs" />
-    <Compile Include="Utils\MemberBinderTest.cs" />
-    <Compile Include="Utils\ModAPITest.cs" />
     <Compile Include="Utils\NamingTest.cs" />
     <Compile Include="Utils\ReflectionTest.cs" />
+    <Compile Include="Utils\TextTest.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Service\KRPC\" />

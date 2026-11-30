@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using KRPC.Mods;
 using KRPC.Utils;
 using UnityEngine;
 using Logger = KRPC.Utils.Logger;

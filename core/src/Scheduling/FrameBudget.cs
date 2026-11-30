@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using KRPC.Utils;
 
-namespace KRPC
+namespace KRPC.Scheduling
 {
     /// <summary>
     /// The time the server may spend in a frame: executing calls, waiting for them and

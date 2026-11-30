@@ -141,7 +141,7 @@ invocation, with no boxing.
    when the declaring type is only known at run time, such as a mod's subclass of a part module.
  * Each helper returns null when the member is missing or its type does not convert. Use the
    null to detect an optional member.
- * Bind a mod in a subclass of `KRPC.Utils.ModAPI`, one per integration. Its `Bind` sets static
+ * Bind a mod in a subclass of `KRPC.Mods.ModAPI`, one per integration. Its `Bind` sets static
    fields through a `ModBinder`, whose `Type` gives a `MemberBinder` per type. The server runs
    every `Bind` as the game starts. `[RequiresMod (typeof (T))]` on a service, class or member
    fails its calls while the integration is not available, or its `NotReady` gives a reason. A

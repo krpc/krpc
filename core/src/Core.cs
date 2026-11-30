@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using KRPC.Scheduling;
 using KRPC.Server;
 using KRPC.Service;
 using KRPC.Service.Messages;
@@ -122,7 +123,7 @@ namespace KRPC
             callWaits [client.Guid] = new CallWait ();
             streams [client] = new Dictionary<ulong, Service.Stream> ();
             cachedStreamUpdates [client] = new StreamUpdate ();
-            EventHandlerExtensions.Invoke (OnClientConnected, this, new ClientConnectedEventArgs (client));
+            OnClientConnected?.Invoke (this, new ClientConnectedEventArgs (client));
         }
 
         internal void ClientDisconnected (IClient<IMessageStream> client)
@@ -142,7 +143,7 @@ namespace KRPC
                 ReleaseTickHold ();
             clientOrder.Remove (client);
             callWaits.Remove (client.Guid);
-            EventHandlerExtensions.Invoke (OnClientDisconnected, this, new ClientDisconnectedEventArgs (client));
+            OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs (client));
         }
 
         /// <summary>
@@ -249,7 +250,7 @@ namespace KRPC
                 Logger.WriteLine ("Server '" + server.Name + "' started on " + server.Address);
                 Logger.WriteLine ("Server '" + server.Name + "' settings: " + SettingsText (server));
                 AnyRunning = true;
-                EventHandlerExtensions.Invoke (OnServerStarted, this, new ServerStartedEventArgs (server));
+                OnServerStarted?.Invoke (this, new ServerStartedEventArgs (server));
             };
             server.OnStopped += (s, e) => {
                 Logger.WriteLine ("Server '" + server.Name + "' stopped");
@@ -260,9 +261,9 @@ namespace KRPC
                     ObjectStore.Clear ();
                     Service.KRPC.Expression.ClearConstants ();
                 }
-                EventHandlerExtensions.Invoke (OnServerStopped, this, new ServerStoppedEventArgs (server));
+                OnServerStopped?.Invoke (this, new ServerStoppedEventArgs (server));
             };
-            server.OnClientRequestingConnection += (s, e) => EventHandlerExtensions.Invoke (OnClientRequestingConnection, this, e);
+            server.OnClientRequestingConnection += (s, e) => OnClientRequestingConnection?.Invoke (this, e);
         }
 
         /// <summary>
@@ -505,9 +506,9 @@ namespace KRPC
             // many times the poll loop runs. OnAfterCalls is raised before the stream update,
             // so that streams observe what the handlers did.
             ConfigureBudget ();
-            EventHandlerExtensions.Invoke (OnBeforeCalls, this);
+            OnBeforeCalls?.Invoke (this, EventArgs.Empty);
             UpdateRPCs (frameBudget.Allowance (frameSpent));
-            EventHandlerExtensions.Invoke (OnAfterCalls, this);
+            OnAfterCalls?.Invoke (this, EventArgs.Empty);
             UpdateStreams ();
             Updates++;
             UpdateTicks += Stopwatch.GetTimestamp () - updateStart;
@@ -1119,7 +1120,7 @@ namespace KRPC
                         CallWait callWait;
                         if (callWaits.TryGetValue (client.Guid, out callWait))
                             callWait.RequestArrived (request.Arrived != 0 ? request.Arrived : Stopwatch.GetTimestamp ());
-                        EventHandlerExtensions.Invoke (OnClientActivity, this, new ClientActivityEventArgs (client));
+                        OnClientActivity?.Invoke (this, new ClientActivityEventArgs (client));
                         rpcContinuations.Add (new RequestContinuation (client, request));
                     }
                 } catch (System.Exception e) {

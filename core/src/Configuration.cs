@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Linq;
 using KRPC.Server;
 using KRPC.Utils;
-using Logger = KRPC.Utils.Logger;
 
 namespace KRPC
 {
@@ -156,7 +155,7 @@ namespace KRPC
             public string Protocol { get; set; }
 
             /// <summary>
-            /// Additional configration settings, specific to the protocol.
+            /// Additional configuration settings, specific to the protocol.
             /// </summary>
             public IDictionary<string, string> Settings { get; set; }
 
@@ -213,13 +212,7 @@ namespace KRPC
                 var descriptor = Descriptor;
                 if (descriptor == null)
                     throw new InvalidOperationException ("The protocol " + Protocol + " is not available");
-                if (descriptor.AllowedOriginsKey != null) {
-                    try {
-                        new AllowedOrigins (descriptor.Value (Settings, descriptor.AllowedOriginsKey));
-                    } catch (ArgumentException e) {
-                        Logger.WriteLine ("Server '" + Name + "' has invalid allowed origins, allowing none: " + e.Message, Logger.Severity.Warning);
-                    }
-                }
+                descriptor.LogInvalidAllowedOrigins (Name, Settings);
                 return new KRPC.Server.Server (Id, Protocol, Name, descriptor.Create (Settings));
             }
         }
@@ -282,10 +275,7 @@ namespace KRPC
         /// </summary>
         public Server GetServer (Guid id)
         {
-            foreach (var server in servers)
-                if (server.Id == id)
-                    return server;
-            throw new KeyNotFoundException ();
+            return servers [IndexOf (id)];
         }
 
         /// <summary>
@@ -293,13 +283,7 @@ namespace KRPC
         /// </summary>
         public void ReplaceServer (Server newServer)
         {
-            for (var i = 0; i < servers.Count; i++) {
-                if (servers [i].Id == newServer.Id) {
-                    servers [i] = newServer;
-                    return;
-                }
-            }
-            throw new KeyNotFoundException ();
+            servers [IndexOf (newServer.Id)] = newServer;
         }
 
         /// <summary>
@@ -307,13 +291,15 @@ namespace KRPC
         /// </summary>
         public void RemoveServer (Guid id)
         {
-            for (var i = 0; i < servers.Count; i++) {
-                if (servers [i].Id == id) {
-                    servers.RemoveAt (i);
-                    ExpandedServers.Remove (id);
-                    return;
-                }
-            }
+            servers.RemoveAt (IndexOf (id));
+            ExpandedServers.Remove (id);
+        }
+
+        int IndexOf (Guid id)
+        {
+            for (var i = 0; i < servers.Count; i++)
+                if (servers [i].Id == id)
+                    return i;
             throw new KeyNotFoundException ();
         }
 
@@ -510,13 +496,13 @@ namespace KRPC
         public uint MaxCallWait { get; set; }
 
         /// <summary>
-        /// How long a client may hold the game on one physics tick before the server takes
-        /// the tick back
+        /// How long a client may hold the game on one physics tick, in microseconds, before the
+        /// server ends the hold
         /// </summary>
         public uint TickHoldTimeout { get; set; }
 
         /// <summary>
-        /// Whether debug logging is enable
+        /// Whether debug logging is enabled
         /// </summary>
         public bool DebugLogging {
             get { return Logger.Level == Logger.Severity.Debug; }

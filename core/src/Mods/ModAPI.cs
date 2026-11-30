@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reflection;
+using KRPC.Mods;
 using KRPC.Service;
+using KRPC.Utils;
 
-namespace KRPC.Utils
+namespace KRPC.Mods
 {
     /// <summary>
     /// The integration of one mod. A subclass binds the mod's members in <see cref="Bind"/>, and
@@ -36,7 +38,7 @@ namespace KRPC.Utils
         /// <summary>
         /// The name of the mod's main assembly.
         /// </summary>
-        public string AssemblyName { get; private set; }
+        internal string AssemblyName { get; private set; }
 
         /// <summary>
         /// Whether the game has loaded the mod's main assembly, whether or not the integration
@@ -207,10 +209,10 @@ namespace KRPC.Utils
             try {
                 Bind (new ModBinder (Name, main.Assembly, others, missingMembers));
             } catch (ModTypeMissingException exn) {
-                Fail ("type " + exn.Type + " is not available in the installed version");
+                Fail (exn.Reason);
                 return;
             } catch (ModMemberMissingException exn) {
-                Fail (exn.Member + " is not available in the installed version");
+                Fail (exn.Reason);
                 return;
             } catch (Exception exn) {
                 // A bug in the integration, logged with its stack trace

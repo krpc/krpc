@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using KRPC.Utils;
+using KRPC.Mods;
 
 namespace KRPC.SpaceCenter.ExternalAPI
 {

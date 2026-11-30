@@ -1,7 +1,7 @@
 using System;
+using KRPC.Mods;
 using KRPC.Service;
 using KRPC.Service.Messages;
-using KRPC.Utils;
 using NUnit.Framework;
 using Expression = KRPC.Service.KRPC.Expression;
 using LinqExpression = System.Linq.Expressions.Expression;
@@ -149,7 +149,7 @@ namespace KRPC.Test.Service
             var error = Assert.Throws<ServiceException> (
                 () => TypeUtils.GetRequiredMod (typeof (InvalidRequiresMod).GetMethod ("NotAModAPI"), null));
             Assert.AreEqual (
-                "RequiresMod on Void NotAModAPI() names System.String, which is not a subclass of KRPC.Utils.ModAPI",
+                "RequiresMod on Void NotAModAPI() names System.String, which is not a subclass of KRPC.Mods.ModAPI",
                 error.Message);
         }
 

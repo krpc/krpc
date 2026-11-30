@@ -109,7 +109,7 @@ namespace KRPC.Server
                 listener = null;
                 throw new ServerException ("Failed to start server, timed out waiting for the listener to start");
             }
-            EventHandlerExtensions.Invoke (OnStarted, this);
+            OnStarted?.Invoke (this, EventArgs.Empty);
             Logger.WriteLine (logName + ": started successfully", Logger.Severity.Debug);
             Logger.WriteLine (logName + ": listening on " + Address, Logger.Severity.Debug);
         }
@@ -139,7 +139,7 @@ namespace KRPC.Server
             Stopped ();
             running = false;
             Logger.WriteLine (logName + ": stopped successfully", Logger.Severity.Debug);
-            EventHandlerExtensions.Invoke (OnStopped, this);
+            OnStopped?.Invoke (this, EventArgs.Empty);
         }
 
         /// <summary>
@@ -163,7 +163,7 @@ namespace KRPC.Server
             foreach (var client in adding) {
                 Logger.WriteLine (logName + ": connection from " + client.Label () + " accepted", Logger.Severity.Debug);
                 clients.Add (client);
-                EventHandlerExtensions.Invoke (OnClientConnected, this, new ClientConnectedEventArgs<IByteStream> (client));
+                OnClientConnected?.Invoke (this, new ClientConnectedEventArgs<IByteStream> (client));
             }
             adding.Clear ();
         }
@@ -253,7 +253,7 @@ namespace KRPC.Server
             closedClientsBytesWritten += client.Stream.BytesWritten;
             client.Close ();
             if (!noEvent)
-                EventHandlerExtensions.Invoke (OnClientDisconnected, this, new ClientDisconnectedEventArgs<IByteStream> (client));
+                OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs<IByteStream> (client));
             Logger.WriteLine (logName + ": connection from " + label + " closed", Logger.Severity.Debug);
         }
     }

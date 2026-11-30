@@ -1,4 +1,6 @@
 using System;
+using System.Linq.Expressions;
+using KRPC.Mods;
 using KRPC.Utils;
 using NUnit.Framework;
 
@@ -388,32 +390,32 @@ namespace KRPC.Test.Utils
             Assert.IsNull (Accessor.Setter<object, int> (null, "number"));
             Assert.IsNull (Accessor.StaticGetter<string> (null, "label"));
             Assert.IsNull (Accessor.Method<Func<object, string>> (null, "Describe"));
-            Assert.IsNull (Accessor.MemberType (null, "number"));
+            Assert.IsNull (Accessor.StaticSetter<string> (null, "label"));
+            Assert.IsNull (Accessor.ReadOnlySetter<object, int> (null, "number"));
+            Assert.IsNull (Accessor.Constructor<Func<object>> (null));
         }
 
-        [Test]
-        public void MemberType ()
+        static T Missing<T> () where T : class
         {
-            Assert.AreEqual (typeof (int), Accessor.MemberType (typeof (Derived), "number"));
-            Assert.AreEqual (typeof (double), Accessor.MemberType (typeof (Base), "Ratio"));
-            Assert.AreEqual (typeof (string), Accessor.MemberType (typeof (Base), "label"));
-            Assert.IsNull (Accessor.MemberType (typeof (Base), "missing"));
+            return (T)(object)Accessor.Missing (typeof (T), Expression.New (
+                typeof (MissingMemberException).GetConstructor (new [] { typeof (string) }),
+                Expression.Constant ("gone")));
         }
 
         [Test]
         public void MissingThrows ()
         {
-            var get = Accessor.Missing<Func<Base, int>> ("gone");
+            var get = Missing<Func<Base, int>> ();
             var error = Assert.Throws<MissingMemberException> (() => get (new Base ()));
             Assert.AreEqual ("gone", error.Message);
-            var set = Accessor.Missing<Action<Base, int>> ("gone");
+            var set = Missing<Action<Base, int>> ();
             Assert.Throws<MissingMemberException> (() => set (new Base (), 1));
         }
 
         [Test]
         public void MissingOutParameters ()
         {
-            var split = Accessor.Missing<SplitDelegate> ("gone");
+            var split = Missing<SplitDelegate> ();
             int half, rest;
             Assert.Throws<MissingMemberException> (() => split (5, out half, out rest));
         }
@@ -421,14 +423,14 @@ namespace KRPC.Test.Utils
         [Test]
         public void MissingNotADelegate ()
         {
-            Assert.Throws<ArgumentException> (() => Accessor.Missing (typeof (int), "gone"));
+            Assert.Throws<ArgumentException> (() => Accessor.Missing (typeof (int), Expression.New (typeof (Exception))));
         }
 
         [Test]
         public void IsMissing ()
         {
             Assert.IsTrue (Accessor.IsMissing (null));
-            Assert.IsTrue (Accessor.IsMissing (Accessor.Missing<Func<Base, int>> ("gone")));
+            Assert.IsTrue (Accessor.IsMissing (Missing<Func<Base, int>> ()));
             Assert.IsFalse (Accessor.IsMissing (Accessor.Getter<Base, int> ("number")));
         }
     }

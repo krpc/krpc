@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using KRPC.Mods;
+using KRPC.Utils;
 
-namespace KRPC.Utils
+namespace KRPC.Mods
 {
     /// <summary>
     /// Binds to the members of a mod by reflection, for <see cref="ModAPI.Bind"/>. Gives a
@@ -28,12 +30,12 @@ namespace KRPC.Utils
         /// <summary>
         /// The name of the mod, used in the log and in the messages of missing members.
         /// </summary>
-        public string Name { get; private set; }
+        internal string Name { get; private set; }
 
         /// <summary>
         /// The mod's main assembly.
         /// </summary>
-        public Assembly Assembly { get; private set; }
+        internal Assembly Assembly { get; private set; }
 
         /// <summary>
         /// A binder whose types are required. A type that is not found throws a
@@ -54,11 +56,11 @@ namespace KRPC.Utils
             var name = fullName.Substring (fullName.LastIndexOfAny (new [] { '.', '+' }) + 1);
             if (type != null)
                 return new MemberBinder (Name, type, type.Name, missing, false);
+            var error = new ModTypeMissingException (Name, name);
             if (required)
-                throw new ModTypeMissingException (Name, name);
+                throw error;
             missing.Add (name);
-            Logger.WriteLine (Name + ": type " + name + " is not available in the installed version",
-                Logger.Severity.Warning);
+            Logger.WriteLine (error.Message, Logger.Severity.Warning);
             return new MemberBinder (Name, null, name, missing, false);
         }
 

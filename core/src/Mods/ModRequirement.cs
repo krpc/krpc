@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using KRPC.Mods;
 
-namespace KRPC.Utils
+namespace KRPC.Mods
 {
     /// <summary>
     /// The mod integrations a procedure requires: a list of alternatives, any one of which will
@@ -19,7 +20,7 @@ namespace KRPC.Utils
         /// The alternatives, any one of which will do. Each lists integrations that must all be
         /// available.
         /// </summary>
-        public IList<IList<ModAPI>> Alternatives { get; private set; }
+        internal IList<IList<ModAPI>> Alternatives { get; private set; }
 
         /// <summary>
         /// Throws an exception if no alternative has all of its integrations available and

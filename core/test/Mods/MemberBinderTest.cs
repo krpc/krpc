@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using KRPC.Mods;
+using KRPC.Test.Utils;
 using KRPC.Utils;
 using NUnit.Framework;
 
-namespace KRPC.Test.Utils
+namespace KRPC.Test.Mods
 {
     [TestFixture]
     public class MemberBinderTest
@@ -114,7 +116,7 @@ namespace KRPC.Test.Utils
         [Test]
         public void MissingType ()
         {
-            var bind = new MemberBinder ("Mod", "Gone");
+            var bind = new MemberBinder ("Mod", null, "Gone", null, false);
             var get = bind.Getter<object, int> ("number");
             var error = Assert.Throws<ModMemberMissingException> (() => get (new Base ()));
             Assert.AreEqual ("Mod: Gone.number is not available in the installed version", error.Message);

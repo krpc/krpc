@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Reflection;
+using KRPC.Mods;
+using KRPC.Utils;
 
-namespace KRPC.Utils
+namespace KRPC.Mods
 {
     /// <summary>
     /// The assemblies a game has loaded, where <see cref="ModAPI"/> looks for each mod.
