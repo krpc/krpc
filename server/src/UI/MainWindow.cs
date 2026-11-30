@@ -239,7 +239,7 @@ namespace KRPC.UI
                 Resized = true;
                 foreach (var server in core.Servers)
                     if (server.Running == running)
-                        EventHandlerExtensions.Invoke(running ? OnStopServerPressed : OnStartServerPressed, this, new ServerEventArgs(server));
+                        (running ? OnStopServerPressed : OnStartServerPressed)?.Invoke(this, new ServerEventArgs(server));
             }
             GUI.enabled = true;
         }
@@ -270,7 +270,7 @@ namespace KRPC.UI
             if (GUILayout.Button(running ? stopServerText : startServerText, buttonStyle)) {
                 Errors.Remove(server.Id);
                 Resized = true;
-                EventHandlerExtensions.Invoke(running ? OnStopServerPressed : OnStartServerPressed, this, new ServerEventArgs(server));
+                (running ? OnStopServerPressed : OnStartServerPressed)?.Invoke(this, new ServerEventArgs(server));
             }
             GUI.enabled = !running;
             if (GUILayout.Button(editingServer ? saveServerText : editServerText, buttonStyle))

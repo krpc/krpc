@@ -112,7 +112,7 @@ namespace KRPC.KSA.Grpc
                 throw new ServerException (e.Message);
             }
             Logger.WriteLine ("gRPC server listening on " + Address + ", " + methods.Count + " methods");
-            EventHandlerExtensions.Invoke (OnStarted, this);
+            OnStarted?.Invoke (this, EventArgs.Empty);
         }
 
         /// <summary>
@@ -130,7 +130,7 @@ namespace KRPC.KSA.Grpc
             pending.Clear ();
             foreach (var client in new List<GrpcClient> (clients.Values))
                 Disconnected (client);
-            EventHandlerExtensions.Invoke (OnStopped, this);
+            OnStopped?.Invoke (this, EventArgs.Empty);
         }
 
         /// <summary>
@@ -169,7 +169,7 @@ namespace KRPC.KSA.Grpc
             if (args.Request.ShouldAllow) {
                 clients [client.Guid] = client;
                 client.Allow ();
-                EventHandlerExtensions.Invoke (OnClientConnected, this, new ClientConnectedEventArgs<IMessageStream> (client));
+                OnClientConnected?.Invoke (this, new ClientConnectedEventArgs<IMessageStream> (client));
                 return true;
             }
             if (args.Request.ShouldDeny) {
@@ -185,7 +185,7 @@ namespace KRPC.KSA.Grpc
             clients.Remove (client.Guid);
             closedBytesRead += client.GrpcStream.BytesRead;
             closedBytesWritten += client.GrpcStream.BytesWritten;
-            EventHandlerExtensions.Invoke (OnClientDisconnected, this, new ClientDisconnectedEventArgs<IMessageStream> (client));
+            OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs<IMessageStream> (client));
         }
 
         /// <summary>

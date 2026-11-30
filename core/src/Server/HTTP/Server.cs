@@ -97,8 +97,8 @@ namespace KRPC.Server.HTTP
         {
             tcpServer = server;
             allowedOrigins = origins ?? new AllowedOrigins (null);
-            tcpServer.OnStarted += (s, e) => EventHandlerExtensions.Invoke (OnStarted, this);
-            tcpServer.OnStopped += (s, e) => EventHandlerExtensions.Invoke (OnStopped, this);
+            tcpServer.OnStarted += (s, e) => OnStarted?.Invoke (this, EventArgs.Empty);
+            tcpServer.OnStopped += (s, e) => OnStopped?.Invoke (this, EventArgs.Empty);
             tcpServer.OnClientConnected += (s, e) => connections [e.Client] = new Connection (e.Client);
             tcpServer.OnClientDisconnected += (s, e) => connections.Remove (e.Client);
         }
@@ -121,7 +121,7 @@ namespace KRPC.Server.HTTP
         {
             if (sessionStarted) {
                 sessionStarted = false;
-                EventHandlerExtensions.Invoke (OnClientDisconnected, this, new ClientDisconnectedEventArgs<IMessageStream> (session));
+                OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs<IMessageStream> (session));
             }
             if (session != null)
                 session.Stream.End ();
@@ -139,7 +139,7 @@ namespace KRPC.Server.HTTP
                 return;
             if (!sessionStarted) {
                 sessionStarted = true;
-                EventHandlerExtensions.Invoke (OnClientConnected, this, new ClientConnectedEventArgs<IMessageStream> (session));
+                OnClientConnected?.Invoke (this, new ClientConnectedEventArgs<IMessageStream> (session));
             }
             ReadConnections ();
         }

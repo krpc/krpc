@@ -32,9 +32,9 @@ namespace KRPC.UI
             get { return visible; }
             set {
                 if (!visible && value)
-                    EventHandlerExtensions.Invoke (OnShow, this);
+                    OnShow?.Invoke (this, EventArgs.Empty);
                 if (visible && !value)
-                    EventHandlerExtensions.Invoke (OnHide, this);
+                    OnHide?.Invoke (this, EventArgs.Empty);
                 visible = value;
             }
         }
@@ -50,7 +50,7 @@ namespace KRPC.UI
             set {
                 ConstrainToScreen (ref value);
                 if (position != value)
-                    EventHandlerExtensions.Invoke (OnMoved, this, new MovedEventArgs (value));
+                    OnMoved?.Invoke (this, new MovedEventArgs (value));
                 position = value;
             }
         }
@@ -111,7 +111,7 @@ namespace KRPC.UI
                 if (newPosition != Position) {
                     if (!moving) {
                         moving = true;
-                        EventHandlerExtensions.Invoke(OnStartMoving, this, new MovedEventArgs(Position));
+                        OnStartMoving?.Invoke(this, new MovedEventArgs(Position));
                     }
                     movingCounter = 0;
                 }
@@ -120,7 +120,7 @@ namespace KRPC.UI
             if (moving) {
                 if (movingCounter > 50) {
                     moving = false;
-                    EventHandlerExtensions.Invoke(OnFinishMoving, this, new MovedEventArgs(Position));
+                    OnFinishMoving?.Invoke(this, new MovedEventArgs(Position));
                 }
                 movingCounter++;
             }

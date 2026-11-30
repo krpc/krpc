@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KRPC.Service.Messages;
-using KRPC.Utils;
 
 namespace KRPC.Server
 {
@@ -54,9 +53,9 @@ namespace KRPC.Server
             InnerServer = innerServer;
 
             // Tie events to underlying server
-            InnerServer.OnStarted += (s, e) => EventHandlerExtensions.Invoke (OnStarted, this);
-            InnerServer.OnStopped += (s, e) => EventHandlerExtensions.Invoke (OnStopped, this);
-            InnerServer.OnClientRequestingConnection += (s, e) => EventHandlerExtensions.Invoke (OnClientRequestingConnection, s, e);
+            InnerServer.OnStarted += (s, e) => OnStarted?.Invoke (this, EventArgs.Empty);
+            InnerServer.OnStopped += (s, e) => OnStopped?.Invoke (this, EventArgs.Empty);
+            InnerServer.OnClientRequestingConnection += (s, e) => OnClientRequestingConnection?.Invoke (s, e);
 
             // Add/remove clients from the scheduler
             InnerServer.OnClientConnected += (s, e) => Core.Instance.ClientConnected (e.Client);
