@@ -127,5 +127,49 @@ namespace KRPC.Test.Server.HttpProtocol
             var data = Encoding.ASCII.GetBytes (start + new string ('a', HttpRequest.MaxHeaderBytes - start.Length) + "\r\n\r");
             Assert.IsNull (HttpRequest.Read (data, 0, data.Length));
         }
+
+        static HttpRequest WithBody (string header, string rest, out byte[] data)
+        {
+            data = Encoding.ASCII.GetBytes (header + "\r\n\r\n" + rest);
+            return HttpRequest.Read (data, 0, data.Length);
+        }
+
+        [Test]
+        public void Body ()
+        {
+            byte[] data;
+            var request = WithBody ("POST / HTTP/1.1\r\nContent-Length: 4", "bodyafter", out data);
+            Assert.IsTrue (request.ReadBody (data, 0, data.Length));
+            Assert.AreEqual ("body", Encoding.ASCII.GetString (request.Body));
+        }
+
+        [Test]
+        public void NoBody ()
+        {
+            byte[] data;
+            var request = WithBody ("GET / HTTP/1.1", "next", out data);
+            Assert.IsTrue (request.ReadBody (data, 0, data.Length));
+            Assert.AreEqual (0, request.Body.Length);
+        }
+
+        [Test]
+        public void BodyNotArrived ()
+        {
+            byte[] data;
+            var request = WithBody ("POST / HTTP/1.1\r\nContent-Length: 10", "part", out data);
+            Assert.IsFalse (request.ReadBody (data, 0, data.Length));
+            Assert.IsNull (request.Body);
+        }
+
+        [TestCase ("Transfer-Encoding: chunked", 501)]
+        [TestCase ("Content-Length: x", 400)]
+        [TestCase ("Content-Length: -1", 400)]
+        [TestCase ("Content-Length: 16777217", 413)]
+        public void BodyRefused (string field, int status)
+        {
+            byte[] data;
+            var request = WithBody ("POST / HTTP/1.1\r\n" + field, string.Empty, out data);
+            Assert.AreEqual (status, Assert.Throws<RequestException> (() => request.ReadBody (data, 0, data.Length)).Status);
+        }
     }
 }

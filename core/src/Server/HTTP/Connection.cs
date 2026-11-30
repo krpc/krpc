@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using KRPC.Server.HttpProtocol;
 using KRPC.Utils;
 
@@ -12,8 +11,6 @@ namespace KRPC.Server.HTTP
     /// </summary>
     sealed class Connection
     {
-        internal const int MaxBodyBytes = 16 * 1024 * 1024;
-
         readonly IClient<IByteStream> client;
         byte[] buffer = new byte [4096];
         int length;
@@ -68,17 +65,7 @@ namespace KRPC.Server.HTTP
             var request = HttpRequest.Read (buffer, 0, length);
             if (request == null)
                 return null;
-            if (request.Headers.ContainsKey ("transfer-encoding"))
-                throw new RequestException (501, "Transfer-Encoding is not supported, send Content-Length");
-            var bodyLength = 0;
-            var contentLength = request.Header ("content-length");
-            if (contentLength != null &&
-                !int.TryParse (contentLength, NumberStyles.None, CultureInfo.InvariantCulture, out bodyLength))
-                throw new RequestException (400, "Malformed Content-Length");
-            if (bodyLength > MaxBodyBytes)
-                throw new RequestException (413, "The request body is larger than " + MaxBodyBytes + " bytes");
-            var bodyStart = request.Length;
-            if (length < bodyStart + bodyLength) {
+            if (!request.ReadBody (buffer, 0, length)) {
                 var expect = request.Header ("expect");
                 if (!continued && slots.Count == 0 && expect != null &&
                     expect.Equals ("100-continue", StringComparison.OrdinalIgnoreCase)) {
@@ -88,9 +75,7 @@ namespace KRPC.Server.HTTP
                 return null;
             }
             continued = false;
-            request.Body = new byte [bodyLength];
-            Array.Copy (buffer, bodyStart, request.Body, 0, bodyLength);
-            Consume (bodyStart + bodyLength);
+            Consume (request.Length + request.Body.Length);
             return request;
         }
 
@@ -119,7 +104,7 @@ namespace KRPC.Server.HTTP
             while (stream.DataAvailable) {
                 if (length == buffer.Length) {
                     // Room for the largest request, and no more
-                    if (buffer.Length >= HttpRequest.MaxHeaderBytes + MaxBodyBytes + 4)
+                    if (buffer.Length >= HttpRequest.MaxHeaderBytes + HttpRequest.MaxBodyBytes + 4)
                         return;
                     Array.Resize (ref buffer, buffer.Length * 2);
                 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 
 namespace KRPC.Server.HttpProtocol
@@ -10,6 +11,7 @@ namespace KRPC.Server.HttpProtocol
     sealed class HttpRequest
     {
         internal const int MaxHeaderBytes = 16 * 1024;
+        internal const int MaxBodyBytes = 16 * 1024 * 1024;
 
         static readonly char[] lineBreaks = { '\r', '\n' };
 
@@ -62,9 +64,9 @@ namespace KRPC.Server.HttpProtocol
         public int Length { get; private set; }
 
         /// <summary>
-        /// The body, which the HTTP server reads after the header.
+        /// The body, once <see cref="ReadBody"/> has read it.
         /// </summary>
-        public byte[] Body { get; set; }
+        public byte[] Body { get; private set; }
 
         /// <summary>
         /// The value of a header field, or null if the request does not have it.
@@ -103,6 +105,29 @@ namespace KRPC.Server.HttpProtocol
             if (end > MaxHeaderBytes || (end < 0 && length >= MaxHeaderBytes + 4))
                 throw new RequestException (431, "The request header is larger than " + MaxHeaderBytes + " bytes");
             return end < 0 ? null : Parse (Encoding.ASCII.GetString (data, offset, end), end + 4);
+        }
+
+        /// <summary>
+        /// Read the body, its length given by Content-Length, from the data that starts with the
+        /// header. Returns whether all of it has arrived. Throws a <see cref="RequestException"/>
+        /// for a body framed in another way, or one larger than <see cref="MaxBodyBytes"/>.
+        /// </summary>
+        public bool ReadBody (byte[] data, int offset, int length)
+        {
+            if (Headers.ContainsKey ("transfer-encoding"))
+                throw new RequestException (501, "Transfer-Encoding is not supported, send Content-Length");
+            var bodyLength = 0;
+            var contentLength = Header ("content-length");
+            if (contentLength != null &&
+                !int.TryParse (contentLength, NumberStyles.None, CultureInfo.InvariantCulture, out bodyLength))
+                throw new RequestException (400, "Malformed Content-Length");
+            if (bodyLength > MaxBodyBytes)
+                throw new RequestException (413, "The request body is larger than " + MaxBodyBytes + " bytes");
+            if (length < Length + bodyLength)
+                return false;
+            Body = new byte [bodyLength];
+            Array.Copy (data, offset + Length, Body, 0, bodyLength);
+            return true;
         }
 
         static HttpRequest Parse (string header, int length)
