@@ -474,8 +474,7 @@ namespace KRPC.Server.HTTP
         static HttpResponse Response (RequestException exception, Connection.Slot slot)
         {
             var response = Response (exception.Status, ErrorBody (exception.Message), slot);
-            foreach (var header in exception.Headers)
-                response.AddHeader (header.Key, header.Value);
+            response.AddHeaders (exception.Headers);
             return response;
         }
 

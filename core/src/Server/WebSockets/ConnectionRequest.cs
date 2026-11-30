@@ -41,11 +41,11 @@ namespace KRPC.Server.WebSockets
         {
             // Check request line, and that each field is given once
             if (request.RepeatedField)
-                throw new RequestException (400, string.Empty);
+                throw new RequestException (400, "A header field is repeated.");
             if (request.Version != "HTTP/1.1")
-                throw new RequestException (505, string.Empty);
+                throw new RequestException (505, "Expected HTTP/1.1.");
             if (request.Path != "/")
-                throw new RequestException (404, string.Empty);
+                throw new RequestException (404, "Expected the path /.");
             if (!string.Equals (request.Method, "GET", StringComparison.OrdinalIgnoreCase))
                 throw new RequestException (405, "Expected a GET request.");
 
@@ -80,7 +80,7 @@ namespace KRPC.Server.WebSockets
             // Check version field
             var version = request.Values ("sec-websocket-version");
             if (version.Count != 1 || version [0] != "13") {
-                throw new RequestException (426, string.Empty) {
+                throw new RequestException (426, "Expected Sec-WebSocket-Version 13.") {
                     Headers = { new KeyValuePair<string, string> ("Sec-WebSocket-Version", "13") }
                 };
             }
@@ -94,10 +94,8 @@ namespace KRPC.Server.WebSockets
         public static HttpResponse Refusal (RequestException exception)
         {
             var response = new HttpResponse (exception.Status);
-            foreach (var header in exception.Headers)
-                response.AddHeader (header.Key, header.Value);
-            if (exception.Message.Length > 0)
-                response.Body = Encoding.ASCII.GetBytes (exception.Message);
+            response.AddHeaders (exception.Headers);
+            response.Body = Encoding.ASCII.GetBytes (exception.Message);
             return response;
         }
     }

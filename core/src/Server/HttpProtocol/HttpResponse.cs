@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
@@ -18,6 +19,12 @@ namespace KRPC.Server.HttpProtocol
         public void AddHeader (string name, string value)
         {
             head.Append (name).Append (": ").Append (value).Append ("\r\n");
+        }
+
+        public void AddHeaders (IEnumerable<KeyValuePair<string, string>> headers)
+        {
+            foreach (var header in headers)
+                AddHeader (header.Key, header.Value);
         }
 
         public byte[] Body { get; set; }

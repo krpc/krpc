@@ -506,7 +506,7 @@ namespace KRPC.Test.Server.WebSockets
                                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n" +
                                "Sec-WebSocket-Version: 13\r\n\r\n"
                            );
-            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nA header field is repeated.", response);
         }
 
         [Test]
@@ -534,7 +534,7 @@ namespace KRPC.Test.Server.WebSockets
                                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n" +
                                "Sec-WebSocket-Version: 13\r\n\r\n"
                            );
-            Assert.AreEqual ("HTTP/1.1 404 Not Found\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 404 Not Found\r\n\r\nExpected the path /.", response);
         }
 
         [Test]
@@ -683,7 +683,7 @@ namespace KRPC.Test.Server.WebSockets
                                "Connection: Upgrade\r\n" +
                                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\r\n"
                            );
-            Assert.AreEqual ("HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\n\r\nExpected Sec-WebSocket-Version 13.", response);
         }
 
         [Test]
@@ -697,14 +697,14 @@ namespace KRPC.Test.Server.WebSockets
                                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n" +
                                "Sec-WebSocket-Version: 12\r\n\r\n"
                            );
-            Assert.AreEqual ("HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\n\r\nExpected Sec-WebSocket-Version 13.", response);
         }
 
         [Test]
         public void InvalidConnectionRequestHttp10 ()
         {
             var response = CheckInvalidConnectionRequest (validRequest.Replace ("HTTP/1.1", "HTTP/1.0"));
-            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\nExpected HTTP/1.1.", response);
         }
 
         [Test]
