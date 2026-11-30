@@ -42,7 +42,7 @@ namespace KRPC.Server.WebSockets
         public ulong Length { get; private set; }
 
         /// <summary>
-        /// The length of the entire header in bytes. */
+        /// The length of the entire header in bytes.
         /// </summary>
         public int HeaderLength {
             get {

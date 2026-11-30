@@ -47,7 +47,7 @@ namespace KRPC.Server.WebSockets
         readonly MemoryStream fragmentsPayload = new MemoryStream ();
 
         /// <summary>
-        /// Position up to which the fragments payload has been verified as valid UTF8 (for text messages).
+        /// The position up to which a text message's fragments are valid UTF-8.
         /// </summary>
         int fragmentsVerifiedPosition;
 
@@ -160,8 +160,7 @@ namespace KRPC.Server.WebSockets
             return offset;
         }
 
-        // A web page on another site can open a connection to the server, and browsers apply
-        // no CORS to WebSockets, so the server checks the origin itself
+        // Browsers apply no CORS to WebSockets, so we check the origin of a web page
         void CheckOrigin (HttpRequest request)
         {
             IList<string> values;
@@ -318,7 +317,7 @@ namespace KRPC.Server.WebSockets
                     // Validate the contents as UTF8
                     if (frame.Header.Length > 2 && !Text.IsValidUTF8 (frame.Payload, 2, (int)frame.Header.Length - 2))
                         return Fail (Frame.Close (1002), "malformed UTF8 string");
-                    // Send close with copy of status and optional message
+                    // Send close with a copy of the status
                     WriteClose (Frame.Close (frame.Payload));
                 }
                 // Close connection with no reply if an undefined status is used

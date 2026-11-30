@@ -73,7 +73,7 @@ namespace KRPC.Server.HTTP
         }
 
         /// <summary>
-        /// Whether a class builds server side functions, which nothing runs over HTTP.
+        /// Whether a class builds server side functions, which the HTTP server cannot run.
         /// </summary>
         public static bool Excluded (string service, string name)
         {
@@ -124,7 +124,7 @@ namespace KRPC.Server.HTTP
             return ByteString.CopyFrom (bytes);
         }
 
-        // A value inside another value. A nullable one starts with a bool saying whether it is present
+        // A value inside another value. A nullable one starts with a presence bool
         ByteString EncodeItem (object value, Type type, string what)
         {
             if (value == null) {

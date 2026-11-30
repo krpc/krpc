@@ -19,7 +19,7 @@ namespace KRPC.Server.HTTP
         byte[] buffer = new byte [4096];
         int length;
         readonly Queue<Slot> slots = new Queue<Slot> ();
-        // Set once a response closes the connection, after which further requests are dropped
+        // Whether the connection takes no further requests, after a closing request or a failed send
         bool ended;
         // Whether the current request has been sent its 100 Continue
         bool continued;

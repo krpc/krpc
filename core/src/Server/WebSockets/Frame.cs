@@ -21,12 +21,12 @@ namespace KRPC.Server.WebSockets
         }
 
         /// <summary>
-        /// True if the payload length is less than the length indicated in the header, i.e. we have received only part of the payload.
+        /// Whether only part of the payload has been received.
         /// </summary>
         public bool IsPartial { get; private set; }
 
         /// <summary>
-        /// Lenghth of the frame (including header and payload) in bytes.
+        /// Length of the frame, its header and payload, in bytes.
         /// </summary>
         public int Length {
             get { return Header.HeaderLength + Payload.Length; }
@@ -109,7 +109,7 @@ namespace KRPC.Server.WebSockets
         }
 
         /// <summary>
-        /// A close frame with the status from another close frames payload.
+        /// A close frame with the status from another close frame's payload.
         /// </summary>
         public static Frame Close (byte[] payload)
         {
