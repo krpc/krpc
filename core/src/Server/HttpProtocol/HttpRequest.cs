@@ -1,0 +1,136 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace KRPC.Server.HttpProtocol
+{
+    /// <summary>
+    /// An HTTP request: its request line and header fields, and any body.
+    /// </summary>
+    sealed class HttpRequest
+    {
+        internal const int MaxHeaderBytes = 16 * 1024;
+
+        static readonly char[] lineBreaks = { '\r', '\n' };
+
+        HttpRequest (string method, string target, string version, IDictionary<string, string> headers, bool repeatedField, int length)
+        {
+            Method = method;
+            Target = target;
+            Version = version;
+            Headers = headers;
+            RepeatedField = repeatedField;
+            Length = length;
+        }
+
+        public string Method { get; private set; }
+
+        /// <summary>
+        /// The request target, the path and any query.
+        /// </summary>
+        public string Target { get; private set; }
+
+        /// <summary>
+        /// The path of the target, without the query.
+        /// </summary>
+        public string Path {
+            get {
+                var query = Target.IndexOf ('?');
+                return query < 0 ? Target : Target.Substring (0, query);
+            }
+        }
+
+        /// <summary>
+        /// The protocol version, <c>HTTP/1.1</c> or <c>HTTP/1.0</c>.
+        /// </summary>
+        public string Version { get; private set; }
+
+        /// <summary>
+        /// The header fields by their name in lower case. A repeated field holds its values
+        /// joined by ", ".
+        /// </summary>
+        public IDictionary<string, string> Headers { get; private set; }
+
+        /// <summary>
+        /// Whether a header field is given on more than one line.
+        /// </summary>
+        public bool RepeatedField { get; private set; }
+
+        /// <summary>
+        /// The length of the header in bytes, with the blank line that ends it.
+        /// </summary>
+        public int Length { get; private set; }
+
+        /// <summary>
+        /// The body, which the HTTP server reads after the header.
+        /// </summary>
+        public byte[] Body { get; set; }
+
+        /// <summary>
+        /// The value of a header field, or null if the request does not have it.
+        /// </summary>
+        public string Header (string name)
+        {
+            string value;
+            return Headers.TryGetValue (name, out value) ? value : null;
+        }
+
+        /// <summary>
+        /// Whether the connection stays open after the response.
+        /// </summary>
+        public bool KeepAlive {
+            get {
+                var connection = (Header ("connection") ?? string.Empty).ToLowerInvariant ();
+                return Version == "HTTP/1.1" ? !connection.Contains ("close") : connection.Contains ("keep-alive");
+            }
+        }
+
+        /// <summary>
+        /// The request whose header starts the data, or null if the blank line that ends the
+        /// header has not arrived. Throws a <see cref="RequestException"/> for a malformed
+        /// header, or one larger than <see cref="MaxHeaderBytes"/>.
+        /// </summary>
+        public static HttpRequest Read (byte[] data, int offset, int length)
+        {
+            var end = -1;
+            for (int i = offset; i + 3 < offset + length; i++) {
+                if (data [i] == '\r' && data [i + 1] == '\n' && data [i + 2] == '\r' && data [i + 3] == '\n') {
+                    end = i - offset;
+                    break;
+                }
+            }
+            // A header within the limit has its blank line within the first MaxHeaderBytes + 4 bytes
+            if (end > MaxHeaderBytes || (end < 0 && length >= MaxHeaderBytes + 4))
+                throw new RequestException (431, "The request header is larger than " + MaxHeaderBytes + " bytes");
+            return end < 0 ? null : Parse (Encoding.ASCII.GetString (data, offset, end), end + 4);
+        }
+
+        static HttpRequest Parse (string header, int length)
+        {
+            var lines = header.Split (new [] { "\r\n" }, StringSplitOptions.None);
+            var requestLine = lines [0].Split (' ');
+            if (requestLine.Length != 3 || requestLine [0].Length == 0 || !requestLine [1].StartsWith ("/", StringComparison.Ordinal))
+                throw new RequestException (400, "Malformed request line");
+            var version = requestLine [2];
+            if (version != "HTTP/1.1" && version != "HTTP/1.0")
+                throw new RequestException (505, "Unsupported version " + version);
+            var headers = new Dictionary<string, string> ();
+            var repeated = false;
+            for (int i = 1; i < lines.Length; i++) {
+                var colon = lines [i].IndexOf (':');
+                // A bare CR or LF would end the line early in a response header that echoes the value
+                if (colon <= 0 || lines [i].IndexOfAny (lineBreaks) >= 0)
+                    throw new RequestException (400, "Malformed header field");
+                var name = lines [i].Substring (0, colon).Trim ().ToLowerInvariant ();
+                var value = lines [i].Substring (colon + 1).Trim ();
+                string existing;
+                if (headers.TryGetValue (name, out existing)) {
+                    value = existing + ", " + value;
+                    repeated = true;
+                }
+                headers [name] = value;
+            }
+            return new HttpRequest (requestLine [0], requestLine [1], version, headers, repeated, length);
+        }
+    }
+}

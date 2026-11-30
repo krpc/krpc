@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Google.Protobuf;
+using KRPC.Server.HttpProtocol;
 using KRPC.Utils;
 using Type = KRPC.Schema.KRPC.Type;
 using TypeCode = KRPC.Schema.KRPC.Type.Types.TypeCode;

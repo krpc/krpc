@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Text;
+using KRPC.Server.HttpProtocol;
 using KRPC.Server.ProtocolBuffers;
 using KRPC.Service;
 using KRPC.Service.Messages;
@@ -277,10 +278,7 @@ namespace KRPC.Server.HTTP
         {
             var host = CheckHost (request);
             CheckOrigin (request, host, slot);
-            var path = request.Target;
-            var query = path.IndexOf ('?');
-            if (query >= 0)
-                path = path.Substring (0, query);
+            var path = request.Path;
             var fixedPath = path == "/" || path == "/openapi.json";
             if (request.Method == "OPTIONS") {
                 var methods = fixedPath ? "GET" : definitions.Routes.Methods (path);
@@ -483,62 +481,24 @@ namespace KRPC.Server.HTTP
         // A 204 has no Content-Length, as RFC 9110 forbids it
         static byte[] BuildResponse (int status, string body, Connection.Slot slot, IList<KeyValuePair<string, string>> headers = null)
         {
-            var payload = body == null ? new byte [0] : Encoding.UTF8.GetBytes (body + "\n");
-            var head = new StringBuilder ();
-            head.Append ("HTTP/1.1 ").Append (status.ToString (CultureInfo.InvariantCulture)).Append (' ').Append (Reason (status)).Append ("\r\n");
+            var response = new HttpResponse (status);
             if (body != null) {
-                head.Append ("Content-Type: application/json; charset=utf-8\r\n");
-                head.Append ("Content-Length: ").Append (payload.Length.ToString (CultureInfo.InvariantCulture)).Append ("\r\n");
+                response.Body = Encoding.UTF8.GetBytes (body + "\n");
+                response.AddHeader ("Content-Type", "application/json; charset=utf-8");
+                response.AddHeader ("Content-Length", response.Body.Length.ToString (CultureInfo.InvariantCulture));
             } else if (status != 204) {
-                head.Append ("Content-Length: 0\r\n");
+                response.AddHeader ("Content-Length", "0");
             }
             if (slot.Origin != null) {
-                head.Append ("Access-Control-Allow-Origin: ").Append (slot.Origin).Append ("\r\n");
-                head.Append ("Vary: Origin\r\n");
+                response.AddHeader ("Access-Control-Allow-Origin", slot.Origin);
+                response.AddHeader ("Vary", "Origin");
             }
             if (headers != null)
                 foreach (var header in headers)
-                    head.Append (header.Key).Append (": ").Append (header.Value).Append ("\r\n");
+                    response.AddHeader (header.Key, header.Value);
             if (slot.Close)
-                head.Append ("Connection: close\r\n");
-            head.Append ("\r\n");
-            var headBytes = Encoding.ASCII.GetBytes (head.ToString ());
-            var result = new byte [headBytes.Length + payload.Length];
-            headBytes.CopyTo (result, 0);
-            payload.CopyTo (result, headBytes.Length);
-            return result;
-        }
-
-        static string Reason (int status)
-        {
-            switch (status) {
-            case 200:
-                return "OK";
-            case 204:
-                return "No Content";
-            case 400:
-                return "Bad Request";
-            case 403:
-                return "Forbidden";
-            case 404:
-                return "Not Found";
-            case 405:
-                return "Method Not Allowed";
-            case 409:
-                return "Conflict";
-            case 413:
-                return "Content Too Large";
-            case 415:
-                return "Unsupported Media Type";
-            case 431:
-                return "Request Header Fields Too Large";
-            case 501:
-                return "Not Implemented";
-            case 505:
-                return "HTTP Version Not Supported";
-            default:
-                return "Internal Server Error";
-            }
+                response.AddHeader ("Connection", "close");
+            return response.ToBytes ();
         }
     }
 }

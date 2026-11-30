@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using KRPC.Schema.KRPC;
 using KRPC.Server.HTTP;
+using KRPC.Server.HttpProtocol;
 using NUnit.Framework;
 using TypeCode = KRPC.Schema.KRPC.Type.Types.TypeCode;
 

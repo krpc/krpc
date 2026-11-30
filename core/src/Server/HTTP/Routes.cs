@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using KRPC.Server.HttpProtocol;
 using KRPC.Service.Scanner;
 using KRPC.Utils;
 

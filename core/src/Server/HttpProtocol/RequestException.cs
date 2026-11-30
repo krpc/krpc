@@ -1,6 +1,6 @@
 using System;
 
-namespace KRPC.Server.HTTP
+namespace KRPC.Server.HttpProtocol
 {
     /// <summary>
     /// Thrown when an HTTP request cannot be carried out, with the status of the response.
