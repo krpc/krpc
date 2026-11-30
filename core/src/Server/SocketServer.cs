@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Net.Sockets;
 using System.Threading;
 using KRPC.Utils;
@@ -16,6 +17,8 @@ namespace KRPC.Server
         Thread listenerThread;
         bool running;
         volatile bool stopping;
+        // Set by the listener thread when it ends with no stop requested
+        volatile bool listenerFailed;
 
         // Clients the listener thread has accepted, for the next update to add
         readonly object acceptedLock = new object ();
@@ -59,11 +62,12 @@ namespace KRPC.Server
             }
             Logger.WriteLine (LogName + ": starting", Logger.Severity.Debug);
             stopping = false;
+            listenerFailed = false;
             try {
                 listener = Listen ();
             } catch (SocketException exn) {
                 throw StartFailed ("socket error '" + exn.SocketErrorCode + "': " + exn.Message);
-            } catch (System.IO.IOException exn) {
+            } catch (IOException exn) {
                 throw StartFailed (exn.Message);
             }
             running = true;
@@ -108,6 +112,11 @@ namespace KRPC.Server
         /// </summary>
         public override void Update ()
         {
+            // The server stops once its listener has failed, as no client can connect
+            if (listenerFailed) {
+                Stop ();
+                return;
+            }
             for (int i = ConnectedClients.Count - 1; i >= 0; i--) {
                 var client = ConnectedClients [i];
                 if (!client.Connected) {
@@ -146,7 +155,16 @@ namespace KRPC.Server
                 while (true) {
                     // Block until a client connects to the server
                     var socket = listener.Accept ();
-                    var client = Accepted (socket);
+                    SocketClient client;
+                    try {
+                        client = Accepted (socket);
+                    } catch (Exception e) {
+                        // A client that fails to set up, such as one that resets as it
+                        // connects, fails only its own connection
+                        Logger.WriteLine (LogName + ".Listener: failed to accept a client: " + e.Message, Logger.Severity.Warning);
+                        socket.Close ();
+                        continue;
+                    }
                     Logger.WriteLine (LogName + ".Listener: client connected (" + client.Address + ")", Logger.Severity.Debug);
                     lock (acceptedLock)
                         accepted.Add (client);
@@ -160,6 +178,8 @@ namespace KRPC.Server
                 } else {
                     Logger.WriteLine (LogName + ".Listener: stopped after an exception: " + e, Logger.Severity.Error);
                     listener.Close ();
+                    listenerFailed = true;
+                    Arrivals.Set ();
                 }
             }
         }
