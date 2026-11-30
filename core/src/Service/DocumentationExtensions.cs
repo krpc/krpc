@@ -11,7 +11,12 @@ namespace KRPC.Service
 {
     static class DocumentationExtensions
     {
-        static readonly IDictionary<string, XmlNode> documentation = new Dictionary<string, XmlNode> ();
+        /// <summary>
+        /// The member nodes of each documentation file, by member name, or null for a file
+        /// that is missing.
+        /// </summary>
+        static readonly IDictionary<string, IDictionary<string, XmlNode>> documentation =
+            new Dictionary<string, IDictionary<string, XmlNode>> ();
 
         /// <summary>
         /// Remove indentation from a multi-line string, where the first line
@@ -45,25 +50,33 @@ namespace KRPC.Service
 
         internal static string GetDocumentation (this MemberInfo member)
         {
-            var membersNode = GetDocumentation (member.Module.Assembly.Location);
-            if (membersNode == null)
+            var members = GetDocumentation (member.Module.Assembly.Location);
+            XmlNode node;
+            if (members == null || !members.TryGetValue (GetDocumentationName (member), out node))
                 return string.Empty;
-            var name = GetDocumentationName (member);
-            foreach (XmlNode node in membersNode.ChildNodes) {
-                var attr = node.Attributes.GetNamedItem ("name");
-                if (attr != null && attr.Value == name) {
-                    var content = string.Empty;
-                    foreach (XmlNode child in node)
-                        content += Dedent (child.OuterXml.Replace ("\r\n", "\n")) + "\n";
-                    return "<doc>\n" + content.TrimEnd (null) + "\n</doc>";
-                }
-            }
-            return string.Empty;
+            var content = string.Empty;
+            foreach (XmlNode child in node)
+                content += Dedent (child.OuterXml.Replace ("\r\n", "\n")) + "\n";
+            return "<doc>\n" + content.TrimEnd (null) + "\n</doc>";
         }
 
-        static XmlNode GetDocumentation (string assemblyPath)
+        static IDictionary<string, XmlNode> GetDocumentation (string assemblyPath)
         {
-            return documentation.GetOrAdd (Path.ChangeExtension (assemblyPath, ".xml"), path => Load (assemblyPath, path));
+            return documentation.GetOrAdd (Path.ChangeExtension (assemblyPath, ".xml"), path => Index (Load (assemblyPath, path)));
+        }
+
+        // The member nodes by name, the first of each name
+        static IDictionary<string, XmlNode> Index (XmlNode membersNode)
+        {
+            if (membersNode == null)
+                return null;
+            var members = new Dictionary<string, XmlNode> ();
+            foreach (var element in membersNode.ChildNodes.OfType<XmlElement> ()) {
+                var name = element.GetAttributeNode ("name");
+                if (name != null && !members.ContainsKey (name.Value))
+                    members [name.Value] = element;
+            }
+            return members;
         }
 
         static XmlNode Load (string assemblyPath, string path)
