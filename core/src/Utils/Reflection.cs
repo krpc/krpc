@@ -180,8 +180,8 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Return attribute of type T for the given member. Does not follow inheritance.
-        /// Throws ArgumentException if there is no attribute, or more than one attribute.
+        /// The member's attribute of type T, not inherited. Throws an exception if the member
+        /// does not have exactly one.
         /// </summary>
         public static T GetAttribute<T> (ICustomAttributeProvider member)
         {
@@ -192,8 +192,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Return every attribute of type T for the given member, in the order they are
-        /// declared. Does not follow inheritance.
+        /// The member's attributes of type T, not inherited, in the order they are declared.
         /// </summary>
         public static IEnumerable<T> GetAttributes<T> (ICustomAttributeProvider member)
         {
@@ -201,7 +200,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Return true if member has the attribute of type T. Does not follow inheritance.
+        /// Whether the member has one attribute of type T, not inherited.
         /// </summary>
         public static bool HasAttribute<T> (ICustomAttributeProvider member)
         {
@@ -209,7 +208,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Extension method to check if a type is static.
+        /// Whether the type is a static class.
         /// </summary>
         public static bool IsStatic (this Type type)
         {
@@ -217,7 +216,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Extension method to check if a property is static.
+        /// Whether the property is static.
         /// </summary>
         public static bool IsStatic (this PropertyInfo property)
         {
@@ -225,7 +224,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Extension method to check if a property is public.
+        /// Whether the property is public.
         /// </summary>
         public static bool IsPublic (this PropertyInfo property)
         {
@@ -233,7 +232,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Returns true if the given type is an instance of the given generic type.
+        /// Whether the type is, derives from or implements a construction of the generic type.
         /// </summary>
         public static bool IsGenericType (Type type, Type genericType)
         {

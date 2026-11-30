@@ -155,7 +155,7 @@ namespace KRPC
             public string Protocol { get; set; }
 
             /// <summary>
-            /// Additional configration settings, specific to the protocol.
+            /// Additional configuration settings, specific to the protocol.
             /// </summary>
             public IDictionary<string, string> Settings { get; set; }
 
@@ -496,13 +496,13 @@ namespace KRPC
         public uint MaxCallWait { get; set; }
 
         /// <summary>
-        /// How long a client may hold the game on one physics tick before the server takes
-        /// the tick back
+        /// How long a client may hold the game on one physics tick, in microseconds, before the
+        /// server ends the hold
         /// </summary>
         public uint TickHoldTimeout { get; set; }
 
         /// <summary>
-        /// Whether debug logging is enable
+        /// Whether debug logging is enabled
         /// </summary>
         public bool DebugLogging {
             get { return Logger.Level == Logger.Severity.Debug; }
