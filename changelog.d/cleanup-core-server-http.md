@@ -4,7 +4,7 @@
   - Refuse a WebSockets upgrade request whose header is over 16 KiB
   - Parse a WebSockets upgrade request with the HTTP server's rules
   - Give the reason for a refused WebSockets upgrade in the body of the response
-  - Refuse a request whose header field name holds whitespace
+  - Refuse a request whose header field name is not a token, such as one holding whitespace
   - Close an HTTP connection only when its `Connection` field holds the `close` token
   - Refuse a repeated set element or dictionary key in an HTTP call
   - Answer a WebSockets close frame with a one-byte payload with status 1002
@@ -17,7 +17,7 @@
   - Refuse a WebSockets upgrade request whose header is over 16 KiB
   - Parse a WebSockets upgrade request with the HTTP server's rules
   - Give the reason for a refused WebSockets upgrade in the body of the response
-  - Refuse a request whose header field name holds whitespace
+  - Refuse a request whose header field name is not a token, such as one holding whitespace
   - Close an HTTP connection only when its `Connection` field holds the `close` token
   - Refuse a repeated set element or dictionary key in an HTTP call
   - Answer a WebSockets close frame with a one-byte payload with status 1002

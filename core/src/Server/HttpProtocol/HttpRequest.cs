@@ -14,7 +14,6 @@ namespace KRPC.Server.HttpProtocol
         internal const int MaxBodyBytes = 16 * 1024 * 1024;
 
         static readonly char[] lineBreaks = { '\r', '\n' };
-        static readonly char[] notInName = { '\r', '\n', ' ', '\t' };
 
         HttpRequest (string method, string target, string version, IDictionary<string, string> headers, bool repeatedField, int length)
         {
@@ -154,6 +153,19 @@ namespace KRPC.Server.HttpProtocol
             return true;
         }
 
+        // Whether the first count characters of the text are token characters, as RFC 9110 defines them
+        static bool IsToken (string text, int count)
+        {
+            for (int i = 0; i < count; i++) {
+                var c = text [i];
+                if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || tokenSymbols.IndexOf (c) >= 0))
+                    return false;
+            }
+            return true;
+        }
+
+        const string tokenSymbols = "!#$%&'*+-.^_`|~";
+
         static HttpRequest Parse (string header, int length)
         {
             var lines = header.Split (new [] { "\r\n" }, StringSplitOptions.None);
@@ -168,8 +180,8 @@ namespace KRPC.Server.HttpProtocol
             for (int i = 1; i < lines.Length; i++) {
                 var colon = lines [i].IndexOf (':');
                 // A bare CR or LF would end the line early in a response header that echoes the value.
-                // RFC 9112 refuses whitespace in a name, which a proxy may read as another field.
-                if (colon <= 0 || lines [i].IndexOfAny (lineBreaks) >= 0 || lines [i].IndexOfAny (notInName, 0, colon) >= 0)
+                // RFC 9112 refuses a name that is not a token, which a proxy may read as another field.
+                if (colon <= 0 || lines [i].IndexOfAny (lineBreaks) >= 0 || !IsToken (lines [i], colon))
                     throw new RequestException (400, "Malformed header field");
                 var name = lines [i].Substring (0, colon).ToLowerInvariant ();
                 var value = lines [i].Substring (colon + 1).Trim ();

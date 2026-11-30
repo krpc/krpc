@@ -61,6 +61,12 @@ namespace KRPC.Test.Server.HttpProtocol
         }
 
         [Test]
+        public void NameOfTokenCharacters ()
+        {
+            Assert.AreEqual ("v", Parse ("GET / HTTP/1.1\r\nX-A_b.1!#$%&'*+^`|~: v").Header ("x-a_b.1!#$%&'*+^`|~"));
+        }
+
+        [Test]
         public void NoRepeatedField ()
         {
             Assert.IsFalse (Parse ("GET / HTTP/1.1\r\nA: 1\r\nB: 2").RepeatedField);
@@ -104,6 +110,8 @@ namespace KRPC.Test.Server.HttpProtocol
         [TestCase ("\tKey: Value")]
         [TestCase ("A Key: Value")]
         [TestCase (" : Value")]
+        [TestCase ("X@Y: Value")]
+        [TestCase ("X(A): Value")]
         public void MalformedHeaderField (string field)
         {
             CheckMalformed (400, "Malformed header field", "GET / HTTP/1.1\r\n" + field);
