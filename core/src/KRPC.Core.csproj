@@ -66,6 +66,7 @@
     <Compile Include="Server\ClientConnectionRequest.cs" />
     <Compile Include="Server\ClientDisconnectedEventArgs.cs" />
     <Compile Include="Server\Call.cs" />
+    <Compile Include="Server\ByteServerBase.cs" />
     <Compile Include="Server\CallQueue.cs" />
     <Compile Include="Server\ClientDisconnectedException.cs" />
     <Compile Include="Server\ClientEventArgs.cs" />
