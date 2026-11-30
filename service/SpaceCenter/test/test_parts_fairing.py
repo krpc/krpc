@@ -57,6 +57,14 @@ class TestPartsFairingProceduralFairingsUnstaged(TestCase):
         for side in sides:
             self.assertFalse(side.fairing.jettisoned)
 
+    def test_jettison_raises(self):
+        for side in self.parts.with_name("KzProcFairingSide1"):
+            fairing = side.fairing
+            with self.assertRaises(RuntimeError) as cm:
+                fairing.jettison()
+            self.assertIn("The fairing has no decoupler", str(cm.exception))
+            self.assertFalse(fairing.jettisoned)
+
 
 if __name__ == "__main__":
     unittest.main()
