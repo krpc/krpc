@@ -55,7 +55,8 @@ namespace KRPC.Server
             // Tie events to underlying server
             InnerServer.OnStarted += (s, e) => OnStarted?.Invoke (this, EventArgs.Empty);
             InnerServer.OnStopped += (s, e) => OnStopped?.Invoke (this, EventArgs.Empty);
-            InnerServer.OnClientRequestingConnection += (s, e) => OnClientRequestingConnection?.Invoke (s, e);
+            InnerServer.OnClientRequestingConnection += (s, e) =>
+                OnClientRequestingConnection?.Invoke (this, new ClientRequestingConnectionEventArgs (e.Client, e.Request));
 
             // Add/remove clients from the scheduler
             InnerServer.OnClientConnected += (s, e) => Core.Instance.ClientConnected (e.Client);

@@ -62,7 +62,7 @@ namespace KRPC.Server
         /// <summary>
         /// The setting with the given key.
         /// </summary>
-        public Setting GetSetting (string key)
+        internal Setting GetSetting (string key)
         {
             return Settings.First (x => x.Key == key);
         }
@@ -96,7 +96,7 @@ namespace KRPC.Server
         /// <summary>
         /// The default value of each setting.
         /// </summary>
-        public IDictionary<string, string> Defaults ()
+        internal IDictionary<string, string> Defaults ()
         {
             return Settings.ToDictionary (x => x.Key, x => x.Default);
         }

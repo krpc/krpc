@@ -9,7 +9,7 @@ namespace KRPC.Server.LocalSocket
     /// <summary>
     /// A raw server over a unix domain socket, for clients on the same machine.
     /// </summary>
-    public sealed class LocalSocketServer : SocketServer
+    sealed class LocalSocketServer : SocketServer
     {
         /// <summary>
         /// Create a server over a unix domain socket. After Start() is called, the
@@ -23,7 +23,7 @@ namespace KRPC.Server.LocalSocket
         /// <summary>
         /// Path of the socket the server listens on.
         /// </summary>
-        public string ListenPath { get; set; }
+        public string ListenPath { get; }
 
         /// <summary>
         /// The longest a socket path may be, counted in the bytes it takes rather than the

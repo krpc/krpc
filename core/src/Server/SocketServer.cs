@@ -10,7 +10,7 @@ namespace KRPC.Server
     /// A server that accepts clients on a listening socket. A thread accepts each connection,
     /// and the server's update adds it to the clients. Subclasses open the socket.
     /// </summary>
-    public abstract class SocketServer : IServer<IByteStream>
+    abstract class SocketServer : IServer<IByteStream>
     {
         /// <summary>
         /// Event handler for when the server starts.

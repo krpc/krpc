@@ -65,7 +65,7 @@ namespace KRPC.Server.TCP
         /// <summary>
         /// The TCP/IP server the protocol listens with.
         /// </summary>
-        protected TCPServer CreateTCPServer (IDictionary<string, string> values)
+        internal TCPServer CreateTCPServer (IDictionary<string, string> values)
         {
             return new TCPServer (Address (values), Port (values));
         }

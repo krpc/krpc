@@ -11,7 +11,7 @@ namespace KRPC.Server.Message
     /// Abstract server for the connections of a byte server. Each connection carries one
     /// client's session at a time.
     /// </summary>
-    public abstract class Server : IMessageServer
+    abstract class Server : IMessageServer
     {
         /// <summary>
         /// Event handler for when the server starts.

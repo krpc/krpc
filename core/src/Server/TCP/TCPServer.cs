@@ -9,7 +9,7 @@ namespace KRPC.Server.TCP
     /// <summary>
     /// A raw TCP server.
     /// </summary>
-    public sealed class TCPServer : SocketServer
+    sealed class TCPServer : SocketServer
     {
         /// <summary>
         /// The actual local port number of the server. Will be identical to
@@ -30,14 +30,14 @@ namespace KRPC.Server.TCP
         /// <summary>
         /// Local address that the server listens on.
         /// </summary>
-        public IPAddress ListenAddress { get; set; }
+        public IPAddress ListenAddress { get; }
 
         /// <summary>
         /// Port number that the server listens on.
         /// If set to 0, an available port number is automatically chosen
         /// when the server starts. See <see cref="ActualPort"/>.
         /// </summary>
-        public ushort ListenPort { get; set; }
+        public ushort ListenPort { get; }
 
         /// <summary>
         /// Port number that the server is currently listening on.

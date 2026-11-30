@@ -13,7 +13,7 @@ namespace KRPC.Server.SerialIO
     /// <summary>
     /// Byte server implementation over serial I/O.
     /// </summary>
-    public sealed class ByteServer : IServer<IByteStream>
+    sealed class ByteServer : IServer<IByteStream>
     {
         /// <summary>
         /// Event handler for when the server starts.
