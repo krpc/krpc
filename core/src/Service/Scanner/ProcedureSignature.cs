@@ -55,7 +55,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The method that implements the procedure.
         /// </summary>
-        internal IProcedureHandler Handler { get; private set; }
+        internal ProcedureHandler Handler { get; private set; }
 
         /// <summary>
         /// The game scenes in which the procedure is available.
@@ -100,7 +100,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create a procedure signature. An id of 0 means the id is generated from the name.
         /// </summary>
-        internal ProcedureSignature (string serviceName, ProcedureKind kind, string className, string memberName, uint id, string documentation, IProcedureHandler handler, GameScene gameScene, bool deprecated, string deprecatedReason, bool isInternal = false, ModRequirement requiredMod = null)
+        internal ProcedureSignature (string serviceName, ProcedureKind kind, string className, string memberName, uint id, string documentation, ProcedureHandler handler, GameScene gameScene, bool deprecated, string deprecatedReason, bool isInternal = false, ModRequirement requiredMod = null)
         {
             Kind = kind;
             ClassName = className;
@@ -120,7 +120,7 @@ namespace KRPC.Service.Scanner
                 throw new ServiceException (FullyQualifiedName + " is internal, which only a procedure of the KRPC service can be");
             Parameters = handler.Parameters.Select (x => new ParameterSignature (FullyQualifiedName, x)).ToList ();
 
-            var returnType = handler.ReturnType;
+            var returnType = handler.Method.ReturnType;
             HasReturnType = (returnType != typeof(void));
             if (HasReturnType) {
                 if (!TypeUtils.IsAValidType (returnType))

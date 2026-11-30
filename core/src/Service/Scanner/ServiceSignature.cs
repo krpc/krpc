@@ -332,8 +332,8 @@ namespace KRPC.Service.Scanner
             var nullable = TypeUtils.GetNullable (method);
             var nullablePaths = TypeUtils.GetNullablePaths (method);
             var handler = method.IsStatic
-                ? (IProcedureHandler)new ClassStaticMethodHandler (method, nullable, nullablePaths)
-                : new ClassMethodHandler (classType, method, nullable, nullablePaths);
+                ? new ProcedureHandler (method, nullable, nullablePaths)
+                : new ProcedureHandler (method, nullable, nullablePaths, classType);
             AddProcedure (new ProcedureSignature (
                 Name, method.IsStatic ? ProcedureKind.StaticMethod : ProcedureKind.Method, cls, method.Name, id,
                 method.GetDocumentation (), handler,
@@ -367,9 +367,9 @@ namespace KRPC.Service.Scanner
             // For a getter the nullable flag and the paths apply to the return value. For a
             // setter they apply to the synthesized value parameter, which cannot carry the
             // attribute itself
-            var handler = new ClassMethodHandler (
-                classType, method, isSetter ? false : nullable,
-                isSetter ? new List<IList<Position>> () : nullablePaths);
+            var handler = new ProcedureHandler (
+                method, isSetter ? false : nullable,
+                isSetter ? new List<IList<Position>> () : nullablePaths, classType);
             if (isSetter)
                 handler.SetValueParameterNullability (nullable, nullablePaths);
             var classGameScene = TypeUtils.GetClassGameScene(classType, gameScene);
@@ -477,7 +477,7 @@ namespace KRPC.Service.Scanner
             string deprecatedReason;
             var deprecated = TypeUtils.GetDeprecated (method, out deprecatedReason);
             var documentation = method.GetDocumentation ();
-            var handler = new ClassStaticMethodHandler (method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method), true);
+            var handler = new ProcedureHandler (method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method), isExtension: true);
             var procedureGameScene = kind == ProcedureKind.Method
                 ? TypeUtils.GetExtensionMethodGameScene (method, classGameScene)
                 : TypeUtils.GetExtensionPropertyGameScene (method, classGameScene);
