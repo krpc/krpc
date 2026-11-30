@@ -143,6 +143,24 @@ namespace KRPC.Test.Server.Delimited
         }
 
         [Test]
+        public void ConnectionRequestUnderTheSizeLimit ()
+        {
+            var harness = Harness ();
+            harness.Handshake (new string ('x', 60 * 1024));
+        }
+
+        [Test]
+        public void ConnectionRequestOverTheSizeLimit ()
+        {
+            var harness = Harness ();
+            // A length prefix of 1 MiB, then the first 64 KiB of the message
+            harness.SendBytes (new byte[] { 0x80, 0x80, 0x40 });
+            harness.SendBytes (new byte [64 * 1024]);
+            harness.Server.Update ();
+            CheckRefused (harness, Status.MalformedMessage, "The connection request is larger than 65536 bytes");
+        }
+
+        [Test]
         public void FirstMessageIsNotAConnectionRequest ()
         {
             var harness = Harness ();

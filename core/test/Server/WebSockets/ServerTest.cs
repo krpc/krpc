@@ -291,6 +291,18 @@ namespace KRPC.Test.Server.WebSockets
         }
 
         [Test]
+        public void ConnectionRequestInFragmentsOverTheSizeLimit ()
+        {
+            var harness = Harness ();
+            harness.Upgrade ();
+            harness.SendBytes (Fragment (OpCode.Binary, new byte [40 * 1024], false).ToBytes ());
+            harness.SendBytes (Fragment (OpCode.Continue, new byte [30 * 1024], false).ToBytes ());
+            harness.Server.Update ();
+            harness.Server.Update ();
+            Assert.AreEqual (Frame.Close (1009, "Message is too large").ToBytes (), harness.ReceiveBytes ());
+        }
+
+        [Test]
         public void TextFrameRefusedAtItsStart ()
         {
             var harness = Harness ();

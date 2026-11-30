@@ -241,7 +241,7 @@ namespace KRPC.Server.WebSockets
             // A message is a protobuf message, so a text message is refused at its first frame
             if (frame.Header.OpCode == OpCode.Text)
                 throw Fail (Frame.Close (1003, "Text frames are not permitted"), "text frames are not permitted");
-            if (!frame.Header.IsControl && fragmentsPayload.Length > int.MaxValue - frame.ReceivedLength)
+            if (!frame.Header.IsControl && fragmentsPayload.Length > MaxMessageBytes - frame.ReceivedLength)
                 throw Fail (Frame.Close (1009, "Message is too large"), "message is too large");
         }
 

@@ -44,6 +44,8 @@ namespace KRPC.Server.Message
         // The most bytes read ahead into the buffer, as one message larger than this is read
         // only once the requests before it have run
         const int ReadAheadBytes = BUFFER_INITIAL_SIZE;
+        // The most bytes of a connection request
+        const int HandshakeBytes = 64 * 1024;
         // The most bytes the buffer holds, under the largest array a runtime allows
         const int MaxBufferBytes = int.MaxValue - 1024 * 1024;
         const double HANDSHAKE_TIMEOUT = 3;
@@ -52,6 +54,9 @@ namespace KRPC.Server.Message
         readonly Server server;
         State state;
         readonly ReceiveBuffer buffer = new ReceiveBuffer (BUFFER_INITIAL_SIZE, MaxBufferBytes);
+        // Whether the buffer starts with part of a message from a serial session that ended,
+        // which the handshake reads whole, as it was not sent as a connection request
+        bool sessionLeftover;
         readonly Stopwatch handshakeTimer = Stopwatch.StartNew ();
         readonly Stopwatch stallTimer = new Stopwatch ();
         readonly Stopwatch closingTimer = new Stopwatch ();
@@ -206,6 +211,14 @@ namespace KRPC.Server.Message
         /// </summary>
         protected virtual double StallTimeout {
             get { return server.StallTimeout; }
+        }
+
+        /// <summary>
+        /// The most bytes of a message that a transport assembles outside the buffer, such as
+        /// from fragments: of a connection request during the handshake, and otherwise no limit.
+        /// </summary>
+        protected int MaxMessageBytes {
+            get { return state == State.Handshake ? HandshakeBytes : int.MaxValue; }
         }
 
         /// <summary>
@@ -455,8 +468,9 @@ namespace KRPC.Server.Message
             SchemaMessage message;
             bool stalled;
             try {
-                message = Receive (out stalled);
+                message = Receive (out stalled, sessionLeftover ? int.MaxValue : HandshakeBytes);
             } catch (MalformedRequestException e) {
+                sessionLeftover = false;
                 Refuse (Status.MalformedMessage, "Failed to parse the connection request: " + e.Message);
                 return;
             } catch (ClientDisconnectedException) {
@@ -469,9 +483,15 @@ namespace KRPC.Server.Message
                 CloseNow ();
                 return;
             }
+            if (message != null || buffer.Length == 0)
+                sessionLeftover = false;
             if (message != null)
                 HandleConnectionMessage (message);
-            else if (TimesHandshake && handshakeTimer.ElapsedSeconds () > HANDSHAKE_TIMEOUT)
+            else if (!sessionLeftover && buffer.Length >= HandshakeBytes) {
+                // Dropped, so that a serial line reads what follows as a new message
+                buffer.Clear ();
+                Refuse (Status.MalformedMessage, "The connection request is larger than " + HandshakeBytes + " bytes");
+            } else if (TimesHandshake && handshakeTimer.ElapsedSeconds () > HANDSHAKE_TIMEOUT)
                 Refuse (Status.Timeout, "No connection request received within " + HANDSHAKE_TIMEOUT + " seconds");
             else if (stalled)
                 Refuse (Status.Timeout, "The connection request stalled for more than " + StallTimeout + " seconds");
@@ -626,10 +646,12 @@ namespace KRPC.Server.Message
         /// </summary>
         void EndWith (IMessage lastMessage)
         {
+            var endsSession = state == State.Session;
             EndSession ();
             if (lastMessage != null && !TryWrite (lastMessage))
                 return;
             if (!EndsByClosing) {
+                sessionLeftover = endsSession && buffer.Length > 0;
                 state = State.Handshake;
                 return;
             }
@@ -763,10 +785,10 @@ namespace KRPC.Server.Message
         /// after a read finds no new bytes, so a game freeze never ends a message whose bytes
         /// are already waiting.
         /// </summary>
-        SchemaMessage Receive (out bool stalled)
+        SchemaMessage Receive (out bool stalled, int limit = int.MaxValue)
         {
             stalled = false;
-            var received = ReadAvailable ();
+            var received = ReadAvailable (limit);
             var message = Decode ();
             if (message != null)
                 return message;
