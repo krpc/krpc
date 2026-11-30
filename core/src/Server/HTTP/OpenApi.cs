@@ -150,7 +150,7 @@ namespace KRPC.Server.HTTP
 
         static List<KeyValuePair<string, object>> ObjectSchema (string documentation)
         {
-            var schema = Json.Object ("type", "integer", "format", "uint64", "minimum", 0);
+            var schema = Uint64Schema ();
             var summary = Text (documentation, "summary");
             return Describe (schema, (summary + " Passed as the object's identifier.").Trim ());
         }
@@ -173,6 +173,12 @@ namespace KRPC.Server.HTTP
                 "required", structure.Fields.Select (x => (object)Naming.SnakeCase (x.Name)).ToList (),
                 "additionalProperties", false);
             return Describe (result, Text (structure.Documentation, "summary"));
+        }
+
+        // A new list each time, as Describe and Annotate add to the schema they are given
+        static List<KeyValuePair<string, object>> Uint64Schema ()
+        {
+            return Json.Object ("type", "integer", "format", "uint64", "minimum", 0);
         }
 
         /// <summary>
@@ -198,7 +204,7 @@ namespace KRPC.Server.HTTP
                 schema = Json.Object ("type", "integer", "format", "uint32", "minimum", 0, "maximum", uint.MaxValue);
                 break;
             case TypeCode.Uint64:
-                schema = Json.Object ("type", "integer", "format", "uint64", "minimum", 0);
+                schema = Uint64Schema ();
                 break;
             case TypeCode.Bool:
                 schema = Json.Object ("type", "boolean");

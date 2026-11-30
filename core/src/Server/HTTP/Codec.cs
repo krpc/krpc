@@ -6,6 +6,8 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Google.Protobuf;
 using KRPC.Server.HttpProtocol;
+using KRPC.Server.ProtocolBuffers;
+using KRPC.Service;
 using KRPC.Utils;
 using Type = KRPC.Schema.KRPC.Type;
 using TypeCode = KRPC.Schema.KRPC.Type.Types.TypeCode;
@@ -133,12 +135,10 @@ namespace KRPC.Server.HTTP
         /// </summary>
         public static ByteString EncodeObject (ulong id)
         {
-            var bytes = new byte [CodedOutputStream.ComputeUInt64Size (id)];
-            var stream = new CodedOutputStream (bytes);
-            stream.WriteUInt64 (id);
-            stream.Flush ();
-            return ByteString.CopyFrom (bytes);
+            return Encoder.Encode (id, objectIdSpec);
         }
+
+        static readonly TypeSpec objectIdSpec = TypeSpec.Create (typeof (ulong));
 
         // A value inside another value. A nullable one starts with a presence bool
         ByteString EncodeItem (object value, Type type, string what)
