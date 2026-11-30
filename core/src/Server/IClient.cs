@@ -13,7 +13,7 @@ namespace KRPC.Server
         string Name { get; }
 
         /// <summary>
-        /// A the globally unique identifier for the client.
+        /// The globally unique identifier for the client.
         /// </summary>
         Guid Guid { get; }
 
@@ -25,7 +25,7 @@ namespace KRPC.Server
         string Address { get; }
 
         /// <summary>
-        /// Returns true if the client is actively connected to the server.
+        /// Whether the client is connected to the server.
         /// </summary>
         bool Connected { get; }
 

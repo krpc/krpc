@@ -17,8 +17,7 @@ namespace KRPC.Server.TCP
         ushort actualPort;
 
         /// <summary>
-        /// Create a TCP server. After Start() is called, the server will listen for
-        /// connections to the specified local address and port number.
+        /// A server that listens on the given local address and port once started.
         /// </summary>
         public TCPServer (IPAddress address, ushort port) : base ("TCPServer")
         {
@@ -75,14 +74,14 @@ namespace KRPC.Server.TCP
         }
 
         /// <summary>
-        /// Address the server is listening on. Format depends on the server protocol.
+        /// The address and port the server listens on.
         /// </summary>
         public override string Address {
             get { return ListenAddress + ":" + (Running ? ActualPort : ListenPort); }
         }
 
         /// <summary>
-        /// Information about the server.
+        /// Which clients can reach the server.
         /// </summary>
         public override string Info {
             get {

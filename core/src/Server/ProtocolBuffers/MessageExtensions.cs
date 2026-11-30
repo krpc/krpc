@@ -97,11 +97,8 @@ namespace KRPC.Server.ProtocolBuffers
         }
 
         /// <summary>
-        /// Convert a game scene mask into wire enumeration values. Scenes are matched by the
-        /// same names used by the JSON service definitions, so the wire enumeration only needs
-        /// its values to be named consistently to stay in step; any scene it does not name is
-        /// omitted. A procedure available in every scene encodes as an empty list, which the
-        /// protocol defines to mean all scenes.
+        /// The wire values of a game scene mask, matched by name, or an empty list for every
+        /// scene, as the protocol defines it.
         /// </summary>
         static IList<Schema.KRPC.Procedure.Types.GameScene> ToProtobufMessage (GameScene scenes)
         {

@@ -58,7 +58,7 @@ namespace KRPC.Server
             InnerServer.OnClientRequestingConnection += (s, e) =>
                 OnClientRequestingConnection?.Invoke (this, new ClientRequestingConnectionEventArgs (e.Client, e.Request));
 
-            // Add/remove clients from the scheduler
+            // Add and remove the core's clients
             InnerServer.OnClientConnected += (s, e) => Core.Instance.ClientConnected (e.Client);
             InnerServer.OnClientDisconnected += (s, e) => Core.Instance.ClientDisconnected (e.Client);
         }
@@ -81,7 +81,7 @@ namespace KRPC.Server
         }
 
         /// <summary>
-        /// The servers address.
+        /// The server's address.
         /// </summary>
         public string Address {
             get { return InnerServer.Address; }
@@ -95,7 +95,7 @@ namespace KRPC.Server
         }
 
         /// <summary>
-        /// Returns true if the server is running
+        /// Whether the server is running.
         /// </summary>
         public bool Running {
             get { return InnerServer.Running; }

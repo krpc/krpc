@@ -11,8 +11,7 @@ namespace KRPC.Server.LocalSocket
     sealed class LocalSocketServer : SocketServer
     {
         /// <summary>
-        /// Create a server over a unix domain socket. After Start() is called, the
-        /// server will listen for connections on the given socket path.
+        /// A server that listens on the socket at the given path once started.
         /// </summary>
         public LocalSocketServer (string path) : base ("LocalSocketServer")
         {
@@ -25,10 +24,9 @@ namespace KRPC.Server.LocalSocket
         public string ListenPath { get; }
 
         /// <summary>
-        /// The longest a socket path may be, counted in the bytes it takes rather than the
-        /// characters it is written with. The structure the path is copied into holds 108
-        /// bytes on Linux and Windows and 104 on macOS, including the terminating zero, so
-        /// this is the smallest of them with room to spare.
+        /// The most bytes a socket path takes, in UTF-8. The address structure holds 108 bytes
+        /// on Linux and Windows and 104 on macOS, with the terminating zero, so we keep under
+        /// the smallest.
         /// </summary>
         public const int MaximumPathLength = 100;
 
@@ -41,14 +39,9 @@ namespace KRPC.Server.LocalSocket
         }
 
         /// <summary>
-        /// The default socket path. It is krpc.sock in the runtime directory of the user
-        /// running the game, which only that account can access. Windows has no runtime
-        /// directory, so its per-user application data directory stands in.
-        ///
-        /// A client works the same path out for itself, so the two only meet if they agree
-        /// on every step. The fallback therefore names the fixed directory /tmp, because
-        /// TMPDIR can differ between the two processes. Windows always names a directory in
-        /// LOCALAPPDATA and so never reaches the fallback.
+        /// The default socket path: krpc.sock in the user's runtime directory, or in
+        /// LOCALAPPDATA on Windows, else a per-user file in /tmp. Each client works out the same
+        /// path, so it follows the rule on the local socket docs page.
         /// </summary>
         public static string DefaultPath ()
         {
@@ -104,22 +97,21 @@ namespace KRPC.Server.LocalSocket
         }
 
         /// <summary>
-        /// Remove a socket file left behind by a run that was killed rather than stopped, which
-        /// would otherwise make the bind fail for good. The file outlives the server that made
-        /// it and says nothing about whether that server is still there, so the only way to tell
-        /// one still in use from one merely left over is to see whether anything answers on it.
+        /// Remove a socket file left by a killed run, on which the bind would fail. The file
+        /// outlives its server, so we connect to it to tell a server still listening from a
+        /// file left over.
         /// </summary>
         void ClearStaleSocketFile ()
         {
-            // A directory at the path is nothing this could remove, and the bind reports it
+            // The bind reports a directory at the path
             if (!File.Exists (ListenPath))
                 return;
             var error = ConnectError (ListenPath);
             if (!error.HasValue)
                 throw new ServerException (
                     "Another server is already listening on " + ListenPath);
-            // Only a refusal means nothing is listening. Any other error leaves that
-            // unknown, so the path is left alone
+            // Only a refusal shows that no server is listening, so we leave the path on any
+            // other error
             if (error.Value != SocketError.ConnectionRefused)
                 throw new ServerException (
                     "Could not find out whether a server is listening on " + ListenPath +
@@ -155,16 +147,15 @@ namespace KRPC.Server.LocalSocket
         }
 
         /// <summary>
-        /// Address the server is listening on. Format depends on the server protocol.
+        /// The path of the socket.
         /// </summary>
         public override string Address {
             get { return ListenPath; }
         }
 
         /// <summary>
-        /// Information about the server, displayed in the UI. A unix domain socket is
-        /// reachable only from the machine it is on, so there is nothing to say about
-        /// who can reach this one that the protocol does not already say.
+        /// Empty, as only clients on the same machine reach a unix domain socket, which the
+        /// protocol's name already says.
         /// </summary>
         public override string Info {
             get { return string.Empty; }

@@ -18,9 +18,7 @@ namespace KRPC.Server.SerialIO
         BufferedPort port;
 
         /// <summary>
-        /// Create a SerialIO server. After Start() is called, the server
-        /// will listen for connection requests on the port. The flow control is
-        /// none or RTS/CTS.
+        /// A server on the given serial port, with none or RTS/CTS as its flow control.
         /// </summary>
         public ByteServer (string address, uint baudRate, ushort dataBits, Parity parity, StopBits stopBits,
                            Handshake flowControl) : base ("SerialIO.Server")
@@ -138,7 +136,7 @@ namespace KRPC.Server.SerialIO
         public ushort DataBits { get; private set; }
 
         /// <summary>
-        /// Number of parity bits.
+        /// The parity scheme.
         /// </summary>
         public Parity Parity { get; private set; }
 

@@ -52,9 +52,8 @@ namespace KRPC.Server.LocalSocket
         public const int AddressLength = FamilyLength + PathFieldLength;
 
         /// <summary>
-        /// Encode the endpoint as a socket address, which is only as long as the path needs.
-        /// The whole field the path sits in would be the more natural size, but Mono refuses
-        /// to bind an address that leaves no room in it for a terminator.
+        /// Encode the endpoint as a socket address, only as long as the path and its
+        /// terminator need. Mono fails to bind an address the size of the whole field.
         /// </summary>
         public override SocketAddress Serialize ()
         {

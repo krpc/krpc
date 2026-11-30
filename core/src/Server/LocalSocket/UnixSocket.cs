@@ -5,18 +5,12 @@ using System.Runtime.InteropServices;
 namespace KRPC.Server.LocalSocket
 {
     /// <summary>
-    /// Putting a unix domain socket into a state where it accepts connections.
-    ///
-    /// Mono, which the game runs on, builds the address a bind needs out of a SocketAddress,
-    /// and its Windows build is compiled without a unix domain case, so it answers a bind for
-    /// one with "address family not supported". There the socket is bound by calling winsock
-    /// directly, and told to listen the same way, as a socket refuses to listen unless it was
-    /// bound through it. Mono asks nothing of a socket before accepting on it, so accepting
-    /// connections, reading and writing go through the socket as usual.
-    ///
-    /// Every other runtime binds a unix domain socket itself, and is left to: a bind that goes
-    /// straight to the handle does not tell the socket it is bound, and they refuse to accept
-    /// on a socket they do not believe was bound.
+    /// Binding a unix domain socket and starting it listening. Mono on Windows, which the game
+    /// runs on, is built without a unix domain case for a bind, which fails with "address
+    /// family not supported". There we bind and listen by calling winsock on the handle, as
+    /// Mono's listen throws for a socket it did not bind. Mono accepts, reads and writes on
+    /// such a socket as usual. Every other runtime binds the socket itself, as its accept
+    /// throws for a socket bound through the handle.
     /// </summary>
     static class UnixSocket
     {
@@ -38,8 +32,8 @@ namespace KRPC.Server.LocalSocket
         static extern int WinsockLastError ();
 
         /// <summary>
-        /// Whether the socket has to be bound by calling winsock rather than through the
-        /// runtime, which is so of the one runtime that cannot bind a unix domain socket.
+        /// Whether the runtime is Mono on Windows, which binds a unix domain socket through
+        /// winsock.
         /// </summary>
         static bool NeedsWinsock {
             get {
@@ -63,9 +57,8 @@ namespace KRPC.Server.LocalSocket
         }
 
         /// <summary>
-        /// Bind and listen by calling winsock, whatever runtime this is. Only a runtime that
-        /// cannot do it for itself goes this way, but any of them running on Windows can, which
-        /// is what lets the calls below be tested wherever there is a winsock to make them.
+        /// Bind and listen by calling winsock, on any runtime. Only Mono on Windows needs it,
+        /// and any runtime on Windows can call it, so the tests run it there.
         /// </summary>
         public static void BindAndListenThroughWinsock (Socket socket, string path, int backlog)
         {
