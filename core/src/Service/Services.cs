@@ -166,63 +166,14 @@ namespace KRPC.Service
         readonly static object[][] argumentBuffers = Enumerable.Range(0, argumentBufferCacheSize).Select(i => new object[i]).ToArray();
 
         /// <summary>
-        /// Executes a procedure call and returns the result.
+        /// Executes a procedure call and returns the result, holding an error if the call fails.
         /// Throws YieldException, containing a continuation, if the call yields.
-        /// Throws RPCException if the call fails.
         /// </summary>
         public ProcedureResult ExecuteCall (ProcedureSignature procedure, ProcedureCall call)
         {
-            try
-            {
-                SetArguments(procedure, call.Arguments);
-                return ExecuteCall (procedure, instanceBuffer, argumentBuffer);
-            } catch (YieldException) {
-                throw;
-            } catch (RPCException e) {
-                return new ProcedureResult { Error = HandleException (e) };
-            } catch (System.Exception e) {
-                return new ProcedureResult { Error = HandleException (e) };
-            }
-        }
-
-        /// <summary>
-        /// Executes a procedure call and returns the result.
-        /// Throws YieldException, containing a continuation, if the call yields.
-        /// Throws RPCException if the call fails.
-        /// </summary>
-        public ProcedureResult ExecuteCall (ProcedureSignature procedure, object instance, object[] arguments)
-        {
-            try {
-                object returnValue = Invoke (procedure, instance, arguments);
-                var result = new ProcedureResult ();
-                if (procedure.HasReturnType) {
-                    result.Spec = procedure.ReturnSpec;
-                    result.Value = returnValue;
-                }
-                return result;
-            } catch (YieldException) {
-                throw;
-            } catch (RPCException e) {
-                return new ProcedureResult { Error = HandleException (e) };
-            } catch (System.Exception e) {
-                return new ProcedureResult { Error = HandleException (e) };
-            }
-        }
-
-        /// <summary>
-        /// Executes a procedure call and returns its return value.
-        /// Throws YieldException, containing a continuation, if the call yields.
-        /// Throws the exception the procedure throws if the call fails.
-        /// </summary>
-        internal object Invoke (ProcedureSignature procedure, object instance, object[] arguments)
-        {
-            CheckRequiredMod (procedure);
-            if ((CallContext.GameScene & procedure.GameScene) == 0)
-                throw new KRPC.UnsupportedSceneException ("Procedure not available in game scene '" + GameSceneUtils.Name(CallContext.GameScene) + "'");
-            object returnValue = procedure.Handler.Invoke (instance, arguments);
-            if (procedure.HasReturnType)
-                CheckReturnValue (procedure, returnValue);
-            return returnValue;
+            var result = new ProcedureResult ();
+            ExecuteCallInto (procedure, call, result);
+            return result;
         }
 
         // Runs before the game scene check, as a missing mod is the more useful error
@@ -299,48 +250,20 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Executes a procedure call and returns the result.
-        /// Throws YieldException, containing a continuation, if the call yields.
-        /// Throws RPCException if the call fails.
-        /// </summary>
-        public ProcedureResult ExecuteCall (ProcedureSignature procedure, Func<object> continuation)
-        {
-            object returnValue;
-            try {
-                returnValue = continuation ();
-            } catch (YieldException) {
-                throw;
-            } catch (System.Exception e) {
-                throw new RPCException (e);
-            }
-            var result = new ProcedureResult ();
-            if (procedure.HasReturnType) {
-                CheckReturnValue (procedure, returnValue);
-                result.Spec = procedure.ReturnSpec;
-                result.Value = returnValue;
-            }
-            return result;
-        }
-
-        /// <summary>
-        /// Like ExecuteCall(procedure, call) but writes the result into an existing
-        /// ProcedureResult instead of allocating a new one.
-        /// Throws YieldException if the procedure yields (result is unchanged).
+        /// Executes a procedure call and writes its result, or the error if the call fails,
+        /// into an existing ProcedureResult.
+        /// Throws YieldException, containing a continuation, if the call yields. The result is
+        /// unchanged.
         /// </summary>
         internal void ExecuteCallInto (ProcedureSignature procedure, ProcedureCall call, ProcedureResult result)
         {
-            SetArguments (procedure, call.Arguments);
-            ExecuteCallInto (procedure, instanceBuffer, argumentBuffer, result);
-        }
-
-        void ExecuteCallInto (ProcedureSignature procedure, object instance, object[] arguments, ProcedureResult result)
-        {
             object returnValue;
             try {
+                SetArguments (procedure, call.Arguments);
                 CheckRequiredMod (procedure);
                 if ((CallContext.GameScene & procedure.GameScene) == 0)
                     throw new KRPC.UnsupportedSceneException ("Procedure not available in game scene '" + GameSceneUtils.Name (CallContext.GameScene) + "'");
-                returnValue = procedure.Handler.Invoke (instance, arguments);
+                returnValue = procedure.Handler.Invoke (instanceBuffer, argumentBuffer);
             } catch (YieldException) {
                 throw;
             } catch (System.Exception e) {
@@ -362,9 +285,11 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Like ExecuteCall(procedure, continuation) but writes into an existing ProcedureResult.
-        /// Throws YieldException if the continuation yields (result is unchanged).
-        /// Throws RPCException on error (result is unchanged; caller must handle).
+        /// Runs the continuation of a procedure call that yielded, and writes its result into an
+        /// existing ProcedureResult.
+        /// Throws YieldException, containing a continuation, if the call yields again. The result
+        /// is unchanged.
+        /// Throws RPCException if the continuation throws an exception or returns an invalid value.
         /// </summary>
         internal void ExecuteCallInto (ProcedureSignature procedure, Func<object> continuation, ProcedureResult result)
         {

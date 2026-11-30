@@ -33,23 +33,14 @@ namespace KRPC.Service
 
         public ProcedureResult Run ()
         {
-            var services = Services.Instance;
-            if (exception != null)
-              return new ProcedureResult { Error = services.HandleException (exception) };
-            try {
-                if (continuation == null)
-                    return services.ExecuteCall(Procedure, call);
-                return services.ExecuteCall(Procedure, continuation);
-            }
-            catch (YieldException e)
-            {
-                throw new YieldException<ProcedureCallContinuation>(new ProcedureCallContinuation(Procedure, () => e.CallUntyped()));
-            }
+            var result = new ProcedureResult ();
+            RunInto (result);
+            return result;
         }
 
         /// <summary>
-        /// Like Run() but writes the result into an existing ProcedureResult instead of
-        /// allocating a new one. Throws YieldException if the call yields (result is unchanged).
+        /// Runs the call and writes its result into an existing ProcedureResult.
+        /// Throws YieldException if the call yields (result is unchanged).
         /// </summary>
         public void RunInto (ProcedureResult result)
         {
