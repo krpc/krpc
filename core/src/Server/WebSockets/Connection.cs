@@ -44,7 +44,7 @@ namespace KRPC.Server.WebSockets
         /// <summary>
         /// Concatenated payloads for current fragmented message.
         /// </summary>
-        readonly DynamicBuffer fragmentsPayload = new DynamicBuffer ();
+        readonly MemoryStream fragmentsPayload = new MemoryStream ();
 
         /// <summary>
         /// Position up to which the fragments payload has been verified as valid UTF8 (for text messages).
@@ -221,11 +221,11 @@ namespace KRPC.Server.WebSockets
                 if (frame.IsPartial) {
                     // Check that partially received text frames are valid UTF8
                     if (frame.Header.OpCode == OpCode.Text || (frame.Header.OpCode == OpCode.Continue && fragmentsOpCode == OpCode.Text)) {
-                        fragmentsPayload.Append (frame.Payload, 0, frame.Payload.Length);
+                        fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
                         int truncatedCharLength = 0;
-                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, fragmentsPayload.Length - fragmentsVerifiedPosition, ref truncatedCharLength))
+                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, (int)fragmentsPayload.Length - fragmentsVerifiedPosition, ref truncatedCharLength))
                             throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
-                        fragmentsPayload.Length -= frame.Payload.Length;
+                        fragmentsPayload.SetLength (fragmentsPayload.Length - frame.Payload.Length);
                     }
                     return read;
                 }
@@ -243,12 +243,12 @@ namespace KRPC.Server.WebSockets
                 if (!frame.Header.IsControl) {
                     if (!frame.Header.FinalFragment) {
                         // We haven't received the entire message yet
-                        fragmentsPayload.Append (frame.Payload, 0, frame.Payload.Length);
+                        fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
                     } else if (fragmentsPayload.Length > 0) {
                         // Payload for the entire message from the fragments
-                        fragmentsPayload.Append (frame.Payload, 0, frame.Payload.Length);
+                        fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
                         payload = fragmentsPayload.ToArray ();
-                        fragmentsPayload.Length = 0;
+                        fragmentsPayload.SetLength (0);
                         fragmentsVerifiedPosition = 0;
                     } else {
                         // Unfragmented message
@@ -279,9 +279,9 @@ namespace KRPC.Server.WebSockets
                         throw Fail (Frame.Close (1003, "Text frames are not permitted"), "text frames are not permitted");
                     } else if (fragmentsPayload.Length > 0) {
                         int truncatedCharLength = 0;
-                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, fragmentsPayload.Length - fragmentsVerifiedPosition, ref truncatedCharLength))
+                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, (int)fragmentsPayload.Length - fragmentsVerifiedPosition, ref truncatedCharLength))
                             throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
-                        fragmentsVerifiedPosition = fragmentsPayload.Length - truncatedCharLength;
+                        fragmentsVerifiedPosition = (int)fragmentsPayload.Length - truncatedCharLength;
                     }
                 } else if (opCode == OpCode.Ping) {
                     // Send pong with copy of ping's payload
