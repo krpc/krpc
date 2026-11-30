@@ -230,74 +230,81 @@ namespace KRPC.Server.ProtocolBuffers
             var type = spec.Type;
             var result = new Schema.KRPC.Type ();
             result.Nullable = spec.Nullable;
-            if (TypeUtils.IsAValueType (type)) {
-                switch (Type.GetTypeCode (type)) {
-                case TypeCode.Single:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Float;
-                    break;
-                case TypeCode.Double:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Double;
-                    break;
-                case TypeCode.Int32:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Sint32;
-                    break;
-                case TypeCode.Int64:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Sint64;
-                    break;
-                case TypeCode.UInt32:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Uint32;
-                    break;
-                case TypeCode.UInt64:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Uint64;
-                    break;
-                case TypeCode.Boolean:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Bool;
-                    break;
-                case TypeCode.String:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.String;
-                    break;
-                }
-                if (type == typeof(byte[]))
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Bytes;
-            } else if (TypeUtils.IsAMessageType (type)) {
-                if (type == typeof(Service.Messages.Event))
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Event;
-                else if (type == typeof(ProcedureCall))
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.ProcedureCall;
-                else if (type == typeof(Service.Messages.Stream))
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Stream;
-                else if (type == typeof(Service.Messages.Services))
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Services;
-                else
-                    throw new ArgumentException ("Type " + type + " is not valid");
-            } else if (TypeUtils.IsAClassType (type)) {
+            switch (spec.Kind) {
+            case TypeKind.Double:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Double;
+                break;
+            case TypeKind.Single:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Float;
+                break;
+            case TypeKind.Int32:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Sint32;
+                break;
+            case TypeKind.Int64:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Sint64;
+                break;
+            case TypeKind.UInt32:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Uint32;
+                break;
+            case TypeKind.UInt64:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Uint64;
+                break;
+            case TypeKind.Boolean:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Bool;
+                break;
+            case TypeKind.String:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.String;
+                break;
+            case TypeKind.Bytes:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Bytes;
+                break;
+            case TypeKind.Class:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Class;
                 result.Service = TypeUtils.GetClassServiceName (type);
                 result.Name = type.Name;
                 SetTypeIds (result);
-            } else if (TypeUtils.IsAnEnumType (type)) {
+                break;
+            case TypeKind.Enum:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Enumeration;
                 result.Service = TypeUtils.GetEnumServiceName (type);
                 result.Name = type.Name;
                 SetTypeIds (result);
-            } else if (TypeUtils.IsAStructType (type)) {
+                break;
+            case TypeKind.Struct:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Struct;
                 result.Service = TypeUtils.GetStructServiceName (type);
                 result.Name = type.Name;
                 SetTypeIds (result);
-            } else if (TypeUtils.IsAListCollectionType (type)) {
-                result.Code = Schema.KRPC.Type.Types.TypeCode.List;
-                result.Types_.Add (spec.Types.Select (ToProtobufMessage));
-            } else if (TypeUtils.IsADictionaryCollectionType (type)) {
-                result.Code = Schema.KRPC.Type.Types.TypeCode.Dictionary;
-                result.Types_.Add (spec.Types.Select (ToProtobufMessage));
-            } else if (TypeUtils.IsASetCollectionType (type)) {
-                result.Code = Schema.KRPC.Type.Types.TypeCode.Set;
-                result.Types_.Add (spec.Types.Select (ToProtobufMessage));
-            } else if (TypeUtils.IsATupleCollectionType (type)) {
+                break;
+            case TypeKind.Tuple:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Tuple;
-                result.Types_.Add (spec.Types.Select (ToProtobufMessage));
+                break;
+            case TypeKind.List:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.List;
+                break;
+            case TypeKind.Set:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Set;
+                break;
+            case TypeKind.Dictionary:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Dictionary;
+                break;
+            case TypeKind.Stream:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Stream;
+                break;
+            case TypeKind.Event:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Event;
+                break;
+            case TypeKind.Message:
+                if (type == typeof(ProcedureCall))
+                    result.Code = Schema.KRPC.Type.Types.TypeCode.ProcedureCall;
+                else if (type == typeof(Service.Messages.Services))
+                    result.Code = Schema.KRPC.Type.Types.TypeCode.Services;
+                else
+                    throw new ArgumentException ("Type " + type + " is not valid");
+                break;
             }
+            // The types a collection holds, and none for any other type
+            result.Types_.Add (spec.Types.Select (ToProtobufMessage));
             return result;
         }
 
