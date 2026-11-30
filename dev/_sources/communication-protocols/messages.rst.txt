@@ -54,7 +54,8 @@ display on the in-game UI. The ``connection_response`` holds one of the followin
    * - ``OK``
      - The connection is established.
    * - ``MALFORMED_MESSAGE``
-     - The first message failed to parse, or was not a ``connection_request``.
+     - The first message failed to parse, was not a ``connection_request``, or was over
+       64 KiB.
    * - ``TIMEOUT``
      - The ``connection_request`` did not arrive in time.
    * - ``WRONG_PROTOCOL_VERSION``

@@ -24,7 +24,8 @@ Open a websockets connection to the server with the path ``/``, for example
 ``ws://127.0.0.1:50001/``. The upgrade request names no subprotocol. Then send the
 :ref:`connection handshake <communication-protocol-handshake>`. The upgrade and the
 ``connection_request`` together have 3 seconds to arrive, timed from the TCP connection. An upgrade
-request with a header over 16 KiB gets status 431.
+request with a header over 16 KiB gets status 431. A ``connection_request`` sent in fragments
+over 64 KiB closes the connection with status 1009.
 
 The connection carries the requests, the responses and the stream updates. To end it, send a
 :ref:`disconnect <communication-protocol-disconnect>` and then a close frame.

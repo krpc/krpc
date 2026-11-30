@@ -46,6 +46,13 @@ Server
   * Refuse a WebSockets text message at its first frame, with status 1003 (:issue:`1440`)
   * Read a large WebSockets frame that arrives in many pieces without re-reading it each time (:issue:`1440`)
 
+* Refuse a connection request over 64 KiB (:issue:`1441`)
+* Show "Any client" in the server window for a TCP/IP server on address 0.0.0.0 (:issue:`1441`)
+* Keep accepting clients after a client resets as it connects (:issue:`1441`)
+* Stop a server whose listener fails, in place of showing it running (:issue:`1441`)
+* Report a local socket path in a directory the game cannot write as a server start error (:issue:`1441`)
+* Run the requests a client sends just before it closes its connection (:issue:`1441`)
+* Refuse to create a serial server with an invalid setting, in place of falling back to a default (:issue:`1441`)
 
 
 SpaceCenter service
