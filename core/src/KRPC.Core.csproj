@@ -164,6 +164,7 @@
     <Compile Include="Service\Attributes\KRPCServiceAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCStructAttribute.cs" />
     <Compile Include="Service\Attributes\RequiresModAttribute.cs" />
+    <Compile Include="Service\AttributeUtils.cs" />
     <Compile Include="Service\CallContext.cs" />
     <Compile Include="Service\DocumentationException.cs" />
     <Compile Include="Service\DocumentationExtensions.cs" />
@@ -263,6 +264,7 @@
     <Compile Include="Service\TypeKind.cs" />
     <Compile Include="Service\TypeSpec.cs" />
     <Compile Include="Service\TypeUtils.cs" />
+    <Compile Include="Service\ValidationUtils.cs" />
     <Compile Include="Service\YieldException.cs" />
     <Compile Include="Utils\Accessor.cs" />
     <Compile Include="Utils\AssemblyExtensions.cs" />

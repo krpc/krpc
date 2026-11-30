@@ -46,11 +46,11 @@ namespace KRPC.Service.Scanner
         internal TypeSignature (string serviceName, Type type)
         {
             string deprecatedReason;
-            Deprecated = TypeUtils.GetDeprecated (type, out deprecatedReason);
+            Deprecated = AttributeUtils.GetDeprecated (type, out deprecatedReason);
             DeprecatedReason = deprecatedReason;
             Name = type.Name;
             FullyQualifiedName = serviceName + "." + Name;
-            Id = TypeUtils.GetTypeId (type);
+            Id = AttributeUtils.GetTypeId (type);
             UnderlyingType = type;
             Documentation = DocumentationUtils.ResolveCrefs (type.GetDocumentation ());
         }

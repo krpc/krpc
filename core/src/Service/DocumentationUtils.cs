@@ -212,24 +212,20 @@ namespace KRPC.Service
         {
             var name = type.Name;
             if (Reflection.HasAttribute<KRPCServiceAttribute> (type)) {
-                TypeUtils.ValidateKRPCService (type);
-                return "T:" + TypeUtils.GetServiceName (type);
+                ValidationUtils.ValidateKRPCService (type);
+                return "T:" + AttributeUtils.GetServiceName (type);
             } else if (Reflection.HasAttribute<KRPCClassAttribute> (type)) {
-                TypeUtils.ValidateKRPCClass (type);
-                TypeUtils.ValidateDeclaringService (type);
-                return "T:" + TypeUtils.GetClassServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCClass (type);
+                return "T:" + AttributeUtils.GetClassServiceName (type) + "." + name;
             } else if (Reflection.HasAttribute<KRPCEnumAttribute> (type)) {
-                TypeUtils.ValidateKRPCEnum (type);
-                TypeUtils.ValidateDeclaringService (type);
-                return "T:" + TypeUtils.GetEnumServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCEnum (type);
+                return "T:" + AttributeUtils.GetEnumServiceName (type) + "." + name;
             } else if (Reflection.HasAttribute<KRPCStructAttribute> (type)) {
-                TypeUtils.ValidateKRPCStruct (type);
-                TypeUtils.ValidateDeclaringService (type);
-                return "T:" + TypeUtils.GetStructServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCStruct (type);
+                return "T:" + AttributeUtils.GetStructServiceName (type) + "." + name;
             } else if (Reflection.HasAttribute<KRPCExceptionAttribute> (type)) {
-                TypeUtils.ValidateKRPCException (type);
-                TypeUtils.ValidateDeclaringService (type);
-                return "T:" + TypeUtils.GetExceptionServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCException (type);
+                return "T:" + AttributeUtils.GetExceptionServiceName (type) + "." + name;
             }
             // A system exception that a kRPC exception maps
             Type mappedType;
@@ -251,13 +247,13 @@ namespace KRPC.Service
         {
             var name = type.Name + "." + method.Name;
             if (Reflection.HasAttribute<KRPCProcedureAttribute> (method)) {
-                TypeUtils.ValidateKRPCProcedure (method);
-                TypeUtils.ValidateKRPCService (type);
-                return "M:" + TypeUtils.GetServiceName (type) + "." + method.Name;
+                ValidationUtils.ValidateKRPCProcedure (method);
+                ValidationUtils.ValidateKRPCService (type);
+                return "M:" + AttributeUtils.GetServiceName (type) + "." + method.Name;
             } else if (Reflection.HasAttribute<KRPCMethodAttribute> (method)) {
-                TypeUtils.ValidateKRPCMethod (type, method);
-                TypeUtils.ValidateDeclaringService (type);
-                return "M:" + TypeUtils.GetClassServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCMethod (type, method);
+                ValidationUtils.ValidateKRPCClass (type);
+                return "M:" + AttributeUtils.GetClassServiceName (type) + "." + name;
             }
             throw new DocumentationException ("'" + name + "' is not a kRPC procedure or method");
         }
@@ -274,17 +270,16 @@ namespace KRPC.Service
             var name = type.Name + "." + property.Name;
             if (Reflection.HasAttribute<KRPCPropertyAttribute> (property)) {
                 if (Reflection.HasAttribute<KRPCServiceAttribute> (type)) {
-                    TypeUtils.ValidateKRPCProperty (property);
-                    TypeUtils.ValidateKRPCService (type);
-                    return "M:" + TypeUtils.GetServiceName (type) + "." + property.Name;
+                    ValidationUtils.ValidateKRPCProperty (property);
+                    ValidationUtils.ValidateKRPCService (type);
+                    return "M:" + AttributeUtils.GetServiceName (type) + "." + property.Name;
                 } else if (Reflection.HasAttribute<KRPCClassAttribute> (type)) {
-                    TypeUtils.ValidateKRPCClassProperty (type, property);
-                    TypeUtils.ValidateDeclaringService (type);
-                    return "M:" + TypeUtils.GetClassServiceName (type) + "." + name;
+                    ValidationUtils.ValidateKRPCClassProperty (type, property);
+                    ValidationUtils.ValidateKRPCClass (type);
+                    return "M:" + AttributeUtils.GetClassServiceName (type) + "." + name;
                 } else if (Reflection.HasAttribute<KRPCStructAttribute> (type)) {
-                    TypeUtils.ValidateKRPCStruct (type);
-                    TypeUtils.ValidateDeclaringService (type);
-                    return "M:" + TypeUtils.GetStructServiceName (type) + "." + name;
+                    ValidationUtils.ValidateKRPCStruct (type);
+                    return "M:" + AttributeUtils.GetStructServiceName (type) + "." + name;
                 }
             }
             throw new DocumentationException ("'" + name + "' is not a kRPC property or structure field");
@@ -301,9 +296,8 @@ namespace KRPC.Service
         {
             var name = type.Name + "." + field.Name;
             if (Reflection.HasAttribute<KRPCEnumAttribute> (type)) {
-                TypeUtils.ValidateKRPCEnum (type);
-                TypeUtils.ValidateDeclaringService (type);
-                return "M:" + TypeUtils.GetEnumServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCEnum (type);
+                return "M:" + AttributeUtils.GetEnumServiceName (type) + "." + name;
             }
             throw new DocumentationException ("'" + name + "' is not a kRPC enumeration value");
         }

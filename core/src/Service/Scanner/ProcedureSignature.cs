@@ -108,7 +108,7 @@ namespace KRPC.Service.Scanner
             Name = EncodeName (kind, className, memberName);
             Service = serviceName;
             FullyQualifiedName = serviceName + "." + Name;
-            Id = TypeUtils.GetId (Name, id);
+            Id = AttributeUtils.GetId (Name, id);
             Documentation = DocumentationUtils.ResolveCrefs (documentation);
             Handler = handler;
             GameScene = gameScene;

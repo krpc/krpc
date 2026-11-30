@@ -58,7 +58,7 @@ namespace KRPC.Service
             // A parameter is nullable if it has a null default value, itself a declaration that
             // null is valid, or it is marked [KRPCNullable]. The spec reads a Nullable<T> type
             // as nullable on its own
-            NullablePaths = TypeUtils.GetNullablePaths (parameter).ToList ();
+            NullablePaths = AttributeUtils.GetNullablePaths (parameter).ToList ();
             Nullable = NullablePaths.Any (path => path.Count == 0)
                 || (HasDefaultValue && DefaultValue == null);
         }

@@ -36,58 +36,23 @@ namespace KRPC.Service.Scanner
         internal static IDictionary<string, ServiceSignature> GetServices (IList<ScanError> errors, IList<string> warnings = null)
         {
             IDictionary<string, ServiceSignature> signatures = new Dictionary<string, ServiceSignature> ();
-            var declaredTwice = new HashSet<string> ();
 
             // An assembly whose types fail to load is left out, as its services would be partial
             foreach (var failure in Reflection.GetUnloadableAssemblies (typeof(KRPCServiceAttribute).Assembly))
                 HandleError (errors, null, "Assembly " + failure.Key.GetName ().Name + " could not be loaded, so its services are unavailable: " + failure.Value);
 
             // Scan for static classes annotated with KRPCService
-            var serviceTypes = Reflection.GetTypesWith<KRPCServiceAttribute> ().ToList ();
-            foreach (var serviceType in serviceTypes) {
-                try {
-                    TypeUtils.ValidateKRPCService (serviceType);
-                    if (!CheckServiceNotDeclared (signatures, serviceType, errors)) {
-                        declaredTwice.Add (TypeUtils.GetServiceName (serviceType));
-                        continue;
-                    }
-                    var service = new ServiceSignature (serviceType, TypeUtils.GetServiceId (serviceType));
-                    signatures [service.Name] = service;
-                    // Add procedures
-                    foreach (var method in Reflection.GetMethodsWith<KRPCProcedureAttribute> (serviceType)) {
-                        try {
-                            service.AddProcedure (method);
-                        } catch (Exception exn) when (IsScanError (exn)) {
-                            HandleError (errors, service.Name, exn);
-                        }
-                    }
-                    // Add properties
-                    foreach (var property in Reflection.GetPropertiesWith<KRPCPropertyAttribute> (serviceType)) {
-                        try {
-                            service.AddProperty (property);
-                        } catch (Exception exn) when (IsScanError (exn)) {
-                            HandleError (errors, service.Name, exn);
-                        }
-                    }
-                    // Check for class members declared in the service
-                    var invalidMethod = Reflection.GetMethodsWith<KRPCMethodAttribute> (serviceType).FirstOrDefault ();
-                    if (invalidMethod != null)
-                        HandleError (errors, service.Name, "Service contains a class method " + invalidMethod.Name);
-                    CheckForPropertyMethod (errors, service.Name, null, serviceType);
-                } catch (Exception exn) when (IsScanError (exn)) {
-                    HandleError (errors, DeclaredServiceName (serviceType), exn);
-                }
-            }
+            var declaredTwice = AddServices (signatures, errors);
 
             // Scan for classes, enumerations, structures and exceptions. Every structure found is
             // validated, including its fields, whether or not any procedure refers to it
-            AddTypes<KRPCClassAttribute> (signatures, errors, "Class", TypeUtils.ValidateKRPCClass,
+            AddTypes<KRPCClassAttribute> (signatures, errors, "Class", ValidationUtils.ValidateKRPCClass,
                                           (service, classType) => AddClass (service, classType, errors));
-            AddTypes<KRPCEnumAttribute> (signatures, errors, "Enumeration", TypeUtils.ValidateKRPCEnum,
+            AddTypes<KRPCEnumAttribute> (signatures, errors, "Enumeration", ValidationUtils.ValidateKRPCEnum,
                                          (service, enumType) => service.AddEnum (enumType));
-            AddTypes<KRPCStructAttribute> (signatures, errors, "Struct", TypeUtils.ValidateKRPCStruct,
+            AddTypes<KRPCStructAttribute> (signatures, errors, "Struct", ValidationUtils.ValidateKRPCStruct,
                                            (service, structType) => service.AddStruct (structType));
-            AddTypes<KRPCExceptionAttribute> (signatures, errors, "Exception", TypeUtils.ValidateKRPCException,
+            AddTypes<KRPCExceptionAttribute> (signatures, errors, "Exception", ValidationUtils.ValidateKRPCException,
                                               (service, exnType) => service.AddException (exnType));
 
             // Extension members are methods in public static classes that add a member to
@@ -119,6 +84,51 @@ namespace KRPC.Service.Scanner
         }
 
         /// <summary>
+        /// Add each static class annotated with KRPCService, and its procedures and properties.
+        /// Returns the names of the services that more than one class declares.
+        /// </summary>
+        static ICollection<string> AddServices (IDictionary<string, ServiceSignature> signatures, IList<ScanError> errors)
+        {
+            var declaredTwice = new HashSet<string> ();
+            var serviceTypes = Reflection.GetTypesWith<KRPCServiceAttribute> ().ToList ();
+            foreach (var serviceType in serviceTypes) {
+                try {
+                    ValidationUtils.ValidateKRPCService (serviceType);
+                    if (!CheckServiceNotDeclared (signatures, serviceType, errors)) {
+                        declaredTwice.Add (AttributeUtils.GetServiceName (serviceType));
+                        continue;
+                    }
+                    var service = new ServiceSignature (serviceType, AttributeUtils.GetServiceId (serviceType));
+                    signatures [service.Name] = service;
+                    // Add procedures
+                    foreach (var method in Reflection.GetMethodsWith<KRPCProcedureAttribute> (serviceType)) {
+                        try {
+                            service.AddProcedure (method);
+                        } catch (Exception exn) when (IsScanError (exn)) {
+                            HandleError (errors, service.Name, exn);
+                        }
+                    }
+                    // Add properties
+                    foreach (var property in Reflection.GetPropertiesWith<KRPCPropertyAttribute> (serviceType)) {
+                        try {
+                            service.AddProperty (property);
+                        } catch (Exception exn) when (IsScanError (exn)) {
+                            HandleError (errors, service.Name, exn);
+                        }
+                    }
+                    // Check for class members declared in the service
+                    var invalidMethod = Reflection.GetMethodsWith<KRPCMethodAttribute> (serviceType).FirstOrDefault ();
+                    if (invalidMethod != null)
+                        HandleError (errors, service.Name, "Service contains a class method " + invalidMethod.Name);
+                    CheckForPropertyMethod (errors, service.Name, null, serviceType);
+                } catch (Exception exn) when (IsScanError (exn)) {
+                    HandleError (errors, AttributeUtils.GetServiceName (serviceType), exn);
+                }
+            }
+            return declaredTwice;
+        }
+
+        /// <summary>
         /// Add each class, enumeration, structure or exception type with the given attribute to
         /// its service. The kind names the type in an error.
         /// </summary>
@@ -129,8 +139,7 @@ namespace KRPC.Service.Scanner
             foreach (var type in Reflection.GetTypesWith<T> ()) {
                 try {
                     validate (type);
-                    TypeUtils.ValidateDeclaringService (type);
-                    var serviceName = TypeUtils.GetTypeServiceName (type, Reflection.GetAttribute<T> (type));
+                    var serviceName = AttributeUtils.GetTypeServiceName (type, Reflection.GetAttribute<T> (type));
                     ServiceSignature service;
                     if (!signatures.TryGetValue (serviceName, out service)) {
                         HandleError (errors, serviceName, kind + " " + serviceName + "." + type.Name + " is unavailable, as its service does not exist");
@@ -217,7 +226,7 @@ namespace KRPC.Service.Scanner
         /// </summary>
         internal static bool CheckServiceNotDeclared (IDictionary<string, ServiceSignature> signatures, Type serviceType, IList<ScanError> errors)
         {
-            var name = TypeUtils.GetServiceName (serviceType);
+            var name = AttributeUtils.GetServiceName (serviceType);
             ServiceSignature existing;
             if (!signatures.TryGetValue (name, out existing))
                 return true;
@@ -469,8 +478,7 @@ namespace KRPC.Service.Scanner
             }
             try {
                 var classType = TypeUtils.GetExtensionTargetClass (method);
-                TypeUtils.ValidateDeclaringService (classType);
-                var serviceName = TypeUtils.GetClassServiceName (classType);
+                var serviceName = AttributeUtils.GetClassServiceName (classType);
                 ServiceSignature service;
                 if (!signatures.TryGetValue (serviceName, out service)) {
                     HandleError (errors, serviceName,
@@ -506,14 +514,8 @@ namespace KRPC.Service.Scanner
         {
             var parent = type.DeclaringType;
             if (service == null && parent != null && Reflection.HasAttribute<KRPCServiceAttribute> (parent))
-                service = DeclaredServiceName (parent);
+                service = AttributeUtils.GetServiceName (parent);
             return service;
-        }
-
-        // The name a service type declares, read without validating it
-        static string DeclaredServiceName (Type serviceType)
-        {
-            return Reflection.GetAttribute<KRPCServiceAttribute> (serviceType).Name ?? serviceType.Name;
         }
 
         static void HandleWarning (IList<ScanError> errors, IList<string> warnings, string msg)
@@ -558,7 +560,7 @@ namespace KRPC.Service.Scanner
             var exceptions = new List<Type> ();
             foreach (var exnType in Reflection.GetTypesWith<KRPCExceptionAttribute> ()) {
                 try {
-                    TypeUtils.ValidateKRPCException (exnType);
+                    ValidationUtils.ValidateKRPCException (exnType);
                     exceptions.Add (exnType);
                 } catch (ServiceException) {
                 }

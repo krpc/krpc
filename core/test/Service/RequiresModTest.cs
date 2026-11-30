@@ -147,7 +147,7 @@ namespace KRPC.Test.Service
         public void NotAModAPI ()
         {
             var error = Assert.Throws<ServiceException> (
-                () => TypeUtils.GetRequiredMod (typeof (InvalidRequiresMod).GetMethod ("NotAModAPI"), null));
+                () => AttributeUtils.GetRequiredMod (typeof (InvalidRequiresMod).GetMethod ("NotAModAPI"), null));
             Assert.AreEqual (
                 "RequiresMod on Void NotAModAPI() names System.String, which is not a subclass of KRPC.Mods.ModAPI",
                 error.Message);
@@ -157,7 +157,7 @@ namespace KRPC.Test.Service
         public void NoMods ()
         {
             var error = Assert.Throws<ServiceException> (
-                () => TypeUtils.GetRequiredMod (typeof (InvalidRequiresMod).GetMethod ("NoMods"), null));
+                () => AttributeUtils.GetRequiredMod (typeof (InvalidRequiresMod).GetMethod ("NoMods"), null));
             Assert.AreEqual ("RequiresMod on Void NoMods() names no integration", error.Message);
         }
 
@@ -165,7 +165,7 @@ namespace KRPC.Test.Service
         public void AccessorTagged ()
         {
             var error = Assert.Throws<ServiceException> (
-                () => TypeUtils.GetPropertyRequiredMod (typeof (InvalidRequiresMod).GetProperty ("AccessorTagged"), null));
+                () => AttributeUtils.GetPropertyRequiredMod (typeof (InvalidRequiresMod).GetProperty ("AccessorTagged"), null));
             Assert.AreEqual ("RequiresMod on an accessor of AccessorTagged, in place of on the property", error.Message);
         }
 
@@ -173,7 +173,7 @@ namespace KRPC.Test.Service
         public void NoConstructor ()
         {
             var error = Assert.Throws<ServiceException> (
-                () => TypeUtils.GetRequiredMod (typeof (InvalidRequiresMod).GetMethod ("NoConstructor"), null));
+                () => AttributeUtils.GetRequiredMod (typeof (InvalidRequiresMod).GetMethod ("NoConstructor"), null));
             Assert.AreEqual (
                 "RequiresMod on Void NoConstructor() names KRPC.Test.Service.NoConstructorTestMod, " +
                 "which has no parameterless constructor", error.Message);

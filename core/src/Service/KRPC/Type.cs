@@ -359,11 +359,11 @@ namespace KRPC.Service.KRPC
             get {
                 var type = DescribedType;
                 if (TypeUtils.IsAClassType (type))
-                    return TypeUtils.GetClassServiceName (type);
+                    return AttributeUtils.GetClassServiceName (type);
                 if (TypeUtils.IsAnEnumType (type))
-                    return TypeUtils.GetEnumServiceName (type);
+                    return AttributeUtils.GetEnumServiceName (type);
                 if (TypeUtils.IsAStructType (type))
-                    return TypeUtils.GetStructServiceName (type);
+                    return AttributeUtils.GetStructServiceName (type);
                 return string.Empty;
             }
         }

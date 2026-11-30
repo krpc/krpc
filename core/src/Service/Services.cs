@@ -467,9 +467,8 @@ namespace KRPC.Service
             if (Reflection.HasAttribute<KRPCExceptionAttribute>(type)) {
                 var category = Reflection.GetAttribute<KRPCExceptionAttribute>(type).Category;
                 // The exception may be one the scan left out
-                TypeUtils.ValidateKRPCException(type);
-                TypeUtils.ValidateDeclaringService(type);
-                var serviceName = TypeUtils.GetExceptionServiceName(type);
+                ValidationUtils.ValidateKRPCException(type);
+                var serviceName = AttributeUtils.GetExceptionServiceName(type);
                 ServiceSignature service;
                 ExceptionSignature exception;
                 if (Signatures.TryGetValue(serviceName, out service) &&

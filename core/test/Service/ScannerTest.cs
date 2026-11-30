@@ -135,16 +135,16 @@ namespace KRPC.Test.Service
         public void ProcedureIdsOfInheritedMembers (string procedure, uint id)
         {
             var service = global::KRPC.Service.Services.Instance.Signatures ["TestService3Name"];
-            Assert.AreEqual (global::KRPC.Service.TypeUtils.GetId (procedure, id), service.Procedures [procedure].Id);
+            Assert.AreEqual (global::KRPC.Service.AttributeUtils.GetId (procedure, id), service.Procedures [procedure].Id);
         }
 
         [Test]
         public void ProcedureIdsOfTheOtherAccessor ()
         {
             var service = global::KRPC.Service.Services.Instance.Signatures ["TestService"];
-            Assert.AreEqual (global::KRPC.Service.TypeUtils.GetId ("TestClass_get_IntProperty", 0),
+            Assert.AreEqual (global::KRPC.Service.AttributeUtils.GetId ("TestClass_get_IntProperty", 0),
                              service.Procedures ["TestClass_get_IntProperty"].Id);
-            Assert.AreEqual (global::KRPC.Service.TypeUtils.GetId ("TestClass_set_ExtensionReadWriteProperty", 0),
+            Assert.AreEqual (global::KRPC.Service.AttributeUtils.GetId ("TestClass_set_ExtensionReadWriteProperty", 0),
                              service.Procedures ["TestClass_set_ExtensionReadWriteProperty"].Id);
         }
 

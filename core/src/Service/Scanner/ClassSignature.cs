@@ -26,8 +26,8 @@ namespace KRPC.Service.Scanner
         internal ClassSignature (string serviceName, Type classType, GameScene serviceGameScene, ModRequirement serviceRequiredMods) :
             base (serviceName, classType)
         {
-            GameScene = TypeUtils.GetClassGameScene (classType, serviceGameScene);
-            RequiredMods = TypeUtils.GetRequiredMod (classType, serviceRequiredMods);
+            GameScene = AttributeUtils.GetClassGameScene (classType, serviceGameScene);
+            RequiredMods = AttributeUtils.GetRequiredMod (classType, serviceRequiredMods);
         }
 
         /// <summary>

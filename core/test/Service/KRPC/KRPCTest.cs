@@ -228,7 +228,7 @@ namespace KRPC.Test.Service.KRPC
             Assert.AreEqual (2007570979, krpc.Procedures.First (x => x.Name == "GetStatus").Id);
             Assert.AreEqual (1234, services.First (x => x.Name == "TestService3Name").Id);
             var testService = services.First (x => x.Name == "TestService");
-            Assert.AreEqual (global::KRPC.Service.TypeUtils.GetId ("TestService", 0), testService.Id);
+            Assert.AreEqual (global::KRPC.Service.AttributeUtils.GetId ("TestService", 0), testService.Id);
             Assert.AreEqual (3, testService.Procedures.First (x => x.Name == "TestClass_ObjectToString").Id);
             var signatures = global::KRPC.Service.Services.Instance.Signatures;
             foreach (var service in services) {

@@ -36,7 +36,7 @@ namespace KRPC.Service.Scanner
         internal ParameterSignature (string fullProcedureName, ProcedureParameter parameter)
         {
             Name = parameter.Name;
-            TypeUtils.ValidateName (Name, "a parameter of " + fullProcedureName);
+            ValidationUtils.ValidateName (Name, "a parameter of " + fullProcedureName);
 
             if (!TypeUtils.IsAValidType (parameter.Type))
                 throw new ServiceException (parameter.Type + " is not a valid Procedure parameter type, in " + fullProcedureName);
