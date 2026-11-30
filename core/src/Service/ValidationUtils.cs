@@ -128,7 +128,7 @@ namespace KRPC.Service
             // Check it's not nested inside another KRPCService
             var declaringType = type.DeclaringType;
             while (declaringType != null) {
-                if (Reflection.HasAttribute<KRPCServiceAttribute> (type))
+                if (Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
                     throw new ServiceException ("KRPCService " + type + " must not be declared inside another KRPCService");
                 declaringType = declaringType.DeclaringType;
             }
