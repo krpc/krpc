@@ -243,6 +243,7 @@
     <Compile Include="Service\Scanner\ParameterSignature.cs" />
     <Compile Include="Service\Scanner\ProcedureKind.cs" />
     <Compile Include="Service\Scanner\ProcedureSignature.cs" />
+    <Compile Include="Service\Scanner\ScanError.cs" />
     <Compile Include="Service\Scanner\Scanner.cs" />
     <Compile Include="Service\Scanner\ServiceSignature.cs" />
     <Compile Include="Service\Scanner\StructFieldSignature.cs" />

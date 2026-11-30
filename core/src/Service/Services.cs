@@ -17,10 +17,10 @@ namespace KRPC.Service
         /// The structures of every service, by their types.
         /// </summary>
         internal IDictionary<Type, StructSignature> StructsByType { get; private set; }
-        IDictionary<uint, ServiceSignature> ServicesById { get; set; }
-        IDictionary<string, IDictionary<uint, ProcedureSignature>> ProceduresById { get; set; }
-        IDictionary<Type, Type> MappedExceptionTypes { get; set; }
-        internal IList<string> Errors { get; private set; }
+        readonly IDictionary<uint, ServiceSignature> servicesById;
+        readonly IDictionary<string, IDictionary<uint, ProcedureSignature>> proceduresById;
+        readonly IDictionary<Type, Type> mappedExceptionTypes;
+        internal IList<ScanError> Errors { get; private set; }
         internal IList<string> Warnings { get; private set; }
 
         static Services instance;
@@ -44,33 +44,33 @@ namespace KRPC.Service
         /// </summary>
         Services ()
         {
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             var warnings = new List<string> ();
             Signatures = Scanner.Scanner.GetServices (errors, warnings);
             Errors = errors.AsReadOnly ();
             Warnings = warnings.AsReadOnly ();
             foreach (var error in errors)
-                Logger.WriteLine (error, Logger.Severity.Error);
+                Logger.WriteLine (error.ToString (), Logger.Severity.Error);
             foreach (var warning in warnings)
                 Logger.WriteLine (warning, Logger.Severity.Warning);
             StructsByType = Signatures.Values.SelectMany (x => x.Structs.Values).ToDictionary (x => x.UnderlyingType);
-            ServicesById = new Dictionary<uint, ServiceSignature> ();
-            ProceduresById = new Dictionary<string, IDictionary<uint, ProcedureSignature>> ();
+            servicesById = new Dictionary<uint, ServiceSignature> ();
+            proceduresById = new Dictionary<string, IDictionary<uint, ProcedureSignature>> ();
             foreach (var service in Signatures.Values) {
-                ServicesById [service.Id] = service;
+                servicesById [service.Id] = service;
                 var procedures = new Dictionary<uint, ProcedureSignature> ();
                 foreach (var procedure in service.Procedures.Values)
                     procedures [procedure.Id] = procedure;
-                ProceduresById [service.Name] = procedures;
+                proceduresById [service.Name] = procedures;
             }
-            MappedExceptionTypes = Scanner.Scanner.GetMappedExceptionTypes (Signatures.Values);
+            mappedExceptionTypes = Scanner.Scanner.GetMappedExceptionTypes (Signatures.Values);
         }
 
         public ServiceSignature GetServiceSignature (ProcedureCall call)
         {
             ServiceSignature signature;
             if (call.ServiceId > 0) {
-                if (!ServicesById.TryGetValue (call.ServiceId, out signature))
+                if (!servicesById.TryGetValue (call.ServiceId, out signature))
                     throw new RPCException ("Service with id " + call.ServiceId + " not found", ErrorCategory.NotFound);
             } else if (!Signatures.TryGetValue (call.Service, out signature)) {
                 throw new RPCException ("Service \"" + call.Service + "\" not found", ErrorCategory.NotFound);
@@ -83,7 +83,7 @@ namespace KRPC.Service
             var service = GetServiceSignature (call);
             ProcedureSignature signature;
             if (call.ProcedureId > 0) {
-                if (!ProceduresById [service.Name].TryGetValue (call.ProcedureId, out signature))
+                if (!proceduresById [service.Name].TryGetValue (call.ProcedureId, out signature))
                     throw new RPCException ("Procedure with id " + call.ProcedureId + " not found", ErrorCategory.NotFound);
             } else if (!service.Procedures.TryGetValue (call.Procedure, out signature)) {
                 throw new RPCException (
@@ -96,7 +96,7 @@ namespace KRPC.Service
         Type GetMappedExceptionType (Type exnType)
         {
             Type mappedType;
-            return MappedExceptionTypes.TryGetValue (exnType, out mappedType) ? mappedType : exnType;
+            return mappedExceptionTypes.TryGetValue (exnType, out mappedType) ? mappedType : exnType;
         }
 
         /// <summary>
@@ -131,7 +131,7 @@ namespace KRPC.Service
         {
             var type = exception.UnderlyingType;
             var types = new List<Type> { type };
-            types.AddRange (MappedExceptionTypes
+            types.AddRange (mappedExceptionTypes
                 .Where (x => x.Value == type && x.Key != type)
                 .Select (x => x.Key));
             return types;
@@ -154,7 +154,7 @@ namespace KRPC.Service
         public ServiceSignature GetServiceSignature (uint id)
         {
             ServiceSignature signature;
-            if (!ServicesById.TryGetValue (id, out signature))
+            if (!servicesById.TryGetValue (id, out signature))
                 throw new KRPC.ArgumentException ("Service with id " + id + " not found");
             return signature;
         }

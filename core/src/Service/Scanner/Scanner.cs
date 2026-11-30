@@ -17,19 +17,30 @@ namespace KRPC.Service.Scanner
         /// Find all service signatures from all loaded assemblies.
         /// </summary>
         /// <remarks>
+        /// The first problem throws. Throws an exception if the KRPC service is not available.
+        /// </remarks>
+        public static IDictionary<string, ServiceSignature> GetServices ()
+        {
+            return GetServices (null);
+        }
+
+        /// <summary>
+        /// Find all service signatures from all loaded assemblies.
+        /// </summary>
+        /// <remarks>
         /// With an error list, each error is added to it, and the member with the error is left
         /// out, along with every member that uses it. Without a warning list, warnings are
         /// errors. Without an error list, the first problem throws. Throws an exception if the
         /// KRPC service is not available.
         /// </remarks>
-        public static IDictionary<string, ServiceSignature> GetServices (IList<string> errors = null, IList<string> warnings = null)
+        internal static IDictionary<string, ServiceSignature> GetServices (IList<ScanError> errors, IList<string> warnings = null)
         {
             IDictionary<string, ServiceSignature> signatures = new Dictionary<string, ServiceSignature> ();
             var declaredTwice = new HashSet<string> ();
 
             // An assembly whose types fail to load is left out, as its services would be partial
             foreach (var failure in Reflection.GetUnloadableAssemblies (typeof(KRPCServiceAttribute).Assembly))
-                HandleError (errors, string.Empty, "Assembly " + failure.Key.GetName ().Name + " could not be loaded, so its services are unavailable: " + failure.Value);
+                HandleError (errors, null, "Assembly " + failure.Key.GetName ().Name + " could not be loaded, so its services are unavailable: " + failure.Value);
 
             // Scan for static classes annotated with KRPCService
             var serviceTypes = Reflection.GetTypesWith<KRPCServiceAttribute> ().ToList ();
@@ -47,7 +58,7 @@ namespace KRPC.Service.Scanner
                         try {
                             service.AddProcedure (method);
                         } catch (Exception exn) when (IsScanError (exn)) {
-                            HandleError(errors, "service " + service.Name, exn);
+                            HandleError (errors, service.Name, exn);
                         }
                     }
                     // Add properties
@@ -55,16 +66,16 @@ namespace KRPC.Service.Scanner
                         try {
                             service.AddProperty (property);
                         } catch (Exception exn) when (IsScanError (exn)) {
-                            HandleError(errors, "service " + service.Name, exn);
+                            HandleError (errors, service.Name, exn);
                         }
                     }
                     // Check for class members declared in the service
                     var invalidMethod = Reflection.GetMethodsWith<KRPCMethodAttribute> (serviceType).FirstOrDefault ();
                     if (invalidMethod != null)
-                        HandleError(errors, "service " + service.Name, "Service contains a class method " + invalidMethod.Name);
-                    CheckForPropertyMethod (errors, "service " + service.Name, serviceType);
+                        HandleError (errors, service.Name, "Service contains a class method " + invalidMethod.Name);
+                    CheckForPropertyMethod (errors, service.Name, null, serviceType);
                 } catch (Exception exn) when (IsScanError (exn)) {
-                    HandleError(errors, Context (DeclaredServiceName (serviceType)), exn);
+                    HandleError (errors, DeclaredServiceName (serviceType), exn);
                 }
             }
 
@@ -111,7 +122,7 @@ namespace KRPC.Service.Scanner
         /// Add each class, enumeration, structure or exception type with the given attribute to
         /// its service. The kind names the type in an error.
         /// </summary>
-        static void AddTypes<T> (IDictionary<string, ServiceSignature> signatures, IList<string> errors, string kind,
+        static void AddTypes<T> (IDictionary<string, ServiceSignature> signatures, IList<ScanError> errors, string kind,
                                  Action<Type> validate, Action<ServiceSignature, Type> add)
             where T : Attribute, ITypeAttribute
         {
@@ -122,51 +133,51 @@ namespace KRPC.Service.Scanner
                     var serviceName = TypeUtils.GetTypeServiceName (type, Reflection.GetAttribute<T> (type));
                     ServiceSignature service;
                     if (!signatures.TryGetValue (serviceName, out service)) {
-                        HandleError (errors, "service " + serviceName, kind + " " + serviceName + "." + type.Name + " is unavailable, as its service does not exist");
+                        HandleError (errors, serviceName, kind + " " + serviceName + "." + type.Name + " is unavailable, as its service does not exist");
                         continue;
                     }
                     add (service, type);
                 } catch (Exception exn) when (IsScanError (exn)) {
-                    HandleError (errors, TypeContext (type, Reflection.GetAttribute<T> (type).Service), exn);
+                    HandleError (errors, ErrorService (type, Reflection.GetAttribute<T> (type).Service), exn);
                 }
             }
         }
 
         // Add a class and its members to the service
-        static void AddClass (ServiceSignature service, Type classType, IList<string> errors)
+        static void AddClass (ServiceSignature service, Type classType, IList<ScanError> errors)
         {
-            var context = "service " + service.Name + ", class " + service.AddClass (classType);
+            var className = service.AddClass (classType);
             foreach (var method in Reflection.GetMethodsWith<KRPCMethodAttribute> (classType)) {
                 try {
                     service.AddClassMethod (classType, method);
                 } catch (Exception exn) when (IsScanError (exn)) {
-                    HandleError (errors, context, exn);
+                    HandleError (errors, service.Name, className, exn);
                 }
             }
             foreach (var property in Reflection.GetPropertiesWith<KRPCPropertyAttribute> (classType)) {
                 try {
                     service.AddClassProperty (classType, property);
                 } catch (Exception exn) when (IsScanError (exn)) {
-                    HandleError (errors, context, exn);
+                    HandleError (errors, service.Name, className, exn);
                 }
             }
-            CheckForPropertyMethod (errors, context, classType);
+            CheckForPropertyMethod (errors, service.Name, className, classType);
         }
 
         /// <summary>
         /// Check that no two services share an id, and that none has an id of 0. Leaves out
         /// each service that breaks the rule.
         /// </summary>
-        internal static void CheckServiceIds (IDictionary<string, ServiceSignature> services, IList<string> errors)
+        internal static void CheckServiceIds (IDictionary<string, ServiceSignature> services, IList<ScanError> errors)
         {
             var removed = new List<string> ();
             foreach (var group in services.Values.GroupBy (x => x.Id).OrderBy (x => x.Key)) {
                 var names = group.Select (x => x.Name).OrderBy (x => x, StringComparer.Ordinal).ToList ();
                 if (group.Key == 0) {
                     foreach (var name in names)
-                        HandleError (errors, "service " + name, "Service has id 0");
+                        HandleError (errors, name, "Service has id 0");
                 } else if (names.Count > 1) {
-                    HandleError (errors, string.Empty,
+                    HandleError (errors, null,
                         "Services " + string.Join (", ", names.ToArray ()) + " share the id " + group.Key);
                 } else {
                     continue;
@@ -181,16 +192,16 @@ namespace KRPC.Service.Scanner
         /// Check that no two procedures in the service share an id, and that none has an id of 0.
         /// Leaves out each procedure that breaks the rule.
         /// </summary>
-        internal static void CheckProcedureIds (ServiceSignature service, IList<string> errors)
+        internal static void CheckProcedureIds (ServiceSignature service, IList<ScanError> errors)
         {
             var removed = new List<string> ();
             foreach (var group in service.Procedures.Values.GroupBy (x => x.Id).OrderBy (x => x.Key)) {
                 var names = group.Select (x => x.FullyQualifiedName).OrderBy (x => x, StringComparer.Ordinal).ToList ();
                 if (group.Key == 0) {
                     foreach (var name in names)
-                        HandleError (errors, "service " + service.Name, "Procedure " + name + " has id 0");
+                        HandleError (errors, service.Name, "Procedure " + name + " has id 0");
                 } else if (names.Count > 1) {
-                    HandleError (errors, "service " + service.Name,
+                    HandleError (errors, service.Name,
                         "Procedures " + string.Join (", ", names.ToArray ()) + " share the id " + group.Key);
                 } else {
                     continue;
@@ -204,13 +215,13 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Check that no other class declares the service the given class declares.
         /// </summary>
-        internal static bool CheckServiceNotDeclared (IDictionary<string, ServiceSignature> signatures, Type serviceType, IList<string> errors)
+        internal static bool CheckServiceNotDeclared (IDictionary<string, ServiceSignature> signatures, Type serviceType, IList<ScanError> errors)
         {
             var name = TypeUtils.GetServiceName (serviceType);
             ServiceSignature existing;
             if (!signatures.TryGetValue (name, out existing))
                 return true;
-            HandleError (errors, "service " + name,
+            HandleError (errors, name,
                 "Service is declared by both " + existing.UnderlyingType + " and " + serviceType);
             return false;
         }
@@ -219,13 +230,13 @@ namespace KRPC.Service.Scanner
         /// Check that the services have unique names, compared case-insensitively. Leaves out
         /// each service that shares a name.
         /// </summary>
-        internal static void CheckServiceNames (IDictionary<string, ServiceSignature> services, IList<string> errors)
+        internal static void CheckServiceNames (IDictionary<string, ServiceSignature> services, IList<ScanError> errors)
         {
             var removed = new List<string> ();
             foreach (var group in services.Values.GroupBy (x => x.Name.ToUpperInvariant ()).OrderBy (x => x.Key, StringComparer.Ordinal)) {
                 var names = group.Select (x => x.Name).OrderBy (x => x, StringComparer.Ordinal).ToList ();
                 if (names.Count > 1) {
-                    HandleError (errors, string.Empty, "Services " + string.Join (", ", names.ToArray ()) + " share a name, compared case-insensitively");
+                    HandleError (errors, null, "Services " + string.Join (", ", names.ToArray ()) + " share a name, compared case-insensitively");
                     removed.AddRange (names);
                 }
             }
@@ -242,9 +253,8 @@ namespace KRPC.Service.Scanner
         /// or structure with a shared name is left out, and so is a procedure with one among
         /// its parameters.
         /// </summary>
-        internal static void CheckMemberNames (ServiceSignature service, IList<string> errors)
+        internal static void CheckMemberNames (ServiceSignature service, IList<ScanError> errors)
         {
-            var context = "service " + service.Name;
             // The names each member takes and its procedures, by scope and then by member
             var scopes = new Dictionary<string, Dictionary<string, KeyValuePair<string[], List<string>>>> ();
             foreach (var procedure in service.Procedures.Values.OrderBy (x => x.Name, StringComparer.Ordinal)) {
@@ -264,7 +274,7 @@ namespace KRPC.Service.Scanner
             }
             var removed = new HashSet<string> ();
             foreach (var members in scopes.OrderBy (x => x.Key, StringComparer.Ordinal).Select (x => x.Value)) {
-                var clashes = CheckNames (members.SelectMany (x => x.Value.Key.Select (name => new KeyValuePair<string, string> (name, x.Key))), "Members", context, errors);
+                var clashes = CheckNames (members.SelectMany (x => x.Value.Key.Select (name => new KeyValuePair<string, string> (name, x.Key))), "Members", service.Name, errors);
                 foreach (var clash in clashes) {
                     var procedures = clash.Select (x => members [x].Value).ToList ();
                     // A class keeps its own member, and loses an extension member that clashes with
@@ -277,16 +287,16 @@ namespace KRPC.Service.Scanner
             }
             var enumerations = new List<string> ();
             foreach (var enumeration in service.Enumerations.Values.OrderBy (x => x.Name, StringComparer.Ordinal)) {
-                if (CheckNames (enumeration.Values.Select (x => new KeyValuePair<string, string> (x.Name, x.FullyQualifiedName)), "Values", context, errors).Any ())
+                if (CheckNames (enumeration.Values.Select (x => new KeyValuePair<string, string> (x.Name, x.FullyQualifiedName)), "Values", service.Name, errors).Any ())
                     enumerations.Add (enumeration.Name);
             }
             var structs = new List<string> ();
             foreach (var structure in service.Structs.Values.OrderBy (x => x.Name, StringComparer.Ordinal)) {
-                if (CheckNames (structure.Fields.Select (x => new KeyValuePair<string, string> (x.Name, x.FullyQualifiedName)), "Fields", context, errors).Any ())
+                if (CheckNames (structure.Fields.Select (x => new KeyValuePair<string, string> (x.Name, x.FullyQualifiedName)), "Fields", service.Name, errors).Any ())
                     structs.Add (structure.Name);
             }
             foreach (var procedure in service.Procedures.Values.OrderBy (x => x.Name, StringComparer.Ordinal)) {
-                if (CheckNames (procedure.Parameters.Select (x => new KeyValuePair<string, string> (x.Name, procedure.FullyQualifiedName + "(" + x.Name + ")")), "Parameters", context, errors).Any ())
+                if (CheckNames (procedure.Parameters.Select (x => new KeyValuePair<string, string> (x.Name, procedure.FullyQualifiedName + "(" + x.Name + ")")), "Parameters", service.Name, errors).Any ())
                     removed.Add (procedure.Name);
             }
             foreach (var name in removed)
@@ -302,7 +312,7 @@ namespace KRPC.Service.Scanner
         /// as pairs of a name and the definition that takes it. A set is reported once. Returns
         /// the sets.
         /// </summary>
-        static IList<string[]> CheckNames (IEnumerable<KeyValuePair<string, string>> names, string kind, string context, IList<string> errors)
+        static IList<string[]> CheckNames (IEnumerable<KeyValuePair<string, string>> names, string kind, string service, IList<ScanError> errors)
         {
             var reported = new HashSet<string> ();
             var clashes = new List<string[]> ();
@@ -310,7 +320,7 @@ namespace KRPC.Service.Scanner
                 var definitions = group.Select (x => x.Value).Distinct ().OrderBy (x => x, StringComparer.Ordinal).ToArray ();
                 var list = string.Join (", ", definitions);
                 if (definitions.Length > 1 && reported.Add (list)) {
-                    HandleError (errors, context, kind + " " + list + " share the name " + group.Select (x => x.Key).OrderBy (x => x, StringComparer.Ordinal).First () + ", compared case-insensitively");
+                    HandleError (errors, service, kind + " " + list + " share the name " + group.Select (x => x.Key).OrderBy (x => x, StringComparer.Ordinal).First () + ", compared case-insensitively");
                     clashes.Add (definitions);
                 }
             }
@@ -322,20 +332,18 @@ namespace KRPC.Service.Scanner
         /// unique names, compared case-insensitively, none of them the name of the service, and
         /// unique ids, none of them 0. Leaves out each type that breaks a rule.
         /// </summary>
-        internal static void CheckTypes (ServiceSignature service, IList<string> errors)
+        internal static void CheckTypes (ServiceSignature service, IList<ScanError> errors)
         {
-            var types = service.Classes.Values.Concat<TypeSignature> (service.Enumerations.Values)
-                .Concat (service.Structs.Values).Concat (service.Exceptions.Values).ToList ();
-            var context = "service " + service.Name;
+            var types = service.Types.ToList ();
             var removed = new HashSet<string> ();
             foreach (var type in types.Where (x => string.Equals (x.Name, service.Name, StringComparison.OrdinalIgnoreCase)).OrderBy (x => x.Name, StringComparer.Ordinal)) {
-                HandleError (errors, context, "Type " + type.FullyQualifiedName + " has the name of its service, compared case-insensitively");
+                HandleError (errors, service.Name, "Type " + type.FullyQualifiedName + " has the name of its service, compared case-insensitively");
                 removed.Add (type.FullyQualifiedName);
             }
             foreach (var group in types.GroupBy (x => x.Name.ToUpperInvariant ()).OrderBy (x => x.Key, StringComparer.Ordinal)) {
                 var names = group.Select (x => x.FullyQualifiedName).OrderBy (x => x, StringComparer.Ordinal).ToList ();
                 if (names.Count > 1) {
-                    HandleError (errors, context, "Types " + string.Join (", ", names.ToArray ()) + " share a name, compared case-insensitively");
+                    HandleError (errors, service.Name, "Types " + string.Join (", ", names.ToArray ()) + " share a name, compared case-insensitively");
                     removed.UnionWith (names);
                 }
             }
@@ -343,11 +351,11 @@ namespace KRPC.Service.Scanner
                 var names = group.Select (x => x.FullyQualifiedName).OrderBy (x => x, StringComparer.Ordinal).ToList ();
                 if (group.Key == 0) {
                     foreach (var name in names)
-                        HandleError (errors, context, "Type " + name + " has id 0");
+                        HandleError (errors, service.Name, "Type " + name + " has id 0");
                     removed.UnionWith (names);
                 } else if (names.Count > 1 && group.Select (x => x.Name).Distinct ().Count () > 1) {
                     // Types of one name share a hashed id, and are reported as sharing the name
-                    HandleError (errors, context, "Types " + string.Join (", ", names.ToArray ()) + " share the id " + group.Key);
+                    HandleError (errors, service.Name, "Types " + string.Join (", ", names.ToArray ()) + " share the id " + group.Key);
                     removed.UnionWith (names);
                 }
             }
@@ -370,7 +378,7 @@ namespace KRPC.Service.Scanner
         /// was left out. Leaving out a structure can leave out more members, so we repeat until
         /// nothing is left out.
         /// </summary>
-        internal static void RemoveUnavailableMembers (IDictionary<string, ServiceSignature> services, IList<string> errors)
+        internal static void RemoveUnavailableMembers (IDictionary<string, ServiceSignature> services, IList<ScanError> errors)
         {
             bool removed;
             do {
@@ -382,13 +390,12 @@ namespace KRPC.Service.Scanner
                 }
                 removed = false;
                 foreach (var service in services.Values.OrderBy (x => x.Name, StringComparer.Ordinal)) {
-                    var context = "service " + service.Name;
                     foreach (var structure in service.Structs.Values.OrderBy (x => x.Name, StringComparer.Ordinal).ToList ()) {
                         var field = structure.Fields.FirstOrDefault (x => FindUnavailable (x.Spec, available) != null);
                         if (field == null)
                             continue;
                         service.Structs.Remove (structure.Name);
-                        HandleError (errors, context,
+                        HandleError (errors, service.Name,
                             "Struct " + structure.FullyQualifiedName + " is unavailable, as its field " + field.Name +
                             " uses " + FindUnavailable (field.Spec, available) + ", which is unavailable");
                         removed = true;
@@ -402,7 +409,7 @@ namespace KRPC.Service.Scanner
                         if (type == null)
                             continue;
                         service.Procedures.Remove (procedure.Name);
-                        HandleError (errors, context,
+                        HandleError (errors, service.Name,
                             "Procedure " + procedure.FullyQualifiedName + " is unavailable, as it uses " + type + ", which is unavailable");
                     }
                 }
@@ -438,15 +445,15 @@ namespace KRPC.Service.Scanner
         /// Report a KRPCProperty applied to a method of the given type. Only an extension method
         /// declares a property that way, and the extension pass skips services and classes.
         /// </summary>
-        static void CheckForPropertyMethod (IList<string> errors, string context, Type type)
+        static void CheckForPropertyMethod (IList<ScanError> errors, string service, string className, Type type)
         {
             var method = Reflection.GetMethodsWith<KRPCPropertyAttribute> (type).FirstOrDefault ();
             if (method != null)
-                HandleError (errors, context, "KRPCProperty is applied to the method " + method.Name +
+                HandleError (errors, service, className, "KRPCProperty is applied to the method " + method.Name +
                              "; a method declares a property only as an extension member, in a public static class outside a service");
         }
 
-        static void AddExtensionMember (IDictionary<string, ServiceSignature> signatures, IList<string> errors,
+        static void AddExtensionMember (IDictionary<string, ServiceSignature> signatures, IList<ScanError> errors,
                                         IList<string> warnings, ISet<Type> unreachable, MethodInfo method, bool isProperty)
         {
             var declaringType = method.DeclaringType;
@@ -466,7 +473,7 @@ namespace KRPC.Service.Scanner
                 var serviceName = TypeUtils.GetClassServiceName (classType);
                 ServiceSignature service;
                 if (!signatures.TryGetValue (serviceName, out service)) {
-                    HandleError (errors, "service " + serviceName,
+                    HandleError (errors, serviceName,
                         "Extension member " + declaringType + "." + method.Name + " is unavailable, as its service does not exist");
                     return;
                 }
@@ -477,10 +484,10 @@ namespace KRPC.Service.Scanner
                     else
                         service.AddClassExtensionMethod (classType, method);
                 } catch (Exception exn) when (IsScanError (exn)) {
-                    HandleError (errors, "service " + serviceName + ", class " + cls, exn);
+                    HandleError (errors, serviceName, cls, exn);
                 }
             } catch (Exception exn) when (IsScanError (exn)) {
-                HandleError (errors, string.Empty, exn);
+                HandleError (errors, null, exn);
             }
         }
 
@@ -493,19 +500,14 @@ namespace KRPC.Service.Scanner
                 exn is TypeInitializationException;
         }
 
-                static string Context (string service)
-        {
-            return service == null ? string.Empty : "service " + service;
-        }
-
-        // The service a type names, for the context of its error: the one in its attribute, or
-        // the service it is nested in
-        static string TypeContext (Type type, string service)
+        // The service a type names, for its error: the one in its attribute, or the service it
+        // is nested in
+        static string ErrorService (Type type, string service)
         {
             var parent = type.DeclaringType;
             if (service == null && parent != null && Reflection.HasAttribute<KRPCServiceAttribute> (parent))
                 service = DeclaredServiceName (parent);
-            return Context (service);
+            return service;
         }
 
         // The name a service type declares, read without validating it
@@ -514,36 +516,37 @@ namespace KRPC.Service.Scanner
             return Reflection.GetAttribute<KRPCServiceAttribute> (serviceType).Name ?? serviceType.Name;
         }
 
-        static void HandleWarning (IList<string> errors, IList<string> warnings, string msg)
+        static void HandleWarning (IList<ScanError> errors, IList<string> warnings, string msg)
         {
             if (warnings != null)
                 warnings.Add (msg);
             else
-                HandleError (errors, new ServiceException (msg));
+                HandleError (errors, null, msg);
         }
 
-        static void HandleError(IList<string> errors, string context, string msg) {
-            HandleError(errors, new ServiceException(InContext (context, msg)));
-        }
-
-        static void HandleError(IList<string> errors, Exception exn) {
-            if (errors != null)
-                errors.Add(exn.Message);
-            else
-                throw exn;
-        }
-
-        static void HandleError(IList<string> errors, string context, Exception exn) {
-            if (errors != null) {
-                errors.Add(InContext (context, exn.Message));
-            } else {
-                throw exn;
-            }
-        }
-
-        static string InContext (string context, string msg)
+        static void HandleError (IList<ScanError> errors, string service, string msg)
         {
-            return context.Length > 0 ? "In " + context + ": " + msg : msg;
+            HandleError (errors, service, null, msg);
+        }
+
+        static void HandleError (IList<ScanError> errors, string service, string className, string msg)
+        {
+            var error = new ScanError (service, className, msg);
+            if (errors == null)
+                throw new ServiceException (error.ToString ());
+            errors.Add (error);
+        }
+
+        static void HandleError (IList<ScanError> errors, string service, Exception exn)
+        {
+            HandleError (errors, service, null, exn);
+        }
+
+        static void HandleError (IList<ScanError> errors, string service, string className, Exception exn)
+        {
+            if (errors == null)
+                throw exn;
+            errors.Add (new ScanError (service, className, exn.Message));
         }
 
         /// <summary>

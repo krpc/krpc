@@ -4,6 +4,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using KRPC.Mods;
+using KRPC.Service.Scanner;
 using KRPC.Utils;
 
 namespace KRPC.Service
@@ -23,13 +24,13 @@ namespace KRPC.Service
         /// </summary>
         public static bool Load ()
         {
-            if (Failure != null)
+            if (failure != null)
                 return false;
             try {
                 Services.Init ();
                 return true;
             } catch (Exception exn) {
-                Failure = exn;
+                failure = exn;
                 Logger.WriteLine ("kRPC is disabled, as its services failed to load: " + exn, Logger.Severity.Error);
                 return false;
             }
@@ -38,21 +39,21 @@ namespace KRPC.Service
         /// <summary>
         /// Why kRPC cannot run, or null if it can.
         /// </summary>
-        static Exception Failure { get; set; }
+        static Exception failure;
 
         /// <summary>
         /// The errors in the services. Each left out the members it names, and the members that
         /// use them.
         /// </summary>
-        internal static IList<string> Errors {
-            get { return Failure == null ? Services.Instance.Errors : new List<string> ().AsReadOnly (); }
+        internal static IList<ScanError> Errors {
+            get { return failure == null ? Services.Instance.Errors : new List<ScanError> ().AsReadOnly (); }
         }
 
         /// <summary>
         /// The warnings about the services, which left their members in.
         /// </summary>
         internal static IList<string> Warnings {
-            get { return Failure == null ? Services.Instance.Warnings : new List<string> ().AsReadOnly (); }
+            get { return failure == null ? Services.Instance.Warnings : new List<string> ().AsReadOnly (); }
         }
 
         /// <summary>
@@ -90,7 +91,7 @@ namespace KRPC.Service
         public static IList<ProblemCategory> Categories {
             get {
                 if (categories == null)
-                    categories = GetCategories (Failure, Errors, Warnings, Mods.Where (x => !x.IsAvailable).Select (x => x.Name + ": " + x.Reason), added);
+                    categories = GetCategories (failure, Errors, Warnings, Mods.Where (x => !x.IsAvailable).Select (x => x.Name + ": " + x.Reason), added);
                 return categories;
             }
         }
@@ -108,15 +109,15 @@ namespace KRPC.Service
         }
 
         internal static IList<ProblemCategory> GetCategories (
-            Exception failure, IEnumerable<string> errors, IEnumerable<string> warnings,
+            Exception failure, IEnumerable<ScanError> errors, IEnumerable<string> warnings,
             IEnumerable<string> mods, IEnumerable<ProblemCategory> others)
         {
             var result = new List<ProblemCategory> ();
             if (failure != null)
                 result.Add (new ProblemCategory ("kRPC is disabled, as its services failed to load", new [] { failure.Message }));
-            foreach (var service in errors.Select (Split).GroupBy (x => x.Key).OrderBy (x => x.Key.Length == 0).ThenBy (x => x.Key, StringComparer.Ordinal)) {
+            foreach (var service in errors.GroupBy (x => x.Service ?? string.Empty).OrderBy (x => x.Key.Length == 0).ThenBy (x => x.Key, StringComparer.Ordinal)) {
                 var title = service.Key.Length > 0 ? "Disabled members of " + service.Key : "Other errors";
-                result.Add (new ProblemCategory (title, service.Select (x => x.Value).OrderBy (x => x, StringComparer.Ordinal).ToList ()));
+                result.Add (new ProblemCategory (title, service.Select (x => x.InService).OrderBy (x => x, StringComparer.Ordinal).ToList ()));
             }
             var warningLines = warnings.OrderBy (x => x, StringComparer.Ordinal).ToList ();
             if (warningLines.Count > 0)
@@ -135,23 +136,6 @@ namespace KRPC.Service
             var text = string.Join ("\n", categories.SelectMany (x => new [] { x.Title }.Concat (x.Lines)).ToArray ());
             using (var sha = SHA256.Create ())
                 return BitConverter.ToString (sha.ComputeHash (Encoding.UTF8.GetBytes (text))).Replace ("-", string.Empty);
-        }
-
-        /// <summary>
-        /// The service a problem is in, or an empty string, and the rest of its message. The
-        /// scanner opens the message with "In service Foo: " or "In service Foo, class Bar: ".
-        /// </summary>
-        static KeyValuePair<string, string> Split (string problem)
-        {
-            const string prefix = "In service ";
-            var end = problem.IndexOf (": ", StringComparison.Ordinal);
-            if (!problem.StartsWith (prefix, StringComparison.Ordinal) || end < 0)
-                return new KeyValuePair<string, string> (string.Empty, problem);
-            var context = problem.Substring (prefix.Length, end - prefix.Length).Split (new [] { ", " }, 2, StringSplitOptions.None);
-            var message = problem.Substring (end + 2);
-            if (context.Length > 1)
-                message = context [1] + ": " + message;
-            return new KeyValuePair<string, string> (context [0], message);
         }
     }
 

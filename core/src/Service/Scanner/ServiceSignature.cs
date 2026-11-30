@@ -60,6 +60,16 @@ namespace KRPC.Service.Scanner
         public Dictionary<string,ExceptionSignature> Exceptions { get; private set; } = new Dictionary<string, ExceptionSignature> ();
 
         /// <summary>
+        /// The classes, enumerations, structures and exceptions defined in this service
+        /// </summary>
+        internal IEnumerable<TypeSignature> Types {
+            get {
+                return Classes.Values.Concat<TypeSignature> (Enumerations.Values)
+                    .Concat (Structs.Values).Concat (Exceptions.Values);
+            }
+        }
+
+        /// <summary>
         /// Whether the service is deprecated.
         /// </summary>
         public bool Deprecated { get; private set; }
