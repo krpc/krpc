@@ -1,7 +1,8 @@
 using System;
-using System.Linq;
+using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
+using KRPC.Server.HttpProtocol;
 
 namespace KRPC.Server.WebSockets
 {
@@ -11,32 +12,15 @@ namespace KRPC.Server.WebSockets
         static readonly SHA1 sha1 = SHA1.Create ();
 
         /// <summary>
-        /// The length of the HTTP request at the start of the data, up to and including the blank
-        /// line (\r\n\r\n) that terminates its headers, or zero if it has not all arrived.
-        /// </summary>
-        public static int Length (byte[] data, int offset, int length)
-        {
-            for (var i = offset; i + 3 < offset + length; i++) {
-                if (data [i] == (byte)'\r' && data [i + 1] == (byte)'\n' &&
-                    data [i + 2] == (byte)'\r' && data [i + 3] == (byte)'\n')
-                    return i + 4 - offset;
-            }
-            return 0;
-        }
-
-        /// <summary>
-        /// Parse and check a websockets connection request. Throws a HandshakeException holding
-        /// the response to send if the request is invalid.
+        /// Parse and check a websockets connection request at the start of the data, or return
+        /// null if it has not all arrived. Throws a <see cref="RequestException"/> if the request
+        /// is invalid.
         /// </summary>
         public static HttpRequest Read (byte[] data, int offset, int length)
         {
-            HttpRequest request;
-            try {
-                request = HttpRequest.FromBytes (data, offset, length);
-            } catch (MalformedHttpRequestException) {
-                throw new HandshakeException (HttpResponse.CreateBadRequest ());
-            }
-            CheckValid (request);
+            var request = HttpRequest.Read (data, offset, length);
+            if (request != null)
+                CheckValid (request);
             return request;
         }
 
@@ -46,63 +30,73 @@ namespace KRPC.Server.WebSockets
         public static byte[] WriteResponse (string key)
         {
             var returnKey = Convert.ToBase64String (sha1.ComputeHash (Encoding.ASCII.GetBytes (key + WEB_SOCKETS_KEY)));
-            var response = new HttpResponse (101, "Switching Protocols");
-            response.AddHeaderField ("Upgrade", "websocket");
-            response.AddHeaderField ("Connection", "Upgrade");
-            response.AddHeaderField ("Sec-WebSocket-Accept", returnKey);
+            var response = new HttpResponse (101);
+            response.AddHeader ("Upgrade", "websocket");
+            response.AddHeader ("Connection", "Upgrade");
+            response.AddHeader ("Sec-WebSocket-Accept", returnKey);
             return response.ToBytes ();
         }
 
         static void CheckValid (HttpRequest request)
         {
-            // Check request line
-            if (request.Protocol != "http/1.1")
-                throw new HandshakeException (HttpResponse.CreateHTTPVersionNotSupported ());
-            if (request.URI.AbsolutePath != "/")
-                throw new HandshakeException (HttpResponse.CreateNotFound ());
-            if (request.Method != "get")
-                throw new HandshakeException (HttpResponse.CreateMethodNotAllowed ("Expected a GET request."));
+            // Check request line, and that each field is given once
+            if (request.RepeatedField)
+                throw new RequestException (400, "A header field is repeated.");
+            if (request.Version != "HTTP/1.1")
+                throw new RequestException (505, "Expected HTTP/1.1.");
+            if (request.Path != "/")
+                throw new RequestException (404, "Expected the path /.");
+            if (!string.Equals (request.Method, "GET", StringComparison.OrdinalIgnoreCase))
+                throw new RequestException (405, "Expected a GET request.");
 
             // Check host field
-            if (!request.Headers.ContainsKey ("host"))
-                throw new HandshakeException (HttpResponse.CreateBadRequest ("Host field not set."));
+            if (string.IsNullOrEmpty (request.Header ("host")))
+                throw new RequestException (400, "Host field not set.");
 
             // Check upgrade field
-            if (!request.Headers.ContainsKey ("upgrade") || (SingleValue (request, "upgrade") ?? string.Empty).ToLowerInvariant () != "websocket")
-                throw new HandshakeException (HttpResponse.CreateBadRequest ("Upgrade field not set to websocket."));
+            var upgrade = request.Values ("upgrade");
+            if (upgrade.Count != 1 || !upgrade [0].Equals ("websocket", StringComparison.OrdinalIgnoreCase))
+                throw new RequestException (400, "Upgrade field not set to websocket.");
 
             // Check connection field
-            if (!request.Headers.ContainsKey ("connection") || !request.Headers ["connection"].Contains ("upgrade", StringComparer.CurrentCultureIgnoreCase))
-                throw new HandshakeException (HttpResponse.CreateBadRequest ("Connection field not set to Upgrade."));
+            if (!request.HasToken ("connection", "upgrade"))
+                throw new RequestException (400, "Connection field not set to Upgrade.");
 
             // Check key field
-            if (!request.Headers.ContainsKey ("sec-websocket-key"))
-                throw new HandshakeException (HttpResponse.CreateBadRequest ("Sec-WebSocket-Key field not set."));
+            var keys = request.Values ("sec-websocket-key");
+            if (keys.Count == 0)
+                throw new RequestException (400, "Sec-WebSocket-Key field not set.");
+            if (keys.Count > 1)
+                throw new RequestException (400, "Sec-WebSocket-Key field holds more than one value.");
+            byte[] key;
             try {
-                var key = Convert.FromBase64String (SingleValue (request, "sec-websocket-key") ?? string.Empty);
-                if (key.Length != 16)
-                    throw new HandshakeException (HttpResponse.CreateBadRequest ("Failed to decode Sec-WebSocket-Key\nExpected 16 bytes, got " + key.Length + " bytes."));
+                key = Convert.FromBase64String (keys [0]);
             } catch (FormatException) {
-                throw new HandshakeException (HttpResponse.CreateBadRequest ("Failed to decode Sec-WebSocket-Key\nNot a valid base64 string."));
+                throw new RequestException (400, "Failed to decode Sec-WebSocket-Key\nNot a valid base64 string.");
             }
+            if (key.Length != 16)
+                throw new RequestException (400, "Failed to decode Sec-WebSocket-Key\nExpected 16 bytes, got " + key.Length + " bytes.");
 
             // Check version field
-            if (!request.Headers.ContainsKey ("sec-websocket-version") || SingleValue (request, "sec-websocket-version") != "13") {
-                var response = HttpResponse.CreateUpgradeRequired ();
-                response.AddHeaderField ("Sec-WebSocket-Version", "13");
-                throw new HandshakeException (response);
+            var version = request.Values ("sec-websocket-version");
+            if (version.Count != 1 || version [0] != "13") {
+                throw new RequestException (426, "Expected Sec-WebSocket-Version 13.") {
+                    Headers = { new KeyValuePair<string, string> ("Sec-WebSocket-Version", "13") }
+                };
             }
 
             // Note: Sec-WebSocket-Protocol and Sec-WebSocket-Extensions fields are ignored
         }
 
         /// <summary>
-        /// The value of a header field holding one value, or null if it holds several.
+        /// The response refusing a connection, with the message as its body.
         /// </summary>
-        static string SingleValue (HttpRequest request, string key)
+        public static HttpResponse Refusal (RequestException exception)
         {
-            var values = request.Headers [key];
-            return values.Count == 1 ? values [0] : null;
+            var response = new HttpResponse (exception.Status);
+            response.AddHeaders (exception.Headers);
+            response.Body = Encoding.ASCII.GetBytes (exception.Message);
+            return response;
         }
     }
 }

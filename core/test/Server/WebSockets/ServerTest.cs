@@ -282,15 +282,6 @@ namespace KRPC.Test.Server.WebSockets
             Assert.AreEqual (5, client.Stream.Read ().Id);
         }
 
-        // Send a frame's bytes in two parts, so that the server reads a partial frame
-        static void SendInParts (MessageHarness harness, IClient<IMessageStream> client, Frame frame, int split)
-        {
-            var bytes = frame.ToBytes ();
-            harness.SendBytes (bytes.Take (split).ToArray ());
-            Assert.IsFalse (client.Stream.DataAvailable);
-            harness.SendBytes (bytes.Skip (split).ToArray ());
-        }
-
         static Frame Fragment (OpCode opCode, byte[] payload, bool final)
         {
             var frame = new Frame (opCode, payload);
@@ -300,30 +291,16 @@ namespace KRPC.Test.Server.WebSockets
         }
 
         [Test]
-        public void TextFragmentsSplitInACharacter ()
+        public void TextFrameRefusedAtItsStart ()
         {
             var harness = Harness ();
             harness.Upgrade ();
             var client = harness.Handshake ();
-            // The euro sign, E2 82 AC, split between two fragments and read in parts
-            var first = Fragment (OpCode.Text, new byte[] { 0x61, 0x62, 0xe2, 0x82 }, false);
-            SendInParts (harness, client, first, first.ToBytes ().Length - 2);
-            var second = Fragment (OpCode.Continue, new byte[] { 0xac, 0x63 }, true);
-            SendInParts (harness, client, second, second.ToBytes ().Length - 1);
+            // A partial first fragment, whose payload is not valid UTF-8
+            var first = Fragment (OpCode.Text, new byte[] { 0x61, 0xff, 0x62, 0x63 }, false);
+            harness.SendBytes (first.ToBytes ().Take (first.ToBytes ().Length - 2).ToArray ());
             Assert.IsFalse (client.Stream.DataAvailable);
             Assert.AreEqual (Frame.Close (1003, "Text frames are not permitted").ToBytes (), harness.ReceiveBytes ());
-        }
-
-        [Test]
-        public void MalformedTextFragmentReadInParts ()
-        {
-            var harness = Harness ();
-            harness.Upgrade ();
-            var client = harness.Handshake ();
-            var first = Fragment (OpCode.Text, new byte[] { 0x61, 0xff, 0x62, 0x63 }, false);
-            SendInParts (harness, client, first, first.ToBytes ().Length - 2);
-            Assert.IsFalse (client.Stream.DataAvailable);
-            Assert.AreEqual (Frame.Close (1007, "Malformed UTF8 string").ToBytes (), harness.ReceiveBytes ());
         }
 
         [Test]
@@ -469,6 +446,31 @@ namespace KRPC.Test.Server.WebSockets
             Assert.IsTrue (harness.Stream.Closed);
         }
 
+        // The bytes the server writes in reply to a close frame from the client
+        static byte[] CloseReply (byte[] payload)
+        {
+            var harness = Harness ();
+            harness.Upgrade ();
+            harness.Handshake ();
+            var close = new Frame (OpCode.Close, payload);
+            close.Header.MaskingKey = new byte[] { 1, 2, 3, 4 };
+            harness.SendBytes (close.ToBytes ());
+            harness.Server.Update ();
+            return harness.ReceiveBytes ();
+        }
+
+        [Test]
+        public void CloseFrameStatusChecks ()
+        {
+            Assert.AreEqual (Frame.Close ().ToBytes (), CloseReply (new byte [0]));
+            Assert.AreEqual (Frame.Close (1002).ToBytes (), CloseReply (new byte[] { 3 }));
+            Assert.AreEqual (Frame.Close (1002).ToBytes (), CloseReply (new byte[] { 0x03, 0xe7 }));
+            Assert.AreEqual (Frame.Close (1002).ToBytes (), CloseReply (new byte[] { 0x03, 0xec }));
+            Assert.AreEqual (Frame.Close (4000).ToBytes (), CloseReply (new byte[] { 0x0f, 0xa0, 0x62, 0x79, 0x65 }));
+            Assert.AreEqual (Frame.Close (1002).ToBytes (), CloseReply (new byte[] { 0x03, 0xe8, 0xff }));
+            Assert.AreEqual (new byte [0], CloseReply (new byte[] { 0x13, 0x88 }));
+        }
+
         [Test]
         public void CloseFrameFromTheClientIsAnsweredThenClosed ()
         {
@@ -489,7 +491,7 @@ namespace KRPC.Test.Server.WebSockets
         public void InvalidConnectionRequestGarbage ()
         {
             var response = CheckInvalidConnectionRequest ("deadbeef\r\n\r\n");
-            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nMalformed request line", response);
         }
 
         [Test]
@@ -504,7 +506,7 @@ namespace KRPC.Test.Server.WebSockets
                                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n" +
                                "Sec-WebSocket-Version: 13\r\n\r\n"
                            );
-            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nA header field is repeated.", response);
         }
 
         [Test]
@@ -518,7 +520,7 @@ namespace KRPC.Test.Server.WebSockets
                                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n" +
                                "Sec-WebSocket-Version: 13\r\n\r\n"
                            );
-            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\nUnsupported version HTTP/2", response);
         }
 
         [Test]
@@ -532,7 +534,7 @@ namespace KRPC.Test.Server.WebSockets
                                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n" +
                                "Sec-WebSocket-Version: 13\r\n\r\n"
                            );
-            Assert.AreEqual ("HTTP/1.1 404 Not Found\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 404 Not Found\r\n\r\nExpected the path /.", response);
         }
 
         [Test]
@@ -668,7 +670,7 @@ namespace KRPC.Test.Server.WebSockets
                                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==, dGhlIHNhbXBsZSBub25jZQ==\r\n" +
                                "Sec-WebSocket-Version: 13\r\n\r\n"
                            );
-            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nFailed to decode Sec-WebSocket-Key\nExpected 16 bytes, got 0 bytes.", response);
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nSec-WebSocket-Key field holds more than one value.", response);
         }
 
         [Test]
@@ -681,7 +683,7 @@ namespace KRPC.Test.Server.WebSockets
                                "Connection: Upgrade\r\n" +
                                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\r\n"
                            );
-            Assert.AreEqual ("HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\n\r\nExpected Sec-WebSocket-Version 13.", response);
         }
 
         [Test]
@@ -695,7 +697,83 @@ namespace KRPC.Test.Server.WebSockets
                                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n" +
                                "Sec-WebSocket-Version: 12\r\n\r\n"
                            );
-            Assert.AreEqual ("HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\n\r\n", response);
+            Assert.AreEqual ("HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\n\r\nExpected Sec-WebSocket-Version 13.", response);
+        }
+
+        [Test]
+        public void InvalidConnectionRequestHttp10 ()
+        {
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("HTTP/1.1", "HTTP/1.0"));
+            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\nExpected HTTP/1.1.", response);
+        }
+
+        [Test]
+        public void InvalidConnectionRequestLowerCaseVersion ()
+        {
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("HTTP/1.1", "http/1.1"));
+            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\nUnsupported version http/1.1", response);
+        }
+
+        [Test]
+        public void InvalidConnectionRequestAbsoluteTarget ()
+        {
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("GET / ", "GET http://localhost/ "));
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nMalformed request line", response);
+        }
+
+        [Test]
+        public void InvalidConnectionRequestEmptyVersion ()
+        {
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("GET / HTTP/1.1", "GET / "));
+            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\nUnsupported version ", response);
+        }
+
+        [Test]
+        public void InvalidConnectionRequestHostFieldEmpty ()
+        {
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("Host: localhost\r\n", "Host:\r\n"));
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nHost field not set.", response);
+        }
+
+        [Test]
+        public void ConnectionRequestWithEmptyFieldValue ()
+        {
+            CheckValidConnectionRequest (validRequest.Replace ("Host: localhost\r\n", "Host: localhost\r\nX-Empty:\r\n"));
+        }
+
+        [Test]
+        public void InvalidConnectionRequestBareLineFeedInAField ()
+        {
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("Host: localhost\r\n", "Host: localhost\r\nX-Test: a\nb\r\n"));
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\nMalformed header field", response);
+        }
+
+        [Test]
+        public void InvalidConnectionRequestHeaderTooLarge ()
+        {
+            var response = CheckInvalidConnectionRequest ("GET / HTTP/1.1\r\nX-Long: " + new string ('a', 20000));
+            Assert.AreEqual ("HTTP/1.1 431 Request Header Fields Too Large\r\n\r\nThe request header is larger than 16384 bytes", response);
+        }
+
+        [Test]
+        public void OriginWithACommaRefused ()
+        {
+            var response = CheckInvalidConnectionRequest (RequestFrom ("http://a.example, http://b.example"));
+            Assert.AreEqual ("HTTP/1.1 403 Forbidden\r\n\r\n" +
+                "Connections from http://a.example, http://b.example are not allowed. Add the origin to the server's allowed origins.", response);
+        }
+
+        [Test]
+        public void UpgradeAndFirstFrameInOneRead ()
+        {
+            var harness = Harness ();
+            var frame = Frame.Binary (Google.Protobuf.MessageExtensions.ToByteArray (MessageHarness.ConnectionRequest (2)), new byte[] { 1, 2, 3, 4 });
+            harness.SendBytes (Encoding.ASCII.GetBytes (validRequest).Concat (frame.ToBytes ()).ToArray ());
+            harness.Server.Update ();
+            harness.Server.Update ();
+            var bytes = harness.ReceiveBytes ();
+            StringAssert.StartsWith (validResponse, Encoding.ASCII.GetString (bytes));
+            Assert.AreEqual (1, harness.Server.Clients.Count ());
         }
     }
 }

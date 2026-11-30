@@ -8,16 +8,16 @@ namespace KRPC.Server.WebSockets
         /// <summary>
         /// Create a websockets server.
         /// </summary>
-        public Server (IServer<IByteStream> server, AllowedOrigins origins = null) : base (server)
+        public Server (IServer<IByteStream> server, AllowedOrigins origins) : base (server)
         {
-            AllowedOrigins = origins ?? new AllowedOrigins ("localhost");
+            AllowedOrigins = origins;
         }
 
         /// <summary>
         /// The origins whose web pages may connect. A client that is not a web page sends no
         /// origin, and may always connect.
         /// </summary>
-        public AllowedOrigins AllowedOrigins { get; private set; }
+        internal AllowedOrigins AllowedOrigins { get; private set; }
 
         /// <summary>
         /// Server address.

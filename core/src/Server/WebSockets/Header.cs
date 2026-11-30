@@ -42,7 +42,7 @@ namespace KRPC.Server.WebSockets
         public ulong Length { get; private set; }
 
         /// <summary>
-        /// The length of the entire header in bytes. */
+        /// The length of the entire header in bytes.
         /// </summary>
         public int HeaderLength {
             get {
@@ -101,14 +101,12 @@ namespace KRPC.Server.WebSockets
                 bytes [1] |= (byte)Length;
             } else if (Length <= 0xffff) {
                 bytes [1] |= 126;
-                byte[] size = BitConverter.GetBytes ((short)Length);
-                bytes [2] = size [1];
-                bytes [3] = size [0];
+                bytes [2] = (byte)(Length >> 8);
+                bytes [3] = (byte)Length;
             } else {
                 bytes [1] |= 127;
-                byte[] size = BitConverter.GetBytes ((long)Length);
                 for (int i = 0; i < 8; i++)
-                    bytes [2 + i] = size [7 - i];
+                    bytes [2 + i] = (byte)(Length >> (8 * (7 - i)));
             }
 
             if (Masked)
@@ -148,19 +146,15 @@ namespace KRPC.Server.WebSockets
                 headerLength += 2;
                 if (length < headerLength)
                     throw new NoRequestException ();
-                var thirdByte = data [index + 2];
-                var fourthByte = data [index + 3];
-                byte[] lengthBytes = { fourthByte, thirdByte };
-                header.Length = BitConverter.ToUInt16 (lengthBytes, 0);
+                header.Length = (ulong)(data [index + 2] << 8 | data [index + 3]);
                 extPayloadLengthSize = 2;
             } else if (payloadLength == 127) {
                 headerLength += 8;
                 if (length < headerLength)
                     throw new NoRequestException ();
-                var lengthBytes = new byte[8];
+                header.Length = 0;
                 for (int i = 0; i < 8; i++)
-                    lengthBytes [i] = data [index + 9 - i];
-                header.Length = BitConverter.ToUInt64 (lengthBytes, 0);
+                    header.Length = header.Length << 8 | data [index + 2 + i];
                 extPayloadLengthSize = 8;
             } else
                 header.Length = payloadLength;

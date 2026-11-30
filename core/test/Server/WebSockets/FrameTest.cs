@@ -68,9 +68,10 @@ namespace KRPC.Test.Server.WebSockets
         {
             var frame = FrameFromString ("888412345678");
             Assert.AreEqual ("888412345678", frame.Header.ToBytes ().ToHexString ());
-            Assert.AreEqual (string.Empty, frame.Payload.ToHexString ());
+            Assert.AreEqual (0, frame.ReceivedLength);
             Assert.AreEqual (6, frame.Length);
             Assert.IsTrue (frame.IsPartial);
+            Assert.IsNull (frame.Payload);
         }
 
         [Test]
@@ -78,9 +79,10 @@ namespace KRPC.Test.Server.WebSockets
         {
             var frame = FrameFromString ("888412345678cc99");
             Assert.AreEqual ("888412345678", frame.Header.ToBytes ().ToHexString ());
-            Assert.AreEqual ("dead", frame.Payload.ToHexString ());
+            Assert.AreEqual (2, frame.ReceivedLength);
             Assert.AreEqual (8, frame.Length);
             Assert.IsTrue (frame.IsPartial);
+            Assert.IsNull (frame.Payload);
         }
 
         [Test]

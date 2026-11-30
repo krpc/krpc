@@ -5,8 +5,8 @@ using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Text;
+using KRPC.Server.HttpProtocol;
 using KRPC.Server.ProtocolBuffers;
-using KRPC.Server.TCP;
 using KRPC.Service;
 using KRPC.Service.Messages;
 using KRPC.Utils;
@@ -81,7 +81,7 @@ namespace KRPC.Server.HTTP
             }
         }
 
-        readonly TCPServer tcpServer;
+        readonly IServer<IByteStream> byteServer;
         readonly AllowedOrigins allowedOrigins;
         readonly Dictionary<IClient<IByteStream>, Connection> connections = new Dictionary<IClient<IByteStream>, Connection> ();
         readonly List<Connection> updating = new List<Connection> ();
@@ -90,17 +90,17 @@ namespace KRPC.Server.HTTP
         Definitions definitions;
 
         /// <summary>
-        /// Create a server that accepts HTTP connections through a TCP/IP server. Web pages
+        /// Create a server that accepts HTTP connections through a byte server. Web pages
         /// from <paramref name="origins"/> may call it, besides pages it serves itself.
         /// </summary>
-        public Server (TCPServer server, AllowedOrigins origins = null)
+        public Server (IServer<IByteStream> server, AllowedOrigins origins)
         {
-            tcpServer = server;
-            allowedOrigins = origins ?? new AllowedOrigins (null);
-            tcpServer.OnStarted += (s, e) => OnStarted?.Invoke (this, EventArgs.Empty);
-            tcpServer.OnStopped += (s, e) => OnStopped?.Invoke (this, EventArgs.Empty);
-            tcpServer.OnClientConnected += (s, e) => connections [e.Client] = new Connection (e.Client);
-            tcpServer.OnClientDisconnected += (s, e) => connections.Remove (e.Client);
+            byteServer = server;
+            allowedOrigins = origins;
+            byteServer.OnStarted += (s, e) => OnStarted?.Invoke (this, EventArgs.Empty);
+            byteServer.OnStopped += (s, e) => OnStopped?.Invoke (this, EventArgs.Empty);
+            byteServer.OnClientConnected += (s, e) => connections [e.Client] = new Connection (e.Client);
+            byteServer.OnClientDisconnected += (s, e) => connections.Remove (e.Client);
         }
 
         /// <summary>
@@ -109,7 +109,7 @@ namespace KRPC.Server.HTTP
         public void Start ()
         {
             definitions = Definitions.Instance;
-            tcpServer.Start ();
+            byteServer.Start ();
             session = new Session (this);
             sessionStarted = false;
         }
@@ -125,7 +125,7 @@ namespace KRPC.Server.HTTP
             }
             if (session != null)
                 session.Stream.End ();
-            tcpServer.Stop ();
+            byteServer.Stop ();
             connections.Clear ();
         }
 
@@ -134,7 +134,7 @@ namespace KRPC.Server.HTTP
         /// </summary>
         public void Update ()
         {
-            tcpServer.Update ();
+            byteServer.Update ();
             if (!Running)
                 return;
             if (!sessionStarted) {
@@ -163,13 +163,13 @@ namespace KRPC.Server.HTTP
         /// The URL the server listens on.
         /// </summary>
         public string Address {
-            get { return "http://" + tcpServer.Address; }
+            get { return "http://" + byteServer.Address; }
         }
 
         /// <summary>
         /// The origins whose web pages may call the server.
         /// </summary>
-        public AllowedOrigins AllowedOrigins {
+        internal AllowedOrigins AllowedOrigins {
             get { return allowedOrigins; }
         }
 
@@ -177,14 +177,14 @@ namespace KRPC.Server.HTTP
         /// Which clients can reach the server.
         /// </summary>
         public string Info {
-            get { return tcpServer.Info; }
+            get { return byteServer.Info; }
         }
 
         /// <summary>
         /// Whether the server is running.
         /// </summary>
         public bool Running {
-            get { return tcpServer.Running; }
+            get { return byteServer.Running; }
         }
 
         /// <summary>
@@ -201,14 +201,14 @@ namespace KRPC.Server.HTTP
         /// The bytes read from every connection.
         /// </summary>
         public ulong BytesRead {
-            get { return tcpServer.BytesRead; }
+            get { return byteServer.BytesRead; }
         }
 
         /// <summary>
         /// The bytes written to every connection.
         /// </summary>
         public ulong BytesWritten {
-            get { return tcpServer.BytesWritten; }
+            get { return byteServer.BytesWritten; }
         }
 
         /// <summary>
@@ -216,7 +216,7 @@ namespace KRPC.Server.HTTP
         /// </summary>
         public void ClearStats ()
         {
-            tcpServer.ClearStats ();
+            byteServer.ClearStats ();
         }
 
         internal bool IsSession (Session client)
@@ -238,9 +238,9 @@ namespace KRPC.Server.HTTP
                 Render (route, response, out status, out body);
             } catch (System.Exception e) {
                 status = 500;
-                body = ErrorBody (string.Empty, string.Empty, "Failed to encode the result: " + e.Message, string.Empty);
+                body = ErrorBody ("Failed to encode the result: " + e.Message);
             }
-            connection.Complete (slot, BuildResponse (status, body, slot));
+            connection.Complete (slot, Response (status, body, slot));
         }
 
         // Requests a connection may have waiting for their responses. A pipelining client past
@@ -255,7 +255,7 @@ namespace KRPC.Server.HTTP
                     request = connection.Next ();
                 } catch (RequestException e) {
                     var malformed = connection.Reserve (true);
-                    connection.Complete (malformed, BuildResponse (e, malformed));
+                    connection.Complete (malformed, Response (e, malformed));
                     return;
                 }
                 if (request == null)
@@ -264,12 +264,12 @@ namespace KRPC.Server.HTTP
                 try {
                     Handle (connection, slot, request);
                 } catch (RequestException e) {
-                    connection.Complete (slot, BuildResponse (e, slot));
+                    connection.Complete (slot, Response (e, slot));
                 } catch (System.Exception e) {
                     // An unexpected exception fails the request, and leaves the server's update to run on
                     Logger.WriteLine ("HTTP: " + e, Logger.Severity.Error);
-                    var body = ErrorBody (string.Empty, string.Empty, "Failed to handle the request: " + e.Message, string.Empty);
-                    connection.Complete (slot, BuildResponse (500, body, slot));
+                    var body = ErrorBody ("Failed to handle the request: " + e.Message);
+                    connection.Complete (slot, Response (500, body, slot));
                 }
             }
         }
@@ -278,23 +278,22 @@ namespace KRPC.Server.HTTP
         {
             var host = CheckHost (request);
             CheckOrigin (request, host, slot);
-            var path = request.Target;
-            var query = path.IndexOf ('?');
-            if (query >= 0)
-                path = path.Substring (0, query);
+            var path = request.Path;
             var fixedPath = path == "/" || path == "/openapi.json";
             if (request.Method == "OPTIONS") {
                 var methods = fixedPath ? "GET" : definitions.Routes.Methods (path);
-                connection.Complete (slot, BuildResponse (204, null, slot, Preflight (slot, methods)));
+                connection.Complete (slot, Preflight (slot, methods));
                 return;
             }
             if (fixedPath) {
                 if (request.Method != "GET")
-                    throw new RequestException (405, path + " takes GET") { Allow = "GET" };
+                    throw new RequestException (405, path + " takes GET") {
+                        Headers = { new KeyValuePair<string, string> ("Allow", "GET") }
+                    };
                 // The root is a health check, with an empty body
                 var body = path == "/" ? null :
-                    definitions.OpenApi.Replace (OpenApi.ServerUrl, Json.Write ("http://" + host));
-                connection.Complete (slot, BuildResponse (200, body, slot));
+                    definitions.OpenApi.Replace (Json.Write (OpenApi.ServerUrl), Json.Write ("http://" + host));
+                connection.Complete (slot, Response (200, body, slot));
                 return;
             }
             ulong id;
@@ -365,17 +364,17 @@ namespace KRPC.Server.HTTP
 
         // A browser asks before a cross-origin request with a JSON body, or a method other
         // than GET or POST
-        static List<KeyValuePair<string, string>> Preflight (Connection.Slot slot, string methods)
+        static HttpResponse Preflight (Connection.Slot slot, string methods)
         {
-            var headers = new List<KeyValuePair<string, string>> ();
+            var response = Response (204, null, slot);
             if (slot.Origin == null) {
-                headers.Add (new KeyValuePair<string, string> ("Allow", methods));
+                response.AddHeader ("Allow", methods);
             } else {
-                headers.Add (new KeyValuePair<string, string> ("Access-Control-Allow-Methods", methods));
-                headers.Add (new KeyValuePair<string, string> ("Access-Control-Allow-Headers", "Content-Type"));
-                headers.Add (new KeyValuePair<string, string> ("Access-Control-Max-Age", "600"));
+                response.AddHeader ("Access-Control-Allow-Methods", methods);
+                response.AddHeader ("Access-Control-Allow-Headers", "Content-Type");
+                response.AddHeader ("Access-Control-Max-Age", "600");
             }
-            return headers;
+            return response;
         }
 
         static object ParseBody (HttpRequest request)
@@ -387,7 +386,7 @@ namespace KRPC.Server.HTTP
                 throw new RequestException (415, "The body must have the content type application/json");
             string text;
             try {
-                text = new UTF8Encoding (false, true).GetString (request.Body);
+                text = Text.StrictUTF8.GetString (request.Body);
             } catch (ArgumentException) {
                 throw new RequestException (400, "The body is not valid UTF-8");
             }
@@ -437,11 +436,10 @@ namespace KRPC.Server.HTTP
             }
             var result = response.Results [0].ToProtobufMessage ();
             status = 200;
-            var returnType = route.Procedure.ReturnType;
-            if (returnType == null || returnType.Code == Schema.KRPC.Type.Types.TypeCode.None)
+            if (!Routes.ReturnsValue (route.Procedure))
                 body = "{}";
             else
-                body = Json.Write (Routes.Entries ("value", result.IsNull ? null : definitions.Codec.Decode (result.Value, returnType)));
+                body = Json.Write (Json.Object ("value", result.IsNull ? null : definitions.Codec.Decode (result.Value, route.Procedure.ReturnType)));
         }
 
         static int Status (ErrorCategory category)
@@ -458,83 +456,44 @@ namespace KRPC.Server.HTTP
             }
         }
 
+        // An error raised by the server, in place of a procedure
+        static string ErrorBody (string description)
+        {
+            return ErrorBody (string.Empty, string.Empty, description, string.Empty);
+        }
+
         static string ErrorBody (string service, string name, string description, string stackTrace)
         {
-            return Json.Write (Routes.Entries ("error", Routes.Entries (
+            return Json.Write (Json.Object ("error", Json.Object (
                 "service", service,
                 "name", name,
                 "description", description,
                 "stack_trace", stackTrace)));
         }
 
-        static byte[] BuildResponse (RequestException exception, Connection.Slot slot)
+        static HttpResponse Response (RequestException exception, Connection.Slot slot)
         {
-            var body = ErrorBody (string.Empty, string.Empty, exception.Message, string.Empty);
-            List<KeyValuePair<string, string>> headers = null;
-            if (exception.Allow != null)
-                headers = new List<KeyValuePair<string, string>> { new KeyValuePair<string, string> ("Allow", exception.Allow) };
-            return BuildResponse (exception.Status, body, slot, headers);
+            var response = Response (exception.Status, ErrorBody (exception.Message), slot);
+            response.AddHeaders (exception.Headers);
+            return response;
         }
 
         // A 204 has no Content-Length, as RFC 9110 forbids it
-        static byte[] BuildResponse (int status, string body, Connection.Slot slot, IList<KeyValuePair<string, string>> headers = null)
+        static HttpResponse Response (int status, string body, Connection.Slot slot)
         {
-            var payload = body == null ? new byte [0] : Encoding.UTF8.GetBytes (body + "\n");
-            var head = new StringBuilder ();
-            head.Append ("HTTP/1.1 ").Append (status.ToString (CultureInfo.InvariantCulture)).Append (' ').Append (Reason (status)).Append ("\r\n");
+            var response = new HttpResponse (status);
             if (body != null) {
-                head.Append ("Content-Type: application/json; charset=utf-8\r\n");
-                head.Append ("Content-Length: ").Append (payload.Length.ToString (CultureInfo.InvariantCulture)).Append ("\r\n");
+                response.Body = Encoding.UTF8.GetBytes (body + "\n");
+                response.AddHeader ("Content-Type", "application/json; charset=utf-8");
+                response.AddHeader ("Content-Length", response.Body.Length.ToString (CultureInfo.InvariantCulture));
             } else if (status != 204) {
-                head.Append ("Content-Length: 0\r\n");
+                response.AddHeader ("Content-Length", "0");
             }
             if (slot.Origin != null) {
-                head.Append ("Access-Control-Allow-Origin: ").Append (slot.Origin).Append ("\r\n");
-                head.Append ("Vary: Origin\r\n");
+                response.AddHeader ("Access-Control-Allow-Origin", slot.Origin);
+                response.AddHeader ("Vary", "Origin");
             }
-            if (headers != null)
-                foreach (var header in headers)
-                    head.Append (header.Key).Append (": ").Append (header.Value).Append ("\r\n");
-            if (slot.Close)
-                head.Append ("Connection: close\r\n");
-            head.Append ("\r\n");
-            var headBytes = Encoding.ASCII.GetBytes (head.ToString ());
-            var result = new byte [headBytes.Length + payload.Length];
-            headBytes.CopyTo (result, 0);
-            payload.CopyTo (result, headBytes.Length);
-            return result;
-        }
-
-        static string Reason (int status)
-        {
-            switch (status) {
-            case 200:
-                return "OK";
-            case 204:
-                return "No Content";
-            case 400:
-                return "Bad Request";
-            case 403:
-                return "Forbidden";
-            case 404:
-                return "Not Found";
-            case 405:
-                return "Method Not Allowed";
-            case 409:
-                return "Conflict";
-            case 413:
-                return "Content Too Large";
-            case 415:
-                return "Unsupported Media Type";
-            case 431:
-                return "Request Header Fields Too Large";
-            case 501:
-                return "Not Implemented";
-            case 505:
-                return "HTTP Version Not Supported";
-            default:
-                return "Internal Server Error";
-            }
+            return response;
         }
     }
 }

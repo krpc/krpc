@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using KRPC.Server.HttpProtocol;
 using KRPC.Service.Scanner;
 using KRPC.Utils;
 
@@ -24,11 +25,7 @@ namespace KRPC.Server.HTTP
                     var route = Create (service.Name, procedure, signature);
                     if (route == null)
                         continue;
-                    Dictionary<string, Route> methods;
-                    if (!routes.TryGetValue (route.Path, out methods)) {
-                        methods = new Dictionary<string, Route> ();
-                        routes [route.Path] = methods;
-                    }
+                    var methods = routes.GetOrAdd (route.Path, x => new Dictionary<string, Route> ());
                     if (methods.ContainsKey (route.Method)) {
                         Logger.WriteLine ("HTTP: " + service.Name + "." + procedure.Name + " has the same path as " +
                             service.Name + "." + methods [route.Method].Procedure.Name + ", " + route.Path, Logger.Severity.Warning);
@@ -57,10 +54,9 @@ namespace KRPC.Server.HTTP
         {
             if (procedure.Internal)
                 return null;
-            if (procedure.ReturnType != null && procedure.ReturnType.Code != Schema.KRPC.Type.Types.TypeCode.None &&
-                !Codec.Supported (procedure.ReturnType))
+            if (ReturnsValue (procedure) && !Codec.Supported (procedure.ReturnType))
                 return null;
-            if (procedure.Parameters.Any (x => x.Type == null || !Codec.Supported (x.Type)))
+            if (procedure.Parameters.Any (x => !Codec.Supported (x.Type)))
                 return null;
 
             var kind = signature.Kind;
@@ -73,23 +69,17 @@ namespace KRPC.Server.HTTP
             path += KebabCase (signature.MemberName);
             var route = new Route (service, procedure, getter ? "GET" : setter ? "PUT" : "POST", path, instance, setter);
 
-            var first = instance ? 1 : 0;
-            if (procedure.Parameters.Count < first)
-                return null;
-            for (int i = first; i < procedure.Parameters.Count; i++)
+            for (int i = instance ? 1 : 0; i < procedure.Parameters.Count; i++)
                 route.Parameters [setter ? "value" : Naming.SnakeCase (procedure.Parameters [i].Name)] = i;
             return route;
         }
 
         /// <summary>
-        /// A JSON object from alternating keys and values.
+        /// Whether the procedure returns a value.
         /// </summary>
-        public static List<KeyValuePair<string, object>> Entries (params object[] entries)
+        public static bool ReturnsValue (Schema.KRPC.Procedure procedure)
         {
-            var result = new List<KeyValuePair<string, object>> ();
-            for (int i = 0; i < entries.Length; i += 2)
-                result.Add (new KeyValuePair<string, object> ((string)entries [i], entries [i + 1]));
-            return result;
+            return procedure.ReturnType != null && procedure.ReturnType.Code != Schema.KRPC.Type.Types.TypeCode.None;
         }
 
         /// <summary>
@@ -116,8 +106,12 @@ namespace KRPC.Server.HTTP
         {
             var methods = Lookup (path, out id);
             Route route;
-            if (!methods.TryGetValue (method, out route))
-                throw new RequestException (405, path + " takes " + Methods (methods)) { Allow = Methods (methods) };
+            if (!methods.TryGetValue (method, out route)) {
+                var allowed = Methods (methods);
+                throw new RequestException (405, path + " takes " + allowed) {
+                    Headers = { new KeyValuePair<string, string> ("Allow", allowed) }
+                };
+            }
             return route;
         }
 

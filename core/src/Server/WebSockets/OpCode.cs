@@ -1,8 +1,5 @@
-using System;
-
 namespace KRPC.Server.WebSockets
 {
-    [Serializable]
     enum OpCode
     {
         Continue = 0x0,

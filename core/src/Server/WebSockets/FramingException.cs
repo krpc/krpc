@@ -1,5 +1,3 @@
-using System;
-
 namespace KRPC.Server.WebSockets
 {
     sealed class FramingException : ServerException
@@ -10,17 +8,5 @@ namespace KRPC.Server.WebSockets
         }
 
         public ushort Status { get; private set; }
-
-        public FramingException ()
-        {
-        }
-
-        public FramingException (string message) : base (message)
-        {
-        }
-
-        public FramingException (string message, Exception innerException) : base (message, innerException)
-        {
-        }
     }
 }

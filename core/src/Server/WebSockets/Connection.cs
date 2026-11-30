@@ -1,8 +1,7 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Google.Protobuf;
+using KRPC.Server.HttpProtocol;
 using KRPC.Server.Message;
 using KRPC.Utils;
 using SchemaMessage = KRPC.Schema.KRPC.Message;
@@ -45,11 +44,6 @@ namespace KRPC.Server.WebSockets
         /// Concatenated payloads for current fragmented message.
         /// </summary>
         readonly MemoryStream fragmentsPayload = new MemoryStream ();
-
-        /// <summary>
-        /// Position up to which the fragments payload has been verified as valid UTF8 (for text messages).
-        /// </summary>
-        int fragmentsVerifiedPosition;
 
         readonly AllowedOrigins allowedOrigins;
 
@@ -155,40 +149,39 @@ namespace KRPC.Server.WebSockets
                 }
                 offset += frame.Length;
                 if (frame.IsPartial)
-                    discardRemaining = (long)frame.Header.Length - frame.Payload.Length;
+                    discardRemaining = (long)frame.Header.Length - frame.ReceivedLength;
             }
             return offset;
         }
 
-        // A web page on another site can open a connection to the server, and browsers apply
-        // no CORS to WebSockets, so the server checks the origin itself
+        // Browsers apply no CORS to WebSockets, so we check the origin of a web page
         void CheckOrigin (HttpRequest request)
         {
-            IList<string> values;
-            if (!request.Headers.TryGetValue ("origin", out values))
+            var origin = request.Header ("origin");
+            if (origin == null)
                 return;
-            var origin = string.Join (",", values);
             if (!allowedOrigins.Allows (origin))
-                throw new HandshakeException (HttpResponse.CreateForbidden (
-                    "Connections from " + origin + " are not allowed. Add the origin to the server's allowed origins."));
+                throw new RequestException (403,
+                    "Connections from " + origin + " are not allowed. Add the origin to the server's allowed origins.");
         }
 
         int Upgrade (byte[] data, int offset, int length)
         {
-            var requestLength = ConnectionRequest.Length (data, offset, length);
-            if (requestLength == 0)
-                return 0;
+            HttpRequest request;
             try {
-                var request = ConnectionRequest.Read (data, offset, requestLength);
+                request = ConnectionRequest.Read (data, offset, length);
+                if (request == null)
+                    return 0;
                 CheckOrigin (request);
-                Stream.Write (ConnectionRequest.WriteResponse (request.Headers ["sec-websocket-key"].Single ()));
-            } catch (HandshakeException e) {
-                Logger.WriteLine ("WebSockets handshake from " + Label + " failed: " + e.Response, Logger.Severity.Warning);
-                Stream.Write (e.Response.ToBytes ());
+                Stream.Write (ConnectionRequest.WriteResponse (request.Header ("sec-websocket-key")));
+            } catch (RequestException e) {
+                var response = ConnectionRequest.Refusal (e);
+                Logger.WriteLine ("WebSockets handshake from " + Label + " failed: " + response, Logger.Severity.Warning);
+                Stream.Write (response.ToBytes ());
                 throw new ClientDisconnectedException ("WebSockets handshake failed");
             }
             upgraded = true;
-            return requestLength;
+            return request.Length;
         }
 
         protected override int Read (ref SchemaMessage message, byte[] data, int offset, int length)
@@ -207,58 +200,17 @@ namespace KRPC.Server.WebSockets
                     return read;
                 }
 
-                if (frame.Header.Rsv1 || frame.Header.Rsv2 || frame.Header.Rsv3)
-                    throw Fail (Frame.Close (1002), "RSV bit(s) set in frame header");
-                if (frame.Header.OpCode == OpCode.Continue && fragmentsOpCode == OpCode.Close)
-                    throw Fail (Frame.Close (1002), "message fragment received out of order");
-                if (frame.Header.OpCode != OpCode.Continue && !frame.Header.IsControl && fragmentsOpCode != OpCode.Close)
-                    throw Fail (Frame.Close (1002), "message start fragment received out of order");
+                CheckFrame (frame);
 
-                if (!frame.Header.IsControl && fragmentsPayload.Length > int.MaxValue - frame.Payload.Length)
-                    throw Fail (Frame.Close (1009, "Message is too large"), "message is too large");
-
-                // Partial payload received
-                if (frame.IsPartial) {
-                    // Check that partially received text frames are valid UTF8
-                    if (frame.Header.OpCode == OpCode.Text || (frame.Header.OpCode == OpCode.Continue && fragmentsOpCode == OpCode.Text)) {
-                        fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
-                        var fragmentsLength = (int)fragmentsPayload.Length;
-                        int truncatedCharLength;
-                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, fragmentsLength - fragmentsVerifiedPosition, out truncatedCharLength))
-                            throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
-                        fragmentsPayload.SetLength (fragmentsPayload.Length - frame.Payload.Length);
-                    }
-                    return read;
-                }
-
-                if (!frame.Header.IsControl && frame.Header.OpCode != OpCode.Continue && !frame.Header.FinalFragment)
-                    fragmentsOpCode = frame.Header.OpCode;
-
-                // Get the op code for the frame, or Binary if the frame is a fragment of a message
+                // The op code of the frame, or of the message for a fragment after the first
                 var opCode = frame.Header.OpCode;
-                if (frame.Header.OpCode == OpCode.Continue)
+                if (opCode == OpCode.Continue)
                     opCode = fragmentsOpCode;
 
-                // Handle fragmented non-control frames
-                byte[] payload = null;
-                if (!frame.Header.IsControl) {
-                    if (!frame.Header.FinalFragment) {
-                        // We haven't received the entire message yet
-                        fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
-                    } else if (fragmentsPayload.Length > 0) {
-                        // Payload for the entire message from the fragments
-                        fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
-                        payload = fragmentsPayload.ToArray ();
-                        fragmentsPayload.SetLength (0);
-                        fragmentsVerifiedPosition = 0;
-                    } else {
-                        // Unfragmented message
-                        payload = frame.Payload;
-                    }
-                    if (frame.Header.FinalFragment)
-                        fragmentsOpCode = OpCode.Close;
-                }
+                if (frame.IsPartial)
+                    return read;
 
+                var payload = Assemble (frame);
                 read += frame.Length;
                 offset += frame.Length;
                 length -= frame.Length;
@@ -273,18 +225,6 @@ namespace KRPC.Server.WebSockets
                         }
                         return read;
                     }
-                } else if (opCode == OpCode.Text) {
-                    if (frame.Header.FinalFragment) {
-                        if (!Text.IsValidUTF8 (payload, 0, payload.Length))
-                            throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
-                        throw Fail (Frame.Close (1003, "Text frames are not permitted"), "text frames are not permitted");
-                    } else if (fragmentsPayload.Length > 0) {
-                        var fragmentsLength = (int)fragmentsPayload.Length;
-                        int truncatedCharLength;
-                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, fragmentsLength - fragmentsVerifiedPosition, out truncatedCharLength))
-                            throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
-                        fragmentsVerifiedPosition = fragmentsLength - truncatedCharLength;
-                    }
                 } else if (opCode == OpCode.Ping) {
                     // Send pong with copy of ping's payload
                     WriteFrame (Frame.Pong (frame.Payload));
@@ -295,6 +235,44 @@ namespace KRPC.Server.WebSockets
             return read;
         }
 
+        void CheckFrame (Frame frame)
+        {
+            if (frame.Header.Rsv1 || frame.Header.Rsv2 || frame.Header.Rsv3)
+                throw Fail (Frame.Close (1002), "RSV bit(s) set in frame header");
+            if (frame.Header.OpCode == OpCode.Continue && fragmentsOpCode == OpCode.Close)
+                throw Fail (Frame.Close (1002), "message fragment received out of order");
+            if (frame.Header.OpCode != OpCode.Continue && !frame.Header.IsControl && fragmentsOpCode != OpCode.Close)
+                throw Fail (Frame.Close (1002), "message start fragment received out of order");
+            // A message is a protobuf message, so a text message is refused at its first frame
+            if (frame.Header.OpCode == OpCode.Text)
+                throw Fail (Frame.Close (1003, "Text frames are not permitted"), "text frames are not permitted");
+            if (!frame.Header.IsControl && fragmentsPayload.Length > int.MaxValue - frame.ReceivedLength)
+                throw Fail (Frame.Close (1009, "Message is too large"), "message is too large");
+        }
+
+        /// <summary>
+        /// Add a complete data frame to the message it is part of. Returns the payload of the
+        /// message once its last fragment arrives, or null.
+        /// </summary>
+        byte[] Assemble (Frame frame)
+        {
+            if (frame.Header.IsControl)
+                return null;
+            if (frame.Header.OpCode != OpCode.Continue && !frame.Header.FinalFragment)
+                fragmentsOpCode = frame.Header.OpCode;
+            if (!frame.Header.FinalFragment) {
+                fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
+                return null;
+            }
+            fragmentsOpCode = OpCode.Close;
+            if (fragmentsPayload.Length == 0)
+                return frame.Payload;
+            fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
+            var payload = fragmentsPayload.ToArray ();
+            fragmentsPayload.SetLength (0);
+            return payload;
+        }
+
         /// <summary>
         /// Answer a close frame from the client, then end the connection.
         /// </summary>
@@ -303,16 +281,18 @@ namespace KRPC.Server.WebSockets
             closeReceived = true;
             if (closeSent)
                 return new ClientDisconnectedException ("WebSockets connection closed by the client");
+            if (frame.Header.Length == 1)
+                return Fail (Frame.Close (1002), "close frame payload of one byte");
             if (frame.Header.Length >= 2) {
                 // Get status code from frame
-                var status = BitConverter.ToUInt16 (new [] { frame.Payload [1], frame.Payload [0] }, 0);
+                var status = frame.Payload [0] << 8 | frame.Payload [1];
                 if (status < 1000 || status == 1004 || status == 1005 || status == 1006 || status == 1014 || (1015 <= status && status <= 2999))
                     return Fail (Frame.Close (1002), "invalid close status code");
                 if (status < 5000) {
                     // Validate the contents as UTF8
                     if (frame.Header.Length > 2 && !Text.IsValidUTF8 (frame.Payload, 2, (int)frame.Header.Length - 2))
                         return Fail (Frame.Close (1002), "malformed UTF8 string");
-                    // Send close with copy of status and optional message
+                    // Send close with a copy of the status
                     WriteClose (Frame.Close (frame.Payload));
                 }
                 // Close connection with no reply if an undefined status is used

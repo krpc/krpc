@@ -16,11 +16,11 @@ namespace KRPC.Server.HTTP
         const string ErrorSchema = "#/components/schemas/Error";
 
         /// <summary>
-        /// The server URL in the document, as JSON, which a response replaces with the URL the
-        /// request reached the server at. A tool given the document as a file sends its calls
+        /// The placeholder for the server URL in the document, which a response replaces with
+        /// the URL the request reached the server at. A tool given the document as a file sends its calls
         /// to that URL.
         /// </summary>
-        public const string ServerUrl = "\"%SERVER%\"";
+        public const string ServerUrl = "%SERVER%";
 
         public static string Document (Schema.KRPC.Services services, IEnumerable<Route> routes, string version)
         {
@@ -30,7 +30,7 @@ namespace KRPC.Server.HTTP
                     .Select (x => new KeyValuePair<string, object> (x.Method.ToLowerInvariant (), Operation (x)));
                 paths.Add (new KeyValuePair<string, object> (group.Key, operations.ToList ()));
             }
-            var schemas = Routes.Entries ("Error", ErrorSchemaObject ());
+            var schemas = Json.Object ("Error", ErrorSchemaObject ());
             foreach (var service in services.Services_) {
                 foreach (var cls in service.Classes.Where (x => !Codec.Excluded (service.Name, x.Name)))
                     schemas.Add (new KeyValuePair<string, object> (service.Name + "." + cls.Name, ObjectSchema (cls.Documentation)));
@@ -39,23 +39,23 @@ namespace KRPC.Server.HTTP
                 foreach (var structure in service.Structs)
                     schemas.Add (new KeyValuePair<string, object> (service.Name + "." + structure.Name, StructureSchema (structure)));
             }
-            return Json.Write (Routes.Entries (
+            return Json.Write (Json.Object (
                 "openapi", "3.0.3",
-                "info", Routes.Entries (
+                "info", Json.Object (
                     "title", "kRPC",
                     "version", version ?? string.Empty,
                     "description", "Calls the procedures of a kRPC server over HTTP, with JSON bodies."),
-                "servers", new List<object> { Routes.Entries ("url", "%SERVER%") },
-                "tags", services.Services_.Select (x => (object)Routes.Entries (
+                "servers", new List<object> { Json.Object ("url", ServerUrl) },
+                "tags", services.Services_.Select (x => (object)Json.Object (
                     "name", x.Name, "description", Text (x.Documentation, "summary"))).ToList (),
                 "paths", paths,
-                "components", Routes.Entries ("schemas", schemas)));
+                "components", Json.Object ("schemas", schemas)));
         }
 
         static List<KeyValuePair<string, object>> Operation (Route route)
         {
             var procedure = route.Procedure;
-            var operation = Routes.Entries (
+            var operation = Json.Object (
                 "operationId", route.Service + "_" + procedure.Name,
                 "tags", new List<object> { route.Service });
             var summary = Text (procedure.Documentation, "summary");
@@ -66,7 +66,7 @@ namespace KRPC.Server.HTTP
                 operation.Add (Entry ("description", remarks));
             if (route.Instance) {
                 operation.Add (Entry ("parameters", new List<object> {
-                    Routes.Entries (
+                    Json.Object (
                         "name", "id",
                         "in", "path",
                         "required", true,
@@ -81,32 +81,26 @@ namespace KRPC.Server.HTTP
                     var parameter = procedure.Parameters [entry.Value];
                     var schema = TypeSchema (parameter.Type);
                     var description = route.Setter ? "The new value." : Text (procedure.Documentation, "param", parameter.Name);
-                    if (description.Length > 0)
-                        schema = Describe (schema, description);
-                    properties.Add (Entry (entry.Key, schema));
+                    properties.Add (Entry (entry.Key, Describe (schema, description)));
                     if (!parameter.HasDefaultValue)
                         required.Add (entry.Key);
                 }
-                var body = Routes.Entries ("type", "object", "properties", properties, "additionalProperties", false);
+                var body = Json.Object ("type", "object", "properties", properties, "additionalProperties", false);
                 if (required.Count > 0)
                     body.Add (Entry ("required", required));
-                operation.Add (Entry ("requestBody", Routes.Entries (
+                operation.Add (Entry ("requestBody", Json.Object (
                     "required", required.Count > 0,
                     "content", Content (body))));
             }
-            var result = Routes.Entries ("type", "object");
-            var returnType = procedure.ReturnType;
-            if (returnType != null && returnType.Code != TypeCode.None) {
-                var value = TypeSchema (returnType);
-                var returns = Text (procedure.Documentation, "returns");
-                if (returns.Length > 0)
-                    value = Describe (value, returns);
-                result.Add (Entry ("properties", Routes.Entries ("value", value)));
+            var result = Json.Object ("type", "object");
+            if (Routes.ReturnsValue (procedure)) {
+                var value = Describe (TypeSchema (procedure.ReturnType), Text (procedure.Documentation, "returns"));
+                result.Add (Entry ("properties", Json.Object ("value", value)));
                 result.Add (Entry ("required", new List<object> { "value" }));
             }
-            var error = Routes.Entries ("description", "The call failed.", "content", Content (Routes.Entries ("$ref", ErrorSchema)));
-            operation.Add (Entry ("responses", Routes.Entries (
-                "200", Routes.Entries ("description", "The call succeeded.", "content", Content (result)),
+            var error = Json.Object ("description", "The call failed.", "content", Content (Json.Object ("$ref", ErrorSchema)));
+            operation.Add (Entry ("responses", Json.Object (
+                "200", Json.Object ("description", "The call succeeded.", "content", Content (result)),
                 "default", error)));
             if (procedure.Deprecated)
                 operation.Add (Entry ("deprecated", true));
@@ -115,7 +109,7 @@ namespace KRPC.Server.HTTP
 
         static List<KeyValuePair<string, object>> Content (object schema)
         {
-            return Routes.Entries ("application/json", Routes.Entries ("schema", schema));
+            return Json.Object ("application/json", Json.Object ("schema", schema));
         }
 
         static KeyValuePair<string, object> Entry (string key, object value)
@@ -123,23 +117,29 @@ namespace KRPC.Server.HTTP
             return new KeyValuePair<string, object> (key, value);
         }
 
-        // A reference takes no sibling keywords in OpenAPI 3.0, so it is described through allOf
+        // A description, if there is one
         static List<KeyValuePair<string, object>> Describe (List<KeyValuePair<string, object>> schema, string description)
         {
+            return description.Length == 0 ? schema : Annotate (schema, "description", description);
+        }
+
+        // A reference takes no sibling keywords in OpenAPI 3.0, so it is annotated through allOf
+        static List<KeyValuePair<string, object>> Annotate (List<KeyValuePair<string, object>> schema, string key, object value)
+        {
             if (schema.Any (x => x.Key == "$ref"))
-                schema = Routes.Entries ("allOf", new List<object> { schema });
-            schema.Add (Entry ("description", description));
+                schema = Json.Object ("allOf", new List<object> { schema });
+            schema.Add (Entry (key, value));
             return schema;
         }
 
         static List<KeyValuePair<string, object>> ErrorSchemaObject ()
         {
-            var text = Routes.Entries ("type", "string");
-            return Routes.Entries (
+            var text = Json.Object ("type", "string");
+            return Json.Object (
                 "type", "object",
-                "properties", Routes.Entries ("error", Routes.Entries (
+                "properties", Json.Object ("error", Json.Object (
                     "type", "object",
-                    "properties", Routes.Entries (
+                    "properties", Json.Object (
                         "service", text,
                         "name", text,
                         "description", text,
@@ -150,34 +150,35 @@ namespace KRPC.Server.HTTP
 
         static List<KeyValuePair<string, object>> ObjectSchema (string documentation)
         {
-            var schema = Routes.Entries ("type", "integer", "format", "uint64", "minimum", 0);
+            var schema = Uint64Schema ();
             var summary = Text (documentation, "summary");
             return Describe (schema, (summary + " Passed as the object's identifier.").Trim ());
         }
 
         static List<KeyValuePair<string, object>> EnumerationSchema (Schema.KRPC.Enumeration enumeration)
         {
-            var names = Routes.Entries ("type", "string", "enum",
+            var names = Json.Object ("type", "string", "enum",
                 enumeration.Values.Select (x => (object)Naming.SnakeCase (x.Name)).ToList ());
-            var schema = enumeration.Flags ? Routes.Entries ("type", "array", "items", names, "uniqueItems", true) : names;
-            var summary = Text (enumeration.Documentation, "summary");
-            return summary.Length > 0 ? Describe (schema, summary) : schema;
+            var schema = enumeration.Flags ? Json.Object ("type", "array", "items", names, "uniqueItems", true) : names;
+            return Describe (schema, Text (enumeration.Documentation, "summary"));
         }
 
         static List<KeyValuePair<string, object>> StructureSchema (Schema.KRPC.Struct structure)
         {
-            var properties = structure.Fields.Select (x => {
-                var schema = TypeSchema (x.Type);
-                var summary = Text (x.Documentation, "summary");
-                return Entry (Naming.SnakeCase (x.Name), summary.Length > 0 ? Describe (schema, summary) : schema);
-            }).ToList ();
-            var result = Routes.Entries (
+            var properties = structure.Fields.Select (x =>
+                Entry (Naming.SnakeCase (x.Name), Describe (TypeSchema (x.Type), Text (x.Documentation, "summary")))).ToList ();
+            var result = Json.Object (
                 "type", "object",
                 "properties", properties,
                 "required", structure.Fields.Select (x => (object)Naming.SnakeCase (x.Name)).ToList (),
                 "additionalProperties", false);
-            var description = Text (structure.Documentation, "summary");
-            return description.Length > 0 ? Describe (result, description) : result;
+            return Describe (result, Text (structure.Documentation, "summary"));
+        }
+
+        // A new list each time, as Describe and Annotate add to the schema they are given
+        static List<KeyValuePair<string, object>> Uint64Schema ()
+        {
+            return Json.Object ("type", "integer", "format", "uint64", "minimum", 0);
         }
 
         /// <summary>
@@ -188,45 +189,45 @@ namespace KRPC.Server.HTTP
             List<KeyValuePair<string, object>> schema;
             switch (type.Code) {
             case TypeCode.Double:
-                schema = Routes.Entries ("type", "number", "format", "double");
+                schema = Json.Object ("type", "number", "format", "double");
                 break;
             case TypeCode.Float:
-                schema = Routes.Entries ("type", "number", "format", "float");
+                schema = Json.Object ("type", "number", "format", "float");
                 break;
             case TypeCode.Sint32:
-                schema = Routes.Entries ("type", "integer", "format", "int32");
+                schema = Json.Object ("type", "integer", "format", "int32");
                 break;
             case TypeCode.Sint64:
-                schema = Routes.Entries ("type", "integer", "format", "int64");
+                schema = Json.Object ("type", "integer", "format", "int64");
                 break;
             case TypeCode.Uint32:
-                schema = Routes.Entries ("type", "integer", "format", "uint32", "minimum", 0, "maximum", uint.MaxValue);
+                schema = Json.Object ("type", "integer", "format", "uint32", "minimum", 0, "maximum", uint.MaxValue);
                 break;
             case TypeCode.Uint64:
-                schema = Routes.Entries ("type", "integer", "format", "uint64", "minimum", 0);
+                schema = Uint64Schema ();
                 break;
             case TypeCode.Bool:
-                schema = Routes.Entries ("type", "boolean");
+                schema = Json.Object ("type", "boolean");
                 break;
             case TypeCode.String:
-                schema = Routes.Entries ("type", "string");
+                schema = Json.Object ("type", "string");
                 break;
             case TypeCode.Bytes:
-                schema = Routes.Entries ("type", "string", "format", "byte");
+                schema = Json.Object ("type", "string", "format", "byte");
                 break;
             case TypeCode.Class:
             case TypeCode.Enumeration:
             case TypeCode.Struct:
-                schema = Routes.Entries ("$ref", "#/components/schemas/" + type.Service + "." + type.Name);
+                schema = Json.Object ("$ref", "#/components/schemas/" + type.Service + "." + type.Name);
                 break;
             case TypeCode.List:
-                schema = Routes.Entries ("type", "array", "items", TypeSchema (type.Types_ [0]));
+                schema = Json.Object ("type", "array", "items", TypeSchema (type.Types_ [0]));
                 break;
             case TypeCode.Set:
-                schema = Routes.Entries ("type", "array", "items", TypeSchema (type.Types_ [0]), "uniqueItems", true);
+                schema = Json.Object ("type", "array", "items", TypeSchema (type.Types_ [0]), "uniqueItems", true);
                 break;
             case TypeCode.Tuple:
-                schema = Routes.Entries (
+                schema = Json.Object (
                     "type", "array",
                     "items", OneOf (type.Types_),
                     "minItems", type.Types_.Count,
@@ -234,26 +235,21 @@ namespace KRPC.Server.HTTP
                 break;
             case TypeCode.Dictionary:
                 if (type.Types_ [0].Code == TypeCode.String)
-                    schema = Routes.Entries ("type", "object", "additionalProperties", TypeSchema (type.Types_ [1]));
+                    schema = Json.Object ("type", "object", "additionalProperties", TypeSchema (type.Types_ [1]));
                 else
-                    schema = Routes.Entries (
+                    schema = Json.Object (
                         "type", "array",
-                        "items", Routes.Entries (
+                        "items", Json.Object (
                             "type", "array",
                             "items", OneOf (type.Types_),
                             "minItems", 2,
                             "maxItems", 2));
                 break;
             default:
-                schema = Routes.Entries ();
+                schema = Json.Object ();
                 break;
             }
-            if (type.Nullable) {
-                if (schema.Any (x => x.Key == "$ref"))
-                    schema = Routes.Entries ("allOf", new List<object> { schema });
-                schema.Add (Entry ("nullable", true));
-            }
-            return schema;
+            return type.Nullable ? Annotate (schema, "nullable", true) : schema;
         }
 
         // OpenAPI 3.0 has one schema for the items of an array, so the items of a tuple may be
@@ -269,7 +265,7 @@ namespace KRPC.Server.HTTP
             }
             if (schemas.Count == 1)
                 return schemas [0];
-            return Routes.Entries ("oneOf", schemas.Cast<object> ().ToList ());
+            return Json.Object ("oneOf", schemas.Cast<object> ().ToList ());
         }
 
         /// <summary>

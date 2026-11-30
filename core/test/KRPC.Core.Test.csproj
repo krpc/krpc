@@ -55,8 +55,12 @@
     <Compile Include="Server\Delimited\ServerTest.cs" />
     <Compile Include="Server\AllowedOriginsTest.cs" />
     <Compile Include="Server\CallQueueTest.cs" />
+    <Compile Include="Server\HTTP\CodecTest.cs" />
     <Compile Include="Server\HTTP\JsonTest.cs" />
     <Compile Include="Server\HTTP\RoutesTest.cs" />
+    <Compile Include="Server\HTTP\ServerTest.cs" />
+    <Compile Include="Server\HttpProtocol\HttpRequestTest.cs" />
+    <Compile Include="Server\HttpProtocol\HttpResponseTest.cs" />
     <Compile Include="Server\ProtocolBuffers\EncoderTest.cs" />
     <Compile Include="Server\ProtocolBuffers\MessageExtensionsTest.cs" />
     <Compile Include="Server\ProtocolBuffers\SchemaTest.cs" />
@@ -81,8 +85,6 @@
     <Compile Include="Server\TestStream.cs" />
     <Compile Include="Server\WebSockets\FrameTest.cs" />
     <Compile Include="Server\WebSockets\HeaderTest.cs" />
-    <Compile Include="Server\WebSockets\HttpRequestTest.cs" />
-    <Compile Include="Server\WebSockets\HttpResponseTest.cs" />
     <Compile Include="Server\WebSockets\ServerTest.cs" />
     <Compile Include="Service\BrokenProceduresTest.cs" />
     <Compile Include="Service\ClassMethodHandlerTest.cs" />

@@ -5,6 +5,9 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Google.Protobuf;
+using KRPC.Server.HttpProtocol;
+using KRPC.Server.ProtocolBuffers;
+using KRPC.Service;
 using KRPC.Utils;
 using Type = KRPC.Schema.KRPC.Type;
 using TypeCode = KRPC.Schema.KRPC.Type.Types.TypeCode;
@@ -17,12 +20,25 @@ namespace KRPC.Server.HTTP
     /// </summary>
     sealed class Codec
     {
-        readonly Dictionary<string, Schema.KRPC.Enumeration> enumerations = new Dictionary<string, Schema.KRPC.Enumeration> ();
-        readonly Dictionary<string, Schema.KRPC.Struct> structs = new Dictionary<string, Schema.KRPC.Struct> ();
-        // A buffer per nesting depth, as the items of a value are encoded while it is. A
-        // CodedOutputStream allocates 4 KiB, so we reuse them.
+        readonly Dictionary<string, Named<Schema.KRPC.Enumeration>> enumerations = new Dictionary<string, Named<Schema.KRPC.Enumeration>> ();
+        readonly Dictionary<string, Named<Schema.KRPC.Struct>> structs = new Dictionary<string, Named<Schema.KRPC.Struct>> ();
+        // A buffer per nesting depth, as a value's items are encoded while its own buffer is in
+        // use. A CodedOutputStream allocates 4 KiB, so we reuse them.
         readonly List<Buffer> buffers = new List<Buffer> ();
         int depth;
+
+        // An enumeration or struct, with the JSON names of its values or fields, in their order
+        sealed class Named<T>
+        {
+            internal readonly T Definition;
+            internal readonly IList<string> Names;
+
+            internal Named (T definition, IEnumerable<string> names)
+            {
+                Definition = definition;
+                Names = names.Select (Naming.SnakeCase).ToList ();
+            }
+        }
 
         sealed class Buffer
         {
@@ -37,13 +53,21 @@ namespace KRPC.Server.HTTP
 
         static readonly ByteString absent = ByteString.CopyFrom (new byte [] { 0 });
 
+        // The key of an enumeration or struct, its service and name
+        static string Key (Type type)
+        {
+            return type.Service + "." + type.Name;
+        }
+
         public Codec (Schema.KRPC.Services services)
         {
             foreach (var service in services.Services_) {
                 foreach (var enumeration in service.Enumerations)
-                    enumerations [service.Name + "." + enumeration.Name] = enumeration;
+                    enumerations [service.Name + "." + enumeration.Name] = new Named<Schema.KRPC.Enumeration> (
+                        enumeration, enumeration.Values.Select (x => x.Name));
                 foreach (var structure in service.Structs)
-                    structs [service.Name + "." + structure.Name] = structure;
+                    structs [service.Name + "." + structure.Name] = new Named<Schema.KRPC.Struct> (
+                        structure, structure.Fields.Select (x => x.Name));
             }
         }
 
@@ -67,58 +91,11 @@ namespace KRPC.Server.HTTP
         }
 
         /// <summary>
-        /// Whether a class builds server side functions, which nothing runs over HTTP.
+        /// Whether a class builds server side functions, which the HTTP server cannot run.
         /// </summary>
         public static bool Excluded (string service, string name)
         {
             return service == "KRPC" && (name == "Expression" || name == "Type");
-        }
-
-        /// <summary>
-        /// The name of a type, for an error message.
-        /// </summary>
-        public static string Name (Type type)
-        {
-            string name;
-            switch (type.Code) {
-            case TypeCode.Double:
-                name = "double";
-                break;
-            case TypeCode.Float:
-                name = "float";
-                break;
-            case TypeCode.Sint32:
-                name = "int32";
-                break;
-            case TypeCode.Sint64:
-                name = "int64";
-                break;
-            case TypeCode.Uint32:
-                name = "uint32";
-                break;
-            case TypeCode.Uint64:
-                name = "uint64";
-                break;
-            case TypeCode.Bool:
-                name = "bool";
-                break;
-            case TypeCode.String:
-                name = "string";
-                break;
-            case TypeCode.Bytes:
-                name = "bytes";
-                break;
-            case TypeCode.Class:
-            case TypeCode.Enumeration:
-            case TypeCode.Struct:
-                name = type.Service + "." + type.Name;
-                break;
-            default:
-                name = type.Code.ToString ().ToLowerInvariant () +
-                    "<" + string.Join (", ", type.Types_.Select (Name)) + ">";
-                break;
-            }
-            return type.Nullable ? name + "?" : name;
         }
 
         /// <summary>
@@ -158,14 +135,12 @@ namespace KRPC.Server.HTTP
         /// </summary>
         public static ByteString EncodeObject (ulong id)
         {
-            var bytes = new byte [CodedOutputStream.ComputeUInt64Size (id)];
-            var stream = new CodedOutputStream (bytes);
-            stream.WriteUInt64 (id);
-            stream.Flush ();
-            return ByteString.CopyFrom (bytes);
+            return Encoder.Encode (id, objectIdSpec);
         }
 
-        // A value inside another value. A nullable one starts with a bool saying whether it is present
+        static readonly TypeSpec objectIdSpec = TypeSpec.Create (typeof (ulong));
+
+        // A value inside another value. A nullable one starts with a presence bool
         ByteString EncodeItem (object value, Type type, string what)
         {
             if (value == null) {
@@ -183,8 +158,6 @@ namespace KRPC.Server.HTTP
 
         void Write (CodedOutputStream stream, object value, Type type, string what)
         {
-            if (value == null)
-                throw Invalid (what, "cannot be null");
             switch (type.Code) {
             case TypeCode.Double:
                 stream.WriteDouble (ToDouble (value, what));
@@ -249,8 +222,13 @@ namespace KRPC.Server.HTTP
             case TypeCode.Set:
                 var encodedSet = new Schema.KRPC.Set ();
                 var setElement = what + " element";
-                foreach (var item in ToList (value, what))
-                    encodedSet.Items.Add (EncodeItem (item, type.Types_ [0], setElement));
+                var elements = new HashSet<ByteString> ();
+                foreach (var item in ToList (value, what)) {
+                    var element = EncodeItem (item, type.Types_ [0], setElement);
+                    if (!elements.Add (element))
+                        throw Invalid (what, "has a repeated element");
+                    encodedSet.Items.Add (element);
+                }
                 encodedSet.WriteTo (stream);
                 break;
             case TypeCode.Dictionary:
@@ -264,8 +242,9 @@ namespace KRPC.Server.HTTP
         void WriteStruct (CodedOutputStream stream, object value, Type type, string what)
         {
             var fields = ToObject (value, what);
-            var definition = structs [type.Service + "." + type.Name];
-            var names = definition.Fields.Select (x => Naming.SnakeCase (x.Name)).ToList ();
+            var named = structs [Key (type)];
+            var definition = named.Definition;
+            var names = named.Names;
             foreach (var key in fields.Keys)
                 if (!names.Contains (key))
                     throw Invalid (what, "has no field \"" + key + "\"");
@@ -295,12 +274,16 @@ namespace KRPC.Server.HTTP
                     });
                 }
             } else {
+                var keys = new HashSet<ByteString> ();
                 foreach (var item in ToList (value, what)) {
                     var pair = item as List<object>;
                     if (pair == null || pair.Count != 2)
                         throw Invalid (what, "must be a list of [key, value] pairs");
+                    var key = EncodeItem (pair [0], keyType, whatKey);
+                    if (!keys.Add (key))
+                        throw Invalid (what, "has a repeated key");
                     encoded.Entries.Add (new Schema.KRPC.DictionaryEntry {
-                        Key = EncodeItem (pair [0], keyType, whatKey),
+                        Key = key,
                         Value = EncodeItem (pair [1], valueType, whatValue)
                     });
                 }
@@ -336,16 +319,18 @@ namespace KRPC.Server.HTTP
         static decimal ToInteger (object value, decimal minimum, decimal maximum, string what)
         {
             var number = value as JsonNumber;
-            var text = number == null ? null : number.Text;
+            if (number == null)
+                throw Invalid (what, "must be an integer");
+            var text = number.Text;
             // Most integers have no fraction or exponent, and need no pattern
             long plain;
-            if (text != null && long.TryParse (text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out plain)) {
+            if (long.TryParse (text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out plain)) {
                 if (plain < minimum || plain > maximum)
                     throw Invalid (what, "is out of range");
                 return plain;
             }
-            var match = text == null ? null : integerPattern.Match (text);
-            if (match == null || !match.Success || !IsInteger (match))
+            var match = integerPattern.Match (text);
+            if (!match.Success || !IsInteger (match))
                 throw Invalid (what, "must be an integer");
             decimal result;
             if (!decimal.TryParse (text, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint | NumberStyles.AllowExponent, CultureInfo.InvariantCulture, out result) ||
@@ -399,22 +384,28 @@ namespace KRPC.Server.HTTP
         // An enumeration value is its name, and a flags value a list of names
         int ToEnumeration (object value, Type type, string what)
         {
-            var definition = enumerations [type.Service + "." + type.Name];
+            var named = enumerations [Key (type)];
+            var definition = named.Definition;
+            var names = named.Names;
             if (!definition.Flags)
-                return EnumerationValue (definition, ToString (value, what), what);
+                return EnumerationValue (definition, names, ToString (value, what), what);
             var result = 0;
-            foreach (var name in ToList (value, what))
-                result |= EnumerationValue (definition, ToString (name, what), what);
+            var seen = new HashSet<string> ();
+            foreach (var item in ToList (value, what)) {
+                var name = ToString (item, what);
+                if (!seen.Add (name))
+                    throw Invalid (what, "has a repeated element");
+                result |= EnumerationValue (definition, names, name, what);
+            }
             return result;
         }
 
-        static int EnumerationValue (Schema.KRPC.Enumeration definition, string name, string what)
+        static int EnumerationValue (Schema.KRPC.Enumeration definition, IList<string> names, string name, string what)
         {
-            foreach (var value in definition.Values)
-                if (Naming.SnakeCase (value.Name) == name)
-                    return value.Value;
-            throw Invalid (what, "must be one of " +
-                string.Join (", ", definition.Values.Select (x => Naming.SnakeCase (x.Name))));
+            var index = names.IndexOf (name);
+            if (index < 0)
+                throw Invalid (what, "must be one of " + string.Join (", ", names));
+            return definition.Values [index].Value;
         }
 
         /// <summary>
@@ -422,7 +413,7 @@ namespace KRPC.Server.HTTP
         /// </summary>
         public object Decode (ByteString value, Type type)
         {
-            var stream = new CodedInputStream (value.ToByteArray ());
+            var stream = value.CreateCodedInput ();
             switch (type.Code) {
             case TypeCode.Double:
                 return stream.ReadDouble ();
@@ -446,14 +437,13 @@ namespace KRPC.Server.HTTP
             case TypeCode.Enumeration:
                 return FromEnumeration (stream.ReadSInt32 (), type);
             case TypeCode.Struct:
-                var definition = structs [type.Service + "." + type.Name];
+                var named = structs [Key (type)];
+                var definition = named.Definition;
+                var names = named.Names;
                 var items = Schema.KRPC.Tuple.Parser.ParseFrom (value).Items;
                 var fields = new List<KeyValuePair<string, object>> ();
-                for (int i = 0; i < definition.Fields.Count; i++) {
-                    var field = definition.Fields [i];
-                    fields.Add (new KeyValuePair<string, object> (
-                        Naming.SnakeCase (field.Name), DecodeItem (items [i], field.Type)));
-                }
+                for (int i = 0; i < definition.Fields.Count; i++)
+                    fields.Add (new KeyValuePair<string, object> (names [i], DecodeItem (items [i], definition.Fields [i].Type)));
                 return fields;
             case TypeCode.Tuple:
                 var tuple = Schema.KRPC.Tuple.Parser.ParseFrom (value).Items;
@@ -471,7 +461,7 @@ namespace KRPC.Server.HTTP
                     DecodeItem (x.Key, type.Types_ [0]), DecodeItem (x.Value, type.Types_ [1])
                 }).ToList ();
             default:
-                throw new ArgumentException ("No JSON form for " + Name (type));
+                throw new ArgumentException ("No JSON form for " + type.Code);
             }
         }
 
@@ -487,41 +477,44 @@ namespace KRPC.Server.HTTP
 
         object FromEnumeration (int value, Type type)
         {
-            var definition = enumerations [type.Service + "." + type.Name];
+            var named = enumerations [Key (type)];
+            var definition = named.Definition;
+            var values = definition.Values;
+            var names = named.Names;
             if (!definition.Flags) {
-                foreach (var entry in definition.Values)
-                    if (entry.Value == value)
-                        return Naming.SnakeCase (entry.Name);
+                for (int i = 0; i < values.Count; i++)
+                    if (values [i].Value == value)
+                        return names [i];
                 throw NoName (value, type);
             }
             // The single bit values first, then a value of several bits for any bit they leave
-            var names = new List<object> ();
+            var result = new List<object> ();
             var covered = 0;
-            foreach (var entry in definition.Values) {
-                var bits = entry.Value;
+            for (int i = 0; i < values.Count; i++) {
+                var bits = values [i].Value;
                 if (bits != 0 && (bits & (bits - 1)) == 0 && (value & bits) == bits) {
-                    names.Add (Naming.SnakeCase (entry.Name));
+                    result.Add (names [i]);
                     covered |= bits;
                 }
             }
-            foreach (var entry in definition.Values) {
-                var bits = entry.Value;
+            for (int i = 0; i < values.Count; i++) {
+                var bits = values [i].Value;
                 if ((value & ~covered) == 0)
                     break;
                 if (bits != 0 && (value & bits) == bits && (bits & ~covered) != 0) {
-                    names.Add (Naming.SnakeCase (entry.Name));
+                    result.Add (names [i]);
                     covered |= bits;
                 }
             }
             if (covered != value)
                 throw NoName (value, type);
-            return names;
+            return result;
         }
 
         static InvalidOperationException NoName (int value, Type type)
         {
             return new InvalidOperationException (
-                type.Service + "." + type.Name + " has no name for " + value.ToString (CultureInfo.InvariantCulture));
+                Key (type) + " has no name for " + value.ToString (CultureInfo.InvariantCulture));
         }
     }
 }
