@@ -272,6 +272,14 @@ namespace KRPC.SpaceCenter.Services
         }
 
         /// <summary>
+        /// The vessel of the part this frame is attached to, null for a part in the editor,
+        /// where the ship is at rest.
+        /// </summary>
+        global::Vessel PartVessel {
+            get { return InternalPart.vessel; }
+        }
+
+        /// <summary>
         /// The KSP docking port, found again on its part.
         /// </summary>
         ModuleDockingNode InternalDockingPort {
@@ -944,12 +952,14 @@ namespace KRPC.SpaceCenter.Services
                     return OrbitVelocityNow + orbit.InternalOrbit.referenceBody.GetWorldVelocity ();
                 case ReferenceFrameType.Part:
                 case ReferenceFrameType.PartCenterOfMass:
-                case ReferenceFrameType.Thrust:
+                case ReferenceFrameType.Thrust: {
                     // The vessel's velocity, taken at its center of mass. A part offset from the
                     // center of mass on a rotating vessel also moves at omega x (part - CoM), and
                     // that term is not included here, so this understates the part's true velocity
                     // by the tangential contribution of the vessel's spin.
-                    return InternalPart.vessel.GetOrbit ().GetVel ();
+                    var vessel = PartVessel;
+                    return vessel == null ? Vector3d.zero : vessel.GetOrbit ().GetVel ();
+                }
                 case ReferenceFrameType.DockingPort:
                     return InternalDockingPort.vessel.GetOrbit ().GetVel ();
                 case ReferenceFrameType.EditorVessel:
@@ -1081,11 +1091,14 @@ namespace KRPC.SpaceCenter.Services
                 }
                 case ReferenceFrameType.Part:
                 case ReferenceFrameType.PartCenterOfMass:
-                    return InternalPart.vessel.WorldAngularVelocity ();
+                case ReferenceFrameType.Thrust: {
+                    var vessel = PartVessel;
+                    if (vessel == null)
+                        return Vector3d.zero;
+                    return vessel.WorldAngularVelocity ();
+                }
                 case ReferenceFrameType.DockingPort:
                     return InternalDockingPort.vessel.WorldAngularVelocity ();
-                case ReferenceFrameType.Thrust:
-                    return InternalPart.vessel.WorldAngularVelocity ();
                 case ReferenceFrameType.EditorVessel:
                 case ReferenceFrameType.EditorSurface:
                     return Vector3d.zero;

@@ -240,7 +240,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         public bool RotationLocked
         {
             get { return InternalPort.nodeIsLocked; }
-            set { InternalPort.nodeIsLocked = value; }
+            set { InternalPort.Fields ["nodeIsLocked"].SetValue (value, InternalPort); }
         }
 
         /// <summary>

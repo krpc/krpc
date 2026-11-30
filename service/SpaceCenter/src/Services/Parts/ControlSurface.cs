@@ -102,7 +102,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
         public float AuthorityLimiter {
             get { return InternalControlSurface.authorityLimiter; }
-            set { InternalControlSurface.authorityLimiter = value; }
+            set { InternalControlSurface.Fields ["authorityLimiter"].SetValue (value, InternalControlSurface); }
         }
 
         /// <summary>

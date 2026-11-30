@@ -74,6 +74,16 @@ class TestPartsB9PartSwitchFlight(B9PartSwitchTestCase):
     def test_saved_subtype(self):
         self.check_subtype(SAVED)
 
+    def test_switch_subtype_raises(self):
+        # B9PartSwitch switches a subtype in flight only through its own window
+        field = self.field("currentSubtypeIndex")
+        with self.assertRaises(RuntimeError):
+            field.int_value = 0
+        with self.assertRaises(RuntimeError):
+            field.reset()
+        self.wait()
+        self.check_subtype(SAVED)
+
 
 if __name__ == "__main__":
     unittest.main()

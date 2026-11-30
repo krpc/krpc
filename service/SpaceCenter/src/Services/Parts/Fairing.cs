@@ -99,16 +99,9 @@ namespace KRPC.SpaceCenter.Services.Parts
         public bool Jettisoned
         {
             get {
-                if (fairing != null) {
+                if (fairing != null)
                     return !fairing.HasVisibleEventById("DeployFairing");
-                } else {
-                    // Older versions of ProceduralFairings have the "Jettison" event, newer
-                    // versions have the "Jettison Fairing" event. These match the display
-                    // name, as the mod's method names are not known here, and the mod does
-                    // not appear to translate them
-                    return !(proceduralFairing.HasVisibleEvent("Jettison") ||
-                             proceduralFairing.HasVisibleEvent("Jettison Fairing"));
-                }
+                return ExternalAPI.ProceduralFairings.Decoupled (proceduralFairing.InternalModule);
             }
         }
     }

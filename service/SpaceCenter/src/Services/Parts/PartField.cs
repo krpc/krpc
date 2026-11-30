@@ -12,6 +12,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// </summary>
     /// <remarks>
     /// Setting a field runs the callbacks that the right-click menu of the part runs.
+    /// Setting a field in flight throws an exception if the menu changes it only in the editor.
     /// </remarks>
     [KRPCClass (Service = "SpaceCenter")]
     public class PartField : Equatable<PartField>, IGameObjectState
@@ -141,17 +142,31 @@ namespace KRPC.SpaceCenter.Services.Parts
         void SetValue (object value)
         {
             var field = InternalField;
+            var editor = HighLogic.LoadedSceneIsEditor;
+            if (!editor && ChangesOnlyInEditor (field))
+                throw new InvalidOperationException (
+                    "Field " + name + " can only be set in the editor");
             var host = Module.InternalModule;
             var oldValue = field.GetValue (host);
             field.SetValue (value, host);
             if (Equals (oldValue, field.GetValue (host)))
                 return;
-            var editor = HighLogic.LoadedSceneIsEditor;
             var control = editor ? field.uiControlEditor : field.uiControlFlight;
             if (control != null && control.onFieldChanged != null)
                 control.onFieldChanged (field, oldValue);
             if (editor && (control == null || !control.suppressEditorShipModified))
                 GameEvents.onEditorShipModified.Fire (EditorLogic.fetch.ship);
+        }
+
+        /// <summary>
+        /// Whether the module acts on a change to the field only through its editor menu
+        /// control, such as B9PartSwitch's subtype selector.
+        /// </summary>
+        static bool ChangesOnlyInEditor (BaseField field)
+        {
+            var editor = field.uiControlEditor;
+            var flight = field.uiControlFlight;
+            return editor != null && editor.onFieldChanged != null && (flight == null || flight.onFieldChanged == null);
         }
 
         void CheckType (FieldType expected)

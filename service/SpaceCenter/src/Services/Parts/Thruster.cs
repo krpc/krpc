@@ -275,10 +275,13 @@ namespace KRPC.SpaceCenter.Services.Parts
         Quaternion savedRotation;
 
         /// <summary>
-        /// Save the gimbal rotation and set it to its initial position.
+        /// Save the gimbal rotation and set it to its initial position. A thruster with no
+        /// gimbal is always in its initial position.
         /// </summary>
         void StashGimbalRotation ()
         {
+            if (!Gimballed)
+                return;
             savedRotation = InternalGimbal.gimbalTransforms [transformIndex].localRotation;
             InternalGimbal.gimbalTransforms [transformIndex].localRotation = InternalGimbal.initRots [transformIndex];
         }
@@ -288,6 +291,8 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// </summary>
         void RestoreGimbalRotation ()
         {
+            if (!Gimballed)
+                return;
             InternalGimbal.gimbalTransforms [transformIndex].localRotation = savedRotation;
         }
     }

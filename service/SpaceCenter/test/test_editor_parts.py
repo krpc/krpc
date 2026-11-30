@@ -153,6 +153,21 @@ class TestEditorParts(TestCase):
         self.assertGreater(norm(child.position(frame)), 0.01)
         self.assertNotEqual(frame, child.reference_frame)
 
+    def test_reference_frame_velocity(self):
+        # The editor ship is at rest, so a point fixed in a part frame does not
+        # move in the vessel frame
+        space_center = self.connect().space_center
+        vessel_frame = space_center.editor.vessel.reference_frame
+        root = self.parts.root
+        for frame in (root.reference_frame, root.center_of_mass_reference_frame):
+            self.assertAlmostEqual(
+                (0, 0, 0),
+                space_center.transform_velocity(
+                    (1, 2, 3), (0, 0, 0), frame, vessel_frame
+                ),
+                places=3,
+            )
+
     def test_center_of_mass_from_root(self):
         # The vessel CoM minus the root part's origin is the offset the
         # design is judged on, in the root part's own axes.
