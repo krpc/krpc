@@ -1,5 +1,3 @@
-using System;
-
 namespace KRPC.Server.WebSockets
 {
     sealed class HandshakeException : ServerException
@@ -9,18 +7,6 @@ namespace KRPC.Server.WebSockets
         public HandshakeException (HttpResponse response)
         {
             Response = response;
-        }
-
-        public HandshakeException ()
-        {
-        }
-
-        public HandshakeException (string message) : base (message)
-        {
-        }
-
-        public HandshakeException (string message, Exception innerException) : base (message, innerException)
-        {
         }
     }
 }

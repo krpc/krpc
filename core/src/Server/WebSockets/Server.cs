@@ -8,9 +8,9 @@ namespace KRPC.Server.WebSockets
         /// <summary>
         /// Create a websockets server.
         /// </summary>
-        public Server (IServer<IByteStream> server, AllowedOrigins origins = null) : base (server)
+        public Server (IServer<IByteStream> server, AllowedOrigins origins) : base (server)
         {
-            AllowedOrigins = origins ?? new AllowedOrigins ("localhost");
+            AllowedOrigins = origins;
         }
 
         /// <summary>

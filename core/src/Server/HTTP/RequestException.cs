@@ -18,20 +18,5 @@ namespace KRPC.Server.HTTP
         /// The methods the path takes, for a 405 response.
         /// </summary>
         public string Allow { get; set; }
-
-        public RequestException ()
-        {
-            Status = 400;
-        }
-
-        public RequestException (string message) : base (message)
-        {
-            Status = 400;
-        }
-
-        public RequestException (string message, Exception innerException) : base (message, innerException)
-        {
-            Status = 400;
-        }
     }
 }

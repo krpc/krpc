@@ -75,53 +75,6 @@ namespace KRPC.Server.HTTP
         }
 
         /// <summary>
-        /// The name of a type, for an error message.
-        /// </summary>
-        public static string Name (Type type)
-        {
-            string name;
-            switch (type.Code) {
-            case TypeCode.Double:
-                name = "double";
-                break;
-            case TypeCode.Float:
-                name = "float";
-                break;
-            case TypeCode.Sint32:
-                name = "int32";
-                break;
-            case TypeCode.Sint64:
-                name = "int64";
-                break;
-            case TypeCode.Uint32:
-                name = "uint32";
-                break;
-            case TypeCode.Uint64:
-                name = "uint64";
-                break;
-            case TypeCode.Bool:
-                name = "bool";
-                break;
-            case TypeCode.String:
-                name = "string";
-                break;
-            case TypeCode.Bytes:
-                name = "bytes";
-                break;
-            case TypeCode.Class:
-            case TypeCode.Enumeration:
-            case TypeCode.Struct:
-                name = type.Service + "." + type.Name;
-                break;
-            default:
-                name = type.Code.ToString ().ToLowerInvariant () +
-                    "<" + string.Join (", ", type.Types_.Select (Name)) + ">";
-                break;
-            }
-            return type.Nullable ? name + "?" : name;
-        }
-
-        /// <summary>
         /// Encode a JSON value, which is not null, as a value of the type.
         /// <paramref name="what"/> names the value in an error.
         /// </summary>
@@ -471,7 +424,7 @@ namespace KRPC.Server.HTTP
                     DecodeItem (x.Key, type.Types_ [0]), DecodeItem (x.Value, type.Types_ [1])
                 }).ToList ();
             default:
-                throw new ArgumentException ("No JSON form for " + Name (type));
+                throw new ArgumentException ("No JSON form for " + type.Code);
             }
         }
 

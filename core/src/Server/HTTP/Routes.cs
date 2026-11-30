@@ -60,7 +60,7 @@ namespace KRPC.Server.HTTP
             if (procedure.ReturnType != null && procedure.ReturnType.Code != Schema.KRPC.Type.Types.TypeCode.None &&
                 !Codec.Supported (procedure.ReturnType))
                 return null;
-            if (procedure.Parameters.Any (x => x.Type == null || !Codec.Supported (x.Type)))
+            if (procedure.Parameters.Any (x => !Codec.Supported (x.Type)))
                 return null;
 
             var kind = signature.Kind;
@@ -73,10 +73,7 @@ namespace KRPC.Server.HTTP
             path += KebabCase (signature.MemberName);
             var route = new Route (service, procedure, getter ? "GET" : setter ? "PUT" : "POST", path, instance, setter);
 
-            var first = instance ? 1 : 0;
-            if (procedure.Parameters.Count < first)
-                return null;
-            for (int i = first; i < procedure.Parameters.Count; i++)
+            for (int i = instance ? 1 : 0; i < procedure.Parameters.Count; i++)
                 route.Parameters [setter ? "value" : Naming.SnakeCase (procedure.Parameters [i].Name)] = i;
             return route;
         }

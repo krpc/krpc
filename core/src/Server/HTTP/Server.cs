@@ -92,10 +92,10 @@ namespace KRPC.Server.HTTP
         /// Create a server that accepts HTTP connections through a byte server. Web pages
         /// from <paramref name="origins"/> may call it, besides pages it serves itself.
         /// </summary>
-        public Server (IServer<IByteStream> server, AllowedOrigins origins = null)
+        public Server (IServer<IByteStream> server, AllowedOrigins origins)
         {
             byteServer = server;
-            allowedOrigins = origins ?? new AllowedOrigins (null);
+            allowedOrigins = origins;
             byteServer.OnStarted += (s, e) => OnStarted?.Invoke (this, EventArgs.Empty);
             byteServer.OnStopped += (s, e) => OnStopped?.Invoke (this, EventArgs.Empty);
             byteServer.OnClientConnected += (s, e) => connections [e.Client] = new Connection (e.Client);
