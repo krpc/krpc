@@ -31,6 +31,7 @@ Server
 * Writing services
 
   * Add ``Category`` to ``KRPCException``, which sets the HTTP status code for the exception (:issue:`1429`)
+  * :breaking:`Breaking` Move ``ModAPI``, ``ModBinder``, ``MemberBinder`` and the other mod integration types from the ``KRPC.Utils`` namespace to ``KRPC.Mods`` (:issue:`1439`)
 
 
 

@@ -4,7 +4,7 @@ Wrapping Another Mod
 ====================
 
 A service that wraps another mod binds to it by name as the game starts, and so runs whether or not
-the mod is installed. A subclass of ``KRPC.Utils.ModAPI`` holds the binding, and
+the mod is installed. A subclass of ``KRPC.Mods.ModAPI`` holds the binding, and
 :cs:attr:`RequiresMod` names it on the service:
 
 .. literalinclude:: /scripts/extending/other-mods/WindService.lib.cs

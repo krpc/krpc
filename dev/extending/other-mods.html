@@ -597,7 +597,7 @@
   <section id="wrapping-another-mod">
 <span id="service-api-other-mods"></span><h1>Wrapping Another Mod<a class="headerlink" href="#wrapping-another-mod" title="Link to this heading">#</a></h1>
 <p>A service that wraps another mod binds to it by name as the game starts, and so runs whether or not
-the mod is installed. A subclass of <code class="docutils literal notranslate"><span class="pre">KRPC.Utils.ModAPI</span></code> holds the binding, and
+the mod is installed. A subclass of <code class="docutils literal notranslate"><span class="pre">KRPC.Mods.ModAPI</span></code> holds the binding, and
 <a class="reference internal" href="#attribute-RequiresMod" title="attribute: RequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">RequiresMod</span></code></a> names it on the service:</p>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WindAPI</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ModAPI</span>
 <span class="p">{</span>

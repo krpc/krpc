@@ -1,7 +1,7 @@
 using System;
+using KRPC.Mods;
 using KRPC.Service;
 using KRPC.Service.Attributes;
-using KRPC.Utils;
 
 namespace Extending
 {
