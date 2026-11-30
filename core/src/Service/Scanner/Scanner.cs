@@ -36,6 +36,7 @@ namespace KRPC.Service.Scanner
             var serviceTypes = Reflection.GetTypesWith<KRPCServiceAttribute> ().ToList ();
             foreach (var serviceType in serviceTypes) {
                 try {
+                    TypeUtils.ValidateKRPCService (serviceType);
                     if (!CheckServiceNotDeclared (signatures, serviceType, errors)) {
                         declaredTwice.Add (TypeUtils.GetServiceName (serviceType));
                         continue;
@@ -72,6 +73,7 @@ namespace KRPC.Service.Scanner
             foreach (var classType in Reflection.GetTypesWith<KRPCClassAttribute> ()) {
                 try {
                     TypeUtils.ValidateKRPCClass (classType);
+                    TypeUtils.ValidateDeclaringService (classType);
                     var serviceName = TypeUtils.GetClassServiceName (classType);
                     if (!signatures.ContainsKey (serviceName)) {
                         HandleError(errors, "service " + serviceName, "Class " + serviceName + "." + classType.Name + " is unavailable, as its service does not exist");
@@ -105,6 +107,7 @@ namespace KRPC.Service.Scanner
             foreach (var enumType in Reflection.GetTypesWith<KRPCEnumAttribute> ()) {
                 try {
                     TypeUtils.ValidateKRPCEnum (enumType);
+                    TypeUtils.ValidateDeclaringService (enumType);
                     var serviceName = TypeUtils.GetEnumServiceName (enumType);
                     if (!signatures.ContainsKey (serviceName)) {
                         HandleError(errors, "service " + serviceName, "Enumeration " + serviceName + "." + enumType.Name + " is unavailable, as its service does not exist");
@@ -122,6 +125,7 @@ namespace KRPC.Service.Scanner
             foreach (var structType in Reflection.GetTypesWith<KRPCStructAttribute> ()) {
                 try {
                     TypeUtils.ValidateKRPCStruct (structType);
+                    TypeUtils.ValidateDeclaringService (structType);
                     var serviceName = TypeUtils.GetStructServiceName (structType);
                     if (!signatures.ContainsKey (serviceName)) {
                         HandleError(errors, "service " + serviceName, "Struct " + serviceName + "." + structType.Name + " is unavailable, as its service does not exist");
@@ -138,6 +142,7 @@ namespace KRPC.Service.Scanner
             foreach (var exnType in Reflection.GetTypesWith<KRPCExceptionAttribute> ()) {
                 try {
                     TypeUtils.ValidateKRPCException (exnType);
+                    TypeUtils.ValidateDeclaringService (exnType);
                     var serviceName = TypeUtils.GetExceptionServiceName (exnType);
                     if (!signatures.ContainsKey (serviceName)) {
                         HandleError(errors, "service " + serviceName, "Exception " + serviceName + "." + exnType.Name + " is unavailable, as its service does not exist");
@@ -481,6 +486,7 @@ namespace KRPC.Service.Scanner
             }
             try {
                 var classType = TypeUtils.GetExtensionTargetClass (method);
+                TypeUtils.ValidateDeclaringService (classType);
                 var serviceName = TypeUtils.GetClassServiceName (classType);
                 if (!signatures.ContainsKey (serviceName)) {
                     HandleError (errors, "service " + serviceName,

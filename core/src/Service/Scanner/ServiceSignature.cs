@@ -337,7 +337,7 @@ namespace KRPC.Service.Scanner
             AddProcedure (new ProcedureSignature (
                 Name, method.IsStatic ? ProcedureKind.StaticMethod : ProcedureKind.Method, cls, method.Name, id,
                 method.GetDocumentation (), handler,
-                TypeUtils.GetMethodGameScene(classType, method, classGameScene),
+                TypeUtils.GetMethodGameScene(method, classGameScene),
                 deprecated, deprecatedReason,
                 requiredMod: TypeUtils.GetRequiredMod (method, classRequiredMods [cls])));
         }
@@ -379,7 +379,7 @@ namespace KRPC.Service.Scanner
                 Name, isSetter ? ProcedureKind.Setter : ProcedureKind.Getter, cls, property.Name,
                 TypeUtils.GetClassPropertyId (classType, property, isSetter),
                 property.GetDocumentation (), handler,
-                TypeUtils.GetClassPropertyGameScene(classType, property, classGameScene),
+                TypeUtils.GetPropertyGameScene(property, classGameScene),
                 deprecated, deprecatedReason,
                 requiredMod: TypeUtils.GetPropertyRequiredMod (property, classRequiredMods [cls])));
         }
@@ -479,8 +479,8 @@ namespace KRPC.Service.Scanner
             var documentation = method.GetDocumentation ();
             var handler = new ProcedureHandler (method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method), isExtension: true);
             var procedureGameScene = kind == ProcedureKind.Method
-                ? TypeUtils.GetExtensionMethodGameScene (method, classGameScene)
-                : TypeUtils.GetExtensionPropertyGameScene (method, classGameScene);
+                ? TypeUtils.GetMethodGameScene (method, classGameScene)
+                : TypeUtils.GetPropertyGameScene (method, classGameScene);
             var procedureRequiredMod = TypeUtils.GetRequiredMod (
                 method, TypeUtils.GetRequiredMod (method.DeclaringType, classRequiredMods [cls]));
             var procedureName = ProcedureSignature.EncodeName (kind, cls, member);

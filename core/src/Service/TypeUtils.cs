@@ -205,10 +205,7 @@ namespace KRPC.Service
         /// </summary>
         public static string GetServiceName (Type type)
         {
-            ValidateKRPCService (type);
-            var attribute = Reflection.GetAttribute<KRPCServiceAttribute> (type);
-            var name = attribute.Name;
-            return name ?? type.Name;
+            return Reflection.GetAttribute<KRPCServiceAttribute> (type).Name ?? type.Name;
         }
 
         /// <summary>
@@ -216,9 +213,7 @@ namespace KRPC.Service
         /// </summary>
         public static uint GetServiceId (Type type)
         {
-            ValidateKRPCService (type);
-            var attribute = Reflection.GetAttribute<KRPCServiceAttribute> (type);
-            return GetId (GetServiceName (type), attribute.Id);
+            return GetId (GetServiceName (type), Reflection.GetAttribute<KRPCServiceAttribute> (type).Id);
         }
 
         /// <summary>
@@ -396,11 +391,7 @@ namespace KRPC.Service
         /// </summary>
         public static GameScene GetServiceGameScene (Type type)
         {
-            ValidateKRPCService (type);
-            var attribute = Reflection.GetAttribute<KRPCServiceAttribute> (type);
-            if (attribute.GameScene == GameScene.Inherit)
-                return GameScene.All;
-            return attribute.GameScene;
+            return Inherit (Reflection.GetAttribute<KRPCServiceAttribute> (type).GameScene, GameScene.All);
         }
 
         /// <summary>
@@ -408,23 +399,39 @@ namespace KRPC.Service
         /// </summary>
         public static GameScene GetProcedureGameScene (MethodBase method, GameScene serviceGameScene)
         {
-            ValidateKRPCProcedure (method);
-            var attribute = Reflection.GetAttribute<KRPCProcedureAttribute> (method);
-            if (attribute.GameScene == GameScene.Inherit)
-                return serviceGameScene;
-            return attribute.GameScene;
+            return Inherit (Reflection.GetAttribute<KRPCProcedureAttribute> (method).GameScene, serviceGameScene);
         }
 
         /// <summary>
-        /// Get the game scene(s) that the property should be available during
+        /// Get the game scene(s) that the property, class property or extension property
+        /// should be available during
         /// </summary>
-        public static GameScene GetPropertyGameScene (PropertyInfo property, GameScene serviceGameScene)
+        public static GameScene GetPropertyGameScene (MemberInfo property, GameScene inherited)
         {
-            ValidateKRPCProperty (property);
-            var attribute = Reflection.GetAttribute<KRPCPropertyAttribute> (property);
-            if (attribute.GameScene == GameScene.Inherit)
-                return serviceGameScene;
-            return attribute.GameScene;
+            return Inherit (Reflection.GetAttribute<KRPCPropertyAttribute> (property).GameScene, inherited);
+        }
+
+        /// <summary>
+        /// Get the game scene(s) that the class should be available during
+        /// </summary>
+        public static GameScene GetClassGameScene (Type type, GameScene serviceGameScene)
+        {
+            return Inherit (Reflection.GetAttribute<KRPCClassAttribute> (type).GameScene, serviceGameScene);
+        }
+
+        /// <summary>
+        /// Get the game scene(s) that the class method or extension method should be
+        /// available during
+        /// </summary>
+        public static GameScene GetMethodGameScene (MethodBase method, GameScene classGameScene)
+        {
+            return Inherit (Reflection.GetAttribute<KRPCMethodAttribute> (method).GameScene, classGameScene);
+        }
+
+        // The given scene, or the inherited one for GameScene.Inherit
+        static GameScene Inherit (GameScene scene, GameScene inherited)
+        {
+            return scene == GameScene.Inherit ? inherited : scene;
         }
 
         /// <summary>
@@ -469,69 +476,7 @@ namespace KRPC.Service
         /// </summary>
         public static string GetClassServiceName (Type type)
         {
-            ValidateKRPCClass (type);
-            var attribute = Reflection.GetAttribute<KRPCClassAttribute> (type);
-            return attribute.Service ?? GetServiceName (type.DeclaringType);
-        }
-
-        /// <summary>
-        /// Get the game scene(s) that the class should be available during
-        /// </summary>
-        public static GameScene GetClassGameScene (Type type, GameScene serviceGameScene)
-        {
-            ValidateKRPCClass (type);
-            var attribute = Reflection.GetAttribute<KRPCClassAttribute> (type);
-            if (attribute.GameScene == GameScene.Inherit)
-                return serviceGameScene;
-            return attribute.GameScene;
-        }
-
-        /// <summary>
-        /// Get the game scene(s) that the class method should be available during
-        /// </summary>
-        public static GameScene GetMethodGameScene (Type cls, MethodBase method, GameScene classGameScene)
-        {
-            ValidateKRPCMethod (cls, method);
-            var attribute = Reflection.GetAttribute<KRPCMethodAttribute> (method);
-            if (attribute.GameScene == GameScene.Inherit)
-                return classGameScene;
-            return attribute.GameScene;
-        }
-
-        /// <summary>
-        /// Get the game scene(s) that the class property should be available during
-        /// </summary>
-        public static GameScene GetClassPropertyGameScene (Type cls, PropertyInfo property, GameScene serviceGameScene)
-        {
-            ValidateKRPCClassProperty (cls, property);
-            var attribute = Reflection.GetAttribute<KRPCPropertyAttribute> (property);
-            if (attribute.GameScene == GameScene.Inherit)
-                return serviceGameScene;
-            return attribute.GameScene;
-        }
-
-        /// <summary>
-        /// Get the game scene(s) that an extension method should be available during
-        /// </summary>
-        public static GameScene GetExtensionMethodGameScene (MethodInfo method, GameScene classGameScene)
-        {
-            ValidateKRPCExtensionMethod (method);
-            var attribute = Reflection.GetAttribute<KRPCMethodAttribute> (method);
-            if (attribute.GameScene == GameScene.Inherit)
-                return classGameScene;
-            return attribute.GameScene;
-        }
-
-        /// <summary>
-        /// Get the game scene(s) that an extension property should be available during
-        /// </summary>
-        public static GameScene GetExtensionPropertyGameScene (MethodInfo method, GameScene classGameScene)
-        {
-            ValidateKRPCExtensionProperty (method);
-            var attribute = Reflection.GetAttribute<KRPCPropertyAttribute> (method);
-            if (attribute.GameScene == GameScene.Inherit)
-                return classGameScene;
-            return attribute.GameScene;
+            return Reflection.GetAttribute<KRPCClassAttribute> (type).Service ?? GetServiceName (type.DeclaringType);
         }
 
         /// <summary>
@@ -589,9 +534,7 @@ namespace KRPC.Service
         /// </summary>
         public static string GetEnumServiceName (Type type)
         {
-            ValidateKRPCEnum (type);
-            var attribute = Reflection.GetAttribute<KRPCEnumAttribute> (type);
-            return attribute.Service ?? GetServiceName (type.DeclaringType);
+            return Reflection.GetAttribute<KRPCEnumAttribute> (type).Service ?? GetServiceName (type.DeclaringType);
         }
 
         /// <summary>
@@ -599,9 +542,7 @@ namespace KRPC.Service
         /// </summary>
         public static string GetStructServiceName (Type type)
         {
-            ValidateKRPCStruct (type);
-            var attribute = Reflection.GetAttribute<KRPCStructAttribute> (type);
-            return attribute.Service ?? GetServiceName (type.DeclaringType);
+            return Reflection.GetAttribute<KRPCStructAttribute> (type).Service ?? GetServiceName (type.DeclaringType);
         }
 
         /// <summary>
@@ -609,9 +550,7 @@ namespace KRPC.Service
         /// </summary>
         public static string GetExceptionServiceName (Type type)
         {
-            ValidateKRPCException (type);
-            var attribute = Reflection.GetAttribute<KRPCExceptionAttribute> (type);
-            return attribute.Service ?? GetServiceName (type.DeclaringType);
+            return Reflection.GetAttribute<KRPCExceptionAttribute> (type).Service ?? GetServiceName (type.DeclaringType);
         }
 
         /// <summary>
@@ -655,6 +594,17 @@ namespace KRPC.Service
                     throw new ServiceException ("KRPCService " + type + " must not be declared inside another KRPCService");
                 declaringType = declaringType.DeclaringType;
             }
+        }
+
+        /// <summary>
+        /// Check the service that the given class, enumeration, structure or exception type is
+        /// declared in, when its attribute does not name the service. The type must be valid.
+        /// </summary>
+        public static void ValidateDeclaringService (Type type)
+        {
+            var declaringType = type.DeclaringType;
+            if (declaringType != null && Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
+                ValidateKRPCService (declaringType);
         }
 
         /// <summary>

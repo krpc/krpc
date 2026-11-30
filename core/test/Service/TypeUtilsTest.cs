@@ -395,7 +395,7 @@ namespace KRPC.Test.Service
             var serviceGameScene = TypeUtils.GetServiceGameScene (service);
             var classGameScene = TypeUtils.GetClassGameScene (cls, serviceGameScene);
             var method = cls.GetMethod(name);
-            Assert.AreEqual (gameScene, TypeUtils.GetMethodGameScene (cls, method, classGameScene));
+            Assert.AreEqual (gameScene, TypeUtils.GetMethodGameScene (method, classGameScene));
         }
 
         [TestCase (typeof(TestService), typeof(TestService.TestClass), "ClassPropertyAvailableInInheritedGameScene", GameScene.Flight | GameScene.SpaceCenter)]
@@ -405,7 +405,7 @@ namespace KRPC.Test.Service
             var serviceGameScene = TypeUtils.GetServiceGameScene (service);
             var classGameScene = TypeUtils.GetClassGameScene (cls, serviceGameScene);
             var property = cls.GetProperty(name);
-            Assert.AreEqual (gameScene, TypeUtils.GetClassPropertyGameScene (cls, property, classGameScene));
+            Assert.AreEqual (gameScene, TypeUtils.GetPropertyGameScene (property, classGameScene));
         }
 
         [TestCase (typeof(TestService.TestEnum), "TestService")]
