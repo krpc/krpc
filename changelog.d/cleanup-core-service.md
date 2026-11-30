@@ -7,6 +7,10 @@
 - Refuse a tuple of more than seven items as a parameter or return type
 - Leave out a procedure whose `KRPCDefaultValue` cannot be created, in place of failing to load
   every service
+- Resolve a documentation reference to a procedure that shares its name with another method,
+  in place of failing to load every service
+- Report CDATA in the documentation of a member as an error in that member, in place of failing
+  to load every service
 
 ## experimental/ksa
 
@@ -18,3 +22,7 @@
   - Refuse a tuple of more than seven items as a parameter or return type
   - Leave out a procedure whose `KRPCDefaultValue` cannot be created, in place of failing to load
     every service
+  - Resolve a documentation reference to a procedure that shares its name with another method,
+    in place of failing to load every service
+  - Report CDATA in the documentation of a member as an error in that member, in place of failing
+    to load every service

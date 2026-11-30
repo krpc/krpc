@@ -74,4 +74,35 @@ namespace KRPC.Test.Scan
         {
         }
     }
+
+    // Procedures and methods that share their names with methods that are not kRPC members
+    [KRPCService]
+    public static class Overloads
+    {
+        [KRPCProcedure]
+        public static string Format (float value)
+        {
+            return value.ToString (System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        public static string Format (double value)
+        {
+            return value.ToString (System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        [KRPCClass]
+        public class Overloaded
+        {
+            [KRPCMethod]
+            public string FloatToString (float value)
+            {
+                return Format (value);
+            }
+
+            public string FloatToString (double value)
+            {
+                return Format (value);
+            }
+        }
+    }
 }

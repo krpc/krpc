@@ -81,7 +81,7 @@ namespace KRPC.Service
                             writer.WriteFullEndElement ();
                             break;
                         default:
-                            throw new InvalidOperationException ("Unhandled");
+                            throw new DocumentationException ("Unhandled XML node of type " + reader.NodeType);
                         }
                     }
                 }
@@ -137,18 +137,8 @@ namespace KRPC.Service
             var property = type.GetProperty (name);
             if (property != null && Reflection.HasAttribute<KRPCPropertyAttribute> (property))
                 return FormatPropertyCref (type, property);
-            MethodInfo method;
-            try {
-                method = type.GetMethod (name);
-            } catch (AmbiguousMatchException) {
-                method = type.GetMethods ().FirstOrDefault (
-                    m => m.Name == name &&
-                    (Reflection.HasAttribute<KRPCProcedureAttribute> (m) ||
-                     Reflection.HasAttribute<KRPCMethodAttribute> (m)));
-            }
-            if (method != null &&
-                (Reflection.HasAttribute<KRPCProcedureAttribute> (method) ||
-                 Reflection.HasAttribute<KRPCMethodAttribute> (method)))
+            var method = FindMethod (type, name, null);
+            if (method != null && IsAKRPCMethod (method))
                 return FormatMethodCref (type, method);
             var field = type.GetField (name);
             if (field != null && Reflection.HasAttribute<KRPCEnumAttribute> (type))
@@ -237,9 +227,9 @@ namespace KRPC.Service
 
         static string ResolveMethodCref (string reference)
         {
-            reference = reference.Split (new char[]{'('}) [0];
-            var type = GetType (GetTypeName (reference));
-            var method = GetMethod (type, GetMemberName (reference));
+            var name = reference.Split (new char[]{'('}) [0];
+            var type = GetType (GetTypeName (name));
+            var method = GetMethod (type, GetMemberName (name), "M:" + reference);
             return FormatMethodCref (type, method);
         }
 
@@ -323,12 +313,31 @@ namespace KRPC.Service
             return type;
         }
 
-        static MethodInfo GetMethod (Type type, string name)
+        static MethodInfo GetMethod (Type type, string name, string cref)
         {
-            var method = type.GetMethod (name);
+            var method = FindMethod (type, name, cref);
             if (method == null)
                 throw new DocumentationException ("Method '" + type.Name + "." + name + "' not found");
             return method;
+        }
+
+        /// <summary>
+        /// The public method of the type with the given name, or null. Of several overloads,
+        /// we take the one the cref names, else the one with a kRPC attribute.
+        /// </summary>
+        static MethodInfo FindMethod (Type type, string name, string cref)
+        {
+            var methods = type.GetMethods ().Where (x => x.Name == name).ToList ();
+            if (methods.Count <= 1)
+                return methods.FirstOrDefault ();
+            return methods.FirstOrDefault (x => cref != null && DocumentationExtensions.GetDocumentationName (x) == cref) ??
+                methods.FirstOrDefault (IsAKRPCMethod);
+        }
+
+        static bool IsAKRPCMethod (MethodInfo method)
+        {
+            return Reflection.HasAttribute<KRPCProcedureAttribute> (method) ||
+                Reflection.HasAttribute<KRPCMethodAttribute> (method);
         }
 
         static PropertyInfo GetProperty (Type type, string name)
