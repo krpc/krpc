@@ -7,6 +7,7 @@
   - Refuse a request whose header field name holds whitespace
   - Close an HTTP connection only when its `Connection` field holds the `close` token
   - Refuse a repeated set element or dictionary key in an HTTP call
+  - Answer a WebSockets close frame with a one-byte payload with status 1002
 
 ## experimental/ksa
 
@@ -17,3 +18,4 @@
   - Refuse a request whose header field name holds whitespace
   - Close an HTTP connection only when its `Connection` field holds the `close` token
   - Refuse a repeated set element or dictionary key in an HTTP call
+  - Answer a WebSockets close frame with a one-byte payload with status 1002

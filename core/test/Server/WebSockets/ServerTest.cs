@@ -469,6 +469,31 @@ namespace KRPC.Test.Server.WebSockets
             Assert.IsTrue (harness.Stream.Closed);
         }
 
+        // The bytes the server writes in reply to a close frame from the client
+        static byte[] CloseReply (byte[] payload)
+        {
+            var harness = Harness ();
+            harness.Upgrade ();
+            harness.Handshake ();
+            var close = new Frame (OpCode.Close, payload);
+            close.Header.MaskingKey = new byte[] { 1, 2, 3, 4 };
+            harness.SendBytes (close.ToBytes ());
+            harness.Server.Update ();
+            return harness.ReceiveBytes ();
+        }
+
+        [Test]
+        public void CloseFrameStatusChecks ()
+        {
+            Assert.AreEqual (Frame.Close ().ToBytes (), CloseReply (new byte [0]));
+            Assert.AreEqual (Frame.Close (1002).ToBytes (), CloseReply (new byte[] { 3 }));
+            Assert.AreEqual (Frame.Close (1002).ToBytes (), CloseReply (new byte[] { 0x03, 0xe7 }));
+            Assert.AreEqual (Frame.Close (1002).ToBytes (), CloseReply (new byte[] { 0x03, 0xec }));
+            Assert.AreEqual (Frame.Close (4000).ToBytes (), CloseReply (new byte[] { 0x0f, 0xa0, 0x62, 0x79, 0x65 }));
+            Assert.AreEqual (Frame.Close (1002).ToBytes (), CloseReply (new byte[] { 0x03, 0xe8, 0xff }));
+            Assert.AreEqual (new byte [0], CloseReply (new byte[] { 0x13, 0x88 }));
+        }
+
         [Test]
         public void CloseFrameFromTheClientIsAnsweredThenClosed ()
         {

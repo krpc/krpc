@@ -313,6 +313,8 @@ namespace KRPC.Server.WebSockets
             closeReceived = true;
             if (closeSent)
                 return new ClientDisconnectedException ("WebSockets connection closed by the client");
+            if (frame.Header.Length == 1)
+                return Fail (Frame.Close (1002), "close frame payload of one byte");
             if (frame.Header.Length >= 2) {
                 // Get status code from frame
                 var status = frame.Payload [0] << 8 | frame.Payload [1];
