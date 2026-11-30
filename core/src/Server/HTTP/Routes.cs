@@ -82,17 +82,6 @@ namespace KRPC.Server.HTTP
         }
 
         /// <summary>
-        /// A JSON object from alternating keys and values.
-        /// </summary>
-        public static List<KeyValuePair<string, object>> Entries (params object[] entries)
-        {
-            var result = new List<KeyValuePair<string, object>> ();
-            for (int i = 0; i < entries.Length; i += 2)
-                result.Add (new KeyValuePair<string, object> ((string)entries [i], entries [i + 1]));
-            return result;
-        }
-
-        /// <summary>
         /// The methods a path takes, joined by ", ". Throws a <see cref="RequestException"/>
         /// if no procedure has the path.
         /// </summary>

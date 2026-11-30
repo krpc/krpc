@@ -439,7 +439,7 @@ namespace KRPC.Server.HTTP
             if (!Routes.ReturnsValue (route.Procedure))
                 body = "{}";
             else
-                body = Json.Write (Routes.Entries ("value", result.IsNull ? null : definitions.Codec.Decode (result.Value, route.Procedure.ReturnType)));
+                body = Json.Write (Json.Object ("value", result.IsNull ? null : definitions.Codec.Decode (result.Value, route.Procedure.ReturnType)));
         }
 
         static int Status (ErrorCategory category)
@@ -464,7 +464,7 @@ namespace KRPC.Server.HTTP
 
         static string ErrorBody (string service, string name, string description, string stackTrace)
         {
-            return Json.Write (Routes.Entries ("error", Routes.Entries (
+            return Json.Write (Json.Object ("error", Json.Object (
                 "service", service,
                 "name", name,
                 "description", description,
