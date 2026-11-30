@@ -179,10 +179,7 @@ namespace KRPC.Service.Scanner
             if (GameScene != GameScene.All)
                 result ["game_scenes"] = GameSceneUtils.Serialize(GameScene);
             result ["documentation"] = Documentation;
-            if (Deprecated) {
-                result ["deprecated"] = true;
-                result ["deprecated_reason"] = DeprecatedReason;
-            }
+            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
             if (Internal)
                 result ["internal"] = true;
             return result;

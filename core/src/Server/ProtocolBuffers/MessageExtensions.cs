@@ -94,7 +94,7 @@ namespace KRPC.Server.ProtocolBuffers
             result.Name = procedure.Name;
             result.Id = procedure.Id;
             result.Parameters.Add (procedure.Parameters.Select (ToProtobufMessage));
-            if (procedure.ReturnType != null)
+            if (procedure.HasReturnType)
                 result.ReturnType = procedure.ReturnType.ToProtobufMessage ();
             result.GameScenes.Add (ToProtobufMessage (procedure.GameScene));
             result.Documentation = procedure.Documentation;

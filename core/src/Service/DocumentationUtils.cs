@@ -268,18 +268,17 @@ namespace KRPC.Service
         static string FormatPropertyCref (Type type, PropertyInfo property)
         {
             var name = type.Name + "." + property.Name;
-            if (Reflection.HasAttribute<KRPCServiceAttribute> (type) &&
-                Reflection.HasAttribute<KRPCPropertyAttribute> (property)) {
-                TypeUtils.ValidateKRPCProperty (property);
-                return "M:" + TypeUtils.GetServiceName (type) + "." + property.Name;
-            } else if (Reflection.HasAttribute<KRPCClassAttribute> (type) &&
-                       Reflection.HasAttribute<KRPCPropertyAttribute> (property)) {
-                TypeUtils.ValidateKRPCClassProperty (type, property);
-                return "M:" + TypeUtils.GetClassServiceName (type) + "." + name;
-            } else if (Reflection.HasAttribute<KRPCStructAttribute> (type) &&
-                       Reflection.HasAttribute<KRPCPropertyAttribute> (property)) {
-                TypeUtils.ValidateKRPCStruct (type);
-                return "M:" + TypeUtils.GetStructServiceName (type) + "." + name;
+            if (Reflection.HasAttribute<KRPCPropertyAttribute> (property)) {
+                if (Reflection.HasAttribute<KRPCServiceAttribute> (type)) {
+                    TypeUtils.ValidateKRPCProperty (property);
+                    return "M:" + TypeUtils.GetServiceName (type) + "." + property.Name;
+                } else if (Reflection.HasAttribute<KRPCClassAttribute> (type)) {
+                    TypeUtils.ValidateKRPCClassProperty (type, property);
+                    return "M:" + TypeUtils.GetClassServiceName (type) + "." + name;
+                } else if (Reflection.HasAttribute<KRPCStructAttribute> (type)) {
+                    TypeUtils.ValidateKRPCStruct (type);
+                    return "M:" + TypeUtils.GetStructServiceName (type) + "." + name;
+                }
             }
             throw new DocumentationException ("'" + name + "' is not a kRPC property or structure field");
         }

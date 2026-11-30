@@ -66,10 +66,7 @@ namespace KRPC.Service.Scanner
             var result = new OrderedDictionary ();
             result ["id"] = Id;
             result ["documentation"] = Documentation;
-            if (Deprecated) {
-                result ["deprecated"] = true;
-                result ["deprecated_reason"] = DeprecatedReason;
-            }
+            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
             return result;
         }
     }

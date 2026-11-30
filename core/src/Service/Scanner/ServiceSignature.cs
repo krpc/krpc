@@ -37,27 +37,27 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// A mapping from procedure names to signatures for all RPCs in this service
         /// </summary>
-        public Dictionary<string,ProcedureSignature> Procedures { get; private set; }
+        public Dictionary<string,ProcedureSignature> Procedures { get; private set; } = new Dictionary<string, ProcedureSignature> ();
 
         /// <summary>
         /// The classes defined in this service
         /// </summary>
-        public Dictionary<string,ClassSignature> Classes { get; private set; }
+        public Dictionary<string,ClassSignature> Classes { get; private set; } = new Dictionary<string, ClassSignature> ();
 
         /// <summary>
         /// The enumerations defined in this service, and their allowed values
         /// </summary>
-        public Dictionary<string,EnumerationSignature> Enumerations { get; private set; }
+        public Dictionary<string,EnumerationSignature> Enumerations { get; private set; } = new Dictionary<string, EnumerationSignature> ();
 
         /// <summary>
         /// The structures defined in this service, and their fields
         /// </summary>
-        public Dictionary<string,StructSignature> Structs { get; private set; }
+        public Dictionary<string,StructSignature> Structs { get; private set; } = new Dictionary<string, StructSignature> ();
 
         /// <summary>
         /// The exceptions defined in this service
         /// </summary>
-        public Dictionary<string,ExceptionSignature> Exceptions { get; private set; }
+        public Dictionary<string,ExceptionSignature> Exceptions { get; private set; } = new Dictionary<string, ExceptionSignature> ();
 
         /// <summary>
         /// Whether the service is deprecated.
@@ -108,11 +108,6 @@ namespace KRPC.Service.Scanner
             Id = id;
             UnderlyingType = type;
             Documentation = DocumentationUtils.ResolveCrefs (type.GetDocumentation ());
-            Classes = new Dictionary<string, ClassSignature> ();
-            Enumerations = new Dictionary<string, EnumerationSignature> ();
-            Structs = new Dictionary<string, StructSignature> ();
-            Procedures = new Dictionary<string, ProcedureSignature> ();
-            Exceptions = new Dictionary<string, ExceptionSignature> ();
             gameScene = TypeUtils.GetServiceGameScene (type);
             requiredMod = TypeUtils.GetRequiredMod (type, null);
             string deprecatedReason;
@@ -129,13 +124,7 @@ namespace KRPC.Service.Scanner
             Name = name;
             Id = id;
             Documentation = string.Empty;
-            Classes = new Dictionary<string, ClassSignature> ();
-            Enumerations = new Dictionary<string, EnumerationSignature> ();
-            Structs = new Dictionary<string, StructSignature> ();
-            Procedures = new Dictionary<string, ProcedureSignature> ();
-            Exceptions = new Dictionary<string, ExceptionSignature> ();
             gameScene = GameScene.All;
-            Deprecated = false;
             DeprecatedReason = string.Empty;
         }
 
@@ -335,28 +324,22 @@ namespace KRPC.Service.Scanner
         {
             TypeUtils.ValidateKRPCMethod (classType, method);
             var cls = classType.Name;
-            if (!Classes.ContainsKey (cls))
-                throw new ArgumentException ("Class " + cls + " does not exist");
-            var name = method.Name;
+            CheckClassExists (cls);
             var id = TypeUtils.GetClassMethodId (classType, method);
             var classGameScene = TypeUtils.GetClassGameScene(classType, gameScene);
             string deprecatedReason;
             var deprecated = TypeUtils.GetDeprecated (method, out deprecatedReason);
-            if (!method.IsStatic) {
-                var handler = new ClassMethodHandler (classType, method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method));
-                AddProcedure (new ProcedureSignature (
-                    Name, ProcedureKind.Method, cls, name, id, method.GetDocumentation (), handler,
-                    TypeUtils.GetMethodGameScene(classType, method, classGameScene),
-                    deprecated, deprecatedReason,
-                    requiredMod: TypeUtils.GetRequiredMod (method, classRequiredMods [cls])));
-            } else {
-                var handler = new ClassStaticMethodHandler (method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method));
-                AddProcedure (new ProcedureSignature (
-                    Name, ProcedureKind.StaticMethod, cls, name, id, method.GetDocumentation (), handler,
-                    TypeUtils.GetMethodGameScene(classType, method, classGameScene),
-                    deprecated, deprecatedReason,
-                    requiredMod: TypeUtils.GetRequiredMod (method, classRequiredMods [cls])));
-            }
+            var nullable = TypeUtils.GetNullable (method);
+            var nullablePaths = TypeUtils.GetNullablePaths (method);
+            var handler = method.IsStatic
+                ? (IProcedureHandler)new ClassStaticMethodHandler (method, nullable, nullablePaths)
+                : new ClassMethodHandler (classType, method, nullable, nullablePaths);
+            AddProcedure (new ProcedureSignature (
+                Name, method.IsStatic ? ProcedureKind.StaticMethod : ProcedureKind.Method, cls, method.Name, id,
+                method.GetDocumentation (), handler,
+                TypeUtils.GetMethodGameScene(classType, method, classGameScene),
+                deprecated, deprecatedReason,
+                requiredMod: TypeUtils.GetRequiredMod (method, classRequiredMods [cls])));
         }
 
         /// <summary>
@@ -366,8 +349,7 @@ namespace KRPC.Service.Scanner
         {
             TypeUtils.ValidateKRPCClassProperty (classType, property);
             var cls = classType.Name;
-            if (!Classes.ContainsKey (cls))
-                throw new ArgumentException ("Class " + cls + " does not exist");
+            CheckClassExists (cls);
             var getter = property.GetGetMethod ();
             var setter = property.GetSetMethod ();
             var nullable = TypeUtils.GetNullable (property);
@@ -409,16 +391,8 @@ namespace KRPC.Service.Scanner
         internal void AddClassExtensionMethod (Type classType, MethodInfo method)
         {
             TypeUtils.ValidateKRPCExtensionMethod (method);
-            var cls = classType.Name;
-            CheckClassExists (cls);
-            var classGameScene = TypeUtils.GetClassGameScene (classType, gameScene);
-            string deprecatedReason;
-            var deprecated = TypeUtils.GetDeprecated (method, out deprecatedReason);
-            AddExtensionProcedure (
-                ProcedureKind.Method, cls, method.Name, TypeUtils.GetMethodId (method), method, method.GetDocumentation (),
-                new ClassStaticMethodHandler (method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method), true),
-                TypeUtils.GetExtensionMethodGameScene (method, classGameScene),
-                deprecated, deprecatedReason, GetExtensionRequiredMod (cls, method));
+            CheckClassExists (classType.Name);
+            AddExtensionProcedure (ProcedureKind.Method, classType, method.Name, TypeUtils.GetMethodId (method), method);
         }
 
         /// <summary>
@@ -434,25 +408,7 @@ namespace KRPC.Service.Scanner
             var property = TypeUtils.GetExtensionPropertyName (method);
             var kind = isSetter ? ProcedureKind.Setter : ProcedureKind.Getter;
             CheckOtherAccessor (ProcedureSignature.EncodeName (OtherAccessor (kind), cls, property), method);
-            var classGameScene = TypeUtils.GetClassGameScene (classType, gameScene);
-            string deprecatedReason;
-            var deprecated = TypeUtils.GetDeprecated (method, out deprecatedReason);
-            AddExtensionProcedure (
-                kind, cls, property, TypeUtils.GetPropertyId (method, isSetter),
-                method, method.GetDocumentation (),
-                new ClassStaticMethodHandler (method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method), true),
-                TypeUtils.GetExtensionPropertyGameScene (method, classGameScene),
-                deprecated, deprecatedReason, GetExtensionRequiredMod (cls, method));
-        }
-
-        /// <summary>
-        /// The mod integrations an extension member requires: from the member, then the class
-        /// that declares it, then the class it extends.
-        /// </summary>
-        ModRequirement GetExtensionRequiredMod (string cls, MethodInfo method)
-        {
-            return TypeUtils.GetRequiredMod (
-                method, TypeUtils.GetRequiredMod (method.DeclaringType, classRequiredMods [cls]));
+            AddExtensionProcedure (kind, classType, property, TypeUtils.GetPropertyId (method, isSetter), method);
         }
 
         void CheckClassExists (string cls)
@@ -510,10 +466,23 @@ namespace KRPC.Service.Scanner
             }
         }
 
-        void AddExtensionProcedure (ProcedureKind kind, string cls, string member, uint id, MethodInfo method, string documentation,
-                                    IProcedureHandler handler, GameScene procedureGameScene,
-                                    bool deprecated, string deprecatedReason, ModRequirement procedureRequiredMod)
+        /// <summary>
+        /// Add an extension member to the given class. It requires the mod integrations of the
+        /// member, then of the class that declares it, then of the class it extends.
+        /// </summary>
+        void AddExtensionProcedure (ProcedureKind kind, Type classType, string member, uint id, MethodInfo method)
         {
+            var cls = classType.Name;
+            var classGameScene = TypeUtils.GetClassGameScene (classType, gameScene);
+            string deprecatedReason;
+            var deprecated = TypeUtils.GetDeprecated (method, out deprecatedReason);
+            var documentation = method.GetDocumentation ();
+            var handler = new ClassStaticMethodHandler (method, TypeUtils.GetNullable (method), TypeUtils.GetNullablePaths (method), true);
+            var procedureGameScene = kind == ProcedureKind.Method
+                ? TypeUtils.GetExtensionMethodGameScene (method, classGameScene)
+                : TypeUtils.GetExtensionPropertyGameScene (method, classGameScene);
+            var procedureRequiredMod = TypeUtils.GetRequiredMod (
+                method, TypeUtils.GetRequiredMod (method.DeclaringType, classRequiredMods [cls]));
             var procedureName = ProcedureSignature.EncodeName (kind, cls, member);
             if (Procedures.ContainsKey (procedureName))
                 throw Clash (procedureName, method);
@@ -534,6 +503,15 @@ namespace KRPC.Service.Scanner
             return result;
         }
 
+        // The deprecation of a member in a service definition, left out when it is not deprecated
+        internal static void SerializeDeprecation (OrderedDictionary result, bool deprecated, string reason)
+        {
+            if (deprecated) {
+                result ["deprecated"] = true;
+                result ["deprecated_reason"] = reason;
+            }
+        }
+
         /// <summary>
         /// The values of the signature in a service definition.
         /// </summary>
@@ -547,10 +525,7 @@ namespace KRPC.Service.Scanner
             result ["enumerations"] = SerializeSorted (Enumerations, x => x.Serialize ());
             result ["structs"] = SerializeSorted (Structs, x => x.Serialize ());
             result ["exceptions"] = SerializeSorted (Exceptions, x => x.Serialize ());
-            if (Deprecated) {
-                result ["deprecated"] = true;
-                result ["deprecated_reason"] = DeprecatedReason;
-            }
+            SerializeDeprecation (result, Deprecated, DeprecatedReason);
             return result;
         }
     }

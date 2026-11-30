@@ -60,10 +60,7 @@ namespace KRPC.Service.Scanner
             result ["name"] = Name;
             result ["value"] = Value;
             result ["documentation"] = Documentation;
-            if (Deprecated) {
-                result ["deprecated"] = true;
-                result ["deprecated_reason"] = DeprecatedReason;
-            }
+            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
             return result;
         }
     }

@@ -25,7 +25,7 @@ namespace KRPC.Service
             if (Kind == TypeKind.Enum) {
                 EnumValues = EnumValuesOf (type);
                 if (Enumerations.IsFlags (type))
-                    EnumMask = EnumValues.Keys.Aggregate (0, (mask, value) => mask | value);
+                    EnumMask = Enumerations.Mask (type);
             }
         }
 

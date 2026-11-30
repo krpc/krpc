@@ -82,10 +82,7 @@ namespace KRPC.Service.Scanner
             result ["values"] = Values.Select (x => x.Serialize ()).ToList ();
             if (Flags)
                 result ["flags"] = true;
-            if (Deprecated) {
-                result ["deprecated"] = true;
-                result ["deprecated_reason"] = DeprecatedReason;
-            }
+            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
             return result;
         }
     }

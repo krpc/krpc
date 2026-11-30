@@ -64,7 +64,7 @@ namespace KRPC.Service.Scanner
                         HandleError(errors, "service " + service.Name, "Service contains a class method " + invalidMethod.Name);
                     CheckForPropertyMethod (errors, "service " + service.Name, serviceType);
                 } catch (Exception exn) when (IsScanError (exn)) {
-                    HandleError(errors, Context (Reflection.GetAttribute<KRPCServiceAttribute> (serviceType).Name ?? serviceType.Name), exn);
+                    HandleError(errors, Context (DeclaredServiceName (serviceType)), exn);
                 }
             }
 
@@ -522,8 +522,14 @@ namespace KRPC.Service.Scanner
         {
             var parent = type.DeclaringType;
             if (service == null && parent != null && Reflection.HasAttribute<KRPCServiceAttribute> (parent))
-                service = Reflection.GetAttribute<KRPCServiceAttribute> (parent).Name ?? parent.Name;
+                service = DeclaredServiceName (parent);
             return Context (service);
+        }
+
+        // The name a service type declares, read without validating it
+        static string DeclaredServiceName (Type serviceType)
+        {
+            return Reflection.GetAttribute<KRPCServiceAttribute> (serviceType).Name ?? serviceType.Name;
         }
 
         static void HandleWarning (IList<string> errors, IList<string> warnings, string msg)
@@ -535,9 +541,7 @@ namespace KRPC.Service.Scanner
         }
 
         static void HandleError(IList<string> errors, string context, string msg) {
-            if (context.Length > 0)
-                msg = "In " + context + ": " + msg;
-            HandleError(errors, new ServiceException(msg));
+            HandleError(errors, new ServiceException(InContext (context, msg)));
         }
 
         static void HandleError(IList<string> errors, Exception exn) {
@@ -549,13 +553,15 @@ namespace KRPC.Service.Scanner
 
         static void HandleError(IList<string> errors, string context, Exception exn) {
             if (errors != null) {
-                var msg = exn.Message;
-                if (context.Length > 0)
-                    msg = "In " + context + ": " + msg;
-                errors.Add(msg);
+                errors.Add(InContext (context, exn.Message));
             } else {
                 throw exn;
             }
+        }
+
+        static string InContext (string context, string msg)
+        {
+            return context.Length > 0 ? "In " + context + ": " + msg : msg;
         }
 
         /// <summary>
