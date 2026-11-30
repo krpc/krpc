@@ -165,11 +165,11 @@ namespace KRPC.Server.WebSockets
                     "Connections from " + origin + " are not allowed. Add the origin to the server's allowed origins.");
         }
 
-        int Upgrade (byte[] data, int offset, int length)
+        int Upgrade (byte[] data, int length)
         {
             HttpRequest request;
             try {
-                request = ConnectionRequest.Read (data, offset, length);
+                request = ConnectionRequest.Read (data, 0, length);
                 if (request == null)
                     return 0;
                 CheckOrigin (request);
@@ -184,10 +184,11 @@ namespace KRPC.Server.WebSockets
             return request.Length;
         }
 
-        protected override int Read (ref SchemaMessage message, byte[] data, int offset, int length)
+        protected override int Read (ref SchemaMessage message, byte[] data, int length)
         {
             if (!upgraded)
-                return Upgrade (data, offset, length);
+                return Upgrade (data, length);
+            int offset = 0;
             int read = 0;
             while (length > 0) {
                 // Read the next frame

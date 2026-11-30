@@ -7,13 +7,5 @@ namespace KRPC.Server.Message
         public NoRequestException ()
         {
         }
-
-        public NoRequestException (string message) : base (message)
-        {
-        }
-
-        public NoRequestException (string message, Exception innerException) : base (message, innerException)
-        {
-        }
     }
 }

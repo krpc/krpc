@@ -210,13 +210,13 @@ namespace KRPC.Server.Message
         }
 
         /// <summary>
-        /// Decode a message from <paramref name="length"/> bytes of <paramref name="data"/>,
-        /// starting at <paramref name="offset"/>. Returns the number of bytes consumed, and sets
+        /// Decode a message from the first <paramref name="length"/> bytes of
+        /// <paramref name="data"/>. Returns the number of bytes consumed, and sets
         /// <paramref name="message"/> if they held a complete message. Returns zero if the data
         /// holds only part of a message. Throws a MalformedRequestException if the data is not
         /// a message, and a ClientDisconnectedException to end the connection with no reply.
         /// </summary>
-        protected abstract int Read (ref SchemaMessage message, byte[] data, int offset, int length);
+        protected abstract int Read (ref SchemaMessage message, byte[] data, int length);
 
         /// <summary>
         /// Write a message.
@@ -568,11 +568,6 @@ namespace KRPC.Server.Message
                 ReadAvailable (ReadAheadBytes);
                 if (state == State.Session)
                     ParseAhead ();
-            } catch (MalformedRequestException e) {
-                if (state == State.Session)
-                    End (Reason.MalformedMessage, "Failed to parse a message: " + e.Message);
-                else
-                    Refuse (Status.MalformedMessage, "Failed to parse a message: " + e.Message);
             } catch (ServerException e) {
                 Logger.WriteLine ("Connection from " + Label + " failed: " + e.Message, Logger.Severity.Warning);
                 CloseNow ();
@@ -593,8 +588,6 @@ namespace KRPC.Server.Message
                 try {
                     ReadAvailable (ReadAheadBytes);
                     ParseAhead ();
-                } catch (MalformedRequestException e) {
-                    heldError = e;
                 } catch (ServerException e) {
                     heldFailure = e;
                 } catch (System.Exception e) {
@@ -887,7 +880,7 @@ namespace KRPC.Server.Message
                 SchemaMessage message = null;
                 int read;
                 try {
-                    read = Read (ref message, buffer, 0, bufferSize);
+                    read = Read (ref message, buffer, bufferSize);
                 } catch (MalformedRequestException e) {
                     // Malformed bytes are always dropped, so that a serial line reads on
                     Consume (e.BytesRead > 0 ? e.BytesRead : bufferSize);

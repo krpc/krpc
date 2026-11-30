@@ -46,7 +46,7 @@ namespace KRPC.Server.SerialIO
         /// none or RTS/CTS.
         /// </summary>
         public ByteServer (string address, uint baudRate, ushort dataBits, Parity parity, StopBits stopBits,
-                           Handshake flowControl = Handshake.None)
+                           Handshake flowControl)
         {
             Address = address;
             BaudRate = baudRate;
@@ -252,15 +252,14 @@ namespace KRPC.Server.SerialIO
                 client.Stream.ClearStats ();
         }
 
-        void DisconnectClient (IClient<IByteStream> _client, bool noEvent = false)
+        void DisconnectClient (IClient<IByteStream> byteClient)
         {
-            var label = _client.Label ();
-            var stream = _client.Stream;
+            var label = byteClient.Label ();
+            var stream = byteClient.Stream;
             closedClientsBytesRead += stream.BytesRead;
             closedClientsBytesWritten += stream.BytesWritten;
-            _client.Close ();
-            if (!noEvent)
-                OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs<IByteStream> (_client));
+            byteClient.Close ();
+            OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs<IByteStream> (byteClient));
             Logger.WriteLine ("SerialIO.Server: connection from " + label + " closed", Logger.Severity.Debug);
         }
     }

@@ -24,11 +24,6 @@ namespace KRPC.Server.SerialIO
         int ReadTimeout { get; set; }
 
         /// <summary>
-        /// Number of bytes the port has received and not yet handed over to a read.
-        /// </summary>
-        int BytesToRead { get; }
-
-        /// <summary>
         /// Open the port.
         /// </summary>
         void Open ();

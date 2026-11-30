@@ -28,13 +28,6 @@ namespace KRPC.Server.LocalSocket
         }
 
         /// <summary>
-        /// The path the socket is named by.
-        /// </summary>
-        public string Path {
-            get { return path; }
-        }
-
-        /// <summary>
         /// The address family of the endpoint.
         /// </summary>
         public override AddressFamily AddressFamily {
