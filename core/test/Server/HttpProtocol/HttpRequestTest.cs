@@ -50,6 +50,17 @@ namespace KRPC.Test.Server.HttpProtocol
         }
 
         [Test]
+        public void Values ()
+        {
+            var request = Parse ("GET / HTTP/1.1\r\nA: x ,Y\r\nA: z\r\nB:");
+            CollectionAssert.AreEqual (new [] { "x", "Y", "z" }, request.Values ("a"));
+            CollectionAssert.AreEqual (new [] { string.Empty }, request.Values ("b"));
+            CollectionAssert.IsEmpty (request.Values ("c"));
+            Assert.IsTrue (request.HasToken ("a", "y"));
+            Assert.IsFalse (request.HasToken ("a", "w"));
+        }
+
+        [Test]
         public void NoRepeatedField ()
         {
             Assert.IsFalse (Parse ("GET / HTTP/1.1\r\nA: 1\r\nB: 2").RepeatedField);
@@ -59,6 +70,8 @@ namespace KRPC.Test.Server.HttpProtocol
         [TestCase ("HTTP/1.1", "keep-alive, Close", false)]
         [TestCase ("HTTP/1.0", "", false)]
         [TestCase ("HTTP/1.0", "Keep-Alive", true)]
+        [TestCase ("HTTP/1.1", "closed", true)]
+        [TestCase ("HTTP/1.0", "x-keep-alive", false)]
         public void KeepAlive (string version, string connection, bool keepAlive)
         {
             var request = Parse ("GET / " + version + (connection.Length > 0 ? "\r\nConnection: " + connection : string.Empty));

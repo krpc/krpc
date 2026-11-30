@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using KRPC.Server.HttpProtocol;
@@ -55,27 +54,32 @@ namespace KRPC.Server.WebSockets
                 throw new RequestException (400, "Host field not set.");
 
             // Check upgrade field
-            if (!string.Equals (SingleValue (request, "upgrade"), "websocket", StringComparison.OrdinalIgnoreCase))
+            var upgrade = request.Values ("upgrade");
+            if (upgrade.Count != 1 || !upgrade [0].Equals ("websocket", StringComparison.OrdinalIgnoreCase))
                 throw new RequestException (400, "Upgrade field not set to websocket.");
 
             // Check connection field
-            var connection = request.Header ("connection");
-            if (connection == null || !connection.Split (',').Any (x => x.Trim ().Equals ("upgrade", StringComparison.OrdinalIgnoreCase)))
+            if (!request.HasToken ("connection", "upgrade"))
                 throw new RequestException (400, "Connection field not set to Upgrade.");
 
             // Check key field
-            if (request.Header ("sec-websocket-key") == null)
+            var keys = request.Values ("sec-websocket-key");
+            if (keys.Count == 0)
                 throw new RequestException (400, "Sec-WebSocket-Key field not set.");
+            if (keys.Count > 1)
+                throw new RequestException (400, "Sec-WebSocket-Key field holds more than one value.");
+            byte[] key;
             try {
-                var key = Convert.FromBase64String (SingleValue (request, "sec-websocket-key") ?? string.Empty);
-                if (key.Length != 16)
-                    throw new RequestException (400, "Failed to decode Sec-WebSocket-Key\nExpected 16 bytes, got " + key.Length + " bytes.");
+                key = Convert.FromBase64String (keys [0]);
             } catch (FormatException) {
                 throw new RequestException (400, "Failed to decode Sec-WebSocket-Key\nNot a valid base64 string.");
             }
+            if (key.Length != 16)
+                throw new RequestException (400, "Failed to decode Sec-WebSocket-Key\nExpected 16 bytes, got " + key.Length + " bytes.");
 
             // Check version field
-            if (SingleValue (request, "sec-websocket-version") != "13") {
+            var version = request.Values ("sec-websocket-version");
+            if (version.Count != 1 || version [0] != "13") {
                 throw new RequestException (426, string.Empty) {
                     Headers = { new KeyValuePair<string, string> ("Sec-WebSocket-Version", "13") }
                 };
@@ -95,19 +99,6 @@ namespace KRPC.Server.WebSockets
             if (exception.Message.Length > 0)
                 response.Body = Encoding.ASCII.GetBytes (exception.Message);
             return response;
-        }
-
-        /// <summary>
-        /// The value of a header field holding one value, or null if it is missing or holds
-        /// a comma-separated list.
-        /// </summary>
-        static string SingleValue (HttpRequest request, string name)
-        {
-            var field = request.Header (name);
-            if (field == null)
-                return null;
-            var values = field.Split (',');
-            return values.Length == 1 ? values [0].Trim () : null;
         }
     }
 }

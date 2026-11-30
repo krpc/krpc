@@ -78,13 +78,36 @@ namespace KRPC.Server.HttpProtocol
         }
 
         /// <summary>
+        /// The values of a header field that holds a comma-separated list, each trimmed, or none
+        /// if the request does not have the field.
+        /// </summary>
+        public IList<string> Values (string name)
+        {
+            var field = Header (name);
+            if (field == null)
+                return new string [0];
+            var values = field.Split (',');
+            for (int i = 0; i < values.Length; i++)
+                values [i] = values [i].Trim ();
+            return values;
+        }
+
+        /// <summary>
+        /// Whether a header field's comma-separated values include the token, ignoring case.
+        /// </summary>
+        public bool HasToken (string name, string token)
+        {
+            foreach (var value in Values (name))
+                if (value.Equals (token, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            return false;
+        }
+
+        /// <summary>
         /// Whether the connection stays open after the response.
         /// </summary>
         public bool KeepAlive {
-            get {
-                var connection = (Header ("connection") ?? string.Empty).ToLowerInvariant ();
-                return Version == "HTTP/1.1" ? !connection.Contains ("close") : connection.Contains ("keep-alive");
-            }
+            get { return Version == "HTTP/1.1" ? !HasToken ("connection", "close") : HasToken ("connection", "keep-alive"); }
         }
 
         /// <summary>
