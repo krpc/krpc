@@ -60,7 +60,7 @@ namespace KRPC.Server.ProtocolBuffers
             int size = 0;
             for (int i = 0; i < results.Count; i++) {
                 int rs = results [i].CalculateSize ();
-                size += 1 + CodedOutputStream.ComputeLengthSize (rs) + rs;
+                size += CodedOutputStream.ComputeTagSize (1) + CodedOutputStream.ComputeLengthSize (rs) + rs;
             }
             return size;
         }

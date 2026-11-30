@@ -12,10 +12,8 @@ namespace KRPC.Server
 
         public SocketClient (Socket socket, string address)
         {
-            if (socket == null)
-                throw new ArgumentNullException (nameof (socket));
             Guid = Guid.NewGuid ();
-            Address = address ?? string.Empty;
+            Address = address;
             stream = new SocketStream (socket);
         }
 
@@ -46,13 +44,12 @@ namespace KRPC.Server
 
         public override bool Equals (object obj)
         {
-            return Equals (obj as SocketClient);
+            return ReferenceEquals (this, obj);
         }
 
         public bool Equals (IClient<IByteStream> other)
         {
-            var client = other as SocketClient;
-            return client != null && Guid == client.Guid;
+            return ReferenceEquals (this, other);
         }
 
         public override int GetHashCode ()

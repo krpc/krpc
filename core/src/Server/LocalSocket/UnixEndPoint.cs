@@ -35,12 +35,21 @@ namespace KRPC.Server.LocalSocket
         }
 
         /// <summary>
-        /// The size of the path in a socket address, and of the address it sits in. The path is
-        /// terminated by the zeros it is copied into rather than by one copied over them, so a
-        /// path that fills the field entirely is one byte too long.
+        /// The size of the address family at the start of a socket address.
         /// </summary>
-        public const int PathLength = 108;
-        public const int AddressLength = 2 + PathLength;
+        const int FamilyLength = 2;
+
+        /// <summary>
+        /// The size of the path field in a socket address. The path is terminated by the zeros
+        /// it is copied into rather than by one copied over them, so a path that fills the field
+        /// entirely is one byte too long.
+        /// </summary>
+        public const int PathFieldLength = 108;
+
+        /// <summary>
+        /// The size of a socket address with the whole path field.
+        /// </summary>
+        public const int AddressLength = FamilyLength + PathFieldLength;
 
         /// <summary>
         /// Encode the endpoint as a socket address, which is only as long as the path needs.
@@ -50,14 +59,14 @@ namespace KRPC.Server.LocalSocket
         public override SocketAddress Serialize ()
         {
             var bytes = Encoding.UTF8.GetBytes (path);
-            if (bytes.Length >= PathLength)
+            if (bytes.Length >= PathFieldLength)
                 throw new ArgumentException (
                     "Socket path takes " + bytes.Length + " bytes, which is longer than the " +
-                    (PathLength - 1) + " a socket address has room for");
+                    (PathFieldLength - 1) + " a socket address has room for");
             var address = new SocketAddress (AddressFamily.Unix, SerializedLength (bytes.Length));
             for (int i = 0; i < bytes.Length; i++)
-                address [2 + i] = bytes [i];
-            address [2 + bytes.Length] = 0;
+                address [FamilyLength + i] = bytes [i];
+            address [FamilyLength + bytes.Length] = 0;
             return address;
         }
 
@@ -66,7 +75,7 @@ namespace KRPC.Server.LocalSocket
         /// </summary>
         static int SerializedLength (int pathBytes)
         {
-            return 2 + pathBytes + 1;
+            return FamilyLength + pathBytes + 1;
         }
 
         /// <summary>
@@ -83,12 +92,12 @@ namespace KRPC.Server.LocalSocket
                 socketAddress.Size,
                 SerializedLength (Encoding.UTF8.GetByteCount (path)));
             // The path is padded with zeros out to the size of the address
-            int size = written - 2;
-            while (size > 0 && socketAddress [size + 1] == 0)
+            int size = written - FamilyLength;
+            while (size > 0 && socketAddress [FamilyLength + size - 1] == 0)
                 size--;
             var bytes = new byte [size];
             for (int i = 0; i < size; i++)
-                bytes [i] = socketAddress [i + 2];
+                bytes [i] = socketAddress [FamilyLength + i];
             return new UnixEndPoint (Encoding.UTF8.GetString (bytes));
         }
 

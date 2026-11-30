@@ -33,27 +33,29 @@ namespace KRPC.Server.Message
             Closed
         }
 
-        const int BUFFER_INITIAL_SIZE = 64 * 1024;
+        const int BufferInitialSize = 64 * 1024;
 
         /// <summary>
         /// The most requests read ahead of the one executing. Past them, the connection reads
         /// no more, and the transport's flow control holds the client's sends.
         /// </summary>
-        internal const int InboxDepth = 16;
+        const int InboxDepth = 16;
 
         // The most bytes read ahead into the buffer, as one message larger than this is read
         // only once the requests before it have run
-        const int ReadAheadBytes = BUFFER_INITIAL_SIZE;
+        const int ReadAheadBytes = BufferInitialSize;
         // The most bytes of a connection request
         const int HandshakeBytes = 64 * 1024;
         // The most bytes the buffer holds, under the largest array a runtime allows
         const int MaxBufferBytes = int.MaxValue - 1024 * 1024;
-        const double HANDSHAKE_TIMEOUT = 3;
-        const double CLOSING_TIMEOUT = 1;
+        const double HandshakeTimeout = 3;
+        const double ClosingTimeout = 1;
+        // The most bytes held back before they are sent
+        const int MaxHeldBackBytes = 64 * 1024;
 
         readonly Server server;
         State state;
-        readonly ReceiveBuffer buffer = new ReceiveBuffer (BUFFER_INITIAL_SIZE, MaxBufferBytes);
+        readonly ReceiveBuffer buffer = new ReceiveBuffer (BufferInitialSize, MaxBufferBytes);
         // Whether the buffer starts with part of a message from a serial session that ended,
         // which the handshake reads whole, as it was not sent as a connection request
         bool sessionLeftover;
@@ -80,9 +82,6 @@ namespace KRPC.Server.Message
         // in one send
         readonly MemoryStream unsent = new MemoryStream ();
         readonly object outputLock = new object ();
-
-        // The most bytes held back before they are sent
-        const int MaxHeldBackBytes = 64 * 1024;
 
         protected Connection (Server messageServer, IClient<IByteStream> client)
         {
@@ -206,10 +205,7 @@ namespace KRPC.Server.Message
             get { return false; }
         }
 
-        /// <summary>
-        /// Seconds a partial message may go without a new byte before the connection ends.
-        /// </summary>
-        protected virtual double StallTimeout {
+        double StallTimeout {
             get { return server.StallTimeout; }
         }
 
@@ -222,15 +218,9 @@ namespace KRPC.Server.Message
         }
 
         /// <summary>
-        /// Whether the handshake must complete within 3 seconds of the connection opening.
-        /// </summary>
-        protected virtual bool TimesHandshake {
-            get { return true; }
-        }
-
-        /// <summary>
-        /// Whether ending a session closes the connection. On a serial port the connection
-        /// stays, and waits for a new connection request.
+        /// Whether ending a session closes the connection, and the handshake must complete
+        /// within 3 seconds of the connection opening. A serial line has no connect or
+        /// disconnect, so its connection stays, and waits for a new connection request.
         /// </summary>
         protected virtual bool EndsByClosing {
             get { return true; }
@@ -399,7 +389,7 @@ namespace KRPC.Server.Message
         public Request TakeRequest (Client client)
         {
             if (!Poll (client))
-                throw new NoRequestException ();
+                throw new InvalidOperationException ("No request to read");
             Request request;
             inbox.TryDequeue (out request);
             // An object the request passes resolves as the request is taken to run, after
@@ -490,8 +480,8 @@ namespace KRPC.Server.Message
                 // Dropped, so that a serial line reads what follows as a new message
                 buffer.Clear ();
                 Refuse (Status.MalformedMessage, "The connection request is larger than " + HandshakeBytes + " bytes");
-            } else if (TimesHandshake && handshakeTimer.ElapsedSeconds () > HANDSHAKE_TIMEOUT)
-                Refuse (Status.Timeout, "No connection request received within " + HANDSHAKE_TIMEOUT + " seconds");
+            } else if (EndsByClosing && handshakeTimer.ElapsedSeconds () > HandshakeTimeout)
+                Refuse (Status.Timeout, "No connection request received within " + HandshakeTimeout + " seconds");
             else if (stalled)
                 Refuse (Status.Timeout, "The connection request stalled for more than " + StallTimeout + " seconds");
         }
@@ -658,8 +648,7 @@ namespace KRPC.Server.Message
             } catch (ServerException) {
             }
             state = State.Closing;
-            closingTimer.Reset ();
-            closingTimer.Start ();
+            closingTimer.Restart ();
         }
 
         void ReceivedDisconnect (Disconnect disconnect)
@@ -725,7 +714,7 @@ namespace KRPC.Server.Message
             try {
                 while (true) {
                     buffer.Consume (Discard (buffer.Data, buffer.Length, out closed));
-                    if (closed || !Stream.DataAvailable || closingTimer.ElapsedSeconds () > CLOSING_TIMEOUT)
+                    if (closed || !Stream.DataAvailable || closingTimer.ElapsedSeconds () > ClosingTimeout)
                         break;
                     if (!buffer.Fill (Stream, buffer.Data.Length))
                         break;
@@ -734,7 +723,7 @@ namespace KRPC.Server.Message
                 CloseNow ();
                 return;
             }
-            if (closed || !Client.Connected || closingTimer.ElapsedSeconds () > CLOSING_TIMEOUT)
+            if (closed || !Client.Connected || closingTimer.ElapsedSeconds () > ClosingTimeout)
                 CloseNow ();
         }
 
@@ -817,8 +806,7 @@ namespace KRPC.Server.Message
             }
             if (received) {
                 lastArrival = Stream.LastArrival;
-                stallTimer.Reset ();
-                stallTimer.Start ();
+                stallTimer.Restart ();
             }
             return received;
         }

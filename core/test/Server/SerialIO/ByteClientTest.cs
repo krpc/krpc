@@ -15,10 +15,8 @@ namespace KRPC.Test.Server.SerialIO
             var clientB = new ByteClient (new BufferedPort (new SerialPortAdapter (new SerialPort ())));
             Assert.IsTrue (clientA.Equals (clientA));
             Assert.IsFalse (clientA.Equals (clientB));
-            Assert.IsTrue (clientA == clientA2);
-            Assert.IsFalse (clientA == clientB);
-            Assert.IsFalse (clientA != clientA2);
-            Assert.IsTrue (clientA != clientB);
+            Assert.IsTrue (clientA.Equals (clientA2));
+            Assert.AreEqual (clientA.GetHashCode (), clientA2.GetHashCode ());
         }
 
         [Test]

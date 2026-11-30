@@ -134,7 +134,7 @@ namespace KRPC.Server.WebSockets
                 } catch (FramingException) {
                     // The frame boundaries are lost, so we skip the bytes until the client closes
                     return length;
-                } catch (NoRequestException) {
+                } catch (IncompleteFrameException) {
                     break;
                 }
                 if (frame.Header.OpCode == OpCode.Close) {
@@ -191,7 +191,7 @@ namespace KRPC.Server.WebSockets
                     frame = Frame.FromBytes (data, offset, length);
                 } catch (FramingException e) {
                     throw Fail (Frame.Close (e.Status, e.Message), e.Message);
-                } catch (NoRequestException) {
+                } catch (IncompleteFrameException) {
                     return read;
                 }
 

@@ -391,8 +391,8 @@ namespace KRPC.Server.ProtocolBuffers
 
         // The tags of the bytes fields of a Tuple, List, Set, Dictionary or DictionaryEntry
         // message. The fields are read by hand, as a generated parser skips unknown fields.
-        const uint Field1Tag = (1 << 3) | 2;
-        const uint Field2Tag = (2 << 3) | 2;
+        static readonly uint Field1Tag = WireFormat.MakeTag (1, WireFormat.WireType.LengthDelimited);
+        static readonly uint Field2Tag = WireFormat.MakeTag (2, WireFormat.WireType.LengthDelimited);
 
         static ArgumentException UnknownField (uint tag, Type type)
         {
@@ -463,10 +463,8 @@ namespace KRPC.Server.ProtocolBuffers
         {
             var items = ReadItems (stream, spec.Type);
             var itemSpec = spec.Types [0];
-            var list = (IList)(typeof(System.Collections.Generic.List<>)
-                .MakeGenericType (itemSpec.DeclaredType)
-                .GetConstructor (Type.EmptyTypes)
-                .Invoke (null));
+            var list = (IList)Activator.CreateInstance (
+                typeof(System.Collections.Generic.List<>).MakeGenericType (itemSpec.DeclaredType));
             foreach (var item in items)
                 list.Add (DecodeItem (item, itemSpec));
             return list;
@@ -476,10 +474,8 @@ namespace KRPC.Server.ProtocolBuffers
         {
             var items = ReadItems (stream, spec.Type);
             var itemSpec = spec.Types [0];
-            var set = (IEnumerable)(typeof(System.Collections.Generic.HashSet<>)
-                .MakeGenericType (itemSpec.DeclaredType)
-                .GetConstructor (Type.EmptyTypes)
-                .Invoke (null));
+            var set = Activator.CreateInstance (
+                typeof(System.Collections.Generic.HashSet<>).MakeGenericType (itemSpec.DeclaredType));
             MethodInfo methodInfo = spec.Type.GetMethod ("Add");
             foreach (var item in items) {
                 var decodedItem = Decode (item, itemSpec);
@@ -493,10 +489,8 @@ namespace KRPC.Server.ProtocolBuffers
             var entries = ReadItems (stream, spec.Type);
             var keySpec = spec.Types [0];
             var valueSpec = spec.Types [1];
-            var dictionary = (IDictionary)(typeof(System.Collections.Generic.Dictionary<,>)
-                .MakeGenericType (keySpec.DeclaredType, valueSpec.DeclaredType)
-                .GetConstructor (Type.EmptyTypes)
-                .Invoke (null));
+            var dictionary = (IDictionary)Activator.CreateInstance (
+                typeof(System.Collections.Generic.Dictionary<,>).MakeGenericType (keySpec.DeclaredType, valueSpec.DeclaredType));
             foreach (var entry in entries) {
                 var entryStream = entry.CreateCodedInput ();
                 var encodedKey = ByteString.Empty;

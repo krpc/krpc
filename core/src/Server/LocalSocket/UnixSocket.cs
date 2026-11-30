@@ -41,7 +41,7 @@ namespace KRPC.Server.LocalSocket
         /// Whether the socket has to be bound by calling winsock rather than through the
         /// runtime, which is so of the one runtime that cannot bind a unix domain socket.
         /// </summary>
-        public static bool NeedsWinsock {
+        static bool NeedsWinsock {
             get {
                 return Environment.OSVersion.Platform == PlatformID.Win32NT &&
                     Type.GetType ("Mono.Runtime") != null;
@@ -91,7 +91,7 @@ namespace KRPC.Server.LocalSocket
         /// <summary>
         /// Connect by calling winsock, whatever runtime this is, as with the bind above.
         /// </summary>
-        public static void ConnectThroughWinsock (Socket socket, string path)
+        static void ConnectThroughWinsock (Socket socket, string path)
         {
             var address = Address (path);
             if (WinsockConnect (socket.Handle, address, address.Length) == Failed)

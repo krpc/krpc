@@ -44,9 +44,9 @@ namespace KRPC.Server.LocalSocket
         }
 
         /// <inheritdoc/>
-        public override IMessageServer Create (IDictionary<string, string> values)
+        public override IMessageServer Create (IDictionary<string, string> settings)
         {
-            return new Delimited.Server (new LocalSocketServer (Value (values, PathKey)));
+            return new Delimited.Server (new LocalSocketServer (Value (settings, PathKey)));
         }
     }
 }

@@ -69,23 +69,23 @@ namespace KRPC.Server.SerialIO
         }
 
         /// <inheritdoc/>
-        public override IMessageServer Create (IDictionary<string, string> values)
+        public override IMessageServer Create (IDictionary<string, string> settings)
         {
             uint baudRate;
             ushort dataBits;
             SerialPorts.Parity parity;
             SerialPorts.StopBits stopBits;
-            uint.TryParse (Value (values, BaudRateKey), NumberStyles.None, CultureInfo.InvariantCulture, out baudRate);
-            ushort.TryParse (Value (values, DataBitsKey), NumberStyles.None, CultureInfo.InvariantCulture, out dataBits);
-            Enum.TryParse (Value (values, ParityKey), out parity);
-            Enum.TryParse (Value (values, StopBitsKey), out stopBits);
-            var flowControlName = Value (values, FlowControlKey);
+            uint.TryParse (Value (settings, BaudRateKey), NumberStyles.None, CultureInfo.InvariantCulture, out baudRate);
+            ushort.TryParse (Value (settings, DataBitsKey), NumberStyles.None, CultureInfo.InvariantCulture, out dataBits);
+            Enum.TryParse (Value (settings, ParityKey), out parity);
+            Enum.TryParse (Value (settings, StopBitsKey), out stopBits);
+            var flowControlName = Value (settings, FlowControlKey);
             var flowControl = SerialPorts.Handshake.None;
             if (flowControlName == "RequestToSend")
                 flowControl = SerialPorts.Handshake.RequestToSend;
             else if (flowControlName != "None")
                 Logger.WriteLine ("Unsupported serialio_flow_control '" + flowControlName + "', using None", Logger.Severity.Warning);
-            return new Server (new ByteServer (values.GetValueOrDefault (PortKey, string.Empty), baudRate, dataBits, parity, stopBits, flowControl));
+            return new Server (new ByteServer (settings.GetValueOrDefault (PortKey, string.Empty), baudRate, dataBits, parity, stopBits, flowControl));
         }
     }
 }

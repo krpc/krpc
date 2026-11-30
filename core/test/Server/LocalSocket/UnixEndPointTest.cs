@@ -39,7 +39,7 @@ namespace KRPC.Test.Server.LocalSocket
         [Test]
         public void ReportsAPathTooLongToFitInAnAddress ()
         {
-            var endPoint = new UnixEndPoint (new string ('x', UnixEndPoint.PathLength));
+            var endPoint = new UnixEndPoint (new string ('x', UnixEndPoint.PathFieldLength));
             Assert.Throws<ArgumentException> (() => endPoint.Serialize ());
         }
 

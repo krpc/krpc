@@ -1,4 +1,3 @@
-using System;
 using KRPC.Service.Messages;
 
 namespace KRPC.Server.Message

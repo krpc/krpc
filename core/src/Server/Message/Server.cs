@@ -38,7 +38,7 @@ namespace KRPC.Server.Message
         /// </summary>
         public event EventHandler<ClientDisconnectedEventArgs<IMessageStream>> OnClientDisconnected;
 
-        const double STOP_DRAIN_TIMEOUT = 1;
+        const double StopDrainTimeout = 1;
 
         internal IServer<IByteStream> InnerServer { get; private set; }
 
@@ -64,8 +64,7 @@ namespace KRPC.Server.Message
         internal abstract Connection CreateConnection (IClient<IByteStream> client);
 
         /// <summary>
-        /// Seconds a partial message may go without a new byte before its connection ends, on
-        /// a transport that sets no limit of its own.
+        /// Seconds a partial message may go without a new byte before its connection ends.
         /// </summary>
         internal double StallTimeout { get; set; } = 30;
 
@@ -87,7 +86,7 @@ namespace KRPC.Server.Message
                 connection.Stop ();
             RaiseSessionsEnded ();
             var timer = Stopwatch.StartNew ();
-            while (timer.ElapsedSeconds () < STOP_DRAIN_TIMEOUT) {
+            while (timer.ElapsedSeconds () < StopDrainTimeout) {
                 var draining = false;
                 foreach (var connection in connections.Values) {
                     if (connection.Draining) {
