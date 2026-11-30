@@ -7,7 +7,9 @@ namespace KRPC.Service
 {
     sealed class ProcedureCallStream : Stream
     {
-        StreamContinuation continuation;
+        readonly ProcedureCallContinuation original;
+        // The original call, or the continuation of a call that yielded
+        ProcedureCallContinuation continuation;
 
         public ProcedureCallStream (ProcedureCall call)
         {
@@ -28,7 +30,8 @@ namespace KRPC.Service
                 throw new KRPC.InvalidOperationException (name + " cannot be streamed.");
             // Decoded to check them when the stream is added
             services.CheckArguments (procedure, call.Arguments);
-            continuation = new StreamContinuation (call);
+            original = new ProcedureCallContinuation (call);
+            continuation = original;
         }
 
         public override void UpdateInternal() {
@@ -38,9 +41,13 @@ namespace KRPC.Service
             var oldSpec = result.Spec;
             var oldEncodedValue = result.EncodedValue;
 
+            // The next update runs the original call, unless this one yields
+            var current = continuation;
+            continuation = original;
             try {
-                continuation.RunInto (result);
-            } catch (YieldException) {
+                current.RunInto (result);
+            } catch (YieldException<ProcedureCallContinuation> e) {
+                continuation = e.Value;
                 return;
             } catch (System.Exception e) {
                 if (Services.IsHeld (e))
