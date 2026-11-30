@@ -554,8 +554,7 @@ namespace KRPC.Service
             var verboseErrors = Configuration.Instance.VerboseErrors;
             // An exception that was never thrown has no stack trace
             var stackTrace = verboseErrors ? exn.StackTrace ?? string.Empty : string.Empty;
-            var mappedType = GetMappedExceptionType(exn.GetType());
-            var type = mappedType ?? exn.GetType();
+            var type = GetMappedExceptionType(exn.GetType());
             Error error;
             if (Reflection.HasAttribute<KRPCExceptionAttribute>(type)) {
                 var category = Reflection.GetAttribute<KRPCExceptionAttribute>(type).Category;

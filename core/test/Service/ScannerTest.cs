@@ -152,9 +152,9 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("FirstMethodSharingAnId"));
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("SecondMethodSharingAnId"));
+            service.AddClass (classType);
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("FirstMethodSharingAnId"));
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("SecondMethodSharingAnId"));
             service.AddProcedure (typeof(TestService).GetMethod ("ProcedureNoArgsNoReturn"));
             return service;
         }
@@ -329,8 +329,8 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("MethodWithParametersSharingAName"));
+            service.AddClass (classType);
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("MethodWithParametersSharingAName"));
             var errors = new List<string> ();
             global::KRPC.Service.Scanner.Scanner.CheckMemberNames (service, errors);
             Assert.AreEqual (1, errors.Count);
@@ -346,10 +346,10 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassMethod (cls, classType, classType.GetMethod ("FloatToString"));
+            service.AddClass (classType);
+            service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
             Assert.Throws<global::KRPC.Service.ServiceException> (
-                () => service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("FloatToString")));
+                () => service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("FloatToString")));
             service.RemoveDuplicates ();
             // The class keeps its own member
             CollectionAssert.AreEquivalent (new [] { "TestClass_FloatToString" }, service.Procedures.Keys);
@@ -360,9 +360,9 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassMethod (cls, classType, classType.GetMethod ("FloatToString"));
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("FLOATTOSTRING"));
+            service.AddClass (classType);
+            service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("FLOATTOSTRING"));
             var errors = new List<string> ();
             global::KRPC.Service.Scanner.Scanner.CheckMemberNames (service, errors);
             Assert.AreEqual (1, errors.Count);
@@ -375,10 +375,10 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("ExtensionDeclaredTwice"));
+            service.AddClass (classType);
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("ExtensionDeclaredTwice"));
             var exn = Assert.Throws<global::KRPC.Service.ServiceException> (
-                () => service.AddClassExtensionMethod (cls, classType, typeof(ClashingExtensions).GetMethod ("ExtensionDeclaredTwice")));
+                () => service.AddClassExtensionMethod (classType, typeof(ClashingExtensions).GetMethod ("ExtensionDeclaredTwice")));
             StringAssert.Contains ("which is declared by KRPC.Test.Service.InvalidExtensions", exn.Message);
             service.RemoveDuplicates ();
             // Neither takes precedence, so both are left out
@@ -391,7 +391,7 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
+            service.AddClass (classType);
             var getter = typeof(InvalidExtensions).GetMethod ("GetSplitProperty");
             var accessors = new [] {
                 typeof(ClashingExtensions).GetMethod ("GetSplitProperty"),
@@ -400,7 +400,7 @@ namespace KRPC.Test.Service
             var order = getterFirst ? new [] { getter }.Concat (accessors) : accessors.Concat (new [] { getter });
             foreach (var method in order) {
                 try {
-                    service.AddClassExtensionProperty (cls, classType, method);
+                    service.AddClassExtensionProperty (classType, method);
                 } catch (global::KRPC.Service.ServiceException) {
                 }
             }
@@ -414,14 +414,14 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassMethod (cls, classType, classType.GetMethod ("FloatToString"));
+            service.AddClass (classType);
+            service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
             // Another member of the class itself, whose name differs only in case
             var original = service.Procedures ["TestClass_FloatToString"];
             service.Procedures ["TestClass_FloatTostring"] = new global::KRPC.Service.Scanner.ProcedureSignature (
                 service.Name, global::KRPC.Service.Scanner.ProcedureKind.Method, "TestClass", "FloatTostring", 0,
                 string.Empty, original.Handler, original.GameScene, false, string.Empty);
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("FLOATTOSTRING"));
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("FLOATTOSTRING"));
             var errors = new List<string> ();
             global::KRPC.Service.Scanner.Scanner.CheckMemberNames (service, errors);
             Assert.AreEqual (1, errors.Count);
@@ -494,9 +494,9 @@ namespace KRPC.Test.Service
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
             var cls = service.AddClass (classType);
-            service.AddClassMethod (cls, classType, classType.GetMethod ("FloatToString"));
-            service.AddClassMethod (cls, classType, classType.GetMethod ("StaticMethod"));
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("ExtensionDeclaredTwice"));
+            service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
+            service.AddClassMethod (classType, classType.GetMethod ("StaticMethod"));
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("ExtensionDeclaredTwice"));
             service.AddProcedure (typeof(TestService).GetMethod ("ProcedureNoArgsNoReturn"));
             service.Classes.Remove (cls);
             var services = new Dictionary<string, global::KRPC.Service.Scanner.ServiceSignature> { { service.Name, service } };
@@ -512,9 +512,9 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
+            service.AddClass (classType);
             var exn = Assert.Throws<global::KRPC.Service.ServiceException> (
-                () => service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("MethodWithAnInvalidParameterName")));
+                () => service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("MethodWithAnInvalidParameterName")));
             StringAssert.Contains ("some_value is not a valid kRPC name", exn.Message);
         }
 

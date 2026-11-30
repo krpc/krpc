@@ -15,11 +15,6 @@ namespace KRPC.Service.Scanner
     public static class Scanner
     {
         /// <summary>
-        /// The current assembly being scanned, when GetServices being run.
-        /// </summary>
-        public static Assembly CurrentAssembly { get; private set; }
-
-        /// <summary>
         /// Find all service signatures from all loaded assemblies.
         /// </summary>
         /// <remarks>
@@ -41,7 +36,6 @@ namespace KRPC.Service.Scanner
             var serviceTypes = Reflection.GetTypesWith<KRPCServiceAttribute> ().ToList ();
             foreach (var serviceType in serviceTypes) {
                 try {
-                    CurrentAssembly = serviceType.Assembly;
                     if (!CheckServiceNotDeclared (signatures, serviceType, errors)) {
                         declaredTwice.Add (TypeUtils.GetServiceName (serviceType));
                         continue;
@@ -77,7 +71,6 @@ namespace KRPC.Service.Scanner
             // Scan for classes annotated with KRPCClass
             foreach (var classType in Reflection.GetTypesWith<KRPCClassAttribute> ()) {
                 try {
-                    CurrentAssembly = classType.Assembly;
                     TypeUtils.ValidateKRPCClass (classType);
                     var serviceName = TypeUtils.GetClassServiceName (classType);
                     if (!signatures.ContainsKey (serviceName)) {
@@ -89,7 +82,7 @@ namespace KRPC.Service.Scanner
                     // Add class methods
                     foreach (var method in Reflection.GetMethodsWith<KRPCMethodAttribute> (classType)) {
                         try {
-                            service.AddClassMethod (cls, classType, method);
+                            service.AddClassMethod (classType, method);
                         } catch (Exception exn) when (IsScanError (exn)) {
                             HandleError(errors, "service " + serviceName + ", class " + cls, exn);
                         }
@@ -97,7 +90,7 @@ namespace KRPC.Service.Scanner
                     // Add class properties
                     foreach (var property in Reflection.GetPropertiesWith<KRPCPropertyAttribute> (classType)) {
                         try {
-                            service.AddClassProperty (cls, classType, property);
+                            service.AddClassProperty (classType, property);
                         } catch (Exception exn) when (IsScanError (exn)) {
                             HandleError(errors, "service " + serviceName + ", class " + cls, exn);
                         }
@@ -111,7 +104,6 @@ namespace KRPC.Service.Scanner
             // Scan for enumerations annotated with KRPCEnum
             foreach (var enumType in Reflection.GetTypesWith<KRPCEnumAttribute> ()) {
                 try {
-                    CurrentAssembly = enumType.Assembly;
                     TypeUtils.ValidateKRPCEnum (enumType);
                     var serviceName = TypeUtils.GetEnumServiceName (enumType);
                     if (!signatures.ContainsKey (serviceName)) {
@@ -129,7 +121,6 @@ namespace KRPC.Service.Scanner
             // including its fields, whether or not any procedure refers to it
             foreach (var structType in Reflection.GetTypesWith<KRPCStructAttribute> ()) {
                 try {
-                    CurrentAssembly = structType.Assembly;
                     TypeUtils.ValidateKRPCStruct (structType);
                     var serviceName = TypeUtils.GetStructServiceName (structType);
                     if (!signatures.ContainsKey (serviceName)) {
@@ -146,7 +137,6 @@ namespace KRPC.Service.Scanner
             // Scan for classes annotated with KRPCException
             foreach (var exnType in Reflection.GetTypesWith<KRPCExceptionAttribute> ()) {
                 try {
-                    CurrentAssembly = exnType.Assembly;
                     TypeUtils.ValidateKRPCException (exnType);
                     var serviceName = TypeUtils.GetExceptionServiceName (exnType);
                     if (!signatures.ContainsKey (serviceName)) {
@@ -167,8 +157,6 @@ namespace KRPC.Service.Scanner
                 AddExtensionMember (signatures, errors, warnings, unreachable, method, false);
             foreach (var method in Reflection.GetStaticClassMethodsWith<KRPCPropertyAttribute> ())
                 AddExtensionMember (signatures, errors, warnings, unreachable, method, true);
-
-            CurrentAssembly = null;
 
             // Each check leaves out the members it reports. It runs over the members that the
             // checks before it kept, in a fixed order
@@ -492,7 +480,6 @@ namespace KRPC.Service.Scanner
                 return;
             }
             try {
-                CurrentAssembly = declaringType.Assembly;
                 var classType = TypeUtils.GetExtensionTargetClass (method);
                 var serviceName = TypeUtils.GetClassServiceName (classType);
                 if (!signatures.ContainsKey (serviceName)) {
@@ -504,9 +491,9 @@ namespace KRPC.Service.Scanner
                 var cls = classType.Name;
                 try {
                     if (isProperty)
-                        service.AddClassExtensionProperty (cls, classType, method);
+                        service.AddClassExtensionProperty (classType, method);
                     else
-                        service.AddClassExtensionMethod (cls, classType, method);
+                        service.AddClassExtensionMethod (classType, method);
                 } catch (Exception exn) when (IsScanError (exn)) {
                     HandleError (errors, "service " + serviceName + ", class " + cls, exn);
                 }

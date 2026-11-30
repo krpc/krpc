@@ -1,6 +1,5 @@
 using System;
 using KRPC;
-using KRPC.Server;
 using KRPC.Service;
 using KRPC.Service.Messages;
 using KRPC.Service.Scanner;
@@ -14,8 +13,6 @@ namespace KRPC.Service
     public class Event
     {
         EventStream stream;
-        IClient client;
-        ulong streamId;
 
         /// <summary>
         /// Create an event stream.
@@ -23,8 +20,7 @@ namespace KRPC.Service
         public Event ()
         {
             stream = new EventStream ();
-            client = CallContext.Client;
-            streamId = Core.Instance.AddStream (client, stream);
+            var streamId = Core.Instance.AddStream (CallContext.Client, stream);
             Message = new Messages.Event (new Messages.Stream (streamId));
         }
 
@@ -35,8 +31,7 @@ namespace KRPC.Service
         public Event (Func<Event, bool> func)
         {
             stream = new EventStream (() => func(this));
-            client = CallContext.Client;
-            streamId = Core.Instance.AddStream (client, stream);
+            var streamId = Core.Instance.AddStream (CallContext.Client, stream);
             Message = new Messages.Event (new Messages.Stream (streamId));
         }
 
@@ -48,8 +43,7 @@ namespace KRPC.Service
         public Event (Func<bool> continuation)
         {
             stream = new EventStream (continuation);
-            client = CallContext.Client;
-            streamId = Core.Instance.AddStream (client, stream);
+            var streamId = Core.Instance.AddStream (CallContext.Client, stream);
             Message = new Messages.Event (new Messages.Stream (streamId));
         }
 

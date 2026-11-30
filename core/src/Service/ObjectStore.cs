@@ -128,18 +128,5 @@ namespace KRPC.Service
                     "as the game object it referred to was destroyed");
             throw new ArgumentException ("Instance not found");
         }
-
-        /// <summary>
-        /// Get the object identifier for a given instance.
-        /// </summary>
-        public ulong GetObjectId (object obj)
-        {
-            if (obj == null)
-                throw new ArgumentNullException (nameof (obj));
-            ulong id;
-            if (!instances.TryGetValue (obj, out id))
-                throw new ArgumentException ("Instance not found");
-            return id;
-        }
     }
 }

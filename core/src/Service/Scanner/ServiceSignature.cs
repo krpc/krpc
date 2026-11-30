@@ -268,9 +268,8 @@ namespace KRPC.Service.Scanner
 
         /// <summary>
         /// Add an enum to the service for the given enum type annotated with the KRPCEnum attribute.
-        /// Returns the name of the enumeration.
         /// </summary>
-        public string AddEnum (Type enumType)
+        public void AddEnum (Type enumType)
         {
             TypeUtils.ValidateKRPCEnum (enumType);
             var name = enumType.Name;
@@ -287,14 +286,12 @@ namespace KRPC.Service.Scanner
             string deprecatedReason;
             var deprecated = TypeUtils.GetDeprecated (enumType, out deprecatedReason);
             Enumerations [name] = new EnumerationSignature (Name, name, enumType, values, enumType.GetDocumentation (), deprecated, deprecatedReason);
-            return name;
         }
 
         /// <summary>
         /// Add a structure to the service for the given struct type annotated with the KRPCStruct attribute.
-        /// Returns the name of the structure.
         /// </summary>
-        public string AddStruct (Type structType)
+        public void AddStruct (Type structType)
         {
             TypeUtils.ValidateKRPCStruct (structType);
             var name = structType.Name;
@@ -313,14 +310,12 @@ namespace KRPC.Service.Scanner
             string deprecatedReason;
             var deprecated = TypeUtils.GetDeprecated (structType, out deprecatedReason);
             Structs [name] = new StructSignature (Name, name, structType, fields, structType.GetDocumentation (), deprecated, deprecatedReason);
-            return name;
         }
 
         /// <summary>
         /// Add an exception to the service for the given exception type annotated with the KRPCException attribute.
-        /// Returns the name of the exception.
         /// </summary>
-        public string AddException (Type exnType)
+        public void AddException (Type exnType)
         {
             TypeUtils.ValidateKRPCException (exnType);
             var name = exnType.Name;
@@ -331,16 +326,15 @@ namespace KRPC.Service.Scanner
             string deprecatedReason;
             var deprecated = TypeUtils.GetDeprecated (exnType, out deprecatedReason);
             Exceptions [name] = new ExceptionSignature (Name, name, exnType, exnType.GetDocumentation (), deprecated, deprecatedReason);
-            return name;
         }
 
         /// <summary>
         /// Add a class method to the given class in the given service for the given class type annotated with the KRPCClass attribute.
         /// </summary>
-        public void AddClassMethod (string cls, Type classType, MethodInfo method)
+        public void AddClassMethod (Type classType, MethodInfo method)
         {
-            TypeUtils.ValidateIdentifier (cls);
             TypeUtils.ValidateKRPCMethod (classType, method);
+            var cls = classType.Name;
             if (!Classes.ContainsKey (cls))
                 throw new ArgumentException ("Class " + cls + " does not exist");
             var name = method.Name;
@@ -368,10 +362,10 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Add a class property to the given class in the given service for the given property annotated with the KRPCProperty attribute.
         /// </summary>
-        public void AddClassProperty (string cls, Type classType, PropertyInfo property)
+        public void AddClassProperty (Type classType, PropertyInfo property)
         {
-            TypeUtils.ValidateIdentifier (cls);
             TypeUtils.ValidateKRPCClassProperty (classType, property);
+            var cls = classType.Name;
             if (!Classes.ContainsKey (cls))
                 throw new ArgumentException ("Class " + cls + " does not exist");
             var getter = property.GetGetMethod ();
@@ -412,10 +406,10 @@ namespace KRPC.Service.Scanner
         /// Add an extension method to the given class in the given service for the given
         /// method annotated with the KRPCMethod attribute.
         /// </summary>
-        public void AddClassExtensionMethod (string cls, Type classType, MethodInfo method)
+        public void AddClassExtensionMethod (Type classType, MethodInfo method)
         {
-            TypeUtils.ValidateIdentifier (cls);
             TypeUtils.ValidateKRPCExtensionMethod (method);
+            var cls = classType.Name;
             CheckClassExists (cls);
             var classGameScene = TypeUtils.GetClassGameScene (classType, gameScene);
             string deprecatedReason;
@@ -431,10 +425,10 @@ namespace KRPC.Service.Scanner
         /// Add one accessor of an extension property to the given class in the given service
         /// for the given method annotated with the KRPCProperty attribute.
         /// </summary>
-        public void AddClassExtensionProperty (string cls, Type classType, MethodInfo method)
+        public void AddClassExtensionProperty (Type classType, MethodInfo method)
         {
-            TypeUtils.ValidateIdentifier (cls);
             TypeUtils.ValidateKRPCExtensionProperty (method);
+            var cls = classType.Name;
             CheckClassExists (cls);
             var isSetter = TypeUtils.IsAnExtensionPropertySetter (method);
             var property = TypeUtils.GetExtensionPropertyName (method);

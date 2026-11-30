@@ -7,13 +7,12 @@ namespace KRPC.Service
 {
     sealed class ProcedureCallStream : Stream
     {
-        ProcedureSignature procedure;
         StreamContinuation continuation;
 
         public ProcedureCallStream (ProcedureCall call)
         {
             var services = Services.Instance;
-            procedure = services.GetProcedureSignature (call);
+            var procedure = services.GetProcedureSignature (call);
             var name = procedure.FullyQualifiedName;
             // Internal procedures implement streams and functions for the client libraries
             if (procedure.Internal)

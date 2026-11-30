@@ -857,9 +857,9 @@ namespace KRPC.Service
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " is not a public instance property");
                 if (property.GetGetMethod () == null || property.GetSetMethod () == null)
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " does not have both a getter and a setter");
-                if (!IsAValidType (GetStructFieldType (property)))
+                if (!IsAValidType (property.PropertyType))
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " has type " + property.PropertyType + ", which is not a valid kRPC type");
-                if (HoldsAStream (GetStructFieldType (property)))
+                if (HoldsAStream (property.PropertyType))
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " holds a stream or an event, which a struct field cannot");
                 var propertyAttribute = Reflection.GetAttribute<KRPCPropertyAttribute> (property);
                 if (propertyAttribute.GameScene != GameScene.Inherit)
@@ -1099,32 +1099,14 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// The kRPC type of a structure field. A Nullable&lt;T&gt; field is represented by its
-        /// underlying type T.
-        /// </summary>
-        static Type GetStructFieldType (PropertyInfo field)
-        {
-            return System.Nullable.GetUnderlyingType (field.PropertyType) ?? field.PropertyType;
-        }
-
-        /// <summary>
-        /// Whether a structure field can be null, which it is when its type is Nullable&lt;T&gt;
-        /// or it is marked with KRPCProperty Nullable.
-        /// </summary>
-        static bool GetStructFieldNullable (PropertyInfo field)
-        {
-            return System.Nullable.GetUnderlyingType (field.PropertyType) != null ||
-                Reflection.GetAttribute<KRPCPropertyAttribute> (field).Nullable;
-        }
-
-        /// <summary>
         /// The spec for a structure field, naming the field and the structure it is in when a
         /// nullable position cannot be reached.
         /// </summary>
         public static TypeSpec GetStructFieldSpec (Type type, PropertyInfo field)
         {
             return TypeSpec.Create (
-                field.PropertyType, GetStructFieldNullable (field), GetNullablePaths (field),
+                field.PropertyType, Reflection.GetAttribute<KRPCPropertyAttribute> (field).Nullable,
+                GetNullablePaths (field),
                 type.Name + " field " + field.Name);
         }
 

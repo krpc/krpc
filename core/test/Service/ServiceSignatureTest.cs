@@ -10,10 +10,10 @@ namespace KRPC.Test.Service
     [TestFixture]
     public class ServiceSignatureTest
     {
-        static ServiceSignature ServiceWithTestClass (out string cls)
+        static ServiceSignature ServiceWithTestClass ()
         {
             var service = new ServiceSignature (typeof(TestService), 1);
-            cls = service.AddClass (typeof(TestService.TestClass));
+            service.AddClass (typeof(TestService.TestClass));
             return service;
         }
 
@@ -33,13 +33,12 @@ namespace KRPC.Test.Service
         [Test]
         public void ExtensionMemberClashingWithAClassMethod ()
         {
-            string cls;
-            var service = ServiceWithTestClass (out cls);
+            var service = ServiceWithTestClass ();
             var classType = typeof(TestService.TestClass);
-            service.AddClassMethod (cls, classType, classType.GetMethod ("FloatToString"));
+            service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
             var exn = Assert.Throws<ServiceException> (
                 () => service.AddClassExtensionMethod (
-                    cls, classType, typeof(InvalidExtensions).GetMethod ("FloatToString")));
+                    classType, typeof(InvalidExtensions).GetMethod ("FloatToString")));
             StringAssert.Contains ("InvalidExtensions.FloatToString", exn.Message);
             StringAssert.Contains ("TestService.TestClass_FloatToString", exn.Message);
         }
@@ -47,27 +46,25 @@ namespace KRPC.Test.Service
         [Test]
         public void ExtensionMemberClashingWithAnotherExtensionMember ()
         {
-            string cls;
-            var service = ServiceWithTestClass (out cls);
+            var service = ServiceWithTestClass ();
             var classType = typeof(TestService.TestClass);
             var method = typeof(TestServiceExtensions).GetMethod ("ExtensionMethod");
-            service.AddClassExtensionMethod (cls, classType, method);
+            service.AddClassExtensionMethod (classType, method);
             var exn = Assert.Throws<ServiceException> (
-                () => service.AddClassExtensionMethod (cls, classType, method));
+                () => service.AddClassExtensionMethod (classType, method));
             StringAssert.Contains ("TestServiceExtensions", exn.Message);
         }
 
         [Test]
         public void ExtensionPropertyClashingWithAClassProperty ()
         {
-            string cls;
-            var service = ServiceWithTestClass (out cls);
+            var service = ServiceWithTestClass ();
             var classType = typeof(TestService.TestClass);
             var property = classType.GetProperty ("ClassPropertyAvailableInInheritedGameScene");
-            service.AddClassProperty (cls, classType, property);
+            service.AddClassProperty (classType, property);
             var exn = Assert.Throws<ServiceException> (
                 () => service.AddClassExtensionProperty (
-                    cls, classType,
+                    classType,
                     typeof(InvalidExtensions).GetMethod ("SetClassPropertyAvailableInInheritedGameScene")));
             StringAssert.Contains ("TestService.TestClass_get_ClassPropertyAvailableInInheritedGameScene", exn.Message);
             StringAssert.Contains ("the class itself", exn.Message);
@@ -76,25 +73,23 @@ namespace KRPC.Test.Service
         [Test]
         public void ExtensionPropertyIdForTheOtherAccessor ()
         {
-            string cls;
-            var service = ServiceWithTestClass (out cls);
+            var service = ServiceWithTestClass ();
             var exn = Assert.Throws<ServiceException> (
                 () => service.AddClassExtensionProperty (
-                    cls, typeof(TestService.TestClass), typeof(InvalidExtensions).GetMethod ("GetPropertyWithASetterId")));
+                    typeof(TestService.TestClass), typeof(InvalidExtensions).GetMethod ("GetPropertyWithASetterId")));
             StringAssert.Contains ("sets SetterId, but has no setter", exn.Message);
         }
 
         [Test]
         public void ExtensionPropertyAccessorPair ()
         {
-            string cls;
-            var service = ServiceWithTestClass (out cls);
+            var service = ServiceWithTestClass ();
             var classType = typeof(TestService.TestClass);
             var extensions = typeof(TestServiceExtensions);
-            service.AddClassExtensionProperty (cls, classType, extensions.GetMethod ("GetExtensionReadWriteProperty"));
+            service.AddClassExtensionProperty (classType, extensions.GetMethod ("GetExtensionReadWriteProperty"));
             Assert.DoesNotThrow (
                 () => service.AddClassExtensionProperty (
-                    cls, classType, extensions.GetMethod ("SetExtensionReadWriteProperty")));
+                    classType, extensions.GetMethod ("SetExtensionReadWriteProperty")));
         }
 
         [Test]
@@ -103,7 +98,7 @@ namespace KRPC.Test.Service
             var service = new ServiceSignature (typeof(TestService), 1);
             Assert.Throws<ServiceException> (
                 () => service.AddClassExtensionMethod (
-                    "TestClass", typeof(TestService.TestClass),
+                    typeof(TestService.TestClass),
                     typeof(TestServiceExtensions).GetMethod ("ExtensionMethod")));
         }
     }
