@@ -204,14 +204,3 @@ This service provides functionality to interact with MechJeb 2.
    :Property: Read-only, cannot be set
    :rtype: :class:`MechJeb.Utilities`
    :Game Scenes: Flight
-
-
-
-
-
-
-.. class:: MJServiceException
-
-   A general error in the service.
-
-   A subclass of :class:`~@krpc-org/krpc.ServerError`.

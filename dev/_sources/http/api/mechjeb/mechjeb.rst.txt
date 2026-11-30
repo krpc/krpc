@@ -173,15 +173,3 @@ This service provides functionality to interact with MechJeb 2.
 
 
    :resjson MechJeb.Utilities value:
-
-
-
-
-
-.. _http-MechJeb.MJServiceException:
-
-.. rubric:: MJServiceException
-
-A general error in the service.
-
-Returned as an error whose ``service`` and ``name`` are ``"MechJeb"`` and ``"MJServiceException"``.

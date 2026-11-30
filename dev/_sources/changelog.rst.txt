@@ -40,6 +40,12 @@ Debug service
 * Fix ``SetCircularOrbit`` and ``SetOrbit`` never returning when called just after a launch (:issue:`1427`)
 
 
+MechJeb service
+^^^^^^^^^^^^^^^
+
+* :breaking:`Breaking` Remove ``MJServiceException``. An invalid mode now throws ``ArgumentException``, and a module or operation missing from the installed MechJeb throws the same error as any other missing member (:issue:`1435`)
+
+
 C++ client
 ^^^^^^^^^^
 
