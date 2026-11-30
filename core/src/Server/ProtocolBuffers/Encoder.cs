@@ -249,8 +249,10 @@ namespace KRPC.Server.ProtocolBuffers
 
         static void WriteMessage (object value, CodedOutputStream stream)
         {
-            Google.Protobuf.IMessage message = ((Service.Messages.IMessage)value).ToProtobufMessage ();
-            message.WriteTo (stream);
+            var services = value as Service.Messages.Services;
+            if (services == null)
+                throw new ArgumentException ("Cannot convert a " + value.GetType () + " to a protobuf message");
+            services.ToProtobufMessage ().WriteTo (stream);
         }
 
         /// <summary>

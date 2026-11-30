@@ -9,14 +9,6 @@ namespace KRPC.Server.ProtocolBuffers
 {
     static class MessageExtensions
     {
-        public static Google.Protobuf.IMessage ToProtobufMessage (this IMessage message)
-        {
-            var type = message.GetType ();
-            if (type == typeof(Service.Messages.Services))
-                return ((Service.Messages.Services)message).ToProtobufMessage ();
-            throw new ArgumentException ("Cannot convert a " + type + " to a protobuf message");
-        }
-
         public static Schema.KRPC.Response ToProtobufMessage (this Response response)
         {
             var result = new Schema.KRPC.Response ();
@@ -398,16 +390,11 @@ namespace KRPC.Server.ProtocolBuffers
             return true;
         }
 
-        public static ProcedureCall ToMessage (this Schema.KRPC.ProcedureCall call)
-        {
-            return call.ToMessage (false);
-        }
-
         /// <summary>
         /// Decode a call. With <paramref name="deferObjects"/>, an argument holding an object
         /// is left encoded, and the call keeps its encoding for <see cref="DecodeRemaining"/>.
         /// </summary>
-        static ProcedureCall ToMessage (this Schema.KRPC.ProcedureCall call, bool deferObjects)
+        public static ProcedureCall ToMessage (this Schema.KRPC.ProcedureCall call, bool deferObjects = false)
         {
             // Note: a call to an invalid procedure returns with no decoded arguments, and an invalid argument throws
             var result = new ProcedureCall (call.Service, call.ServiceId, call.Procedure, call.ProcedureId);

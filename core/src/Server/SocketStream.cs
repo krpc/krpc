@@ -60,10 +60,10 @@ namespace KRPC.Server
         long lastArrival;
         volatile Action receivedHandler;
 
-        public SocketStream (NetworkStream innerStream, Socket innerSocket)
+        public SocketStream (Socket innerSocket)
         {
-            stream = innerStream;
             socket = innerSocket;
+            stream = new NetworkStream (socket);
             Start (ReadLoop, "read");
             Start (WriteLoop, "write");
         }

@@ -81,28 +81,23 @@ namespace KRPC.Server.TCP
             get { return ListenAddress + ":" + (Running ? ActualPort : ListenPort); }
         }
 
-        const string localClientOnlyText = "Local clients only";
-        const string anyClientText = "Any client";
-        const string subnetAllowedText = "Subnet {0}";
-        const string unknownClientsAllowedText = "Unknown visibility";
-
         /// <summary>
         /// Information about the server.
         /// </summary>
         public override string Info {
             get {
                 if (IPAddress.IsLoopback (ListenAddress))
-                    return localClientOnlyText;
+                    return "Local clients only";
                 if (ListenAddress == IPAddress.Any)
-                    return anyClientText;
+                    return "Any client";
                 try {
                     var subnet = NetworkInformation.GetSubnetMask (ListenAddress);
-                    return string.Format (CultureInfo.InvariantCulture, subnetAllowedText, subnet);
+                    return string.Format (CultureInfo.InvariantCulture, "Subnet {0}", subnet);
                 } catch (NotImplementedException) {
                 } catch (ArgumentException) {
                 } catch (DllNotFoundException) {
                 }
-                return unknownClientsAllowedText;
+                return "Unknown visibility";
             }
         }
     }

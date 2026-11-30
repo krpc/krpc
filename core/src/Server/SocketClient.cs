@@ -16,7 +16,7 @@ namespace KRPC.Server
                 throw new ArgumentNullException (nameof (socket));
             Guid = Guid.NewGuid ();
             Address = address ?? string.Empty;
-            stream = new SocketStream (new NetworkStream (socket), socket);
+            stream = new SocketStream (socket);
         }
 
         public string Name {
