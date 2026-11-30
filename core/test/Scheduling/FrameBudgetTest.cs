@@ -1,8 +1,9 @@
 using System.Diagnostics;
+using KRPC.Scheduling;
 using KRPC.Utils;
 using NUnit.Framework;
 
-namespace KRPC.Test
+namespace KRPC.Test.Scheduling
 {
     [TestFixture]
     public class FrameBudgetTest

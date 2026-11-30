@@ -48,10 +48,10 @@
     <Compile Include="..\InternalsVisibleTo.cs">
       <Link>InternalsVisibleTo.cs</Link>
     </Compile>
-    <Compile Include="CallWait.cs" />
     <Compile Include="Configuration.cs" />
-    <Compile Include="FrameBudget.cs" />
     <Compile Include="Core.cs" />
+    <Compile Include="Scheduling\CallWait.cs" />
+    <Compile Include="Scheduling\FrameBudget.cs" />
     <Compile Include="Server\Arrivals.cs" />
     <Compile Include="Server\ClientActivityEventArgs.cs" />
     <Compile Include="Server\ClientConnectedEventArgs.cs" />
