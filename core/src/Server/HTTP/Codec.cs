@@ -17,12 +17,25 @@ namespace KRPC.Server.HTTP
     /// </summary>
     sealed class Codec
     {
-        readonly Dictionary<string, Schema.KRPC.Enumeration> enumerations = new Dictionary<string, Schema.KRPC.Enumeration> ();
-        readonly Dictionary<string, Schema.KRPC.Struct> structs = new Dictionary<string, Schema.KRPC.Struct> ();
-        // A buffer per nesting depth, as the items of a value are encoded while it is. A
-        // CodedOutputStream allocates 4 KiB, so we reuse them.
+        readonly Dictionary<string, Named<Schema.KRPC.Enumeration>> enumerations = new Dictionary<string, Named<Schema.KRPC.Enumeration>> ();
+        readonly Dictionary<string, Named<Schema.KRPC.Struct>> structs = new Dictionary<string, Named<Schema.KRPC.Struct>> ();
+        // A buffer per nesting depth, as a value's items are encoded while its own buffer is in
+        // use. A CodedOutputStream allocates 4 KiB, so we reuse them.
         readonly List<Buffer> buffers = new List<Buffer> ();
         int depth;
+
+        // An enumeration or struct, with the JSON names of its values or fields, in their order
+        sealed class Named<T>
+        {
+            internal readonly T Definition;
+            internal readonly IList<string> Names;
+
+            internal Named (T definition, IEnumerable<string> names)
+            {
+                Definition = definition;
+                Names = names.Select (Naming.SnakeCase).ToList ();
+            }
+        }
 
         sealed class Buffer
         {
@@ -47,9 +60,11 @@ namespace KRPC.Server.HTTP
         {
             foreach (var service in services.Services_) {
                 foreach (var enumeration in service.Enumerations)
-                    enumerations [service.Name + "." + enumeration.Name] = enumeration;
+                    enumerations [service.Name + "." + enumeration.Name] = new Named<Schema.KRPC.Enumeration> (
+                        enumeration, enumeration.Values.Select (x => x.Name));
                 foreach (var structure in service.Structs)
-                    structs [service.Name + "." + structure.Name] = structure;
+                    structs [service.Name + "." + structure.Name] = new Named<Schema.KRPC.Struct> (
+                        structure, structure.Fields.Select (x => x.Name));
             }
         }
 
@@ -221,8 +236,9 @@ namespace KRPC.Server.HTTP
         void WriteStruct (CodedOutputStream stream, object value, Type type, string what)
         {
             var fields = ToObject (value, what);
-            var definition = structs [Key (type)];
-            var names = definition.Fields.Select (x => Naming.SnakeCase (x.Name)).ToList ();
+            var named = structs [Key (type)];
+            var definition = named.Definition;
+            var names = named.Names;
             foreach (var key in fields.Keys)
                 if (!names.Contains (key))
                     throw Invalid (what, "has no field \"" + key + "\"");
@@ -358,22 +374,23 @@ namespace KRPC.Server.HTTP
         // An enumeration value is its name, and a flags value a list of names
         int ToEnumeration (object value, Type type, string what)
         {
-            var definition = enumerations [Key (type)];
+            var named = enumerations [Key (type)];
+            var definition = named.Definition;
+            var names = named.Names;
             if (!definition.Flags)
-                return EnumerationValue (definition, ToString (value, what), what);
+                return EnumerationValue (definition, names, ToString (value, what), what);
             var result = 0;
             foreach (var name in ToList (value, what))
-                result |= EnumerationValue (definition, ToString (name, what), what);
+                result |= EnumerationValue (definition, names, ToString (name, what), what);
             return result;
         }
 
-        static int EnumerationValue (Schema.KRPC.Enumeration definition, string name, string what)
+        static int EnumerationValue (Schema.KRPC.Enumeration definition, IList<string> names, string name, string what)
         {
-            foreach (var value in definition.Values)
-                if (Naming.SnakeCase (value.Name) == name)
-                    return value.Value;
-            throw Invalid (what, "must be one of " +
-                string.Join (", ", definition.Values.Select (x => Naming.SnakeCase (x.Name))));
+            var index = names.IndexOf (name);
+            if (index < 0)
+                throw Invalid (what, "must be one of " + string.Join (", ", names));
+            return definition.Values [index].Value;
         }
 
         /// <summary>
@@ -405,14 +422,13 @@ namespace KRPC.Server.HTTP
             case TypeCode.Enumeration:
                 return FromEnumeration (stream.ReadSInt32 (), type);
             case TypeCode.Struct:
-                var definition = structs [Key (type)];
+                var named = structs [Key (type)];
+                var definition = named.Definition;
+                var names = named.Names;
                 var items = Schema.KRPC.Tuple.Parser.ParseFrom (value).Items;
                 var fields = new List<KeyValuePair<string, object>> ();
-                for (int i = 0; i < definition.Fields.Count; i++) {
-                    var field = definition.Fields [i];
-                    fields.Add (new KeyValuePair<string, object> (
-                        Naming.SnakeCase (field.Name), DecodeItem (items [i], field.Type)));
-                }
+                for (int i = 0; i < definition.Fields.Count; i++)
+                    fields.Add (new KeyValuePair<string, object> (names [i], DecodeItem (items [i], definition.Fields [i].Type)));
                 return fields;
             case TypeCode.Tuple:
                 var tuple = Schema.KRPC.Tuple.Parser.ParseFrom (value).Items;
@@ -446,35 +462,38 @@ namespace KRPC.Server.HTTP
 
         object FromEnumeration (int value, Type type)
         {
-            var definition = enumerations [Key (type)];
+            var named = enumerations [Key (type)];
+            var definition = named.Definition;
+            var values = definition.Values;
+            var names = named.Names;
             if (!definition.Flags) {
-                foreach (var entry in definition.Values)
-                    if (entry.Value == value)
-                        return Naming.SnakeCase (entry.Name);
+                for (int i = 0; i < values.Count; i++)
+                    if (values [i].Value == value)
+                        return names [i];
                 throw NoName (value, type);
             }
             // The single bit values first, then a value of several bits for any bit they leave
-            var names = new List<object> ();
+            var result = new List<object> ();
             var covered = 0;
-            foreach (var entry in definition.Values) {
-                var bits = entry.Value;
+            for (int i = 0; i < values.Count; i++) {
+                var bits = values [i].Value;
                 if (bits != 0 && (bits & (bits - 1)) == 0 && (value & bits) == bits) {
-                    names.Add (Naming.SnakeCase (entry.Name));
+                    result.Add (names [i]);
                     covered |= bits;
                 }
             }
-            foreach (var entry in definition.Values) {
-                var bits = entry.Value;
+            for (int i = 0; i < values.Count; i++) {
+                var bits = values [i].Value;
                 if ((value & ~covered) == 0)
                     break;
                 if (bits != 0 && (value & bits) == bits && (bits & ~covered) != 0) {
-                    names.Add (Naming.SnakeCase (entry.Name));
+                    result.Add (names [i]);
                     covered |= bits;
                 }
             }
             if (covered != value)
                 throw NoName (value, type);
-            return names;
+            return result;
         }
 
         static InvalidOperationException NoName (int value, Type type)
