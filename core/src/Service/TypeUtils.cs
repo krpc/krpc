@@ -147,6 +147,7 @@ namespace KRPC.Service
         public static bool IsATupleCollectionType (Type type)
         {
             return type.Name.StartsWith("Tuple`", StringComparison.Ordinal) &&
+            type.GetGenericArguments().Length <= MaxTupleElements &&
             type.GetGenericArguments().All(IsAValidType);
         }
 

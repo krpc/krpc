@@ -267,6 +267,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(Tuple<long>))]
         [TestCase (typeof(Tuple<long,int>))]
         [TestCase (typeof(Tuple<long,int,string>))]
+        [TestCase (typeof(Tuple<int,int,int,int,int,int,int>))]
         public void IsATupleCollectionType (Type type)
         {
             Assert.IsTrue (TypeUtils.IsATupleCollectionType (type));
@@ -289,6 +290,8 @@ namespace KRPC.Test.Service
         [TestCase (typeof(IDictionary<TestService.TestClass,string>))]
         [TestCase (typeof(IList<TestService.TestEnumWithoutAttribute>))]
         [TestCase (typeof(IEnumerable<string>))]
+        // Eight items nest a tuple in the last position
+        [TestCase (typeof(Tuple<int,int,int,int,int,int,int,Tuple<int>>))]
         public void IsNotATupleCollectionType (Type type)
         {
             Assert.IsFalse (TypeUtils.IsATupleCollectionType (type));

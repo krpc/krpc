@@ -4,6 +4,7 @@
 - Name an enumeration, in place of a class, in the error for an enumeration that names its
   service from inside a service
 - Refuse a parameter or return type from `KRPC.Service.Messages` that the server cannot send
+- Refuse a tuple of more than seven items as a parameter or return type
 
 ## experimental/ksa
 
@@ -12,3 +13,4 @@
   - Name an enumeration, in place of a class, in the error for an enumeration that names its
     service from inside a service
   - Refuse a parameter or return type from `KRPC.Service.Messages` that the server cannot send
+  - Refuse a tuple of more than seven items as a parameter or return type

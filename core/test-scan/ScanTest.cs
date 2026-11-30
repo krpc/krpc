@@ -59,5 +59,13 @@ namespace KRPC.Test.Scan
             Assert.IsFalse (services ["MessageTypes"].Procedures.ContainsKey ("ReturnsAClassMessage"));
             AssertError ("MessageTypes", "KRPC.Service.Messages.Class is not a valid Procedure return type, in MessageTypes.ReturnsAClassMessage");
         }
+
+        [Test]
+        public void TupleOfEightItems ()
+        {
+            Assert.IsFalse (services ["TupleTypes"].Procedures.ContainsKey ("TakesEightItems"));
+            Assert.IsTrue (errors.Any (x => x.Service == "TupleTypes" &&
+                x.Message.EndsWith (" is not a valid Procedure parameter type, in TupleTypes.TakesEightItems", System.StringComparison.Ordinal)));
+        }
     }
 }

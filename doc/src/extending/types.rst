@@ -77,7 +77,8 @@ following types are serializable:
 
   * ``System.Collections.Generic.HashSet<V>`` where ``V`` is a serializable type
 
-  * ``System.Tuple<...>`` where all of the tuple's value types are serializable types
+  * ``System.Tuple<...>`` with at most seven items, where all of the tuple's value types are
+    serializable types
 
 * Return types can be ``void``
 

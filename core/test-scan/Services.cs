@@ -1,3 +1,4 @@
+using System;
 using KRPC.Service.Attributes;
 
 namespace KRPC.Test.Scan
@@ -36,6 +37,15 @@ namespace KRPC.Test.Scan
         public static global::KRPC.Service.Messages.Class ReturnsAClassMessage ()
         {
             return null;
+        }
+    }
+
+    [KRPCService]
+    public static class TupleTypes
+    {
+        [KRPCProcedure]
+        public static void TakesEightItems (Tuple<int, int, int, int, int, int, int, Tuple<int>> items)
+        {
         }
     }
 }
