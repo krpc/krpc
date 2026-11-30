@@ -269,9 +269,15 @@ namespace KRPC.Test
 
         static ByteServer SerialServer (string flowControl)
         {
-            var settings = new Dictionary<string, string> { { "serialio_port", "COM1" } };
+            var settings = new Dictionary<string, string> ();
             if (flowControl != null)
                 settings ["serialio_flow_control"] = flowControl;
+            return SerialServer (settings);
+        }
+
+        static ByteServer SerialServer (Dictionary<string, string> settings)
+        {
+            settings ["serialio_port"] = "COM1";
             var config = new Configuration.Server {
                 Id = Guid.NewGuid (),
                 Name = "Serial",
@@ -285,20 +291,27 @@ namespace KRPC.Test
         [Test]
         public void SerialFlowControl ()
         {
-            Assert.AreEqual (SerialPorts.Handshake.None, SerialServer (null).FlowControl);
+            Assert.AreEqual (SerialPorts.Handshake.None, SerialServer ((string)null).FlowControl);
             Assert.AreEqual (SerialPorts.Handshake.None, SerialServer ("None").FlowControl);
             Assert.AreEqual (SerialPorts.Handshake.RequestToSend, SerialServer ("RequestToSend").FlowControl);
         }
 
-        [Test]
-        public void SerialFlowControlUnsupported ()
+        // XON/XOFF bytes would collide with the binary messages, and "2" is the number of
+        // RequestToSend, which the server window would show and save as None
+        [TestCase ("serialio_flow_control", "XOnXOff")]
+        [TestCase ("serialio_flow_control", "RequestToSendXOnXOff")]
+        [TestCase ("serialio_flow_control", "Unknown")]
+        [TestCase ("serialio_flow_control", "2")]
+        [TestCase ("serialio_parity", "7")]
+        [TestCase ("serialio_stop_bits", "Three")]
+        [TestCase ("serialio_stop_bits", "None")]
+        [TestCase ("serialio_baud_rate", "0")]
+        [TestCase ("serialio_baud_rate", "4294967295")]
+        [TestCase ("serialio_data_bits", "9")]
+        public void SerialSettingInvalid (string key, string value)
         {
-            // XON/XOFF bytes would collide with the binary messages
-            Assert.AreEqual (SerialPorts.Handshake.None, SerialServer ("XOnXOff").FlowControl);
-            Assert.AreEqual (SerialPorts.Handshake.None, SerialServer ("RequestToSendXOnXOff").FlowControl);
-            Assert.AreEqual (SerialPorts.Handshake.None, SerialServer ("Unknown").FlowControl);
-            // The number of RequestToSend, which the server window would show and save as None
-            Assert.AreEqual (SerialPorts.Handshake.None, SerialServer ("2").FlowControl);
+            var settings = new Dictionary<string, string> { { key, value } };
+            Assert.Throws<ServerException> (() => SerialServer (settings));
         }
 
         [Test]

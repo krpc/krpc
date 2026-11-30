@@ -6,6 +6,7 @@
 - Stop a server whose listener fails, in place of showing it running
 - Report a local socket path in a directory the game cannot write as a server start error
 - Run the requests a client sends just before it closes its connection
+- Refuse to create a serial server with an invalid setting, in place of falling back to a default
 
 ## experimental/ksa
 
@@ -16,3 +17,5 @@
   - Stop a server whose listener fails, in place of showing it running
   - Report a local socket path in a directory the game cannot write as a server start error
   - Run the requests a client sends just before it closes its connection
+  - Refuse to create a serial server with an invalid setting, in place of falling back to a
+    default

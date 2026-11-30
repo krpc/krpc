@@ -45,16 +45,17 @@ namespace KRPC.Server.SerialIO
                 return;
             }
             Logger.WriteLine ("SerialIO.Server: starting " + Address, Logger.Severity.Debug);
-            var serialPort = new SerialPort (Address, (int)BaudRate, Parity, DataBits, StopBits);
-            serialPort.Handshake = FlowControl;
-            Logger.WriteLine ("SerialIO.Server: port name = " + Address, Logger.Severity.Debug);
-            Logger.WriteLine ("SerialIO.Server: baud rate = " + serialPort.BaudRate, Logger.Severity.Debug);
-            Logger.WriteLine ("SerialIO.Server: data bits = " + serialPort.DataBits, Logger.Severity.Debug);
-            Logger.WriteLine ("SerialIO.Server: parity = " + serialPort.Parity, Logger.Severity.Debug);
-            Logger.WriteLine ("SerialIO.Server: stop bits = " + serialPort.StopBits, Logger.Severity.Debug);
-            Logger.WriteLine ("SerialIO.Server: flow control = " + serialPort.Handshake, Logger.Severity.Debug);
-            port = new BufferedPort (new SerialPortAdapter (serialPort));
             try {
+                // The port checks its settings as it is built on .NET, and as it opens on Mono
+                var serialPort = new SerialPort (Address, (int)BaudRate, Parity, DataBits, StopBits);
+                serialPort.Handshake = FlowControl;
+                Logger.WriteLine ("SerialIO.Server: port name = " + Address, Logger.Severity.Debug);
+                Logger.WriteLine ("SerialIO.Server: baud rate = " + serialPort.BaudRate, Logger.Severity.Debug);
+                Logger.WriteLine ("SerialIO.Server: data bits = " + serialPort.DataBits, Logger.Severity.Debug);
+                Logger.WriteLine ("SerialIO.Server: parity = " + serialPort.Parity, Logger.Severity.Debug);
+                Logger.WriteLine ("SerialIO.Server: stop bits = " + serialPort.StopBits, Logger.Severity.Debug);
+                Logger.WriteLine ("SerialIO.Server: flow control = " + serialPort.Handshake, Logger.Severity.Debug);
+                port = new BufferedPort (new SerialPortAdapter (serialPort));
                 port.Open();
             } catch (Exception exn) {
                 Close ();
