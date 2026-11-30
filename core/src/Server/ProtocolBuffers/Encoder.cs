@@ -262,9 +262,17 @@ namespace KRPC.Server.ProtocolBuffers
         /// </summary>
         public static object Decode (ByteString value, TypeSpec spec)
         {
+            return Decode (value, spec, false);
+        }
+
+        /// <summary>
+        /// Decode a value. At a position that allows a null, a presence bool comes first.
+        /// </summary>
+        static object Decode (ByteString value, TypeSpec spec, bool nullable)
+        {
             var stream = value.CreateCodedInput ();
             try {
-                var result = DecodeValue (stream, spec);
+                var result = !nullable || ReadBool (stream) ? DecodeValue (stream, spec) : null;
                 CheckAtEnd (stream, spec);
                 return result;
             } catch (InvalidProtocolBufferException e) {
@@ -281,26 +289,12 @@ namespace KRPC.Server.ProtocolBuffers
         }
 
         /// <summary>
-        /// Decode a value at a position that allows a null, which EncodeNullableObject
-        /// writes.
-        /// </summary>
-        static object DecodeNullable (ByteString value, TypeSpec spec)
-        {
-            var stream = value.CreateCodedInput ();
-            var result = ReadBool (stream) ? DecodeValue (stream, spec) : null;
-            CheckAtEnd (stream, spec);
-            return result;
-        }
-
-        /// <summary>
         /// Decode one of the values a collection holds, at the position the given spec
         /// describes.
         /// </summary>
         static object DecodeItem (ByteString value, TypeSpec spec)
         {
-            if (spec.Nullable)
-                return DecodeNullable (value, spec);
-            return Decode (value, spec);
+            return Decode (value, spec, spec.Nullable);
         }
 
         // A 32-bit value is read as a 64-bit varint, as protobuf drops the upper bits of a
