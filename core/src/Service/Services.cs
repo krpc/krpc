@@ -248,8 +248,6 @@ namespace KRPC.Service
         /// </summary>
         public static void CheckExpressionAvailable (ProcedureSignature procedure)
         {
-            if (procedure == null)
-                throw new ArgumentNullException (nameof (procedure));
             CheckRequiredMod (procedure);
             if ((CallContext.GameScene & procedure.GameScene) == 0)
                 throw new RPCException (
@@ -293,8 +291,6 @@ namespace KRPC.Service
 
         static System.Exception NullArgumentException (ProcedureSignature procedure, int position)
         {
-            if (procedure == null)
-                throw new ArgumentNullException (nameof (procedure));
             var parameter = procedure.Parameters [position];
             return new KRPC.NullReferenceException (
                 "Incorrect argument type for parameter " + parameter.Name + " in " +

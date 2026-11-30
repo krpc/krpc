@@ -20,8 +20,6 @@ namespace KRPC.Service
             exception = procedureCall.DecodeException;
             try {
                 Procedure = procedureCall.CachedSignature ?? Services.Instance.GetProcedureSignature (call);
-            } catch (RPCException e) {
-                exception = e;
             } catch (System.Exception e) {
                 exception = e;
             }
