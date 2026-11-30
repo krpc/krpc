@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using System.Linq;
 using KRPC.Server.ProtocolBuffers;
 using KRPC.Service;
 using KRPC.Test.Service;
 using KRPC.Service.Messages;
 using NUnit.Framework;
+using TypeCode = KRPC.Schema.KRPC.Type.Types.TypeCode;
 using WireGameScene = KRPC.Schema.KRPC.Procedure.Types.GameScene;
 
 namespace KRPC.Test.Server.ProtocolBuffers
@@ -60,6 +62,71 @@ namespace KRPC.Test.Server.ProtocolBuffers
             Assert.AreEqual (21, list.Types_ [0].Id);
             Assert.AreEqual (0, list.Id);
             Assert.AreEqual (0, TypeSpec.Create (typeof(int)).ToProtobufMessage ().ServiceId);
+        }
+
+        static IEnumerable<TestCaseData> TypeCodes ()
+        {
+            yield return new TestCaseData (typeof(double), TypeCode.Double);
+            yield return new TestCaseData (typeof(float), TypeCode.Float);
+            yield return new TestCaseData (typeof(int), TypeCode.Sint32);
+            yield return new TestCaseData (typeof(long), TypeCode.Sint64);
+            yield return new TestCaseData (typeof(uint), TypeCode.Uint32);
+            yield return new TestCaseData (typeof(ulong), TypeCode.Uint64);
+            yield return new TestCaseData (typeof(bool), TypeCode.Bool);
+            yield return new TestCaseData (typeof(string), TypeCode.String);
+            yield return new TestCaseData (typeof(byte[]), TypeCode.Bytes);
+            yield return new TestCaseData (typeof(TestClassWithAnId3), TypeCode.Class);
+            yield return new TestCaseData (typeof(TestEnumWithAnId3), TypeCode.Enumeration);
+            yield return new TestCaseData (typeof(TestStructWithAnId3), TypeCode.Struct);
+            yield return new TestCaseData (typeof(KRPC.Service.Messages.Event), TypeCode.Event);
+            yield return new TestCaseData (typeof(ProcedureCall), TypeCode.ProcedureCall);
+            yield return new TestCaseData (typeof(KRPC.Service.Messages.Stream), TypeCode.Stream);
+            yield return new TestCaseData (typeof(KRPC.Service.Messages.Services), TypeCode.Services);
+            yield return new TestCaseData (typeof(System.Tuple<int, string>), TypeCode.Tuple);
+            yield return new TestCaseData (typeof(IList<int>), TypeCode.List);
+            yield return new TestCaseData (typeof(HashSet<int>), TypeCode.Set);
+            yield return new TestCaseData (typeof(IDictionary<string, int>), TypeCode.Dictionary);
+        }
+
+        [TestCaseSource (nameof (TypeCodes))]
+        public void EncodeTypeCode (System.Type type, TypeCode code)
+        {
+            var wire = TypeSpec.Create (type).ToProtobufMessage ();
+            Assert.AreEqual (code, wire.Code);
+            Assert.IsFalse (wire.Nullable);
+        }
+
+        [Test]
+        public void EncodeTypeNames ()
+        {
+            var type = TypeSpec.Create (typeof(TestStructWithAnId3)).ToProtobufMessage ();
+            Assert.AreEqual ("TestService3Name", type.Service);
+            Assert.AreEqual ("TestStructWithAnId3", type.Name);
+            Assert.AreEqual (22, type.Id);
+            var enumeration = TypeSpec.Create (typeof(TestEnumWithAnId3)).ToProtobufMessage ();
+            Assert.AreEqual ("TestService3Name", enumeration.Service);
+            Assert.AreEqual ("TestEnumWithAnId3", enumeration.Name);
+            Assert.AreEqual (string.Empty, TypeSpec.Create (typeof(int)).ToProtobufMessage ().Name);
+        }
+
+        [Test]
+        public void EncodeCollectionTypes ()
+        {
+            var tuple = TypeSpec.Create (typeof(System.Tuple<int, string>)).ToProtobufMessage ();
+            Assert.AreEqual (new [] { TypeCode.Sint32, TypeCode.String }, tuple.Types_.Select (x => x.Code));
+            var dictionary = TypeSpec.Create (typeof(IDictionary<string, IList<double>>)).ToProtobufMessage ();
+            Assert.AreEqual (TypeCode.String, dictionary.Types_ [0].Code);
+            Assert.AreEqual (TypeCode.List, dictionary.Types_ [1].Code);
+            Assert.AreEqual (TypeCode.Double, dictionary.Types_ [1].Types_ [0].Code);
+            Assert.AreEqual (0, TypeSpec.Create (typeof(int)).ToProtobufMessage ().Types_.Count);
+        }
+
+        [Test]
+        public void EncodeNullableType ()
+        {
+            var wire = TypeSpec.Create (typeof(string), true, null, "x").ToProtobufMessage ();
+            Assert.AreEqual (TypeCode.String, wire.Code);
+            Assert.IsTrue (wire.Nullable);
         }
 
         [Test]

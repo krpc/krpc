@@ -9,14 +9,6 @@ namespace KRPC.Server.ProtocolBuffers
 {
     static class MessageExtensions
     {
-        public static Google.Protobuf.IMessage ToProtobufMessage (this IMessage message)
-        {
-            var type = message.GetType ();
-            if (type == typeof(Service.Messages.Services))
-                return ((Service.Messages.Services)message).ToProtobufMessage ();
-            throw new ArgumentException ("Cannot convert a " + type + " to a protobuf message");
-        }
-
         public static Schema.KRPC.Response ToProtobufMessage (this Response response)
         {
             var result = new Schema.KRPC.Response ();
@@ -30,6 +22,18 @@ namespace KRPC.Server.ProtocolBuffers
         public static Schema.KRPC.ProcedureResult ToProtobufMessage (this ProcedureResult procedureResult)
         {
             var result = new Schema.KRPC.ProcedureResult ();
+            Fill (result, procedureResult);
+            return result;
+        }
+
+        /// <summary>
+        /// Set the fields of a wire result, which may be reused, from a procedure result.
+        /// </summary>
+        public static void Fill (Schema.KRPC.ProcedureResult result, ProcedureResult procedureResult)
+        {
+            result.Value = Google.Protobuf.ByteString.Empty;
+            result.IsNull = false;
+            result.Error = null;
             if (procedureResult.HasValue) {
                 if (procedureResult.Value == null)
                     result.IsNull = true;
@@ -39,7 +43,6 @@ namespace KRPC.Server.ProtocolBuffers
             }
             if (procedureResult.HasError)
                 result.Error = procedureResult.Error.ToProtobufMessage ();
-            return result;
         }
 
         public static Schema.KRPC.Error ToProtobufMessage (this Error error)
@@ -94,11 +97,8 @@ namespace KRPC.Server.ProtocolBuffers
         }
 
         /// <summary>
-        /// Convert a game scene mask into wire enumeration values. Scenes are matched by the
-        /// same names used by the JSON service definitions, so the wire enumeration only needs
-        /// its values to be named consistently to stay in step; any scene it does not name is
-        /// omitted. A procedure available in every scene encodes as an empty list, which the
-        /// protocol defines to mean all scenes.
+        /// The wire values of a game scene mask, matched by name, or an empty list for every
+        /// scene, as the protocol defines it.
         /// </summary>
         static IList<Schema.KRPC.Procedure.Types.GameScene> ToProtobufMessage (GameScene scenes)
         {
@@ -230,74 +230,81 @@ namespace KRPC.Server.ProtocolBuffers
             var type = spec.Type;
             var result = new Schema.KRPC.Type ();
             result.Nullable = spec.Nullable;
-            if (TypeUtils.IsAValueType (type)) {
-                switch (Type.GetTypeCode (type)) {
-                case TypeCode.Single:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Float;
-                    break;
-                case TypeCode.Double:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Double;
-                    break;
-                case TypeCode.Int32:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Sint32;
-                    break;
-                case TypeCode.Int64:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Sint64;
-                    break;
-                case TypeCode.UInt32:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Uint32;
-                    break;
-                case TypeCode.UInt64:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Uint64;
-                    break;
-                case TypeCode.Boolean:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Bool;
-                    break;
-                case TypeCode.String:
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.String;
-                    break;
-                }
-                if (type == typeof(byte[]))
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Bytes;
-            } else if (TypeUtils.IsAMessageType (type)) {
-                if (type == typeof(Service.Messages.Event))
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Event;
-                else if (type == typeof(ProcedureCall))
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.ProcedureCall;
-                else if (type == typeof(Service.Messages.Stream))
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Stream;
-                else if (type == typeof(Service.Messages.Services))
-                    result.Code = Schema.KRPC.Type.Types.TypeCode.Services;
-                else
-                    throw new ArgumentException ("Type " + type + " is not valid");
-            } else if (TypeUtils.IsAClassType (type)) {
+            switch (spec.Kind) {
+            case TypeKind.Double:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Double;
+                break;
+            case TypeKind.Single:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Float;
+                break;
+            case TypeKind.Int32:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Sint32;
+                break;
+            case TypeKind.Int64:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Sint64;
+                break;
+            case TypeKind.UInt32:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Uint32;
+                break;
+            case TypeKind.UInt64:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Uint64;
+                break;
+            case TypeKind.Boolean:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Bool;
+                break;
+            case TypeKind.String:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.String;
+                break;
+            case TypeKind.Bytes:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Bytes;
+                break;
+            case TypeKind.Class:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Class;
                 result.Service = TypeUtils.GetClassServiceName (type);
                 result.Name = type.Name;
                 SetTypeIds (result);
-            } else if (TypeUtils.IsAnEnumType (type)) {
+                break;
+            case TypeKind.Enum:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Enumeration;
                 result.Service = TypeUtils.GetEnumServiceName (type);
                 result.Name = type.Name;
                 SetTypeIds (result);
-            } else if (TypeUtils.IsAStructType (type)) {
+                break;
+            case TypeKind.Struct:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Struct;
                 result.Service = TypeUtils.GetStructServiceName (type);
                 result.Name = type.Name;
                 SetTypeIds (result);
-            } else if (TypeUtils.IsAListCollectionType (type)) {
-                result.Code = Schema.KRPC.Type.Types.TypeCode.List;
-                result.Types_.Add (spec.Types.Select (ToProtobufMessage));
-            } else if (TypeUtils.IsADictionaryCollectionType (type)) {
-                result.Code = Schema.KRPC.Type.Types.TypeCode.Dictionary;
-                result.Types_.Add (spec.Types.Select (ToProtobufMessage));
-            } else if (TypeUtils.IsASetCollectionType (type)) {
-                result.Code = Schema.KRPC.Type.Types.TypeCode.Set;
-                result.Types_.Add (spec.Types.Select (ToProtobufMessage));
-            } else if (TypeUtils.IsATupleCollectionType (type)) {
+                break;
+            case TypeKind.Tuple:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Tuple;
-                result.Types_.Add (spec.Types.Select (ToProtobufMessage));
+                break;
+            case TypeKind.List:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.List;
+                break;
+            case TypeKind.Set:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Set;
+                break;
+            case TypeKind.Dictionary:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Dictionary;
+                break;
+            case TypeKind.Stream:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Stream;
+                break;
+            case TypeKind.Event:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.Event;
+                break;
+            case TypeKind.Message:
+                if (type == typeof(ProcedureCall))
+                    result.Code = Schema.KRPC.Type.Types.TypeCode.ProcedureCall;
+                else if (type == typeof(Service.Messages.Services))
+                    result.Code = Schema.KRPC.Type.Types.TypeCode.Services;
+                else
+                    throw new ArgumentException ("Type " + type + " is not valid");
+                break;
             }
+            // The types a collection holds, and none for any other type
+            result.Types_.Add (spec.Types.Select (ToProtobufMessage));
             return result;
         }
 
@@ -380,16 +387,11 @@ namespace KRPC.Server.ProtocolBuffers
             return true;
         }
 
-        public static ProcedureCall ToMessage (this Schema.KRPC.ProcedureCall call)
-        {
-            return call.ToMessage (false);
-        }
-
         /// <summary>
         /// Decode a call. With <paramref name="deferObjects"/>, an argument holding an object
         /// is left encoded, and the call keeps its encoding for <see cref="DecodeRemaining"/>.
         /// </summary>
-        static ProcedureCall ToMessage (this Schema.KRPC.ProcedureCall call, bool deferObjects)
+        public static ProcedureCall ToMessage (this Schema.KRPC.ProcedureCall call, bool deferObjects = false)
         {
             // Note: a call to an invalid procedure returns with no decoded arguments, and an invalid argument throws
             var result = new ProcedureCall (call.Service, call.ServiceId, call.Procedure, call.ProcedureId);

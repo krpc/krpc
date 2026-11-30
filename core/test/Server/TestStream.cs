@@ -4,7 +4,7 @@ using KRPC.Server;
 
 namespace KRPC.Test.Server
 {
-    sealed class TestStream : IByteStream, IHalfClosableStream, IDisposable
+    sealed class TestStream : IByteStream, IReaderThreadStream, IDisposable
     {
         MemoryStream outputStream;
         MemoryStream inputStream;
@@ -52,6 +52,8 @@ namespace KRPC.Test.Server
             CheckDisposed ();
             if (Closed)
                 throw new InvalidOperationException ();
+            if (FailReads)
+                throw new ServerException ("Read failed");
             size = inputStream.Read (buffer, offset, size);
             BytesRead += (ulong)size;
             return size;
@@ -101,6 +103,17 @@ namespace KRPC.Test.Server
         /// Whether a write throws, as on a connection the peer has reset.
         /// </summary>
         public bool FailWrites { get; set; }
+
+        /// <summary>
+        /// Whether a read throws, as on a connection the peer has reset.
+        /// </summary>
+        public bool FailReads { get; set; }
+
+        /// <summary>
+        /// The handler a reader thread runs as bytes arrive. A test runs it in place of the
+        /// thread.
+        /// </summary>
+        public Action Received { get; set; }
 
         /// <summary>
         /// Whether the write side of the stream has been closed.

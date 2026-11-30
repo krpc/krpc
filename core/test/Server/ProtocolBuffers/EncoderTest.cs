@@ -170,6 +170,20 @@ namespace KRPC.Test.Server.ProtocolBuffers
             Assert.Throws<ArgumentException> (() => Encoder.Decode (list.ToByteString (), spec));
         }
 
+        [TestCase (false)]
+        [TestCase (true)]
+        public void DecodeTruncatedItemNamesTheItemType (bool nullable)
+        {
+            var spec = nullable ?
+                TypeSpec.Create (typeof(IList<int?>), false, null, "test") :
+                TypeSpec.Create (typeof(IList<int>));
+            var list = new Schema.KRPC.List ();
+            // A varint cut short, after the presence bool of a nullable item
+            list.Items.Add (ByteString.CopyFrom (nullable ? new byte [] { 1, 0x80 } : new byte [] { 0x80 }));
+            var exn = Assert.Throws<ArgumentException> (() => Encoder.Decode (list.ToByteString (), spec));
+            StringAssert.StartsWith ("The value of type " + spec.Types [0].Type + " cannot be decoded", exn.Message);
+        }
+
         [TestCase (typeof(int), "8080808010")]
         [TestCase (typeof(int), "8180808010")]
         [TestCase (typeof(uint), "8080808010")]

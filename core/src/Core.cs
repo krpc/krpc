@@ -96,11 +96,6 @@ namespace KRPC
         public event EventHandler<ClientRequestingConnectionEventArgs> OnClientRequestingConnection;
 
         /// <summary>
-        /// Event triggered when a client has connected
-        /// </summary>
-        public event EventHandler<ClientConnectedEventArgs> OnClientConnected;
-
-        /// <summary>
         /// Event triggered when a client has disconnected
         /// </summary>
         public event EventHandler<ClientDisconnectedEventArgs> OnClientDisconnected;
@@ -123,7 +118,6 @@ namespace KRPC
             callWaits [client.Guid] = new CallWait ();
             streams [client] = new Dictionary<ulong, Service.Stream> ();
             cachedStreamUpdates [client] = new StreamUpdate ();
-            OnClientConnected?.Invoke (this, new ClientConnectedEventArgs (client));
         }
 
         internal void ClientDisconnected (IClient<IMessageStream> client)

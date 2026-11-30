@@ -143,6 +143,24 @@ namespace KRPC.Test.Server.Delimited
         }
 
         [Test]
+        public void ConnectionRequestUnderTheSizeLimit ()
+        {
+            var harness = Harness ();
+            harness.Handshake (new string ('x', 60 * 1024));
+        }
+
+        [Test]
+        public void ConnectionRequestOverTheSizeLimit ()
+        {
+            var harness = Harness ();
+            // A length prefix of 1 MiB, then the first 64 KiB of the message
+            harness.SendBytes (new byte[] { 0x80, 0x80, 0x40 });
+            harness.SendBytes (new byte [64 * 1024]);
+            harness.Server.Update ();
+            CheckRefused (harness, Status.MalformedMessage, "The connection request is larger than 65536 bytes");
+        }
+
+        [Test]
         public void FirstMessageIsNotAConnectionRequest ()
         {
             var harness = Harness ();
@@ -422,6 +440,38 @@ namespace KRPC.Test.Server.Delimited
             Assert.AreEqual (2, client.Stream.Read ().Id);
             Assert.IsFalse (client.Stream.DataAvailable);
             CheckDisconnect (harness, Reason.MalformedMessage);
+        }
+
+        [Test]
+        public void MalformedMessageReadOnTheReaderThread ()
+        {
+            var harness = Harness ();
+            var client = harness.Handshake ();
+            harness.Send (MessageHarness.Request (1));
+            harness.SendBytes (new byte[] { 0x03, 0xff, 0xff, 0xff });
+            harness.Stream.Received ();
+            Assert.IsTrue (client.Connected);
+            Assert.AreEqual (1, client.Stream.Read ().Id);
+            Assert.IsFalse (client.Stream.DataAvailable);
+            CheckDisconnect (harness, Reason.MalformedMessage);
+        }
+
+        [Test]
+        public void FailedReadOnTheReaderThreadEndsTheConnection ()
+        {
+            var harness = Harness ();
+            var client = harness.Handshake ();
+            harness.Send (MessageHarness.Request (1));
+            harness.Stream.Received ();
+            harness.Send (MessageHarness.Request (2));
+            harness.Stream.FailReads = true;
+            harness.Stream.Received ();
+            Assert.IsTrue (client.Connected);
+            Assert.AreEqual (1, client.Stream.Read ().Id);
+            Assert.IsFalse (client.Stream.DataAvailable);
+            Assert.IsFalse (client.Connected);
+            Assert.IsTrue (harness.Stream.Closed);
+            Assert.IsFalse (harness.Stream.HalfClosed);
         }
 
         [Test]

@@ -21,13 +21,13 @@ namespace KRPC.Server
         void Stop ();
 
         /// <summary>
-        /// Update the server. Call this regularly to ensure timely handling
-        /// of new client connections and other functionality.
+        /// Update the server, such as to add the clients that have connected and remove those
+        /// that have disconnected. The core calls it on each of its updates.
         /// </summary>
         void Update ();
 
         /// <summary>
-        /// The servers address.
+        /// The server's address.
         /// </summary>
         string Address { get; }
 
@@ -37,7 +37,7 @@ namespace KRPC.Server
         string Info { get; }
 
         /// <summary>
-        /// Returns true if the server is running and accepting client connections.
+        /// Whether the server is running and accepting client connections.
         /// </summary>
         bool Running { get; }
 
@@ -57,12 +57,12 @@ namespace KRPC.Server
         void ClearStats ();
 
         /// <summary>
-        /// Handler to trigger when the server starts.
+        /// Raised when the server starts.
         /// </summary>
         event EventHandler OnStarted;
 
         /// <summary>
-        /// Handler to trigger when the server stops.
+        /// Raised when the server stops.
         /// </summary>
         event EventHandler OnStopped;
 
@@ -72,12 +72,12 @@ namespace KRPC.Server
         IEnumerable<IClient<TStream>> Clients { get; }
 
         /// <summary>
-        /// Handler to trigger when a client has connected.
+        /// Raised when a client has connected.
         /// </summary>
         event EventHandler<ClientConnectedEventArgs<TStream>> OnClientConnected;
 
         /// <summary>
-        /// Handler to trigger when a client has disconnected.
+        /// Raised when a client has disconnected.
         /// </summary>
         event EventHandler<ClientDisconnectedEventArgs<TStream>> OnClientDisconnected;
     }
@@ -89,7 +89,7 @@ namespace KRPC.Server
     public interface IMessageServer : IServer<IMessageStream>
     {
         /// <summary>
-        /// Handler to trigger when a new client requests a connection.
+        /// Raised when a new client requests a connection.
         /// </summary>
         event EventHandler<ClientRequestingConnectionEventArgs<IMessageStream>> OnClientRequestingConnection;
 

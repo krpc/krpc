@@ -26,17 +26,6 @@ namespace KRPC.Test.Server.SerialIO
 
         public int ReadTimeout { get; set; }
 
-        public int BytesToRead {
-            get {
-                lock (dataLock) {
-                    var total = 0;
-                    foreach (var data in toRead)
-                        total += data.Length;
-                    return total;
-                }
-            }
-        }
-
         /// <summary>
         /// How long each write takes.
         /// </summary>

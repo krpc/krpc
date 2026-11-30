@@ -3,12 +3,12 @@ using System;
 namespace KRPC.Server
 {
     /// <summary>
-    /// Abstract base class for a server event.
+    /// Arguments passed to a server event.
     /// </summary>
     public class ServerEventArgs : EventArgs
     {
         /// <summary>
-        /// A client event for the given client.
+        /// The event for the given server.
         /// </summary>
         public ServerEventArgs (Server server)
         {
@@ -16,7 +16,7 @@ namespace KRPC.Server
         }
 
         /// <summary>
-        /// The client.
+        /// The server.
         /// </summary>
         public Server Server { get; }
     }

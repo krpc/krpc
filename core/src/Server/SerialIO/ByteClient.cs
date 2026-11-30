@@ -4,7 +4,6 @@ namespace KRPC.Server.SerialIO
 {
     sealed class ByteClient : IClient<IByteStream>
     {
-        readonly Guid guid;
         BufferedPort port;
         ByteStream stream;
 
@@ -12,7 +11,7 @@ namespace KRPC.Server.SerialIO
         {
             if (bufferedPort == null)
                 throw new ArgumentNullException (nameof (bufferedPort));
-            guid = Guid.NewGuid ();
+            Guid = Guid.NewGuid ();
             port = bufferedPort;
             Address = port.PortName;
             stream = new ByteStream (port);
@@ -22,9 +21,7 @@ namespace KRPC.Server.SerialIO
             get { return Guid.ToString (); }
         }
 
-        public Guid Guid {
-            get { return guid; }
-        }
+        public Guid Guid { get; private set; }
 
         public string Address { get; private set; }
 
@@ -44,36 +41,17 @@ namespace KRPC.Server.SerialIO
 
         public override bool Equals (object obj)
         {
-            return obj != null && Equals (obj as ByteClient);
+            return ReferenceEquals (this, obj);
         }
 
         public bool Equals (IClient<IByteStream> other)
         {
-            if (other == null)
-                return false;
-            var otherClient = other as ByteClient;
-            if ((object)otherClient == null)
-                return false;
-            return guid == otherClient.guid;
+            return ReferenceEquals (this, other);
         }
 
         public override int GetHashCode ()
         {
-            return guid.GetHashCode ();
-        }
-
-        public static bool operator == (ByteClient lhs, ByteClient rhs)
-        {
-            if (ReferenceEquals (lhs, rhs))
-                return true;
-            if ((object)lhs == null || (object)rhs == null)
-                return false;
-            return lhs.Equals (rhs);
-        }
-
-        public static bool operator != (ByteClient lhs, ByteClient rhs)
-        {
-            return !(lhs == rhs);
+            return Guid.GetHashCode ();
         }
     }
 }

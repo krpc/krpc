@@ -62,27 +62,21 @@ namespace KRPC.Server.WebSockets
 
         protected override void Write (IMessage message)
         {
-            // The stream's reader thread can write a pong or a close frame as it reads
-            lock (OutputLock) {
-                // No frame before the upgrade, where the client reads HTTP, or after a close frame
-                if (!upgraded || closeSent)
-                    return;
-                var size = message.CalculateSize ();
-                var header = new Header (OpCode.Binary, (ulong)size).ToBytes ();
-                Output.Write (header, 0, header.Length);
-                message.WriteTo (Output);
-            }
+            // No frame before the upgrade, where the client reads HTTP, or after a close frame
+            if (!upgraded || closeSent)
+                return;
+            var size = message.CalculateSize ();
+            var header = new Header (OpCode.Binary, (ulong)size).ToBytes ();
+            Output.Write (header, 0, header.Length);
+            message.WriteTo (Output);
         }
 
         protected override void HalfClose ()
         {
-            if (upgraded) {
+            if (upgraded)
                 WriteClose (Frame.Close (1000));
-            } else {
-                var stream = Stream as IHalfClosableStream;
-                if (stream != null)
-                    stream.HalfClose ();
-            }
+            else
+                base.HalfClose ();
         }
 
         void WriteClose (Frame closeFrame)
@@ -140,7 +134,7 @@ namespace KRPC.Server.WebSockets
                 } catch (FramingException) {
                     // The frame boundaries are lost, so we skip the bytes until the client closes
                     return length;
-                } catch (NoRequestException) {
+                } catch (IncompleteFrameException) {
                     break;
                 }
                 if (frame.Header.OpCode == OpCode.Close) {
@@ -165,11 +159,11 @@ namespace KRPC.Server.WebSockets
                     "Connections from " + origin + " are not allowed. Add the origin to the server's allowed origins.");
         }
 
-        int Upgrade (byte[] data, int offset, int length)
+        int Upgrade (byte[] data, int length)
         {
             HttpRequest request;
             try {
-                request = ConnectionRequest.Read (data, offset, length);
+                request = ConnectionRequest.Read (data, 0, length);
                 if (request == null)
                     return 0;
                 CheckOrigin (request);
@@ -184,10 +178,11 @@ namespace KRPC.Server.WebSockets
             return request.Length;
         }
 
-        protected override int Read (ref SchemaMessage message, byte[] data, int offset, int length)
+        protected override int Read (ref SchemaMessage message, byte[] data, int length)
         {
             if (!upgraded)
-                return Upgrade (data, offset, length);
+                return Upgrade (data, length);
+            int offset = 0;
             int read = 0;
             while (length > 0) {
                 // Read the next frame
@@ -196,7 +191,7 @@ namespace KRPC.Server.WebSockets
                     frame = Frame.FromBytes (data, offset, length);
                 } catch (FramingException e) {
                     throw Fail (Frame.Close (e.Status, e.Message), e.Message);
-                } catch (NoRequestException) {
+                } catch (IncompleteFrameException) {
                     return read;
                 }
 
@@ -246,7 +241,7 @@ namespace KRPC.Server.WebSockets
             // A message is a protobuf message, so a text message is refused at its first frame
             if (frame.Header.OpCode == OpCode.Text)
                 throw Fail (Frame.Close (1003, "Text frames are not permitted"), "text frames are not permitted");
-            if (!frame.Header.IsControl && fragmentsPayload.Length > int.MaxValue - frame.ReceivedLength)
+            if (!frame.Header.IsControl && fragmentsPayload.Length > MaxMessageBytes - frame.ReceivedLength)
                 throw Fail (Frame.Close (1009, "Message is too large"), "message is too large");
         }
 

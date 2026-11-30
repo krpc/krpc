@@ -1,5 +1,3 @@
-using System;
-
 namespace KRPC.Server
 {
     /// <summary>
@@ -13,10 +11,6 @@ namespace KRPC.Server
         }
 
         public ClientDisconnectedException (string message) : base (message)
-        {
-        }
-
-        public ClientDisconnectedException (string message, Exception innerException) : base (message, innerException)
         {
         }
     }

@@ -2,14 +2,13 @@ using System;
 using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
-using KRPC.Utils;
 
 namespace KRPC.Server.TCP
 {
     /// <summary>
     /// A raw TCP server.
     /// </summary>
-    public sealed class TCPServer : SocketServer
+    sealed class TCPServer : SocketServer
     {
         /// <summary>
         /// The actual local port number of the server. Will be identical to
@@ -18,8 +17,7 @@ namespace KRPC.Server.TCP
         ushort actualPort;
 
         /// <summary>
-        /// Create a TCP server. After Start() is called, the server will listen for
-        /// connections to the specified local address and port number.
+        /// A server that listens on the given local address and port once started.
         /// </summary>
         public TCPServer (IPAddress address, ushort port) : base ("TCPServer")
         {
@@ -30,14 +28,14 @@ namespace KRPC.Server.TCP
         /// <summary>
         /// Local address that the server listens on.
         /// </summary>
-        public IPAddress ListenAddress { get; set; }
+        public IPAddress ListenAddress { get; }
 
         /// <summary>
         /// Port number that the server listens on.
         /// If set to 0, an available port number is automatically chosen
         /// when the server starts. See <see cref="ActualPort"/>.
         /// </summary>
-        public ushort ListenPort { get; set; }
+        public ushort ListenPort { get; }
 
         /// <summary>
         /// Port number that the server is currently listening on.
@@ -56,13 +54,7 @@ namespace KRPC.Server.TCP
         protected override Socket Listen ()
         {
             var listener = new TcpListener (ListenAddress, ListenPort);
-            try {
-                listener.Start ();
-            } catch (SocketException exn) {
-                string socketError = "socket error '" + exn.SocketErrorCode + "': " + exn.Message;
-                Logger.WriteLine ("TCPServer: failed to start server; " + socketError, Logger.Severity.Error);
-                throw new ServerException (socketError);
-            }
+            listener.Start ();
             actualPort = (ushort)((IPEndPoint)listener.LocalEndpoint).Port;
             return listener.Server;
         }
@@ -82,34 +74,29 @@ namespace KRPC.Server.TCP
         }
 
         /// <summary>
-        /// Address the server is listening on. Format depends on the server protocol.
+        /// The address and port the server listens on.
         /// </summary>
         public override string Address {
             get { return ListenAddress + ":" + (Running ? ActualPort : ListenPort); }
         }
 
-        const string localClientOnlyText = "Local clients only";
-        const string anyClientText = "Any client";
-        const string subnetAllowedText = "Subnet {0}";
-        const string unknownClientsAllowedText = "Unknown visibility";
-
         /// <summary>
-        /// Information about the server.
+        /// Which clients can reach the server.
         /// </summary>
         public override string Info {
             get {
                 if (IPAddress.IsLoopback (ListenAddress))
-                    return localClientOnlyText;
-                if (ListenAddress == IPAddress.Any)
-                    return anyClientText;
+                    return "Local clients only";
+                if (ListenAddress.Equals (IPAddress.Any))
+                    return "Any client";
                 try {
                     var subnet = NetworkInformation.GetSubnetMask (ListenAddress);
-                    return string.Format (CultureInfo.InvariantCulture, subnetAllowedText, subnet);
+                    return string.Format (CultureInfo.InvariantCulture, "Subnet {0}", subnet);
                 } catch (NotImplementedException) {
                 } catch (ArgumentException) {
                 } catch (DllNotFoundException) {
                 }
-                return unknownClientsAllowedText;
+                return "Unknown visibility";
             }
         }
     }

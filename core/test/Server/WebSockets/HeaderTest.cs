@@ -1,4 +1,3 @@
-using KRPC.Server.Message;
 using KRPC.Server.WebSockets;
 using NUnit.Framework;
 
@@ -113,10 +112,10 @@ namespace KRPC.Test.Server.WebSockets
         [Test]
         public void FromBytesTruncated ()
         {
-            Assert.Throws<NoRequestException> (() => HeaderFromString ("82"));
-            Assert.Throws<NoRequestException> (() => HeaderFromString ("827f"));
-            Assert.Throws<NoRequestException> (() => HeaderFromString ("827f12"));
-            Assert.Throws<NoRequestException> (() => HeaderFromString ("827f1234"));
+            Assert.Throws<IncompleteFrameException> (() => HeaderFromString ("82"));
+            Assert.Throws<IncompleteFrameException> (() => HeaderFromString ("827f"));
+            Assert.Throws<IncompleteFrameException> (() => HeaderFromString ("827f12"));
+            Assert.Throws<IncompleteFrameException> (() => HeaderFromString ("827f1234"));
         }
 
         [Test]
@@ -202,7 +201,7 @@ namespace KRPC.Test.Server.WebSockets
         [Test]
         public void MissingMaskingKey ()
         {
-            Assert.Throws<NoRequestException> (() => HeaderFromString ("8280"));
+            Assert.Throws<IncompleteFrameException> (() => HeaderFromString ("8280"));
         }
     }
 }

@@ -39,6 +39,11 @@ namespace KRPC.Server
         void Write (byte[] buffer, int offset, int size);
 
         /// <summary>
+        /// Close the write side once the bytes written are sent, leaving the read side open.
+        /// </summary>
+        void HalfClose ();
+
+        /// <summary>
         /// The <see cref="System.Diagnostics.Stopwatch.GetTimestamp"/> at which bytes last
         /// arrived, or zero if the stream does not record it.
         /// </summary>

@@ -35,13 +35,5 @@ namespace KRPC.Server
         {
             Request = new ClientConnectionRequest ();
         }
-
-        /// <summary>
-        /// Convert a generic client requesting connection event to a non-generic one.
-        /// </summary>
-        public static implicit operator ClientRequestingConnectionEventArgs (ClientRequestingConnectionEventArgs<TStream> args)
-        {
-            return new ClientRequestingConnectionEventArgs (args.Client, args.Request);
-        }
     }
 }

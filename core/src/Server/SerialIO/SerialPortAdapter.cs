@@ -46,10 +46,6 @@ namespace KRPC.Server.SerialIO
             }
         }
 
-        public int BytesToRead {
-            get { return port.BytesToRead; }
-        }
-
         public void Open ()
         {
             port.Open ();

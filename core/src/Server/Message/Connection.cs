@@ -33,25 +33,32 @@ namespace KRPC.Server.Message
             Closed
         }
 
-        const int BUFFER_INITIAL_SIZE = 64 * 1024;
+        const int BufferInitialSize = 64 * 1024;
 
         /// <summary>
         /// The most requests read ahead of the one executing. Past them, the connection reads
         /// no more, and the transport's flow control holds the client's sends.
         /// </summary>
-        internal const int InboxDepth = 16;
+        const int InboxDepth = 16;
 
         // The most bytes read ahead into the buffer, as one message larger than this is read
         // only once the requests before it have run
-        const int ReadAheadBytes = BUFFER_INITIAL_SIZE;
-        const int BUFFER_INCREASE_SIZE = 1024 * 1024;
-        const double HANDSHAKE_TIMEOUT = 3;
-        const double CLOSING_TIMEOUT = 1;
+        const int ReadAheadBytes = BufferInitialSize;
+        // The most bytes of a connection request
+        const int HandshakeBytes = 64 * 1024;
+        // The most bytes the buffer holds, under the largest array a runtime allows
+        const int MaxBufferBytes = int.MaxValue - 1024 * 1024;
+        const double HandshakeTimeout = 3;
+        const double ClosingTimeout = 1;
+        // The most bytes held back before they are sent
+        const int MaxHeldBackBytes = 64 * 1024;
 
         readonly Server server;
         State state;
-        byte[] buffer = new byte [BUFFER_INITIAL_SIZE];
-        int bufferSize;
+        readonly ReceiveBuffer buffer = new ReceiveBuffer (BufferInitialSize, MaxBufferBytes);
+        // Whether the buffer starts with part of a message from a serial session that ended,
+        // which the handshake reads whole, as it was not sent as a connection request
+        bool sessionLeftover;
         readonly Stopwatch handshakeTimer = Stopwatch.StartNew ();
         readonly Stopwatch stallTimer = new Stopwatch ();
         readonly Stopwatch closingTimer = new Stopwatch ();
@@ -64,8 +71,7 @@ namespace KRPC.Server.Message
         // A message other than a request read ahead, a malformed message, or a failure of the
         // transport, held until the requests before it have run
         SchemaMessage heldMessage;
-        MalformedRequestException heldError;
-        ServerException heldFailure;
+        ServerException heldException;
         // Held by the stream's reader thread while it reads ahead, and by the game thread
         // whenever it reads or changes the state the reader uses: the buffer, the held
         // messages and the connection's state
@@ -77,14 +83,10 @@ namespace KRPC.Server.Message
         readonly MemoryStream unsent = new MemoryStream ();
         readonly object outputLock = new object ();
 
-        // The most bytes held back before they are sent
-        const int MaxHeldBackBytes = 64 * 1024;
-
         protected Connection (Server messageServer, IClient<IByteStream> client)
         {
             server = messageServer;
             Client = client;
-            Output = new OutputStream (this);
             var stream = client.Stream as IReaderThreadStream;
             if (stream != null)
                 stream.Received = ReadAheadOnReader;
@@ -111,7 +113,9 @@ namespace KRPC.Server.Message
         /// Where a subclass writes the bytes of a message. They are sent once the message is
         /// written, or with the responses after it when the client has more requests queued.
         /// </summary>
-        protected System.IO.Stream Output { get; private set; }
+        protected System.IO.Stream Output {
+            get { return unsent; }
+        }
 
         /// <summary>
         /// Held while writing to <see cref="Output"/>, and while sending what it holds. A
@@ -138,62 +142,6 @@ namespace KRPC.Server.Message
             }
         }
 
-        sealed class OutputStream : System.IO.Stream
-        {
-            readonly Connection connection;
-
-            public OutputStream (Connection outputConnection)
-            {
-                connection = outputConnection;
-            }
-
-            public override void Write (byte[] buffer, int offset, int count)
-            {
-                lock (connection.outputLock)
-                    connection.unsent.Write (buffer, offset, count);
-            }
-
-            public override void Flush ()
-            {
-            }
-
-            public override bool CanRead {
-                get { return false; }
-            }
-
-            public override bool CanSeek {
-                get { return false; }
-            }
-
-            public override bool CanWrite {
-                get { return true; }
-            }
-
-            public override long Length {
-                get { throw new NotSupportedException (); }
-            }
-
-            public override long Position {
-                get { throw new NotSupportedException (); }
-                set { throw new NotSupportedException (); }
-            }
-
-            public override int Read (byte[] buffer, int offset, int count)
-            {
-                throw new NotSupportedException ();
-            }
-
-            public override long Seek (long offset, System.IO.SeekOrigin origin)
-            {
-                throw new NotSupportedException ();
-            }
-
-            public override void SetLength (long value)
-            {
-                throw new NotSupportedException ();
-            }
-        }
-
         /// <summary>
         /// The client of the current session, or null if there is none.
         /// </summary>
@@ -210,23 +158,26 @@ namespace KRPC.Server.Message
         }
 
         /// <summary>
-        /// Decode a message from <paramref name="length"/> bytes of <paramref name="data"/>,
-        /// starting at <paramref name="offset"/>. Returns the number of bytes consumed, and sets
+        /// Decode a message from the first <paramref name="length"/> bytes of
+        /// <paramref name="data"/>. Returns the number of bytes consumed, and sets
         /// <paramref name="message"/> if they held a complete message. Returns zero if the data
         /// holds only part of a message. Throws a MalformedRequestException if the data is not
         /// a message, and a ClientDisconnectedException to end the connection with no reply.
         /// </summary>
-        protected abstract int Read (ref SchemaMessage message, byte[] data, int offset, int length);
+        protected abstract int Read (ref SchemaMessage message, byte[] data, int length);
 
         /// <summary>
-        /// Write a message.
+        /// Write a message to <see cref="Output"/>. Called with <see cref="OutputLock"/> held.
         /// </summary>
         protected abstract void Write (IMessage message);
 
         /// <summary>
         /// Close the write side of the connection.
         /// </summary>
-        protected abstract void HalfClose ();
+        protected virtual void HalfClose ()
+        {
+            Stream.HalfClose ();
+        }
 
         /// <summary>
         /// Discard bytes received while the connection drains. Returns the number of bytes
@@ -254,23 +205,22 @@ namespace KRPC.Server.Message
             get { return false; }
         }
 
-        /// <summary>
-        /// Seconds a partial message may go without a new byte before the connection ends.
-        /// </summary>
-        protected virtual double StallTimeout {
+        double StallTimeout {
             get { return server.StallTimeout; }
         }
 
         /// <summary>
-        /// Whether the handshake must complete within 3 seconds of the connection opening.
+        /// The most bytes of a message that a transport assembles outside the buffer, such as
+        /// from fragments: of a connection request during the handshake, and otherwise no limit.
         /// </summary>
-        protected virtual bool TimesHandshake {
-            get { return true; }
+        protected int MaxMessageBytes {
+            get { return state == State.Handshake ? HandshakeBytes : int.MaxValue; }
         }
 
         /// <summary>
-        /// Whether ending a session closes the connection. On a serial port the connection
-        /// stays, and waits for a new connection request.
+        /// Whether ending a session closes the connection, and the handshake must complete
+        /// within 3 seconds of the connection opening. A serial line has no connect or
+        /// disconnect, so its connection stays, and waits for a new connection request.
         /// </summary>
         protected virtual bool EndsByClosing {
             get { return true; }
@@ -353,7 +303,7 @@ namespace KRPC.Server.Message
         /// </summary>
         public bool Poll (Client client)
         {
-            if (state != State.Session || client != session)
+            if (client != Session)
                 return false;
             if (!inbox.IsEmpty)
                 return true;
@@ -362,45 +312,24 @@ namespace KRPC.Server.Message
                     return true;
                 while (true) {
                     SchemaMessage message;
-                    if (heldFailure != null) {
-                        var failure = heldFailure;
-                        heldFailure = null;
-                        Logger.WriteLine ("Client " + client.Label () + " disconnected: " + failure.Message, Logger.Severity.Warning);
+                    var stalled = false;
+                    try {
+                        message = TakeHeld () ?? Receive (out stalled);
+                    } catch (MalformedRequestException e) {
+                        End (Reason.MalformedMessage, "Failed to parse a message: " + e.Message);
+                        return false;
+                    } catch (ServerException e) {
+                        Logger.WriteLine ("Client " + client.Label () + " disconnected: " + e.Message, Logger.Severity.Warning);
                         if (WriteClosed)
                             EndWith (null);
                         else
                             CloseNow ();
                         return false;
                     }
-                    if (heldError != null) {
-                        var error = heldError;
-                        heldError = null;
-                        End (Reason.MalformedMessage, "Failed to parse a message: " + error.Message);
+                    if (message == null) {
+                        if (stalled)
+                            End (Reason.Timeout, "A message stalled for more than " + StallTimeout + " seconds");
                         return false;
-                    }
-                    if (heldMessage != null) {
-                        message = heldMessage;
-                        heldMessage = null;
-                    } else {
-                        bool stalled;
-                        try {
-                            message = Receive (out stalled);
-                        } catch (MalformedRequestException e) {
-                            End (Reason.MalformedMessage, "Failed to parse a message: " + e.Message);
-                            return false;
-                        } catch (ServerException e) {
-                            Logger.WriteLine ("Client " + client.Label () + " disconnected: " + e.Message, Logger.Severity.Warning);
-                            if (WriteClosed)
-                                EndWith (null);
-                            else
-                                CloseNow ();
-                            return false;
-                        }
-                        if (message == null) {
-                            if (stalled)
-                                End (Reason.Timeout, "A message stalled for more than " + StallTimeout + " seconds");
-                            return false;
-                        }
                     }
                     switch (message.ContentCase) {
                     case ContentCase.Request:
@@ -425,6 +354,28 @@ namespace KRPC.Server.Message
             }
         }
 
+        /// <summary>
+        /// Whether a message or a failure is held for the game thread.
+        /// </summary>
+        bool Holding {
+            get { return heldMessage != null || heldException != null; }
+        }
+
+        /// <summary>
+        /// Take the message held for the game thread, or throw the failure held, or return
+        /// null if there is neither.
+        /// </summary>
+        SchemaMessage TakeHeld ()
+        {
+            var exception = heldException;
+            var message = heldMessage;
+            heldException = null;
+            heldMessage = null;
+            if (exception != null)
+                throw exception;
+            return message;
+        }
+
         void Enqueue (SchemaMessage message)
         {
             var request = message.Request.ToMessageOffGameThread ();
@@ -438,7 +389,7 @@ namespace KRPC.Server.Message
         public Request TakeRequest (Client client)
         {
             if (!Poll (client))
-                throw new NoRequestException ();
+                throw new InvalidOperationException ("No request to read");
             Request request;
             inbox.TryDequeue (out request);
             // An object the request passes resolves as the request is taken to run, after
@@ -452,7 +403,7 @@ namespace KRPC.Server.Message
         /// </summary>
         public void Write (Client client, Response response)
         {
-            if (state != State.Session || client != session)
+            if (client != Session)
                 return;
             // Held back while the client has more requests queued, to go out with their
             // responses in one send
@@ -464,7 +415,7 @@ namespace KRPC.Server.Message
         /// </summary>
         public void Write (Client client, StreamUpdate update)
         {
-            if (state != State.Session || client != session)
+            if (client != Session)
                 return;
             streamUpdate.Set (update);
             TryWrite (envelope.Set (SchemaMessage.StreamUpdateFieldNumber, streamUpdate));
@@ -484,7 +435,7 @@ namespace KRPC.Server.Message
         public void Disconnect (Client client, DisconnectReason reason, string message)
         {
             lock (receiveLock) {
-                if (state != State.Session || client != session)
+                if (client != Session)
                     return;
                 End ((Reason)reason, message);
             }
@@ -507,8 +458,9 @@ namespace KRPC.Server.Message
             SchemaMessage message;
             bool stalled;
             try {
-                message = Receive (out stalled);
+                message = Receive (out stalled, sessionLeftover ? int.MaxValue : HandshakeBytes);
             } catch (MalformedRequestException e) {
+                sessionLeftover = false;
                 Refuse (Status.MalformedMessage, "Failed to parse the connection request: " + e.Message);
                 return;
             } catch (ClientDisconnectedException) {
@@ -517,14 +469,19 @@ namespace KRPC.Server.Message
                 EndWith (null);
                 return;
             } catch (ServerException e) {
-                Logger.WriteLine ("Connection from " + Label + " failed: " + e.Message, Logger.Severity.Warning);
-                CloseNow ();
+                Fail (e);
                 return;
             }
+            if (message != null || buffer.Length == 0)
+                sessionLeftover = false;
             if (message != null)
                 HandleConnectionMessage (message);
-            else if (TimesHandshake && handshakeTimer.ElapsedSeconds () > HANDSHAKE_TIMEOUT)
-                Refuse (Status.Timeout, "No connection request received within " + HANDSHAKE_TIMEOUT + " seconds");
+            else if (!sessionLeftover && buffer.Length >= HandshakeBytes) {
+                // Dropped, so that a serial line reads what follows as a new message
+                buffer.Clear ();
+                Refuse (Status.MalformedMessage, "The connection request is larger than " + HandshakeBytes + " bytes");
+            } else if (EndsByClosing && handshakeTimer.ElapsedSeconds () > HandshakeTimeout)
+                Refuse (Status.Timeout, "No connection request received within " + HandshakeTimeout + " seconds");
             else if (stalled)
                 Refuse (Status.Timeout, "The connection request stalled for more than " + StallTimeout + " seconds");
         }
@@ -562,21 +519,25 @@ namespace KRPC.Server.Message
         /// </summary>
         void ReadAhead ()
         {
-            if (inbox.Count >= InboxDepth || heldMessage != null || heldError != null || heldFailure != null)
+            if (inbox.Count >= InboxDepth || Holding)
                 return;
             try {
                 ReadAvailable (ReadAheadBytes);
                 if (state == State.Session)
                     ParseAhead ();
-            } catch (MalformedRequestException e) {
-                if (state == State.Session)
-                    End (Reason.MalformedMessage, "Failed to parse a message: " + e.Message);
-                else
-                    Refuse (Status.MalformedMessage, "Failed to parse a message: " + e.Message);
             } catch (ServerException e) {
-                Logger.WriteLine ("Connection from " + Label + " failed: " + e.Message, Logger.Severity.Warning);
-                CloseNow ();
+                // During a session, held behind the requests before it, as on the reader thread
+                if (state == State.Session)
+                    heldException = e;
+                else
+                    Fail (e);
             }
+        }
+
+        void Fail (ServerException e)
+        {
+            Logger.WriteLine ("Connection from " + Label + " failed: " + e.Message, Logger.Severity.Warning);
+            CloseNow ();
         }
 
         /// <summary>
@@ -587,19 +548,16 @@ namespace KRPC.Server.Message
         void ReadAheadOnReader ()
         {
             lock (receiveLock) {
-                if (state != State.Session || inbox.Count >= InboxDepth ||
-                    heldMessage != null || heldError != null || heldFailure != null)
+                if (state != State.Session || inbox.Count >= InboxDepth || Holding)
                     return;
                 try {
                     ReadAvailable (ReadAheadBytes);
                     ParseAhead ();
-                } catch (MalformedRequestException e) {
-                    heldError = e;
                 } catch (ServerException e) {
-                    heldFailure = e;
+                    heldException = e;
                 } catch (System.Exception e) {
                     // Caught here, as an exception that ends the reader thread ends the process
-                    heldFailure = new ServerException (e.Message);
+                    heldException = new ServerException (e.Message);
                 }
             }
         }
@@ -616,7 +574,7 @@ namespace KRPC.Server.Message
                 try {
                     message = Decode ();
                 } catch (MalformedRequestException e) {
-                    heldError = e;
+                    heldException = e;
                     return;
                 }
                 if (message == null)
@@ -656,8 +614,6 @@ namespace KRPC.Server.Message
             var response = new ConnectionResponse ();
             response.Status = status;
             response.Message = message;
-            if (!EndsByClosing && status == Status.Timeout)
-                bufferSize = 0;
             EndWith (envelope.Set (SchemaMessage.ConnectionResponseFieldNumber, response));
         }
 
@@ -665,10 +621,6 @@ namespace KRPC.Server.Message
         {
             var severity = reason == Reason.ServerStopped || reason == Reason.Removed ? Logger.Severity.Info : Logger.Severity.Warning;
             Logger.WriteLine ("Ending the session of client " + session.Label () + ": " + message, severity);
-            // A stalled partial message on a serial line is dropped, so that the line reads
-            // what follows as a new message
-            if (!EndsByClosing && reason == Reason.Timeout)
-                bufferSize = 0;
             EndWith (DisconnectMessage (reason, message));
         }
 
@@ -686,17 +638,21 @@ namespace KRPC.Server.Message
         /// </summary>
         void EndWith (IMessage lastMessage)
         {
+            var endsSession = state == State.Session;
             EndSession ();
             if (lastMessage != null && !TryWrite (lastMessage))
                 return;
             if (!EndsByClosing) {
+                sessionLeftover = endsSession && buffer.Length > 0;
                 state = State.Handshake;
                 return;
             }
-            TryHalfClose ();
+            try {
+                HalfClose ();
+            } catch (ServerException) {
+            }
             state = State.Closing;
-            closingTimer.Reset ();
-            closingTimer.Start ();
+            closingTimer.Restart ();
         }
 
         void ReceivedDisconnect (Disconnect disconnect)
@@ -743,8 +699,7 @@ namespace KRPC.Server.Message
             while (inbox.TryDequeue (out request)) {
             }
             heldMessage = null;
-            heldError = null;
-            heldFailure = null;
+            heldException = null;
             streamUpdate.Clear ();
         }
 
@@ -762,19 +717,17 @@ namespace KRPC.Server.Message
             bool closed;
             try {
                 while (true) {
-                    Consume (Discard (buffer, bufferSize, out closed));
-                    if (closed || !Stream.DataAvailable || closingTimer.ElapsedSeconds () > CLOSING_TIMEOUT)
+                    buffer.Consume (Discard (buffer.Data, buffer.Length, out closed));
+                    if (closed || !Stream.DataAvailable || closingTimer.ElapsedSeconds () > ClosingTimeout)
                         break;
-                    var read = Stream.Read (buffer, bufferSize, buffer.Length - bufferSize);
-                    if (read == 0)
+                    if (!buffer.Fill (Stream, buffer.Data.Length))
                         break;
-                    bufferSize += read;
                 }
             } catch (ServerException) {
                 CloseNow ();
                 return;
             }
-            if (closed || !Client.Connected || closingTimer.ElapsedSeconds () > CLOSING_TIMEOUT)
+            if (closed || !Client.Connected || closingTimer.ElapsedSeconds () > ClosingTimeout)
                 CloseNow ();
         }
 
@@ -783,21 +736,22 @@ namespace KRPC.Server.Message
         /// </summary>
         public void Flush ()
         {
-            if (unsent.Length > 0)
-                TrySend ();
+            TrySend ();
         }
 
         bool TryWrite (IMessage message, bool holdBack = false)
         {
+            long unsentLength;
             try {
-                Write (message);
+                lock (outputLock) {
+                    Write (message);
+                    unsentLength = unsent.Length;
+                }
             } catch (ServerException e) {
-                Logger.WriteLine ("Failed to write to " + Label + ": " + e.Message, Logger.Severity.Warning);
-                lock (receiveLock)
-                    CloseNow ();
+                WriteFailed (e);
                 return false;
             }
-            if (holdBack && unsent.Length < MaxHeldBackBytes)
+            if (holdBack && unsentLength < MaxHeldBackBytes)
                 return true;
             return TrySend ();
         }
@@ -808,19 +762,16 @@ namespace KRPC.Server.Message
                 SendOutput ();
                 return true;
             } catch (ServerException e) {
-                Logger.WriteLine ("Failed to write to " + Label + ": " + e.Message, Logger.Severity.Warning);
-                lock (receiveLock)
-                    CloseNow ();
+                WriteFailed (e);
                 return false;
             }
         }
 
-        void TryHalfClose ()
+        void WriteFailed (ServerException e)
         {
-            try {
-                HalfClose ();
-            } catch (ServerException) {
-            }
+            Logger.WriteLine ("Failed to write to " + Label + ": " + e.Message, Logger.Severity.Warning);
+            lock (receiveLock)
+                CloseNow ();
         }
 
         /// <summary>
@@ -830,16 +781,20 @@ namespace KRPC.Server.Message
         /// after a read finds no new bytes, so a game freeze never ends a message whose bytes
         /// are already waiting.
         /// </summary>
-        SchemaMessage Receive (out bool stalled)
+        SchemaMessage Receive (out bool stalled, int limit = int.MaxValue)
         {
             stalled = false;
-            var received = ReadAvailable ();
+            var received = ReadAvailable (limit);
             var message = Decode ();
             if (message != null)
                 return message;
-            if (!received && (bufferSize > 0 || PartialMessage) && stallTimer.ElapsedSeconds () > StallTimeout) {
+            if (!received && (buffer.Length > 0 || PartialMessage) && stallTimer.ElapsedSeconds () > StallTimeout) {
                 stalled = true;
                 stallTimer.Reset ();
+                // A stalled partial message on a serial line is dropped, so that the line reads
+                // what follows as a new message
+                if (!EndsByClosing)
+                    buffer.Clear ();
             }
             return null;
         }
@@ -848,32 +803,16 @@ namespace KRPC.Server.Message
         /// Read the bytes that have arrived into the buffer, restarting the stall clock if there
         /// were any. Returns whether any arrived.
         /// </summary>
-        bool ReadAvailable (int limit = 0)
+        bool ReadAvailable (int limit = int.MaxValue)
         {
-            var received = false;
-            while (Stream.DataAvailable && (limit == 0 || bufferSize < limit)) {
-                if (bufferSize == buffer.Length) {
-                    if (buffer.Length > int.MaxValue - BUFFER_INCREASE_SIZE) {
-                        bufferSize = 0;
-                        throw new MalformedRequestException ("The message is too large");
-                    }
-                    var newBuffer = new byte [buffer.Length + BUFFER_INCREASE_SIZE];
-                    Array.Copy (buffer, newBuffer, bufferSize);
-                    buffer = newBuffer;
-                }
-                var space = buffer.Length - bufferSize;
-                if (limit > 0)
-                    space = Math.Min (space, limit - bufferSize);
-                var read = Stream.Read (buffer, bufferSize, space);
-                if (read == 0)
-                    break;
-                bufferSize += read;
-                received = true;
+            var received = buffer.Fill (Stream, limit);
+            if (limit >= buffer.Capacity && buffer.Length == buffer.Capacity && Stream.DataAvailable) {
+                buffer.Clear ();
+                throw new MalformedRequestException ("The message is too large");
             }
             if (received) {
                 lastArrival = Stream.LastArrival;
-                stallTimer.Reset ();
-                stallTimer.Start ();
+                stallTimer.Restart ();
             }
             return received;
         }
@@ -883,35 +822,25 @@ namespace KRPC.Server.Message
         /// </summary>
         SchemaMessage Decode ()
         {
-            while (bufferSize > 0) {
+            while (buffer.Length > 0) {
                 SchemaMessage message = null;
                 int read;
                 try {
-                    read = Read (ref message, buffer, 0, bufferSize);
+                    read = Read (ref message, buffer.Data, buffer.Length);
                 } catch (MalformedRequestException e) {
                     // Malformed bytes are always dropped, so that a serial line reads on
-                    Consume (e.BytesRead > 0 ? e.BytesRead : bufferSize);
+                    buffer.Consume (e.BytesRead > 0 ? e.BytesRead : buffer.Length);
                     throw;
                 }
-                if (read > bufferSize)
+                if (read > buffer.Length)
                     throw new InvalidOperationException ("Read too many bytes");
-                Consume (read);
+                buffer.Consume (read);
                 if (message != null)
                     return message;
                 if (read == 0)
                     break;
             }
             return null;
-        }
-
-        void Consume (int read)
-        {
-            if (read >= bufferSize)
-                bufferSize = 0;
-            else if (read > 0) {
-                Array.Copy (buffer, read, buffer, 0, bufferSize - read);
-                bufferSize -= read;
-            }
         }
     }
 }

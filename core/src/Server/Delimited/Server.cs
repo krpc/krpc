@@ -3,7 +3,7 @@ namespace KRPC.Server.Delimited
     /// <summary>
     /// Server, for messages framed by a varint length prefix.
     /// </summary>
-    public sealed class Server : Message.Server
+    sealed class Server : Message.Server
     {
         /// <summary>
         /// Construct a server from a byte server.

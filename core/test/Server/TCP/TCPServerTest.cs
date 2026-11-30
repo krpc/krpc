@@ -132,6 +132,13 @@ namespace KRPC.Test.Server.TCP
         }
 
         [Test]
+        public void InfoForAParsedAddress ()
+        {
+            Assert.AreEqual ("Any client", new TCPServer (IPAddress.Parse ("0.0.0.0"), 0).Info);
+            Assert.AreEqual ("Local clients only", new TCPServer (IPAddress.Parse ("127.0.0.1"), 0).Info);
+        }
+
+        [Test]
         public void BindToAnyAddress ()
         {
             bool serverStarted = false;

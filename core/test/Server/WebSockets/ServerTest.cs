@@ -291,6 +291,18 @@ namespace KRPC.Test.Server.WebSockets
         }
 
         [Test]
+        public void ConnectionRequestInFragmentsOverTheSizeLimit ()
+        {
+            var harness = Harness ();
+            harness.Upgrade ();
+            harness.SendBytes (Fragment (OpCode.Binary, new byte [40 * 1024], false).ToBytes ());
+            harness.SendBytes (Fragment (OpCode.Continue, new byte [30 * 1024], false).ToBytes ());
+            harness.Server.Update ();
+            harness.Server.Update ();
+            Assert.AreEqual (Frame.Close (1009, "Message is too large").ToBytes (), harness.ReceiveBytes ());
+        }
+
+        [Test]
         public void TextFrameRefusedAtItsStart ()
         {
             var harness = Harness ();
@@ -469,6 +481,24 @@ namespace KRPC.Test.Server.WebSockets
             Assert.AreEqual (Frame.Close (4000).ToBytes (), CloseReply (new byte[] { 0x0f, 0xa0, 0x62, 0x79, 0x65 }));
             Assert.AreEqual (Frame.Close (1002).ToBytes (), CloseReply (new byte[] { 0x03, 0xe8, 0xff }));
             Assert.AreEqual (new byte [0], CloseReply (new byte[] { 0x13, 0x88 }));
+        }
+
+        [Test]
+        public void RequestsBeforeACloseFrameAreRead ()
+        {
+            var harness = Harness ();
+            harness.Upgrade ();
+            var client = harness.Handshake ();
+            harness.Send (MessageHarness.Request (1));
+            var close = Frame.Close (1000);
+            close.Header.MaskingKey = new byte[] { 1, 2, 3, 4 };
+            harness.SendBytes (close.ToBytes ());
+            // Read ahead on the game thread
+            harness.Server.Update ();
+            Assert.IsTrue (client.Connected);
+            Assert.AreEqual (1, client.Stream.Read ().Id);
+            Assert.IsFalse (client.Stream.DataAvailable);
+            Assert.IsFalse (client.Connected);
         }
 
         [Test]

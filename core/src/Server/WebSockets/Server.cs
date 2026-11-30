@@ -3,7 +3,7 @@ namespace KRPC.Server.WebSockets
     /// <summary>
     /// Server over websockets, with one message per binary websockets message.
     /// </summary>
-    public sealed class Server : Message.Server
+    sealed class Server : Message.Server
     {
         /// <summary>
         /// Create a websockets server.

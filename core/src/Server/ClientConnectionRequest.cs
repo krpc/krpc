@@ -1,8 +1,8 @@
 namespace KRPC.Server
 {
     /// <summary>
-    /// Used by a client requesting connection event to determine
-    /// if the request should be allowed or denied.
+    /// Whether a client requesting a connection is allowed or denied, as its event handlers
+    /// decide.
     /// </summary>
     public sealed class ClientConnectionRequest
     {
@@ -10,28 +10,28 @@ namespace KRPC.Server
         bool deny;
 
         /// <summary>
-        /// Should the connection be allowed?
+        /// Whether the connection is allowed.
         /// </summary>
         public bool ShouldAllow {
             get { return allow && !deny; }
         }
 
         /// <summary>
-        /// Should the connection be denied?
+        /// Whether the connection is denied.
         /// </summary>
         public bool ShouldDeny {
             get { return deny; }
         }
 
         /// <summary>
-        /// Is a decision still pending?
+        /// Whether the decision is still pending.
         /// </summary>
         public bool StillPending {
             get { return !allow && !deny; }
         }
 
         /// <summary>
-        /// Allow the connection
+        /// Allow the connection.
         /// </summary>
         public void Allow ()
         {
@@ -39,7 +39,7 @@ namespace KRPC.Server
         }
 
         /// <summary>
-        /// Deny the connection
+        /// Deny the connection.
         /// </summary>
         public void Deny ()
         {

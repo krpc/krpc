@@ -60,6 +60,26 @@ namespace KRPC.Test.Server.LocalSocket
         }
 
         [Test]
+        [Platform (Exclude = "Win", Reason = "made unwritable with the chmod command POSIX has")]
+        public void UnwritableDirectory ()
+        {
+            Directory.CreateDirectory (path);
+            System.Diagnostics.Process.Start ("chmod", "500 " + path).WaitForExit ();
+            try {
+                try {
+                    File.WriteAllText (Path.Combine (path, "probe"), string.Empty);
+                    Assert.Ignore ("The directory is writable, as for the root user");
+                } catch (UnauthorizedAccessException) {
+                }
+                var server = new LocalSocketServer (Path.Combine (path, "sub", "krpc.sock"));
+                Assert.Throws<ServerException> (() => server.Start ());
+                Assert.IsFalse (server.Running);
+            } finally {
+                System.Diagnostics.Process.Start ("chmod", "700 " + path).WaitForExit ();
+            }
+        }
+
+        [Test]
         public void StartStop ()
         {
             int serverStarted = 0;

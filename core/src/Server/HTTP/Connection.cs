@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using KRPC.Server.HttpProtocol;
 using KRPC.Utils;
@@ -12,8 +11,8 @@ namespace KRPC.Server.HTTP
     sealed class Connection
     {
         readonly IClient<IByteStream> client;
-        byte[] buffer = new byte [4096];
-        int length;
+        // Room for the largest request, and no more
+        readonly ReceiveBuffer buffer = new ReceiveBuffer (4096, HttpRequest.MaxHeaderBytes + HttpRequest.MaxBodyBytes + 4);
         readonly Queue<Slot> slots = new Queue<Slot> ();
         // Whether the connection takes no further requests, after a closing request or a failed send
         bool ended;
@@ -61,11 +60,11 @@ namespace KRPC.Server.HTTP
             }
             if (!client.Connected)
                 return null;
-            Receive ();
-            var request = HttpRequest.Read (buffer, 0, length);
+            buffer.Fill (client.Stream);
+            var request = HttpRequest.Read (buffer.Data, 0, buffer.Length);
             if (request == null)
                 return null;
-            if (!request.ReadBody (buffer, 0, length)) {
+            if (!request.ReadBody (buffer.Data, 0, buffer.Length)) {
                 if (!continued && slots.Count == 0 && request.HasToken ("expect", "100-continue")) {
                     continued = true;
                     Send (continueResponse);
@@ -73,7 +72,7 @@ namespace KRPC.Server.HTTP
                 return null;
             }
             continued = false;
-            Consume (request.Length + request.Body.Length);
+            buffer.Consume (request.Length + request.Body.Length);
             return request;
         }
 
@@ -81,10 +80,9 @@ namespace KRPC.Server.HTTP
 
         void Discard ()
         {
-            var stream = client.Stream;
-            while (stream.DataAvailable && stream.Read (buffer, 0, buffer.Length) > 0) {
-            }
-            length = 0;
+            do
+                buffer.Clear ();
+            while (buffer.Fill (client.Stream, buffer.Data.Length));
         }
 
         void Send (byte[] data)
@@ -94,29 +92,6 @@ namespace KRPC.Server.HTTP
             } catch (ServerException e) {
                 Failed ("to", e);
             }
-        }
-
-        void Receive ()
-        {
-            var stream = client.Stream;
-            while (stream.DataAvailable) {
-                if (length == buffer.Length) {
-                    // Room for the largest request, and no more
-                    if (buffer.Length >= HttpRequest.MaxHeaderBytes + HttpRequest.MaxBodyBytes + 4)
-                        return;
-                    Array.Resize (ref buffer, buffer.Length * 2);
-                }
-                var read = stream.Read (buffer, length, buffer.Length - length);
-                if (read == 0)
-                    return;
-                length += read;
-            }
-        }
-
-        void Consume (int count)
-        {
-            Array.Copy (buffer, count, buffer, 0, length - count);
-            length -= count;
         }
 
         /// <summary>
@@ -145,11 +120,7 @@ namespace KRPC.Server.HTTP
                     var next = slots.Dequeue ();
                     client.Stream.Write (next.Response);
                     if (next.Close) {
-                        var stream = client.Stream as IHalfClosableStream;
-                        if (stream != null)
-                            stream.HalfClose ();
-                        else
-                            client.Close ();
+                        client.Stream.HalfClose ();
                         slots.Clear ();
                     }
                 }

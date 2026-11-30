@@ -25,12 +25,12 @@ namespace KRPC.Server
         /// </summary>
         public static string UnsupportedMessage (uint version)
         {
-            if (version == 0)
-                return "The client sent no protocol version. The server supports protocol version " +
-                    Current.ToString (CultureInfo.InvariantCulture) + ".";
-            return "Protocol version " + version.ToString (CultureInfo.InvariantCulture) +
-                " is not supported. The server supports protocol version " +
+            var supported = " The server supports protocol version " +
                 Current.ToString (CultureInfo.InvariantCulture) + ".";
+            if (version == 0)
+                return "The client sent no protocol version." + supported;
+            return "Protocol version " + version.ToString (CultureInfo.InvariantCulture) +
+                " is not supported." + supported;
         }
     }
 }

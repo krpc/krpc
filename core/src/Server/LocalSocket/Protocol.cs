@@ -15,8 +15,6 @@ namespace KRPC.Server.LocalSocket
         const string PathKey = "localsocket_path";
 
         readonly IList<Setting> settings = new List<Setting> {
-            // The limit is on the bytes the path takes in a socket address, not on the
-            // characters it is written with
             Setting.Text (
                 PathKey, "Socket", LocalSocketServer.DefaultPath (), LocalSocketServer.MaximumPathLength,
                 value => value.Length > 0 && LocalSocketServer.PathLength (value) <= LocalSocketServer.MaximumPathLength,
@@ -44,9 +42,9 @@ namespace KRPC.Server.LocalSocket
         }
 
         /// <inheritdoc/>
-        public override IMessageServer Create (IDictionary<string, string> values)
+        public override IMessageServer Create (IDictionary<string, string> settings)
         {
-            return new Delimited.Server (new LocalSocketServer (Value (values, PathKey)));
+            return new Delimited.Server (new LocalSocketServer (Value (settings, PathKey)));
         }
     }
 }

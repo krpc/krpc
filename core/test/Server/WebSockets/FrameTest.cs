@@ -1,4 +1,3 @@
-using KRPC.Server.Message;
 using KRPC.Server.WebSockets;
 using NUnit.Framework;
 
@@ -53,7 +52,7 @@ namespace KRPC.Test.Server.WebSockets
         [Test]
         public void FromBytesTruncatedHeader ()
         {
-            Assert.Throws<NoRequestException> (() => FrameFromString ("88"));
+            Assert.Throws<IncompleteFrameException> (() => FrameFromString ("88"));
         }
 
         [Test]

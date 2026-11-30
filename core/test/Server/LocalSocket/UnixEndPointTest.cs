@@ -14,7 +14,6 @@ namespace KRPC.Test.Server.LocalSocket
         public void Simple ()
         {
             var endPoint = new UnixEndPoint ("/tmp/krpc.sock");
-            Assert.AreEqual ("/tmp/krpc.sock", endPoint.Path);
             Assert.AreEqual ("/tmp/krpc.sock", endPoint.ToString ());
             Assert.AreEqual (AddressFamily.Unix, endPoint.AddressFamily);
         }
@@ -40,7 +39,7 @@ namespace KRPC.Test.Server.LocalSocket
         [Test]
         public void ReportsAPathTooLongToFitInAnAddress ()
         {
-            var endPoint = new UnixEndPoint (new string ('x', UnixEndPoint.PathLength));
+            var endPoint = new UnixEndPoint (new string ('x', UnixEndPoint.PathFieldLength));
             Assert.Throws<ArgumentException> (() => endPoint.Serialize ());
         }
 
@@ -63,7 +62,7 @@ namespace KRPC.Test.Server.LocalSocket
             var endPoint = new UnixEndPoint ("/tmp/krpc.sock");
             var result = endPoint.Create (endPoint.Serialize ());
             Assert.AreEqual (endPoint, result);
-            Assert.AreEqual ("/tmp/krpc.sock", ((UnixEndPoint)result).Path);
+            Assert.AreEqual ("/tmp/krpc.sock", ((UnixEndPoint)result).ToString ());
         }
 
         [Test]

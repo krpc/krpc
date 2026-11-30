@@ -1,5 +1,4 @@
 using System;
-using KRPC.Server.Message;
 
 namespace KRPC.Server.WebSockets
 {
@@ -120,7 +119,7 @@ namespace KRPC.Server.WebSockets
             var header = new Header ();
             var headerLength = 2;
             if (length < headerLength)
-                throw new NoRequestException ();
+                throw new IncompleteFrameException ();
 
             byte firstByte = data [index];
             byte secondByte = data [index + 1];
@@ -145,13 +144,13 @@ namespace KRPC.Server.WebSockets
             if (payloadLength == 126) {
                 headerLength += 2;
                 if (length < headerLength)
-                    throw new NoRequestException ();
+                    throw new IncompleteFrameException ();
                 header.Length = (ulong)(data [index + 2] << 8 | data [index + 3]);
                 extPayloadLengthSize = 2;
             } else if (payloadLength == 127) {
                 headerLength += 8;
                 if (length < headerLength)
-                    throw new NoRequestException ();
+                    throw new IncompleteFrameException ();
                 header.Length = 0;
                 for (int i = 0; i < 8; i++)
                     header.Length = header.Length << 8 | data [index + 2 + i];
@@ -165,7 +164,7 @@ namespace KRPC.Server.WebSockets
             if (isMasked) {
                 headerLength += 4;
                 if (length < headerLength)
-                    throw new NoRequestException ();
+                    throw new IncompleteFrameException ();
                 var mask = new byte[4];
                 Array.Copy (data, index + 2 + extPayloadLengthSize, mask, 0, 4);
                 header.MaskingKey = mask;

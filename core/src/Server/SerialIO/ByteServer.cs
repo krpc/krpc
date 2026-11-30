@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 #if NET
 using System.IO.Ports;
@@ -13,42 +12,18 @@ namespace KRPC.Server.SerialIO
     /// <summary>
     /// Byte server implementation over serial I/O.
     /// </summary>
-    public sealed class ByteServer : IServer<IByteStream>
+    sealed class ByteServer : ByteServerBase
     {
-        /// <summary>
-        /// Event handler for when the server starts.
-        /// </summary>
-        public event EventHandler OnStarted;
-
-        /// <summary>
-        /// Event handler for when the server stops.
-        /// </summary>
-        public event EventHandler OnStopped;
-
-        /// <summary>
-        /// Event handler for when a new client has connected.
-        /// </summary>
-        public event EventHandler<ClientConnectedEventArgs<IByteStream>> OnClientConnected;
-
-        /// <summary>
-        /// Event handler when a client disconnects.
-        /// </summary>
-        public event EventHandler<ClientDisconnectedEventArgs<IByteStream>> OnClientDisconnected;
-
+        readonly string address;
         BufferedPort port;
-        ByteClient client;
-        ulong closedClientsBytesRead;
-        ulong closedClientsBytesWritten;
 
         /// <summary>
-        /// Create a SerialIO server. After Start() is called, the server
-        /// will listen for connection requests on the port. The flow control is
-        /// none or RTS/CTS.
+        /// A server on the given serial port, with none or RTS/CTS as its flow control.
         /// </summary>
         public ByteServer (string address, uint baudRate, ushort dataBits, Parity parity, StopBits stopBits,
-                           Handshake flowControl = Handshake.None)
+                           Handshake flowControl) : base ("SerialIO.Server")
         {
-            Address = address;
+            this.address = address;
             BaudRate = baudRate;
             if (dataBits < 5 || dataBits > 8)
                 throw new ArgumentException ("Data bits must be 5, 6, 7 or 8", nameof (dataBits));
@@ -63,23 +38,24 @@ namespace KRPC.Server.SerialIO
         /// <summary>
         /// Start the server.
         /// </summary>
-        public void Start ()
+        public override void Start ()
         {
             if (Running) {
                 Logger.WriteLine ("SerialIO.Server: start requested, but server is already running", Logger.Severity.Warning);
                 return;
             }
             Logger.WriteLine ("SerialIO.Server: starting " + Address, Logger.Severity.Debug);
-            var serialPort = new SerialPort (Address, (int)BaudRate, Parity, DataBits, StopBits);
-            serialPort.Handshake = FlowControl;
-            Logger.WriteLine ("SerialIO.Server: port name = " + Address, Logger.Severity.Debug);
-            Logger.WriteLine ("SerialIO.Server: baud rate = " + serialPort.BaudRate, Logger.Severity.Debug);
-            Logger.WriteLine ("SerialIO.Server: data bits = " + serialPort.DataBits, Logger.Severity.Debug);
-            Logger.WriteLine ("SerialIO.Server: parity = " + serialPort.Parity, Logger.Severity.Debug);
-            Logger.WriteLine ("SerialIO.Server: stop bits = " + serialPort.StopBits, Logger.Severity.Debug);
-            Logger.WriteLine ("SerialIO.Server: flow control = " + serialPort.Handshake, Logger.Severity.Debug);
-            port = new BufferedPort (new SerialPortAdapter (serialPort));
             try {
+                // The port checks its settings as it is built on .NET, and as it opens on Mono
+                var serialPort = new SerialPort (Address, (int)BaudRate, Parity, DataBits, StopBits);
+                serialPort.Handshake = FlowControl;
+                Logger.WriteLine ("SerialIO.Server: port name = " + Address, Logger.Severity.Debug);
+                Logger.WriteLine ("SerialIO.Server: baud rate = " + serialPort.BaudRate, Logger.Severity.Debug);
+                Logger.WriteLine ("SerialIO.Server: data bits = " + serialPort.DataBits, Logger.Severity.Debug);
+                Logger.WriteLine ("SerialIO.Server: parity = " + serialPort.Parity, Logger.Severity.Debug);
+                Logger.WriteLine ("SerialIO.Server: stop bits = " + serialPort.StopBits, Logger.Severity.Debug);
+                Logger.WriteLine ("SerialIO.Server: flow control = " + serialPort.Handshake, Logger.Severity.Debug);
+                port = new BufferedPort (new SerialPortAdapter (serialPort));
                 port.Open();
             } catch (Exception exn) {
                 Close ();
@@ -87,28 +63,25 @@ namespace KRPC.Server.SerialIO
                 throw new ServerException(exn.GetType() + ": " + exn.Message, exn);
             }
             Logger.WriteLine ("SerialIO.Server: started successfully", Logger.Severity.Debug);
-            OnStarted?.Invoke (this, EventArgs.Empty);
+            RaiseStarted ();
         }
 
         /// <summary>
         /// Stop the server.
         /// </summary>
-        public void Stop ()
+        public override void Stop ()
         {
             if (!Running)
                 return;
             Logger.WriteLine ("SerialIO.Server: stop requested", Logger.Severity.Debug);
             Close ();
             Logger.WriteLine ("SerialIO.Server: stopped successfully", Logger.Severity.Debug);
-            OnStopped?.Invoke (this, EventArgs.Empty);
+            RaiseStopped ();
         }
 
         void Close ()
         {
-            if (client != null) {
-                DisconnectClient (client);
-                client = null;
-            }
+            DisconnectClient ();
             if (port != null) {
                 port.Close ();
                 port = null;
@@ -118,7 +91,7 @@ namespace KRPC.Server.SerialIO
         /// <summary>
         /// Update the server.
         /// </summary>
-        public void Update ()
+        public override void Update ()
         {
             // The server is updated whether or not it is running, and has no port when stopped.
             if (port == null)
@@ -130,35 +103,28 @@ namespace KRPC.Server.SerialIO
                     Stop ();
                     return;
                 }
-                if (client == null && port.BytesAvailable > 0) {
+                if (ConnectedClients.Count == 0 && port.BytesAvailable > 0) {
                     Logger.WriteLine (
                         "SerialIO.Server[" + Address + "]: client connected",
                         Logger.Severity.Debug);
-                    client = new ByteClient (port);
-                    OnClientConnected?.Invoke (this, new ClientConnectedEventArgs<IByteStream> (client));
+                    Connected (new ByteClient (port));
                     return;
                 }
             } catch (IOException) {
                 Stop ();
                 return;
-            } catch (TimeoutException) {
-                Stop ();
-                return;
-            } catch (ObjectDisposedException) {
-                Stop ();
-                return;
             }
 
-            if (client != null && !client.Connected) {
-                DisconnectClient (client);
-                client = null;
-            }
+            if (ConnectedClients.Count > 0 && !ConnectedClients [0].Connected)
+                DisconnectClient ();
         }
 
         /// <summary>
         /// Address the server is listening on. The path of the serial port device.
         /// </summary>
-        public string Address { get; private set; }
+        public override string Address {
+            get { return address; }
+        }
 
         /// <summary>
         /// Baud rate.
@@ -171,7 +137,7 @@ namespace KRPC.Server.SerialIO
         public ushort DataBits { get; private set; }
 
         /// <summary>
-        /// Number of parity bits.
+        /// The parity scheme.
         /// </summary>
         public Parity Parity { get; private set; }
 
@@ -188,7 +154,7 @@ namespace KRPC.Server.SerialIO
         /// <summary>
         /// Information about the server.
         /// </summary>
-        public string Info {
+        public override string Info {
             get {
                 var newline = Environment.NewLine;
                 return
@@ -203,65 +169,17 @@ namespace KRPC.Server.SerialIO
         /// <summary>
         /// Whether the server is running.
         /// </summary>
-        public bool Running {
+        public override bool Running {
             get { return port != null; }
         }
 
-        /// <summary>
-        /// Clients conneted to the server.
-        /// </summary>
-        public IEnumerable<IClient<IByteStream>> Clients {
-            get {
-                if (client != null)
-                    yield return client;
-            }
-        }
-
-        /// <summary>
-        /// Number of bytes received from clients.
-        /// </summary>
-        public ulong BytesRead {
-            get {
-                ulong read = closedClientsBytesRead;
-                if (client != null)
-                    read += client.Stream.BytesRead;
-                return read;
-            }
-        }
-
-        /// <summary>
-        /// Number of bytes sent to clients.
-        /// </summary>
-        public ulong BytesWritten {
-            get {
-                ulong written = closedClientsBytesWritten;
-                if (client != null)
-                    written += client.Stream.BytesWritten;
-                return written;
-            }
-        }
-
-        /// <summary>
-        /// Clear statistics.
-        /// </summary>
-        public void ClearStats ()
+        // The port carries one client at a time
+        void DisconnectClient ()
         {
-            closedClientsBytesRead = 0;
-            closedClientsBytesWritten = 0;
-            if (client != null)
-                client.Stream.ClearStats ();
-        }
-
-        void DisconnectClient (IClient<IByteStream> _client, bool noEvent = false)
-        {
-            var label = _client.Label ();
-            var stream = _client.Stream;
-            closedClientsBytesRead += stream.BytesRead;
-            closedClientsBytesWritten += stream.BytesWritten;
-            _client.Close ();
-            if (!noEvent)
-                OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs<IByteStream> (_client));
-            Logger.WriteLine ("SerialIO.Server: connection from " + label + " closed", Logger.Severity.Debug);
+            if (ConnectedClients.Count == 0)
+                return;
+            Disconnect (ConnectedClients [0]);
+            ConnectedClients.Clear ();
         }
     }
 }

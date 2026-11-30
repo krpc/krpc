@@ -225,7 +225,7 @@ namespace KRPC.Server.SerialIO
                 } catch (TimeoutException) {
                     // Nothing arrived
                     continue;
-                } catch (System.Exception exn) {
+                } catch (Exception exn) {
                     // A read ended by closing the port is not a failure
                     if (!closing)
                         Fail (exn);
@@ -262,7 +262,7 @@ namespace KRPC.Server.SerialIO
                 }
                 try {
                     port.Write (buffer, 0, size);
-                } catch (System.Exception exn) {
+                } catch (Exception exn) {
                     // A write ended by closing the port is not a failure
                     if (!closing)
                         Fail (exn);
@@ -274,7 +274,7 @@ namespace KRPC.Server.SerialIO
         /// <summary>
         /// Record that the port can no longer be used, and wake anything waiting on it.
         /// </summary>
-        void Fail (System.Exception exn)
+        void Fail (Exception exn)
         {
             failed = true;
             Logger.WriteLine (

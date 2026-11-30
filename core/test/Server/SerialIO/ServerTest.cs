@@ -101,6 +101,39 @@ namespace KRPC.Test.Server.SerialIO
         }
 
         [Test]
+        public void OversizedConnectionRequestLeavesTheLineOpen ()
+        {
+            var harness = Harness ();
+            // A length prefix of 1 MiB, then bytes up to the 64 KiB limit
+            harness.SendBytes (new byte[] { 0x80, 0x80, 0x40 });
+            harness.SendBytes (new byte [64 * 1024 - 3]);
+            harness.Server.Update ();
+            Assert.AreEqual (Status.MalformedMessage, harness.ReceiveOne ().ConnectionResponse.Status);
+            Assert.IsFalse (harness.Stream.Closed);
+            harness.Handshake ();
+        }
+
+        [Test]
+        public void SessionRemovedDuringALargeMessage ()
+        {
+            var harness = Harness ();
+            var client = harness.Handshake ();
+            var message = Delimited (MessageHarness.Request (1, new string ('x', 200 * 1024)));
+            var half = message.Length / 2;
+            harness.SendBytes (message.Take (half).ToArray ());
+            Assert.IsFalse (client.Stream.DataAvailable);
+            client.Close ();
+            Assert.AreEqual (Reason.Removed, harness.ReceiveOne ().Disconnect.Reason);
+            // The rest of the message arrives once the line waits for a connection request
+            harness.SendBytes (message.Skip (half).ToArray ());
+            harness.Server.Update ();
+            var response = harness.ReceiveOne ().ConnectionResponse;
+            Assert.AreEqual (Status.MalformedMessage, response.Status);
+            Assert.AreEqual ("Expected a connection request", response.Message);
+            harness.Handshake ();
+        }
+
+        [Test]
         public void DisconnectLeavesTheLineOpen ()
         {
             var harness = Harness ();
