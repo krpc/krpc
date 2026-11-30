@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using KRPC.Mods;
 using KRPC.Service.Attributes;
 using KRPC.SpaceCenter.Services;
 using KRPC.Utils;

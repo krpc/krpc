@@ -1,26 +1,27 @@
 using System;
+using KRPC.Mods;
 
-namespace KRPC.Utils
+namespace KRPC.Mods
 {
     /// <summary>
-    /// A type of a mod that kRPC requires is not in the installed version of the mod.
+    /// A member of a mod that kRPC binds to is not in the installed version of the mod.
     /// </summary>
-    public sealed class ModTypeMissingException : Exception
+    public sealed class ModMemberMissingException : MissingMemberException
     {
         /// <summary>
-        /// Create the exception for the type of the given mod.
+        /// Create the exception for the member of the given mod.
         /// </summary>
-        public ModTypeMissingException (string mod, string type)
+        public ModMemberMissingException (string mod, string member)
         {
             Mod = mod;
-            Type = type;
+            Member = member;
         }
 
         /// <summary>
         /// The message without the name of the mod.
         /// </summary>
         internal string Reason {
-            get { return "type " + Type + " is not available in the installed version"; }
+            get { return Member + " is not available in the installed version"; }
         }
 
         /// <summary>
@@ -36,8 +37,8 @@ namespace KRPC.Utils
         public string Mod { get; private set; }
 
         /// <summary>
-        /// The name of the type.
+        /// The member, qualified by the name of its type.
         /// </summary>
-        public string Type { get; private set; }
+        public string Member { get; private set; }
     }
 }

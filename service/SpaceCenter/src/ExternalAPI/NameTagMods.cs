@@ -1,4 +1,4 @@
-using KRPC.Utils;
+using KRPC.Mods;
 
 namespace KRPC.SpaceCenter.ExternalAPI
 {

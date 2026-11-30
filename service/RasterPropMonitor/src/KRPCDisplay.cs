@@ -1,3 +1,4 @@
+using KRPC.Mods;
 using KRPC.Utils;
 using UnityEngine;
 using MonitorAPI = KRPC.RasterPropMonitor.API.Monitor;

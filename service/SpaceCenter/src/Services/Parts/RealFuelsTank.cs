@@ -1,5 +1,5 @@
+using KRPC.Mods;
 using KRPC.SpaceCenter.ExtensionMethods;
-using KRPC.Utils;
 
 namespace KRPC.SpaceCenter.Services.Parts
 {

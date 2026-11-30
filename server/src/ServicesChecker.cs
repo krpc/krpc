@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Linq;
+using KRPC.Mods;
 using KRPC.Service;
 using UnityEngine;
 
@@ -33,7 +34,7 @@ namespace KRPC
             if (ok.HasValue)
                 return;
             Addon.InitLogger ();
-            Utils.ModAPI.LoadAll (new Utils.GameModAssemblies ());
+            ModAPI.LoadAll (new Utils.GameModAssemblies ());
             ok = ServiceProblems.Load ();
             if (!ok.Value)
                 return;

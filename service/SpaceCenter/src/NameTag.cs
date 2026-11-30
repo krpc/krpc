@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using KRPC.Mods;
 using KRPC.SpaceCenter.ExtensionMethods;
 using KRPC.Utils;
 

@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using KRPC.Mods;
+using KRPC.Utils;
 
-namespace KRPC.Utils
+namespace KRPC.Mods
 {
     /// <summary>
     /// Compiled delegates for the members of a type from another mod, built with

@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reflection;
+using KRPC.Mods;
 using KRPC.Service;
+using KRPC.Utils;
 
-namespace KRPC.Utils
+namespace KRPC.Mods
 {
     /// <summary>
     /// The integration of one mod. A subclass binds the mod's members in <see cref="Bind"/>, and

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using KRPC.Utils;
+using KRPC.Mods;
 using UnityEngine;
 using ButtonAPI = KRPC.RasterPropMonitor.API.Button;
 using MonitorAPI = KRPC.RasterPropMonitor.API.Monitor;

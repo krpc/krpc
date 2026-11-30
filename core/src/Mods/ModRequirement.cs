@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using KRPC.Mods;
 
-namespace KRPC.Utils
+namespace KRPC.Mods
 {
     /// <summary>
     /// The mod integrations a procedure requires: a list of alternatives, any one of which will

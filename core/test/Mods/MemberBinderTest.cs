@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using KRPC.Mods;
+using KRPC.Test.Utils;
 using KRPC.Utils;
 using NUnit.Framework;
 
-namespace KRPC.Test.Utils
+namespace KRPC.Test.Mods
 {
     [TestFixture]
     public class MemberBinderTest

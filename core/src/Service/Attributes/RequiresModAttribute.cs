@@ -1,4 +1,5 @@
 using System;
+using KRPC.Mods;
 
 namespace KRPC.Service.Attributes
 {
@@ -14,7 +15,7 @@ namespace KRPC.Service.Attributes
     {
         /// <summary>
         /// Require all of the integrations <paramref name="types"/>, each a subclass of
-        /// <see cref="Utils.ModAPI"/>.
+        /// <see cref="ModAPI"/>.
         /// </summary>
         public RequiresModAttribute (params Type[] types)
         {
@@ -22,7 +23,7 @@ namespace KRPC.Service.Attributes
         }
 
         /// <summary>
-        /// The integrations, each a subclass of <see cref="Utils.ModAPI"/>.
+        /// The integrations, each a subclass of <see cref="ModAPI"/>.
         /// </summary>
         public Type[] Types { get; private set; }
     }

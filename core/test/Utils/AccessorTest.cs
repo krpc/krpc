@@ -1,5 +1,6 @@
 using System;
 using System.Linq.Expressions;
+using KRPC.Mods;
 using KRPC.Utils;
 using NUnit.Framework;
 

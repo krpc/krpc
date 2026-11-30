@@ -1,3 +1,4 @@
+using KRPC.Mods;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 

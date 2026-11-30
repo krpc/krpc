@@ -1,8 +1,8 @@
+using KRPC.Mods;
 using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.SpaceCenter.ExtensionMethods;
 using KRPC.SpaceCenter.Services;
-using KRPC.Utils;
 using System;
 using System.Collections.Generic;
 using UnityEngine;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Reflection;
+using KRPC.Mods;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 

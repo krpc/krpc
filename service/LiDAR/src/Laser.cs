@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Collections.Generic;
+using KRPC.Mods;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using UnityEngine;

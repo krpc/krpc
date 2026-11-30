@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using KRPC.Mods;
 using KRPC.Service.Attributes;
 using KRPC.Service.Messages;
 using KRPC.Utils;

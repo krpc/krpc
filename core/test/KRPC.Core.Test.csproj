@@ -26,6 +26,8 @@
     <Compile Include="CallWaitUpdateTest.cs" />
     <Compile Include="ConfigurationTest.cs" />
     <Compile Include="CoreTest.cs" />
+    <Compile Include="Mods\MemberBinderTest.cs" />
+    <Compile Include="Mods\ModAPITest.cs" />
     <Compile Include="PinnedUpdateTime.cs" />
     <Compile Include="PipeliningTest.cs" />
     <Compile Include="Scheduling\CallWaitTest.cs" />
@@ -121,8 +123,6 @@
     <Compile Include="Utils\DictionaryExtensionsTest.cs" />
     <Compile Include="Utils\EquatableTest.cs" />
     <Compile Include="Utils\HashTest.cs" />
-    <Compile Include="Utils\MemberBinderTest.cs" />
-    <Compile Include="Utils\ModAPITest.cs" />
     <Compile Include="Utils\NamingTest.cs" />
     <Compile Include="Utils\ReflectionTest.cs" />
     <Compile Include="Utils\TextTest.cs" />

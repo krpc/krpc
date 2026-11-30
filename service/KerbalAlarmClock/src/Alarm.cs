@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using KRPC.KerbalAlarmClock.ExtensionMethods;
+using KRPC.Mods;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using ObjectDestroyedException = KRPC.Service.KRPC.ObjectDestroyedException;
