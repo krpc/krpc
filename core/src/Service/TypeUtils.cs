@@ -36,8 +36,8 @@ namespace KRPC.Service
         {
             // A Nullable<T> is valid wherever T is. It is T at a position that allows a null,
             // which is how a collection declares a nullable element
-            type = System.Nullable.GetUnderlyingType (type) ?? type;
-            return IsAValueType (type) || IsAMessageType (type) || IsAClassType (type) || IsAnEnumType (type) || IsAStructType (type) || IsACollectionType (type);
+            var kind = TypeSpec.KindOf (System.Nullable.GetUnderlyingType (type) ?? type);
+            return kind != TypeKind.Unknown && kind != TypeKind.UndeclaredEnum;
         }
 
         /// <summary>
@@ -61,23 +61,6 @@ namespace KRPC.Service
             type == typeof(ulong) ||
             type == typeof(bool) ||
             type == typeof(string);
-        }
-
-        /// <summary>
-        /// Returns true if the given type is a kRPC value type.
-        /// </summary>
-        public static bool IsAValueType (Type type)
-        {
-            return
-            type == typeof(double) ||
-            type == typeof(float) ||
-            type == typeof(int) ||
-            type == typeof(long) ||
-            type == typeof(uint) ||
-            type == typeof(ulong) ||
-            type == typeof(bool) ||
-            type == typeof(string) ||
-            type == typeof(byte[]);
         }
 
         /// <summary>
@@ -1120,71 +1103,74 @@ namespace KRPC.Service
         public static object SerializeType (TypeSpec spec)
         {
             var type = spec.Type;
-            var nullable = spec.Nullable;
-            if (!IsAValidType (type))
-                throw new ArgumentException ("Type " + type + " is not a valid kRPC type");
             var result = new OrderedDictionary ();
-            if (IsAValueType (type)) {
-                switch (Type.GetTypeCode (type)) {
-                case TypeCode.Double:
-                    result["code"] = "DOUBLE";
-                    break;
-                case TypeCode.Single:
-                    result["code"] = "FLOAT";
-                    break;
-                case TypeCode.Int32:
-                    result["code"] = "SINT32";
-                    break;
-                case TypeCode.Int64:
-                    result["code"] = "SINT64";
-                    break;
-                case TypeCode.UInt32:
-                    result["code"] = "UINT32";
-                    break;
-                case TypeCode.UInt64:
-                    result["code"] = "UINT64";
-                    break;
-                case TypeCode.Boolean:
-                    result["code"] = "BOOL";
-                    break;
-                case TypeCode.String:
-                    result["code"] = "STRING";
-                    break;
-                default:
-                    if (type == typeof(byte[]))
-                        result["code"] = "BYTES";
-                    break;
-                }
-            } else if (IsAClassType (type)) {
+            switch (spec.Kind) {
+            case TypeKind.Double:
+                result["code"] = "DOUBLE";
+                break;
+            case TypeKind.Single:
+                result["code"] = "FLOAT";
+                break;
+            case TypeKind.Int32:
+                result["code"] = "SINT32";
+                break;
+            case TypeKind.Int64:
+                result["code"] = "SINT64";
+                break;
+            case TypeKind.UInt32:
+                result["code"] = "UINT32";
+                break;
+            case TypeKind.UInt64:
+                result["code"] = "UINT64";
+                break;
+            case TypeKind.Boolean:
+                result["code"] = "BOOL";
+                break;
+            case TypeKind.String:
+                result["code"] = "STRING";
+                break;
+            case TypeKind.Bytes:
+                result["code"] = "BYTES";
+                break;
+            case TypeKind.Class:
                 result["code"] = "CLASS";
                 result["service"] = GetClassServiceName (type);
                 result["name"] = type.Name;
-            } else if (IsAnEnumType (type)) {
+                break;
+            case TypeKind.Enum:
                 result["code"] = "ENUMERATION";
                 result["service"] = GetEnumServiceName (type);
                 result["name"] = type.Name;
-            } else if (IsAStructType (type)) {
+                break;
+            case TypeKind.Struct:
                 result["code"] = "STRUCT";
                 result["service"] = GetStructServiceName (type);
                 result["name"] = type.Name;
-            } else if (IsATupleCollectionType (type)) {
+                break;
+            case TypeKind.Tuple:
                 result["code"] = "TUPLE";
-                result["types"] = spec.Types.Select (SerializeType).ToList ();
-            } else if (IsAListCollectionType (type)) {
+                break;
+            case TypeKind.List:
                 result["code"] = "LIST";
-                result["types"] = spec.Types.Select (SerializeType).ToList ();
-            } else if (IsASetCollectionType (type)) {
+                break;
+            case TypeKind.Set:
                 result["code"] = "SET";
-                result["types"] = spec.Types.Select (SerializeType).ToList ();
-            } else if (IsADictionaryCollectionType (type)) {
+                break;
+            case TypeKind.Dictionary:
                 result["code"] = "DICTIONARY";
-                result["types"] = spec.Types.Select (SerializeType).ToList ();
-            } else if (IsAMessageType (type)) {
+                break;
+            case TypeKind.Stream:
+            case TypeKind.Event:
+            case TypeKind.Message:
                 result["code"] = Naming.UpperSnakeCase (type.Name);
-            }
-            if (!result.Contains ("code"))
+                break;
+            default:
                 throw new ArgumentException ("Type " + type + " is not a valid kRPC type");
-            if (nullable)
+            }
+            // The types a collection holds, and none for any other type
+            if (spec.Types.Count > 0)
+                result["types"] = spec.Types.Select (SerializeType).ToList ();
+            if (spec.Nullable)
                 result["nullable"] = true;
             return result;
         }

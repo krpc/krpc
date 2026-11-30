@@ -310,7 +310,7 @@ namespace KRPC.Service
         /// <summary>
         /// What the given type is on the wire.
         /// </summary>
-        static TypeKind KindOf (Type type)
+        internal static TypeKind KindOf (Type type)
         {
             if (type.IsEnum)
                 return TypeUtils.IsAnEnumType (type) ? TypeKind.Enum : TypeKind.UndeclaredEnum;
