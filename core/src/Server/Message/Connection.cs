@@ -64,8 +64,7 @@ namespace KRPC.Server.Message
         // A message other than a request read ahead, a malformed message, or a failure of the
         // transport, held until the requests before it have run
         SchemaMessage heldMessage;
-        MalformedRequestException heldError;
-        ServerException heldFailure;
+        ServerException heldException;
         // Held by the stream's reader thread while it reads ahead, and by the game thread
         // whenever it reads or changes the state the reader uses: the buffer, the held
         // messages and the connection's state
@@ -310,45 +309,24 @@ namespace KRPC.Server.Message
                     return true;
                 while (true) {
                     SchemaMessage message;
-                    if (heldFailure != null) {
-                        var failure = heldFailure;
-                        heldFailure = null;
-                        Logger.WriteLine ("Client " + client.Label () + " disconnected: " + failure.Message, Logger.Severity.Warning);
+                    var stalled = false;
+                    try {
+                        message = TakeHeld () ?? Receive (out stalled);
+                    } catch (MalformedRequestException e) {
+                        End (Reason.MalformedMessage, "Failed to parse a message: " + e.Message);
+                        return false;
+                    } catch (ServerException e) {
+                        Logger.WriteLine ("Client " + client.Label () + " disconnected: " + e.Message, Logger.Severity.Warning);
                         if (WriteClosed)
                             EndWith (null);
                         else
                             CloseNow ();
                         return false;
                     }
-                    if (heldError != null) {
-                        var error = heldError;
-                        heldError = null;
-                        End (Reason.MalformedMessage, "Failed to parse a message: " + error.Message);
+                    if (message == null) {
+                        if (stalled)
+                            End (Reason.Timeout, "A message stalled for more than " + StallTimeout + " seconds");
                         return false;
-                    }
-                    if (heldMessage != null) {
-                        message = heldMessage;
-                        heldMessage = null;
-                    } else {
-                        bool stalled;
-                        try {
-                            message = Receive (out stalled);
-                        } catch (MalformedRequestException e) {
-                            End (Reason.MalformedMessage, "Failed to parse a message: " + e.Message);
-                            return false;
-                        } catch (ServerException e) {
-                            Logger.WriteLine ("Client " + client.Label () + " disconnected: " + e.Message, Logger.Severity.Warning);
-                            if (WriteClosed)
-                                EndWith (null);
-                            else
-                                CloseNow ();
-                            return false;
-                        }
-                        if (message == null) {
-                            if (stalled)
-                                End (Reason.Timeout, "A message stalled for more than " + StallTimeout + " seconds");
-                            return false;
-                        }
                     }
                     switch (message.ContentCase) {
                     case ContentCase.Request:
@@ -371,6 +349,28 @@ namespace KRPC.Server.Message
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Whether a message or a failure is held for the game thread.
+        /// </summary>
+        bool Holding {
+            get { return heldMessage != null || heldException != null; }
+        }
+
+        /// <summary>
+        /// Take the message held for the game thread, or throw the failure held, or return
+        /// null if there is neither.
+        /// </summary>
+        SchemaMessage TakeHeld ()
+        {
+            var exception = heldException;
+            var message = heldMessage;
+            heldException = null;
+            heldMessage = null;
+            if (exception != null)
+                throw exception;
+            return message;
         }
 
         void Enqueue (SchemaMessage message)
@@ -510,7 +510,7 @@ namespace KRPC.Server.Message
         /// </summary>
         void ReadAhead ()
         {
-            if (inbox.Count >= InboxDepth || heldMessage != null || heldError != null || heldFailure != null)
+            if (inbox.Count >= InboxDepth || Holding)
                 return;
             try {
                 ReadAvailable (ReadAheadBytes);
@@ -530,17 +530,16 @@ namespace KRPC.Server.Message
         void ReadAheadOnReader ()
         {
             lock (receiveLock) {
-                if (state != State.Session || inbox.Count >= InboxDepth ||
-                    heldMessage != null || heldError != null || heldFailure != null)
+                if (state != State.Session || inbox.Count >= InboxDepth || Holding)
                     return;
                 try {
                     ReadAvailable (ReadAheadBytes);
                     ParseAhead ();
                 } catch (ServerException e) {
-                    heldFailure = e;
+                    heldException = e;
                 } catch (System.Exception e) {
                     // Caught here, as an exception that ends the reader thread ends the process
-                    heldFailure = new ServerException (e.Message);
+                    heldException = new ServerException (e.Message);
                 }
             }
         }
@@ -557,7 +556,7 @@ namespace KRPC.Server.Message
                 try {
                     message = Decode ();
                 } catch (MalformedRequestException e) {
-                    heldError = e;
+                    heldException = e;
                     return;
                 }
                 if (message == null)
@@ -687,8 +686,7 @@ namespace KRPC.Server.Message
             while (inbox.TryDequeue (out request)) {
             }
             heldMessage = null;
-            heldError = null;
-            heldFailure = null;
+            heldException = null;
             streamUpdate.Clear ();
         }
 
