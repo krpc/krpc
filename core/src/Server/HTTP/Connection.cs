@@ -137,9 +137,11 @@ namespace KRPC.Server.HTTP
         /// <summary>
         /// Set the response of a slot, and send each response that has its turn.
         /// </summary>
-        public void Complete (Slot slot, byte[] response)
+        public void Complete (Slot slot, HttpResponse response)
         {
-            slot.Response = response;
+            if (slot.Close)
+                response.AddHeader ("Connection", "close");
+            slot.Response = response.ToBytes ();
             try {
                 while (slots.Count > 0 && slots.Peek ().Response != null) {
                     var next = slots.Dequeue ();

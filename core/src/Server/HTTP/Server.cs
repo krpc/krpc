@@ -240,7 +240,7 @@ namespace KRPC.Server.HTTP
                 status = 500;
                 body = ErrorBody ("Failed to encode the result: " + e.Message);
             }
-            connection.Complete (slot, BuildResponse (status, body, slot));
+            connection.Complete (slot, Response (status, body, slot));
         }
 
         // Requests a connection may have waiting for their responses. A pipelining client past
@@ -255,7 +255,7 @@ namespace KRPC.Server.HTTP
                     request = connection.Next ();
                 } catch (RequestException e) {
                     var malformed = connection.Reserve (true);
-                    connection.Complete (malformed, BuildResponse (e, malformed));
+                    connection.Complete (malformed, Response (e, malformed));
                     return;
                 }
                 if (request == null)
@@ -264,12 +264,12 @@ namespace KRPC.Server.HTTP
                 try {
                     Handle (connection, slot, request);
                 } catch (RequestException e) {
-                    connection.Complete (slot, BuildResponse (e, slot));
+                    connection.Complete (slot, Response (e, slot));
                 } catch (System.Exception e) {
                     // An unexpected exception fails the request, and leaves the server's update to run on
                     Logger.WriteLine ("HTTP: " + e, Logger.Severity.Error);
                     var body = ErrorBody ("Failed to handle the request: " + e.Message);
-                    connection.Complete (slot, BuildResponse (500, body, slot));
+                    connection.Complete (slot, Response (500, body, slot));
                 }
             }
         }
@@ -282,7 +282,7 @@ namespace KRPC.Server.HTTP
             var fixedPath = path == "/" || path == "/openapi.json";
             if (request.Method == "OPTIONS") {
                 var methods = fixedPath ? "GET" : definitions.Routes.Methods (path);
-                connection.Complete (slot, BuildResponse (204, null, slot, Preflight (slot, methods)));
+                connection.Complete (slot, Preflight (slot, methods));
                 return;
             }
             if (fixedPath) {
@@ -291,7 +291,7 @@ namespace KRPC.Server.HTTP
                 // The root is a health check, with an empty body
                 var body = path == "/" ? null :
                     definitions.OpenApi.Replace (Json.Write (OpenApi.ServerUrl), Json.Write ("http://" + host));
-                connection.Complete (slot, BuildResponse (200, body, slot));
+                connection.Complete (slot, Response (200, body, slot));
                 return;
             }
             ulong id;
@@ -362,17 +362,17 @@ namespace KRPC.Server.HTTP
 
         // A browser asks before a cross-origin request with a JSON body, or a method other
         // than GET or POST
-        static List<KeyValuePair<string, string>> Preflight (Connection.Slot slot, string methods)
+        static HttpResponse Preflight (Connection.Slot slot, string methods)
         {
-            var headers = new List<KeyValuePair<string, string>> ();
+            var response = Response (204, null, slot);
             if (slot.Origin == null) {
-                headers.Add (new KeyValuePair<string, string> ("Allow", methods));
+                response.AddHeader ("Allow", methods);
             } else {
-                headers.Add (new KeyValuePair<string, string> ("Access-Control-Allow-Methods", methods));
-                headers.Add (new KeyValuePair<string, string> ("Access-Control-Allow-Headers", "Content-Type"));
-                headers.Add (new KeyValuePair<string, string> ("Access-Control-Max-Age", "600"));
+                response.AddHeader ("Access-Control-Allow-Methods", methods);
+                response.AddHeader ("Access-Control-Allow-Headers", "Content-Type");
+                response.AddHeader ("Access-Control-Max-Age", "600");
             }
-            return headers;
+            return response;
         }
 
         static object ParseBody (HttpRequest request)
@@ -469,17 +469,16 @@ namespace KRPC.Server.HTTP
                 "stack_trace", stackTrace)));
         }
 
-        static byte[] BuildResponse (RequestException exception, Connection.Slot slot)
+        static HttpResponse Response (RequestException exception, Connection.Slot slot)
         {
-            var body = ErrorBody (exception.Message);
-            List<KeyValuePair<string, string>> headers = null;
+            var response = Response (exception.Status, ErrorBody (exception.Message), slot);
             if (exception.Allow != null)
-                headers = new List<KeyValuePair<string, string>> { new KeyValuePair<string, string> ("Allow", exception.Allow) };
-            return BuildResponse (exception.Status, body, slot, headers);
+                response.AddHeader ("Allow", exception.Allow);
+            return response;
         }
 
         // A 204 has no Content-Length, as RFC 9110 forbids it
-        static byte[] BuildResponse (int status, string body, Connection.Slot slot, IList<KeyValuePair<string, string>> headers = null)
+        static HttpResponse Response (int status, string body, Connection.Slot slot)
         {
             var response = new HttpResponse (status);
             if (body != null) {
@@ -493,12 +492,7 @@ namespace KRPC.Server.HTTP
                 response.AddHeader ("Access-Control-Allow-Origin", slot.Origin);
                 response.AddHeader ("Vary", "Origin");
             }
-            if (headers != null)
-                foreach (var header in headers)
-                    response.AddHeader (header.Key, header.Value);
-            if (slot.Close)
-                response.AddHeader ("Connection", "close");
-            return response.ToBytes ();
+            return response;
         }
     }
 }
