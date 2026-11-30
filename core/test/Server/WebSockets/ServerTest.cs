@@ -697,5 +697,75 @@ namespace KRPC.Test.Server.WebSockets
                            );
             Assert.AreEqual ("HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\n\r\n", response);
         }
+
+        [Test]
+        public void InvalidConnectionRequestHttp10 ()
+        {
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("HTTP/1.1", "HTTP/1.0"));
+            Assert.AreEqual ("HTTP/1.1 505 HTTP Version Not Supported\r\n\r\n", response);
+        }
+
+        [Test]
+        public void ConnectionRequestWithLowerCaseVersion ()
+        {
+            CheckValidConnectionRequest (validRequest.Replace ("HTTP/1.1", "http/1.1"));
+        }
+
+        [Test]
+        public void ConnectionRequestWithAbsoluteTarget ()
+        {
+            CheckValidConnectionRequest (validRequest.Replace ("GET / ", "GET http://localhost/ "));
+        }
+
+        [Test]
+        public void InvalidConnectionRequestEmptyVersion ()
+        {
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("GET / HTTP/1.1", "GET / "));
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\n", response);
+        }
+
+        [Test]
+        public void InvalidConnectionRequestEmptyFieldValue ()
+        {
+            var response = CheckInvalidConnectionRequest (validRequest.Replace ("Host: localhost\r\n", "Host: localhost\r\nX-Empty:\r\n"));
+            Assert.AreEqual ("HTTP/1.1 400 Bad Request\r\n\r\n", response);
+        }
+
+        [Test]
+        public void ConnectionRequestWithBareLineFeedInAField ()
+        {
+            CheckValidConnectionRequest (validRequest.Replace ("Host: localhost\r\n", "Host: localhost\r\nX-Test: a\nb\r\n"));
+        }
+
+        [Test]
+        public void ConnectionRequestWithNoEndIsBufferedWithoutLimit ()
+        {
+            var harness = Harness ();
+            harness.SendBytes (Encoding.ASCII.GetBytes ("GET / HTTP/1.1\r\nX-Long: " + new string ('a', 20000)));
+            harness.Server.Update ();
+            Assert.AreEqual (0, harness.ReceiveBytes ().Length);
+            Assert.IsFalse (harness.Stream.HalfClosed);
+        }
+
+        [Test]
+        public void OriginWithACommaRefused ()
+        {
+            var response = CheckInvalidConnectionRequest (RequestFrom ("http://a.example, http://b.example"));
+            Assert.AreEqual ("HTTP/1.1 403 Forbidden\r\n\r\n" +
+                "Connections from http://a.example,http://b.example are not allowed. Add the origin to the server's allowed origins.", response);
+        }
+
+        [Test]
+        public void UpgradeAndFirstFrameInOneRead ()
+        {
+            var harness = Harness ();
+            var frame = Frame.Binary (Google.Protobuf.MessageExtensions.ToByteArray (MessageHarness.ConnectionRequest (2)), new byte[] { 1, 2, 3, 4 });
+            harness.SendBytes (Encoding.ASCII.GetBytes (validRequest).Concat (frame.ToBytes ()).ToArray ());
+            harness.Server.Update ();
+            harness.Server.Update ();
+            var bytes = harness.ReceiveBytes ();
+            StringAssert.StartsWith (validResponse, Encoding.ASCII.GetString (bytes));
+            Assert.AreEqual (1, harness.Server.Clients.Count ());
+        }
     }
 }
