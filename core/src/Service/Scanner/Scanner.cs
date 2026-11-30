@@ -17,21 +17,25 @@ namespace KRPC.Service.Scanner
         /// Find all service signatures from all loaded assemblies.
         /// </summary>
         /// <remarks>
-        /// The first problem throws. Throws an exception if the KRPC service is not available.
+        /// Throws an exception for the first problem the scan finds, or if the KRPC service is not
+        /// available.
         /// </remarks>
         public static IDictionary<string, ServiceSignature> GetServices ()
         {
-            return GetServices (null);
+            var errors = new List<ScanError> ();
+            var services = GetServices (errors);
+            if (errors.Count > 0)
+                throw new ServiceException (errors [0].ToString ());
+            return services;
         }
 
         /// <summary>
         /// Find all service signatures from all loaded assemblies.
         /// </summary>
         /// <remarks>
-        /// With an error list, each error is added to it, and the member with the error is left
-        /// out, along with every member that uses it. Without a warning list, warnings are
-        /// errors. Without an error list, the first problem throws. Throws an exception if the
-        /// KRPC service is not available.
+        /// Each error is added to the error list, and the member with the error is left out,
+        /// along with every member that uses it. Without a warning list, warnings are errors.
+        /// Throws an exception if the KRPC service is not available.
         /// </remarks>
         internal static IDictionary<string, ServiceSignature> GetServices (IList<ScanError> errors, IList<string> warnings = null)
         {
@@ -546,9 +550,7 @@ namespace KRPC.Service.Scanner
 
         static void HandleError (IList<ScanError> errors, string service, string className, Exception exn)
         {
-            if (errors == null)
-                throw exn;
-            errors.Add (new ScanError (service, className, exn.Message));
+            HandleError (errors, service, className, exn.Message);
         }
 
         /// <summary>

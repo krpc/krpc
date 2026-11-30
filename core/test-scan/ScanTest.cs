@@ -77,5 +77,12 @@ namespace KRPC.Test.Scan
             Assert.IsFalse (services ["DefaultValues"].Procedures.ContainsKey (procedure));
             AssertError ("DefaultValues", message);
         }
+
+        [Test]
+        public void FirstErrorThrowsWithoutAnErrorList ()
+        {
+            var exn = Assert.Throws<ServiceException> (() => KRPC.Service.Scanner.Scanner.GetServices ());
+            Assert.AreEqual (errors [0].ToString (), exn.Message);
+        }
     }
 }
