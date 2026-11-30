@@ -147,7 +147,6 @@
     <Compile Include="Server\WebSockets\HandshakeException.cs" />
     <Compile Include="Server\WebSockets\Header.cs" />
     <Compile Include="Server\WebSockets\HttpRequest.cs" />
-    <Compile Include="Server\WebSockets\HttpResponse.cs" />
     <Compile Include="Server\WebSockets\MalformedHttpRequestException.cs" />
     <Compile Include="Server\WebSockets\OpCode.cs" />
     <Compile Include="Server\WebSockets\Server.cs" />

@@ -168,8 +168,8 @@ namespace KRPC.Server.WebSockets
                 return;
             var origin = string.Join (",", values);
             if (!allowedOrigins.Allows (origin))
-                throw new HandshakeException (HttpResponse.CreateForbidden (
-                    "Connections from " + origin + " are not allowed. Add the origin to the server's allowed origins."));
+                throw ConnectionRequest.Refuse (403,
+                    "Connections from " + origin + " are not allowed. Add the origin to the server's allowed origins.");
         }
 
         int Upgrade (byte[] data, int offset, int length)
