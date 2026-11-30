@@ -16,11 +16,11 @@ namespace KRPC.Server.HTTP
         const string ErrorSchema = "#/components/schemas/Error";
 
         /// <summary>
-        /// The server URL in the document, as JSON, which a response replaces with the URL the
-        /// request reached the server at. A tool given the document as a file sends its calls
+        /// The placeholder for the server URL in the document, which a response replaces with
+        /// the URL the request reached the server at. A tool given the document as a file sends its calls
         /// to that URL.
         /// </summary>
-        public const string ServerUrl = "\"%SERVER%\"";
+        public const string ServerUrl = "%SERVER%";
 
         public static string Document (Schema.KRPC.Services services, IEnumerable<Route> routes, string version)
         {
@@ -45,7 +45,7 @@ namespace KRPC.Server.HTTP
                     "title", "kRPC",
                     "version", version ?? string.Empty,
                     "description", "Calls the procedures of a kRPC server over HTTP, with JSON bodies."),
-                "servers", new List<object> { Routes.Entries ("url", "%SERVER%") },
+                "servers", new List<object> { Routes.Entries ("url", ServerUrl) },
                 "tags", services.Services_.Select (x => (object)Routes.Entries (
                     "name", x.Name, "description", Text (x.Documentation, "summary"))).ToList (),
                 "paths", paths,
@@ -81,9 +81,7 @@ namespace KRPC.Server.HTTP
                     var parameter = procedure.Parameters [entry.Value];
                     var schema = TypeSchema (parameter.Type);
                     var description = route.Setter ? "The new value." : Text (procedure.Documentation, "param", parameter.Name);
-                    if (description.Length > 0)
-                        schema = Describe (schema, description);
-                    properties.Add (Entry (entry.Key, schema));
+                    properties.Add (Entry (entry.Key, Describe (schema, description)));
                     if (!parameter.HasDefaultValue)
                         required.Add (entry.Key);
                 }
@@ -95,12 +93,8 @@ namespace KRPC.Server.HTTP
                     "content", Content (body))));
             }
             var result = Routes.Entries ("type", "object");
-            var returnType = procedure.ReturnType;
-            if (returnType != null && returnType.Code != TypeCode.None) {
-                var value = TypeSchema (returnType);
-                var returns = Text (procedure.Documentation, "returns");
-                if (returns.Length > 0)
-                    value = Describe (value, returns);
+            if (Routes.ReturnsValue (procedure)) {
+                var value = Describe (TypeSchema (procedure.ReturnType), Text (procedure.Documentation, "returns"));
                 result.Add (Entry ("properties", Routes.Entries ("value", value)));
                 result.Add (Entry ("required", new List<object> { "value" }));
             }
@@ -123,12 +117,18 @@ namespace KRPC.Server.HTTP
             return new KeyValuePair<string, object> (key, value);
         }
 
-        // A reference takes no sibling keywords in OpenAPI 3.0, so it is described through allOf
+        // A description, if there is one
         static List<KeyValuePair<string, object>> Describe (List<KeyValuePair<string, object>> schema, string description)
+        {
+            return description.Length == 0 ? schema : Annotate (schema, "description", description);
+        }
+
+        // A reference takes no sibling keywords in OpenAPI 3.0, so it is annotated through allOf
+        static List<KeyValuePair<string, object>> Annotate (List<KeyValuePair<string, object>> schema, string key, object value)
         {
             if (schema.Any (x => x.Key == "$ref"))
                 schema = Routes.Entries ("allOf", new List<object> { schema });
-            schema.Add (Entry ("description", description));
+            schema.Add (Entry (key, value));
             return schema;
         }
 
@@ -160,24 +160,19 @@ namespace KRPC.Server.HTTP
             var names = Routes.Entries ("type", "string", "enum",
                 enumeration.Values.Select (x => (object)Naming.SnakeCase (x.Name)).ToList ());
             var schema = enumeration.Flags ? Routes.Entries ("type", "array", "items", names, "uniqueItems", true) : names;
-            var summary = Text (enumeration.Documentation, "summary");
-            return summary.Length > 0 ? Describe (schema, summary) : schema;
+            return Describe (schema, Text (enumeration.Documentation, "summary"));
         }
 
         static List<KeyValuePair<string, object>> StructureSchema (Schema.KRPC.Struct structure)
         {
-            var properties = structure.Fields.Select (x => {
-                var schema = TypeSchema (x.Type);
-                var summary = Text (x.Documentation, "summary");
-                return Entry (Naming.SnakeCase (x.Name), summary.Length > 0 ? Describe (schema, summary) : schema);
-            }).ToList ();
+            var properties = structure.Fields.Select (x =>
+                Entry (Naming.SnakeCase (x.Name), Describe (TypeSchema (x.Type), Text (x.Documentation, "summary")))).ToList ();
             var result = Routes.Entries (
                 "type", "object",
                 "properties", properties,
                 "required", structure.Fields.Select (x => (object)Naming.SnakeCase (x.Name)).ToList (),
                 "additionalProperties", false);
-            var description = Text (structure.Documentation, "summary");
-            return description.Length > 0 ? Describe (result, description) : result;
+            return Describe (result, Text (structure.Documentation, "summary"));
         }
 
         /// <summary>
@@ -248,12 +243,7 @@ namespace KRPC.Server.HTTP
                 schema = Routes.Entries ();
                 break;
             }
-            if (type.Nullable) {
-                if (schema.Any (x => x.Key == "$ref"))
-                    schema = Routes.Entries ("allOf", new List<object> { schema });
-                schema.Add (Entry ("nullable", true));
-            }
-            return schema;
+            return type.Nullable ? Annotate (schema, "nullable", true) : schema;
         }
 
         // OpenAPI 3.0 has one schema for the items of an array, so the items of a tuple may be

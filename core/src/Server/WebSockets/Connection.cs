@@ -217,15 +217,17 @@ namespace KRPC.Server.WebSockets
                 if (!frame.Header.IsControl && fragmentsPayload.Length > int.MaxValue - frame.Payload.Length)
                     throw Fail (Frame.Close (1009, "Message is too large"), "message is too large");
 
+                // The op code of the frame, or of the message for a fragment after the first
+                var opCode = frame.Header.OpCode;
+                if (opCode == OpCode.Continue)
+                    opCode = fragmentsOpCode;
+
                 // Partial payload received
                 if (frame.IsPartial) {
                     // Check that partially received text frames are valid UTF8
-                    if (frame.Header.OpCode == OpCode.Text || (frame.Header.OpCode == OpCode.Continue && fragmentsOpCode == OpCode.Text)) {
+                    if (opCode == OpCode.Text) {
                         fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
-                        var fragmentsLength = (int)fragmentsPayload.Length;
-                        int truncatedCharLength;
-                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, fragmentsLength - fragmentsVerifiedPosition, out truncatedCharLength))
-                            throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
+                        CheckFragmentsUTF8 ();
                         fragmentsPayload.SetLength (fragmentsPayload.Length - frame.Payload.Length);
                     }
                     return read;
@@ -233,11 +235,6 @@ namespace KRPC.Server.WebSockets
 
                 if (!frame.Header.IsControl && frame.Header.OpCode != OpCode.Continue && !frame.Header.FinalFragment)
                     fragmentsOpCode = frame.Header.OpCode;
-
-                // Get the op code for the frame, or Binary if the frame is a fragment of a message
-                var opCode = frame.Header.OpCode;
-                if (frame.Header.OpCode == OpCode.Continue)
-                    opCode = fragmentsOpCode;
 
                 // Handle fragmented non-control frames
                 byte[] payload = null;
@@ -279,11 +276,7 @@ namespace KRPC.Server.WebSockets
                             throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
                         throw Fail (Frame.Close (1003, "Text frames are not permitted"), "text frames are not permitted");
                     } else if (fragmentsPayload.Length > 0) {
-                        var fragmentsLength = (int)fragmentsPayload.Length;
-                        int truncatedCharLength;
-                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, fragmentsLength - fragmentsVerifiedPosition, out truncatedCharLength))
-                            throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
-                        fragmentsVerifiedPosition = fragmentsLength - truncatedCharLength;
+                        fragmentsVerifiedPosition = CheckFragmentsUTF8 ();
                     }
                 } else if (opCode == OpCode.Ping) {
                     // Send pong with copy of ping's payload
@@ -296,6 +289,19 @@ namespace KRPC.Server.WebSockets
         }
 
         /// <summary>
+        /// Check that the fragments of a text message are valid UTF-8, but for a character cut
+        /// off at their end. Returns the position up to which they are valid.
+        /// </summary>
+        int CheckFragmentsUTF8 ()
+        {
+            var length = (int)fragmentsPayload.Length;
+            int truncatedCharLength;
+            if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, length - fragmentsVerifiedPosition, out truncatedCharLength))
+                throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
+            return length - truncatedCharLength;
+        }
+
+        /// <summary>
         /// Answer a close frame from the client, then end the connection.
         /// </summary>
         ClientDisconnectedException Closed (Frame frame)
@@ -305,7 +311,7 @@ namespace KRPC.Server.WebSockets
                 return new ClientDisconnectedException ("WebSockets connection closed by the client");
             if (frame.Header.Length >= 2) {
                 // Get status code from frame
-                var status = BitConverter.ToUInt16 (new [] { frame.Payload [1], frame.Payload [0] }, 0);
+                var status = frame.Payload [0] << 8 | frame.Payload [1];
                 if (status < 1000 || status == 1004 || status == 1005 || status == 1006 || status == 1014 || (1015 <= status && status <= 2999))
                     return Fail (Frame.Close (1002), "invalid close status code");
                 if (status < 5000) {

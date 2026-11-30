@@ -136,9 +136,7 @@ namespace KRPC.Server.HTTP
             try {
                 client.Stream.Write (data);
             } catch (ServerException e) {
-                Logger.WriteLine ("HTTP: failed to send to " + client.Address + ": " + e.Message, Logger.Severity.Debug);
-                slots.Clear ();
-                ended = true;
+                Failed ("to", e);
             }
         }
 
@@ -206,10 +204,16 @@ namespace KRPC.Server.HTTP
                     }
                 }
             } catch (ServerException e) {
-                Logger.WriteLine ("HTTP: failed to send a response to " + client.Address + ": " + e.Message, Logger.Severity.Debug);
-                slots.Clear ();
-                ended = true;
+                Failed ("a response to", e);
             }
+        }
+
+        // A failed send ends the connection
+        void Failed (string what, ServerException e)
+        {
+            Logger.WriteLine ("HTTP: failed to send " + what + " " + client.Address + ": " + e.Message, Logger.Severity.Debug);
+            slots.Clear ();
+            ended = true;
         }
     }
 }

@@ -37,6 +37,12 @@ namespace KRPC.Server.HTTP
 
         static readonly ByteString absent = ByteString.CopyFrom (new byte [] { 0 });
 
+        // The key of an enumeration or struct, its service and name
+        static string Key (Type type)
+        {
+            return type.Service + "." + type.Name;
+        }
+
         public Codec (Schema.KRPC.Services services)
         {
             foreach (var service in services.Services_) {
@@ -217,7 +223,7 @@ namespace KRPC.Server.HTTP
         void WriteStruct (CodedOutputStream stream, object value, Type type, string what)
         {
             var fields = ToObject (value, what);
-            var definition = structs [type.Service + "." + type.Name];
+            var definition = structs [Key (type)];
             var names = definition.Fields.Select (x => Naming.SnakeCase (x.Name)).ToList ();
             foreach (var key in fields.Keys)
                 if (!names.Contains (key))
@@ -352,7 +358,7 @@ namespace KRPC.Server.HTTP
         // An enumeration value is its name, and a flags value a list of names
         int ToEnumeration (object value, Type type, string what)
         {
-            var definition = enumerations [type.Service + "." + type.Name];
+            var definition = enumerations [Key (type)];
             if (!definition.Flags)
                 return EnumerationValue (definition, ToString (value, what), what);
             var result = 0;
@@ -399,7 +405,7 @@ namespace KRPC.Server.HTTP
             case TypeCode.Enumeration:
                 return FromEnumeration (stream.ReadSInt32 (), type);
             case TypeCode.Struct:
-                var definition = structs [type.Service + "." + type.Name];
+                var definition = structs [Key (type)];
                 var items = Schema.KRPC.Tuple.Parser.ParseFrom (value).Items;
                 var fields = new List<KeyValuePair<string, object>> ();
                 for (int i = 0; i < definition.Fields.Count; i++) {
@@ -440,7 +446,7 @@ namespace KRPC.Server.HTTP
 
         object FromEnumeration (int value, Type type)
         {
-            var definition = enumerations [type.Service + "." + type.Name];
+            var definition = enumerations [Key (type)];
             if (!definition.Flags) {
                 foreach (var entry in definition.Values)
                     if (entry.Value == value)
@@ -474,7 +480,7 @@ namespace KRPC.Server.HTTP
         static InvalidOperationException NoName (int value, Type type)
         {
             return new InvalidOperationException (
-                type.Service + "." + type.Name + " has no name for " + value.ToString (CultureInfo.InvariantCulture));
+                Key (type) + " has no name for " + value.ToString (CultureInfo.InvariantCulture));
         }
     }
 }

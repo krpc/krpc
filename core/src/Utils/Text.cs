@@ -15,7 +15,10 @@ namespace KRPC.Utils
         const byte FOUR_BYTE_MASK = 0xf8;
         const byte FOUR_BYTE_HEAD = 0xf0;
 
-        static readonly UTF8Encoding strictEncoding = new UTF8Encoding (false, true);
+        /// <summary>
+        /// UTF-8 that throws on an invalid byte sequence, and writes no byte order mark.
+        /// </summary>
+        internal static readonly UTF8Encoding StrictUTF8 = new UTF8Encoding (false, true);
 
         /// <summary>
         /// Returns true if the given data is a valid UTF8 string.
@@ -23,7 +26,7 @@ namespace KRPC.Utils
         public static bool IsValidUTF8 (byte[] data, int index, int count)
         {
             try {
-                strictEncoding.GetCharCount (data, index, count);
+                StrictUTF8.GetCharCount (data, index, count);
                 return true;
             } catch (DecoderFallbackException) {
                 return false;

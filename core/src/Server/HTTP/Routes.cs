@@ -57,8 +57,7 @@ namespace KRPC.Server.HTTP
         {
             if (procedure.Internal)
                 return null;
-            if (procedure.ReturnType != null && procedure.ReturnType.Code != Schema.KRPC.Type.Types.TypeCode.None &&
-                !Codec.Supported (procedure.ReturnType))
+            if (ReturnsValue (procedure) && !Codec.Supported (procedure.ReturnType))
                 return null;
             if (procedure.Parameters.Any (x => !Codec.Supported (x.Type)))
                 return null;
@@ -76,6 +75,14 @@ namespace KRPC.Server.HTTP
             for (int i = instance ? 1 : 0; i < procedure.Parameters.Count; i++)
                 route.Parameters [setter ? "value" : Naming.SnakeCase (procedure.Parameters [i].Name)] = i;
             return route;
+        }
+
+        /// <summary>
+        /// Whether the procedure returns a value.
+        /// </summary>
+        public static bool ReturnsValue (Schema.KRPC.Procedure procedure)
+        {
+            return procedure.ReturnType != null && procedure.ReturnType.Code != Schema.KRPC.Type.Types.TypeCode.None;
         }
 
         /// <summary>
@@ -113,8 +120,10 @@ namespace KRPC.Server.HTTP
         {
             var methods = Lookup (path, out id);
             Route route;
-            if (!methods.TryGetValue (method, out route))
-                throw new RequestException (405, path + " takes " + Methods (methods)) { Allow = Methods (methods) };
+            if (!methods.TryGetValue (method, out route)) {
+                var allowed = Methods (methods);
+                throw new RequestException (405, path + " takes " + allowed) { Allow = allowed };
+            }
             return route;
         }
 

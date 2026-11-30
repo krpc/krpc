@@ -237,7 +237,7 @@ namespace KRPC.Server.HTTP
                 Render (route, response, out status, out body);
             } catch (System.Exception e) {
                 status = 500;
-                body = ErrorBody (string.Empty, string.Empty, "Failed to encode the result: " + e.Message, string.Empty);
+                body = ErrorBody ("Failed to encode the result: " + e.Message);
             }
             connection.Complete (slot, BuildResponse (status, body, slot));
         }
@@ -267,7 +267,7 @@ namespace KRPC.Server.HTTP
                 } catch (System.Exception e) {
                     // An unexpected exception fails the request, and leaves the server's update to run on
                     Logger.WriteLine ("HTTP: " + e, Logger.Severity.Error);
-                    var body = ErrorBody (string.Empty, string.Empty, "Failed to handle the request: " + e.Message, string.Empty);
+                    var body = ErrorBody ("Failed to handle the request: " + e.Message);
                     connection.Complete (slot, BuildResponse (500, body, slot));
                 }
             }
@@ -292,7 +292,7 @@ namespace KRPC.Server.HTTP
                     throw new RequestException (405, path + " takes GET") { Allow = "GET" };
                 // The root is a health check, with an empty body
                 var body = path == "/" ? null :
-                    definitions.OpenApi.Replace (OpenApi.ServerUrl, Json.Write ("http://" + host));
+                    definitions.OpenApi.Replace (Json.Write (OpenApi.ServerUrl), Json.Write ("http://" + host));
                 connection.Complete (slot, BuildResponse (200, body, slot));
                 return;
             }
@@ -386,7 +386,7 @@ namespace KRPC.Server.HTTP
                 throw new RequestException (415, "The body must have the content type application/json");
             string text;
             try {
-                text = new UTF8Encoding (false, true).GetString (request.Body);
+                text = Text.StrictUTF8.GetString (request.Body);
             } catch (ArgumentException) {
                 throw new RequestException (400, "The body is not valid UTF-8");
             }
@@ -436,11 +436,10 @@ namespace KRPC.Server.HTTP
             }
             var result = response.Results [0].ToProtobufMessage ();
             status = 200;
-            var returnType = route.Procedure.ReturnType;
-            if (returnType == null || returnType.Code == Schema.KRPC.Type.Types.TypeCode.None)
+            if (!Routes.ReturnsValue (route.Procedure))
                 body = "{}";
             else
-                body = Json.Write (Routes.Entries ("value", result.IsNull ? null : definitions.Codec.Decode (result.Value, returnType)));
+                body = Json.Write (Routes.Entries ("value", result.IsNull ? null : definitions.Codec.Decode (result.Value, route.Procedure.ReturnType)));
         }
 
         static int Status (ErrorCategory category)
@@ -457,6 +456,12 @@ namespace KRPC.Server.HTTP
             }
         }
 
+        // An error raised by the server, in place of a procedure
+        static string ErrorBody (string description)
+        {
+            return ErrorBody (string.Empty, string.Empty, description, string.Empty);
+        }
+
         static string ErrorBody (string service, string name, string description, string stackTrace)
         {
             return Json.Write (Routes.Entries ("error", Routes.Entries (
@@ -468,7 +473,7 @@ namespace KRPC.Server.HTTP
 
         static byte[] BuildResponse (RequestException exception, Connection.Slot slot)
         {
-            var body = ErrorBody (string.Empty, string.Empty, exception.Message, string.Empty);
+            var body = ErrorBody (exception.Message);
             List<KeyValuePair<string, string>> headers = null;
             if (exception.Allow != null)
                 headers = new List<KeyValuePair<string, string>> { new KeyValuePair<string, string> ("Allow", exception.Allow) };

@@ -100,11 +100,10 @@ namespace KRPC.Server.WebSockets
         {
             if (message == null)
                 message = string.Empty;
-            var statusBytes = BitConverter.GetBytes (status);
             var messageBytes = System.Text.Encoding.UTF8.GetBytes (message);
-            var payload = new byte [statusBytes.Length + messageBytes.Length];
-            payload [0] = statusBytes [1];
-            payload [1] = statusBytes [0];
+            var payload = new byte [2 + messageBytes.Length];
+            payload [0] = (byte)(status >> 8);
+            payload [1] = (byte)status;
             Array.Copy (messageBytes, 0, payload, 2, messageBytes.Length);
             return new Frame (OpCode.Close, payload);
         }
