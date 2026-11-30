@@ -736,20 +736,22 @@ namespace KRPC.Server.Message
         /// </summary>
         public void Flush ()
         {
-            if (unsent.Length > 0)
-                TrySend ();
+            TrySend ();
         }
 
         bool TryWrite (IMessage message, bool holdBack = false)
         {
+            long unsentLength;
             try {
-                lock (outputLock)
+                lock (outputLock) {
                     Write (message);
+                    unsentLength = unsent.Length;
+                }
             } catch (ServerException e) {
                 WriteFailed (e);
                 return false;
             }
-            if (holdBack && unsent.Length < MaxHeldBackBytes)
+            if (holdBack && unsentLength < MaxHeldBackBytes)
                 return true;
             return TrySend ();
         }
