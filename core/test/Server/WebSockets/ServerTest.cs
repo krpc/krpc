@@ -282,6 +282,50 @@ namespace KRPC.Test.Server.WebSockets
             Assert.AreEqual (5, client.Stream.Read ().Id);
         }
 
+        // Send a frame's bytes in two parts, so that the server reads a partial frame
+        static void SendInParts (MessageHarness harness, IClient<IMessageStream> client, Frame frame, int split)
+        {
+            var bytes = frame.ToBytes ();
+            harness.SendBytes (bytes.Take (split).ToArray ());
+            Assert.IsFalse (client.Stream.DataAvailable);
+            harness.SendBytes (bytes.Skip (split).ToArray ());
+        }
+
+        static Frame Fragment (OpCode opCode, byte[] payload, bool final)
+        {
+            var frame = new Frame (opCode, payload);
+            frame.Header.FinalFragment = final;
+            frame.Header.MaskingKey = new byte[] { 1, 2, 3, 4 };
+            return frame;
+        }
+
+        [Test]
+        public void TextFragmentsSplitInACharacter ()
+        {
+            var harness = Harness ();
+            harness.Upgrade ();
+            var client = harness.Handshake ();
+            // The euro sign, E2 82 AC, split between two fragments and read in parts
+            var first = Fragment (OpCode.Text, new byte[] { 0x61, 0x62, 0xe2, 0x82 }, false);
+            SendInParts (harness, client, first, first.ToBytes ().Length - 2);
+            var second = Fragment (OpCode.Continue, new byte[] { 0xac, 0x63 }, true);
+            SendInParts (harness, client, second, second.ToBytes ().Length - 1);
+            Assert.IsFalse (client.Stream.DataAvailable);
+            Assert.AreEqual (Frame.Close (1003, "Text frames are not permitted").ToBytes (), harness.ReceiveBytes ());
+        }
+
+        [Test]
+        public void MalformedTextFragmentReadInParts ()
+        {
+            var harness = Harness ();
+            harness.Upgrade ();
+            var client = harness.Handshake ();
+            var first = Fragment (OpCode.Text, new byte[] { 0x61, 0xff, 0x62, 0x63 }, false);
+            SendInParts (harness, client, first, first.ToBytes ().Length - 2);
+            Assert.IsFalse (client.Stream.DataAvailable);
+            Assert.AreEqual (Frame.Close (1007, "Malformed UTF8 string").ToBytes (), harness.ReceiveBytes ());
+        }
+
         [Test]
         public void StalledFragmentedMessageEndsTheConnection ()
         {
