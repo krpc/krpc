@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Builds everything, and runs the full headless test suite and the docs link check locally.
+"""Runs the gates from a clean output tree, and the docs link check, locally.
 
-The build starts from a clean output tree, so its log shows every warning, and
-every test runs. Pass --expunge to also discard the downloaded toolchains.
+tools/gates.py --clean builds everything, checks the build log is clean, and
+runs every test with no cached results. Pass --expunge to also discard the
+downloaded toolchains.
 """
 
 import argparse
+import sys
 
 import lib
 
@@ -25,15 +27,9 @@ def main():
     if arguments.expunge:
         lib.banner("Expunging the Bazel output base")
         lib.run("bazel", "clean", "--expunge")
-    else:
-        lib.banner("Cleaning the Bazel output tree")
-        lib.run("bazel", "clean")
 
-    lib.banner("Building everything")
-    lib.run("bazel", "build", "//...")
-
-    lib.banner("Running the test suite and the link check")
-    lib.run("bazel", "test", "--nocache_test_results", "//:test", "//doc:linkcheck")
+    lib.banner("Running the gates and the link check")
+    lib.run(sys.executable, "tools/gates.py", "--clean", "//doc:linkcheck")
 
     lib.banner("Done")
     print("Next: tools/release/30-tag.py")
