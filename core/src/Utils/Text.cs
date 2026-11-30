@@ -15,14 +15,15 @@ namespace KRPC.Utils
         const byte FOUR_BYTE_MASK = 0xf8;
         const byte FOUR_BYTE_HEAD = 0xf0;
 
+        static readonly UTF8Encoding strictEncoding = new UTF8Encoding (false, true);
+
         /// <summary>
         /// Returns true if the given data is a valid UTF8 string.
         /// </summary>
         public static bool IsValidUTF8 (byte[] data, int index, int count)
         {
             try {
-                Encoding encoding = new UTF8Encoding (true, true);
-                encoding.GetCharCount (data, index, count);
+                strictEncoding.GetCharCount (data, index, count);
                 return true;
             } catch (DecoderFallbackException) {
                 return false;
@@ -30,11 +31,13 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Returns true if the given data is valid, but possible truncated, UTF8 string.
-        /// If true, sets <paramref name="length"/> to the number of bytes at the end of the array that are a valid, but truncated UTF8 character/
+        /// Returns true if the given data is a valid, but possibly truncated, UTF8 string.
+        /// Sets <paramref name="length"/> to the number of bytes at the end of the data that are
+        /// a valid, but truncated UTF8 character, or zero if the last character is complete.
         /// </summary>
-        public static bool IsValidTruncatedUTF8 (byte[] data, int index, int count, ref int length)
+        public static bool IsValidTruncatedUTF8 (byte[] data, int index, int count, out int length)
         {
+            length = 0;
             if (count == 0)
                 return true;
             int continuationBytes = 0;

@@ -9,20 +9,19 @@ namespace KRPC.Utils
         readonly double w;
 
         readonly Stopwatch timer;
-        long lastUpdate;
+        double lastUpdate;
 
-        public ExponentialMovingAverage (double meanLifetime = 1d)
+        public ExponentialMovingAverage (double meanLifetime)
         {
-            value = 0d;
             w = meanLifetime;
             timer = Stopwatch.StartNew ();
-            lastUpdate = timer.ElapsedTicks;
+            lastUpdate = timer.ElapsedSeconds ();
         }
 
         public float Update (float newValue)
         {
-            var time = timer.ElapsedTicks;
-            var timeDiff = (time - lastUpdate) / (double)Stopwatch.Frequency;
+            var time = timer.ElapsedSeconds ();
+            var timeDiff = time - lastUpdate;
             lastUpdate = time;
             var alpha = 1d - Math.Exp (-timeDiff / w);
             value = alpha * newValue + (1d - alpha) * value;
@@ -32,7 +31,7 @@ namespace KRPC.Utils
         public void Reset ()
         {
             value = 0d;
-            lastUpdate = timer.ElapsedTicks;
+            lastUpdate = timer.ElapsedSeconds ();
         }
 
         public float Value {

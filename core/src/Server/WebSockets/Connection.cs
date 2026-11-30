@@ -222,8 +222,9 @@ namespace KRPC.Server.WebSockets
                     // Check that partially received text frames are valid UTF8
                     if (frame.Header.OpCode == OpCode.Text || (frame.Header.OpCode == OpCode.Continue && fragmentsOpCode == OpCode.Text)) {
                         fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
-                        int truncatedCharLength = 0;
-                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, (int)fragmentsPayload.Length - fragmentsVerifiedPosition, ref truncatedCharLength))
+                        var fragmentsLength = (int)fragmentsPayload.Length;
+                        int truncatedCharLength;
+                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, fragmentsLength - fragmentsVerifiedPosition, out truncatedCharLength))
                             throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
                         fragmentsPayload.SetLength (fragmentsPayload.Length - frame.Payload.Length);
                     }
@@ -278,10 +279,11 @@ namespace KRPC.Server.WebSockets
                             throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
                         throw Fail (Frame.Close (1003, "Text frames are not permitted"), "text frames are not permitted");
                     } else if (fragmentsPayload.Length > 0) {
-                        int truncatedCharLength = 0;
-                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, (int)fragmentsPayload.Length - fragmentsVerifiedPosition, ref truncatedCharLength))
+                        var fragmentsLength = (int)fragmentsPayload.Length;
+                        int truncatedCharLength;
+                        if (!Text.IsValidTruncatedUTF8 (fragmentsPayload.GetBuffer (), fragmentsVerifiedPosition, fragmentsLength - fragmentsVerifiedPosition, out truncatedCharLength))
                             throw Fail (Frame.Close (1007, "Malformed UTF8 string"), "malformed UTF8 string");
-                        fragmentsVerifiedPosition = (int)fragmentsPayload.Length - truncatedCharLength;
+                        fragmentsVerifiedPosition = fragmentsLength - truncatedCharLength;
                     }
                 } else if (opCode == OpCode.Ping) {
                     // Send pong with copy of ping's payload

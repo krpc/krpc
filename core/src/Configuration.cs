@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Linq;
 using KRPC.Server;
 using KRPC.Utils;
-using Logger = KRPC.Utils.Logger;
 
 namespace KRPC
 {

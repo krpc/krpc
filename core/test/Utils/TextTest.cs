@@ -32,16 +32,16 @@ namespace KRPC.Test.Utils
         [Test]
         public void CompleteIsValidTruncated ()
         {
-            int length = 0;
-            Assert.IsTrue (Text.IsValidTruncatedUTF8 (euro, 0, euro.Length, ref length));
+            int length;
+            Assert.IsTrue (Text.IsValidTruncatedUTF8 (euro, 0, euro.Length, out length));
             Assert.AreEqual (0, length);
         }
 
         [Test]
         public void EmptyIsValidTruncated ()
         {
-            int length = 0;
-            Assert.IsTrue (Text.IsValidTruncatedUTF8 (euro, 0, 0, ref length));
+            int length;
+            Assert.IsTrue (Text.IsValidTruncatedUTF8 (euro, 0, 0, out length));
             Assert.AreEqual (0, length);
         }
 
@@ -49,8 +49,8 @@ namespace KRPC.Test.Utils
         public void TruncatedCharacter ()
         {
             for (var cut = 1; cut <= 2; cut++) {
-                int length = 0;
-                Assert.IsTrue (Text.IsValidTruncatedUTF8 (euro, 0, euro.Length - cut, ref length));
+                int length;
+                Assert.IsTrue (Text.IsValidTruncatedUTF8 (euro, 0, euro.Length - cut, out length));
                 Assert.AreEqual (3 - cut, length);
             }
         }
@@ -59,32 +59,32 @@ namespace KRPC.Test.Utils
         public void InvalidBeforeTruncatedCharacter ()
         {
             var data = new byte [] { 0xff, 0xe2, 0x82 };
-            int length = 0;
-            Assert.IsFalse (Text.IsValidTruncatedUTF8 (data, 0, data.Length, ref length));
+            int length;
+            Assert.IsFalse (Text.IsValidTruncatedUTF8 (data, 0, data.Length, out length));
         }
 
         [Test]
         public void TooManyContinuationBytes ()
         {
             var data = new byte [] { 0x61, 0xc3, 0xa9, 0xa9 };
-            int length = 0;
-            Assert.IsFalse (Text.IsValidTruncatedUTF8 (data, 0, data.Length, ref length));
+            int length;
+            Assert.IsFalse (Text.IsValidTruncatedUTF8 (data, 0, data.Length, out length));
         }
 
         [Test]
         public void OnlyContinuationBytes ()
         {
             var data = new byte [] { 0x82, 0xac };
-            int length = 0;
-            Assert.IsFalse (Text.IsValidTruncatedUTF8 (data, 0, data.Length, ref length));
+            int length;
+            Assert.IsFalse (Text.IsValidTruncatedUTF8 (data, 0, data.Length, out length));
         }
 
         [Test]
         public void AboveMaximumCodePoint ()
         {
             var data = new byte [] { 0x61, 0xf4, 0x90 };
-            int length = 0;
-            Assert.IsFalse (Text.IsValidTruncatedUTF8 (data, 0, data.Length, ref length));
+            int length;
+            Assert.IsFalse (Text.IsValidTruncatedUTF8 (data, 0, data.Length, out length));
         }
     }
 }

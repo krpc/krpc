@@ -8,40 +8,25 @@ namespace KRPC.Utils
     /// </summary>
     public static class Logger
     {
-        static string format = "[kRPC] {1:G} - {2}";
-        static bool enabled = true;
-        static Severity level = Severity.Info;
-
         /// <summary>
         /// Format string for log messages, given the time, the severity and the message. The
         /// default leaves out the time, which the game's log adds.
         /// </summary>
-        public static string Format {
-            get { return format; }
-            set { format = value; }
-        }
+        public static string Format { get; set; } = "[kRPC] {1:G} - {2}";
 
         /// <summary>
         /// Whether logging is enabled.
         /// </summary>
-        public static bool Enabled {
-            get { return enabled; }
-            set { enabled = value; }
-        }
+        public static bool Enabled { get; set; } = true;
 
         /// <summary>
         /// Severity of messages to output.
         /// </summary>
-        public static Severity Level {
-            get { return level; }
-            set { level = value; }
-        }
+        public static Severity Level { get; set; } = Severity.Info;
 
         /// <summary>
         /// Log message severity.
         /// </summary>
-        [Flags]
-        [Serializable]
         public enum Severity
         {
             /// <summary>
@@ -63,8 +48,8 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Delegate that performs the actual log output. Defaults to Console.WriteLine.
-        /// Replace this in the KSP plugin entry point to route through UnityEngine.Debug.
+        /// Delegate that writes a formatted message to the log. Defaults to Console.WriteLine. A
+        /// game's server replaces it to write to the game's log.
         /// </summary>
         public static Action<string, Severity> Writer { get; set; } =
             (msg, _) => Console.WriteLine (msg);
@@ -75,7 +60,7 @@ namespace KRPC.Utils
         public static void WriteLine (string message, Severity severity = Severity.Info)
         {
             if (ShouldLog (severity))
-                Writer (string.Format (CultureInfo.InvariantCulture, format, DateTime.Now, severity, message), severity);
+                Writer (string.Format (CultureInfo.InvariantCulture, Format, DateTime.Now, severity, message), severity);
         }
 
         /// <summary>
