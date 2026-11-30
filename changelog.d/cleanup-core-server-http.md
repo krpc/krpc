@@ -8,6 +8,7 @@
   - Close an HTTP connection only when its `Connection` field holds the `close` token
   - Refuse a repeated set element or dictionary key in an HTTP call
   - Answer a WebSockets close frame with a one-byte payload with status 1002
+  - Read a large WebSockets frame that arrives in many pieces without re-reading it each time
 
 ## experimental/ksa
 
@@ -19,3 +20,4 @@
   - Close an HTTP connection only when its `Connection` field holds the `close` token
   - Refuse a repeated set element or dictionary key in an HTTP call
   - Answer a WebSockets close frame with a one-byte payload with status 1002
+  - Read a large WebSockets frame that arrives in many pieces without re-reading it each time

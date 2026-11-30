@@ -154,7 +154,7 @@ namespace KRPC.Server.WebSockets
                 }
                 offset += frame.Length;
                 if (frame.IsPartial)
-                    discardRemaining = (long)frame.Header.Length - frame.Payload.Length;
+                    discardRemaining = (long)frame.Header.Length - frame.ReceivedLength;
             }
             return offset;
         }
@@ -216,9 +216,10 @@ namespace KRPC.Server.WebSockets
                 if (frame.IsPartial) {
                     // Check that partially received text frames are valid UTF8
                     if (opCode == OpCode.Text) {
-                        fragmentsPayload.Write (frame.Payload, 0, frame.Payload.Length);
+                        var received = frame.ReceivedPayload ();
+                        fragmentsPayload.Write (received, 0, received.Length);
                         CheckFragmentsUTF8 ();
-                        fragmentsPayload.SetLength (fragmentsPayload.Length - frame.Payload.Length);
+                        fragmentsPayload.SetLength (fragmentsPayload.Length - received.Length);
                     }
                     return read;
                 }
@@ -264,7 +265,7 @@ namespace KRPC.Server.WebSockets
                 throw Fail (Frame.Close (1002), "message fragment received out of order");
             if (frame.Header.OpCode != OpCode.Continue && !frame.Header.IsControl && fragmentsOpCode != OpCode.Close)
                 throw Fail (Frame.Close (1002), "message start fragment received out of order");
-            if (!frame.Header.IsControl && fragmentsPayload.Length > int.MaxValue - frame.Payload.Length)
+            if (!frame.Header.IsControl && fragmentsPayload.Length > int.MaxValue - frame.ReceivedLength)
                 throw Fail (Frame.Close (1009, "Message is too large"), "message is too large");
         }
 

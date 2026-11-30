@@ -6,7 +6,19 @@ namespace KRPC.Server.WebSockets
     {
         public Header Header { get; private set; }
 
+        /// <summary>
+        /// The payload, unmasked, or null for a partial frame.
+        /// </summary>
         public byte[] Payload { get; private set; }
+
+        /// <summary>
+        /// The number of payload bytes received.
+        /// </summary>
+        public int ReceivedLength { get; private set; }
+
+        // The data a partial frame was read from, and the position of its payload in it
+        byte[] data;
+        int payloadIndex;
 
         public byte[] MaskedPayload {
             get {
@@ -29,19 +41,18 @@ namespace KRPC.Server.WebSockets
         /// Length of the frame, its header and payload, in bytes.
         /// </summary>
         public int Length {
-            get { return Header.HeaderLength + Payload.Length; }
+            get { return Header.HeaderLength + ReceivedLength; }
         }
 
-        public Frame (OpCode opCode)
+        public Frame (OpCode opCode) : this (opCode, new byte[0])
         {
-            Header = new Header (opCode, 0);
-            Payload = new byte[0];
         }
 
         public Frame (OpCode opCode, byte[] payload)
         {
             Header = new Header (opCode, (ulong)payload.Length);
             Payload = payload;
+            ReceivedLength = payload.Length;
         }
 
         Frame ()
@@ -69,20 +80,40 @@ namespace KRPC.Server.WebSockets
             // A frame must fit in one buffer along with its header
             if (frame.Header.Length > (ulong)(int.MaxValue - headerLength))
                 throw new FramingException (1009, "Frame is too large");
-            if (frame.Header.Length == 0)
+            if (frame.Header.Length == 0) {
                 frame.Payload = new byte[0];
-            else {
-                // See if the payload has been partially received
-                frame.IsPartial = (count < (int)frame.Header.Length);
-                // Payload must be masked
-                if (!frame.Header.Masked)
-                    throw new FramingException (1002, "Payload is not masked");
-                // Unmask the payload
-                frame.Payload = new byte [count < (int)frame.Header.Length ? count : (int)frame.Header.Length];
-                for (int i = 0; i < frame.Payload.Length; i++)
-                    frame.Payload [i] = (byte)(data [index + i] ^ frame.Header.MaskingKey [i % 4]);
+                return frame;
+            }
+            if (!frame.Header.Masked)
+                throw new FramingException (1002, "Payload is not masked");
+            frame.IsPartial = count < (int)frame.Header.Length;
+            frame.ReceivedLength = frame.IsPartial ? count : (int)frame.Header.Length;
+            // A partial frame is read again as more of it arrives, so its payload is unmasked
+            // only on request
+            if (frame.IsPartial) {
+                frame.data = data;
+                frame.payloadIndex = index;
+            } else {
+                frame.Payload = Unmask (data, index, frame.ReceivedLength, frame.Header.MaskingKey);
             }
             return frame;
+        }
+
+        /// <summary>
+        /// The payload of a partial frame received so far, unmasked. Read it before the data
+        /// the frame was read from changes.
+        /// </summary>
+        public byte[] ReceivedPayload ()
+        {
+            return Unmask (data, payloadIndex, ReceivedLength, Header.MaskingKey);
+        }
+
+        static byte[] Unmask (byte[] data, int index, int count, byte[] maskingKey)
+        {
+            var payload = new byte [count];
+            for (int i = 0; i < count; i++)
+                payload [i] = (byte)(data [index + i] ^ maskingKey [i % 4]);
+            return payload;
         }
 
         /// <summary>
