@@ -62,16 +62,13 @@ namespace KRPC.Server.WebSockets
 
         protected override void Write (IMessage message)
         {
-            // The stream's reader thread can write a pong or a close frame as it reads
-            lock (OutputLock) {
-                // No frame before the upgrade, where the client reads HTTP, or after a close frame
-                if (!upgraded || closeSent)
-                    return;
-                var size = message.CalculateSize ();
-                var header = new Header (OpCode.Binary, (ulong)size).ToBytes ();
-                Output.Write (header, 0, header.Length);
-                message.WriteTo (Output);
-            }
+            // No frame before the upgrade, where the client reads HTTP, or after a close frame
+            if (!upgraded || closeSent)
+                return;
+            var size = message.CalculateSize ();
+            var header = new Header (OpCode.Binary, (ulong)size).ToBytes ();
+            Output.Write (header, 0, header.Length);
+            message.WriteTo (Output);
         }
 
         protected override void HalfClose ()

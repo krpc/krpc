@@ -84,7 +84,6 @@ namespace KRPC.Server.Message
         {
             server = messageServer;
             Client = client;
-            Output = new OutputStream (this);
             var stream = client.Stream as IReaderThreadStream;
             if (stream != null)
                 stream.Received = ReadAheadOnReader;
@@ -111,7 +110,9 @@ namespace KRPC.Server.Message
         /// Where a subclass writes the bytes of a message. They are sent once the message is
         /// written, or with the responses after it when the client has more requests queued.
         /// </summary>
-        protected System.IO.Stream Output { get; private set; }
+        protected System.IO.Stream Output {
+            get { return unsent; }
+        }
 
         /// <summary>
         /// Held while writing to <see cref="Output"/>, and while sending what it holds. A
@@ -135,62 +136,6 @@ namespace KRPC.Server.Message
                 } finally {
                     unsent.SetLength (0);
                 }
-            }
-        }
-
-        sealed class OutputStream : System.IO.Stream
-        {
-            readonly Connection connection;
-
-            public OutputStream (Connection outputConnection)
-            {
-                connection = outputConnection;
-            }
-
-            public override void Write (byte[] buffer, int offset, int count)
-            {
-                lock (connection.outputLock)
-                    connection.unsent.Write (buffer, offset, count);
-            }
-
-            public override void Flush ()
-            {
-            }
-
-            public override bool CanRead {
-                get { return false; }
-            }
-
-            public override bool CanSeek {
-                get { return false; }
-            }
-
-            public override bool CanWrite {
-                get { return true; }
-            }
-
-            public override long Length {
-                get { throw new NotSupportedException (); }
-            }
-
-            public override long Position {
-                get { throw new NotSupportedException (); }
-                set { throw new NotSupportedException (); }
-            }
-
-            public override int Read (byte[] buffer, int offset, int count)
-            {
-                throw new NotSupportedException ();
-            }
-
-            public override long Seek (long offset, System.IO.SeekOrigin origin)
-            {
-                throw new NotSupportedException ();
-            }
-
-            public override void SetLength (long value)
-            {
-                throw new NotSupportedException ();
             }
         }
 
@@ -219,7 +164,7 @@ namespace KRPC.Server.Message
         protected abstract int Read (ref SchemaMessage message, byte[] data, int length);
 
         /// <summary>
-        /// Write a message.
+        /// Write a message to <see cref="Output"/>. Called with <see cref="OutputLock"/> held.
         /// </summary>
         protected abstract void Write (IMessage message);
 
@@ -789,7 +734,8 @@ namespace KRPC.Server.Message
         bool TryWrite (IMessage message, bool holdBack = false)
         {
             try {
-                Write (message);
+                lock (outputLock)
+                    Write (message);
             } catch (ServerException e) {
                 Logger.WriteLine ("Failed to write to " + Label + ": " + e.Message, Logger.Severity.Warning);
                 lock (receiveLock)
