@@ -59,6 +59,15 @@ namespace KRPC.Test.Service
             Assert.IsTrue (TypeUtils.IsAValidType (type));
         }
 
+        [Test]
+        public void SerializeNullableType ()
+        {
+            var spec = TypeSpec.Create (typeof(TestService.TestClass), true, null, null);
+            Assert.AreEqual (
+                "{\"code\":\"CLASS\",\"service\":\"TestService\",\"name\":\"TestClass\",\"nullable\":true}",
+                JsonSerializer.Serialize (TypeUtils.SerializeType (spec)));
+        }
+
         [TestCase (typeof(TestService.TestEnumWithoutAttribute))]
         [TestCase (typeof(TestService))]
         [TestCase (typeof(IDictionary<double,string>))]
@@ -628,6 +637,16 @@ namespace KRPC.Test.Service
 
         [TestCase ("{\"code\":\"STRING\"}", typeof(string))]
         [TestCase ("{\"code\":\"SINT64\"}", typeof(long))]
+        [TestCase ("{\"code\":\"DOUBLE\"}", typeof(double))]
+        [TestCase ("{\"code\":\"FLOAT\"}", typeof(float))]
+        [TestCase ("{\"code\":\"SINT32\"}", typeof(int))]
+        [TestCase ("{\"code\":\"UINT32\"}", typeof(uint))]
+        [TestCase ("{\"code\":\"UINT64\"}", typeof(ulong))]
+        [TestCase ("{\"code\":\"BOOL\"}", typeof(bool))]
+        [TestCase ("{\"code\":\"BYTES\"}", typeof(byte[]))]
+        [TestCase ("{\"code\":\"SINT32\",\"nullable\":true}", typeof(int?))]
+        [TestCase ("{\"code\":\"LIST\",\"types\":[{\"code\":\"DOUBLE\",\"nullable\":true}]}",
+                   typeof(IList<double?>))]
         [TestCase ("{\"code\":\"STREAM\"}", typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase ("{\"code\":\"PROCEDURE_CALL\"}", typeof(global::KRPC.Service.Messages.ProcedureCall))]
         [TestCase ("{\"code\":\"SERVICES\"}", typeof(global::KRPC.Service.Messages.Services))]
