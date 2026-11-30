@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using KRPC.Schema.KRPC;
-using KRPC.Utils;
+using KRPC.Service;
 using NUnit.Framework;
 
-namespace KRPC.Test.Utils
+namespace KRPC.Test.Service
 {
     [TestFixture]
-    public class DocumentationExtentionsTest
+    public class DocumentationExtensionsTest
     {
         static readonly System.Type cls = typeof(TestDocumentedClass);
         static readonly System.Type staticClass = typeof(TestDocumentedStaticClass);
@@ -39,73 +39,73 @@ namespace KRPC.Test.Utils
         static object[] GetDocumentationNameCases = {
             new object[] {
                 cls,
-                "T:KRPC.Test.Utils.TestDocumentedClass"
+                "T:KRPC.Test.Service.TestDocumentedClass"
             },
             new object[] {
                 staticClass,
-                "T:KRPC.Test.Utils.TestDocumentedStaticClass"
+                "T:KRPC.Test.Service.TestDocumentedStaticClass"
             },
             new object[] {
                 method,
-                "M:KRPC.Test.Utils.TestDocumentedClass.Method"
+                "M:KRPC.Test.Service.TestDocumentedClass.Method"
             },
             new object[] {
                 staticMethod,
-                "M:KRPC.Test.Utils.TestDocumentedClass.StaticMethod"
+                "M:KRPC.Test.Service.TestDocumentedClass.StaticMethod"
             },
             new object[] {
                 property,
-                "P:KRPC.Test.Utils.TestDocumentedClass.Property"
+                "P:KRPC.Test.Service.TestDocumentedClass.Property"
             },
             new object[] {
                 staticProperty,
-                "P:KRPC.Test.Utils.TestDocumentedClass.StaticProperty"
+                "P:KRPC.Test.Service.TestDocumentedClass.StaticProperty"
             },
             new object[] {
                 methodArguments,
-                "M:KRPC.Test.Utils.TestDocumentedClass.MethodArguments(" +
+                "M:KRPC.Test.Service.TestDocumentedClass.MethodArguments(" +
                 "System.Int32,System.String,System.Tuple{System.Int32,System.Single,System.String}," +
-                "KRPC.Schema.KRPC.Response,KRPC.Test.Utils.TestDocumentedClass.NestedClass)"
+                "KRPC.Schema.KRPC.Response,KRPC.Test.Service.TestDocumentedClass.NestedClass)"
             },
             new object[] {
                 nestedClass,
-                "T:KRPC.Test.Utils.TestDocumentedClass.NestedClass"
+                "T:KRPC.Test.Service.TestDocumentedClass.NestedClass"
             },
             new object[] {
                 nestedClassMethod,
-                "M:KRPC.Test.Utils.TestDocumentedClass.NestedClass.Method"
+                "M:KRPC.Test.Service.TestDocumentedClass.NestedClass.Method"
             },
             new object[] {
                 childMethod,
-                "M:KRPC.Test.Utils.TestDocumentedChildClass.ChildMethod"
+                "M:KRPC.Test.Service.TestDocumentedChildClass.ChildMethod"
             },
             new object[] {
                 childStaticMethod,
-                "M:KRPC.Test.Utils.TestDocumentedChildClass.ChildStaticMethod"
+                "M:KRPC.Test.Service.TestDocumentedChildClass.ChildStaticMethod"
             },
             new object[] {
                 childProperty,
-                "P:KRPC.Test.Utils.TestDocumentedChildClass.ChildProperty"
+                "P:KRPC.Test.Service.TestDocumentedChildClass.ChildProperty"
             },
             new object[] {
                 childStaticProperty,
-                "P:KRPC.Test.Utils.TestDocumentedChildClass.ChildStaticProperty"
+                "P:KRPC.Test.Service.TestDocumentedChildClass.ChildStaticProperty"
             },
             new object[] {
                 childGenericMethod,
-                "M:KRPC.Test.Utils.TestDocumentedChildGenericClass`1.ChildGenericMethod"
+                "M:KRPC.Test.Service.TestDocumentedChildGenericClass`1.ChildGenericMethod"
             },
             new object[] {
                 childGenericStaticMethod,
-                "M:KRPC.Test.Utils.TestDocumentedChildGenericClass`1.ChildGenericStaticMethod"
+                "M:KRPC.Test.Service.TestDocumentedChildGenericClass`1.ChildGenericStaticMethod"
             },
             new object[] {
                 childGenericProperty,
-                "P:KRPC.Test.Utils.TestDocumentedChildGenericClass`1.ChildGenericProperty"
+                "P:KRPC.Test.Service.TestDocumentedChildGenericClass`1.ChildGenericProperty"
             },
             new object[] {
                 childGenericStaticProperty,
-                "P:KRPC.Test.Utils.TestDocumentedChildGenericClass`1.ChildGenericStaticProperty"
+                "P:KRPC.Test.Service.TestDocumentedChildGenericClass`1.ChildGenericStaticProperty"
             }
         };
         #pragma warning restore 0414
@@ -192,7 +192,7 @@ namespace KRPC.Test.Utils
             },
             new object[] {
                 crefDocumentation,
-                "<doc>\n<summary>Foo <see cref=\"T:KRPC.Test.Utils.TestDocumentedClass.NestedClass\" /> bar.</summary>\n</doc>"
+                "<doc>\n<summary>Foo <see cref=\"T:KRPC.Test.Service.TestDocumentedClass.NestedClass\" /> bar.</summary>\n</doc>"
             }
         };
         #pragma warning restore 0414

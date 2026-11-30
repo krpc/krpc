@@ -85,6 +85,7 @@
     <Compile Include="Service\BrokenProceduresTest.cs" />
     <Compile Include="Service\ClassMethodHandlerTest.cs" />
     <Compile Include="Service\ClassStaticMethodHandlerTest.cs" />
+    <Compile Include="Service\DocumentationExtensionsTest.cs" />
     <Compile Include="Service\DocumentationUtilsTest.cs" />
     <Compile Include="Service\EnumerationsTest.cs" />
     <Compile Include="Service\EventStreamTest.cs" />
@@ -118,7 +119,6 @@
     <Compile Include="TestingTools.cs" />
     <Compile Include="Utils\AccessorTest.cs" />
     <Compile Include="Utils\DictionaryExtensionsTest.cs" />
-    <Compile Include="Utils\DocumentationExtensionsTest.cs" />
     <Compile Include="Utils\EquatableTest.cs" />
     <Compile Include="Utils\HashTest.cs" />
     <Compile Include="Utils\MemberBinderTest.cs" />

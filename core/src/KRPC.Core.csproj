@@ -160,6 +160,7 @@
     <Compile Include="Service\ClassMethodHandler.cs" />
     <Compile Include="Service\ClassStaticMethodHandler.cs" />
     <Compile Include="Service\DocumentationException.cs" />
+    <Compile Include="Service\DocumentationExtensions.cs" />
     <Compile Include="Service\DocumentationUtils.cs" />
     <Compile Include="Service\Enumerations.cs" />
     <Compile Include="Service\ErrorCategory.cs" />
@@ -260,7 +261,6 @@
     <Compile Include="Utils\Accessor.cs" />
     <Compile Include="Utils\AssemblyExtensions.cs" />
     <Compile Include="Utils\DictionaryExtensions.cs" />
-    <Compile Include="Utils\DocumentationExtensions.cs" />
     <Compile Include="Utils\Equatable.cs" />
     <Compile Include="Utils\ExponentialMovingAverage.cs" />
     <Compile Include="Utils\Field.cs" />
