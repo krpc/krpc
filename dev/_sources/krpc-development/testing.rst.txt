@@ -63,6 +63,22 @@ Useful options for ``bazel test`` are:
 * ``--test_output=all`` prints the log of every test, not just the failed ones.
 * ``--test_output=streamed`` runs the tests one at a time and prints their output as it comes.
 
+Gates
+-----
+
+Run the gates before opening a pull request:
+
+.. code-block:: bash
+
+   tools/gates.py
+
+The script builds every target, and fails if the build log holds anything other than progress
+messages, such as a compiler warning. It then runs ``//:test``. The last line is the verdict,
+naming the commit it ran on.
+
+Bazel prints an action's warnings only when the action runs, so a cached action hides them.
+``--clean`` starts from an empty output tree and runs every test, as the release does.
+
 Conformance Tests
 -----------------
 

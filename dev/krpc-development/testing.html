@@ -646,6 +646,18 @@ generator template, rewrite them and review the diff:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">--test_output=streamed</span></code> runs the tests one at a time and prints their output as it comes.</p></li>
 </ul>
 </section>
+<section id="gates">
+<h2>Gates<a class="headerlink" href="#gates" title="Link to this heading">#</a></h2>
+<p>Run the gates before opening a pull request:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tools/gates.py
+</pre></div>
+</div>
+<p>The script builds every target, and fails if the build log holds anything other than progress
+messages, such as a compiler warning. It then runs <code class="docutils literal notranslate"><span class="pre">//:test</span></code>. The last line is the verdict,
+naming the commit it ran on.</p>
+<p>Bazel prints an action’s warnings only when the action runs, so a cached action hides them.
+<code class="docutils literal notranslate"><span class="pre">--clean</span></code> starts from an empty output tree and runs every test, as the release does.</p>
+</section>
 <section id="conformance-tests">
 <h2>Conformance Tests<a class="headerlink" href="#conformance-tests" title="Link to this heading">#</a></h2>
 <p>The conformance tests in <code class="docutils literal notranslate"><span class="pre">client/conformance/</span></code> check every client library against the
@@ -805,6 +817,7 @@ for KSA examples use them too, with their own manifest and setups.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-without-the-game">Tests without the Game</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gates">Gates</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conformance-tests">Conformance Tests</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-in-the-game">Tests in the Game</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-examples-in-the-game">Documentation Examples in the Game</a></li>
