@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -325,11 +324,8 @@ namespace KRPC.Service.Scanner
         /// </summary>
         internal static void CheckTypes (ServiceSignature service, IList<string> errors)
         {
-            var types = service.Classes.Values.Select (x => new { x.Name, x.FullyQualifiedName, x.Id, Types = (IDictionary)service.Classes })
-                .Concat (service.Enumerations.Values.Select (x => new { x.Name, x.FullyQualifiedName, x.Id, Types = (IDictionary)service.Enumerations }))
-                .Concat (service.Structs.Values.Select (x => new { x.Name, x.FullyQualifiedName, x.Id, Types = (IDictionary)service.Structs }))
-                .Concat (service.Exceptions.Values.Select (x => new { x.Name, x.FullyQualifiedName, x.Id, Types = (IDictionary)service.Exceptions }))
-                .ToList ();
+            var types = service.Classes.Values.Concat<TypeSignature> (service.Enumerations.Values)
+                .Concat (service.Structs.Values).Concat (service.Exceptions.Values).ToList ();
             var context = "service " + service.Name;
             var removed = new HashSet<string> ();
             foreach (var type in types.Where (x => string.Equals (x.Name, service.Name, StringComparison.OrdinalIgnoreCase)).OrderBy (x => x.Name, StringComparer.Ordinal)) {
@@ -355,8 +351,17 @@ namespace KRPC.Service.Scanner
                     removed.UnionWith (names);
                 }
             }
-            foreach (var type in types.Where (x => removed.Contains (x.FullyQualifiedName)))
-                type.Types.Remove (type.Name);
+            RemoveTypes (service.Classes, removed);
+            RemoveTypes (service.Enumerations, removed);
+            RemoveTypes (service.Structs, removed);
+            RemoveTypes (service.Exceptions, removed);
+        }
+
+        // Leave out the types with the given fully qualified names
+        static void RemoveTypes<T> (IDictionary<string, T> types, ICollection<string> removed) where T : TypeSignature
+        {
+            foreach (var type in types.Values.Where (x => removed.Contains (x.FullyQualifiedName)).ToList ())
+                types.Remove (type.Name);
         }
 
         /// <summary>
@@ -371,9 +376,9 @@ namespace KRPC.Service.Scanner
             do {
                 var available = new HashSet<Type> ();
                 foreach (var service in services.Values) {
-                    available.UnionWith (service.Classes.Values.Select (x => x.UnderlyingType));
-                    available.UnionWith (service.Enumerations.Values.Select (x => x.UnderlyingType));
-                    available.UnionWith (service.Structs.Values.Select (x => x.UnderlyingType));
+                    var types = service.Classes.Values.Concat<TypeSignature> (service.Enumerations.Values)
+                        .Concat (service.Structs.Values);
+                    available.UnionWith (types.Select (x => x.UnderlyingType));
                 }
                 removed = false;
                 foreach (var service in services.Values.OrderBy (x => x.Name, StringComparer.Ordinal)) {

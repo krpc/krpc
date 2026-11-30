@@ -304,21 +304,21 @@ namespace KRPC.Test.Service
         public void ValueAndFieldNamesShared ()
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature ("TestNames", 1);
-            service.Enumerations ["E"] = new global::KRPC.Service.Scanner.EnumerationSignature (
-                "TestNames", "E", typeof(TestService.TestEnum), new [] {
-                    new global::KRPC.Service.Scanner.EnumerationValueSignature ("TestNames", "E", "Foo", 0, string.Empty, false, string.Empty),
-                    new global::KRPC.Service.Scanner.EnumerationValueSignature ("TestNames", "E", "FOO", 1, string.Empty, false, string.Empty)
-                }, string.Empty, false, string.Empty);
-            service.Structs ["S"] = new global::KRPC.Service.Scanner.StructSignature (
-                "TestNames", "S", typeof(TestService.TestStruct), new [] {
-                    new global::KRPC.Service.Scanner.StructFieldSignature ("TestNames", "S", "Bar", null, string.Empty, false, string.Empty),
-                    new global::KRPC.Service.Scanner.StructFieldSignature ("TestNames", "S", "BAR", null, string.Empty, false, string.Empty)
-                }, string.Empty, false, string.Empty);
+            service.Enumerations ["TestEnum"] = new global::KRPC.Service.Scanner.EnumerationSignature (
+                "TestNames", typeof(TestService.TestEnum), new [] {
+                    new global::KRPC.Service.Scanner.EnumerationValueSignature ("TestNames", "TestEnum", "Foo", 0, string.Empty, false, string.Empty),
+                    new global::KRPC.Service.Scanner.EnumerationValueSignature ("TestNames", "TestEnum", "FOO", 1, string.Empty, false, string.Empty)
+                });
+            service.Structs ["TestStruct"] = new global::KRPC.Service.Scanner.StructSignature (
+                "TestNames", typeof(TestService.TestStruct), new [] {
+                    new global::KRPC.Service.Scanner.StructFieldSignature ("TestNames", "TestStruct", "Bar", null, string.Empty, false, string.Empty),
+                    new global::KRPC.Service.Scanner.StructFieldSignature ("TestNames", "TestStruct", "BAR", null, string.Empty, false, string.Empty)
+                });
             var errors = new List<string> ();
             global::KRPC.Service.Scanner.Scanner.CheckMemberNames (service, errors);
             Assert.AreEqual (new [] {
-                "In service TestNames: Values TestNames.E.FOO, TestNames.E.Foo share the name FOO, compared case-insensitively",
-                "In service TestNames: Fields TestNames.S.BAR, TestNames.S.Bar share the name BAR, compared case-insensitively"
+                "In service TestNames: Values TestNames.TestEnum.FOO, TestNames.TestEnum.Foo share the name FOO, compared case-insensitively",
+                "In service TestNames: Fields TestNames.TestStruct.BAR, TestNames.TestStruct.Bar share the name BAR, compared case-insensitively"
             }, errors.ToArray ());
             CollectionAssert.IsEmpty (service.Enumerations);
             CollectionAssert.IsEmpty (service.Structs);
