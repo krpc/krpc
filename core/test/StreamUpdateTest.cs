@@ -34,10 +34,9 @@ namespace KRPC.Test
 
             public override void UpdateInternal ()
             {
-                var result = new ProcedureResult ();
-                result.Spec = TypeSpec.Create (typeof (int));
-                result.Value = value;
-                Result = result;
+                Changed |= !Result.HasValue;
+                Result.Spec = TypeSpec.Create (typeof (int));
+                Result.Value = value;
             }
         }
 
@@ -55,10 +54,9 @@ namespace KRPC.Test
             public override void UpdateInternal ()
             {
                 Runs++;
-                var result = new ProcedureResult ();
-                result.Spec = TypeSpec.Create (typeof (int));
-                result.Value = Runs;
-                Result = result;
+                Result.Spec = TypeSpec.Create (typeof (int));
+                Result.Value = Runs;
+                Changed = true;
             }
         }
 

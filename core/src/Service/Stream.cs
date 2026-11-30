@@ -31,19 +31,8 @@ namespace KRPC.Service
         /// <summary>
         /// The value of the stream.
         /// </summary>
-        public virtual ProcedureResult Result {
+        public ProcedureResult Result {
             get { return StreamResult.Result; }
-            set {
-                if (ReferenceEquals(value, null))
-                    throw new ArgumentNullException ("Result");
-                if (value.HasValue) {
-                    var encoded = Encode (value);
-                    Changed |= !StreamResult.Result.HasValue || !Equals (encoded, StreamResult.Result.EncodedValue);
-                } else {
-                    Changed |= value.HasError;
-                }
-                StreamResult.Result = value;
-            }
         }
 
         /// <summary>
