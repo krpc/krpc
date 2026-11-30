@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Linq;
 using System.Reflection;
 using KRPC.Service.Messages;
@@ -69,45 +68,29 @@ namespace KRPC.Service
 
         public ServiceSignature GetServiceSignature (ProcedureCall call)
         {
-            string service = call.Service;
-            if (call.ServiceId > 0)
-                service = GetServiceNameById (call.ServiceId);
-            ServiceSignature serviceSignature;
-            if (!Signatures.TryGetValue (service, out serviceSignature))
-                throw new RPCException ("Service \"" + service + "\" not found", ErrorCategory.NotFound);
-            return serviceSignature;
+            ServiceSignature signature;
+            if (call.ServiceId > 0) {
+                if (!ServicesById.TryGetValue (call.ServiceId, out signature))
+                    throw new RPCException ("Service with id " + call.ServiceId + " not found", ErrorCategory.NotFound);
+            } else if (!Signatures.TryGetValue (call.Service, out signature)) {
+                throw new RPCException ("Service \"" + call.Service + "\" not found", ErrorCategory.NotFound);
+            }
+            return signature;
         }
 
         public ProcedureSignature GetProcedureSignature (ProcedureCall call)
         {
-            var serviceSignature = GetServiceSignature (call);
-            var service = serviceSignature.Name;
-            string procedure = call.Procedure;
-            if (call.ProcedureId > 0)
-                procedure = GetProcedureNameById (service, call.ProcedureId);
-            ProcedureSignature procedureSignature;
-            if (!serviceSignature.Procedures.TryGetValue (procedure, out procedureSignature))
-                throw new RPCException ("Procedure \"" + procedure + "\" not found, in service \"" + service + "\"", ErrorCategory.NotFound);
-            return procedureSignature;
-        }
-
-        string GetServiceNameById (uint id)
-        {
-            ServiceSignature sig;
-            if (!ServicesById.TryGetValue (id, out sig))
-                throw new RPCException ("Service with id " + id + " not found", ErrorCategory.NotFound);
-            return sig.Name;
-        }
-
-        string GetProcedureNameById (string service, uint procedureId)
-        {
-            IDictionary<uint, ProcedureSignature> procedures;
-            if (!ProceduresById.TryGetValue (service, out procedures))
-                throw new RPCException ("Service \"" + service + "\" not found", ErrorCategory.NotFound);
-            ProcedureSignature sig;
-            if (!procedures.TryGetValue (procedureId, out sig))
-                throw new RPCException ("Procedure with id " + procedureId + " not found", ErrorCategory.NotFound);
-            return sig.Name;
+            var service = GetServiceSignature (call);
+            ProcedureSignature signature;
+            if (call.ProcedureId > 0) {
+                if (!ProceduresById [service.Name].TryGetValue (call.ProcedureId, out signature))
+                    throw new RPCException ("Procedure with id " + call.ProcedureId + " not found", ErrorCategory.NotFound);
+            } else if (!service.Procedures.TryGetValue (call.Procedure, out signature)) {
+                throw new RPCException (
+                    "Procedure \"" + call.Procedure + "\" not found, in service \"" + service.Name + "\"",
+                    ErrorCategory.NotFound);
+            }
+            return signature;
         }
 
         Type GetMappedExceptionType (Type exnType)
@@ -122,9 +105,7 @@ namespace KRPC.Service
         /// </summary>
         public IList<Type> GetExceptionTypes (string service, string name)
         {
-            ServiceSignature signature;
-            if (!Signatures.TryGetValue (service, out signature))
-                throw new KRPC.ArgumentException ("Service \"" + service + "\" not found");
+            var signature = GetServiceSignature (service);
             ExceptionSignature exception;
             if (!signature.Exceptions.TryGetValue (name, out exception))
                 throw new KRPC.ArgumentException (
@@ -154,6 +135,17 @@ namespace KRPC.Service
                 .Where (x => x.Value == type && x.Key != type)
                 .Select (x => x.Key));
             return types;
+        }
+
+        /// <summary>
+        /// The service with the given name. Throws an exception if there is none.
+        /// </summary>
+        public ServiceSignature GetServiceSignature (string service)
+        {
+            ServiceSignature signature;
+            if (!Signatures.TryGetValue (service, out signature))
+                throw new KRPC.ArgumentException ("Service \"" + service + "\" not found");
+            return signature;
         }
 
         /// <summary>
@@ -291,11 +283,8 @@ namespace KRPC.Service
 
         static System.Exception NullArgumentException (ProcedureSignature procedure, int position)
         {
-            var parameter = procedure.Parameters [position];
             return new KRPC.NullReferenceException (
-                "Incorrect argument type for parameter " + parameter.Name + " in " +
-                procedure.FullyQualifiedName + ". " +
-                "Expected an argument of type " + parameter.Spec.Type + ", got null");
+                IncorrectArgumentType (procedure, procedure.Parameters [position]) + "null");
         }
 
         /// <summary>
@@ -423,16 +412,7 @@ namespace KRPC.Service
             {
                 var position = argument.Position;
                 var value = argument.Value;
-                var parameter = procedure.Parameters[(int)position];
-                var type = parameter.Spec.Type;
-                if (value != null && !type.IsInstanceOfType (value))
-                    throw ArgumentError (
-                        "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
-                        "Expected an argument of type " + type + ", got " + value.GetType ());
-                if (value == null && !parameter.Spec.Nullable)
-                    throw ArgumentError (
-                        "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
-                        "Expected an argument of type " + type + ", got null");
+                CheckArgument (procedure, procedure.Parameters[(int)position], value);
                 if (hasInstance && position == 0)
                     instanceBuffer = value;
                 else
@@ -449,50 +429,57 @@ namespace KRPC.Service
                 {
                     var parameter = procedure.Parameters[hasInstance ? i + 1 : i];
                     if (!parameter.HasDefaultValue)
-                        throw ArgumentError ("Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName);
+                        throw MissingArgument (procedure, parameter);
                     argumentBuffer[i] = parameter.DefaultValue;
                 }
             }
         }
 
         /// <summary>
-        /// Get the arguments for a procedure handler from a list of argument messages.
+        /// Check the arguments for a procedure from a list of argument messages, in the order
+        /// of its parameters.
         /// </summary>
-        public object[] GetArguments(ProcedureSignature procedure, IList<Argument> arguments)
+        internal void CheckArguments(ProcedureSignature procedure, IList<Argument> arguments)
         {
-            // Get list of supplied argument values and whether they were set
             var numParameters = procedure.Parameters.Count;
             var argumentValues = new object [numParameters];
-            var argumentSet = new BitVector32 (0);
+            int setMask = 0;
             foreach (var argument in arguments) {
                 argumentValues [argument.Position] = argument.Value;
-                argumentSet [1 << (int)argument.Position] = true;
+                setMask |= 1 << (int)argument.Position;
             }
-
-            var mask = BitVector32.CreateMask ();
             for (int i = 0; i < numParameters; i++) {
-                var value = argumentValues [i];
                 var parameter = procedure.Parameters [i];
-                var type = parameter.Spec.Type;
-                if (!argumentSet [mask]) {
-                    // If the argument is not set, set it to the default value
+                if ((setMask & (1 << i)) == 0) {
                     if (!parameter.HasDefaultValue)
-                        throw ArgumentError ("Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName);
-                    argumentValues [i] = parameter.DefaultValue;
-                } else if (value != null && !type.IsInstanceOfType (value)) {
-                    // Check the type of the non-null argument value
-                    throw ArgumentError (
-                        "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
-                        "Expected an argument of type " + type + ", got " + value.GetType ());
-                } else if (value == null && !parameter.Spec.Nullable) {
-                    // Reject a null argument for a parameter that is not nullable
-                    throw ArgumentError (
-                        "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
-                        "Expected an argument of type " + type + ", got null");
+                        throw MissingArgument (procedure, parameter);
+                } else {
+                    CheckArgument (procedure, parameter, argumentValues [i]);
                 }
-                mask = BitVector32.CreateMask (mask);
             }
-            return argumentValues;
+        }
+
+        // Throws an exception if the value is not of the parameter's type, or is a null the
+        // parameter does not allow
+        static void CheckArgument (ProcedureSignature procedure, ParameterSignature parameter, object value)
+        {
+            if (value != null && !parameter.Spec.Type.IsInstanceOfType (value))
+                throw ArgumentError (IncorrectArgumentType (procedure, parameter) + value.GetType ());
+            if (value == null && !parameter.Spec.Nullable)
+                throw ArgumentError (IncorrectArgumentType (procedure, parameter) + "null");
+        }
+
+        // The start of the message for an argument of the wrong type, to which the caller
+        // appends the type it got
+        static string IncorrectArgumentType (ProcedureSignature procedure, ParameterSignature parameter)
+        {
+            return "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
+                "Expected an argument of type " + parameter.Spec.Type + ", got ";
+        }
+
+        static RPCException MissingArgument (ProcedureSignature procedure, ParameterSignature parameter)
+        {
+            return ArgumentError ("Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName);
         }
 
         static RPCException ArgumentError (string message)

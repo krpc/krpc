@@ -1,9 +1,4 @@
 using System;
-using KRPC;
-using KRPC.Server;
-using KRPC.Service;
-using KRPC.Service.Messages;
-using KRPC.Service.Scanner;
 
 namespace KRPC.Service
 {
@@ -14,24 +9,16 @@ namespace KRPC.Service
         Func<bool> continuation;
         // Whether an object that is not loaded, or a procedure not available in the scene, holds
         // the event in place of ending it
-        readonly bool canBeHeld = true;
+        readonly bool canBeHeld;
         bool shouldRemove;
         System.Exception pendingError;
 
-        public EventStream ()
-        {
-            // The first update sends whether the event has fired
-            SetValue (false);
-        }
-
-        public EventStream (Func<bool> eventContinuation) : this ()
+        public EventStream (Func<bool> eventContinuation, bool canBeHeld = true)
         {
             continuation = eventContinuation;
-        }
-
-        public EventStream (Func<bool> eventContinuation, bool canBeHeld) : this (eventContinuation)
-        {
             this.canBeHeld = canBeHeld;
+            // The first update sends whether the event has fired
+            SetValue (false);
         }
 
         public override void UpdateInternal() {
@@ -65,7 +52,11 @@ namespace KRPC.Service
         }
 
         bool HasUnsentFiring {
-            get { return Changed && Result.HasValue && (bool)Result.Value; }
+            get { return Changed && Fired; }
+        }
+
+        bool Fired {
+            get { return Result.HasValue && (bool)Result.Value; }
         }
 
         public void Trigger () {
@@ -87,10 +78,9 @@ namespace KRPC.Service
         }
 
         public override void Sent () {
-            Changed = false;
-            var result = Result;
-            if (result.HasValue && (bool)result.Value)
-                result.Value = false;
+            base.Sent ();
+            if (Fired)
+                Result.Value = false;
         }
     }
 }

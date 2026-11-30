@@ -27,7 +27,7 @@ namespace KRPC.Service
             if (name == "KRPC.HoldTick" || name == "KRPC.NextTick" || name == "KRPC.ReleaseTick")
                 throw new KRPC.InvalidOperationException (name + " cannot be streamed.");
             // Decoded to check them when the stream is added
-            services.GetArguments (procedure, call.Arguments);
+            services.CheckArguments (procedure, call.Arguments);
             continuation = new StreamContinuation (call);
         }
 

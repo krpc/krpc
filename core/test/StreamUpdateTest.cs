@@ -379,7 +379,7 @@ namespace KRPC.Test
         [Test]
         public void AnEventEndedWithoutAFiringSendsStreamRemoved ()
         {
-            var evnt = new EventStream ();
+            var evnt = new EventStream (null);
             var id = Add (evnt);
             evnt.Remove ();
             var update = Update ();
@@ -391,7 +391,7 @@ namespace KRPC.Test
         [Test]
         public void AnEventThatFiresAndEndsSendsTheFiringFirst ()
         {
-            var evnt = new EventStream ();
+            var evnt = new EventStream (null);
             var id = Add (evnt);
             evnt.Trigger ();
             evnt.Remove ();
@@ -420,7 +420,7 @@ namespace KRPC.Test
         [Test]
         public void AnEventSendsThatItHasNotFiredOnItsFirstUpdate ()
         {
-            var id = Add (new EventStream ());
+            var id = Add (new EventStream (null));
             Assert.AreEqual (false, ResultFor (Update (), id).Value);
             Assert.AreEqual (0, Update ().Count);
         }

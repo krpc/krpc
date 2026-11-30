@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using System.Collections.Generic;
 using KRPC.Server;
 using KRPC.Service.Messages;
@@ -37,15 +36,8 @@ namespace KRPC.Service
             }
         }
 
-        public ReadOnlyCollection<ProcedureCallContinuation> Calls {
-            get {
-                if (call != null) {
-                    var tmp = new List<ProcedureCallContinuation>();
-                    tmp.Add(call);
-                    return new ReadOnlyCollection<ProcedureCallContinuation>(tmp);
-                }
-                return new ReadOnlyCollection<ProcedureCallContinuation>(calls);
-            }
+        public IList<ProcedureCallContinuation> Calls {
+            get { return call != null ? new [] { call } : calls; }
         }
 
         /// <summary>
