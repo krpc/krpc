@@ -8,7 +8,7 @@ namespace KRPC.Service.Attributes
     /// rather than through a server-side handle.
     /// </summary>
     [AttributeUsage (AttributeTargets.Struct)]
-    public sealed class KRPCStructAttribute : Attribute
+    public sealed class KRPCStructAttribute : Attribute, ITypeAttribute
     {
         /// <summary>
         /// Name of the service in which the structure is declared.

@@ -6,7 +6,7 @@ namespace KRPC.Service.Attributes
     /// A kRPC class.
     /// </summary>
     [AttributeUsage (AttributeTargets.Class)]
-    public sealed class KRPCClassAttribute : Attribute
+    public sealed class KRPCClassAttribute : Attribute, ITypeAttribute
     {
         /// <summary>
         /// Name of the service in which the class is declared.

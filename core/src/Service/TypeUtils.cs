@@ -236,18 +236,21 @@ namespace KRPC.Service
         /// </summary>
         public static uint GetTypeId (Type type)
         {
-            uint id;
+            return GetId (type.Name, GetTypeAttribute (type).Id);
+        }
+
+        // The attribute of a class, enumeration, structure or exception type
+        static ITypeAttribute GetTypeAttribute (Type type)
+        {
             if (Reflection.HasAttribute<KRPCClassAttribute> (type))
-                id = Reflection.GetAttribute<KRPCClassAttribute> (type).Id;
-            else if (Reflection.HasAttribute<KRPCEnumAttribute> (type))
-                id = Reflection.GetAttribute<KRPCEnumAttribute> (type).Id;
-            else if (Reflection.HasAttribute<KRPCStructAttribute> (type))
-                id = Reflection.GetAttribute<KRPCStructAttribute> (type).Id;
-            else if (Reflection.HasAttribute<KRPCExceptionAttribute> (type))
-                id = Reflection.GetAttribute<KRPCExceptionAttribute> (type).Id;
-            else
-                throw new ArgumentException (type + " is not a kRPC class, enumeration, structure or exception");
-            return GetId (type.Name, id);
+                return Reflection.GetAttribute<KRPCClassAttribute> (type);
+            if (Reflection.HasAttribute<KRPCEnumAttribute> (type))
+                return Reflection.GetAttribute<KRPCEnumAttribute> (type);
+            if (Reflection.HasAttribute<KRPCStructAttribute> (type))
+                return Reflection.GetAttribute<KRPCStructAttribute> (type);
+            if (Reflection.HasAttribute<KRPCExceptionAttribute> (type))
+                return Reflection.GetAttribute<KRPCExceptionAttribute> (type);
+            throw new ArgumentException (type + " is not a kRPC class, enumeration, structure or exception");
         }
 
         /// <summary>
@@ -476,7 +479,7 @@ namespace KRPC.Service
         /// </summary>
         public static string GetClassServiceName (Type type)
         {
-            return Reflection.GetAttribute<KRPCClassAttribute> (type).Service ?? GetServiceName (type.DeclaringType);
+            return GetTypeServiceName (type, Reflection.GetAttribute<KRPCClassAttribute> (type));
         }
 
         /// <summary>
@@ -534,7 +537,7 @@ namespace KRPC.Service
         /// </summary>
         public static string GetEnumServiceName (Type type)
         {
-            return Reflection.GetAttribute<KRPCEnumAttribute> (type).Service ?? GetServiceName (type.DeclaringType);
+            return GetTypeServiceName (type, Reflection.GetAttribute<KRPCEnumAttribute> (type));
         }
 
         /// <summary>
@@ -542,7 +545,7 @@ namespace KRPC.Service
         /// </summary>
         public static string GetStructServiceName (Type type)
         {
-            return Reflection.GetAttribute<KRPCStructAttribute> (type).Service ?? GetServiceName (type.DeclaringType);
+            return GetTypeServiceName (type, Reflection.GetAttribute<KRPCStructAttribute> (type));
         }
 
         /// <summary>
@@ -550,7 +553,17 @@ namespace KRPC.Service
         /// </summary>
         public static string GetExceptionServiceName (Type type)
         {
-            return Reflection.GetAttribute<KRPCExceptionAttribute> (type).Service ?? GetServiceName (type.DeclaringType);
+            return GetTypeServiceName (type, Reflection.GetAttribute<KRPCExceptionAttribute> (type));
+        }
+
+        /// <summary>
+        /// Get the name of the service for a class, enumeration, structure or exception type
+        /// with the given attribute: the service the attribute names, or the one the type is
+        /// declared in.
+        /// </summary>
+        public static string GetTypeServiceName (Type type, ITypeAttribute attribute)
+        {
+            return attribute.Service ?? GetServiceName (type.DeclaringType);
         }
 
         /// <summary>
@@ -662,19 +675,7 @@ namespace KRPC.Service
             ValidateIdentifier (type.Name);
             if (!((type.IsPublic || type.IsNestedPublic) && !type.IsStatic ()))
                 throw new ServiceException ("KRPCClass " + type + " is not public non-static");
-            // If it doesn't have the Service property set, check the class is defined directly inside a KRPCService
-            var declaringType = type.DeclaringType;
-            if (attribute.Service == null && (declaringType == null || !Reflection.HasAttribute<KRPCServiceAttribute> (declaringType)))
-                throw new ServiceException ("KRPCClass " + type + " is not declared inside a KRPCService");
-            // If it does have the Service property set, check the class isn't defined in a KRPCService
-            if (attribute.Service != null) {
-                ValidateIdentifier (attribute.Service);
-                while (declaringType != null) {
-                    if (Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
-                        throw new ServiceException ("KRPCClass " + type + " is declared inside a KRPCService, but has the service name explicitly set");
-                    declaringType = declaringType.DeclaringType;
-                }
-            }
+            ValidateTypePlacement (type, attribute, "KRPCClass", "KRPCClass");
         }
 
         /// <summary>
@@ -700,18 +701,28 @@ namespace KRPC.Service
                 throw new ServiceException ("KRPCEnum " + type + " has underlying type " + Enum.GetUnderlyingType (type) + "; but only int is supported");
             if (Enumerations.IsFlags (type))
                 Enumerations.ValidateFlags (type);
-            // If it doesn't have the Service property set, check the enum is defined directly inside a KRPCService
+            ValidateTypePlacement (type, attribute, "KRPCEnum", "KRPCClass");
+        }
+
+        /// <summary>
+        /// Check the given class, enumeration, structure or exception type is declared inside
+        /// a kRPC service if its attribute does not name the service, and otherwise that the name
+        /// is a valid identifier and the type is not declared inside a kRPC service. The two
+        /// kinds name the attribute in the two messages.
+        /// </summary>
+        static void ValidateTypePlacement (Type type, ITypeAttribute attribute, string kind, string nestedKind)
+        {
             var declaringType = type.DeclaringType;
-            if (attribute.Service == null && (declaringType == null || !Reflection.HasAttribute<KRPCServiceAttribute> (declaringType)))
-                throw new ServiceException ("KRPCEnum " + type + " is not declared inside a KRPCService");
-            // If it does have the Service property set, check the enum isn't defined in a KRPCService
-            if (attribute.Service != null) {
-                ValidateIdentifier (attribute.Service);
-                while (declaringType != null) {
-                    if (Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
-                        throw new ServiceException ("KRPCClass " + type + " is declared inside a KRPCService, but has the service name explicitly set");
-                    declaringType = declaringType.DeclaringType;
-                }
+            if (attribute.Service == null) {
+                if (declaringType == null || !Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
+                    throw new ServiceException (kind + " " + type + " is not declared inside a KRPCService");
+                return;
+            }
+            ValidateIdentifier (attribute.Service);
+            while (declaringType != null) {
+                if (Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
+                    throw new ServiceException (nestedKind + " " + type + " is declared inside a KRPCService, but has the service name explicitly set");
+                declaringType = declaringType.DeclaringType;
             }
         }
 
@@ -735,19 +746,7 @@ namespace KRPC.Service
                 throw new ServiceException ("KRPCStruct " + type + " is not public");
             if (type.IsGenericType)
                 throw new ServiceException ("KRPCStruct " + type + " is generic");
-            // If it doesn't have the Service property set, check the struct is defined directly inside a KRPCService
-            var declaringType = type.DeclaringType;
-            if (attribute.Service == null && (declaringType == null || !Reflection.HasAttribute<KRPCServiceAttribute> (declaringType)))
-                throw new ServiceException ("KRPCStruct " + type + " is not declared inside a KRPCService");
-            // If it does have the Service property set, check the struct isn't defined in a KRPCService
-            if (attribute.Service != null) {
-                ValidateIdentifier (attribute.Service);
-                while (declaringType != null) {
-                    if (Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
-                        throw new ServiceException ("KRPCStruct " + type + " is declared inside a KRPCService, but has the service name explicitly set");
-                    declaringType = declaringType.DeclaringType;
-                }
-            }
+            ValidateTypePlacement (type, attribute, "KRPCStruct", "KRPCStruct");
             ValidateStructFields (type);
         }
 
@@ -973,19 +972,7 @@ namespace KRPC.Service
             ValidateIdentifier (type.Name);
             if (!((type.IsPublic || type.IsNestedPublic) && !type.IsStatic ()))
                 throw new ServiceException ("KRPCException " + type + " is not public non-static");
-            // If it doesn't have the Service property set, check the class is defined directly inside a KRPCService
-            var declaringType = type.DeclaringType;
-            if (attribute.Service == null && (declaringType == null || !Reflection.HasAttribute<KRPCServiceAttribute> (declaringType)))
-                throw new ServiceException ("KRPCException " + type + " is not declared inside a KRPCService");
-            // If it does have the Service property set, check the class isn't defined in a KRPCService
-            if (attribute.Service != null) {
-                ValidateIdentifier (attribute.Service);
-                while (declaringType != null) {
-                    if (Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
-                        throw new ServiceException ("KRPCException " + type + " is declared inside a KRPCService, but has the service name explicitly set");
-                    declaringType = declaringType.DeclaringType;
-                }
-            }
+            ValidateTypePlacement (type, attribute, "KRPCException", "KRPCException");
         }
 
         /// <summary>
