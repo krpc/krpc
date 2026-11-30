@@ -3,6 +3,7 @@
 - Accept a service declared inside a class that is not a service
 - Name an enumeration, in place of a class, in the error for an enumeration that names its
   service from inside a service
+- Refuse a parameter or return type from `KRPC.Service.Messages` that the server cannot send
 
 ## experimental/ksa
 
@@ -10,3 +11,4 @@
   - Accept a service declared inside a class that is not a service
   - Name an enumeration, in place of a class, in the error for an enumeration that names its
     service from inside a service
+  - Refuse a parameter or return type from `KRPC.Service.Messages` that the server cannot send

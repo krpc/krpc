@@ -52,5 +52,12 @@ namespace KRPC.Test.Scan
             Assert.AreEqual (message, exn.Message);
             AssertError ("OuterService", message);
         }
+
+        [Test]
+        public void MessageTypeThatIsNotEncoded ()
+        {
+            Assert.IsFalse (services ["MessageTypes"].Procedures.ContainsKey ("ReturnsAClassMessage"));
+            AssertError ("MessageTypes", "KRPC.Service.Messages.Class is not a valid Procedure return type, in MessageTypes.ReturnsAClassMessage");
+        }
     }
 }

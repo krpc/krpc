@@ -47,11 +47,12 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Returns true if the given type is a kRPC message type.
+        /// Returns true if the given type is a kRPC message type that the encoder carries.
         /// </summary>
         public static bool IsAMessageType (Type type)
         {
-            return typeof(IMessage).IsAssignableFrom (type);
+            return type == typeof(Messages.Services) || type == typeof(ProcedureCall) ||
+                type == typeof(Messages.Stream) || type == typeof(Messages.Event);
         }
 
         /// <summary>

@@ -34,6 +34,9 @@ namespace KRPC.Test.Service
         [TestCase (typeof(string))]
         [TestCase (typeof(long))]
         [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
+        [TestCase (typeof(global::KRPC.Service.Messages.Event))]
+        [TestCase (typeof(global::KRPC.Service.Messages.Services))]
+        [TestCase (typeof(global::KRPC.Service.Messages.ProcedureCall))]
         [TestCase (typeof(TestService.TestClass))]
         [TestCase (typeof(TestService.TestEnum))]
         [TestCase (typeof(IList<string>))]
@@ -80,6 +83,10 @@ namespace KRPC.Test.Service
         // so a Nullable<T> at either one is not a type a service can declare
         [TestCase (typeof(HashSet<int?>))]
         [TestCase (typeof(IDictionary<int?,string>))]
+        // Only the messages that the encoder carries are valid
+        [TestCase (typeof(global::KRPC.Service.Messages.Class))]
+        [TestCase (typeof(global::KRPC.Service.Messages.Request))]
+        [TestCase (typeof(IList<global::KRPC.Service.Messages.Procedure>))]
         public void IsNotAValidType (Type type)
         {
             Assert.IsFalse (TypeUtils.IsAValidType (type));

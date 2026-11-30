@@ -81,7 +81,8 @@ following types are serializable:
 
 * Return types can be ``void``
 
-* Protocol buffer message types from namespace ``KRPC.Service.Messages``
+* The protocol buffer message types ``Services``, ``ProcedureCall``, ``Stream`` and ``Event``,
+  from namespace ``KRPC.Service.Messages``
 
 .. _service-api-null-values:
 

@@ -28,4 +28,14 @@ namespace KRPC.Test.Scan
             Value
         }
     }
+
+    [KRPCService]
+    public static class MessageTypes
+    {
+        [KRPCProcedure]
+        public static global::KRPC.Service.Messages.Class ReturnsAClassMessage ()
+        {
+            return null;
+        }
+    }
 }
