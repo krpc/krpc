@@ -18,7 +18,7 @@ namespace KRPC.Service
             // Check that the type of the value produced can be sent to the client
             hasValue = function.HasReturnType;
             if (hasValue)
-                function.GetValidReturnType ();
+                function.CheckValidReturnType ();
             spec = function.FunctionSpec;
             function.Check ();
             function.Compile ();

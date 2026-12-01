@@ -399,7 +399,7 @@ namespace KRPC.Service.KRPC
         [KRPCProperty]
         public Type ReturnType {
             get {
-                GetValidReturnType ();
+                CheckValidReturnType ();
                 return new Type (FunctionSpec);
             }
         }
@@ -431,9 +431,10 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// The expression's type, checked to be a type that can be sent to a client.
+        /// Throws an exception if the expression has no value, or a value of a type that
+        /// cannot be sent to a client.
         /// </summary>
-        internal System.Type GetValidReturnType ()
+        internal void CheckValidReturnType ()
         {
             var type = ResultType;
             if (type == typeof (void))
@@ -450,7 +451,6 @@ namespace KRPC.Service.KRPC
                     "The function evaluates to a value of type " + type + ", " +
                     "which cannot be sent to a client. If the value is a lazily " +
                     "evaluated collection, use ToList or ToSet to convert it.");
-            return type;
         }
 
         /// <summary>
@@ -1126,7 +1126,7 @@ namespace KRPC.Service.KRPC
                 typeof (Services).GetMethod (nameof (Services.CheckExpressionAvailable)),
                 procedureExpr);
 
-            var callExpr = BuildMethodCall (instanceExpr, method, arguments);
+            var callExpr = LinqExpression.Call (instanceExpr, method, arguments);
 
             if (!procedure.HasReturnType)
                 return new Expression (LinqExpression.Block (typeof (void), availableCheck, callExpr));
@@ -1294,14 +1294,6 @@ namespace KRPC.Service.KRPC
                 new [] { variable }, LinqExpression.Assign (variable, structure), result);
         }
 
-        static LinqExpression BuildMethodCall (
-            LinqExpression instance, MethodInfo method, LinqExpression [] arguments)
-        {
-            return instance == null
-                ? LinqExpression.Call (method, arguments)
-                : LinqExpression.Call (instance, method, arguments);
-        }
-
         // Check a reference passed to a parameter that is not nullable
         static LinqExpression CheckNotNull (
             LinqExpression expr, Scanner.ParameterSignature parameter,
@@ -1331,10 +1323,10 @@ namespace KRPC.Service.KRPC
                 return expr;
             // A nullable value-type parameter is declared as its underlying type, and
             // takes a nullable value as it is
-            if (parameter.Spec.Nullable && NullableValueType (expr.Type) == type)
+            var underlying = NullableValueType (expr.Type);
+            if (parameter.Spec.Nullable && underlying == type)
                 return expr;
             // A nullable number widens to a nullable parameter with its null kept
-            var underlying = NullableValueType (expr.Type);
             if (parameter.Spec.Nullable && underlying != null &&
                 IsNumericType (underlying) && IsNumericType (type) &&
                 FindCommonNumericType (underlying, type) == type)
@@ -1344,8 +1336,6 @@ namespace KRPC.Service.KRPC
                     typeof (Services).GetMethod (nameof (Services.CheckExpressionValueArgument))
                         .MakeGenericMethod (underlying),
                     LinqExpression.Constant (procedure), LinqExpression.Constant (position), expr);
-            if (expr.Type == type)
-                return expr;
             var widened = Widen (expr, type);
             if (widened != null)
                 return widened;
@@ -1475,16 +1465,16 @@ namespace KRPC.Service.KRPC
             if (leftDictionary != null || rightDictionary != null)
                 return leftDictionary != null && rightDictionary != null &&
                     DictionariesEqual (leftDictionary, rightDictionary);
-            var leftIsASet = TypeUtils.IsASetCollectionType (left.GetType ());
-            if (leftIsASet || TypeUtils.IsASetCollectionType (right.GetType ()))
-                return leftIsASet && TypeUtils.IsASetCollectionType (right.GetType ()) &&
-                    SetsEqual ((IEnumerable)left, (IEnumerable)right);
+            var leftType = left.GetType ();
+            var rightType = right.GetType ();
+            var leftIsASet = TypeUtils.IsASetCollectionType (leftType);
+            var rightIsASet = TypeUtils.IsASetCollectionType (rightType);
+            if (leftIsASet || rightIsASet)
+                return leftIsASet && rightIsASet && SetsEqual ((IEnumerable)left, (IEnumerable)right);
             var leftList = left as IList;
             var rightList = right as IList;
             if (leftList != null || rightList != null)
                 return leftList != null && rightList != null && ListsEqual (leftList, rightList);
-            var leftType = left.GetType ();
-            var rightType = right.GetType ();
             if (TypeUtils.IsATupleCollectionType (leftType) || TypeUtils.IsATupleCollectionType (rightType))
                 return TuplesEqual (left, right);
             if (leftType != rightType && IsNumericType (leftType) && IsNumericType (rightType))
@@ -2397,7 +2387,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static bool IsALazySequence (System.Type type)
         {
-            return TypeSpec.SequenceElementType (type) != null && !IsATupleOrCollection (type) &&
+            return TypeSpec.SequenceElementType (type) != null &&
                 !global::KRPC.Utils.Reflection.IsGenericType (type, typeof (IList<>)) &&
                 !global::KRPC.Utils.Reflection.IsGenericType (type, typeof (ISet<>)) &&
                 !global::KRPC.Utils.Reflection.IsGenericType (type, typeof (IDictionary<,>));
@@ -2449,9 +2439,7 @@ namespace KRPC.Service.KRPC
                 return null;
             var sourceArguments = source.GetGenericArguments ();
             var arguments = type.GetGenericArguments ();
-            var helperArguments = new List<LinqExpression> {
-                collection.Type == source ? collection : LinqExpression.Convert (collection, source)
-            };
+            var helperArguments = new List<LinqExpression> { AsCollectionInterface (collection) };
             for (int i = 0; i < arguments.Length; i++) {
                 var element = LinqExpression.Parameter (sourceArguments [i]);
                 var widened = Widen (element, arguments [i], cast);

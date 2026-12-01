@@ -344,7 +344,7 @@ namespace KRPC.Service.KRPC
             // Check the value can be sent and the arguments decode before evaluating, so
             // a call that fails has no effects
             if (function.HasReturnType)
-                function.GetValidReturnType ();
+                function.CheckValidReturnType ();
             var values = function.DecodeArguments (arguments);
             var value = function.Evaluate (values);
             if (!function.HasReturnType)
