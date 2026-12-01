@@ -308,7 +308,8 @@ namespace KRPC.Service.KRPC
             return () => {
                 var value = function.Evaluate ();
                 if (ReferenceEquals (value, null))
-                    throw new NullReferenceException (Expression.NullResultMessage);
+                    throw new NullReferenceException (
+                        "The function evaluated to null, which an event does not allow");
                 var isTrue = (bool)value;
                 var becameTrue = isTrue && !wasTrue;
                 wasTrue = isTrue;

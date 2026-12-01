@@ -200,14 +200,26 @@ namespace KRPC.Test.Service
         }
 
         [Test]
-        public void FunctionEvaluatingToNullIsAnError ()
+        public void NullableFunctionFiresWhenTrue ()
+        {
+            var stream = new EventStream (global::KRPC.Service.KRPC.KRPC.EventCondition (
+                Expression.Cast (Expression.ConstantBool (true), Type.NullableType (Type.Bool ()))));
+            stream.UpdateInternal ();
+            Assert.IsTrue (stream.Changed);
+            Assert.AreEqual (true, stream.Result.Value);
+        }
+
+        [Test]
+        public void NullableFunctionEvaluatingToNullIsAnError ()
         {
             var stream = new EventStream (global::KRPC.Service.KRPC.KRPC.EventCondition (
                 Expression.ConstantNull (Type.Bool ())));
             stream.UpdateInternal ();
             Assert.IsTrue (stream.Changed);
             Assert.IsTrue (stream.Result.HasError);
-            StringAssert.Contains ("evaluated to null", stream.Result.Error.Description);
+            Assert.AreEqual (
+                "The function evaluated to null, which an event does not allow",
+                stream.Result.Error.Description);
         }
 
         [Test]
