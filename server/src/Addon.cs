@@ -96,8 +96,8 @@ namespace KRPC
             // Auto-start the servers, if required, after the UI exists to show their errors
             if (config.Configuration.AutoStartServers && core.Servers.Any (server => !server.Running)) {
                 Utils.Logger.WriteLine ("Auto-starting server");
-                foreach (var server in core.Servers.Where (server => !server.Running).ToList ())
-                    StartServer (server);
+                foreach (var failure in core.StartAll ())
+                    ShowStartError (failure.Key, failure.Value);
             }
         }
 
@@ -108,7 +108,12 @@ namespace KRPC
         {
             var exn = core.Start (server);
             if (exn != null)
-                mainWindow.Errors [server.Id] = new [] { exn.Message };
+                ShowStartError (server, exn);
+        }
+
+        void ShowStartError (Server.Server server, ServerException exn)
+        {
+            mainWindow.Errors [server.Id] = new [] { exn.Message };
         }
 
         void InitUI ()

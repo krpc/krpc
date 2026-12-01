@@ -103,6 +103,7 @@ namespace KRPC
             var state = new ClientState (client);
             clients [client.Guid] = state;
             clientOrder.Add (state);
+            connectedClients.Add (client);
         }
 
         internal void ClientDisconnected (IClient<IMessageStream> client)
@@ -113,6 +114,7 @@ namespace KRPC
                     RemoveStreamInternal (state, id);
                 clients.Remove (client.Guid);
                 clientOrder.Remove (state);
+                connectedClients.Remove (state.Client);
             }
             if (HoldsTick (client))
                 ReleaseTickHold ();
@@ -123,8 +125,11 @@ namespace KRPC
         /// Get a list of all clients connected to the server.
         /// </summary>
         public IEnumerable<IClient> Clients {
-            get { return clients.Values.Select (x => (IClient)x.Client); }
+            get { return connectedClients; }
         }
+
+        // The connected clients, in the order they connected, as Clients lists them
+        readonly List<IClient<IMessageStream>> connectedClients = new List<IClient<IMessageStream>> ();
 
         /// <summary>
         /// Event triggered when a client performs some activity
@@ -244,38 +249,27 @@ namespace KRPC
                 server.Start ();
                 return null;
             } catch (ServerException exn) {
-                Logger.WriteLine (StartFailureText (server, exn), Logger.Severity.Error);
+                Logger.WriteLine ("Failed to start server '" + server.Name + "': " + exn.Message, Logger.Severity.Error);
                 return exn;
             }
         }
 
-        static string StartFailureText (Server.Server server, ServerException exn)
-        {
-            return "Failed to start server '" + server.Name + "': " + exn.Message;
-        }
-
         /// <summary>
-        /// Start every server that is not running.
+        /// Start every server that is not running, logging each failure. A server that fails
+        /// to start leaves the others to start. Returns each server that failed, with its
+        /// exception.
         /// </summary>
-        /// <remarks>
-        /// A server that fails to start leaves the others to start. Throws a
-        /// <see cref="ServerException"/> naming each failed server, once every server has been tried.
-        /// </remarks>
-        internal void StartAll ()
+        public IList<KeyValuePair<Server.Server, ServerException>> StartAll ()
         {
-            var failures = new List<string> ();
-            ServerException first = null;
+            var failures = new List<KeyValuePair<Server.Server, ServerException>> ();
             foreach (var server in Servers) {
                 if (server.Running)
                     continue;
                 var exn = Start (server);
-                if (exn == null)
-                    continue;
-                failures.Add (StartFailureText (server, exn));
-                first = first ?? exn;
+                if (exn != null)
+                    failures.Add (new KeyValuePair<Server.Server, ServerException> (server, exn));
             }
-            if (first != null)
-                throw new ServerException (string.Join ("; ", failures.ToArray ()), first);
+            return failures;
         }
 
         /// <summary>

@@ -36,7 +36,7 @@ namespace KRPC
             // Renewing a hold would let a client hold the game for as long as it liked
             if (TickHeld)
                 throw new InvalidOperationException (
-                    tickHoldClient.Guid == caller.Guid
+                    HoldsTick (caller)
                     ? "This client is already holding the tick"
                     : "Another client is holding the tick");
             // One hold per tick. Holding a tick that has already been held and released would

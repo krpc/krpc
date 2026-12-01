@@ -227,7 +227,12 @@ namespace KRPC.KSA
         {
             var exn = core.Start (server);
             if (exn != null)
-                ServerErrors (server.Id).Add (exn.Message);
+                ShowStartError (server, exn);
+        }
+
+        void ShowStartError (Server.Server server, ServerException exn)
+        {
+            ServerErrors (server.Id).Add (exn.Message);
         }
 
         /// <summary>
@@ -246,10 +251,8 @@ namespace KRPC.KSA
         internal void StartAllServers ()
         {
             Errors.Clear ();
-            foreach (var server in core.Servers) {
-                if (!server.Running)
-                    StartServer (server);
-            }
+            foreach (var failure in core.StartAll ())
+                ShowStartError (failure.Key, failure.Value);
         }
 
         /// <summary>

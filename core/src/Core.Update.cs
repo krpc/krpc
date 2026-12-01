@@ -159,8 +159,7 @@ namespace KRPC
         /// </summary>
         void UpdateRPCs (long allowance)
         {
-            long rpcStart = Stopwatch.GetTimestamp ();
-            long budgetEnd = rpcStart + allowance;
+            long budgetEnd = Stopwatch.GetTimestamp () + allowance;
             rpcPollTimer.Reset ();
             rpcExecTimer.Reset ();
             heldTick = false;
@@ -188,9 +187,6 @@ namespace KRPC
                 if (Stopwatch.GetTimestamp () > budgetEnd)
                     break;
             }
-
-            // Clears the flag left set by an earlier update that threw while executing calls
-            executingRPCs = false;
 
             // Send the responses held back for clients with more requests queued, as a
             // request left for the next update holds back the responses before it
@@ -257,32 +253,35 @@ namespace KRPC
             ulong executed = 0;
             rpcExecTimer.Start ();
             executingRPCs = true;
-            for (int i = 0; i < rpcContinuations.Count; i++) {
-                var continuation = rpcContinuations [i];
+            try {
+                for (int i = 0; i < rpcContinuations.Count; i++) {
+                    var continuation = rpcContinuations [i];
 
-                // The client disconnected after its request was read
-                if (!continuation.Client.Connected)
-                    continue;
+                    // The client disconnected after its request was read
+                    if (!continuation.Client.Connected)
+                        continue;
 
-                if (!TickHeld && Stopwatch.GetTimestamp () > budgetEnd) {
-                    rpcYieldedContinuations.Add (continuation);
-                    continue;
+                    if (!TickHeld && Stopwatch.GetTimestamp () > budgetEnd) {
+                        rpcYieldedContinuations.Add (continuation);
+                        continue;
+                    }
+
+                    try {
+                        ExecuteContinuation (continuation);
+                        ClientState state;
+                        if (clients.TryGetValue (continuation.Client.Guid, out state))
+                            state.CallWait.ResponseSent (Stopwatch.GetTimestamp ());
+                    } catch (YieldException<RequestContinuation> e) {
+                        rpcYieldedContinuations.Add (e.Value);
+                        ReleaseTickToYield (e.Value.Client);
+                    }
+                    executed++;
                 }
-
-                try {
-                    ExecuteContinuation (continuation);
-                    ClientState state;
-                    if (clients.TryGetValue (continuation.Client.Guid, out state))
-                        state.CallWait.ResponseSent (Stopwatch.GetTimestamp ());
-                } catch (YieldException<RequestContinuation> e) {
-                    rpcYieldedContinuations.Add (e.Value);
-                    ReleaseTickToYield (e.Value.Client);
-                }
-                executed++;
+            } finally {
+                executingRPCs = false;
+                rpcExecTimer.Stop ();
             }
-            executingRPCs = false;
             rpcContinuations.Clear ();
-            rpcExecTimer.Stop ();
             return executed;
         }
 

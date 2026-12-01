@@ -131,8 +131,7 @@ namespace KRPC
         /// </summary>
         internal void SetStreamRate(IClient caller, ulong streamId, float rate)
         {
-            ClientState state;
-            var stream = GetStream (caller, streamId, out state);
+            var stream = GetStream (ConnectedClient (caller), streamId);
             if (stream == null)
                 return;
             stream.Rate = rate;
@@ -147,8 +146,8 @@ namespace KRPC
         /// </summary>
         internal void RemoveStream (IClient caller, ulong streamId)
         {
-            ClientState state;
-            if (GetStream (caller, streamId, out state) != null)
+            var state = ConnectedClient (caller);
+            if (GetStream (state, streamId) != null)
                 removeStreams [streamId] = state;
         }
 
@@ -156,9 +155,8 @@ namespace KRPC
         /// The client's stream with the given id, or null if the stream has ended.
         /// Throws an exception if the id has never been issued.
         /// </summary>
-        Service.Stream GetStream (IClient caller, ulong streamId, out ClientState state)
+        Service.Stream GetStream (ClientState state, ulong streamId)
         {
-            state = ConnectedClient (caller);
             if (streamId >= nextStreamId)
                 throw new ArgumentException ("No stream exists with id " + streamId, nameof (streamId));
             Service.Stream stream;

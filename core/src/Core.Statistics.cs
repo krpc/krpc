@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Diagnostics;
-using KRPC.Scheduling;
 using KRPC.Utils;
 
 namespace KRPC
@@ -136,7 +135,7 @@ namespace KRPC
         const float slowFrameRateShare = 0.95f;
 
         /// <summary>
-        /// What holds the call rate down.
+        /// The cause that holds the call rate down.
         /// </summary>
         public CallRateLimit CallRateLimit {
             get {

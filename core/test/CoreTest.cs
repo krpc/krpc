@@ -84,8 +84,10 @@ namespace KRPC.Test
             core.Add (failing);
             core.Add (last);
             try {
-                var exn = Assert.Throws<ServerException> (core.StartAll);
-                Assert.AreEqual ("Failed to start server 'Failing': address in use", exn.Message);
+                var failures = core.StartAll ();
+                Assert.AreEqual (1, failures.Count);
+                Assert.AreSame (failing, failures [0].Key);
+                Assert.AreEqual ("address in use", failures [0].Value.Message);
                 Assert.IsTrue (first.Running);
                 Assert.IsFalse (failing.Running);
                 Assert.IsTrue (last.Running);
