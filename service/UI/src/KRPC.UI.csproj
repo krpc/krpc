@@ -55,6 +55,7 @@
     <Compile Include="GridConstraint.cs" />
     <Compile Include="Image.cs" />
     <Compile Include="InputContentType.cs" />
+    <Compile Include="InputControl.cs" />
     <Compile Include="InputField.cs" />
     <Compile Include="Layout.cs" />
     <Compile Include="LayoutElement.cs" />

@@ -11,7 +11,7 @@ namespace KRPC.UI
     /// Added to a <see cref="Canvas" /> or a <see cref="Panel" />.
     /// </summary>
     [KRPCClass (Service = "UI")]
-    public class Dropdown : Control
+    public class Dropdown : InputControl
     {
         /// <summary>
         /// How tall each option in the open list is drawn, in pixels.
@@ -158,16 +158,5 @@ namespace KRPC.UI
                 Internal.SetValueWithoutNotify (value);
             }
         }
-
-        /// <summary>
-        /// Whether the chosen option has been changed.
-        /// </summary>
-        /// <remarks>
-        /// This property is set to true when the user chooses an option, and not when a
-        /// client chooses one.
-        /// A client script should reset the property to false in order to detect subsequent changes.
-        /// </remarks>
-        [KRPCProperty]
-        public bool Changed { get; set; }
     }
 }

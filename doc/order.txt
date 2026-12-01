@@ -2425,6 +2425,15 @@ UI.Control.Interactable
 UI.Control.Color
 UI.Control.Tooltip
 UI.Control.Remove
+UI.InputControl
+UI.InputControl.RectTransform
+UI.InputControl.LayoutElement
+UI.InputControl.Visible
+UI.InputControl.Interactable
+UI.InputControl.Color
+UI.InputControl.Tooltip
+UI.InputControl.Changed
+UI.InputControl.Remove
 UI.Container
 UI.Container.RectTransform
 UI.Container.LayoutElement

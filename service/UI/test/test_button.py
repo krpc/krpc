@@ -29,6 +29,26 @@ class TestButton(TestCase):
         self.assertIsInstance(self.canvas, self.conn.ui.Container)
         button.remove()
 
+    def test_input_controls(self):
+        controls = [
+            self.canvas.add_toggle("Foo"),
+            self.canvas.add_slider(),
+            self.canvas.add_input_field(),
+            self.canvas.add_dropdown(),
+        ]
+        for control in controls:
+            self.assertIsInstance(control, self.conn.ui.InputControl)
+            self.assertIsInstance(control, self.conn.ui.Control)
+            # A member of the base class, called through the base class
+            self.conn.ui.InputControl.changed.__set__(control, True)
+            self.assertTrue(control.changed)
+            control.changed = False
+            self.assertFalse(self.conn.ui.InputControl.changed.__get__(control))
+            control.remove()
+        button = self.canvas.add_button("Foo")
+        self.assertNotIsInstance(button, self.conn.ui.InputControl)
+        button.remove()
+
     def test_base_class_members(self):
         # A member of a base class, called through the base class on a button
         button = self.canvas.add_button("Foo")
