@@ -1256,6 +1256,11 @@ SpaceCenter.Decoupler.Staged
 SpaceCenter.Decoupler.Impulse
 SpaceCenter.Decoupler.IsOmniDecoupler
 SpaceCenter.Decoupler.AttachedPart
+SpaceCenter.DeployablePart
+SpaceCenter.DeployablePart.Part
+SpaceCenter.DeployablePart.State
+SpaceCenter.DeployablePart.Deployable
+SpaceCenter.DeployablePart.Deployed
 SpaceCenter.DeployableState
 SpaceCenter.DeployableState.Deployed
 SpaceCenter.DeployableState.Retracted

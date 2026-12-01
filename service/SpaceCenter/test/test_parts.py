@@ -411,6 +411,27 @@ class TestParts(TestCase):
             ["SmallGearBay"], [p.part.name for p in self.parts.wheels]
         )
 
+    def test_deployable_parts(self):
+        space_center = self.connect().space_center
+        deployable_parts = (
+            self.parts.antennas
+            + self.parts.legs
+            + self.parts.radiators
+            + self.parts.solar_panels
+            + self.parts.wheels
+        )
+        for deployable_part in deployable_parts:
+            self.assertIsInstance(deployable_part, space_center.DeployablePart)
+            # Members of the base class, called through the base class
+            base = space_center.DeployablePart
+            self.assertEqual(deployable_part.part, base.part.__get__(deployable_part))
+            self.assertEqual(deployable_part.state, base.state.__get__(deployable_part))
+            self.assertEqual(
+                deployable_part.deployed,
+                base.state.__get__(deployable_part)
+                == space_center.DeployableState.deployed,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

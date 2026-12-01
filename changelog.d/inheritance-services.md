@@ -2,6 +2,10 @@
 
 - Add the base classes `RoboticServo` and `RoboticPositionServo` for the robotic hinges, pistons,
   rotation servos and rotors
+- Add the base class `DeployablePart` for antennas, landing legs, radiators, solar panels and
+  wheels
+- **Breaking:** Report `Radiator.Deployed`, `SolarPanel.Deployed`, `Control.Radiators` and
+  `Control.SolarPanels` as false until the parts are fully deployed
 
 ## service/Drawing
 

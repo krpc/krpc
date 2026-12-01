@@ -12,7 +12,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// A landing leg. Obtained by calling <see cref="Part.Leg"/>.
     /// </summary>
     [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
-    public class Leg : Equatable<Leg>, IGameObjectState
+    public class Leg : DeployablePart, IGameObjectState
     {
         ModuleRef wheelRef;
         ModuleRef deploymentRef;
@@ -26,11 +26,10 @@ namespace KRPC.SpaceCenter.Services.Parts
                    internalPart.Module<ModuleWheelBase> ().wheelType == WheelType.LEG;
         }
 
-        internal Leg (Part part)
+        internal Leg (Part part) : base (part)
         {
             if (!Is (part))
                 throw new ArgumentException ("Part is not a landing leg");
-            Part = part;
             var internalPart = part.InternalPart;
             wheelRef = ModuleRef.ForType<ModuleWheelBase> (internalPart);
             deploymentRef = ModuleRef.ForType<ModuleWheels.ModuleWheelDeployment> (internalPart);
@@ -79,9 +78,10 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Returns true if the objects are equal.
         /// </summary>
-        public override bool Equals (Leg other)
+        public override bool Equals (DeployablePart other)
         {
-            return !ReferenceEquals (other, null) && Part == other.Part && wheelRef == other.wheelRef;
+            var leg = other as Leg;
+            return !ReferenceEquals (leg, null) && Part == leg.Part && wheelRef == leg.wheelRef;
         }
 
         /// <summary>
@@ -92,43 +92,20 @@ namespace KRPC.SpaceCenter.Services.Parts
             return Hash.Of (Part).And (wheelRef);
         }
 
-        /// <summary>
-        /// The part object for this landing leg.
-        /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
-        public Part Part { get; private set; }
-
-        /// <summary>
-        /// The current state of the landing leg.
-        /// </summary>
-        [KRPCProperty]
-        public DeployableState State {
-            get { return InternalDeployment.ToDeployableState (InternalDamage); }
-        }
-
-        /// <summary>
-        /// Whether the leg is deployable.
-        /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
-        public bool Deployable {
+        /// <inheritdoc />
+        protected override bool CanDeploy {
             get { return InternalDeployment != null; }
         }
 
-        /// <summary>
-        /// Whether the landing leg is deployed.
-        /// </summary>
-        /// <remarks>
-        /// Fixed landing legs are always deployed.
-        /// Throws <see cref="InvalidOperationException"/> if set on a fixed landing leg.
-        /// </remarks>
-        [KRPCProperty]
-        public bool Deployed {
-            get { return State == DeployableState.Deployed; }
-            set {
-                if (InternalDeployment == null)
-                    throw new InvalidOperationException ("Landing leg is not deployable");
-                InternalDeployment.ActionToggle(new KSPActionParam(0, value ? KSPActionType.Activate : KSPActionType.Deactivate));
-            }
+        /// <inheritdoc />
+        protected override DeployableState DeploymentState {
+            get { return InternalDeployment.ToDeployableState (InternalDamage); }
+        }
+
+        /// <inheritdoc />
+        protected override void Deploy (bool value)
+        {
+            InternalDeployment.ActionToggle (new KSPActionParam (0, value ? KSPActionType.Activate : KSPActionType.Deactivate));
         }
 
         /// <summary>

@@ -14,7 +14,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// Can be used to control the motors, steering and deployment of wheels, among other things.
     /// </summary>
     [KRPCClass(Service = "SpaceCenter")]
-    public class Wheel : Equatable<Wheel>, IGameObjectState
+    public class Wheel : DeployablePart, IGameObjectState
     {
         ModuleRef wheelRef;
         ModuleRef brakesRef;
@@ -31,11 +31,10 @@ namespace KRPC.SpaceCenter.Services.Parts
                    internalPart.Module<ModuleWheelBase>().wheelType != WheelType.LEG;
         }
 
-        internal Wheel(Part part)
+        internal Wheel(Part part) : base (part)
         {
             if (!Is(part))
                 throw new ArgumentException("Part is not a wheel");
-            Part = part;
             var internalPart = part.InternalPart;
             wheelRef = ModuleRef.ForType<ModuleWheelBase> (internalPart);
             brakesRef = ModuleRef.ForType<ModuleWheels.ModuleWheelBrakes> (internalPart);
@@ -86,9 +85,10 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Returns true if the objects are equal.
         /// </summary>
-        public override bool Equals(Wheel other)
+        public override bool Equals(DeployablePart other)
         {
-            return !ReferenceEquals(other, null) && Part == other.Part && wheelRef == other.wheelRef;
+            var wheel = other as Wheel;
+            return !ReferenceEquals(wheel, null) && Part == wheel.Part && wheelRef == wheel.wheelRef;
         }
 
         /// <summary>
@@ -103,12 +103,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         {
             if (InternalBrakes == null)
                 throw new InvalidOperationException("Wheel does not have brakes");
-        }
-
-        void CheckDeployment()
-        {
-            if (InternalDeployment == null)
-                throw new InvalidOperationException("Wheel is not deployable");
         }
 
         void CheckMotor()
@@ -135,18 +129,20 @@ namespace KRPC.SpaceCenter.Services.Parts
                 throw new InvalidOperationException("Wheel is not breakable");
         }
 
-        /// <summary>
-        /// The part object for this wheel.
-        /// </summary>
-        [KRPCProperty]
-        public Part Part { get; private set; }
+        /// <inheritdoc />
+        protected override bool CanDeploy {
+            get { return InternalDeployment != null; }
+        }
 
-        /// <summary>
-        /// The current state of the wheel.
-        /// </summary>
-        [KRPCProperty]
-        public DeployableState State {
+        /// <inheritdoc />
+        protected override DeployableState DeploymentState {
             get { return InternalDeployment.ToDeployableState (InternalDamage); }
+        }
+
+        /// <inheritdoc />
+        protected override void Deploy (bool value)
+        {
+            InternalDeployment.ActionToggle (new KSPActionParam (0, value ? KSPActionType.Activate : KSPActionType.Deactivate));
         }
 
         /// <summary>
@@ -205,26 +201,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         public float ManualFrictionControl {
             get { return InternalWheel.frictionMultiplier; }
             set { InternalWheel.frictionMultiplier = value.Clamp(0, 5); }
-        }
-
-        /// <summary>
-        /// Whether the wheel is deployable.
-        /// </summary>
-        [KRPCProperty]
-        public bool Deployable {
-            get { return InternalDeployment != null; }
-        }
-
-        /// <summary>
-        /// Whether the wheel is deployed.
-        /// </summary>
-        [KRPCProperty]
-        public bool Deployed {
-            get { return State == DeployableState.Deployed; }
-            set {
-                CheckDeployment();
-                InternalDeployment.ActionToggle(new KSPActionParam(0, value ? KSPActionType.Activate : KSPActionType.Deactivate));
-            }
         }
 
         /// <summary>
