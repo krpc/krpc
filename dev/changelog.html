@@ -575,6 +575,16 @@
 <li><p>Run the requests a client sends just before it closes its connection (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
 <li><p>Refuse to create a serial server with an invalid setting, in place of falling back to a default (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
 <li><p>Build the server and services with compiler optimizations, which released builds left off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
+<li><p>Accept a service declared inside a class that is not a service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Name an enumeration, in place of a class, in the error for an enumeration that names its service from inside a service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Refuse a parameter or return type from <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Messages</span></code> that the server cannot send (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Refuse a tuple of more than seven items as a parameter or return type (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Leave out a procedure whose <code class="docutils literal notranslate"><span class="pre">KRPCDefaultValue</span></code> cannot be created, in place of failing to load every service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Resolve a documentation reference to a procedure that shares its name with another method, in place of failing to load every service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Report CDATA in the documentation of a member as an error in that member, in place of failing to load every service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Fail only the call that throws an exception type left out of its service, in place of the whole request (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Fail only the call that throws after waiting for a later update, in place of the whole request (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Leave out every copy of a class declared more than once in a service, also when one copy has an invalid <code class="docutils literal notranslate"><span class="pre">KRPCProcedureId</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
 </ul>
 </section>
 <section id="spacecenter-service">

@@ -664,11 +664,13 @@ and <code class="docutils literal notranslate"><span class="pre">byte[]</span></
 <li><p><code class="docutils literal notranslate"><span class="pre">System.Collections.Generic.IDictionary&lt;K,V&gt;</span></code> where <code class="docutils literal notranslate"><span class="pre">K</span></code> is one of <code class="docutils literal notranslate"><span class="pre">int</span></code>, <code class="docutils literal notranslate"><span class="pre">long</span></code>,
 <code class="docutils literal notranslate"><span class="pre">uint</span></code>, <code class="docutils literal notranslate"><span class="pre">ulong</span></code>, <code class="docutils literal notranslate"><span class="pre">bool</span></code> or <code class="docutils literal notranslate"><span class="pre">string</span></code> and <code class="docutils literal notranslate"><span class="pre">V</span></code> is a serializable type</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">System.Collections.Generic.HashSet&lt;V&gt;</span></code> where <code class="docutils literal notranslate"><span class="pre">V</span></code> is a serializable type</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">System.Tuple&lt;...&gt;</span></code> where all of the tuple’s value types are serializable types</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">System.Tuple&lt;...&gt;</span></code> with at most seven items, where all of the tuple’s value types are
+serializable types</p></li>
 </ul>
 </li>
 <li><p>Return types can be <code class="docutils literal notranslate"><span class="pre">void</span></code></p></li>
-<li><p>Protocol buffer message types from namespace <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Messages</span></code></p></li>
+<li><p>The protocol buffer message types <code class="docutils literal notranslate"><span class="pre">Services</span></code>, <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code>, <code class="docutils literal notranslate"><span class="pre">Stream</span></code> and <code class="docutils literal notranslate"><span class="pre">Event</span></code>,
+from namespace <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Messages</span></code></p></li>
 </ul>
 </section>
 <section id="null-values">
