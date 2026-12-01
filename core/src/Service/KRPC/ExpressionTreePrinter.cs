@@ -110,15 +110,7 @@ namespace KRPC.Service.KRPC
                 }
                 var memberInit = expression as MemberInitExpression;
                 if (memberInit != null) {
-                    Line (expression, string.Empty);
-                    PrintNode (memberInit.NewExpression, depth + 1);
-                    foreach (var binding in memberInit.Bindings) {
-                        var assignment = binding as MemberAssignment;
-                        if (assignment == null)
-                            throw Unsupported ("a " + binding.BindingType + " binding");
-                        SubLine (depth + 1, binding.BindingType + " " + MemberRepr (binding.Member));
-                        PrintNode (assignment.Expression, depth + 2);
-                    }
+                    PrintMemberInit (memberInit, depth);
                     return;
                 }
                 var newArray = expression as NewArrayExpression;
@@ -187,21 +179,7 @@ namespace KRPC.Service.KRPC
                 }
                 var tryExpr = expression as TryExpression;
                 if (tryExpr != null) {
-                    if (tryExpr.Fault != null)
-                        throw Unsupported ("a fault block");
-                    if (tryExpr.Handlers.Any (handler => handler.Filter != null))
-                        throw Unsupported ("a catch filter");
-                    Line (expression, string.Empty);
-                    PrintNode (tryExpr.Body, depth + 1);
-                    foreach (var handler in tryExpr.Handlers) {
-                        SubLine (depth + 1, "Catch<" + FormatType (handler.Test) + ">" +
-                            (handler.Variable == null ? string.Empty : " " + ParameterRepr (handler.Variable)));
-                        PrintNode (handler.Body, depth + 2);
-                    }
-                    if (tryExpr.Finally != null) {
-                        SubLine (depth + 1, "Finally");
-                        PrintNode (tryExpr.Finally, depth + 2);
-                    }
+                    PrintTry (tryExpr, depth);
                     return;
                 }
                 var index = expression as IndexExpression;
@@ -218,6 +196,38 @@ namespace KRPC.Service.KRPC
                     return;
                 }
                 throw Unsupported ("a " + expression.NodeType + " node");
+            }
+
+            void PrintMemberInit (MemberInitExpression memberInit, int depth)
+            {
+                Line (memberInit, string.Empty);
+                PrintNode (memberInit.NewExpression, depth + 1);
+                foreach (var binding in memberInit.Bindings) {
+                    var assignment = binding as MemberAssignment;
+                    if (assignment == null)
+                        throw Unsupported ("a " + binding.BindingType + " binding");
+                    SubLine (depth + 1, binding.BindingType + " " + MemberRepr (binding.Member));
+                    PrintNode (assignment.Expression, depth + 2);
+                }
+            }
+
+            void PrintTry (TryExpression tryExpr, int depth)
+            {
+                if (tryExpr.Fault != null)
+                    throw Unsupported ("a fault block");
+                if (tryExpr.Handlers.Any (handler => handler.Filter != null))
+                    throw Unsupported ("a catch filter");
+                Line (tryExpr, string.Empty);
+                PrintNode (tryExpr.Body, depth + 1);
+                foreach (var handler in tryExpr.Handlers) {
+                    SubLine (depth + 1, "Catch<" + FormatType (handler.Test) + ">" +
+                        (handler.Variable == null ? string.Empty : " " + ParameterRepr (handler.Variable)));
+                    PrintNode (handler.Body, depth + 2);
+                }
+                if (tryExpr.Finally != null) {
+                    SubLine (depth + 1, "Finally");
+                    PrintNode (tryExpr.Finally, depth + 2);
+                }
             }
 
             static System.NotSupportedException Unsupported (string part)
