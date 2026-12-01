@@ -58,10 +58,14 @@ std::string encode_message_with_size(const google::protobuf::MessageLite& messag
     allocated, for a caller that encodes one message after another. */
 void encode_message_with_size(const google::protobuf::MessageLite& message, std::string* data);
 
+// An object as an Object message. A client sends the id alone, as the server's object store holds
+// the class of each object
 template <typename T>
 inline std::string encode(const RemoteObject<T>& object) {
   if (object._default) throw std::invalid_argument("The object is default-constructed");
-  return encode(object._id);
+  schema::Object message;
+  message.set_id(object._id);
+  return message.SerializeAsString();
 }
 
 // A collection is sent as a message holding its items, one encoded value each. That message is

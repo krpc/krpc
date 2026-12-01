@@ -43,6 +43,13 @@
 - Compile `is` and `as` of an object and a class in server side functions
 - Compile a cast of an object to a derived class in server side functions, which the server checks
 
+## client/cpp
+
+- Derive each class from its base class, which carries the members it inherits
+- **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
+- Keep the own class of an object returned as its base class, which `krpc::is_a` tests and
+  `krpc::cast` converts to
+
 ## tools/krpctools
 
 - List the members a class inherits in docgen, one line per base class with links to their entries

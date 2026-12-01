@@ -18,6 +18,7 @@
 #include <string>
 #include <tuple>
 #include <type_traits>
+#include <typeinfo>
 #include <utility>
 #include <vector>
 
@@ -53,10 +54,11 @@ struct StreamHandle {
   std::function<void(int)> remove_end_callback;
 };
 
-/** An object the testee holds, how to compare it with another, and its hash. */
+/** An object the testee holds, as the root class of its hierarchy, which keeps the ids of its
+    own class, how to compare it with another, and its hash. */
 struct Held {
   std::any value;
-  std::function<bool(const std::any&)> equals;
+  std::function<bool(const Held&)> equals;
   std::function<std::size_t()> hash;
 };
 
@@ -152,16 +154,22 @@ inline Value result_bool(bool x) {
 
 template <typename T>
 Value result_object(const T& obj) {
+  using Root = krpc::root_class_t<T>;
   Held held;
-  held.value = obj;
-  held.equals = [obj](const std::any& other) {
-    const T* other_obj = std::any_cast<T>(&other);
+  held.value = static_cast<const Root&>(obj);
+  held.equals = [obj](const Held& other) {
+    const auto* other_obj = std::any_cast<Root>(&other.value);
     return other_obj != nullptr && obj == *other_obj;
   };
   held.hash = [obj]() { return krpc::hash_value(obj); };
   Value value;
   value.mutable_object()->set_handle(Handles::instance().add_object(std::move(held)));
   value.mutable_object()->set_id(krpc::get_object_id(obj));
+  // The object's own class, by the ids it keeps
+  if (const auto* cls = krpc::detail::find_class(obj._service_id, obj._class_id)) {
+    value.mutable_object()->set_service(cls->service);
+    value.mutable_object()->set_name(cls->name);
+  }
   return value;
 }
 
@@ -212,7 +220,15 @@ struct Object {
     if (value.value_case() != Value::kObject) return T();
     // A handle of 0 asks for an object of the class with the given id
     if (value.object().handle() == 0) return T(connection, value.object().id());
-    return std::any_cast<T>(Handles::instance().object(value.object().handle()).value);
+    // An object converts to its own class or a base class, as a program converts it
+    const Held held = Handles::instance().object(value.object().handle());
+    const auto* root = std::any_cast<krpc::root_class_t<T>>(&held.value);
+    if (root == nullptr) throw std::bad_any_cast();
+    try {
+      return krpc::cast<T>(*root);
+    } catch (const std::bad_cast&) {
+      throw std::bad_any_cast();
+    }
   }
   static Value result(const type& x) { return result_object(x); }
 };

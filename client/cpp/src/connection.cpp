@@ -25,7 +25,7 @@ class StreamImpl;
 
 namespace {
 
-constexpr unsigned int PROTOCOL_VERSION = 2;
+constexpr unsigned int PROTOCOL_VERSION = 3;
 
 /** A duration as a number of seconds, e.g. "5 seconds" or "0.5 seconds". */
 std::string format_seconds(std::chrono::milliseconds duration) {

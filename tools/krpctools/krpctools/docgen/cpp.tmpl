@@ -35,7 +35,8 @@
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
 {% endif %}
-{% for member in x.members.values() %}
+{% include "class-hierarchy.tmpl" %}
+{% for member in x.own_members.values() %}
 {% if member.member_type == 'class_method' %}
 {{ class_method(member) | indent }}
 {% elif member.member_type == 'class_static_method' %}

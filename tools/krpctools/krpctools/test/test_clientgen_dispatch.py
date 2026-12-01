@@ -114,7 +114,7 @@ class TestClientGenDispatch(unittest.TestCase):
             content,
         )
         self.assertIn(
-            "auto a0 = Optional<Object<::krpc::services::TestService::TestClass>>"
+            "auto a0 = Optional<Object<krpc::services::TestService::TestClass>>"
             "::arg(connection, args.Get(0));",
             content,
         )

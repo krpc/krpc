@@ -29,11 +29,9 @@ from krpc.utils import snake_case
 
 from ..lang.cnano import enum_value_macro
 from ..lang.cpp import CppLanguage, helper_names
-from ..lang.cpp import type_name as cpp_type_name
 from ..lang.csharp import CsharpLanguage, service_accessor
 from ..lang.csharp import type_name as csharp_type_name
 from ..lang.java import JavaLanguage
-from ..lang.java import type_name as java_type_name
 from .cnano import CnanoGenerator
 from .generator import Generator
 
@@ -382,7 +380,7 @@ class CsharpDispatchGenerator(DispatchGenerator):
     has_defaults = True
 
     def class_type(self, service, name):
-        return "global::KRPC.Client.Services.%s.%s" % (service, csharp_type_name(name))
+        return self.language.qualified_class(service, name)
 
     def _nullable(self, typ, conversion):
         # A value type takes the nullable form T? where it can hold null
@@ -556,7 +554,7 @@ class JavaDispatchGenerator(DispatchGenerator):
     language = JavaLanguage()
 
     def class_type(self, service, name):
-        return "krpc.client.services.%s.%s" % (service, java_type_name(name))
+        return self.language.qualified_class(service, name)
 
     def _nullable(self, typ, conversion):
         # A primitive takes its boxed form where it can hold null, and the conversion
@@ -749,7 +747,7 @@ class CppDispatchGenerator(DispatchGenerator):
     has_defaults = True
 
     def class_type(self, service, name):
-        return "::krpc::services::%s::%s" % (service, cpp_type_name(name))
+        return self.language.qualified_class(service, name)
 
     def enum_constant(self, enum_name, value_name):
         return "%s::%s" % (
@@ -803,12 +801,22 @@ class CppDispatchGenerator(DispatchGenerator):
         return prefix + self._name(name)
 
     def _helper(self, kind, cls, name, suffix):
-        """The name of a helper of a member, as the stubs name it"""
-        scope = set()
-        for procedure_name, _ in self._get_defs("procedures"):
-            other_kind, other_cls, other_name = _classify(procedure_name)
-            if other_cls == cls:
-                scope.add(self._member_name(other_kind, other_name))
+        """The name of a helper of a member, as the stubs name it. An inherited member's helper
+        belongs to the class that declares it, so takes the scope of that class"""
+        if cls is None:
+            scope = set()
+            for procedure_name, _ in self._get_defs("procedures"):
+                other_kind, other_cls, other_name = _classify(procedure_name)
+                if other_cls is None:
+                    scope.add(self._member_name(other_kind, other_name))
+        else:
+            service = self._service
+            if kind != STATIC_METHOD:
+                prefix = (
+                    "" if kind == METHOD else "set_" if kind == CLASS_SETTER else "get_"
+                )
+                service, cls = self.declaring_class(service, cls, prefix + name)
+            scope = self.helper_scope(service, cls)
         return helper_names(self._member_name(kind, name), scope)[suffix]
 
     def call(self, kind, cls, name, parameters, suffix=None):

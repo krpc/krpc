@@ -33,6 +33,8 @@ from .nodes import (
 
 
 class CppDomain(Domain[CppLanguage]):
+    separate_accessors = True
+
     name = "cpp"
     prettyname = "C++"
     sphinxname = "cpp"
@@ -129,26 +131,26 @@ class CppDomain(Domain[CppLanguage]):
             name[-1] = "set_" + name[-1]
         return self.shorten_ref(".".join(name)).replace(".", "::")
 
-    def see(self, obj):
-        if isinstance(obj, Service):
-            return ":class:`%s`" % obj.name
-        if isinstance(obj, (Property, ClassProperty)):
-            prefix = "func"
-        elif isinstance(obj, (Procedure, ClassMethod, ClassStaticMethod)):
-            prefix = "func"
-        elif isinstance(obj, (Class, ExceptionNode)):
-            prefix = "class"
-        elif isinstance(obj, Enumeration):
-            prefix = "enum"
-        elif isinstance(obj, EnumerationValue):
-            prefix = "enumerator"
-        elif isinstance(obj, Struct):
-            prefix = "struct"
-        elif isinstance(obj, StructField):
-            prefix = "member"
-        else:
-            raise RuntimeError(str(obj))
-        return ":%s:`%s`" % (prefix, self.ref(obj))
+    def role(self, obj):
+        """The role of a cross-reference to a member or type"""
+        if isinstance(
+            obj, (Property, ClassProperty, Procedure, ClassMethod, ClassStaticMethod)
+        ):
+            return "func"
+        if isinstance(obj, (Class, ExceptionNode)):
+            return "class"
+        if isinstance(obj, Enumeration):
+            return "enum"
+        if isinstance(obj, EnumerationValue):
+            return "enumerator"
+        if isinstance(obj, Struct):
+            return "struct"
+        if isinstance(obj, StructField):
+            return "member"
+        raise RuntimeError(str(obj))
+
+    def see_service(self, service):
+        return ":class:`%s`" % service.name
 
     @staticmethod
     def paramref(name):

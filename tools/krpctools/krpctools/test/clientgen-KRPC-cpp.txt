@@ -476,6 +476,9 @@ class KRPC : public ::krpc::RemoteService {
    public:
     Expression();
     Expression(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 1u;
+    static constexpr ::std::uint32_t _krpc_class_id = 3155522758u;
 
     /**
      * Numerical addition.
@@ -3795,6 +3798,9 @@ class KRPC : public ::krpc::RemoteService {
    public:
     Type();
     Type(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 1u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1893707194u;
 
     /**
      * A boolean type.
@@ -5151,11 +5157,23 @@ inline ::krpc::schema::ProcedureCall KRPC::set_paused_call_template() {
   return ::krpc::Connection::build_call("KRPC", "set_Paused");
 }
 
-inline KRPC::Expression::Expression():
-  ::krpc::RemoteObject<Expression>("KRPC::Expression") {}
+inline KRPC::Expression::Expression() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline KRPC::Expression::Expression(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Expression>(connection, "KRPC::Expression", id) {}
+  ::krpc::RemoteObject<Expression>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool KRPC::Expression::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"KRPC", "Expression", 0u, 0u});
 
 inline bool KRPC::Expression::has_return_type() {
   ::std::vector<::krpc::encoder::Value> _args;
@@ -9766,11 +9784,23 @@ inline KRPC::Expression::Bound KRPC::Expression::bind(const ::krpc::Connection& 
   return Bound(connection);
 }
 
-inline KRPC::Type::Type():
-  ::krpc::RemoteObject<Type>("KRPC::Type") {}
+inline KRPC::Type::Type() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline KRPC::Type::Type(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Type>(connection, "KRPC::Type", id) {}
+  ::krpc::RemoteObject<Type>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool KRPC::Type::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"KRPC", "Type", 0u, 0u});
 
 inline ::krpc::services::KRPC::TypeCode KRPC::Type::code() {
   ::std::vector<::krpc::encoder::Value> _args;

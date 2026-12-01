@@ -244,7 +244,7 @@ class ClientGenTestCase(_Base):
         self.generate("ServiceA", defs)
         content = self.generate("ServiceB", defs)
         self.assertTrue(has_member(content, "width"))
-        if self.language in ("python", "csharp"):
+        if self.language in ("python", "csharp", "cpp"):
             self.assertFalse(has_member(content, "describe"))
             self.assertFalse(has_member(content, "radius"))
             self.assertFalse(has_member(content, "get_name"))

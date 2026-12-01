@@ -1,5 +1,6 @@
 #pragma once
 {% macro deprecated_attribute(member) %}{% if member.deprecated %}[[deprecated{% if member.deprecated_reason %}("{{ member.deprecated_reason | string_literal }}"){% endif %}]] {% endif %}{% endmacro %}
+{% macro base_class(class_name, cls) %}{{ cls.base_spec or '::krpc::RemoteObject<' + class_name + '>' }}{% endmacro %}
 {% macro args(parameters) %}
 ::std::vector<::krpc::encoder::Value> _args;
 _args.reserve({{ parameters | length }});
@@ -185,10 +186,13 @@ class {% if service_deprecated %}[[deprecated{% if service_deprecated_reason %}(
 
 {% if cls.documentation %}{{ cls.documentation | indent(width=2) }}
 {% endif %}
-  class {% if cls.deprecated %}[[deprecated{% if cls.deprecated_reason %}("{{ cls.deprecated_reason | string_literal }}"){% endif %}]] {% endif %}{{ class_name }} : public ::krpc::RemoteObject<{{ class_name }}> {
+  class {% if cls.deprecated %}[[deprecated{% if cls.deprecated_reason %}("{{ cls.deprecated_reason | string_literal }}"){% endif %}]] {% endif %}{{ class_name }} : public {{ base_class(class_name, cls) }} {
    public:
     {{ class_name }}();
     {{ class_name }}(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = {{ service_id }}u;
+    static constexpr ::std::uint32_t _krpc_class_id = {{ cls.id }}u;
     {% for method_name,method in cls.methods.items() %}
 
 {% if method.documentation %}{{ method.documentation | indent(width=4) }}
@@ -450,11 +454,23 @@ inline ::krpc::schema::ProcedureCall {{ service_name }}::{{ procedure.helpers.ca
 {% endfor %}
 {% for class_name,cls in classes.items() %}
 
-inline {{ service_name }}::{{ class_name }}::{{ class_name }}():
-  ::krpc::RemoteObject<{{ class_name }}>("{{ service_name }}::{{ cls.remote_name }}") {}
+inline {{ service_name }}::{{ class_name }}::{{ class_name }}() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline {{ service_name }}::{{ class_name }}::{{ class_name }}(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<{{ class_name }}>(connection, "{{ service_name }}::{{ cls.remote_name }}", id) {}
+  {{ base_class(class_name, cls) }}(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool {{ service_name }}::{{ class_name }}::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"{{ service_name }}", "{{ cls.remote_name }}", {% if cls.base %}{{ cls.base_spec }}::_krpc_service_id, {{ cls.base_spec }}::_krpc_class_id{% else %}0u, 0u{% endif %}});
 {% for method_name,method in cls.methods.items()|list + cls.properties.items()|list %}
 
 inline {{ method.return_type }} {{ service_name }}::{{ class_name }}::{{ method_name }}({{ impl_parameters(method.parameters) }}) {

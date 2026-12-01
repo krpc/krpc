@@ -1327,24 +1327,18 @@
 
    A class derived from :class:`Shape`.
 
+   | Base class: :class:`Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Shape`: :func:`area_stream <Shape::area_stream>`, :func:`describe <Shape::describe>`, :func:`name <Shape::name>`, :func:`set_name <Shape::set_name>`
+
    .. function:: double area()
 
       The area of the circle, whose C++ stream helper is named apart from the method of
       the base class.
-
-
-   
-
-   .. function:: double area_stream()
-
-      A method named after the C++ stream helper of :func:`Circle::area`.
-
-
-   
-
-   .. function:: std::string describe()
-
-      A description of the shape.
 
 
    
@@ -1354,13 +1348,6 @@
       The description of the circle, named as the C++ stream helper of the method of
       the base class, which is named apart from it.
 
-
-   
-
-   .. function:: std::string name()
-   .. function:: void set_name(std::string value)
-
-      The name of the shape.
 
    
 
@@ -1776,6 +1763,8 @@
 
    A base class, for the inheritance requirements.
 
+   | Derived classes: :class:`Circle`, :class:`Triangle`
+
    .. function:: double area_stream()
 
       A method named after the C++ stream helper of :func:`Circle::area`.
@@ -1949,26 +1938,13 @@
 
    A second class derived from :class:`Shape`.
 
-   .. function:: double area_stream()
+   | Base class: :class:`Shape`
 
-      A method named after the C++ stream helper of :func:`Circle::area`.
+   .. container:: inherited-members
 
+      .. rubric:: Inherited Members
 
-   
-
-   .. function:: std::string describe()
-
-      A description of the shape.
-
-
-   
-
-   .. function:: std::string name()
-   .. function:: void set_name(std::string value)
-
-      The name of the shape.
-
-   
+      * From :class:`Shape`: :func:`area_stream <Shape::area_stream>`, :func:`describe <Shape::describe>`, :func:`name <Shape::name>`, :func:`set_name <Shape::set_name>`
 
 
 

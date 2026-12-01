@@ -131,6 +131,9 @@ class [[deprecated("Use TestService instead.")]] DeprecatedService : public ::kr
    public:
     ReasonedClass();
     ReasonedClass(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 1973646969u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1551149589u;
 
     /**
      * A static method.
@@ -182,6 +185,9 @@ class [[deprecated("Use TestService instead.")]] DeprecatedService : public ::kr
    public:
     ServiceClass();
     ServiceClass(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 1973646969u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2466249606u;
 
     /**
      * A method.
@@ -426,11 +432,23 @@ inline ::krpc::schema::ProcedureCall DeprecatedService::set_property_call_templa
   return ::krpc::Connection::build_call("DeprecatedService", "set_Property");
 }
 
-inline DeprecatedService::ReasonedClass::ReasonedClass():
-  ::krpc::RemoteObject<ReasonedClass>("DeprecatedService::ReasonedClass") {}
+inline DeprecatedService::ReasonedClass::ReasonedClass() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline DeprecatedService::ReasonedClass::ReasonedClass(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<ReasonedClass>(connection, "DeprecatedService::ReasonedClass", id) {}
+  ::krpc::RemoteObject<ReasonedClass>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool DeprecatedService::ReasonedClass::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"DeprecatedService", "ReasonedClass", 0u, 0u});
 
 inline ::std::string DeprecatedService::ReasonedClass::static_method(::krpc::Connection& _connection) {
   auto _data = _connection.invoke("DeprecatedService", "ReasonedClass_static_StaticMethod", {}, ::krpc::Connection::Returns::value);
@@ -462,11 +480,23 @@ inline DeprecatedService::ReasonedClass::Bound DeprecatedService::ReasonedClass:
   return Bound(connection);
 }
 
-inline DeprecatedService::ServiceClass::ServiceClass():
-  ::krpc::RemoteObject<ServiceClass>("DeprecatedService::ServiceClass") {}
+inline DeprecatedService::ServiceClass::ServiceClass() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline DeprecatedService::ServiceClass::ServiceClass(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<ServiceClass>(connection, "DeprecatedService::ServiceClass", id) {}
+  ::krpc::RemoteObject<ServiceClass>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool DeprecatedService::ServiceClass::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"DeprecatedService", "ServiceClass", 0u, 0u});
 
 inline ::std::string DeprecatedService::ServiceClass::method() {
   ::std::vector<::krpc::encoder::Value> _args;

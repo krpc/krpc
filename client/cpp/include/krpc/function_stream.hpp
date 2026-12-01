@@ -106,7 +106,7 @@ template <typename T>
 bool describes(type_tag<T>, const schema::Type& type) {
   static_assert(std::is_class_v<T> || std::is_enum_v<T>,
                 "The template type must be one a server side function can evaluate to");
-  if constexpr (std::is_base_of_v<RemoteObject<T>, T>)
+  if constexpr (is_remote_object_v<T>)
     return type.code() == schema::Type::CLASS;
   else if constexpr (std::is_enum_v<T>)
     return type.code() == schema::Type::ENUMERATION;

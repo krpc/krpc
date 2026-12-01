@@ -784,7 +784,7 @@ class Testee {
         } else {
           auto held_a = Handles::instance().object(a.object().handle());
           auto held_b = Handles::instance().object(b.object().handle());
-          equal = held_a.equals(held_b.value);
+          equal = held_a.equals(held_b);
         }
         *reply->mutable_value() = result_bool(equal);
         break;
@@ -1056,8 +1056,8 @@ int main() {
   krpc::conformance::Output hello;
   hello.mutable_hello()->set_client("cpp");
   for (const char* profile : {"core", "error-types", "defaults", "streams", "events", "functions",
-                              "function-types", "connections", "bound-classes", "concurrency",
-                              "callbacks", "conditions", "ordering", "races"})
+                              "function-types", "connections", "inheritance", "bound-classes",
+                              "concurrency", "callbacks", "conditions", "ordering", "races"})
     hello.mutable_hello()->add_profiles(profile);
   for (const char* protocol : {"tcpip", "localsocket"})
     hello.mutable_hello()->add_protocols(protocol);
