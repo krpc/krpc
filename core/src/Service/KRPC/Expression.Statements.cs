@@ -463,11 +463,8 @@ namespace KRPC.Service.KRPC
             var continueTarget = LinqExpression.Label ();
             var boundBody = new MarkerRewriter (breakTarget, continueTarget, null)
                 .Visit (AsStatement (body));
-            var elementSpec = ElementSpec (collection);
             Func<LinqExpression, LinqExpression> element = value => AssignedValue (
-                variable,
-                new Expression (value, elementSpec == null ? null : TypeSpec.Create (value.Type, elementSpec)),
-                "A value of the loop variable");
+                variable, ElementOf (value, collection), "A value of the loop variable");
             var listType = typeof (IList<>).MakeGenericType (valueType);
             if (listType.IsAssignableFrom (collection.Type))
                 return new Expression (ForEachIndex (

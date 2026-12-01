@@ -2189,12 +2189,14 @@ namespace KRPC.Service.KRPC
             return lambda;
         }
 
+        const string FunctionValuePosition = "A value given to the function";
+
         /// <summary>
         /// A function given to an operation that passes it values of the given specs. Where
         /// a value can hold a null that the parameter cannot, the function is wrapped in one
         /// that checks the value first.
         /// </summary>
-        static LinqExpression AdaptFunction (Expression function, string position, params TypeSpec[] argumentSpecs)
+        static LinqExpression AdaptFunction (Expression function, params TypeSpec[] argumentSpecs)
         {
             var lambda = function.internalExpression as LambdaExpression;
             var parameterSpecs = function.parameterSpecs;
@@ -2206,7 +2208,7 @@ namespace KRPC.Service.KRPC
             for (int i = 0; i < parameters.Length; i++) {
                 arguments [i] = argumentSpecs [i] == null ? parameters [i] : CheckNulls (
                     parameters [i], TypeSpec.Create (parameters [i].Type, argumentSpecs [i]),
-                    parameterSpecs [i], position);
+                    parameterSpecs [i], FunctionValuePosition);
                 adapted |= arguments [i] != parameters [i];
             }
             if (!adapted)
