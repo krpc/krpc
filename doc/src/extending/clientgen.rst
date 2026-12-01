@@ -78,8 +78,10 @@ flag).
    another service's class is generated alongside that service's assembly; see
    :ref:`service-api-extension-members`.
 
-A service that uses a structure from another service also needs the definitions of that service.
-Pass its JSON file from ``GameData/kRPC`` as another input, e.g. ``KRPC.StdLib.json``.
+A service that uses a structure from another service, or whose class derives, directly or
+through its bases, from a class of another service, also needs the definitions of that service. Pass its JSON file from
+``GameData/kRPC`` as another input, e.g. ``KRPC.StdLib.json``. A class whose base class is missing
+from the definitions is an error.
 
 Generating client code from an assembly DLL needs the
 `.NET 10 runtime <https://dotnet.microsoft.com/download/dotnet/10.0>`_, on Linux or Windows. It also

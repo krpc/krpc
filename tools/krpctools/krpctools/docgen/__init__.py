@@ -22,7 +22,7 @@ from .http import HttpDomain
 from .java import JavaDomain
 from .js import JsDomain
 from .lua import LuaDomain
-from .nodes import Service
+from .nodes import Service, link_class_bases
 from .python import PythonDomain
 from .utils import lookup_cref
 
@@ -157,6 +157,7 @@ def build_services(services_info, ordering):
 
     if sort_failed:
         raise RuntimeError("Don't know how to order:\n" + "\n".join(sort_failed))
+    link_class_bases(services)
     return services
 
 

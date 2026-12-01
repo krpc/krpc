@@ -84,6 +84,8 @@ class Generator(Generic[LanguageT]):
         # The registry every service in the definitions was registered in, so that a type
         # another service defines resolves to what that service defines it as
         self.types = definitions.types
+        # The procedures of each class's members, by service and class name
+        self._class_procedures = {}
 
     @property
     def service_name(self):
@@ -193,7 +195,8 @@ class Generator(Generic[LanguageT]):
         return self._defs.get(key, {}).items()
 
     def referenced_services(self):
-        """The other services whose types the procedures and structures of the service use"""
+        """The other services whose types the procedures and structures of the service use,
+        or whose classes its classes derive from"""
         services = set()
 
         def add(typ):
@@ -210,6 +213,10 @@ class Generator(Generic[LanguageT]):
         for _, struct in self._get_defs("structs"):
             for field in struct["fields"]:
                 add(field["type"])
+        for name, _ in self._get_defs("classes"):
+            base = self.class_base(self._service, name)
+            if base is not None:
+                services.add(base[0])
         services.discard(self._service)
         return services
 
@@ -225,6 +232,138 @@ class Generator(Generic[LanguageT]):
                     % (self._service, service)
                 )
         return sorted(self._includes[service] for service in services)
+
+    def class_base(self, service, class_name):
+        """The service and name of the base of a class, or None if it has none. Raises an
+        error for a base the definitions do not hold, as the stubs would give its objects the
+        wrong class"""
+        services = self._definitions.services
+        cls = services.get(service, {}).get("classes", {}).get(class_name, {})
+        base = cls.get("base", "")
+        if not base:
+            return None
+        base_service, _, base_name = base.partition(".")
+        if base_service not in services:
+            raise RuntimeError(
+                "%s.%s derives from %s, but the definitions of service %s were not provided"
+                % (service, class_name, base, base_service)
+            )
+        if base_name not in services[base_service].get("classes", {}):
+            raise RuntimeError(
+                "%s.%s derives from %s, which the definitions of service %s do not hold"
+                % (service, class_name, base, base_service)
+            )
+        return (base_service, base_name)
+
+    def class_ancestors(self, service, class_name):
+        """The service and name of each base of a class, nearest first"""
+        seen = set()
+        base = self.class_base(service, class_name)
+        while base is not None:
+            if base in seen:
+                raise RuntimeError(
+                    "The base classes of %s.%s form a cycle" % (service, class_name)
+                )
+            yield base
+            seen.add(base)
+            base = self.class_base(*base)
+
+    def class_procedures(self, service, class_name):
+        """The procedures of a class's members, including those it inherits"""
+        key = (service, class_name)
+        if key not in self._class_procedures:
+            self._class_procedures[key] = [
+                name
+                for name in self._definitions.services[service].get("procedures", {})
+                if Attributes.is_a_class_member(name)
+                and Attributes.get_class_name(name) == class_name
+            ]
+        return self._class_procedures[key]
+
+    def has_static_methods(self, service, class_name):
+        """Whether a class has a static method"""
+        return any(
+            Attributes.is_a_class_static_method(name)
+            for name in self.class_procedures(service, class_name)
+        )
+
+    def declaring_class(self, service, class_name, member):
+        """The service and name of the class that declares an instance member of a class,
+        named as in the procedure names after the class name, such as get_Label"""
+        declaring = (service, class_name)
+        for base in self.class_ancestors(service, class_name):
+            if "%s_%s" % (base[1], member) in self.class_procedures(*base):
+                declaring = base
+        return declaring
+
+    def helper_scope(self, service, class_name):
+        """The names of the members a helper of a class's member is named apart from: those
+        of the class and its bases, which a helper would hide, and those of the classes of its
+        service derived from it, which would hide the helper"""
+        classes = [(service, class_name), *self.class_ancestors(service, class_name)]
+        classes.extend(
+            (service, other)
+            for other in self._definitions.services[service].get("classes", {})
+            if (service, class_name) in self.class_ancestors(service, other)
+        )
+        return set(
+            self.parse_name(Attributes.get_class_member_name(procedure))
+            for cls in classes
+            for procedure in self.class_procedures(*cls)
+        )
+
+    def derive_class_bases(self, context, spec, root):
+        """Derive each class from its base, named by spec(service, name), or from root, and
+        leave each inherited member to the base class"""
+        for cls in context["classes"].values():
+            base = cls["base"]
+            cls["base_spec"] = root if base is None else spec(*base)
+        self.drop_inherited_members(context)
+
+    def static_base(self, class_name):
+        """The service and name of the nearest base of a class with static methods, or None"""
+        return next(
+            (
+                ancestor
+                for ancestor in self.class_ancestors(self._service, class_name)
+                if self.has_static_methods(*ancestor)
+            ),
+            None,
+        )
+
+    @staticmethod
+    def drop_inherited_members(context):
+        """Leave each instance member a base class declares to that class, which calls it
+        through its own procedure"""
+        for cls in context["classes"].values():
+            for kind in ("methods", "properties"):
+                cls[kind] = collections.OrderedDict(
+                    (name, info)
+                    for name, info in cls[kind].items()
+                    if not info["inherited"]
+                )
+
+    @staticmethod
+    def ordered_classes(classes, service_name):
+        """The classes of a service, each after its base when the service defines it"""
+
+        def dependencies(name):
+            base = classes[name]["base"]
+            if base is not None and base[0] == service_name:
+                yield base[1]
+
+        return collections.OrderedDict(
+            (name, classes[name])
+            for name in topological_order(list(classes), lambda x: x, dependencies)
+        )
+
+    def is_inherited(self, class_name, member):
+        """Whether a base of a class declares an instance member, named as in the procedure
+        names after the class name, such as get_Label"""
+        return self.declaring_class(self._service, class_name, member) != (
+            self._service,
+            class_name,
+        )
 
     def generate_context(self):
         context = {
@@ -248,6 +387,7 @@ class Generator(Generic[LanguageT]):
         for name, cls in self._get_defs("classes"):
             context["classes"][name] = {
                 "id": cls["id"],
+                "base": self.class_base(self._service, name),
                 "methods": {},
                 "static_methods": {},
                 "properties": {},
@@ -487,6 +627,19 @@ class Generator(Generic[LanguageT]):
         )
         context["classes"] = sort_dict(context["classes"])
         context["exceptions"] = sort_dict(context["exceptions"])
+        # Mark the instance members a base class declares
+        for class_name, cls in context["classes"].items():
+            prefix = len(class_name) + 1
+            for method in cls["methods"].values():
+                method["inherited"] = self.is_inherited(
+                    class_name, method["remote_name"][prefix:]
+                )
+            for prop in cls["properties"].values():
+                accessor = prop["getter"] or prop["setter"]
+                prop["inherited"] = self.is_inherited(
+                    class_name, accessor["remote_name"][prefix:]
+                )
+
         for cls in context["classes"].values():
             cls["methods"] = sort_dict(cls["methods"])
             cls["static_methods"] = sort_dict(cls["static_methods"])

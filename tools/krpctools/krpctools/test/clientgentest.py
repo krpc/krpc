@@ -77,6 +77,75 @@ def bytes_default():
     }
 
 
+def has_member(content, member):
+    """Whether generated code for ServiceB.Ring has a stub for a member, given in lower case"""
+    content = content.lower()
+    return "ring_%s" % member in content or "%s(" % member in content
+
+
+def class_hierarchy():
+    """ServiceA.Shape, ServiceA.Circle derived from it, and ServiceB.Ring derived from
+    ServiceA.Circle. Each class has the members of its base, and one of its own."""
+
+    def members(service, cls, own):
+        this = {"code": "CLASS", "service": service, "name": cls}
+        procedures = {}
+        for member in own:
+            if member == "Name":
+                procedures[cls + "_get_Name"] = {
+                    "id": len(procedures) + 1,
+                    "parameters": [{"name": "this", "type": this}],
+                    "return_type": {"code": "STRING"},
+                    "documentation": "",
+                }
+                procedures[cls + "_set_Name"] = {
+                    "id": len(procedures) + 1,
+                    "parameters": [
+                        {"name": "this", "type": this},
+                        {"name": "value", "type": {"code": "STRING"}},
+                    ],
+                    "documentation": "",
+                }
+            else:
+                procedures[cls + "_" + member] = {
+                    "id": len(procedures) + 1,
+                    "parameters": [{"name": "this", "type": this}],
+                    "return_type": {"code": "STRING"},
+                    "documentation": "",
+                }
+        return procedures
+
+    def service(sid, classes, procedures):
+        return {
+            "id": sid,
+            "documentation": "",
+            "procedures": procedures,
+            "classes": classes,
+            "enumerations": {},
+            "exceptions": {},
+            "structs": {},
+        }
+
+    return {
+        "ServiceA": service(
+            1,
+            {
+                "Shape": {"id": 1, "documentation": ""},
+                "Circle": {"id": 2, "documentation": "", "base": "ServiceA.Shape"},
+            },
+            {
+                **members("ServiceA", "Shape", ["Name", "Describe"]),
+                **members("ServiceA", "Circle", ["Name", "Describe", "Radius"]),
+            },
+        ),
+        "ServiceB": service(
+            2,
+            {"Ring": {"id": 1, "documentation": "", "base": "ServiceA.Circle"}},
+            members("ServiceB", "Ring", ["Name", "Describe", "Radius", "Width"]),
+        ),
+    }
+
+
 class ClientGenTestCase(_Base):
     language: str
     generator: type[Generator]
@@ -169,6 +238,18 @@ class ClientGenTestCase(_Base):
             structs={"Thing": {"id": 1, "documentation": "", "fields": []}},
         )
         self.generate("ServiceA", {"ServiceA": service, "ServiceB": other})
+
+    def test_class_hierarchy(self):
+        defs = class_hierarchy()
+        self.generate("ServiceA", defs)
+        content = self.generate("ServiceB", defs)
+        self.assertTrue(has_member(content, "width"))
+
+    def test_base_in_a_service_that_is_not_defined(self):
+        defs = class_hierarchy()
+        del defs["ServiceA"]
+        with self.assertRaisesRegex(RuntimeError, "definitions of service ServiceA"):
+            self.generate("ServiceB", defs)
 
     def test_internal_procedure(self):
         # An internal procedure is for client libraries only, so its stub is left out

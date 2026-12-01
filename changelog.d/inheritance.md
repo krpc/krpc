@@ -26,6 +26,10 @@
   - **Breaking:** Report an error for a `RequiresMod` that no availability check reads, such as
     one on a method without `KRPCMethod`
 
+## tools/krpctools
+
+- Report an error in clientgen for a class whose base class is missing from the definitions
+
 ## experimental/ksa
 
 - Mod

@@ -233,6 +233,11 @@ class CppLanguage(Language):
     def parse_name(self, name):
         return super().parse_name(snake_case(name))
 
+    @staticmethod
+    def qualified_class(service, name):
+        """The fully qualified name of a class, enumeration or structure of a service"""
+        return "krpc::services::%s::%s" % (service, type_name(name))
+
     def parse_type(self, typ):
         return self.qualify(self._parse_nullable_type(typ))
 
@@ -270,10 +275,14 @@ class CppLanguage(Language):
                 self._parse_nullable_type(t) for t in typ.value_types
             )
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
-            name = type_name(typ.protobuf_type.name)
             if self.qualified:
-                return "krpc::services::%s::%s" % (typ.protobuf_type.service, name)
-            name = "%s.%s" % (typ.protobuf_type.service, name)
+                return self.qualified_class(
+                    typ.protobuf_type.service, typ.protobuf_type.name
+                )
+            name = "%s.%s" % (
+                typ.protobuf_type.service,
+                type_name(typ.protobuf_type.name),
+            )
             return self.shorten_ref(name).replace(".", "::")
         raise RuntimeError("Unknown type '%s'" % str(typ))
 

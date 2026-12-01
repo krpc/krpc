@@ -218,6 +218,11 @@ class CsharpLanguage(Language):
             return "new %s (string.Empty, message)" % typ
         return "new %s (message)" % typ
 
+    @staticmethod
+    def qualified_class(service, name):
+        """The fully qualified name of a class, enumeration or structure of a service"""
+        return "global::KRPC.Client.Services.%s.%s" % (service, type_name(name))
+
     def parse_type(self, typ):
         return self._parse_type(typ)
 
@@ -262,9 +267,8 @@ class CsharpLanguage(Language):
                 self._at_position(typ.value_type),
             )
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
-            return "global::KRPC.Client.Services.%s.%s" % (
-                typ.protobuf_type.service,
-                type_name(typ.protobuf_type.name),
+            return self.qualified_class(
+                typ.protobuf_type.service, typ.protobuf_type.name
             )
         raise RuntimeError("Unknown type '%s'" % str(typ))
 
