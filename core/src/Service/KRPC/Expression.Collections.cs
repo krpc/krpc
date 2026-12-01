@@ -846,8 +846,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static Expression ElementOf (LinqExpression call, Expression collection)
         {
-            var element = ElementSpec (collection);
-            return new Expression (call, element == null ? null : TypeSpec.Create (call.Type, element));
+            return new Expression (call, SpecLike (call.Type, ElementSpec (collection)));
         }
 
         /// <summary>
