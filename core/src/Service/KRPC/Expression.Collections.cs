@@ -98,7 +98,7 @@ namespace KRPC.Service.KRPC
             // evaluated a second time by checking it first
             var set = SetOfCall (valueType, values);
             var setType = set.Type;
-            var spec = SpecWith (setType, element == null ? null : element.WithNullable (false));
+            var spec = SpecWith (setType, element.WithNullable (false));
             return new Expression (CheckNulls (set, SpecWith (setType, element), spec, SetValuePosition), spec);
         }
 
@@ -900,8 +900,6 @@ namespace KRPC.Service.KRPC
         {
             var element1 = ElementSpec (arg1);
             var element2 = ElementSpec (arg2);
-            if (element1 == null || element2 == null)
-                return null;
             return TypeSpec.Join (TypeSpec.Create (type, element1), TypeSpec.Create (type, element2));
         }
 
@@ -1204,8 +1202,6 @@ namespace KRPC.Service.KRPC
 
         static void CheckIsEnumerable (Expression collection)
         {
-            if (ReferenceEquals (collection, null))
-                throw new ArgumentNullException (nameof (collection));
             CheckIsNotAString (collection);
             CheckIsNotBytes (collection);
             if (!typeof (IEnumerable).IsAssignableFrom (collection.Type) ||
@@ -1259,8 +1255,6 @@ namespace KRPC.Service.KRPC
 
         static void CheckIsADictionary (Expression expression)
         {
-            if (ReferenceEquals (expression, null))
-                throw new ArgumentNullException (nameof (expression));
             if (!IsADictionary (expression))
                 throw new InvalidOperationException ("Expected a dictionary");
         }
