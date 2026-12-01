@@ -381,7 +381,7 @@ member of a base, added from outside the base's service, has a procedure of the 
 * C-nano has no classes, so it keeps a function for every procedure. A function of a base class
   takes an object of a derived class, as an object is its id. The HTTP gateway does the same with
   its paths. Their API pages list every function or path, and mark each one a class has for an
-  inherited member, so a program knows the hierarchy is there.
+  inherited member, so the pages show the hierarchy.
 * Python, Lua and JavaScript ignore a base that no service defines, and the class keeps every
   member. ``clientgen`` reports such a base as an error, as the stubs would give its objects the
   wrong class.

@@ -35,6 +35,9 @@
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) }}
 
 {% endif %}
+{% if x.base_class or x.derived_classes %}{{ domain.hierarchy(x) }}
+
+{% endif %}
 A ``{{ x.name }}`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -121,7 +124,9 @@ object takes the identifier as ``(id)``.
 {% endif %}
 {{ gendoc(x.documentation) | indent }}
 
-{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+{% if x.inherited_from %}   Inherited from {{ domain.see(x.inherited_from) }}.
+
+{% endif %}{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
 {% endif %}
 {% endmacro %}

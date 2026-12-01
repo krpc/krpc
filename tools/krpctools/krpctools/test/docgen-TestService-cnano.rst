@@ -1721,6 +1721,8 @@ Service documentation string.
 
    A class derived from :type:`krpc_TestService_Shape_t`.
 
+   | Base class: :type:`krpc_TestService_Shape_t`
+
    .. macro:: KRPC_CLASS_TESTSERVICE_CIRCLE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -1737,12 +1739,16 @@ Service documentation string.
 
       A method named after the C++ stream helper of :func:`krpc_TestService_Circle_Area`.
 
+      Inherited from :func:`krpc_TestService_Shape_AreaStream`.
+
 
    
 
    .. function:: krpc_error_t krpc_TestService_Circle_Describe(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance)
 
       A description of the shape.
+
+      Inherited from :func:`krpc_TestService_Shape_Describe`.
 
 
    
@@ -1759,6 +1765,8 @@ Service documentation string.
    .. function:: krpc_error_t krpc_TestService_Circle_set_Name(krpc_connection_t connection, krpc_TestService_Circle_t instance, const char * value)
 
       The name of the shape.
+
+      Inherited from :func:`krpc_TestService_Shape_Name`.
 
    
 
@@ -2270,6 +2278,8 @@ Service documentation string.
 
    A base class, for the inheritance requirements.
 
+   | Derived classes: :type:`krpc_TestService_Circle_t`, :type:`krpc_TestService_Triangle_t`
+
    .. macro:: KRPC_CLASS_TESTSERVICE_SHAPE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -2463,6 +2473,8 @@ Service documentation string.
 
    A second class derived from :type:`krpc_TestService_Shape_t`.
 
+   | Base class: :type:`krpc_TestService_Shape_t`
+
    .. macro:: KRPC_CLASS_TESTSERVICE_TRIANGLE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -2471,12 +2483,16 @@ Service documentation string.
 
       A method named after the C++ stream helper of :func:`krpc_TestService_Circle_Area`.
 
+      Inherited from :func:`krpc_TestService_Shape_AreaStream`.
+
 
    
 
    .. function:: krpc_error_t krpc_TestService_Triangle_Describe(krpc_connection_t connection, char * * returnValue, krpc_TestService_Triangle_t instance)
 
       A description of the shape.
+
+      Inherited from :func:`krpc_TestService_Shape_Describe`.
 
 
    
@@ -2485,6 +2501,8 @@ Service documentation string.
    .. function:: krpc_error_t krpc_TestService_Triangle_set_Name(krpc_connection_t connection, krpc_TestService_Triangle_t instance, const char * value)
 
       The name of the shape.
+
+      Inherited from :func:`krpc_TestService_Shape_Name`.
 
    
 

@@ -400,6 +400,33 @@ class TestObjects(TestCase):
     def test_invalid_object_id(self) -> None:
         self.assert_error(404, "POST", SERVICE + "/test-class/abc/get-value")
 
+    def test_inherited_member(self) -> None:
+        created = self.client.post(SERVICE + "/create-circle", name="round", radius=2)
+        circle = created["id"]
+        # The path of the class and the path of its base class reach the same member
+        self.assertEqual(
+            "round", self.client.get("%s/circle/%d/name" % (SERVICE, circle))
+        )
+        self.client.put("%s/shape/%d/name" % (SERVICE, circle), "ring")
+        self.assertEqual(
+            "ring", self.client.get("%s/circle/%d/name" % (SERVICE, circle))
+        )
+        self.assertEqual(
+            "circle ring", self.client.post("%s/shape/%d/describe" % (SERVICE, circle))
+        )
+
+    def test_derived_object_argument(self) -> None:
+        circle = self.client.post(SERVICE + "/create-circle", name="round", radius=2)
+        self.assertEqual(
+            "circle round", self.client.post(SERVICE + "/describe-shape", shape=circle)
+        )
+
+    def test_object_of_its_own_class(self) -> None:
+        # A result names the object's own class, which a base class result does too
+        circle = self.client.post(SERVICE + "/create-circle", name="round", radius=2)
+        shape = self.client.post(SERVICE + "/echo-shape", shape=circle)
+        self.assertEqual({"id": circle["id"], "class": "TestService.Circle"}, shape)
+
 
 class TestSession(TestCase):
     def test_one_client(self) -> None:

@@ -1649,6 +1649,8 @@ object takes the identifier as ``(id)``.
 
 A class derived from :ref:`Shape <http-TestService.Shape>`.
 
+| Base class: :ref:`Shape <http-TestService.Shape>`
+
 A ``Circle`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1672,6 +1674,8 @@ object takes the identifier as ``(id)``.
 
    A method named after the C++ stream helper of :http:post:`/test-service/circle/(id)/area`.
 
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
 
    :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
 
@@ -1684,6 +1688,8 @@ object takes the identifier as ``(id)``.
 .. http:post:: /test-service/circle/(id)/describe
 
    A description of the shape.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
@@ -1712,6 +1718,8 @@ object takes the identifier as ``(id)``.
 
    The name of the shape.
 
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
 
    :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
 
@@ -1720,6 +1728,8 @@ object takes the identifier as ``(id)``.
 .. http:put:: /test-service/circle/(id)/name
 
    The name of the shape.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
@@ -2478,6 +2488,8 @@ object takes the identifier as ``(id)``.
 
 A base class, for the inheritance requirements.
 
+| Derived classes: :ref:`Circle <http-TestService.Circle>`, :ref:`Triangle <http-TestService.Triangle>`
+
 A ``Shape`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -2775,6 +2787,8 @@ object takes the identifier as ``(id)``.
 
 A second class derived from :ref:`Shape <http-TestService.Shape>`.
 
+| Base class: :ref:`Shape <http-TestService.Shape>`
+
 A ``Triangle`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -2783,6 +2797,8 @@ object takes the identifier as ``(id)``.
 .. http:post:: /test-service/triangle/(id)/area-stream
 
    A method named after the C++ stream helper of :http:post:`/test-service/circle/(id)/area`.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
 
 
    :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.
@@ -2797,6 +2813,8 @@ object takes the identifier as ``(id)``.
 
    A description of the shape.
 
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
 
    :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.
 
@@ -2810,6 +2828,8 @@ object takes the identifier as ``(id)``.
 
    The name of the shape.
 
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
 
    :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.
 
@@ -2818,6 +2838,8 @@ object takes the identifier as ``(id)``.
 .. http:put:: /test-service/triangle/(id)/name
 
    The name of the shape.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
 
 
    :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.

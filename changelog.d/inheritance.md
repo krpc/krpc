@@ -85,6 +85,8 @@
   on the base class
 - Report an error in clientgen for a class whose base class is missing from the definitions
 - Add `java-class-index` to clientgen, for the class index a jar of generated Java services needs
+- Mark inherited members on the C-nano and HTTP API pages
+- Name the base of each class on the API pages
 
 ## experimental/ksa
 

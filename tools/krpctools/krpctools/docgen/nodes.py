@@ -11,9 +11,10 @@ def _without_id(info):
 
 
 class Appendable:
-    # The base class that declares a class member, set by link_class_bases for a member a
-    # class inherits
+    # The base class that declares a class member, and its member there, set by
+    # link_class_bases for a member a class inherits
     inherited_from = None
+    inherited_member = None
 
     def __init__(self):
         self._appended = []
@@ -144,10 +145,6 @@ class Class(Appendable):
         self.name = name
         self.fullname = service_name + "." + name
         self.base = base
-        self.base_type = None
-        if base:
-            base_service, _, base_name = base.partition(".")
-            self.base_type = types.class_type(base_service, base_name)
         self.documentation = documentation
         self.deprecated = deprecated
         self.deprecated_reason = deprecated_reason
@@ -212,42 +209,34 @@ def link_class_bases(services):
             cls = services[service].classes[name]
             yield cls
 
-    def instance_members(cls):
-        return [
-            m for m in cls.members.values() if m.member_type != "class_static_method"
-        ]
+    def instance_members(cls, own=False):
+        members = cls.own_members if own else cls.members
+        return [m for m in members.values() if m.member_type != "class_static_method"]
 
     classes = [cls for service in services.values() for cls in service.classes.values()]
+    bases = {id(cls): list(ancestors(cls)) for cls in classes}
     for cls in classes:
-        bases = list(ancestors(cls))
-        names = {m.name for base in bases for m in instance_members(base)}
+        names = {m.name for base in bases[id(cls)] for m in instance_members(base)}
         cls.inherited_members = [m for m in instance_members(cls) if m.name in names]
+        inherited = set(map(id, cls.inherited_members))
         cls.own_members = OrderedDict(
-            (name, m)
-            for name, m in cls.members.items()
-            if m not in cls.inherited_members
+            (name, m) for name, m in cls.members.items() if id(m) not in inherited
         )
     for cls in classes:
-        cls.base_class = next(ancestors(cls), None)
+        cls.base_class = next(iter(bases[id(cls)]), None)
         for member in cls.inherited_members:
             member.inherited_from = next(
-                base for base in ancestors(cls) if member.name in base.own_members
+                base for base in bases[id(cls)] if member.name in base.own_members
             )
+            member.inherited_member = member.inherited_from.own_members[member.name]
         if cls.base_class is not None:
             cls.base_class.derived_classes.append(cls)
         # A base with no instance members of its own has nothing to list
-        inherited = [
-            (
-                base,
-                [
-                    m
-                    for m in base.own_members.values()
-                    if m.member_type != "class_static_method"
-                ],
-            )
-            for base in ancestors(cls)
+        cls.inherited = [
+            (base, members)
+            for base in bases[id(cls)]
+            if (members := instance_members(base, own=True))
         ]
-        cls.inherited = [(base, members) for base, members in inherited if members]
     for cls in classes:
         cls.derived_classes.sort(key=lambda x: (x.service_name, x.name))
 

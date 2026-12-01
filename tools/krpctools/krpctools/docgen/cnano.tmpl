@@ -28,6 +28,9 @@
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
 {% endif %}
+{% if x.base_class or x.derived_classes %}{{ domain.hierarchy(x) | indent }}
+
+{% endif %}
    .. macro:: KRPC_CLASS_{{ x.service_name | upper }}_{{ x.name | upper }}
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -77,7 +80,9 @@
 {% endif %}
 {{ gendoc(x.documentation) | indent }}
 
-{% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
+{% if x.inherited_from %}   Inherited from {{ domain.see(x.inherited_member) }}.
+
+{% endif %}{% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
 
@@ -96,7 +101,9 @@
 {% endif %}
 {{ gendoc(x.documentation) | indent }}
 
-{{ parameters_description(x.parameters[1:]) }}
+{% if x.inherited_from %}   Inherited from {{ domain.see(x.inherited_member) }}.
+
+{% endif %}{{ parameters_description(x.parameters[1:]) }}
 {% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
