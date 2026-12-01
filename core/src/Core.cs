@@ -622,78 +622,21 @@ namespace KRPC
         void UpdateRPCs (long allowance)
         {
             long rpcStart = Stopwatch.GetTimestamp ();
+            long budgetEnd = rpcStart + allowance;
             rpcPollTimer.Reset ();
             rpcExecTimer.Reset ();
             heldTick = false;
-            var config = Configuration.Instance;
-            long maxCallWaitTicks = StopwatchExtensions.MicrosecondsToTicks (config.MaxCallWait);
+            long maxCallWaitTicks = StopwatchExtensions.MicrosecondsToTicks (Configuration.Instance.MaxCallWait);
             ulong rpcsExecuted = 0;
 
             rpcYieldedContinuations.Clear ();
             UpdateServers ();
 
             while (true) {
-
-                // Poll for RPCs, waiting for bytes to arrive between polls
-                rpcPollTimer.Start ();
-                var woken = false;
-                while (true) {
-                    // Cleared before the poll, so that bytes arriving during it end the wait
-                    Arrivals.Reset ();
-                    PollRequests ();
-                    // A wake that brought no request may be a new connection, a handshake or a
-                    // disconnect, which the servers handle in their update
-                    if (rpcContinuations.Count == 0 && woken) {
-                        UpdateServers ();
-                        PollRequests ();
-                    }
-                    if (rpcContinuations.Count > 0)
-                        break;
-                    // Wait for the client holding the tick. Its disconnect also sets the signal
-                    if (TickHeld) {
-                        heldTick = true;
-                        woken = Arrivals.WaitUntil (tickHoldDeadline);
-                        continue;
-                    }
-                    var waitDeadline = CallWaitDeadline (rpcStart + allowance, maxCallWaitTicks);
-                    if (waitDeadline == 0)
-                        break;
-                    woken = Arrivals.WaitUntil (waitDeadline);
-                }
-                rpcPollTimer.Stop ();
-
+                WaitForRequests (budgetEnd, maxCallWaitTicks);
                 if (rpcContinuations.Count == 0)
                     break;
-
-                rpcExecTimer.Start ();
-                executingRPCs = true;
-                for (int i = 0; i < rpcContinuations.Count; i++) {
-                    var continuation = rpcContinuations [i];
-
-                    // The client disconnected after its request was read
-                    if (!continuation.Client.Connected)
-                        continue;
-
-                    // Over the allowance, deferred to the next update, unless the tick is held
-                    if (!TickHeld && Stopwatch.GetTimestamp () - rpcStart > allowance) {
-                        rpcYieldedContinuations.Add (continuation);
-                        continue;
-                    }
-
-                    try {
-                        ExecuteContinuation (continuation);
-                        ClientState state;
-                        if (clients.TryGetValue (continuation.Client.Guid, out state))
-                            state.CallWait.ResponseSent (Stopwatch.GetTimestamp ());
-                    } catch (YieldException<RequestContinuation> e) {
-                        rpcYieldedContinuations.Add (e.Value);
-                        ReleaseTickToYield (e.Value.Client);
-                    }
-                    rpcsExecuted++;
-                }
-                executingRPCs = false;
-                rpcContinuations.Clear ();
-                rpcExecTimer.Stop ();
+                rpcsExecuted += ExecuteRequests (budgetEnd);
 
                 if (TickHeld) {
                     heldTick = true;
@@ -704,7 +647,7 @@ namespace KRPC
                 if (heldTick)
                     break;
 
-                if (Stopwatch.GetTimestamp () - rpcStart > allowance)
+                if (Stopwatch.GetTimestamp () > budgetEnd)
                     break;
             }
 
@@ -721,7 +664,7 @@ namespace KRPC
             rpcContinuations = rpcYieldedContinuations;
             rpcYieldedContinuations = tmp;
 
-            if (Stopwatch.GetTimestamp () - rpcStart >= allowance)
+            if (Stopwatch.GetTimestamp () >= budgetEnd)
                 frameBound = true;
             PollTicks += rpcPollTimer.ElapsedTicks;
             ExecTicks += rpcExecTimer.ElapsedTicks;
@@ -730,6 +673,79 @@ namespace KRPC
             DeferredCalls = (uint)rpcContinuations.Count;
             frameExec += rpcExecTimer.ElapsedTicks;
             frameWait += rpcPollTimer.ElapsedTicks;
+        }
+
+        /// <summary>
+        /// Poll for requests until one arrives, waiting for bytes to arrive between polls. Waits
+        /// for the client holding the tick, or for a client's next call as <see cref="CallWait"/>
+        /// decides, up to <paramref name="budgetEnd"/>.
+        /// </summary>
+        void WaitForRequests (long budgetEnd, long maxCallWait)
+        {
+            rpcPollTimer.Start ();
+            var woken = false;
+            while (true) {
+                // Cleared before the poll, so that bytes arriving during it end the wait
+                Arrivals.Reset ();
+                PollRequests ();
+                // A wake that brought no request may be a new connection, a handshake or a
+                // disconnect, which the servers handle in their update
+                if (rpcContinuations.Count == 0 && woken) {
+                    UpdateServers ();
+                    PollRequests ();
+                }
+                if (rpcContinuations.Count > 0)
+                    break;
+                // Wait for the client holding the tick. Its disconnect also sets the signal
+                if (TickHeld) {
+                    heldTick = true;
+                    woken = Arrivals.WaitUntil (tickHoldDeadline);
+                    continue;
+                }
+                var waitDeadline = CallWaitDeadline (budgetEnd, maxCallWait);
+                if (waitDeadline == 0)
+                    break;
+                woken = Arrivals.WaitUntil (waitDeadline);
+            }
+            rpcPollTimer.Stop ();
+        }
+
+        /// <summary>
+        /// Execute the polled requests, deferring those past <paramref name="budgetEnd"/> to the
+        /// next update unless the tick is held. Returns the number executed.
+        /// </summary>
+        ulong ExecuteRequests (long budgetEnd)
+        {
+            ulong executed = 0;
+            rpcExecTimer.Start ();
+            executingRPCs = true;
+            for (int i = 0; i < rpcContinuations.Count; i++) {
+                var continuation = rpcContinuations [i];
+
+                // The client disconnected after its request was read
+                if (!continuation.Client.Connected)
+                    continue;
+
+                if (!TickHeld && Stopwatch.GetTimestamp () > budgetEnd) {
+                    rpcYieldedContinuations.Add (continuation);
+                    continue;
+                }
+
+                try {
+                    ExecuteContinuation (continuation);
+                    ClientState state;
+                    if (clients.TryGetValue (continuation.Client.Guid, out state))
+                        state.CallWait.ResponseSent (Stopwatch.GetTimestamp ());
+                } catch (YieldException<RequestContinuation> e) {
+                    rpcYieldedContinuations.Add (e.Value);
+                    ReleaseTickToYield (e.Value.Client);
+                }
+                executed++;
+            }
+            executingRPCs = false;
+            rpcContinuations.Clear ();
+            rpcExecTimer.Stop ();
+            return executed;
         }
 
         /// <summary>
