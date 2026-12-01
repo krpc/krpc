@@ -13,7 +13,7 @@ namespace KRPC.Drawing
     /// The edges of a box. Created using <see cref="Drawing.AddBox" />.
     /// </summary>
     [KRPCClass (Service = "Drawing")]
-    public class Box : Drawable<Box>
+    public class Box : Drawable
     {
         // The corners of a box with sides of length 2, centered on the origin
         static readonly Vector3d[] corners = {
@@ -143,11 +143,8 @@ namespace KRPC.Drawing
             set { rotation = value.ToQuaternion (); }
         }
 
-        /// <summary>
-        /// The color of the edges.
-        /// </summary>
-        [KRPCProperty]
-        public ColorRGB Color {
+        /// <inheritdoc />
+        protected override ColorRGB DrawnColor {
             get { return color; }
             set {
                 CheckExists ();

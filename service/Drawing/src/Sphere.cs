@@ -14,7 +14,7 @@ namespace KRPC.Drawing
     /// transparent.
     /// </remarks>
     [KRPCClass (Service = "Drawing")]
-    public class Sphere : SphereShape<Sphere>
+    public class Sphere : SphereShape
     {
         double radius;
 

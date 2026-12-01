@@ -9,9 +9,10 @@ using UnityEngine;
 namespace KRPC.Drawing
 {
     /// <summary>
-    /// Abstract base class for objects drawn as a line through a list of points.
+    /// The base class of orbit paths and of the paths whose points are in a reference frame.
     /// </summary>
-    public abstract class Path<T> : Drawable<T>
+    [KRPCClass (Service = "Drawing")]
+    public abstract class Path : Drawable
     {
         // The width of an arrow head at its base, as a multiple of the thickness of the path.
         // The head is twice as long as it is wide.
@@ -301,14 +302,8 @@ namespace KRPC.Drawing
             }
         }
 
-        /// <summary>
-        /// The color of the path.
-        /// </summary>
-        /// <remarks>
-        /// For a path drawn with more than one color, this is the color at its start.
-        /// </remarks>
-        [KRPCProperty]
-        public ColorRGB Color {
+        /// <inheritdoc />
+        protected override ColorRGB DrawnColor {
             get { return colors [0]; }
             set { Colors = new [] { value }; }
         }
@@ -358,7 +353,7 @@ namespace KRPC.Drawing
         }
 
         /// <summary>
-        /// Text drawn halfway along the path, facing the camera. Empty for no label.
+        /// The text drawn halfway along the path, facing the camera. Empty for no label.
         /// </summary>
         [KRPCProperty]
         public string Label {

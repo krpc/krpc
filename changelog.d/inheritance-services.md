@@ -1,3 +1,11 @@
+## service/Drawing
+
+- Add the base classes `Drawable`, `Path`, `FramedPath`, `SphereShape` and `Marker`
+- **Breaking:** Add a class named `Path`, which C# code importing both `System.IO` and the service
+  must qualify
+- Throw an exception when setting the color of a removed map marker, as for the other drawing
+  objects
+
 ## service/UI
 
 - Add the base classes `Object`, `Control` and `Container`

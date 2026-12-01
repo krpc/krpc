@@ -11,7 +11,7 @@ namespace KRPC.Drawing
     /// A polygon. Created using <see cref="Drawing.AddPolygon" />.
     /// </summary>
     [KRPCClass (Service = "Drawing")]
-    public class Polygon : FramedPath<Polygon>
+    public class Polygon : FramedPath
     {
         IList<Vector3d> vertices;
 

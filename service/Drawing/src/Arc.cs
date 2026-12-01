@@ -11,7 +11,7 @@ namespace KRPC.Drawing
     /// An arc of a circle. Created using <see cref="Drawing.AddArc" />.
     /// </summary>
     [KRPCClass (Service = "Drawing")]
-    public class Arc : FramedPath<Arc>
+    public class Arc : FramedPath
     {
         // The number of segments in a full turn
         const int segmentsPerTurn = 64;

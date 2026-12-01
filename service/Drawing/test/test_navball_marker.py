@@ -28,6 +28,29 @@ class TestNavballMarker(TestCase):
         marker.remove()
         self.assertRaises(self.destroyed, marker.remove)
 
+    def test_base_classes(self):
+        marker = self.add_marker()
+        self.assertIsInstance(marker, self.drawing.Marker)
+        self.assertIsInstance(marker, self.drawing.Drawable)
+        self.assertNotIsInstance(marker, self.drawing.Path)
+        marker.remove()
+
+    def test_base_class_members(self):
+        # Members of the base classes, called through the base classes
+        marker = self.add_marker()
+        self.drawing.Drawable.color.__set__(marker, ColorRGB(0, 1, 0))
+        self.assertEqual((0, 1, 0), marker.color)
+        self.drawing.Drawable.remove(marker)
+        self.assertRaises(self.destroyed, marker.remove)
+
+    def test_material(self):
+        # The game draws a marker with its own material
+        marker = self.add_marker()
+        error = self.conn.krpc.InvalidOperationException
+        self.assertRaises(error, getattr, marker, "material")
+        self.assertRaises(error, setattr, marker, "material", "GUI/Text Shader")
+        marker.remove()
+
     def test_direction(self):
         marker = self.add_marker()
         self.assertFalse(marker.visible)

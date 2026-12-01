@@ -8,7 +8,6 @@ using KRPC.SpaceCenter.ExtensionMethods;
 using KRPC.SpaceCenter.Services;
 using KRPC.Utils;
 using UnityEngine;
-using ObjectDestroyedException = KRPC.Service.KRPC.ObjectDestroyedException;
 using Tuple3 = System.Tuple<double, double, double>;
 
 namespace KRPC.Drawing
@@ -16,8 +15,11 @@ namespace KRPC.Drawing
     /// <summary>
     /// A marker drawn on the navball. Created using <see cref="Drawing.AddNavballMarker" />.
     /// </summary>
+    /// <remarks>
+    /// A visible marker is still hidden while it is on the far side of the navball.
+    /// </remarks>
     [KRPCClass (Service = "Drawing", GameScene = GameScene.Flight)]
-    public class NavballMarker : IDrawable
+    public class NavballMarker : Marker
     {
         // The game database directory holding the icons a marker can be drawn with
         const string iconDirectory = "Squad/Contracts/Icons/";
@@ -34,18 +36,15 @@ namespace KRPC.Drawing
         readonly UnityEngine.Material material;
         // The scale at which the game draws the navball's own markers, which a size of 1 matches.
         readonly Vector3 stockScale;
-        // Whether the marker has been taken out of the scene. The game tears a game object down
-        // at the end of the frame, so this records that it is going, and a marker removed and
-        // read again in the same frame reports it gone
-        bool removed;
         Vector3d direction;
-        ColorRGB color;
         string icon;
         float size;
         // The image the marker is showing in place of its icon
         Image shownImage;
+        ColorRGB color;
 
         internal NavballMarker (Vector3d markerDirection, ReferenceFrame referenceFrame, bool visible)
+            : base (referenceFrame, visible)
         {
             navBall = UnityEngine.Object.FindObjectOfType<KSP.UI.Screens.Flight.NavBall> ();
             if (navBall == null)
@@ -69,8 +68,6 @@ namespace KRPC.Drawing
             material.SetTextureScale ("_MainTexture", Vector2.one);
 
             direction = markerDirection;
-            ReferenceFrame = referenceFrame;
-            Visible = visible;
             Color = new ColorRGB (1, 1, 1);
             Icon = "default";
             Size = 1f;
@@ -90,7 +87,7 @@ namespace KRPC.Drawing
         /// <summary>
         /// Update the marker.
         /// </summary>
-        public void Update ()
+        public override void Update ()
         {
             // A marker whose frame is defined against something the game has destroyed is left
             // where it is, so the client can point it at another frame
@@ -119,70 +116,20 @@ namespace KRPC.Drawing
         /// <summary>
         /// Destroy the marker.
         /// </summary>
-        public void Destroy ()
+        public override void Destroy ()
         {
-            removed = true;
             UnityEngine.Object.Destroy (material);
-            UnityEngine.Object.Destroy (GameObject);
-        }
-
-        /// <summary>
-        /// The game object for the marker.
-        /// </summary>
-        public GameObject GameObject { get; private set; }
-
-        /// <summary>
-        /// The state of the marker, which is the game object it was made with. Removing it,
-        /// clearing the drawing objects, disconnecting the client that made it and leaving
-        /// the scene each destroy that object.
-        /// </summary>
-        public GameObjectState GameObjectState {
-            get {
-                return removed || GameObject == null
-                    ? GameObjectState.Destroyed : GameObjectState.Live;
-            }
+            base.Destroy ();
         }
 
         // The marker's own material, checked to still exist. Every member that reaches into
         // the game goes through this or through the checked game object.
-        UnityEngine.Material Material {
+        UnityEngine.Material CheckedMaterial {
             get {
                 CheckExists ();
                 return material;
             }
         }
-
-        void CheckExists ()
-        {
-            if (GameObjectState == GameObjectState.Destroyed)
-                throw new ObjectDestroyedException (
-                    "The navball marker no longer exists, as it has been removed.");
-        }
-
-        /// <summary>
-        /// Remove the marker.
-        /// </summary>
-        [KRPCMethod]
-        public void Remove ()
-        {
-            CheckExists ();
-            Addon.RemoveObject (this);
-        }
-
-        /// <summary>
-        /// Reference frame that the direction of the marker is in.
-        /// </summary>
-        [KRPCProperty]
-        public ReferenceFrame ReferenceFrame { get; set; }
-
-        /// <summary>
-        /// Whether the marker is visible.
-        /// </summary>
-        /// <remarks>
-        /// A visible marker is still hidden while it is on the far side of the navball.
-        /// </remarks>
-        [KRPCProperty]
-        public bool Visible { get; set; }
 
         /// <summary>
         /// Direction that the marker is drawn at.
@@ -193,15 +140,12 @@ namespace KRPC.Drawing
             set { direction = value.ToVector (); }
         }
 
-        /// <summary>
-        /// Set the color
-        /// </summary>
-        [KRPCProperty]
-        public ColorRGB Color {
+        /// <inheritdoc />
+        protected override ColorRGB DrawnColor {
             get { return color; }
             set {
+                CheckedMaterial.SetColor ("_TintColor", value.ToColor ());
                 color = value;
-                Material.SetColor ("_TintColor", color.ToColor ());
             }
         }
 
@@ -217,20 +161,13 @@ namespace KRPC.Drawing
                     throw new ArgumentException ("Icon does not exist");
                 icon = value;
                 if (!Image.IsLive (Image))
-                    Material.SetTexture ("_MainTexture", IconTexture);
+                    CheckedMaterial.SetTexture ("_MainTexture", IconTexture);
             }
         }
 
         Texture2D IconTexture {
             get { return GameDatabase.Instance.GetTexture (iconDirectory + icon, false); }
         }
-
-        /// <summary>
-        /// The image that the marker is drawn with in place of its icon, or null to draw the
-        /// icon.
-        /// </summary>
-        [KRPCProperty (Nullable = true)]
-        public Image Image { get; set; }
 
         /// <summary>
         /// Size of the marker, relative to the size of the navball's own markers.

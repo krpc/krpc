@@ -7,7 +7,6 @@ using KRPC.SpaceCenter.Services;
 using KRPC.Utils;
 using KSP.UI.Screens.Mapview;
 using UnityEngine;
-using ObjectDestroyedException = KRPC.Service.KRPC.ObjectDestroyedException;
 using Tuple3 = System.Tuple<double, double, double>;
 
 namespace KRPC.Drawing
@@ -17,29 +16,24 @@ namespace KRPC.Drawing
     /// <see cref="Drawing.AddMapMarker" />.
     /// </summary>
     [KRPCClass (Service = "Drawing", GameScene = GameScene.Flight | GameScene.TrackingStation)]
-    public class MapMarker : IDrawable
+    public class MapMarker : Marker
     {
         // The size of the icon in pixels, as for the game's own site markers
         const int pixelSize = 24;
 
         readonly MapNode node;
-        // Whether the marker has been taken out of the scene. The game tears a game object down
-        // at the end of the frame, so this records that it is going, and a marker removed and
-        // read again in the same frame reports it gone
-        bool removed;
         Vector3d position;
         MapMarkerIcon icon;
         // The image the node is showing in place of its icon
         Image shownImage;
+        ColorRGB color = new ColorRGB (1, 1, 1);
 
         internal MapMarker (Vector3d markerPosition, ReferenceFrame referenceFrame, MapMarkerIcon markerIcon, string caption, bool visible)
+            : base (referenceFrame, visible)
         {
             position = markerPosition;
-            ReferenceFrame = referenceFrame;
             icon = markerIcon;
             Caption = caption;
-            Visible = visible;
-            Color = new ColorRGB (1, 1, 1);
             node = MapNode.Create ("KRPC.Drawing.MapMarker", UnityEngine.Color.white, pixelSize, true, true, false);
             node.OnUpdatePosition += OnUpdatePosition;
             node.OnUpdateVisible += OnUpdateVisible;
@@ -190,11 +184,9 @@ namespace KRPC.Drawing
             typeData.sType = type;
         }
 
-        bool CanBeDrawn {
-            get {
-                return GameObjectState == GameObjectState.Live &&
-                ReferenceFrame.GameObjectState == GameObjectState.Live;
-            }
+        /// <inheritdoc />
+        protected override bool CanBeDrawn {
+            get { return CanBeDrawnIn (ReferenceFrame); }
         }
 
         /// <summary>
@@ -211,7 +203,7 @@ namespace KRPC.Drawing
         /// Update the image shown in place of the icon. The rest of the map node is updated
         /// through its callbacks.
         /// </summary>
-        public void Update ()
+        public override void Update ()
         {
             var image = Image.IsLive (Image) ? Image : null;
             if (ReferenceEquals (image, shownImage))
@@ -229,58 +221,13 @@ namespace KRPC.Drawing
         /// <summary>
         /// Destroy the marker.
         /// </summary>
-        public void Destroy ()
+        public override void Destroy ()
         {
-            removed = true;
+            // Note: unloading the scene can destroy the node first
             if (node != null)
                 node.Terminate ();
+            base.Destroy ();
         }
-
-        /// <summary>
-        /// The game object for the marker.
-        /// </summary>
-        public GameObject GameObject { get; private set; }
-
-        /// <summary>
-        /// The state of the marker, which is the map node it was made with. Removing it,
-        /// clearing the drawing objects, disconnecting the client that made it and leaving
-        /// the scene each destroy that node.
-        /// </summary>
-        public GameObjectState GameObjectState {
-            get {
-                return removed || GameObject == null
-                    ? GameObjectState.Destroyed : GameObjectState.Live;
-            }
-        }
-
-        void CheckExists ()
-        {
-            if (GameObjectState == GameObjectState.Destroyed)
-                throw new ObjectDestroyedException (
-                    "The map marker no longer exists, as it has been removed.");
-        }
-
-        /// <summary>
-        /// Remove the marker.
-        /// </summary>
-        [KRPCMethod]
-        public void Remove ()
-        {
-            CheckExists ();
-            Addon.RemoveObject (this);
-        }
-
-        /// <summary>
-        /// Reference frame that the position of the marker is in.
-        /// </summary>
-        [KRPCProperty]
-        public ReferenceFrame ReferenceFrame { get; set; }
-
-        /// <summary>
-        /// Whether the marker is visible.
-        /// </summary>
-        [KRPCProperty]
-        public bool Visible { get; set; }
 
         /// <summary>
         /// Position of the marker.
@@ -307,22 +254,18 @@ namespace KRPC.Drawing
         }
 
         /// <summary>
-        /// The image that the marker is drawn with in place of its icon, or null to draw the
-        /// icon.
-        /// </summary>
-        [KRPCProperty (Nullable = true)]
-        public Image Image { get; set; }
-
-        /// <summary>
         /// The caption shown when the mouse is over the marker.
         /// </summary>
         [KRPCProperty]
         public string Caption { get; set; }
 
-        /// <summary>
-        /// The color of the marker.
-        /// </summary>
-        [KRPCProperty]
-        public ColorRGB Color { get; set; }
+        /// <inheritdoc />
+        protected override ColorRGB DrawnColor {
+            get { return color; }
+            set {
+                CheckExists ();
+                color = value;
+            }
+        }
     }
 }

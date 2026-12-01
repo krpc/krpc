@@ -54,6 +54,7 @@
     <Compile Include="Line.cs" />
     <Compile Include="MapMarker.cs" />
     <Compile Include="MapMarkerIcon.cs" />
+    <Compile Include="Marker.cs" />
     <Compile Include="NavballMarker.cs" />
     <Compile Include="OrbitPath.cs" />
     <Compile Include="Path.cs" />
