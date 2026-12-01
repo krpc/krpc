@@ -203,33 +203,12 @@ namespace KRPC.Service.KRPC
 
         static T NoNulls<T> (T value, TypeSpec target, string position)
         {
-            CheckNoNulls (value, target, position);
-            return value;
-        }
-
-        static void CheckNoNulls (object value, TypeSpec target, string position)
-        {
-            if (value == null) {
-                if (!target.Nullable)
+            target.VisitValues (value, position, (item, itemSpec, itemPosition) => {
+                if (item == null && !itemSpec.Nullable)
                     throw new NullReferenceException (
-                        position + " holds a null where its type does not allow one");
-                return;
-            }
-            switch (target.Kind) {
-            case TypeKind.List:
-            case TypeKind.Set:
-                foreach (var item in (IEnumerable)value)
-                    CheckNoNulls (item, target.Types [0], position);
-                break;
-            case TypeKind.Dictionary:
-                foreach (DictionaryEntry entry in (IDictionary)value)
-                    CheckNoNulls (entry.Value, target.Types [1], position);
-                break;
-            case TypeKind.Tuple:
-                for (int i = 0; i < target.Types.Count; i++)
-                    CheckNoNulls (TypeUtils.TupleItem (value, i), target.Types [i], position);
-                break;
-            }
+                        itemPosition + " holds a null where its type does not allow one");
+            });
+            return value;
         }
 
         /// <summary>
