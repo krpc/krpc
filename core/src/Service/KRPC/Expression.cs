@@ -189,7 +189,7 @@ namespace KRPC.Service.KRPC
             return CheckNulls (converted, SpecAs (value, converted.Type), target, position);
         }
 
-        internal static T NotNull<T> (T value, string position) where T : class
+        static T NotNull<T> (T value, string position) where T : class
         {
             if (value == null)
                 throw new NullReferenceException (NullNotAllowedMessage (position));
@@ -201,7 +201,7 @@ namespace KRPC.Service.KRPC
             return position + " is null, which its type does not allow";
         }
 
-        internal static T NoNulls<T> (T value, TypeSpec target, string position)
+        static T NoNulls<T> (T value, TypeSpec target, string position)
         {
             CheckNoNulls (value, target, position);
             return value;
@@ -236,7 +236,7 @@ namespace KRPC.Service.KRPC
         /// Reported when a procedure called by a function pauses execution to
         /// resume on a later tick.
         /// </summary>
-        internal const string YieldedMessage =
+        const string YieldedMessage =
             "A procedure called by the function paused execution, to resume on a " +
             "later tick. A function is evaluated within a single tick, so a " +
             "procedure that does this cannot be called from one.";
@@ -736,7 +736,7 @@ namespace KRPC.Service.KRPC
                 Helper (nameof (NotNullValue), underlying), expression, LinqExpression.Constant (position));
         }
 
-        internal static T NotNullValue<T> (T? value, string position) where T : struct
+        static T NotNullValue<T> (T? value, string position) where T : struct
         {
             if (!value.HasValue)
                 throw new NullReferenceException (NullNotAllowedMessage (position));
@@ -1665,7 +1665,7 @@ namespace KRPC.Service.KRPC
         /// The comparer for the values of a collection. A number, boolean, enumeration or
         /// string is equal by value under the default comparer.
         /// </summary>
-        internal static IEqualityComparer<T> ValuesComparer<T> ()
+        static IEqualityComparer<T> ValuesComparer<T> ()
         {
             var type = NonNullableType (typeof (T));
             if (type == typeof (string) || (type.IsValueType && !TypeUtils.IsAStructType (type)))
@@ -1684,7 +1684,7 @@ namespace KRPC.Service.KRPC
         /// <summary>
         /// A set of the given values, compared with <see cref="ValueEquals"/>.
         /// </summary>
-        internal static HashSet<T> SetOf<T> (IEnumerable<T> values)
+        static HashSet<T> SetOf<T> (IEnumerable<T> values)
         {
             return new HashSet<T> (values, ValuesComparer<T> ());
         }

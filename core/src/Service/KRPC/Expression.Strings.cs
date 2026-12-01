@@ -8,7 +8,7 @@ namespace KRPC.Service.KRPC
 {
     public partial class Expression
     {
-        internal static string ConvertToStringHelper (object value)
+        static string ConvertToStringHelper (object value)
         {
             return Convert.ToString (value, System.Globalization.CultureInfo.InvariantCulture);
         }
@@ -86,7 +86,7 @@ namespace KRPC.Service.KRPC
             return new Expression (LinqExpression.Call (Helper (nameof (StringGetHelper)), argString, index));
         }
 
-        internal static string StringGetHelper (string value, int index)
+        static string StringGetHelper (string value, int index)
         {
             CheckIndex (index, value.Length);
             return value.Substring (index, 1);
@@ -112,7 +112,7 @@ namespace KRPC.Service.KRPC
                 Helper (nameof (StringSubstringHelper)), argString, start, length));
         }
 
-        internal static string StringSubstringHelper (string value, int start, int length)
+        static string StringSubstringHelper (string value, int start, int length)
         {
             if (start < 0 || length < 0 || start > value.Length - length)
                 throw new IndexOutOfRangeException (
@@ -250,7 +250,7 @@ namespace KRPC.Service.KRPC
                 oldString, newString));
         }
 
-        internal static IList<string> StringSplitHelper (string value, string separator)
+        static IList<string> StringSplitHelper (string value, string separator)
         {
             // A list, so the parts can be appended to
             return new List<string> (value.Split (new [] { separator }, StringSplitOptions.None));

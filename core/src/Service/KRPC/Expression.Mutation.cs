@@ -150,13 +150,13 @@ namespace KRPC.Service.KRPC
                 collection, typeof (ICollection<>).MakeGenericType (valueType).GetMethod ("Clear")));
         }
 
-        internal static void ListSetHelper<T> (IList<T> list, int index, T value)
+        static void ListSetHelper<T> (IList<T> list, int index, T value)
         {
             CheckIndex (index, list.Count);
             list [index] = value;
         }
 
-        internal static void ListRemoveAtHelper<T> (IList<T> list, int index)
+        static void ListRemoveAtHelper<T> (IList<T> list, int index)
         {
             CheckIndex (index, list.Count);
             list.RemoveAt (index);
@@ -165,13 +165,13 @@ namespace KRPC.Service.KRPC
         // A set a procedure returns compares its values by the default equality, so these
         // helpers compare values with ValuesComparer
 
-        internal static void SetAddHelper<T> (ISet<T> set, T value)
+        static void SetAddHelper<T> (ISet<T> set, T value)
         {
             if (!ContainsHelper (set, value))
                 set.Add (value);
         }
 
-        internal static bool ListRemoveHelper<T> (IList<T> list, T value)
+        static bool ListRemoveHelper<T> (IList<T> list, T value)
         {
             var comparer = ValuesComparer<T> ();
             for (int i = 0; i < list.Count; i++) {
@@ -183,7 +183,7 @@ namespace KRPC.Service.KRPC
             return false;
         }
 
-        internal static bool SetRemoveHelper<T> (ISet<T> set, T value)
+        static bool SetRemoveHelper<T> (ISet<T> set, T value)
         {
             var comparer = ValuesComparer<T> ();
             var hashSet = set as HashSet<T>;

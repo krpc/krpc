@@ -292,20 +292,20 @@ namespace KRPC.Service.KRPC
         // jumps when the enclosing loop, switch or function is created. Expressions are
         // built from the innermost node outwards, so a marker binds to the nearest
         // enclosing construct. Check rejects an unbound marker, so none is evaluated
-        internal static void BreakMarker ()
+        static void BreakMarker ()
         {
         }
 
-        internal static void ContinueMarker ()
+        static void ContinueMarker ()
         {
         }
 
-        internal static T ReturnMarker<T> (T value, TypeSpec spec)
+        static T ReturnMarker<T> (T value, TypeSpec spec)
         {
             return value;
         }
 
-        internal static void ReturnVoidMarker ()
+        static void ReturnVoidMarker ()
         {
         }
 

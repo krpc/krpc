@@ -155,13 +155,13 @@ namespace KRPC.Service.KRPC
         // The list indexer throws ArgumentOutOfRangeException, and an index out of range
         // is an IndexOutOfRangeException to a client
 
-        internal static T ListGetHelper<T> (IList<T> list, int index)
+        static T ListGetHelper<T> (IList<T> list, int index)
         {
             CheckIndex (index, list.Count);
             return list [index];
         }
 
-        internal static void CheckIndex (int index, int count)
+        static void CheckIndex (int index, int count)
         {
             if (index < 0 || index >= count)
                 throw IndexOutOfRange (index, count);
@@ -173,7 +173,7 @@ namespace KRPC.Service.KRPC
                 "The index " + index + " is out of range for " + count + " elements");
         }
 
-        internal static TValue DictionaryGetHelper<TKey, TValue> (
+        static TValue DictionaryGetHelper<TKey, TValue> (
             IDictionary<TKey, TValue> dictionary, TKey key)
         {
             TValue value;
@@ -460,13 +460,13 @@ namespace KRPC.Service.KRPC
             return dictionary;
         }
 
-        internal static IList<TKey> DictionaryKeysHelper<TKey, TValue> (
+        static IList<TKey> DictionaryKeysHelper<TKey, TValue> (
             IDictionary<TKey, TValue> dictionary)
         {
             return new List<TKey> (dictionary.Keys);
         }
 
-        internal static IList<TValue> DictionaryValuesHelper<TKey, TValue> (
+        static IList<TValue> DictionaryValuesHelper<TKey, TValue> (
             IDictionary<TKey, TValue> dictionary)
         {
             return new List<TValue> (dictionary.Values);
@@ -553,7 +553,7 @@ namespace KRPC.Service.KRPC
                 Helper (nameof (ElementAtHelper), sourceType), arg, index), arg);
         }
 
-        internal static T ElementAtHelper<T> (IEnumerable<T> source, int index)
+        static T ElementAtHelper<T> (IEnumerable<T> source, int index)
         {
             var list = source as IList<T>;
             if (list != null)
@@ -777,7 +777,7 @@ namespace KRPC.Service.KRPC
             return SequenceOf (call, ResultSpec (func, resultType));
         }
 
-        internal static IDictionary<TKey, IList<TSource>> GroupByHelper<TSource, TKey> (
+        static IDictionary<TKey, IList<TSource>> GroupByHelper<TSource, TKey> (
             IEnumerable<TSource> source, Func<TSource, TKey> selector)
         {
             var groups = new Dictionary<TKey, IList<TSource>> ();
