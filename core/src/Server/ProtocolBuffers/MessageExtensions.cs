@@ -22,18 +22,26 @@ namespace KRPC.Server.ProtocolBuffers
         public static Schema.KRPC.ProcedureResult ToProtobufMessage (this ProcedureResult procedureResult)
         {
             var result = new Schema.KRPC.ProcedureResult ();
-            Fill (result, procedureResult);
+            Set (result, procedureResult);
             return result;
         }
 
         /// <summary>
-        /// Set the fields of a wire result, which may be reused, from a procedure result.
+        /// Set the fields of a reused wire result from a procedure result.
         /// </summary>
         public static void Fill (Schema.KRPC.ProcedureResult result, ProcedureResult procedureResult)
         {
             result.Value = Google.Protobuf.ByteString.Empty;
             result.IsNull = false;
             result.Error = null;
+            Set (result, procedureResult);
+        }
+
+        /// <summary>
+        /// Set the fields of a wire result whose fields hold their defaults.
+        /// </summary>
+        static void Set (Schema.KRPC.ProcedureResult result, ProcedureResult procedureResult)
+        {
             if (procedureResult.HasValue) {
                 if (procedureResult.Value == null)
                     result.IsNull = true;
