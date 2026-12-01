@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using KRPC.Service.Attributes;
 using LinqExpression = System.Linq.Expressions.Expression;
 
@@ -31,10 +30,8 @@ namespace KRPC.Service.KRPC
             var operand = NotNullOperand (arg, nameof (arg), position);
             CheckHasValue (operand, position);
             var value = UnwrapNullable (operand, position);
-            var method = typeof (Expression).GetMethod (
-                nameof (ConvertToStringHelper), BindingFlags.Static | BindingFlags.NonPublic);
             return new Expression (LinqExpression.Call (
-                method, LinqExpression.Convert (value, typeof (object))));
+                Helper (nameof (ConvertToStringHelper)), LinqExpression.Convert (value, typeof (object))));
         }
 
         /// <summary>
@@ -86,9 +83,7 @@ namespace KRPC.Service.KRPC
         {
             var argString = StringOperand (arg, nameof (arg), "The first argument of StringGet");
             CheckIsAnInt (index, nameof (index));
-            return new Expression (LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (StringGetHelper), BindingFlags.Static | BindingFlags.NonPublic),
-                argString, index));
+            return new Expression (LinqExpression.Call (Helper (nameof (StringGetHelper)), argString, index));
         }
 
         internal static string StringGetHelper (string value, int index)
@@ -114,8 +109,7 @@ namespace KRPC.Service.KRPC
             CheckIsAnInt (start, nameof (start));
             CheckIsAnInt (length, nameof (length));
             return new Expression (LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (StringSubstringHelper), BindingFlags.Static | BindingFlags.NonPublic),
-                argString, start, length));
+                Helper (nameof (StringSubstringHelper)), argString, start, length));
         }
 
         internal static string StringSubstringHelper (string value, int start, int length)
@@ -273,9 +267,8 @@ namespace KRPC.Service.KRPC
         {
             var argString = StringOperand (arg, nameof (arg), "The first argument of StringSplit");
             var separatorString = StringOperand (separator, nameof (separator), "The second argument of StringSplit");
-            var method = typeof (Expression).GetMethod (
-                nameof (StringSplitHelper), BindingFlags.Static | BindingFlags.NonPublic);
-            return new Expression (LinqExpression.Call (method, argString, separatorString));
+            return new Expression (LinqExpression.Call (
+                Helper (nameof (StringSplitHelper)), argString, separatorString));
         }
 
         /// <summary>

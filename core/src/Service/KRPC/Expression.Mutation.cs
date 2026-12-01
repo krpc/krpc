@@ -29,7 +29,7 @@ namespace KRPC.Service.KRPC
             var valueType = GetEnumerableValueType (collection);
             if (IsASet (collection))
                 return new Expression (LinqExpression.Call (
-                    CollectionHelper (nameof (SetAddHelper), valueType), collection,
+                    Helper (nameof (SetAddHelper), valueType), collection,
                     ConvertTo (value, ElementSpec (collection), SetValuePosition)));
             CheckIsAList (collection);
             var add = typeof (ICollection<>).MakeGenericType (valueType).GetMethod ("Add");
@@ -71,7 +71,7 @@ namespace KRPC.Service.KRPC
             var valueType = GetEnumerableValueType (collection);
             CheckIsAnInt (index, nameof (index));
             return new Expression (LinqExpression.Call (
-                CollectionHelper (nameof (ListSetHelper), valueType), collection, index,
+                Helper (nameof (ListSetHelper), valueType), collection, index,
                 ConvertTo (value, ElementSpec (collection), "A value of a list")));
         }
 
@@ -103,7 +103,7 @@ namespace KRPC.Service.KRPC
             var helper = IsAList (collection) ? nameof (ListRemoveHelper) : nameof (SetRemoveHelper);
             return new Expression (LookUp (
                 collection, value, valueType, ElementSpec (collection).Nullable, "The value given to Remove",
-                (x, y) => LinqExpression.Call (CollectionHelper (helper, valueType), x, y)));
+                (x, y) => LinqExpression.Call (Helper (helper, valueType), x, y)));
         }
 
         /// <summary>
@@ -125,7 +125,7 @@ namespace KRPC.Service.KRPC
             CheckIsAList (list);
             CheckIsAnInt (index, nameof (index));
             return new Expression (LinqExpression.Call (
-                CollectionHelper (nameof (ListRemoveAtHelper), valueType), list, index));
+                Helper (nameof (ListRemoveAtHelper), valueType), list, index));
         }
 
         /// <summary>

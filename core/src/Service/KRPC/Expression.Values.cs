@@ -151,8 +151,7 @@ namespace KRPC.Service.KRPC
             var valueType = CommonType (values, "values of a dictionary");
             if (!TypeUtils.IsAValidKeyType (keyType))
                 throw new ArgumentException (keyType + " is not a valid dictionary key type");
-            var method = typeof(Expression).GetMethod("CreateDictionaryHelper", BindingFlags.Static | BindingFlags.NonPublic);
-            method = method.MakeGenericMethod (keyType, valueType);
+            var method = Helper (nameof (CreateDictionaryHelper), keyType, valueType);
             var keysArg = LinqExpression.NewArrayInit (
                 keyType, Widened (keys, keyType, TypeSpec.Create (keyType), DictionaryKeyPosition));
             var valuesArg = LinqExpression.NewArrayInit (valueType, Widened (values, valueType));
@@ -315,9 +314,9 @@ namespace KRPC.Service.KRPC
             return result;
         }
 
-        static IDictionary<Key, Value> CreateDictionaryHelper<Key, Value> (Key[] keys, Value[] values)
+        static IDictionary<TKey, TValue> CreateDictionaryHelper<TKey, TValue> (TKey[] keys, TValue[] values)
         {
-            var dictionary = new Dictionary<Key, Value> ();
+            var dictionary = new Dictionary<TKey, TValue> ();
             for (int i = 0; i < keys.Length; i++)
                 dictionary [keys [i]] = values [i];
             return dictionary;

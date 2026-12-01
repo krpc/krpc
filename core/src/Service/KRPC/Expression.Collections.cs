@@ -143,16 +143,14 @@ namespace KRPC.Service.KRPC
             var indexType = method.GetParameters () [0].ParameterType;
             if (IsADictionary (arg)) {
                 var types = DictionaryTypes (arg);
-                var helper = typeof (Expression)
-                    .GetMethod (nameof (DictionaryGetHelper), BindingFlags.Static | BindingFlags.NonPublic)
-                    .MakeGenericMethod (types);
+                var helper = Helper (nameof (DictionaryGetHelper), types);
                 return new Expression (
                     LinqExpression.Call (helper, arg, ConvertTo (index, TypeSpec.Create (types [0]), DictionaryKeyPosition)),
                     ElementSpec (arg));
             }
             CheckIsAnInt (index, nameof (index));
             return ElementOf (LinqExpression.Call (
-                CollectionHelper (nameof (ListGetHelper), method.ReturnType), arg,
+                Helper (nameof (ListGetHelper), method.ReturnType), arg,
                 ConvertElement (index, indexType, "The index")), arg);
         }
 
@@ -175,13 +173,6 @@ namespace KRPC.Service.KRPC
         {
             return new IndexOutOfRangeException (
                 "The index " + index + " is out of range for " + count + " elements");
-        }
-
-        static MethodInfo CollectionHelper (string name, System.Type valueType)
-        {
-            return typeof (Expression)
-                .GetMethod (name, BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (valueType);
         }
 
         internal static TValue DictionaryGetHelper<TKey, TValue> (
@@ -480,9 +471,7 @@ namespace KRPC.Service.KRPC
                 throw new InvalidOperationException (keyType + " is not a valid dictionary key type");
             var valueType = GetFunctionResultType (valueFunc, nameof (valueFunc), 1);
             CheckIsFunction (valueFunc, sourceType, valueType);
-            var helper = typeof (Expression)
-                .GetMethod (nameof (BuildDictionaryHelper), BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (sourceType, keyType, valueType);
+            var helper = Helper (nameof (BuildDictionaryHelper), sourceType, keyType, valueType);
             var call = LinqExpression.Call (
                 helper, arg, keys,
                 AdaptFunction (valueFunc, "A value given to the function", ElementSpec (arg)));
@@ -588,7 +577,7 @@ namespace KRPC.Service.KRPC
             CheckIsAnInt (index, nameof (index));
             var sourceType = GetEnumerableValueType (arg);
             return ElementOf (LinqExpression.Call (
-                CollectionHelper (nameof (ElementAtHelper), sourceType), arg, index), arg);
+                Helper (nameof (ElementAtHelper), sourceType), arg, index), arg);
         }
 
         internal static T ElementAtHelper<T> (IEnumerable<T> source, int index)
@@ -868,9 +857,7 @@ namespace KRPC.Service.KRPC
             if (!TypeUtils.IsAValidKeyType (keyType))
                 throw new InvalidOperationException (
                     keyType + " is not a valid dictionary key type, so it cannot be grouped by");
-            var method = typeof (Expression)
-                .GetMethod (nameof (GroupByHelper), BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (GetEnumerableValueType (arg), keyType);
+            var method = Helper (nameof (GroupByHelper), GetEnumerableValueType (arg), keyType);
             var call = LinqExpression.Call (method, arg, keys);
             var groups = call.Type.GetGenericArguments () [1];
             return new Expression (call, SpecWith (call.Type, null, SpecWith (groups, ElementSpec (arg))));
@@ -938,11 +925,7 @@ namespace KRPC.Service.KRPC
 
         static LinqExpression DictionaryPartCall (Expression dictionary, string helper)
         {
-            var types = DictionaryTypes (dictionary);
-            var method = typeof (Expression)
-                .GetMethod (helper, BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (types);
-            return LinqExpression.Call (method, dictionary);
+            return LinqExpression.Call (Helper (helper, DictionaryTypes (dictionary)), dictionary);
         }
 
         /// <summary>
@@ -997,9 +980,7 @@ namespace KRPC.Service.KRPC
             var keyType = GetFunctionResultType (key, nameof (key), 1);
             CheckIsFunction (key, sourceType, keyType);
             CheckIsOrdered (keyType);
-            var method = typeof (Expression)
-                .GetMethod (helper, BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (sourceType, keyType);
+            var method = Helper (helper, sourceType, keyType);
             return LinqExpression.Call (
                 method, arg, AdaptFunction (key, "A value given to the function", ElementSpec (arg)));
         }
@@ -1076,9 +1057,8 @@ namespace KRPC.Service.KRPC
             var contains = byEquals
                 ? typeof (Enumerable).GetMethods ().Single (
                     x => x.Name == "Contains" && x.GetParameters ().Length == 2 && TakesASequence (x))
-                : typeof (Expression).GetMethod (
-                    nameof (ContainsHelper), BindingFlags.Static | BindingFlags.NonPublic);
-            contains = contains.MakeGenericMethod (sourceType);
+                    .MakeGenericMethod (sourceType)
+                : Helper (nameof (ContainsHelper), sourceType);
             return new Expression (LookUp (
                 arg, value, sourceType, ElementSpec (arg).Nullable, "The value given to Contains",
                 (x, y) => LinqExpression.Call (contains, x, y)));
@@ -1207,9 +1187,7 @@ namespace KRPC.Service.KRPC
             CheckIsOrdered (keyType);
             var orderBy = typeof (Enumerable).GetMethods ().Single (x => x.Name == "OrderBy" && x.GetParameters ().Length == 3);
             orderBy = orderBy.MakeGenericMethod (sourceType, keyType);
-            var comparer = typeof (Expression)
-                .GetMethod (nameof (KeyComparer), BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (keyType).Invoke (null, null);
+            var comparer = Helper (nameof (KeyComparer), keyType).Invoke (null, null);
             return SequenceOf (LinqExpression.Call (
                 orderBy, arg, AdaptFunction (key, "A value given to the function", ElementSpec (arg)),
                 LinqExpression.Constant (comparer, typeof (IComparer<>).MakeGenericType (keyType))),

@@ -135,15 +135,12 @@ namespace KRPC.Service.KRPC
                 return SequenceWithNoNulls (value, target, position);
             if (nested)
                 return LinqExpression.Call (
-                    typeof (Expression).GetMethod (nameof (NoNulls), BindingFlags.Static | BindingFlags.NonPublic)
-                        .MakeGenericMethod (value.Type),
+                    Helper (nameof (NoNulls), value.Type),
                     value, LinqExpression.Constant (topLevel ? target : target.WithNullable (true)),
                     LinqExpression.Constant (position));
             if (atTop)
                 return LinqExpression.Call (
-                    typeof (Expression).GetMethod (nameof (NotNull), BindingFlags.Static | BindingFlags.NonPublic)
-                        .MakeGenericMethod (value.Type),
-                    value, LinqExpression.Constant (position));
+                    Helper (nameof (NotNull), value.Type), value, LinqExpression.Constant (position));
             return value;
         }
 
@@ -154,10 +151,19 @@ namespace KRPC.Service.KRPC
             var element = TypeSpec.SequenceElementType (value.Type);
             var x = LinqExpression.Parameter (element, "x");
             var check = LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (NoNulls), BindingFlags.Static | BindingFlags.NonPublic)
-                    .MakeGenericMethod (element),
+                Helper (nameof (NoNulls), element),
                 x, LinqExpression.Constant (target.Types [0]), LinqExpression.Constant (position));
             return LinqExpression.Call (SelectMethod (element, element), value, LinqExpression.Lambda (check, x));
+        }
+
+        /// <summary>
+        /// A static method of this class, called by the compiled expression trees, with its
+        /// type arguments when it is generic.
+        /// </summary>
+        static MethodInfo Helper (string name, params System.Type[] typeArguments)
+        {
+            var method = typeof (Expression).GetMethod (name, BindingFlags.Static | BindingFlags.NonPublic);
+            return typeArguments.Length == 0 ? method : method.MakeGenericMethod (typeArguments);
         }
 
         // Enumerable.Select over a sequence, with a function of each value
@@ -702,9 +708,7 @@ namespace KRPC.Service.KRPC
             if (underlying == null)
                 return expression;
             return LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (NotNullValue), BindingFlags.Static | BindingFlags.NonPublic)
-                    .MakeGenericMethod (underlying),
-                expression, LinqExpression.Constant (position));
+                Helper (nameof (NotNullValue), underlying), expression, LinqExpression.Constant (position));
         }
 
         internal static T NotNullValue<T> (T? value, string position) where T : struct
@@ -1183,9 +1187,7 @@ namespace KRPC.Service.KRPC
             var x = LinqExpression.Parameter (type, "value");
             var copy = CopyOf (x, element);
             var function = typeof (Func<,>).MakeGenericType (type, type);
-            var method = typeof (Expression)
-                .GetMethod (helper, BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (keyType == null ? new [] { type } : new [] { keyType, type });
+            var method = Helper (helper, keyType == null ? new [] { type } : new [] { keyType, type });
             return LinqExpression.Call (
                 method, collection,
                 copy == null ? (LinqExpression)LinqExpression.Constant (null, function)
@@ -1439,8 +1441,7 @@ namespace KRPC.Service.KRPC
         static LinqExpression CallValueEquals (LinqExpression left, LinqExpression right)
         {
             return LinqExpression.Call (
-                typeof (Expression).GetMethod (
-                    nameof (ValueEquals), BindingFlags.Static | BindingFlags.NonPublic),
+                Helper (nameof (ValueEquals)),
                 LinqExpression.Convert (left, typeof (object)),
                 LinqExpression.Convert (right, typeof (object)));
         }
@@ -1684,9 +1685,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression ValuesComparerCall (System.Type type)
         {
-            return LinqExpression.Call (typeof (Expression)
-                .GetMethod (nameof (ValuesComparer), BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (type));
+            return LinqExpression.Call (Helper (nameof (ValuesComparer), type));
         }
 
         /// <summary>
@@ -1702,9 +1701,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression SetOfCall (System.Type valueType, LinqExpression values)
         {
-            return LinqExpression.Call (typeof (Expression)
-                .GetMethod (nameof (SetOf), BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (valueType), values);
+            return LinqExpression.Call (Helper (nameof (SetOf), valueType), values);
         }
 
         /// <summary>
@@ -2032,8 +2029,7 @@ namespace KRPC.Service.KRPC
             var exponent = LinqExpression.Variable (type, "exponent");
             LinqExpression power = LinqExpression.Convert (
                 LinqExpression.Call (
-                    typeof (Expression).GetMethod (
-                        nameof (WrappingPower), BindingFlags.Static | BindingFlags.NonPublic),
+                    Helper (nameof (WrappingPower)),
                     LinqExpression.Convert (value, typeof (ulong)),
                     LinqExpression.Convert (exponent, typeof (ulong))),
                 type);
@@ -2495,9 +2491,7 @@ namespace KRPC.Service.KRPC
             var definition = type.GetGenericTypeDefinition ();
             var helper = definition == typeof (IDictionary<,>) ? nameof (WidenDictionary)
                 : definition == typeof (HashSet<>) ? nameof (WidenSet) : nameof (WidenList);
-            var method = typeof (Expression)
-                .GetMethod (helper, BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (sourceArguments.Concat (arguments).ToArray ());
+            var method = Helper (helper, sourceArguments.Concat (arguments).ToArray ());
             var call = LinqExpression.Call (method, helperArguments);
             return call.Type == type ? (LinqExpression)call : LinqExpression.Convert (call, type);
         }

@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Reflection;
 using KRPC.Service.Attributes;
 using LinqExpression = System.Linq.Expressions.Expression;
 
@@ -330,8 +329,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Break ()
         {
-            return new Expression (LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (BreakMarker), BindingFlags.Static | BindingFlags.NonPublic)));
+            return new Expression (LinqExpression.Call (Helper (nameof (BreakMarker))));
         }
 
         /// <summary>
@@ -340,8 +338,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Continue ()
         {
-            return new Expression (LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (ContinueMarker), BindingFlags.Static | BindingFlags.NonPublic)));
+            return new Expression (LinqExpression.Call (Helper (nameof (ContinueMarker))));
         }
 
         /// <summary>
@@ -357,9 +354,7 @@ namespace KRPC.Service.KRPC
                 throw new ArgumentException (
                     "A return statement must be given a value. Use ReturnNothing to " +
                     "return from a function that produces none.");
-            var method = typeof (Expression)
-                .GetMethod (nameof (ReturnMarker), BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (value.Type);
+            var method = Helper (nameof (ReturnMarker), value.Type);
             // The spec rides along as a constant, for the function to join into its result
             return new Expression (LinqExpression.Call (
                 method, value.internalExpression, LinqExpression.Constant (value.Spec)));
@@ -371,8 +366,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ReturnNothing ()
         {
-            return new Expression (LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (ReturnVoidMarker), BindingFlags.Static | BindingFlags.NonPublic)));
+            return new Expression (LinqExpression.Call (Helper (nameof (ReturnVoidMarker))));
         }
 
         /// <summary>
