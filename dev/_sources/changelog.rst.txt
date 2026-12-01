@@ -66,6 +66,7 @@ Server
 * Leave out every copy of a class declared more than once in a service, also when one copy has an invalid ``KRPCProcedureId`` (:issue:`1445`)
 * Fix the error message of an event whose nullable boolean function evaluates to null (:issue:`1447`)
 * Refuse a stream rate that is negative or not a number (:issue:`1447`)
+* Fix the calls of an update running a second time after sending a response fails (:issue:`1448`)
 
 
 SpaceCenter service
