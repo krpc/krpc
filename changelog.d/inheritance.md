@@ -69,6 +69,9 @@
 - Derive each class from its base class, which carries the members it inherits
 - **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
 - Give an object returned as its base class its own class
+- Compile `instanceof` of an object and a class in server side functions, narrowing the object
+  where the test is true
+- Compare objects of a class and its base class in server side functions
 
 ## tools/krpctools
 

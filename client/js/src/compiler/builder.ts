@@ -246,7 +246,7 @@ export class Builder {
           `A ${typeName(type)} has ${type.items.length} values, and the array has ${items.length}${suffix}`,
         );
       }
-      const values = items.map((x, i) => this.toNode(x, type.items[i], node, suffix.trim()));
+      const values = items.map((x, i) => this.toNodeAs(x, type.items[i], node, suffix.trim()));
       return this.node("CreateTuple", [values], type);
     }
     if ((form === "array" && type.kind === "list") || (form === "set" && type.kind === "set")) {
@@ -254,7 +254,7 @@ export class Builder {
         const method = type.kind === "list" ? "CreateEmptyList" : "CreateEmptySet";
         return this.node(method, [new TypeArgument(type.item)], type);
       }
-      const values = items.map((x) => this.toNode(x, type.item, node, suffix.trim()));
+      const values = items.map((x) => this.toNodeAs(x, type.item, node, suffix.trim()));
       if (type.kind === "set") {
         return this.node("CreateSet", [new Set(values)], type);
       }
@@ -271,8 +271,8 @@ export class Builder {
       return this.node(
         "CreateDictionary",
         [
-          keys.map((x) => this.toNode(x, type.key, node, suffix.trim())),
-          items.map((x) => this.toNode(x, type.value, node, suffix.trim())),
+          keys.map((x) => this.toNodeAs(x, type.key, node, suffix.trim())),
+          items.map((x) => this.toNodeAs(x, type.value, node, suffix.trim())),
         ],
         type,
       );
@@ -304,16 +304,21 @@ export class Builder {
       const kind = types.every((x) => x.kind === "uint64") ? "uint64" : "sint64";
       return scalar(kind, nullable);
     }
-    const [first] = types;
+    let [common] = types;
     for (const type of types) {
-      if (!sameType(type, first, true)) {
+      if (sameType(type, common, true)) {
+        continue;
+      }
+      const base = this.commonClass(type, common);
+      if (base === null) {
         throw this.error(
           node,
-          `The ${what} of the collection are a ${typeName(first)} and a ${typeName(type)}, which have no common type`,
+          `The ${what} of the collection are a ${typeName(common)} and a ${typeName(type)}, which have no common type`,
         );
       }
+      common = base;
     }
-    return withNullable(first, nullable);
+    return withNullable(common, nullable);
   }
 
   /** The type a variable takes from a value: a double for a number, as JavaScript has one type of
@@ -359,8 +364,15 @@ export class Builder {
 
   /** A node of a value, converted to the given type. A constant takes the type, a number is
    * converted to the integer or floating point type, and a value of another type is a
-   * CompilationError. With no type, a constant takes the type its value gives it. */
-  toNode(value: Operand, target: Type | undefined, node: SyntaxNode, where = ""): Node {
+   * CompilationError. With no type, a constant takes the type its value gives it. An explicit
+   * conversion also casts an object to a class derived from its class. */
+  toNode(
+    value: Operand,
+    target: Type | undefined,
+    node: SyntaxNode,
+    where = "",
+    explicit = false,
+  ): Node {
     if (value instanceof ClientValue) {
       return this.constant(value.value, target, node, where);
     }
@@ -380,12 +392,64 @@ export class Builder {
     ) {
       return this.cast(value, withNullable(target, source.nullable && target.nullable));
     }
-    // The server checks that an object is of the class, or a class derived from it
+    // An object passes as an object of a base class of its class. An explicit cast to a class
+    // derived from its class is checked by the server when the function runs.
     if (source.kind === "class" && target.kind === "class") {
-      return value;
+      if (this.derives(source, target)) {
+        return value;
+      }
+      if (explicit && this.derives(target, source)) {
+        // The server types a captured object by its own class, so it is cast to the class the
+        // client knows it as first
+        const object = value.method === "ConstantObject" ? this.cast(value, source) : value;
+        return this.cast(object, withNullable(target, source.nullable && target.nullable));
+      }
     }
     const suffix = where === "" ? "" : ` ${where}`;
-    throw this.error(node, `Cannot use a ${typeName(source)} as a ${typeName(target)}${suffix}`);
+    const hint = this.derives(target, source)
+      ? `. Test it with instanceof, or cast it with types.nullable(${typeName(target)}).cast`
+      : "";
+    throw this.error(
+      node,
+      `Cannot use a ${typeName(source)} as a ${typeName(target)}${suffix}${hint}`,
+    );
+  }
+
+  /** Whether the class of one class type is the class of another, or derives from it. */
+  derives(type: Type, base: Type): boolean {
+    return (
+      type.kind === "class" &&
+      base.kind === "class" &&
+      this.env.types.derives(`${type.service}.${type.name}`, `${base.service}.${base.name}`)
+    );
+  }
+
+  /** The class of two class types that one of them derives from, with either's nullability, or
+   * null when neither derives from the other. */
+  commonClass(a: Type, b: Type): Type | null {
+    const nullable = a.nullable || b.nullable;
+    if (this.derives(a, b)) {
+      return withNullable(b, nullable);
+    }
+    if (this.derives(b, a)) {
+      return withNullable(a, nullable);
+    }
+    return null;
+  }
+
+  /** A value as a node of a type, as toNode gives it, and an object cast up to that type. */
+  toNodeAs(value: Operand, type: Type, node: SyntaxNode, what: string): Node {
+    return this.upcast(this.toNode(value, type, node, what), type);
+  }
+
+  /** An object cast to a base class of its class, which the server needs where values of the two
+   * classes must have one type. Any other value is returned as it is. */
+  upcast(value: Node, type: Type): Node {
+    const source = value.type;
+    if (source === null || sameType(source, type, true) || !this.derives(source, type)) {
+      return value;
+    }
+    return this.cast(value, withNullable(type, source.nullable));
   }
 
   cast(value: Node, type: Type): Node {
@@ -576,6 +640,11 @@ export class Builder {
     }
     if (sameType(ta, tb, true)) {
       return [a as Node, b as Node];
+    }
+    // Objects of a class and of a class derived from it join as the base class
+    const common = this.commonClass(ta, tb);
+    if (common !== null) {
+      return [this.upcast(a as Node, common), this.upcast(b as Node, common)];
     }
     if (isNumber(ta) && isNumber(tb)) {
       const toDouble = (n: Node, t: Type) =>

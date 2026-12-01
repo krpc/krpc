@@ -331,6 +331,15 @@ its source with ``Function.prototype.toString`` and parses it with acorn.
   goes unnoticed.
 * **State is a property of a captured object** that the function assigns or changes, in place
   of Python's ``nonlocal``, as JavaScript has no access to a closure.
+* **An** ``instanceof`` **test narrows in branches**, conditional expressions and the operands of
+  ``&&`` and ``||``, the regions TypeScript narrows in most often. A narrowed read is a checked
+  ``Cast``. The compiler finds the regions without following the flow of values. So a name the
+  region or a local function assigns is not narrowed, and neither is an early exit.
+* **A downcast is explicit**, as in TypeScript, through a narrowing test or a cast. The compiler
+  reads JavaScript, which TypeScript emits with each ``as`` erased, so a downcast that TypeScript
+  checks with ``as`` takes a ``cast`` too.
+* **A local function compiles once**, at its first call, so the narrowing at that call does not
+  apply to its body.
 
 Transports
 ----------
