@@ -12,6 +12,7 @@ import pytest
 import testee_pb2 as pb
 from driver import profile, section, should, timing, values
 from driver.errors import (
+    assert_argument_error,
     assert_error_kind,
     assert_native_error,
     error_types,
@@ -376,6 +377,18 @@ def test_rate(connected, request):
     assert stream.rate == 5
     stream.rate = 0
     assert stream.rate == 0
+
+
+@profile("streams")
+@pytest.mark.parametrize("rate", [-1.0, math.nan], ids=["negative", "nan"])
+def test_rate_refused(connected, request, rate):
+    """Setting a rate that is negative, or not a number, raises the argument error. The
+    stream keeps its rate."""
+    stream = watched(connected, name(request))
+    stream.rate = 5
+    error = raised(lambda: setattr(stream, "rate", rate))
+    assert_argument_error(connected, error)
+    assert stream.rate == 5
 
 
 @timing

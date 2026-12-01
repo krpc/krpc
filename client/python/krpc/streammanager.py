@@ -142,10 +142,10 @@ class StreamImpl:
 
     @rate.setter
     def rate(self, value: float) -> None:
-        self._rate = value
         # The server has no stream for the id once it ends
         if not self.ended:
             self._connection._internal.set_stream_rate(self._stream_id, value)
+        self._rate = value
 
     @property
     def ended(self) -> bool:
