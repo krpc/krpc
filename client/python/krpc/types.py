@@ -4,7 +4,7 @@ import collections
 import copy
 import sys
 import warnings
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from enum import Enum, Flag
 from typing import (
     TYPE_CHECKING,
@@ -181,6 +181,8 @@ class Types:
         # the serialized protobuf type that keys _types. A lookup here costs a tuple
         # hash instead of building and serializing a protobuf message.
         self._type_cache: dict[tuple[object, ...], TypeBase] = {}
+        # The class types, by the service id and class id the server sends with an object
+        self._classes_by_id: dict[tuple[int, int], ClassType] = {}
 
         # The value, stream and event types are the same objects for the lifetime of
         # the store, so they are resolved once here rather than on every access
@@ -265,14 +267,45 @@ class Types:
             )
         return nullable_type
 
-    def class_type(self, service: str, name: str, doc: str | None = None) -> ClassType:
-        """Get a class type"""
+    def class_type(
+        self,
+        service: str,
+        name: str,
+        doc: str | None = None,
+        base: type | None = None,
+    ) -> ClassType:
+        """Get a class type. A class type created by this call derives from the given base
+        python type, if there is one"""
         key = (KRPC.Type.CLASS, service, name)
         typ = self._type_cache.get(key)
         if typ is None:
-            typ = self.as_type(_protobuf_type(KRPC.Type.CLASS, service, name), doc=doc)
+            protobuf_type = _protobuf_type(KRPC.Type.CLASS, service, name)
+            if base is None:
+                typ = self.as_type(protobuf_type, doc=doc)
+            else:
+                typ = ClassType(
+                    protobuf_type, doc, _create_class_type(service, name, doc, base)
+                )
+                self._types[protobuf_type.SerializeToString()] = typ
             self._type_cache[key] = typ
         return cast(ClassType, typ)
+
+    def find_class(self, service: str, name: str) -> ClassType | None:
+        """The class type of a class the client has, or None, creating nothing"""
+        typ = self._type_cache.get((KRPC.Type.CLASS, service, name))
+        if typ is None:
+            protobuf_type = _protobuf_type(KRPC.Type.CLASS, service, name)
+            typ = self._types.get(protobuf_type.SerializeToString())
+        return typ if isinstance(typ, ClassType) else None
+
+    def register_class_id(self, service_id: int, class_id: int, typ: ClassType) -> None:
+        """Record the ids of a class type, by which the server names the class of an
+        object"""
+        self._classes_by_id[(service_id, class_id)] = typ
+
+    def class_by_id(self, service_id: int, class_id: int) -> ClassType | None:
+        """The class type with the given ids, or None if no service defines it"""
+        return self._classes_by_id.get((service_id, class_id))
 
     def enumeration_type(
         self, service: str, name: str, doc: str | None = None
@@ -407,13 +440,14 @@ class Types:
                     "%s is numbered %d, which the server's definition of %s.%s does not have"
                     % (value, value.value, typ._service_name, typ._enum_name)
                 ) from exn
-        # Coerce identical class types from different client connections
+        # Coerce identical class types from different client connections, or a class
+        # derived from one
         if isinstance(typ, ClassType) and isinstance(value, RemoteObject):
-            value_type = type(value)
-            if (
-                typ.python_type._service_name == value_type._service_name  # pyright: ignore[reportAttributeAccessIssue]
-                and typ.python_type._class_name == value_type._class_name  # pyright: ignore[reportAttributeAccessIssue]
-            ):
+            names = (
+                typ.python_type._service_name,
+                typ.python_type._class_name,
+            )
+            if names in remote_class_names(type(value).__mro__):
                 return typ.python_type(value._connection, value._object_id)
         # Collection types
         try:
@@ -850,10 +884,20 @@ class DynamicRemoteObject(RemoteObject):
         )
 
 
-def _create_class_type(service_name: str, class_name: str, doc: str | None) -> type:
+def remote_class_names(python_types: Iterable[type]) -> Iterator[tuple[str, Any]]:
+    """The service and class names of each of the given classes that is a remote class"""
+    for python_type in python_types:
+        service_name = getattr(python_type, "_service_name", None)
+        if isinstance(service_name, str):
+            yield service_name, getattr(python_type, "_class_name", None)
+
+
+def _create_class_type(
+    service_name: str, class_name: str, doc: str | None, base: type | None = None
+) -> type:
     return type(
         str(class_name),
-        (DynamicRemoteObject,),
+        (base or DynamicRemoteObject,),
         {"_service_name": service_name, "_class_name": class_name, "__doc__": doc},
     )
 

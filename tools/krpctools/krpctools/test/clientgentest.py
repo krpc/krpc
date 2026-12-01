@@ -244,6 +244,10 @@ class ClientGenTestCase(_Base):
         self.generate("ServiceA", defs)
         content = self.generate("ServiceB", defs)
         self.assertTrue(has_member(content, "width"))
+        if self.language == "python":
+            self.assertFalse(has_member(content, "describe"))
+            self.assertFalse(has_member(content, "radius"))
+            self.assertFalse(has_member(content, "get_name"))
 
     def test_base_in_a_service_that_is_not_defined(self):
         defs = class_hierarchy()

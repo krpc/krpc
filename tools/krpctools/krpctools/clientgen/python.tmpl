@@ -114,7 +114,7 @@ _deprecate_attribute({{ struct_name }}, "{{ field.name }}", {{ deprecation_messa
 {% endif %}
 {% endfor %}
 {% for class_name, class in classes.items() %}
-{{ deprecated_decorator(class) }}class {{class_name}}(_DeclaredObject, metaclass=_DeclaredClass):
+{{ deprecated_decorator(class) }}class {{class_name}}({{ class.base_spec }}):
 {% if class.documentation %}{{ class.documentation | indent(width=4) }}
 {% endif %}
     _service_name = "{{ service_name }}"

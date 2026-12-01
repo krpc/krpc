@@ -68,7 +68,7 @@ class ScriptedServer:
             KRPC.Message(
                 connection_response=KRPC.ConnectionResponse(
                     status=KRPC.ConnectionResponse.OK,
-                    protocol_version=2,
+                    protocol_version=krpc.PROTOCOL_VERSION,
                     client_identifier=b"\x01" * 16,
                 )
             )

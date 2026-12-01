@@ -26,8 +26,16 @@
   - **Breaking:** Report an error for a `RequiresMod` that no availability check reads, such as
     one on a method without `KRPCMethod`
 
+## client/python
+
+- Derive each class from its base class, which carries the members it inherits
+- **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
+- Give an object returned as its base class its own class
+
 ## tools/krpctools
 
+- List the members a class inherits in docgen, one line per base class with links to their entries
+  on the base class
 - Report an error in clientgen for a class whose base class is missing from the definitions
 
 ## experimental/ksa

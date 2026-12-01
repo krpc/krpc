@@ -40,6 +40,8 @@ Each client has its own classes, in its ``Types``, so a static method is a closu
 * A built class does not derive from its declaration, which would show members a server lacks.
   ``DeclaredClass``, the metaclass of a declaration, compares the service and class names for
   ``isinstance`` and ``issubclass``.
+* A class, generated or built, derives from its base class. The client builds each base before
+  the classes derived from it, whatever service holds it.
 * Python has no declaration merging, so a module cannot add its service to ``Connection``. It
   declares ``<Service>Connection``, a subclass of ``Connection`` with the service as an attribute. A
   program combines them, and ``connect[T]`` builds the connection as ``T``.

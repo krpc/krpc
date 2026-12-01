@@ -67,6 +67,12 @@ def encode_request_message(request: KRPC.Request) -> bytes:
     return outer + b"\x0a" + size + data
 
 
+def _encode_object(object_id: int) -> bytes:
+    """An object as an Object message. A client sends the id alone, as the server knows the
+    class of each object it holds"""
+    return KRPC.Object(id=object_id).SerializeToString()
+
+
 class Encoder:
     """Routines for encoding messages and values in
     the protocol buffer serialization format"""
@@ -90,7 +96,7 @@ class Encoder:
             return cls._encode_value(cast(Enum, x).value, cls._types.sint32_type)
         if isinstance(typ, ClassType):
             object_id = x._object_id  # pyright: ignore[reportAttributeAccessIssue]
-            return cls._encode_value(object_id, cls._types.uint64_type)
+            return _encode_object(object_id)
         if isinstance(typ, ListType):
             list_msg = KRPC.List()
             encode_item = cls._item_encoder(typ.value_type)
@@ -190,8 +196,7 @@ class Encoder:
                 raise EncodingError("Invalid type")
             return encode
         if isinstance(typ, ClassType):
-            encode_id = _VALUE_ENCODERS[cls._types.uint64_type.code]
-            return lambda x: encode_id(x._object_id)
+            return lambda x: _encode_object(x._object_id)
         if isinstance(typ, EnumerationType):
             encode_value = _VALUE_ENCODERS[cls._types.sint32_type.code]
             return lambda x: encode_value(x.value)

@@ -1509,6 +1509,14 @@ Service documentation string.
 
    A class derived from :class:`Shape`.
 
+   | Base class: :class:`Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Shape`: :meth:`~Shape.area_stream`, :meth:`~Shape.describe`, :attr:`~Shape.name`
+
    .. method:: area()
 
       The area of the circle, whose C++ stream helper is named apart from the method of
@@ -1517,33 +1525,11 @@ Service documentation string.
       :rtype: float
    
 
-   .. method:: area_stream()
-
-      A method named after the C++ stream helper of :meth:`Circle.area`.
-
-      :rtype: float
-   
-
-   .. method:: describe()
-
-      A description of the shape.
-
-      :rtype: str
-   
-
    .. method:: describe_stream()
 
       The description of the circle, named as the C++ stream helper of the method of
       the base class, which is named apart from it.
 
-      :rtype: str
-   
-
-   .. attribute:: name
-
-      The name of the shape.
-
-      :Attribute: Can be read or written
       :rtype: str
    
 
@@ -1954,6 +1940,8 @@ Service documentation string.
 
    A base class, for the inheritance requirements.
 
+   | Derived classes: :class:`Circle`, :class:`Triangle`
+
    .. method:: area_stream()
 
       A method named after the C++ stream helper of :meth:`Circle.area`.
@@ -2118,27 +2106,13 @@ Service documentation string.
 
    A second class derived from :class:`Shape`.
 
-   .. method:: area_stream()
+   | Base class: :class:`Shape`
 
-      A method named after the C++ stream helper of :meth:`Circle.area`.
+   .. container:: inherited-members
 
-      :rtype: float
-   
+      .. rubric:: Inherited Members
 
-   .. method:: describe()
-
-      A description of the shape.
-
-      :rtype: str
-   
-
-   .. attribute:: name
-
-      The name of the shape.
-
-      :Attribute: Can be read or written
-      :rtype: str
-   
+      * From :class:`Shape`: :meth:`~Shape.area_stream`, :meth:`~Shape.describe`, :attr:`~Shape.name`
 
 
 

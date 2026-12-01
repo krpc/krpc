@@ -1,0 +1,8 @@
+{# The base and derived classes of the class x, and the members it inherits #}
+{% if x.base_class or x.derived_classes %}{{ domain.hierarchy(x) | indent }}
+
+{% endif %}
+{% for member in x.inherited_members %}{{ mark_documented(member) }}{% endfor %}
+{% if x.inherited %}{{ domain.inherited_members(x.inherited) | indent }}
+
+{% endif %}

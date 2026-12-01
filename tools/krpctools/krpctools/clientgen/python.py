@@ -69,10 +69,9 @@ class StubLanguage(PythonLanguage):
 
     def parse_type(self, typ):
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
-            name = type_name(typ.protobuf_type.service, typ.protobuf_type.name)
-            if typ.protobuf_type.service != self.module:
-                name = "_service_" + typ.protobuf_type.service.lower() + "." + name
-            return name
+            return _type_ref(
+                self.module, typ.protobuf_type.service, typ.protobuf_type.name
+            )
         if isinstance(typ, (ValueType, StreamType)):
             return "_builtins." + super().parse_type(typ)
         return super().parse_type(typ)
@@ -166,6 +165,8 @@ class PythonGenerator(Generator[StubLanguage]):
                 }
         context["properties"] = properties
 
+        self.add_class_bases(context)
+
         # Expand class properties into get and set methods
         for class_info in context["classes"].values():
             class_properties = collections.OrderedDict()
@@ -199,58 +200,10 @@ class PythonGenerator(Generator[StubLanguage]):
                     }
             class_info["properties"] = class_properties
 
-        # Find all service dependencies
-        dependencies = set()
-        procedures = (
-            list(context["procedures"].values())
-            + [
-                procedure
-                for property in context["properties"].values()
-                for procedure in property.values()
-            ]
-            + list(
-                itertools.chain(
-                    *[
-                        class_info["static_methods"].values()
-                        for class_info in context["classes"].values()
-                    ]
-                )
-            )
-        )
-        for info in procedures:
-            if "return_type" in info["procedure"]:
-                rtype = info["procedure"]["return_type"]
-                if "service" in rtype and context["service_name"] != rtype["service"]:
-                    dependencies.add(rtype["service"])
-            for i in range(len(info["parameters"])):
-                ptype = info["procedure"]["parameters"][i]["type"]
-                if "service" in ptype and context["service_name"] != ptype["service"]:
-                    dependencies.add(ptype["service"])
-
-        for class_info in context["classes"].values():
-            items = list(class_info["methods"].values()) + [
-                procedure
-                for property in class_info["properties"].values()
-                for procedure in property.values()
-            ]
-            for info in items:
-                if "return_type" in info["procedure"]:
-                    rtype = info["procedure"]["return_type"]
-                    if (
-                        "service" in rtype
-                        and context["service_name"] != rtype["service"]
-                    ):
-                        dependencies.add(rtype["service"])
-                for i in range(len(info["parameters"])):
-                    ptype = info["procedure"]["parameters"][i]["type"]
-                    if (
-                        "service" in ptype
-                        and context["service_name"] != ptype["service"]
-                    ):
-                        dependencies.add(ptype["service"])
-        dependencies |= self.struct_field_dependencies(context)
+        # The other services the generated module imports
+        dependencies = self.referenced_services()
         context["dependencies"] = [
-            {"alias": "_service_" + name.lower(), "module": self.module(name)}
+            {"alias": _service_alias(name), "module": self.module(name)}
             for name in sorted(dependencies)
         ]
 
@@ -318,6 +271,17 @@ class PythonGenerator(Generator[StubLanguage]):
         context["service_attribute"] = service_attribute(context["service_name"])
         return context
 
+    def add_class_bases(self, context):
+        """Derive each class from its base, leaving each inherited member to the base class,
+        which calls it through its own procedure"""
+        service_name = context["service_name"]
+        self.derive_class_bases(
+            context,
+            lambda service, name: _type_ref(service_name, service, name),
+            "_DeclaredObject, metaclass=_DeclaredClass",
+        )
+        context["classes"] = self.ordered_classes(context["classes"], service_name)
+
     @staticmethod
     def escape_type_names(context):
         """Key the types of the service by their names in the module, keeping the name the
@@ -329,18 +293,6 @@ class PythonGenerator(Generator[StubLanguage]):
                 info["remote_name"] = name
                 types[type_name(service, name)] = info
             context[kind] = types
-
-    @staticmethod
-    def struct_field_dependencies(context):
-        """The other services whose types the fields of this service's structures name, which
-        the generated module has to import to name them"""
-        dependencies = set()
-        for struct_info in context["structs"].values():
-            for field in struct_info["fields"]:
-                service = field["krpc_type"].protobuf_type.service
-                if service and service != context["service_name"]:
-                    dependencies.add(service)
-        return dependencies
 
     def add_struct_field_specifications(self, context):
         """Add the type annotation each field of a structure is declared with"""
@@ -468,3 +420,15 @@ class PythonDocParser(DocParser):
             "* " + self.parse_node(item[0], indent=2)[2:].rstrip() for item in node
         ]
         return "\n" + "\n".join(lines) + "\n"
+
+
+def _service_alias(service):
+    """The name the generated module imports another service's module as"""
+    return "_service_" + service.lower()
+
+
+def _type_ref(module, service, name):
+    """A type of the given service, as the generated module of another service names it"""
+    if service == module:
+        return type_name(service, name)
+    return "%s.%s" % (_service_alias(service), type_name(service, name))
