@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using KRPC.Service.Messages;
 
 namespace KRPC.Server
 {
@@ -28,21 +27,6 @@ namespace KRPC.Server
         internal IMessageServer InnerServer { get; private set; }
 
         /// <summary>
-        /// Event triggered when the server starts
-        /// </summary>
-        public event EventHandler OnStarted;
-
-        /// <summary>
-        /// Event triggered when the server stops
-        /// </summary>
-        public event EventHandler OnStopped;
-
-        /// <summary>
-        /// Event triggered when a client is requesting a connection
-        /// </summary>
-        public event EventHandler<ClientRequestingConnectionEventArgs> OnClientRequestingConnection;
-
-        /// <summary>
         /// Construct a server, from a message server instance.
         /// </summary>
         public Server (Guid id, string protocol, string name, IMessageServer innerServer)
@@ -51,16 +35,6 @@ namespace KRPC.Server
             Protocol = protocol;
             Name = name;
             InnerServer = innerServer;
-
-            // Tie events to underlying server
-            InnerServer.OnStarted += (s, e) => OnStarted?.Invoke (this, EventArgs.Empty);
-            InnerServer.OnStopped += (s, e) => OnStopped?.Invoke (this, EventArgs.Empty);
-            InnerServer.OnClientRequestingConnection += (s, e) =>
-                OnClientRequestingConnection?.Invoke (this, new ClientRequestingConnectionEventArgs (e.Client, e.Request));
-
-            // Add and remove the core's clients
-            InnerServer.OnClientConnected += (s, e) => Core.Instance.ClientConnected (e.Client);
-            InnerServer.OnClientDisconnected += (s, e) => Core.Instance.ClientDisconnected (e.Client);
         }
 
         /// <summary>

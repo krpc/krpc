@@ -211,13 +211,14 @@ namespace KRPC
 
         void Configure (Server.Server server)
         {
-            server.OnStarted += (s, e) => {
+            var inner = server.InnerServer;
+            inner.OnStarted += (s, e) => {
                 Logger.WriteLine ("Server '" + server.Name + "' started on " + server.Address);
                 Logger.WriteLine ("Server '" + server.Name + "' settings: " + SettingsText (server));
                 AnyRunning = true;
                 OnServerStarted?.Invoke (this, new ServerStartedEventArgs (server));
             };
-            server.OnStopped += (s, e) => {
+            inner.OnStopped += (s, e) => {
                 Logger.WriteLine ("Server '" + server.Name + "' stopped");
                 AnyRunning = Servers.Any (x => x.Running);
                 // The object store and the expression constants are shared by every
@@ -228,7 +229,10 @@ namespace KRPC
                 }
                 OnServerStopped?.Invoke (this, new ServerStoppedEventArgs (server));
             };
-            server.OnClientRequestingConnection += (s, e) => OnClientRequestingConnection?.Invoke (this, e);
+            inner.OnClientRequestingConnection += (s, e) =>
+                OnClientRequestingConnection?.Invoke (this, new ClientRequestingConnectionEventArgs (e.Client, e.Request));
+            inner.OnClientConnected += (s, e) => ClientConnected (e.Client);
+            inner.OnClientDisconnected += (s, e) => ClientDisconnected (e.Client);
         }
 
         /// <summary>
