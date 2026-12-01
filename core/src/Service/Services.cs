@@ -394,10 +394,22 @@ namespace KRPC.Service
         // parameter does not allow
         static void CheckArgument (ProcedureSignature procedure, ParameterSignature parameter, object value)
         {
+            var error = ArgumentTypeMessage (procedure, parameter, value);
+            if (error != null)
+                throw ArgumentError (error);
+        }
+
+        /// <summary>
+        /// The message for a value that is not of the parameter's type, or is a null the
+        /// parameter does not allow. Null for a value the parameter takes.
+        /// </summary>
+        internal static string ArgumentTypeMessage (ProcedureSignature procedure, ParameterSignature parameter, object value)
+        {
             if (value != null && !parameter.Spec.Type.IsInstanceOfType (value))
-                throw ArgumentError (IncorrectArgumentType (procedure, parameter) + value.GetType ());
+                return IncorrectArgumentType (procedure, parameter) + value.GetType ();
             if (value == null && !parameter.Spec.Nullable)
-                throw ArgumentError (IncorrectArgumentType (procedure, parameter) + "null");
+                return IncorrectArgumentType (procedure, parameter) + "null";
+            return null;
         }
 
         // The start of the message for an argument of the wrong type, to which the caller
@@ -410,7 +422,12 @@ namespace KRPC.Service
 
         static RPCException MissingArgument (ProcedureSignature procedure, ParameterSignature parameter)
         {
-            return ArgumentError ("Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName);
+            return ArgumentError (MissingArgumentMessage (procedure, parameter));
+        }
+
+        internal static string MissingArgumentMessage (ProcedureSignature procedure, ParameterSignature parameter)
+        {
+            return "Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName;
         }
 
         static RPCException ArgumentError (string message)

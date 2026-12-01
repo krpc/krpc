@@ -304,7 +304,7 @@ namespace KRPC.Service.KRPC
             if (expression.Type != typeof (string))
                 throw new InvalidOperationException (
                     position + " is not a string; use ConvertToString to convert a value to one");
-            return CheckNulls (expression, expression.Spec, TypeSpec.Create (typeof (string)), position);
+            return NotNullOperand (expression, name, position);
         }
 
         /// <summary>

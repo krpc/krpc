@@ -131,8 +131,7 @@ namespace KRPC.Server.ProtocolBuffers
             var tupleType = spec.Type;
             using (var buffer = buffers.Push ()) {
                 for (int i = 0; i < spec.Types.Count; i++) {
-                    var property = tupleType.GetProperty ("Item" + (i + 1));
-                    var item = property.GetGetMethod ().Invoke (value, null);
+                    var item = TypeUtils.TupleItem (value, i);
                     var itemSpec = spec.Types [i];
                     if (item == null && !itemSpec.Nullable)
                         throw NullAt (

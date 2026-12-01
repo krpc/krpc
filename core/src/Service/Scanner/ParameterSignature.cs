@@ -80,8 +80,7 @@ namespace KRPC.Service.Scanner
                 break;
             case TypeKind.Tuple:
                 for (int i = 0; i < spec.Types.Count; i++)
-                    CheckEnumerationValues (value.GetType ().GetProperty ("Item" + (i + 1)).GetValue (value, null),
-                        spec.Types [i], location);
+                    CheckEnumerationValues (TypeUtils.TupleItem (value, i), spec.Types [i], location);
                 break;
             }
         }

@@ -261,9 +261,6 @@ namespace KRPC.Service.KRPC
             return new Expression (AggregateCall ("Average", arg));
         }
 
-        static readonly System.Type[] integerTypes =
-            { typeof (int), typeof (long), typeof (uint), typeof (ulong) };
-
         // An integer sum wraps on overflow, as the other integer operators do, and
         // skips a null as Enumerable does. Enumerable has no Sum or Average over
         // unsigned integers.
@@ -271,7 +268,7 @@ namespace KRPC.Service.KRPC
         {
             var element = GetEnumerableValueType (arg);
             var number = NonNullableType (element);
-            if (name == "Sum" && integerTypes.Contains (number)) {
+            if (name == "Sum" && IsIntegerType (number)) {
                 var total = LinqExpression.Parameter (element, "total");
                 var value = LinqExpression.Parameter (element, "value");
                 LinqExpression sum = LinqExpression.Add (total, value);

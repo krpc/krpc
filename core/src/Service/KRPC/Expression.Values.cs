@@ -297,9 +297,18 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static TypeSpec CommonSpec (IEnumerable<Expression> values, System.Type type)
         {
+            return CommonSpec (values.Select (x => x.Spec), type);
+        }
+
+        /// <summary>
+        /// The spec of a value of the given type that is a value of one of the given specs,
+        /// nullable wherever one of them is. Null when there are no specs.
+        /// </summary>
+        static TypeSpec CommonSpec (IEnumerable<TypeSpec> specs, System.Type type)
+        {
             TypeSpec result = null;
-            foreach (var value in values) {
-                var valueSpec = SpecAs (value, type);
+            foreach (var spec in specs) {
+                var valueSpec = SpecLike (type, spec);
                 result = result == null ? valueSpec : TypeSpec.Join (result, valueSpec);
             }
             return result;

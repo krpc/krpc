@@ -18,40 +18,26 @@ namespace KRPC.Service.KRPC
         static LinqExpression BindReturns (Expression bodyExpression, out TypeSpec resultSpec)
         {
             LinqExpression body = bodyExpression;
-            var returns = new ReturnFinder ().Find (body);
-            // The common type of the returned values and the body's value. A body ending
-            // with a statement, such as an if and else that both return, has no value
-            var resultTypes = returns.Select (x => x.Key).ToList ();
+            // The type and spec of each returned value and of the body's value. A body
+            // ending with a statement, such as an if and else that both return, has no value
+            var results = new ReturnFinder ().Find (body).ToList ();
             if (body.Type != typeof (void))
-                resultTypes.Add (body.Type);
-            var type = resultTypes.Count == 0
-                ? typeof (void) : CommonType (resultTypes, "values a function returns");
-            resultSpec = null;
-            if (type != typeof (void)) {
-                var specs = returns.Select (x => x.Value).ToList ();
-                if (body.Type != typeof (void))
-                    specs.Add (bodyExpression.Spec);
-                foreach (var returned in specs) {
-                    var returnedSpec = TypeSpec.Create (type, returned);
-                    resultSpec = resultSpec == null ? returnedSpec : TypeSpec.Join (resultSpec, returnedSpec);
-                }
-            }
-            if (type == typeof (void)) {
-                var target = LinqExpression.Label ();
-                var bound = new MarkerRewriter (null, null, target).Visit (body);
+                results.Add (new KeyValuePair<System.Type, TypeSpec> (body.Type, bodyExpression.Spec));
+            var type = results.Count == 0 ? typeof (void)
+                : CommonType (results.Select (x => x.Key).ToList (), "values a function returns");
+            resultSpec = CommonSpec (results.Select (x => x.Value), type);
+            var target = LinqExpression.Label (type);
+            var bound = new MarkerRewriter (null, null, target).Visit (body);
+            if (type == typeof (void))
                 return LinqExpression.Block (bound, LinqExpression.Label (target));
-            } else {
-                var target = LinqExpression.Label (type);
-                var bound = new MarkerRewriter (null, null, target).Visit (body);
-                if (bound.Type != typeof (void))
-                    return LinqExpression.Label (target, Widen (bound, type));
-                // Reaching the end of a body ending with a statement is an error
-                var error = LinqExpression.New (
-                    typeof (InvalidOperationException).GetConstructor (new [] { typeof (string) }),
-                    LinqExpression.Constant ("The function ended without returning a value"));
-                return LinqExpression.Label (
-                    target, LinqExpression.Block (bound, LinqExpression.Throw (error, type)));
-            }
+            if (bound.Type != typeof (void))
+                return LinqExpression.Label (target, Widen (bound, type));
+            // Reaching the end of a body ending with a statement is an error
+            var error = LinqExpression.New (
+                typeof (InvalidOperationException).GetConstructor (new [] { typeof (string) }),
+                LinqExpression.Constant ("The function ended without returning a value"));
+            return LinqExpression.Label (
+                target, LinqExpression.Block (bound, LinqExpression.Throw (error, type)));
         }
 
         /// <summary>
