@@ -1,17 +1,30 @@
 using System;
 using KRPC.Service;
 using KRPC.Service.Attributes;
-using KRPC.Utils;
-using ObjectDestroyedException = KRPC.Service.KRPC.ObjectDestroyedException;
+using KRPC.SpaceCenter;
+using KRPC.SpaceCenter.Services.Parts;
 
 namespace KRPC.ScanSat
 {
     /// <summary>
+    /// The part modules of a SCANsat scanner.
+    /// </summary>
+    public sealed class ScannerModules : ModuleNames
+    {
+        /// <summary>
+        /// Create the list of names.
+        /// </summary>
+        public ScannerModules () : base ("SCANsat", "ModuleSCANresourceScanner")
+        {
+        }
+    }
+
+    /// <summary>
     /// A SCANsat scanner on a part. Obtained by calling <see cref="ScanSat.Scanner" /> or
     /// <see cref="ScanSat.Scanners" />.
     /// </summary>
-    [KRPCClass (Service = "ScanSat", GameScene = GameScene.Flight)]
-    public class Scanner : Equatable<Scanner>, IGameObjectState
+    [KRPCClass (Service = "ScanSat")]
+    public class Scanner : NamedModule<ScannerModules>
     {
         internal static bool Is (SpaceCenter.Services.Parts.Part part)
         {
@@ -19,64 +32,29 @@ namespace KRPC.ScanSat
         }
 
         internal Scanner (SpaceCenter.Services.Parts.Part part)
+            : this (part, Reference (part))
         {
-            if (!Is (part))
+        }
+
+        internal Scanner (SpaceCenter.Services.Parts.Part part, ModuleRef reference)
+            : base (part, reference)
+        {
+        }
+
+        static ModuleRef Reference (SpaceCenter.Services.Parts.Part part)
+        {
+            var module = API.GetModule (part.InternalPart);
+            if (module == null)
                 throw new ArgumentException ("Part is not a SCANsat scanner");
-            Part = part;
+            return ModuleRef.ForModule (module);
         }
-
-        /// <summary>
-        /// The state of the scanner. It takes the state of its part, and is destroyed once a
-        /// live part no longer carries the module.
-        /// </summary>
-        public GameObjectState GameObjectState {
-            get {
-                var state = Part.GameObjectState;
-                if (state != GameObjectState.Live)
-                    return state;
-                return API.GetModule (Part.InternalPart) != null
-                    ? GameObjectState.Live : GameObjectState.Destroyed;
-            }
-        }
-
-        PartModule Module {
-            get {
-                var module = API.GetModule (Part.InternalPart);
-                if (module == null)
-                    throw new ObjectDestroyedException (
-                        "The scanner no longer exists, as its part no longer has one.");
-                return module;
-            }
-        }
-
-        /// <summary>
-        /// Check that the scanners are the same.
-        /// </summary>
-        public override bool Equals (Scanner other)
-        {
-            return !ReferenceEquals (other, null) && Part == other.Part;
-        }
-
-        /// <summary>
-        /// Hash the scanner.
-        /// </summary>
-        public override int GetHashCode ()
-        {
-            return Part.GetHashCode ();
-        }
-
-        /// <summary>
-        /// The part containing this scanner.
-        /// </summary>
-        [KRPCProperty]
-        public SpaceCenter.Services.Parts.Part Part { get; private set; }
 
         /// <summary>
         /// The scan types of the scanner.
         /// </summary>
         [KRPCProperty]
         public ScanType ScanTypes {
-            get { return (ScanType)API.Module.SensorType (Module) & ScanType.All; }
+            get { return (ScanType)API.Module.SensorType (InternalModule) & ScanType.All; }
         }
 
         /// <summary>
@@ -84,7 +62,7 @@ namespace KRPC.ScanSat
         /// </summary>
         [KRPCProperty]
         public float FieldOfView {
-            get { return API.Module.FieldOfView (Module); }
+            get { return API.Module.FieldOfView (InternalModule); }
         }
 
         /// <summary>
@@ -92,7 +70,7 @@ namespace KRPC.ScanSat
         /// </summary>
         [KRPCProperty]
         public float MinAltitude {
-            get { return API.Module.MinAltitude (Module); }
+            get { return API.Module.MinAltitude (InternalModule); }
         }
 
         /// <summary>
@@ -100,7 +78,7 @@ namespace KRPC.ScanSat
         /// </summary>
         [KRPCProperty]
         public float MaxAltitude {
-            get { return API.Module.MaxAltitude (Module); }
+            get { return API.Module.MaxAltitude (InternalModule); }
         }
 
         /// <summary>
@@ -108,7 +86,7 @@ namespace KRPC.ScanSat
         /// </summary>
         [KRPCProperty]
         public float BestAltitude {
-            get { return API.Module.BestAltitude (Module); }
+            get { return API.Module.BestAltitude (InternalModule); }
         }
 
         /// <summary>
@@ -117,7 +95,7 @@ namespace KRPC.ScanSat
         /// </summary>
         [KRPCProperty]
         public bool RequiresLight {
-            get { return API.Module.RequireLight (Module); }
+            get { return API.Module.RequireLight (InternalModule); }
         }
 
         /// <summary>
@@ -128,11 +106,11 @@ namespace KRPC.ScanSat
         /// A resource scanner only switches on when <see cref="ScanSat.InstantResourceScan" />
         /// is off, or <see cref="ScanSat.StockResourceScan" /> is off.
         /// </remarks>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Active {
-            get { return API.Module.Scanning (Module); }
+            get { return API.Module.Scanning (InternalModule); }
             set {
-                var module = Module;
+                var module = InternalModule;
                 if (value == API.Module.Scanning (module))
                     return;
                 if (!value)
@@ -147,10 +125,10 @@ namespace KRPC.ScanSat
         /// <summary>
         /// The state of the scanner.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public ScannerState State {
             get {
-                var module = Module;
+                var module = InternalModule;
                 if (!API.Module.Scanning (module))
                     return ScannerState.Off;
                 // SCANsat updates the status of each sensor while it scans. A sensor in darkness

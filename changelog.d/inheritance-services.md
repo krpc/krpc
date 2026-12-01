@@ -16,3 +16,20 @@
 - Add the base classes `Object`, `Control` and `Container`
 - **Breaking:** Add classes named `Object` and `Container`, which C# or Java code importing the
   whole service must qualify where another `Object` or `Container` is in scope
+
+## service/DockingCamera
+
+- Derive `Camera` from `SpaceCenter.Module`, and return a camera module from
+  `SpaceCenter.Part.modules` as a `Camera`
+
+## service/RemoteTech
+
+- Derive `Antenna` from `SpaceCenter.Module`, and return an antenna module from
+  `SpaceCenter.Part.modules` as an `Antenna`
+
+## service/ScanSat
+
+- Derive `Scanner` from `SpaceCenter.Module`, and return a scanner module from
+  `SpaceCenter.Part.modules` as a `Scanner`
+- Make `Scanner` and `ScanSat.Scanner` available in the editor, except `Scanner.Active` and
+  `Scanner.State`

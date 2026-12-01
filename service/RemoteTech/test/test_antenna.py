@@ -21,6 +21,18 @@ class TestAntenna(TestCase):
         self.assertFalse(self.antenna.has_connection)
         self.assertEqual(self.rt.Target.none, self.antenna.target)
 
+    def test_module(self):
+        # An antenna is the part's antenna module, which part.modules returns
+        # as an antenna
+        Module = self.space_center.Module
+        module = next(
+            m for m in self.antenna.part.modules if m.name == "ModuleRTAntenna"
+        )
+        self.assertIsInstance(self.antenna, Module)
+        self.assertIsInstance(module, self.rt.Antenna)
+        self.assertEqual(self.antenna, module)
+        self.assertEqual(self.antenna.part, Module.part.__get__(self.antenna))
+
     def test_target_active_vessel(self):
         self.assertEqual(self.rt.Target.none, self.antenna.target)
         self.antenna.target = self.rt.Target.active_vessel

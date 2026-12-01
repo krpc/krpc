@@ -1,84 +1,60 @@
 using System;
 using System.Linq;
 using KRPC.Service.Attributes;
-using KRPC.Utils;
+using KRPC.SpaceCenter;
+using KRPC.SpaceCenter.Services.Parts;
 using API = KRPC.SpaceCenter.ExternalAPI.RemoteTech;
-using ObjectDestroyedException = KRPC.Service.KRPC.ObjectDestroyedException;
 
 namespace KRPC.RemoteTech
 {
     /// <summary>
+    /// The part module of a RemoteTech antenna.
+    /// </summary>
+    public sealed class AntennaModules : ModuleNames
+    {
+        /// <summary>
+        /// Create the list of names.
+        /// </summary>
+        public AntennaModules () : base (Antenna.ModuleName)
+        {
+        }
+    }
+
+    /// <summary>
     /// A RemoteTech antenna. Obtained by calling <see cref="Comms.Antennas"/> or <see cref="RemoteTech.Antenna"/>.
     /// </summary>
     [KRPCClass (Service = "RemoteTech")]
-    public class Antenna : Equatable<Antenna>, IGameObjectState
+    public class Antenna : NamedModule<AntennaModules>
     {
-        // The module that makes a part an antenna. The mod's API takes the part, so the part
-        // identifies the antenna
-        const string moduleName = "ModuleRTAntenna";
-
-        readonly SpaceCenter.Services.Parts.Part part;
+        // The module that makes a part an antenna. The mod's API takes the part, so the
+        // members pass the module's part
+        internal const string ModuleName = "ModuleRTAntenna";
 
         internal static bool Is (SpaceCenter.Services.Parts.Part innerPart)
         {
-            return innerPart.InternalPart.Modules.Contains (moduleName);
+            return innerPart.InternalPart.Modules.Contains (ModuleName);
         }
 
         internal Antenna (SpaceCenter.Services.Parts.Part innerPart)
+            : this (innerPart, Reference (innerPart))
         {
-            part = innerPart;
-            if (!Is (part))
+        }
+
+        internal Antenna (SpaceCenter.Services.Parts.Part innerPart, ModuleRef reference)
+            : base (innerPart, reference)
+        {
+        }
+
+        static ModuleRef Reference (SpaceCenter.Services.Parts.Part innerPart)
+        {
+            if (!Is (innerPart))
                 throw new ArgumentException ("Part is not a RemoteTech antenna");
+            return ModuleRef.ForModule (innerPart.InternalPart.Modules [ModuleName]);
         }
 
-        /// <summary>
-        /// Check that the antennas are the same.
-        /// </summary>
-        public override bool Equals (Antenna other)
-        {
-            return !ReferenceEquals (other, null) && part == other.part;
-        }
-
-        /// <summary>
-        /// Hash the antenna.
-        /// </summary>
-        public override int GetHashCode ()
-        {
-            return part.GetHashCode ();
-        }
-
-        /// <summary>
-        /// The state of the antenna. It takes the state of its part, and is destroyed once
-        /// a live part no longer carries the antenna module.
-        /// </summary>
-        public GameObjectState GameObjectState {
-            get {
-                var state = part.GameObjectState;
-                if (state != GameObjectState.Live)
-                    return state;
-                return part.InternalPart.Modules.Contains (moduleName)
-                    ? GameObjectState.Live : GameObjectState.Destroyed;
-            }
-        }
-
-        // The part the antenna is on, checked to still be an antenna. Every member that
-        // reaches the mod goes through this.
+        // The part the antenna is on, checked to still carry the module
         global::Part InternalPart {
-            get {
-                var innerPart = part.InternalPart;
-                if (!innerPart.Modules.Contains (moduleName))
-                    throw new ObjectDestroyedException (
-                        "The antenna no longer exists, as its part no longer has one.");
-                return innerPart;
-            }
-        }
-
-        /// <summary>
-        /// Get the part containing this antenna.
-        /// </summary>
-        [KRPCProperty]
-        public SpaceCenter.Services.Parts.Part Part {
-            get { return part; }
+            get { return InternalModule.part; }
         }
 
         /// <summary>
