@@ -387,6 +387,18 @@ A vessel far from the active vessel is *unloaded*, and the game keeps no parts f
 itself reads normally, but a call on one of its parts fails with
 ``KRPC.ObjectNotLoadedException``. The part works again once the vessel comes back into range.
 
+A class can derive from a base class, as ``SpaceCenter.SolarPanel`` derives from
+``SpaceCenter.DeployablePart``, the base of the part modules that deploy. A function of a base
+class takes an object of a class derived from it. Each class also has a function for every member
+it inherits, so these two calls do the same:
+
+.. code-block:: c
+
+   krpc_SpaceCenter_DeployablePart_Deployed(conn, &deployed, panel);
+   krpc_SpaceCenter_SolarPanel_Deployed(conn, &deployed, panel);
+
+The API reference marks each function a class has for an inherited member.
+
 .. seealso:: :doc:`/user-guide/object-lifetime` describes how each kind of object behaves in more
              detail.
 

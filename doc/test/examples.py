@@ -539,6 +539,7 @@ CLIENT = [
     *_exits(
         "orbit",
         "client/BoundStaticMethods",
+        "client/ClassHierarchy",
         "client/CompilationErrors",
         "client/CompiledFunctionArguments",
         "client/CompiledMatch",

@@ -38,8 +38,9 @@ namespace KRPC.MechJeb.Maneuver
     }
 
     /// <summary>
-    /// An operation of the maneuver planner.
+    /// The base class of the operations of the maneuver planner.
     /// </summary>
+    [KRPCClass (Service = "MechJeb")]
     public abstract class Operation
     {
         static Type operationException;
@@ -173,8 +174,9 @@ namespace KRPC.MechJeb.Maneuver
     }
 
     /// <summary>
-    /// An operation of the maneuver planner that happens at a selected time.
+    /// The base class of the operations of the maneuver planner that happen at a selected time.
     /// </summary>
+    [KRPCClass (Service = "MechJeb")]
     public abstract class TimedOperation : Operation
     {
         internal TimedOperation (string name) : base (name)

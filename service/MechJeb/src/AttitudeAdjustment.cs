@@ -9,7 +9,7 @@ namespace KRPC.MechJeb
     /// autopilots steer with.
     /// </summary>
     [KRPCClass (Service = "MechJeb")]
-    public sealed class AttitudeAdjustment : ComputerModule
+    public sealed class AttitudeAdjustment : ModuleWrapper
     {
         static Field<object, bool> rcsAuto;
         static Field<object, int> activeController;

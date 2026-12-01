@@ -2712,6 +2712,8 @@ MechJeb.SmartRCS
 MechJeb.TargetController
 MechJeb.Translatron
 MechJeb.Utilities
+MechJeb.ComputerModule
+MechJeb.ComputerModule.Enabled
 MechJeb.AircraftApproach
 MechJeb.AircraftApproach.Runways
 MechJeb.AircraftApproach.Runway
@@ -2938,6 +2940,13 @@ MechJeb.ManeuverPlanner.ExecutingNode
 MechJeb.ManeuverPlanner.LeadTime
 MechJeb.ManeuverPlanner.RCSOnly
 MechJeb.ManeuverPlanner.KillRollRotation
+MechJeb.Operation
+MechJeb.Operation.ErrorMessage
+MechJeb.Operation.MakeNodes
+MechJeb.TimedOperation
+MechJeb.TimedOperation.ErrorMessage
+MechJeb.TimedOperation.MakeNodes
+MechJeb.TimedOperation.TimeSelector
 MechJeb.OperationAdvancedTransfer
 MechJeb.OperationAdvancedTransfer.MaxArrivalTime
 MechJeb.OperationAdvancedTransfer.IncludeCaptureBurn

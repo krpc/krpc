@@ -7,7 +7,7 @@ namespace KRPC.MechJeb
     /// <summary>
     /// A wrapper of the settings of an ascent path, which MechJeb holds in its ascent settings.
     /// </summary>
-    public abstract class AscentBase : ComputerModule
+    public abstract class AscentBase : ModuleWrapper
     {
         internal AscentBase () : base ("MechJebModuleAscentSettings")
         {

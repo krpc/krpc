@@ -41,7 +41,7 @@ namespace KRPC.MechJeb
             var extensions = Bindings.Type ("MuMech.VesselExtensions");
             getMasterMechJeb = extensions.Method<Func<global::Vessel, object>> ("GetMasterMechJeb");
             getComputerModule = core.Method<Func<object, string, object>> ("GetComputerModule");
-            ComputerModule.Load ();
+            ModuleWrapper.Load ();
             AutopilotModule.Load ();
             VesselState.Load (core);
             AircraftApproach.Load ();

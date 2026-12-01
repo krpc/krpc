@@ -237,6 +237,26 @@ element.
 Once the thing an object identifies is destroyed, such as a part that explodes, each call through
 it rejects with ``conn.krpc.ObjectDestroyedException``.
 
+A class can derive from a base class. ``SolarPanel`` and ``Antenna`` derive from
+``DeployablePart``, the base of the part modules that deploy, so a list can hold both:
+
+.. code-block:: javascript
+
+   const parts = await vessel.getParts();
+   const deployables = [
+     ...(await parts.getSolarPanels()),
+     ...(await parts.getAntennas()),
+   ];
+   for (const deployable of deployables) {
+     console.log(await deployable.getDeployed()); // Declared by DeployablePart
+     if (deployable instanceof conn.spaceCenter.SolarPanel) {
+       console.log(await deployable.getEnergyFlow());
+     }
+   }
+
+An object has the members of the bases of its class, and can be passed where a base class is
+expected. An object held as its base class keeps its own class.
+
 .. seealso:: :doc:`/user-guide/object-lifetime` describes how each kind of object behaves in more
              detail.
 

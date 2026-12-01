@@ -10,7 +10,7 @@ namespace KRPC.MechJeb
     /// The Aircraft Approach and Autoland window, which lands a plane on a runway.
     /// </summary>
     [KRPCClass (Service = "MechJeb")]
-    public sealed class AircraftApproach : ComputerModule
+    public sealed class AircraftApproach : ModuleWrapper
     {
         static Func<IList> runways;
         static Func<object, string> runwayName;

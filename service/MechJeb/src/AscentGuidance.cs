@@ -12,7 +12,7 @@ namespace KRPC.MechJeb
     /// for how to set up this autopilot.
     /// </remarks>
     [KRPCClass (Service = "MechJeb")]
-    public sealed class AscentGuidance : KRPCComputerModule
+    public sealed class AscentGuidance : ComputerModule
     {
         const string settingsName = "MechJebModuleAscentSettings";
         const string classicName = "MechJebModuleAscentClassicAutopilot";

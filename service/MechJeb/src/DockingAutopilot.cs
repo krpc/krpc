@@ -8,7 +8,7 @@ namespace KRPC.MechJeb
     /// The docking autopilot, which docks with the target docking port.
     /// </summary>
     [KRPCClass (Service = "MechJeb")]
-    public sealed class DockingAutopilot : KRPCComputerModule
+    public sealed class DockingAutopilot : ComputerModule
     {
         static Func<object, string> status;
         static Field<object, double> speedLimit;

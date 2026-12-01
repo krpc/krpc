@@ -287,6 +287,20 @@ itself reads normally, but a call on one of its parts throws
 :class:`~krpc::services::KRPC::ObjectNotLoadedException`. The part works again once the vessel comes
 back into range.
 
+A class can derive from a base class. ``SolarPanel`` and ``Antenna`` derive from
+``DeployablePart``, the base of the part modules that deploy, so a list can hold both. An object
+has the class it is declared as, and keeps the ids of its own class. :func:`krpc::is_a` tests for
+a derived class, and :func:`krpc::cast` converts to it:
+
+.. literalinclude:: /scripts/cpp/ClassHierarchy.cpp
+   :language: cpp
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+An object has the members of the bases of its class, and can be passed where a base class is
+expected.
+
 .. seealso:: :doc:`/user-guide/object-lifetime` describes how each kind of object behaves in more
              detail.
 

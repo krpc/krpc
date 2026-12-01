@@ -8,7 +8,7 @@ namespace KRPC.MechJeb
     /// The controller of one kind of deployable part, such as antennas or solar panels.
     /// </summary>
     [KRPCClass (Service = "MechJeb")]
-    public sealed class DeployableController : ComputerModule
+    public sealed class DeployableController : ModuleWrapper
     {
         static Field<object, bool> autoDeploy;
         static Action<object> extendAll;

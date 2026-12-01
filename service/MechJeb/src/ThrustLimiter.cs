@@ -8,7 +8,7 @@ namespace KRPC.MechJeb
     /// The throttle limiters, which the Utilities and Ascent Settings windows show.
     /// </summary>
     [KRPCClass (Service = "MechJeb")]
-    public sealed class ThrustLimiter : ComputerModule
+    public sealed class ThrustLimiter : ModuleWrapper
     {
         static Field<object, bool> limitDynamicPressure;
         static Field<object, double> maxDynamicPressure;

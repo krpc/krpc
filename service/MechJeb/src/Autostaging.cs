@@ -8,7 +8,7 @@ namespace KRPC.MechJeb
     /// The autostaging settings, which the Utilities and Ascent Settings windows show.
     /// </summary>
     [KRPCClass (Service = "MechJeb")]
-    public sealed class Autostaging : KRPCComputerModule
+    public sealed class Autostaging : ComputerModule
     {
         static Field<object, double> autostagePreDelay;
         static Field<object, double> autostagePostDelay;

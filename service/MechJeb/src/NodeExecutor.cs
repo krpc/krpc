@@ -6,7 +6,7 @@ namespace KRPC.MechJeb
     /// <summary>
     /// MechJeb's maneuver node executor, which the maneuver planner's window controls.
     /// </summary>
-    sealed class NodeExecutor : ComputerModule
+    sealed class NodeExecutor : ModuleWrapper
     {
         static Field<object, bool> autowarp;
         static Field<object, double> leadTime;

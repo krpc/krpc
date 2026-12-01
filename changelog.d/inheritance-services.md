@@ -41,3 +41,8 @@
   `SpaceCenter.Part.modules` as a `Scanner`
 - Make `Scanner` and `ScanSat.Scanner` available in the editor, except `Scanner.Active` and
   `Scanner.State`
+
+## service/MechJeb
+
+- Add the base class `ComputerModule` for the modules a client can enable and disable, and the
+  base classes `Operation` and `TimedOperation` for the maneuver planner's operations
