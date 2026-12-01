@@ -291,7 +291,7 @@ namespace KRPC.Test.Service.KRPC
             var previous = CallContext.GameScene;
             try {
                 CallContext.GameScene = GameScene.None;
-                var exn = Assert.Catch<Exception> (() => {
+                var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (() => {
                     var unused = global::KRPC.Service.KRPC.KRPC.GameScene;
                 });
                 Assert.AreEqual ("Unknown game scene", exn.Message);

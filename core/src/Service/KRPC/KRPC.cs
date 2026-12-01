@@ -203,12 +203,12 @@ namespace KRPC.Service.KRPC
                     return GameScene.EditorSPH;
                 if ((scene & Service.GameScene.MissionBuilder) != 0)
                     return GameScene.MissionBuilder;
-                throw new System.InvalidOperationException ("Unknown game scene");
+                throw new InvalidOperationException ("Unknown game scene");
             }
             set {
                 var loadScene = CallContext.LoadScene;
                 if (loadScene == null)
-                    throw new System.InvalidOperationException (
+                    throw new InvalidOperationException (
                         "Changing the game scene is not supported by this server");
                 loadScene (value);
             }
