@@ -87,6 +87,26 @@ namespace KRPC.Test
         }
 
         [Test]
+        public void AThrowingActivityHandlerLeavesTheRequestToRun ()
+        {
+            var client = Connect ("GetClientName");
+            var throws = 1;
+            EventHandler<ClientActivityEventArgs> handler = (s, e) => {
+                if (throws-- > 0)
+                    throw new InvalidOperationException ("the handler failed");
+            };
+            core.OnClientActivity += handler;
+            try {
+                Assert.Throws<InvalidOperationException> (core.Update);
+                core.Update ();
+            } finally {
+                core.OnClientActivity -= handler;
+            }
+            Assert.IsNull (client.DisconnectedWith);
+            Assert.AreEqual (1, client.Written.Count);
+        }
+
+        [Test]
         public void AFailedStreamUpdateClearsTheCallContext ()
         {
             var client = Connect ();

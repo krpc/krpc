@@ -345,20 +345,24 @@ namespace KRPC
                 var state = clientOrder [i];
                 var client = state.Client;
                 var stream = client.Stream;
+                Request request;
+                RequestContinuation continuation;
                 try {
-                    if (!pollRequestsCurrentClients.Contains (client) && stream.DataAvailable) {
-                        Request request = stream.Read ();
-                        state.CallWait.RequestArrived (request.Arrived != 0 ? request.Arrived : Stopwatch.GetTimestamp ());
-                        OnClientActivity?.Invoke (this, new ClientActivityEventArgs (client));
-                        rpcContinuations.Add (new RequestContinuation (client, request));
-                    }
+                    if (pollRequestsCurrentClients.Contains (client) || !stream.DataAvailable)
+                        continue;
+                    request = stream.Read ();
+                    continuation = new RequestContinuation (client, request);
                 } catch (System.Exception e) {
                     // No request exists to tie a response to, so the connection ends. The
                     // connection logs the end of the session
                     if (Logger.ShouldLog (Logger.Severity.Debug))
                         Logger.WriteLine ("Failed to read a request from client " + client.Label () + ": " + e, Logger.Severity.Debug);
                     client.Stream.Disconnect (DisconnectReason.MalformedMessage, "Failed to read a request: " + e.Message);
+                    continue;
                 }
+                state.CallWait.RequestArrived (request.Arrived != 0 ? request.Arrived : Stopwatch.GetTimestamp ());
+                rpcContinuations.Add (continuation);
+                OnClientActivity?.Invoke (this, new ClientActivityEventArgs (client));
             }
         }
 
