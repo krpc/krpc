@@ -96,12 +96,18 @@ wheel_files = [
     "pyproject.toml",
     ":krpc-version-py",
     ":services-ksp",
-    ":services-testservice",
     "//:COPYING",
     "//:COPYING.LESSER",
     "//protobuf:python",
     "//tools/build/protobuf:LICENSE.Google.Protobuf",
-] + services + glob(["krpc/**/*"])
+] + services + glob(
+    ["krpc/**/*"],
+    exclude = ["krpc/test/**"],
+)
+
+# The tests and the test service they call, in the wheel the tests install and not in the
+# published one
+test_files = [":services-testservice"] + glob(["krpc/test/**"])
 
 wheel_path_map = {
     "client/python/": "",
@@ -121,7 +127,7 @@ py_wheel(
 py_wheel(
     name = "python-test",
     out = "test/krpc-%s-py3-none-any.whl" % python_version(version),
-    files = wheel_files,
+    files = wheel_files + test_files,
     path_map = wheel_path_map,
 )
 
