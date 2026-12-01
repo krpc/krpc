@@ -133,7 +133,7 @@ namespace KRPC
             }
             clients.Remove (client.Guid);
             // A client that goes away while holding the tick does not get to keep holding it.
-            if (tickHoldClient != null && tickHoldClient.Guid == client.Guid)
+            if (HoldsTick (client))
                 ReleaseTickHold ();
             clientOrder.Remove (client);
             callWaits.Remove (client.Guid);
@@ -334,7 +334,6 @@ namespace KRPC
         /// </summary>
         public float BytesReadRate {
             get { return bytesReadRate.Value; }
-            private set { bytesReadRate.Update (value); }
         }
 
         /// <summary>
@@ -342,7 +341,6 @@ namespace KRPC
         /// </summary>
         public float BytesWrittenRate {
             get { return bytesWrittenRate.Value; }
-            private set { bytesWrittenRate.Update (value); }
         }
 
         ExponentialMovingAverage rpcRate = new ExponentialMovingAverage (0.25);
@@ -364,7 +362,6 @@ namespace KRPC
         /// </summary>
         public float RPCRate {
             get { return rpcRate.Value; }
-            private set { rpcRate.Update (value); }
         }
 
         /// <summary>
@@ -454,7 +451,6 @@ namespace KRPC
         /// </summary>
         public float StreamEvaluationRate {
             get { return streamEvaluationRate.Value; }
-            private set { streamEvaluationRate.Update (value); }
         }
 
         /// <summary>
@@ -508,13 +504,12 @@ namespace KRPC
             UpdateTicks += Stopwatch.GetTimestamp () - updateStart;
 
             var timeElapsed = updateTimer.ElapsedSeconds ();
-            updateTimer.Reset ();
-            updateTimer.Start ();
+            updateTimer.Restart ();
 
-            RPCRate = (float)((RPCsExecuted - startRPCsExecuted) / timeElapsed);
-            StreamEvaluationRate = (float)((StreamEvaluations - startStreamEvaluations) / timeElapsed);
-            BytesReadRate = (float)((BytesRead - startBytesRead) / timeElapsed);
-            BytesWrittenRate = (float)((BytesWritten - startBytesWritten) / timeElapsed);
+            rpcRate.Update ((float)((RPCsExecuted - startRPCsExecuted) / timeElapsed));
+            streamEvaluationRate.Update ((float)((StreamEvaluations - startStreamEvaluations) / timeElapsed));
+            bytesReadRate.Update ((float)((BytesRead - startBytesRead) / timeElapsed));
+            bytesWrittenRate.Update ((float)((BytesWritten - startBytesWritten) / timeElapsed));
 
             frameSpent += Stopwatch.GetTimestamp () - updateStart;
             if (heldTick)
@@ -625,7 +620,6 @@ namespace KRPC
         /// </summary>
         bool heldTick;
 
-        Stopwatch rpcTimer = new Stopwatch ();
         Stopwatch rpcPollTimer = new Stopwatch ();
         Stopwatch rpcExecTimer = new Stopwatch ();
         List<RequestContinuation> rpcYieldedContinuations = new List<RequestContinuation> ();
@@ -643,8 +637,6 @@ namespace KRPC
         /// </summary>
         void UpdateRPCs (long allowance)
         {
-            rpcTimer.Reset ();
-            rpcTimer.Start ();
             long rpcStart = Stopwatch.GetTimestamp ();
             rpcPollTimer.Reset ();
             rpcExecTimer.Reset ();
@@ -703,7 +695,7 @@ namespace KRPC
 
                     // Max exec time exceeded, delay to next update. An update holding a tick
                     // runs for as long as the hold lasts instead.
-                    if (!TickHeld && rpcTimer.ElapsedTicks > allowance) {
+                    if (!TickHeld && Stopwatch.GetTimestamp () - rpcStart > allowance) {
                         rpcYieldedContinuations.Add (continuation);
                         continue;
                     }
@@ -735,7 +727,7 @@ namespace KRPC
                     break;
 
                 // Exit if max exec time exceeded
-                if (rpcTimer.ElapsedTicks > allowance)
+                if (Stopwatch.GetTimestamp () - rpcStart > allowance)
                     break;
             }
 
@@ -752,8 +744,7 @@ namespace KRPC
             rpcContinuations = rpcYieldedContinuations;
             rpcYieldedContinuations = tmp;
 
-            rpcTimer.Stop ();
-            if (rpcTimer.ElapsedTicks >= allowance)
+            if (Stopwatch.GetTimestamp () - rpcStart >= allowance)
                 frameBound = true;
             PollTicks += rpcPollTimer.ElapsedTicks;
             ExecTicks += rpcExecTimer.ElapsedTicks;
@@ -808,17 +799,10 @@ namespace KRPC
         /// </summary>
         void UpdateStreams ()
         {
-            streamTimer.Reset ();
-            streamTimer.Start ();
+            streamTimer.Restart ();
             uint evaluations = 0;
 
-            if (removeStreams.Count > 0) {
-                foreach (var entry in removeStreams) {
-                    if (RemoveStreamInternal (entry.Value, entry.Key) && Logger.ShouldLog (Logger.Severity.Debug))
-                        Logger.WriteLine ("Removed stream " + entry.Key + " for client " + entry.Value.Label (), Logger.Severity.Debug);
-                }
-                removeStreams.Clear();
-            }
+            RemoveQueuedStreams (true);
 
             // Run stream continuations
             if (streams.Count > 0) {
@@ -863,17 +847,26 @@ namespace KRPC
                     }
                 }
                 CallContext.Clear ();
-                if (removeStreams.Count > 0) {
-                    foreach (var entry in removeStreams)
-                        RemoveStreamInternal(entry.Value, entry.Key);
-                    removeStreams.Clear();
-                }
             }
+            // Streams that ended with an error, logged as they ended
+            RemoveQueuedStreams (false);
 
             streamTimer.Stop ();
             StreamTicks += streamTimer.ElapsedTicks;
             StreamEvaluations += evaluations;
             frameStreams += streamTimer.ElapsedTicks;
+        }
+
+        /// <summary>
+        /// Remove the streams queued for removal, logging each one if <paramref name="log"/> is set.
+        /// </summary>
+        void RemoveQueuedStreams (bool log)
+        {
+            foreach (var entry in removeStreams) {
+                if (RemoveStreamInternal (entry.Value, entry.Key) && log && Logger.ShouldLog (Logger.Severity.Debug))
+                    Logger.WriteLine ("Removed stream " + entry.Key + " for client " + entry.Value.Label (), Logger.Severity.Debug);
+            }
+            removeStreams.Clear ();
         }
 
         /// <summary>
@@ -905,10 +898,7 @@ namespace KRPC
                 throw new InvalidOperationException (
                     "The tick can only be held by a client making a call, " +
                     "not by a stream or an event");
-            IClient<IMessageStream> client;
-            if (!clients.TryGetValue (caller.Guid, out client))
-                throw new InvalidOperationException (
-                    "No client is connected with this identifier");
+            var client = ConnectedClient (caller);
             // Renewing a hold would let a client hold the game for as long as it liked
             if (TickHeld)
                 throw new InvalidOperationException (
@@ -932,7 +922,7 @@ namespace KRPC
         /// </summary>
         internal void ReleaseTick (IClient caller)
         {
-            if (tickHoldClient == null || tickHoldClient.Guid != caller.Guid)
+            if (!HoldsTick (caller))
                 return;
             Logger.WriteLine ("Client " + tickHoldClient.Label () + " released the tick",
                               Logger.Severity.Debug);
@@ -991,13 +981,18 @@ namespace KRPC
         /// </summary>
         void ReleaseTickToYield (IClient<IMessageStream> client)
         {
-            if (tickHoldClient == null || tickHoldClient.Guid != client.Guid)
+            if (!HoldsTick (client))
                 return;
             Logger.WriteLine (
                 "Client " + client.Label () + " called a procedure that takes more than one " +
                 "update to finish while holding the tick, so the hold has ended",
                 Logger.Severity.Warning);
             ReleaseTickHold ();
+        }
+
+        bool HoldsTick (IClient client)
+        {
+            return tickHoldClient != null && tickHoldClient.Guid == client.Guid;
         }
 
         void ReleaseTickHold ()
@@ -1011,10 +1006,7 @@ namespace KRPC
         /// </summary>
         internal ulong AddStream (IClient caller, Service.Stream stream)
         {
-            IClient<IMessageStream> client;
-            if (!clients.TryGetValue (caller.Guid, out client))
-                throw new InvalidOperationException ("No client is connected with this identifier");
-
+            var client = ConnectedClient (caller);
             stream.Id = nextStreamId;
             nextStreamId++;
 
@@ -1030,7 +1022,8 @@ namespace KRPC
         /// </summary>
         internal void SetStreamRate(IClient caller, ulong streamId, float rate)
         {
-            var stream = GetStream (caller, streamId);
+            IClient<IMessageStream> client;
+            var stream = GetStream (caller, streamId, out client);
             if (stream == null)
                 return;
             stream.Rate = rate;
@@ -1045,25 +1038,34 @@ namespace KRPC
         /// </summary>
         internal void RemoveStream (IClient caller, ulong streamId)
         {
-            if (GetStream (caller, streamId) == null)
-                return;
-            removeStreams[streamId] = clients [caller.Guid];
+            IClient<IMessageStream> client;
+            if (GetStream (caller, streamId, out client) != null)
+                removeStreams [streamId] = client;
         }
 
         /// <summary>
         /// The client's stream with the given id, or null if the stream has ended.
         /// Throws an exception if the id has never been issued.
         /// </summary>
-        Service.Stream GetStream (IClient caller, ulong streamId)
+        Service.Stream GetStream (IClient caller, ulong streamId, out IClient<IMessageStream> client)
         {
-            IClient<IMessageStream> client;
-            if (!clients.TryGetValue (caller.Guid, out client))
-                throw new InvalidOperationException ("No client is connected with this identifier");
+            client = ConnectedClient (caller);
             if (streamId >= nextStreamId)
                 throw new ArgumentException ("No stream exists with id " + streamId, nameof (streamId));
             Service.Stream stream;
             streams [client].TryGetValue (streamId, out stream);
             return stream;
+        }
+
+        /// <summary>
+        /// The connected client with the caller's identifier. Throws an exception if there is none.
+        /// </summary>
+        IClient<IMessageStream> ConnectedClient (IClient caller)
+        {
+            IClient<IMessageStream> client;
+            if (!clients.TryGetValue (caller.Guid, out client))
+                throw new InvalidOperationException ("No client is connected with this identifier");
+            return client;
         }
 
         /// <summary>
