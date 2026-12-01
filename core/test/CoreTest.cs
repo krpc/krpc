@@ -39,6 +39,37 @@ namespace KRPC.Test
             }
 
             public KRPC.Server.Server Server { get; private set; }
+
+            public ClientConnectionRequest RequestConnection (IClient<IMessageStream> client)
+            {
+                var args = new ClientRequestingConnectionEventArgs<IMessageStream> (client);
+                messageServer.Raise (x => x.OnClientRequestingConnection += null, args);
+                return args.Request;
+            }
+        }
+
+        [TestCase (true)]
+        [TestCase (false)]
+        public void AutoAcceptConnectionsAllowsAClientWithoutRaisingTheEvent (bool autoAccept)
+        {
+            var core = Core.Instance;
+            var config = Configuration.Instance;
+            var saved = config.AutoAcceptConnections;
+            var server = new TestServer ();
+            var raised = 0;
+            EventHandler<ClientRequestingConnectionEventArgs> handler = (s, e) => raised++;
+            config.AutoAcceptConnections = autoAccept;
+            core.Add (server.Server);
+            core.OnClientRequestingConnection += handler;
+            try {
+                var request = server.RequestConnection (new ScriptedClient (0, 0));
+                Assert.AreEqual (autoAccept, request.ShouldAllow);
+                Assert.AreEqual (autoAccept ? 0 : 1, raised);
+            } finally {
+                core.OnClientRequestingConnection -= handler;
+                core.Remove (server.Server.Id);
+                config.AutoAcceptConnections = saved;
+            }
         }
 
         [Test]

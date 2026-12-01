@@ -192,7 +192,7 @@ namespace KRPC
                 position => config.Configuration.InfoWindowPosition = position);
 
             // Server events
-            core.OnClientRequestingConnection += OnClientRequestingConnection;
+            core.OnClientRequestingConnection += clientConnectingDialog.OnClientRequestingConnection;
 
             // KSP events
             IsPaused = false;
@@ -224,19 +224,6 @@ namespace KRPC
         {
             if (applauncherButton != null)
                 applauncherButton.SetTexture(core.AnyRunning ? textureOnline : textureOffline);
-        }
-
-        private void OnClientRequestingConnection(object sender, ClientRequestingConnectionEventArgs e)
-        {
-            if (config.Configuration.AutoAcceptConnections)
-            {
-                Utils.Logger.WriteLine("Auto-accepting the connection from client " + e.Client.Label () + " ('" + e.Client.Name + "')", Utils.Logger.Severity.Debug);
-                e.Request.Allow();
-            }
-            else
-            {
-                clientConnectingDialog.OnClientRequestingConnection(sender, e);
-            }
         }
 
         void OnGameStatePostLoad(ConfigNode node)
@@ -400,7 +387,7 @@ namespace KRPC
 
             core.OnServerStarted -= OnServerStarted;
             core.OnServerStopped -= OnServerStopped;
-            core.OnClientRequestingConnection -= OnClientRequestingConnection;
+            core.OnClientRequestingConnection -= clientConnectingDialog.OnClientRequestingConnection;
 
             // Destroy the UI
             if (applauncherButton != null)

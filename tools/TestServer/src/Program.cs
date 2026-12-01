@@ -184,7 +184,6 @@ namespace TestServer
                 Configuration.Instance.AdaptiveRateControl = false;
             core.Version = Assembly.GetEntryAssembly ().InformationalVersion ();
             CallContext.GameScene = GameScene.SpaceCenter;
-            core.OnClientRequestingConnection += (s, e) => e.Request.Allow ();
 
             IPAddress bindAddress;
             if (!IPAddress.TryParse(bind, out bindAddress)) {

@@ -428,11 +428,6 @@ namespace KRPC.KSA
 
         void OnClientRequestingConnection (object sender, ClientRequestingConnectionEventArgs e)
         {
-            if (config.Configuration.AutoAcceptConnections) {
-                Logger.WriteLine ("Accepting client connection (" + e.Client.Address + ")", Logger.Severity.Debug);
-                e.Request.Allow ();
-                return;
-            }
             // The core raises the event on every update until the request is answered. The
             // player answers the stored request, and the answer is passed on to the next event
             // Another client waits for the stored request, unless that request was answered

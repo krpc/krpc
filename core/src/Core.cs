@@ -229,10 +229,24 @@ namespace KRPC
                 }
                 OnServerStopped?.Invoke (this, new ServerStoppedEventArgs (server));
             };
-            inner.OnClientRequestingConnection += (s, e) =>
-                OnClientRequestingConnection?.Invoke (this, new ClientRequestingConnectionEventArgs (e.Client, e.Request));
+            inner.OnClientRequestingConnection += (s, e) => RequestingConnection (e.Client, e.Request);
             inner.OnClientConnected += (s, e) => ClientConnected (e.Client);
             inner.OnClientDisconnected += (s, e) => ClientDisconnected (e.Client);
+        }
+
+        /// <summary>
+        /// Allow a client to connect if the configuration accepts connections automatically,
+        /// otherwise raise <see cref="OnClientRequestingConnection"/>.
+        /// </summary>
+        void RequestingConnection (IClient client, ClientConnectionRequest request)
+        {
+            if (Configuration.Instance.AutoAcceptConnections) {
+                if (Logger.ShouldLog (Logger.Severity.Debug))
+                    Logger.WriteLine ("Auto-accepting the connection from client " + client.Label () + " ('" + client.Name + "')", Logger.Severity.Debug);
+                request.Allow ();
+                return;
+            }
+            OnClientRequestingConnection?.Invoke (this, new ClientRequestingConnectionEventArgs (client, request));
         }
 
         /// <summary>
