@@ -528,7 +528,6 @@ namespace KRPC.Test.Service.KRPC
             Assert.AreEqual (
                 Type.NullableType (Type.String ()), Expression.ConstantNull (Type.String ()).ReturnType);
             Assert.IsTrue (Eval<bool> (Expression.IsNull (Expression.ConstantNull (Type.String ()))));
-            Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (() => Expression.ConstantNull (null));
         }
 
         [Test]

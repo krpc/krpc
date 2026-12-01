@@ -65,7 +65,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ToList (Expression arg)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to ToList");
+            arg = NotNullOperand (arg, "The collection given to ToList");
             var valueType = GetEnumerableValueType (arg);
             var toList = typeof (Enumerable).GetMethod ("ToList");
             toList = toList.MakeGenericMethod (valueType);
@@ -83,7 +83,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ToSet (Expression arg)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to ToSet");
+            arg = NotNullOperand (arg, "The collection given to ToSet");
             var valueType = GetEnumerableValueType (arg);
             var element = ElementSpec (arg);
             LinqExpression values = arg;
@@ -116,9 +116,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Get (Expression arg, Expression index)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Get");
-            if (ReferenceEquals (index, null))
-                throw new ArgumentNullException (nameof (index));
+            arg = NotNullOperand (arg, "The collection given to Get");
             CheckIsNotAString (arg);
             CheckIsNotBytes (arg);
             var argType = arg.Type;
@@ -191,7 +189,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Count (Expression arg)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Count");
+            arg = NotNullOperand (arg, "The collection given to Count");
             CheckIsEnumerable (arg);
             var count = GetCountProperty (arg.Type);
             if (count == null)
@@ -209,7 +207,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Sum (Expression arg)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Sum");
+            arg = NotNullOperand (arg, "The collection given to Sum");
             return new Expression (AggregateCall ("Sum", arg));
         }
 
@@ -224,7 +222,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Max (Expression arg)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Max");
+            arg = NotNullOperand (arg, "The collection given to Max");
             return new Expression (AggregateCall ("Max", arg));
         }
 
@@ -239,7 +237,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Min (Expression arg)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Min");
+            arg = NotNullOperand (arg, "The collection given to Min");
             return new Expression (AggregateCall ("Min", arg));
         }
 
@@ -254,7 +252,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Average (Expression arg)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Average");
+            arg = NotNullOperand (arg, "The collection given to Average");
             return new Expression (AggregateCall ("Average", arg));
         }
 
@@ -319,8 +317,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Select (Expression arg, Expression func)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Select");
-            var function = ElementFunction (arg, func, nameof (func), out var sourceType, out var resultType);
+            arg = NotNullOperand (arg, "The collection given to Select");
+            var function = ElementFunction (arg, func, out var sourceType, out var resultType);
             return SequenceOf (
                 LinqExpression.Call (SelectMethod (sourceType, resultType), arg, function),
                 ResultSpec (func, resultType));
@@ -338,8 +336,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Where (Expression arg, Expression func)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Where");
-            return SequenceOf (PredicateCall ("Where", arg, func, nameof (func)), ElementSpec (arg));
+            arg = NotNullOperand (arg, "The collection given to Where");
+            return SequenceOf (PredicateCall ("Where", arg, func), ElementSpec (arg));
         }
 
         /// <summary>
@@ -377,7 +375,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static Expression Slice (string name, Expression arg, Expression count)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to " + name);
+            arg = NotNullOperand (arg, "The collection given to " + name);
             CheckIsAnInt (count, nameof (count));
             var sourceType = GetEnumerableValueType (arg);
             var method = typeof (Enumerable).GetMethods ().Single (
@@ -401,8 +399,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression SelectMany (Expression arg, Expression func)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to SelectMany");
-            var function = ElementFunction (arg, func, nameof (func), out var sourceType, out var funcResultType);
+            arg = NotNullOperand (arg, "The collection given to SelectMany");
+            var function = ElementFunction (arg, func, out var sourceType, out var funcResultType);
             if (!typeof (IEnumerable).IsAssignableFrom (funcResultType) ||
                 !funcResultType.IsGenericType ||
                 global::KRPC.Utils.Reflection.IsGenericType (funcResultType, typeof (IDictionary<,>)))
@@ -441,11 +439,11 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression BuildDictionary (Expression arg, Expression keyFunc, Expression valueFunc)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to BuildDictionary");
-            var keys = KeyFunction (arg, keyFunc, nameof (keyFunc), out var keyType);
+            arg = NotNullOperand (arg, "The collection given to BuildDictionary");
+            var keys = KeyFunction (arg, keyFunc, out var keyType);
             if (!TypeUtils.IsAValidKeyType (keyType))
                 throw new InvalidOperationException (keyType + " is not a valid dictionary key type");
-            var values = ElementFunction (arg, valueFunc, nameof (valueFunc), out var sourceType, out var valueType);
+            var values = ElementFunction (arg, valueFunc, out var sourceType, out var valueType);
             var helper = Helper (nameof (BuildDictionaryHelper), sourceType, keyType, valueType);
             var call = LinqExpression.Call (helper, arg, keys, values);
             return new Expression (call, SpecWith (call.Type, null, ResultSpec (valueFunc, valueType)));
@@ -484,7 +482,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression DictionaryKeys (Expression dictionary)
         {
-            dictionary = NotNullOperand (dictionary, nameof (dictionary), "The dictionary given to DictionaryKeys");
+            dictionary = NotNullOperand (dictionary, "The dictionary given to DictionaryKeys");
             var call = DictionaryPartCall (dictionary, nameof (DictionaryKeysHelper));
             return new Expression (call, SpecWith (call.Type, dictionary.Spec.Types [0]));
         }
@@ -497,7 +495,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression DictionaryValues (Expression dictionary)
         {
-            dictionary = NotNullOperand (dictionary, nameof (dictionary), "The dictionary given to DictionaryValues");
+            dictionary = NotNullOperand (dictionary, "The dictionary given to DictionaryValues");
             var call = DictionaryPartCall (dictionary, nameof (DictionaryValuesHelper));
             return new Expression (call, SpecWith (call.Type, dictionary.Spec.Types [1]));
         }
@@ -515,7 +513,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression First (Expression arg)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to First");
+            arg = NotNullOperand (arg, "The collection given to First");
             return ElementOf (EnumerableCall ("First", 1, arg), arg);
         }
 
@@ -530,7 +528,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Last (Expression arg)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Last");
+            arg = NotNullOperand (arg, "The collection given to Last");
             return ElementOf (EnumerableCall ("Last", 1, arg), arg);
         }
 
@@ -546,7 +544,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ElementAt (Expression arg, Expression index)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to ElementAt");
+            arg = NotNullOperand (arg, "The collection given to ElementAt");
             CheckIsAnInt (index, nameof (index));
             var sourceType = GetEnumerableValueType (arg);
             return ElementOf (LinqExpression.Call (
@@ -638,7 +636,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression MinBy (Expression arg, Expression key)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to MinBy");
+            arg = NotNullOperand (arg, "The collection given to MinBy");
             return ElementOf (ByKeyCall (-1, arg, key), arg);
         }
 
@@ -654,7 +652,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression MaxBy (Expression arg, Expression key)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to MaxBy");
+            arg = NotNullOperand (arg, "The collection given to MaxBy");
             return ElementOf (ByKeyCall (1, arg, key), arg);
         }
 
@@ -672,7 +670,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Distinct (Expression arg)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Distinct");
+            arg = NotNullOperand (arg, "The collection given to Distinct");
             var sourceType = GetEnumerableValueType (arg);
             var distinct = typeof (Enumerable).GetMethods ().Single (
                 x => x.Name == "Distinct" && x.GetParameters ().Length == 2 && TakesASequence (x));
@@ -692,7 +690,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Reverse (Expression arg)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Reverse");
+            arg = NotNullOperand (arg, "The collection given to Reverse");
             return SequenceOf (EnumerableCall ("Reverse", 1, arg), ElementSpec (arg));
         }
 
@@ -754,8 +752,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Concat (Expression arg1, Expression arg2)
         {
-            arg1 = NotNullOperand (arg1, nameof (arg1), "The first collection given to Concat");
-            arg2 = NotNullOperand (arg2, nameof (arg2), "The second collection given to Concat");
+            arg1 = NotNullOperand (arg1, "The first collection given to Concat");
+            arg2 = NotNullOperand (arg2, "The second collection given to Concat");
             var valueType = JoinedValueType (arg1, arg2, nameof (Concat));
             var concat = typeof (Enumerable).GetMethods ().Single (x => x.Name == "Concat");
             concat = concat.MakeGenericMethod (valueType);
@@ -776,8 +774,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression OrderBy (Expression arg, Expression key)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to OrderBy");
-            var function = ElementFunction (arg, key, nameof (key), out var sourceType, out var keyType);
+            arg = NotNullOperand (arg, "The collection given to OrderBy");
+            var function = ElementFunction (arg, key, out var sourceType, out var keyType);
             CheckIsOrdered (keyType);
             var orderBy = typeof (Enumerable).GetMethods ().Single (x => x.Name == "OrderBy" && x.GetParameters ().Length == 3);
             orderBy = orderBy.MakeGenericMethod (sourceType, keyType);
@@ -802,11 +800,11 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Zip (Expression arg1, Expression arg2, Expression func)
         {
-            arg1 = NotNullOperand (arg1, nameof (arg1), "The first collection given to Zip");
-            arg2 = NotNullOperand (arg2, nameof (arg2), "The second collection given to Zip");
+            arg1 = NotNullOperand (arg1, "The first collection given to Zip");
+            arg2 = NotNullOperand (arg2, "The second collection given to Zip");
             var sourceType1 = GetEnumerableValueType (arg1);
             var sourceType2 = GetEnumerableValueType (arg2);
-            var resultType = GetFunctionResultType (func, nameof (func), 2);
+            var resultType = GetFunctionResultType (func, 2);
             CheckIsFunction (func, sourceType1, sourceType2, resultType);
             // Newer frameworks also offer overloads pairing values into tuples and
             // combining three collections, so the one taking a function is named
@@ -839,9 +837,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression GroupBy (Expression arg, Expression key)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to GroupBy");
-            System.Type keyType;
-            var keys = KeyFunction (arg, key, nameof (key), out keyType);
+            arg = NotNullOperand (arg, "The collection given to GroupBy");
+            var keys = KeyFunction (arg, key, out var keyType);
             if (!TypeUtils.IsAValidKeyType (keyType))
                 throw new InvalidOperationException (
                     keyType + " is not a valid dictionary key type, so it cannot be grouped by");
@@ -947,8 +944,8 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static Expression SetOperation (string name, Expression arg1, Expression arg2)
         {
-            arg1 = NotNullOperand (arg1, nameof (arg1), "The first collection given to " + name);
-            arg2 = NotNullOperand (arg2, nameof (arg2), "The second collection given to " + name);
+            arg1 = NotNullOperand (arg1, "The first collection given to " + name);
+            arg2 = NotNullOperand (arg2, "The second collection given to " + name);
             var valueType = JoinedValueType (arg1, arg2, name);
             var method = typeof (Enumerable).GetMethods ().Single (
                 x => x.Name == name && x.GetParameters ().Length == 3 && TakesASequence (x) &&
@@ -967,7 +964,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression ByKeyCall (int wanted, Expression arg, Expression key)
         {
-            var function = ElementFunction (arg, key, nameof (key), out var sourceType, out var keyType);
+            var function = ElementFunction (arg, key, out var sourceType, out var keyType);
             CheckIsOrdered (keyType);
             return LinqExpression.Call (
                 Helper (nameof (ByKeyHelper), sourceType, keyType), arg, function, LinqExpression.Constant (wanted));
@@ -976,25 +973,23 @@ namespace KRPC.Service.KRPC
         /// <summary>
         /// A function of each value of a collection, adapted to the spec of the values, with
         /// the type of the values and the type of its result. Throws an exception if it is not
-        /// a function of one value. Name is the function's parameter, for the error.
+        /// a function of one value.
         /// </summary>
         static LinqExpression ElementFunction (
-            Expression arg, Expression function, string name, out System.Type sourceType, out System.Type resultType)
+            Expression arg, Expression function, out System.Type sourceType, out System.Type resultType)
         {
             sourceType = GetEnumerableValueType (arg);
-            resultType = GetFunctionResultType (function, name, 1);
+            resultType = GetFunctionResultType (function, 1);
             CheckIsFunction (function, sourceType, resultType);
             return AdaptFunction (function, ElementSpec (arg));
         }
 
         /// <summary>
         /// A call of the named Enumerable method taking a collection and a predicate function
-        /// of each of its values. Name is the predicate's parameter, for the error.
+        /// of each of its values.
         /// </summary>
-        static LinqExpression PredicateCall (string method, Expression arg, Expression predicate, string name)
+        static LinqExpression PredicateCall (string method, Expression arg, Expression predicate)
         {
-            if (ReferenceEquals (predicate, null))
-                throw new ArgumentNullException (name);
             var sourceType = GetEnumerableValueType (arg);
             CheckIsFunction (predicate, sourceType, typeof (bool));
             var definition = typeof (Enumerable).GetMethods ().Single (
@@ -1009,9 +1004,9 @@ namespace KRPC.Service.KRPC
         /// type of the key. A nullable value type key gives its value, and a key is checked
         /// to not be null when the function runs.
         /// </summary>
-        static LinqExpression KeyFunction (Expression arg, Expression key, string name, out System.Type keyType)
+        static LinqExpression KeyFunction (Expression arg, Expression key, out System.Type keyType)
         {
-            var function = ElementFunction (arg, key, name, out var sourceType, out var resultType);
+            var function = ElementFunction (arg, key, out var sourceType, out var resultType);
             keyType = NonNullableType (resultType);
             var value = LinqExpression.Parameter (sourceType, "value");
             LinqExpression result = LinqExpression.Invoke (function, value);
@@ -1045,8 +1040,6 @@ namespace KRPC.Service.KRPC
 
         static void CheckIsAnInt (Expression expression, string name)
         {
-            if (ReferenceEquals (expression, null))
-                throw new ArgumentNullException (name);
             if (expression.Type != typeof (int))
                 throw new InvalidOperationException (
                     "Expected an integer for " + name + "; use a cast to convert a value to one");
@@ -1061,9 +1054,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Contains (Expression arg, Expression value)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Contains");
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
+            arg = NotNullOperand (arg, "The collection given to Contains");
             if (IsADictionary (arg))
                 throw new InvalidOperationException (
                     "Use ContainsKey to look for a key of a dictionary");
@@ -1089,9 +1080,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ContainsKey (Expression dictionary, Expression key)
         {
-            dictionary = NotNullOperand (dictionary, nameof (dictionary), "The dictionary given to ContainsKey");
-            if (ReferenceEquals (key, null))
-                throw new ArgumentNullException (nameof (key));
+            dictionary = NotNullOperand (dictionary, "The dictionary given to ContainsKey");
             var types = DictionaryTypes (dictionary);
             var method = typeof (IDictionary<,>).MakeGenericType (types).GetMethod ("ContainsKey");
             return new Expression (LookUp (
@@ -1111,9 +1100,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Aggregate (Expression arg, Expression func)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Aggregate");
-            if (ReferenceEquals (func, null))
-                throw new ArgumentNullException (nameof (func));
+            arg = NotNullOperand (arg, "The collection given to Aggregate");
             var sourceType = GetEnumerableValueType (arg);
             CheckIsFunction (func, sourceType, sourceType, sourceType);
             var aggregate = typeof (Enumerable).GetMethods ().Single (x => x.Name == "Aggregate" && x.GetParameters ().Length == 2);
@@ -1138,15 +1125,11 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression AggregateWithSeed (Expression arg, Expression seed, Expression func)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to AggregateWithSeed");
-            if (ReferenceEquals (seed, null))
-                throw new ArgumentNullException (nameof (seed));
+            arg = NotNullOperand (arg, "The collection given to AggregateWithSeed");
             CheckHasValue (seed, "The seed given to AggregateWithSeed");
-            if (ReferenceEquals (func, null))
-                throw new ArgumentNullException (nameof (func));
             var sourceType = GetEnumerableValueType (arg);
             // The seed widens to the type of the accumulated value
-            var accumulateType = GetFunctionResultType (func, nameof (func), 2);
+            var accumulateType = GetFunctionResultType (func, 2);
             CheckIsFunction (func, accumulateType, sourceType, accumulateType);
             var accumulateSpec = func.parameterSpecs == null
                 ? TypeSpec.Create (accumulateType) : func.parameterSpecs [0];
@@ -1168,8 +1151,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression All (Expression arg, Expression predicate)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to All");
-            return new Expression (PredicateCall ("All", arg, predicate, nameof (predicate)));
+            arg = NotNullOperand (arg, "The collection given to All");
+            return new Expression (PredicateCall ("All", arg, predicate));
         }
 
         /// <summary>
@@ -1181,18 +1164,16 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Any (Expression arg, Expression predicate)
         {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to Any");
-            return new Expression (PredicateCall ("Any", arg, predicate, nameof (predicate)));
+            arg = NotNullOperand (arg, "The collection given to Any");
+            return new Expression (PredicateCall ("Any", arg, predicate));
         }
 
         /// <summary>
         /// An operand, checked when evaluated if its spec allows a null.
         /// Position describes the operand, for the error.
         /// </summary>
-        static Expression NotNullOperand (Expression operand, string name, string position)
+        static Expression NotNullOperand (Expression operand, string position)
         {
-            if (ReferenceEquals (operand, null))
-                throw new ArgumentNullException (name);
             var spec = operand.Spec;
             if (spec == null || !spec.Nullable || operand.Type.IsValueType)
                 return operand;
@@ -1269,10 +1250,8 @@ namespace KRPC.Service.KRPC
         /// The type of the value a function of one or two arguments produces. Throws an
         /// exception if the value is not a function of that many arguments.
         /// </summary>
-        static System.Type GetFunctionResultType (Expression function, string name, int parameters)
+        static System.Type GetFunctionResultType (Expression function, int parameters)
         {
-            if (ReferenceEquals (function, null))
-                throw new ArgumentNullException (name);
             var types = function.Type.GetGenericArguments ();
             if (types.Length != parameters + 1)
                 throw new InvalidOperationException (

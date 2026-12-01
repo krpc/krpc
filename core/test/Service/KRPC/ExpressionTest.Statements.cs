@@ -567,10 +567,6 @@ namespace KRPC.Test.Service.KRPC
         public void ConditionMustBeABoolean ()
         {
             var body = Expression.ConstantInt (1);
-            Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (
-                () => Expression.IfThen (null, body));
-            Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (
-                () => Expression.IfThenElse (null, body, body));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
                 () => Expression.IfThen (Expression.ConstantInt (1), body));
             StringAssert.Contains ("must evaluate to a boolean", exn.Message);

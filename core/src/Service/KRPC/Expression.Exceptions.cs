@@ -9,15 +9,6 @@ namespace KRPC.Service.KRPC
 {
     public partial class Expression
     {
-        static IList<System.Type> ExceptionTypes (string service, string name)
-        {
-            if (ReferenceEquals (service, null))
-                throw new ArgumentNullException (nameof (service));
-            if (ReferenceEquals (name, null))
-                throw new ArgumentNullException (nameof (name));
-            return Services.Instance.GetExceptionTypes (service, name);
-        }
-
         /// <summary>
         /// A throw statement, which raises the named exception.
         /// </summary>
@@ -33,8 +24,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Throw (string service, string name, Expression message)
         {
-            var value = StringOperand (message, nameof (message), "The third argument of Throw");
-            return BuildThrow (ExceptionTypes (service, name) [0], service, value);
+            var value = StringOperand (message, "The third argument of Throw");
+            return BuildThrow (Services.Instance.GetExceptionTypes (service, name) [0], service, value);
         }
 
         /// <summary>
@@ -50,7 +41,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ThrowById (uint serviceId, uint exceptionId, Expression message)
         {
-            var value = StringOperand (message, nameof (message), "The third argument of ThrowById");
+            var value = StringOperand (message, "The third argument of ThrowById");
             var types = Services.Instance.GetExceptionTypes (serviceId, exceptionId);
             return BuildThrow (types [0], Services.Instance.GetServiceSignature (serviceId).Name, value);
         }
@@ -81,7 +72,8 @@ namespace KRPC.Service.KRPC
         public static Expression TryCatch (Expression body, string service, string name, [KRPCNullable] Expression message, Expression handler)
         {
             return BuildTryCatch (
-                body, ExceptionTypes (service, name), message, "The fourth argument of TryCatch", handler);
+                body, Services.Instance.GetExceptionTypes (service, name), message,
+                "The fourth argument of TryCatch", handler);
         }
 
         /// <summary>

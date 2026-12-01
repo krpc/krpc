@@ -20,9 +20,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Append (Expression collection, Expression value)
         {
-            collection = NotNullOperand (collection, nameof (collection), "The collection given to Append");
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
+            collection = NotNullOperand (collection, "The collection given to Append");
             if (IsADictionary (collection))
                 throw new InvalidOperationException (
                     "An entry is added to a dictionary with Set, which takes its key.");
@@ -50,11 +48,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Set (Expression collection, Expression index, Expression value)
         {
-            collection = NotNullOperand (collection, nameof (collection), "The collection given to Set");
-            if (ReferenceEquals (index, null))
-                throw new ArgumentNullException (nameof (index));
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
+            collection = NotNullOperand (collection, "The collection given to Set");
             CheckIsNotAString (collection);
             if (IsADictionary (collection)) {
                 var types = DictionaryTypes (collection);
@@ -88,9 +82,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Remove (Expression collection, Expression value)
         {
-            collection = NotNullOperand (collection, nameof (collection), "The collection given to Remove");
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
+            collection = NotNullOperand (collection, "The collection given to Remove");
             if (IsADictionary (collection)) {
                 var types = DictionaryTypes (collection);
                 var removeEntry = typeof (IDictionary<,>).MakeGenericType (types).GetMethod ("Remove");
@@ -117,7 +109,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression RemoveAt (Expression list, Expression index)
         {
-            list = NotNullOperand (list, nameof (list), "The list given to RemoveAt");
+            list = NotNullOperand (list, "The list given to RemoveAt");
             if (IsADictionary (list))
                 throw new InvalidOperationException (
                     "An entry is removed from a dictionary with Remove, which takes its key.");
@@ -135,7 +127,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Clear (Expression collection)
         {
-            collection = NotNullOperand (collection, nameof (collection), "The collection given to Clear");
+            collection = NotNullOperand (collection, "The collection given to Clear");
             if (IsADictionary (collection)) {
                 var types = DictionaryTypes (collection);
                 return new Expression (LinqExpression.Call (

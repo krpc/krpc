@@ -27,7 +27,7 @@ namespace KRPC.Service.KRPC
         public static Expression ConvertToString (Expression arg)
         {
             const string position = "The argument of ConvertToString";
-            var operand = NotNullOperand (arg, nameof (arg), position);
+            var operand = NotNullOperand (arg, position);
             CheckHasValue (operand, position);
             var value = UnwrapNullable (operand, position);
             return new Expression (LinqExpression.Call (
@@ -45,15 +45,13 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringConcat (IList<Expression> args)
         {
-            if (ReferenceEquals (args, null))
-                throw new ArgumentNullException (nameof (args));
             CheckNoNullElements (args, "values to concatenate");
             var concat = typeof (string).GetMethod ("Concat", new [] { typeof (string []) });
             return new Expression (LinqExpression.Call (
                 concat,
                 LinqExpression.NewArrayInit (
                     typeof (string),
-                    args.Select (x => StringOperand (x, nameof (args), "A value given to StringConcat")))));
+                    args.Select (x => StringOperand (x, "A value given to StringConcat")))));
         }
 
         /// <summary>
@@ -64,7 +62,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringLength (Expression arg)
         {
-            var argString = StringOperand (arg, nameof (arg), "The argument of StringLength");
+            var argString = StringOperand (arg, "The argument of StringLength");
             return new Expression (LinqExpression.Property (
                 argString, typeof (string).GetProperty ("Length")));
         }
@@ -81,7 +79,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringGet (Expression arg, Expression index)
         {
-            var argString = StringOperand (arg, nameof (arg), "The first argument of StringGet");
+            var argString = StringOperand (arg, "The first argument of StringGet");
             CheckIsAnInt (index, nameof (index));
             return new Expression (LinqExpression.Call (Helper (nameof (StringGetHelper)), argString, index));
         }
@@ -105,7 +103,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringSubstring (Expression arg, Expression start, Expression length)
         {
-            var argString = StringOperand (arg, nameof (arg), "The first argument of StringSubstring");
+            var argString = StringOperand (arg, "The first argument of StringSubstring");
             CheckIsAnInt (start, nameof (start));
             CheckIsAnInt (length, nameof (length));
             return new Expression (LinqExpression.Call (
@@ -178,7 +176,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringToUpper (Expression arg)
         {
-            var argString = StringOperand (arg, nameof (arg), "The argument of StringToUpper");
+            var argString = StringOperand (arg, "The argument of StringToUpper");
             return new Expression (LinqExpression.Call (
                 argString, typeof (string).GetMethod ("ToUpperInvariant", System.Type.EmptyTypes)));
         }
@@ -191,7 +189,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringToLower (Expression arg)
         {
-            var argString = StringOperand (arg, nameof (arg), "The argument of StringToLower");
+            var argString = StringOperand (arg, "The argument of StringToLower");
             return new Expression (LinqExpression.Call (
                 argString, typeof (string).GetMethod ("ToLowerInvariant", System.Type.EmptyTypes)));
         }
@@ -242,9 +240,9 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringReplace (Expression arg, Expression oldValue, Expression newValue)
         {
-            var argString = StringOperand (arg, nameof (arg), "The first argument of StringReplace");
-            var oldString = StringOperand (oldValue, nameof (oldValue), "The second argument of StringReplace");
-            var newString = StringOperand (newValue, nameof (newValue), "The third argument of StringReplace");
+            var argString = StringOperand (arg, "The first argument of StringReplace");
+            var oldString = StringOperand (oldValue, "The second argument of StringReplace");
+            var newString = StringOperand (newValue, "The third argument of StringReplace");
             return new Expression (LinqExpression.Call (
                 argString, typeof (string).GetMethod ("Replace", new [] { typeof (string), typeof (string) }),
                 oldString, newString));
@@ -265,8 +263,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringSplit (Expression arg, Expression separator)
         {
-            var argString = StringOperand (arg, nameof (arg), "The first argument of StringSplit");
-            var separatorString = StringOperand (separator, nameof (separator), "The second argument of StringSplit");
+            var argString = StringOperand (arg, "The first argument of StringSplit");
+            var separatorString = StringOperand (separator, "The second argument of StringSplit");
             return new Expression (LinqExpression.Call (
                 Helper (nameof (StringSplitHelper)), argString, separatorString));
         }
@@ -281,9 +279,7 @@ namespace KRPC.Service.KRPC
         public static Expression StringJoin (Expression separator, Expression values)
         {
             const string position = "The second argument of StringJoin";
-            var separatorString = StringOperand (separator, nameof (separator), "The first argument of StringJoin");
-            if (ReferenceEquals (values, null))
-                throw new ArgumentNullException (nameof (values));
+            var separatorString = StringOperand (separator, "The first argument of StringJoin");
             if (!typeof (IEnumerable<string>).IsAssignableFrom (values.Type))
                 throw new InvalidOperationException (position + " is not a collection of strings");
             var join = typeof (string).GetMethod (
@@ -297,14 +293,12 @@ namespace KRPC.Service.KRPC
         /// A string operand, checked when evaluated to not be null. Position describes
         /// the operand, for the error.
         /// </summary>
-        static LinqExpression StringOperand (Expression expression, string name, string position)
+        static LinqExpression StringOperand (Expression expression, string position)
         {
-            if (ReferenceEquals (expression, null))
-                throw new ArgumentNullException (name);
             if (expression.Type != typeof (string))
                 throw new InvalidOperationException (
                     position + " is not a string; use ConvertToString to convert a value to one");
-            return NotNullOperand (expression, name, position);
+            return NotNullOperand (expression, position);
         }
 
         /// <summary>
@@ -313,8 +307,8 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression OrdinalStringCall (string name, string rpc, Expression arg, Expression value)
         {
-            var argString = StringOperand (arg, nameof (arg), "The first argument of " + rpc);
-            var valueString = StringOperand (value, nameof (value), "The second argument of " + rpc);
+            var argString = StringOperand (arg, "The first argument of " + rpc);
+            var valueString = StringOperand (value, "The second argument of " + rpc);
             var method = typeof (string).GetMethod (
                 name, new [] { typeof (string), typeof (StringComparison) });
             return LinqExpression.Call (
@@ -327,7 +321,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression TrimCall (string name, string rpc, Expression arg)
         {
-            var argString = StringOperand (arg, nameof (arg), "The argument of " + rpc);
+            var argString = StringOperand (arg, "The argument of " + rpc);
             var method = typeof (string).GetMethod (name, new [] { typeof (char []) });
             return LinqExpression.Call (
                 argString, method, LinqExpression.Constant (new char [0]));

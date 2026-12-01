@@ -625,7 +625,6 @@ namespace KRPC.Service.KRPC
         static void Operands (
             Expression arg0, Expression arg1, string name, out LinqExpression left, out LinqExpression right)
         {
-            CheckOperands (arg0, arg1);
             left = UnwrapNullable (arg0, "The first operand of " + name);
             right = UnwrapNullable (arg1, "The second operand of " + name);
         }
@@ -636,8 +635,6 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression Operand (Expression arg, string name)
         {
-            if (ReferenceEquals (arg, null))
-                throw new ArgumentNullException (nameof (arg));
             return UnwrapNullable (arg, "The operand of " + name);
         }
 
@@ -743,19 +740,10 @@ namespace KRPC.Service.KRPC
 
         static Expression NullableBinaryOp (Func<LinqExpression, LinqExpression, LinqExpression> op, Expression arg0, Expression arg1)
         {
-            CheckOperands (arg0, arg1);
             LinqExpression left = arg0;
             LinqExpression right = arg1;
             PromoteNullableOperands (ref left, ref right);
             return new Expression (op (left, right));
-        }
-
-        static void CheckOperands (Expression arg0, Expression arg1)
-        {
-            if (ReferenceEquals (arg0, null))
-                throw new ArgumentNullException (nameof (arg0));
-            if (ReferenceEquals (arg1, null))
-                throw new ArgumentNullException (nameof (arg1));
         }
 
         /// <summary>
@@ -845,8 +833,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ConstantBytes (byte[] value)
         {
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
             return Constant (typeof (byte[]), value);
         }
 
@@ -897,8 +883,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ConstantNull (Type type)
         {
-            if (ReferenceEquals (type, null))
-                throw new ArgumentNullException (nameof (type));
             return nullConstants.GetOrAdd (
                 type.Spec.WithNullable (true),
                 x => new Expression (LinqExpression.Constant (null, x.DeclaredType), x));
@@ -948,8 +932,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression IsNull (Expression value)
         {
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
             var type = value.Type;
             if (type == typeof (void) || !value.Spec.Nullable)
                 throw new InvalidOperationException ("A value of type " + type + " cannot be null");
@@ -990,9 +972,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CallWithArguments (ProcedureCall call, IDictionary<int, Expression> args)
         {
-            if (ReferenceEquals (args, null))
-                throw new ArgumentNullException (nameof (args));
-            if (!ReferenceEquals (call, null) && call.Arguments.Count > 0)
+            if (call.Arguments.Count > 0)
                 throw new ArgumentException (
                     "The call to " + call.Service + "." + call.Procedure + " carries arguments. " +
                     "CallWithArguments takes a call template, with each argument given as an expression.");
@@ -1001,8 +981,6 @@ namespace KRPC.Service.KRPC
 
         static Expression BuildCall (ProcedureCall call, IDictionary<int, Expression> args)
         {
-            if (ReferenceEquals (call, null))
-                throw new ArgumentNullException (nameof (call));
             var procedure = CallableProcedure (call);
             var values = Arguments (call, args, procedure);
             var hasInstance = procedure.Handler.HasInstance;
@@ -1848,12 +1826,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Conditional(Expression condition, Expression ifTrue, Expression ifFalse)
         {
-            if (ReferenceEquals (condition, null))
-                throw new ArgumentNullException (nameof (condition));
-            if (ReferenceEquals (ifTrue, null))
-                throw new ArgumentNullException (nameof (ifTrue));
-            if (ReferenceEquals (ifFalse, null))
-                throw new ArgumentNullException (nameof (ifFalse));
             LinqExpression left = ifTrue;
             LinqExpression right = ifFalse;
             // A branch that throws takes the type of the other branch
@@ -2080,10 +2052,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Cast(Expression arg, Type type)
         {
-            if (ReferenceEquals (arg, null))
-                throw new ArgumentNullException (nameof (arg));
-            if (ReferenceEquals (type, null))
-                throw new ArgumentNullException (nameof (type));
             var target = type.InternalType;
             if (IsALazySequence (arg.Type) && !target.IsAssignableFrom (arg.Type))
                 throw new InvalidOperationException (
@@ -2120,10 +2088,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Parameter (string name, Type type)
         {
-            if (ReferenceEquals (name, null))
-                throw new ArgumentNullException (nameof (name));
-            if (ReferenceEquals (type, null))
-                throw new ArgumentNullException (nameof (type));
             return new Expression (LinqExpression.Parameter (type.InternalType, name), type.Spec);
         }
 
@@ -2141,10 +2105,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Lambda (IList<Expression> parameters, Expression body)
         {
-            if (ReferenceEquals (parameters, null))
-                throw new ArgumentNullException (nameof (parameters));
-            if (ReferenceEquals (body, null))
-                throw new ArgumentNullException (nameof (body));
             TypeSpec bodySpec;
             var boundBody = BindReturns (body, out bodySpec);
             var parameterNodes = new ParameterExpression [parameters.Count];
@@ -2207,10 +2167,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Invoke (Expression function, IDictionary<string, Expression> args)
         {
-            if (ReferenceEquals (function, null))
-                throw new ArgumentNullException (nameof (function));
-            if (ReferenceEquals (args, null))
-                throw new ArgumentNullException (nameof (args));
             var lambda = function.internalExpression as LambdaExpression;
             if (lambda == null)
                 throw new ArgumentException ("Expected a function, created with Lambda");

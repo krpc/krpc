@@ -19,8 +19,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateTuple (IList<Expression> elements)
         {
-            if (ReferenceEquals (elements, null))
-                throw new ArgumentNullException (nameof (elements));
             if (elements.Count == 0)
                 throw new ArgumentException ("A tuple must have at least one element");
             if (elements.Count > TypeUtils.MaxTupleElements)
@@ -45,10 +43,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateStruct (Type type, IList<Expression> fieldValues)
         {
-            if (ReferenceEquals (type, null))
-                throw new ArgumentNullException (nameof (type));
-            if (ReferenceEquals (fieldValues, null))
-                throw new ArgumentNullException (nameof (fieldValues));
             // A nullable structure type constructs the structure it holds
             var structType = type.Spec.Type;
             if (!TypeUtils.IsAStructType (structType))
@@ -85,7 +79,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateList (IList<Expression> values)
         {
-            CheckHasValues (values, nameof (values), "list", "CreateEmptyList");
+            CheckHasValues (values, "list", "CreateEmptyList");
             CheckNoNullElements (values, "values of a list");
             CheckEachHasValue (values, ListValuePosition);
             var valueType = CommonType (values, "values of a list");
@@ -108,7 +102,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateSet (HashSet<Expression> values)
         {
-            CheckHasValues (values, nameof (values), "set", "CreateEmptySet");
+            CheckHasValues (values, "set", "CreateEmptySet");
             CheckNoNullElements (values, "values of a set");
             CheckEachHasValue (values, SetValuePosition);
             var valueType = NonNullableType (CommonType (values, "values of a set"));
@@ -133,8 +127,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateDictionary (IList<Expression> keys, IList<Expression> values)
         {
-            CheckHasValues (keys, nameof (keys), "dictionary", "CreateEmptyDictionary");
-            CheckHasValues (values, nameof (values), "dictionary", "CreateEmptyDictionary");
+            CheckHasValues (keys, "dictionary", "CreateEmptyDictionary");
+            CheckHasValues (values, "dictionary", "CreateEmptyDictionary");
             if (keys.Count != values.Count)
                 throw new ArgumentException (
                     "A dictionary needs as many values as keys, got " + keys.Count +
@@ -178,10 +172,8 @@ namespace KRPC.Service.KRPC
         /// constructed by the factory that is given the type instead.
         /// </summary>
         static void CheckHasValues (
-            ICollection<Expression> values, string name, string kind, string emptyFactory)
+            ICollection<Expression> values, string kind, string emptyFactory)
         {
-            if (ReferenceEquals (values, null))
-                throw new ArgumentNullException (name);
             if (values.Count == 0)
                 throw new ArgumentException (
                     "Cannot determine the element type of an empty " + kind +
@@ -407,8 +399,6 @@ namespace KRPC.Service.KRPC
 
         static LinqExpression StructOperand (Expression arg)
         {
-            if (ReferenceEquals (arg, null))
-                throw new ArgumentNullException (nameof (arg));
             var structure = UnwrapNullable (arg, "The structure");
             if (!TypeUtils.IsAStructType (structure.Type))
                 throw new ArgumentException (structure.Type + " is not a structure type");

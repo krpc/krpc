@@ -80,10 +80,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Variable (string name, Type type)
         {
-            if (ReferenceEquals (name, null))
-                throw new ArgumentNullException (nameof (name));
-            if (ReferenceEquals (type, null))
-                throw new ArgumentNullException (nameof (type));
             return new Expression (LinqExpression.Variable (type.InternalType, name), type.Spec);
         }
 
@@ -101,10 +97,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StateVariable (string name, Expression initialValue)
         {
-            if (ReferenceEquals (name, null))
-                throw new ArgumentNullException (nameof (name));
-            if (ReferenceEquals (initialValue, null))
-                throw new ArgumentNullException (nameof (initialValue));
             if (initialValue.Type == typeof (void))
                 throw new ArgumentException ("The initial value of a state variable has no value");
             if (typeof (Delegate).IsAssignableFrom (initialValue.Type))
@@ -162,10 +154,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Assign (Expression variable, Expression value)
         {
-            if (ReferenceEquals (variable, null))
-                throw new ArgumentNullException (nameof (variable));
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
             var parameter = variable.internalExpression as ParameterExpression;
             var state = AsStateVariable (variable.internalExpression);
             if (parameter == null && state == null)
@@ -210,8 +198,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression BlockWithVariables (IList<Expression> variables, IList<Expression> statements)
         {
-            if (ReferenceEquals (variables, null))
-                throw new ArgumentNullException (nameof (variables));
             CheckStatements (statements);
             var variableNodes = variables.Select (x => AsVariable (
                 x, "Expected a variable, created with Variable")).ToArray ();
@@ -225,8 +211,6 @@ namespace KRPC.Service.KRPC
 
         static void CheckStatements (IList<Expression> statements)
         {
-            if (ReferenceEquals (statements, null))
-                throw new ArgumentNullException (nameof (statements));
             if (statements.Count == 0)
                 throw new ArgumentException ("A block must contain at least one statement");
             CheckNoNullElements (statements, "statements of a block");
@@ -265,8 +249,6 @@ namespace KRPC.Service.KRPC
 
         static LinqExpression BooleanCondition (Expression condition)
         {
-            if (ReferenceEquals (condition, null))
-                throw new ArgumentNullException (nameof (condition));
             var unwrapped = UnwrapNullable (condition, "The condition");
             if (unwrapped.Type != typeof (bool))
                 throw new ArgumentException ("The condition must evaluate to a boolean value");
@@ -279,8 +261,6 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression AsStatement (Expression statement)
         {
-            if (ReferenceEquals (statement, null))
-                throw new ArgumentNullException (nameof (statement));
             var expression = statement.internalExpression;
             if (expression.Type == typeof (void))
                 return expression;
@@ -343,8 +323,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Return (Expression value)
         {
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
             if (value.Type == typeof (void))
                 throw new ArgumentException (
                     "A return statement must be given a value. Use ReturnNothing to " +
@@ -458,9 +436,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ForEach (Expression variable, Expression collection, Expression body)
         {
-            collection = NotNullOperand (collection, nameof (collection), "The collection given to ForEach");
-            if (ReferenceEquals (variable, null))
-                throw new ArgumentNullException (nameof (variable));
+            collection = NotNullOperand (collection, "The collection given to ForEach");
             if (!(variable.internalExpression is ParameterExpression))
                 throw new ArgumentException ("The loop variable must be a local variable or function parameter");
             var valueType = GetEnumerableValueType (collection);
@@ -597,12 +573,6 @@ namespace KRPC.Service.KRPC
             string statement, Expression value, IList<IList<Expression>> cases, IList<Expression> bodies,
             out ParameterExpression variable, out int defaultCase)
         {
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
-            if (ReferenceEquals (cases, null))
-                throw new ArgumentNullException (nameof (cases));
-            if (ReferenceEquals (bodies, null))
-                throw new ArgumentNullException (nameof (bodies));
             CheckHasValue (value, "The value of a " + statement);
             if (cases.Count != bodies.Count)
                 throw new ArgumentException ("A " + statement + " must have one body for each case");
