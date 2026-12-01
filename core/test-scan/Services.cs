@@ -34,7 +34,7 @@ namespace KRPC.Test.Scan
     public static class MessageTypes
     {
         [KRPCProcedure]
-        public static global::KRPC.Service.Messages.Class ReturnsAClassMessage ()
+        public static global::KRPC.Service.Messages.Request ReturnsARequestMessage ()
         {
             return null;
         }

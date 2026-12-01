@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using KRPC.Server.ProtocolBuffers;
 using KRPC.Service;
 using NUnit.Framework;
 using KRPCGameScene = KRPC.Service.KRPC.GameScene;
@@ -46,15 +47,15 @@ namespace KRPC.Test.Service.KRPC
         {
             var services = global::KRPC.Service.KRPC.KRPC.GetServices ();
             Assert.IsNotNull (services);
-            Assert.AreEqual (7, services.ServicesList.Count);
+            Assert.AreEqual (7, services.Signatures.Count);
 
-            var service = services.ServicesList.First (x => x.Name == "KRPC");
+            var service = services.Signatures.First (x => x.Name == "KRPC");
             Assert.AreEqual (179, service.Procedures.Count);
             Assert.AreEqual (2, service.Classes.Count);
             Assert.AreEqual (2, service.Enumerations.Count);
 
             int foundProcedures = 0;
-            foreach (var proc in service.Procedures) {
+            foreach (var proc in service.Procedures.Values) {
                 if (proc.Name == "GetClientID") {
                     MessageAssert.HasReturnType (proc, typeof(byte[]));
                     MessageAssert.HasNoParameters (proc);
@@ -124,7 +125,7 @@ namespace KRPC.Test.Service.KRPC
             Assert.AreEqual (14, foundProcedures);
 
             bool foundEnumeration = false;
-            foreach (var enumeration in service.Enumerations) {
+            foreach (var enumeration in service.Enumerations.Values) {
                 if (enumeration.Name == "GameScene") {
                     foundEnumeration = true;
                     MessageAssert.HasDocumentation (enumeration,
@@ -155,7 +156,7 @@ namespace KRPC.Test.Service.KRPC
             Assert.IsTrue (foundEnumeration);
 
             int foundExceptions = 0;
-            foreach (var exception in service.Exceptions) {
+            foreach (var exception in service.Exceptions.Values) {
                 if (exception.Name == "InvalidOperationException") {
                     MessageAssert.HasDocumentation (exception,
                         "<doc>\n<summary>\nA method call was made to a method that is invalid\ngiven the current state of the object.\n</summary>\n</doc>");
@@ -214,7 +215,7 @@ namespace KRPC.Test.Service.KRPC
         public void GetServicesExceptionMappedTypes ()
         {
             var services = global::KRPC.Service.KRPC.KRPC.GetServices ();
-            var exceptions = services.ServicesList.First (x => x.Name == "KRPC").Exceptions;
+            var exceptions = services.Signatures.First (x => x.Name == "KRPC").Exceptions.Values;
             Assert.AreEqual ("System.ArgumentException", exceptions.First (x => x.Name == "ArgumentException").MappedType);
             Assert.AreEqual ("System.Collections.Generic.KeyNotFoundException", exceptions.First (x => x.Name == "KeyNotFoundException").MappedType);
             Assert.AreEqual (string.Empty, exceptions.First (x => x.Name == "Error").MappedType);
@@ -224,7 +225,7 @@ namespace KRPC.Test.Service.KRPC
         [Test]
         public void GetServicesIds ()
         {
-            var services = global::KRPC.Service.KRPC.KRPC.GetServices ().ServicesList;
+            var services = global::KRPC.Service.KRPC.KRPC.GetServices ().ToProtobufMessage ().Services_;
             var krpc = services.First (x => x.Name == "KRPC");
             Assert.AreEqual (1, krpc.Id);
             Assert.AreEqual (2007570979, krpc.Procedures.First (x => x.Name == "GetStatus").Id);
@@ -243,7 +244,7 @@ namespace KRPC.Test.Service.KRPC
         [Test]
         public void GetServicesTypeIds ()
         {
-            var services = global::KRPC.Service.KRPC.KRPC.GetServices ().ServicesList;
+            var services = global::KRPC.Service.KRPC.KRPC.GetServices ().ToProtobufMessage ().Services_;
             var service3 = services.First (x => x.Name == "TestService3Name");
             Assert.AreEqual (20, service3.Classes.First (x => x.Name == "TestClassWithAnId3").Id);
             Assert.AreEqual (21, service3.Enumerations.First (x => x.Name == "TestEnumWithAnId3").Id);

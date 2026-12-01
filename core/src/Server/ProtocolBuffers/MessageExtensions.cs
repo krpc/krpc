@@ -68,34 +68,34 @@ namespace KRPC.Server.ProtocolBuffers
         public static Schema.KRPC.Services ToProtobufMessage (this Service.Messages.Services services)
         {
             var result = new Schema.KRPC.Services ();
-            result.Services_.Add (services.ServicesList.Select (ToProtobufMessage));
+            result.Services_.Add (services.Signatures.Select (ToProtobufMessage));
             return result;
         }
 
-        public static Schema.KRPC.Service ToProtobufMessage (this Service.Messages.Service service)
+        public static Schema.KRPC.Service ToProtobufMessage (this ServiceSignature service)
         {
             var result = new Schema.KRPC.Service ();
             result.Name = service.Name;
             result.Id = service.Id;
-            result.Procedures.Add (service.Procedures.Select (ToProtobufMessage));
-            result.Classes.Add (service.Classes.Select (ToProtobufMessage));
-            result.Enumerations.Add (service.Enumerations.Select (ToProtobufMessage));
-            result.Structs.Add (service.Structs.Select (ToProtobufMessage));
-            result.Exceptions.Add (service.Exceptions.Select (ToProtobufMessage));
+            result.Procedures.Add (service.Procedures.Values.Select (ToProtobufMessage));
+            result.Classes.Add (service.Classes.Values.Select (ToProtobufMessage));
+            result.Enumerations.Add (service.Enumerations.Values.Select (ToProtobufMessage));
+            result.Structs.Add (service.Structs.Values.Select (ToProtobufMessage));
+            result.Exceptions.Add (service.Exceptions.Values.Select (ToProtobufMessage));
             result.Documentation = service.Documentation;
             result.Deprecated = service.Deprecated;
             result.DeprecatedReason = service.DeprecatedReason;
             return result;
         }
 
-        public static Schema.KRPC.Procedure ToProtobufMessage (this Procedure procedure)
+        public static Schema.KRPC.Procedure ToProtobufMessage (this ProcedureSignature procedure)
         {
             var result = new Schema.KRPC.Procedure ();
             result.Name = procedure.Name;
             result.Id = procedure.Id;
             result.Parameters.Add (procedure.Parameters.Select (ToProtobufMessage));
             if (procedure.HasReturnType)
-                result.ReturnType = procedure.ReturnType.ToProtobufMessage ();
+                result.ReturnType = procedure.ReturnSpec.ToProtobufMessage ();
             result.GameScenes.Add (ToProtobufMessage (procedure.GameScene));
             result.Documentation = procedure.Documentation;
             result.Deprecated = procedure.Deprecated;
@@ -108,7 +108,7 @@ namespace KRPC.Server.ProtocolBuffers
         /// The wire values of a game scene mask, matched by name, or an empty list for every
         /// scene, as the protocol defines it.
         /// </summary>
-        static IList<Schema.KRPC.Procedure.Types.GameScene> ToProtobufMessage (GameScene scenes)
+        internal static IList<Schema.KRPC.Procedure.Types.GameScene> ToProtobufMessage (GameScene scenes)
         {
             var result = new List<Schema.KRPC.Procedure.Types.GameScene> ();
             if (scenes == GameScene.All)
@@ -122,22 +122,22 @@ namespace KRPC.Server.ProtocolBuffers
             return result;
         }
 
-        public static Schema.KRPC.Parameter ToProtobufMessage (this Parameter parameter)
+        public static Schema.KRPC.Parameter ToProtobufMessage (this ParameterSignature parameter)
         {
             var result = new Schema.KRPC.Parameter ();
             result.Name = parameter.Name;
-            result.Type = parameter.Type.ToProtobufMessage ();
+            result.Type = parameter.Spec.ToProtobufMessage ();
             result.HasDefaultValue = parameter.HasDefaultValue;
             if (parameter.HasDefaultValue) {
                 if (parameter.DefaultValue == null)
                     result.DefaultValueIsNull = true;
                 else
-                    result.DefaultValue = Encoder.Encode (parameter.DefaultValue, parameter.Type);
+                    result.DefaultValue = Encoder.Encode (parameter.DefaultValue, parameter.Spec);
             }
             return result;
         }
 
-        public static Schema.KRPC.Class ToProtobufMessage (this Class cls)
+        public static Schema.KRPC.Class ToProtobufMessage (this ClassSignature cls)
         {
             var result = new Schema.KRPC.Class ();
             result.Name = cls.Name;
@@ -148,7 +148,7 @@ namespace KRPC.Server.ProtocolBuffers
             return result;
         }
 
-        public static Schema.KRPC.Enumeration ToProtobufMessage (this Enumeration enumeration)
+        public static Schema.KRPC.Enumeration ToProtobufMessage (this EnumerationSignature enumeration)
         {
             var result = new Schema.KRPC.Enumeration ();
             result.Name = enumeration.Name;
@@ -161,7 +161,7 @@ namespace KRPC.Server.ProtocolBuffers
             return result;
         }
 
-        public static Schema.KRPC.EnumerationValue ToProtobufMessage (this EnumerationValue enumerationValue)
+        public static Schema.KRPC.EnumerationValue ToProtobufMessage (this EnumerationValueSignature enumerationValue)
         {
             var result = new Schema.KRPC.EnumerationValue ();
             result.Name = enumerationValue.Name;
@@ -172,7 +172,7 @@ namespace KRPC.Server.ProtocolBuffers
             return result;
         }
 
-        public static Schema.KRPC.Struct ToProtobufMessage (this Service.Messages.Struct str)
+        public static Schema.KRPC.Struct ToProtobufMessage (this StructSignature str)
         {
             var result = new Schema.KRPC.Struct ();
             result.Name = str.Name;
@@ -184,18 +184,18 @@ namespace KRPC.Server.ProtocolBuffers
             return result;
         }
 
-        public static Schema.KRPC.StructField ToProtobufMessage (this StructField field)
+        public static Schema.KRPC.StructField ToProtobufMessage (this StructFieldSignature field)
         {
             var result = new Schema.KRPC.StructField ();
             result.Name = field.Name;
-            result.Type = field.Type.ToProtobufMessage ();
+            result.Type = field.Spec.ToProtobufMessage ();
             result.Documentation = field.Documentation;
             result.Deprecated = field.Deprecated;
             result.DeprecatedReason = field.DeprecatedReason;
             return result;
         }
 
-        public static Schema.KRPC.Exception ToProtobufMessage (this Service.Messages.Exception exception)
+        public static Schema.KRPC.Exception ToProtobufMessage (this ExceptionSignature exception)
         {
             var result = new Schema.KRPC.Exception ();
             result.Name = exception.Name;

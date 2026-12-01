@@ -13,38 +13,37 @@ namespace KRPC.Test.Server.ProtocolBuffers
     [TestFixture]
     public class MessageExtensionsTest
     {
-        static Schema.KRPC.Procedure Encode (GameScene scenes)
+        static IList<WireGameScene> Encode (GameScene scenes)
         {
-            var procedure = new Procedure ("ProcedureName", 42);
-            procedure.GameScene = scenes;
-            return procedure.ToProtobufMessage ();
+            return MessageExtensions.ToProtobufMessage (scenes);
         }
 
         [Test]
         public void EncodeProcedureGameScenes ()
         {
             CollectionAssert.AreEqual (
-                new [] { WireGameScene.Flight }, Encode (GameScene.Flight).GameScenes);
+                new [] { WireGameScene.Flight }, Encode (GameScene.Flight));
             CollectionAssert.AreEqual (
                 new [] { WireGameScene.EditorVab, WireGameScene.EditorSph },
-                Encode (GameScene.Editor).GameScenes);
+                Encode (GameScene.Editor));
             CollectionAssert.AreEqual (
                 new [] { WireGameScene.SpaceCenter, WireGameScene.TrackingStation },
-                Encode (GameScene.SpaceCenter | GameScene.TrackingStation).GameScenes);
+                Encode (GameScene.SpaceCenter | GameScene.TrackingStation));
             CollectionAssert.AreEqual (
                 new [] { WireGameScene.SpaceCenter, WireGameScene.AstronautComplex },
-                Encode (GameScene.SpaceCenter | GameScene.AstronautComplex).GameScenes);
+                Encode (GameScene.SpaceCenter | GameScene.AstronautComplex));
         }
 
         [Test]
         public void EncodeIds ()
         {
-            Assert.AreEqual (42, Encode (GameScene.All).Id);
-            Assert.AreEqual (7, new global::KRPC.Service.Messages.Service ("ServiceName", 7).ToProtobufMessage ().Id);
-            Assert.AreEqual (8, new Class ("ClassName", 8).ToProtobufMessage ().Id);
-            Assert.AreEqual (9, new Enumeration ("EnumerationName", 9).ToProtobufMessage ().Id);
-            Assert.AreEqual (10, new Struct ("StructName", 10).ToProtobufMessage ().Id);
-            Assert.AreEqual (11, new global::KRPC.Service.Messages.Exception ("ExceptionName", 11).ToProtobufMessage ().Id);
+            var service = global::KRPC.Service.Services.Instance.Signatures ["TestService3Name"];
+            Assert.AreEqual (1234, service.ToProtobufMessage ().Id);
+            Assert.AreEqual (10, service.Procedures ["TestBaseClass3_BaseMethod"].ToProtobufMessage ().Id);
+            Assert.AreEqual (20, service.Classes ["TestClassWithAnId3"].ToProtobufMessage ().Id);
+            Assert.AreEqual (21, service.Enumerations ["TestEnumWithAnId3"].ToProtobufMessage ().Id);
+            Assert.AreEqual (22, service.Structs ["TestStructWithAnId3"].ToProtobufMessage ().Id);
+            Assert.AreEqual (23, service.Exceptions ["TestExceptionWithAnId3"].ToProtobufMessage ().Id);
             var error = new Error ("ServiceName", "ExceptionName", 12, 13, "Description", string.Empty).ToProtobufMessage ();
             Assert.AreEqual (12, error.ServiceId);
             Assert.AreEqual (13, error.ExceptionId);
@@ -132,7 +131,7 @@ namespace KRPC.Test.Server.ProtocolBuffers
         [Test]
         public void EncodeProcedureGameScenesAll ()
         {
-            CollectionAssert.IsEmpty (Encode (GameScene.All).GameScenes);
+            CollectionAssert.IsEmpty (Encode (GameScene.All));
         }
 
         [Test]
@@ -168,10 +167,16 @@ namespace KRPC.Test.Server.ProtocolBuffers
             Assert.AreEqual (0, wire.Value.Length);
         }
 
+        static Schema.KRPC.Parameter EncodeParameter (string procedure, int position)
+        {
+            var service = global::KRPC.Service.Services.Instance.Signatures ["TestService"];
+            return service.Procedures [procedure].Parameters [position].ToProtobufMessage ();
+        }
+
         [Test]
         public void EncodeParameterWithNoDefault ()
         {
-            var wire = new Parameter ("x", TypeSpec.Create (typeof(int))).ToProtobufMessage ();
+            var wire = EncodeParameter ("ProcedureThreeOptionalArgsNoReturn", 0);
             Assert.IsFalse (wire.HasDefaultValue);
             Assert.IsFalse (wire.DefaultValueIsNull);
             Assert.AreEqual (0, wire.DefaultValue.Length);
@@ -180,20 +185,17 @@ namespace KRPC.Test.Server.ProtocolBuffers
         [Test]
         public void EncodeParameterWithValueDefault ()
         {
-            var parameter = new Parameter ("x", TypeSpec.Create (typeof(int)));
-            parameter.DefaultValue = 42;
-            var wire = parameter.ToProtobufMessage ();
+            var wire = EncodeParameter ("ProcedureThreeOptionalArgsNoReturn", 2);
             Assert.IsTrue (wire.HasDefaultValue);
             Assert.IsFalse (wire.DefaultValueIsNull);
-            Assert.Greater (wire.DefaultValue.Length, 0);
+            Assert.AreEqual (
+                Encoder.Encode (42, TypeSpec.Create (typeof(int))), wire.DefaultValue);
         }
 
         [Test]
         public void EncodeParameterWithNullDefault ()
         {
-            var parameter = new Parameter ("x", TypeSpec.Create (typeof(string), true, null, "x"));
-            parameter.DefaultValue = null;
-            var wire = parameter.ToProtobufMessage ();
+            var wire = EncodeParameter ("ProcedureOptionalNullArg", 0);
             Assert.IsTrue (wire.HasDefaultValue);
             Assert.IsTrue (wire.DefaultValueIsNull);
             Assert.AreEqual (0, wire.DefaultValue.Length);

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using KRPC.Service.Messages;
 using KRPC.Service.Scanner;
 using KRPC.Utils;
 using NUnit.Framework;
@@ -11,28 +10,27 @@ namespace KRPC.Test.Service
     [TestFixture]
     public class ScannerTest
     {
-        Services services;
+        IDictionary<string, ServiceSignature> services;
 
         [SetUp]
         public void SetUp ()
         {
-            services = global::KRPC.Service.KRPC.KRPC.GetServices ();
-            Assert.IsNotNull (services);
+            services = global::KRPC.Service.Services.Instance.Signatures;
         }
 
         [Test]
         public void Services ()
         {
-            Assert.AreEqual (7, services.ServicesList.Count);
+            Assert.AreEqual (7, services.Count);
             CollectionAssert.AreEquivalent (
                 new [] { "KRPC", "StdLib", "TestService", "TestService2", "TestService3Name", "TestServiceDeprecated", "TestServiceMod" },
-                services.ServicesList.Select (x => x.Name).ToList ());
+                services.Keys.ToList ());
         }
 
         [Test]
         public void TestService ()
         {
-            var service = services.ServicesList.First (x => x.Name == "TestService");
+            var service = services ["TestService"];
             Assert.AreEqual (85, service.Procedures.Count);
             Assert.AreEqual (3, service.Classes.Count);
             Assert.AreEqual (3, service.Enumerations.Count);
@@ -44,7 +42,7 @@ namespace KRPC.Test.Service
         [Test]
         public void TestService2 ()
         {
-            var service = services.ServicesList.First (x => x.Name == "TestService2");
+            var service = services ["TestService2"];
             Assert.AreEqual (2, service.Procedures.Count);
             Assert.AreEqual (1, service.Classes.Count);
             Assert.AreEqual (1, service.Enumerations.Count);
@@ -54,7 +52,7 @@ namespace KRPC.Test.Service
         [Test]
         public void TestService3Name ()
         {
-            var service = services.ServicesList.First (x => x.Name == "TestService3Name");
+            var service = services ["TestService3Name"];
             Assert.AreEqual (10, service.Procedures.Count);
             Assert.AreEqual (5, service.Classes.Count);
             Assert.AreEqual (1, service.Enumerations.Count);
@@ -65,8 +63,8 @@ namespace KRPC.Test.Service
         [Test]
         public void TestService3NameExtensionMember ()
         {
-            var service = services.ServicesList.First (x => x.Name == "TestService3Name");
-            var proc = service.Procedures.First (x => x.Name == "TestClass3_ExtensionMethodOnOtherServicesClass");
+            var service = services ["TestService3Name"];
+            var proc = service.Procedures.Values.First (x => x.Name == "TestClass3_ExtensionMethodOnOtherServicesClass");
             MessageAssert.HasParameters (proc, 1);
             MessageAssert.HasParameter (proc, 0, typeof(TestClass3), "this");
             MessageAssert.HasReturnType (proc, typeof(string));
@@ -605,7 +603,7 @@ namespace KRPC.Test.Service
         [Test]
         public void TestServiceDeprecated ()
         {
-            var service = services.ServicesList.First (x => x.Name == "TestServiceDeprecated");
+            var service = services ["TestServiceDeprecated"];
             Assert.AreEqual (1, service.Procedures.Count);
             MessageAssert.IsDeprecated (service, "Use <see cref=\"T:TestService\" /> instead.");
         }
@@ -613,9 +611,9 @@ namespace KRPC.Test.Service
         [Test]
         public void TestServiceProcedures ()
         {
-            var service = services.ServicesList.First (x => x.Name == "TestService");
+            var service = services ["TestService"];
             int foundProcedures = 0;
-            foreach (var proc in service.Procedures) {
+            foreach (var proc in service.Procedures.Values) {
                 if (proc.Name == "ProcedureNoArgsNoReturn") {
                     MessageAssert.HasNoParameters (proc);
                     MessageAssert.HasNoReturnType (proc);
@@ -757,37 +755,37 @@ namespace KRPC.Test.Service
                     MessageAssert.HasParameters (proc, 1);
                     // A Nullable<T> element is declared by its underlying type T
                     MessageAssert.HasParameter (proc, 0, typeof(IList<int?>), "l");
-                    MessageAssert.HasNullableTypes (proc.Parameters [0].Type, typeof(int));
+                    MessageAssert.HasNullableTypes (proc.Parameters [0].Spec, typeof(int));
                     MessageAssert.HasReturnType (proc, typeof(IList<int?>));
-                    MessageAssert.HasNullableTypes (proc.ReturnType, typeof(int));
+                    MessageAssert.HasNullableTypes (proc.ReturnSpec, typeof(int));
                     MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "EchoListOfNullableObjects") {
                     MessageAssert.HasParameters (proc, 1);
                     MessageAssert.HasParameter (proc, 0, typeof(IList<TestService.TestClass>), "l");
                     MessageAssert.HasNullableTypes (
-                        proc.Parameters [0].Type, typeof(TestService.TestClass));
+                        proc.Parameters [0].Spec, typeof(TestService.TestClass));
                     MessageAssert.HasReturnType (proc, typeof(IList<TestService.TestClass>));
-                    MessageAssert.HasNullableTypes (proc.ReturnType, typeof(TestService.TestClass));
+                    MessageAssert.HasNullableTypes (proc.ReturnSpec, typeof(TestService.TestClass));
                     MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "EchoDictionaryOfNullableObjects") {
                     MessageAssert.HasParameters (proc, 1);
                     // The key is not nullable, and the value is
                     MessageAssert.HasNullableTypes (
-                        proc.Parameters [0].Type, typeof(TestService.TestClass));
-                    MessageAssert.HasNullableTypes (proc.ReturnType, typeof(TestService.TestClass));
+                        proc.Parameters [0].Spec, typeof(TestService.TestClass));
+                    MessageAssert.HasNullableTypes (proc.ReturnSpec, typeof(TestService.TestClass));
                     MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "EchoTupleWithANullableObject") {
                     MessageAssert.HasParameters (proc, 1);
                     MessageAssert.HasNullableTypes (
-                        proc.Parameters [0].Type, typeof(TestService.TestClass));
-                    MessageAssert.HasNullableTypes (proc.ReturnType, typeof(TestService.TestClass));
+                        proc.Parameters [0].Spec, typeof(TestService.TestClass));
+                    MessageAssert.HasNullableTypes (proc.ReturnSpec, typeof(TestService.TestClass));
                     MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "EchoNestedListOfNullableObjects") {
                     MessageAssert.HasParameters (proc, 1);
                     // The inner lists are not nullable, and the objects they hold are
                     MessageAssert.HasNullableTypes (
-                        proc.Parameters [0].Type, typeof(TestService.TestClass));
-                    MessageAssert.HasNullableTypes (proc.ReturnType, typeof(TestService.TestClass));
+                        proc.Parameters [0].Spec, typeof(TestService.TestClass));
+                    MessageAssert.HasNullableTypes (proc.ReturnSpec, typeof(TestService.TestClass));
                     MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "CreateEvent") {
                     MessageAssert.HasNoParameters (proc);
@@ -1047,7 +1045,7 @@ namespace KRPC.Test.Service
                 } else if (proc.Name == "StructDefault") {
                     MessageAssert.HasParameters (proc, 1);
                     var parameter = proc.Parameters [0];
-                    Assert.AreEqual (typeof(TestService.TestStruct), parameter.Type.Type);
+                    Assert.AreEqual (typeof(TestService.TestStruct), parameter.Spec.Type);
                     Assert.AreEqual ("x", parameter.Name);
                     Assert.IsTrue (parameter.HasDefaultValue);
                     var defaultValue = (TestService.TestStruct)parameter.DefaultValue;
@@ -1155,9 +1153,9 @@ namespace KRPC.Test.Service
         [Test]
         public void TestServiceClasses ()
         {
-            var service = services.ServicesList.First (x => x.Name == "TestService");
+            var service = services ["TestService"];
             int foundClasses = 0;
-            foreach (var cls in service.Classes) {
+            foreach (var cls in service.Classes.Values) {
                 if (cls.Name == "TestClass") {
                     MessageAssert.HasNoDocumentation (cls);
                     MessageAssert.IsNotDeprecated (cls);
@@ -1178,9 +1176,9 @@ namespace KRPC.Test.Service
         [Test]
         public void TestServiceEnumerations ()
         {
-            var service = services.ServicesList.First (x => x.Name == "TestService");
+            var service = services ["TestService"];
             int foundEnumerations = 0;
-            foreach (var enumeration in service.Enumerations) {
+            foreach (var enumeration in service.Enumerations.Values) {
                 if (enumeration.Name == "TestEnum") {
                     MessageAssert.HasDocumentation (enumeration, "<doc>\n<summary>\nDocumentation string for TestEnum.\n</summary>\n</doc>");
                     MessageAssert.HasValues (enumeration, 3);
@@ -1217,9 +1215,9 @@ namespace KRPC.Test.Service
         [Test]
         public void TestServiceStructs ()
         {
-            var service = services.ServicesList.First (x => x.Name == "TestService");
+            var service = services ["TestService"];
             int foundStructs = 0;
-            foreach (var str in service.Structs) {
+            foreach (var str in service.Structs.Values) {
                 if (str.Name == "TestStruct") {
                     MessageAssert.HasDocumentation (str, "<doc>\n<summary>\nDocumentation string for TestStruct.\n</summary>\n</doc>");
                     MessageAssert.HasFields (str, 5);
@@ -1257,9 +1255,9 @@ namespace KRPC.Test.Service
         [Test]
         public void TestServiceExceptions ()
         {
-            var service = services.ServicesList.First (x => x.Name == "TestService");
+            var service = services ["TestService"];
             int foundExceptions = 0;
-            foreach (var exception in service.Exceptions) {
+            foreach (var exception in service.Exceptions.Values) {
                 if (exception.Name == "MyException") {
                     MessageAssert.IsNotDeprecated (exception);
                 } else if (exception.Name == "DeprecatedException") {
@@ -1276,9 +1274,9 @@ namespace KRPC.Test.Service
         [Test]
         public void TestService2Procedures ()
         {
-            var service = services.ServicesList.First (x => x.Name == "TestService2");
+            var service = services ["TestService2"];
             int foundProcedures = 0;
-            foreach (var proc in service.Procedures) {
+            foreach (var proc in service.Procedures.Values) {
                 if (proc.Name == "ClassTypeFromOtherServiceAsParameter") {
                     MessageAssert.HasParameters (proc, 1);
                     MessageAssert.HasParameter (proc, 0, typeof(TestService.TestClass), "obj");
