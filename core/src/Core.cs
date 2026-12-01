@@ -875,7 +875,7 @@ namespace KRPC
         /// </summary>
         static void LogStreamEnded (IClient<IMessageStream> client, ulong id, Error error)
         {
-            var finished = error.Service == "KRPC" && error.Exception == "StreamRemovedException";
+            var finished = error.Service == "KRPC" && error.Exception == nameof (Service.KRPC.StreamRemovedException);
             var text = new StringBuilder ("Removed stream " + id + " for client " + client.Label () + ": ");
             if (finished) {
                 text.Append (error.Description);
@@ -912,8 +912,8 @@ namespace KRPC
             tickHoldClient = client;
             tickHoldDeadline = Stopwatch.GetTimestamp () +
                 StopwatchExtensions.MicrosecondsToTicks (Configuration.Instance.TickHoldTimeout);
-            Logger.WriteLine ("Client " + client.Label () + " is holding the tick",
-                              Logger.Severity.Debug);
+            if (Logger.ShouldLog (Logger.Severity.Debug))
+                Logger.WriteLine ("Client " + client.Label () + " is holding the tick", Logger.Severity.Debug);
         }
 
         /// <summary>
@@ -924,8 +924,8 @@ namespace KRPC
         {
             if (!HoldsTick (caller))
                 return;
-            Logger.WriteLine ("Client " + tickHoldClient.Label () + " released the tick",
-                              Logger.Severity.Debug);
+            if (Logger.ShouldLog (Logger.Severity.Debug))
+                Logger.WriteLine ("Client " + tickHoldClient.Label () + " released the tick", Logger.Severity.Debug);
             ReleaseTickHold ();
         }
 
@@ -1012,7 +1012,8 @@ namespace KRPC
 
             var streamId = stream.Id;
             streams [client] [streamId] = stream;
-            Logger.WriteLine ("Added stream " + streamId + " for client " + client.Label (), Logger.Severity.Debug);
+            if (Logger.ShouldLog (Logger.Severity.Debug))
+                Logger.WriteLine ("Added stream " + streamId + " for client " + client.Label (), Logger.Severity.Debug);
             Streams++;
             return streamId;
         }
