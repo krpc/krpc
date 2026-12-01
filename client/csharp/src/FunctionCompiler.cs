@@ -87,6 +87,43 @@ namespace KRPC.Client
                     Found = true;
                 return base.VisitParameter (node);
             }
+
+            // The server tests and downcasts an object, as it holds the object's class
+            protected override Expression VisitTypeBinary (TypeBinaryExpression node)
+            {
+                if (node.NodeType == ExpressionType.TypeIs && IsAnObject (node.Expression.Type))
+                    Found = true;
+                return base.VisitTypeBinary (node);
+            }
+
+            protected override Expression VisitUnary (UnaryExpression node)
+            {
+                if (IsADowncast (node) || IsAnObjectTypeAs (node))
+                    Found = true;
+                return base.VisitUnary (node);
+            }
+        }
+
+        static bool IsAnObject (Type type)
+        {
+            return typeof (RemoteObject).IsAssignableFrom (type);
+        }
+
+        /// <summary>
+        /// Whether a conversion casts an object to a class derived from its class.
+        /// </summary>
+        static bool IsADowncast (UnaryExpression node)
+        {
+            return (node.NodeType == ExpressionType.Convert || node.NodeType == ExpressionType.ConvertChecked) &&
+                IsAnObject (node.Type) && IsAnObject (node.Operand.Type) &&
+                node.Type != node.Operand.Type && node.Operand.Type.IsAssignableFrom (node.Type);
+        }
+
+        // value as T, of an object and a class of a service, which the server tests on the
+        // object's class
+        static bool IsAnObjectTypeAs (UnaryExpression node)
+        {
+            return node.NodeType == ExpressionType.TypeAs && IsAnObject (node.Type) && IsAnObject (node.Operand.Type);
         }
 
         /// <summary>
@@ -519,6 +556,8 @@ namespace KRPC.Client
                 return CompileUnary (unary);
             case ConditionalExpression conditional:
                 return CompileConditional (conditional);
+            case TypeBinaryExpression typeIs when typeIs.NodeType == ExpressionType.TypeIs:
+                return CompileTypeIs (typeIs);
             case NewExpression create when IsATuple (create.Type):
                 return CompileTuple (create, create.Arguments);
             case NewExpression create when IsAStruct (create.Type):
@@ -530,6 +569,34 @@ namespace KRPC.Client
                     return Fold (node);
                 throw Error (node, "unsupported expression (" + node.NodeType + ")");
             }
+        }
+
+        /// <summary>
+        /// <c>value is T</c>, of an object and a class of a service, which the server tests on
+        /// the object's class.
+        /// </summary>
+        Result CompileTypeIs (TypeBinaryExpression node)
+        {
+            if (!IsAnObject (node.Expression.Type) || !IsAnObject (node.TypeOperand))
+                throw Error (node, "'is' tests an object against a class of a service");
+            if (!node.TypeOperand.IsAssignableFrom (node.Expression.Type) &&
+                !node.Expression.Type.IsAssignableFrom (node.TypeOperand))
+                throw Error (node, "an object of " + node.Expression.Type + " is never an object of " + node.TypeOperand);
+            var value = ObjectExpression (CompileNode (node.Expression), node.Expression.Type);
+            return Result.FromExpression (ServerExpression.IsInstance (
+                connection, value, RemoteType (node.TypeOperand, node)));
+        }
+
+        /// <summary>
+        /// An object, as an object of the class the client knows it as. The server types a
+        /// captured object by its own class, which a test or a cast would otherwise see.
+        /// </summary>
+        ServerExpression ObjectExpression (Result result, Type type)
+        {
+            var expression = ToExpression (result, type);
+            if (!result.IsValue || result.Value == null)
+                return expression;
+            return ServerExpression.Cast (connection, expression, RemoteType (type, null));
         }
 
         Result CompileMember (MemberExpression node)
@@ -1949,6 +2016,12 @@ namespace KRPC.Client
             case ExpressionType.ConvertChecked: {
                     if (IsBoxing (node) || IsReferenceUpcast (node))
                         return CompileNode (node.Operand);
+                    // The server checks the class of the object when the function runs. The
+                    // type is nullable, as a cast of a null gives a null
+                    if (IsADowncast (node))
+                        return Result.FromExpression (ServerExpression.Cast (
+                            connection, ObjectExpression (CompileNode (node.Operand), node.Operand.Type),
+                            VariableType (node.Type, node)));
                     // The complement of the number holds bits the enumeration does not declare
                     var complemented = FlagsComplementOperand (node);
                     if (complemented != null) {
@@ -1972,6 +2045,20 @@ namespace KRPC.Client
                     return Result.FromExpression (ServerExpression.Cast (
                         connection, number, RemoteType (node.Type, node)));
                 }
+            case ExpressionType.TypeAs:
+                if (IsAnObjectTypeAs (node)) {
+                    if (node.Type.IsAssignableFrom (node.Operand.Type))
+                        return CompileNode (node.Operand);
+                    // An object of another class gives null
+                    var type = RemoteType (node.Type, node);
+                    return Result.FromExpression (WithVariables (
+                        new [] { ObjectExpression (CompileNode (node.Operand), node.Operand.Type) },
+                        values => ServerExpression.Conditional (
+                            connection, ServerExpression.IsInstance (connection, values [0], type),
+                            ServerExpression.Cast (connection, values [0], type),
+                            ServerExpression.ConstantNull (connection, type))));
+                }
+                goto default;
             default:
                 if (IsClientSide (node))
                     return Fold (node);
@@ -2474,7 +2561,7 @@ namespace KRPC.Client
                 return ServerType.String (connection);
             if (type == typeof(byte[]))
                 return ServerType.Bytes (connection);
-            if (typeof(RemoteObject).IsAssignableFrom (type))
+            if (IsAnObject (type))
                 return ServerType.ClassType (connection, ServiceName (type), RemoteName (type));
             if (type.IsEnum)
                 return ServerType.EnumerationType (connection, ServiceName (type), RemoteName (type));
@@ -2595,7 +2682,7 @@ namespace KRPC.Client
             case Services.KRPC.TypeCode.Bytes:
                 return type == typeof(byte[]);
             case Services.KRPC.TypeCode.Class:
-                return typeof(RemoteObject).IsAssignableFrom (type) && IsNamed (type, described);
+                return IsAnObject (type) && IsNamed (type, described);
             case Services.KRPC.TypeCode.Enumeration:
                 return type.IsEnum && IsNamed (type, described);
             case Services.KRPC.TypeCode.Struct:

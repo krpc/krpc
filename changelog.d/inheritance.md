@@ -40,6 +40,8 @@
 - Derive each class from its base class, which carries the members it inherits
 - **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
 - Give an object returned as its base class its own class
+- Compile `is` and `as` of an object and a class in server side functions
+- Compile a cast of an object to a derived class in server side functions, which the server checks
 
 ## tools/krpctools
 
