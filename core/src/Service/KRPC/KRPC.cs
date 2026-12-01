@@ -60,7 +60,7 @@ namespace KRPC.Service.KRPC
                     ExecTimePerFrame = core.ExecTimePerFrame,
                     WaitTimePerFrame = core.WaitTimePerFrame,
                     StreamTimePerFrame = core.StreamTimePerFrame,
-                    BudgetPerFrame = core.BudgetPerFrame / 1e6f,
+                    BudgetPerFrame = core.BudgetPerFrame,
                     MedianTurnaround = core.MedianTurnaround,
                     DeferredCalls = core.DeferredCalls,
                     Streams = core.Streams,

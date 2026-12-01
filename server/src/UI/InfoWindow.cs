@@ -126,7 +126,7 @@ namespace KRPC.UI
 
             DrawSection (frameText);
             DrawInfo (frameRateText, FrameRate (core, config));
-            DrawInfo (budgetText, Milliseconds (core.BudgetPerFrame / 1e6f));
+            DrawInfo (budgetText, Milliseconds (core.BudgetPerFrame));
             DrawInfo (serverTimeText, Milliseconds (core.TimePerFrame));
             DrawInfo (executingText, Milliseconds (core.ExecTimePerFrame), true);
             DrawInfo (waitingText, Milliseconds (core.WaitTimePerFrame), true);

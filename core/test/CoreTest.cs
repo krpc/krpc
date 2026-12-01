@@ -214,21 +214,21 @@ namespace KRPC.Test
             config.AdaptiveRateControl = true;
             config.MaxTimePerFrame = 5000;
             try {
-                Assert.AreEqual (5000, core.BudgetPerFrame);
+                Assert.AreEqual (0.005f, core.BudgetPerFrame);
                 core.Update ();
                 Assert.AreEqual (5000, config.MaxTimePerFrame);
 
                 // A change to the settings restarts the budget from the maximum
                 config.MaxTimePerFrame = 2000;
-                Assert.AreEqual (2000, core.BudgetPerFrame);
+                Assert.AreEqual (0.002f, core.BudgetPerFrame);
                 config.AdaptiveRateControl = false;
-                Assert.AreEqual (2000, core.BudgetPerFrame);
+                Assert.AreEqual (0.002f, core.BudgetPerFrame);
                 core.Update ();
-                Assert.AreEqual (2000, core.BudgetPerFrame);
+                Assert.AreEqual (0.002f, core.BudgetPerFrame);
 
                 // At most one second
                 config.MaxTimePerFrame = 5000000;
-                Assert.AreEqual (1000000, core.BudgetPerFrame);
+                Assert.AreEqual (1f, core.BudgetPerFrame);
             } finally {
                 config.MaxCallWait = maxCallWait;
                 config.MaxTimePerFrame = maxTimePerFrame;

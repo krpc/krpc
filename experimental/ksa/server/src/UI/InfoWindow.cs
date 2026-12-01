@@ -36,7 +36,7 @@ namespace KRPC.KSA.UI
 
             ConsoleWidgets.RegionHeader ("Frame");
             DrawInfo ("Frame rate", FrameRate (config));
-            DrawInfo ("Budget", Milliseconds (core.BudgetPerFrame / 1e6f));
+            DrawInfo ("Budget", Milliseconds (core.BudgetPerFrame));
             DrawInfo ("Server time", Milliseconds (core.TimePerFrame));
             DrawInfo ("  Executing", Milliseconds (core.ExecTimePerFrame));
             DrawInfo ("  Waiting", Milliseconds (core.WaitTimePerFrame));

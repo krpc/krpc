@@ -21,7 +21,11 @@ namespace KRPC
         /// <summary>
         /// The servers.
         /// </summary>
-        public IList<Server.Server> Servers { get; private set; }
+        public IReadOnlyList<Server.Server> Servers {
+            get { return servers; }
+        }
+
+        readonly List<Server.Server> servers = new List<Server.Server> ();
 
         // A connected client: its wait policy, its streams by id, and its stream update
         // message, reused on every update
@@ -78,7 +82,6 @@ namespace KRPC
 
         Core ()
         {
-            Servers = new List<Server.Server> ();
             Service.Services.Init();
         }
 
@@ -151,7 +154,7 @@ namespace KRPC
         /// </summary>
         public void Add (Server.Server server)
         {
-            Servers.Add (server);
+            servers.Add (server);
             Configure (server);
             Logger.WriteLine ("Added server '" + server.Name + "'");
         }
@@ -166,7 +169,7 @@ namespace KRPC
                 if (server.Id == id) {
                     if (server.Running)
                         server.Stop ();
-                    Servers.RemoveAt (i);
+                    servers.RemoveAt (i);
                     Logger.WriteLine ("Removed server '" + server.Name + "'");
                     return;
                 }
@@ -184,7 +187,7 @@ namespace KRPC
                 if (server.Id == newServer.Id) {
                     if (server.Running)
                         server.Stop ();
-                    Servers [i] = newServer;
+                    servers [i] = newServer;
                     Configure (newServer);
                     Logger.WriteLine ("Updated server '" + server.Name + "' to '" + newServer.Name + "'");
                     return;
@@ -622,13 +625,13 @@ namespace KRPC
         }
 
         /// <summary>
-        /// The time the server may spend per frame, in microseconds. Adaptive rate control
-        /// adjusts it, up to <see cref="Configuration.MaxTimePerFrame"/>.
+        /// The time the server may spend per frame, in seconds, to the microsecond. Adaptive
+        /// rate control adjusts it, up to <see cref="Configuration.MaxTimePerFrame"/>.
         /// </summary>
-        public uint BudgetPerFrame {
+        public float BudgetPerFrame {
             get {
                 ConfigureBudget ();
-                return (uint)(frameBudget.Budget * 1000000 / Stopwatch.Frequency);
+                return frameBudget.Budget * 1000000 / Stopwatch.Frequency / 1e6f;
             }
         }
 

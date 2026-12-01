@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 
@@ -52,7 +53,7 @@ namespace KRPC.Benchmarks
                 { "stream_seconds", Seconds (core.StreamTicks) },
                 { "rpcs", core.RPCsExecuted },
                 // In microseconds, the working value that adaptive rate control adjusts
-                { "budget_per_frame", core.BudgetPerFrame }
+                { "budget_per_frame", (uint)Math.Round (core.BudgetPerFrame * 1e6) }
             };
             maxFrameTicks = 0;
             return counters;
