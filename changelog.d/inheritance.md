@@ -11,6 +11,9 @@
     derived class
   - Report an error for a class whose base is in a service that derives classes from the class's
     own service
+- Server side functions
+  - Add `Expression.IsInstance`, which tests whether an object is an object of a class
+  - Check an `Expression.Cast` of an object to a derived class when the function runs
 - Protocol
   - **Breaking:** Move to protocol version 3, which a client of an earlier version fails to
     connect with
@@ -32,3 +35,5 @@
     the declared class
   - **Breaking:** Return an object from an HTTP server as `{"id", "class"}`, so a program reads
     the object's id from `id`
+  - Add `Expression.IsInstance` to server side functions, which tests whether an object is an
+    object of a class

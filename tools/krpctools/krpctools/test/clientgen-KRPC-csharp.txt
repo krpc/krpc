@@ -1623,7 +1623,10 @@ namespace KRPC.Client.Services.KRPC
         /// A value cast to the given type.
         /// </summary>
         /// <remarks>
-        /// A tuple or collection is cast element by element.
+        /// A tuple or collection is cast element by element, and each object in it to its own
+        /// class or a base class. A single object cast to a class derived from its class throws
+        /// an exception when the function runs, unless it is an object of that class or of a class
+        /// derived from it.
         /// </remarks>
         /// <param name="arg">The value to cast.</param>
         /// <param name="type">Type to cast the argument to.</param>
@@ -2671,6 +2674,29 @@ namespace KRPC.Client.Services.KRPC
                 global::KRPC.Client.Encoder.Encode (args, _TypeSpecs.Spec15)
             };
             var _result = connection.Invoke ("KRPC", "Expression_static_Invoke", _args);
+            return (global::KRPC.Client.Services.KRPC.Expression)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec0, connection);
+        }
+
+        /// <summary>
+        /// Whether a value is an object of a class, or of a class derived from it.
+        /// </summary>
+        /// <remarks>
+        /// A null value is not. Throws an exception if the value is not an object, or if no object
+        /// of its class can be an object of the given class.
+        /// </remarks>
+        /// <param name="value">The value.</param>
+        /// <param name="type">The class.</param>
+        /// <param name="connection">A connection object.</param>
+        [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "Expression_static_IsInstance", typeof(_TypeSpecs))]
+        public static global::KRPC.Client.Services.KRPC.Expression IsInstance (global::KRPC.Client.IConnection connection, global::KRPC.Client.Services.KRPC.Expression value, global::KRPC.Client.Services.KRPC.Type type)
+        {
+            if (connection == null)
+                throw new global::System.ArgumentNullException (nameof (connection));
+            var _args = new global::Google.Protobuf.ByteString[] {
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec0),
+                global::KRPC.Client.Encoder.Encode (type, _TypeSpecs.Spec4)
+            };
+            var _result = connection.Invoke ("KRPC", "Expression_static_IsInstance", _args);
             return (global::KRPC.Client.Services.KRPC.Expression)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec0, connection);
         }
 
@@ -4290,7 +4316,10 @@ namespace KRPC.Client.Services.KRPC
             /// A value cast to the given type.
             /// </summary>
             /// <remarks>
-            /// A tuple or collection is cast element by element.
+            /// A tuple or collection is cast element by element, and each object in it to its own
+            /// class or a base class. A single object cast to a class derived from its class throws
+            /// an exception when the function runs, unless it is an object of that class or of a class
+            /// derived from it.
             /// </remarks>
             /// <param name="arg">The value to cast.</param>
             /// <param name="type">Type to cast the argument to.</param>
@@ -4945,6 +4974,21 @@ namespace KRPC.Client.Services.KRPC
             public global::KRPC.Client.Services.KRPC.Expression Invoke (global::KRPC.Client.Services.KRPC.Expression function, global::System.Collections.Generic.IDictionary<string,global::KRPC.Client.Services.KRPC.Expression> args)
             {
                 return global::KRPC.Client.Services.KRPC.Expression.Invoke (connection, function, args);
+            }
+
+            /// <summary>
+            /// Whether a value is an object of a class, or of a class derived from it.
+            /// </summary>
+            /// <remarks>
+            /// A null value is not. Throws an exception if the value is not an object, or if no object
+            /// of its class can be an object of the given class.
+            /// </remarks>
+            /// <param name="value">The value.</param>
+            /// <param name="type">The class.</param>
+            [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "Expression_static_IsInstance", typeof(_TypeSpecs))]
+            public global::KRPC.Client.Services.KRPC.Expression IsInstance (global::KRPC.Client.Services.KRPC.Expression value, global::KRPC.Client.Services.KRPC.Type type)
+            {
+                return global::KRPC.Client.Services.KRPC.Expression.IsInstance (connection, value, type);
             }
 
             /// <summary>

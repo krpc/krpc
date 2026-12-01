@@ -404,7 +404,10 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
       .. note::
 
-         A tuple or collection is cast element by element.
+         A tuple or collection is cast element by element, and each object in it to its own
+         class or a base class. A single object cast to a class derived from its class throws
+         an exception when the function runs, unless it is an object of that class or of a class
+         derived from it.
 
    .. function:: krpc_error_t krpc_KRPC_Expression_Clear(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t collection)
 
@@ -1080,6 +1083,22 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
       :returns: A function call.
    
+
+   .. function:: krpc_error_t krpc_KRPC_Expression_IsInstance(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t value, krpc_KRPC_Type_t type)
+
+      Whether a value is an object of a class, or of a class derived from it.
+
+      :Parameters:
+
+       * **value** -- The value.
+       * **type** -- The class.
+
+   
+
+      .. note::
+
+         A null value is not. Throws an exception if the value is not an object, or if no object
+         of its class can be an object of the given class.
 
    .. function:: krpc_error_t krpc_KRPC_Expression_IsNull(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t value)
 

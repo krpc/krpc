@@ -97,6 +97,7 @@ KRPC.Expression.Power
 KRPC.Expression.LeftShift
 KRPC.Expression.RightShift
 KRPC.Expression.Cast
+KRPC.Expression.IsInstance
 KRPC.Expression.Parameter
 KRPC.Expression.Lambda
 KRPC.Expression.Invoke

@@ -1594,7 +1594,10 @@ public class KRPC extends krpc.client.RemoteService {
         /**
          * A value cast to the given type.
          *
-         * A tuple or collection is cast element by element.
+         * A tuple or collection is cast element by element, and each object in it to its own
+         * class or a base class. A single object cast to a class derived from its class throws
+         * an exception when the function runs, unless it is an object of that class or of a class
+         * derived from it.
          * @param arg The value to cast.
          * @param type Type to cast the argument to.
          */
@@ -2518,6 +2521,26 @@ public class KRPC extends krpc.client.RemoteService {
                 krpc.client.Encoder.encode(args, krpc.client.Types.createDictionary(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), krpc.client.Types.createClass("KRPC", "Expression")))
             };
             krpc.schema.KRPC.ProcedureResult _data = connection.invoke("KRPC", "Expression_static_Invoke", _args);
+            return (krpc.client.services.KRPC.Expression) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createClass("KRPC", "Expression"), connection);
+        }
+
+        /**
+         * Whether a value is an object of a class, or of a class derived from it.
+         *
+         * A null value is not. Throws an exception if the value is not an object, or if no object
+         * of its class can be an object of the given class.
+         * @param value The value.
+         * @param type The class.
+         */
+        @java.lang.SuppressWarnings({ "unchecked" })
+        @krpc.client.RPCInfo(service = "KRPC", procedure = "Expression_static_IsInstance", types = _Types.class)
+        public static krpc.client.services.KRPC.Expression isInstance(krpc.client.Connection connection, krpc.client.services.KRPC.Expression value, krpc.client.services.KRPC.Type type)
+        {
+            com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
+                krpc.client.Encoder.encode(value, krpc.client.Types.createClass("KRPC", "Expression")),
+                krpc.client.Encoder.encode(type, krpc.client.Types.createClass("KRPC", "Type"))
+            };
+            krpc.schema.KRPC.ProcedureResult _data = connection.invoke("KRPC", "Expression_static_IsInstance", _args);
             return (krpc.client.services.KRPC.Expression) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createClass("KRPC", "Expression"), connection);
         }
 
@@ -3958,7 +3981,10 @@ public class KRPC extends krpc.client.RemoteService {
             /**
              * A value cast to the given type.
              *
-             * A tuple or collection is cast element by element.
+             * A tuple or collection is cast element by element, and each object in it to its own
+             * class or a base class. A single object cast to a class derived from its class throws
+             * an exception when the function runs, unless it is an object of that class or of a class
+             * derived from it.
              * @param arg The value to cast.
              * @param type Type to cast the argument to.
              */
@@ -4593,6 +4619,20 @@ public class KRPC extends krpc.client.RemoteService {
             public krpc.client.services.KRPC.Expression invoke(krpc.client.services.KRPC.Expression function, java.util.Map<java.lang.String,krpc.client.services.KRPC.Expression> args)
             {
                 return krpc.client.services.KRPC.Expression.invoke(connection, function, args);
+            }
+
+            /**
+             * Whether a value is an object of a class, or of a class derived from it.
+             *
+             * A null value is not. Throws an exception if the value is not an object, or if no object
+             * of its class can be an object of the given class.
+             * @param value The value.
+             * @param type The class.
+             */
+            @krpc.client.RPCInfo(service = "KRPC", procedure = "Expression_static_IsInstance", types = _Types.class)
+            public krpc.client.services.KRPC.Expression isInstance(krpc.client.services.KRPC.Expression value, krpc.client.services.KRPC.Type type)
+            {
+                return krpc.client.services.KRPC.Expression.isInstance(connection, value, type);
             }
 
             /**
@@ -6210,6 +6250,8 @@ public class KRPC extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("Expression_static_Intersect", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Expression") });
             RETURN_TYPES.put("Expression_static_Invoke", krpc.client.Types.createClass("KRPC", "Expression"));
             PARAMETER_TYPES.put("Expression_static_Invoke", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createDictionary(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), krpc.client.Types.createClass("KRPC", "Expression")) });
+            RETURN_TYPES.put("Expression_static_IsInstance", krpc.client.Types.createClass("KRPC", "Expression"));
+            PARAMETER_TYPES.put("Expression_static_IsInstance", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Type") });
             RETURN_TYPES.put("Expression_static_IsNull", krpc.client.Types.createClass("KRPC", "Expression"));
             PARAMETER_TYPES.put("Expression_static_IsNull", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression") });
             RETURN_TYPES.put("Expression_static_Lambda", krpc.client.Types.createClass("KRPC", "Expression"));
@@ -6242,11 +6284,11 @@ public class KRPC extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("Expression_static_Not", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression") });
             RETURN_TYPES.put("Expression_static_NotEqual", krpc.client.Types.createClass("KRPC", "Expression"));
             PARAMETER_TYPES.put("Expression_static_NotEqual", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Expression") });
-            RETURN_TYPES.put("Expression_static_Or", krpc.client.Types.createClass("KRPC", "Expression"));
-            PARAMETER_TYPES.put("Expression_static_Or", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Expression") });
         }
 
         private static void initTypes2() {
+            RETURN_TYPES.put("Expression_static_Or", krpc.client.Types.createClass("KRPC", "Expression"));
+            PARAMETER_TYPES.put("Expression_static_Or", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Expression") });
             RETURN_TYPES.put("Expression_static_OrderBy", krpc.client.Types.createClass("KRPC", "Expression"));
             PARAMETER_TYPES.put("Expression_static_OrderBy", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Expression") });
             RETURN_TYPES.put("Expression_static_Parameter", krpc.client.Types.createClass("KRPC", "Expression"));
@@ -6345,11 +6387,11 @@ public class KRPC extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("Type_get_Code", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Type") });
             RETURN_TYPES.put("Type_get_Name", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("Type_get_Name", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Type") });
-            RETURN_TYPES.put("Type_get_Nullable", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL));
-            PARAMETER_TYPES.put("Type_get_Nullable", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Type") });
         }
 
         private static void initTypes3() {
+            RETURN_TYPES.put("Type_get_Nullable", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL));
+            PARAMETER_TYPES.put("Type_get_Nullable", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Type") });
             RETURN_TYPES.put("Type_get_Service", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("Type_get_Service", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Type") });
             RETURN_TYPES.put("Type_get_Types", krpc.client.Types.createList(krpc.client.Types.createClass("KRPC", "Type")));

@@ -151,6 +151,9 @@ namespace KRPC.Test.Service.KRPC
         // with but not evaluated
         static readonly IDictionary<string, Func<object[]>> explicitArguments = new Dictionary<string, Func<object[]>> {
             { "Assign", () => new object [] { Expression.Variable ("v", Type.Int ()), Expression.ConstantInt (1) } },
+            { "IsInstance", () => new object [] {
+                Expression.Parameter ("o", Type.ClassType ("TestService3Name", "TestBaseClass3")),
+                Type.ClassType ("TestService3Name", "TestDerivedClass3") } },
             { "ForEach", () => new object [] {
                 Expression.Variable ("v", Type.Int ()),
                 Expression.CreateList (Values (Expression.ConstantInt (1))), Expression.Continue () } },

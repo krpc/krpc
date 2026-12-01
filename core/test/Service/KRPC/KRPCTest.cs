@@ -50,7 +50,7 @@ namespace KRPC.Test.Service.KRPC
             Assert.AreEqual (10, services.Signatures.Count);
 
             var service = services.Signatures.First (x => x.Name == "KRPC");
-            Assert.AreEqual (179, service.Procedures.Count);
+            Assert.AreEqual (180, service.Procedures.Count);
             Assert.AreEqual (2, service.Classes.Count);
             Assert.AreEqual (2, service.Enumerations.Count);
 
