@@ -23,18 +23,28 @@ namespace KRPC
         /// </summary>
         public IList<Server.Server> Servers { get; private set; }
 
-        IDictionary<Guid, IClient<IMessageStream>> clients = new Dictionary<Guid, IClient<IMessageStream>> ();
+        // A connected client: its wait policy, its streams by id, and its stream update
+        // message, reused on every update
+        sealed class ClientState
+        {
+            public readonly IClient<IMessageStream> Client;
+            public readonly CallWait CallWait = new CallWait ();
+            public readonly Dictionary<ulong, Service.Stream> Streams = new Dictionary<ulong, Service.Stream> ();
+            public readonly StreamUpdate StreamUpdate = new StreamUpdate ();
+
+            public ClientState (IClient<IMessageStream> client)
+            {
+                Client = client;
+            }
+        }
+
+        Dictionary<Guid, ClientState> clients = new Dictionary<Guid, ClientState> ();
         // The connected clients, polled for requests in the order they connected
-        List<IClient<IMessageStream>> clientOrder = new List<IClient<IMessageStream>> ();
-        // Each client's wait policy, by client identifier
-        Dictionary<Guid, CallWait> callWaits = new Dictionary<Guid, CallWait> ();
+        List<ClientState> clientOrder = new List<ClientState> ();
         // The calls to execute in this update: new requests, and calls the previous update yielded or deferred
         List<RequestContinuation> rpcContinuations = new List<RequestContinuation> ();
-        Dictionary<IClient<IMessageStream>, Dictionary<ulong, Service.Stream>> streams = new Dictionary<IClient<IMessageStream>, Dictionary<ulong, Service.Stream>> ();
-        // Each client's stream update message, reused on every update
-        Dictionary<IClient<IMessageStream>, StreamUpdate> cachedStreamUpdates = new Dictionary<IClient<IMessageStream>, StreamUpdate> ();
         // The streams to remove, with their client, removed outside the loop over the streams
-        Dictionary<ulong, IClient<IMessageStream>> removeStreams = new Dictionary<ulong, IClient<IMessageStream>> ();
+        Dictionary<ulong, ClientState> removeStreams = new Dictionary<ulong, ClientState> ();
         // The id of the next stream. Ids are shared by every client and never reused, so an id at or
         // above this one was never issued
         ulong nextStreamId = 0;
@@ -105,29 +115,22 @@ namespace KRPC
 
         internal void ClientConnected (IClient<IMessageStream> client)
         {
-            clients [client.Guid] = client;
-            clientOrder.Add (client);
-            callWaits [client.Guid] = new CallWait ();
-            streams [client] = new Dictionary<ulong, Service.Stream> ();
-            cachedStreamUpdates [client] = new StreamUpdate ();
+            var state = new ClientState (client);
+            clients [client.Guid] = state;
+            clientOrder.Add (state);
         }
 
         internal void ClientDisconnected (IClient<IMessageStream> client)
         {
-            Dictionary<ulong, Service.Stream> clientStreams;
-            if (streams.TryGetValue (client, out clientStreams)) {
-                // Note: convert list of streams to remove to array as
-                // RemoveStreamInternal modifies the collection
-                foreach (var id in clientStreams.Keys.ToArray ())
-                    RemoveStreamInternal (client, id);
-                streams.Remove (client);
-                cachedStreamUpdates.Remove (client);
+            ClientState state;
+            if (clients.TryGetValue (client.Guid, out state)) {
+                foreach (var id in state.Streams.Keys.ToArray ())
+                    RemoveStreamInternal (state, id);
+                clients.Remove (client.Guid);
+                clientOrder.Remove (state);
             }
-            clients.Remove (client.Guid);
             if (HoldsTick (client))
                 ReleaseTickHold ();
-            clientOrder.Remove (client);
-            callWaits.Remove (client.Guid);
             OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs (client));
         }
 
@@ -135,7 +138,7 @@ namespace KRPC
         /// Get a list of all clients connected to the server.
         /// </summary>
         public IEnumerable<IClient> Clients {
-            get { return clients.Values.Cast<IClient> (); }
+            get { return clients.Values.Select (x => (IClient)x.Client); }
         }
 
         /// <summary>
@@ -405,8 +408,8 @@ namespace KRPC
         public float MedianTurnaround {
             get {
                 turnarounds.Clear ();
-                foreach (var callWait in callWaits.Values)
-                    callWait.CopyTurnarounds (turnarounds);
+                for (int i = 0; i < clientOrder.Count; i++)
+                    clientOrder [i].CallWait.CopyTurnarounds (turnarounds);
                 if (turnarounds.Count == 0)
                     return 0;
                 turnarounds.Sort ();
@@ -679,9 +682,9 @@ namespace KRPC
 
                     try {
                         ExecuteContinuation (continuation);
-                        CallWait callWait;
-                        if (callWaits.TryGetValue (continuation.Client.Guid, out callWait))
-                            callWait.ResponseSent (Stopwatch.GetTimestamp ());
+                        ClientState state;
+                        if (clients.TryGetValue (continuation.Client.Guid, out state))
+                            state.CallWait.ResponseSent (Stopwatch.GetTimestamp ());
                     } catch (YieldException<RequestContinuation> e) {
                         rpcYieldedContinuations.Add (e.Value);
                         ReleaseTickToYield (e.Value.Client);
@@ -750,11 +753,8 @@ namespace KRPC
                 return 0;
             long earliest = 0;
             for (int i = 0; i < clientOrder.Count; i++) {
-                CallWait callWait;
-                if (!callWaits.TryGetValue (clientOrder [i].Guid, out callWait))
-                    continue;
                 bool budgetLimited;
-                var deadline = callWait.Deadline (now, budgetEnd - now, maxCallWait, out budgetLimited);
+                var deadline = clientOrder [i].CallWait.Deadline (now, budgetEnd - now, maxCallWait, out budgetLimited);
                 if (budgetLimited)
                     frameBound = true;
                 if (deadline != 0 && (earliest == 0 || deadline < earliest))
@@ -778,47 +778,45 @@ namespace KRPC
 
             RemoveQueuedStreams (true);
 
-            if (streams.Count > 0) {
-                foreach (var entry in streams) {
-                    var client = entry.Key;
-                    var clientStreams = entry.Value.Values;
-                    if (clientStreams.Count == 0)
-                        continue;
-                    CallContext.Set (client);
-                    bool changed = false;
-                    foreach (var stream in clientStreams) {
-                        // An exception fails only this stream
-                        try {
-                            stream.Update ();
-                        } catch (System.Exception exn) {
-                            stream.SetError (exn);
-                        }
-                        evaluations++;
-                        changed |= stream.Changed;
+            foreach (var state in clientOrder) {
+                var client = state.Client;
+                var clientStreams = state.Streams.Values;
+                if (clientStreams.Count == 0)
+                    continue;
+                CallContext.Set (client);
+                bool changed = false;
+                foreach (var stream in clientStreams) {
+                    // An exception fails only this stream
+                    try {
+                        stream.Update ();
+                    } catch (System.Exception exn) {
+                        stream.SetError (exn);
                     }
-                    if (changed) {
-                        var streamUpdate = cachedStreamUpdates [client];
-                        streamUpdate.Results.Clear ();
-                        foreach (var stream in clientStreams) {
-                            if (stream.Changed) {
-                                var result = stream.StreamResult;
-                                streamUpdate.Results.Add (result);
-                                if (result.Result.HasError) {
-                                    removeStreams[stream.Id] = client;
-                                    if (Logger.ShouldLog (Logger.Severity.Debug))
-                                        LogStreamEnded (client, stream.Id, result.Result.Error);
-                                }
+                    evaluations++;
+                    changed |= stream.Changed;
+                }
+                if (changed) {
+                    var streamUpdate = state.StreamUpdate;
+                    streamUpdate.Results.Clear ();
+                    foreach (var stream in clientStreams) {
+                        if (stream.Changed) {
+                            var result = stream.StreamResult;
+                            streamUpdate.Results.Add (result);
+                            if (result.Result.HasError) {
+                                removeStreams [stream.Id] = state;
+                                if (Logger.ShouldLog (Logger.Severity.Debug))
+                                    LogStreamEnded (client, stream.Id, result.Result.Error);
                             }
                         }
-                        client.Stream.Write (streamUpdate);
-                        StreamUpdatesSent++;
-                        foreach (var stream in clientStreams)
-                            if (stream.Changed)
-                                stream.Sent ();
                     }
+                    client.Stream.Write (streamUpdate);
+                    StreamUpdatesSent++;
+                    foreach (var stream in clientStreams)
+                        if (stream.Changed)
+                            stream.Sent ();
                 }
-                CallContext.Clear ();
             }
+            CallContext.Clear ();
             // Streams that ended with an error, logged as they ended
             RemoveQueuedStreams (false);
 
@@ -835,7 +833,7 @@ namespace KRPC
         {
             foreach (var entry in removeStreams) {
                 if (RemoveStreamInternal (entry.Value, entry.Key) && log && Logger.ShouldLog (Logger.Severity.Debug))
-                    Logger.WriteLine ("Removed stream " + entry.Key + " for client " + entry.Value.Label (), Logger.Severity.Debug);
+                    Logger.WriteLine ("Removed stream " + entry.Key + " for client " + entry.Value.Client.Label (), Logger.Severity.Debug);
             }
             removeStreams.Clear ();
         }
@@ -869,7 +867,7 @@ namespace KRPC
                 throw new InvalidOperationException (
                     "The tick can only be held by a client making a call, " +
                     "not by a stream or an event");
-            var client = ConnectedClient (caller);
+            var client = ConnectedClient (caller).Client;
             // Renewing a hold would let a client hold the game for as long as it liked
             if (TickHeld)
                 throw new InvalidOperationException (
@@ -970,14 +968,14 @@ namespace KRPC
         /// </summary>
         internal ulong AddStream (IClient caller, Service.Stream stream)
         {
-            var client = ConnectedClient (caller);
+            var state = ConnectedClient (caller);
             stream.Id = nextStreamId;
             nextStreamId++;
 
             var streamId = stream.Id;
-            streams [client] [streamId] = stream;
+            state.Streams [streamId] = stream;
             if (Logger.ShouldLog (Logger.Severity.Debug))
-                Logger.WriteLine ("Added stream " + streamId + " for client " + client.Label (), Logger.Severity.Debug);
+                Logger.WriteLine ("Added stream " + streamId + " for client " + state.Client.Label (), Logger.Severity.Debug);
             Streams++;
             return streamId;
         }
@@ -987,8 +985,8 @@ namespace KRPC
         /// </summary>
         internal void SetStreamRate(IClient caller, ulong streamId, float rate)
         {
-            IClient<IMessageStream> client;
-            var stream = GetStream (caller, streamId, out client);
+            ClientState state;
+            var stream = GetStream (caller, streamId, out state);
             if (stream == null)
                 return;
             stream.Rate = rate;
@@ -1003,45 +1001,45 @@ namespace KRPC
         /// </summary>
         internal void RemoveStream (IClient caller, ulong streamId)
         {
-            IClient<IMessageStream> client;
-            if (GetStream (caller, streamId, out client) != null)
-                removeStreams [streamId] = client;
+            ClientState state;
+            if (GetStream (caller, streamId, out state) != null)
+                removeStreams [streamId] = state;
         }
 
         /// <summary>
         /// The client's stream with the given id, or null if the stream has ended.
         /// Throws an exception if the id has never been issued.
         /// </summary>
-        Service.Stream GetStream (IClient caller, ulong streamId, out IClient<IMessageStream> client)
+        Service.Stream GetStream (IClient caller, ulong streamId, out ClientState state)
         {
-            client = ConnectedClient (caller);
+            state = ConnectedClient (caller);
             if (streamId >= nextStreamId)
                 throw new ArgumentException ("No stream exists with id " + streamId, nameof (streamId));
             Service.Stream stream;
-            streams [client].TryGetValue (streamId, out stream);
+            state.Streams.TryGetValue (streamId, out stream);
             return stream;
         }
 
         /// <summary>
         /// The connected client with the caller's identifier. Throws an exception if there is none.
         /// </summary>
-        IClient<IMessageStream> ConnectedClient (IClient caller)
+        ClientState ConnectedClient (IClient caller)
         {
-            IClient<IMessageStream> client;
-            if (!clients.TryGetValue (caller.Guid, out client))
+            ClientState state;
+            if (!clients.TryGetValue (caller.Guid, out state))
                 throw new InvalidOperationException ("No client is connected with this identifier");
-            return client;
+            return state;
         }
 
         /// <summary>
-        /// Remove a client's stream. Returns false if the client has no stream with the id.
+        /// Remove a client's stream. Returns false if the client has no stream with the id, as
+        /// for a client that disconnected after the removal was queued.
         /// </summary>
-        bool RemoveStreamInternal (IClient<IMessageStream> client, ulong id)
+        bool RemoveStreamInternal (ClientState state, ulong id)
         {
-            if (!streams.ContainsKey (client) || !streams [client].ContainsKey (id))
+            if (!state.Streams.Remove (id))
                 return false;
-            streams [client].Remove (id);
-            client.Stream.StreamRemoved (id);
+            state.Client.Stream.StreamRemoved (id);
             Streams--;
             return true;
         }
@@ -1063,14 +1061,13 @@ namespace KRPC
             for (int i = 0; i < rpcYieldedContinuations.Count; i++)
                 pollRequestsCurrentClients.Add (rpcYieldedContinuations [i].Client);
             for (int i = 0; i < clientOrder.Count; i++) {
-                var client = clientOrder [i];
+                var state = clientOrder [i];
+                var client = state.Client;
                 var stream = client.Stream;
                 try {
                     if (!pollRequestsCurrentClients.Contains (client) && stream.DataAvailable) {
                         Request request = stream.Read ();
-                        CallWait callWait;
-                        if (callWaits.TryGetValue (client.Guid, out callWait))
-                            callWait.RequestArrived (request.Arrived != 0 ? request.Arrived : Stopwatch.GetTimestamp ());
+                        state.CallWait.RequestArrived (request.Arrived != 0 ? request.Arrived : Stopwatch.GetTimestamp ());
                         OnClientActivity?.Invoke (this, new ClientActivityEventArgs (client));
                         rpcContinuations.Add (new RequestContinuation (client, request));
                     }
