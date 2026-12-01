@@ -50,11 +50,20 @@
 - Keep the own class of an object returned as its base class, which `krpc::is_a` tests and
   `krpc::cast` converts to
 
+## client/java
+
+- Derive each class from its base class, which carries the members it inherits
+- **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
+- Give an object returned as its base class its own class
+- Compare an object of a class and an object of its base class with the same id as equal
+- Derive the `Bound` of a class from the `Bound` of its nearest base class with static methods
+
 ## tools/krpctools
 
 - List the members a class inherits in docgen, one line per base class with links to their entries
   on the base class
 - Report an error in clientgen for a class whose base class is missing from the definitions
+- Add `java-class-index` to clientgen, for the class index a jar of generated Java services needs
 
 ## experimental/ksa
 

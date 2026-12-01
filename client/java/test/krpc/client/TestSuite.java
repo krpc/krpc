@@ -6,6 +6,7 @@ import org.junit.runners.Suite;
 /** The client end to end against a server, which the harness running these starts. */
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
+  ClassIndexTest.class,
   ConnectionTest.class,
   FunctionStreamTest.class,
   RemoteFlagsTest.class,

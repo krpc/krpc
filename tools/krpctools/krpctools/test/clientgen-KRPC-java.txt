@@ -15,6 +15,17 @@ public class KRPC extends krpc.client.RemoteService {
     }
 
     /**
+     * The classes of the service, by the ids the server names the class of an object with.
+     */
+    public static final class Classes implements krpc.client.ClassIndex {
+        @java.lang.Override
+        public void addClasses(java.util.Map<java.lang.Long, java.lang.String> classes) {
+            classes.put(krpc.client.ClassIndex.key(1L, 3155522758L), "krpc.client.services.KRPC$Expression");
+            classes.put(krpc.client.ClassIndex.key(1L, 1893707194L), "krpc.client.services.KRPC$Type");
+        }
+    }
+
+    /**
      * A general error, described by its message.
      */
     public static class Error extends krpc.client.ServerException {
@@ -3773,10 +3784,10 @@ public class KRPC extends krpc.client.RemoteService {
         /**
          * The static methods of {@link Expression}, bound to a connection.
          */
-        public static final class Bound {
+        public static class Bound {
             private final krpc.client.Connection connection;
 
-            private Bound(krpc.client.Connection connection) {
+            protected Bound(krpc.client.Connection connection) {
                 this.connection = connection;
             }
 
@@ -5855,10 +5866,10 @@ public class KRPC extends krpc.client.RemoteService {
         /**
          * The static methods of {@link Type}, bound to a connection.
          */
-        public static final class Bound {
+        public static class Bound {
             private final krpc.client.Connection connection;
 
-            private Bound(krpc.client.Connection connection) {
+            protected Bound(krpc.client.Connection connection) {
                 this.connection = connection;
             }
 

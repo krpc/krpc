@@ -14,6 +14,51 @@ public class TestService extends krpc.client.RemoteService {
         addExceptionTypes(connection);
     }
 
+    /**
+     * The classes of the service, by the ids the server names the class of an object with.
+     */
+    public static final class Classes implements krpc.client.ClassIndex {
+        @java.lang.Override
+        public void addClasses(java.util.Map<java.lang.Long, java.lang.String> classes) {
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2949213392L), "krpc.client.services.TestService$Bound_");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2372919582L), "krpc.client.services.TestService$ByteString");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 3459988921L), "krpc.client.services.TestService$Circle");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2776890368L), "krpc.client.services.TestService$ClassBase");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 167671564L), "krpc.client.services.TestService$Client");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2655248022L), "krpc.client.services.TestService$ClientService");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 3896547939L), "krpc.client.services.TestService$Connection");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 3568109615L), "krpc.client.services.TestService$DeprecatedClass");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 603411414L), "krpc.client.services.TestService$DocEnum");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2447872822L), "krpc.client.services.TestService$Encoder");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2840141646L), "krpc.client.services.TestService$Event");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 1379794612L), "krpc.client.services.TestService$Exception");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 605203109L), "krpc.client.services.TestService$ExtensionMethods");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 4163684883L), "krpc.client.services.TestService$IConnection");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2374556513L), "krpc.client.services.TestService$IEquatable");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 1412374639L), "krpc.client.services.TestService$List");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 1250749133L), "krpc.client.services.TestService$NamedTuple");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 1855894211L), "krpc.client.services.TestService$Names");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 1501271004L), "krpc.client.services.TestService$None");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2279253602L), "krpc.client.services.TestService$Object");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 863092313L), "krpc.client.services.TestService$Optional");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 1594866755L), "krpc.client.services.TestService$Override");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2519724906L), "krpc.client.services.TestService$RPCException");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2137501331L), "krpc.client.services.TestService$RemoteObject");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 1563656598L), "krpc.client.services.TestService$Serializable");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 685701038L), "krpc.client.services.TestService$Server");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 236550102L), "krpc.client.services.TestService$Service");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 1888675040L), "krpc.client.services.TestService$Shape");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 1899031582L), "krpc.client.services.TestService$Stream");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 237236146L), "krpc.client.services.TestService$String");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 3511177853L), "krpc.client.services.TestService$TestClass");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 665525020L), "krpc.client.services.TestService$TestServiceConnection");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2435196320L), "krpc.client.services.TestService$Triangle");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 2028877553L), "krpc.client.services.TestService$Tuple");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 3545358241L), "krpc.client.services.TestService$TypeSpecs");
+            classes.put(krpc.client.ClassIndex.key(857051661L, 827421619L), "krpc.client.services.TestService$UInt64");
+        }
+    }
+
     public static class CustomException extends krpc.client.ServerException {
         private static final long serialVersionUID = 653216682626171239L;
 
@@ -2693,10 +2738,10 @@ public class TestService extends krpc.client.RemoteService {
         /**
          * The static methods of {@link Bound_}, bound to a connection.
          */
-        public static final class Bound {
+        public static class Bound {
             private final krpc.client.Connection connection;
 
-            private Bound(krpc.client.Connection connection) {
+            protected Bound(krpc.client.Connection connection) {
                 this.connection = connection;
             }
 
@@ -2726,7 +2771,7 @@ public class TestService extends krpc.client.RemoteService {
     /**
      * A class derived from {@link TestService.Shape}.
      */
-    public static class Circle extends krpc.client.RemoteObject {
+    public static class Circle extends krpc.client.services.TestService.Shape {
 
         private static final long serialVersionUID = 237675351688671868L;
 
@@ -2750,34 +2795,6 @@ public class TestService extends krpc.client.RemoteService {
         }
 
         /**
-         * A method named after the C++ stream helper of {@link TestService.Circle#area}.
-         */
-        @java.lang.SuppressWarnings({ "unchecked" })
-        @krpc.client.RPCInfo(service = "TestService", procedure = "Circle_AreaStream", types = _Types.class)
-        public double areaStream()
-        {
-            com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
-                krpc.client.Encoder.encode(this, krpc.client.Types.createClass("TestService", "Circle"))
-            };
-            krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "Circle_AreaStream", _args);
-            return (double) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.DOUBLE), this.connection);
-        }
-
-        /**
-         * A description of the shape.
-         */
-        @java.lang.SuppressWarnings({ "unchecked" })
-        @krpc.client.RPCInfo(service = "TestService", procedure = "Circle_Describe", types = _Types.class)
-        public java.lang.String describe()
-        {
-            com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
-                krpc.client.Encoder.encode(this, krpc.client.Types.createClass("TestService", "Circle"))
-            };
-            krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "Circle_Describe", _args);
-            return (java.lang.String) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), this.connection);
-        }
-
-        /**
          * The description of the circle, named as the C++ stream helper of the method of
          * the base class, which is named apart from it.
          */
@@ -2790,34 +2807,6 @@ public class TestService extends krpc.client.RemoteService {
             };
             krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "Circle_DescribeStream", _args);
             return (java.lang.String) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), this.connection);
-        }
-
-        /**
-         * The name of the shape.
-         */
-        @java.lang.SuppressWarnings({ "unchecked" })
-        @krpc.client.RPCInfo(service = "TestService", procedure = "Circle_get_Name", types = _Types.class)
-        public java.lang.String getName()
-        {
-            com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
-                krpc.client.Encoder.encode(this, krpc.client.Types.createClass("TestService", "Circle"))
-            };
-            krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "Circle_get_Name", _args);
-            return (java.lang.String) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), this.connection);
-        }
-
-        /**
-         * The name of the shape.
-         */
-        @java.lang.SuppressWarnings({ "unchecked" })
-        @krpc.client.RPCInfo(service = "TestService", procedure = "Circle_set_Name", types = _Types.class)
-        public void setName(java.lang.String value)
-        {
-            com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
-                krpc.client.Encoder.encode(this, krpc.client.Types.createClass("TestService", "Circle")),
-                krpc.client.Encoder.encode(value, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING))
-            };
-            this.connection.invoke("TestService", "Circle_set_Name", _args);
         }
 
         /**
@@ -2878,10 +2867,11 @@ public class TestService extends krpc.client.RemoteService {
         /**
          * The static methods of {@link Circle}, bound to a connection.
          */
-        public static final class Bound {
+        public static class Bound extends krpc.client.services.TestService.Shape.Bound {
             private final krpc.client.Connection connection;
 
-            private Bound(krpc.client.Connection connection) {
+            protected Bound(krpc.client.Connection connection) {
+                super(connection);
                 this.connection = connection;
             }
 
@@ -3056,10 +3046,10 @@ public class TestService extends krpc.client.RemoteService {
         /**
          * The static methods of {@link DeprecatedClass}, bound to a connection.
          */
-        public static final class Bound {
+        public static class Bound {
             private final krpc.client.Connection connection;
 
-            private Bound(krpc.client.Connection connection) {
+            protected Bound(krpc.client.Connection connection) {
                 this.connection = connection;
             }
 
@@ -3598,10 +3588,10 @@ public class TestService extends krpc.client.RemoteService {
         /**
          * The static methods of {@link Names}, bound to a connection.
          */
-        public static final class Bound {
+        public static class Bound {
             private final krpc.client.Connection connection;
 
-            private Bound(krpc.client.Connection connection) {
+            protected Bound(krpc.client.Connection connection) {
                 this.connection = connection;
             }
 
@@ -3882,10 +3872,10 @@ public class TestService extends krpc.client.RemoteService {
         /**
          * The static methods of {@link Shape}, bound to a connection.
          */
-        public static final class Bound {
+        public static class Bound {
             private final krpc.client.Connection connection;
 
-            private Bound(krpc.client.Connection connection) {
+            protected Bound(krpc.client.Connection connection) {
                 this.connection = connection;
             }
 
@@ -4147,10 +4137,10 @@ public class TestService extends krpc.client.RemoteService {
         /**
          * The static methods of {@link TestClass}, bound to a connection.
          */
-        public static final class Bound {
+        public static class Bound {
             private final krpc.client.Connection connection;
 
-            private Bound(krpc.client.Connection connection) {
+            protected Bound(krpc.client.Connection connection) {
                 this.connection = connection;
             }
 
@@ -4195,68 +4185,12 @@ public class TestService extends krpc.client.RemoteService {
     /**
      * A second class derived from {@link TestService.Shape}.
      */
-    public static class Triangle extends krpc.client.RemoteObject {
+    public static class Triangle extends krpc.client.services.TestService.Shape {
 
         private static final long serialVersionUID = 990254648604566602L;
 
         public Triangle(krpc.client.Connection connection, long id) {
             super(connection, id);
-        }
-
-        /**
-         * A method named after the C++ stream helper of {@link TestService.Circle#area}.
-         */
-        @java.lang.SuppressWarnings({ "unchecked" })
-        @krpc.client.RPCInfo(service = "TestService", procedure = "Triangle_AreaStream", types = _Types.class)
-        public double areaStream()
-        {
-            com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
-                krpc.client.Encoder.encode(this, krpc.client.Types.createClass("TestService", "Triangle"))
-            };
-            krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "Triangle_AreaStream", _args);
-            return (double) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.DOUBLE), this.connection);
-        }
-
-        /**
-         * A description of the shape.
-         */
-        @java.lang.SuppressWarnings({ "unchecked" })
-        @krpc.client.RPCInfo(service = "TestService", procedure = "Triangle_Describe", types = _Types.class)
-        public java.lang.String describe()
-        {
-            com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
-                krpc.client.Encoder.encode(this, krpc.client.Types.createClass("TestService", "Triangle"))
-            };
-            krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "Triangle_Describe", _args);
-            return (java.lang.String) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), this.connection);
-        }
-
-        /**
-         * The name of the shape.
-         */
-        @java.lang.SuppressWarnings({ "unchecked" })
-        @krpc.client.RPCInfo(service = "TestService", procedure = "Triangle_get_Name", types = _Types.class)
-        public java.lang.String getName()
-        {
-            com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
-                krpc.client.Encoder.encode(this, krpc.client.Types.createClass("TestService", "Triangle"))
-            };
-            krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "Triangle_get_Name", _args);
-            return (java.lang.String) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), this.connection);
-        }
-
-        /**
-         * The name of the shape.
-         */
-        @java.lang.SuppressWarnings({ "unchecked" })
-        @krpc.client.RPCInfo(service = "TestService", procedure = "Triangle_set_Name", types = _Types.class)
-        public void setName(java.lang.String value)
-        {
-            com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
-                krpc.client.Encoder.encode(this, krpc.client.Types.createClass("TestService", "Triangle")),
-                krpc.client.Encoder.encode(value, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING))
-            };
-            this.connection.invoke("TestService", "Triangle_set_Name", _args);
         }
     }
 
@@ -4311,7 +4245,6 @@ public class TestService extends krpc.client.RemoteService {
             initTypes1();
             initTypes2();
             initTypes3();
-            initTypes4();
         }
 
         private static void initTypes0() {
@@ -4597,16 +4530,8 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("Bound_static_Make", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("Circle_Area", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.DOUBLE));
             PARAMETER_TYPES.put("Circle_Area", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Circle") });
-            RETURN_TYPES.put("Circle_AreaStream", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.DOUBLE));
-            PARAMETER_TYPES.put("Circle_AreaStream", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Circle") });
-            RETURN_TYPES.put("Circle_Describe", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
-            PARAMETER_TYPES.put("Circle_Describe", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Circle") });
             RETURN_TYPES.put("Circle_DescribeStream", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("Circle_DescribeStream", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Circle") });
-            RETURN_TYPES.put("Circle_get_Name", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
-            PARAMETER_TYPES.put("Circle_get_Name", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Circle") });
-            RETURN_TYPES.put("Circle_set_Name", null);
-            PARAMETER_TYPES.put("Circle_set_Name", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Circle"), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
             RETURN_TYPES.put("Circle_get_Radius", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.DOUBLE));
             PARAMETER_TYPES.put("Circle_get_Radius", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Circle") });
             RETURN_TYPES.put("Circle_set_Radius", null);
@@ -4621,9 +4546,6 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("DeprecatedClass_get_InheritedProperty", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "DeprecatedClass") });
             RETURN_TYPES.put("DeprecatedClass_set_InheritedProperty", null);
             PARAMETER_TYPES.put("DeprecatedClass_set_InheritedProperty", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "DeprecatedClass"), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
-        }
-
-        private static void initTypes3() {
             RETURN_TYPES.put("DeprecatedClass_static_InheritedStaticMethod", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("DeprecatedClass_static_InheritedStaticMethod", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("Names_Bound", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
@@ -4632,6 +4554,9 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("Names_ClassOf", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Names") });
             RETURN_TYPES.put("Names_Float", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
             PARAMETER_TYPES.put("Names_Float", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Names") });
+        }
+
+        private static void initTypes3() {
             RETURN_TYPES.put("Names_HashCode", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
             PARAMETER_TYPES.put("Names_HashCode", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Names") });
             RETURN_TYPES.put("Names_InstanceParameters", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
@@ -4718,17 +4643,6 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("TestClass_static_StaticNullableObject", new krpc.schema.KRPC.Type[] { krpc.client.Types.nullable(krpc.client.Types.createClass("TestService", "TestClass")) });
             RETURN_TYPES.put("TestClass_static_StaticOptionalArguments", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("TestClass_static_StaticOptionalArguments", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), krpc.client.Types.nullable(krpc.client.Types.createClass("TestService", "TestClass")) });
-            RETURN_TYPES.put("Triangle_AreaStream", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.DOUBLE));
-            PARAMETER_TYPES.put("Triangle_AreaStream", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Triangle") });
-            RETURN_TYPES.put("Triangle_Describe", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
-            PARAMETER_TYPES.put("Triangle_Describe", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Triangle") });
-            RETURN_TYPES.put("Triangle_get_Name", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
-            PARAMETER_TYPES.put("Triangle_get_Name", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Triangle") });
-        }
-
-        private static void initTypes4() {
-            RETURN_TYPES.put("Triangle_set_Name", null);
-            PARAMETER_TYPES.put("Triangle_set_Name", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Triangle"), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
         }
 
         public static krpc.schema.KRPC.Type getReturnType(java.lang.String procedure) {

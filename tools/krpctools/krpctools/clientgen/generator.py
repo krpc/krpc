@@ -97,11 +97,6 @@ class Generator(Generic[LanguageT]):
     def parse_documentation(self, documentation):
         raise NotImplementedError
 
-    def generate_file(self, path):
-        content = self.generate()
-        with open(path, "w", encoding="utf8") as fp:
-            fp.write(content)
-
     def generate(self):
         context = self.parse_context(self.generate_context())
         loader = jinja2.FileSystemLoader(searchpath="./")

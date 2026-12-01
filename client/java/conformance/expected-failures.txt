@@ -19,3 +19,5 @@ test_connection.py::test_close_interrupted@localsocket @flaky  # Fails now and t
 test_concurrency.py::test_held_stream_ending @flaky  # Fails now and then: a thread that takes the condition after the first value is stored, but before the dispatcher thread announces it, reads "Stream has no value"
 test_concurrency.py::test_interrupted_wait[stream] @flaky  # Fails now and then, seen only on CI: the interrupted wait does not raise
 test_concurrency.py::test_wait_on_condition_object @flaky  # Fails now and then, seen only on CI: the thread holding the condition is not seen holding it
+test_calls.py::test_deprecated_class_inherited_member  # An inherited member is the base class's member, so only the name of the deprecated class warns
+test_objects.py::test_extension_member_of_a_base_class  # The bundled stubs lack the extension members, which only the server's build holds

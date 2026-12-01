@@ -22,7 +22,7 @@ import krpc.schema.KRPC;
 
 /** A connection to a kRPC server. */
 public class Connection implements AutoCloseable {
-  private static final int PROTOCOL_VERSION = 2;
+  private static final int PROTOCOL_VERSION = 3;
 
   final Session session;
   StreamManager streamManager;

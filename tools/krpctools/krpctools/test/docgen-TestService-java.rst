@@ -991,6 +991,14 @@
 
    A class derived from :type:`Shape`.
 
+   | Base class: :type:`Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Shape`: :meth:`areaStream <Shape.areaStream()>`, :meth:`describe <Shape.describe()>`, :meth:`getName <Shape.getName()>`, :meth:`setName <Shape.setName(String)>`
+
    .. method:: double area()
 
       The area of the circle, whose C++ stream helper is named apart from the method of
@@ -998,30 +1006,10 @@
 
    
 
-   .. method:: double areaStream()
-
-      A method named after the C++ stream helper of :meth:`Circle.area()`.
-
-   
-
-   .. method:: String describe()
-
-      A description of the shape.
-
-   
-
    .. method:: String describeStream()
 
       The description of the circle, named as the C++ stream helper of the method of
       the base class, which is named apart from it.
-
-   
-
-   .. method:: String getName()
-
-   .. method:: void setName(String value)
-
-      The name of the shape.
 
    
 
@@ -1407,6 +1395,8 @@
 
    A base class, for the inheritance requirements.
 
+   | Derived classes: :type:`Circle`, :type:`Triangle`
+
    .. method:: double areaStream()
 
       A method named after the C++ stream helper of :meth:`Circle.area()`.
@@ -1557,25 +1547,13 @@
 
    A second class derived from :type:`Shape`.
 
-   .. method:: double areaStream()
+   | Base class: :type:`Shape`
 
-      A method named after the C++ stream helper of :meth:`Circle.area()`.
+   .. container:: inherited-members
 
-   
+      .. rubric:: Inherited Members
 
-   .. method:: String describe()
-
-      A description of the shape.
-
-   
-
-   .. method:: String getName()
-
-   .. method:: void setName(String value)
-
-      The name of the shape.
-
-   
+      * From :type:`Shape`: :meth:`areaStream <Shape.areaStream()>`, :meth:`describe <Shape.describe()>`, :meth:`getName <Shape.getName()>`, :meth:`setName <Shape.setName(String)>`
 
 
 

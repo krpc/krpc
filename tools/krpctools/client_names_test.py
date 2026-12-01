@@ -62,9 +62,10 @@ def test_csharp_generated_type_names():
 
 
 def test_bound_type_names():
-    # C++, C# and Java nest a class Bound in each class with static methods
-    assert set(cpp.GENERATED_TYPE_NAMES) == set(java.GENERATED_TYPE_NAMES)
-    assert set(java.GENERATED_TYPE_NAMES) <= set(csharp.GENERATED_TYPE_NAMES)
+    # C++, C# and Java nest a class Bound in each class with static methods, and Java a class
+    # Classes in each service
+    assert set(cpp.GENERATED_TYPE_NAMES) | {"Classes"} == set(java.GENERATED_TYPE_NAMES)
+    assert set(cpp.GENERATED_TYPE_NAMES) <= set(csharp.GENERATED_TYPE_NAMES)
     names = strings(array(read("java-decoder"), r"GENERATED_TYPE_NAMES = Set\.of"))
     assert names == set(java.GENERATED_TYPE_NAMES)
 

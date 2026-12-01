@@ -16,9 +16,9 @@ from krpc.utils import lower_camel_case, upper_snake_case
 
 from .language import Language
 
-# The class a class with static methods nests, which a class of the same name cannot hold. A type
-# of this name takes a trailing underscore
-GENERATED_TYPE_NAMES = frozenset(["Bound"])
+# The classes the generated code nests: Bound in a class with static methods, and Classes in a
+# service. A type of one of these names takes a trailing underscore
+GENERATED_TYPE_NAMES = frozenset(["Bound", "Classes"])
 
 
 def type_name(name):

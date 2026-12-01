@@ -274,8 +274,12 @@ public class Encoder {
     return UnsafeByteOperations.unsafeWrap(data);
   }
 
-  static ByteString encodeObject(RemoteObject value) throws IOException {
-    return encodeUint64(RemoteObject.getObjectId(value));
+  /**
+   * An object as an Object message. A client sends the id alone, as the server's object store
+   * holds the class of each object.
+   */
+  static ByteString encodeObject(RemoteObject value) {
+    return KRPC.Object.newBuilder().setId(RemoteObject.getObjectId(value)).build().toByteString();
   }
 
   static ByteString encodeEnum(RemoteEnum value) throws IOException {
