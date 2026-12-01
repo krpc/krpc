@@ -109,12 +109,12 @@ types = [
   ('uint32', 'uint32_t', 'varint', '', None),
   ('uint64', 'uint64_t', 'varint', '', None),
   ('bool',   'bool',     'varint', '', None),
-  ('object', 'krpc_object_t', 'varint', '', None),
   ('enum',   'krpc_enum_t',   'svarint', '', None)
 ]
+# An object is an Object message, whose encode and size functions follow the block
+callback_types = types + [('object', 'krpc_object_t', None, '', None)]
 
 for typ, ctyp, enc, getval, _ in types:
-
   if enc:
     cog.outl("""
 krpc_error_t krpc_encode_""" + typ + """(pb_ostream_t * stream, """ + ctyp + """ value) {
@@ -140,7 +140,7 @@ krpc_error_t krpc_encode_size_""" + typ + """(size_t * size, """ + ctyp + """ va
   return KRPC_OK;
 }""")
 
-for typ, ctyp, enc, _, size in types:
+for typ, ctyp, enc, _, size in callback_types:
   if size:
     cog.outl("""
 bool krpc_encode_callback_""" + typ + """(
@@ -204,12 +204,6 @@ krpc_error_t krpc_encode_bool(pb_ostream_t* stream, bool value) {
   return KRPC_OK;
 }
 
-krpc_error_t krpc_encode_object(pb_ostream_t* stream, krpc_object_t value) {
-  if (!pb_encode_varint(stream, value))
-    KRPC_FAIL_STREAM(ENCODING, "Failed to encode object", stream);
-  return KRPC_OK;
-}
-
 krpc_error_t krpc_encode_enum(pb_ostream_t* stream, krpc_enum_t value) {
   if (!pb_encode_svarint(stream, value))
     KRPC_FAIL_STREAM(ENCODING, "Failed to encode enum", stream);
@@ -247,11 +241,6 @@ krpc_error_t krpc_encode_size_uint64(size_t* size, uint64_t value) {
 }
 
 krpc_error_t krpc_encode_size_bool(size_t* size, bool value) {
-  *size = krpc_varint_size((uint64_t)value);
-  return KRPC_OK;
-}
-
-krpc_error_t krpc_encode_size_object(size_t* size, krpc_object_t value) {
   *size = krpc_varint_size((uint64_t)value);
   return KRPC_OK;
 }
@@ -330,6 +319,16 @@ bool krpc_encode_callback_bool(pb_ostream_t* stream, const pb_field_t* field, vo
   return true;
 }
 
+bool krpc_encode_callback_enum(pb_ostream_t* stream, const pb_field_t* field, void* const* arg) {
+  if (!pb_encode_tag_for_field(stream, field)) KRPC_CALLBACK_RETURN_ERROR("encoding tag for enum");
+  krpc_enum_t* value = (krpc_enum_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_enum(&size, *value));
+  if (!pb_encode_varint(stream, size)) KRPC_CALLBACK_RETURN_ERROR("encoding size for enum");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_enum(stream, *value));
+  return true;
+}
+
 bool krpc_encode_callback_object(pb_ostream_t* stream, const pb_field_t* field, void* const* arg) {
   if (!pb_encode_tag_for_field(stream, field))
     KRPC_CALLBACK_RETURN_ERROR("encoding tag for object");
@@ -340,17 +339,25 @@ bool krpc_encode_callback_object(pb_ostream_t* stream, const pb_field_t* field, 
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_object(stream, *value));
   return true;
 }
-
-bool krpc_encode_callback_enum(pb_ostream_t* stream, const pb_field_t* field, void* const* arg) {
-  if (!pb_encode_tag_for_field(stream, field)) KRPC_CALLBACK_RETURN_ERROR("encoding tag for enum");
-  krpc_enum_t* value = (krpc_enum_t*)(*arg);
-  size_t size;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_enum(&size, *value));
-  if (!pb_encode_varint(stream, size)) KRPC_CALLBACK_RETURN_ERROR("encoding size for enum");
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_enum(stream, *value));
-  return true;
-}
 // [[[end]]]
+
+/* An object as an Object message. A client sends the id alone, as the server's object store
+   holds the class of each object. */
+krpc_error_t krpc_encode_object(pb_ostream_t* stream, krpc_object_t value) {
+  krpc_schema_Object message = krpc_schema_Object_init_zero;
+  message.id = value;
+  if (!pb_encode(stream, krpc_schema_Object_fields, &message))
+    KRPC_FAIL_STREAM(ENCODING, "Failed to encode object", stream);
+  return KRPC_OK;
+}
+
+krpc_error_t krpc_encode_size_object(size_t* size, krpc_object_t value) {
+  krpc_schema_Object message = krpc_schema_Object_init_zero;
+  message.id = value;
+  if (!pb_get_encoded_size(size, krpc_schema_Object_fields, &message))
+    KRPC_FAIL(ENCODING, "Failed to get size of object");
+  return KRPC_OK;
+}
 
 krpc_error_t krpc_encode_string(pb_ostream_t* stream, const char* str) {
   if (str == NULL) KRPC_FAIL(ARGUMENT, "A string is null");

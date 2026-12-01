@@ -71,7 +71,6 @@ types = [
   ('uint32', 'uint32_t', 'varint32', None),
   ('uint64', 'uint64_t', 'varint',   None),
   ('bool',   'bool',     'varint32', 'uint32_t'),
-  ('object', 'krpc_object_t', 'varint',   None),
   ('enum',   'krpc_enum_t',   'svarint', 'int64_t')
 ]
 
@@ -128,12 +127,6 @@ krpc_error_t krpc_decode_bool(pb_istream_t *stream, bool *value) {
   return KRPC_OK;
 }
 
-krpc_error_t krpc_decode_object(pb_istream_t *stream, krpc_object_t *value) {
-  if (!pb_decode_varint(stream, value))
-    KRPC_FAIL_STREAM(ENCODING, "Failed to decode object", stream);
-  return KRPC_OK;
-}
-
 krpc_error_t krpc_decode_enum(pb_istream_t *stream, krpc_enum_t *value) {
   int64_t tmp;
   if (!pb_decode_svarint(stream, &tmp)) KRPC_FAIL_STREAM(ENCODING, "Failed to decode enum", stream);
@@ -142,6 +135,16 @@ krpc_error_t krpc_decode_enum(pb_istream_t *stream, krpc_enum_t *value) {
 }
 
 // [[[end]]]
+
+/* An object is an Object message. C has no classes, so the ids of the object's own class are
+   read and not used. */
+krpc_error_t krpc_decode_object(pb_istream_t *stream, krpc_object_t *value) {
+  krpc_schema_Object message = krpc_schema_Object_init_zero;
+  if (!pb_decode(stream, krpc_schema_Object_fields, &message))
+    KRPC_FAIL_STREAM(ENCODING, "Failed to decode object", stream);
+  *value = message.id;
+  return KRPC_OK;
+}
 
 krpc_error_t krpc_decode_string(pb_istream_t *stream, char **value) {
   uint32_t length;

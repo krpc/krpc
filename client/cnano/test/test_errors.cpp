@@ -68,7 +68,7 @@ class ErrorsTest : public ::testing::Test {
     response.which_content = krpc_schema_Message_connection_response_tag;
     response.content.connection_response = krpc_schema_ConnectionResponse_init_default;
     response.content.connection_response.status = status;
-    response.content.connection_response.protocol_version = 2;
+    response.content.connection_response.protocol_version = 3;
     response.content.connection_response.message.funcs.encode = &krpc_encode_callback_cstring;
     response.content.connection_response.message.arg = const_cast<char*>(message);
     queue(response);

@@ -73,6 +73,12 @@
   where the test is true
 - Compare objects of a class and its base class in server side functions
 
+## client/cnano
+
+- **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
+- **Breaking:** Regenerate the headers of other services, which send an object as an `Object`
+  message
+
 ## tools/krpctools
 
 - List the members a class inherits in docgen, one line per base class with links to their entries

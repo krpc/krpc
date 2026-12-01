@@ -446,8 +446,11 @@ class Testee {
     std::string value(reinterpret_cast<const char*>(data.data), data.size);
     KRPC_FREE_BYTES(data);
     if (command.type().empty()) return result_null();
-    if (is_null && command.type().rfind("nullable ", 0) == 0) return result_null();
-    // A null value has no bytes, which fail to decode at a type that cannot hold null
+    if (is_null) {
+      if (command.type().rfind("nullable ", 0) == 0) return result_null();
+      check(KRPC_FAILED(KRPC_ERROR_ENCODING, "A null value for a type that cannot hold null",
+                        KRPC_NO_CAUSE));
+    }
     return codec(slot_type(command.type())).decode(value);
   }
 

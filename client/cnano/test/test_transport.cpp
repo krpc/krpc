@@ -46,12 +46,12 @@ krpc_connection_t memory_connection(memory_link* link, const krpc_transport_t* t
   return connection;
 }
 
-// A Message holding a connection response with status OK and protocol version 2, framed with
+// A Message holding a connection response with status OK and protocol version 3, framed with
 // its size
-const uint8_t connection_response_ok[] = {0x06, 0x2a, 0x04, 0x08, 0x00, 0x20, 0x02};
+const uint8_t connection_response_ok[] = {0x06, 0x2a, 0x04, 0x08, 0x00, 0x20, 0x03};
 
 // The same with status DENIED
-const uint8_t connection_response_denied[] = {0x06, 0x2a, 0x04, 0x08, 0x05, 0x20, 0x02};
+const uint8_t connection_response_denied[] = {0x06, 0x2a, 0x04, 0x08, 0x05, 0x20, 0x03};
 
 }  // namespace
 

@@ -310,6 +310,8 @@ static inline krpc_error_t krpc_DeprecatedService_Procedure(krpc_connection_t co
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
   if (returnValue) {
+    if (_result.message.is_null)
+      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
     KRPC_CHECK(krpc_decode_string(&_stream, returnValue));
@@ -334,6 +336,8 @@ static inline krpc_error_t krpc_DeprecatedService_StructProcedure(krpc_connectio
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
   if (returnValue) {
+    if (_result.message.is_null)
+      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
     KRPC_CHECK(krpc_decode_DeprecatedService_ServiceStruct(&_stream, returnValue));
@@ -358,6 +362,8 @@ static inline krpc_error_t krpc_DeprecatedService_Property(krpc_connection_t con
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
   if (returnValue) {
+    if (_result.message.is_null)
+      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
     KRPC_CHECK(krpc_decode_string(&_stream, returnValue));
@@ -404,6 +410,8 @@ static inline krpc_error_t krpc_DeprecatedService_ReasonedClass_StaticMethod(krp
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
   if (returnValue) {
+    if (_result.message.is_null)
+      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
     KRPC_CHECK(krpc_decode_string(&_stream, returnValue));
@@ -425,11 +433,13 @@ static inline krpc_error_t krpc_DeprecatedService_ServiceClass_Method(krpc_conne
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
   KRPC_CHECK(krpc_call(&_call, 1973646969, 1036800599, 1, _arguments));
-  KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_uint64, &instance));
+  KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_object, &instance));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
   if (returnValue) {
+    if (_result.message.is_null)
+      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
     KRPC_CHECK(krpc_decode_string(&_stream, returnValue));
@@ -440,7 +450,7 @@ static inline krpc_error_t krpc_DeprecatedService_ServiceClass_Method(krpc_conne
 
 static inline krpc_error_t krpc_DeprecatedService_ServiceClass_Method_call(krpc_schema_ProcedureCall * procedureCall, krpc_DeprecatedService_ServiceClass_t instance) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1973646969, 1036800599, 1));
-  KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_uint64, &instance));
+  KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_object, &instance));
   return KRPC_OK;
 }
 
@@ -455,6 +465,8 @@ static inline krpc_error_t krpc_DeprecatedService_ServiceClass_StaticMethod(krpc
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
   if (returnValue) {
+    if (_result.message.is_null)
+      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
     KRPC_CHECK(krpc_decode_string(&_stream, returnValue));
