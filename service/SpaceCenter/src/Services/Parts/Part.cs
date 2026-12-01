@@ -828,6 +828,10 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The modules for this part.
         /// </summary>
+        /// <remarks>
+        /// A module that a service exposes as a class of its own, such as <c>ScanSat.Scanner</c>,
+        /// is returned as that class.
+        /// </remarks>
         [KRPCProperty]
         public IList<Module> Modules {
             get {
