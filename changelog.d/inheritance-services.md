@@ -1,3 +1,8 @@
+## service/SpaceCenter
+
+- Add the base classes `RoboticServo` and `RoboticPositionServo` for the robotic hinges, pistons,
+  rotation servos and rotors
+
 ## service/Drawing
 
 - Add the base classes `Drawable`, `Path`, `FramedPath`, `SphereShape` and `Marker`

@@ -201,8 +201,10 @@
     <Compile Include="Services\Parts\ResourceHarvester.cs" />
     <Compile Include="Services\Parts\RoboticHinge.cs" />
     <Compile Include="Services\Parts\RoboticPiston.cs" />
+    <Compile Include="Services\Parts\RoboticPositionServo.cs" />
     <Compile Include="Services\Parts\RoboticRotation.cs" />
     <Compile Include="Services\Parts\RoboticRotor.cs" />
+    <Compile Include="Services\Parts\RoboticServo.cs" />
     <Compile Include="Services\Parts\RoboticController.cs" />
     <Compile Include="Services\Parts\RoboticAxis.cs" />
     <Compile Include="Services\Parts\ScienceData.cs" />
