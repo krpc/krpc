@@ -295,8 +295,6 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static Messages.Stream AddFunctionStream (Expression function)
         {
-            if (ReferenceEquals (function, null))
-                throw new ArgumentNullException (nameof (function));
             var functionStream = new FunctionStream (function);
             return new Messages.Stream (Core.Instance.AddStream (CallContext.Client, functionStream));
         }
@@ -313,8 +311,6 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static void CompileFunction (Expression function)
         {
-            if (ReferenceEquals (function, null))
-                throw new ArgumentNullException (nameof (function));
             function.Check ();
             function.Compile ();
         }
@@ -338,8 +334,6 @@ namespace KRPC.Service.KRPC
             [KRPCDefaultValue (typeof (NoArguments))]
             [KRPCNullable (Position.Element)] IList<byte[]> arguments = null)
         {
-            if (ReferenceEquals (function, null))
-                throw new ArgumentNullException (nameof (function));
             function.Check ();
             // Check the value can be sent and the arguments decode before evaluating, so
             // a call that fails has no effects
@@ -384,8 +378,6 @@ namespace KRPC.Service.KRPC
         /// </summary>
         internal static Func<bool> EventCondition (Expression function)
         {
-            if (ReferenceEquals (function, null))
-                throw new ArgumentNullException (nameof (function));
             function.CheckNoParameters ();
             var type = function.HasReturnType ? function.FunctionSpec.Type : typeof (void);
             if (type != typeof (bool))

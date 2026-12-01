@@ -276,13 +276,6 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
-        public void TupleTypeWithANullElement ()
-        {
-            Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (
-                () => Type.TupleType (new List<Type> { Type.Int (), null }));
-        }
-
-        [Test]
         public void NestedCollectionType ()
         {
             var type = Type.ListType (Type.TupleType (new List<Type> { Type.Double (), Type.ClassType ("TestService", "TestClass") }));

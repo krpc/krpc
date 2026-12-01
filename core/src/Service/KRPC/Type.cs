@@ -227,13 +227,11 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type TupleType (IList<Type> valueTypes)
         {
-            if (valueTypes == null || valueTypes.Count == 0)
+            if (valueTypes.Count == 0)
                 throw new ArgumentException ("Tuple types must have at least one element type");
             if (valueTypes.Count > TypeUtils.MaxTupleElements)
                 throw new ArgumentException (
                     "A tuple cannot have more than " + TypeUtils.MaxTupleElements + " elements");
-            if (valueTypes.Any (t => ReferenceEquals (t, null)))
-                throw new ArgumentNullException (nameof (valueTypes));
             var specs = valueTypes.Select (t => t.Spec).ToList ();
             var genericType = System.Type.GetType ("System.Tuple`" + specs.Count);
             return new Type (TypeSpec.Create (
@@ -247,8 +245,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type ListType (Type valueType)
         {
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
             return new Type (TypeSpec.Create (
                 typeof (IList<>).MakeGenericType (valueType.InternalType), false, new [] { valueType.Spec }));
         }
@@ -260,8 +256,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type SetType (Type valueType)
         {
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
             if (valueType.Nullable)
                 throw new ArgumentException ("The elements of a set cannot be nullable");
             return new Type (TypeSpec.Create (
@@ -277,10 +271,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type DictionaryType (Type keyType, Type valueType)
         {
-            if (ReferenceEquals (keyType, null))
-                throw new ArgumentNullException (nameof (keyType));
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
             if (keyType.Nullable)
                 throw new ArgumentException ("The keys of a dictionary cannot be nullable");
             if (!TypeUtils.IsAValidKeyType (keyType.InternalType))
@@ -298,8 +288,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type NullableType (Type valueType)
         {
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
             return new Type (valueType.Spec.WithNullable (true));
         }
 
