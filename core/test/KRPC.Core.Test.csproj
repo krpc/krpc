@@ -50,6 +50,7 @@
     <Compile Include="Service\StdLib\StdLibTest.cs" />
     <Compile Include="StreamUpdateTest.cs" />
     <Compile Include="TickHoldTest.cs" />
+    <Compile Include="UpdateFailureTest.cs" />
     <Compile Include="UpdateEventsTest.cs" />
     <Compile Include="Server\ClientRequestingConnectionArgsTest.cs" />
     <Compile Include="Server\Delimited\ServerTest.cs" />

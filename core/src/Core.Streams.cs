@@ -31,45 +31,48 @@ namespace KRPC
 
             RemoveQueuedStreams (true);
 
-            foreach (var state in clientOrder) {
-                var client = state.Client;
-                var clientStreams = state.Streams.Values;
-                if (clientStreams.Count == 0)
-                    continue;
-                CallContext.Set (client);
-                bool changed = false;
-                foreach (var stream in clientStreams) {
-                    // An exception fails only this stream
-                    try {
-                        stream.Update ();
-                    } catch (System.Exception exn) {
-                        stream.SetError (exn);
-                    }
-                    evaluations++;
-                    changed |= stream.Changed;
-                }
-                if (changed) {
-                    var streamUpdate = state.StreamUpdate;
-                    streamUpdate.Results.Clear ();
+            try {
+                foreach (var state in clientOrder) {
+                    var client = state.Client;
+                    var clientStreams = state.Streams.Values;
+                    if (clientStreams.Count == 0)
+                        continue;
+                    CallContext.Set (client);
+                    bool changed = false;
                     foreach (var stream in clientStreams) {
-                        if (stream.Changed) {
-                            var result = stream.StreamResult;
-                            streamUpdate.Results.Add (result);
-                            if (result.Result.HasError) {
-                                removeStreams [stream.Id] = state;
-                                if (Logger.ShouldLog (Logger.Severity.Debug))
-                                    LogStreamEnded (client, stream.Id, result.Result.Error);
+                        // An exception fails only this stream
+                        try {
+                            stream.Update ();
+                        } catch (System.Exception exn) {
+                            stream.SetError (exn);
+                        }
+                        evaluations++;
+                        changed |= stream.Changed;
+                    }
+                    if (changed) {
+                        var streamUpdate = state.StreamUpdate;
+                        streamUpdate.Results.Clear ();
+                        foreach (var stream in clientStreams) {
+                            if (stream.Changed) {
+                                var result = stream.StreamResult;
+                                streamUpdate.Results.Add (result);
+                                if (result.Result.HasError) {
+                                    removeStreams [stream.Id] = state;
+                                    if (Logger.ShouldLog (Logger.Severity.Debug))
+                                        LogStreamEnded (client, stream.Id, result.Result.Error);
+                                }
                             }
                         }
+                        client.Stream.Write (streamUpdate);
+                        StreamUpdatesSent++;
+                        foreach (var stream in clientStreams)
+                            if (stream.Changed)
+                                stream.Sent ();
                     }
-                    client.Stream.Write (streamUpdate);
-                    StreamUpdatesSent++;
-                    foreach (var stream in clientStreams)
-                        if (stream.Changed)
-                            stream.Sent ();
                 }
+            } finally {
+                CallContext.Clear ();
             }
-            CallContext.Clear ();
             // Streams that ended with an error, logged as they ended
             RemoveQueuedStreams (false);
 

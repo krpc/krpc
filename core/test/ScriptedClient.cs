@@ -50,8 +50,14 @@ namespace KRPC.Test
                 return pending.Dequeue ();
             }
 
+            public int WriteFailures { get; set; }
+
             public void Write (Response value)
             {
+                if (WriteFailures > 0) {
+                    WriteFailures--;
+                    throw new InvalidOperationException ("the write failed");
+                }
                 Written.Add (value);
             }
 
@@ -128,6 +134,14 @@ namespace KRPC.Test
         }
 
         public IList<Response> Written { get { return stream.Written; } }
+
+        /// <summary>
+        /// The number of responses whose write throws, from the next one on.
+        /// </summary>
+        public int WriteFailures {
+            get { return stream.WriteFailures; }
+            set { stream.WriteFailures = value; }
+        }
 
         /// <summary>
         /// The reason the server ended the session with, or null if it has not.

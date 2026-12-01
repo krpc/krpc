@@ -166,6 +166,8 @@ namespace KRPC
             long maxCallWaitTicks = StopwatchExtensions.MicrosecondsToTicks (Configuration.Instance.MaxCallWait);
             ulong rpcsExecuted = 0;
 
+            // Calls left for later by an update that threw
+            rpcContinuations.AddRange (rpcYieldedContinuations);
             rpcYieldedContinuations.Clear ();
             UpdateServers ();
 
@@ -253,8 +255,9 @@ namespace KRPC
             ulong executed = 0;
             rpcExecTimer.Start ();
             executingRPCs = true;
+            int i = 0;
             try {
-                for (int i = 0; i < rpcContinuations.Count; i++) {
+                for (; i < rpcContinuations.Count; i++) {
                     var continuation = rpcContinuations [i];
 
                     // The client disconnected after its request was read
@@ -278,10 +281,14 @@ namespace KRPC
                     executed++;
                 }
             } finally {
+                // After a throw, the call that threw is dropped and the calls after it run in
+                // the next update
+                for (int j = i + 1; j < rpcContinuations.Count; j++)
+                    rpcYieldedContinuations.Add (rpcContinuations [j]);
+                rpcContinuations.Clear ();
                 executingRPCs = false;
                 rpcExecTimer.Stop ();
             }
-            rpcContinuations.Clear ();
             return executed;
         }
 
