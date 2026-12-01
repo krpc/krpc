@@ -91,7 +91,7 @@ namespace KRPC.Service.KRPC
         {
             CheckHasValues (values, nameof (values), "list", "CreateEmptyList");
             CheckNoNullElements (values, "values of a list");
-            CheckEachHasValue (values, "A value of a list");
+            CheckEachHasValue (values, ListValuePosition);
             var valueType = CommonType (values, "values of a list");
             var listType = typeof (List<>).MakeGenericType (valueType);
             var ctor = listType.GetConstructor (new [] { typeof (IEnumerable<>).MakeGenericType (valueType) });
@@ -146,7 +146,7 @@ namespace KRPC.Service.KRPC
             CheckNoNullElements (keys, "keys of a dictionary");
             CheckNoNullElements (values, "values of a dictionary");
             CheckEachHasValue (keys, DictionaryKeyPosition);
-            CheckEachHasValue (values, "A value of a dictionary");
+            CheckEachHasValue (values, DictionaryValuePosition);
             var keyType = NonNullableType (CommonType (keys, "keys of a dictionary"));
             var valueType = CommonType (values, "values of a dictionary");
             if (!TypeUtils.IsAValidKeyType (keyType))
@@ -203,7 +203,7 @@ namespace KRPC.Service.KRPC
 
         static System.Type CommonType (IList<System.Type> types, string what)
         {
-            var common = CommonType (types);
+            var common = FindCommonType (types);
             if (common == null) {
                 // Sorted, so the message does not depend on the order of a set's values
                 var names = types.Select (x => CollectionInterfaceType (x).ToString ())
@@ -220,7 +220,7 @@ namespace KRPC.Service.KRPC
         /// on which types are present: it is nullable wherever any type is, the widest of
         /// a set of numbers, and tuples and collections join position by position.
         /// </summary>
-        static System.Type CommonType (IEnumerable<System.Type> types)
+        static System.Type FindCommonType (IEnumerable<System.Type> types)
         {
             var distinct = types.Select (CollectionInterfaceType).Distinct ().ToList ();
             if (distinct.Count == 1)
@@ -253,7 +253,7 @@ namespace KRPC.Service.KRPC
             var common = new System.Type [definition.GetGenericArguments ().Length];
             for (int i = 0; i < common.Length; i++) {
                 var position = i;
-                common [i] = CommonType (types.Select (x => x.GetGenericArguments () [position]));
+                common [i] = FindCommonType (types.Select (x => x.GetGenericArguments () [position]));
                 if (common [i] == null)
                     return null;
             }
@@ -277,7 +277,9 @@ namespace KRPC.Service.KRPC
                 SpecAs (x, type), element, position));
         }
 
+        const string ListValuePosition = "A value of a list";
         const string SetValuePosition = "A value of a set";
+        const string DictionaryValuePosition = "A value of a dictionary";
         const string DictionaryKeyPosition = "A key of a dictionary";
 
         /// <summary>

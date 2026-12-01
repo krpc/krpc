@@ -1875,7 +1875,7 @@ namespace KRPC.Service.KRPC
             PromoteNullableOperands (ref left, ref right);
             if (left.Type != right.Type) {
                 // Tuples and collections join position by position
-                var common = CommonType (new [] { left.Type, right.Type });
+                var common = FindCommonType (new [] { left.Type, right.Type });
                 if (common != null) {
                     left = Widen (left, common);
                     right = Widen (right, common);

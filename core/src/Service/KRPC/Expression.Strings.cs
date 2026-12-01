@@ -130,7 +130,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringIndexOf (Expression arg, Expression value)
         {
-            return new Expression (OrdinalStringCall ("IndexOf", "StringIndexOf", arg, value));
+            return new Expression (OrdinalStringCall ("IndexOf", nameof (StringIndexOf), arg, value));
         }
 
         /// <summary>
@@ -143,7 +143,7 @@ namespace KRPC.Service.KRPC
         public static Expression StringContains (Expression arg, Expression value)
         {
             return new Expression (LinqExpression.GreaterThanOrEqual (
-                OrdinalStringCall ("IndexOf", "StringContains", arg, value), LinqExpression.Constant (0)));
+                OrdinalStringCall ("IndexOf", nameof (StringContains), arg, value), LinqExpression.Constant (0)));
         }
 
         /// <summary>
@@ -155,7 +155,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringStartsWith (Expression arg, Expression value)
         {
-            return new Expression (OrdinalStringCall ("StartsWith", "StringStartsWith", arg, value));
+            return new Expression (OrdinalStringCall ("StartsWith", nameof (StringStartsWith), arg, value));
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringEndsWith (Expression arg, Expression value)
         {
-            return new Expression (OrdinalStringCall ("EndsWith", "StringEndsWith", arg, value));
+            return new Expression (OrdinalStringCall ("EndsWith", nameof (StringEndsWith), arg, value));
         }
 
         /// <summary>
@@ -204,7 +204,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringTrim (Expression arg)
         {
-            return new Expression (TrimCall ("Trim", arg));
+            return new Expression (TrimCall ("Trim", nameof (StringTrim), arg));
         }
 
         /// <summary>
@@ -215,7 +215,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringTrimStart (Expression arg)
         {
-            return new Expression (TrimCall ("TrimStart", arg));
+            return new Expression (TrimCall ("TrimStart", nameof (StringTrimStart), arg));
         }
 
         /// <summary>
@@ -226,7 +226,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StringTrimEnd (Expression arg)
         {
-            return new Expression (TrimCall ("TrimEnd", arg));
+            return new Expression (TrimCall ("TrimEnd", nameof (StringTrimEnd), arg));
         }
 
         /// <summary>
@@ -325,9 +325,9 @@ namespace KRPC.Service.KRPC
         /// A call of one of the trim methods. Each takes the characters to trim, and
         /// trims white space when given none.
         /// </summary>
-        static LinqExpression TrimCall (string name, Expression arg)
+        static LinqExpression TrimCall (string name, string rpc, Expression arg)
         {
-            var argString = StringOperand (arg, nameof (arg), "The argument of String" + name);
+            var argString = StringOperand (arg, nameof (arg), "The argument of " + rpc);
             var method = typeof (string).GetMethod (name, new [] { typeof (char []) });
             return LinqExpression.Call (
                 argString, method, LinqExpression.Constant (new char [0]));

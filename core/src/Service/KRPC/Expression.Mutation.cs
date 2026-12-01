@@ -34,7 +34,7 @@ namespace KRPC.Service.KRPC
             CheckIsAList (collection);
             var add = typeof (ICollection<>).MakeGenericType (valueType).GetMethod ("Add");
             return new Expression (LinqExpression.Call (
-                collection, add, ConvertTo (value, ElementSpec (collection), "A value of a list")));
+                collection, add, ConvertTo (value, ElementSpec (collection), ListValuePosition)));
         }
 
         /// <summary>
@@ -64,7 +64,7 @@ namespace KRPC.Service.KRPC
                     LinqExpression.Assign (
                         LinqExpression.Property (
                             collection, entry, ConvertTo (index, TypeSpec.Create (types [0]), DictionaryKeyPosition)),
-                        ConvertTo (value, ElementSpec (collection), "A value of a dictionary"))));
+                        ConvertTo (value, ElementSpec (collection), DictionaryValuePosition))));
             }
             if (!IsAList (collection))
                 throw new InvalidOperationException ("Expected a list or a dictionary");
@@ -72,7 +72,7 @@ namespace KRPC.Service.KRPC
             CheckIsAnInt (index, nameof (index));
             return new Expression (LinqExpression.Call (
                 Helper (nameof (ListSetHelper), valueType), collection, index,
-                ConvertTo (value, ElementSpec (collection), "A value of a list")));
+                ConvertTo (value, ElementSpec (collection), ListValuePosition)));
         }
 
         /// <summary>
