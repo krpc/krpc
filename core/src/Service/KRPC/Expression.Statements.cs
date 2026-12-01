@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Reflection;
 using KRPC.Service.Attributes;
 using LinqExpression = System.Linq.Expressions.Expression;
 
@@ -62,11 +63,9 @@ namespace KRPC.Service.KRPC
 
             protected override LinqExpression VisitMethodCall (MethodCallExpression node)
             {
-                var method = node.Method;
-                if (method.DeclaringType == typeof (Expression) &&
-                    method.IsGenericMethod && method.Name == nameof (ReturnMarker))
+                if (IsReturnMarker (node.Method))
                     found.Add (new KeyValuePair<System.Type, TypeSpec> (
-                        method.GetGenericArguments () [0],
+                        node.Method.GetGenericArguments () [0],
                         (TypeSpec)((ConstantExpression)node.Arguments [1]).Value));
                 return base.VisitMethodCall (node);
             }
@@ -309,13 +308,23 @@ namespace KRPC.Service.KRPC
         {
         }
 
+        static readonly MethodInfo BreakMarkerMethod = Helper (nameof (BreakMarker));
+        static readonly MethodInfo ContinueMarkerMethod = Helper (nameof (ContinueMarker));
+        static readonly MethodInfo ReturnMarkerMethod = Helper (nameof (ReturnMarker));
+        static readonly MethodInfo ReturnVoidMarkerMethod = Helper (nameof (ReturnVoidMarker));
+
+        static bool IsReturnMarker (MethodInfo method)
+        {
+            return method.IsGenericMethod && method.GetGenericMethodDefinition () == ReturnMarkerMethod;
+        }
+
         /// <summary>
         /// A break statement, which ends the enclosing loop or <see cref="Switch"/>.
         /// </summary>
         [KRPCMethod]
         public static Expression Break ()
         {
-            return new Expression (LinqExpression.Call (Helper (nameof (BreakMarker))));
+            return new Expression (LinqExpression.Call (BreakMarkerMethod));
         }
 
         /// <summary>
@@ -324,7 +333,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Continue ()
         {
-            return new Expression (LinqExpression.Call (Helper (nameof (ContinueMarker))));
+            return new Expression (LinqExpression.Call (ContinueMarkerMethod));
         }
 
         /// <summary>
@@ -340,7 +349,7 @@ namespace KRPC.Service.KRPC
                 throw new ArgumentException (
                     "A return statement must be given a value. Use ReturnNothing to " +
                     "return from a function that produces none.");
-            var method = Helper (nameof (ReturnMarker), value.Type);
+            var method = ReturnMarkerMethod.MakeGenericMethod (value.Type);
             // The spec rides along as a constant, for the function to join into its result
             return new Expression (LinqExpression.Call (
                 method, value.internalExpression, LinqExpression.Constant (value.Spec)));
@@ -352,7 +361,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ReturnNothing ()
         {
-            return new Expression (LinqExpression.Call (Helper (nameof (ReturnVoidMarker))));
+            return new Expression (LinqExpression.Call (ReturnVoidMarkerMethod));
         }
 
         /// <summary>
@@ -380,21 +389,19 @@ namespace KRPC.Service.KRPC
             protected override LinqExpression VisitMethodCall (MethodCallExpression node)
             {
                 var method = node.Method;
-                if (method.DeclaringType == typeof (Expression)) {
-                    if (breakTarget != null && method.Name == nameof (BreakMarker))
-                        return LinqExpression.Break (breakTarget);
-                    if (continueTarget != null && method.Name == nameof (ContinueMarker))
-                        return LinqExpression.Continue (continueTarget);
-                    // The jump keeps the marker's type, so a return can stand where a value is expected
-                    if (returnTarget != null && method.IsGenericMethod && method.Name == nameof (ReturnMarker))
-                        return LinqExpression.Return (
-                            returnTarget, Widen (Visit (node.Arguments [0]), returnTarget.Type), node.Type);
-                    if (returnTarget != null && method.Name == nameof (ReturnVoidMarker)) {
-                        if (returnTarget.Type != typeof (void))
-                            throw new InvalidOperationException (
-                                "A return statement must have a value in a function that produces a value");
-                        return LinqExpression.Return (returnTarget, typeof (void));
-                    }
+                if (breakTarget != null && method == BreakMarkerMethod)
+                    return LinqExpression.Break (breakTarget);
+                if (continueTarget != null && method == ContinueMarkerMethod)
+                    return LinqExpression.Continue (continueTarget);
+                // The jump keeps the marker's type, so a return can stand where a value is expected
+                if (returnTarget != null && IsReturnMarker (method))
+                    return LinqExpression.Return (
+                        returnTarget, Widen (Visit (node.Arguments [0]), returnTarget.Type), node.Type);
+                if (returnTarget != null && method == ReturnVoidMarkerMethod) {
+                    if (returnTarget.Type != typeof (void))
+                        throw new InvalidOperationException (
+                            "A return statement must have a value in a function that produces a value");
+                    return LinqExpression.Return (returnTarget, typeof (void));
                 }
                 return base.VisitMethodCall (node);
             }
@@ -406,14 +413,12 @@ namespace KRPC.Service.KRPC
             protected override LinqExpression VisitMethodCall (MethodCallExpression node)
             {
                 var method = node.Method;
-                if (method.DeclaringType == typeof (Expression)) {
-                    if (method.Name == nameof (BreakMarker))
-                        throw new InvalidOperationException ("A break statement must be inside a loop or a switch");
-                    if (method.Name == nameof (ContinueMarker))
-                        throw new InvalidOperationException ("A continue statement must be inside a loop");
-                    if (method.Name == nameof (ReturnMarker) || method.Name == nameof (ReturnVoidMarker))
-                        throw new InvalidOperationException ("A return statement must be inside a function");
-                }
+                if (method == BreakMarkerMethod)
+                    throw new InvalidOperationException ("A break statement must be inside a loop or a switch");
+                if (method == ContinueMarkerMethod)
+                    throw new InvalidOperationException ("A continue statement must be inside a loop");
+                if (IsReturnMarker (method) || method == ReturnVoidMarkerMethod)
+                    throw new InvalidOperationException ("A return statement must be inside a function");
                 return base.VisitMethodCall (node);
             }
         }
