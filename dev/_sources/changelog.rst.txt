@@ -64,6 +64,8 @@ Server
 * Fail only the call that throws an exception type left out of its service, in place of the whole request (:issue:`1445`)
 * Fail only the call that throws after waiting for a later update, in place of the whole request (:issue:`1445`)
 * Leave out every copy of a class declared more than once in a service, also when one copy has an invalid ``KRPCProcedureId`` (:issue:`1445`)
+* Fix the error message of an event whose nullable boolean function evaluates to null (:issue:`1447`)
+* Refuse a stream rate that is negative or not a number (:issue:`1447`)
 
 
 SpaceCenter service
@@ -103,6 +105,7 @@ C# client
 ^^^^^^^^^
 
 * Build the client with compiler optimizations, which released builds left off (:issue:`1442`)
+* Keep a stream's rate unchanged when setting it fails (:issue:`1447`)
 
 
 C++ client
@@ -110,6 +113,7 @@ C++ client
 
 * Fix the build with ``KRPC_FETCH_PROTOBUF`` failing with ``utf8_validity.h: No such file or directory`` when protobuf is not installed (:issue:`1396`)
 * Build the library optimized, as a Release build, when CMake is given no build type (:issue:`1442`)
+* Keep a stream's rate unchanged when setting it fails (:issue:`1447`)
 
 
 JavaScript client
@@ -137,6 +141,7 @@ Python client
 * Suffix a service named as a keyword or a member of the connection, such as ``Close``, with an underscore, as ``conn.close_`` (:issue:`1413`)
 * Suffix a type named as a keyword, such as ``None``, or as the connection type of its module, such as ``SpaceCenterConnection``, with an underscore (:issue:`1413`)
 * Leave the client's tests out of the package (:issue:`1443`)
+* Keep a stream's rate unchanged when setting it fails (:issue:`1447`)
 
 
 krpctools

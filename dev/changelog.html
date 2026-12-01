@@ -585,6 +585,8 @@
 <li><p>Fail only the call that throws an exception type left out of its service, in place of the whole request (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
 <li><p>Fail only the call that throws after waiting for a later update, in place of the whole request (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
 <li><p>Leave out every copy of a class declared more than once in a service, also when one copy has an invalid <code class="docutils literal notranslate"><span class="pre">KRPCProcedureId</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Fix the error message of an event whose nullable boolean function evaluates to null (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
+<li><p>Refuse a stream rate that is negative or not a number (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
 </ul>
 </section>
 <section id="spacecenter-service">
@@ -625,6 +627,7 @@
 <h3>C# client<a class="headerlink" href="#c-client" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Build the client with compiler optimizations, which released builds left off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
+<li><p>Keep a stream’s rate unchanged when setting it fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
 </ul>
 </section>
 <section id="id1">
@@ -632,6 +635,7 @@
 <ul class="simple">
 <li><p>Fix the build with <code class="docutils literal notranslate"><span class="pre">KRPC_FETCH_PROTOBUF</span></code> failing with <code class="docutils literal notranslate"><span class="pre">utf8_validity.h:</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory</span></code> when protobuf is not installed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1396">#1396</a>)</p></li>
 <li><p>Build the library optimized, as a Release build, when CMake is given no build type (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
+<li><p>Keep a stream’s rate unchanged when setting it fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
 </ul>
 </section>
 <section id="javascript-client">
@@ -659,6 +663,7 @@
 <li><p>Suffix a service named as a keyword or a member of the connection, such as <code class="docutils literal notranslate"><span class="pre">Close</span></code>, with an underscore, as <code class="docutils literal notranslate"><span class="pre">conn.close_</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
 <li><p>Suffix a type named as a keyword, such as <code class="docutils literal notranslate"><span class="pre">None</span></code>, or as the connection type of its module, such as <code class="docutils literal notranslate"><span class="pre">SpaceCenterConnection</span></code>, with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
 <li><p>Leave the client’s tests out of the package (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1443">#1443</a>)</p></li>
+<li><p>Keep a stream’s rate unchanged when setting it fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
 </ul>
 </section>
 <section id="krpctools">

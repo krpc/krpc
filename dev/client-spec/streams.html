@@ -670,6 +670,11 @@ property on each update, and its value is the client’s null value.</p>
 the rate, and reads it back.</p>
 </dd>
 </dl>
+<dl class="simple" id="spec-streams-rate-refused">
+<dt><code class="docutils literal notranslate"><span class="pre">streams-rate-refused</span> <span class="pre">[streams]</span> <span class="pre">[MUST]</span></code></dt><dd><p>Setting a rate that is negative, or not a number, raises the argument error. The
+stream keeps its rate.</p>
+</dd>
+</dl>
 <dl class="simple" id="spec-streams-rate-takes-effect">
 <dt><code class="docutils literal notranslate"><span class="pre">streams-rate-takes-effect</span> <span class="pre">[streams]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A stream with a rate updates at most that many times a second.</p>
 </dd>

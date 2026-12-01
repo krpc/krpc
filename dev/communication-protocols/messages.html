@@ -1120,7 +1120,8 @@ This keeps the compile time of a large function out of its first run.</p>
 <span id="communication-protocol-set-stream-rate"></span><h3>SetStreamRate<a class="headerlink" href="#setstreamrate" title="Link to this heading">#</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">SetStreamRate</span></code> procedure sets the target update rate of a stream, in hertz. Its arguments
 are the identifier of the stream and the rate, as a <code class="docutils literal notranslate"><span class="pre">float</span></code>. A rate of zero, the default, updates
-the stream on every physics tick.</p>
+the stream on every physics tick. A negative rate, or one that is not a number, fails with an
+<code class="docutils literal notranslate"><span class="pre">ArgumentException</span></code> and leaves the stream’s rate unchanged.</p>
 </section>
 <section id="removestream">
 <span id="communication-protocol-remove-stream"></span><h3>RemoveStream<a class="headerlink" href="#removestream" title="Link to this heading">#</a></h3>
