@@ -328,11 +328,10 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateEmptyList (Type valueType)
         {
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
-            var listType = typeof (List<>).MakeGenericType (valueType.InternalType);
-            var list = AsCollectionInterface (LinqExpression.New (listType.GetConstructor (System.Type.EmptyTypes)));
-            return new Expression (list, SpecWith (list.Type, valueType.Spec));
+            var listType = global::KRPC.Service.KRPC.Type.ListType (valueType);
+            var list = AsCollectionInterface (LinqExpression.New (
+                typeof (List<>).MakeGenericType (valueType.InternalType).GetConstructor (System.Type.EmptyTypes)));
+            return new Expression (list, listType.Spec);
         }
 
         /// <summary>
@@ -344,12 +343,9 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateEmptySet (Type valueType)
         {
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
-            if (valueType.Nullable)
-                throw new ArgumentException ("The elements of a set cannot be nullable");
+            var setType = global::KRPC.Service.KRPC.Type.SetType (valueType);
             var set = SetOfCall (valueType.InternalType, LinqExpression.NewArrayInit (valueType.InternalType));
-            return new Expression (set, SpecWith (set.Type, valueType.Spec));
+            return new Expression (set, setType.Spec);
         }
 
         /// <summary>
@@ -362,20 +358,11 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateEmptyDictionary (Type keyType, Type valueType)
         {
-            if (ReferenceEquals (keyType, null))
-                throw new ArgumentNullException (nameof (keyType));
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
-            if (keyType.Nullable)
-                throw new ArgumentException ("The keys of a dictionary cannot be nullable");
-            if (!TypeUtils.IsAValidKeyType (keyType.InternalType))
-                throw new ArgumentException (
-                    keyType.InternalType + " is not a valid dictionary key type");
-            var dictionaryType = typeof (Dictionary<,>).MakeGenericType (
-                keyType.InternalType, valueType.InternalType);
-            var dictionary = AsCollectionInterface (
-                LinqExpression.New (dictionaryType.GetConstructor (System.Type.EmptyTypes)));
-            return new Expression (dictionary, SpecWith (dictionary.Type, null, valueType.Spec));
+            var dictionaryType = global::KRPC.Service.KRPC.Type.DictionaryType (keyType, valueType);
+            var dictionary = AsCollectionInterface (LinqExpression.New (
+                typeof (Dictionary<,>).MakeGenericType (keyType.InternalType, valueType.InternalType)
+                    .GetConstructor (System.Type.EmptyTypes)));
+            return new Expression (dictionary, dictionaryType.Spec);
         }
 
         /// <summary>
