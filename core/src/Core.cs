@@ -195,40 +195,17 @@ namespace KRPC
 
         /// <summary>
         /// The settings a server runs with, its own and those every server shares, for a log
-        /// line. The shared settings are named as in the settings file.
+        /// line.
         /// </summary>
         internal static string SettingsText (Server.Server server)
         {
-            var config = Configuration.Instance;
             var text = new StringBuilder ();
             text.Append ("protocol = ").Append (server.Protocol);
             text.Append (", address = ").Append (server.Address);
-            // The serial line parameters, which the address leaves out
-            var messageServer = server.InnerServer as Server.Message.Server;
-            var serial = messageServer != null ? messageServer.InnerServer as Server.SerialIO.ByteServer : null;
-            if (serial != null) {
-                text.Append (", serialio_baud_rate = ").Append (serial.BaudRate.ToString (CultureInfo.InvariantCulture));
-                text.Append (", serialio_data_bits = ").Append (serial.DataBits.ToString (CultureInfo.InvariantCulture));
-                text.Append (", serialio_parity = ").Append (serial.Parity);
-                text.Append (", serialio_stop_bits = ").Append (serial.StopBits);
-                text.Append (", serialio_flow_control = ").Append (serial.FlowControl);
-            }
-            var http = server.InnerServer as Server.HTTP.Server;
-            if (http != null)
-                text.Append (", http_allowed_origins = ").Append (http.AllowedOrigins);
-            var websockets = server.InnerServer as Server.WebSockets.Server;
-            if (websockets != null)
-                text.Append (", ws_allowed_origins = ").Append (websockets.AllowedOrigins);
-            text.Append (", logLevel = ").Append (Logger.Level);
-            text.Append (", autoStartServers = ").Append (config.AutoStartServers);
-            text.Append (", autoAcceptConnections = ").Append (config.AutoAcceptConnections);
-            text.Append (", pauseServerWithGame = ").Append (config.PauseServerWithGame);
-            text.Append (", verboseErrors = ").Append (config.VerboseErrors);
-            text.Append (", adaptiveRateControl = ").Append (config.AdaptiveRateControl);
-            text.Append (", targetFrameRate = ").Append (config.TargetFrameRate.ToString (CultureInfo.InvariantCulture));
-            text.Append (", maxTimePerFrame = ").Append (config.MaxTimePerFrame.ToString (CultureInfo.InvariantCulture));
-            text.Append (", maxCallWait = ").Append (config.MaxCallWait.ToString (CultureInfo.InvariantCulture));
-            text.Append (", tickHoldTimeout = ").Append (config.TickHoldTimeout.ToString (CultureInfo.InvariantCulture));
+            var settings = server.InnerServer as ISettingsText;
+            if (settings != null)
+                settings.AppendSettings (text);
+            Configuration.Instance.AppendSettings (text);
             return text.ToString ();
         }
 

@@ -22,11 +22,11 @@ namespace KRPC.Server.SerialIO
         public const string ProtocolId = "ProtocolBuffersOverSerialIO";
 
         const string PortKey = "serialio_port";
-        const string BaudRateKey = "serialio_baud_rate";
-        const string DataBitsKey = "serialio_data_bits";
-        const string ParityKey = "serialio_parity";
-        const string StopBitsKey = "serialio_stop_bits";
-        const string FlowControlKey = "serialio_flow_control";
+        internal const string BaudRateKey = "serialio_baud_rate";
+        internal const string DataBitsKey = "serialio_data_bits";
+        internal const string ParityKey = "serialio_parity";
+        internal const string StopBitsKey = "serialio_stop_bits";
+        internal const string FlowControlKey = "serialio_flow_control";
 
         IList<Setting> settings;
 

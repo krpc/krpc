@@ -17,7 +17,7 @@ namespace KRPC.Server.HTTP
     /// A server that takes calls as HTTP requests with JSON bodies. All of them are calls on
     /// one client, the session, which lasts while the server runs.
     /// </summary>
-    public sealed class Server : IMessageServer
+    public sealed class Server : IMessageServer, ISettingsText
     {
         /// <summary>
         /// Raised once the server has started.
@@ -171,6 +171,11 @@ namespace KRPC.Server.HTTP
         /// </summary>
         internal AllowedOrigins AllowedOrigins {
             get { return allowedOrigins; }
+        }
+
+        void ISettingsText.AppendSettings (StringBuilder text)
+        {
+            TCP.PortProtocol.AppendOrigins (text, Protocol.SettingsPrefix, allowedOrigins);
         }
 
         /// <summary>

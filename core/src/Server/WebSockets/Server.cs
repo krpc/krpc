@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace KRPC.Server.WebSockets
 {
     /// <summary>
@@ -24,6 +26,14 @@ namespace KRPC.Server.WebSockets
         /// </summary>
         public override string Address {
             get { return "ws://" + base.Address; }
+        }
+
+        /// <summary>
+        /// Append the allowed origins.
+        /// </summary>
+        public override void AppendSettings (StringBuilder text)
+        {
+            TCP.PortProtocol.AppendOrigins (text, Protocol.SettingsPrefix, AllowedOrigins);
         }
 
         internal override Message.Connection CreateConnection (IClient<IByteStream> client)

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Net;
+using System.Text;
 
 namespace KRPC.Server.TCP
 {
@@ -26,11 +27,28 @@ namespace KRPC.Server.TCP
                 Setting.Port (prefix + "port", defaultPort)
             };
             if (defaultOrigins != null) {
-                originsKey = prefix + "allowed_origins";
+                originsKey = OriginsKey (prefix);
                 settings.Add (Setting.Text (
                     originsKey, "Origins", defaultOrigins, 1024, KRPC.Server.AllowedOrigins.IsValid,
                     "Origins must be \"*\", or a comma-separated list of \"localhost\" and origins such as \"http://example.com:8080\""));
             }
+        }
+
+        /// <summary>
+        /// The key of the origins setting of a protocol with the given setting key prefix.
+        /// </summary>
+        internal static string OriginsKey (string settingsPrefix)
+        {
+            return settingsPrefix + "allowed_origins";
+        }
+
+        /// <summary>
+        /// Append the origins setting of a protocol with the given setting key prefix to a
+        /// settings log line.
+        /// </summary>
+        internal static void AppendOrigins (StringBuilder text, string settingsPrefix, AllowedOrigins origins)
+        {
+            text.Append (", ").Append (OriginsKey (settingsPrefix)).Append (" = ").Append (origins);
         }
 
         /// <inheritdoc/>

@@ -1,5 +1,7 @@
 using System;
+using System.Globalization;
 using System.IO;
+using System.Text;
 #if NET
 using System.IO.Ports;
 #else
@@ -12,7 +14,7 @@ namespace KRPC.Server.SerialIO
     /// <summary>
     /// Byte server implementation over serial I/O.
     /// </summary>
-    sealed class ByteServer : ByteServerBase
+    sealed class ByteServer : ByteServerBase, ISettingsText
     {
         readonly string address;
         BufferedPort port;
@@ -150,6 +152,18 @@ namespace KRPC.Server.SerialIO
         /// Flow control, either none or RTS/CTS.
         /// </summary>
         public Handshake FlowControl { get; private set; }
+
+        /// <summary>
+        /// Append the serial line parameters, which the address leaves out.
+        /// </summary>
+        public void AppendSettings (StringBuilder text)
+        {
+            text.Append (", ").Append (Protocol.BaudRateKey).Append (" = ").Append (BaudRate.ToString (CultureInfo.InvariantCulture));
+            text.Append (", ").Append (Protocol.DataBitsKey).Append (" = ").Append (DataBits.ToString (CultureInfo.InvariantCulture));
+            text.Append (", ").Append (Protocol.ParityKey).Append (" = ").Append (Parity);
+            text.Append (", ").Append (Protocol.StopBitsKey).Append (" = ").Append (StopBits);
+            text.Append (", ").Append (Protocol.FlowControlKey).Append (" = ").Append (FlowControl);
+        }
 
         /// <summary>
         /// Information about the server.
