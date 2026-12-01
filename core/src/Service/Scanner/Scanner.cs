@@ -91,6 +91,7 @@ namespace KRPC.Service.Scanner
 
             var classes = ClassesByType (signatures);
             SetSubclassAvailability (signatures, classes);
+            RunClassChecks (classes, errors);
 
             if (!signatures.ContainsKey ("KRPC"))
                 throw new ServiceException ("KRPC service could not be found");
@@ -291,6 +292,39 @@ namespace KRPC.Service.Scanner
                     pending.Push (next);
             }
             return false;
+        }
+
+        /// <summary>
+        /// Run each <see cref="ClassCheck"/> over the classes that loaded, and report its errors.
+        /// </summary>
+        internal static void RunClassChecks (IDictionary<Type, ClassSignature> classes, IList<ScanError> errors)
+        {
+            var types = classes.Keys.ToList ().AsReadOnly ();
+            foreach (var checkType in Reflection.GetSubclasses<ClassCheck> ()) {
+                List<KeyValuePair<Type, string>> checkErrors;
+                // A check is code of another assembly, so any exception it throws is its error
+                try {
+                    var create = Accessor.Constructor<Func<ClassCheck>> (checkType);
+                    if (create == null)
+                        throw new InvalidOperationException ("it has no constructor taking no arguments");
+                    checkErrors = create ().Check (types).ToList ();
+                } catch (Exception exn) {
+                    HandleError (errors, null, "Class check " + checkType + " failed: " + exn.Message);
+                    continue;
+                }
+                foreach (var error in checkErrors) {
+                    // A check error leaves out no member, so it names no service
+                    string place;
+                    ClassSignature cls;
+                    if (error.Key == null)
+                        place = "Class check " + checkType;
+                    else if (classes.TryGetValue (error.Key, out cls))
+                        place = "Class " + cls.FullyQualifiedName;
+                    else
+                        place = "Class " + error.Key;
+                    HandleError (errors, null, place + ": " + error.Value);
+                }
+            }
         }
 
         /// <summary>

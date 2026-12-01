@@ -180,6 +180,7 @@
     <Compile Include="Service\Attributes\RequiresModAttribute.cs" />
     <Compile Include="Service\AttributeUtils.cs" />
     <Compile Include="Service\CallContext.cs" />
+    <Compile Include="Service\ClassCheck.cs" />
     <Compile Include="Service\DocumentationException.cs" />
     <Compile Include="Service\DocumentationExtensions.cs" />
     <Compile Include="Service\DocumentationUtils.cs" />
