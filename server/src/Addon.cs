@@ -106,12 +106,9 @@ namespace KRPC
         /// </summary>
         void StartServer (Server.Server server)
         {
-            try {
-                server.Start ();
-            } catch (ServerException exn) {
-                Utils.Logger.WriteLine ("Failed to start server '" + server.Name + "': " + exn.Message, Utils.Logger.Severity.Error);
+            var exn = core.Start (server);
+            if (exn != null)
                 mainWindow.Errors [server.Id] = new [] { exn.Message };
-            }
         }
 
         void InitUI ()

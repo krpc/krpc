@@ -236,29 +236,47 @@ namespace KRPC
         }
 
         /// <summary>
+        /// Start a server, logging a failure. Returns the exception the server failed with, or
+        /// null if it started.
+        /// </summary>
+        public ServerException Start (Server.Server server)
+        {
+            try {
+                server.Start ();
+                return null;
+            } catch (ServerException exn) {
+                Logger.WriteLine (StartFailureText (server, exn), Logger.Severity.Error);
+                return exn;
+            }
+        }
+
+        static string StartFailureText (Server.Server server, ServerException exn)
+        {
+            return "Failed to start server '" + server.Name + "': " + exn.Message;
+        }
+
+        /// <summary>
         /// Start every server that is not running.
         /// </summary>
         /// <remarks>
         /// A server that fails to start leaves the others to start. Throws a
         /// <see cref="ServerException"/> naming each failed server, once every server has been tried.
         /// </remarks>
-        public void StartAll ()
+        internal void StartAll ()
         {
-            var failures = new List<KeyValuePair<Server.Server, ServerException>> ();
+            var failures = new List<string> ();
+            ServerException first = null;
             foreach (var server in Servers) {
                 if (server.Running)
                     continue;
-                try {
-                    server.Start ();
-                } catch (ServerException exn) {
-                    failures.Add (new KeyValuePair<Server.Server, ServerException> (server, exn));
-                }
+                var exn = Start (server);
+                if (exn == null)
+                    continue;
+                failures.Add (StartFailureText (server, exn));
+                first = first ?? exn;
             }
-            if (failures.Count == 0)
-                return;
-            var message = string.Join (
-                "; ", failures.Select (x => "Failed to start server '" + x.Key.Name + "': " + x.Value.Message).ToArray ());
-            throw new ServerException (message, failures [0].Value);
+            if (first != null)
+                throw new ServerException (string.Join ("; ", failures.ToArray ()), first);
         }
 
         /// <summary>

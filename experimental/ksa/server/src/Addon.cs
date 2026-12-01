@@ -225,12 +225,9 @@ namespace KRPC.KSA
         /// </summary>
         internal void StartServer (Server.Server server)
         {
-            try {
-                server.Start ();
-            } catch (ServerException e) {
-                Logger.WriteLine ("Failed to start server '" + server.Name + "': " + e.Message, Logger.Severity.Error);
-                ServerErrors (server.Id).Add (e.Message);
-            }
+            var exn = core.Start (server);
+            if (exn != null)
+                ServerErrors (server.Id).Add (exn.Message);
         }
 
         /// <summary>
