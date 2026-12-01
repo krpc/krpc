@@ -7,6 +7,7 @@ using System.Linq.Expressions;
 using System.Reflection;
 using KRPC.Service.Attributes;
 using KRPC.Service.Messages;
+using KRPC.Utils;
 using LinqExpression = System.Linq.Expressions.Expression;
 
 namespace KRPC.Service.KRPC
@@ -130,7 +131,7 @@ namespace KRPC.Service.KRPC
             if (valueSpec == null || target == null)
                 return value;
             var atTop = topLevel && valueSpec.Nullable && !target.Nullable && !value.Type.IsValueType;
-            var nested = !ContainedNoMoreNullable (valueSpec, target);
+            var nested = !valueSpec.ContainsNoMoreNullableThan (target);
             if (nested && target.Kind == TypeKind.Unknown && TypeSpec.SequenceElementType (value.Type) != null)
                 return SequenceWithNoNulls (value, target, position);
             if (nested)
@@ -172,17 +173,6 @@ namespace KRPC.Service.KRPC
             return typeof (Enumerable).GetMethods ()
                 .Single (x => x.Name == "Select" && x.GetParameters () [1].ParameterType.GetGenericArguments ().Length == 2)
                 .MakeGenericMethod (source, result);
-        }
-
-        static bool ContainedNoMoreNullable (TypeSpec valueSpec, TypeSpec target)
-        {
-            if (valueSpec.Types.Count != target.Types.Count)
-                return true;
-            for (int i = 0; i < valueSpec.Types.Count; i++) {
-                if (!valueSpec.Types [i].IsNoMoreNullableThan (target.Types [i]))
-                    return false;
-            }
-            return true;
         }
 
         /// <summary>
@@ -540,13 +530,9 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static Expression Constant (System.Type type, object value)
         {
-            var key = Tuple.Create (type, KeyOfConstant (value));
-            Expression constant;
-            if (!constants.TryGetValue (key, out constant)) {
-                constant = new Expression (LinqExpression.Constant (value, type));
-                constants [key] = constant;
-            }
-            return constant;
+            return constants.GetOrAdd (
+                Tuple.Create (type, KeyOfConstant (value)),
+                x => new Expression (LinqExpression.Constant (value, type)));
         }
 
         /// <summary>
@@ -662,6 +648,15 @@ namespace KRPC.Service.KRPC
         static System.Type NullableValueType (System.Type type)
         {
             return Nullable.GetUnderlyingType (type);
+        }
+
+        /// <summary>
+        /// The type of the value a nullable value type holds, or the given type for any
+        /// other type.
+        /// </summary>
+        static System.Type NonNullableType (System.Type type)
+        {
+            return NullableValueType (type) ?? type;
         }
 
         /// <summary>
@@ -902,13 +897,9 @@ namespace KRPC.Service.KRPC
         {
             if (ReferenceEquals (type, null))
                 throw new ArgumentNullException (nameof (type));
-            var spec = type.Spec.WithNullable (true);
-            Expression constant;
-            if (!nullConstants.TryGetValue (spec, out constant)) {
-                constant = new Expression (LinqExpression.Constant (null, spec.DeclaredType), spec);
-                nullConstants [spec] = constant;
-            }
-            return constant;
+            return nullConstants.GetOrAdd (
+                type.Spec.WithNullable (true),
+                x => new Expression (LinqExpression.Constant (null, x.DeclaredType), x));
         }
 
         /// <summary>
@@ -1314,10 +1305,10 @@ namespace KRPC.Service.KRPC
                 return expr;
             // A nullable value-type parameter is declared as its underlying type, and
             // takes a nullable value as it is
-            if (parameter.Spec.Nullable && Nullable.GetUnderlyingType (expr.Type) == type)
+            if (parameter.Spec.Nullable && NullableValueType (expr.Type) == type)
                 return expr;
             // A nullable number widens to a nullable parameter with its null kept
-            var underlying = Nullable.GetUnderlyingType (expr.Type);
+            var underlying = NullableValueType (expr.Type);
             if (parameter.Spec.Nullable && underlying != null &&
                 IsNumericType (underlying) && IsNumericType (type) &&
                 FindCommonNumericType (underlying, type) == type)
@@ -1400,7 +1391,7 @@ namespace KRPC.Service.KRPC
             var type1 = right.Type;
             var related = type0.IsAssignableFrom (type1) || type1.IsAssignableFrom (type0);
             // A nullable structure has no equality operator to lift
-            if (type0 == type1 && TypeUtils.IsAStructType (Nullable.GetUnderlyingType (type0) ?? type0))
+            if (type0 == type1 && TypeUtils.IsAStructType (NonNullableType (type0)))
                 return CallValueEquals (left, right);
             if (type0.IsValueType || type1.IsValueType || type0 == typeof (string) ||
                 type1 == typeof (string)) {
@@ -1421,8 +1412,8 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static bool AreComparable (System.Type type0, System.Type type1)
         {
-            type0 = CollectionInterfaceType (NullableValueType (type0) ?? type0);
-            type1 = CollectionInterfaceType (NullableValueType (type1) ?? type1);
+            type0 = CollectionInterfaceType (NonNullableType (type0));
+            type1 = CollectionInterfaceType (NonNullableType (type1));
             if (type0.IsAssignableFrom (type1) || type1.IsAssignableFrom (type0) ||
                 (IsNumericType (type0) && IsNumericType (type1)))
                 return true;
@@ -1601,32 +1592,32 @@ namespace KRPC.Service.KRPC
                 return value.GetHashCode ();
             var bytes = value as byte[];
             if (bytes != null)
-                return CombineHashes (bytes.Select (x => (int)x));
+                return CombineHashes (bytes.Length, bytes.Select (x => (int)x));
             var dictionary = value as IDictionary;
             if (dictionary != null)
                 return CombineUnorderedHashes (dictionary.Cast<DictionaryEntry> ().Select (
-                    x => CombineHashes (new [] { ValueHash (x.Key), ValueHash (x.Value) })));
+                    x => Hash.Of (ValueHash (x.Key)).And (ValueHash (x.Value)).Value));
             if (TypeUtils.IsASetCollectionType (type))
                 return CombineUnorderedHashes (((IEnumerable)value).Cast<object> ().Select (ValueHash));
             var list = value as IList;
             if (list != null)
-                return CombineHashes (list.Cast<object> ().Select (ValueHash));
+                return CombineHashes (list.Count, list.Cast<object> ().Select (ValueHash));
             if (TypeUtils.IsATupleCollectionType (type))
                 return ((IStructuralEquatable)value).GetHashCode (ValueComparer<object>.Instance);
-            if (TypeUtils.IsAStructType (type))
-                return CombineHashes (TypeUtils.GetStructFields (type).Select (
-                    field => ValueHash (field.GetValue (value, null))));
+            if (TypeUtils.IsAStructType (type)) {
+                var fields = TypeUtils.GetStructFields (type);
+                return CombineHashes (fields.Count, fields.Select (field => ValueHash (field.GetValue (value, null))));
+            }
             return value.GetHashCode ();
         }
 
-        static int CombineHashes (IEnumerable<int> hashes)
+        // The count, then the hashes of a sequence's values in order, folded into one
+        static int CombineHashes (int count, IEnumerable<int> hashes)
         {
-            unchecked {
-                var hash = 17;
-                foreach (var x in hashes)
-                    hash = hash * 31 + x;
-                return hash;
-            }
+            var hash = Hash.Of (count);
+            foreach (var x in hashes)
+                hash = hash.And (x);
+            return hash;
         }
 
         // Each hash counts once, as a set can hold two values that are equal here
@@ -1674,7 +1665,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         internal static IEqualityComparer<T> ValuesComparer<T> ()
         {
-            var type = Nullable.GetUnderlyingType (typeof (T)) ?? typeof (T);
+            var type = NonNullableType (typeof (T));
             if (type == typeof (string) || (type.IsValueType && !TypeUtils.IsAStructType (type)))
                 return EqualityComparer<T>.Default;
             return ValueComparer<T>.Instance;
@@ -2326,7 +2317,7 @@ namespace KRPC.Service.KRPC
             // A nullable position takes a plain or nullable value that widens to it
             var nullableValueType = NullableValueType (type);
             if (nullableValueType != null && expression.Type != type) {
-                var valueType = NullableValueType (expression.Type) ?? expression.Type;
+                var valueType = NonNullableType (expression.Type);
                 if (valueType == nullableValueType)
                     return LinqExpression.Convert (expression, type);
                 if (IsNumericType (valueType) && IsNumericType (nullableValueType)) {
@@ -2337,7 +2328,7 @@ namespace KRPC.Service.KRPC
                     return LinqExpression.Convert (expression, type);
                 }
             }
-            if (type.IsValueType && Nullable.GetUnderlyingType (type) == null)
+            if (type.IsValueType && nullableValueType == null)
                 expression = UnwrapNullable (expression, position);
             if (expression.Type != type &&
                 TypeUtils.IsATupleCollectionType (expression.Type) &&
@@ -2447,8 +2438,8 @@ namespace KRPC.Service.KRPC
 
         static bool HasNullableValueTypeWhereNotNullable (System.Type from, System.Type to)
         {
-            from = CollectionInterfaceType (NullableValueType (from) ?? from);
-            to = CollectionInterfaceType (NullableValueType (to) ?? to);
+            from = CollectionInterfaceType (NonNullableType (from));
+            to = CollectionInterfaceType (NonNullableType (to));
             if (!IsAJoinableType (from) || !IsAJoinableType (to))
                 return false;
             var fromArguments = from.GetGenericArguments ();

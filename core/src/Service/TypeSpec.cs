@@ -238,8 +238,15 @@ namespace KRPC.Service
         /// </summary>
         internal bool IsNoMoreNullableThan (TypeSpec other)
         {
-            if (Nullable && !other.Nullable)
-                return false;
+            return (!Nullable || other.Nullable) && ContainsNoMoreNullableThan (other);
+        }
+
+        /// <summary>
+        /// Whether no position inside this spec is nullable that is not nullable in the given
+        /// one. The specs themselves can differ.
+        /// </summary>
+        internal bool ContainsNoMoreNullableThan (TypeSpec other)
+        {
             if (types.Length != other.types.Length)
                 return true;
             for (int i = 0; i < types.Length; i++) {

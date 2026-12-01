@@ -281,15 +281,6 @@ namespace KRPC.Service.KRPC
         const string DictionaryKeyPosition = "A key of a dictionary";
 
         /// <summary>
-        /// The given type, or the value type a nullable value type holds. A set's values and
-        /// a dictionary's keys cannot be null.
-        /// </summary>
-        static System.Type NonNullableType (System.Type type)
-        {
-            return NullableValueType (type) ?? type;
-        }
-
-        /// <summary>
         /// The value a nullable value type holds, when going to a position of the given type
         /// that cannot hold null. Throws when evaluated if the value is null.
         /// </summary>

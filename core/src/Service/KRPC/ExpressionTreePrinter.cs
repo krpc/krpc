@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
+using KRPC.Utils;
 using LinqExpression = System.Linq.Expressions.Expression;
 
 namespace KRPC.Service.KRPC
@@ -260,32 +261,24 @@ namespace KRPC.Service.KRPC
 
             string ParameterRepr (ParameterExpression parameter)
             {
-                int id;
-                if (!parameterIds.TryGetValue (parameter, out id)) {
-                    id = parameterIds.Count;
-                    parameterIds [parameter] = id;
-                }
-                return NameRepr (parameter.Name ?? "param") + "#" + id;
+                return NameRepr (parameter.Name ?? "param") + "#" + IdOf (parameterIds, parameter);
             }
 
             string StateRepr (Expression.IStateBox state)
             {
-                int id;
-                if (!stateIds.TryGetValue (state, out id)) {
-                    id = stateIds.Count;
-                    stateIds [state] = id;
-                }
-                return NameRepr (state.Name) + "#" + id;
+                return NameRepr (state.Name) + "#" + IdOf (stateIds, state);
             }
 
             string LabelRepr (LabelTarget target)
             {
-                int id;
-                if (!labelIds.TryGetValue (target, out id)) {
-                    id = labelIds.Count;
-                    labelIds [target] = id;
-                }
-                return NameRepr (string.IsNullOrEmpty (target.Name) ? "label" : target.Name) + "#" + id;
+                return NameRepr (string.IsNullOrEmpty (target.Name) ? "label" : target.Name) + "#" +
+                    IdOf (labelIds, target);
+            }
+
+            // Numbers the keys in order of first appearance
+            static int IdOf<T> (Dictionary<T, int> ids, T key)
+            {
+                return ids.GetOrAdd (key, x => ids.Count);
             }
 
             // A name that is not an identifier is quoted, so a dump reads one way

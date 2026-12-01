@@ -6,6 +6,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 using KRPC.Service.Attributes;
+using KRPC.Utils;
 using LinqExpression = System.Linq.Expressions.Expression;
 
 namespace KRPC.Service.KRPC
@@ -269,7 +270,7 @@ namespace KRPC.Service.KRPC
         static LinqExpression AggregateCall (string name, Expression arg)
         {
             var element = GetEnumerableValueType (arg);
-            var number = Nullable.GetUnderlyingType (element) ?? element;
+            var number = NonNullableType (element);
             if (name == "Sum" && integerTypes.Contains (number)) {
                 var total = LinqExpression.Parameter (element, "total");
                 var value = LinqExpression.Parameter (element, "value");
@@ -830,15 +831,8 @@ namespace KRPC.Service.KRPC
             IEnumerable<TSource> source, Func<TSource, TKey> selector)
         {
             var groups = new Dictionary<TKey, IList<TSource>> ();
-            foreach (var value in source) {
-                var key = selector (value);
-                IList<TSource> group;
-                if (!groups.TryGetValue (key, out group)) {
-                    group = new List<TSource> ();
-                    groups [key] = group;
-                }
-                group.Add (value);
-            }
+            foreach (var value in source)
+                groups.GetOrAdd (selector (value), x => new List<TSource> ()).Add (value);
             return groups;
         }
 
