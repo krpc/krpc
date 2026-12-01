@@ -129,19 +129,18 @@ namespace KRPC.Service.KRPC
         /// throws for a null. Position describes where the value is going, for the error.
         /// </summary>
         static LinqExpression CheckNulls (
-            LinqExpression value, TypeSpec valueSpec, TypeSpec target, string position,
-            bool topLevel = true)
+            LinqExpression value, TypeSpec valueSpec, TypeSpec target, string position)
         {
             if (valueSpec == null || target == null)
                 return value;
-            var atTop = topLevel && valueSpec.Nullable && !target.Nullable && !value.Type.IsValueType;
+            var atTop = valueSpec.Nullable && !target.Nullable && !value.Type.IsValueType;
             var nested = !valueSpec.ContainsNoMoreNullableThan (target);
             if (nested && target.Kind == TypeKind.Unknown && TypeSpec.SequenceElementType (value.Type) != null)
                 return SequenceWithNoNulls (value, target, position);
             if (nested)
                 return LinqExpression.Call (
                     Helper (nameof (NoNulls), value.Type),
-                    value, LinqExpression.Constant (topLevel ? target : target.WithNullable (true)),
+                    value, LinqExpression.Constant (target),
                     LinqExpression.Constant (position));
             if (atTop)
                 return LinqExpression.Call (
@@ -1057,9 +1056,9 @@ namespace KRPC.Service.KRPC
                         CheckArgumentValue (procedure, parameter, null);
                     var converted = ConvertArgumentExpression (argument, parameter, procedure, i);
                     converted = CheckNulls (
-                        converted, SpecAs (argument, converted.Type), parameter.Spec,
+                        converted, SpecAs (argument, converted.Type), parameter.Spec.WithNullable (true),
                         "The argument for parameter " + parameter.Name + " of " +
-                        procedure.FullyQualifiedName, false);
+                        procedure.FullyQualifiedName);
                     exprValues [i] = CheckNotNull (converted, parameter, procedure, i);
                 } else if (isSupplied [i]) {
                     CheckArgumentValue (procedure, parameter, suppliedValues [i]);
