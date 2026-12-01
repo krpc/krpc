@@ -139,6 +139,14 @@ namespace KRPC.Test
         }
 
         [Test]
+        public void TooFewCallsHaveNoCallRateLimit ()
+        {
+            var core = Core.Instance;
+            core.ClearStats ();
+            Assert.AreEqual (CallRateLimit.None, core.CallRateLimit);
+        }
+
+        [Test]
         public void TheObjectStoreOutlivesAServerThatStops ()
         {
             var core = Core.Instance;

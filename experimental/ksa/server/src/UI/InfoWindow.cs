@@ -12,10 +12,6 @@ namespace KRPC.KSA.UI
     sealed class InfoWindow : ConsoleWindow
     {
         const string NoValueText = "-";
-        // The share of frames the budget stops the server in, past which the budget is the limit
-        const float BudgetBoundShare = 0.5f;
-        // The share of the target frame rate below which the game is slow
-        const float SlowFrameRateShare = 0.95f;
         // Seconds between updates of the values, so that they can be read
         const double UpdateInterval = 0.2;
 
@@ -48,7 +44,7 @@ namespace KRPC.KSA.UI
 
             ConsoleWidgets.RegionHeader ("Calls");
             DrawInfo ("Call rate", Count (core.RPCRate) + " calls/s");
-            DrawInfo ("Limited by", Limit (config));
+            DrawInfo ("Limited by", Limit (core.CallRateLimit));
             var turnaround = core.MedianTurnaround;
             DrawInfo ("Median turnaround", turnaround > 0 ? Milliseconds (turnaround) : NoValueText);
             DrawInfo ("Deferred calls", Count (core.DeferredCalls));
@@ -83,19 +79,20 @@ namespace KRPC.KSA.UI
             return rate + " (target " + config.TargetFrameRate.ToString (CultureInfo.CurrentCulture) + ")";
         }
 
-        // What holds the call rate down, by the causes the server performance guide lists
-        string Limit (Configuration config)
+        static string Limit (CallRateLimit limit)
         {
-            if (core.RPCRate < 1)
-                return NoValueText;
-            if (config.AdaptiveRateControl && core.BudgetAtFloor &&
-                core.FrameRate < config.TargetFrameRate * SlowFrameRateShare)
+            switch (limit) {
+            case CallRateLimit.SlowGame:
                 return "Slow game";
-            if (core.BudgetBoundShare > BudgetBoundShare)
+            case CallRateLimit.Budget:
                 return "Budget";
-            if (core.MedianTurnaround * 1e6f > config.MaxCallWait)
+            case CallRateLimit.MaxCallWait:
                 return "Max. call wait";
-            return "Client";
+            case CallRateLimit.Client:
+                return "Client";
+            default:
+                return NoValueText;
+            }
         }
 
         // A time in seconds, shown in milliseconds

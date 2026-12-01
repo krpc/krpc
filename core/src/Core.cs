@@ -410,7 +410,7 @@ namespace KRPC
         /// <summary>
         /// The share of recent frames in which the budget stopped the server, from 0 to 1.
         /// </summary>
-        public float BudgetBoundShare {
+        internal float BudgetBoundShare {
             get { return budgetBoundShare.Value; }
         }
 
@@ -431,6 +431,30 @@ namespace KRPC
         }
 
         readonly List<long> turnarounds = new List<long> ();
+
+        // The share of frames the budget stops the server in, past which the budget is the limit
+        const float budgetBoundLimit = 0.5f;
+        // The share of the target frame rate below which the game is slow
+        const float slowFrameRateShare = 0.95f;
+
+        /// <summary>
+        /// What holds the call rate down.
+        /// </summary>
+        public CallRateLimit CallRateLimit {
+            get {
+                var config = Configuration.Instance;
+                if (RPCRate < 1)
+                    return CallRateLimit.None;
+                if (config.AdaptiveRateControl && BudgetAtFloor &&
+                    FrameRate < config.TargetFrameRate * slowFrameRateShare)
+                    return CallRateLimit.SlowGame;
+                if (BudgetBoundShare > budgetBoundLimit)
+                    return CallRateLimit.Budget;
+                if (MedianTurnaround * 1e6f > config.MaxCallWait)
+                    return CallRateLimit.MaxCallWait;
+                return CallRateLimit.Client;
+            }
+        }
 
         /// <summary>
         /// Number of calls left for the next update, because the update ran out of time or
@@ -611,7 +635,7 @@ namespace KRPC
         /// <summary>
         /// Whether the budget per frame is at its floor, 1 ms or the max time per frame if lower.
         /// </summary>
-        public bool BudgetAtFloor {
+        internal bool BudgetAtFloor {
             get {
                 ConfigureBudget ();
                 return frameBudget.AtFloor;

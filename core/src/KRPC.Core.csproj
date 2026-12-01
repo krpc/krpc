@@ -48,6 +48,7 @@
     <Compile Include="..\InternalsVisibleTo.cs">
       <Link>InternalsVisibleTo.cs</Link>
     </Compile>
+    <Compile Include="CallRateLimit.cs" />
     <Compile Include="Configuration.cs" />
     <Compile Include="Core.cs" />
     <Compile Include="Mods\Field.cs" />
