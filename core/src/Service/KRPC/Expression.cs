@@ -1003,104 +1003,21 @@ namespace KRPC.Service.KRPC
         {
             if (ReferenceEquals (call, null))
                 throw new ArgumentNullException (nameof (call));
-            var services = Services.Instance;
-            var procedure = services.GetProcedureSignature(call);
-            // The KRPC service builds and runs functions, and manages the client's streams
-            if (services.GetServiceSignature (call).Name == "KRPC")
-                throw new InvalidOperationException (
-                    "A function cannot call " + procedure.FullyQualifiedName +
-                    ", as procedures of the KRPC service cannot be called from a function");
-            // Creating an event or a stream adds a stream to the client, and a function
-            // can be evaluated while the server iterates over the client's streams
-            if (procedure.HasReturnType &&
-                (procedure.ReturnSpec.Kind == TypeKind.Stream || procedure.ReturnSpec.Kind == TypeKind.Event))
-                throw new InvalidOperationException (
-                    "A function cannot call " + procedure.FullyQualifiedName +
-                    ", as it returns a value of type " + procedure.ReturnSpec.Type.Name +
-                    ", which adds a stream to the client");
-            if (procedure.HasReturnType && TypeUtils.IsAMessageType (procedure.ReturnSpec.Type))
-                throw new InvalidOperationException (
-                    "A function cannot call " + procedure.FullyQualifiedName +
-                    ", as it returns a protocol buffer message of type " + procedure.ReturnSpec.Type.Name);
-
-            var parameters = procedure.Parameters;
-            var numParameters = parameters.Count;
-            var suppliedValues = new object [numParameters];
-            var isSupplied = new bool [numParameters];
-            foreach (var argument in call.Arguments) {
-                suppliedValues [argument.Position] = argument.Value;
-                isSupplied [argument.Position] = true;
-            }
-
-            if (args != null) {
-                foreach (var position in args.Keys) {
-                    if (position < 0 || position >= numParameters)
-                        throw new ArgumentException (
-                            "Argument position " + position + " out of range" +
-                            " for " + procedure.FullyQualifiedName);
-                }
-            }
-
-            // For each parameter, the argument is either an expression or a
-            // constant value known when the expression is created
-            var constValues = new object [numParameters];
-            var exprValues = new LinqExpression [numParameters];
-            for (int i = 0; i < numParameters; i++) {
-                var parameter = parameters [i];
-                Expression argument;
-                if (args != null && args.TryGetValue (i, out argument) &&
-                    !ReferenceEquals (argument, null)) {
-                    // A null constant for a parameter that cannot be null fails when the function is built
-                    var constant = ((LinqExpression)argument) as ConstantExpression;
-                    if (constant != null && constant.Value == null)
-                        CheckArgumentValue (procedure, parameter, null);
-                    var converted = ConvertArgumentExpression (argument, parameter, procedure, i);
-                    converted = CheckNulls (
-                        converted, SpecAs (argument, converted.Type), parameter.Spec.WithNullable (true),
-                        "The argument for parameter " + parameter.Name + " of " +
-                        procedure.FullyQualifiedName);
-                    exprValues [i] = CheckNotNull (converted, parameter, procedure, i);
-                } else if (isSupplied [i]) {
-                    CheckArgumentValue (procedure, parameter, suppliedValues [i]);
-                    constValues [i] = suppliedValues [i];
-                } else if (parameter.HasDefaultValue) {
-                    constValues [i] = parameter.DefaultValue;
-                } else {
-                    throw new ArgumentException (Services.MissingArgumentMessage (procedure, parameter));
-                }
-            }
+            var procedure = CallableProcedure (call);
+            var values = Arguments (call, args, procedure);
+            var hasInstance = procedure.Handler.HasInstance;
+            var instanceExpr = hasInstance ? values [0] : null;
+            var arguments = hasInstance ? values.Skip (1).ToArray () : values;
 
             // Invoke the procedure's method directly, with typed arguments, so the
             // arguments stay unboxed and the JIT can inline the method. The game
             // scene and null return value checks match those made for ordinary RPCs
-            var hasInstance = procedure.Handler.HasInstance;
-            var method = procedure.Handler.Method;
-            var firstArgument = hasInstance ? 1 : 0;
-            var methodParameters = method.GetParameters ();
-            var arguments = new LinqExpression [numParameters - firstArgument];
-            for (int i = firstArgument; i < numParameters; i++) {
-                // A nullable value-type parameter is declared as its underlying type T,
-                // so build the argument as the method's own Nullable<T> parameter type
-                var parameterType = methodParameters [i - firstArgument].ParameterType;
-                var expr = exprValues [i];
-                if (expr == null)
-                    arguments [i - firstArgument] =
-                        LinqExpression.Constant (constValues [i], parameterType);
-                else
-                    arguments [i - firstArgument] = expr.Type == parameterType
-                        ? expr : LinqExpression.Convert (expr, parameterType);
-            }
-            LinqExpression instanceExpr = null;
-            if (hasInstance)
-                instanceExpr = exprValues [0] ??
-                    LinqExpression.Constant (constValues [0], parameters [0].Spec.Type);
-
             var procedureExpr = LinqExpression.Constant (procedure);
             var availableCheck = LinqExpression.Call (
                 typeof (Services).GetMethod (nameof (Services.CheckExpressionAvailable)),
                 procedureExpr);
 
-            var callExpr = LinqExpression.Call (instanceExpr, method, arguments);
+            var callExpr = LinqExpression.Call (instanceExpr, procedure.Handler.Method, arguments);
 
             if (!procedure.HasReturnType)
                 return new Expression (LinqExpression.Block (typeof (void), availableCheck, callExpr));
@@ -1125,6 +1042,107 @@ namespace KRPC.Service.KRPC
                 LinqExpression.Assign (returnValue, callExpr),
                 returnValueCheck,
                 CopyOfResult (returnValue, procedure.ReturnSpec)), returnSpec);
+        }
+
+        /// <summary>
+        /// The procedure a call names. Throws an exception if a function cannot call it.
+        /// </summary>
+        static Scanner.ProcedureSignature CallableProcedure (ProcedureCall call)
+        {
+            var services = Services.Instance;
+            var procedure = services.GetProcedureSignature(call);
+            // The KRPC service builds and runs functions, and manages the client's streams
+            if (services.GetServiceSignature (call).Name == "KRPC")
+                throw new InvalidOperationException (
+                    "A function cannot call " + procedure.FullyQualifiedName +
+                    ", as procedures of the KRPC service cannot be called from a function");
+            // Creating an event or a stream adds a stream to the client, and a function
+            // can be evaluated while the server iterates over the client's streams
+            if (procedure.HasReturnType &&
+                (procedure.ReturnSpec.Kind == TypeKind.Stream || procedure.ReturnSpec.Kind == TypeKind.Event))
+                throw new InvalidOperationException (
+                    "A function cannot call " + procedure.FullyQualifiedName +
+                    ", as it returns a value of type " + procedure.ReturnSpec.Type.Name +
+                    ", which adds a stream to the client");
+            if (procedure.HasReturnType && TypeUtils.IsAMessageType (procedure.ReturnSpec.Type))
+                throw new InvalidOperationException (
+                    "A function cannot call " + procedure.FullyQualifiedName +
+                    ", as it returns a protocol buffer message of type " + procedure.ReturnSpec.Type.Name);
+            return procedure;
+        }
+
+        /// <summary>
+        /// The arguments of a call to the procedure's method, typed as its parameters, after
+        /// the instance of a class member. Each is an expression, or a constant value known
+        /// when the expression is created.
+        /// </summary>
+        static LinqExpression[] Arguments (
+            ProcedureCall call, IDictionary<int, Expression> args, Scanner.ProcedureSignature procedure)
+        {
+            var parameters = procedure.Parameters;
+            var numParameters = parameters.Count;
+            var suppliedValues = new object [numParameters];
+            var isSupplied = new bool [numParameters];
+            foreach (var argument in call.Arguments) {
+                suppliedValues [argument.Position] = argument.Value;
+                isSupplied [argument.Position] = true;
+            }
+
+            if (args != null) {
+                foreach (var position in args.Keys) {
+                    if (position < 0 || position >= numParameters)
+                        throw new ArgumentException (
+                            "Argument position " + position + " out of range" +
+                            " for " + procedure.FullyQualifiedName);
+                }
+            }
+
+            var firstArgument = procedure.Handler.HasInstance ? 1 : 0;
+            var methodParameters = procedure.Handler.Method.GetParameters ();
+            var values = new LinqExpression [numParameters];
+            for (int i = 0; i < numParameters; i++) {
+                var parameter = parameters [i];
+                var isInstance = i < firstArgument;
+                // A nullable value-type parameter is declared as its underlying type T,
+                // so build the argument as the method's own Nullable<T> parameter type
+                var type = isInstance ? parameter.Spec.Type : methodParameters [i - firstArgument].ParameterType;
+                LinqExpression value;
+                if (args != null && args.TryGetValue (i, out var argument) &&
+                    !ReferenceEquals (argument, null)) {
+                    value = ArgumentExpression (argument, parameter, procedure, i);
+                    if (!isInstance && value.Type != type)
+                        value = LinqExpression.Convert (value, type);
+                } else if (isSupplied [i]) {
+                    CheckArgumentValue (procedure, parameter, suppliedValues [i]);
+                    value = LinqExpression.Constant (suppliedValues [i], type);
+                } else if (parameter.HasDefaultValue) {
+                    value = LinqExpression.Constant (parameter.DefaultValue, type);
+                } else {
+                    throw new ArgumentException (Services.MissingArgumentMessage (procedure, parameter));
+                }
+                values [i] = value;
+            }
+            return values;
+        }
+
+        /// <summary>
+        /// An argument given as an expression, converted to the parameter's type and checked
+        /// for nulls the parameter does not allow.
+        /// </summary>
+        static LinqExpression ArgumentExpression (
+            Expression argument, Scanner.ParameterSignature parameter,
+            Scanner.ProcedureSignature procedure, int position)
+        {
+            // A null constant for a parameter that cannot be null fails when the function is built
+            var constant = ((LinqExpression)argument) as ConstantExpression;
+            if (constant != null && constant.Value == null)
+                CheckArgumentValue (procedure, parameter, null);
+            var converted = ConvertArgumentExpression (argument, parameter, procedure, position);
+            converted = CheckNulls (
+                converted, SpecAs (argument, converted.Type), parameter.Spec.WithNullable (true),
+                "The argument for parameter " + parameter.Name + " of " +
+                procedure.FullyQualifiedName);
+            return CheckNotNull (converted, parameter, procedure, position);
         }
 
         /// <summary>
