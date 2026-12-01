@@ -137,12 +137,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type ClassType (string service, string name)
         {
-            var serviceSignature = Services.Instance.GetServiceSignature (service);
-            ClassSignature cls;
-            if (!serviceSignature.Classes.TryGetValue (name, out cls))
-                throw new ArgumentException (
-                    "Class \"" + name + "\" not found in service \"" + service + "\"");
-            return new Type (cls.UnderlyingType);
+            return new Type (Services.Instance.GetTypeSignature (
+                service, name, "Class", x => x.Classes).UnderlyingType);
         }
 
         /// <summary>
@@ -164,12 +160,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type StructType (string service, string name)
         {
-            var serviceSignature = Services.Instance.GetServiceSignature (service);
-            StructSignature str;
-            if (!serviceSignature.Structs.TryGetValue (name, out str))
-                throw new ArgumentException (
-                    "Structure \"" + name + "\" not found in service \"" + service + "\"");
-            return new Type (str.UnderlyingType);
+            return new Type (Services.Instance.GetTypeSignature (
+                service, name, "Structure", x => x.Structs).UnderlyingType);
         }
 
         /// <summary>
@@ -180,12 +172,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type ClassTypeById (uint serviceId, uint classId)
         {
-            var service = Services.Instance.GetServiceSignature (serviceId);
-            var cls = service.Classes.Values.FirstOrDefault (x => x.Id == classId);
-            if (cls == null)
-                throw new ArgumentException (
-                    "Class with id " + classId + " not found in service \"" + service.Name + "\"");
-            return new Type (cls.UnderlyingType);
+            return new Type (Services.Instance.GetTypeSignature (
+                serviceId, classId, "Class", x => x.Classes).UnderlyingType);
         }
 
         /// <summary>
@@ -207,12 +195,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type StructTypeById (uint serviceId, uint structId)
         {
-            var service = Services.Instance.GetServiceSignature (serviceId);
-            var str = service.Structs.Values.FirstOrDefault (x => x.Id == structId);
-            if (str == null)
-                throw new ArgumentException (
-                    "Structure with id " + structId + " not found in service \"" + service.Name + "\"");
-            return new Type (str.UnderlyingType);
+            return new Type (Services.Instance.GetTypeSignature (
+                serviceId, structId, "Structure", x => x.Structs).UnderlyingType);
         }
 
         /// <summary>
@@ -394,22 +378,14 @@ namespace KRPC.Service.KRPC
 
         internal static EnumerationSignature GetEnumeration (string service, string name)
         {
-            EnumerationSignature enumeration;
-            if (!Services.Instance.GetServiceSignature (service).Enumerations.TryGetValue (name, out enumeration))
-                throw new ArgumentException (
-                    "Enumeration \"" + name + "\" not found in service \"" + service + "\"");
-            return enumeration;
+            return Services.Instance.GetTypeSignature (
+                service, name, "Enumeration", x => x.Enumerations);
         }
 
         internal static EnumerationSignature GetEnumeration (uint serviceId, uint enumerationId)
         {
-            var service = Services.Instance.GetServiceSignature (serviceId);
-            var enumeration = service.Enumerations.Values.FirstOrDefault (x => x.Id == enumerationId);
-            if (enumeration == null)
-                throw new ArgumentException (
-                    "Enumeration with id " + enumerationId + " not found in service \"" +
-                    service.Name + "\"");
-            return enumeration;
+            return Services.Instance.GetTypeSignature (
+                serviceId, enumerationId, "Enumeration", x => x.Enumerations);
         }
     }
 }
