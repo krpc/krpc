@@ -34,7 +34,7 @@ namespace KRPC.SpaceCenter.Services.Parts
             parachuteRef = ModuleRef.ForType<ModuleParachute> (internalPart);
             var realChuteModule = internalPart.Module ("RealChuteModule");
             if (realChuteModule != null)
-                realChute = new Module(part, realChuteModule);
+                realChute = Module.Create (part, realChuteModule);
             if (parachuteRef.Find (internalPart) == null && realChute == null)
                 throw new ArgumentException ("Part is not a parachute");
         }

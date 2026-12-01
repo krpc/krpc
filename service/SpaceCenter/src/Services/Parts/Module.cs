@@ -21,7 +21,15 @@ namespace KRPC.SpaceCenter.Services.Parts
     {
         ModuleRef reference;
 
-        internal Module (Part part, PartModule partModule)
+        /// <summary>
+        /// The object for a module of the part.
+        /// </summary>
+        internal static Module Create (Part part, PartModule partModule)
+        {
+            return new Module (part, partModule);
+        }
+
+        Module (Part part, PartModule partModule)
         {
             Part = part;
             reference = ModuleRef.ForModule (partModule);

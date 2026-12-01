@@ -250,7 +250,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         PartField MenuField (string name)
         {
             var module = RealAntennaModule;
-            return new PartField (new Module (Part, module), module.Fields [name]);
+            return new PartField (Module.Create (Part, module), module.Fields [name]);
         }
 
         /// <summary>

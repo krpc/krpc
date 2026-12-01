@@ -833,7 +833,7 @@ namespace KRPC.SpaceCenter.Services.Parts
             get {
                 IList<Module> modules = new List<Module> ();
                 foreach (PartModule partModule in InternalPart.Modules)
-                    modules.Add (new Module (this, partModule));
+                    modules.Add (Module.Create (this, partModule));
                 return modules;
             }
         }

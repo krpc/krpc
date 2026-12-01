@@ -30,9 +30,9 @@ namespace KRPC.SpaceCenter.Services.Parts
             Part = part;
             var internalPart = part.InternalPart;
             if (internalPart.HasModule<ModuleProceduralFairing>())
-                fairing = new Module(part, internalPart.Module<ModuleProceduralFairing>());
+                fairing = Module.Create (part, internalPart.Module<ModuleProceduralFairing> ());
             if (internalPart.HasModule("ProceduralFairingDecoupler"))
-                proceduralFairing = new Module(part, internalPart.Module("ProceduralFairingDecoupler"));
+                proceduralFairing = Module.Create (part, internalPart.Module ("ProceduralFairingDecoupler"));
             if (fairing == null && proceduralFairing == null)
                 throw new ArgumentException ("Part is not a fairing");
         }
