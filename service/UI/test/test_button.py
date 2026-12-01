@@ -22,6 +22,21 @@ class TestButton(TestCase):
         button.remove()
         self.assertRaises(self.destroyed, button.remove)
 
+    def test_base_classes(self):
+        button = self.canvas.add_button("Foo")
+        self.assertIsInstance(button, self.conn.ui.Control)
+        self.assertIsInstance(button, self.conn.ui.Object)
+        self.assertIsInstance(self.canvas, self.conn.ui.Container)
+        button.remove()
+
+    def test_base_class_members(self):
+        # A member of a base class, called through the base class on a button
+        button = self.canvas.add_button("Foo")
+        self.conn.ui.Object.visible.__set__(button, False)
+        self.assertFalse(button.visible)
+        self.conn.ui.Object.remove(button)
+        self.assertRaises(self.destroyed, button.remove)
+
     def test_the_label_cannot_be_removed_on_its_own(self):
         # The label is part of the button, so it goes when the button goes.
         button = self.canvas.add_button("Foo")

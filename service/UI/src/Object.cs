@@ -8,8 +8,9 @@ using ObjectDestroyedException = KRPC.Service.KRPC.ObjectDestroyedException;
 namespace KRPC.UI
 {
     /// <summary>
-    /// Abstract base class for all UI objects.
+    /// The base class of canvases, panels, controls, text, images, scroll views and toggle groups.
     /// </summary>
+    [KRPCClass (Service = "UI")]
     public abstract class Object : Equatable<Object>, IGameObjectState
     {
         /// <summary>
