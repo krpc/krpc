@@ -216,6 +216,10 @@ to add functionality to the kRPC server.
    static method cannot share its name with a static method of a base class. An extension member
    of a base class cannot share its name with a member of a derived class.
 
+   ``KRPC.Utils.Equatable`` objects are equal only when they have the same runtime class. An
+   object of a derived class and one of its base class for the same game object are then separate
+   objects in the clients.
+
 .. cs:attribute:: KRPCMethod (bool Nullable = false, KRPC.Service.GameScene GameScene = KRPC.Service.GameScene.Inherit, uint Id = 0)
 
    :parameters:

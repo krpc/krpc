@@ -6,12 +6,22 @@ namespace KRPC.Utils
     /// Abstract base class for equatable objects.
     /// Provides implementations of comparison operators.
     /// </summary>
+    /// <remarks>
+    /// Objects are equal only when they have the same runtime type, so a derived class's object is
+    /// a separate object from one of its base class with the same identity.
+    /// </remarks>
     public abstract class Equatable<T> : IEquatable<T> where T : class
     {
         /// <summary>
         /// Returns true if the objects are equal.
         /// </summary>
         public abstract bool Equals (T other);
+
+        // Collections compare through the interface, so it checks the runtime type as Equals (object) does
+        bool IEquatable<T>.Equals (T other)
+        {
+            return Equals ((object)other);
+        }
 
         /// <summary>
         /// Hash the object.
@@ -27,8 +37,7 @@ namespace KRPC.Utils
                 return true;
             if (ReferenceEquals (obj, null))
                 return false;
-            var typedObj = obj as T;
-            return typedObj != null && Equals (typedObj);
+            return obj.GetType () == GetType () && Equals ((T)obj);
         }
 
         /// <summary>

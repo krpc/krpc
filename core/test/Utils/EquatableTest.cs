@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using NUnit.Framework;
 
 namespace KRPC.Test.Utils
@@ -19,6 +21,33 @@ namespace KRPC.Test.Utils
         public sealed override int GetHashCode ()
         {
             return Key.GetHashCode ();
+        }
+    }
+
+    class BaseEquatable : KRPC.Utils.Equatable<BaseEquatable>
+    {
+        public readonly string Key;
+
+        public BaseEquatable (string key)
+        {
+            Key = key;
+        }
+
+        public sealed override bool Equals (BaseEquatable other)
+        {
+            return Key == other.Key;
+        }
+
+        public sealed override int GetHashCode ()
+        {
+            return Key.GetHashCode ();
+        }
+    }
+
+    sealed class DerivedEquatable : BaseEquatable
+    {
+        public DerivedEquatable (string key) : base (key)
+        {
         }
     }
 
@@ -73,6 +102,21 @@ namespace KRPC.Test.Utils
             Assert.False (null == obj1);
             Assert.True (obj1 != null);
             Assert.True (null != obj1);
+        }
+
+        [Test]
+        public void DerivedClass ()
+        {
+            var baseObj = new BaseEquatable ("foo");
+            var derivedObj = new DerivedEquatable ("foo");
+            Assert.False (baseObj.Equals ((object)derivedObj));
+            Assert.False (derivedObj.Equals ((object)baseObj));
+            Assert.False (baseObj == derivedObj);
+            Assert.True (baseObj != derivedObj);
+            Assert.True (derivedObj == new DerivedEquatable ("foo"));
+            Assert.False (((IEquatable<BaseEquatable>)baseObj).Equals (derivedObj));
+            Assert.False (EqualityComparer<BaseEquatable>.Default.Equals (baseObj, derivedObj));
+            Assert.False (new HashSet<BaseEquatable> { baseObj }.Contains (derivedObj));
         }
     }
 }
