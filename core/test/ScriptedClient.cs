@@ -162,8 +162,7 @@ namespace KRPC.Test
             Connected = false;
         }
 
-        // The round robin scheduler and the set of clients already being served both
-        // compare clients, so identity has to come from the identifier.
+        // Core compares clients, so identity comes from the identifier
         public bool Equals (IClient<IMessageStream> other)
         {
             return other != null && Guid == other.Guid;

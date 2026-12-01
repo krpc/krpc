@@ -13,9 +13,8 @@ using KRPC.Utils;
 namespace KRPC
 {
     /// <summary>
-    /// The kRPC core, which manages the execution of remote procedures,
-    /// bridging the gap between servers and services. Also stores the configuration.
-    /// This class is a singleton. The instance can be obtained via the <see cref="Instance"/> property.
+    /// The kRPC core, which executes the calls the servers receive and updates the streams.
+    /// A singleton, obtained from <see cref="Instance"/>.
     /// </summary>
     public sealed class Core
     {
@@ -40,20 +39,13 @@ namespace KRPC
         // above this one was never issued
         ulong nextStreamId = 0;
 
-        /// <summary>
-        /// The client holding the game on the current tick, and the timestamp its hold runs
-        /// out at. One client at a time: what a hold offers is that nothing else happens,
-        /// which two clients cannot both be given.
-        /// </summary>
+        // The client holding the game on the current tick, and the timestamp its hold runs
+        // out at. One client at a time, as a hold means no other client's calls run
         IClient<IMessageStream> tickHoldClient;
         long tickHoldDeadline;
 
-        /// <summary>
-        /// Whether the update is executing calls a client made. A hold only means anything
-        /// while it is: a call made by a stream or an event runs after the update has finished
-        /// with the calls, so a hold taken there would be found in force by the next update
-        /// with no client waiting to release it, and be taken again before that one ended too.
-        /// </summary>
+        // Whether the update is executing calls a client made. A stream or an event runs after
+        // the calls, so a hold taken there would outlast the update
         bool executingRPCs;
 
         static Core instance;
@@ -132,7 +124,6 @@ namespace KRPC
                 cachedStreamUpdates.Remove (client);
             }
             clients.Remove (client.Guid);
-            // A client that goes away while holding the tick does not get to keep holding it.
             if (HoldsTick (client))
                 ReleaseTickHold ();
             clientOrder.Remove (client);
@@ -298,7 +289,7 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Stop all servers.
+        /// Whether any server is running.
         /// </summary>
         public bool AnyRunning { get; private set; }
 
@@ -330,14 +321,14 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Get the total number of bytes read from the network.
+        /// Bytes read from the network per second.
         /// </summary>
         public float BytesReadRate {
             get { return bytesReadRate.Value; }
         }
 
         /// <summary>
-        /// Get the total number of bytes written to the network.
+        /// Bytes written to the network per second.
         /// </summary>
         public float BytesWrittenRate {
             get { return bytesWrittenRate.Value; }
@@ -492,9 +483,8 @@ namespace KRPC
             ulong startBytesRead = BytesRead;
             ulong startBytesWritten = BytesWritten;
 
-            // Bracket the call phase, so that the events are raised once per update however
-            // many times the poll loop runs. OnAfterCalls is raised before the stream update,
-            // so that streams observe what the handlers did.
+            // The events bracket the calls once per update. Streams run after OnAfterCalls, so
+            // they read the state its handlers leave
             ConfigureBudget ();
             OnBeforeCalls?.Invoke (this, EventArgs.Empty);
             UpdateRPCs (frameBudget.Allowance (frameSpent));
@@ -612,12 +602,8 @@ namespace KRPC
             }
         }
 
-        /// <summary>
-        /// Whether a client held the tick during the update that just ran. Two things read it:
-        /// the tick gets held once per update and no more, and an update that was held took as
-        /// long as the client it was waiting for, which is not a measurement the frame rate
-        /// should be adapted to.
-        /// </summary>
+        // Whether a client held the tick during the update. A tick is held at most once, and
+        // the budget ignores a held frame
         bool heldTick;
 
         Stopwatch rpcPollTimer = new Stopwatch ();
@@ -625,15 +611,10 @@ namespace KRPC
         List<RequestContinuation> rpcYieldedContinuations = new List<RequestContinuation> ();
 
         /// <summary>
-        /// Update the servers, called once every FixedUpdate.
-        /// This method receives and executes RPCs, for up to <paramref name="allowance"/>
-        /// stopwatch ticks, its share of the frame's budget. RPCs are delayed to the next
-        /// update if this time expires.
-        /// With no request waiting, it waits for a client's next call as <see cref="CallWait"/>
-        /// decides, up to <see cref="Configuration.MaxCallWait"/>.
-        /// While a client holds the tick, none of those limits apply: its RPCs are waited for and
-        /// executed until it releases the tick or its hold runs out of time, so that a program can
-        /// read the game state, compute with it and write the result back within one tick.
+        /// Receive and execute calls for up to <paramref name="allowance"/> stopwatch ticks,
+        /// leaving the rest for the next update. With no request waiting, wait for a client's
+        /// next call as <see cref="CallWait"/> decides. While a client holds the tick, its calls
+        /// are waited for and executed until the hold ends, with no time limit.
         /// </summary>
         void UpdateRPCs (long allowance)
         {
@@ -665,9 +646,7 @@ namespace KRPC
                     }
                     if (rpcContinuations.Count > 0)
                         break;
-                    // Wait for the client to release the tick, so that a call it makes after
-                    // seeing an earlier result is executed in this update. The client's
-                    // disconnect also sets the signal.
+                    // Wait for the client holding the tick. Its disconnect also sets the signal
                     if (TickHeld) {
                         heldTick = true;
                         woken = Arrivals.WaitUntil (tickHoldDeadline);
@@ -683,24 +662,21 @@ namespace KRPC
                 if (rpcContinuations.Count == 0)
                     break;
 
-                // Execute RPCs
                 rpcExecTimer.Start ();
                 executingRPCs = true;
                 for (int i = 0; i < rpcContinuations.Count; i++) {
                     var continuation = rpcContinuations [i];
 
-                    // Ignore the continuation if the client has disconnected
+                    // The client disconnected after its request was read
                     if (!continuation.Client.Connected)
                         continue;
 
-                    // Max exec time exceeded, delay to next update. An update holding a tick
-                    // runs for as long as the hold lasts instead.
+                    // Over the allowance, deferred to the next update, unless the tick is held
                     if (!TickHeld && Stopwatch.GetTimestamp () - rpcStart > allowance) {
                         rpcYieldedContinuations.Add (continuation);
                         continue;
                     }
 
-                    // Execute the continuation
                     try {
                         ExecuteContinuation (continuation);
                         CallWait callWait;
@@ -721,12 +697,10 @@ namespace KRPC
                     continue;
                 }
 
-                // Exit if a hold ended during this update, so that the game takes the tick
-                // before another hold can defer it
+                // A hold ended in this update, so the game takes the tick before another hold
                 if (heldTick)
                     break;
 
-                // Exit if max exec time exceeded
                 if (Stopwatch.GetTimestamp () - rpcStart > allowance)
                     break;
             }
@@ -739,7 +713,7 @@ namespace KRPC
             for (int i = 0; i < Servers.Count; i++)
                 Servers [i].InnerServer.Flush ();
 
-            // Run yielded continuations on the next update
+            // The yielded and deferred calls run in the next update
             var tmp = rpcContinuations;
             rpcContinuations = rpcYieldedContinuations;
             rpcYieldedContinuations = tmp;
@@ -804,7 +778,6 @@ namespace KRPC
 
             RemoveQueuedStreams (true);
 
-            // Run stream continuations
             if (streams.Count > 0) {
                 foreach (var entry in streams) {
                     var client = entry.Key;
@@ -812,7 +785,6 @@ namespace KRPC
                     if (clientStreams.Count == 0)
                         continue;
                     CallContext.Set (client);
-                    // Update streams
                     bool changed = false;
                     foreach (var stream in clientStreams) {
                         // An exception fails only this stream
@@ -824,7 +796,6 @@ namespace KRPC
                         evaluations++;
                         changed |= stream.Changed;
                     }
-                    // If anything changed, produce an update
                     if (changed) {
                         var streamUpdate = cachedStreamUpdates [client];
                         streamUpdate.Results.Clear ();
@@ -918,7 +889,7 @@ namespace KRPC
 
         /// <summary>
         /// Let the game move on from the current tick. Does nothing if the client is not
-        /// holding it, which is what a client whose hold has already ended sees.
+        /// holding it, as when its hold has already ended.
         /// </summary>
         internal void ReleaseTick (IClient caller)
         {
@@ -930,12 +901,8 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Let the game move on from the current tick and hold the one after it, so that a
-        /// client works on consecutive ticks rather than on whichever it manages to ask for in
-        /// time. The hold on the next tick is taken by the yield the second call makes: the
-        /// caller's continuation waits in the server and is carried on at the start of the next
-        /// update, ahead of anything the server has to be polled for, so there is no window for
-        /// the game to advance through.
+        /// Let the game move on from the current tick and hold the next one. The hold yields,
+        /// and its continuation runs at the start of the next update, before any polling.
         /// </summary>
         internal void NextTick (IClient caller)
         {
@@ -944,9 +911,8 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Whether a client is holding the game on this tick. A hold that has run out of time,
-        /// or whose client has gone away, ends here: the client cannot end it itself, and an
-        /// update must not be left waiting for one that will never end.
+        /// Whether a client is holding the game on this tick. Ends a hold that has run out of
+        /// time or whose client has disconnected.
         /// </summary>
         bool TickHeld {
             get {
@@ -974,10 +940,8 @@ namespace KRPC
         }
 
         /// <summary>
-        /// End a client's hold on the tick because a call it made needs another update to
-        /// finish. Only a later update can carry on such a call, which is exactly what the hold
-        /// prevents, so waiting the hold out would leave the client and the game waiting for
-        /// each other until the timeout.
+        /// End a client's hold on the tick because a call it made yielded. Only a later update
+        /// runs the call, and the hold stops a later update.
         /// </summary>
         void ReleaseTickToYield (IClient<IMessageStream> client)
         {
@@ -1128,8 +1092,6 @@ namespace KRPC
         {
             var client = continuation.Client;
 
-            // Run the continuation, and either return a result, an error,
-            // or throw a YieldException if the continuation has not completed
             Response response;
             try {
                 CallContext.Set (client);
@@ -1142,7 +1104,6 @@ namespace KRPC
                 CallContext.Clear ();
             }
 
-            // Send response to the client
             client.Stream.Write (response);
             if (Logger.ShouldLog (Logger.Severity.Debug))
                 LogCalls (continuation, response);
