@@ -159,14 +159,6 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Get the game scene(s) that the class should be available during
-        /// </summary>
-        public static GameScene GetClassGameScene (Type type, GameScene serviceGameScene)
-        {
-            return Inherit (Reflection.GetAttribute<KRPCClassAttribute> (type).GameScene, serviceGameScene);
-        }
-
-        /// <summary>
         /// Get the game scene(s) that the class method or extension method should be
         /// available during
         /// </summary>

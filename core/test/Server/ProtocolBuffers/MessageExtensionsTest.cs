@@ -129,6 +129,17 @@ namespace KRPC.Test.Server.ProtocolBuffers
         }
 
         [Test]
+        public void EncodeClassBase ()
+        {
+            var baseClass = new global::KRPC.Service.Scanner.ClassSignature (
+                "TestService3Name", 1, typeof(global::KRPC.Test.Service.TestBaseClass3), GameScene.All, null);
+            Assert.AreEqual (string.Empty, baseClass.ToProtobufMessage ().Base);
+            var derived = new global::KRPC.Service.Scanner.ClassSignature (
+                "TestService3Name", 1, typeof(global::KRPC.Test.Service.TestDerivedClass3), GameScene.All, null);
+            Assert.AreEqual ("TestService3Name.TestBaseClass3", derived.ToProtobufMessage ().Base);
+        }
+
+        [Test]
         public void EncodeProcedureGameScenesAll ()
         {
             CollectionAssert.IsEmpty (Encode (GameScene.All));

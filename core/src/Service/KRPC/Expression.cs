@@ -787,9 +787,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static System.Type GetClassType (object instance)
         {
-            var type = instance.GetType ();
-            while (type != null && !TypeUtils.IsAClassType (type))
-                type = type.BaseType;
+            var type = TypeUtils.GetNearestClassType (instance.GetType ());
             if (type == null)
                 throw new ArgumentException (
                     instance.GetType () + " is not an instance of a class defined by a service");
@@ -862,14 +860,39 @@ namespace KRPC.Service.KRPC
             // arguments stay unboxed and the JIT can inline the method. The game
             // scene and null return value checks match those made for ordinary RPCs
             var procedureExpr = LinqExpression.Constant (procedure);
-            var availableCheck = LinqExpression.Call (
-                typeof (Services).GetMethod (nameof (Services.CheckExpressionAvailable)),
-                procedureExpr);
+            LinqExpression availableCheck;
+            var variables = new List<ParameterExpression> ();
+            var instanceAssign = new List<LinqExpression> ();
+            if (hasInstance && procedure.SubclassAvailability != null) {
+                // The game scenes and required mods depend on the instance's class, so we evaluate
+                // the instance once
+                var instance = LinqExpression.Variable (instanceExpr.Type, "instance");
+                variables.Add (instance);
+                instanceAssign.Add (LinqExpression.Assign (instance, instanceExpr));
+                instanceExpr = instance;
+                availableCheck = LinqExpression.Call (
+                    typeof (Services).GetMethod (nameof (Services.CheckExpressionInstanceAvailable)),
+                    procedureExpr, LinqExpression.Convert (instance, typeof (object)));
+            } else if (procedure.SubclassAvailability != null) {
+                // An extension member takes its object as the first argument
+                var instance = LinqExpression.Variable (arguments [0].Type, "instance");
+                variables.Add (instance);
+                instanceAssign.Add (LinqExpression.Assign (instance, arguments [0]));
+                arguments [0] = instance;
+                availableCheck = LinqExpression.Call (
+                    typeof (Services).GetMethod (nameof (Services.CheckExpressionInstanceAvailable)),
+                    procedureExpr, LinqExpression.Convert (instance, typeof (object)));
+            } else {
+                availableCheck = LinqExpression.Call (
+                    typeof (Services).GetMethod (nameof (Services.CheckExpressionAvailable)),
+                    procedureExpr);
+            }
 
             var callExpr = LinqExpression.Call (instanceExpr, procedure.Handler.Method, arguments);
 
             if (!procedure.HasReturnType)
-                return new Expression (LinqExpression.Block (typeof (void), availableCheck, callExpr));
+                return new Expression (LinqExpression.Block (
+                    typeof (void), variables, instanceAssign.Concat (new [] { availableCheck, callExpr })));
 
             // The declared type of a nullable value-type return is Nullable<T>, which keeps a
             // null representable
@@ -877,20 +900,23 @@ namespace KRPC.Service.KRPC
             var returnSpec = TypeSpec.Create (callExpr.Type, procedure.ReturnSpec);
             if (returnType.IsValueType || procedure.ReturnSpec.Nullable)
                 return new Expression (LinqExpression.Block (
-                    availableCheck, CopyOfResult (callExpr, procedure.ReturnSpec)), returnSpec);
+                    variables, instanceAssign.Concat (new [] {
+                        availableCheck, CopyOfResult (callExpr, procedure.ReturnSpec) })), returnSpec);
 
             // The return type is a reference type that must not be null; check the
             // value on every evaluation
             var returnValue = LinqExpression.Variable (returnType, "returnValue");
+            variables.Add (returnValue);
             var returnValueCheck = LinqExpression.Call (
                 typeof (Services).GetMethod (nameof (Services.CheckExpressionReturnValue)),
                 procedureExpr, returnValue);
             return new Expression (LinqExpression.Block (
-                new [] { returnValue },
-                availableCheck,
-                LinqExpression.Assign (returnValue, callExpr),
-                returnValueCheck,
-                CopyOfResult (returnValue, procedure.ReturnSpec)), returnSpec);
+                variables,
+                instanceAssign.Concat (new [] {
+                    availableCheck,
+                    LinqExpression.Assign (returnValue, callExpr),
+                    returnValueCheck,
+                    CopyOfResult (returnValue, procedure.ReturnSpec) })), returnSpec);
         }
 
         /// <summary>

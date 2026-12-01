@@ -1553,8 +1553,9 @@ Service documentation string.
 
 A class named after the class a class with static methods nests.
 
-A ``Bound`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Bound`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /test-service/bound/make
@@ -1575,8 +1576,9 @@ an object takes it as ``(id)``.
 
 A class named ByteString.
 
-A ``ByteString`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ByteString`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1586,8 +1588,9 @@ an object takes it as ``(id)``.
 
 A class named ClassBase.
 
-A ``ClassBase`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ClassBase`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1597,8 +1600,9 @@ an object takes it as ``(id)``.
 
 A class named Client.
 
-A ``Client`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Client`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1608,8 +1612,9 @@ an object takes it as ``(id)``.
 
 A class named after the alias of the service in the generated JavaScript.
 
-A ``ClientService`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ClientService`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1619,8 +1624,9 @@ an object takes it as ``(id)``.
 
 A class named Connection.
 
-A ``Connection`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Connection`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1632,8 +1638,9 @@ an object takes it as ``(id)``.
 
 Deprecated class documentation string.
 
-A ``DeprecatedClass`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``DeprecatedClass`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /test-service/deprecated-class/(id)/deprecated-method
@@ -1703,8 +1710,9 @@ an object takes it as ``(id)``.
 
 A class named DocEnum.
 
-A ``DocEnum`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``DocEnum`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1714,8 +1722,9 @@ an object takes it as ``(id)``.
 
 A class named Encoder.
 
-A ``Encoder`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Encoder`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1725,8 +1734,9 @@ an object takes it as ``(id)``.
 
 A class named Event.
 
-A ``Event`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Event`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1736,8 +1746,9 @@ an object takes it as ``(id)``.
 
 A class named Exception.
 
-A ``Exception`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Exception`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1747,8 +1758,9 @@ an object takes it as ``(id)``.
 
 A class named after the class that reaches a service in the generated C# code.
 
-A ``ExtensionMethods`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ExtensionMethods`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1758,8 +1770,9 @@ an object takes it as ``(id)``.
 
 A class named IConnection.
 
-A ``IConnection`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``IConnection`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1769,8 +1782,9 @@ an object takes it as ``(id)``.
 
 A class named IEquatable.
 
-A ``IEquatable`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``IEquatable`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1780,8 +1794,9 @@ an object takes it as ``(id)``.
 
 A class named List.
 
-A ``List`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``List`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1791,8 +1806,9 @@ an object takes it as ``(id)``.
 
 A class named NamedTuple.
 
-A ``NamedTuple`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``NamedTuple`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1802,8 +1818,9 @@ an object takes it as ``(id)``.
 
 A class whose members are named after names in the generated code.
 
-A ``Names`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Names`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /test-service/names/bind
@@ -2160,8 +2177,9 @@ an object takes it as ``(id)``.
 
 A class named after a keyword of Python.
 
-A ``None`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``None`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2171,8 +2189,9 @@ an object takes it as ``(id)``.
 
 A class named Object.
 
-A ``Object`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Object`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /test-service/object/(id)/name
@@ -2194,8 +2213,9 @@ an object takes it as ``(id)``.
 
 A class named Optional.
 
-A ``Optional`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Optional`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2205,8 +2225,9 @@ an object takes it as ``(id)``.
 
 A class named Override.
 
-A ``Override`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Override`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2216,8 +2237,9 @@ an object takes it as ``(id)``.
 
 A class named RPCException.
 
-A ``RPCException`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RPCException`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2227,8 +2249,9 @@ an object takes it as ``(id)``.
 
 A class named RemoteObject.
 
-A ``RemoteObject`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RemoteObject`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2238,8 +2261,9 @@ an object takes it as ``(id)``.
 
 A class named Serializable.
 
-A ``Serializable`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Serializable`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2249,8 +2273,9 @@ an object takes it as ``(id)``.
 
 A class named after the namespace of server forms in the generated JavaScript.
 
-A ``Server`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Server`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2260,8 +2285,9 @@ an object takes it as ``(id)``.
 
 A class named after the class a generated module or namespace declares for its service.
 
-A ``Service`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Service`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2271,8 +2297,9 @@ an object takes it as ``(id)``.
 
 A class named Stream.
 
-A ``Stream`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Stream`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2282,8 +2309,9 @@ an object takes it as ``(id)``.
 
 A class named String.
 
-A ``String`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``String`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2293,8 +2321,9 @@ an object takes it as ``(id)``.
 
 Class documentation string.
 
-A ``TestClass`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``TestClass`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /test-service/test-class/(id)/echo-nullable-object
@@ -2482,8 +2511,9 @@ an object takes it as ``(id)``.
 
 A class named after the connection type of the generated Python module.
 
-A ``TestServiceConnection`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``TestServiceConnection`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2493,8 +2523,9 @@ an object takes it as ``(id)``.
 
 A class named Tuple.
 
-A ``Tuple`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Tuple`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2504,8 +2535,9 @@ an object takes it as ``(id)``.
 
 A class named TypeSpecs.
 
-A ``TypeSpecs`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``TypeSpecs`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2515,8 +2547,9 @@ an object takes it as ``(id)``.
 
 A class named UInt64.
 
-A ``UInt64`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``UInt64`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 

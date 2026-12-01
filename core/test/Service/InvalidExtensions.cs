@@ -9,6 +9,18 @@ namespace KRPC.Test.Service
     internal static class InvalidExtensions
     {
         [KRPCMethod]
+        public static void OwnMethod (this TestBaseClass3 obj)
+        {
+        }
+
+        // Named as the extension members of two classes derived from AvailabilityBase
+        [KRPCMethod]
+        public static int SiblingExtension (this AvailabilityBase obj)
+        {
+            return 1;
+        }
+
+        [KRPCMethod]
         public static string MethodWithoutThis (TestService.TestClass obj)
         {
             return obj.Value;

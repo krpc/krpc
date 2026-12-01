@@ -28,6 +28,7 @@ namespace KRPC.Service
         {
             Method = methodInfo;
             HasInstance = instanceType != null;
+            IsExtension = isExtension;
             invoker = BuildInvoker (instanceType, methodInfo);
             var parameterList = methodInfo.GetParameters ().Select (x => new ProcedureParameter (x)).ToList ();
             // Clients expect the instance parameter of a class member to be named "this"
@@ -44,6 +45,11 @@ namespace KRPC.Service
         /// Whether the RPC is a class method, invoked on an instance.
         /// </summary>
         public bool HasInstance { get; private set; }
+
+        /// <summary>
+        /// Whether the RPC is an extension member, which takes its instance as its first argument.
+        /// </summary>
+        public bool IsExtension { get; private set; }
 
         /// <summary>
         /// The method that implements the RPC, which a compiled server side function

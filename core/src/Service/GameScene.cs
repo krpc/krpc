@@ -17,7 +17,7 @@ namespace KRPC.Service
         None = 0,
 
         /// <summary>
-        /// Inherit the game scene from the enclosing service or class.
+        /// Inherit the game scene from the class hierarchy and the services.
         /// </summary>
         Inherit = 0,
 

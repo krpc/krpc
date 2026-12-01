@@ -161,7 +161,7 @@ namespace KRPC.Test.Server
         /// </summary>
         public IClient<IMessageStream> Handshake (string name = "Test Client")
         {
-            Send (ConnectionRequest (2, name));
+            Send (ConnectionRequest (KRPC.Server.ProtocolVersion.Current, name));
             Server.Update ();
             var response = ReceiveOne ();
             Assert.AreEqual (ContentCase.ConnectionResponse, response.ContentCase);

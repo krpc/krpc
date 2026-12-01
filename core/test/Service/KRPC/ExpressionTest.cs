@@ -150,6 +150,32 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
+        public void CallBaseClassMemberGameSceneOfTheInstance ()
+        {
+            global::KRPC.Service.CallContext.GameScene = global::KRPC.Service.GameScene.EditorVAB;
+            var call = new ProcedureCall ("TestService3Name", "TestBaseClass3_VirtualMethod");
+            call.Arguments.Add (new Argument (0, new TestDerivedClass3 ()));
+            Assert.AreEqual ("base", Eval<string> (Expression.Call (call)));
+            call = new ProcedureCall ("TestService3Name", "TestBaseClass3_VirtualMethod");
+            call.Arguments.Add (new Argument (0, new TestFlightDerivedClass3 ()));
+            var expr = Expression.Call (call);
+            Assert.Throws<global::KRPC.Service.RPCException> (() => Eval<string> (expr));
+        }
+
+        [Test]
+        public void CallBaseClassExtensionMemberGameSceneOfTheInstance ()
+        {
+            global::KRPC.Service.CallContext.GameScene = global::KRPC.Service.GameScene.EditorVAB;
+            var call = new ProcedureCall ("TestService3Name", "TestBaseClass3_ExtensionMethodOnABaseClass");
+            call.Arguments.Add (new Argument (0, new TestDerivedClass3 ()));
+            Assert.DoesNotThrow (() => Eval<string> (Expression.Call (call)));
+            call = new ProcedureCall ("TestService3Name", "TestBaseClass3_ExtensionMethodOnABaseClass");
+            call.Arguments.Add (new Argument (0, new TestFlightDerivedClass3 ()));
+            var expr = Expression.Call (call);
+            Assert.Throws<global::KRPC.Service.RPCException> (() => Eval<string> (expr));
+        }
+
+        [Test]
         public void CallNullReturnAllowed ()
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");

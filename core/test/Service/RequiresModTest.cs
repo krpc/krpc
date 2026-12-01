@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using KRPC.Mods;
 using KRPC.Service;
 using KRPC.Service.Messages;
@@ -65,6 +66,34 @@ namespace KRPC.Test.Service
             CheckValue (44, Run ("TestModClass_get_Number", new Argument (0, instance)));
             TestMod.Load (false);
             CheckError (NotInstalled, Run ("TestModClass_get_Number", new Argument (0, instance)));
+        }
+
+        [Test]
+        public void BaseClassMember ()
+        {
+            var instance = new TestModDerivedClass ();
+            var call = new ProcedureCall ("TestService3Name", "TestBaseClass3_BaseMethod");
+            call.Arguments.Add (new Argument (0, instance));
+            TestMod.Load (true);
+            CheckValue (null, new ProcedureCallContinuation (call).Run ());
+            TestMod.Load (false);
+            CheckError (NotInstalled, new ProcedureCallContinuation (call).Run ());
+        }
+
+        [Test]
+        public void BaseClassMemberInAServerSideFunction ()
+        {
+            var instance = new TestModDerivedClass ();
+            var id = ObjectStore.Instance.AddInstance (instance);
+            var expression = Expression.CallWithArguments (
+                new ProcedureCall ("TestService3Name", "TestBaseClass3_get_BaseProperty"),
+                new Dictionary<int, Expression> { { 0, Expression.ConstantObject (id) } });
+            var function = LinqExpression.Lambda<Func<int>> (expression).Compile ();
+            TestMod.Load (true);
+            Assert.AreEqual (0, function ());
+            TestMod.Load (false);
+            var error = Assert.Throws<InvalidOperationException> (() => function ());
+            Assert.AreEqual (NotInstalled, error.Message);
         }
 
         [Test]

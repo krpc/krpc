@@ -10,7 +10,7 @@ namespace KRPC.Server
         /// <summary>
         /// The protocol version of the server.
         /// </summary>
-        public const uint Current = 2;
+        public const uint Current = 3;
 
         /// <summary>
         /// Whether the server accepts a client with the given protocol version.

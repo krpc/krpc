@@ -41,9 +41,7 @@ instance in a scene, or null once it can. Each call checks it once the integrati
    Several attributes on one member mean any one of them will do, for a member that works with
    either of two mods.
 
-   A class inherits the attributes of its service, and a method or property those of its class.
-   The nearest attributes apply. An extension member takes them from the member, then from the
-   class that declares it, then from the class it extends.
+   The nearest attributes apply, as :ref:`service-api-availability` describes.
 
    A static property of the service named ``Available`` is exempt, as it reports whether the mod
    can be used. Give it ``GameScene = GameScene.All`` to report this in every game scene.

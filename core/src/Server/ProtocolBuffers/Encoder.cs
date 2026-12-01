@@ -94,7 +94,7 @@ namespace KRPC.Server.ProtocolBuffers
                 stream.WriteBytes (ByteString.CopyFrom ((byte[])value));
                 break;
             case TypeKind.Class:
-                stream.WriteUInt64 (ObjectStore.Instance.AddInstance (value));
+                WriteObjectValue (value, spec, stream);
                 break;
             case TypeKind.Struct:
                 WriteStruct (value, spec, stream);
@@ -123,6 +123,27 @@ namespace KRPC.Server.ProtocolBuffers
             default:
                 throw new ArgumentException (spec.Type + " is not a serializable type");
             }
+        }
+
+        /// <summary>
+        /// Write an object as an Object message: its id, and the service and class ids of its
+        /// own class when that is not the class the value is declared as.
+        /// </summary>
+        // We write the fields of the Object message ourselves, as building the message would
+        // allocate one for each object in a result
+        static void WriteObjectValue (object value, TypeSpec spec, CodedOutputStream stream)
+        {
+            stream.WriteTag (Schema.KRPC.Object.IdFieldNumber, WireFormat.WireType.Varint);
+            stream.WriteUInt64 (ObjectStore.Instance.AddInstance (value));
+            if (value.GetType () == spec.Type)
+                return;
+            var cls = KRPC.Service.Services.Instance.GetObjectClass (value.GetType ());
+            if (cls == null || cls.UnderlyingType == spec.Type)
+                return;
+            stream.WriteTag (Schema.KRPC.Object.ServiceIdFieldNumber, WireFormat.WireType.Varint);
+            stream.WriteUInt32 (cls.ServiceId);
+            stream.WriteTag (Schema.KRPC.Object.ClassIdFieldNumber, WireFormat.WireType.Varint);
+            stream.WriteUInt32 (cls.Id);
         }
 
         static void WriteTuple (object value, TypeSpec spec, CodedOutputStream stream)
@@ -371,7 +392,7 @@ namespace KRPC.Server.ProtocolBuffers
             case TypeKind.Bytes:
                 return stream.ReadBytes ().ToByteArray ();
             case TypeKind.Class:
-                return ObjectStore.Instance.GetInstance (stream.ReadUInt64 ());
+                return ObjectStore.Instance.GetInstance (ReadObjectId (stream, type));
             case TypeKind.Struct:
                 return DecodeStruct (stream, type);
             case TypeKind.Tuple:
@@ -430,6 +451,29 @@ namespace KRPC.Server.ProtocolBuffers
                 .GetConstructor (valueTypes)
                 .Invoke (values);
             return tuple;
+        }
+
+        static readonly uint ObjectIdTag = WireFormat.MakeTag (Schema.KRPC.Object.IdFieldNumber, WireFormat.WireType.Varint);
+        static readonly uint ObjectServiceIdTag = WireFormat.MakeTag (Schema.KRPC.Object.ServiceIdFieldNumber, WireFormat.WireType.Varint);
+        static readonly uint ObjectClassIdTag = WireFormat.MakeTag (Schema.KRPC.Object.ClassIdFieldNumber, WireFormat.WireType.Varint);
+
+        /// <summary>
+        /// Read the id from an Object message. The service and class ids a client sends are
+        /// skipped, as the class of a stored object is the class of its type.
+        /// </summary>
+        static ulong ReadObjectId (CodedInputStream stream, Type type)
+        {
+            ulong id = 0;
+            uint tag;
+            while ((tag = stream.ReadTag ()) != 0) {
+                if (tag == ObjectIdTag)
+                    id = stream.ReadUInt64 ();
+                else if (tag == ObjectServiceIdTag || tag == ObjectClassIdTag)
+                    stream.ReadUInt32 ();
+                else
+                    throw UnknownField (tag, type);
+            }
+            return id;
         }
 
         /// <summary>

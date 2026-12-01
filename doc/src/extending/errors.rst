@@ -15,8 +15,14 @@ fails with a "procedure not found" error.
    * - A procedure, method or property that is not valid, such as one with a parameter type kRPC
        cannot serialize
      - That member
-   * - A class, enumeration, structure or exception that is not valid
+   * - A class, enumeration, structure or exception that is not valid, such as a generic class, or
+       a class with a member that overrides or hides a member of its base class
      - That type, and each member or structure that uses it
+   * - A class whose base class is left out
+     - The class, the classes derived from it, and each member or structure that uses them
+   * - A class whose base class is in another service that derives classes from the class's
+       service, directly or through other services
+     - The class, the classes derived from it, and each member or structure that uses them
    * - An assembly with types that fail to load, such as from a missing dependency
      - Its services
    * - A service that is not valid, or declared by two classes
@@ -28,6 +34,10 @@ fails with a "procedure not found" error.
    * - Two members of a scope that share a :ref:`name <service-api-identifiers>`
      - Both members. An extension member that shares a name with a member of the class is left
        out, and the class keeps its own member
+   * - An extension member that shares a name with a member of a base class or a derived class
+     - The extension member, and the other member too if it is an extension member
+   * - A :cs:attr:`RequiresMod` that has no effect, as :ref:`service-api-availability` describes
+     - None
    * - Two parameters of a procedure, values of an enumeration or fields of a structure that share
        a name
      - The procedure, enumeration or structure

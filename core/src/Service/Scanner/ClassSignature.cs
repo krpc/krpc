@@ -10,6 +10,23 @@ namespace KRPC.Service.Scanner
     public sealed class ClassSignature : TypeSignature
     {
         /// <summary>
+        /// Id of the service the class is in.
+        /// </summary>
+        internal uint ServiceId { get; private set; }
+
+        /// <summary>
+        /// Fully qualified name of the base class, or empty for none.
+        /// </summary>
+        public string Base {
+            get { return BaseType == null ? string.Empty : AttributeUtils.GetClassServiceName (BaseType) + "." + BaseType.Name; }
+        }
+
+        /// <summary>
+        /// The CLR type of the base class, or null for none.
+        /// </summary>
+        public Type BaseType { get; private set; }
+
+        /// <summary>
         /// The game scenes the class is available in.
         /// </summary>
         internal GameScene GameScene { get; private set; }
@@ -20,14 +37,22 @@ namespace KRPC.Service.Scanner
         internal ModRequirement RequiredMods { get; private set; }
 
         /// <summary>
-        /// Create a class signature, inheriting the game scenes and mod integrations of its
-        /// service
+        /// Create a class signature, with the game scenes and mod integrations the scanner
+        /// resolves for it
         /// </summary>
-        internal ClassSignature (string serviceName, Type classType, GameScene serviceGameScene, ModRequirement serviceRequiredMods) :
+        internal ClassSignature (string serviceName, uint serviceId, Type classType, GameScene gameScene, ModRequirement requiredMods) :
             base (serviceName, classType)
         {
-            GameScene = AttributeUtils.GetClassGameScene (classType, serviceGameScene);
-            RequiredMods = AttributeUtils.GetRequiredMod (classType, serviceRequiredMods);
+            ServiceId = serviceId;
+            BaseType = TypeUtils.GetClassBase (classType);
+            GameScene = gameScene;
+            RequiredMods = requiredMods;
+        }
+
+        internal override void SerializeAfterId (OrderedDictionary result)
+        {
+            if (Base.Length > 0)
+                result ["base"] = Base;
         }
 
         /// <summary>

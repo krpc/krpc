@@ -18,7 +18,7 @@ def call(method, path, body=None):
 
 
 def path(cls, obj):
-    return f"/space-center/{cls}/{obj}"
+    return f"/space-center/{cls}/{obj['id']}"
 
 
 vessel = path("vessel", call("GET", "/space-center/active-vessel"))

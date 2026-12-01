@@ -13,7 +13,7 @@ namespace KRPC.Test.Service
         static ServiceSignature ServiceWithTestClass ()
         {
             var service = new ServiceSignature (typeof(TestService), 1);
-            service.AddClass (typeof(TestService.TestClass));
+            service.AddTestClass (typeof(TestService.TestClass));
             return service;
         }
 
@@ -100,6 +100,18 @@ namespace KRPC.Test.Service
                 () => service.AddClassExtensionMethod (
                     typeof(TestService.TestClass),
                     typeof(TestServiceExtensions).GetMethod ("ExtensionMethod")));
+        }
+    }
+
+    static class ServiceSignatureTestExtensions
+    {
+        /// <summary>
+        /// Add a class whose members are available in every game scene and require no mod,
+        /// unless they set their own.
+        /// </summary>
+        public static string AddTestClass (this ServiceSignature service, Type classType)
+        {
+            return service.AddClass (classType, GameScene.All, null);
         }
     }
 }

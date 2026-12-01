@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using KRPC.Mods;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 
 namespace KRPC.Test.Service
@@ -86,7 +87,9 @@ namespace KRPC.Test.Service
         }
     }
 
-    [KRPCService]
+    // Sets its game scenes, so a class derived from another service's class does not take that
+    // service's
+    [KRPCService (GameScene = GameScene.All)]
     [RequiresMod (typeof (TestMod))]
     public static class TestServiceMod
     {
@@ -146,6 +149,16 @@ namespace KRPC.Test.Service
         }
     }
 
+    // A class of a service that requires a mod, derived from a class of a service that does not
+    [KRPCClass (Service = "TestServiceMod")]
+    public class TestModDerivedClass : TestBaseClass3
+    {
+        [KRPCMethod]
+        public void OwnMethod ()
+        {
+        }
+    }
+
     public sealed class NoConstructorTestMod : ModAPI
     {
         public NoConstructorTestMod (string name) : base (name, "NoSuchAssembly")
@@ -158,7 +171,7 @@ namespace KRPC.Test.Service
     }
 
     // Not a KRPCClass, so that the scan of the test assembly skips it
-    public static class InvalidRequiresMod
+    internal static class InvalidRequiresMod
     {
         [RequiresMod (typeof (string))]
         public static void NotAModAPI ()

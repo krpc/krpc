@@ -1,0 +1,34 @@
+## server
+
+- Class inheritance
+  - Report the base of a `KRPCClass` that derives from another `KRPCClass`, in the new `base`
+    field of the `Class` message
+  - Take the game scenes and required mods a class does not set from its base classes and services
+  - Report an error for a member that overrides, hides or shares its name with a member of its
+    base class
+  - Report an error for a generic `KRPCClass`
+  - Report an error for an extension member that shares its name with a member of a base or
+    derived class
+  - Report an error for a class whose base is in a service that derives classes from the class's
+    own service
+- Protocol
+  - **Breaking:** Move to protocol version 3, which a client of an earlier version fails to
+    connect with
+  - Send each object as an `Object` message, which names the object's own class when it is not
+    the declared class
+- HTTP and WebSockets
+  - **Breaking:** Return an object from the HTTP gateway as `{"id", "class"}`, so a program reads
+    the object's id from `id`
+- Writing services
+  - **Breaking:** Report an error for a `RequiresMod` that no availability check reads, such as
+    one on a method without `KRPCMethod`
+
+## experimental/ksa
+
+- Mod
+  - **Breaking:** Move to protocol version 3, which a client of an earlier version fails to
+    connect with
+  - Send each object as an `Object` message, which names the object's own class when it is not
+    the declared class
+  - **Breaking:** Return an object from an HTTP server as `{"id", "class"}`, so a program reads
+    the object's id from `id`

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
@@ -62,12 +63,16 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The game scenes in which the procedure is available.
         /// </summary>
-        public GameScene GameScene { get; private set; }
+        public GameScene GameScene {
+            get { return Availability.GameScene; }
+        }
 
         /// <summary>
         /// The mod integrations the procedure requires, or null.
         /// </summary>
-        public ModRequirement RequiredMods { get; private set; }
+        public ModRequirement RequiredMods {
+            get { return Availability.RequiredMods; }
+        }
 
         /// <summary>
         /// Whether the procedure is deprecated.
@@ -105,6 +110,34 @@ namespace KRPC.Service.Scanner
         public TypeSpec ReturnSpec { get; private set; }
 
         /// <summary>
+        /// The game scenes and required mods of the procedure.
+        /// </summary>
+        internal Availability Availability { get; private set; }
+
+        /// <summary>
+        /// For an instance member of a base class, the game scenes and required mods it takes
+        /// in each derived class, by the derived class's CLR type. Null when every derived class
+        /// takes those of this procedure.
+        /// </summary>
+        internal IDictionary<Type, Availability> SubclassAvailability { get; set; }
+
+        /// <summary>
+        /// The game scenes and required mods that apply when the procedure is called on the
+        /// given instance: those of the instance's own class, or of this procedure.
+        /// </summary>
+        internal Availability AvailabilityFor (object instance)
+        {
+            if (SubclassAvailability == null || instance == null)
+                return Availability;
+            for (var type = instance.GetType (); type != null; type = type.BaseType) {
+                Availability availability;
+                if (SubclassAvailability.TryGetValue (type, out availability))
+                    return availability;
+            }
+            return Availability;
+        }
+
+        /// <summary>
         /// Create a procedure signature. An id of 0 means the id is generated from the name.
         /// </summary>
         internal ProcedureSignature (string serviceName, ProcedureKind kind, string className, string memberName, uint id, string documentation, ProcedureHandler handler, GameScene gameScene, bool deprecated, string deprecatedReason, bool isInternal = false, ModRequirement requiredMod = null)
@@ -118,8 +151,7 @@ namespace KRPC.Service.Scanner
             Id = AttributeUtils.GetId (Name, id);
             Documentation = DocumentationUtils.ResolveCrefs (documentation);
             Handler = handler;
-            GameScene = gameScene;
-            RequiredMods = requiredMod;
+            Availability = new Availability (gameScene, requiredMod);
             Deprecated = deprecated;
             DeprecatedReason = deprecatedReason;
             Internal = isInternal;

@@ -22,6 +22,8 @@ namespace KRPC.Server.HTTP
         readonly Dictionary<string, Named<Schema.KRPC.Enumeration>> enumerations = new Dictionary<string, Named<Schema.KRPC.Enumeration>> ();
         readonly Dictionary<string, Named<Schema.KRPC.Struct>> structs = new Dictionary<string, Named<Schema.KRPC.Struct>> ();
         readonly EncodeBuffers buffers = new EncodeBuffers ();
+        // The name of each class, by its service id and class id
+        readonly Dictionary<ulong, string> classes = new Dictionary<ulong, string> ();
 
         // An enumeration or struct, with the JSON names of its values or fields, in their order
         sealed class Named<T>
@@ -38,7 +40,7 @@ namespace KRPC.Server.HTTP
 
         static readonly ByteString absent = ByteString.CopyFrom (new byte [] { 0 });
 
-        // The key of an enumeration or struct, its service and name
+        // The key of a class, enumeration or struct, its service and name
         static string Key (Type type)
         {
             return type.Service + "." + type.Name;
@@ -53,7 +55,14 @@ namespace KRPC.Server.HTTP
                 foreach (var structure in service.Structs)
                     structs [service.Name + "." + structure.Name] = new Named<Schema.KRPC.Struct> (
                         structure, structure.Fields.Select (x => x.Name));
+                foreach (var cls in service.Classes)
+                    classes [ClassKey (service.Id, cls.Id)] = service.Name + "." + cls.Name;
             }
+        }
+
+        static ulong ClassKey (uint serviceId, uint classId)
+        {
+            return (ulong)serviceId << 32 | classId;
         }
 
         /// <summary>
@@ -109,10 +118,8 @@ namespace KRPC.Server.HTTP
         /// </summary>
         public static ByteString EncodeObject (ulong id)
         {
-            return Encoder.Encode (id, objectIdSpec);
+            return new Schema.KRPC.Object { Id = id }.ToByteString ();
         }
-
-        static readonly TypeSpec objectIdSpec = TypeSpec.Create (typeof (ulong));
 
         // A value inside another value. A nullable one starts with a presence bool
         ByteString EncodeItem (object value, Type type, string what)
@@ -153,8 +160,10 @@ namespace KRPC.Server.HTTP
                 stream.WriteUInt32 ((uint)ToInteger (value, uint.MinValue, uint.MaxValue, what));
                 break;
             case TypeCode.Uint64:
-            case TypeCode.Class:
                 stream.WriteUInt64 ((ulong)ToInteger (value, ulong.MinValue, ulong.MaxValue, what));
+                break;
+            case TypeCode.Class:
+                WriteObjectValue (stream, value, what);
                 break;
             case TypeCode.Bool:
                 if (!(value is bool))
@@ -219,9 +228,7 @@ namespace KRPC.Server.HTTP
             var named = structs [Key (type)];
             var definition = named.Definition;
             var names = named.Names;
-            foreach (var key in fields.Keys)
-                if (!names.Contains (key))
-                    throw Invalid (what, "has no field \"" + key + "\"");
+            CheckFields (fields, names, what);
             var encoded = new Schema.KRPC.Tuple ();
             for (int i = 0; i < names.Count; i++) {
                 object field;
@@ -230,6 +237,13 @@ namespace KRPC.Server.HTTP
                 encoded.Items.Add (EncodeItem (field, definition.Fields [i].Type, what + " field " + names [i]));
             }
             encoded.WriteTo (stream);
+        }
+
+        static void CheckFields (Dictionary<string, object> fields, ICollection<string> names, string what)
+        {
+            foreach (var key in fields.Keys)
+                if (!names.Contains (key))
+                    throw Invalid (what, "has no field \"" + key + "\"");
         }
 
         // A dictionary with string keys is an object, and any other is a list of key and value pairs
@@ -400,8 +414,9 @@ namespace KRPC.Server.HTTP
             case TypeCode.Uint32:
                 return stream.ReadUInt32 ();
             case TypeCode.Uint64:
-            case TypeCode.Class:
                 return stream.ReadUInt64 ();
+            case TypeCode.Class:
+                return DecodeObject (value, type);
             case TypeCode.Bool:
                 return stream.ReadBool ();
             case TypeCode.String:
@@ -437,6 +452,35 @@ namespace KRPC.Server.HTTP
             default:
                 throw new ArgumentException ("No JSON form for " + type.Code);
             }
+        }
+
+        static readonly string[] objectFields = { "id", "class" };
+
+        // An object passes as its identifier, or as the JSON object a result gives, whose class
+        // is not used
+        static void WriteObjectValue (CodedOutputStream stream, object value, string what)
+        {
+            var fields = value as Dictionary<string, object>;
+            var id = value;
+            if (fields != null) {
+                CheckFields (fields, objectFields, what);
+                if (!fields.TryGetValue ("id", out id))
+                    throw Invalid (what, "has no id");
+            }
+            new Schema.KRPC.Object { Id = (ulong)ToInteger (id, ulong.MinValue, ulong.MaxValue, what) }.WriteTo (stream);
+        }
+
+        // An object as its identifier and the name of its own class
+        object DecodeObject (ByteString value, Type type)
+        {
+            var message = Schema.KRPC.Object.Parser.ParseFrom (value);
+            string name;
+            if (message.ServiceId == 0 || !classes.TryGetValue (ClassKey (message.ServiceId, message.ClassId), out name))
+                name = Key (type);
+            return new List<KeyValuePair<string, object>> {
+                new KeyValuePair<string, object> ("id", message.Id),
+                new KeyValuePair<string, object> ("class", name)
+            };
         }
 
         object DecodeItem (ByteString value, Type type)

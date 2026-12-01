@@ -1100,6 +1100,17 @@ namespace KRPC.Test.Service
             mock.Verify (x => x.ProcedureNoArgsNoReturn (), Times.Never ());
         }
 
+        [Test]
+        public void BaseClassMemberTakesADerivedInstance ()
+        {
+            CallContext.GameScene = GameScene.EditorVAB;
+            var instance = new TestDerivedClass3 ();
+            ObjectStore.Instance.AddInstance (instance);
+            var result = Run (Call ("TestService3Name", "TestBaseClass3_VirtualMethod", Arg (0, instance)));
+            CheckResultNotEmpty (result);
+            Assert.AreEqual ("base", result.Value);
+        }
+
         /// <summary>
         /// Test that a service procedure inherits the game mode its available in
         /// </summary>

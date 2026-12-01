@@ -47,7 +47,7 @@ namespace KRPC.Test.Service.KRPC
         {
             var services = global::KRPC.Service.KRPC.KRPC.GetServices ();
             Assert.IsNotNull (services);
-            Assert.AreEqual (7, services.Signatures.Count);
+            Assert.AreEqual (10, services.Signatures.Count);
 
             var service = services.Signatures.First (x => x.Name == "KRPC");
             Assert.AreEqual (179, service.Procedures.Count);

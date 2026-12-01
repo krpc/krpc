@@ -28,7 +28,7 @@ conn.binaryType = "arraybuffer";
 conn.onopen = () => {
   // Send a connection request
   send(conn, {
-    connectionRequest: { clientName: "Example", protocolVersion: 2 },
+    connectionRequest: { clientName: "Example", protocolVersion: 3 },
   });
 };
 
@@ -41,8 +41,8 @@ conn.onmessage = (event) => {
     const response = message.connectionResponse;
     if (response.status !== "OK")
       throw new Error(`Connection failed: ${response.message}`);
-    if (response.protocolVersion !== 2)
-      throw new Error("The server does not support protocol version 2");
+    if (response.protocolVersion !== 3)
+      throw new Error("The server does not support protocol version 3");
     console.log("Connected to the server");
 
     // Build a KRPC.GetStatus call to be streamed

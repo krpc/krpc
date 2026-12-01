@@ -152,6 +152,28 @@ namespace KRPC.Utils
         }
 
         /// <summary>
+        /// Returns the methods and properties, public or not, that have the specified
+        /// attribute. Only the assemblies that reference the attribute's assembly are searched.
+        /// </summary>
+        public static IEnumerable<MemberInfo> GetMembersWith<TAttribute> ()
+            where TAttribute : Attribute
+        {
+            const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic |
+                BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
+            var attributeAssembly = typeof(TAttribute).Assembly;
+            foreach (var type in AllTypes (attributeAssembly)) {
+                foreach (var method in type.GetMethods (flags)) {
+                    if (method.IsDefined (typeof(TAttribute), false))
+                        yield return method;
+                }
+                foreach (var property in type.GetProperties (flags)) {
+                    if (property.IsDefined (typeof(TAttribute), false))
+                        yield return property;
+                }
+            }
+        }
+
+        /// <summary>
         /// Returns the classes derived from <typeparamref name="T"/> that are not abstract. Only
         /// the assemblies that reference the base class's assembly are searched.
         /// </summary>
@@ -219,6 +241,28 @@ namespace KRPC.Utils
         public static bool IsStatic (this PropertyInfo property)
         {
             return (property.GetGetMethod () == null || property.GetGetMethod ().IsStatic) && (property.GetSetMethod () == null || property.GetSetMethod ().IsStatic);
+        }
+
+        /// <summary>
+        /// The property, public or not, that the given method is an accessor of, or null if it
+        /// is not an accessor.
+        /// </summary>
+        public static PropertyInfo GetAccessorProperty (MethodInfo method)
+        {
+            if (!method.IsSpecialName)
+                return null;
+            const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic |
+                BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
+            return method.DeclaringType.GetProperties (flags).FirstOrDefault (
+                x => x.GetGetMethod (true) == method || x.GetSetMethod (true) == method);
+        }
+
+        /// <summary>
+        /// Whether a type is public, or public and nested in another type.
+        /// </summary>
+        public static bool IsPublicType (this Type type)
+        {
+            return type.IsPublic || type.IsNestedPublic;
         }
 
         /// <summary>

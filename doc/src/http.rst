@@ -13,13 +13,13 @@ page or any language that sends HTTP requests:
 .. code-block:: bash
 
    curl http://127.0.0.1:50003/space-center/active-vessel
-   # {"value": 1}
+   # {"value": {"id": 1, "class": "SpaceCenter.Vessel"}}
 
    curl http://127.0.0.1:50003/space-center/vessel/1/name
    # {"value": "Kerbal X"}
 
    curl http://127.0.0.1:50003/space-center/vessel/1/control
-   # {"value": 2}
+   # {"value": {"id": 2, "class": "SpaceCenter.Control"}}
 
    curl -X PUT http://127.0.0.1:50003/space-center/control/2/throttle \
        -H 'Content-Type: application/json' -d '{"value": 0.5}'
@@ -27,7 +27,8 @@ page or any language that sends HTTP requests:
 
    curl -X POST \
        http://127.0.0.1:50003/space-center/control/2/activate-next-stage
-   # {"value": [3, 4]}
+   # {"value": [{"id": 3, "class": "SpaceCenter.Vessel"},
+   #            {"id": 4, "class": "SpaceCenter.Vessel"}]}
 
 Each request is one call. Streams, events and server side functions are not supported over HTTP.
 
@@ -177,7 +178,10 @@ Arguments and results are encoded as JSON values, based on the type in the proce
    * - Enumeration
      - The value's name, e.g. ``"stability_assist"``. A flags enumeration is a list of names.
    * - Class
-     - The object's identifier, a number.
+     - In a result, an object holding the object's identifier and the name of its own class, as
+       in ``{"id": 5, "class": "SpaceCenter.Vessel"}``. An argument is that object, or the
+       identifier alone. An object of a derived class is accepted where its base class is
+       expected, and a class has a path for each member it inherits.
    * - Structure
      - An object, with a field for each of the structure's fields.
    * - Tuple, list, set

@@ -33,8 +33,8 @@ namespace KRPC.Test.Utils
         [Test]
         public void GetTypesWithAttribute ()
         {
-            Assert.AreEqual (7, Reflection.GetTypesWith<KRPCServiceAttribute> ().Count ());
-            Assert.AreEqual (12, Reflection.GetTypesWith<KRPCClassAttribute> ().Count ());
+            Assert.AreEqual (10, Reflection.GetTypesWith<KRPCServiceAttribute> ().Count ());
+            Assert.AreEqual (21, Reflection.GetTypesWith<KRPCClassAttribute> ().Count ());
             Assert.AreEqual (11, Reflection.GetTypesWith<KRPCStructAttribute> ().Count ());
             Assert.AreEqual (0, Reflection.GetTypesWith<KRPCPropertyAttribute> ().Count ());
         }
@@ -52,14 +52,14 @@ namespace KRPC.Test.Utils
         public void GetStaticClassMethodsWithAttribute ()
         {
             var methods = Reflection.GetStaticClassMethodsWith<KRPCMethodAttribute> ().ToList ();
-            Assert.AreEqual (6, methods.Count (x => x.DeclaringType == typeof(TestServiceExtensions)));
+            Assert.AreEqual (7, methods.Count (x => x.DeclaringType == typeof(TestServiceExtensions)));
             Assert.AreEqual (
                 5,
                 Reflection.GetStaticClassMethodsWith<KRPCPropertyAttribute> ()
                 .Count (x => x.DeclaringType == typeof(TestServiceExtensions)));
             // A class that is not public is searched too, so that the scanner can report the
             // members it puts out of reach, valid or not
-            Assert.AreEqual (11, methods.Count (x => x.DeclaringType == typeof(InvalidExtensions)));
+            Assert.AreEqual (13, methods.Count (x => x.DeclaringType == typeof(InvalidExtensions)));
             CollectionAssert.Contains (methods.Select (x => x.Name).ToList (), "MethodWithoutThis");
             // Only the assemblies that can declare the attribute are searched
             var assemblies = methods.Select (x => x.DeclaringType.Assembly).Distinct ().ToList ();

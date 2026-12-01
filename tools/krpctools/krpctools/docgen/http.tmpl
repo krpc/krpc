@@ -35,8 +35,9 @@
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) }}
 
 {% endif %}
-A ``{{ x.name }}`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``{{ x.name }}`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 {% for member in x.members.values() %}
 {% if member.member_type == 'class_method' %}

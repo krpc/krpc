@@ -62,8 +62,49 @@ namespace KRPC.Test.Server.ProtocolBuffers
         {
             var obj = new TestService.TestClass ("foo");
             var data = Encode (obj);
-            var expected = new [] { (byte)ObjectStore.Instance.AddInstance (obj) }.ToHexString ();
-            Assert.AreEqual (expected, data.ToHexString ());
+            var expected = new Schema.KRPC.Object { Id = ObjectStore.Instance.AddInstance (obj) };
+            Assert.AreEqual (expected.ToByteString ().ToHexString (), data.ToHexString ());
+        }
+
+        // The Object message the server sends for an object of the given class, declared as
+        // another class
+        static Schema.KRPC.Object ObjectOfClass (object obj, Type cls)
+        {
+            var signature = KRPC.Service.Services.Instance.Signatures ["TestService3Name"];
+            return new Schema.KRPC.Object {
+                Id = ObjectStore.Instance.AddInstance (obj),
+                ServiceId = signature.Id,
+                ClassId = signature.Classes [cls.Name].Id
+            };
+        }
+
+        [Test]
+        public void EncodeClassAsItsBaseClass ()
+        {
+            var obj = new TestDerivedClass3 ();
+            var data = Encoder.Encode (obj, TypeSpec.Create (typeof(TestBaseClass3)));
+            Assert.AreEqual (ObjectOfClass (obj, typeof(TestDerivedClass3)).ToByteString ().ToHexString (), data.ToHexString ());
+        }
+
+        [Test]
+        public void EncodeClassAsItsOwnClass ()
+        {
+            var obj = new TestDerivedClass3 ();
+            var data = Encoder.Encode (obj, TypeSpec.Create (typeof(TestDerivedClass3)));
+            var expected = new Schema.KRPC.Object { Id = ObjectStore.Instance.AddInstance (obj) };
+            Assert.AreEqual (expected.ToByteString ().ToHexString (), data.ToHexString ());
+        }
+
+        [Test]
+        public void EncodeObjectOfAnUnexposedClass ()
+        {
+            // The class of an object is its nearest class that is a KRPCClass
+            var obj = new TestUnexposedDerivedClass3 ();
+            var data = Encoder.Encode (obj, TypeSpec.Create (typeof(TestBaseClass3)));
+            Assert.AreEqual (ObjectOfClass (obj, typeof(TestFlightDerivedClass3)).ToByteString ().ToHexString (), data.ToHexString ());
+            data = Encoder.Encode (obj, TypeSpec.Create (typeof(TestFlightDerivedClass3)));
+            var expected = new Schema.KRPC.Object { Id = ObjectStore.Instance.AddInstance (obj) };
+            Assert.AreEqual (expected.ToByteString ().ToHexString (), data.ToHexString ());
         }
 
         [Test]
@@ -108,8 +149,39 @@ namespace KRPC.Test.Server.ProtocolBuffers
         {
             var obj = new TestService.TestClass ("foo");
             var id = ObjectStore.Instance.AddInstance (obj);
-            var value = Encoder.Decode (new [] { (byte)id }.ToHexString ().ToByteString (), TypeSpec.Create (typeof(TestService.TestClass)));
+            var data = new Schema.KRPC.Object { Id = id }.ToByteString ();
+            var value = Encoder.Decode (data, TypeSpec.Create (typeof(TestService.TestClass)));
             Assert.AreEqual (obj, value);
+        }
+
+        [Test]
+        public void DecodeClassIgnoresTheClassIds ()
+        {
+            // The server holds each object, so it uses its own record of the class
+            var obj = new TestDerivedClass3 ();
+            var data = new Schema.KRPC.Object {
+                Id = ObjectStore.Instance.AddInstance (obj),
+                ServiceId = 1,
+                ClassId = 2
+            }.ToByteString ();
+            Assert.AreSame (obj, Encoder.Decode (data, TypeSpec.Create (typeof(TestBaseClass3))));
+        }
+
+        [Test]
+        public void DecodeClassWithAnUnknownField ()
+        {
+            var obj = new TestService.TestClass ("foo");
+            var data = new Schema.KRPC.Object { Id = ObjectStore.Instance.AddInstance (obj) }.ToByteString ().ToHexString () + "2001";
+            Assert.Throws<ArgumentException> (
+                () => Encoder.Decode (data.ToByteString (), TypeSpec.Create (typeof(TestService.TestClass))));
+        }
+
+        [Test]
+        public void DecodeClassIdOfTheWrongWireType ()
+        {
+            // Field 1 as a length-delimited field of length 5
+            Assert.Throws<ArgumentException> (
+                () => Encoder.Decode ("0a05".ToByteString (), TypeSpec.Create (typeof(TestService.TestClass))));
         }
 
         [Test]
@@ -118,7 +190,9 @@ namespace KRPC.Test.Server.ProtocolBuffers
             // Identifiers are allocated from 1, so 0 names no object. A null is carried by
             // the position holding the value, never by the value itself
             Assert.Throws<ArgumentException> (
-                () => Encoder.Decode ("00".ToByteString (), TypeSpec.Create (typeof(TestService.TestClass))));
+                () => Encoder.Decode ("0800".ToByteString (), TypeSpec.Create (typeof(TestService.TestClass))));
+            Assert.Throws<ArgumentException> (
+                () => Encoder.Decode (ByteString.Empty, TypeSpec.Create (typeof(TestService.TestClass))));
         }
 
         [Test]
@@ -796,16 +870,26 @@ namespace KRPC.Test.Server.ProtocolBuffers
         {
             // A class value of id 0 is rejected at every position, so a null reaches a
             // service only where the position holding it declares one
-            AssertIdZeroRejected (
-                Encode (new List<ulong> { 0 }), typeof(IList<TestService.TestClass>));
-            AssertIdZeroRejected (
-                Encode (new HashSet<ulong> { 0 }), typeof(HashSet<TestService.TestClass>));
-            AssertIdZeroRejected (
-                Encode (new Dictionary<string,ulong> { { "a", 0 } }),
-                typeof(IDictionary<string,TestService.TestClass>));
-            AssertIdZeroRejected (
-                Encode (Tuple.Create (42, (ulong)0)),
-                typeof(Tuple<int,TestService.TestClass>));
+            var list = new Schema.KRPC.List ();
+            list.Items.Add (IdZero);
+            AssertIdZeroRejected (list.ToByteString (), typeof(IList<TestService.TestClass>));
+            var set = new Schema.KRPC.Set ();
+            set.Items.Add (IdZero);
+            AssertIdZeroRejected (set.ToByteString (), typeof(HashSet<TestService.TestClass>));
+            var dictionary = new Schema.KRPC.Dictionary ();
+            dictionary.Entries.Add (new Schema.KRPC.DictionaryEntry { Key = Encode ("a"), Value = IdZero });
+            AssertIdZeroRejected (dictionary.ToByteString (), typeof(IDictionary<string,TestService.TestClass>));
+            AssertIdZeroRejected (Items (Encode (42), IdZero), typeof(Tuple<int,TestService.TestClass>));
+        }
+
+        // An object whose id is 0, written explicitly
+        static readonly ByteString IdZero = "0800".ToByteString ();
+
+        static ByteString Items (params ByteString[] items)
+        {
+            var tuple = new Schema.KRPC.Tuple ();
+            tuple.Items.Add (items);
+            return tuple.ToByteString ();
         }
 
         static void AssertIdZeroRejected (Google.Protobuf.ByteString data, Type type)
@@ -826,10 +910,10 @@ namespace KRPC.Test.Server.ProtocolBuffers
         [Test]
         public void DecodeStructWithAnObjectFieldOfIdZero ()
         {
-            var data = Encode (Tuple.Create (
-                42, "abc", TestService.TestEnum.Z, (ulong)0, new List<string> ())).ToHexString ();
+            var data = Items (
+                Encode (42), Encode ("abc"), Encode (TestService.TestEnum.Z), IdZero, Encode (new List<string> ()));
             var exn = Assert.Throws<ArgumentException> (
-                () => Encoder.Decode (data.ToByteString (), TypeSpec.Create (typeof(TestService.TestStruct))));
+                () => Encoder.Decode (data, TypeSpec.Create (typeof(TestService.TestStruct))));
             StringAssert.Contains ("0 is not an object identifier", exn.Message);
         }
 

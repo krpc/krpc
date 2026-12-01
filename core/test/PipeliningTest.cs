@@ -55,7 +55,7 @@ namespace KRPC.Test
             socket = new TcpClient ();
             socket.Connect (IPAddress.Loopback, tcpServer.ActualPort);
             stream = socket.GetStream ();
-            Send (MessageHarness.ConnectionRequest (2, "Pipelining"));
+            Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current, "Pipelining"));
             var response = Receive (1) [0];
             Assert.AreEqual (ContentCase.ConnectionResponse, response.ContentCase);
         }
