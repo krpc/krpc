@@ -70,8 +70,11 @@ The build requires CMake 3.15 or later, a C99 compiler, ``protoc`` and Python 3.
 .. code-block:: bash
 
    cmake -B build
-   cmake --build build
-   cmake --install build
+   cmake --build build --config Release
+   cmake --install build --config Release
+
+The library builds optimized, as a Release build. ``--config Release`` selects that build with a
+multi-configuration generator such as Visual Studio, which builds Debug by default.
 
 By default, CMake looks for a system-installed nanopb. Pass ``-DKRPC_FETCH_DEPS=ON`` or
 ``-DKRPC_FETCH_NANOPB=ON`` to the configure step to download nanopb at build time instead.
@@ -82,8 +85,8 @@ configure it:
 .. code-block:: bash
 
    cmake -B build -DCMAKE_INSTALL_PREFIX=/path/to/install
-   cmake --build build
-   cmake --install build
+   cmake --build build --config Release
+   cmake --install build --config Release
 
 Compiling a Program
 -------------------

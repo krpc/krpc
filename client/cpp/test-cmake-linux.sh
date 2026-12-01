@@ -39,8 +39,12 @@ function cmake_configure {
   mkdir -p "$build_dir"
   cmake -S "$out" -B "$build_dir" \
     -DCMAKE_INSTALL_PREFIX="$install_dir" \
-    -DCMAKE_BUILD_TYPE=Release \
     "$@" 2>&1 | tee "$log_file"
+  # Configured with no build type, as the install instructions do
+  if ! grep -q "^CMAKE_BUILD_TYPE:STRING=Release$" "$build_dir/CMakeCache.txt"; then
+    echo "FAIL: the build type does not default to Release"
+    exit 1
+  fi
 }
 
 # Build and install the krpc library.
