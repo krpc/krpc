@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text;
 using KRPC.Server;
 using KRPC.Utils;
 
@@ -500,6 +501,24 @@ namespace KRPC
         /// server ends the hold
         /// </summary>
         public uint TickHoldTimeout { get; set; }
+
+        /// <summary>
+        /// Append the settings every server shares, each as <c>, key = value</c>, to a log line.
+        /// The keys are those of KSP's settings file.
+        /// </summary>
+        internal void AppendSettings (StringBuilder text)
+        {
+            text.Append (", logLevel = ").Append (Logger.Level);
+            text.Append (", autoStartServers = ").Append (AutoStartServers);
+            text.Append (", autoAcceptConnections = ").Append (AutoAcceptConnections);
+            text.Append (", pauseServerWithGame = ").Append (PauseServerWithGame);
+            text.Append (", verboseErrors = ").Append (VerboseErrors);
+            text.Append (", adaptiveRateControl = ").Append (AdaptiveRateControl);
+            text.Append (", targetFrameRate = ").Append (TargetFrameRate.ToString (CultureInfo.InvariantCulture));
+            text.Append (", maxTimePerFrame = ").Append (MaxTimePerFrame.ToString (CultureInfo.InvariantCulture));
+            text.Append (", maxCallWait = ").Append (MaxCallWait.ToString (CultureInfo.InvariantCulture));
+            text.Append (", tickHoldTimeout = ").Append (TickHoldTimeout.ToString (CultureInfo.InvariantCulture));
+        }
 
         /// <summary>
         /// Whether debug logging is enabled

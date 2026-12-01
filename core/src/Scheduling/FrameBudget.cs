@@ -113,7 +113,7 @@ namespace KRPC.Scheduling
         {
             // A held frame lasts as long as the client holding it, and shows nothing about
             // the server's own time
-            if (!adaptive || held || period <= 0)
+            if (!adaptive || held)
                 return;
             periods [next] = period;
             spents [next] = spent;

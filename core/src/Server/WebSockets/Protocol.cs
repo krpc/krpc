@@ -9,6 +9,11 @@ namespace KRPC.Server.WebSockets
     public sealed class Protocol : PortProtocol
     {
         /// <summary>
+        /// The prefix of the protocol's setting keys.
+        /// </summary>
+        internal const string SettingsPrefix = "ws_";
+
+        /// <summary>
         /// The id of the protocol.
         /// </summary>
         public const string ProtocolId = "ProtocolBuffersOverWebsockets";
@@ -17,7 +22,7 @@ namespace KRPC.Server.WebSockets
         /// The protocol, on port 50001 by default, allowing pages served from a loopback
         /// address.
         /// </summary>
-        public Protocol () : base ("ws_", 50001, "localhost")
+        public Protocol () : base (SettingsPrefix, 50001, "localhost")
         {
         }
 

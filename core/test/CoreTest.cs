@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using KRPC.Server;
 using KRPC.Service;
 using KRPC.Service.Messages;
@@ -38,6 +39,37 @@ namespace KRPC.Test
             }
 
             public KRPC.Server.Server Server { get; private set; }
+
+            public ClientConnectionRequest RequestConnection (IClient<IMessageStream> client)
+            {
+                var args = new ClientRequestingConnectionEventArgs<IMessageStream> (client);
+                messageServer.Raise (x => x.OnClientRequestingConnection += null, args);
+                return args.Request;
+            }
+        }
+
+        [TestCase (true)]
+        [TestCase (false)]
+        public void AutoAcceptConnectionsAllowsAClientWithoutRaisingTheEvent (bool autoAccept)
+        {
+            var core = Core.Instance;
+            var config = Configuration.Instance;
+            var saved = config.AutoAcceptConnections;
+            var server = new TestServer ();
+            var raised = 0;
+            EventHandler<ClientRequestingConnectionEventArgs> handler = (s, e) => raised++;
+            config.AutoAcceptConnections = autoAccept;
+            core.Add (server.Server);
+            core.OnClientRequestingConnection += handler;
+            try {
+                var request = server.RequestConnection (new ScriptedClient (0, 0));
+                Assert.AreEqual (autoAccept, request.ShouldAllow);
+                Assert.AreEqual (autoAccept ? 0 : 1, raised);
+            } finally {
+                core.OnClientRequestingConnection -= handler;
+                core.Remove (server.Server.Id);
+                config.AutoAcceptConnections = saved;
+            }
         }
 
         [Test]
@@ -52,8 +84,10 @@ namespace KRPC.Test
             core.Add (failing);
             core.Add (last);
             try {
-                var exn = Assert.Throws<ServerException> (core.StartAll);
-                Assert.AreEqual ("Failed to start server 'Failing': address in use", exn.Message);
+                var failures = core.StartAll ();
+                Assert.AreEqual (1, failures.Count);
+                Assert.AreSame (failing, failures [0].Key);
+                Assert.AreEqual ("address in use", failures [0].Value.Message);
                 Assert.IsTrue (first.Running);
                 Assert.IsFalse (failing.Running);
                 Assert.IsTrue (last.Running);
@@ -63,6 +97,55 @@ namespace KRPC.Test
                 core.Remove (failing.Id);
                 core.Remove (last.Id);
             }
+        }
+
+        const string SharedSettingsText =
+            ", logLevel = Info, autoStartServers = True, autoAcceptConnections = True" +
+            ", pauseServerWithGame = False, verboseErrors = True, adaptiveRateControl = True" +
+            ", targetFrameRate = 60, maxTimePerFrame = 10000, maxCallWait = 5000" +
+            ", tickHoldTimeout = 1000000";
+
+        static string SettingsText (ProtocolDescriptor protocol, IDictionary<string, string> settings = null)
+        {
+            var server = protocol.Create (settings ?? new Dictionary<string, string> ());
+            return Core.SettingsText (new KRPC.Server.Server (Guid.NewGuid (), protocol.Id, "Server", server));
+        }
+
+        [Test]
+        public void SettingsTextNamesEachServersSettings ()
+        {
+            var level = Logger.Level;
+            Logger.Level = Logger.Severity.Info;
+            try {
+                Assert.AreEqual (
+                    "protocol = ProtocolBuffersOverTCP, address = 127.0.0.1:50000" + SharedSettingsText,
+                    SettingsText (new KRPC.Server.TCP.Protocol ()));
+                Assert.AreEqual (
+                    "protocol = ProtocolBuffersOverSerialIO, address = COM1, serialio_baud_rate = 9600" +
+                    ", serialio_data_bits = 8, serialio_parity = None, serialio_stop_bits = One" +
+                    ", serialio_flow_control = RequestToSend" + SharedSettingsText,
+                    SettingsText (new KRPC.Server.SerialIO.Protocol (), new Dictionary<string, string> {
+                        { "serialio_port", "COM1" }, { "serialio_flow_control", "RequestToSend" } }));
+                Assert.AreEqual (
+                    "protocol = JSONOverHTTP, address = http://127.0.0.1:50003, http_allowed_origins = " +
+                    SharedSettingsText,
+                    SettingsText (new KRPC.Server.HTTP.Protocol ()));
+                Assert.AreEqual (
+                    "protocol = ProtocolBuffersOverWebsockets, address = ws://127.0.0.1:50001" +
+                    ", ws_allowed_origins = localhost, http://a.example, http://b.example" + SharedSettingsText,
+                    SettingsText (new KRPC.Server.WebSockets.Protocol (), new Dictionary<string, string> {
+                        { "ws_allowed_origins", "http://b.example, localhost, http://a.example" } }));
+            } finally {
+                Logger.Level = level;
+            }
+        }
+
+        [Test]
+        public void TooFewCallsHaveNoCallRateLimit ()
+        {
+            var core = Core.Instance;
+            core.ClearStats ();
+            Assert.AreEqual (CallRateLimit.None, core.CallRateLimit);
         }
 
         [Test]
@@ -133,21 +216,21 @@ namespace KRPC.Test
             config.AdaptiveRateControl = true;
             config.MaxTimePerFrame = 5000;
             try {
-                Assert.AreEqual (5000, core.BudgetPerFrame);
+                Assert.AreEqual (0.005f, core.BudgetPerFrame);
                 core.Update ();
                 Assert.AreEqual (5000, config.MaxTimePerFrame);
 
                 // A change to the settings restarts the budget from the maximum
                 config.MaxTimePerFrame = 2000;
-                Assert.AreEqual (2000, core.BudgetPerFrame);
+                Assert.AreEqual (0.002f, core.BudgetPerFrame);
                 config.AdaptiveRateControl = false;
-                Assert.AreEqual (2000, core.BudgetPerFrame);
+                Assert.AreEqual (0.002f, core.BudgetPerFrame);
                 core.Update ();
-                Assert.AreEqual (2000, core.BudgetPerFrame);
+                Assert.AreEqual (0.002f, core.BudgetPerFrame);
 
                 // At most one second
                 config.MaxTimePerFrame = 5000000;
-                Assert.AreEqual (1000000, core.BudgetPerFrame);
+                Assert.AreEqual (1f, core.BudgetPerFrame);
             } finally {
                 config.MaxCallWait = maxCallWait;
                 config.MaxTimePerFrame = maxTimePerFrame;

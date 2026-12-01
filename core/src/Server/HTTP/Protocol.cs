@@ -10,6 +10,11 @@ namespace KRPC.Server.HTTP
     public sealed class Protocol : PortProtocol
     {
         /// <summary>
+        /// The prefix of the protocol's setting keys.
+        /// </summary>
+        internal const string SettingsPrefix = "http_";
+
+        /// <summary>
         /// The id of the protocol.
         /// </summary>
         public const string ProtocolId = "JSONOverHTTP";
@@ -18,7 +23,7 @@ namespace KRPC.Server.HTTP
         /// The protocol, on port 50003 by default. It allows no other origins, as it allows
         /// the pages it serves itself.
         /// </summary>
-        public Protocol () : base ("http_", 50003, string.Empty)
+        public Protocol () : base (SettingsPrefix, 50003, string.Empty)
         {
         }
 

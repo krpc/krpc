@@ -128,7 +128,7 @@ namespace TestServer
             return ToolCommandLine.Invoke (root, args);
         }
 
-        static void Run (ParseResult result)
+        static int Run (ParseResult result)
         {
             Logger.Format = "{0:G} - {1} - {2}";
             Logger.Enabled = true;
@@ -173,7 +173,7 @@ namespace TestServer
                     x => x.Name.ToLowerInvariant ().Replace (' ', '-') == presetName);
                 if (preset == null) {
                     Logger.WriteLine ("Preset '" + presetName + "' not known", Logger.Severity.Error);
-                    return;
+                    return 0;
                 }
                 preset.Apply (Configuration.Instance);
             }
@@ -184,12 +184,11 @@ namespace TestServer
                 Configuration.Instance.AdaptiveRateControl = false;
             core.Version = Assembly.GetEntryAssembly ().InformationalVersion ();
             CallContext.GameScene = GameScene.SpaceCenter;
-            core.OnClientRequestingConnection += (s, e) => e.Request.Allow ();
 
             IPAddress bindAddress;
             if (!IPAddress.TryParse(bind, out bindAddress)) {
                 Console.WriteLine("Failed to parse bind address.");
-                return;
+                return 0;
             }
 
             var types = type.Split (',');
@@ -212,7 +211,7 @@ namespace TestServer
                         origins = new KRPC.Server.AllowedOrigins (websocketsAllowedOrigins);
                     } catch (ArgumentException e) {
                         Logger.WriteLine (e.Message, Logger.Severity.Error);
-                        return;
+                        return 0;
                     }
                     var messageServer = new KRPC.Server.WebSockets.Server (websocketsServer, origins);
                     server = new Server (Guid.NewGuid (), KRPC.Server.WebSockets.Protocol.ProtocolId, "TestServer", messageServer);
@@ -223,7 +222,7 @@ namespace TestServer
                         origins = new KRPC.Server.AllowedOrigins (httpAllowedOrigins);
                     } catch (ArgumentException e) {
                         Logger.WriteLine (e.Message, Logger.Severity.Error);
-                        return;
+                        return 0;
                     }
                     var messageServer = new KRPC.Server.HTTP.Server (httpServer, origins);
                     server = new Server (Guid.NewGuid (), KRPC.Server.HTTP.Protocol.ProtocolId, "TestServer", messageServer);
@@ -238,14 +237,15 @@ namespace TestServer
                     server = new Server (Guid.NewGuid (), KRPC.Server.LocalSocket.Protocol.ProtocolId, "TestServer", messageServer);
                 } else {
                     Logger.WriteLine ("Server type '" + serverType + "' not supported", Logger.Severity.Error);
-                    return;
+                    return 0;
                 }
                 core.Add (server);
                 servers.Add (server);
             }
 
             Logger.WriteLine ("Starting server...");
-            core.StartAll ();
+            if (core.StartAll ().Count > 0)
+                return 1;
             Logger.WriteLine ("type = " + type);
             Logger.WriteLine ("frame pacing = " + loop.Description);
             if (tcpServer != null || websocketsServer != null || httpServer != null)
@@ -274,6 +274,7 @@ namespace TestServer
                 }
                 frame++;
             }
+            return 0;
         }
     }
 }

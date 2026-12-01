@@ -80,7 +80,7 @@ namespace KRPC.Scheduling
         /// The timestamp to wait until for the client's next request, or zero for no wait.
         /// The wait is decided once per response, with what was left of
         /// <paramref name="budget"/> ticks at the time. Sets <paramref name="limited"/> on the
-        /// call that decides, when the server would have waited, given the budget to.
+        /// call that decides, when only the budget stopped a wait.
         /// </summary>
         public long Deadline (long now, long budget, long maxCallWait, out bool limited)
         {

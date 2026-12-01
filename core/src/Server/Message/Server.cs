@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Text;
 using System.Threading;
 using KRPC.Service.Messages;
 using KRPC.Utils;
@@ -11,7 +12,7 @@ namespace KRPC.Server.Message
     /// Abstract server for the connections of a byte server. Each connection carries one
     /// client's session at a time.
     /// </summary>
-    abstract class Server : IMessageServer
+    abstract class Server : IMessageServer, ISettingsText
     {
         /// <summary>
         /// Event handler for when the server starts.
@@ -131,6 +132,16 @@ namespace KRPC.Server.Message
         /// </summary>
         public virtual string Address {
             get { return InnerServer.Address; }
+        }
+
+        /// <summary>
+        /// Append the settings of the byte server, if it has any to log.
+        /// </summary>
+        public virtual void AppendSettings (StringBuilder text)
+        {
+            var settings = InnerServer as ISettingsText;
+            if (settings != null)
+                settings.AppendSettings (text);
         }
 
         /// <summary>

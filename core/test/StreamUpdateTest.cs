@@ -389,6 +389,26 @@ namespace KRPC.Test
         }
 
         [Test]
+        public void ADisconnectRemovesTheClientsStreams ()
+        {
+            var streams = core.Streams;
+            var other = new ScriptedClient (0, 0);
+            core.ClientConnected (other);
+            var removed = core.AddStream (other, new ConstantStream (1));
+            core.AddStream (other, new ConstantStream (2));
+            Add (new ConstantStream (3));
+            Assert.AreEqual (streams + 3, core.Streams);
+            // A removal queued before the disconnect finds the stream already gone
+            core.RemoveStream (other, removed);
+            core.ClientDisconnected (other);
+            Assert.AreEqual (streams + 1, core.Streams);
+            CollectionAssert.AreEquivalent (new [] { removed, removed + 1 }, other.RemovedStreams);
+            Assert.AreEqual (1, Update ().Count);
+            Assert.AreEqual (streams + 1, core.Streams);
+            Assert.AreEqual (2, other.RemovedStreams.Count);
+        }
+
+        [Test]
         public void ManagementCallsOnAnIdNeverIssuedThrow ()
         {
             var id = Add (new ConstantStream (42));

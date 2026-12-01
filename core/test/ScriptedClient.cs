@@ -50,8 +50,14 @@ namespace KRPC.Test
                 return pending.Dequeue ();
             }
 
+            public int WriteFailures { get; set; }
+
             public void Write (Response value)
             {
+                if (WriteFailures > 0) {
+                    WriteFailures--;
+                    throw new InvalidOperationException ("the write failed");
+                }
                 Written.Add (value);
             }
 
@@ -130,6 +136,14 @@ namespace KRPC.Test
         public IList<Response> Written { get { return stream.Written; } }
 
         /// <summary>
+        /// The number of responses whose write throws, from the next one on.
+        /// </summary>
+        public int WriteFailures {
+            get { return stream.WriteFailures; }
+            set { stream.WriteFailures = value; }
+        }
+
+        /// <summary>
         /// The reason the server ended the session with, or null if it has not.
         /// </summary>
         public DisconnectReason? DisconnectedWith { get { return stream.DisconnectedWith; } }
@@ -162,8 +176,7 @@ namespace KRPC.Test
             Connected = false;
         }
 
-        // The round robin scheduler and the set of clients already being served both
-        // compare clients, so identity has to come from the identifier.
+        // Core compares clients, so identity comes from the identifier
         public bool Equals (IClient<IMessageStream> other)
         {
             return other != null && Guid == other.Guid;

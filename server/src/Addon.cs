@@ -96,8 +96,8 @@ namespace KRPC
             // Auto-start the servers, if required, after the UI exists to show their errors
             if (config.Configuration.AutoStartServers && core.Servers.Any (server => !server.Running)) {
                 Utils.Logger.WriteLine ("Auto-starting server");
-                foreach (var server in core.Servers.Where (server => !server.Running).ToList ())
-                    StartServer (server);
+                foreach (var failure in core.StartAll ())
+                    ShowStartError (failure.Key, failure.Value);
             }
         }
 
@@ -106,12 +106,14 @@ namespace KRPC
         /// </summary>
         void StartServer (Server.Server server)
         {
-            try {
-                server.Start ();
-            } catch (ServerException exn) {
-                Utils.Logger.WriteLine ("Failed to start server '" + server.Name + "': " + exn.Message, Utils.Logger.Severity.Error);
-                mainWindow.Errors [server.Id] = new [] { exn.Message };
-            }
+            var exn = core.Start (server);
+            if (exn != null)
+                ShowStartError (server, exn);
+        }
+
+        void ShowStartError (Server.Server server, ServerException exn)
+        {
+            mainWindow.Errors [server.Id] = new [] { exn.Message };
         }
 
         void InitUI ()
@@ -195,7 +197,7 @@ namespace KRPC
                 position => config.Configuration.InfoWindowPosition = position);
 
             // Server events
-            core.OnClientRequestingConnection += OnClientRequestingConnection;
+            core.OnClientRequestingConnection += clientConnectingDialog.OnClientRequestingConnection;
 
             // KSP events
             IsPaused = false;
@@ -227,19 +229,6 @@ namespace KRPC
         {
             if (applauncherButton != null)
                 applauncherButton.SetTexture(core.AnyRunning ? textureOnline : textureOffline);
-        }
-
-        private void OnClientRequestingConnection(object sender, ClientRequestingConnectionEventArgs e)
-        {
-            if (config.Configuration.AutoAcceptConnections)
-            {
-                Utils.Logger.WriteLine("Auto-accepting the connection from client " + e.Client.Label () + " ('" + e.Client.Name + "')", Utils.Logger.Severity.Debug);
-                e.Request.Allow();
-            }
-            else
-            {
-                clientConnectingDialog.OnClientRequestingConnection(sender, e);
-            }
         }
 
         void OnGameStatePostLoad(ConfigNode node)
@@ -403,7 +392,7 @@ namespace KRPC
 
             core.OnServerStarted -= OnServerStarted;
             core.OnServerStopped -= OnServerStopped;
-            core.OnClientRequestingConnection -= OnClientRequestingConnection;
+            core.OnClientRequestingConnection -= clientConnectingDialog.OnClientRequestingConnection;
 
             // Destroy the UI
             if (applauncherButton != null)

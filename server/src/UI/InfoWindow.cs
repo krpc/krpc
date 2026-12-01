@@ -45,11 +45,6 @@ namespace KRPC.UI
 
         const string clearStatisticsText = "Clear statistics";
 
-        // The share of frames the budget stops the server in, past which the budget is the limit
-        const float budgetBoundShare = 0.5f;
-        // The share of the target frame rate below which the game is slow
-        const float slowFrameRateShare = 0.95f;
-
         protected override void Init ()
         {
             Title = "kRPC Server Info";
@@ -131,7 +126,7 @@ namespace KRPC.UI
 
             DrawSection (frameText);
             DrawInfo (frameRateText, FrameRate (core, config));
-            DrawInfo (budgetText, Milliseconds (core.BudgetPerFrame / 1e6f));
+            DrawInfo (budgetText, Milliseconds (core.BudgetPerFrame));
             DrawInfo (serverTimeText, Milliseconds (core.TimePerFrame));
             DrawInfo (executingText, Milliseconds (core.ExecTimePerFrame), true);
             DrawInfo (waitingText, Milliseconds (core.WaitTimePerFrame), true);
@@ -141,7 +136,7 @@ namespace KRPC.UI
 
             DrawSection (callsText);
             DrawInfo (callRateText, Count (core.RPCRate) + " calls/s");
-            DrawInfo (limitedByText, Limit (core, config));
+            DrawInfo (limitedByText, Limit (core.CallRateLimit));
             var turnaround = core.MedianTurnaround;
             DrawInfo (medianTurnaroundText, turnaround > 0 ? Milliseconds (turnaround) : noValueText);
             DrawInfo (deferredCallsText, Count (core.DeferredCalls));
@@ -177,19 +172,20 @@ namespace KRPC.UI
             return rate + " (target " + config.TargetFrameRate.ToString (CultureInfo.CurrentCulture) + ")";
         }
 
-        // What holds the call rate down, by the causes the server performance guide lists
-        static string Limit (Core core, Configuration config)
+        static string Limit (CallRateLimit limit)
         {
-            if (core.RPCRate < 1)
-                return noValueText;
-            if (config.AdaptiveRateControl && core.BudgetAtFloor &&
-                core.FrameRate < config.TargetFrameRate * slowFrameRateShare)
+            switch (limit) {
+            case CallRateLimit.SlowGame:
                 return limitSlowGameText;
-            if (core.BudgetBoundShare > budgetBoundShare)
+            case CallRateLimit.Budget:
                 return limitBudgetText;
-            if (core.MedianTurnaround * 1e6f > config.MaxCallWait)
+            case CallRateLimit.MaxCallWait:
                 return limitMaxCallWaitText;
-            return limitClientText;
+            case CallRateLimit.Client:
+                return limitClientText;
+            default:
+                return noValueText;
+            }
         }
 
         // A time in seconds, shown in milliseconds
