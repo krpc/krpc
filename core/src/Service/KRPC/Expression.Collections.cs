@@ -658,9 +658,7 @@ namespace KRPC.Service.KRPC
             return ElementOf (ByKeyCall (1, arg, key), arg);
         }
 
-        // Reshaping a collection. Each produces a lazily evaluated sequence unless
-        // stated otherwise. Use ToList or ToSet to convert one to a concrete
-        // collection before it is returned to a client
+        // Reshaping a collection
 
         /// <summary>
         /// The values of a collection with duplicates removed, keeping the first
@@ -742,6 +740,52 @@ namespace KRPC.Service.KRPC
         public static Expression Except (Expression arg1, Expression arg2)
         {
             return SetOperation (nameof (Except), arg1, arg2);
+        }
+
+        /// <summary>
+        /// The values of one collection followed by those of another.
+        /// </summary>
+        /// <remarks>
+        /// The result is lazily evaluated. <see cref="ToList"/> makes it concrete.
+        /// </remarks>
+        /// <returns>The first collection followed by the second.</returns>
+        /// <param name="arg1">The first collection.</param>
+        /// <param name="arg2">The second collection.</param>
+        [KRPCMethod]
+        public static Expression Concat (Expression arg1, Expression arg2)
+        {
+            arg1 = NotNullOperand (arg1, nameof (arg1), "The first collection given to Concat");
+            arg2 = NotNullOperand (arg2, nameof (arg2), "The second collection given to Concat");
+            var valueType = JoinedValueType (arg1, arg2, nameof (Concat));
+            var concat = typeof (Enumerable).GetMethods ().Single (x => x.Name == "Concat");
+            concat = concat.MakeGenericMethod (valueType);
+            return SequenceOf (
+                LinqExpression.Call (concat, WidenedValues (arg1, valueType), WidenedValues (arg2, valueType)),
+                JoinedElementSpec (arg1, arg2, valueType));
+        }
+
+        /// <summary>
+        /// The values of a collection ordered by the key a function produces for each of them.
+        /// </summary>
+        /// <remarks>
+        /// The result is lazily evaluated. <see cref="ToList"/> makes it concrete.
+        /// </remarks>
+        /// <returns>The ordered collection.</returns>
+        /// <param name="arg">The collection to order.</param>
+        /// <param name="key">A function producing the key to order values by.</param>
+        [KRPCMethod]
+        public static Expression OrderBy (Expression arg, Expression key)
+        {
+            arg = NotNullOperand (arg, nameof (arg), "The collection given to OrderBy");
+            var function = ElementFunction (arg, key, nameof (key), out var sourceType, out var keyType);
+            CheckIsOrdered (keyType);
+            var orderBy = typeof (Enumerable).GetMethods ().Single (x => x.Name == "OrderBy" && x.GetParameters ().Length == 3);
+            orderBy = orderBy.MakeGenericMethod (sourceType, keyType);
+            var comparer = Helper (nameof (KeyComparer), keyType).Invoke (null, null);
+            return SequenceOf (LinqExpression.Call (
+                orderBy, arg, function,
+                LinqExpression.Constant (comparer, typeof (IComparer<>).MakeGenericType (keyType))),
+                ElementSpec (arg));
         }
 
         /// <summary>
@@ -1115,52 +1159,6 @@ namespace KRPC.Service.KRPC
             var call = LinqExpression.Call (
                 aggregate, arg, seedValue, AdaptFunction (func, resultSpec, ElementSpec (arg)));
             return new Expression (call, resultSpec);
-        }
-
-        /// <summary>
-        /// The values of one collection followed by those of another.
-        /// </summary>
-        /// <remarks>
-        /// The result is lazily evaluated. <see cref="ToList"/> makes it concrete.
-        /// </remarks>
-        /// <returns>The first collection followed by the second.</returns>
-        /// <param name="arg1">The first collection.</param>
-        /// <param name="arg2">The second collection.</param>
-        [KRPCMethod]
-        public static Expression Concat (Expression arg1, Expression arg2)
-        {
-            arg1 = NotNullOperand (arg1, nameof (arg1), "The first collection given to Concat");
-            arg2 = NotNullOperand (arg2, nameof (arg2), "The second collection given to Concat");
-            var valueType = JoinedValueType (arg1, arg2, nameof (Concat));
-            var concat = typeof (Enumerable).GetMethods ().Single (x => x.Name == "Concat");
-            concat = concat.MakeGenericMethod (valueType);
-            return SequenceOf (
-                LinqExpression.Call (concat, WidenedValues (arg1, valueType), WidenedValues (arg2, valueType)),
-                JoinedElementSpec (arg1, arg2, valueType));
-        }
-
-        /// <summary>
-        /// The values of a collection ordered by the key a function produces for each of them.
-        /// </summary>
-        /// <remarks>
-        /// The result is lazily evaluated. <see cref="ToList"/> makes it concrete.
-        /// </remarks>
-        /// <returns>The ordered collection.</returns>
-        /// <param name="arg">The collection to order.</param>
-        /// <param name="key">A function producing the key to order values by.</param>
-        [KRPCMethod]
-        public static Expression OrderBy (Expression arg, Expression key)
-        {
-            arg = NotNullOperand (arg, nameof (arg), "The collection given to OrderBy");
-            var function = ElementFunction (arg, key, nameof (key), out var sourceType, out var keyType);
-            CheckIsOrdered (keyType);
-            var orderBy = typeof (Enumerable).GetMethods ().Single (x => x.Name == "OrderBy" && x.GetParameters ().Length == 3);
-            orderBy = orderBy.MakeGenericMethod (sourceType, keyType);
-            var comparer = Helper (nameof (KeyComparer), keyType).Invoke (null, null);
-            return SequenceOf (LinqExpression.Call (
-                orderBy, arg, function,
-                LinqExpression.Constant (comparer, typeof (IComparer<>).MakeGenericType (keyType))),
-                ElementSpec (arg));
         }
 
         /// <summary>
