@@ -33,7 +33,7 @@ namespace KRPC.Test.Service
         public void TestService ()
         {
             var service = services.ServicesList.First (x => x.Name == "TestService");
-            Assert.AreEqual (84, service.Procedures.Count);
+            Assert.AreEqual (85, service.Procedures.Count);
             Assert.AreEqual (3, service.Classes.Count);
             Assert.AreEqual (3, service.Enumerations.Count);
             Assert.AreEqual (3, service.Structs.Count);
@@ -989,6 +989,12 @@ namespace KRPC.Test.Service
                     MessageAssert.HasReturnType (proc, typeof(IDictionary<int,IList<string>>));
                     MessageAssert.HasGameScene (proc, global::KRPC.Service.GameScene.Flight);
                     MessageAssert.HasNoDocumentation (proc);
+                } else if (proc.Name == "EchoNullableTupleOfAList") {
+                    MessageAssert.HasParameters (proc, 1);
+                    MessageAssert.HasNullableParameter (proc, 0, typeof(Tuple<int,IList<string>>), "t");
+                    MessageAssert.HasReturnType (proc, typeof(Tuple<int,IList<string>>), true);
+                    MessageAssert.HasGameScene (proc, global::KRPC.Service.GameScene.Flight);
+                    MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "EchoListOfObjects") {
                     MessageAssert.HasParameters (proc, 1);
                     MessageAssert.HasParameter (proc, 0, typeof(IList<TestService.TestClass>), "l");
@@ -1142,8 +1148,8 @@ namespace KRPC.Test.Service
                 }
                 foundProcedures++;
             }
-            Assert.AreEqual (84, foundProcedures);
-            Assert.AreEqual (84, service.Procedures.Count);
+            Assert.AreEqual (85, foundProcedures);
+            Assert.AreEqual (85, service.Procedures.Count);
         }
 
         [Test]

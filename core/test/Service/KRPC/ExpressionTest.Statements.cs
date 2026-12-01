@@ -367,6 +367,31 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
+        public void ReturnNothingEndsAFunctionWithNoValue ()
+        {
+            var function = Expression.Lambda (new List<Expression> (), Expression.Block (new List<Expression> {
+                Expression.ReturnNothing (),
+                Expression.Throw ("KRPC", "Error", Expression.ConstantString ("not reached"))
+            }));
+            Assert.IsFalse (function.HasReturnType);
+            var invoke = Expression.Invoke (function, new Dictionary<string, Expression> ());
+            Assert.DoesNotThrow (() => LinqExpression.Lambda<System.Action> (invoke).Compile () ());
+        }
+
+        [Test]
+        public void ReturnNothingInAFunctionThatProducesAValue ()
+        {
+            var body = Expression.Block (new List<Expression> {
+                Expression.IfThen (Expression.ConstantBool (true), Expression.ReturnNothing ()),
+                Expression.ConstantInt (1)
+            });
+            var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
+                () => Expression.Lambda (new List<Expression> (), body));
+            Assert.AreEqual (
+                "A return statement must have a value in a function that produces a value", exn.Message);
+        }
+
+        [Test]
         public void BlockVariablesMustBeVariables ()
         {
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
