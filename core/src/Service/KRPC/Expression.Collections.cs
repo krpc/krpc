@@ -888,9 +888,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static TypeSpec JoinedElementSpec (Expression arg1, Expression arg2, System.Type type)
         {
-            var element1 = ElementSpec (arg1);
-            var element2 = ElementSpec (arg2);
-            return TypeSpec.Join (TypeSpec.Create (type, element1), TypeSpec.Create (type, element2));
+            return CommonSpec (new [] { ElementSpec (arg1), ElementSpec (arg2) }, type);
         }
 
         static System.Type[] DictionaryTypes (Expression dictionary)
@@ -1102,8 +1100,7 @@ namespace KRPC.Service.KRPC
             var aggregate = typeof (Enumerable).GetMethods ().Single (x => x.Name == "Aggregate" && x.GetParameters ().Length == 2);
             aggregate = aggregate.MakeGenericMethod (sourceType);
             // The accumulated value is the first element, then each value the function returns
-            var resultSpec = TypeSpec.Join (
-                TypeSpec.Create (sourceType, ElementSpec (arg)), ResultSpec (func, sourceType));
+            var resultSpec = CommonSpec (new [] { ElementSpec (arg), func.resultSpec }, sourceType);
             var call = LinqExpression.Call (aggregate, arg, AdaptFunction (func, resultSpec, ElementSpec (arg)));
             return new Expression (call, resultSpec);
         }
@@ -1132,7 +1129,7 @@ namespace KRPC.Service.KRPC
             var seedValue = ConvertTo (seed, accumulateSpec, "The seed given to AggregateWithSeed");
             var aggregate = typeof (Enumerable).GetMethods ().Single (x => x.Name == "Aggregate" && x.GetParameters ().Length == 3);
             aggregate = aggregate.MakeGenericMethod (sourceType, accumulateType);
-            var resultSpec = TypeSpec.Join (SpecAs (seed, accumulateType), ResultSpec (func, accumulateType));
+            var resultSpec = CommonSpec (new [] { seed.Spec, func.resultSpec }, accumulateType);
             var call = LinqExpression.Call (
                 aggregate, arg, seedValue, AdaptFunction (func, resultSpec, ElementSpec (arg)));
             return new Expression (call, resultSpec);
