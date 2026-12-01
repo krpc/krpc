@@ -779,6 +779,19 @@ namespace KRPC.Test.Server.ProtocolBuffers
         }
 
         [Test]
+        public void EncodeAfterAFailedEncode ()
+        {
+            // The presence bool of the inner list is written before the inner list fails
+            var spec = TypeSpec.Create (
+                typeof(IList<IList<string>>), false, new [] { new [] { Position.Element } }, "test");
+            var value = new List<IList<string>> { new List<string> { "abc" } };
+            var expected = Encoder.Encode (value, spec).ToHexString ();
+            var invalid = new List<IList<string>> { new List<string> { "abc", null } };
+            Assert.Throws<ServiceException> (() => Encoder.Encode (invalid, spec));
+            Assert.AreEqual (expected, Encoder.Encode (value, spec).ToHexString ());
+        }
+
+        [Test]
         public void DecodeClassIdZeroInsideAValue ()
         {
             // A class value of id 0 is rejected at every position, so a null reaches a

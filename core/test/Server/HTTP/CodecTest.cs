@@ -152,5 +152,18 @@ namespace KRPC.Test.Server.HTTP
             var e = Assert.Throws<RequestException> (() => codec.Encode (value, intDictionary, "x"));
             Assert.AreEqual ("x has a repeated key", e.Message);
         }
+
+        [Test]
+        public void EncodeAfterAFailedEncode ()
+        {
+            // The presence bool of the second element is written before its value fails
+            var list = new Type { Code = TypeCode.List };
+            list.Types_.Add (new Type { Code = TypeCode.Sint32, Nullable = true });
+            var value = new List<object> { new JsonNumber ("1") };
+            var expected = codec.Encode (value, list, "x");
+            var invalid = new List<object> { new JsonNumber ("1"), "abc" };
+            Assert.Throws<RequestException> (() => codec.Encode (invalid, list, "x"));
+            Assert.AreEqual (expected, codec.Encode (value, list, "x"));
+        }
     }
 }
