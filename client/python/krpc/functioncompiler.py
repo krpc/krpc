@@ -7,6 +7,7 @@ Statement compilation lives in krpc.functionstatements."""
 from __future__ import annotations
 
 import ast
+import contextlib
 import inspect
 import operator
 import textwrap
@@ -29,6 +30,7 @@ from krpc.definiteassignment import (
     assigned_names,
     local_function_nonlocal,
     nonlocal_names,
+    pattern_names,
 )
 from krpc.encoder import Encoder
 from krpc.error import CompilationError
@@ -62,7 +64,14 @@ from krpc.functionstatements import (
 )
 from krpc.service import _member_name
 from krpc.stream import Stream
-from krpc.types import ClassType, EnumerationType, RemoteObject, StructType, TypeBase
+from krpc.types import (
+    ClassType,
+    EnumerationType,
+    RemoteObject,
+    StructType,
+    TypeBase,
+    remote_class_names,
+)
 
 if TYPE_CHECKING:
     from krpc.connection import Connection
@@ -260,32 +269,42 @@ def _orderable(ptype: KRPC.Type) -> bool:
     return ptype.code in NUMERIC_CODES + (KRPC.Type.BOOL, KRPC.Type.STRING)
 
 
-def _convertible(source: KRPC.Type, target: KRPC.Type) -> bool:
+# Whether the class of one class type is the class of another, or derives from it
+_Derives = Callable[[KRPC.Type, KRPC.Type], bool]
+
+
+def _convertible(source: KRPC.Type, target: KRPC.Type, derives: _Derives) -> bool:
     """Whether a value of one type can be used as a value of another, apart
-    from the numbers it holds, whose conversions are checked separately."""
+    from the numbers it holds, whose conversions are checked separately. An
+    object can be used as an object of a base class of its class."""
     if source.code in NUMERIC_CODES and target.code in NUMERIC_CODES:
         return True
     if source.code != target.code:
         return False
-    if source.code in (KRPC.Type.CLASS, KRPC.Type.ENUMERATION, KRPC.Type.STRUCT):
+    if source.code == KRPC.Type.CLASS:
+        return derives(source, target)
+    if source.code in (KRPC.Type.ENUMERATION, KRPC.Type.STRUCT):
         return (source.service, source.name) == (target.service, target.name)
     return len(source.types) == len(target.types) and all(
-        _convertible(a, b) for a, b in zip(source.types, target.types)
+        _convertible(a, b, derives) for a, b in zip(source.types, target.types)
     )
 
 
-def _comparable(left: KRPC.Type, right: KRPC.Type) -> bool:
+def _comparable(left: KRPC.Type, right: KRPC.Type, derives: _Derives) -> bool:
     """Whether the server can test values of two types for equality. Numbers
-    widen to a common type, as do the numbers within collections."""
+    widen to a common type, as do the numbers within collections. Objects
+    compare when the class of one derives from the class of the other."""
     if left.code in NUMERIC_CODES and right.code in NUMERIC_CODES:
         return common_numeric_code({left.code, right.code}) is not None
     if left.code != right.code:
         return False
-    if left.code in (KRPC.Type.CLASS, KRPC.Type.ENUMERATION, KRPC.Type.STRUCT):
+    if left.code == KRPC.Type.CLASS:
+        return derives(left, right) or derives(right, left)
+    if left.code in (KRPC.Type.ENUMERATION, KRPC.Type.STRUCT):
         return (left.service, left.name) == (right.service, right.name)
     if len(left.types) != len(right.types):
         return False
-    return all(_comparable(a, b) for a, b in zip(left.types, right.types))
+    return all(_comparable(a, b, derives) for a, b in zip(left.types, right.types))
 
 
 def _math_functions() -> dict[Callable[..., object], tuple[str, int, int]]:
@@ -422,6 +441,21 @@ class _Untyped(CompilationError):
     """A None or an empty collection with no type to give it."""
 
 
+def _assigned_names(*nodes: ast.AST) -> set[str]:
+    """The names that nodes of the source assign or delete, including the
+    capture patterns of a match statement"""
+    names: set[str] = set()
+    for root in nodes:
+        for node in ast.walk(root):
+            if isinstance(node, ast.Name) and isinstance(
+                node.ctx, (ast.Store, ast.Del)
+            ):
+                names.add(node.id)
+            elif isinstance(node, ast.pattern):
+                names.update(pattern_names(node))
+    return names
+
+
 class _Compiler:
     def __init__(
         self,
@@ -458,6 +492,9 @@ class _Compiler:
         self._valueless_calls: list[Expression] = []
         # The node being compiled, which an error converting a value names
         self._node: ast.AST | None = None
+        # The classes isinstance tests narrow names to, innermost last, each with
+        # the scope the name resolves to, or None for a captured value
+        self._narrowings: list[dict[str, tuple[KRPC.Type, int | None]]] = []
         if connection._expression_metadata is None:
             connection._expression_metadata = Metadata(connection)
         _count_sent_calls(connection)
@@ -785,7 +822,144 @@ class _Compiler:
         return _Result(value=node.value, is_value=True)
 
     def _compile_name(self, node: ast.Name) -> _Result:
-        return self._lookup(node.id, node)
+        result = self._lookup(node.id, node)
+        ptype = self._current_narrowing(node.id)
+        return result if ptype is None else self._narrowed_read(result, ptype)
+
+    # Narrowing
+
+    def _binding_of(self, name: str) -> int | None:
+        """The scope a name resolves to, or None for a captured value"""
+        for scope in reversed(self._scopes):
+            if name in scope:
+                return id(scope)
+        return None
+
+    def _object_expression(self, result: _Result) -> _Result:
+        """An object as an expression of the class the client knows it as. The
+        server types a captured object by its own class, which can be a class
+        derived from that one."""
+        value = self._to_expression(result)
+        if (
+            result.is_value
+            and value.ptype is not None
+            and value.ptype.code == KRPC.Type.CLASS
+        ):
+            return _Result(
+                expression=self._expr.cast(
+                    value.expression, self._remote_type(self._node, value.ptype)
+                ),
+                ptype=value.ptype,
+            )
+        return value
+
+    def _narrowed_read(self, result: _Result, ptype: KRPC.Type) -> _Result:
+        """A read of an object that an isinstance test has shown to be of a
+        class derived from its class, cast to that class"""
+        value = self._object_expression(result)
+        if (
+            value.ptype is None
+            or value.ptype.code != KRPC.Type.CLASS
+            or same_shape(value.ptype, ptype)
+            or not self._derives(ptype, value.ptype)
+        ):
+            return result
+        return _Result(
+            expression=self._expr.cast(
+                value.expression, self._remote_type(self._node, ptype)
+            ),
+            ptype=ptype,
+        )
+
+    def _narrowings_of(
+        self, test: ast.expr
+    ) -> tuple[dict[str, KRPC.Type], dict[str, KRPC.Type]]:
+        """The classes a condition narrows names to where it is true, and where
+        it is false: isinstance of a name and a class, and not, and and or of
+        such tests"""
+        if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not):
+            true, false = self._narrowings_of(test.operand)
+            return false, true
+        if isinstance(test, ast.BoolOp):
+            *_, merged = self._operand_narrowings(test)
+            return (merged, {}) if isinstance(test.op, ast.And) else ({}, merged)
+        if not (
+            isinstance(test, ast.Call)
+            and isinstance(test.func, ast.Name)
+            and len(test.args) == 2
+            and not test.keywords
+            and isinstance(test.args[0], ast.Name)
+        ):
+            return {}, {}
+        try:
+            func = self._lookup(test.func.id, test.func)
+            if not (func.is_value and func.value is isinstance):
+                return {}, {}
+            cls = self._compile(test.args[1])
+        except CompilationError:
+            return {}, {}
+        if not (cls.is_value and self._is_remote_class(cls.value)):
+            return {}, {}
+        return {test.args[0].id: self._class_ptype(cast(type, cls.value))}, {}
+
+    def _operand_narrowings(
+        self, node: ast.BoolOp
+    ) -> abc.Iterator[dict[str, KRPC.Type]]:
+        """The classes the earlier operands of and or or narrow names to, before
+        each operand and then after the last: where they are true for and, and
+        false for or"""
+        names: dict[str, KRPC.Type] = {}
+        for value in node.values:
+            yield dict(names)
+            true, false = self._narrowings_of(value)
+            self._merge_narrowings(
+                names, true if isinstance(node.op, ast.And) else false
+            )
+        yield names
+
+    def _merge_narrowings(
+        self, names: dict[str, KRPC.Type], more: dict[str, KRPC.Type]
+    ) -> None:
+        """Add narrowings to others, keeping the more derived class of a name
+        narrowed by both"""
+        for name, ptype in more.items():
+            if name not in names or not self._derives(names[name], ptype):
+                names[name] = ptype
+
+    def _current_narrowing(self, name: str) -> KRPC.Type | None:
+        """The class an enclosing region narrows a name to, if any"""
+        for narrowing in reversed(self._narrowings):
+            if name in narrowing:
+                ptype, binding = narrowing[name]
+                return ptype if binding == self._binding_of(name) else None
+        return None
+
+    @contextlib.contextmanager
+    def _narrowed(
+        self, names: dict[str, KRPC.Type], *regions: ast.AST
+    ) -> abc.Iterator[None]:
+        """Narrow names to classes while compiling regions of the source. A
+        name a region assigns is not narrowed, as the value it holds can then
+        be of any class."""
+        # A region that narrows nothing skips the walk of its source
+        if not names:
+            yield
+            return
+        assigned = _assigned_names(*regions)
+        narrowing: dict[str, tuple[KRPC.Type, int | None]] = {}
+        for name, ptype in names.items():
+            if name in assigned:
+                continue
+            # A test of a base class inside a test of a derived class keeps the derived one
+            outer = self._current_narrowing(name)
+            if outer is not None and self._derives(outer, ptype):
+                ptype = outer
+            narrowing[name] = (ptype, self._binding_of(name))
+        self._narrowings.append(narrowing)
+        try:
+            yield
+        finally:
+            self._narrowings.pop()
 
     def _compile_attribute(self, node: ast.Attribute) -> _Result:
         base = self._compile(node.value)
@@ -2015,8 +2189,10 @@ class _Compiler:
         # the result, so later operands are not folded. A constant that does not
         # decide it is skipped, unless it is the last operand.
         results: list[_Result] = []
-        for position, value in enumerate(node.values):
-            result = self._compile(value)
+        narrowings = self._operand_narrowings(node)
+        for position, (value, narrowing) in enumerate(zip(node.values, narrowings)):
+            with self._narrowed(narrowing, node):
+                result = self._compile(value)
             if (
                 result.is_value
                 and self._fold(value, bool, result.value).value == is_and
@@ -2403,7 +2579,7 @@ class _Compiler:
     ) -> None:
         """Raise for two values of known types the server cannot test for
         equality."""
-        if left is None or right is None or _comparable(left, right):
+        if left is None or right is None or _comparable(left, right, self._derives):
             return
         raise self._error(
             node,
@@ -2540,9 +2716,12 @@ class _Compiler:
         condition = self._compile_condition(node.test)
         if condition.is_value:
             return self._compile(node.body if condition.value else node.orelse)
-        if_true, if_false = self._typed_elements(
-            [self._compile(node.body), self._compile(node.orelse)]
-        )
+        true, false = self._narrowings_of(node.test)
+        with self._narrowed(true, node.test, node.body):
+            body = self._compile(node.body)
+        with self._narrowed(false, node.test, node.orelse):
+            orelse = self._compile(node.orelse)
+        if_true, if_false = self._typed_elements([body, orelse])
         ptype = join_ptype(if_true.ptype, if_false.ptype)
         if ptype is None and if_true.ptype is not None and if_false.ptype is not None:
             raise self._error(
@@ -3249,10 +3428,24 @@ class _Compiler:
         if len(node.args) != 2 or node.keywords:
             raise self._error(node, "cast takes a type and a value")
         ptype = annotation_ptype(self, node.args[0])
-        value = self._to_expression(self._compile(node.args[1]), ptype)
+        compiled = self._compile(node.args[1])
+        value = (
+            self._object_expression(compiled)
+            if ptype.code == KRPC.Type.CLASS and not self._is_none(compiled)
+            else self._to_expression(compiled, ptype)
+        )
         if value.ptype == ptype:
             return value
-        if value.ptype is not None and not _convertible(value.ptype, ptype):
+        # An object can be cast to a class derived from its class, which the
+        # server checks when the function runs
+        if (
+            value.ptype is not None
+            and not _convertible(value.ptype, ptype, self._derives)
+            and not (
+                value.ptype.code == ptype.code == KRPC.Type.CLASS
+                and self._derives(ptype, value.ptype)
+            )
+        ):
             raise self._error(
                 node,
                 "cannot cast a value of type %s to %s"
@@ -3288,6 +3481,7 @@ class _Compiler:
                 enumerate,
                 zip,
                 print,
+                isinstance,
             )
         )
 
@@ -3298,6 +3492,8 @@ class _Compiler:
     ) -> _Result:
         if func is print:
             return self._compile_print(node)
+        if func is isinstance:
+            return self._compile_isinstance(node)
         if func is range:
             return self._compile_range(node)
         if func is enumerate:
@@ -4062,8 +4258,9 @@ class _Compiler:
             is_and = isinstance(node.op, ast.And)
             # As for a value, stopping at a constant that decides the result
             tests: list[_Result] = []
-            for value in node.values:
-                test = self._compile_condition(value)
+            for value, narrowing in zip(node.values, self._operand_narrowings(node)):
+                with self._narrowed(narrowing, node):
+                    test = self._compile_condition(value)
                 if test.is_value and bool(test.value) == is_and:
                     continue
                 tests.append(test)
@@ -4520,7 +4717,7 @@ class _Compiler:
         if (
             target is not None
             and converted.ptype is not None
-            and not _convertible(converted.ptype, target)
+            and not _convertible(converted.ptype, target, self._derives)
         ):
             raise self._error(
                 node,
@@ -4588,6 +4785,10 @@ class _Compiler:
         # The server checks for a null that the target does not allow
         if target.code not in NUMERIC_CODES and same_shape(converted.ptype, target):
             return converted.expression
+        if target.code == KRPC.Type.CLASS == converted.ptype.code and self._derives(
+            converted.ptype, target
+        ):
+            return converted.expression
         if target.code in NUMERIC_CODES and converted.ptype.code in NUMERIC_CODES:
             widened = promote(converted.ptype, target)
             if widened is None or widened.code != target.code:
@@ -4624,6 +4825,16 @@ class _Compiler:
         kind: str,
     ) -> tuple[str, KRPC.Procedure]:
         entry = self._metadata.members.get((service, class_name, member, kind))
+        if entry is None and class_name is not None:
+            # An extension member of a base class has a procedure of the base class alone
+            found = self._connection._types.find_class(service, class_name)
+            bases = found.python_type.__mro__[1:] if found is not None else ()
+            for base_service, base_name in remote_class_names(bases):
+                entry = self._metadata.members.get(
+                    (base_service, base_name, member, kind)
+                )
+                if entry is not None:
+                    break
         if entry is None:
             target = service if class_name is None else service + "." + class_name
             raise self._error(
@@ -4655,6 +4866,74 @@ class _Compiler:
             ):
                 return typ
         return None
+
+    def _compile_isinstance(self, node: ast.Call) -> _Result:
+        """isinstance(value, cls) of an object and a class of a service, or a
+        tuple of classes, tested by the server on the object's class. The value
+        is evaluated once."""
+        if len(node.args) != 2 or node.keywords:
+            raise self._error(node, "isinstance takes an object and a class")
+        compiled = self._compile(node.args[0])
+        classes = self._compile(node.args[1])
+        targets = (
+            cast(tuple[object, ...], classes.value)
+            if classes.is_value and isinstance(classes.value, tuple)
+            else (classes.value,)
+        )
+        if (
+            not classes.is_value
+            or not targets
+            or not all(self._is_remote_class(x) for x in targets)
+        ):
+            raise self._error(
+                node, "isinstance takes a class of a service, or a tuple of them"
+            )
+        if compiled.is_value and compiled.value is None:
+            return _Result(value=False, is_value=True)
+        value = self._object_expression(compiled)
+        if value.ptype is None or value.ptype.code != KRPC.Type.CLASS:
+            raise self._error(node, "isinstance tests an object of a class")
+        expr = self._expr
+        variable = expr.variable("value", self._remote_type(node, value.ptype))
+        test: Expression | None = None
+        for target in targets:
+            ptype = self._class_ptype(cast(type, target))
+            related = self._derives(value.ptype, ptype) or self._derives(
+                ptype, value.ptype
+            )
+            # A captured object of another class is never an object of the class
+            if not related and compiled.is_value:
+                continue
+            if not related:
+                raise self._error(
+                    node,
+                    "an object of class %s is never an object of class %s"
+                    % (_type_name(value.ptype), _type_name(ptype)),
+                )
+            instance = expr.is_instance(variable, self._remote_type(node, ptype))
+            test = instance if test is None else expr.conditional_or(test, instance)
+        if test is None:
+            return _Result(value=False, is_value=True)
+        return _Result(
+            expression=expr.block_with_variables(
+                [variable], [expr.assign(variable, value.expression), test]
+            ),
+            ptype=build_ptype(KRPC.Type.BOOL),
+        )
+
+    def _derives(self, source: KRPC.Type, target: KRPC.Type) -> bool:
+        """Whether the class of one class type is the class of another, or
+        derives from it, as the classes the client builds derive"""
+        if (source.service, source.name) == (target.service, target.name):
+            return True
+        types = self._connection._types
+        source_class = types.find_class(source.service, source.name)
+        target_class = types.find_class(target.service, target.name)
+        return (
+            source_class is not None
+            and target_class is not None
+            and issubclass(source_class.python_type, target_class.python_type)
+        )
 
     def _class_ptype(self, python_type: type) -> KRPC.Type:
         # A class accessed through a service is a subclass of the registered one

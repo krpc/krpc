@@ -557,7 +557,8 @@ class _StatementCompiler:
         if isinstance(statement, ast.Delete):
             return self._compile_delete(statement)
         if isinstance(statement, ast.While):
-            return [self._compile_while(statement)]
+            compiled_while = self._compile_while(statement)
+            return [] if compiled_while is None else [compiled_while]
         if isinstance(statement, ast.For):
             return [self._compile_for(statement)]
         if isinstance(statement, ast.Raise):
@@ -663,15 +664,20 @@ class _StatementCompiler:
     def _compile_if_value(self, statement: ast.If) -> Expression:
         """Compile a final if and else that both return a value into a
         conditional value, each branch a block ending with its value."""
-        condition = self._compiler._compile_condition(statement.test)
+        compiler = self._compiler
+        condition = compiler._compile_condition(statement.test)
+        true, false = compiler._narrowings_of(statement.test)
         if condition.is_value:
             branch = statement.body if condition.value else statement.orelse
-            return self._value_block(branch)
-        return self._compiler._expr.conditional(
-            condition.expression,
-            self._value_block(statement.body),
-            self._value_block(statement.orelse),
-        )
+            with compiler._narrowed(
+                true if condition.value else false, statement.test, *branch
+            ):
+                return self._value_block(branch)
+        with compiler._narrowed(true, statement.test, *statement.body):
+            body = self._value_block(statement.body)
+        with compiler._narrowed(false, statement.test, *statement.orelse):
+            orelse = self._value_block(statement.orelse)
+        return compiler._expr.conditional(condition.expression, body, orelse)
 
     def _value_block(self, statements: list[ast.stmt]) -> Expression:
         compiled = self._compile_statements(statements, as_value=True)
@@ -1442,32 +1448,40 @@ class _StatementCompiler:
         )
 
     def _compile_if(self, statement: ast.If) -> Expression | None:
-        condition = self._compiler._compile_condition(statement.test)
+        compiler = self._compiler
+        condition = compiler._compile_condition(statement.test)
+        true, false = compiler._narrowings_of(statement.test)
         if condition.is_value:
             branch = statement.body if condition.value else statement.orelse
             if not branch:
                 return None
-            return self._statement_block(branch, scoped=False)
-        body = self._statement_block(statement.body)
+            with compiler._narrowed(
+                true if condition.value else false, statement.test, *branch
+            ):
+                return self._statement_block(branch, scoped=False)
+        with compiler._narrowed(true, statement.test, *statement.body):
+            body = self._statement_block(statement.body)
         if not statement.orelse:
-            return self._compiler._expr.if_then(condition.expression, body)
-        return self._compiler._expr.if_then_else(
-            condition.expression,
-            body,
-            self._statement_block(statement.orelse),
-        )
+            return compiler._expr.if_then(condition.expression, body)
+        with compiler._narrowed(false, statement.test, *statement.orelse):
+            orelse = self._statement_block(statement.orelse)
+        return compiler._expr.if_then_else(condition.expression, body, orelse)
 
-    def _compile_while(self, statement: ast.While) -> Expression:
+    def _compile_while(self, statement: ast.While) -> Expression | None:
         if statement.orelse:
             raise self._compiler._error(
                 statement, "loop else clauses are not supported"
             )
-        condition = self._compiler._to_expression(
-            self._compiler._compile_condition(statement.test)
-        )
-        return self._compiler._expr.while_(
-            condition.expression, self._statement_block(statement.body)
-        )
+        compiler = self._compiler
+        test = compiler._compile_condition(statement.test)
+        # A body that never runs is not compiled, as an if statement leaves out a branch
+        if test.is_value and not test.value:
+            return None
+        condition = compiler._to_expression(test)
+        true, _ = compiler._narrowings_of(statement.test)
+        with compiler._narrowed(true, statement.test, *statement.body):
+            body = self._statement_block(statement.body)
+        return compiler._expr.while_(condition.expression, body)
 
     def _compile_for(self, statement: ast.For) -> Expression:
         if statement.orelse:
@@ -2037,6 +2051,9 @@ class _DeferredFunction:
         # The scopes are the function's own, which gain the variables declared
         # after the definition
         self._scopes = list(compiler._scopes)
+        # The narrowings around the definition, which hold wherever the function can be
+        # called, as it is out of scope after the region
+        self._narrowings = list(compiler._narrowings)
         self._compiled: LocalFunction | None = None
 
     def compiled(self) -> LocalFunction:
@@ -2044,11 +2061,16 @@ class _DeferredFunction:
         if self._compiled is None:
             compiler = self._compiler
             scopes, node = compiler._scopes, compiler._node
+            narrowings = compiler._narrowings
+            # The body is compiled once, for every call, so the narrowings of the
+            # first call's site do not apply to it
             compiler._scopes = list(self._scopes)
+            compiler._narrowings = list(self._narrowings)
             try:
                 self._compiled = self._compile()
             finally:
                 compiler._scopes, compiler._node = scopes, node
+                compiler._narrowings = narrowings
         return self._compiled
 
 

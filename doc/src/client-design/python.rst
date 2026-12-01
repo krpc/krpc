@@ -66,6 +66,14 @@ Server Side Functions
 A function passed directly to ``run`` or ``add_stream`` compiles on every call, as a cached function
 would keep the values it first captured.
 
+* ``isinstance`` narrows a name in the regions a type checker narrows it in most often: branches,
+  conditional expressions and the operands of ``and`` and ``or``. A narrowed read is a checked
+  ``Cast``. The compiler finds the regions from the syntax tree without following the flow of
+  values. So a name the test or the region assigns is not narrowed, and neither is an early exit.
+* A local function compiles at its definition, or at its first call when it reads a variable
+  assigned after it. Either way its body takes the narrowing around its definition, as the region
+  cannot assign the name, and never the narrowing at a call.
+
 Deprecated Members
 ------------------
 
@@ -77,6 +85,9 @@ values the client decodes:
   so a value from the server gives no warning. A generated module sets these on its own classes.
 * A deprecated class, enumeration, structure or exception is a descriptor on the service class, in
   place of the type.
+* A member a deprecated class inherits is a descriptor on that class. Read through that class, it
+  gives the member wrapped to warn. Read through a class below it, it gives the member the
+  deprecated class inherits, so a call, a ``get_call`` and a call template warn alike.
 
 A read is the use that warns for a structure field, as the decoder and a program build a structure
 through one constructor.

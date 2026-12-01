@@ -399,6 +399,9 @@ member of a base, added from outside the base's service, has a procedure of the 
   the declared class is an error, as it shows a fault in the server or the client.
 * A client skips a field of the ``Object`` message it does not know, so a later server can add
   one.
+* A server side function in Python, C# or JavaScript casts a captured object to the class the
+  client holds it as. The server types a ``ConstantObject`` by the object's own class, which can
+  differ. A test of an unrelated class is then false, as it is on the client.
 * A C++ object is a value of its declared class, and keeps the ids of its own class.
   ``krpc::is_a`` tests them, and ``krpc::cast`` converts the object to a derived class.
 * ``Bound`` holds the static methods of its class. In C# and C++ it hides the base's ``Bound``, as
