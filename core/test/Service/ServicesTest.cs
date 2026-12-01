@@ -835,13 +835,6 @@ namespace KRPC.Test.Service
         }
 
         [Test]
-        public void HandleExceptionCategorizesTheInnerExceptionOfAnRPCException ()
-        {
-            var exn = new RPCException ("outer", new System.ArgumentException ("inner"));
-            Assert.AreEqual (ErrorCategory.InvalidArgument, global::KRPC.Service.Services.Instance.HandleException (exn).Category);
-        }
-
-        [Test]
         public void HandleRequestWithAnUndecodableCallToStream ()
         {
             var addStream = new Schema.KRPC.ProcedureCall { Service = "KRPC", Procedure = "AddStream" };
@@ -937,15 +930,49 @@ namespace KRPC.Test.Service
                     result = continuation.Run ();
                 } catch (YieldException<ProcedureCallContinuation> e) {
                     continuation = e.Value;
-                } catch (RPCException e) {
-                    result = new ProcedureResult {
-                        Error = global::KRPC.Service.Services.Instance.HandleException (e)
-                    };
                 }
             }
             // The exception a continuation throws keeps its type and message
             Assert.AreEqual (num + 1, BlockingProcedureThrowsFnCount);
             CheckError ("ArgumentException", "test exception", result);
+        }
+
+        [Test]
+        public void HandleRequestWithABlockingCallThatThrowsFailsOnlyThatCall ()
+        {
+            var mock = new Mock<ITestService> (MockBehavior.Strict);
+            mock.Setup (x => x.ProcedureNoArgsReturns ()).Returns ("foo");
+            mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
+                .Returns ((int n, int sum) => BlockingProcedureThrowsFn (n));
+            TestService.Service = mock.Object;
+            var valid = new Schema.KRPC.ProcedureCall { Service = "TestService", Procedure = "ProcedureNoArgsReturns" };
+            var blocking = new Schema.KRPC.ProcedureCall { Service = "TestService", Procedure = "BlockingProcedureReturns" };
+            blocking.Arguments.Add (new Schema.KRPC.Argument {
+                Position = 0,
+                Value = global::KRPC.Server.ProtocolBuffers.Encoder.Encode (3, TypeSpec.Create (typeof (int)))
+            });
+            var request = new Schema.KRPC.Request { Id = 7 };
+            request.Calls.Add (valid);
+            request.Calls.Add (blocking);
+            request.Calls.Add (valid);
+            BlockingProcedureThrowsFnCount = 0;
+            var continuation = new RequestContinuation (null, request.ToMessage ());
+            Response response = null;
+            while (response == null) {
+                try {
+                    response = continuation.Run ();
+                } catch (YieldException<RequestContinuation> e) {
+                    continuation = e.Value;
+                }
+            }
+            Assert.AreEqual (4, BlockingProcedureThrowsFnCount);
+            mock.Verify (x => x.ProcedureNoArgsReturns (), Times.Exactly (2));
+            Assert.AreEqual (7, response.Id);
+            Assert.IsFalse (response.HasError);
+            Assert.AreEqual (3, response.Results.Count);
+            Assert.AreEqual ("foo", response.Results [0].Value);
+            CheckError ("ArgumentException", "test exception", response.Results [1]);
+            Assert.AreEqual ("foo", response.Results [2].Value);
         }
 
         [Test]

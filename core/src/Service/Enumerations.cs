@@ -8,7 +8,7 @@ namespace KRPC.Service
     /// <see cref="FlagsAttribute"/>, holds any combination of its values. Any other enumeration
     /// holds only the values it declares.
     /// </summary>
-    public static class Enumerations
+    static class Enumerations
     {
         /// <summary>
         /// Whether the enumeration is a flags enumeration.

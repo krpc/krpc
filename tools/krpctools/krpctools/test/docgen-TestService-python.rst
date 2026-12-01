@@ -1299,6 +1299,17 @@ Service documentation string.
 
 
 
+.. staticmethod:: throw_custom_exception_after_yielding(yields)
+
+   Throws a :class:`CustomException` after yielding the given number of times.
+
+   :param int yields:
+   :rtype: int
+   
+
+
+
+
 .. staticmethod:: throw_custom_exception_later()
 
 

@@ -150,6 +150,7 @@
     <Compile Include="Server\WebSockets\OpCode.cs" />
     <Compile Include="Server\WebSockets\Server.cs" />
     <Compile Include="Server\WebSockets\Protocol.cs" />
+    <Compile Include="Service\Attributes\ITypeAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCClassAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCDefaultValueAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCEnumAttribute.cs" />
@@ -163,9 +164,8 @@
     <Compile Include="Service\Attributes\KRPCServiceAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCStructAttribute.cs" />
     <Compile Include="Service\Attributes\RequiresModAttribute.cs" />
+    <Compile Include="Service\AttributeUtils.cs" />
     <Compile Include="Service\CallContext.cs" />
-    <Compile Include="Service\ClassMethodHandler.cs" />
-    <Compile Include="Service\ClassStaticMethodHandler.cs" />
     <Compile Include="Service\DocumentationException.cs" />
     <Compile Include="Service\DocumentationExtensions.cs" />
     <Compile Include="Service\DocumentationUtils.cs" />
@@ -176,7 +176,6 @@
     <Compile Include="Service\FunctionStream.cs" />
     <Compile Include="Service\GameScene.cs" />
     <Compile Include="Service\GameState.cs" />
-    <Compile Include="Service\IProcedureHandler.cs" />
     <Compile Include="Service\KRPC\ArgumentException.cs" />
     <Compile Include="Service\KRPC\ArgumentNullException.cs" />
     <Compile Include="Service\KRPC\ArgumentOutOfRangeException.cs" />
@@ -245,10 +244,12 @@
     <Compile Include="Service\Scanner\ParameterSignature.cs" />
     <Compile Include="Service\Scanner\ProcedureKind.cs" />
     <Compile Include="Service\Scanner\ProcedureSignature.cs" />
+    <Compile Include="Service\Scanner\ScanError.cs" />
     <Compile Include="Service\Scanner\Scanner.cs" />
     <Compile Include="Service\Scanner\ServiceSignature.cs" />
     <Compile Include="Service\Scanner\StructFieldSignature.cs" />
     <Compile Include="Service\Scanner\StructSignature.cs" />
+    <Compile Include="Service\Scanner\TypeSignature.cs" />
     <Compile Include="Service\ServiceException.cs" />
     <Compile Include="Service\BrokenProcedures.cs" />
     <Compile Include="Service\ServiceProblems.cs" />
@@ -260,10 +261,10 @@
     <Compile Include="Service\StdLib\ImageFormat.cs" />
     <Compile Include="Service\StdLib\StdLib.cs" />
     <Compile Include="Service\Stream.cs" />
-    <Compile Include="Service\StreamContinuation.cs" />
     <Compile Include="Service\TypeKind.cs" />
     <Compile Include="Service\TypeSpec.cs" />
     <Compile Include="Service\TypeUtils.cs" />
+    <Compile Include="Service\ValidationUtils.cs" />
     <Compile Include="Service\YieldException.cs" />
     <Compile Include="Utils\Accessor.cs" />
     <Compile Include="Utils\AssemblyExtensions.cs" />

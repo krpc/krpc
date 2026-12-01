@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Linq;
 using System.Reflection;
 using KRPC.Service.Messages;
@@ -18,10 +17,12 @@ namespace KRPC.Service
         /// The structures of every service, by their types.
         /// </summary>
         internal IDictionary<Type, StructSignature> StructsByType { get; private set; }
-        internal IDictionary<uint, ServiceSignature> ServicesById { get; private set; }
-        internal IDictionary<string, IDictionary<uint, ProcedureSignature>> ProceduresById { get; private set; }
-        internal IDictionary<Type, Type> MappedExceptionTypes { get; private set; }
-        internal IList<string> Errors { get; private set; }
+        readonly IDictionary<uint, ServiceSignature> servicesById;
+        readonly IDictionary<string, IDictionary<uint, ProcedureSignature>> proceduresById;
+        readonly IDictionary<Type, Type> mappedExceptionTypes;
+        // The service of each exception type, for the exceptions the scan kept
+        readonly IDictionary<Type, ServiceSignature> exceptionServices;
+        internal IList<ScanError> Errors { get; private set; }
         internal IList<string> Warnings { get; private set; }
 
         static Services instance;
@@ -45,75 +46,62 @@ namespace KRPC.Service
         /// </summary>
         Services ()
         {
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             var warnings = new List<string> ();
             Signatures = Scanner.Scanner.GetServices (errors, warnings);
             Errors = errors.AsReadOnly ();
             Warnings = warnings.AsReadOnly ();
             foreach (var error in errors)
-                Logger.WriteLine (error, Logger.Severity.Error);
+                Logger.WriteLine (error.ToString (), Logger.Severity.Error);
             foreach (var warning in warnings)
                 Logger.WriteLine (warning, Logger.Severity.Warning);
             StructsByType = Signatures.Values.SelectMany (x => x.Structs.Values).ToDictionary (x => x.UnderlyingType);
-            ServicesById = new Dictionary<uint, ServiceSignature> ();
-            ProceduresById = new Dictionary<string, IDictionary<uint, ProcedureSignature>> ();
+            servicesById = new Dictionary<uint, ServiceSignature> ();
+            proceduresById = new Dictionary<string, IDictionary<uint, ProcedureSignature>> ();
+            exceptionServices = new Dictionary<Type, ServiceSignature> ();
             foreach (var service in Signatures.Values) {
-                ServicesById [service.Id] = service;
+                servicesById [service.Id] = service;
+                foreach (var exception in service.Exceptions.Values)
+                    exceptionServices [exception.UnderlyingType] = service;
                 var procedures = new Dictionary<uint, ProcedureSignature> ();
                 foreach (var procedure in service.Procedures.Values)
                     procedures [procedure.Id] = procedure;
-                ProceduresById [service.Name] = procedures;
+                proceduresById [service.Name] = procedures;
             }
-            MappedExceptionTypes = Scanner.Scanner.GetMappedExceptionTypes (Signatures.Values);
+            mappedExceptionTypes = Scanner.Scanner.GetMappedExceptionTypes (Signatures.Values);
         }
 
         public ServiceSignature GetServiceSignature (ProcedureCall call)
         {
-            string service = call.Service;
-            if (call.ServiceId > 0)
-                service = GetServiceNameById (call.ServiceId);
-            ServiceSignature serviceSignature;
-            if (!Signatures.TryGetValue (service, out serviceSignature))
-                throw new RPCException ("Service \"" + service + "\" not found", ErrorCategory.NotFound);
-            return serviceSignature;
+            ServiceSignature signature;
+            if (call.ServiceId > 0) {
+                if (!servicesById.TryGetValue (call.ServiceId, out signature))
+                    throw new RPCException ("Service with id " + call.ServiceId + " not found", ErrorCategory.NotFound);
+            } else if (!Signatures.TryGetValue (call.Service, out signature)) {
+                throw new RPCException ("Service \"" + call.Service + "\" not found", ErrorCategory.NotFound);
+            }
+            return signature;
         }
 
         public ProcedureSignature GetProcedureSignature (ProcedureCall call)
         {
-            var serviceSignature = GetServiceSignature (call);
-            var service = serviceSignature.Name;
-            string procedure = call.Procedure;
-            if (call.ProcedureId > 0)
-                procedure = GetProcedureNameById (service, call.ProcedureId);
-            ProcedureSignature procedureSignature;
-            if (!serviceSignature.Procedures.TryGetValue (procedure, out procedureSignature))
-                throw new RPCException ("Procedure \"" + procedure + "\" not found, in service \"" + service + "\"", ErrorCategory.NotFound);
-            return procedureSignature;
+            var service = GetServiceSignature (call);
+            ProcedureSignature signature;
+            if (call.ProcedureId > 0) {
+                if (!proceduresById [service.Name].TryGetValue (call.ProcedureId, out signature))
+                    throw new RPCException ("Procedure with id " + call.ProcedureId + " not found", ErrorCategory.NotFound);
+            } else if (!service.Procedures.TryGetValue (call.Procedure, out signature)) {
+                throw new RPCException (
+                    "Procedure \"" + call.Procedure + "\" not found, in service \"" + service.Name + "\"",
+                    ErrorCategory.NotFound);
+            }
+            return signature;
         }
 
-        string GetServiceNameById (uint id)
-        {
-            ServiceSignature sig;
-            if (!ServicesById.TryGetValue (id, out sig))
-                throw new RPCException ("Service with id " + id + " not found", ErrorCategory.NotFound);
-            return sig.Name;
-        }
-
-        string GetProcedureNameById (string service, uint procedureId)
-        {
-            IDictionary<uint, ProcedureSignature> procedures;
-            if (!ProceduresById.TryGetValue (service, out procedures))
-                throw new RPCException ("Service \"" + service + "\" not found", ErrorCategory.NotFound);
-            ProcedureSignature sig;
-            if (!procedures.TryGetValue (procedureId, out sig))
-                throw new RPCException ("Procedure with id " + procedureId + " not found", ErrorCategory.NotFound);
-            return sig.Name;
-        }
-
-        public Type GetMappedExceptionType (Type exnType)
+        Type GetMappedExceptionType (Type exnType)
         {
             Type mappedType;
-            return MappedExceptionTypes.TryGetValue (exnType, out mappedType) ? mappedType : exnType;
+            return mappedExceptionTypes.TryGetValue (exnType, out mappedType) ? mappedType : exnType;
         }
 
         /// <summary>
@@ -122,9 +110,7 @@ namespace KRPC.Service
         /// </summary>
         public IList<Type> GetExceptionTypes (string service, string name)
         {
-            ServiceSignature signature;
-            if (!Signatures.TryGetValue (service, out signature))
-                throw new KRPC.ArgumentException ("Service \"" + service + "\" not found");
+            var signature = GetServiceSignature (service);
             ExceptionSignature exception;
             if (!signature.Exceptions.TryGetValue (name, out exception))
                 throw new KRPC.ArgumentException (
@@ -150,10 +136,21 @@ namespace KRPC.Service
         {
             var type = exception.UnderlyingType;
             var types = new List<Type> { type };
-            types.AddRange (MappedExceptionTypes
+            types.AddRange (mappedExceptionTypes
                 .Where (x => x.Value == type && x.Key != type)
                 .Select (x => x.Key));
             return types;
+        }
+
+        /// <summary>
+        /// The service with the given name. Throws an exception if there is none.
+        /// </summary>
+        public ServiceSignature GetServiceSignature (string service)
+        {
+            ServiceSignature signature;
+            if (!Signatures.TryGetValue (service, out signature))
+                throw new KRPC.ArgumentException ("Service \"" + service + "\" not found");
+            return signature;
         }
 
         /// <summary>
@@ -162,75 +159,26 @@ namespace KRPC.Service
         public ServiceSignature GetServiceSignature (uint id)
         {
             ServiceSignature signature;
-            if (!ServicesById.TryGetValue (id, out signature))
+            if (!servicesById.TryGetValue (id, out signature))
                 throw new KRPC.ArgumentException ("Service with id " + id + " not found");
             return signature;
         }
 
-        /// <summary>
-        /// Executes a procedure call and returns the result.
-        /// Throws YieldException, containing a continuation, if the call yields.
-        /// Throws RPCException if the call fails.
-        /// </summary>
-
+        // The decoded arguments of the call being run, with a buffer reused for each arity
         static object instanceBuffer;
         static object[] argumentBuffer;
         const int argumentBufferCacheSize = 16;
         readonly static object[][] argumentBuffers = Enumerable.Range(0, argumentBufferCacheSize).Select(i => new object[i]).ToArray();
 
+        /// <summary>
+        /// Executes a procedure call and returns the result, holding an error if the call fails.
+        /// Throws YieldException, containing a continuation, if the call yields.
+        /// </summary>
         public ProcedureResult ExecuteCall (ProcedureSignature procedure, ProcedureCall call)
         {
-            try
-            {
-                SetArguments(procedure, call.Arguments);
-                return ExecuteCall (procedure, instanceBuffer, argumentBuffer);
-            } catch (YieldException) {
-                throw;
-            } catch (RPCException e) {
-                return new ProcedureResult { Error = HandleException (e) };
-            } catch (System.Exception e) {
-                return new ProcedureResult { Error = HandleException (e) };
-            }
-        }
-
-        /// <summary>
-        /// Executes a procedure call and returns the result.
-        /// Throws YieldException, containing a continuation, if the call yields.
-        /// Throws RPCException if the call fails.
-        /// </summary>
-        public ProcedureResult ExecuteCall (ProcedureSignature procedure, object instance, object[] arguments)
-        {
-            try {
-                object returnValue = Invoke (procedure, instance, arguments);
-                var result = new ProcedureResult ();
-                if (procedure.HasReturnType) {
-                    result.Spec = procedure.ReturnSpec;
-                    result.Value = returnValue;
-                }
-                return result;
-            } catch (YieldException) {
-                throw;
-            } catch (RPCException e) {
-                return new ProcedureResult { Error = HandleException (e) };
-            } catch (System.Exception e) {
-                return new ProcedureResult { Error = HandleException (e) };
-            }
-        }
-
-        /// <summary>
-        /// Executes a procedure call and returns its return value.
-        /// Throws YieldException, containing a continuation, if the call yields.
-        /// Throws the exception the procedure throws if the call fails.
-        /// </summary>
-        internal object Invoke (ProcedureSignature procedure, object instance, object[] arguments)
-        {
-            CheckRequiredMod (procedure);
-            if ((CallContext.GameScene & procedure.GameScene) == 0)
-                throw new KRPC.UnsupportedSceneException ("Procedure not available in game scene '" + GameSceneUtils.Name(CallContext.GameScene) + "'");
-            object returnValue = procedure.Handler.Invoke (instance, arguments);
-            if (procedure.HasReturnType)
-                CheckReturnValue (procedure, returnValue);
-            return returnValue;
+            var result = new ProcedureResult ();
+            ExecuteCallInto (procedure, call, result);
+            return result;
         }
 
         // Runs before the game scene check, as a missing mod is the more useful error
@@ -248,8 +196,6 @@ namespace KRPC.Service
         /// </summary>
         public static void CheckExpressionAvailable (ProcedureSignature procedure)
         {
-            if (procedure == null)
-                throw new ArgumentNullException (nameof (procedure));
             CheckRequiredMod (procedure);
             if ((CallContext.GameScene & procedure.GameScene) == 0)
                 throw new RPCException (
@@ -293,13 +239,8 @@ namespace KRPC.Service
 
         static System.Exception NullArgumentException (ProcedureSignature procedure, int position)
         {
-            if (procedure == null)
-                throw new ArgumentNullException (nameof (procedure));
-            var parameter = procedure.Parameters [position];
             return new KRPC.NullReferenceException (
-                "Incorrect argument type for parameter " + parameter.Name + " in " +
-                procedure.FullyQualifiedName + ". " +
-                "Expected an argument of type " + parameter.Spec.Type + ", got null");
+                IncorrectArgumentType (procedure, procedure.Parameters [position]) + "null");
         }
 
         /// <summary>
@@ -314,48 +255,20 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Executes a procedure call and returns the result.
-        /// Throws YieldException, containing a continuation, if the call yields.
-        /// Throws RPCException if the call fails.
-        /// </summary>
-        public ProcedureResult ExecuteCall (ProcedureSignature procedure, Func<object> continuation)
-        {
-            object returnValue;
-            try {
-                returnValue = continuation ();
-            } catch (YieldException) {
-                throw;
-            } catch (System.Exception e) {
-                throw new RPCException (e);
-            }
-            var result = new ProcedureResult ();
-            if (procedure.HasReturnType) {
-                CheckReturnValue (procedure, returnValue);
-                result.Spec = procedure.ReturnSpec;
-                result.Value = returnValue;
-            }
-            return result;
-        }
-
-        /// <summary>
-        /// Like ExecuteCall(procedure, call) but writes the result into an existing
-        /// ProcedureResult instead of allocating a new one.
-        /// Throws YieldException if the procedure yields (result is unchanged).
+        /// Executes a procedure call and writes its result, or the error if the call fails,
+        /// into an existing ProcedureResult.
+        /// Throws YieldException, containing a continuation, if the call yields. The result is
+        /// unchanged.
         /// </summary>
         internal void ExecuteCallInto (ProcedureSignature procedure, ProcedureCall call, ProcedureResult result)
         {
-            SetArguments (procedure, call.Arguments);
-            ExecuteCallInto (procedure, instanceBuffer, argumentBuffer, result);
-        }
-
-        void ExecuteCallInto (ProcedureSignature procedure, object instance, object[] arguments, ProcedureResult result)
-        {
             object returnValue;
             try {
+                SetArguments (procedure, call.Arguments);
                 CheckRequiredMod (procedure);
                 if ((CallContext.GameScene & procedure.GameScene) == 0)
                     throw new KRPC.UnsupportedSceneException ("Procedure not available in game scene '" + GameSceneUtils.Name (CallContext.GameScene) + "'");
-                returnValue = procedure.Handler.Invoke (instance, arguments);
+                returnValue = procedure.Handler.Invoke (instanceBuffer, argumentBuffer);
             } catch (YieldException) {
                 throw;
             } catch (System.Exception e) {
@@ -363,6 +276,32 @@ namespace KRPC.Service
                 result.Error = HandleException (e);
                 return;
             }
+            SetReturnValue (procedure, returnValue, result);
+        }
+
+        /// <summary>
+        /// Runs the continuation of a procedure call that yielded, and writes its result, or
+        /// the error if the call fails, into an existing ProcedureResult.
+        /// Throws YieldException, containing a continuation, if the call yields again. The result
+        /// is unchanged.
+        /// </summary>
+        internal void ExecuteCallInto (ProcedureSignature procedure, Func<object> continuation, ProcedureResult result)
+        {
+            object returnValue;
+            try {
+                returnValue = continuation ();
+            } catch (YieldException) {
+                throw;
+            } catch (System.Exception e) {
+                result.Reset ();
+                result.Error = HandleException (e);
+                return;
+            }
+            SetReturnValue (procedure, returnValue, result);
+        }
+
+        void SetReturnValue (ProcedureSignature procedure, object returnValue, ProcedureResult result)
+        {
             result.Reset ();
             if (procedure.HasReturnType) {
                 try {
@@ -377,32 +316,9 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Like ExecuteCall(procedure, continuation) but writes into an existing ProcedureResult.
-        /// Throws YieldException if the continuation yields (result is unchanged).
-        /// Throws RPCException on error (result is unchanged; caller must handle).
-        /// </summary>
-        internal void ExecuteCallInto (ProcedureSignature procedure, Func<object> continuation, ProcedureResult result)
-        {
-            object returnValue;
-            try {
-                returnValue = continuation ();
-            } catch (YieldException) {
-                throw;
-            } catch (System.Exception e) {
-                throw new RPCException (e);
-            }
-            result.Reset ();
-            if (procedure.HasReturnType) {
-                CheckReturnValue (procedure, returnValue);
-                result.Spec = procedure.ReturnSpec;
-                result.Value = returnValue;
-            }
-        }
-
-        /// <summary>
         /// Set the arguments for a procedure handler from a list of argument messages.
         /// </summary>
-        public void SetArguments(ProcedureSignature procedure, IList<Argument> arguments)
+        void SetArguments(ProcedureSignature procedure, IList<Argument> arguments)
         {
             instanceBuffer = null;
             argumentBuffer = null;
@@ -427,16 +343,7 @@ namespace KRPC.Service
             {
                 var position = argument.Position;
                 var value = argument.Value;
-                var parameter = procedure.Parameters[(int)position];
-                var type = parameter.Spec.Type;
-                if (value != null && !type.IsInstanceOfType (value))
-                    throw ArgumentError (
-                        "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
-                        "Expected an argument of type " + type + ", got " + value.GetType ());
-                if (value == null && !parameter.Spec.Nullable)
-                    throw ArgumentError (
-                        "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
-                        "Expected an argument of type " + type + ", got null");
+                CheckArgument (procedure, procedure.Parameters[(int)position], value);
                 if (hasInstance && position == 0)
                     instanceBuffer = value;
                 else
@@ -453,50 +360,57 @@ namespace KRPC.Service
                 {
                     var parameter = procedure.Parameters[hasInstance ? i + 1 : i];
                     if (!parameter.HasDefaultValue)
-                        throw ArgumentError ("Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName);
+                        throw MissingArgument (procedure, parameter);
                     argumentBuffer[i] = parameter.DefaultValue;
                 }
             }
         }
 
         /// <summary>
-        /// Get the arguments for a procedure handler from a list of argument messages.
+        /// Check the arguments for a procedure from a list of argument messages, in the order
+        /// of its parameters.
         /// </summary>
-        public object[] GetArguments(ProcedureSignature procedure, IList<Argument> arguments)
+        internal void CheckArguments(ProcedureSignature procedure, IList<Argument> arguments)
         {
-            // Get list of supplied argument values and whether they were set
             var numParameters = procedure.Parameters.Count;
             var argumentValues = new object [numParameters];
-            var argumentSet = new BitVector32 (0);
+            int setMask = 0;
             foreach (var argument in arguments) {
                 argumentValues [argument.Position] = argument.Value;
-                argumentSet [1 << (int)argument.Position] = true;
+                setMask |= 1 << (int)argument.Position;
             }
-
-            var mask = BitVector32.CreateMask ();
             for (int i = 0; i < numParameters; i++) {
-                var value = argumentValues [i];
                 var parameter = procedure.Parameters [i];
-                var type = parameter.Spec.Type;
-                if (!argumentSet [mask]) {
-                    // If the argument is not set, set it to the default value
+                if ((setMask & (1 << i)) == 0) {
                     if (!parameter.HasDefaultValue)
-                        throw ArgumentError ("Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName);
-                    argumentValues [i] = parameter.DefaultValue;
-                } else if (value != null && !type.IsInstanceOfType (value)) {
-                    // Check the type of the non-null argument value
-                    throw ArgumentError (
-                        "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
-                        "Expected an argument of type " + type + ", got " + value.GetType ());
-                } else if (value == null && !parameter.Spec.Nullable) {
-                    // Reject a null argument for a parameter that is not nullable
-                    throw ArgumentError (
-                        "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
-                        "Expected an argument of type " + type + ", got null");
+                        throw MissingArgument (procedure, parameter);
+                } else {
+                    CheckArgument (procedure, parameter, argumentValues [i]);
                 }
-                mask = BitVector32.CreateMask (mask);
             }
-            return argumentValues;
+        }
+
+        // Throws an exception if the value is not of the parameter's type, or is a null the
+        // parameter does not allow
+        static void CheckArgument (ProcedureSignature procedure, ParameterSignature parameter, object value)
+        {
+            if (value != null && !parameter.Spec.Type.IsInstanceOfType (value))
+                throw ArgumentError (IncorrectArgumentType (procedure, parameter) + value.GetType ());
+            if (value == null && !parameter.Spec.Nullable)
+                throw ArgumentError (IncorrectArgumentType (procedure, parameter) + "null");
+        }
+
+        // The start of the message for an argument of the wrong type, to which the caller
+        // appends the type it got
+        static string IncorrectArgumentType (ProcedureSignature procedure, ParameterSignature parameter)
+        {
+            return "Incorrect argument type for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName + ". " +
+                "Expected an argument of type " + parameter.Spec.Type + ", got ";
+        }
+
+        static RPCException MissingArgument (ProcedureSignature procedure, ParameterSignature parameter)
+        {
+            return ArgumentError ("Argument not specified for parameter " + parameter.Name + " in " + procedure.FullyQualifiedName);
         }
 
         static RPCException ArgumentError (string message)
@@ -529,8 +443,6 @@ namespace KRPC.Service
         /// </summary>
         internal static bool IsHeld (System.Exception exn)
         {
-            if (exn is RPCException && exn.InnerException != null)
-                exn = exn.InnerException;
             return exn is KRPC.ObjectNotLoadedException || exn is KRPC.UnsupportedSceneException;
         }
 
@@ -548,25 +460,18 @@ namespace KRPC.Service
         /// </summary>
         internal Error HandleException(System.Exception exn)
         {
-            if (exn is RPCException && exn.InnerException != null)
-                exn = exn.InnerException;
             var message = exn.Message;
             var verboseErrors = Configuration.Instance.VerboseErrors;
             // An exception that was never thrown has no stack trace
             var stackTrace = verboseErrors ? exn.StackTrace ?? string.Empty : string.Empty;
-            var mappedType = GetMappedExceptionType(exn.GetType());
-            var type = mappedType ?? exn.GetType();
+            var type = GetMappedExceptionType(exn.GetType());
             Error error;
-            if (Reflection.HasAttribute<KRPCExceptionAttribute>(type)) {
+            ServiceSignature service;
+            // An exception type the scan left out is reported as an unmapped exception
+            if (exceptionServices.TryGetValue(type, out service)) {
                 var category = Reflection.GetAttribute<KRPCExceptionAttribute>(type).Category;
-                var serviceName = TypeUtils.GetExceptionServiceName(type);
-                ServiceSignature service;
-                ExceptionSignature exception;
-                if (Signatures.TryGetValue(serviceName, out service) &&
-                    service.Exceptions.TryGetValue(type.Name, out exception))
-                    error = new Error(serviceName, type.Name, service.Id, exception.Id, message, stackTrace, category);
-                else
-                    error = new Error(serviceName, type.Name, 0, 0, message, stackTrace, category);
+                var exception = service.Exceptions[type.Name];
+                error = new Error(service.Name, type.Name, service.Id, exception.Id, message, stackTrace, category);
             } else {
                 var rpcException = exn as RPCException;
                 var category = rpcException != null ? rpcException.Category : ErrorCategory.Internal;

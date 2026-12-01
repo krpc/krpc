@@ -14,7 +14,7 @@ namespace KRPC.Service.Attributes
         public string Name { get; set; }
 
         /// <summary>
-        /// Id of the service. Optional.
+        /// The id of the service, which defaults to a hash of its name.
         /// </summary>
         public uint Id { get; set; }
 

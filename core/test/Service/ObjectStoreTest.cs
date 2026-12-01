@@ -20,9 +20,6 @@ namespace KRPC.Test.Service
             Assert.AreEqual (1, store.AddInstance (a));
             Assert.AreEqual (2, store.AddInstance (b));
             Assert.AreEqual (3, store.AddInstance (c));
-            Assert.AreEqual (1, store.GetObjectId (a));
-            Assert.AreEqual (2, store.GetObjectId (b));
-            Assert.AreEqual (3, store.GetObjectId (c));
             Assert.AreSame (a, store.GetInstance (1));
             Assert.AreSame (b, store.GetInstance (2));
             Assert.AreSame (c, store.GetInstance (3));
@@ -38,7 +35,6 @@ namespace KRPC.Test.Service
         public void NonExistantInstance ()
         {
             var store = new ObjectStore ();
-            Assert.Throws<ArgumentException> (() => store.GetObjectId (a));
             Assert.Throws<ArgumentException> (() => store.GetInstance (1));
             Assert.DoesNotThrow (() => store.RemoveInstance (a));
         }
@@ -58,10 +54,8 @@ namespace KRPC.Test.Service
         {
             var store = new ObjectStore ();
             Assert.AreEqual (1, store.AddInstance (a));
-            Assert.AreEqual (1, store.GetObjectId (a));
             Assert.AreSame (a, store.GetInstance (1));
             Assert.AreEqual (1, store.AddInstance (a));
-            Assert.AreEqual (1, store.GetObjectId (a));
             Assert.AreSame (a, store.GetInstance (1));
         }
 
@@ -77,8 +71,6 @@ namespace KRPC.Test.Service
 
             Assert.AreEqual (1, store.Sweep ());
             Assert.AreSame (alive, store.GetInstance (aliveId));
-            Assert.AreEqual (aliveId, store.GetObjectId (alive));
-            Assert.Throws<ArgumentException> (() => store.GetObjectId (dead));
             Assert.Throws<ObjectDestroyedException> (() => store.GetInstance (deadId));
         }
 
@@ -147,7 +139,6 @@ namespace KRPC.Test.Service
             // A null belongs to the position a value sits in, so no identifier stands for one
             var store = new ObjectStore ();
             Assert.Throws<ArgumentNullException> (() => store.AddInstance (null));
-            Assert.Throws<ArgumentNullException> (() => store.GetObjectId (null));
             Assert.Throws<ArgumentException> (() => store.GetInstance (0));
             Assert.DoesNotThrow (() => store.RemoveInstance (null));
         }

@@ -40,7 +40,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create a signature for a field of a structure.
         /// </summary>
-        public StructFieldSignature (string serviceName, string structName, string fieldName, TypeSpec spec, string documentation, bool deprecated, string deprecatedReason)
+        internal StructFieldSignature (string serviceName, string structName, string fieldName, TypeSpec spec, string documentation, bool deprecated, string deprecatedReason)
         {
             Name = fieldName;
             FullyQualifiedName = serviceName + "." + structName + "." + Name;
@@ -53,16 +53,13 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The values of the signature in a service definition.
         /// </summary>
-        public OrderedDictionary Serialize ()
+        internal OrderedDictionary Serialize ()
         {
             var result = new OrderedDictionary ();
             result ["name"] = Name;
             result ["type"] = TypeUtils.SerializeType (Spec);
             result ["documentation"] = Documentation;
-            if (Deprecated) {
-                result ["deprecated"] = true;
-                result ["deprecated_reason"] = DeprecatedReason;
-            }
+            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
             return result;
         }
     }

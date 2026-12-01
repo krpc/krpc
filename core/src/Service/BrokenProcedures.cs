@@ -28,11 +28,7 @@ namespace KRPC.Service
         /// </summary>
         public static IList<KeyValuePair<string, string>> Find ()
         {
-            return Find (Services.Instance.Signatures.Values);
-        }
-
-        internal static IList<KeyValuePair<string, string>> Find (IEnumerable<ServiceSignature> services)
-        {
+            var services = Services.Instance.Signatures.Values;
             var core = typeof (BrokenProcedures).Assembly;
             var procedures = services.SelectMany (service => service.Procedures.Values.Select (
                 procedure => new KeyValuePair<string, MethodBase> (DisplayName (service.Name, procedure), procedure.Handler.Method)));

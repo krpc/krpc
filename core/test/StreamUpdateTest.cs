@@ -34,10 +34,9 @@ namespace KRPC.Test
 
             public override void UpdateInternal ()
             {
-                var result = new ProcedureResult ();
-                result.Spec = TypeSpec.Create (typeof (int));
-                result.Value = value;
-                Result = result;
+                Changed |= !Result.HasValue;
+                Result.Spec = TypeSpec.Create (typeof (int));
+                Result.Value = value;
             }
         }
 
@@ -55,10 +54,9 @@ namespace KRPC.Test
             public override void UpdateInternal ()
             {
                 Runs++;
-                var result = new ProcedureResult ();
-                result.Spec = TypeSpec.Create (typeof (int));
-                result.Value = Runs;
-                Result = result;
+                Result.Spec = TypeSpec.Create (typeof (int));
+                Result.Value = Runs;
+                Changed = true;
             }
         }
 
@@ -379,7 +377,7 @@ namespace KRPC.Test
         [Test]
         public void AnEventEndedWithoutAFiringSendsStreamRemoved ()
         {
-            var evnt = new EventStream ();
+            var evnt = new EventStream (null);
             var id = Add (evnt);
             evnt.Remove ();
             var update = Update ();
@@ -391,7 +389,7 @@ namespace KRPC.Test
         [Test]
         public void AnEventThatFiresAndEndsSendsTheFiringFirst ()
         {
-            var evnt = new EventStream ();
+            var evnt = new EventStream (null);
             var id = Add (evnt);
             evnt.Trigger ();
             evnt.Remove ();
@@ -420,7 +418,7 @@ namespace KRPC.Test
         [Test]
         public void AnEventSendsThatItHasNotFiredOnItsFirstUpdate ()
         {
-            var id = Add (new EventStream ());
+            var id = Add (new EventStream (null));
             Assert.AreEqual (false, ResultFor (Update (), id).Value);
             Assert.AreEqual (0, Update ().Count);
         }
@@ -520,6 +518,28 @@ namespace KRPC.Test
             Assert.AreEqual (42, result.Value);
             // Each hold runs the call from the start
             mock.Verify (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()), Times.AtLeast (3));
+        }
+
+        [Test]
+        public void AStreamWhoseContinuationThrowsEnds ()
+        {
+            var mock = new Mock<ITestService> (MockBehavior.Strict);
+            mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
+                .Returns ((int n, int sum) => {
+                    throw new YieldException<Func<int>> (() => {
+                        throw new ArgumentException ("the continuation failed");
+                    });
+                });
+            TestService.Service = mock.Object;
+            var call = new ProcedureCall ("TestService", "BlockingProcedureReturns");
+            call.Arguments.Add (new Argument (0, 1));
+            var id = Add (new ProcedureCallStream (call));
+            Assert.AreEqual (0, Update ().Count);
+            var update = Update ();
+            Assert.AreEqual (1, update.Count);
+            Assert.AreEqual ("ArgumentException", ResultFor (update, id).ErrorName);
+            StringAssert.Contains ("the continuation failed", ResultFor (update, id).Error);
+            Assert.AreEqual (new List<ulong> { id }, client.RemovedStreams);
         }
 
         [Test]

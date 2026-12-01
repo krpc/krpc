@@ -1263,6 +1263,19 @@ public class TestService extends krpc.client.RemoteService {
         return (int) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32), this.connection);
     }
 
+    /**
+     * Throws a {@link TestService.CustomException} after yielding the given number of times.
+     */
+    @java.lang.SuppressWarnings({ "unchecked" })
+    @krpc.client.RPCInfo(service = "TestService", procedure = "ThrowCustomExceptionAfterYielding", types = _Types.class)
+    public int throwCustomExceptionAfterYielding(int yields) {
+        com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
+            krpc.client.Encoder.encode(yields, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32))
+        };
+        krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "ThrowCustomExceptionAfterYielding", _args);
+        return (int) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32), this.connection);
+    }
+
     @java.lang.SuppressWarnings({ "unchecked" })
     @krpc.client.RPCInfo(service = "TestService", procedure = "ThrowCustomExceptionLater", types = _Types.class)
     public int throwCustomExceptionLater() {
@@ -4043,6 +4056,8 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("ThrowArgumentOutOfRangeException", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32) });
             RETURN_TYPES.put("ThrowCustomException", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
             PARAMETER_TYPES.put("ThrowCustomException", new krpc.schema.KRPC.Type[] {  });
+            RETURN_TYPES.put("ThrowCustomExceptionAfterYielding", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
+            PARAMETER_TYPES.put("ThrowCustomExceptionAfterYielding", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32) });
             RETURN_TYPES.put("ThrowCustomExceptionLater", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
             PARAMETER_TYPES.put("ThrowCustomExceptionLater", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("ThrowInvalidOperationException", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
@@ -4127,11 +4142,11 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("Names_WithDefaults", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Names"), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.DOUBLE), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32) });
             RETURN_TYPES.put("Names_get_Property", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
             PARAMETER_TYPES.put("Names_get_Property", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Names") });
-            RETURN_TYPES.put("Names_set_Property", null);
-            PARAMETER_TYPES.put("Names_set_Property", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Names"), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32) });
         }
 
         private static void initTypes3() {
+            RETURN_TYPES.put("Names_set_Property", null);
+            PARAMETER_TYPES.put("Names_set_Property", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Names"), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32) });
             RETURN_TYPES.put("Names_get_Size", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
             PARAMETER_TYPES.put("Names_get_Size", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Names") });
             RETURN_TYPES.put("Names_set_Size", null);

@@ -1139,6 +1139,16 @@
          :func:`TestClass::set_string_property_private_get`, :enumerator:`TestEnum::value_a` and
          :member:`TestStruct::int_field`.
 
+   .. function:: int32_t throw_custom_exception_after_yielding(int32_t yields)
+
+      Throws a :class:`CustomException` after yielding the given number of times.
+
+      :Parameters:
+
+
+
+   
+
    .. function:: int32_t throw_custom_exception_later()
 
 

@@ -10,7 +10,7 @@ namespace KRPC.Service
     /// <summary>
     /// Information about a procedure parameter.
     /// </summary>
-    public sealed class ProcedureParameter
+    sealed class ProcedureParameter
     {
         /// <summary>
         /// The type the parameter is declared with, which a Nullable&lt;T&gt; keeps.
@@ -54,13 +54,32 @@ namespace KRPC.Service
             bool hasDefaultValue = parameter.IsOptional && (parameter.Attributes & ParameterAttributes.HasDefault) == ParameterAttributes.HasDefault;
             DefaultValue = hasDefaultValue ? parameter.DefaultValue : DBNull.Value;
             if (Reflection.HasAttribute<KRPCDefaultValueAttribute> (parameter))
-                DefaultValue = Reflection.GetAttribute<KRPCDefaultValueAttribute> (parameter).Value;
+                DefaultValue = CreateDefaultValue (parameter, Reflection.GetAttribute<KRPCDefaultValueAttribute> (parameter).ValueConstructor);
             // A parameter is nullable if it has a null default value, itself a declaration that
             // null is valid, or it is marked [KRPCNullable]. The spec reads a Nullable<T> type
             // as nullable on its own
-            NullablePaths = TypeUtils.GetNullablePaths (parameter).ToList ();
+            NullablePaths = AttributeUtils.GetNullablePaths (parameter).ToList ();
             Nullable = NullablePaths.Any (path => path.Count == 0)
                 || (HasDefaultValue && DefaultValue == null);
+        }
+
+        /// <summary>
+        /// The value that the Create method of a KRPCDefaultValue value constructor returns.
+        /// Throws an exception if the method is missing or throws.
+        /// </summary>
+        static object CreateDefaultValue (ParameterInfo parameter, Type valueConstructor)
+        {
+            var prefix = "The default value of parameter " + parameter.Name + " of " +
+                parameter.Member.DeclaringType + "." + parameter.Member.Name + " cannot be created, as ";
+            var create = valueConstructor.GetMethod ("Create", BindingFlags.Public | BindingFlags.Static, null, Type.EmptyTypes, null);
+            if (create == null)
+                throw new ServiceException (prefix + valueConstructor + " has no public static method Create that takes no arguments");
+            try {
+                return create.Invoke (null, null);
+            } catch (TargetInvocationException exn) {
+                var inner = exn.InnerException;
+                throw new ServiceException (prefix + valueConstructor + ".Create threw " + inner.GetType () + ": " + inner.Message);
+            }
         }
 
         /// <summary>

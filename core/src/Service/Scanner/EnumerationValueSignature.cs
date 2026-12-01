@@ -3,7 +3,8 @@ using System.Collections.Specialized;
 namespace KRPC.Service.Scanner
 {
     /// <summary>
-    /// Signature information for an enumeration type, including name, values and documentation.
+    /// Signature information for a value of an enumeration, including its name, number and
+    /// documentation.
     /// </summary>
     public sealed class EnumerationValueSignature
     {
@@ -40,11 +41,11 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create a signature for an enumeration value.
         /// </summary>
-        public EnumerationValueSignature (string serviceName, string enumName, string valueName, int value, string documentation, bool deprecated, string deprecatedReason)
+        internal EnumerationValueSignature (string serviceName, string enumName, string valueName, int value, string documentation, bool deprecated, string deprecatedReason)
         {
             Name = valueName;
             FullyQualifiedName = serviceName + "." + enumName + "." + Name;
-            TypeUtils.ValidateName (Name, "a value of " + serviceName + "." + enumName);
+            ValidationUtils.ValidateName (Name, "a value of " + serviceName + "." + enumName);
             Value = value;
             Documentation = DocumentationUtils.ResolveCrefs (documentation);
             Deprecated = deprecated;
@@ -54,16 +55,13 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The values of the signature in a service definition.
         /// </summary>
-        public OrderedDictionary Serialize ()
+        internal OrderedDictionary Serialize ()
         {
             var result = new OrderedDictionary ();
             result ["name"] = Name;
             result ["value"] = Value;
             result ["documentation"] = Documentation;
-            if (Deprecated) {
-                result ["deprecated"] = true;
-                result ["deprecated_reason"] = DeprecatedReason;
-            }
+            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
             return result;
         }
     }

@@ -21,12 +21,8 @@ namespace KRPC.Service.Messages
         public ErrorCategory Category { get; private set; }
 
         public Error (string description, string stackTrace, ErrorCategory category = ErrorCategory.Internal)
+            : this (string.Empty, string.Empty, 0, 0, description, stackTrace, category)
         {
-            Service = string.Empty;
-            Exception = string.Empty;
-            Description = description;
-            StackTrace = stackTrace;
-            Category = category;
         }
 
         public Error (string service, string exception, uint serviceId, uint exceptionId, string description, string stackTrace, ErrorCategory category = ErrorCategory.Internal)

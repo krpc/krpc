@@ -35,13 +35,8 @@ namespace KRPC.Service.Messages
         /// </summary>
         internal bool DecodeFailed { get; set; }
 
-        public ProcedureCall (string service, string procedure)
+        public ProcedureCall (string service, string procedure) : this (service, 0, procedure, 0)
         {
-            Service = service;
-            ServiceId = 0;
-            Procedure = procedure;
-            ProcedureId = 0;
-            Arguments = new List<Argument> ();
         }
 
         /// <summary>

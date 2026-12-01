@@ -545,6 +545,11 @@ class TestService : public ::krpc::RemoteService {
    */
   ::std::int32_t throw_custom_exception();
 
+  /**
+   * Throws a krpc::services::TestService::CustomException after yielding the given number of times.
+   */
+  ::std::int32_t throw_custom_exception_after_yielding(::std::int32_t yields);
+
   ::std::int32_t throw_custom_exception_later();
 
   ::std::int32_t throw_invalid_operation_exception();
@@ -842,6 +847,8 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Stream<::std::int32_t> throw_custom_exception_stream();
 
+  ::krpc::Stream<::std::int32_t> throw_custom_exception_after_yielding_stream(::std::int32_t yields);
+
   ::krpc::Stream<::std::int32_t> throw_custom_exception_later_stream();
 
   ::krpc::Stream<::std::int32_t> throw_invalid_operation_exception_stream();
@@ -1085,6 +1092,8 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::schema::ProcedureCall throw_argument_out_of_range_exception_call(::std::int32_t foo);
 
   ::krpc::schema::ProcedureCall throw_custom_exception_call();
+
+  ::krpc::schema::ProcedureCall throw_custom_exception_after_yielding_call(::std::int32_t yields);
 
   ::krpc::schema::ProcedureCall throw_custom_exception_later_call();
 
@@ -1341,6 +1350,8 @@ class TestService : public ::krpc::RemoteService {
   static ::krpc::schema::ProcedureCall throw_argument_out_of_range_exception_call_template();
 
   static ::krpc::schema::ProcedureCall throw_custom_exception_call_template();
+
+  static ::krpc::schema::ProcedureCall throw_custom_exception_after_yielding_call_template();
 
   static ::krpc::schema::ProcedureCall throw_custom_exception_later_call_template();
 
@@ -4139,6 +4150,16 @@ inline ::std::int32_t TestService::throw_custom_exception() {
   return _result;
 }
 
+inline ::std::int32_t TestService::throw_custom_exception_after_yielding(::std::int32_t yields) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(yields));
+  auto _data = this->_connection.invoke("TestService", "ThrowCustomExceptionAfterYielding", _args, ::krpc::Connection::Returns::value);
+  ::std::int32_t _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
 inline ::std::int32_t TestService::throw_custom_exception_later() {
   auto _data = this->_connection.invoke("TestService", "ThrowCustomExceptionLater", {}, ::krpc::Connection::Returns::value);
   ::std::int32_t _result{};
@@ -5032,6 +5053,13 @@ inline ::krpc::Stream<::std::int32_t> TestService::throw_custom_exception_stream
   return ::krpc::Stream<::std::int32_t>(this->_connection, this->_connection.build_call("TestService", "ThrowCustomException"));
 }
 
+inline ::krpc::Stream<::std::int32_t> TestService::throw_custom_exception_after_yielding_stream(::std::int32_t yields) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(yields));
+  return ::krpc::Stream<::std::int32_t>(this->_connection, this->_connection.build_call("TestService", "ThrowCustomExceptionAfterYielding", _args));
+}
+
 inline ::krpc::Stream<::std::int32_t> TestService::throw_custom_exception_later_stream() {
   return ::krpc::Stream<::std::int32_t>(this->_connection, this->_connection.build_call("TestService", "ThrowCustomExceptionLater"));
 }
@@ -5838,6 +5866,13 @@ inline ::krpc::schema::ProcedureCall TestService::throw_custom_exception_call() 
   return this->_connection.build_call("TestService", "ThrowCustomException");
 }
 
+inline ::krpc::schema::ProcedureCall TestService::throw_custom_exception_after_yielding_call(::std::int32_t yields) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(yields));
+  return this->_connection.build_call("TestService", "ThrowCustomExceptionAfterYielding", _args);
+}
+
 inline ::krpc::schema::ProcedureCall TestService::throw_custom_exception_later_call() {
   return this->_connection.build_call("TestService", "ThrowCustomExceptionLater");
 }
@@ -6384,6 +6419,10 @@ inline ::krpc::schema::ProcedureCall TestService::throw_argument_out_of_range_ex
 
 inline ::krpc::schema::ProcedureCall TestService::throw_custom_exception_call_template() {
   return ::krpc::Connection::build_call("TestService", "ThrowCustomException");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::throw_custom_exception_after_yielding_call_template() {
+  return ::krpc::Connection::build_call("TestService", "ThrowCustomExceptionAfterYielding");
 }
 
 inline ::krpc::schema::ProcedureCall TestService::throw_custom_exception_later_call_template() {

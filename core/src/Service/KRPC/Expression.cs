@@ -919,8 +919,10 @@ namespace KRPC.Service.KRPC
         {
             var instance = ObjectStore.Instance.GetInstance (value);
             var type = GetClassType (instance);
+            // The class may be one the scan left out
+            ValidationUtils.ValidateKRPCClass (type);
             // A function built from within a function would bypass the checks made on it
-            if (TypeUtils.GetClassServiceName (type) == "KRPC")
+            if (AttributeUtils.GetClassServiceName (type) == "KRPC")
                 throw new ArgumentException (
                     "An object of the KRPC service, such as an Expression, cannot be a " +
                     "constant in a function");

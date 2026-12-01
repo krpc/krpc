@@ -375,8 +375,7 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static Messages.Event AddEvent(Expression function)
         {
-            var stream = new EventStream (EventCondition (function), false);
-            return new Messages.Event (new Messages.Stream (Core.Instance.AddStream (CallContext.Client, stream)));
+            return Event.AddStream (new EventStream (EventCondition (function), false));
         }
 
         /// <summary>

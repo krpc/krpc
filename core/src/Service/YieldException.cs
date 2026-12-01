@@ -11,13 +11,13 @@ namespace KRPC.Service
         /// <summary>
         /// The continuation to run to continue the work.
         /// </summary>
-        public object UntypedValue { get; set; }
+        internal object UntypedValue { get; set; }
 
         /// <summary>
         /// Call the continuation value as a zero-arg delegate, returning its return
         /// value as an object (or null if no return value).
         /// </summary>
-        public object CallUntyped()
+        internal object CallUntyped()
         {
             var value = UntypedValue;
             var action = value as Action;
@@ -34,8 +34,8 @@ namespace KRPC.Service
                 }
                 catch (TargetInvocationException e)
                 {
-                    // DynamicInvoke wraps whatever the continuation threw. Rethrow the
-                    // original, so that a yield reads as a yield and an error keeps its
+                    // DynamicInvoke wraps the exception the continuation threw. We rethrow
+                    // the original, so a yield stays a YieldException and an error keeps its
                     // type and message.
                     if (e.InnerException == null)
                         throw;

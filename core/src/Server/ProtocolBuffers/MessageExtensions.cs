@@ -94,7 +94,7 @@ namespace KRPC.Server.ProtocolBuffers
             result.Name = procedure.Name;
             result.Id = procedure.Id;
             result.Parameters.Add (procedure.Parameters.Select (ToProtobufMessage));
-            if (procedure.ReturnType != null)
+            if (procedure.HasReturnType)
                 result.ReturnType = procedure.ReturnType.ToProtobufMessage ();
             result.GameScenes.Add (ToProtobufMessage (procedure.GameScene));
             result.Documentation = procedure.Documentation;
@@ -268,19 +268,19 @@ namespace KRPC.Server.ProtocolBuffers
                 break;
             case TypeKind.Class:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Class;
-                result.Service = TypeUtils.GetClassServiceName (type);
+                result.Service = AttributeUtils.GetClassServiceName (type);
                 result.Name = type.Name;
                 SetTypeIds (result);
                 break;
             case TypeKind.Enum:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Enumeration;
-                result.Service = TypeUtils.GetEnumServiceName (type);
+                result.Service = AttributeUtils.GetEnumServiceName (type);
                 result.Name = type.Name;
                 SetTypeIds (result);
                 break;
             case TypeKind.Struct:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Struct;
-                result.Service = TypeUtils.GetStructServiceName (type);
+                result.Service = AttributeUtils.GetStructServiceName (type);
                 result.Name = type.Name;
                 SetTypeIds (result);
                 break;

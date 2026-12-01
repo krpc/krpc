@@ -1074,6 +1074,17 @@ namespace TestServer
             throw new CustomException ("A custom kRPC exception");
         }
 
+        /// <summary>
+        /// Throws a <see cref="CustomException"/> after yielding the given number of times.
+        /// </summary>
+        [KRPCProcedure]
+        public static int ThrowCustomExceptionAfterYielding (int yields)
+        {
+            if (yields == 0)
+                throw new CustomException ("A custom kRPC exception");
+            throw new YieldException<Func<int>> (() => ThrowCustomExceptionAfterYielding (yields - 1));
+        }
+
         static int customExceptionCount;
 
         [KRPCProcedure]

@@ -23,6 +23,7 @@ test_suite(
     name = "test",
     tests = [
         ":test-KRPC.Core",
+        ":test-KRPC.Core.Scan",
     ],
 )
 
@@ -47,6 +48,7 @@ internals_visible_to = [
     "DynamicProxyGenAssembly2",
     # The Benchmark service runs a call through Services, the server's own dispatch path
     "KRPC.Benchmark",
+    "KRPC.Core.ScanTest",
 ]
 
 csharp_library(
@@ -179,6 +181,23 @@ csharp_nunit_test(
         "@paket.main//google.protobuf",
         "@paket.main//moq",
         "@paket.main//system.io.ports",
+    ],
+)
+
+# Services the scan reports errors for. They are in an assembly of their own, so that the
+# scan of the main test assembly finds none.
+csharp_nunit_test(
+    name = "test-KRPC.Core.Scan",
+    size = "small",
+    srcs = glob(["test-scan/*.cs"]),
+    out = "KRPC.Core.ScanTest",
+    nowarn = [
+        "CS1591",
+        "CS1701",
+    ],
+    target_frameworks = ["net10.0"],
+    deps = [
+        ":KRPC.Core.net10",
     ],
 )
 

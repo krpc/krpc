@@ -7,13 +7,14 @@ namespace KRPC.Service
 {
     sealed class ProcedureCallStream : Stream
     {
-        ProcedureSignature procedure;
-        StreamContinuation continuation;
+        readonly ProcedureCallContinuation original;
+        // The original call, or the continuation of a call that yielded
+        ProcedureCallContinuation continuation;
 
         public ProcedureCallStream (ProcedureCall call)
         {
             var services = Services.Instance;
-            procedure = services.GetProcedureSignature (call);
+            var procedure = services.GetProcedureSignature (call);
             var name = procedure.FullyQualifiedName;
             // Internal procedures implement streams and functions for the client libraries
             if (procedure.Internal)
@@ -28,8 +29,9 @@ namespace KRPC.Service
             if (name == "KRPC.HoldTick" || name == "KRPC.NextTick" || name == "KRPC.ReleaseTick")
                 throw new KRPC.InvalidOperationException (name + " cannot be streamed.");
             // Decoded to check them when the stream is added
-            services.GetArguments (procedure, call.Arguments);
-            continuation = new StreamContinuation (call);
+            services.CheckArguments (procedure, call.Arguments);
+            original = new ProcedureCallContinuation (call);
+            continuation = original;
         }
 
         public override void UpdateInternal() {
@@ -39,19 +41,16 @@ namespace KRPC.Service
             var oldSpec = result.Spec;
             var oldEncodedValue = result.EncodedValue;
 
+            // The next update runs the original call, unless this one yields
+            var current = continuation;
+            continuation = original;
             try {
-                continuation.RunInto (result);
-            } catch (YieldException) {
-                return;
-            } catch (System.Exception e) {
-                if (Services.IsHeld (e))
-                    Restore (wasSet, oldValue, oldSpec, oldEncodedValue);
-                else
-                    SetError (e);
+                current.RunInto (result);
+            } catch (YieldException<ProcedureCallContinuation> e) {
+                continuation = e.Value;
                 return;
             }
-            // An object that is not loaded, or a procedure not available in the scene, holds
-            // the stream at its last value
+            // A held stream keeps its last value
             if (result.HasError && Services.IsHeld (result.Error)) {
                 Restore (wasSet, oldValue, oldSpec, oldEncodedValue);
                 return;

@@ -17,7 +17,7 @@ namespace KRPC.Test.Service
         [TestCase ("Foo123")]
         public void IsAValidIdentifier (string input)
         {
-            Assert.IsTrue (TypeUtils.IsAValidIdentifier (input));
+            Assert.IsTrue (ValidationUtils.IsAValidIdentifier (input));
         }
 
         [TestCase ("123Foo")]
@@ -28,12 +28,15 @@ namespace KRPC.Test.Service
         [TestCase ("Foo\n")]
         public void IsNotAValidIdentifier (string input)
         {
-            Assert.IsFalse (TypeUtils.IsAValidIdentifier (input));
+            Assert.IsFalse (ValidationUtils.IsAValidIdentifier (input));
         }
 
         [TestCase (typeof(string))]
         [TestCase (typeof(long))]
         [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
+        [TestCase (typeof(global::KRPC.Service.Messages.Event))]
+        [TestCase (typeof(global::KRPC.Service.Messages.Services))]
+        [TestCase (typeof(global::KRPC.Service.Messages.ProcedureCall))]
         [TestCase (typeof(TestService.TestClass))]
         [TestCase (typeof(TestService.TestEnum))]
         [TestCase (typeof(IList<string>))]
@@ -59,6 +62,15 @@ namespace KRPC.Test.Service
             Assert.IsTrue (TypeUtils.IsAValidType (type));
         }
 
+        [Test]
+        public void SerializeNullableType ()
+        {
+            var spec = TypeSpec.Create (typeof(TestService.TestClass), true, null, null);
+            Assert.AreEqual (
+                "{\"code\":\"CLASS\",\"service\":\"TestService\",\"name\":\"TestClass\",\"nullable\":true}",
+                JsonSerializer.Serialize (TypeUtils.SerializeType (spec)));
+        }
+
         [TestCase (typeof(TestService.TestEnumWithoutAttribute))]
         [TestCase (typeof(TestService))]
         [TestCase (typeof(IDictionary<double,string>))]
@@ -71,6 +83,10 @@ namespace KRPC.Test.Service
         // so a Nullable<T> at either one is not a type a service can declare
         [TestCase (typeof(HashSet<int?>))]
         [TestCase (typeof(IDictionary<int?,string>))]
+        // Only the messages that the encoder carries are valid
+        [TestCase (typeof(global::KRPC.Service.Messages.Class))]
+        [TestCase (typeof(global::KRPC.Service.Messages.Request))]
+        [TestCase (typeof(IList<global::KRPC.Service.Messages.Procedure>))]
         public void IsNotAValidType (Type type)
         {
             Assert.IsFalse (TypeUtils.IsAValidType (type));
@@ -251,6 +267,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(Tuple<long>))]
         [TestCase (typeof(Tuple<long,int>))]
         [TestCase (typeof(Tuple<long,int,string>))]
+        [TestCase (typeof(Tuple<int,int,int,int,int,int,int>))]
         public void IsATupleCollectionType (Type type)
         {
             Assert.IsTrue (TypeUtils.IsATupleCollectionType (type));
@@ -273,6 +290,8 @@ namespace KRPC.Test.Service
         [TestCase (typeof(IDictionary<TestService.TestClass,string>))]
         [TestCase (typeof(IList<TestService.TestEnumWithoutAttribute>))]
         [TestCase (typeof(IEnumerable<string>))]
+        // Eight items nest a tuple in the last position
+        [TestCase (typeof(Tuple<int,int,int,int,int,int,int,Tuple<int>>))]
         public void IsNotATupleCollectionType (Type type)
         {
             Assert.IsFalse (TypeUtils.IsATupleCollectionType (type));
@@ -283,7 +302,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(TestService3), "TestService3Name")]
         public void GetServiceName (Type type, string name)
         {
-            Assert.AreEqual (name, TypeUtils.GetServiceName (type));
+            Assert.AreEqual (name, AttributeUtils.GetServiceName (type));
         }
 
         [TestCase (typeof(TestService), 857051661)]
@@ -291,7 +310,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(TestService3), 1234)]
         public void GetServiceId (Type type, int id)
         {
-            Assert.AreEqual (id, TypeUtils.GetServiceId(type));
+            Assert.AreEqual (id, AttributeUtils.GetServiceId(type));
         }
 
         [TestCase ("GetStatus", 0u, 2007570979u)]
@@ -299,18 +318,26 @@ namespace KRPC.Test.Service
         [TestCase ("GetStatus", 42u, 42u)]
         public void GetId (string name, uint id, uint expected)
         {
-            Assert.AreEqual (expected, TypeUtils.GetId (name, id));
+            Assert.AreEqual (expected, AttributeUtils.GetId (name, id));
+        }
+
+        [Test]
+        public void GetNullableOfAMemberWithoutAnAttribute ()
+        {
+            var exn = Assert.Throws<ArgumentException> (
+                () => AttributeUtils.GetNullable (typeof(object).GetMethod ("ToString")));
+            StringAssert.StartsWith ("member is not a kRPC procedure, method or property", exn.Message);
         }
 
         [Test]
         public void GetClassProcedureIds ()
         {
             var cls = typeof(ValidProcedureIds);
-            Assert.DoesNotThrow (() => TypeUtils.ValidateKRPCProcedureIds (cls));
-            Assert.AreEqual (22, TypeUtils.GetClassMethodId (cls, cls.GetMethod ("OwnMethod")));
-            Assert.AreEqual (0, TypeUtils.GetClassMethodId (cls, cls.GetMethod ("Method")));
-            Assert.AreEqual (21, TypeUtils.GetClassPropertyId (cls, cls.GetProperty ("Property"), false));
-            Assert.AreEqual (0, TypeUtils.GetClassPropertyId (cls, cls.GetProperty ("Property"), true));
+            Assert.DoesNotThrow (() => ValidationUtils.ValidateKRPCProcedureIds (cls));
+            Assert.AreEqual (22, AttributeUtils.GetClassMethodId (cls, cls.GetMethod ("OwnMethod")));
+            Assert.AreEqual (0, AttributeUtils.GetClassMethodId (cls, cls.GetMethod ("Method")));
+            Assert.AreEqual (21, AttributeUtils.GetClassPropertyId (cls, cls.GetProperty ("Property"), false));
+            Assert.AreEqual (0, AttributeUtils.GetClassPropertyId (cls, cls.GetProperty ("Property"), true));
         }
 
         [Test]
@@ -318,7 +345,7 @@ namespace KRPC.Test.Service
         {
             var cls = typeof(ValidProcedureIds);
             var exn = Assert.Throws<ServiceException> (
-                () => TypeUtils.GetClassMethodId (cls, cls.GetMethod ("MethodWithAnId")));
+                () => AttributeUtils.GetClassMethodId (cls, cls.GetMethod ("MethodWithAnId")));
             StringAssert.Contains ("is not a KRPCClass; set the id on", exn.Message);
         }
 
@@ -333,7 +360,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(ProcedureIdAppliedTwice), "for Method is applied more than once")]
         public void ValidateKRPCProcedureIds (Type cls, string message)
         {
-            var exn = Assert.Throws<ServiceException> (() => TypeUtils.ValidateKRPCProcedureIds (cls));
+            var exn = Assert.Throws<ServiceException> (() => ValidationUtils.ValidateKRPCProcedureIds (cls));
             StringAssert.Contains (message, exn.Message);
         }
 
@@ -342,25 +369,25 @@ namespace KRPC.Test.Service
         [TestCase (typeof(TestService3), GameScene.Editor)]
         public void GetServiceGameScene (Type type, GameScene gameScene)
         {
-            Assert.AreEqual (gameScene, TypeUtils.GetServiceGameScene (type));
+            Assert.AreEqual (gameScene, AttributeUtils.GetServiceGameScene (type));
         }
 
         [TestCase (typeof(TestService), "ProcedureAvailableInInheritedGameScene", GameScene.Flight)]
         [TestCase (typeof(TestService), "ProcedureAvailableInSpecifiedGameScene", GameScene.EditorVAB)]
         public void GetProcedureGameScene (Type service, string name, GameScene gameScene)
         {
-            var serviceGameScene = TypeUtils.GetServiceGameScene (service);
+            var serviceGameScene = AttributeUtils.GetServiceGameScene (service);
             var method = service.GetMethod(name);
-            Assert.AreEqual (gameScene, TypeUtils.GetProcedureGameScene (method, serviceGameScene));
+            Assert.AreEqual (gameScene, AttributeUtils.GetProcedureGameScene (method, serviceGameScene));
         }
 
         [TestCase (typeof(TestService), "PropertyAvailableInInheritedGameScene", GameScene.Flight)]
         [TestCase (typeof(TestService), "PropertyAvailableInSpecifiedGameScene", GameScene.EditorVAB)]
         public void GetPropertyGameScene (Type service, string name, GameScene gameScene)
         {
-            var serviceGameScene = TypeUtils.GetServiceGameScene (service);
+            var serviceGameScene = AttributeUtils.GetServiceGameScene (service);
             var property = service.GetProperty(name);
-            Assert.AreEqual (gameScene, TypeUtils.GetPropertyGameScene (property, serviceGameScene));
+            Assert.AreEqual (gameScene, AttributeUtils.GetPropertyGameScene (property, serviceGameScene));
         }
 
         [TestCase (typeof(TestService.TestClass), "TestService")]
@@ -368,41 +395,41 @@ namespace KRPC.Test.Service
         [TestCase (typeof(TestTopLevelClass), "TestService")]
         public void GetClassServiceName (Type type, string name)
         {
-            Assert.AreEqual (name, TypeUtils.GetClassServiceName (type));
+            Assert.AreEqual (name, AttributeUtils.GetClassServiceName (type));
         }
 
         [TestCase (typeof(TestService), typeof(TestService.TestClass), GameScene.Flight | GameScene.SpaceCenter)]
         [TestCase (typeof(TestService3), typeof(TestClass3), GameScene.Editor)]
         public void GetClassGameScene (Type service, Type cls, GameScene gameScene)
         {
-            var serviceGameScene = TypeUtils.GetServiceGameScene (service);
-            Assert.AreEqual (gameScene, TypeUtils.GetClassGameScene (cls, serviceGameScene));
+            var serviceGameScene = AttributeUtils.GetServiceGameScene (service);
+            Assert.AreEqual (gameScene, AttributeUtils.GetClassGameScene (cls, serviceGameScene));
         }
 
         [TestCase (typeof(TestService), typeof(TestService.TestClass), "MethodAvailableInInheritedGameScene", GameScene.Flight | GameScene.SpaceCenter)]
         [TestCase (typeof(TestService), typeof(TestService.TestClass), "MethodAvailableInSpecifiedGameScene", GameScene.EditorVAB)]
         public void GetClassMethodGameScene (Type service, Type cls, string name, GameScene gameScene)
         {
-            var serviceGameScene = TypeUtils.GetServiceGameScene (service);
-            var classGameScene = TypeUtils.GetClassGameScene (cls, serviceGameScene);
+            var serviceGameScene = AttributeUtils.GetServiceGameScene (service);
+            var classGameScene = AttributeUtils.GetClassGameScene (cls, serviceGameScene);
             var method = cls.GetMethod(name);
-            Assert.AreEqual (gameScene, TypeUtils.GetMethodGameScene (cls, method, classGameScene));
+            Assert.AreEqual (gameScene, AttributeUtils.GetMethodGameScene (method, classGameScene));
         }
 
         [TestCase (typeof(TestService), typeof(TestService.TestClass), "ClassPropertyAvailableInInheritedGameScene", GameScene.Flight | GameScene.SpaceCenter)]
         [TestCase (typeof(TestService), typeof(TestService.TestClass), "ClassPropertyAvailableInSpecifiedGameScene", GameScene.EditorVAB)]
         public void GetClassPropertyGameScene (Type service, Type cls, string name, GameScene gameScene)
         {
-            var serviceGameScene = TypeUtils.GetServiceGameScene (service);
-            var classGameScene = TypeUtils.GetClassGameScene (cls, serviceGameScene);
+            var serviceGameScene = AttributeUtils.GetServiceGameScene (service);
+            var classGameScene = AttributeUtils.GetClassGameScene (cls, serviceGameScene);
             var property = cls.GetProperty(name);
-            Assert.AreEqual (gameScene, TypeUtils.GetClassPropertyGameScene (cls, property, classGameScene));
+            Assert.AreEqual (gameScene, AttributeUtils.GetPropertyGameScene (property, classGameScene));
         }
 
         [TestCase (typeof(TestService.TestEnum), "TestService")]
         public void GetEnumServiceName (Type type, string name)
         {
-            Assert.AreEqual (name, TypeUtils.GetEnumServiceName (type));
+            Assert.AreEqual (name, AttributeUtils.GetEnumServiceName (type));
         }
 
         [TestCase (typeof(TestService.TestStruct))]
@@ -428,7 +455,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(TestService.TestNestedStruct), "TestService")]
         public void GetStructServiceName (Type type, string name)
         {
-            Assert.AreEqual (name, TypeUtils.GetStructServiceName (type));
+            Assert.AreEqual (name, AttributeUtils.GetStructServiceName (type));
         }
 
         [Test]
@@ -446,14 +473,14 @@ namespace KRPC.Test.Service
         [TestCase (typeof(TestService.TestNestedStruct))]
         public void ValidKRPCStruct (Type type)
         {
-            Assert.DoesNotThrow (() => TypeUtils.ValidateKRPCStruct (type));
+            Assert.DoesNotThrow (() => ValidationUtils.ValidateKRPCStruct (type));
         }
 
         [Test]
         public void ValidateKRPCStructWithoutTheAttribute ()
         {
             Assert.Throws<ArgumentException> (
-                () => TypeUtils.ValidateKRPCStruct (typeof(StructWithoutFields)));
+                () => ValidationUtils.ValidateKRPCStruct (typeof(StructWithoutFields)));
         }
 
         // Structures whose fields break one of the rules. They do not carry the KRPCStruct
@@ -524,7 +551,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(StructWithAnEventField))]
         public void InvalidStructFields (Type type)
         {
-            Assert.Throws<ServiceException> (() => TypeUtils.ValidateStructFields (type));
+            Assert.Throws<ServiceException> (() => ValidationUtils.ValidateStructFields (type));
         }
 
         // A field marked nullable whose type holds no null of its own
@@ -542,7 +569,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(TestService.TestNullableStruct))]
         public void ValidStructFields (Type type)
         {
-            Assert.DoesNotThrow (() => TypeUtils.ValidateStructFields (type));
+            Assert.DoesNotThrow (() => ValidationUtils.ValidateStructFields (type));
         }
 
         static MethodInfo Extension (Type type, string name)
@@ -557,7 +584,7 @@ namespace KRPC.Test.Service
         public void ValidExtensionMethod (string name)
         {
             Assert.DoesNotThrow (
-                () => TypeUtils.ValidateKRPCExtensionMethod (Extension (typeof(TestServiceExtensions), name)));
+                () => ValidationUtils.ValidateKRPCExtensionMethod (Extension (typeof(TestServiceExtensions), name)));
         }
 
         [TestCase ("MethodWithoutThis")]
@@ -567,7 +594,7 @@ namespace KRPC.Test.Service
         public void InvalidExtensionMethod (string name)
         {
             Assert.Throws<ServiceException> (
-                () => TypeUtils.ValidateKRPCExtensionMethod (Extension (typeof(InvalidExtensions), name)));
+                () => ValidationUtils.ValidateKRPCExtensionMethod (Extension (typeof(InvalidExtensions), name)));
         }
 
         [TestCase ("GetExtensionProperty")]
@@ -578,7 +605,7 @@ namespace KRPC.Test.Service
         public void ValidExtensionProperty (string name)
         {
             Assert.DoesNotThrow (
-                () => TypeUtils.ValidateKRPCExtensionProperty (Extension (typeof(TestServiceExtensions), name)));
+                () => ValidationUtils.ValidateKRPCExtensionProperty (Extension (typeof(TestServiceExtensions), name)));
         }
 
         [TestCase ("PropertyWithoutAnAccessorPrefix")]
@@ -589,7 +616,7 @@ namespace KRPC.Test.Service
         public void InvalidExtensionProperty (string name)
         {
             Assert.Throws<ServiceException> (
-                () => TypeUtils.ValidateKRPCExtensionProperty (Extension (typeof(InvalidExtensions), name)));
+                () => ValidationUtils.ValidateKRPCExtensionProperty (Extension (typeof(InvalidExtensions), name)));
         }
 
         [TestCase ("ExtensionMethod", typeof(TestService.TestClass))]
@@ -613,8 +640,8 @@ namespace KRPC.Test.Service
         [TestCase ("Foo123")]
         public void ValidIdentifier (string identifier)
         {
-            Assert.DoesNotThrow (() => TypeUtils.ValidateIdentifier (identifier));
-            Assert.DoesNotThrow (() => TypeUtils.ValidateIdentifier (identifier));
+            Assert.DoesNotThrow (() => ValidationUtils.ValidateIdentifier (identifier));
+            Assert.DoesNotThrow (() => ValidationUtils.ValidateIdentifier (identifier));
         }
 
         [TestCase ("123Foo")]
@@ -623,11 +650,21 @@ namespace KRPC.Test.Service
         [TestCase ("Foo%")]
         public void InvalidIdentifier (string identifier)
         {
-            Assert.Throws<ServiceException> (() => TypeUtils.ValidateIdentifier (identifier));
+            Assert.Throws<ServiceException> (() => ValidationUtils.ValidateIdentifier (identifier));
         }
 
         [TestCase ("{\"code\":\"STRING\"}", typeof(string))]
         [TestCase ("{\"code\":\"SINT64\"}", typeof(long))]
+        [TestCase ("{\"code\":\"DOUBLE\"}", typeof(double))]
+        [TestCase ("{\"code\":\"FLOAT\"}", typeof(float))]
+        [TestCase ("{\"code\":\"SINT32\"}", typeof(int))]
+        [TestCase ("{\"code\":\"UINT32\"}", typeof(uint))]
+        [TestCase ("{\"code\":\"UINT64\"}", typeof(ulong))]
+        [TestCase ("{\"code\":\"BOOL\"}", typeof(bool))]
+        [TestCase ("{\"code\":\"BYTES\"}", typeof(byte[]))]
+        [TestCase ("{\"code\":\"SINT32\",\"nullable\":true}", typeof(int?))]
+        [TestCase ("{\"code\":\"LIST\",\"types\":[{\"code\":\"DOUBLE\",\"nullable\":true}]}",
+                   typeof(IList<double?>))]
         [TestCase ("{\"code\":\"STREAM\"}", typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase ("{\"code\":\"PROCEDURE_CALL\"}", typeof(global::KRPC.Service.Messages.ProcedureCall))]
         [TestCase ("{\"code\":\"SERVICES\"}", typeof(global::KRPC.Service.Messages.Services))]

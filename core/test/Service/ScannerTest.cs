@@ -77,7 +77,7 @@ namespace KRPC.Test.Service
         [Test]
         public void ExtensionMembersInAClassThatIsNotPublic ()
         {
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             var warnings = new List<string> ();
             global::KRPC.Service.Scanner.Scanner.GetServices (errors, warnings);
             CollectionAssert.IsEmpty (errors);
@@ -91,7 +91,7 @@ namespace KRPC.Test.Service
         [Test]
         public void WarningsAreErrorsWithoutAWarningList ()
         {
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.GetServices (errors);
             Assert.AreEqual (2, errors.Count);
             Assert.Throws<global::KRPC.Service.ServiceException> (
@@ -135,16 +135,16 @@ namespace KRPC.Test.Service
         public void ProcedureIdsOfInheritedMembers (string procedure, uint id)
         {
             var service = global::KRPC.Service.Services.Instance.Signatures ["TestService3Name"];
-            Assert.AreEqual (global::KRPC.Service.TypeUtils.GetId (procedure, id), service.Procedures [procedure].Id);
+            Assert.AreEqual (global::KRPC.Service.AttributeUtils.GetId (procedure, id), service.Procedures [procedure].Id);
         }
 
         [Test]
         public void ProcedureIdsOfTheOtherAccessor ()
         {
             var service = global::KRPC.Service.Services.Instance.Signatures ["TestService"];
-            Assert.AreEqual (global::KRPC.Service.TypeUtils.GetId ("TestClass_get_IntProperty", 0),
+            Assert.AreEqual (global::KRPC.Service.AttributeUtils.GetId ("TestClass_get_IntProperty", 0),
                              service.Procedures ["TestClass_get_IntProperty"].Id);
-            Assert.AreEqual (global::KRPC.Service.TypeUtils.GetId ("TestClass_set_ExtensionReadWriteProperty", 0),
+            Assert.AreEqual (global::KRPC.Service.AttributeUtils.GetId ("TestClass_set_ExtensionReadWriteProperty", 0),
                              service.Procedures ["TestClass_set_ExtensionReadWriteProperty"].Id);
         }
 
@@ -152,9 +152,9 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("FirstMethodSharingAnId"));
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("SecondMethodSharingAnId"));
+            service.AddClass (classType);
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("FirstMethodSharingAnId"));
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("SecondMethodSharingAnId"));
             service.AddProcedure (typeof(TestService).GetMethod ("ProcedureNoArgsNoReturn"));
             return service;
         }
@@ -163,12 +163,12 @@ namespace KRPC.Test.Service
         public void ProcedureIdsShared ()
         {
             var service = ServiceWithProceduresSharingAnId ();
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckProcedureIds (service, errors);
             Assert.AreEqual (1, errors.Count);
             StringAssert.Contains (
                 "TestService.TestClass_FirstMethodSharingAnId, TestService.TestClass_SecondMethodSharingAnId share the id 7",
-                errors [0]);
+                errors [0].ToString ());
             // Neither procedure keeps the id, so both are left out
             CollectionAssert.AreEquivalent (new [] { "ProcedureNoArgsNoReturn" }, service.Procedures.Keys);
             Assert.Throws<global::KRPC.Service.ServiceException> (
@@ -184,12 +184,12 @@ namespace KRPC.Test.Service
                 { "C", new global::KRPC.Service.Scanner.ServiceSignature ("C", 0) },
                 { "D", new global::KRPC.Service.Scanner.ServiceSignature ("D", 2) }
             };
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckServiceIds (services, errors);
             Assert.AreEqual (new [] {
                 "In service C: Service has id 0",
                 "Services A, B share the id 1"
-            }, errors.ToArray ());
+            }, errors.Select (x => x.ToString ()).ToArray ());
             CollectionAssert.AreEquivalent (new [] { "D" }, services.Keys);
         }
 
@@ -219,10 +219,10 @@ namespace KRPC.Test.Service
             var service = new global::KRPC.Service.Scanner.ServiceSignature ("TestTypes", 1);
             service.AddClass (typeof(TestClass3));
             service.AddEnum (typeof(TESTCLASS3));
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckTypes (service, errors);
             Assert.AreEqual (1, errors.Count);
-            StringAssert.Contains ("TestTypes.TESTCLASS3, TestTypes.TestClass3 share a name", errors [0]);
+            StringAssert.Contains ("TestTypes.TESTCLASS3, TestTypes.TestClass3 share a name", errors [0].ToString ());
             CollectionAssert.IsEmpty (service.Classes);
             CollectionAssert.IsEmpty (service.Enumerations);
             service = new global::KRPC.Service.Scanner.ServiceSignature ("TestTypes", 1);
@@ -238,10 +238,10 @@ namespace KRPC.Test.Service
             var service = new global::KRPC.Service.Scanner.ServiceSignature ("TestTypes", 1);
             service.AddClass (typeof(TestClassSharingAnId3));
             service.AddEnum (typeof(TestEnumWithAnId3));
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckTypes (service, errors);
             Assert.AreEqual (1, errors.Count);
-            StringAssert.Contains ("TestTypes.TestClassSharingAnId3, TestTypes.TestEnumWithAnId3 share the id 21", errors [0]);
+            StringAssert.Contains ("TestTypes.TestClassSharingAnId3, TestTypes.TestEnumWithAnId3 share the id 21", errors [0].ToString ());
             CollectionAssert.IsEmpty (service.Classes);
             CollectionAssert.IsEmpty (service.Enumerations);
         }
@@ -283,7 +283,7 @@ namespace KRPC.Test.Service
         public void MemberNamesShared ()
         {
             var service = ServiceWithMemberNamesShared ();
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckMemberNames (service, errors);
             Assert.AreEqual (new [] {
                 "In service TestNames: Members TestNames.FOO, TestNames.Foo share the name FOO, compared case-insensitively",
@@ -293,7 +293,7 @@ namespace KRPC.Test.Service
                 "In service TestNames: Members TestNames.Cls.BAR (property), TestNames.Cls.Bar share the name BAR, compared case-insensitively",
                 "In service TestNames: Members TestNames.Cls.Baz, TestNames.Cls.Baz (static) share the name Baz, compared case-insensitively",
                 "In service TestNames: Members TestNames.Cls.Qux, TestNames.Cls.Qux (property) share the name Qux, compared case-insensitively"
-            }, errors.ToArray ());
+            }, errors.Select (x => x.ToString ()).ToArray ());
             // Every member that shares a name is left out
             CollectionAssert.AreEquivalent (new [] { "get_Name", "set_Name", "Other_Bar", "Other_Baz" }, service.Procedures.Keys);
             Assert.Throws<global::KRPC.Service.ServiceException> (
@@ -304,22 +304,22 @@ namespace KRPC.Test.Service
         public void ValueAndFieldNamesShared ()
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature ("TestNames", 1);
-            service.Enumerations ["E"] = new global::KRPC.Service.Scanner.EnumerationSignature (
-                "TestNames", "E", typeof(TestService.TestEnum), new [] {
-                    new global::KRPC.Service.Scanner.EnumerationValueSignature ("TestNames", "E", "Foo", 0, string.Empty, false, string.Empty),
-                    new global::KRPC.Service.Scanner.EnumerationValueSignature ("TestNames", "E", "FOO", 1, string.Empty, false, string.Empty)
-                }, string.Empty, false, string.Empty);
-            service.Structs ["S"] = new global::KRPC.Service.Scanner.StructSignature (
-                "TestNames", "S", typeof(TestService.TestStruct), new [] {
-                    new global::KRPC.Service.Scanner.StructFieldSignature ("TestNames", "S", "Bar", null, string.Empty, false, string.Empty),
-                    new global::KRPC.Service.Scanner.StructFieldSignature ("TestNames", "S", "BAR", null, string.Empty, false, string.Empty)
-                }, string.Empty, false, string.Empty);
-            var errors = new List<string> ();
+            service.Enumerations ["TestEnum"] = new global::KRPC.Service.Scanner.EnumerationSignature (
+                "TestNames", typeof(TestService.TestEnum), new [] {
+                    new global::KRPC.Service.Scanner.EnumerationValueSignature ("TestNames", "TestEnum", "Foo", 0, string.Empty, false, string.Empty),
+                    new global::KRPC.Service.Scanner.EnumerationValueSignature ("TestNames", "TestEnum", "FOO", 1, string.Empty, false, string.Empty)
+                });
+            service.Structs ["TestStruct"] = new global::KRPC.Service.Scanner.StructSignature (
+                "TestNames", typeof(TestService.TestStruct), new [] {
+                    new global::KRPC.Service.Scanner.StructFieldSignature ("TestNames", "TestStruct", "Bar", null, string.Empty, false, string.Empty),
+                    new global::KRPC.Service.Scanner.StructFieldSignature ("TestNames", "TestStruct", "BAR", null, string.Empty, false, string.Empty)
+                });
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckMemberNames (service, errors);
             Assert.AreEqual (new [] {
-                "In service TestNames: Values TestNames.E.FOO, TestNames.E.Foo share the name FOO, compared case-insensitively",
-                "In service TestNames: Fields TestNames.S.BAR, TestNames.S.Bar share the name BAR, compared case-insensitively"
-            }, errors.ToArray ());
+                "In service TestNames: Values TestNames.TestEnum.FOO, TestNames.TestEnum.Foo share the name FOO, compared case-insensitively",
+                "In service TestNames: Fields TestNames.TestStruct.BAR, TestNames.TestStruct.Bar share the name BAR, compared case-insensitively"
+            }, errors.Select (x => x.ToString ()).ToArray ());
             CollectionAssert.IsEmpty (service.Enumerations);
             CollectionAssert.IsEmpty (service.Structs);
         }
@@ -329,15 +329,15 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("MethodWithParametersSharingAName"));
-            var errors = new List<string> ();
+            service.AddClass (classType);
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("MethodWithParametersSharingAName"));
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckMemberNames (service, errors);
             Assert.AreEqual (1, errors.Count);
             StringAssert.Contains (
                 "Parameters TestService.TestClass_MethodWithParametersSharingAName(VALUE), " +
                 "TestService.TestClass_MethodWithParametersSharingAName(value) share the name VALUE",
-                errors [0]);
+                errors [0].ToString ());
             Assert.IsFalse (service.Procedures.ContainsKey ("TestClass_MethodWithParametersSharingAName"));
         }
 
@@ -346,10 +346,10 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassMethod (cls, classType, classType.GetMethod ("FloatToString"));
+            service.AddClass (classType);
+            service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
             Assert.Throws<global::KRPC.Service.ServiceException> (
-                () => service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("FloatToString")));
+                () => service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("FloatToString")));
             service.RemoveDuplicates ();
             // The class keeps its own member
             CollectionAssert.AreEquivalent (new [] { "TestClass_FloatToString" }, service.Procedures.Keys);
@@ -360,10 +360,10 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassMethod (cls, classType, classType.GetMethod ("FloatToString"));
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("FLOATTOSTRING"));
-            var errors = new List<string> ();
+            service.AddClass (classType);
+            service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("FLOATTOSTRING"));
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckMemberNames (service, errors);
             Assert.AreEqual (1, errors.Count);
             // The class keeps its own member, and loses the extension member
@@ -375,10 +375,10 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("ExtensionDeclaredTwice"));
+            service.AddClass (classType);
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("ExtensionDeclaredTwice"));
             var exn = Assert.Throws<global::KRPC.Service.ServiceException> (
-                () => service.AddClassExtensionMethod (cls, classType, typeof(ClashingExtensions).GetMethod ("ExtensionDeclaredTwice")));
+                () => service.AddClassExtensionMethod (classType, typeof(ClashingExtensions).GetMethod ("ExtensionDeclaredTwice")));
             StringAssert.Contains ("which is declared by KRPC.Test.Service.InvalidExtensions", exn.Message);
             service.RemoveDuplicates ();
             // Neither takes precedence, so both are left out
@@ -391,7 +391,7 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
+            service.AddClass (classType);
             var getter = typeof(InvalidExtensions).GetMethod ("GetSplitProperty");
             var accessors = new [] {
                 typeof(ClashingExtensions).GetMethod ("GetSplitProperty"),
@@ -400,7 +400,7 @@ namespace KRPC.Test.Service
             var order = getterFirst ? new [] { getter }.Concat (accessors) : accessors.Concat (new [] { getter });
             foreach (var method in order) {
                 try {
-                    service.AddClassExtensionProperty (cls, classType, method);
+                    service.AddClassExtensionProperty (classType, method);
                 } catch (global::KRPC.Service.ServiceException) {
                 }
             }
@@ -414,15 +414,15 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
-            service.AddClassMethod (cls, classType, classType.GetMethod ("FloatToString"));
+            service.AddClass (classType);
+            service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
             // Another member of the class itself, whose name differs only in case
             var original = service.Procedures ["TestClass_FloatToString"];
             service.Procedures ["TestClass_FloatTostring"] = new global::KRPC.Service.Scanner.ProcedureSignature (
                 service.Name, global::KRPC.Service.Scanner.ProcedureKind.Method, "TestClass", "FloatTostring", 0,
                 string.Empty, original.Handler, original.GameScene, false, string.Empty);
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("FLOATTOSTRING"));
-            var errors = new List<string> ();
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("FLOATTOSTRING"));
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckMemberNames (service, errors);
             Assert.AreEqual (1, errors.Count);
             // The class's own members still clash once the extension member goes, so all go
@@ -440,13 +440,13 @@ namespace KRPC.Test.Service
             var services = new Dictionary<string, global::KRPC.Service.Scanner.ServiceSignature> {
                 { service.Name, service }, { other.Name, other }
             };
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.RemoveUnavailableMembers (services, errors);
             CollectionAssert.IsEmpty (service.Structs);
             CollectionAssert.IsEmpty (other.Procedures);
             Assert.AreEqual (
                 "In service Other: Procedure Other.EchoStruct is unavailable, as it uses KRPC.Test.Service.TestService+TestStruct, which is unavailable",
-                errors [1]);
+                errors [1].ToString ());
         }
 
         [Test]
@@ -462,6 +462,25 @@ namespace KRPC.Test.Service
             CollectionAssert.AreEquivalent (new [] { "TestEnumWithAnId3" }, service.Enumerations.Keys);
         }
 
+        [TestCase (false)]
+        [TestCase (true)]
+        public void ClassDeclaredTwiceWithACopyThatFailsItsChecks (bool failingCopyFirst)
+        {
+            var service = new global::KRPC.Service.Scanner.ServiceSignature ("TestService3Name", 1);
+            var types = new [] { typeof(TestClass3), typeof(DuplicateClassName.TestClass3) };
+            if (failingCopyFirst)
+                Array.Reverse (types);
+            // The copy that fails its checks throws, and so does the second copy
+            foreach (var type in types) {
+                try {
+                    service.AddClass (type);
+                } catch (global::KRPC.Service.ServiceException) {
+                }
+            }
+            service.RemoveDuplicates ();
+            CollectionAssert.IsEmpty (service.Classes);
+        }
+
         [Test]
         public void MembersUsingAnUnavailableType ()
         {
@@ -474,7 +493,7 @@ namespace KRPC.Test.Service
             service.AddProcedure (typeof(TestService).GetMethod ("CreateTestObject"));
             service.AddProcedure (typeof(TestService).GetMethod ("ProcedureEnumReturn"));
             var services = new Dictionary<string, global::KRPC.Service.Scanner.ServiceSignature> { { service.Name, service } };
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.RemoveUnavailableMembers (services, errors);
             // Leaving out TestStruct leaves out the struct and the procedure that use it
             Assert.AreEqual (new [] {
@@ -482,7 +501,7 @@ namespace KRPC.Test.Service
                 "In service TestService: Procedure TestService.CreateTestObject is unavailable, as it uses KRPC.Test.Service.TestService+TestClass, which is unavailable",
                 "In service TestService: Struct TestService.TestNestedStruct is unavailable, as its field StructField uses KRPC.Test.Service.TestService+TestStruct, which is unavailable",
                 "In service TestService: Procedure TestService.EchoStruct is unavailable, as it uses KRPC.Test.Service.TestService+TestStruct, which is unavailable"
-            }, errors.ToArray ());
+            }, errors.Select (x => x.ToString ()).ToArray ());
             CollectionAssert.AreEquivalent (new [] { "TestEnum" }, service.Enumerations.Keys);
             CollectionAssert.IsEmpty (service.Structs);
             CollectionAssert.AreEquivalent (new [] { "ProcedureEnumReturn" }, service.Procedures.Keys);
@@ -494,13 +513,13 @@ namespace KRPC.Test.Service
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
             var cls = service.AddClass (classType);
-            service.AddClassMethod (cls, classType, classType.GetMethod ("FloatToString"));
-            service.AddClassMethod (cls, classType, classType.GetMethod ("StaticMethod"));
-            service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("ExtensionDeclaredTwice"));
+            service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
+            service.AddClassMethod (classType, classType.GetMethod ("StaticMethod"));
+            service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("ExtensionDeclaredTwice"));
             service.AddProcedure (typeof(TestService).GetMethod ("ProcedureNoArgsNoReturn"));
             service.Classes.Remove (cls);
             var services = new Dictionary<string, global::KRPC.Service.Scanner.ServiceSignature> { { service.Name, service } };
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.RemoveUnavailableMembers (services, errors);
             // The error that left out the class names it, so its members add none
             CollectionAssert.IsEmpty (errors);
@@ -512,9 +531,9 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
+            service.AddClass (classType);
             var exn = Assert.Throws<global::KRPC.Service.ServiceException> (
-                () => service.AddClassExtensionMethod (cls, classType, typeof(InvalidExtensions).GetMethod ("MethodWithAnInvalidParameterName")));
+                () => service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("MethodWithAnInvalidParameterName")));
             StringAssert.Contains ("some_value is not a valid kRPC name", exn.Message);
         }
 
@@ -547,10 +566,10 @@ namespace KRPC.Test.Service
             };
             Assert.Throws<global::KRPC.Service.ServiceException> (
                 () => global::KRPC.Service.Scanner.Scanner.CheckServiceNames (services, null));
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckServiceNames (services, errors);
             Assert.AreEqual (1, errors.Count);
-            StringAssert.Contains ("Services TESTSERVICES, TestServices share a name", errors [0]);
+            StringAssert.Contains ("Services TESTSERVICES, TestServices share a name", errors [0].ToString ());
             CollectionAssert.AreEquivalent (new [] { "OtherService" }, services.Keys);
         }
 
@@ -561,12 +580,12 @@ namespace KRPC.Test.Service
             Assert.IsTrue (global::KRPC.Service.Scanner.Scanner.CheckServiceNotDeclared (signatures, typeof(TestService3), null));
             // TestService declares the name that TestService3 declares
             signatures ["TestService3Name"] = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             Assert.IsFalse (global::KRPC.Service.Scanner.Scanner.CheckServiceNotDeclared (signatures, typeof(TestService3), errors));
             Assert.AreEqual (1, errors.Count);
             StringAssert.Contains (
                 "In service TestService3Name: Service is declared by both KRPC.Test.Service.TestService and KRPC.Test.Service.TestService3",
-                errors [0]);
+                errors [0].ToString ());
             Assert.Throws<global::KRPC.Service.ServiceException> (
                 () => global::KRPC.Service.Scanner.Scanner.CheckServiceNotDeclared (signatures, typeof(TestService3), null));
         }
@@ -576,10 +595,10 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature ("TESTCLASS3", 1);
             service.AddClass (typeof(TestClass3));
-            var errors = new List<string> ();
+            var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckTypes (service, errors);
             Assert.AreEqual (1, errors.Count);
-            StringAssert.Contains ("Type TESTCLASS3.TestClass3 has the name of its service", errors [0]);
+            StringAssert.Contains ("Type TESTCLASS3.TestClass3 has the name of its service", errors [0].ToString ());
             CollectionAssert.IsEmpty (service.Classes);
         }
 

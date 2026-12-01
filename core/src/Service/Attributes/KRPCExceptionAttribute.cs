@@ -6,7 +6,7 @@ namespace KRPC.Service.Attributes
     /// A kRPC exception.
     /// </summary>
     [AttributeUsage (AttributeTargets.Class)]
-    public sealed class KRPCExceptionAttribute : Attribute
+    public sealed class KRPCExceptionAttribute : Attribute, ITypeAttribute
     {
         /// <summary>
         /// Name of the service in which the class is declared.

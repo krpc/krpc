@@ -19,12 +19,10 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Resolve crefs in a deprecation reason (an [Obsolete] attribute message).
-        /// The message is an XML text fragment. Unlike doc comments, the compiler does not
-        /// resolve crefs in attribute strings, so unqualified references are permitted and
-        /// resolved against the declaring type: a member name, a Type.Member pair, or a type
-        /// name (in addition to the fully-qualified compiler form). Messages containing no
-        /// markup are returned unchanged.
+        /// Resolve the crefs in a deprecation reason, the XML text of an [Obsolete] message.
+        /// A cref in an attribute string stays as written, so we resolve it against the
+        /// declaring type. It is a member name, a Type.Member pair, a type name, or the
+        /// fully-qualified compiler form. A message with no markup is returned as it is.
         /// </summary>
         public static string ResolveDeprecationReason (string reason, Type context)
         {
@@ -83,7 +81,7 @@ namespace KRPC.Service
                             writer.WriteFullEndElement ();
                             break;
                         default:
-                            throw new InvalidOperationException ("Unhandled");
+                            throw new DocumentationException ("Unhandled XML node of type " + reader.NodeType);
                         }
                     }
                 }
@@ -139,18 +137,8 @@ namespace KRPC.Service
             var property = type.GetProperty (name);
             if (property != null && Reflection.HasAttribute<KRPCPropertyAttribute> (property))
                 return FormatPropertyCref (type, property);
-            MethodInfo method;
-            try {
-                method = type.GetMethod (name);
-            } catch (AmbiguousMatchException) {
-                method = type.GetMethods ().FirstOrDefault (
-                    m => m.Name == name &&
-                    (Reflection.HasAttribute<KRPCProcedureAttribute> (m) ||
-                     Reflection.HasAttribute<KRPCMethodAttribute> (m)));
-            }
-            if (method != null &&
-                (Reflection.HasAttribute<KRPCProcedureAttribute> (method) ||
-                 Reflection.HasAttribute<KRPCMethodAttribute> (method)))
+            var method = FindMethod (type, name, null);
+            if (method != null && IsAKRPCMethod (method))
                 return FormatMethodCref (type, method);
             var field = type.GetField (name);
             if (field != null && Reflection.HasAttribute<KRPCEnumAttribute> (type))
@@ -165,10 +153,10 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Find a KRPC-attributed type by (possibly partially qualified) name. Matches the
-        /// context type itself, then types in the context's assembly by simple name, then by
-        /// dotted full-name suffix, then a fully-qualified name in any loaded assembly.
-        /// Throws if the name is ambiguous within the context's assembly.
+        /// Find a kRPC type by its name, which may be partly qualified. The search tries the
+        /// context type, then the kRPC types in the context's assembly, by name or by the end
+        /// of their full name. It then tries the full name, as <see cref="FindType(string)"/>
+        /// does. Throws an exception if the name is ambiguous in the context's assembly.
         /// </summary>
         static Type FindType (Type context, string name)
         {
@@ -214,20 +202,20 @@ namespace KRPC.Service
         {
             var name = type.Name;
             if (Reflection.HasAttribute<KRPCServiceAttribute> (type)) {
-                TypeUtils.ValidateKRPCService (type);
-                return "T:" + TypeUtils.GetServiceName (type);
+                ValidationUtils.ValidateKRPCService (type);
+                return "T:" + AttributeUtils.GetServiceName (type);
             } else if (Reflection.HasAttribute<KRPCClassAttribute> (type)) {
-                TypeUtils.ValidateKRPCClass (type);
-                return "T:" + TypeUtils.GetClassServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCClass (type);
+                return "T:" + AttributeUtils.GetClassServiceName (type) + "." + name;
             } else if (Reflection.HasAttribute<KRPCEnumAttribute> (type)) {
-                TypeUtils.ValidateKRPCEnum (type);
-                return "T:" + TypeUtils.GetEnumServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCEnum (type);
+                return "T:" + AttributeUtils.GetEnumServiceName (type) + "." + name;
             } else if (Reflection.HasAttribute<KRPCStructAttribute> (type)) {
-                TypeUtils.ValidateKRPCStruct (type);
-                return "T:" + TypeUtils.GetStructServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCStruct (type);
+                return "T:" + AttributeUtils.GetStructServiceName (type) + "." + name;
             } else if (Reflection.HasAttribute<KRPCExceptionAttribute> (type)) {
-                TypeUtils.ValidateKRPCException (type);
-                return "T:" + TypeUtils.GetExceptionServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCException (type);
+                return "T:" + AttributeUtils.GetExceptionServiceName (type) + "." + name;
             }
             // A system exception that a kRPC exception maps
             Type mappedType;
@@ -239,9 +227,9 @@ namespace KRPC.Service
 
         static string ResolveMethodCref (string reference)
         {
-            reference = reference.Split (new char[]{'('}) [0];
-            var type = GetType (GetTypeName (reference));
-            var method = GetMethod (type, GetMemberName (reference));
+            var name = reference.Split (new char[]{'('}) [0];
+            var type = GetType (GetTypeName (name));
+            var method = GetMethod (type, GetMemberName (name), "M:" + reference);
             return FormatMethodCref (type, method);
         }
 
@@ -249,11 +237,13 @@ namespace KRPC.Service
         {
             var name = type.Name + "." + method.Name;
             if (Reflection.HasAttribute<KRPCProcedureAttribute> (method)) {
-                TypeUtils.ValidateKRPCProcedure (method);
-                return "M:" + TypeUtils.GetServiceName (type) + "." + method.Name;
+                ValidationUtils.ValidateKRPCProcedure (method);
+                ValidationUtils.ValidateKRPCService (type);
+                return "M:" + AttributeUtils.GetServiceName (type) + "." + method.Name;
             } else if (Reflection.HasAttribute<KRPCMethodAttribute> (method)) {
-                TypeUtils.ValidateKRPCMethod (type, method);
-                return "M:" + TypeUtils.GetClassServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCMethod (type, method);
+                ValidationUtils.ValidateKRPCClass (type);
+                return "M:" + AttributeUtils.GetClassServiceName (type) + "." + name;
             }
             throw new DocumentationException ("'" + name + "' is not a kRPC procedure or method");
         }
@@ -268,18 +258,19 @@ namespace KRPC.Service
         static string FormatPropertyCref (Type type, PropertyInfo property)
         {
             var name = type.Name + "." + property.Name;
-            if (Reflection.HasAttribute<KRPCServiceAttribute> (type) &&
-                Reflection.HasAttribute<KRPCPropertyAttribute> (property)) {
-                TypeUtils.ValidateKRPCProperty (property);
-                return "M:" + TypeUtils.GetServiceName (type) + "." + property.Name;
-            } else if (Reflection.HasAttribute<KRPCClassAttribute> (type) &&
-                       Reflection.HasAttribute<KRPCPropertyAttribute> (property)) {
-                TypeUtils.ValidateKRPCClassProperty (type, property);
-                return "M:" + TypeUtils.GetClassServiceName (type) + "." + name;
-            } else if (Reflection.HasAttribute<KRPCStructAttribute> (type) &&
-                       Reflection.HasAttribute<KRPCPropertyAttribute> (property)) {
-                TypeUtils.ValidateKRPCStruct (type);
-                return "M:" + TypeUtils.GetStructServiceName (type) + "." + name;
+            if (Reflection.HasAttribute<KRPCPropertyAttribute> (property)) {
+                if (Reflection.HasAttribute<KRPCServiceAttribute> (type)) {
+                    ValidationUtils.ValidateKRPCProperty (property);
+                    ValidationUtils.ValidateKRPCService (type);
+                    return "M:" + AttributeUtils.GetServiceName (type) + "." + property.Name;
+                } else if (Reflection.HasAttribute<KRPCClassAttribute> (type)) {
+                    ValidationUtils.ValidateKRPCClassProperty (type, property);
+                    ValidationUtils.ValidateKRPCClass (type);
+                    return "M:" + AttributeUtils.GetClassServiceName (type) + "." + name;
+                } else if (Reflection.HasAttribute<KRPCStructAttribute> (type)) {
+                    ValidationUtils.ValidateKRPCStruct (type);
+                    return "M:" + AttributeUtils.GetStructServiceName (type) + "." + name;
+                }
             }
             throw new DocumentationException ("'" + name + "' is not a kRPC property or structure field");
         }
@@ -295,8 +286,8 @@ namespace KRPC.Service
         {
             var name = type.Name + "." + field.Name;
             if (Reflection.HasAttribute<KRPCEnumAttribute> (type)) {
-                TypeUtils.ValidateKRPCEnum (type);
-                return "M:" + TypeUtils.GetEnumServiceName (type) + "." + name;
+                ValidationUtils.ValidateKRPCEnum (type);
+                return "M:" + AttributeUtils.GetEnumServiceName (type) + "." + name;
             }
             throw new DocumentationException ("'" + name + "' is not a kRPC enumeration value");
         }
@@ -322,12 +313,31 @@ namespace KRPC.Service
             return type;
         }
 
-        static MethodInfo GetMethod (Type type, string name)
+        static MethodInfo GetMethod (Type type, string name, string cref)
         {
-            var method = type.GetMethod (name);
+            var method = FindMethod (type, name, cref);
             if (method == null)
                 throw new DocumentationException ("Method '" + type.Name + "." + name + "' not found");
             return method;
+        }
+
+        /// <summary>
+        /// The public method of the type with the given name, or null. Of several overloads,
+        /// we take the one the cref names, else the one with a kRPC attribute.
+        /// </summary>
+        static MethodInfo FindMethod (Type type, string name, string cref)
+        {
+            var methods = type.GetMethods ().Where (x => x.Name == name).ToList ();
+            if (methods.Count <= 1)
+                return methods.FirstOrDefault ();
+            return methods.FirstOrDefault (x => cref != null && DocumentationExtensions.GetDocumentationName (x) == cref) ??
+                methods.FirstOrDefault (IsAKRPCMethod);
+        }
+
+        static bool IsAKRPCMethod (MethodInfo method)
+        {
+            return Reflection.HasAttribute<KRPCProcedureAttribute> (method) ||
+                Reflection.HasAttribute<KRPCMethodAttribute> (method);
         }
 
         static PropertyInfo GetProperty (Type type, string name)

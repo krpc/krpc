@@ -1,10 +1,4 @@
 using System;
-using KRPC;
-using KRPC.Server;
-using KRPC.Service;
-using KRPC.Service.Messages;
-using KRPC.Service.Scanner;
-using KRPC.Utils;
 
 namespace KRPC.Service
 {
@@ -14,18 +8,12 @@ namespace KRPC.Service
     public class Event
     {
         EventStream stream;
-        IClient client;
-        ulong streamId;
 
         /// <summary>
         /// Create an event stream.
         /// </summary>
-        public Event ()
+        public Event () : this ((Func<bool>)null)
         {
-            stream = new EventStream ();
-            client = CallContext.Client;
-            streamId = Core.Instance.AddStream (client, stream);
-            Message = new Messages.Event (new Messages.Stream (streamId));
         }
 
         /// <summary>
@@ -35,11 +23,8 @@ namespace KRPC.Service
         public Event (Func<Event, bool> func)
         {
             stream = new EventStream (() => func(this));
-            client = CallContext.Client;
-            streamId = Core.Instance.AddStream (client, stream);
-            Message = new Messages.Event (new Messages.Stream (streamId));
+            Message = AddStream (stream);
         }
-
 
         /// <summary>
         /// Create an event stream, that calls a continuation when it updates to
@@ -48,9 +33,16 @@ namespace KRPC.Service
         public Event (Func<bool> continuation)
         {
             stream = new EventStream (continuation);
-            client = CallContext.Client;
-            streamId = Core.Instance.AddStream (client, stream);
-            Message = new Messages.Event (new Messages.Stream (streamId));
+            Message = AddStream (stream);
+        }
+
+        /// <summary>
+        /// Add the stream of an event for the calling client, and return the message that
+        /// names it.
+        /// </summary>
+        internal static Messages.Event AddStream (EventStream stream)
+        {
+            return new Messages.Event (new Messages.Stream (Core.Instance.AddStream (CallContext.Client, stream)));
         }
 
         /// <summary>

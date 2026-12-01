@@ -7,11 +7,11 @@ using KRPC.Utils;
 namespace KRPC.Service
 {
     /// <summary>
-    /// A type together with which of the positions inside it can hold null. A C# type says what
-    /// a value is, and nullability belongs to the positions the value is made of, so the two
-    /// travel together wherever a value is encoded, decoded or described.
+    /// A type, with the positions inside it that can hold null. Nullability belongs to the
+    /// positions a value is made of. The spec carries it wherever a value is encoded, decoded
+    /// or described.
     /// </summary>
-    public sealed class TypeSpec
+    public sealed class TypeSpec : Equatable<TypeSpec>
     {
         readonly TypeSpec[] types;
 
@@ -25,7 +25,7 @@ namespace KRPC.Service
             if (Kind == TypeKind.Enum) {
                 EnumValues = EnumValuesOf (type);
                 if (Enumerations.IsFlags (type))
-                    EnumMask = EnumValues.Keys.Aggregate (0, (mask, value) => mask | value);
+                    EnumMask = Enumerations.Mask (type);
             }
         }
 
@@ -47,8 +47,8 @@ namespace KRPC.Service
         public bool Nullable { get; private set; }
 
         /// <summary>
-        /// What the type is on the wire. Worked out here, once, as the answer costs
-        /// reflection and every value encoded or decoded needs it.
+        /// What the type is on the wire. It is computed once, when the spec is built, as it
+        /// costs reflection.
         /// </summary>
         public TypeKind Kind { get; private set; }
 
@@ -66,8 +66,8 @@ namespace KRPC.Service
 
         /// <summary>
         /// Whether a value of the type holds no object of a class and no message, at any
-        /// position inside it. Such a value decodes off the game thread, as it needs no lookup
-        /// in the object store and nothing else holds the value the decoder builds.
+        /// position inside it. Such a value decodes off the game thread, as decoding it needs no
+        /// lookup in the object store and builds a value only the call refers to.
         /// </summary>
         internal bool HoldsOnlyValues {
             get {
@@ -187,7 +187,7 @@ namespace KRPC.Service
         /// the type can hold a null. The two need not be the same type, so a value converted
         /// to another type keeps the nullability of the positions the conversion leaves alone.
         /// </summary>
-        public static TypeSpec Create (Type type, TypeSpec like)
+        internal static TypeSpec Create (Type type, TypeSpec like)
         {
             var positions = PositionsOf (System.Nullable.GetUnderlyingType (type) ?? type);
             var containedTypes = new TypeSpec [positions.Count];
@@ -205,7 +205,7 @@ namespace KRPC.Service
         /// The same type, nullable or not at the outermost position. A value type moves
         /// between T and Nullable&lt;T&gt;.
         /// </summary>
-        public TypeSpec WithNullable (bool nullable)
+        internal TypeSpec WithNullable (bool nullable)
         {
             if (nullable == Nullable)
                 return this;
@@ -219,7 +219,7 @@ namespace KRPC.Service
         /// A spec nullable at each position where either of the given ones is. Both must
         /// describe the same type, apart from a value type nullable in only one of them.
         /// </summary>
-        public static TypeSpec Join (TypeSpec a, TypeSpec b)
+        internal static TypeSpec Join (TypeSpec a, TypeSpec b)
         {
             if (a.Type != b.Type || a.types.Length != b.types.Length)
                 throw new ArgumentException ("Cannot join " + a.DeclaredType + " and " + b.DeclaredType);
@@ -236,7 +236,7 @@ namespace KRPC.Service
         /// <summary>
         /// Whether no position is nullable in this spec that is not nullable in the given one.
         /// </summary>
-        public bool IsNoMoreNullableThan (TypeSpec other)
+        internal bool IsNoMoreNullableThan (TypeSpec other)
         {
             if (Nullable && !other.Nullable)
                 return false;
@@ -250,11 +250,10 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Whether the given object is a spec for the same type, nullable at the same positions.
+        /// Whether the given spec is for the same type, nullable at the same positions.
         /// </summary>
-        public override bool Equals (object obj)
+        public override bool Equals (TypeSpec other)
         {
-            var other = obj as TypeSpec;
             if (ReferenceEquals (other, null) || DeclaredType != other.DeclaredType ||
                 Nullable != other.Nullable || types.Length != other.types.Length)
                 return false;
@@ -270,9 +269,9 @@ namespace KRPC.Service
         /// </summary>
         public override int GetHashCode ()
         {
-            var hash = DeclaredType.GetHashCode () * 31 + (Nullable ? 1 : 0);
+            var hash = Hash.Of (DeclaredType).And (Nullable);
             foreach (var type in types)
-                hash = hash * 31 + type.GetHashCode ();
+                hash = hash.And (type);
             return hash;
         }
 
@@ -311,7 +310,7 @@ namespace KRPC.Service
         /// <summary>
         /// What the given type is on the wire.
         /// </summary>
-        static TypeKind KindOf (Type type)
+        internal static TypeKind KindOf (Type type)
         {
             if (type.IsEnum)
                 return TypeUtils.IsAnEnumType (type) ? TypeKind.Enum : TypeKind.UndeclaredEnum;

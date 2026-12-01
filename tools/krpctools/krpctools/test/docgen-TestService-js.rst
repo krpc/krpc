@@ -1421,6 +1421,18 @@ Service documentation string.
 
 
 
+.. function:: throwCustomExceptionAfterYielding(yields)
+
+   Throws a :class:`TestService.CustomException` after yielding the given number of times.
+
+   :param yields:
+   :type yields: ``number``
+   :rtype: ``number``
+   
+
+
+
+
 .. function:: throwCustomExceptionLater()
 
 

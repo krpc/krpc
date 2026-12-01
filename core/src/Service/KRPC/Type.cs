@@ -142,7 +142,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type ClassType (string service, string name)
         {
-            var serviceSignature = GetServiceSignature (service);
+            var serviceSignature = Services.Instance.GetServiceSignature (service);
             ClassSignature cls;
             if (!serviceSignature.Classes.TryGetValue (name, out cls))
                 throw new ArgumentException (
@@ -169,7 +169,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type StructType (string service, string name)
         {
-            var serviceSignature = GetServiceSignature (service);
+            var serviceSignature = Services.Instance.GetServiceSignature (service);
             StructSignature str;
             if (!serviceSignature.Structs.TryGetValue (name, out str))
                 throw new ArgumentException (
@@ -359,11 +359,11 @@ namespace KRPC.Service.KRPC
             get {
                 var type = DescribedType;
                 if (TypeUtils.IsAClassType (type))
-                    return TypeUtils.GetClassServiceName (type);
+                    return AttributeUtils.GetClassServiceName (type);
                 if (TypeUtils.IsAnEnumType (type))
-                    return TypeUtils.GetEnumServiceName (type);
+                    return AttributeUtils.GetEnumServiceName (type);
                 if (TypeUtils.IsAStructType (type))
-                    return TypeUtils.GetStructServiceName (type);
+                    return AttributeUtils.GetStructServiceName (type);
                 return string.Empty;
             }
         }
@@ -411,18 +411,10 @@ namespace KRPC.Service.KRPC
             get { return Spec.Nullable; }
         }
 
-        static ServiceSignature GetServiceSignature (string service)
-        {
-            ServiceSignature signature;
-            if (!Services.Instance.Signatures.TryGetValue (service, out signature))
-                throw new ArgumentException ("Service \"" + service + "\" not found");
-            return signature;
-        }
-
         internal static EnumerationSignature GetEnumeration (string service, string name)
         {
             EnumerationSignature enumeration;
-            if (!GetServiceSignature (service).Enumerations.TryGetValue (name, out enumeration))
+            if (!Services.Instance.GetServiceSignature (service).Enumerations.TryGetValue (name, out enumeration))
                 throw new ArgumentException (
                     "Enumeration \"" + name + "\" not found in service \"" + service + "\"");
             return enumeration;

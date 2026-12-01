@@ -1475,6 +1475,19 @@ Service documentation string.
 
 
 
+.. function:: krpc_error_t krpc_TestService_ThrowCustomExceptionAfterYielding(krpc_connection_t connection, int32_t * returnValue, int32_t yields)
+
+   Throws a :macro:`KRPC_EXCEPTION_TESTSERVICE_CUSTOMEXCEPTION` after yielding the given number of times.
+
+   :Parameters:
+
+
+
+   
+
+
+
+
 .. function:: krpc_error_t krpc_TestService_ThrowCustomExceptionLater(krpc_connection_t connection, int32_t * returnValue)
 
 

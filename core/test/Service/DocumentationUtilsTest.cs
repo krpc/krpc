@@ -42,6 +42,14 @@ namespace KRPC.Test.Service
             Assert.Throws<DocumentationException> (() => DocumentationUtils.ResolveCrefs (input));
         }
 
+        [Test]
+        public void ResolveCrefsWithAnUnhandledNode ()
+        {
+            var exn = Assert.Throws<DocumentationException> (
+                () => DocumentationUtils.ResolveCrefs ("<doc><![CDATA[text]]></doc>"));
+            Assert.AreEqual ("Documentation error: Unhandled XML node of type CDATA", exn.Message);
+        }
+
         [TestCase ("", "")]
         [TestCase ("Use ProcedureNoArgsNoReturn instead.", "Use ProcedureNoArgsNoReturn instead.")]
         [TestCase ("Use <see cref='ProcedureNoArgsNoReturn'/> instead.",

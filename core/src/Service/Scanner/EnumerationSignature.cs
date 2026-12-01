@@ -8,42 +8,12 @@ namespace KRPC.Service.Scanner
     /// <summary>
     /// Signature information for an enumeration type, including name, values and documentation.
     /// </summary>
-    public sealed class EnumerationSignature
+    public sealed class EnumerationSignature : TypeSignature
     {
-        /// <summary>
-        /// Name of the enumeration, not including the service it is in.
-        /// </summary>
-        public string Name { get; private set; }
-
-        /// <summary>
-        /// Name of the enumeration including the service it is in.
-        /// </summary>
-        public string FullyQualifiedName { get; private set; }
-
-        /// <summary>
-        /// Id of the enumeration. Uniquely identifies the type within the service.
-        /// </summary>
-        public uint Id { get; private set; }
-
         /// <summary>
         /// Signatures of the values in the enumeration.
         /// </summary>
         public IList<EnumerationValueSignature> Values { get; private set; }
-
-        /// <summary>
-        /// Documentation for the procedure
-        /// </summary>
-        public string Documentation { get; private set; }
-
-        /// <summary>
-        /// Whether the enumeration is deprecated.
-        /// </summary>
-        public bool Deprecated { get; private set; }
-
-        /// <summary>
-        /// If the enumeration is deprecated, the reason for its deprecation (may be empty).
-        /// </summary>
-        public string DeprecatedReason { get; private set; }
 
         /// <summary>
         /// Whether the enumeration is a flags enumeration, whose values can be combined.
@@ -51,41 +21,25 @@ namespace KRPC.Service.Scanner
         public bool Flags { get; private set; }
 
         /// <summary>
-        /// The CLR type of the enumeration.
-        /// </summary>
-        public Type UnderlyingType { get; private set; }
-
-        /// <summary>
         /// Create an enumeration signature
         /// </summary>
-        public EnumerationSignature (string serviceName, string enumName, Type enumType, IList<EnumerationValueSignature> values, string documentation, bool deprecated, string deprecatedReason)
+        internal EnumerationSignature (string serviceName, Type enumType, IList<EnumerationValueSignature> values) :
+            base (serviceName, enumType)
         {
-            Name = enumName;
-            FullyQualifiedName = serviceName + "." + Name;
-            Id = TypeUtils.GetTypeId (enumType);
-            UnderlyingType = enumType;
             Flags = Enumerations.IsFlags (enumType);
             Values = values;
-            Documentation = DocumentationUtils.ResolveCrefs (documentation);
-            Deprecated = deprecated;
-            DeprecatedReason = deprecatedReason;
         }
 
         /// <summary>
         /// The values of the signature in a service definition.
         /// </summary>
-        public OrderedDictionary Serialize ()
+        internal OrderedDictionary Serialize ()
         {
-            var result = new OrderedDictionary ();
-            result ["id"] = Id;
-            result ["documentation"] = Documentation;
+            var result = SerializeStart ();
             result ["values"] = Values.Select (x => x.Serialize ()).ToList ();
             if (Flags)
                 result ["flags"] = true;
-            if (Deprecated) {
-                result ["deprecated"] = true;
-                result ["deprecated_reason"] = DeprecatedReason;
-            }
+            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
             return result;
         }
     }

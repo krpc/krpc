@@ -1442,6 +1442,12 @@ class TestService(metaclass=_DeclaredClass):
         """
         raise _declaration("TestService", None)
 
+    def throw_custom_exception_after_yielding(self, yields: _builtins.int) -> _builtins.int:
+        """
+        Throws a :class:`krpc.services.testservice.CustomException` after yielding the given number of times.
+        """
+        raise _declaration("TestService", None)
+
     def throw_custom_exception_later(self) -> _builtins.int:
         raise _declaration("TestService", None)
 

@@ -33,12 +33,11 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create a parameter signature for a reflected parameter.
         /// </summary>
-        public ParameterSignature (string fullProcedureName, ProcedureParameter parameter)
+        internal ParameterSignature (string fullProcedureName, ProcedureParameter parameter)
         {
             Name = parameter.Name;
-            TypeUtils.ValidateName (Name, "a parameter of " + fullProcedureName);
+            ValidationUtils.ValidateName (Name, "a parameter of " + fullProcedureName);
 
-            // Check the parameter type is valid
             if (!TypeUtils.IsAValidType (parameter.Type))
                 throw new ServiceException (parameter.Type + " is not a valid Procedure parameter type, in " + fullProcedureName);
             if (TypeUtils.HoldsAStream (parameter.Type))
@@ -90,7 +89,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// The values of the signature in a service definition.
         /// </summary>
-        public OrderedDictionary Serialize ()
+        internal OrderedDictionary Serialize ()
         {
             var result = new OrderedDictionary ();
             result ["name"] = Name;
