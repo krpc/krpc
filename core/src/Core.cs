@@ -901,8 +901,6 @@ namespace KRPC
         /// </summary>
         internal void HoldTick (IClient caller)
         {
-            if (caller == null)
-                throw new ArgumentNullException (nameof (caller));
             if (!executingRPCs)
                 throw new InvalidOperationException (
                     "The tick can only be held by a client making a call, " +
@@ -934,8 +932,6 @@ namespace KRPC
         /// </summary>
         internal void ReleaseTick (IClient caller)
         {
-            if (caller == null)
-                throw new ArgumentNullException (nameof (caller));
             if (tickHoldClient == null || tickHoldClient.Guid != caller.Guid)
                 return;
             Logger.WriteLine ("Client " + tickHoldClient.Label () + " released the tick",
