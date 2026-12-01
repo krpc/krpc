@@ -95,6 +95,7 @@ namespace KRPC.Service.KRPC
         /// <param name="name">The name of the variable.</param>
         /// <param name="initialValue">The initial value of the variable.</param>
         [KRPCMethod]
+        [NotStreamable]
         public static Expression StateVariable (string name, Expression initialValue)
         {
             if (initialValue.Type == typeof (void))

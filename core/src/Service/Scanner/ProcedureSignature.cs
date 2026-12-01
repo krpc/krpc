@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using KRPC.Mods;
+using KRPC.Service.Attributes;
+using KRPC.Utils;
 
 namespace KRPC.Service.Scanner
 {
@@ -83,6 +85,11 @@ namespace KRPC.Service.Scanner
         public bool Internal { get; private set; }
 
         /// <summary>
+        /// Whether a stream can call the procedure.
+        /// </summary>
+        internal bool Streamable { get; private set; }
+
+        /// <summary>
         /// The procedure's parameters.
         /// </summary>
         public IList<ParameterSignature> Parameters { get; private set; }
@@ -118,6 +125,7 @@ namespace KRPC.Service.Scanner
             Internal = isInternal;
             if (Internal && serviceName != "KRPC")
                 throw new ServiceException (FullyQualifiedName + " is internal, which only a procedure of the KRPC service can be");
+            Streamable = !Reflection.HasAttribute<NotStreamableAttribute> (handler.Method);
             Parameters = handler.Parameters.Select (x => new ParameterSignature (FullyQualifiedName, x)).ToList ();
 
             var returnType = handler.Method.ReturnType;

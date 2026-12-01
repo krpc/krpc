@@ -414,6 +414,7 @@ namespace KRPC.Service.KRPC
         /// stream or an event inside a hold waits out the timeout.
         /// </remarks>
         [KRPCProcedure]
+        [NotStreamable]
         public static void HoldTick ()
         {
             Core.Instance.HoldTick (CallContext.Client);
@@ -424,6 +425,7 @@ namespace KRPC.Service.KRPC
         /// nothing when no tick is held, which is the case once a hold has timed out.
         /// </summary>
         [KRPCProcedure]
+        [NotStreamable]
         public static void ReleaseTick ()
         {
             Core.Instance.ReleaseTick (CallContext.Client);
@@ -446,6 +448,7 @@ namespace KRPC.Service.KRPC
         /// the timeout is not reported, and the next call takes whatever tick it lands on.
         /// </remarks>
         [KRPCProcedure]
+        [NotStreamable]
         public static void NextTick ()
         {
             Core.Instance.NextTick (CallContext.Client);
