@@ -270,6 +270,72 @@ class ByteString(_DeclaredObject, metaclass=_DeclaredClass):
 
 
 
+class Circle(_DeclaredObject, metaclass=_DeclaredClass):
+    """
+    A class derived from :class:`krpc.services.testservice.Shape`.
+    """
+    _service_name = "TestService"
+    _class_name = "Circle"
+
+    @_builtins.property
+    def name(self) -> _builtins.str:
+        """
+        The name of the shape.
+        """
+        raise _declaration("TestService", "Circle")
+
+    @name.setter
+    def name(self, value: _builtins.str) -> None:
+        raise _declaration("TestService", "Circle")
+
+    @_builtins.property
+    def radius(self) -> _builtins.float:
+        """
+        The radius of the circle.
+        """
+        raise _declaration("TestService", "Circle")
+
+    @radius.setter
+    def radius(self, value: _builtins.float) -> None:
+        raise _declaration("TestService", "Circle")
+
+    def area(self) -> _builtins.float:
+        """
+        The area of the circle, whose C++ stream helper is named apart from the method of
+        the base class.
+        """
+        raise _declaration("TestService", "Circle")
+
+    def area_stream(self) -> _builtins.float:
+        """
+        A method named after the C++ stream helper of :meth:`krpc.services.testservice.Circle.area`.
+        """
+        raise _declaration("TestService", "Circle")
+
+    def describe(self) -> _builtins.str:
+        """
+        A description of the shape.
+        """
+        raise _declaration("TestService", "Circle")
+
+    def describe_stream(self) -> _builtins.str:
+        """
+        The description of the circle, named as the C++ stream helper of the method of
+        the base class, which is named apart from it.
+        """
+        raise _declaration("TestService", "Circle")
+
+    @_builtins.staticmethod
+    def unit(name: _builtins.str) -> Circle:
+        """
+        A new circle with a radius of one.
+
+        :param name: The name of the circle.
+        """
+        raise _declaration("TestService", "Circle")
+
+
+
 class ClassBase(_DeclaredObject, metaclass=_DeclaredClass):
     """
     A class named ClassBase.
@@ -702,6 +768,47 @@ class Service(_DeclaredObject, metaclass=_DeclaredClass):
 
 
 
+class Shape(_DeclaredObject, metaclass=_DeclaredClass):
+    """
+    A base class, for the inheritance requirements.
+    """
+    _service_name = "TestService"
+    _class_name = "Shape"
+
+    @_builtins.property
+    def name(self) -> _builtins.str:
+        """
+        The name of the shape.
+        """
+        raise _declaration("TestService", "Shape")
+
+    @name.setter
+    def name(self, value: _builtins.str) -> None:
+        raise _declaration("TestService", "Shape")
+
+    def area_stream(self) -> _builtins.float:
+        """
+        A method named after the C++ stream helper of :meth:`krpc.services.testservice.Circle.area`.
+        """
+        raise _declaration("TestService", "Shape")
+
+    def describe(self) -> _builtins.str:
+        """
+        A description of the shape.
+        """
+        raise _declaration("TestService", "Shape")
+
+    @_builtins.staticmethod
+    def kind_of(shape: Shape) -> _builtins.str:
+        """
+        The kind of a shape.
+
+        :param shape: The shape.
+        """
+        raise _declaration("TestService", "Shape")
+
+
+
 class Stream(_DeclaredObject, metaclass=_DeclaredClass):
     """
     A class named Stream.
@@ -813,6 +920,38 @@ class TestServiceConnection_(_DeclaredObject, metaclass=_DeclaredClass):
 
 
 
+class Triangle(_DeclaredObject, metaclass=_DeclaredClass):
+    """
+    A second class derived from :class:`krpc.services.testservice.Shape`.
+    """
+    _service_name = "TestService"
+    _class_name = "Triangle"
+
+    @_builtins.property
+    def name(self) -> _builtins.str:
+        """
+        The name of the shape.
+        """
+        raise _declaration("TestService", "Triangle")
+
+    @name.setter
+    def name(self, value: _builtins.str) -> None:
+        raise _declaration("TestService", "Triangle")
+
+    def area_stream(self) -> _builtins.float:
+        """
+        A method named after the C++ stream helper of :meth:`krpc.services.testservice.Circle.area`.
+        """
+        raise _declaration("TestService", "Triangle")
+
+    def describe(self) -> _builtins.str:
+        """
+        A description of the shape.
+        """
+        raise _declaration("TestService", "Triangle")
+
+
+
 class Tuple(_DeclaredObject, metaclass=_DeclaredClass):
     """
     A class named Tuple.
@@ -845,6 +984,7 @@ class UInt64(_DeclaredObject, metaclass=_DeclaredClass):
 if TYPE_CHECKING:
     _type_Bound = Bound
     _type_ByteString = ByteString
+    _type_Circle = Circle
     _type_ClassBase = ClassBase
     _type_Client = Client
     _type_ClientService = ClientService
@@ -869,10 +1009,12 @@ if TYPE_CHECKING:
     _type_Serializable = Serializable
     _type_Server = Server
     _type_Service = Service
+    _type_Shape = Shape
     _type_Stream = Stream
     _type_String = String
     _type_TestClass = TestClass
     _type_TestServiceConnection_ = TestServiceConnection_
+    _type_Triangle = Triangle
     _type_Tuple = Tuple
     _type_TypeSpecs = TypeSpecs
     _type_UInt64 = UInt64
@@ -904,6 +1046,7 @@ class TestService(metaclass=_DeclaredClass):
 
     Bound: type[_type_Bound] = Bound
     ByteString: type[_type_ByteString] = ByteString
+    Circle: type[_type_Circle] = Circle
     ClassBase: type[_type_ClassBase] = ClassBase
     Client: type[_type_Client] = Client
     ClientService: type[_type_ClientService] = ClientService
@@ -928,10 +1071,12 @@ class TestService(metaclass=_DeclaredClass):
     Serializable: type[_type_Serializable] = Serializable
     Server: type[_type_Server] = Server
     Service: type[_type_Service] = Service
+    Shape: type[_type_Shape] = Shape
     Stream: type[_type_Stream] = Stream
     String: type[_type_String] = String
     TestClass: type[_type_TestClass] = TestClass
     TestServiceConnection_: type[_type_TestServiceConnection_] = TestServiceConnection_
+    Triangle: type[_type_Triangle] = Triangle
     Tuple: type[_type_Tuple] = Tuple
     TypeSpecs: type[_type_TypeSpecs] = TypeSpecs
     UInt64: type[_type_UInt64] = UInt64
@@ -1081,6 +1226,12 @@ class TestService(metaclass=_DeclaredClass):
         """
         raise _declaration("TestService", None)
 
+    def create_circle(self, name: _builtins.str, radius: _builtins.float) -> Circle:
+        """
+        A new circle.
+        """
+        raise _declaration("TestService", None)
+
     @_deprecated("Use create_test_object instead.")
     def create_deprecated_class(self) -> DeprecatedClass:
         """
@@ -1101,6 +1252,12 @@ class TestService(metaclass=_DeclaredClass):
         raise _declaration("TestService", None)
 
     def create_test_object(self, value: _builtins.str) -> TestClass:
+        raise _declaration("TestService", None)
+
+    def create_triangle(self, name: _builtins.str) -> Triangle:
+        """
+        A new triangle.
+        """
         raise _declaration("TestService", None)
 
     @_deprecated("Use float_to_string instead.")
@@ -1127,6 +1284,12 @@ class TestService(metaclass=_DeclaredClass):
         Deprecated. Use TestStruct instead.
 
         Procedure returning a deprecated struct documentation string.
+        """
+        raise _declaration("TestService", None)
+
+    def describe_shape(self, shape: Shape) -> _builtins.str:
+        """
+        The description of a shape.
         """
         raise _declaration("TestService", None)
 
@@ -1213,6 +1376,18 @@ class TestService(metaclass=_DeclaredClass):
         raise _declaration("TestService", None)
 
     def echo_nullable_ulong(self, value: _Optional[_builtins.int]) -> _Optional[_builtins.int]:
+        raise _declaration("TestService", None)
+
+    def echo_shape(self, shape: Shape) -> Shape:
+        """
+        Returns the shape it is given, as a shape.
+        """
+        raise _declaration("TestService", None)
+
+    def echo_shapes(self, shapes: _List[Shape]) -> _List[Shape]:
+        """
+        Returns the shapes it is given, as shapes.
+        """
         raise _declaration("TestService", None)
 
     def echo_string_set(self, h: _Set[_builtins.str]) -> _Set[_builtins.str]:

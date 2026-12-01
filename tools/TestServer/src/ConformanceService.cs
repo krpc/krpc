@@ -218,5 +218,135 @@ namespace TestServer
                 return id.GetHashCode ();
             }
         }
+
+        /// <summary>
+        /// A class derived from a class of another service.
+        /// </summary>
+        [KRPCClass]
+        public sealed class Square : TestService.Shape
+        {
+            /// <summary>
+            /// Create a square.
+            /// </summary>
+            public Square (string name, double side) : base (name)
+            {
+                Side = side;
+            }
+
+            /// <summary>
+            /// A new square.
+            /// </summary>
+            /// <param name="name">The name of the square.</param>
+            /// <param name="side">The length of a side.</param>
+            [KRPCMethod]
+            public static Square Create (string name, double side)
+            {
+                return new Square (name, side);
+            }
+
+            /// <summary>
+            /// The length of a side of the square.
+            /// </summary>
+            [KRPCProperty]
+            public double Side { get; set; }
+
+            /// <summary>
+            /// The kind of shape.
+            /// </summary>
+            protected override string Kind {
+                get { return "square"; }
+            }
+        }
+
+        /// <summary>
+        /// A class derived from a class of another service, with a class derived from it.
+        /// </summary>
+        [KRPCClass]
+        public class Polygon : TestService.Shape
+        {
+            /// <summary>
+            /// Create a polygon.
+            /// </summary>
+            protected Polygon (string name, int sides) : base (name)
+            {
+                Sides = sides;
+            }
+
+            /// <summary>
+            /// The number of sides of the polygon.
+            /// </summary>
+            [KRPCProperty]
+            public int Sides { get; set; }
+
+            /// <summary>
+            /// The kind of shape.
+            /// </summary>
+            protected override string Kind {
+                get { return "polygon"; }
+            }
+        }
+
+        /// <summary>
+        /// A class whose base class has a base class.
+        /// </summary>
+        [KRPCClass]
+        public sealed class Pentagon : Polygon
+        {
+            Pentagon (string name) : base (name, 5)
+            {
+            }
+
+            /// <summary>
+            /// A new pentagon.
+            /// </summary>
+            /// <param name="name">The name of the pentagon.</param>
+            [KRPCMethod]
+            public static Pentagon Create (string name)
+            {
+                return new Pentagon (name);
+            }
+
+            /// <summary>
+            /// Whether the pentagon has sides of equal length.
+            /// </summary>
+            [KRPCProperty]
+            public bool Regular { get; set; }
+
+            /// <summary>
+            /// The kind of shape.
+            /// </summary>
+            protected override string Kind {
+                get { return "pentagon"; }
+            }
+        }
+
+        /// <summary>
+        /// A deprecated class derived from a class that is not deprecated.
+        /// </summary>
+        [KRPCClass]
+        [Obsolete ("Use <see cref='Square'/> instead.")]
+        public sealed class Rectangle : TestService.Shape
+        {
+            Rectangle (string name) : base (name)
+            {
+            }
+
+            /// <summary>
+            /// A new rectangle.
+            /// </summary>
+            /// <param name="name">The name of the rectangle.</param>
+            [KRPCMethod]
+            public static Rectangle Create (string name)
+            {
+                return new Rectangle (name);
+            }
+
+            /// <summary>
+            /// The kind of shape.
+            /// </summary>
+            protected override string Kind {
+                get { return "rectangle"; }
+            }
+        }
     }
 }

@@ -19,6 +19,7 @@ PROFILES = frozenset(
         "function-types",
         "connections",
         "bound-classes",
+        "inheritance",
         "concurrency",
         "ordering",
         "races",

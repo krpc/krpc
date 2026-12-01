@@ -2,6 +2,7 @@
 // for the warnings the build records. See tools/build/deprecation_signals.py.
 // clang-format off
 #include <krpc_cnano.h>
+#include "services/conformance_service.h"
 #include "services/deprecated_service.h"
 #include "services/test_service.h"
 
@@ -12,7 +13,8 @@ void uses(krpc_connection_t connection,                                         
           krpc_TestService_DeprecatedStruct_t * deprecated_struct,                      // setup
           krpc_TestService_PartlyDeprecatedStruct_t * partly_deprecated_struct,         // setup
           krpc_TestService_TestStruct_t * test_struct,                                  // setup
-          krpc_DeprecatedService_ServiceStruct_t * service_struct) {                    // setup
+          krpc_DeprecatedService_ServiceStruct_t * service_struct,                      // setup
+          krpc_ConformanceService_Rectangle_t rectangle) {                              // setup
   krpc_TestService_DeprecatedProcedure(connection, text, 1);                            // use: TestService.DeprecatedProcedure
   krpc_TestService_DeprecatedProperty(connection, text);                                // use: TestService.DeprecatedProperty
   (void)sizeof(krpc_TestService_DeprecatedClass_t);                                     // use: TestService.DeprecatedClass
@@ -20,6 +22,7 @@ void uses(krpc_connection_t connection,                                         
   krpc_TestService_DeprecatedClass_InheritedMethod(connection, text, deprecated_class);   // use: TestService.DeprecatedClass.InheritedMethod
   krpc_TestService_DeprecatedClass_InheritedStaticMethod(connection, text);             // use: TestService.DeprecatedClass.InheritedStaticMethod
   krpc_TestService_DeprecatedClass_InheritedProperty(connection, text, deprecated_class);  // use: TestService.DeprecatedClass.InheritedProperty
+  krpc_ConformanceService_Rectangle_Name(connection, text, rectangle);                  // use: ConformanceService.Rectangle.Name
   (void)sizeof(krpc_TestService_DeprecatedEnum_t);                                      // use: TestService.DeprecatedEnum
   (void)KRPC_TESTSERVICE_DEPRECATEDENUM_VALUEA;                                         // use: TestService.DeprecatedEnum.ValueA
   (void)KRPC_TESTSERVICE_PARTLYDEPRECATEDENUM_VALUEA;                                   // use: TestService.PartlyDeprecatedEnum.ValueA

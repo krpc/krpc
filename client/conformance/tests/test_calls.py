@@ -468,6 +468,20 @@ def test_deprecated_class_member(connected, member):
 
 
 @should
+def test_deprecated_class_inherited_member(connected):
+    """A member that a deprecated class inherits from a base class that is not deprecated is
+    deprecated, such as the ``Name`` of a ``ConformanceService.Rectangle``."""
+    rectangle = values.obj(
+        connected.invoke(
+            "ConformanceService", "Rectangle_static_Create", values.string("box")
+        )
+    )
+    assert connected.deprecation_signals(
+        "ConformanceService", "Rectangle.Name", "Rectangle_get_Name", rectangle
+    )
+
+
+@should
 def test_deprecated_enum_member(connected):
     """A value of a deprecated enumeration is deprecated, with no deprecation of its own."""
     assert connected.deprecation_signals("TestService", "DeprecatedEnum.ValueA")

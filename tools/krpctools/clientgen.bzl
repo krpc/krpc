@@ -35,10 +35,13 @@ def _impl(ctx):
                     ["--output=%s" % output.path] + includes,
     )
 
-    # The include path is relative to the include directory the output is in
+    # The include path is relative to the include directory the output is in: include/, or
+    # test/ or conformance/ for a test service
     include = ctx.attr.out.name
     if "include/" in include:
         include = include.rpartition("include/")[2]
+    elif include.startswith(("test/", "conformance/")):
+        include = include.partition("/")[2]
     if language == "js":
         # A JavaScript module imports one beside it by the path of its compiled output
         include = "./%s.js" % include.rpartition("/")[2].removesuffix(".ts")

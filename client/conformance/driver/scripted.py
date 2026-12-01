@@ -22,6 +22,7 @@ from driver import localsocket, raw
 from driver.framing import (
     CLIENT_IDENTIFIER,
     PROTOCOL_VERSION,
+    encode_object,
     encode_sint32,
     encode_size,
     frame,
@@ -66,13 +67,18 @@ def serve_definitions(
     client: Client,
     scripted_server: Callable[[Callable[[ScriptedServer], None]], ScriptedServer],
     services: KRPC.Services,
+    answer: Callable[[KRPC.Request], KRPC.ProcedureResult] | None = None,
 ) -> ScriptedServer:
     """Connect the client to a scripted server that answers GetServices with the given
-    definitions, and every other call with a zero value."""
+    definitions, and every other call with a zero value, or with the result answer gives
+    for its request."""
 
     def script(scripted: ScriptedServer) -> None:
         scripted.accept()
-        scripted.serve()
+        if answer is None:
+            scripted.serve()
+        else:
+            scripted.answer_each(answer)
 
     scripted = scripted_server(script)
     scripted.services = services.SerializeToString()
@@ -118,7 +124,7 @@ def functions_script(
     type_codes = next(x for x in krpc.enumerations if x.name == "TypeCode")
     sint32 = next(x.value for x in type_codes.values if x.name == "SInt32")
     by_code = {
-        KRPC.Type.CLASS: b"\x01",
+        KRPC.Type.CLASS: encode_object(1),
         KRPC.Type.BOOL: b"\x01",
         KRPC.Type.ENUMERATION: encode_sint32(sint32),
         KRPC.Type.LIST: b"",
@@ -268,6 +274,7 @@ class ScriptedServer:
         self._next_stream_id = 1
         # The serialized Services message serve answers GetServices with
         self.services = KRPC.Services().SerializeToString()
+        self._parsed_services: tuple[bytes, KRPC.Services] = (b"", KRPC.Services())
         # Calls serve runs before it answers a call, by procedure name
         self.before_response: dict[str, Callable[[KRPC.ProcedureCall], None]] = {}
         # Messages serve sends with a call's response, in the same write, by procedure name
@@ -520,7 +527,27 @@ class ScriptedServer:
             stream_id = self._next_stream_id
             self._next_stream_id += 1
             return encode_size(stream_id)
+        if self._returns_an_object(call):
+            # An empty Object message, which holds the id 0
+            return b""
         return b"\x00"
+
+    def _returns_an_object(self, call: KRPC.ProcedureCall) -> bool:
+        """Whether a call's procedure returns an object."""
+        if self._parsed_services[0] != self.services:
+            self._parsed_services = (
+                self.services,
+                KRPC.Services.FromString(self.services),
+            )
+        for service in self._parsed_services[1].services:
+            if call.service != service.name and call.service_id != service.id:
+                continue
+            for procedure in service.procedures:
+                named = call.procedure == procedure.name
+                if named or call.procedure_id == procedure.id:
+                    typ = procedure.return_type
+                    return typ.code == KRPC.Type.CLASS
+        return False
 
     def answered_calls(self) -> list[KRPC.ProcedureCall]:
         """The calls answered so far, in order."""

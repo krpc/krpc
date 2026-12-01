@@ -42,6 +42,7 @@ class TestService : public ::krpc::RemoteService {
   // Class forward declarations
   class Bound_;
   class ByteString;
+  class Circle;
   class ClassBase;
   class Client;
   class ClientService;
@@ -66,10 +67,12 @@ class TestService : public ::krpc::RemoteService {
   class Serializable;
   class Server;
   class Service;
+  class Shape;
   class Stream;
   class String;
   class TestClass;
   class TestServiceConnection;
+  class Triangle;
   class Tuple;
   class TypeSpecs;
   class UInt64;
@@ -285,6 +288,11 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::services::TestService::TestStruct counter_struct(::std::string id);
 
   /**
+   * A new circle.
+   */
+  ::krpc::services::TestService::Circle create_circle(::std::string name, double radius);
+
+  /**
    * Create an instance of a deprecated class documentation string.
    *
    * \deprecated Use create_test_object instead.
@@ -300,6 +308,11 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::services::TestService::Object create_object(::std::string name);
 
   ::krpc::services::TestService::TestClass create_test_object(::std::string value);
+
+  /**
+   * A new triangle.
+   */
+  ::krpc::services::TestService::Triangle create_triangle(::std::string name);
 
   /**
    * Deprecated procedure documentation string.
@@ -322,6 +335,11 @@ class TestService : public ::krpc::RemoteService {
    */
   [[deprecated("Use TestStruct instead.")]]
   ::krpc::services::TestService::DeprecatedStruct deprecated_struct_procedure();
+
+  /**
+   * The description of a shape.
+   */
+  ::std::string describe_shape(::krpc::services::TestService::Shape shape);
 
   ::std::map<::std::int32_t, bool> dictionary_default(::std::map<::std::int32_t, bool> x);
 
@@ -381,6 +399,16 @@ class TestService : public ::krpc::RemoteService {
   ::std::optional<::std::uint32_t> echo_nullable_uint(::std::optional<::std::uint32_t> value);
 
   ::std::optional<::std::uint64_t> echo_nullable_ulong(::std::optional<::std::uint64_t> value);
+
+  /**
+   * Returns the shape it is given, as a shape.
+   */
+  ::krpc::services::TestService::Shape echo_shape(::krpc::services::TestService::Shape shape);
+
+  /**
+   * Returns the shapes it is given, as shapes.
+   */
+  ::std::vector<::krpc::services::TestService::Shape> echo_shapes(::std::vector<::krpc::services::TestService::Shape> shapes);
 
   ::std::set<::std::string> echo_string_set(::std::set<::std::string> h);
 
@@ -674,17 +702,23 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Stream<::krpc::services::TestService::TestStruct> counter_struct_stream(::std::string id);
 
+  ::krpc::Stream<::krpc::services::TestService::Circle> create_circle_stream(::std::string name, double radius);
+
   [[deprecated("Use create_test_object instead.")]] ::krpc::Stream<::krpc::services::TestService::DeprecatedClass> create_deprecated_class_stream();
 
   ::krpc::Stream<::krpc::services::TestService::Object> create_object_stream(::std::string name);
 
   ::krpc::Stream<::krpc::services::TestService::TestClass> create_test_object_stream(::std::string value);
 
+  ::krpc::Stream<::krpc::services::TestService::Triangle> create_triangle_stream(::std::string name);
+
   [[deprecated("Use float_to_string instead.")]] ::krpc::Stream<::std::string> deprecated_procedure_stream(float value);
 
   [[deprecated]] ::krpc::Stream<::std::string> deprecated_procedure_no_message_stream(float value);
 
   [[deprecated("Use TestStruct instead.")]] ::krpc::Stream<::krpc::services::TestService::DeprecatedStruct> deprecated_struct_procedure_stream();
+
+  ::krpc::Stream<::std::string> describe_shape_stream(::krpc::services::TestService::Shape shape);
 
   ::krpc::Stream<::std::map<::std::int32_t, bool>> dictionary_default_stream(::std::map<::std::int32_t, bool> x);
 
@@ -733,6 +767,10 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::Stream<::std::optional<::std::uint32_t>> echo_nullable_uint_stream(::std::optional<::std::uint32_t> value);
 
   ::krpc::Stream<::std::optional<::std::uint64_t>> echo_nullable_ulong_stream(::std::optional<::std::uint64_t> value);
+
+  ::krpc::Stream<::krpc::services::TestService::Shape> echo_shape_stream(::krpc::services::TestService::Shape shape);
+
+  ::krpc::Stream<::std::vector<::krpc::services::TestService::Shape>> echo_shapes_stream(::std::vector<::krpc::services::TestService::Shape> shapes);
 
   ::krpc::Stream<::std::set<::std::string>> echo_string_set_stream(::std::set<::std::string> h);
 
@@ -924,17 +962,23 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::schema::ProcedureCall counter_struct_call(::std::string id);
 
+  ::krpc::schema::ProcedureCall create_circle_call(::std::string name, double radius);
+
   [[deprecated("Use create_test_object instead.")]] ::krpc::schema::ProcedureCall create_deprecated_class_call();
 
   ::krpc::schema::ProcedureCall create_object_call(::std::string name);
 
   ::krpc::schema::ProcedureCall create_test_object_call(::std::string value);
 
+  ::krpc::schema::ProcedureCall create_triangle_call(::std::string name);
+
   [[deprecated("Use float_to_string instead.")]] ::krpc::schema::ProcedureCall deprecated_procedure_call(float value);
 
   [[deprecated]] ::krpc::schema::ProcedureCall deprecated_procedure_no_message_call(float value);
 
   [[deprecated("Use TestStruct instead.")]] ::krpc::schema::ProcedureCall deprecated_struct_procedure_call();
+
+  ::krpc::schema::ProcedureCall describe_shape_call(::krpc::services::TestService::Shape shape);
 
   ::krpc::schema::ProcedureCall dictionary_default_call(::std::map<::std::int32_t, bool> x);
 
@@ -983,6 +1027,10 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::schema::ProcedureCall echo_nullable_uint_call(::std::optional<::std::uint32_t> value);
 
   ::krpc::schema::ProcedureCall echo_nullable_ulong_call(::std::optional<::std::uint64_t> value);
+
+  ::krpc::schema::ProcedureCall echo_shape_call(::krpc::services::TestService::Shape shape);
+
+  ::krpc::schema::ProcedureCall echo_shapes_call(::std::vector<::krpc::services::TestService::Shape> shapes);
 
   ::krpc::schema::ProcedureCall echo_string_set_call(::std::set<::std::string> h);
 
@@ -1186,17 +1234,23 @@ class TestService : public ::krpc::RemoteService {
 
   static ::krpc::schema::ProcedureCall counter_struct_call_template();
 
+  static ::krpc::schema::ProcedureCall create_circle_call_template();
+
   [[deprecated("Use create_test_object instead.")]] static ::krpc::schema::ProcedureCall create_deprecated_class_call_template();
 
   static ::krpc::schema::ProcedureCall create_object_call_template();
 
   static ::krpc::schema::ProcedureCall create_test_object_call_template();
 
+  static ::krpc::schema::ProcedureCall create_triangle_call_template();
+
   [[deprecated("Use float_to_string instead.")]] static ::krpc::schema::ProcedureCall deprecated_procedure_call_template();
 
   [[deprecated]] static ::krpc::schema::ProcedureCall deprecated_procedure_no_message_call_template();
 
   [[deprecated("Use TestStruct instead.")]] static ::krpc::schema::ProcedureCall deprecated_struct_procedure_call_template();
+
+  static ::krpc::schema::ProcedureCall describe_shape_call_template();
 
   static ::krpc::schema::ProcedureCall dictionary_default_call_template();
 
@@ -1245,6 +1299,10 @@ class TestService : public ::krpc::RemoteService {
   static ::krpc::schema::ProcedureCall echo_nullable_uint_call_template();
 
   static ::krpc::schema::ProcedureCall echo_nullable_ulong_call_template();
+
+  static ::krpc::schema::ProcedureCall echo_shape_call_template();
+
+  static ::krpc::schema::ProcedureCall echo_shapes_call_template();
 
   static ::krpc::schema::ProcedureCall echo_string_set_call_template();
 
@@ -1470,6 +1528,138 @@ class TestService : public ::krpc::RemoteService {
    public:
     ByteString();
     ByteString(const ::krpc::Connection& connection, ::std::uint64_t id);
+  };
+
+  /**
+   * A class derived from krpc::services::TestService::Shape.
+   */
+  class Circle : public ::krpc::RemoteObject<Circle> {
+   public:
+    Circle();
+    Circle(const ::krpc::Connection& connection, ::std::uint64_t id);
+
+    /**
+     * The area of the circle, whose C++ stream helper is named apart from the method of
+     * the base class.
+     */
+    double area();
+
+    /**
+     * A method named after the C++ stream helper of krpc::services::TestService::Circle::area().
+     */
+    double area_stream();
+
+    /**
+     * A description of the shape.
+     */
+    ::std::string describe();
+
+    /**
+     * The description of the circle, named as the C++ stream helper of the method of
+     * the base class, which is named apart from it.
+     */
+    ::std::string describe_stream();
+
+    /**
+     * A new circle with a radius of one.
+     * @param connection A connection object.
+     * @param name The name of the circle.
+     */
+    static ::krpc::services::TestService::Circle unit(::krpc::Connection& connection, ::std::string name);
+
+    /**
+     * The name of the shape.
+     */
+    ::std::string name();
+
+    /**
+     * The name of the shape.
+     */
+    void set_name(::std::string value);
+
+    /**
+     * The radius of the circle.
+     */
+    double radius();
+
+    /**
+     * The radius of the circle.
+     */
+    void set_radius(double value);
+
+    ::krpc::Stream<double> area__stream();
+
+    ::krpc::Stream<double> area_stream_stream();
+
+    ::krpc::Stream<::std::string> describe__stream();
+
+    ::krpc::Stream<::std::string> describe_stream_stream();
+
+    static ::krpc::Stream<::krpc::services::TestService::Circle> unit_stream(::krpc::Connection& connection, ::std::string name);
+
+    ::krpc::Stream<::std::string> name_stream();
+
+    ::krpc::Stream<double> radius_stream();
+
+    ::krpc::schema::ProcedureCall area_call();
+
+    ::krpc::schema::ProcedureCall area_stream_call();
+
+    ::krpc::schema::ProcedureCall describe_call();
+
+    ::krpc::schema::ProcedureCall describe_stream_call();
+
+    static ::krpc::schema::ProcedureCall unit_call(::krpc::Connection& connection, ::std::string name);
+
+    ::krpc::schema::ProcedureCall name_call();
+
+    ::krpc::schema::ProcedureCall set_name_call(::std::string value);
+
+    ::krpc::schema::ProcedureCall radius_call();
+
+    ::krpc::schema::ProcedureCall set_radius_call(double value);
+
+    static ::krpc::schema::ProcedureCall area_call_template();
+
+    static ::krpc::schema::ProcedureCall area_stream_call_template();
+
+    static ::krpc::schema::ProcedureCall describe_call_template();
+
+    static ::krpc::schema::ProcedureCall describe_stream_call_template();
+
+    static ::krpc::schema::ProcedureCall unit_call_template();
+
+    static ::krpc::schema::ProcedureCall name_call_template();
+
+    static ::krpc::schema::ProcedureCall set_name_call_template();
+
+    static ::krpc::schema::ProcedureCall radius_call_template();
+
+    static ::krpc::schema::ProcedureCall set_radius_call_template();
+
+    /**
+     * The static methods of TestService::Circle, bound to a connection.
+     */
+    class Bound {
+     public:
+      explicit Bound(const ::krpc::Connection& connection);
+
+      /**
+       * A new circle with a radius of one.
+       * @param name The name of the circle.
+       */
+      ::krpc::services::TestService::Circle unit(::std::string name) const;
+
+     private:
+      mutable ::krpc::Connection _connection;
+    };
+
+    /**
+     * Binds the static methods of TestService::Circle to a connection.
+     * @param connection The connection the methods are called on.
+     * @return The bound methods.
+     */
+    static Bound bind(const ::krpc::Connection& connection);
   };
 
   /**
@@ -2130,6 +2320,94 @@ class TestService : public ::krpc::RemoteService {
   };
 
   /**
+   * A base class, for the inheritance requirements.
+   */
+  class Shape : public ::krpc::RemoteObject<Shape> {
+   public:
+    Shape();
+    Shape(const ::krpc::Connection& connection, ::std::uint64_t id);
+
+    /**
+     * A method named after the C++ stream helper of krpc::services::TestService::Circle::area().
+     */
+    double area_stream();
+
+    /**
+     * A description of the shape.
+     */
+    ::std::string describe();
+
+    /**
+     * The kind of a shape.
+     * @param connection A connection object.
+     * @param shape The shape.
+     */
+    static ::std::string kind_of(::krpc::Connection& connection, ::krpc::services::TestService::Shape shape);
+
+    /**
+     * The name of the shape.
+     */
+    ::std::string name();
+
+    /**
+     * The name of the shape.
+     */
+    void set_name(::std::string value);
+
+    ::krpc::Stream<double> area_stream_stream();
+
+    ::krpc::Stream<::std::string> describe_stream();
+
+    static ::krpc::Stream<::std::string> kind_of_stream(::krpc::Connection& connection, ::krpc::services::TestService::Shape shape);
+
+    ::krpc::Stream<::std::string> name_stream();
+
+    ::krpc::schema::ProcedureCall area_stream_call();
+
+    ::krpc::schema::ProcedureCall describe_call();
+
+    static ::krpc::schema::ProcedureCall kind_of_call(::krpc::Connection& connection, ::krpc::services::TestService::Shape shape);
+
+    ::krpc::schema::ProcedureCall name_call();
+
+    ::krpc::schema::ProcedureCall set_name_call(::std::string value);
+
+    static ::krpc::schema::ProcedureCall area_stream_call_template();
+
+    static ::krpc::schema::ProcedureCall describe_call_template();
+
+    static ::krpc::schema::ProcedureCall kind_of_call_template();
+
+    static ::krpc::schema::ProcedureCall name_call_template();
+
+    static ::krpc::schema::ProcedureCall set_name_call_template();
+
+    /**
+     * The static methods of TestService::Shape, bound to a connection.
+     */
+    class Bound {
+     public:
+      explicit Bound(const ::krpc::Connection& connection);
+
+      /**
+       * The kind of a shape.
+       * @param shape The shape.
+       */
+      ::std::string kind_of(::krpc::services::TestService::Shape shape) const;
+
+     private:
+      mutable ::krpc::Connection _connection;
+    };
+
+    /**
+     * Binds the static methods of TestService::Shape to a connection.
+     * @param connection The connection the methods are called on.
+     * @return The bound methods.
+     */
+    static Bound bind(const ::krpc::Connection& connection);
+  };
+
+  /**
    * A class named Stream.
    */
   class Stream : public ::krpc::RemoteObject<Stream> {
@@ -2322,6 +2600,57 @@ class TestService : public ::krpc::RemoteService {
    public:
     TestServiceConnection();
     TestServiceConnection(const ::krpc::Connection& connection, ::std::uint64_t id);
+  };
+
+  /**
+   * A second class derived from krpc::services::TestService::Shape.
+   */
+  class Triangle : public ::krpc::RemoteObject<Triangle> {
+   public:
+    Triangle();
+    Triangle(const ::krpc::Connection& connection, ::std::uint64_t id);
+
+    /**
+     * A method named after the C++ stream helper of krpc::services::TestService::Circle::area().
+     */
+    double area_stream();
+
+    /**
+     * A description of the shape.
+     */
+    ::std::string describe();
+
+    /**
+     * The name of the shape.
+     */
+    ::std::string name();
+
+    /**
+     * The name of the shape.
+     */
+    void set_name(::std::string value);
+
+    ::krpc::Stream<double> area_stream_stream();
+
+    ::krpc::Stream<::std::string> describe_stream();
+
+    ::krpc::Stream<::std::string> name_stream();
+
+    ::krpc::schema::ProcedureCall area_stream_call();
+
+    ::krpc::schema::ProcedureCall describe_call();
+
+    ::krpc::schema::ProcedureCall name_call();
+
+    ::krpc::schema::ProcedureCall set_name_call(::std::string value);
+
+    static ::krpc::schema::ProcedureCall area_stream_call_template();
+
+    static ::krpc::schema::ProcedureCall describe_call_template();
+
+    static ::krpc::schema::ProcedureCall name_call_template();
+
+    static ::krpc::schema::ProcedureCall set_name_call_template();
   };
 
   /**
@@ -3280,6 +3609,17 @@ inline ::krpc::services::TestService::TestStruct TestService::counter_struct(::s
   return _result;
 }
 
+inline ::krpc::services::TestService::Circle TestService::create_circle(::std::string name, double radius) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  _args.push_back(::krpc::encoder::encode_arg(radius));
+  auto _data = this->_connection.invoke("TestService", "CreateCircle", _args, ::krpc::Connection::Returns::value);
+  ::krpc::services::TestService::Circle _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
 inline ::krpc::services::TestService::DeprecatedClass TestService::create_deprecated_class() {
   auto _data = this->_connection.invoke("TestService", "CreateDeprecatedClass", {}, ::krpc::Connection::Returns::value);
   ::krpc::services::TestService::DeprecatedClass _result{};
@@ -3307,6 +3647,16 @@ inline ::krpc::services::TestService::TestClass TestService::create_test_object(
   return _result;
 }
 
+inline ::krpc::services::TestService::Triangle TestService::create_triangle(::std::string name) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  auto _data = this->_connection.invoke("TestService", "CreateTriangle", _args, ::krpc::Connection::Returns::value);
+  ::krpc::services::TestService::Triangle _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
 inline ::std::string TestService::deprecated_procedure(float value) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -3330,6 +3680,16 @@ inline ::std::string TestService::deprecated_procedure_no_message(float value) {
 inline ::krpc::services::TestService::DeprecatedStruct TestService::deprecated_struct_procedure() {
   auto _data = this->_connection.invoke("TestService", "DeprecatedStructProcedure", {}, ::krpc::Connection::Returns::value);
   ::krpc::services::TestService::DeprecatedStruct _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::describe_shape(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  auto _data = this->_connection.invoke("TestService", "DescribeShape", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
   ::krpc::decoder::decode_result(_result, _data, &this->_connection);
   return _result;
 }
@@ -3574,6 +3934,26 @@ inline ::std::optional<::std::uint64_t> TestService::echo_nullable_ulong(::std::
   _args.push_back(::krpc::encoder::encode_arg(value));
   auto _data = this->_connection.invoke("TestService", "EchoNullableULong", _args, ::krpc::Connection::Returns::value);
   ::std::optional<::std::uint64_t> _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::krpc::services::TestService::Shape TestService::echo_shape(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  auto _data = this->_connection.invoke("TestService", "EchoShape", _args, ::krpc::Connection::Returns::value);
+  ::krpc::services::TestService::Shape _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::vector<::krpc::services::TestService::Shape> TestService::echo_shapes(::std::vector<::krpc::services::TestService::Shape> shapes) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shapes));
+  auto _data = this->_connection.invoke("TestService", "EchoShapes", _args, ::krpc::Connection::Returns::value);
+  ::std::vector<::krpc::services::TestService::Shape> _result{};
   ::krpc::decoder::decode_result(_result, _data, &this->_connection);
   return _result;
 }
@@ -4473,6 +4853,14 @@ inline ::krpc::Stream<::krpc::services::TestService::TestStruct> TestService::co
   return ::krpc::Stream<::krpc::services::TestService::TestStruct>(this->_connection, this->_connection.build_call("TestService", "CounterStruct", _args));
 }
 
+inline ::krpc::Stream<::krpc::services::TestService::Circle> TestService::create_circle_stream(::std::string name, double radius) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  _args.push_back(::krpc::encoder::encode_arg(radius));
+  return ::krpc::Stream<::krpc::services::TestService::Circle>(this->_connection, this->_connection.build_call("TestService", "CreateCircle", _args));
+}
+
 inline ::krpc::Stream<::krpc::services::TestService::DeprecatedClass> TestService::create_deprecated_class_stream() {
   return ::krpc::Stream<::krpc::services::TestService::DeprecatedClass>(this->_connection, this->_connection.build_call("TestService", "CreateDeprecatedClass"));
 }
@@ -4491,6 +4879,13 @@ inline ::krpc::Stream<::krpc::services::TestService::TestClass> TestService::cre
   return ::krpc::Stream<::krpc::services::TestService::TestClass>(this->_connection, this->_connection.build_call("TestService", "CreateTestObject", _args));
 }
 
+inline ::krpc::Stream<::krpc::services::TestService::Triangle> TestService::create_triangle_stream(::std::string name) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  return ::krpc::Stream<::krpc::services::TestService::Triangle>(this->_connection, this->_connection.build_call("TestService", "CreateTriangle", _args));
+}
+
 inline ::krpc::Stream<::std::string> TestService::deprecated_procedure_stream(float value) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -4507,6 +4902,13 @@ inline ::krpc::Stream<::std::string> TestService::deprecated_procedure_no_messag
 
 inline ::krpc::Stream<::krpc::services::TestService::DeprecatedStruct> TestService::deprecated_struct_procedure_stream() {
   return ::krpc::Stream<::krpc::services::TestService::DeprecatedStruct>(this->_connection, this->_connection.build_call("TestService", "DeprecatedStructProcedure"));
+}
+
+inline ::krpc::Stream<::std::string> TestService::describe_shape_stream(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "DescribeShape", _args));
 }
 
 inline ::krpc::Stream<::std::map<::std::int32_t, bool>> TestService::dictionary_default_stream(::std::map<::std::int32_t, bool> x = ::std::map<::std::int32_t, bool>{{1, false}, {2, true}}) {
@@ -4679,6 +5081,20 @@ inline ::krpc::Stream<::std::optional<::std::uint64_t>> TestService::echo_nullab
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(value));
   return ::krpc::Stream<::std::optional<::std::uint64_t>>(this->_connection, this->_connection.build_call("TestService", "EchoNullableULong", _args));
+}
+
+inline ::krpc::Stream<::krpc::services::TestService::Shape> TestService::echo_shape_stream(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return ::krpc::Stream<::krpc::services::TestService::Shape>(this->_connection, this->_connection.build_call("TestService", "EchoShape", _args));
+}
+
+inline ::krpc::Stream<::std::vector<::krpc::services::TestService::Shape>> TestService::echo_shapes_stream(::std::vector<::krpc::services::TestService::Shape> shapes) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shapes));
+  return ::krpc::Stream<::std::vector<::krpc::services::TestService::Shape>>(this->_connection, this->_connection.build_call("TestService", "EchoShapes", _args));
 }
 
 inline ::krpc::Stream<::std::set<::std::string>> TestService::echo_string_set_stream(::std::set<::std::string> h) {
@@ -5300,6 +5716,14 @@ inline ::krpc::schema::ProcedureCall TestService::counter_struct_call(::std::str
   return this->_connection.build_call("TestService", "CounterStruct", _args);
 }
 
+inline ::krpc::schema::ProcedureCall TestService::create_circle_call(::std::string name, double radius) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  _args.push_back(::krpc::encoder::encode_arg(radius));
+  return this->_connection.build_call("TestService", "CreateCircle", _args);
+}
+
 inline ::krpc::schema::ProcedureCall TestService::create_deprecated_class_call() {
   return this->_connection.build_call("TestService", "CreateDeprecatedClass");
 }
@@ -5318,6 +5742,13 @@ inline ::krpc::schema::ProcedureCall TestService::create_test_object_call(::std:
   return this->_connection.build_call("TestService", "CreateTestObject", _args);
 }
 
+inline ::krpc::schema::ProcedureCall TestService::create_triangle_call(::std::string name) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  return this->_connection.build_call("TestService", "CreateTriangle", _args);
+}
+
 inline ::krpc::schema::ProcedureCall TestService::deprecated_procedure_call(float value) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -5334,6 +5765,13 @@ inline ::krpc::schema::ProcedureCall TestService::deprecated_procedure_no_messag
 
 inline ::krpc::schema::ProcedureCall TestService::deprecated_struct_procedure_call() {
   return this->_connection.build_call("TestService", "DeprecatedStructProcedure");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::describe_shape_call(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return this->_connection.build_call("TestService", "DescribeShape", _args);
 }
 
 inline ::krpc::schema::ProcedureCall TestService::dictionary_default_call(::std::map<::std::int32_t, bool> x = ::std::map<::std::int32_t, bool>{{1, false}, {2, true}}) {
@@ -5506,6 +5944,20 @@ inline ::krpc::schema::ProcedureCall TestService::echo_nullable_ulong_call(::std
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(value));
   return this->_connection.build_call("TestService", "EchoNullableULong", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::echo_shape_call(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return this->_connection.build_call("TestService", "EchoShape", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::echo_shapes_call(::std::vector<::krpc::services::TestService::Shape> shapes) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shapes));
+  return this->_connection.build_call("TestService", "EchoShapes", _args);
 }
 
 inline ::krpc::schema::ProcedureCall TestService::echo_string_set_call(::std::set<::std::string> h) {
@@ -6132,6 +6584,10 @@ inline ::krpc::schema::ProcedureCall TestService::counter_struct_call_template()
   return ::krpc::Connection::build_call("TestService", "CounterStruct");
 }
 
+inline ::krpc::schema::ProcedureCall TestService::create_circle_call_template() {
+  return ::krpc::Connection::build_call("TestService", "CreateCircle");
+}
+
 inline ::krpc::schema::ProcedureCall TestService::create_deprecated_class_call_template() {
   return ::krpc::Connection::build_call("TestService", "CreateDeprecatedClass");
 }
@@ -6144,6 +6600,10 @@ inline ::krpc::schema::ProcedureCall TestService::create_test_object_call_templa
   return ::krpc::Connection::build_call("TestService", "CreateTestObject");
 }
 
+inline ::krpc::schema::ProcedureCall TestService::create_triangle_call_template() {
+  return ::krpc::Connection::build_call("TestService", "CreateTriangle");
+}
+
 inline ::krpc::schema::ProcedureCall TestService::deprecated_procedure_call_template() {
   return ::krpc::Connection::build_call("TestService", "DeprecatedProcedure");
 }
@@ -6154,6 +6614,10 @@ inline ::krpc::schema::ProcedureCall TestService::deprecated_procedure_no_messag
 
 inline ::krpc::schema::ProcedureCall TestService::deprecated_struct_procedure_call_template() {
   return ::krpc::Connection::build_call("TestService", "DeprecatedStructProcedure");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::describe_shape_call_template() {
+  return ::krpc::Connection::build_call("TestService", "DescribeShape");
 }
 
 inline ::krpc::schema::ProcedureCall TestService::dictionary_default_call_template() {
@@ -6250,6 +6714,14 @@ inline ::krpc::schema::ProcedureCall TestService::echo_nullable_uint_call_templa
 
 inline ::krpc::schema::ProcedureCall TestService::echo_nullable_ulong_call_template() {
   return ::krpc::Connection::build_call("TestService", "EchoNullableULong");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::echo_shape_call_template() {
+  return ::krpc::Connection::build_call("TestService", "EchoShape");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::echo_shapes_call_template() {
+  return ::krpc::Connection::build_call("TestService", "EchoShapes");
 }
 
 inline ::krpc::schema::ProcedureCall TestService::echo_string_set_call_template() {
@@ -6641,6 +7113,259 @@ inline TestService::ByteString::ByteString():
 
 inline TestService::ByteString::ByteString(const ::krpc::Connection& connection, ::std::uint64_t id):
   ::krpc::RemoteObject<ByteString>(connection, "TestService::ByteString", id) {}
+
+inline TestService::Circle::Circle():
+  ::krpc::RemoteObject<Circle>("TestService::Circle") {}
+
+inline TestService::Circle::Circle(const ::krpc::Connection& connection, ::std::uint64_t id):
+  ::krpc::RemoteObject<Circle>(connection, "TestService::Circle", id) {}
+
+inline double TestService::Circle::area() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Circle_Area", _args, ::krpc::Connection::Returns::value);
+  double _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline double TestService::Circle::area_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Circle_AreaStream", _args, ::krpc::Connection::Returns::value);
+  double _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::Circle::describe() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Circle_Describe", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::Circle::describe_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Circle_DescribeStream", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::Circle::name() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Circle_get_Name", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline void TestService::Circle::set_name(::std::string value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  this->_connection.invoke("TestService", "Circle_set_Name", _args, ::krpc::Connection::Returns::value);
+}
+
+inline double TestService::Circle::radius() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Circle_get_Radius", _args, ::krpc::Connection::Returns::value);
+  double _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline void TestService::Circle::set_radius(double value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  this->_connection.invoke("TestService", "Circle_set_Radius", _args, ::krpc::Connection::Returns::value);
+}
+
+inline ::krpc::services::TestService::Circle TestService::Circle::unit(::krpc::Connection& _connection, ::std::string name) {
+    ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  auto _data = _connection.invoke("TestService", "Circle_static_Unit", _args, ::krpc::Connection::Returns::value);
+    ::krpc::services::TestService::Circle _result{};
+  ::krpc::decoder::decode_result(_result, _data, &_connection);
+  return _result;
+}
+
+inline ::krpc::Stream<double> TestService::Circle::area__stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<double>(this->_connection, this->_connection.build_call("TestService", "Circle_Area", _args));
+}
+
+inline ::krpc::Stream<double> TestService::Circle::area_stream_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<double>(this->_connection, this->_connection.build_call("TestService", "Circle_AreaStream", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Circle::describe__stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "Circle_Describe", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Circle::describe_stream_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "Circle_DescribeStream", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Circle::name_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "Circle_get_Name", _args));
+}
+
+inline ::krpc::Stream<double> TestService::Circle::radius_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<double>(this->_connection, this->_connection.build_call("TestService", "Circle_get_Radius", _args));
+}
+
+inline ::krpc::Stream<::krpc::services::TestService::Circle> TestService::Circle::unit_stream(::krpc::Connection& _connection, ::std::string name) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  return ::krpc::Stream<::krpc::services::TestService::Circle>(_connection, _connection.build_call("TestService", "Circle_static_Unit", _args));
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::area_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Circle_Area", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::area_stream_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Circle_AreaStream", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::describe_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Circle_Describe", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::describe_stream_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Circle_DescribeStream", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::name_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Circle_get_Name", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::set_name_call(::std::string value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return this->_connection.build_call("TestService", "Circle_set_Name", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::radius_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Circle_get_Radius", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::set_radius_call(double value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return this->_connection.build_call("TestService", "Circle_set_Radius", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::unit_call(::krpc::Connection& _connection, ::std::string name) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  return _connection.build_call("TestService", "Circle_static_Unit", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::area_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_Area");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::area_stream_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_AreaStream");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::describe_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_Describe");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::describe_stream_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_DescribeStream");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::unit_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_static_Unit");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::name_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_get_Name");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::set_name_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_set_Name");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::radius_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_get_Radius");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::set_radius_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_set_Radius");
+}
+
+inline TestService::Circle::Bound::Bound(const ::krpc::Connection& connection):
+  _connection(connection) {}
+
+inline ::krpc::services::TestService::Circle TestService::Circle::Bound::unit(::std::string name) const {
+  return TestService::Circle::unit(_connection, name);
+}
+
+inline TestService::Circle::Bound TestService::Circle::bind(const ::krpc::Connection& connection) {
+  return Bound(connection);
+}
 
 inline TestService::ClassBase::ClassBase():
   ::krpc::RemoteObject<ClassBase>("TestService::ClassBase") {}
@@ -7743,6 +8468,155 @@ inline TestService::Service::Service():
 inline TestService::Service::Service(const ::krpc::Connection& connection, ::std::uint64_t id):
   ::krpc::RemoteObject<Service>(connection, "TestService::Service", id) {}
 
+inline TestService::Shape::Shape():
+  ::krpc::RemoteObject<Shape>("TestService::Shape") {}
+
+inline TestService::Shape::Shape(const ::krpc::Connection& connection, ::std::uint64_t id):
+  ::krpc::RemoteObject<Shape>(connection, "TestService::Shape", id) {}
+
+inline double TestService::Shape::area_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Shape_AreaStream", _args, ::krpc::Connection::Returns::value);
+  double _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::Shape::describe() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Shape_Describe", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::Shape::name() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Shape_get_Name", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline void TestService::Shape::set_name(::std::string value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  this->_connection.invoke("TestService", "Shape_set_Name", _args, ::krpc::Connection::Returns::value);
+}
+
+inline ::std::string TestService::Shape::kind_of(::krpc::Connection& _connection, ::krpc::services::TestService::Shape shape) {
+    ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  auto _data = _connection.invoke("TestService", "Shape_static_KindOf", _args, ::krpc::Connection::Returns::value);
+    ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &_connection);
+  return _result;
+}
+
+inline ::krpc::Stream<double> TestService::Shape::area_stream_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<double>(this->_connection, this->_connection.build_call("TestService", "Shape_AreaStream", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Shape::describe_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "Shape_Describe", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Shape::name_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "Shape_get_Name", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Shape::kind_of_stream(::krpc::Connection& _connection, ::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return ::krpc::Stream<::std::string>(_connection, _connection.build_call("TestService", "Shape_static_KindOf", _args));
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::area_stream_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Shape_AreaStream", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::describe_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Shape_Describe", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::name_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Shape_get_Name", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::set_name_call(::std::string value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return this->_connection.build_call("TestService", "Shape_set_Name", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::kind_of_call(::krpc::Connection& _connection, ::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return _connection.build_call("TestService", "Shape_static_KindOf", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::area_stream_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Shape_AreaStream");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::describe_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Shape_Describe");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::kind_of_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Shape_static_KindOf");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::name_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Shape_get_Name");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::set_name_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Shape_set_Name");
+}
+
+inline TestService::Shape::Bound::Bound(const ::krpc::Connection& connection):
+  _connection(connection) {}
+
+inline ::std::string TestService::Shape::Bound::kind_of(::krpc::services::TestService::Shape shape) const {
+  return TestService::Shape::kind_of(_connection, shape);
+}
+
+inline TestService::Shape::Bound TestService::Shape::bind(const ::krpc::Connection& connection) {
+  return Bound(connection);
+}
+
 inline TestService::Stream::Stream():
   ::krpc::RemoteObject<Stream>("TestService::Stream") {}
 
@@ -8186,6 +9060,116 @@ inline TestService::TestServiceConnection::TestServiceConnection():
 
 inline TestService::TestServiceConnection::TestServiceConnection(const ::krpc::Connection& connection, ::std::uint64_t id):
   ::krpc::RemoteObject<TestServiceConnection>(connection, "TestService::TestServiceConnection", id) {}
+
+inline TestService::Triangle::Triangle():
+  ::krpc::RemoteObject<Triangle>("TestService::Triangle") {}
+
+inline TestService::Triangle::Triangle(const ::krpc::Connection& connection, ::std::uint64_t id):
+  ::krpc::RemoteObject<Triangle>(connection, "TestService::Triangle", id) {}
+
+inline double TestService::Triangle::area_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Triangle_AreaStream", _args, ::krpc::Connection::Returns::value);
+  double _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::Triangle::describe() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Triangle_Describe", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::Triangle::name() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Triangle_get_Name", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline void TestService::Triangle::set_name(::std::string value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  this->_connection.invoke("TestService", "Triangle_set_Name", _args, ::krpc::Connection::Returns::value);
+}
+
+inline ::krpc::Stream<double> TestService::Triangle::area_stream_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<double>(this->_connection, this->_connection.build_call("TestService", "Triangle_AreaStream", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Triangle::describe_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "Triangle_Describe", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Triangle::name_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "Triangle_get_Name", _args));
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Triangle::area_stream_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Triangle_AreaStream", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Triangle::describe_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Triangle_Describe", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Triangle::name_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Triangle_get_Name", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Triangle::set_name_call(::std::string value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return this->_connection.build_call("TestService", "Triangle_set_Name", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Triangle::area_stream_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Triangle_AreaStream");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Triangle::describe_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Triangle_Describe");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Triangle::name_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Triangle_get_Name");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Triangle::set_name_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Triangle_set_Name");
+}
 
 inline TestService::Tuple::Tuple():
   ::krpc::RemoteObject<Tuple>("TestService::Tuple") {}

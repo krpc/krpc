@@ -167,6 +167,18 @@ Service documentation string.
 
 
 
+.. staticmethod:: create_circle(name, radius)
+
+   A new circle.
+
+   :param str name:
+   :param float radius:
+   :rtype: :class:`Circle`
+   
+
+
+
+
 .. staticmethod:: create_deprecated_class()
 
    .. warning:: Deprecated. Use :meth:`create_test_object` instead.
@@ -197,6 +209,17 @@ Service documentation string.
 
    :param str value:
    :rtype: :class:`TestClass`
+   
+
+
+
+
+.. staticmethod:: create_triangle(name)
+
+   A new triangle.
+
+   :param str name:
+   :rtype: :class:`Triangle`
    
 
 
@@ -248,6 +271,17 @@ Service documentation string.
    Procedure returning a deprecated struct documentation string.
 
    :rtype: :class:`DeprecatedStruct`
+   
+
+
+
+
+.. staticmethod:: describe_shape(shape)
+
+   The description of a shape.
+
+   :param Shape shape:
+   :rtype: str
    
 
 
@@ -517,6 +551,28 @@ Service documentation string.
 
    :param int or None value:
    :rtype: int or None
+   
+
+
+
+
+.. staticmethod:: echo_shape(shape)
+
+   Returns the shape it is given, as a shape.
+
+   :param Shape shape:
+   :rtype: :class:`Shape`
+   
+
+
+
+
+.. staticmethod:: echo_shapes(shapes)
+
+   Returns the shapes it is given, as shapes.
+
+   :param list shapes:
+   :rtype: list(:class:`Shape`)
    
 
 
@@ -1449,6 +1505,66 @@ Service documentation string.
 
 
 
+.. class:: Circle
+
+   A class derived from :class:`Shape`.
+
+   .. method:: area()
+
+      The area of the circle, whose C++ stream helper is named apart from the method of
+      the base class.
+
+      :rtype: float
+   
+
+   .. method:: area_stream()
+
+      A method named after the C++ stream helper of :meth:`Circle.area`.
+
+      :rtype: float
+   
+
+   .. method:: describe()
+
+      A description of the shape.
+
+      :rtype: str
+   
+
+   .. method:: describe_stream()
+
+      The description of the circle, named as the C++ stream helper of the method of
+      the base class, which is named apart from it.
+
+      :rtype: str
+   
+
+   .. attribute:: name
+
+      The name of the shape.
+
+      :Attribute: Can be read or written
+      :rtype: str
+   
+
+   .. attribute:: radius
+
+      The radius of the circle.
+
+      :Attribute: Can be read or written
+      :rtype: float
+   
+
+   .. staticmethod:: unit(name)
+
+      A new circle with a radius of one.
+
+      :param str name: The name of the circle.
+      :rtype: :class:`Circle`
+   
+
+
+
 .. class:: ClassBase
 
    A class named ClassBase.
@@ -1834,6 +1950,42 @@ Service documentation string.
 
 
 
+.. class:: Shape
+
+   A base class, for the inheritance requirements.
+
+   .. method:: area_stream()
+
+      A method named after the C++ stream helper of :meth:`Circle.area`.
+
+      :rtype: float
+   
+
+   .. method:: describe()
+
+      A description of the shape.
+
+      :rtype: str
+   
+
+   .. staticmethod:: kind_of(shape)
+
+      The kind of a shape.
+
+      :param Shape shape: The shape.
+      :rtype: str
+   
+
+   .. attribute:: name
+
+      The name of the shape.
+
+      :Attribute: Can be read or written
+      :rtype: str
+   
+
+
+
 .. class:: Stream
 
    A class named Stream.
@@ -1959,6 +2111,34 @@ Service documentation string.
 .. class:: TestServiceConnection_
 
    A class named after the connection type of the generated Python module.
+
+
+
+.. class:: Triangle
+
+   A second class derived from :class:`Shape`.
+
+   .. method:: area_stream()
+
+      A method named after the C++ stream helper of :meth:`Circle.area`.
+
+      :rtype: float
+   
+
+   .. method:: describe()
+
+      A description of the shape.
+
+      :rtype: str
+   
+
+   .. attribute:: name
+
+      The name of the shape.
+
+      :Attribute: Can be read or written
+      :rtype: str
+   
 
 
 

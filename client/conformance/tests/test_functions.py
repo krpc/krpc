@@ -15,6 +15,7 @@ from driver.errors import (
     assert_server_error_kind,
     is_removed_error,
 )
+from driver.framing import encode_object
 from driver.functions import Functions
 from driver.helpers import ended, name, raised
 from driver.scripted import functions_script, is_call, null_stream_ids
@@ -485,7 +486,7 @@ def test_compile(client, server, scripted_server):
         client.compile_function(function)
         (call,) = scripted.wait_for_call("CompileFunction")
         # The scripted server gives each function the object id 1
-        assert call.arguments[0].value == b"\x01"
+        assert call.arguments[0].value == encode_object(1)
     finally:
         client.close()
 
@@ -1028,3 +1029,102 @@ def test_flags_refused(connected, functions, case):
         build = lambda: functions.expression("Not", test_enum)  # noqa: E731
     error = raised(build)
     assert_server_error_kind(error, "InvalidOperationException")
+
+
+section(
+    "Inheritance",
+    "A function works with objects of classes derived from a base class as a program does. "
+    "``TestService.Circle`` and ``ConformanceService.Square`` derive from "
+    "``TestService.Shape``.",
+)
+
+
+def class_type(functions, service, name):
+    """The KRPC.Type of a class."""
+    return functions.type("ClassType", values.string(service), values.string(name))
+
+
+def shapes(connected, functions):
+    """A circle and a square, each as a constant of a function typed as its base class."""
+    circle = connected.invoke(
+        "TestService", "CreateCircle", values.string("round"), values.double(2)
+    )
+    square = connected.invoke(
+        "ConformanceService",
+        "Square_static_Create",
+        values.string("box"),
+        values.double(1),
+    )
+    shape = class_type(functions, "TestService", "Shape")
+    return tuple(
+        functions.expression(
+            "Cast",
+            functions.expression("ConstantObject", values.uint64(x.id)),
+            shape,
+        )
+        for x in (circle, square)
+    )
+
+
+@profile("functions")
+def test_function_derived_argument(connected, functions):
+    """A function passes an object where its base class is expected, and calls a member the
+    class inherits through the procedure of its base class."""
+    circle = connected.invoke(
+        "TestService", "CreateCircle", values.string("round"), values.double(2)
+    )
+    obj = functions.expression("ConstantObject", values.uint64(circle.id))
+    describe = connected.call_with_arguments(
+        "TestService", "DescribeShape", [], {0: obj}, template=True
+    )
+    assert connected.run_function(describe, "string") == "circle round"
+    get_name = connected.call_with_arguments(
+        "TestService", "Shape_get_Name", [], {0: obj}, template=True
+    )
+    assert connected.run_function(get_name, "string") == "round"
+
+
+@profile("functions")
+def test_is_instance(connected, functions):
+    """``KRPC.Expression.IsInstance`` tells whether an object is an object of a class, or of a
+    class derived from it. A null is not."""
+    circle, square = shapes(connected, functions)
+    shape_type = class_type(functions, "TestService", "Shape")
+    circle_type = class_type(functions, "TestService", "Circle")
+    cases = [
+        (circle, circle_type, True),
+        (circle, shape_type, True),
+        (square, circle_type, False),
+        (square, shape_type, True),
+        (functions.expression("ConstantNull", shape_type), circle_type, False),
+    ]
+    for value, typ, expected in cases:
+        function = functions.expression("IsInstance", value, typ)
+        assert connected.run_function(function, "bool") is expected
+
+
+@profile("functions")
+def test_cast_to_derived_class(connected, functions):
+    """``KRPC.Expression.Cast`` casts an object to a class derived from its class. Casting an
+    object of another class raises ``KRPC.InvalidOperationException`` when the function
+    runs, whose message names the class."""
+    circle, square = shapes(connected, functions)
+    circle_type = class_type(functions, "TestService", "Circle")
+    radius = connected.call_with_arguments(
+        "TestService",
+        "Circle_get_Radius",
+        [],
+        {0: functions.expression("Cast", circle, circle_type)},
+        template=True,
+    )
+    assert connected.run_function(radius, "double") == 2
+    wrong = connected.call_with_arguments(
+        "TestService",
+        "Circle_get_Radius",
+        [],
+        {0: functions.expression("Cast", square, circle_type)},
+        template=True,
+    )
+    error = raised(lambda: connected.run_function(wrong, "double"))
+    assert_server_error_kind(error, "InvalidOperationException")
+    assert "TestService.Circle" in error.message

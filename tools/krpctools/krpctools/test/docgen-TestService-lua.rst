@@ -127,6 +127,14 @@ Service documentation string.
 
 
 
+.. staticmethod:: create_circle(name: string, radius: number): TestService.Circle
+
+   A new circle.
+
+
+
+
+
 .. staticmethod:: create_deprecated_class(): TestService.DeprecatedClass
 
    .. warning:: Deprecated. Use :meth:`TestService.create_test_object` instead.
@@ -150,6 +158,14 @@ Service documentation string.
 .. staticmethod:: create_test_object(value: string): TestService.TestClass
 
 
+
+
+
+
+
+.. staticmethod:: create_triangle(name: string): TestService.Triangle
+
+   A new triangle.
 
 
 
@@ -191,6 +207,14 @@ Service documentation string.
    .. warning:: Deprecated. Use :class:`TestService.TestStruct` instead.
 
    Procedure returning a deprecated struct documentation string.
+
+
+
+
+
+.. staticmethod:: describe_shape(shape: TestService.Shape): string
+
+   The description of a shape.
 
 
 
@@ -391,6 +415,22 @@ Service documentation string.
 .. staticmethod:: echo_nullable_ulong(value: number | Types.none): number | nil
 
 
+
+
+
+
+
+.. staticmethod:: echo_shape(shape: TestService.Shape): TestService.Shape
+
+   Returns the shape it is given, as a shape.
+
+
+
+
+
+.. staticmethod:: echo_shapes(shapes: List): List
+
+   Returns the shapes it is given, as shapes.
 
 
 
@@ -1114,6 +1154,48 @@ Service documentation string.
 
 
 
+.. class:: Circle
+
+   A class derived from :class:`TestService.Shape`.
+
+   .. method:: area(): number
+
+      The area of the circle, whose C++ stream helper is named apart from the method of
+      the base class.
+
+   .. method:: area_stream(): number
+
+      A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
+
+   .. method:: describe(): string
+
+      A description of the shape.
+
+   .. method:: describe_stream(): string
+
+      The description of the circle, named as the C++ stream helper of the method of
+      the base class, which is named apart from it.
+
+   .. attribute:: name: string
+
+      The name of the shape.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: radius: number
+
+      The radius of the circle.
+
+      :Attribute: Can be read or written
+
+   .. staticmethod:: unit(name: string): TestService.Circle
+
+      A new circle with a radius of one.
+
+      :param name: The name of the circle.
+
+
+
 .. class:: ClassBase
 
    A class named ClassBase.
@@ -1391,6 +1473,32 @@ Service documentation string.
 
 
 
+.. class:: Shape
+
+   A base class, for the inheritance requirements.
+
+   .. method:: area_stream(): number
+
+      A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
+
+   .. method:: describe(): string
+
+      A description of the shape.
+
+   .. staticmethod:: kind_of(shape: TestService.Shape): string
+
+      The kind of a shape.
+
+      :param shape: The shape.
+
+   .. attribute:: name: string
+
+      The name of the shape.
+
+      :Attribute: Can be read or written
+
+
+
 .. class:: Stream
 
    A class named Stream.
@@ -1472,6 +1580,26 @@ Service documentation string.
 .. class:: TestServiceConnection
 
    A class named after the connection type of the generated Python module.
+
+
+
+.. class:: Triangle
+
+   A second class derived from :class:`TestService.Shape`.
+
+   .. method:: area_stream(): number
+
+      A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
+
+   .. method:: describe(): string
+
+      A description of the shape.
+
+   .. attribute:: name: string
+
+      The name of the shape.
+
+      :Attribute: Can be read or written
 
 
 

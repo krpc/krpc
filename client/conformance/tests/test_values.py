@@ -8,7 +8,7 @@ import pytest
 import testee_pb2 as pb
 from driver import profile, raw, section, should, values
 from driver.errors import assert_error_kind, error_types
-from driver.framing import encode_sint32
+from driver.framing import encode_object, encode_sint32
 from driver.helpers import enum_value, ids, struct_value
 from driver.scripted import ScriptedServer, definitions, serve_definitions
 from driver.testee import TesteeError
@@ -812,7 +812,7 @@ def test_null_flag(client, server, scripted_server, kind):
     else:
         procedure = "EchoTestObject"
         argument = values.make_object("TestService", "TestClass", 42)
-        encoded = b"\x2a"
+        encoded = encode_object(42)
     requests = answering(
         client,
         server,

@@ -258,15 +258,22 @@ section("Objects")
 
 
 def test_object(connected):
-    """An object encodes as its id, as a ``uint64``. Every id is an object, including 0, as a
-    null is carried by the ``is_null`` flag or a presence bool. The vectors include an id past
-    the range of a ``uint32``."""
-    for object_id, encoded in [(0, "00"), (300, "ac02"), (2**32, "8080808010")]:
+    """An object encodes as an ``Object`` message, which holds its id as a ``uint64`` field 1.
+    Every id is an object, including 0, as a null is carried by the ``is_null`` flag or a
+    presence bool. The id 0 encodes as the field, or as an empty message, which leaves it
+    out as it holds the default. The vectors include an id past the range of a ``uint32``."""
+    for object_id, encoded in [(0, "0800"), (300, "08ac02"), (2**32, "088080808010")]:
         obj = object_value(object_id)
-        assert connected.encode("TestClass", obj).hex() == encoded
+        if object_id == 0:
+            assert connected.encode("TestClass", obj).hex() in ("", encoded)
+        else:
+            assert connected.encode("TestClass", obj).hex() == encoded
         result = connected.decode("TestClass", bytes.fromhex(encoded))
         assert isinstance(result, values.Object)
         assert result.id == object_id
+    result = connected.decode("TestClass", b"")
+    assert isinstance(result, values.Object)
+    assert result.id == 0
 
 
 section("Collections and Structures")
@@ -565,7 +572,7 @@ NULLABLE = {
     ],
     "list(nullable TestClass)": [
         (values.list_of([values.null()]), [None], "0a0100"),
-        (values.list_of([object_value(300)]), [300], "0a0301ac02"),
+        (values.list_of([object_value(300)]), [300], "0a040108ac02"),
     ],
     "dictionary(string,nullable TestClass)": [
         (
@@ -628,7 +635,7 @@ NULLABLE = {
                 object_value(300),
             ),
             values.Struct((1, 0, values.Enum(0), "", 300)),
-            "0a01020a0201000a0201000a0201000a0301ac02",
+            "0a01020a0201000a0201000a0201000a040108ac02",
         ),
     ],
 }

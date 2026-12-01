@@ -181,6 +181,19 @@ Service documentation string.
 
 
 
+.. http:post:: /test-service/create-circle
+
+   A new circle.
+
+
+   :reqjson string name:
+   :reqjson double radius:
+   :resjson TestService.Circle value:
+
+
+
+
+
 .. http:post:: /test-service/create-deprecated-class
 
    .. warning:: Deprecated. Use :http:post:`/test-service/create-test-object` instead.
@@ -213,6 +226,18 @@ Service documentation string.
 
    :reqjson string value:
    :resjson TestService.TestClass value:
+
+
+
+
+
+.. http:post:: /test-service/create-triangle
+
+   A new triangle.
+
+
+   :reqjson string name:
+   :resjson TestService.Triangle value:
 
 
 
@@ -275,6 +300,18 @@ Service documentation string.
 
 
    :resjson TestService.DeprecatedStruct value:
+
+
+
+
+
+.. http:post:: /test-service/describe-shape
+
+   The description of a shape.
+
+
+   :reqjson TestService.Shape shape:
+   :resjson string value:
 
 
 
@@ -558,6 +595,30 @@ Service documentation string.
 
    :reqjson uint64? value:
    :resjson uint64? value:
+
+
+
+
+
+.. http:post:: /test-service/echo-shape
+
+   Returns the shape it is given, as a shape.
+
+
+   :reqjson TestService.Shape shape:
+   :resjson TestService.Shape value:
+
+
+
+
+
+.. http:post:: /test-service/echo-shapes
+
+   Returns the shapes it is given, as shapes.
+
+
+   :reqjson list<TestService.Shape> shapes:
+   :resjson list<TestService.Shape> value:
 
 
 
@@ -1582,6 +1643,126 @@ object takes the identifier as ``(id)``.
 
 
 
+.. _http-TestService.Circle:
+
+.. rubric:: Circle
+
+A class derived from :ref:`Shape <http-TestService.Shape>`.
+
+A ``Circle`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:post:: /test-service/circle/(id)/area
+
+   The area of the circle, whose C++ stream helper is named apart from the method of
+   the base class.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson double value:
+
+
+
+
+
+.. http:post:: /test-service/circle/(id)/area-stream
+
+   A method named after the C++ stream helper of :http:post:`/test-service/circle/(id)/area`.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson double value:
+
+
+
+
+
+.. http:post:: /test-service/circle/(id)/describe
+
+   A description of the shape.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson string value:
+
+
+
+
+
+.. http:post:: /test-service/circle/(id)/describe-stream
+
+   The description of the circle, named as the C++ stream helper of the method of
+   the base class, which is named apart from it.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson string value:
+
+
+
+
+
+.. http:get:: /test-service/circle/(id)/name
+
+   The name of the shape.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson string value:
+
+.. http:put:: /test-service/circle/(id)/name
+
+   The name of the shape.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :reqjson string value: The new value.
+
+
+
+
+.. http:get:: /test-service/circle/(id)/radius
+
+   The radius of the circle.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson double value:
+
+.. http:put:: /test-service/circle/(id)/radius
+
+   The radius of the circle.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :reqjson double value: The new value.
+
+
+
+
+.. http:post:: /test-service/circle/unit
+
+   A new circle with a radius of one.
+
+
+   :reqjson string name: The name of the circle.
+   :resjson TestService.Circle value:
+
+
+
+
+
+
 .. _http-TestService.ClassBase:
 
 .. rubric:: ClassBase
@@ -2291,6 +2472,77 @@ object takes the identifier as ``(id)``.
 
 
 
+.. _http-TestService.Shape:
+
+.. rubric:: Shape
+
+A base class, for the inheritance requirements.
+
+A ``Shape`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:post:: /test-service/shape/(id)/area-stream
+
+   A method named after the C++ stream helper of :http:post:`/test-service/circle/(id)/area`.
+
+
+   :param id: The identifier of the :ref:`Shape <http-TestService.Shape>` object.
+
+   :resjson double value:
+
+
+
+
+
+.. http:post:: /test-service/shape/(id)/describe
+
+   A description of the shape.
+
+
+   :param id: The identifier of the :ref:`Shape <http-TestService.Shape>` object.
+
+   :resjson string value:
+
+
+
+
+
+.. http:post:: /test-service/shape/kind-of
+
+   The kind of a shape.
+
+
+   :reqjson TestService.Shape shape: The shape.
+   :resjson string value:
+
+
+
+
+
+.. http:get:: /test-service/shape/(id)/name
+
+   The name of the shape.
+
+
+   :param id: The identifier of the :ref:`Shape <http-TestService.Shape>` object.
+
+   :resjson string value:
+
+.. http:put:: /test-service/shape/(id)/name
+
+   The name of the shape.
+
+
+   :param id: The identifier of the :ref:`Shape <http-TestService.Shape>` object.
+
+   :reqjson string value: The new value.
+
+
+
+
+
 .. _http-TestService.Stream:
 
 .. rubric:: Stream
@@ -2514,6 +2766,65 @@ A class named after the connection type of the generated Python module.
 A ``TestServiceConnection`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
+
+
+
+.. _http-TestService.Triangle:
+
+.. rubric:: Triangle
+
+A second class derived from :ref:`Shape <http-TestService.Shape>`.
+
+A ``Triangle`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:post:: /test-service/triangle/(id)/area-stream
+
+   A method named after the C++ stream helper of :http:post:`/test-service/circle/(id)/area`.
+
+
+   :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.
+
+   :resjson double value:
+
+
+
+
+
+.. http:post:: /test-service/triangle/(id)/describe
+
+   A description of the shape.
+
+
+   :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.
+
+   :resjson string value:
+
+
+
+
+
+.. http:get:: /test-service/triangle/(id)/name
+
+   The name of the shape.
+
+
+   :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.
+
+   :resjson string value:
+
+.. http:put:: /test-service/triangle/(id)/name
+
+   The name of the shape.
+
+
+   :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.
+
+   :reqjson string value: The new value.
+
+
 
 
 

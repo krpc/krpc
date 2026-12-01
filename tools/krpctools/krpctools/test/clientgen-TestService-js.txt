@@ -32,6 +32,8 @@ export interface Service extends RemoteService<"TestService"> {
    */
   counterStruct(id?: string): Promise<TestStruct>;
   counterStruct(options: { id?: string }): Promise<TestStruct>;
+  /** A new circle. */
+  createCircle(name: string, radius: number): Promise<Circle>;
   /**
    * Create an instance of a deprecated class documentation string.
    *
@@ -47,6 +49,8 @@ export interface Service extends RemoteService<"TestService"> {
    */
   createObject(name: string): Promise<Object>;
   createTestObject(value: string): Promise<TestClass>;
+  /** A new triangle. */
+  createTriangle(name: string): Promise<Triangle>;
   /**
    * Deprecated procedure documentation string.
    *
@@ -65,6 +69,8 @@ export interface Service extends RemoteService<"TestService"> {
    * @deprecated Use TestStruct instead.
    */
   deprecatedStructProcedure(): Promise<DeprecatedStruct>;
+  /** The description of a shape. */
+  describeShape(shape: Shape): Promise<string>;
   dictionaryDefault(x?: ReadonlyMap<number, boolean>): Promise<Map<number, boolean>>;
   dictionaryDefault(options: { x?: ReadonlyMap<number, boolean> }): Promise<Map<number, boolean>>;
   /** Procedure whose defaults are the special values of double. */
@@ -100,6 +106,10 @@ export interface Service extends RemoteService<"TestService"> {
   echoNullableTuple(t: readonly [number, number | bigint] | null): Promise<[number, bigint] | null>;
   echoNullableUInt(value: number | null): Promise<number | null>;
   echoNullableULong(value: number | bigint | null): Promise<bigint | null>;
+  /** Returns the shape it is given, as a shape. */
+  echoShape(shape: Shape): Promise<Shape>;
+  /** Returns the shapes it is given, as shapes. */
+  echoShapes(shapes: readonly Shape[]): Promise<Shape[]>;
   echoStringSet(h: ReadonlySet<string>): Promise<Set<string>>;
   echoTestObject(value: TestClass | null): Promise<TestClass | null>;
   echoTupleWithANullableObject(t: readonly [number, TestClass | null]): Promise<[number, TestClass | null]>;
@@ -279,6 +289,17 @@ export interface Service extends RemoteService<"TestService"> {
     [Symbol.hasInstance](value: unknown): value is ByteString;
     readonly prototype: ByteString;
   };
+  /** A class derived from {@link Shape}. */
+  readonly Circle: {
+    [Symbol.hasInstance](value: unknown): value is Circle;
+    readonly prototype: Circle;
+    /**
+     * A new circle with a radius of one.
+     *
+     * @param name - The name of the circle.
+     */
+    unit(name: string): Promise<Circle>;
+  };
   /** A class named ClassBase. */
   readonly ClassBase: {
     [Symbol.hasInstance](value: unknown): value is ClassBase;
@@ -428,6 +449,17 @@ export interface Service extends RemoteService<"TestService"> {
     [Symbol.hasInstance](value: unknown): value is Service_;
     readonly prototype: Service_;
   };
+  /** A base class, for the inheritance requirements. */
+  readonly Shape: {
+    [Symbol.hasInstance](value: unknown): value is Shape;
+    readonly prototype: Shape;
+    /**
+     * The kind of a shape.
+     *
+     * @param shape - The shape.
+     */
+    kindOf(shape: Shape): Promise<string>;
+  };
   /** A class named Stream. */
   readonly Stream: {
     [Symbol.hasInstance](value: unknown): value is Stream;
@@ -461,6 +493,11 @@ export interface Service extends RemoteService<"TestService"> {
   readonly TestServiceConnection: {
     [Symbol.hasInstance](value: unknown): value is TestServiceConnection;
     readonly prototype: TestServiceConnection;
+  };
+  /** A second class derived from {@link Shape}. */
+  readonly Triangle: {
+    [Symbol.hasInstance](value: unknown): value is Triangle;
+    readonly prototype: Triangle;
   };
   /** A class named Tuple. */
   readonly Tuple: {
@@ -612,6 +649,32 @@ export interface Bound extends _RemoteObject<"TestService.Bound"> {}
 /** A class named ByteString. */
 export interface ByteString extends _RemoteObject<"TestService.ByteString"> {}
 
+/** A class derived from {@link Shape}. */
+export interface Circle extends _RemoteObject<"TestService.Circle"> {
+  /**
+   * The area of the circle, whose C++ stream helper is named apart from the method of
+   * the base class.
+   */
+  area(): Promise<number>;
+  /** A method named after the C++ stream helper of {@link Circle.area}. */
+  areaStream(): Promise<number>;
+  /** A description of the shape. */
+  describe(): Promise<string>;
+  /**
+   * The description of the circle, named as the C++ stream helper of the method of
+   * the base class, which is named apart from it.
+   */
+  describeStream(): Promise<string>;
+  /** The name of the shape. */
+  getName(): Promise<string>;
+  /** The name of the shape. */
+  setName(value: string): Promise<void>;
+  /** The radius of the circle. */
+  getRadius(): Promise<number>;
+  /** The radius of the circle. */
+  setRadius(value: number): Promise<void>;
+}
+
 /** A class named ClassBase. */
 export interface ClassBase extends _RemoteObject<"TestService.ClassBase"> {}
 
@@ -761,6 +824,18 @@ export interface Server_ extends _RemoteObject<"TestService.Server"> {}
 /** A class named after the class a generated module or namespace declares for its service. */
 export interface Service_ extends _RemoteObject<"TestService.Service"> {}
 
+/** A base class, for the inheritance requirements. */
+export interface Shape extends _RemoteObject<"TestService.Shape"> {
+  /** A method named after the C++ stream helper of {@link Circle.area}. */
+  areaStream(): Promise<number>;
+  /** A description of the shape. */
+  describe(): Promise<string>;
+  /** The name of the shape. */
+  getName(): Promise<string>;
+  /** The name of the shape. */
+  setName(value: string): Promise<void>;
+}
+
 /** A class named Stream. */
 export interface Stream extends _RemoteObject<"TestService.Stream"> {}
 
@@ -794,6 +869,18 @@ export interface TestClass extends _RemoteObject<"TestService.TestClass"> {
 
 /** A class named after the connection type of the generated Python module. */
 export interface TestServiceConnection extends _RemoteObject<"TestService.TestServiceConnection"> {}
+
+/** A second class derived from {@link Shape}. */
+export interface Triangle extends _RemoteObject<"TestService.Triangle"> {
+  /** A method named after the C++ stream helper of {@link Circle.area}. */
+  areaStream(): Promise<number>;
+  /** A description of the shape. */
+  describe(): Promise<string>;
+  /** The name of the shape. */
+  getName(): Promise<string>;
+  /** The name of the shape. */
+  setName(value: string): Promise<void>;
+}
 
 /** A class named Tuple. */
 export interface Tuple extends _RemoteObject<"TestService.Tuple"> {}
@@ -974,6 +1061,8 @@ export declare namespace Server {
      */
     counterStruct(id?: string): TestStruct;
     counterStruct(options: { id?: string }): TestStruct;
+    /** A new circle. */
+    createCircle(name: string, radius: number): Circle;
     /**
      * Create an instance of a deprecated class documentation string.
      *
@@ -989,6 +1078,8 @@ export declare namespace Server {
      */
     createObject(name: string): Object;
     createTestObject(value: string): TestClass;
+    /** A new triangle. */
+    createTriangle(name: string): Triangle;
     /**
      * Deprecated procedure documentation string.
      *
@@ -1007,6 +1098,8 @@ export declare namespace Server {
      * @deprecated Use TestStruct instead.
      */
     deprecatedStructProcedure(): DeprecatedStruct;
+    /** The description of a shape. */
+    describeShape(shape: Shape): string;
     dictionaryDefault(x?: ReadonlyMap<number, boolean>): Map<number, boolean>;
     dictionaryDefault(options: { x?: ReadonlyMap<number, boolean> }): Map<number, boolean>;
     /** Procedure whose defaults are the special values of double. */
@@ -1042,6 +1135,10 @@ export declare namespace Server {
     echoNullableTuple(t: readonly [number, number | bigint] | null): [number, bigint] | null;
     echoNullableUInt(value: number | null): number | null;
     echoNullableULong(value: number | bigint | null): bigint | null;
+    /** Returns the shape it is given, as a shape. */
+    echoShape(shape: Shape): Shape;
+    /** Returns the shapes it is given, as shapes. */
+    echoShapes(shapes: readonly Shape[]): Shape[];
     echoStringSet(h: ReadonlySet<string>): Set<string>;
     echoTestObject(value: TestClass | null): TestClass | null;
     echoTupleWithANullableObject(t: readonly [number, TestClass | null]): [number, TestClass | null];
@@ -1206,6 +1303,16 @@ export declare namespace Server {
     readonly ByteString: {
       [Symbol.hasInstance](value: unknown): value is ByteString;
     };
+    /** A class derived from {@link Shape}. */
+    readonly Circle: {
+      [Symbol.hasInstance](value: unknown): value is Circle;
+      /**
+       * A new circle with a radius of one.
+       *
+       * @param name - The name of the circle.
+       */
+      unit(name: string): Circle;
+    };
     /** A class named ClassBase. */
     readonly ClassBase: {
       [Symbol.hasInstance](value: unknown): value is ClassBase;
@@ -1331,6 +1438,16 @@ export declare namespace Server {
     readonly Service_: {
       [Symbol.hasInstance](value: unknown): value is Service_;
     };
+    /** A base class, for the inheritance requirements. */
+    readonly Shape: {
+      [Symbol.hasInstance](value: unknown): value is Shape;
+      /**
+       * The kind of a shape.
+       *
+       * @param shape - The shape.
+       */
+      kindOf(shape: Shape): string;
+    };
     /** A class named Stream. */
     readonly Stream: {
       [Symbol.hasInstance](value: unknown): value is Stream;
@@ -1360,6 +1477,10 @@ export declare namespace Server {
     /** A class named after the connection type of the generated Python module. */
     readonly TestServiceConnection: {
       [Symbol.hasInstance](value: unknown): value is TestServiceConnection;
+    };
+    /** A second class derived from {@link Shape}. */
+    readonly Triangle: {
+      [Symbol.hasInstance](value: unknown): value is Triangle;
     };
     /** A class named Tuple. */
     readonly Tuple: {
@@ -1425,6 +1546,28 @@ export declare namespace Server {
 
   /** A class named ByteString. */
   interface ByteString extends ServerObject<"TestService.ByteString"> {}
+
+  /** A class derived from {@link Shape}. */
+  interface Circle extends ServerObject<"TestService.Circle"> {
+    /**
+     * The area of the circle, whose C++ stream helper is named apart from the method of
+     * the base class.
+     */
+    area(): number;
+    /** A method named after the C++ stream helper of {@link Circle.area}. */
+    areaStream(): number;
+    /** A description of the shape. */
+    describe(): string;
+    /**
+     * The description of the circle, named as the C++ stream helper of the method of
+     * the base class, which is named apart from it.
+     */
+    describeStream(): string;
+    /** The name of the shape. */
+    name: string;
+    /** The radius of the circle. */
+    radius: number;
+  }
 
   /** A class named ClassBase. */
   interface ClassBase extends ServerObject<"TestService.ClassBase"> {}
@@ -1563,6 +1706,16 @@ export declare namespace Server {
   /** A class named after the class a generated module or namespace declares for its service. */
   interface Service_ extends ServerObject<"TestService.Service"> {}
 
+  /** A base class, for the inheritance requirements. */
+  interface Shape extends ServerObject<"TestService.Shape"> {
+    /** A method named after the C++ stream helper of {@link Circle.area}. */
+    areaStream(): number;
+    /** A description of the shape. */
+    describe(): string;
+    /** The name of the shape. */
+    name: string;
+  }
+
   /** A class named Stream. */
   interface Stream extends ServerObject<"TestService.Stream"> {}
 
@@ -1593,6 +1746,16 @@ export declare namespace Server {
   /** A class named after the connection type of the generated Python module. */
   interface TestServiceConnection extends ServerObject<"TestService.TestServiceConnection"> {}
 
+  /** A second class derived from {@link Shape}. */
+  interface Triangle extends ServerObject<"TestService.Triangle"> {
+    /** A method named after the C++ stream helper of {@link Circle.area}. */
+    areaStream(): number;
+    /** A description of the shape. */
+    describe(): string;
+    /** The name of the shape. */
+    name: string;
+  }
+
   /** A class named Tuple. */
   interface Tuple extends ServerObject<"TestService.Tuple"> {}
 
@@ -1608,6 +1771,7 @@ declare module "@krpc-org/krpc" {
     "TestService": Server.Service;
     "TestService.Bound": Server.Bound;
     "TestService.ByteString": Server.ByteString;
+    "TestService.Circle": Server.Circle;
     "TestService.ClassBase": Server.ClassBase;
     "TestService.Client": Server.Client;
     "TestService.ClientService": Server.ClientService_;
@@ -1632,10 +1796,12 @@ declare module "@krpc-org/krpc" {
     "TestService.Serializable": Server.Serializable;
     "TestService.Server": Server.Server_;
     "TestService.Service": Server.Service_;
+    "TestService.Shape": Server.Shape;
     "TestService.Stream": Server.Stream;
     "TestService.String": Server.String;
     "TestService.TestClass": Server.TestClass;
     "TestService.TestServiceConnection": Server.TestServiceConnection;
+    "TestService.Triangle": Server.Triangle;
     "TestService.Tuple": Server.Tuple;
     "TestService.TypeSpecs": Server.TypeSpecs;
     "TestService.UInt64": Server.UInt64;
@@ -1644,6 +1810,7 @@ declare module "@krpc-org/krpc" {
     "TestService": Service;
     "TestService.Bound": Bound;
     "TestService.ByteString": ByteString;
+    "TestService.Circle": Circle;
     "TestService.ClassBase": ClassBase;
     "TestService.Client": Client;
     "TestService.ClientService": ClientService_;
@@ -1668,10 +1835,12 @@ declare module "@krpc-org/krpc" {
     "TestService.Serializable": Serializable;
     "TestService.Server": Server_;
     "TestService.Service": Service_;
+    "TestService.Shape": Shape;
     "TestService.Stream": Stream;
     "TestService.String": String;
     "TestService.TestClass": TestClass;
     "TestService.TestServiceConnection": TestServiceConnection;
+    "TestService.Triangle": Triangle;
     "TestService.Tuple": Tuple;
     "TestService.TypeSpecs": TypeSpecs;
     "TestService.UInt64": UInt64;

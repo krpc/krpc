@@ -1574,5 +1574,195 @@ namespace TestServer
                 return Name.GetHashCode ();
             }
         }
+
+        /// <summary>
+        /// A new circle.
+        /// </summary>
+        [KRPCProcedure]
+        public static Circle CreateCircle (string name, double radius)
+        {
+            return new Circle (name, radius);
+        }
+
+        /// <summary>
+        /// A new triangle.
+        /// </summary>
+        [KRPCProcedure]
+        public static Triangle CreateTriangle (string name)
+        {
+            return new Triangle (name);
+        }
+
+        /// <summary>
+        /// The description of a shape.
+        /// </summary>
+        [KRPCProcedure]
+        public static string DescribeShape (Shape shape)
+        {
+            return shape.Describe ();
+        }
+
+        /// <summary>
+        /// Returns the shape it is given, as a shape.
+        /// </summary>
+        [KRPCProcedure]
+        public static Shape EchoShape (Shape shape)
+        {
+            return shape;
+        }
+
+        /// <summary>
+        /// Returns the shapes it is given, as shapes.
+        /// </summary>
+        [KRPCProcedure]
+        public static IList<Shape> EchoShapes (IList<Shape> shapes)
+        {
+            return shapes;
+        }
+
+        /// <summary>
+        /// A base class, for the inheritance requirements.
+        /// </summary>
+        [KRPCClass]
+        public abstract class Shape : Equatable<Shape>
+        {
+            readonly Guid id = Guid.NewGuid ();
+
+            /// <summary>
+            /// Create a shape.
+            /// </summary>
+            protected Shape (string name)
+            {
+                Name = name;
+            }
+
+            /// <summary>
+            /// The name of the shape.
+            /// </summary>
+            [KRPCProperty]
+            public string Name { get; set; }
+
+            /// <summary>
+            /// A description of the shape.
+            /// </summary>
+            [KRPCMethod]
+            public string Describe ()
+            {
+                return Kind + " " + Name;
+            }
+
+            /// <summary>
+            /// A method named after the C++ stream helper of <see cref="Circle.Area"/>.
+            /// </summary>
+            [KRPCMethod]
+            public double AreaStream ()
+            {
+                return 0;
+            }
+
+            /// <summary>
+            /// The kind of shape, which varies the description by class.
+            /// </summary>
+            protected abstract string Kind { get; }
+
+            /// <summary>
+            /// The kind of a shape.
+            /// </summary>
+            /// <param name="shape">The shape.</param>
+            [KRPCMethod]
+            public static string KindOf (Shape shape)
+            {
+                return shape.Kind;
+            }
+
+            public override bool Equals (Shape other)
+            {
+                return !ReferenceEquals (other, null) && id == other.id;
+            }
+
+            public override int GetHashCode ()
+            {
+                return id.GetHashCode ();
+            }
+        }
+
+        /// <summary>
+        /// A class derived from <see cref="Shape"/>.
+        /// </summary>
+        [KRPCClass]
+        public sealed class Circle : Shape
+        {
+            /// <summary>
+            /// Create a circle.
+            /// </summary>
+            public Circle (string name, double radius) : base (name)
+            {
+                Radius = radius;
+            }
+
+            /// <summary>
+            /// The radius of the circle.
+            /// </summary>
+            [KRPCProperty]
+            public double Radius { get; set; }
+
+            /// <summary>
+            /// The area of the circle, whose C++ stream helper is named apart from the method of
+            /// the base class.
+            /// </summary>
+            [KRPCMethod]
+            public double Area ()
+            {
+                return System.Math.PI * Radius * Radius;
+            }
+
+            /// <summary>
+            /// The description of the circle, named as the C++ stream helper of the method of
+            /// the base class, which is named apart from it.
+            /// </summary>
+            [KRPCMethod]
+            public string DescribeStream ()
+            {
+                return Describe ();
+            }
+
+            /// <summary>
+            /// A new circle with a radius of one.
+            /// </summary>
+            /// <param name="name">The name of the circle.</param>
+            [KRPCMethod]
+            public static Circle Unit (string name)
+            {
+                return new Circle (name, 1);
+            }
+
+            /// <summary>
+            /// The kind of shape.
+            /// </summary>
+            protected override string Kind {
+                get { return "circle"; }
+            }
+        }
+
+        /// <summary>
+        /// A second class derived from <see cref="Shape"/>.
+        /// </summary>
+        [KRPCClass]
+        public sealed class Triangle : Shape
+        {
+            /// <summary>
+            /// Create a triangle.
+            /// </summary>
+            public Triangle (string name) : base (name)
+            {
+            }
+
+            /// <summary>
+            /// The kind of shape.
+            /// </summary>
+            protected override string Kind {
+                get { return "triangle"; }
+            }
+        }
     }
 }

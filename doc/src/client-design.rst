@@ -365,6 +365,49 @@ or a Java ``addStream`` takes them as it takes a service's methods. A C++ ``Boun
 for the calls that build large expression trees. It has no ``_stream``, ``_call`` or
 ``_call_template`` forms, which stay on the static method.
 
+.. _client-design-class-hierarchies:
+
+Class Hierarchies
+-----------------
+
+A class names its base class in the ``base`` field of its definition. The base can belong to
+another service. Each class also has a procedure for every instance member it inherits, such as
+``Circle_get_Name`` for the ``Name`` property ``Circle`` inherits from ``Shape``. An extension
+member of a base, added from outside the base's service, has a procedure of the base alone.
+
+* Python, C#, C++, Java, Lua and JavaScript derive each class from its base. A class leaves out
+  the members its bases declare, so an inherited member calls the procedure of the class that
+  declares it. A member matches by name, as a service cannot override or hide a member of a base.
+* C-nano has no classes, so it keeps a function for every procedure. A function of a base class
+  takes an object of a derived class, as an object is its id. The HTTP gateway does the same with
+  its paths. Their API pages list every function or path, and mark each one a class has for an
+  inherited member, so a program knows the hierarchy is there.
+* Python, Lua and JavaScript ignore a base that no service defines, and the class keeps every
+  member. ``clientgen`` reports such a base as an error, as the stubs would give its objects the
+  wrong class.
+* A static method belongs to the class that declares it, and calls that class's procedure. Its
+  name differs from those of the static methods of the bases, which the scanner checks.
+* A member a deprecated class inherits warns as a member of that class. Python, Lua and
+  JavaScript wrap it in the derived class. In C#, C++ and Java the member is the base's, so only
+  a use of the class's name warns. C-nano warns from the function the class has for it.
+* An object returned as its base class equals the object returned as its own class.
+* An object returned as its base class is an object of its own class, as
+  :ref:`communication-protocol-proxy-objects` describes. A client finds the class by its ids: Python,
+  Lua and JavaScript in the service definitions, C# in the attributes of its generated classes,
+  Java through a ``ServiceLoader`` index, and C++ in a registry its generated headers fill.
+  C-nano has no classes, and reads the ids without using them. A class that does not derive from
+  the declared class is an error, as it shows a fault in the server or the client.
+* A client skips a field of the ``Object`` message it does not know, so a later server can add
+  one.
+* A C++ object is a value of its declared class, and keeps the ids of its own class.
+  ``krpc::is_a`` tests them, and ``krpc::cast`` converts the object to a derived class.
+* ``Bound`` holds the static methods of its class. In C# and C++ it hides the base's ``Bound``, as
+  a static method belongs to the class that declares it. In Java it extends the ``Bound`` of the
+  nearest base that has one, as the :doc:`Java page <client-design/java>` describes.
+
+The procedures for inherited members keep a client that does not read ``base`` working. They also
+keep a base added to a service later from breaking the stubs generated before it.
+
 Errors
 ------
 
@@ -427,16 +470,17 @@ Each client signals the use of a deprecated member with the language's own mecha
      -
    * - C#
      - ``[Obsolete]``
-     -
+     - A member a deprecated class inherits, which only the class's name signals
    * - C++
      - ``[[deprecated]]``
-     -
+     - A member a deprecated class inherits, which only the class's name signals
    * - C-nano
      - ``KRPC_DEPRECATED``
      - Services and exceptions, which have no C type
    * - Java
      - ``@Deprecated``, which holds no reason
-     - Streams and calls, which name their method in a string
+     - Streams and calls, which name their method in a string, and a member a deprecated class
+       inherits
    * - Lua
      - A warning on standard error, once per member on a connection
      - Exceptions, which have no Lua type, and structure fields
@@ -451,9 +495,9 @@ JavaScript warn when the client builds the call or its call template. In C++ and
 names the procedure warns.
 
 A member of a deprecated service, class, enumeration or structure is deprecated. A member with no
-reason of its own takes the reason of its nearest deprecated container. ``clientgen`` and the
-Python, Lua and JavaScript clients apply this to their copy of the definitions when they read
-them. The protocol and ``docgen`` keep the attributes as declared, so the API reference has one
+reason of its own takes the reason of its nearest deprecated container. A member a deprecated class
+inherits warns as :ref:`client-design-class-hierarchies` describes. ``clientgen`` and the Python,
+Lua and JavaScript clients apply this to their copy of the definitions when they read them. The protocol and ``docgen`` keep the attributes as declared, so the API reference has one
 notice per page.
 
 A deprecated service is marked too: the C# extension method and service class, and the C++, Java

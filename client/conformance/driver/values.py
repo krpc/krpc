@@ -25,10 +25,13 @@ def single(value: float) -> float:
 
 @dataclass(frozen=True)
 class Object:
-    """An object handle the testee holds, and the server's id for the object."""
+    """An object handle the testee holds, the server's id for the object, and the class the
+    client gave the object."""
 
     handle: int
     id: int
+    service: str = field(default="", compare=False)
+    name: str = field(default="", compare=False)
 
 
 @dataclass(frozen=True)
@@ -167,7 +170,8 @@ def native(value: pb.Value) -> object:
     if case is None or case == "null":
         return None
     if case == "object":
-        return Object(value.object.handle, value.object.id)
+        obj = value.object
+        return Object(obj.handle, obj.id, obj.service, obj.name)
     if case == "event":
         return EventHandle(value.event)
     if case == "enum":
