@@ -167,15 +167,25 @@ wheel_files = [
     "//:COPYING",
     "//:COPYING.LESSER",
     "//client/conformance:dist",
+    "//tools/build/protobuf:LICENSE.Google.Protobuf",
+] + list(ksp_addon) + [tool["target"] for tool in dotnet_tools] + [":xmldoc-%d" % i for i in range(len(xmldocs))] + glob(
+    [
+        "krpctools/**/*.py",
+        "krpctools/**/*.tmpl",
+    ],
+    exclude = ["krpctools/test/**"],
+)
+
+# The tests and their goldens and service definitions, in the wheel the tests install and not in
+# the published one
+test_files = [
     "//core:ServiceDefinitions",
     "//tools/TestServer:ConformanceServiceDefinitions",
     "//tools/TestServer:DeprecatedServiceDefinitions",
     "//tools/TestServer:ServiceDefinitions",
     "//tools/TestServer:TestService2ServiceDefinitions",
-    "//tools/build/protobuf:LICENSE.Google.Protobuf",
-] + list(ksp_addon) + [tool["target"] for tool in dotnet_tools] + [":xmldoc-%d" % i for i in range(len(xmldocs))] + glob([
-    "krpctools/**/*.py",
-    "krpctools/**/*.tmpl",
+] + glob([
+    "krpctools/test/**/*.py",
     "krpctools/test/*.json",
     "krpctools/test/**/*.txt",
     "krpctools/test/**/*.rst",
@@ -212,7 +222,7 @@ py_wheel(
     name = "krpctools-test",
     out = "test/krpctools-%s-py3-none-any.whl" % python_version(versions["krpctools"]),
     exclude = wheel_exclude,
-    files = wheel_files,
+    files = wheel_files + test_files,
     path_map = wheel_path_map,
 )
 

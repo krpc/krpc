@@ -69,10 +69,14 @@ expand_template(
     template = "rockspec.tmpl",
 )
 
+# The source the rock installs, which luarocks finds the modules in. The tests stay out of it.
 pkg_zip(
     name = "src",
     out = "krpc-%s.zip" % archive_version,
-    files = glob(["krpc/**/*.lua"]) + [
+    files = glob(
+        ["krpc/**/*.lua"],
+        exclude = ["krpc/test/**"],
+    ) + [
         "CHANGELOG.md",
         "LICENSE",
         ":version",
