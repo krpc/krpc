@@ -81,4 +81,13 @@ namespace KRPC.Test.Service
     public class ProcedureIdAppliedTwice : InvalidProcedureIdsBase
     {
     }
+
+    // A class named as TestClass3 that fails the procedure id check
+    public static class DuplicateClassName
+    {
+        [KRPCProcedureId ("Missing", Id = 1)]
+        public class TestClass3 : InvalidProcedureIdsBase
+        {
+        }
+    }
 }

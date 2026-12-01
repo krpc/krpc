@@ -99,6 +99,8 @@ namespace KRPC.Service.Scanner
         // The names declared more than once, by kind, left out by RemoveDuplicates
         readonly HashSet<string> duplicateProcedures = new HashSet<string> ();
         readonly HashSet<string> duplicateClasses = new HashSet<string> ();
+        // The name of each class added, whether or not it passed its checks
+        readonly HashSet<string> classNames = new HashSet<string> ();
         readonly HashSet<string> duplicateEnumerations = new HashSet<string> ();
         readonly HashSet<string> duplicateStructs = new HashSet<string> ();
         readonly HashSet<string> duplicateExceptions = new HashSet<string> ();
@@ -255,12 +257,14 @@ namespace KRPC.Service.Scanner
         /// </summary>
         internal string AddClass (Type classType)
         {
-            ValidationUtils.ValidateKRPCProcedureIds (classType);
+            // The name is taken before the checks, so a copy that fails them still leaves out
+            // the other copies
             var name = classType.Name;
-            if (Classes.ContainsKey (name)) {
+            if (!classNames.Add (name)) {
                 duplicateClasses.Add (name);
                 throw new ServiceException ("Class " + Name + "." + name + " is declared more than once, so each copy is unavailable");
             }
+            ValidationUtils.ValidateKRPCProcedureIds (classType);
             Classes [name] = new ClassSignature (Name, classType, gameScene, requiredMod);
             return name;
         }

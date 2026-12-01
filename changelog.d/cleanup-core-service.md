@@ -15,6 +15,8 @@
   whole request
 - Fail only the call that throws after waiting for a later update, in place of the whole
   request
+- Leave out every copy of a class declared more than once in a service, also when one copy has
+  an invalid `KRPCProcedureId`
 
 ## experimental/ksa
 
@@ -34,3 +36,5 @@
     whole request
   - Fail only the call that throws after waiting for a later update, in place of the whole
     request
+  - Leave out every copy of a class declared more than once in a service, also when one copy has
+    an invalid `KRPCProcedureId`

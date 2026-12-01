@@ -462,6 +462,25 @@ namespace KRPC.Test.Service
             CollectionAssert.AreEquivalent (new [] { "TestEnumWithAnId3" }, service.Enumerations.Keys);
         }
 
+        [TestCase (false)]
+        [TestCase (true)]
+        public void ClassDeclaredTwiceWithACopyThatFailsItsChecks (bool failingCopyFirst)
+        {
+            var service = new global::KRPC.Service.Scanner.ServiceSignature ("TestService3Name", 1);
+            var types = new [] { typeof(TestClass3), typeof(DuplicateClassName.TestClass3) };
+            if (failingCopyFirst)
+                Array.Reverse (types);
+            // The copy that fails its checks throws, and so does the second copy
+            foreach (var type in types) {
+                try {
+                    service.AddClass (type);
+                } catch (global::KRPC.Service.ServiceException) {
+                }
+            }
+            service.RemoveDuplicates ();
+            CollectionAssert.IsEmpty (service.Classes);
+        }
+
         [Test]
         public void MembersUsingAnUnavailableType ()
         {
