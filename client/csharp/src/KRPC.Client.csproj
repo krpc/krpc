@@ -24,6 +24,7 @@
     <Compile Include="..\InternalsVisibleTo.cs">
       <Link>InternalsVisibleTo.cs</Link>
     </Compile>
+    <Compile Include="Attributes\KRPCClassAttribute.cs" />
     <Compile Include="Attributes\KRPCNullableAttribute.cs" />
     <Compile Include="Attributes\KRPCStructAttribute.cs" />
     <Compile Include="Attributes\RPCAttribute.cs" />

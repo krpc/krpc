@@ -223,6 +223,13 @@ namespace KRPC.Client.Conformance
                 Handle = Handles.Add (value),
                 Id = RemoteObject.GetObjectId (value)
             };
+            // The class the client gave the object
+            var cls = (KRPC.Client.Attributes.KRPCClassAttribute)Attribute.GetCustomAttribute (
+                value.GetType (), typeof(KRPC.Client.Attributes.KRPCClassAttribute), false);
+            if (cls != null) {
+                obj.Service = cls.Service;
+                obj.Name = cls.Name;
+            }
             return new Value { Object = obj };
         }
 

@@ -18,7 +18,8 @@ namespace KRPC.Client.Conformance
     {
         static readonly string[] Profiles = {
             "core", "error-types", "defaults", "streams", "events", "functions", "function-types",
-            "connections", "bound-classes", "concurrency", "callbacks", "conditions", "ordering", "races"
+            "connections", "inheritance", "bound-classes", "concurrency", "callbacks", "conditions",
+            "ordering", "races"
         };
 
         static readonly string[] Protocols = { "tcpip", "localsocket" };

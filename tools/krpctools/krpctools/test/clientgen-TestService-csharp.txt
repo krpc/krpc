@@ -2920,6 +2920,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named after the class a class with static methods nests.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Bound", 857051661u, 2949213392u)]
     public class Bound_ : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -2980,6 +2981,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named ByteString.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "ByteString", 857051661u, 2372919582u)]
     public class ByteString : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -2993,7 +2995,8 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class derived from <see cref="global::KRPC.Client.Services.TestService.Shape" />.
     /// </summary>
-    public class Circle : global::KRPC.Client.RemoteObject
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Circle", 857051661u, 3459988921u)]
+    public class Circle : global::KRPC.Client.Services.TestService.Shape
     {
         /// <summary>
         /// Construct an instance of this remote object. Should not be called directly. This interface is intended for internal decoding.
@@ -3014,32 +3017,6 @@ namespace KRPC.Client.Services.TestService
             };
             var _result = connection.Invoke ("TestService", "Circle_Area", _args);
             return (double)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec10, connection);
-        }
-
-        /// <summary>
-        /// A method named after the C++ stream helper of <see cref="global::KRPC.Client.Services.TestService.Circle.Area" />.
-        /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Circle_AreaStream", typeof(_TypeSpecs))]
-        public double AreaStream ()
-        {
-            var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec9)
-            };
-            var _result = connection.Invoke ("TestService", "Circle_AreaStream", _args);
-            return (double)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec10, connection);
-        }
-
-        /// <summary>
-        /// A description of the shape.
-        /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Circle_Describe", typeof(_TypeSpecs))]
-        public string Describe ()
-        {
-            var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec9)
-            };
-            var _result = connection.Invoke ("TestService", "Circle_Describe", _args);
-            return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
         }
 
         /// <summary>
@@ -3078,7 +3055,7 @@ namespace KRPC.Client.Services.TestService
         /// </summary>
         /// <param name="connection">The connection the methods are called on.</param>
         /// <returns>The bound methods.</returns>
-        public static Bound Bind (global::KRPC.Client.IConnection connection)
+        public static new Bound Bind (global::KRPC.Client.IConnection connection)
         {
             if (connection == null)
                 throw new global::System.ArgumentNullException (nameof (connection));
@@ -3088,7 +3065,7 @@ namespace KRPC.Client.Services.TestService
         /// <summary>
         /// The static methods of <see cref="Circle" />, bound to a connection.
         /// </summary>
-        public sealed class Bound
+        public new sealed class Bound
         {
             readonly global::KRPC.Client.IConnection connection;
 
@@ -3105,28 +3082,6 @@ namespace KRPC.Client.Services.TestService
             public global::KRPC.Client.Services.TestService.Circle Unit (string name)
             {
                 return global::KRPC.Client.Services.TestService.Circle.Unit (connection, name);
-            }
-        }
-
-        /// <summary>
-        /// The name of the shape.
-        /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Circle_get_Name", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Circle_set_Name")]
-        public string Name {
-            get {
-                var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec9)
-                };
-                var _result = connection.Invoke ("TestService", "Circle_get_Name", _args);
-                return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
-            }
-            set {
-                var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec9),
-                    global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec4)
-                };
-                connection.Invoke ("TestService", "Circle_set_Name", _args);
             }
         }
 
@@ -3156,6 +3111,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named ClassBase.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "ClassBase", 857051661u, 2776890368u)]
     public class ClassBase : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3169,6 +3125,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named Client.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Client", 857051661u, 167671564u)]
     public class Client : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3182,6 +3139,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named after the alias of the service in the generated JavaScript.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "ClientService", 857051661u, 2655248022u)]
     public class ClientService : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3195,6 +3153,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named Connection.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Connection", 857051661u, 3896547939u)]
     public class Connection : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3209,6 +3168,7 @@ namespace KRPC.Client.Services.TestService
     /// Deprecated class documentation string.
     /// </summary>
     [global::System.Obsolete ("Use TestClass instead.")]
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "DeprecatedClass", 857051661u, 3568109615u)]
     public class DeprecatedClass : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3322,6 +3282,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named DocEnum.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "DocEnum", 857051661u, 603411414u)]
     public class DocEnum : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3335,6 +3296,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named Encoder.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Encoder", 857051661u, 2447872822u)]
     public class Encoder : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3348,6 +3310,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named Event.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Event", 857051661u, 2840141646u)]
     public class Event : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3361,6 +3324,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named Exception.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Exception", 857051661u, 1379794612u)]
     public class Exception : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3374,6 +3338,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named after the class that reaches a service in the generated C# code.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "ExtensionMethods", 857051661u, 605203109u)]
     public class ExtensionMethods_ : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3387,6 +3352,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named IConnection.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "IConnection", 857051661u, 4163684883u)]
     public class IConnection : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3400,6 +3366,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named IEquatable.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "IEquatable", 857051661u, 2374556513u)]
     public class IEquatable : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3413,6 +3380,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named List.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "List", 857051661u, 1412374639u)]
     public class List : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3426,6 +3394,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named NamedTuple.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "NamedTuple", 857051661u, 1250749133u)]
     public class NamedTuple : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3439,6 +3408,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class whose members are named after names in the generated code.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Names", 857051661u, 1855894211u)]
     public class Names : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3900,6 +3870,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named after a keyword of Python.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "None", 857051661u, 1501271004u)]
     public class None : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3913,6 +3884,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named Object.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Object", 857051661u, 2279253602u)]
     public class Object : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3940,6 +3912,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named Optional.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Optional", 857051661u, 863092313u)]
     public class Optional : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3953,6 +3926,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named Override.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Override", 857051661u, 1594866755u)]
     public class Override : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3966,6 +3940,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named RPCException.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "RPCException", 857051661u, 2519724906u)]
     public class RPCException : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3979,6 +3954,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named RemoteObject.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "RemoteObject", 857051661u, 2137501331u)]
     public class RemoteObject : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -3992,6 +3968,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named Serializable.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Serializable", 857051661u, 1563656598u)]
     public class Serializable : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -4005,6 +3982,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named after the namespace of server forms in the generated JavaScript.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Server", 857051661u, 685701038u)]
     public class Server : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -4018,6 +3996,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named after the class a generated module or namespace declares for its service.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Service", 857051661u, 236550102u)]
     public class Service_ : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -4031,6 +4010,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A base class, for the inheritance requirements.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Shape", 857051661u, 1888675040u)]
     public class Shape : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -4144,6 +4124,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named Stream.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Stream", 857051661u, 1899031582u)]
     public class Stream : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -4157,6 +4138,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named String.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "String", 857051661u, 237236146u)]
     public class String : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -4170,6 +4152,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// Class documentation string.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "TestClass", 857051661u, 3511177853u)]
     public class TestClass : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -4414,6 +4397,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named after the connection type of the generated Python module.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "TestServiceConnection", 857051661u, 665525020u)]
     public class TestServiceConnection : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -4427,7 +4411,8 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A second class derived from <see cref="global::KRPC.Client.Services.TestService.Shape" />.
     /// </summary>
-    public class Triangle : global::KRPC.Client.RemoteObject
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Triangle", 857051661u, 2435196320u)]
+    public class Triangle : global::KRPC.Client.Services.TestService.Shape
     {
         /// <summary>
         /// Construct an instance of this remote object. Should not be called directly. This interface is intended for internal decoding.
@@ -4435,59 +4420,12 @@ namespace KRPC.Client.Services.TestService
         public Triangle (global::KRPC.Client.IConnection connection, ulong id) : base (connection, id)
         {
         }
-
-        /// <summary>
-        /// A method named after the C++ stream helper of <see cref="global::KRPC.Client.Services.TestService.Circle.Area" />.
-        /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Triangle_AreaStream", typeof(_TypeSpecs))]
-        public double AreaStream ()
-        {
-            var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec60)
-            };
-            var _result = connection.Invoke ("TestService", "Triangle_AreaStream", _args);
-            return (double)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec10, connection);
-        }
-
-        /// <summary>
-        /// A description of the shape.
-        /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Triangle_Describe", typeof(_TypeSpecs))]
-        public string Describe ()
-        {
-            var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec60)
-            };
-            var _result = connection.Invoke ("TestService", "Triangle_Describe", _args);
-            return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
-        }
-
-        /// <summary>
-        /// The name of the shape.
-        /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Triangle_get_Name", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Triangle_set_Name")]
-        public string Name {
-            get {
-                var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec60)
-                };
-                var _result = connection.Invoke ("TestService", "Triangle_get_Name", _args);
-                return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
-            }
-            set {
-                var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec60),
-                    global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec4)
-                };
-                connection.Invoke ("TestService", "Triangle_set_Name", _args);
-            }
-        }
     }
 
     /// <summary>
     /// A class named Tuple.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "Tuple", 857051661u, 2028877553u)]
     public class Tuple : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -4501,6 +4439,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named TypeSpecs.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "TypeSpecs", 857051661u, 3545358241u)]
     public class TypeSpecs : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -4514,6 +4453,7 @@ namespace KRPC.Client.Services.TestService
     /// <summary>
     /// A class named UInt64.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("TestService", "UInt64", 857051661u, 827421619u)]
     public class UInt64 : global::KRPC.Client.RemoteObject
     {
         /// <summary>

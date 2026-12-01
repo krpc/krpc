@@ -278,6 +278,7 @@ namespace KRPC.Client.Services.DeprecatedService
     /// A class deprecated with a reason of its own.
     /// </summary>
     [global::System.Obsolete ("Use \"TestService.TestClass\" instead.")]
+    [global::KRPC.Client.Attributes.KRPCClass ("DeprecatedService", "ReasonedClass", 1973646969u, 1551149589u)]
     public class ReasonedClass : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -341,6 +342,7 @@ namespace KRPC.Client.Services.DeprecatedService
     /// A class.
     /// </summary>
     [global::System.Obsolete ("Use TestService instead.")]
+    [global::KRPC.Client.Attributes.KRPCClass ("DeprecatedService", "ServiceClass", 1973646969u, 2466249606u)]
     public class ServiceClass : global::KRPC.Client.RemoteObject
     {
         /// <summary>

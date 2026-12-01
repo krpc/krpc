@@ -1287,6 +1287,7 @@ namespace KRPC.Client.Services.KRPC
     /// <remarks>
     /// Numeric operands of differing types are converted to a common type.
     /// </remarks>
+    [global::KRPC.Client.Attributes.KRPCClass ("KRPC", "Expression", 1u, 3155522758u)]
     public class Expression : global::KRPC.Client.RemoteObject
     {
         /// <summary>
@@ -5926,6 +5927,7 @@ namespace KRPC.Client.Services.KRPC
     /// <summary>
     /// The type of a value a procedure takes or returns.
     /// </summary>
+    [global::KRPC.Client.Attributes.KRPCClass ("KRPC", "Type", 1u, 1893707194u)]
     public class Type : global::KRPC.Client.RemoteObject
     {
         /// <summary>

@@ -238,6 +238,17 @@ class CsharpGenerator(Generator[CsharpLanguage]):
                 else:
                     field["attribute"] = "global::KRPC.Client.Attributes.KRPCNullable"
 
+    def add_class_bases(self, context):
+        """Derive each class from its base, leaving each inherited member to the base class.
+        A class hides the Bind and Bound of a base that has static methods."""
+        self.derive_class_bases(
+            context,
+            self.language.qualified_class,
+            "global::KRPC.Client.RemoteObject",
+        )
+        for class_name, cls in context["classes"].items():
+            cls["hides_bind"] = self.static_base(class_name) is not None
+
     def rename_members_named_as_their_type(self, context):
         """Suffix a member that shares the name of the type that holds it with an underscore,
         as a keyword is, since C# allows no such member. Give every structure field the name
@@ -279,6 +290,7 @@ class CsharpGenerator(Generator[CsharpLanguage]):
             for info in cls["properties"].values():
                 self._apply_property_nullable(info)
         self.add_struct_field_nullability(context)
+        self.add_class_bases(context)
         self.rename_members_named_as_their_type(context)
         context["procedure_specs"] = self._procedure_specs()
         context["type_specs"] = [

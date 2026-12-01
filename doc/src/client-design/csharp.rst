@@ -24,6 +24,21 @@ The tests run on .NET 10, and none run on .NET Framework or Mono.
   which adds no public member to ``IConnection``. The argument exceptions also take their arguments
   in different orders.
 
+Class Hierarchies
+-----------------
+
+A generated class derives from its base class. A class with static methods declares its ``Bind``
+and ``Bound`` with ``new`` where a base has them too, as C# warns of a member that hides one
+unmarked.
+
+Each generated class carries ``[KRPCClass]``, with its names and its service and class ids. The
+decoder finds the classes by the attribute, in the assemblies that reference ``KRPC.Client``, so
+an object is of its own class. A lookup after an assembly loads, or for a pair of ids with no
+class, scans the assemblies loaded since the last scan, so generated code loaded later is found
+too. It records a pair still without a class, and scans again only once another assembly loads.
+With two copies of the generated code loaded, it takes the copy that derives from the declared
+class.
+
 Streams from Expressions
 ------------------------
 

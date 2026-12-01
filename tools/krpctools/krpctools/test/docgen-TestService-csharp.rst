@@ -1318,24 +1318,18 @@
 
    A class derived from :type:`Shape`.
 
+   | Base class: :type:`Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Shape`: :meth:`AreaStream <Shape.AreaStream>`, :meth:`Describe <Shape.Describe>`, :prop:`Name <Shape.Name>`
+
    .. function:: double Area()
 
       The area of the circle, whose C++ stream helper is named apart from the method of
       the base class.
-
-
-      :Game Scenes: All
-
-   .. function:: double AreaStream()
-
-      A method named after the C++ stream helper of :meth:`Circle.Area`.
-
-
-      :Game Scenes: All
-
-   .. function:: string Describe()
-
-      A description of the shape.
 
 
       :Game Scenes: All
@@ -1345,12 +1339,6 @@
       The description of the circle, named as the C++ stream helper of the method of
       the base class, which is named apart from it.
 
-
-      :Game Scenes: All
-
-   .. property:: string Name { get; set; }
-
-      The name of the shape.
 
       :Game Scenes: All
 
@@ -1761,6 +1749,8 @@
 
    A base class, for the inheritance requirements.
 
+   | Derived classes: :type:`Circle`, :type:`Triangle`
+
    .. function:: double AreaStream()
 
       A method named after the C++ stream helper of :meth:`Circle.Area`.
@@ -1931,25 +1921,13 @@
 
    A second class derived from :type:`Shape`.
 
-   .. function:: double AreaStream()
+   | Base class: :type:`Shape`
 
-      A method named after the C++ stream helper of :meth:`Circle.Area`.
+   .. container:: inherited-members
 
+      .. rubric:: Inherited Members
 
-      :Game Scenes: All
-
-   .. function:: string Describe()
-
-      A description of the shape.
-
-
-      :Game Scenes: All
-
-   .. property:: string Name { get; set; }
-
-      The name of the shape.
-
-      :Game Scenes: All
+      * From :type:`Shape`: :meth:`AreaStream <Shape.AreaStream>`, :meth:`Describe <Shape.Describe>`, :prop:`Name <Shape.Name>`
 
 
 
