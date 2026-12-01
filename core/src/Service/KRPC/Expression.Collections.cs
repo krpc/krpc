@@ -1235,8 +1235,12 @@ namespace KRPC.Service.KRPC
 
         static bool IsADictionary (Expression expression)
         {
-            return global::KRPC.Utils.Reflection.IsGenericType (
-                expression.Type, typeof (IDictionary<,>));
+            return IsADictionary (expression.Type);
+        }
+
+        static bool IsADictionary (System.Type type)
+        {
+            return global::KRPC.Utils.Reflection.IsGenericType (type, typeof (IDictionary<,>));
         }
 
         /// <summary>

@@ -191,14 +191,22 @@ namespace KRPC.Service.KRPC
         // ICollection, so the operations for only one of them check which it is
         static bool IsAList (Expression expression)
         {
-            return global::KRPC.Utils.Reflection.IsGenericType (
-                expression.Type, typeof (IList<>));
+            return IsAList (expression.Type);
+        }
+
+        static bool IsAList (System.Type type)
+        {
+            return global::KRPC.Utils.Reflection.IsGenericType (type, typeof (IList<>));
         }
 
         static bool IsASet (Expression expression)
         {
-            return global::KRPC.Utils.Reflection.IsGenericType (
-                expression.Type, typeof (ISet<>));
+            return IsASet (expression.Type);
+        }
+
+        static bool IsASet (System.Type type)
+        {
+            return global::KRPC.Utils.Reflection.IsGenericType (type, typeof (ISet<>));
         }
 
         static void CheckIsAList (Expression expression)

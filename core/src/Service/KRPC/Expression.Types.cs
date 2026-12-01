@@ -266,9 +266,7 @@ namespace KRPC.Service.KRPC
         static bool IsALazySequence (System.Type type)
         {
             return TypeSpec.SequenceElementType (type) != null &&
-                !global::KRPC.Utils.Reflection.IsGenericType (type, typeof (IList<>)) &&
-                !global::KRPC.Utils.Reflection.IsGenericType (type, typeof (ISet<>)) &&
-                !global::KRPC.Utils.Reflection.IsGenericType (type, typeof (IDictionary<,>));
+                !IsAList (type) && !IsASet (type) && !IsADictionary (type);
         }
 
         /// <summary>
