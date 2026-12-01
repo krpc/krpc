@@ -89,6 +89,19 @@ CODE_TO_STRING:set(Types.SERVICES, 'Services')
 function Types:_init()
   self._types = Map{}
   self._warned_deprecated = {}
+  -- The class types, by the service id and class id the server sends with an object
+  self._classes_by_id = {}
+end
+
+-- A key for a class by its service id and class id, each 32 bits, exact in a double
+local function _class_key(service_id, class_id)
+  return service_id * 4294967296 + class_id
+end
+
+--- Record the ids of a class type, by which the server names the class of an object
+function Types:register_class_id(service_id, class_id, typ)
+  self._classes_by_id[_class_key(service_id, class_id)] = typ
+  typ._classes_by_id = self._classes_by_id
 end
 
 -- Declared ahead of _protobuf_type, which calls it
@@ -299,11 +312,15 @@ function Types:coerce_to(value, typ)
   if type(value) == typ.lua_type then
     return value
   end
-  -- Coerce identical class types from different client connections
+  -- Coerce identical class types from different client connections, or a class derived from it
   if typ:is_a(Types.ClassType) and Types.RemoteObject:class_of(value) then
-    if typ.lua_type._service_name == value._service_name and
-       typ.lua_type._class_name == value._class_name then
-      return typ.lua_type(value._object_id)
+    local cls = getmetatable(value)
+    while cls ~= nil and cls ~= Types.RemoteObject do
+      if typ.lua_type._service_name == rawget(cls, '_service_name') and
+         typ.lua_type._class_name == rawget(cls, '_class_name') then
+        return typ.lua_type(value._object_id)
+      end
+      cls = rawget(cls, '_base')
     end
   end
   -- Collection types
@@ -478,6 +495,16 @@ function Types.ValueType:_init(protobuf_type)
   self:super(protobuf_type, VALUE_TYPES:get(protobuf_type.code), CODE_TO_STRING:get(protobuf_type.code))
 end
 
+-- Record the name of an instance member of a class, which a derived class copies
+local function _add_instance_member(cls, name)
+  local members = rawget(cls, '_instance_members')
+  if members == nil then
+    members = {}
+    rawset(cls, '_instance_members', members)
+  end
+  members[#members + 1] = name
+end
+
 Types.ClassType = class(Types.TypeBase)
 
 function Types.ClassType:_init(protobuf_type)
@@ -495,6 +522,37 @@ function Types.ClassType:_init(protobuf_type)
   local typ = _create_class_type(self._service_name, self._class_name)
   local type_string = 'Class(' .. protobuf_type.service .. '.' .. protobuf_type.name .. ')'
   self:super(protobuf_type, typ, type_string)
+end
+
+--- Derive the class from a base class, once both have their members. The class copies the
+--- instance members of its base, as Penlight copies the members of a base class when it creates
+--- a class, so a member added to the base later is not copied. A deprecated class wraps each
+--- copy so that it warns. A class below it copies the member the wrapper wraps, so that only the
+--- deprecated class warns.
+function Types.ClassType:set_base(base)
+  local cls, base_cls = self.lua_type, base.lua_type
+  rawset(cls, '_base', base_cls)
+  local wrappers = rawget(cls, '_inherited_wrappers') or {}
+  local base_unwrapped = rawget(base_cls, '_inherited_unwrapped') or {}
+  local unwrapped = {}
+  for _, name in ipairs(rawget(base_cls, '_instance_members') or {}) do
+    if rawget(cls, name) == nil then
+      local member = base_unwrapped[name] or base_cls[name]
+      if wrappers[name] ~= nil then
+        unwrapped[name] = member
+        member = wrappers[name](member)
+      end
+      rawset(cls, name, member)
+      _add_instance_member(cls, name)
+    end
+  end
+  rawset(cls, '_inherited_unwrapped', unwrapped)
+end
+
+--- The class type with the given ids, among the classes of the connection that registered this
+--- class type, or nil
+function Types.ClassType:class_by_id(service_id, class_id)
+  return self._classes_by_id and self._classes_by_id[_class_key(service_id, class_id)]
 end
 
 Types.EnumerationType = class(Types.TypeBase)
@@ -707,6 +765,7 @@ Types.DynamicType = class(class.properties)
 --- Add a method
 function Types.DynamicType:_add_method(name, func)
   self[name] = func
+  _add_instance_member(self, name)
   return self[name]
 end
 
@@ -723,9 +782,11 @@ function Types.DynamicType:_add_property(name, getter, setter)
   end
   if getter then
     self['get_' .. name] = getter
+    _add_instance_member(self, 'get_' .. name)
   end
   if setter then
     self['set_' .. name] = setter
+    _add_instance_member(self, 'set_' .. name)
   end
 end
 

@@ -1158,29 +1158,23 @@ Service documentation string.
 
    A class derived from :class:`TestService.Shape`.
 
+   | Base class: :class:`TestService.Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`TestService.Shape`: :meth:`area_stream <TestService.Shape.area_stream>`, :meth:`describe <TestService.Shape.describe>`, :attr:`name <TestService.Shape.name>`
+
    .. method:: area(): number
 
       The area of the circle, whose C++ stream helper is named apart from the method of
       the base class.
 
-   .. method:: area_stream(): number
-
-      A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
-
-   .. method:: describe(): string
-
-      A description of the shape.
-
    .. method:: describe_stream(): string
 
       The description of the circle, named as the C++ stream helper of the method of
       the base class, which is named apart from it.
-
-   .. attribute:: name: string
-
-      The name of the shape.
-
-      :Attribute: Can be read or written
 
    .. attribute:: radius: number
 
@@ -1477,6 +1471,8 @@ Service documentation string.
 
    A base class, for the inheritance requirements.
 
+   | Derived classes: :class:`TestService.Circle`, :class:`TestService.Triangle`
+
    .. method:: area_stream(): number
 
       A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
@@ -1587,19 +1583,13 @@ Service documentation string.
 
    A second class derived from :class:`TestService.Shape`.
 
-   .. method:: area_stream(): number
+   | Base class: :class:`TestService.Shape`
 
-      A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
+   .. container:: inherited-members
 
-   .. method:: describe(): string
+      .. rubric:: Inherited Members
 
-      A description of the shape.
-
-   .. attribute:: name: string
-
-      The name of the shape.
-
-      :Attribute: Can be read or written
+      * From :class:`TestService.Shape`: :meth:`area_stream <TestService.Shape.area_stream>`, :meth:`describe <TestService.Shape.describe>`, :attr:`name <TestService.Shape.name>`
 
 
 

@@ -58,6 +58,12 @@
 - Compare an object of a class and an object of its base class with the same id as equal
 - Derive the `Bound` of a class from the `Bound` of its nearest base class with static methods
 
+## client/lua
+
+- Derive each class from its base class, which carries the members it inherits
+- **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
+- Give an object returned as its base class its own class
+
 ## tools/krpctools
 
 - List the members a class inherits in docgen, one line per base class with links to their entries

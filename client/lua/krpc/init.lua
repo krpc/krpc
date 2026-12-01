@@ -21,7 +21,7 @@ end
 
 local DEFAULT_ADDRESS = '127.0.0.1'
 local DEFAULT_PORT = 50000
-local PROTOCOL_VERSION = 2
+local PROTOCOL_VERSION = 3
 -- Seconds to wait for the server to accept a connection
 local DEFAULT_HANDSHAKE_TIMEOUT = 5
 

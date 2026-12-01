@@ -135,7 +135,10 @@ local function to_value(value)
     local handle = next_handle
     next_handle = next_handle + 1
     objects[handle] = value
-    return { object = { handle = handle, id = value._object_id } }
+    -- The class the client gave the object
+    local cls = getmetatable(value)
+    return { object = { handle = handle, id = value._object_id,
+                        service = rawget(cls, '_service_name'), name = rawget(cls, '_class_name') } }
   elseif Types.RemoteEnum:class_of(value) then
     return { enum = { value = value.value } }
   elseif Types.RemoteStruct:class_of(value) then
@@ -662,7 +665,8 @@ end
 
 write({ hello = {
   client = 'lua',
-  profiles = { 'core', 'error-types', 'dynamic', 'definitions', 'defaults', 'skipped-arguments', 'functions', 'connections', 'ordering' },
+  profiles = { 'core', 'error-types', 'dynamic', 'definitions', 'defaults', 'skipped-arguments', 'functions', 'connections',
+    'inheritance', 'ordering' },
   protocols = { 'tcpip', 'localsocket' },
 } })
 

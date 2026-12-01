@@ -86,7 +86,23 @@ local _value_decoders = {
   [Types.ENUMERATION] = function(data, typ)
     return typ.lua_type(_decode_signed(data))
   end,
-  [Types.CLASS] = function(data, typ) return typ.lua_type(_decode_varint(data)) end,
+  -- An object from an Object message. The object is of its own class when the message names a
+  -- class the connection knows, and a class that does not derive from the declared one is an
+  -- error.
+  [Types.CLASS] = function(data, typ)
+    local message = _decode_message('Object', data)
+    local id = message.id or 0
+    local service_id = message.service_id or 0
+    local own = service_id ~= 0 and typ:class_by_id(service_id, message.class_id or 0)
+    if not own then
+      return typ.lua_type(id)
+    end
+    local obj = own.lua_type(id)
+    if not typ.lua_type:class_of(obj) then
+      error('An object of ' .. tostring(own) .. ' is not an object of ' .. tostring(typ), 0)
+    end
+    return obj
+  end,
   [Types.STREAM] = _decode_uint64,
   [Types.EVENT] = _decode_uint64,
 }
