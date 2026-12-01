@@ -205,15 +205,6 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
-        public void GetWithoutAnIndex ()
-        {
-            Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (
-                () => Expression.Get (tuple, null));
-            Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (
-                () => Expression.Get (list, null));
-        }
-
-        [Test]
         public void BuildDictionary ()
         {
             var param = Expression.Parameter ("x", Type.Int ());
@@ -421,20 +412,6 @@ namespace KRPC.Test.Service.KRPC
             // SelectMany takes a function producing a collection
             var flatten = Assert.Catch (() => Expression.SelectMany (list, func));
             StringAssert.Contains ("must return a collection", flatten.Message);
-        }
-
-        [Test]
-        public void OperationsGivenNoFunction ()
-        {
-            foreach (var build in new List<TestDelegate> {
-                () => Expression.Select (list, null),
-                () => Expression.SelectMany (list, null),
-                () => Expression.OrderBy (list, null),
-                () => Expression.All (list, null),
-                () => Expression.Any (list, null),
-                () => Expression.Zip (list, list, null)
-            })
-                Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (build);
         }
 
         [Test]

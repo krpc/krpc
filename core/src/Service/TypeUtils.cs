@@ -152,6 +152,14 @@ namespace KRPC.Service
         }
 
         /// <summary>
+        /// The item of a tuple at the given index, counting from zero.
+        /// </summary>
+        public static object TupleItem (object tuple, int index)
+        {
+            return tuple.GetType ().GetProperty ("Item" + (index + 1)).GetValue (tuple, null);
+        }
+
+        /// <summary>
         /// Returns true if the given type can be used as a kRPC list collection type.
         /// </summary>
         public static bool IsAListCollectionType (Type type)

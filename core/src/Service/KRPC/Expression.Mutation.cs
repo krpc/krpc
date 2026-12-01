@@ -20,21 +20,19 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Append (Expression collection, Expression value)
         {
-            collection = NotNullOperand (collection, nameof (collection), "The collection given to Append");
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
+            collection = NotNullOperand (collection, "The collection given to Append");
             if (IsADictionary (collection))
                 throw new InvalidOperationException (
                     "An entry is added to a dictionary with Set, which takes its key.");
             var valueType = GetEnumerableValueType (collection);
             if (IsASet (collection))
                 return new Expression (LinqExpression.Call (
-                    CollectionHelper (nameof (SetAddHelper), valueType), collection,
+                    Helper (nameof (SetAddHelper), valueType), collection,
                     ConvertTo (value, ElementSpec (collection), SetValuePosition)));
             CheckIsAList (collection);
             var add = typeof (ICollection<>).MakeGenericType (valueType).GetMethod ("Add");
             return new Expression (LinqExpression.Call (
-                collection, add, ConvertTo (value, ElementSpec (collection), "A value of a list")));
+                collection, add, ConvertTo (value, ElementSpec (collection), ListValuePosition)));
         }
 
         /// <summary>
@@ -50,11 +48,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Set (Expression collection, Expression index, Expression value)
         {
-            collection = NotNullOperand (collection, nameof (collection), "The collection given to Set");
-            if (ReferenceEquals (index, null))
-                throw new ArgumentNullException (nameof (index));
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
+            collection = NotNullOperand (collection, "The collection given to Set");
             CheckIsNotAString (collection);
             if (IsADictionary (collection)) {
                 var types = DictionaryTypes (collection);
@@ -64,15 +58,15 @@ namespace KRPC.Service.KRPC
                     LinqExpression.Assign (
                         LinqExpression.Property (
                             collection, entry, ConvertTo (index, TypeSpec.Create (types [0]), DictionaryKeyPosition)),
-                        ConvertTo (value, ElementSpec (collection), "A value of a dictionary"))));
+                        ConvertTo (value, ElementSpec (collection), DictionaryValuePosition))));
             }
             if (!IsAList (collection))
                 throw new InvalidOperationException ("Expected a list or a dictionary");
             var valueType = GetEnumerableValueType (collection);
             CheckIsAnInt (index, nameof (index));
             return new Expression (LinqExpression.Call (
-                CollectionHelper (nameof (ListSetHelper), valueType), collection, index,
-                ConvertTo (value, ElementSpec (collection), "A value of a list")));
+                Helper (nameof (ListSetHelper), valueType), collection, index,
+                ConvertTo (value, ElementSpec (collection), ListValuePosition)));
         }
 
         /// <summary>
@@ -88,9 +82,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Remove (Expression collection, Expression value)
         {
-            collection = NotNullOperand (collection, nameof (collection), "The collection given to Remove");
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
+            collection = NotNullOperand (collection, "The collection given to Remove");
             if (IsADictionary (collection)) {
                 var types = DictionaryTypes (collection);
                 var removeEntry = typeof (IDictionary<,>).MakeGenericType (types).GetMethod ("Remove");
@@ -103,7 +95,7 @@ namespace KRPC.Service.KRPC
             var helper = IsAList (collection) ? nameof (ListRemoveHelper) : nameof (SetRemoveHelper);
             return new Expression (LookUp (
                 collection, value, valueType, ElementSpec (collection).Nullable, "The value given to Remove",
-                (x, y) => LinqExpression.Call (CollectionHelper (helper, valueType), x, y)));
+                (x, y) => LinqExpression.Call (Helper (helper, valueType), x, y)));
         }
 
         /// <summary>
@@ -117,7 +109,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression RemoveAt (Expression list, Expression index)
         {
-            list = NotNullOperand (list, nameof (list), "The list given to RemoveAt");
+            list = NotNullOperand (list, "The list given to RemoveAt");
             if (IsADictionary (list))
                 throw new InvalidOperationException (
                     "An entry is removed from a dictionary with Remove, which takes its key.");
@@ -125,7 +117,7 @@ namespace KRPC.Service.KRPC
             CheckIsAList (list);
             CheckIsAnInt (index, nameof (index));
             return new Expression (LinqExpression.Call (
-                CollectionHelper (nameof (ListRemoveAtHelper), valueType), list, index));
+                Helper (nameof (ListRemoveAtHelper), valueType), list, index));
         }
 
         /// <summary>
@@ -135,7 +127,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Clear (Expression collection)
         {
-            collection = NotNullOperand (collection, nameof (collection), "The collection given to Clear");
+            collection = NotNullOperand (collection, "The collection given to Clear");
             if (IsADictionary (collection)) {
                 var types = DictionaryTypes (collection);
                 return new Expression (LinqExpression.Call (
@@ -150,13 +142,13 @@ namespace KRPC.Service.KRPC
                 collection, typeof (ICollection<>).MakeGenericType (valueType).GetMethod ("Clear")));
         }
 
-        internal static void ListSetHelper<T> (IList<T> list, int index, T value)
+        static void ListSetHelper<T> (IList<T> list, int index, T value)
         {
             CheckIndex (index, list.Count);
             list [index] = value;
         }
 
-        internal static void ListRemoveAtHelper<T> (IList<T> list, int index)
+        static void ListRemoveAtHelper<T> (IList<T> list, int index)
         {
             CheckIndex (index, list.Count);
             list.RemoveAt (index);
@@ -165,13 +157,13 @@ namespace KRPC.Service.KRPC
         // A set a procedure returns compares its values by the default equality, so these
         // helpers compare values with ValuesComparer
 
-        internal static void SetAddHelper<T> (ISet<T> set, T value)
+        static void SetAddHelper<T> (ISet<T> set, T value)
         {
             if (!ContainsHelper (set, value))
                 set.Add (value);
         }
 
-        internal static bool ListRemoveHelper<T> (IList<T> list, T value)
+        static bool ListRemoveHelper<T> (IList<T> list, T value)
         {
             var comparer = ValuesComparer<T> ();
             for (int i = 0; i < list.Count; i++) {
@@ -183,7 +175,7 @@ namespace KRPC.Service.KRPC
             return false;
         }
 
-        internal static bool SetRemoveHelper<T> (ISet<T> set, T value)
+        static bool SetRemoveHelper<T> (ISet<T> set, T value)
         {
             var comparer = ValuesComparer<T> ();
             var hashSet = set as HashSet<T>;
@@ -199,14 +191,22 @@ namespace KRPC.Service.KRPC
         // ICollection, so the operations for only one of them check which it is
         static bool IsAList (Expression expression)
         {
-            return global::KRPC.Utils.Reflection.IsGenericType (
-                expression.Type, typeof (IList<>));
+            return IsAList (expression.Type);
+        }
+
+        static bool IsAList (System.Type type)
+        {
+            return global::KRPC.Utils.Reflection.IsGenericType (type, typeof (IList<>));
         }
 
         static bool IsASet (Expression expression)
         {
-            return global::KRPC.Utils.Reflection.IsGenericType (
-                expression.Type, typeof (ISet<>));
+            return IsASet (expression.Type);
+        }
+
+        static bool IsASet (System.Type type)
+        {
+            return global::KRPC.Utils.Reflection.IsGenericType (type, typeof (ISet<>));
         }
 
         static void CheckIsAList (Expression expression)

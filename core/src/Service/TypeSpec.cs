@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using KRPC.Service.Attributes;
@@ -238,8 +239,15 @@ namespace KRPC.Service
         /// </summary>
         internal bool IsNoMoreNullableThan (TypeSpec other)
         {
-            if (Nullable && !other.Nullable)
-                return false;
+            return (!Nullable || other.Nullable) && ContainsNoMoreNullableThan (other);
+        }
+
+        /// <summary>
+        /// Whether no position inside this spec is nullable that is not nullable in the given
+        /// one. The specs themselves can differ.
+        /// </summary>
+        internal bool ContainsNoMoreNullableThan (TypeSpec other)
+        {
             if (types.Length != other.types.Length)
                 return true;
             for (int i = 0; i < types.Length; i++) {
@@ -247,6 +255,36 @@ namespace KRPC.Service
                     return false;
             }
             return true;
+        }
+
+        /// <summary>
+        /// Visit a value and each value inside it, with the spec of its position: the elements
+        /// of a list or set, the keys then values of a dictionary and the items of a tuple. A
+        /// null is visited and not entered. The state is passed to each visit unchanged, so
+        /// the visit function needs no captured variables.
+        /// </summary>
+        internal void VisitValues<TState> (object value, TState state, Action<object, TypeSpec, TState> visit)
+        {
+            visit (value, this, state);
+            if (value == null)
+                return;
+            switch (Kind) {
+            case TypeKind.List:
+            case TypeKind.Set:
+                foreach (var item in (IEnumerable)value)
+                    types [0].VisitValues (item, state, visit);
+                break;
+            case TypeKind.Dictionary:
+                foreach (DictionaryEntry entry in (IDictionary)value) {
+                    types [0].VisitValues (entry.Key, state, visit);
+                    types [1].VisitValues (entry.Value, state, visit);
+                }
+                break;
+            case TypeKind.Tuple:
+                for (int i = 0; i < types.Length; i++)
+                    types [i].VisitValues (TypeUtils.TupleItem (value, i), state, visit);
+                break;
+            }
         }
 
         /// <summary>

@@ -84,6 +84,8 @@ namespace KRPC.Test.Service
 
         IDictionary<int,IList<string>> EchoNestedCollection (IDictionary<int,IList<string>> c);
 
+        Tuple<int,IList<string>> EchoNullableTupleOfAList (Tuple<int,IList<string>> t);
+
         IList<TestService.TestClass> EchoListOfObjects (IList<TestService.TestClass> l);
 
         Tuple<int,bool> TupleDefault (Tuple<int,bool> x);

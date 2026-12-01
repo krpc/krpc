@@ -373,6 +373,13 @@ namespace KRPC.Test.Service
         }
 
         [KRPCProcedure]
+        [KRPCNullable]
+        public static Tuple<int,IList<string>> EchoNullableTupleOfAList ([KRPCNullable] Tuple<int,IList<string>> t)
+        {
+            return Service.EchoNullableTupleOfAList (t);
+        }
+
+        [KRPCProcedure]
         public static IList<TestClass> EchoListOfObjects (IList<TestClass> l)
         {
             return Service.EchoListOfObjects (l);

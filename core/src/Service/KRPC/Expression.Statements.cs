@@ -19,40 +19,26 @@ namespace KRPC.Service.KRPC
         static LinqExpression BindReturns (Expression bodyExpression, out TypeSpec resultSpec)
         {
             LinqExpression body = bodyExpression;
-            var returns = new ReturnFinder ().Find (body);
-            // The common type of the returned values and the body's value. A body ending
-            // with a statement, such as an if and else that both return, has no value
-            var resultTypes = returns.Select (x => x.Key).ToList ();
+            // The type and spec of each returned value and of the body's value. A body
+            // ending with a statement, such as an if and else that both return, has no value
+            var results = new ReturnFinder ().Find (body).ToList ();
             if (body.Type != typeof (void))
-                resultTypes.Add (body.Type);
-            var type = resultTypes.Count == 0
-                ? typeof (void) : CommonType (resultTypes, "values a function returns");
-            resultSpec = null;
-            if (type != typeof (void)) {
-                var specs = returns.Select (x => x.Value).ToList ();
-                if (body.Type != typeof (void))
-                    specs.Add (bodyExpression.Spec);
-                foreach (var returned in specs) {
-                    var returnedSpec = TypeSpec.Create (type, returned);
-                    resultSpec = resultSpec == null ? returnedSpec : TypeSpec.Join (resultSpec, returnedSpec);
-                }
-            }
-            if (type == typeof (void)) {
-                var target = LinqExpression.Label ();
-                var bound = new MarkerRewriter (null, null, target).Visit (body);
+                results.Add (new KeyValuePair<System.Type, TypeSpec> (body.Type, bodyExpression.Spec));
+            var type = results.Count == 0 ? typeof (void)
+                : CommonType (results.Select (x => x.Key).ToList (), "values a function returns");
+            resultSpec = CommonSpec (results.Select (x => x.Value), type);
+            var target = LinqExpression.Label (type);
+            var bound = new MarkerRewriter (null, null, target).Visit (body);
+            if (type == typeof (void))
                 return LinqExpression.Block (bound, LinqExpression.Label (target));
-            } else {
-                var target = LinqExpression.Label (type);
-                var bound = new MarkerRewriter (null, null, target).Visit (body);
-                if (bound.Type != typeof (void))
-                    return LinqExpression.Label (target, Widen (bound, type));
-                // Reaching the end of a body ending with a statement is an error
-                var error = LinqExpression.New (
-                    typeof (InvalidOperationException).GetConstructor (new [] { typeof (string) }),
-                    LinqExpression.Constant ("The function ended without returning a value"));
-                return LinqExpression.Label (
-                    target, LinqExpression.Block (bound, LinqExpression.Throw (error, type)));
-            }
+            if (bound.Type != typeof (void))
+                return LinqExpression.Label (target, Widen (bound, type));
+            // Reaching the end of a body ending with a statement is an error
+            var error = LinqExpression.New (
+                typeof (InvalidOperationException).GetConstructor (new [] { typeof (string) }),
+                LinqExpression.Constant ("The function ended without returning a value"));
+            return LinqExpression.Label (
+                target, LinqExpression.Block (bound, LinqExpression.Throw (error, type)));
         }
 
         /// <summary>
@@ -77,11 +63,9 @@ namespace KRPC.Service.KRPC
 
             protected override LinqExpression VisitMethodCall (MethodCallExpression node)
             {
-                var method = node.Method;
-                if (method.DeclaringType == typeof (Expression) &&
-                    method.IsGenericMethod && method.Name == nameof (ReturnMarker))
+                if (IsReturnMarker (node.Method))
                     found.Add (new KeyValuePair<System.Type, TypeSpec> (
-                        method.GetGenericArguments () [0],
+                        node.Method.GetGenericArguments () [0],
                         (TypeSpec)((ConstantExpression)node.Arguments [1]).Value));
                 return base.VisitMethodCall (node);
             }
@@ -96,10 +80,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Variable (string name, Type type)
         {
-            if (ReferenceEquals (name, null))
-                throw new ArgumentNullException (nameof (name));
-            if (ReferenceEquals (type, null))
-                throw new ArgumentNullException (nameof (type));
             return new Expression (LinqExpression.Variable (type.InternalType, name), type.Spec);
         }
 
@@ -117,10 +97,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression StateVariable (string name, Expression initialValue)
         {
-            if (ReferenceEquals (name, null))
-                throw new ArgumentNullException (nameof (name));
-            if (ReferenceEquals (initialValue, null))
-                throw new ArgumentNullException (nameof (initialValue));
             if (initialValue.Type == typeof (void))
                 throw new ArgumentException ("The initial value of a state variable has no value");
             if (typeof (Delegate).IsAssignableFrom (initialValue.Type))
@@ -178,10 +154,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Assign (Expression variable, Expression value)
         {
-            if (ReferenceEquals (variable, null))
-                throw new ArgumentNullException (nameof (variable));
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
             var parameter = variable.internalExpression as ParameterExpression;
             var state = AsStateVariable (variable.internalExpression);
             if (parameter == null && state == null)
@@ -226,8 +198,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression BlockWithVariables (IList<Expression> variables, IList<Expression> statements)
         {
-            if (ReferenceEquals (variables, null))
-                throw new ArgumentNullException (nameof (variables));
             CheckStatements (statements);
             var variableNodes = variables.Select (x => AsVariable (
                 x, "Expected a variable, created with Variable")).ToArray ();
@@ -241,8 +211,6 @@ namespace KRPC.Service.KRPC
 
         static void CheckStatements (IList<Expression> statements)
         {
-            if (ReferenceEquals (statements, null))
-                throw new ArgumentNullException (nameof (statements));
             if (statements.Count == 0)
                 throw new ArgumentException ("A block must contain at least one statement");
             CheckNoNullElements (statements, "statements of a block");
@@ -281,8 +249,6 @@ namespace KRPC.Service.KRPC
 
         static LinqExpression BooleanCondition (Expression condition)
         {
-            if (ReferenceEquals (condition, null))
-                throw new ArgumentNullException (nameof (condition));
             var unwrapped = UnwrapNullable (condition, "The condition");
             if (unwrapped.Type != typeof (bool))
                 throw new ArgumentException ("The condition must evaluate to a boolean value");
@@ -295,8 +261,6 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression AsStatement (Expression statement)
         {
-            if (ReferenceEquals (statement, null))
-                throw new ArgumentNullException (nameof (statement));
             var expression = statement.internalExpression;
             if (expression.Type == typeof (void))
                 return expression;
@@ -307,21 +271,31 @@ namespace KRPC.Service.KRPC
         // jumps when the enclosing loop, switch or function is created. Expressions are
         // built from the innermost node outwards, so a marker binds to the nearest
         // enclosing construct. Check rejects an unbound marker, so none is evaluated
-        internal static void BreakMarker ()
+        static void BreakMarker ()
         {
         }
 
-        internal static void ContinueMarker ()
+        static void ContinueMarker ()
         {
         }
 
-        internal static T ReturnMarker<T> (T value, TypeSpec spec)
+        static T ReturnMarker<T> (T value, TypeSpec spec)
         {
             return value;
         }
 
-        internal static void ReturnVoidMarker ()
+        static void ReturnVoidMarker ()
         {
+        }
+
+        static readonly MethodInfo BreakMarkerMethod = Helper (nameof (BreakMarker));
+        static readonly MethodInfo ContinueMarkerMethod = Helper (nameof (ContinueMarker));
+        static readonly MethodInfo ReturnMarkerMethod = Helper (nameof (ReturnMarker));
+        static readonly MethodInfo ReturnVoidMarkerMethod = Helper (nameof (ReturnVoidMarker));
+
+        static bool IsReturnMarker (MethodInfo method)
+        {
+            return method.IsGenericMethod && method.GetGenericMethodDefinition () == ReturnMarkerMethod;
         }
 
         /// <summary>
@@ -330,8 +304,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Break ()
         {
-            return new Expression (LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (BreakMarker), BindingFlags.Static | BindingFlags.NonPublic)));
+            return new Expression (LinqExpression.Call (BreakMarkerMethod));
         }
 
         /// <summary>
@@ -340,8 +313,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Continue ()
         {
-            return new Expression (LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (ContinueMarker), BindingFlags.Static | BindingFlags.NonPublic)));
+            return new Expression (LinqExpression.Call (ContinueMarkerMethod));
         }
 
         /// <summary>
@@ -351,15 +323,11 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Return (Expression value)
         {
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
             if (value.Type == typeof (void))
                 throw new ArgumentException (
                     "A return statement must be given a value. Use ReturnNothing to " +
                     "return from a function that produces none.");
-            var method = typeof (Expression)
-                .GetMethod (nameof (ReturnMarker), BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (value.Type);
+            var method = ReturnMarkerMethod.MakeGenericMethod (value.Type);
             // The spec rides along as a constant, for the function to join into its result
             return new Expression (LinqExpression.Call (
                 method, value.internalExpression, LinqExpression.Constant (value.Spec)));
@@ -371,8 +339,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ReturnNothing ()
         {
-            return new Expression (LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (ReturnVoidMarker), BindingFlags.Static | BindingFlags.NonPublic)));
+            return new Expression (LinqExpression.Call (ReturnVoidMarkerMethod));
         }
 
         /// <summary>
@@ -400,21 +367,19 @@ namespace KRPC.Service.KRPC
             protected override LinqExpression VisitMethodCall (MethodCallExpression node)
             {
                 var method = node.Method;
-                if (method.DeclaringType == typeof (Expression)) {
-                    if (breakTarget != null && method.Name == nameof (BreakMarker))
-                        return LinqExpression.Break (breakTarget);
-                    if (continueTarget != null && method.Name == nameof (ContinueMarker))
-                        return LinqExpression.Continue (continueTarget);
-                    // The jump keeps the marker's type, so a return can stand where a value is expected
-                    if (returnTarget != null && method.IsGenericMethod && method.Name == nameof (ReturnMarker))
-                        return LinqExpression.Return (
-                            returnTarget, Widen (Visit (node.Arguments [0]), returnTarget.Type), node.Type);
-                    if (returnTarget != null && method.Name == nameof (ReturnVoidMarker)) {
-                        if (returnTarget.Type != typeof (void))
-                            throw new InvalidOperationException (
-                                "A return statement must have a value in a function that produces a value");
-                        return LinqExpression.Return (returnTarget, typeof (void));
-                    }
+                if (breakTarget != null && method == BreakMarkerMethod)
+                    return LinqExpression.Break (breakTarget);
+                if (continueTarget != null && method == ContinueMarkerMethod)
+                    return LinqExpression.Continue (continueTarget);
+                // The jump keeps the marker's type, so a return can stand where a value is expected
+                if (returnTarget != null && IsReturnMarker (method))
+                    return LinqExpression.Return (
+                        returnTarget, Widen (Visit (node.Arguments [0]), returnTarget.Type), node.Type);
+                if (returnTarget != null && method == ReturnVoidMarkerMethod) {
+                    if (returnTarget.Type != typeof (void))
+                        throw new InvalidOperationException (
+                            "A return statement must have a value in a function that produces a value");
+                    return LinqExpression.Return (returnTarget, typeof (void));
                 }
                 return base.VisitMethodCall (node);
             }
@@ -426,14 +391,12 @@ namespace KRPC.Service.KRPC
             protected override LinqExpression VisitMethodCall (MethodCallExpression node)
             {
                 var method = node.Method;
-                if (method.DeclaringType == typeof (Expression)) {
-                    if (method.Name == nameof (BreakMarker))
-                        throw new InvalidOperationException ("A break statement must be inside a loop or a switch");
-                    if (method.Name == nameof (ContinueMarker))
-                        throw new InvalidOperationException ("A continue statement must be inside a loop");
-                    if (method.Name == nameof (ReturnMarker) || method.Name == nameof (ReturnVoidMarker))
-                        throw new InvalidOperationException ("A return statement must be inside a function");
-                }
+                if (method == BreakMarkerMethod)
+                    throw new InvalidOperationException ("A break statement must be inside a loop or a switch");
+                if (method == ContinueMarkerMethod)
+                    throw new InvalidOperationException ("A continue statement must be inside a loop");
+                if (IsReturnMarker (method) || method == ReturnVoidMarkerMethod)
+                    throw new InvalidOperationException ("A return statement must be inside a function");
                 return base.VisitMethodCall (node);
             }
         }
@@ -473,9 +436,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ForEach (Expression variable, Expression collection, Expression body)
         {
-            collection = NotNullOperand (collection, nameof (collection), "The collection given to ForEach");
-            if (ReferenceEquals (variable, null))
-                throw new ArgumentNullException (nameof (variable));
+            collection = NotNullOperand (collection, "The collection given to ForEach");
             if (!(variable.internalExpression is ParameterExpression))
                 throw new ArgumentException ("The loop variable must be a local variable or function parameter");
             var valueType = GetEnumerableValueType (collection);
@@ -483,11 +444,8 @@ namespace KRPC.Service.KRPC
             var continueTarget = LinqExpression.Label ();
             var boundBody = new MarkerRewriter (breakTarget, continueTarget, null)
                 .Visit (AsStatement (body));
-            var elementSpec = ElementSpec (collection);
             Func<LinqExpression, LinqExpression> element = value => AssignedValue (
-                variable,
-                new Expression (value, elementSpec == null ? null : TypeSpec.Create (value.Type, elementSpec)),
-                "A value of the loop variable");
+                variable, ElementOf (value, collection), "A value of the loop variable");
             var listType = typeof (IList<>).MakeGenericType (valueType);
             if (listType.IsAssignableFrom (collection.Type))
                 return new Expression (ForEachIndex (
@@ -615,12 +573,6 @@ namespace KRPC.Service.KRPC
             string statement, Expression value, IList<IList<Expression>> cases, IList<Expression> bodies,
             out ParameterExpression variable, out int defaultCase)
         {
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
-            if (ReferenceEquals (cases, null))
-                throw new ArgumentNullException (nameof (cases));
-            if (ReferenceEquals (bodies, null))
-                throw new ArgumentNullException (nameof (bodies));
             CheckHasValue (value, "The value of a " + statement);
             if (cases.Count != bodies.Count)
                 throw new ArgumentException ("A " + statement + " must have one body for each case");

@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
+using KRPC.Utils;
 using LinqExpression = System.Linq.Expressions.Expression;
 
 namespace KRPC.Service.KRPC
@@ -56,14 +57,14 @@ namespace KRPC.Service.KRPC
                 if (binary != null) {
                     if (binary.Conversion != null)
                         throw Unsupported ("the conversion of a " + expression.NodeType + " node");
-                    Line (expression, MethodRepr (binary.Method));
+                    Line (expression, MemberRepr (binary.Method));
                     PrintNode (binary.Left, depth + 1);
                     PrintNode (binary.Right, depth + 1);
                     return;
                 }
                 var unary = expression as UnaryExpression;
                 if (unary != null) {
-                    Line (expression, MethodRepr (unary.Method));
+                    Line (expression, MemberRepr (unary.Method));
                     // A rethrow has no operand
                     if (unary.Operand != null)
                         PrintNode (unary.Operand, depth + 1);
@@ -81,8 +82,7 @@ namespace KRPC.Service.KRPC
                 }
                 var call = expression as MethodCallExpression;
                 if (call != null) {
-                    Line (expression, (call.Object == null ? "static " : string.Empty) +
-                        FormatType (call.Method.DeclaringType) + "." + call.Method.Name);
+                    Line (expression, (call.Object == null ? "static " : string.Empty) + MemberRepr (call.Method));
                     if (call.Object != null)
                         PrintNode (call.Object, depth + 1);
                     foreach (var argument in call.Arguments)
@@ -96,7 +96,7 @@ namespace KRPC.Service.KRPC
                 }
                 var member = expression as MemberExpression;
                 if (member != null) {
-                    Line (expression, FormatType (member.Member.DeclaringType) + "." + member.Member.Name);
+                    Line (expression, MemberRepr (member.Member));
                     if (member.Expression != null)
                         PrintNode (member.Expression, depth + 1);
                     return;
@@ -110,21 +110,7 @@ namespace KRPC.Service.KRPC
                 }
                 var memberInit = expression as MemberInitExpression;
                 if (memberInit != null) {
-                    Line (expression, string.Empty);
-                    PrintNode (memberInit.NewExpression, depth + 1);
-                    foreach (var binding in memberInit.Bindings) {
-                        var assignment = binding as MemberAssignment;
-                        if (assignment == null)
-                            throw Unsupported ("a " + binding.BindingType + " binding");
-                        result.Append (' ', (depth + 1) * 2);
-                        result.Append (binding.BindingType);
-                        result.Append (' ');
-                        result.Append (FormatType (binding.Member.DeclaringType));
-                        result.Append ('.');
-                        result.Append (binding.Member.Name);
-                        result.Append ('\n');
-                        PrintNode (assignment.Expression, depth + 2);
-                    }
+                    PrintMemberInit (memberInit, depth);
                     return;
                 }
                 var newArray = expression as NewArrayExpression;
@@ -193,35 +179,12 @@ namespace KRPC.Service.KRPC
                 }
                 var tryExpr = expression as TryExpression;
                 if (tryExpr != null) {
-                    if (tryExpr.Fault != null)
-                        throw Unsupported ("a fault block");
-                    if (tryExpr.Handlers.Any (handler => handler.Filter != null))
-                        throw Unsupported ("a catch filter");
-                    Line (expression, string.Empty);
-                    PrintNode (tryExpr.Body, depth + 1);
-                    foreach (var handler in tryExpr.Handlers) {
-                        result.Append (' ', (depth + 1) * 2);
-                        result.Append ("Catch<");
-                        result.Append (FormatType (handler.Test));
-                        result.Append ('>');
-                        if (handler.Variable != null) {
-                            result.Append (' ');
-                            result.Append (ParameterRepr (handler.Variable));
-                        }
-                        result.Append ('\n');
-                        PrintNode (handler.Body, depth + 2);
-                    }
-                    if (tryExpr.Finally != null) {
-                        result.Append (' ', (depth + 1) * 2);
-                        result.Append ("Finally\n");
-                        PrintNode (tryExpr.Finally, depth + 2);
-                    }
+                    PrintTry (tryExpr, depth);
                     return;
                 }
                 var index = expression as IndexExpression;
                 if (index != null) {
-                    Line (expression, index.Indexer == null ? string.Empty :
-                        FormatType (index.Indexer.DeclaringType) + "." + index.Indexer.Name);
+                    Line (expression, MemberRepr (index.Indexer));
                     PrintNode (index.Object, depth + 1);
                     foreach (var argument in index.Arguments)
                         PrintNode (argument, depth + 1);
@@ -235,14 +198,55 @@ namespace KRPC.Service.KRPC
                 throw Unsupported ("a " + expression.NodeType + " node");
             }
 
+            void PrintMemberInit (MemberInitExpression memberInit, int depth)
+            {
+                Line (memberInit, string.Empty);
+                PrintNode (memberInit.NewExpression, depth + 1);
+                foreach (var binding in memberInit.Bindings) {
+                    var assignment = binding as MemberAssignment;
+                    if (assignment == null)
+                        throw Unsupported ("a " + binding.BindingType + " binding");
+                    SubLine (depth + 1, binding.BindingType + " " + MemberRepr (binding.Member));
+                    PrintNode (assignment.Expression, depth + 2);
+                }
+            }
+
+            void PrintTry (TryExpression tryExpr, int depth)
+            {
+                if (tryExpr.Fault != null)
+                    throw Unsupported ("a fault block");
+                if (tryExpr.Handlers.Any (handler => handler.Filter != null))
+                    throw Unsupported ("a catch filter");
+                Line (tryExpr, string.Empty);
+                PrintNode (tryExpr.Body, depth + 1);
+                foreach (var handler in tryExpr.Handlers) {
+                    SubLine (depth + 1, "Catch<" + FormatType (handler.Test) + ">" +
+                        (handler.Variable == null ? string.Empty : " " + ParameterRepr (handler.Variable)));
+                    PrintNode (handler.Body, depth + 2);
+                }
+                if (tryExpr.Finally != null) {
+                    SubLine (depth + 1, "Finally");
+                    PrintNode (tryExpr.Finally, depth + 2);
+                }
+            }
+
             static System.NotSupportedException Unsupported (string part)
             {
                 return new System.NotSupportedException ("No rendering for " + part);
             }
 
-            static string MethodRepr (System.Reflection.MethodInfo method)
+            // A member named with its declaring type, or empty for no member
+            static string MemberRepr (System.Reflection.MemberInfo member)
             {
-                return method == null ? string.Empty : FormatType (method.DeclaringType) + "." + method.Name;
+                return member == null ? string.Empty : FormatType (member.DeclaringType) + "." + member.Name;
+            }
+
+            // A line of a node's own structure, such as a catch block, that is not a node
+            void SubLine (int depth, string text)
+            {
+                result.Append (' ', depth * 2);
+                result.Append (text);
+                result.Append ('\n');
             }
 
             void Line (LinqExpression expression, string detail)
@@ -260,32 +264,24 @@ namespace KRPC.Service.KRPC
 
             string ParameterRepr (ParameterExpression parameter)
             {
-                int id;
-                if (!parameterIds.TryGetValue (parameter, out id)) {
-                    id = parameterIds.Count;
-                    parameterIds [parameter] = id;
-                }
-                return NameRepr (parameter.Name ?? "param") + "#" + id;
+                return NameRepr (parameter.Name ?? "param") + "#" + IdOf (parameterIds, parameter);
             }
 
             string StateRepr (Expression.IStateBox state)
             {
-                int id;
-                if (!stateIds.TryGetValue (state, out id)) {
-                    id = stateIds.Count;
-                    stateIds [state] = id;
-                }
-                return NameRepr (state.Name) + "#" + id;
+                return NameRepr (state.Name) + "#" + IdOf (stateIds, state);
             }
 
             string LabelRepr (LabelTarget target)
             {
-                int id;
-                if (!labelIds.TryGetValue (target, out id)) {
-                    id = labelIds.Count;
-                    labelIds [target] = id;
-                }
-                return NameRepr (string.IsNullOrEmpty (target.Name) ? "label" : target.Name) + "#" + id;
+                return NameRepr (string.IsNullOrEmpty (target.Name) ? "label" : target.Name) + "#" +
+                    IdOf (labelIds, target);
+            }
+
+            // Numbers the keys in order of first appearance
+            static int IdOf<T> (Dictionary<T, int> ids, T key)
+            {
+                return ids.GetOrAdd (key, x => ids.Count);
             }
 
             // A name that is not an identifier is quoted, so a dump reads one way
@@ -320,9 +316,10 @@ namespace KRPC.Service.KRPC
                 var bytes = value as byte[];
                 if (bytes != null)
                     return "0x" + BitConverter.ToString (bytes).Replace ("-", string.Empty);
-                if (value.GetType ().IsEnum) {
+                var valueType = value.GetType ();
+                if (valueType.IsEnum) {
                     // A flags combination formats as a comma separated list of names
-                    var enumType = FormatType (value.GetType ());
+                    var enumType = FormatType (valueType);
                     var names = value.ToString ().Split (new [] { ", " }, StringSplitOptions.None);
                     return string.Join (" | ", names.Select (name => enumType + "." + name).ToArray ());
                 }
@@ -335,7 +332,6 @@ namespace KRPC.Service.KRPC
                 var spec = value as TypeSpec;
                 if (spec != null)
                     return SpecRepr (spec);
-                var valueType = value.GetType ();
                 var dictionary = value as IDictionary;
                 if (dictionary != null) {
                     var entries = new List<string> ();
@@ -349,10 +345,8 @@ namespace KRPC.Service.KRPC
                 if (list != null)
                     return "[" + ValuesRepr (list) + "]";
                 if (TypeUtils.IsATupleCollectionType (valueType))
-                    return "(" + string.Join (", ", valueType.GetProperties ()
-                        .Where (x => x.Name.StartsWith ("Item", StringComparison.Ordinal))
-                        .OrderBy (x => x.Name, StringComparer.Ordinal)
-                        .Select (x => ConstantRepr (x.GetValue (value, null))).ToArray ()) + ")";
+                    return "(" + string.Join (", ", Enumerable.Range (0, valueType.GetGenericArguments ().Length)
+                        .Select (i => ConstantRepr (TypeUtils.TupleItem (value, i))).ToArray ()) + ")";
                 if (TypeUtils.IsAStructType (valueType))
                     return FormatType (valueType) + " {" + string.Join (", ", TypeUtils.GetStructFields (valueType)
                         .Select (x => x.Name + " = " + ConstantRepr (x.GetValue (value, null))).ToArray ()) + "}";

@@ -489,17 +489,6 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
-        public void CreateDictionaryNamesTheNullArgument ()
-        {
-            var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (
-                () => Expression.CreateDictionary (null, new List<Expression> { Expression.ConstantInt (1) }));
-            Assert.AreEqual ("keys", exn.Message);
-            exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (
-                () => Expression.CreateDictionary (new List<Expression> { Expression.ConstantInt (1) }, null));
-            Assert.AreEqual ("values", exn.Message);
-        }
-
-        [Test]
         public void CreateDictionaryChecksTheKeyType ()
         {
             Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (

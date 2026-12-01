@@ -208,25 +208,23 @@ namespace KRPC.Test.Service.KRPC
                     }
                     Assert.IsNotNull (found, "No valid arguments found for " + method.Name);
                 }
-                Func<int, object, string, string> check = (index, value, variant) => {
+                Func<int, object, string> check = (index, value) => {
                     var args = found.Select (Realize).ToArray ();
                     args [index] = value;
                     var thrown = Attempt (method, args, evaluate);
-                    if (thrown == null)
-                        return variant == "null" && !parameters [index].IsDefined (typeof (KRPCNullableAttribute))
-                            ? "accepted a null" : null;
-                    return thrown.GetType ().Namespace == typeof (Expression).Namespace
+                    return thrown == null || thrown.GetType ().Namespace == typeof (Expression).Namespace
                         ? null : thrown.GetType () + ": " + thrown.Message;
                 };
                 for (int i = 0; i < parameters.Length; i++) {
                     var results = new List<Tuple<string, string>> ();
-                    if (!parameters [i].ParameterType.IsValueType)
-                        results.Add (System.Tuple.Create ("null", check (i, null, "null")));
+                    // Services.CheckArgument throws for a null given to any other parameter
+                    if (parameters [i].IsDefined (typeof (KRPCNullableAttribute)))
+                        results.Add (System.Tuple.Create ("null", check (i, null)));
                     var sample = found [i] as Sample;
                     if (sample != null && sample.NullOf != null)
-                        results.Add (System.Tuple.Create ("a null " + sample.Name, check (i, sample.NullOf (), "value")));
+                        results.Add (System.Tuple.Create ("a null " + sample.Name, check (i, sample.NullOf ())));
                     if (sample != null && sample.Nested != null)
-                        results.Add (System.Tuple.Create ("a nested null", check (i, sample.Nested (), "value")));
+                        results.Add (System.Tuple.Create ("a nested null", check (i, sample.Nested ())));
                     failures.AddRange (results.Where (x => x.Item2 != null).Select (
                         x => method.Name + " given " + x.Item1 + " for " + parameters [i].Name + ": " + x.Item2));
                 }

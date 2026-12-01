@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Specialized;
 using System.Globalization;
 
@@ -57,33 +56,15 @@ namespace KRPC.Service.Scanner
         // enumeration for any other number
         static void CheckEnumerationValues (object value, TypeSpec spec, string location)
         {
-            if (value == null)
-                return;
-            switch (spec.Kind) {
-            case TypeKind.Enum:
-                if (!Enumerations.IsValid (spec.Type, Convert.ToInt32 (value, CultureInfo.InvariantCulture)))
-                    throw new ServiceException (
-                        "The default value of " + location + " holds " +
-                        Convert.ToInt64 (value, CultureInfo.InvariantCulture).ToString (CultureInfo.InvariantCulture) +
-                        ", which is not a value of the enumeration " + spec.Type.Name);
-                break;
-            case TypeKind.List:
-            case TypeKind.Set:
-                foreach (var item in (IEnumerable)value)
-                    CheckEnumerationValues (item, spec.Types [0], location);
-                break;
-            case TypeKind.Dictionary:
-                foreach (DictionaryEntry entry in (IDictionary)value) {
-                    CheckEnumerationValues (entry.Key, spec.Types [0], location);
-                    CheckEnumerationValues (entry.Value, spec.Types [1], location);
-                }
-                break;
-            case TypeKind.Tuple:
-                for (int i = 0; i < spec.Types.Count; i++)
-                    CheckEnumerationValues (value.GetType ().GetProperty ("Item" + (i + 1)).GetValue (value, null),
-                        spec.Types [i], location);
-                break;
-            }
+            spec.VisitValues (value, location, (item, itemSpec, itemLocation) => {
+                if (item == null || itemSpec.Kind != TypeKind.Enum ||
+                    Enumerations.IsValid (itemSpec.Type, Convert.ToInt32 (item, CultureInfo.InvariantCulture)))
+                    return;
+                throw new ServiceException (
+                    "The default value of " + itemLocation + " holds " +
+                    Convert.ToInt64 (item, CultureInfo.InvariantCulture).ToString (CultureInfo.InvariantCulture) +
+                    ", which is not a value of the enumeration " + itemSpec.Type.Name);
+            });
         }
 
         /// <summary>

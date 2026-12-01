@@ -7,6 +7,7 @@ using System.Linq.Expressions;
 using System.Reflection;
 using KRPC.Service.Attributes;
 using KRPC.Service.Messages;
+using KRPC.Utils;
 using LinqExpression = System.Linq.Expressions.Expression;
 
 namespace KRPC.Service.KRPC
@@ -30,12 +31,7 @@ namespace KRPC.Service.KRPC
         Func<object[], object> compiled;
         bool isChecked;
 
-        internal Expression(LinqExpression expression)
-        {
-            internalExpression = expression;
-        }
-
-        internal Expression (LinqExpression expression, TypeSpec valueSpec)
+        internal Expression (LinqExpression expression, TypeSpec valueSpec = null)
         {
             internalExpression = expression;
             spec = valueSpec;
@@ -79,71 +75,27 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// The spec of a value converted to the given type, nullable where the value is and
-        /// the type can hold a null.
-        /// </summary>
-        static TypeSpec SpecAs (Expression value, System.Type type)
-        {
-            return value.Spec == null ? TypeSpec.Create (type) : TypeSpec.Create (type, value.Spec);
-        }
-
-        /// <summary>
-        /// A spec for the given type, with the given specs for the values it contains. A
-        /// null leaves that position as the type declares it.
-        /// </summary>
-        static TypeSpec SpecWith (System.Type type, params TypeSpec[] containedTypes)
-        {
-            var plain = TypeSpec.Create (type);
-            if (plain.Types.Count != containedTypes.Length)
-                return plain;
-            var types = new TypeSpec [containedTypes.Length];
-            for (int i = 0; i < types.Length; i++) {
-                var position = plain.Types [i].DeclaredType;
-                types [i] = containedTypes [i] == null
-                    ? plain.Types [i] : TypeSpec.Create (position, containedTypes [i]);
-            }
-            return TypeSpec.Create (type, plain.Nullable, types);
-        }
-
-        /// <summary>
-        /// The spec of the values a list, set or sequence holds, or of the values of a
-        /// dictionary.
-        /// </summary>
-        static TypeSpec ElementSpec (Expression collection)
-        {
-            var types = collection.Spec.Types;
-            if (types.Count > 0)
-                return types [types.Count - 1];
-            var arguments = collection.Type.IsGenericType ? collection.Type.GetGenericArguments () : null;
-            return arguments == null ? null : TypeSpec.Create (arguments [arguments.Length - 1]);
-        }
-
-        /// <summary>
         /// Check a value at a position that cannot hold null, where the value can. A
         /// nullable value type has already been converted to the value it holds, which
         /// throws for a null. Position describes where the value is going, for the error.
         /// </summary>
         static LinqExpression CheckNulls (
-            LinqExpression value, TypeSpec valueSpec, TypeSpec target, string position,
-            bool topLevel = true)
+            LinqExpression value, TypeSpec valueSpec, TypeSpec target, string position)
         {
             if (valueSpec == null || target == null)
                 return value;
-            var atTop = topLevel && valueSpec.Nullable && !target.Nullable && !value.Type.IsValueType;
-            var nested = !ContainedNoMoreNullable (valueSpec, target);
+            var atTop = valueSpec.Nullable && !target.Nullable && !value.Type.IsValueType;
+            var nested = !valueSpec.ContainsNoMoreNullableThan (target);
             if (nested && target.Kind == TypeKind.Unknown && TypeSpec.SequenceElementType (value.Type) != null)
                 return SequenceWithNoNulls (value, target, position);
             if (nested)
                 return LinqExpression.Call (
-                    typeof (Expression).GetMethod (nameof (NoNulls), BindingFlags.Static | BindingFlags.NonPublic)
-                        .MakeGenericMethod (value.Type),
-                    value, LinqExpression.Constant (topLevel ? target : target.WithNullable (true)),
+                    Helper (nameof (NoNulls), value.Type),
+                    value, LinqExpression.Constant (target),
                     LinqExpression.Constant (position));
             if (atTop)
                 return LinqExpression.Call (
-                    typeof (Expression).GetMethod (nameof (NotNull), BindingFlags.Static | BindingFlags.NonPublic)
-                        .MakeGenericMethod (value.Type),
-                    value, LinqExpression.Constant (position));
+                    Helper (nameof (NotNull), value.Type), value, LinqExpression.Constant (position));
             return value;
         }
 
@@ -154,10 +106,19 @@ namespace KRPC.Service.KRPC
             var element = TypeSpec.SequenceElementType (value.Type);
             var x = LinqExpression.Parameter (element, "x");
             var check = LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (NoNulls), BindingFlags.Static | BindingFlags.NonPublic)
-                    .MakeGenericMethod (element),
+                Helper (nameof (NoNulls), element),
                 x, LinqExpression.Constant (target.Types [0]), LinqExpression.Constant (position));
             return LinqExpression.Call (SelectMethod (element, element), value, LinqExpression.Lambda (check, x));
+        }
+
+        /// <summary>
+        /// A static method of this class, called by the compiled expression trees, with its
+        /// type arguments when it is generic.
+        /// </summary>
+        static MethodInfo Helper (string name, params System.Type[] typeArguments)
+        {
+            var method = typeof (Expression).GetMethod (name, BindingFlags.Static | BindingFlags.NonPublic);
+            return typeArguments.Length == 0 ? method : method.MakeGenericMethod (typeArguments);
         }
 
         // Enumerable.Select over a sequence, with a function of each value
@@ -168,71 +129,33 @@ namespace KRPC.Service.KRPC
                 .MakeGenericMethod (source, result);
         }
 
-        static bool ContainedNoMoreNullable (TypeSpec valueSpec, TypeSpec target)
-        {
-            if (valueSpec.Types.Count != target.Types.Count)
-                return true;
-            for (int i = 0; i < valueSpec.Types.Count; i++) {
-                if (!valueSpec.Types [i].IsNoMoreNullableThan (target.Types [i]))
-                    return false;
-            }
-            return true;
-        }
-
-        /// <summary>
-        /// Convert a value to the type of a position, as <see cref="ConvertElement"/> does,
-        /// and check it holds no null the position cannot.
-        /// </summary>
-        static LinqExpression ConvertTo (Expression value, TypeSpec target, string position)
-        {
-            var converted = ConvertElement (value, target.DeclaredType, position);
-            return CheckNulls (converted, SpecAs (value, converted.Type), target, position);
-        }
-
-        internal static T NotNull<T> (T value, string position) where T : class
+        static T NotNull<T> (T value, string position) where T : class
         {
             if (value == null)
-                throw new NullReferenceException (position + " is null, which its type does not allow");
+                throw new NullReferenceException (NullNotAllowedMessage (position));
             return value;
         }
 
-        internal static T NoNulls<T> (T value, TypeSpec target, string position)
+        static string NullNotAllowedMessage (string position)
         {
-            CheckNoNulls (value, target, position);
-            return value;
+            return position + " is null, which its type does not allow";
         }
 
-        static void CheckNoNulls (object value, TypeSpec target, string position)
+        static T NoNulls<T> (T value, TypeSpec target, string position)
         {
-            if (value == null) {
-                if (!target.Nullable)
+            target.VisitValues (value, position, (item, itemSpec, itemPosition) => {
+                if (item == null && !itemSpec.Nullable)
                     throw new NullReferenceException (
-                        position + " holds a null where its type does not allow one");
-                return;
-            }
-            switch (target.Kind) {
-            case TypeKind.List:
-            case TypeKind.Set:
-                foreach (var item in (IEnumerable)value)
-                    CheckNoNulls (item, target.Types [0], position);
-                break;
-            case TypeKind.Dictionary:
-                foreach (DictionaryEntry entry in (IDictionary)value)
-                    CheckNoNulls (entry.Value, target.Types [1], position);
-                break;
-            case TypeKind.Tuple:
-                for (int i = 0; i < target.Types.Count; i++)
-                    CheckNoNulls (value.GetType ().GetProperty ("Item" + (i + 1)).GetValue (value, null),
-                        target.Types [i], position);
-                break;
-            }
+                        itemPosition + " holds a null where its type does not allow one");
+            });
+            return value;
         }
 
         /// <summary>
         /// Reported when a procedure called by a function pauses execution to
         /// resume on a later tick.
         /// </summary>
-        internal const string YieldedMessage =
+        const string YieldedMessage =
             "A procedure called by the function paused execution, to resume on a " +
             "later tick. A function is evaluated within a single tick, so a " +
             "procedure that does this cannot be called from one.";
@@ -350,8 +273,7 @@ namespace KRPC.Service.KRPC
                 if (arguments [i] == null) {
                     if (!spec.Nullable)
                         throw new ArgumentException (
-                            "The argument for parameter " + parameters [i].Name +
-                            " is null, which its type does not allow");
+                            NullNotAllowedMessage ("The argument for parameter " + parameters [i].Name));
                     continue;
                 }
                 // An unknown object or a short tuple fails to decode, and an object of the
@@ -396,7 +318,7 @@ namespace KRPC.Service.KRPC
         [KRPCProperty]
         public Type ReturnType {
             get {
-                GetValidReturnType ();
+                CheckValidReturnType ();
                 return new Type (FunctionSpec);
             }
         }
@@ -428,9 +350,10 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// The expression's type, checked to be a type that can be sent to a client.
+        /// Throws an exception if the expression has no value, or a value of a type that
+        /// cannot be sent to a client.
         /// </summary>
-        internal System.Type GetValidReturnType ()
+        internal void CheckValidReturnType ()
         {
             var type = ResultType;
             if (type == typeof (void))
@@ -447,7 +370,6 @@ namespace KRPC.Service.KRPC
                     "The function evaluates to a value of type " + type + ", " +
                     "which cannot be sent to a client. If the value is a lazily " +
                     "evaluated collection, use ToList or ToSet to convert it.");
-            return type;
         }
 
         /// <summary>
@@ -534,13 +456,9 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static Expression Constant (System.Type type, object value)
         {
-            var key = Tuple.Create (type, KeyOfConstant (value));
-            Expression constant;
-            if (!constants.TryGetValue (key, out constant)) {
-                constant = new Expression (LinqExpression.Constant (value, type));
-                constants [key] = constant;
-            }
-            return constant;
+            return constants.GetOrAdd (
+                Tuple.Create (type, KeyOfConstant (value)),
+                x => new Expression (LinqExpression.Constant (value, type)));
         }
 
         /// <summary>
@@ -572,69 +490,40 @@ namespace KRPC.Service.KRPC
             nullConstants.Clear ();
         }
 
-        static bool IsNumericType (System.Type type)
+        static ConstantExpression NumberConstant (int value, System.Type type)
         {
-            return
-                type == typeof (double) ||
-                type == typeof (float) ||
-                type == typeof (int) ||
-                type == typeof (long) ||
-                type == typeof (uint) ||
-                type == typeof (ulong);
+            return LinqExpression.Constant (Convert.ChangeType (value, type, CultureInfo.InvariantCulture), type);
         }
 
         /// <summary>
-        /// The common type both operands are implicitly convertible to, following C#'s
-        /// binary numeric promotion rules.
+        /// The operands of a binary operation, as <see cref="Operands"/> gives them, converted
+        /// to a common numeric type when they are numeric operands of differing types.
         /// </summary>
-        static System.Type CommonNumericType (System.Type type0, System.Type type1)
+        static void PromoteOperands (
+            Expression arg0, Expression arg1, string name, out LinqExpression left, out LinqExpression right)
         {
-            var common = FindCommonNumericType (type0, type1);
-            if (common == null)
-                throw new InvalidOperationException (
-                    "No implicit conversion between " + type0 + " and " + type1 + ". " +
-                    "Use a cast to convert one of the operands.");
-            return common;
+            Operands (arg0, arg1, name, out left, out right);
+            PromoteNumbers (ref left, ref right);
         }
 
         /// <summary>
-        /// The common type both operands are implicitly convertible to, or null when
-        /// there is none. An unsigned 64 bit integer has no common type with a signed
-        /// integer.
+        /// The operands of a binary operation, each unwrapped as <see cref="UnwrapNullable"/>
+        /// does. Name is the operation, for the error.
         /// </summary>
-        static System.Type FindCommonNumericType (System.Type type0, System.Type type1)
+        static void Operands (
+            Expression arg0, Expression arg1, string name, out LinqExpression left, out LinqExpression right)
         {
-            return FindCommonNumericType (new [] { type0, type1 });
+            left = UnwrapNullable (arg0, "The first operand of " + name);
+            right = UnwrapNullable (arg1, "The second operand of " + name);
         }
 
         /// <summary>
-        /// The narrowest numeric type that every one of a set of numeric types widens to,
-        /// or null when there is none. For two types it is C#'s binary numeric promotion.
+        /// The operand of a unary operation, unwrapped as <see cref="UnwrapNullable"/> does.
+        /// Name is the operation, for the error.
         /// </summary>
-        static System.Type FindCommonNumericType (ICollection<System.Type> types)
+        static LinqExpression Operand (Expression arg, string name)
         {
-            if (types.Contains (typeof (double)))
-                return typeof (double);
-            if (types.Contains (typeof (float)))
-                return typeof (float);
-            if (types.Contains (typeof (ulong)))
-                return types.All (x => x == typeof (uint) || x == typeof (ulong)) ? typeof (ulong) : null;
-            if (types.Contains (typeof (long)) || (types.Contains (typeof (uint)) && types.Contains (typeof (int))))
-                return typeof (long);
-            if (types.Contains (typeof (uint)))
-                return typeof (uint);
-            return typeof (int);
-        }
-
-        /// <summary>
-        /// Convert the operands of a binary operation to a common numeric type,
-        /// when they are numeric operands of differing types.
-        /// </summary>
-        static void PromoteOperands (ref LinqExpression arg0, ref LinqExpression arg1, string name)
-        {
-            arg0 = UnwrapNullable (arg0, "The first operand of " + name);
-            arg1 = UnwrapNullable (arg1, "The second operand of " + name);
-            PromoteNumbers (ref arg0, ref arg1);
+            return UnwrapNullable (arg, "The operand of " + name);
         }
 
         static void PromoteNumbers (ref LinqExpression arg0, ref LinqExpression arg1)
@@ -651,22 +540,12 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// The type of the value a nullable value type holds, or null for any other type.
-        /// </summary>
-        static System.Type NullableValueType (System.Type type)
-        {
-            return Nullable.GetUnderlyingType (type);
-        }
-
-        /// <summary>
         /// Convert the operands to a common numeric type, keeping a null when either
         /// is a nullable value type. Used where a null operand has a meaning: equality
         /// and the branches of a conditional.
         /// </summary>
         static void PromoteNullableOperands (ref LinqExpression arg0, ref LinqExpression arg1)
         {
-            if (arg0 == null || arg1 == null)
-                return;
             var underlying0 = NullableValueType (arg0.Type);
             var underlying1 = NullableValueType (arg1.Type);
             if (underlying0 == null && underlying1 == null) {
@@ -696,31 +575,24 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression UnwrapNullable (LinqExpression expression, string position)
         {
-            if (expression == null)
-                return null;
             var underlying = NullableValueType (expression.Type);
             if (underlying == null)
                 return expression;
             return LinqExpression.Call (
-                typeof (Expression).GetMethod (nameof (NotNullValue), BindingFlags.Static | BindingFlags.NonPublic)
-                    .MakeGenericMethod (underlying),
-                expression, LinqExpression.Constant (position));
+                Helper (nameof (NotNullValue), underlying), expression, LinqExpression.Constant (position));
         }
 
-        internal static T NotNullValue<T> (T? value, string position) where T : struct
+        static T NotNullValue<T> (T? value, string position) where T : struct
         {
             if (!value.HasValue)
-                throw new NullReferenceException (position + " is null, which its type does not allow");
+                throw new NullReferenceException (NullNotAllowedMessage (position));
             return value.Value;
         }
 
         static Expression NumericBinaryOp (
             Func<LinqExpression, LinqExpression, LinqExpression> op, Expression arg0, Expression arg1, string name)
         {
-            CheckOperands (arg0, arg1);
-            LinqExpression left = arg0;
-            LinqExpression right = arg1;
-            PromoteOperands (ref left, ref right, name);
+            PromoteOperands (arg0, arg1, name, out var left, out var right);
             return new Expression (op (left, right));
         }
 
@@ -728,10 +600,7 @@ namespace KRPC.Service.KRPC
         static Expression BitwiseBinaryOp (
             Func<LinqExpression, LinqExpression, LinqExpression> op, Expression arg0, Expression arg1, string name)
         {
-            CheckOperands (arg0, arg1);
-            LinqExpression left = arg0;
-            LinqExpression right = arg1;
-            PromoteOperands (ref left, ref right, name);
+            PromoteOperands (arg0, arg1, name, out var left, out var right);
             var type = left.Type;
             if (type == right.Type && type.IsEnum && Enumerations.IsFlags (type))
                 return new Expression (LinqExpression.Convert (
@@ -742,19 +611,10 @@ namespace KRPC.Service.KRPC
 
         static Expression NullableBinaryOp (Func<LinqExpression, LinqExpression, LinqExpression> op, Expression arg0, Expression arg1)
         {
-            CheckOperands (arg0, arg1);
             LinqExpression left = arg0;
             LinqExpression right = arg1;
             PromoteNullableOperands (ref left, ref right);
             return new Expression (op (left, right));
-        }
-
-        static void CheckOperands (Expression arg0, Expression arg1)
-        {
-            if (ReferenceEquals (arg0, null))
-                throw new ArgumentNullException (nameof (arg0));
-            if (ReferenceEquals (arg1, null))
-                throw new ArgumentNullException (nameof (arg1));
         }
 
         /// <summary>
@@ -844,8 +704,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ConstantBytes (byte[] value)
         {
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
             return Constant (typeof (byte[]), value);
         }
 
@@ -896,15 +754,9 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ConstantNull (Type type)
         {
-            if (ReferenceEquals (type, null))
-                throw new ArgumentNullException (nameof (type));
-            var spec = type.Spec.WithNullable (true);
-            Expression constant;
-            if (!nullConstants.TryGetValue (spec, out constant)) {
-                constant = new Expression (LinqExpression.Constant (null, spec.DeclaredType), spec);
-                nullConstants [spec] = constant;
-            }
-            return constant;
+            return nullConstants.GetOrAdd (
+                type.Spec.WithNullable (true),
+                x => new Expression (LinqExpression.Constant (null, x.DeclaredType), x));
         }
 
         /// <summary>
@@ -951,8 +803,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression IsNull (Expression value)
         {
-            if (ReferenceEquals (value, null))
-                throw new ArgumentNullException (nameof (value));
             var type = value.Type;
             if (type == typeof (void) || !value.Spec.Nullable)
                 throw new InvalidOperationException ("A value of type " + type + " cannot be null");
@@ -993,9 +843,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CallWithArguments (ProcedureCall call, IDictionary<int, Expression> args)
         {
-            if (ReferenceEquals (args, null))
-                throw new ArgumentNullException (nameof (args));
-            if (!ReferenceEquals (call, null) && call.Arguments.Count > 0)
+            if (call.Arguments.Count > 0)
                 throw new ArgumentException (
                     "The call to " + call.Service + "." + call.Procedure + " carries arguments. " +
                     "CallWithArguments takes a call template, with each argument given as an expression.");
@@ -1004,108 +852,21 @@ namespace KRPC.Service.KRPC
 
         static Expression BuildCall (ProcedureCall call, IDictionary<int, Expression> args)
         {
-            if (ReferenceEquals (call, null))
-                throw new ArgumentNullException (nameof (call));
-            var services = Services.Instance;
-            var procedure = services.GetProcedureSignature(call);
-            // The KRPC service builds and runs functions, and manages the client's streams
-            if (services.GetServiceSignature (call).Name == "KRPC")
-                throw new InvalidOperationException (
-                    "A function cannot call " + procedure.FullyQualifiedName +
-                    ", as procedures of the KRPC service cannot be called from a function");
-            // Creating an event or a stream adds a stream to the client, and a function
-            // can be evaluated while the server iterates over the client's streams
-            if (procedure.HasReturnType &&
-                (procedure.ReturnSpec.Kind == TypeKind.Stream || procedure.ReturnSpec.Kind == TypeKind.Event))
-                throw new InvalidOperationException (
-                    "A function cannot call " + procedure.FullyQualifiedName +
-                    ", as it returns a value of type " + procedure.ReturnSpec.Type.Name +
-                    ", which adds a stream to the client");
-            if (procedure.HasReturnType && TypeUtils.IsAMessageType (procedure.ReturnSpec.Type))
-                throw new InvalidOperationException (
-                    "A function cannot call " + procedure.FullyQualifiedName +
-                    ", as it returns a protocol buffer message of type " + procedure.ReturnSpec.Type.Name);
-
-            var parameters = procedure.Parameters;
-            var numParameters = parameters.Count;
-            var suppliedValues = new object [numParameters];
-            var isSupplied = new bool [numParameters];
-            foreach (var argument in call.Arguments) {
-                suppliedValues [argument.Position] = argument.Value;
-                isSupplied [argument.Position] = true;
-            }
-
-            if (args != null) {
-                foreach (var position in args.Keys) {
-                    if (position < 0 || position >= numParameters)
-                        throw new ArgumentException (
-                            "Argument position " + position + " out of range" +
-                            " for " + procedure.FullyQualifiedName);
-                }
-            }
-
-            // For each parameter, the argument is either an expression or a
-            // constant value known when the expression is created
-            var constValues = new object [numParameters];
-            var exprValues = new LinqExpression [numParameters];
-            for (int i = 0; i < numParameters; i++) {
-                var parameter = parameters [i];
-                Expression argument;
-                if (args != null && args.TryGetValue (i, out argument) &&
-                    !ReferenceEquals (argument, null)) {
-                    // A null constant for a parameter that cannot be null fails when the function is built
-                    var constant = ((LinqExpression)argument) as ConstantExpression;
-                    if (constant != null && constant.Value == null)
-                        CheckArgumentValue (procedure, parameter, null);
-                    var converted = ConvertArgumentExpression (argument, parameter, procedure, i);
-                    converted = CheckNulls (
-                        converted, SpecAs (argument, converted.Type), parameter.Spec,
-                        "The argument for parameter " + parameter.Name + " of " +
-                        procedure.FullyQualifiedName, false);
-                    exprValues [i] = CheckNotNull (converted, parameter, procedure, i);
-                } else if (isSupplied [i]) {
-                    CheckArgumentValue (procedure, parameter, suppliedValues [i]);
-                    constValues [i] = suppliedValues [i];
-                } else if (parameter.HasDefaultValue) {
-                    constValues [i] = parameter.DefaultValue;
-                } else {
-                    throw new ArgumentException (
-                        "Argument not specified for parameter " + parameter.Name +
-                        " in " + procedure.FullyQualifiedName);
-                }
-            }
+            var procedure = CallableProcedure (call);
+            var values = Arguments (call, args, procedure);
+            var hasInstance = procedure.Handler.HasInstance;
+            var instanceExpr = hasInstance ? values [0] : null;
+            var arguments = hasInstance ? values.Skip (1).ToArray () : values;
 
             // Invoke the procedure's method directly, with typed arguments, so the
             // arguments stay unboxed and the JIT can inline the method. The game
             // scene and null return value checks match those made for ordinary RPCs
-            var hasInstance = procedure.Handler.HasInstance;
-            var method = procedure.Handler.Method;
-            var firstArgument = hasInstance ? 1 : 0;
-            var methodParameters = method.GetParameters ();
-            var arguments = new LinqExpression [numParameters - firstArgument];
-            for (int i = firstArgument; i < numParameters; i++) {
-                // A nullable value-type parameter is declared as its underlying type T,
-                // so build the argument as the method's own Nullable<T> parameter type
-                var parameterType = methodParameters [i - firstArgument].ParameterType;
-                var expr = exprValues [i];
-                if (expr == null)
-                    arguments [i - firstArgument] =
-                        LinqExpression.Constant (constValues [i], parameterType);
-                else
-                    arguments [i - firstArgument] = expr.Type == parameterType
-                        ? expr : LinqExpression.Convert (expr, parameterType);
-            }
-            LinqExpression instanceExpr = null;
-            if (hasInstance)
-                instanceExpr = exprValues [0] ??
-                    LinqExpression.Constant (constValues [0], parameters [0].Spec.Type);
-
             var procedureExpr = LinqExpression.Constant (procedure);
             var availableCheck = LinqExpression.Call (
                 typeof (Services).GetMethod (nameof (Services.CheckExpressionAvailable)),
                 procedureExpr);
 
-            var callExpr = BuildMethodCall (instanceExpr, method, arguments);
+            var callExpr = LinqExpression.Call (instanceExpr, procedure.Handler.Method, arguments);
 
             if (!procedure.HasReturnType)
                 return new Expression (LinqExpression.Block (typeof (void), availableCheck, callExpr));
@@ -1130,6 +891,107 @@ namespace KRPC.Service.KRPC
                 LinqExpression.Assign (returnValue, callExpr),
                 returnValueCheck,
                 CopyOfResult (returnValue, procedure.ReturnSpec)), returnSpec);
+        }
+
+        /// <summary>
+        /// The procedure a call names. Throws an exception if a function cannot call it.
+        /// </summary>
+        static Scanner.ProcedureSignature CallableProcedure (ProcedureCall call)
+        {
+            var services = Services.Instance;
+            var procedure = services.GetProcedureSignature(call);
+            // The KRPC service builds and runs functions, and manages the client's streams
+            if (services.GetServiceSignature (call).Name == "KRPC")
+                throw new InvalidOperationException (
+                    "A function cannot call " + procedure.FullyQualifiedName +
+                    ", as procedures of the KRPC service cannot be called from a function");
+            // Creating an event or a stream adds a stream to the client, and a function
+            // can be evaluated while the server iterates over the client's streams
+            if (procedure.HasReturnType &&
+                (procedure.ReturnSpec.Kind == TypeKind.Stream || procedure.ReturnSpec.Kind == TypeKind.Event))
+                throw new InvalidOperationException (
+                    "A function cannot call " + procedure.FullyQualifiedName +
+                    ", as it returns a value of type " + procedure.ReturnSpec.Type.Name +
+                    ", which adds a stream to the client");
+            if (procedure.HasReturnType && TypeUtils.IsAMessageType (procedure.ReturnSpec.Type))
+                throw new InvalidOperationException (
+                    "A function cannot call " + procedure.FullyQualifiedName +
+                    ", as it returns a protocol buffer message of type " + procedure.ReturnSpec.Type.Name);
+            return procedure;
+        }
+
+        /// <summary>
+        /// The arguments of a call to the procedure's method, typed as its parameters, after
+        /// the instance of a class member. Each is an expression, or a constant value known
+        /// when the expression is created.
+        /// </summary>
+        static LinqExpression[] Arguments (
+            ProcedureCall call, IDictionary<int, Expression> args, Scanner.ProcedureSignature procedure)
+        {
+            var parameters = procedure.Parameters;
+            var numParameters = parameters.Count;
+            var suppliedValues = new object [numParameters];
+            var isSupplied = new bool [numParameters];
+            foreach (var argument in call.Arguments) {
+                suppliedValues [argument.Position] = argument.Value;
+                isSupplied [argument.Position] = true;
+            }
+
+            if (args != null) {
+                foreach (var position in args.Keys) {
+                    if (position < 0 || position >= numParameters)
+                        throw new ArgumentException (
+                            "Argument position " + position + " out of range" +
+                            " for " + procedure.FullyQualifiedName);
+                }
+            }
+
+            var firstArgument = procedure.Handler.HasInstance ? 1 : 0;
+            var methodParameters = procedure.Handler.Method.GetParameters ();
+            var values = new LinqExpression [numParameters];
+            for (int i = 0; i < numParameters; i++) {
+                var parameter = parameters [i];
+                var isInstance = i < firstArgument;
+                // A nullable value-type parameter is declared as its underlying type T,
+                // so build the argument as the method's own Nullable<T> parameter type
+                var type = isInstance ? parameter.Spec.Type : methodParameters [i - firstArgument].ParameterType;
+                LinqExpression value;
+                if (args != null && args.TryGetValue (i, out var argument) &&
+                    !ReferenceEquals (argument, null)) {
+                    value = ArgumentExpression (argument, parameter, procedure, i);
+                    if (!isInstance && value.Type != type)
+                        value = LinqExpression.Convert (value, type);
+                } else if (isSupplied [i]) {
+                    CheckArgumentValue (procedure, parameter, suppliedValues [i]);
+                    value = LinqExpression.Constant (suppliedValues [i], type);
+                } else if (parameter.HasDefaultValue) {
+                    value = LinqExpression.Constant (parameter.DefaultValue, type);
+                } else {
+                    throw new ArgumentException (Services.MissingArgumentMessage (procedure, parameter));
+                }
+                values [i] = value;
+            }
+            return values;
+        }
+
+        /// <summary>
+        /// An argument given as an expression, converted to the parameter's type and checked
+        /// for nulls the parameter does not allow.
+        /// </summary>
+        static LinqExpression ArgumentExpression (
+            Expression argument, Scanner.ParameterSignature parameter,
+            Scanner.ProcedureSignature procedure, int position)
+        {
+            // A null constant for a parameter that cannot be null fails when the function is built
+            var constant = ((LinqExpression)argument) as ConstantExpression;
+            if (constant != null && constant.Value == null)
+                CheckArgumentValue (procedure, parameter, null);
+            var converted = ConvertArgumentExpression (argument, parameter, procedure, position);
+            converted = CheckNulls (
+                converted, SpecAs (argument, converted.Type), parameter.Spec.WithNullable (true),
+                "The argument for parameter " + parameter.Name + " of " +
+                procedure.FullyQualifiedName);
+            return CheckNotNull (converted, parameter, procedure, position);
         }
 
         /// <summary>
@@ -1183,9 +1045,7 @@ namespace KRPC.Service.KRPC
             var x = LinqExpression.Parameter (type, "value");
             var copy = CopyOf (x, element);
             var function = typeof (Func<,>).MakeGenericType (type, type);
-            var method = typeof (Expression)
-                .GetMethod (helper, BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (keyType == null ? new [] { type } : new [] { keyType, type });
+            var method = Helper (helper, keyType == null ? new [] { type } : new [] { keyType, type });
             return LinqExpression.Call (
                 method, collection,
                 copy == null ? (LinqExpression)LinqExpression.Constant (null, function)
@@ -1221,27 +1081,13 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression CopyOfTuple (LinqExpression tuple, TypeSpec spec)
         {
-            var variable = LinqExpression.Variable (tuple.Type);
-            var elements = new LinqExpression [spec.Types.Count];
             var copied = false;
-            for (int i = 0; i < elements.Length; i++) {
-                var element = LinqExpression.Property (variable, "Item" + (i + 1));
-                var copy = CopyOf (element, spec.Types [i]);
-                copied |= copy != null;
-                elements [i] = copy ?? element;
-            }
-            if (!copied)
-                return null;
-            var create = typeof (Tuple)
-                .GetMethods ()
-                .First (m => m.Name == "Create" && m.GetGenericArguments ().Length == elements.Length)
-                .MakeGenericMethod (tuple.Type.GetGenericArguments ());
-            return LinqExpression.Block (
-                new [] { variable },
-                LinqExpression.Assign (variable, tuple),
-                LinqExpression.Condition (
-                    LinqExpression.Equal (variable, LinqExpression.Constant (null, tuple.Type)),
-                    LinqExpression.Constant (null, tuple.Type), LinqExpression.Call (create, elements)));
+            var copy = RebuildTuple (tuple, (item, i) => {
+                var element = CopyOf (item, spec.Types [i]);
+                copied |= element != null;
+                return element ?? item;
+            });
+            return copied ? copy : null;
         }
 
         /// <summary>
@@ -1275,14 +1121,6 @@ namespace KRPC.Service.KRPC
                 new [] { variable }, LinqExpression.Assign (variable, structure), result);
         }
 
-        static LinqExpression BuildMethodCall (
-            LinqExpression instance, MethodInfo method, LinqExpression [] arguments)
-        {
-            return instance == null
-                ? LinqExpression.Call (method, arguments)
-                : LinqExpression.Call (instance, method, arguments);
-        }
-
         // Check a reference passed to a parameter that is not nullable
         static LinqExpression CheckNotNull (
             LinqExpression expr, Scanner.ParameterSignature parameter,
@@ -1312,10 +1150,10 @@ namespace KRPC.Service.KRPC
                 return expr;
             // A nullable value-type parameter is declared as its underlying type, and
             // takes a nullable value as it is
-            if (parameter.Spec.Nullable && Nullable.GetUnderlyingType (expr.Type) == type)
+            var underlying = NullableValueType (expr.Type);
+            if (parameter.Spec.Nullable && underlying == type)
                 return expr;
             // A nullable number widens to a nullable parameter with its null kept
-            var underlying = Nullable.GetUnderlyingType (expr.Type);
             if (parameter.Spec.Nullable && underlying != null &&
                 IsNumericType (underlying) && IsNumericType (type) &&
                 FindCommonNumericType (underlying, type) == type)
@@ -1325,8 +1163,6 @@ namespace KRPC.Service.KRPC
                     typeof (Services).GetMethod (nameof (Services.CheckExpressionValueArgument))
                         .MakeGenericMethod (underlying),
                     LinqExpression.Constant (procedure), LinqExpression.Constant (position), expr);
-            if (expr.Type == type)
-                return expr;
             var widened = Widen (expr, type);
             if (widened != null)
                 return widened;
@@ -1339,17 +1175,9 @@ namespace KRPC.Service.KRPC
 
         static void CheckArgumentValue (Scanner.ProcedureSignature procedure, Scanner.ParameterSignature parameter, object value)
         {
-            var type = parameter.Spec.Type;
-            if (value != null && !type.IsInstanceOfType (value))
-                throw new ArgumentException (
-                    "Incorrect argument type for parameter " + parameter.Name +
-                    " in " + procedure.FullyQualifiedName + ". " +
-                    "Expected an argument of type " + type + ", got " + value.GetType ());
-            if (value == null && !parameter.Spec.Nullable)
-                throw new ArgumentException (
-                    "Incorrect argument type for parameter " + parameter.Name +
-                    " in " + procedure.FullyQualifiedName + ". " +
-                    "Expected an argument of type " + type + ", got null");
+            var error = Services.ArgumentTypeMessage (procedure, parameter, value);
+            if (error != null)
+                throw new ArgumentException (error);
         }
 
         /// <summary>
@@ -1398,7 +1226,7 @@ namespace KRPC.Service.KRPC
             var type1 = right.Type;
             var related = type0.IsAssignableFrom (type1) || type1.IsAssignableFrom (type0);
             // A nullable structure has no equality operator to lift
-            if (type0 == type1 && TypeUtils.IsAStructType (Nullable.GetUnderlyingType (type0) ?? type0))
+            if (type0 == type1 && TypeUtils.IsAStructType (NonNullableType (type0)))
                 return CallValueEquals (left, right);
             if (type0.IsValueType || type1.IsValueType || type0 == typeof (string) ||
                 type1 == typeof (string)) {
@@ -1419,8 +1247,8 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static bool AreComparable (System.Type type0, System.Type type1)
         {
-            type0 = CollectionInterfaceType (NullableValueType (type0) ?? type0);
-            type1 = CollectionInterfaceType (NullableValueType (type1) ?? type1);
+            type0 = CollectionInterfaceType (NonNullableType (type0));
+            type1 = CollectionInterfaceType (NonNullableType (type1));
             if (type0.IsAssignableFrom (type1) || type1.IsAssignableFrom (type0) ||
                 (IsNumericType (type0) && IsNumericType (type1)))
                 return true;
@@ -1439,8 +1267,7 @@ namespace KRPC.Service.KRPC
         static LinqExpression CallValueEquals (LinqExpression left, LinqExpression right)
         {
             return LinqExpression.Call (
-                typeof (Expression).GetMethod (
-                    nameof (ValueEquals), BindingFlags.Static | BindingFlags.NonPublic),
+                Helper (nameof (ValueEquals)),
                 LinqExpression.Convert (left, typeof (object)),
                 LinqExpression.Convert (right, typeof (object)));
         }
@@ -1465,16 +1292,16 @@ namespace KRPC.Service.KRPC
             if (leftDictionary != null || rightDictionary != null)
                 return leftDictionary != null && rightDictionary != null &&
                     DictionariesEqual (leftDictionary, rightDictionary);
-            var leftIsASet = TypeUtils.IsASetCollectionType (left.GetType ());
-            if (leftIsASet || TypeUtils.IsASetCollectionType (right.GetType ()))
-                return leftIsASet && TypeUtils.IsASetCollectionType (right.GetType ()) &&
-                    SetsEqual ((IEnumerable)left, (IEnumerable)right);
+            var leftType = left.GetType ();
+            var rightType = right.GetType ();
+            var leftIsASet = TypeUtils.IsASetCollectionType (leftType);
+            var rightIsASet = TypeUtils.IsASetCollectionType (rightType);
+            if (leftIsASet || rightIsASet)
+                return leftIsASet && rightIsASet && SetsEqual ((IEnumerable)left, (IEnumerable)right);
             var leftList = left as IList;
             var rightList = right as IList;
             if (leftList != null || rightList != null)
                 return leftList != null && rightList != null && ListsEqual (leftList, rightList);
-            var leftType = left.GetType ();
-            var rightType = right.GetType ();
             if (TypeUtils.IsATupleCollectionType (leftType) || TypeUtils.IsATupleCollectionType (rightType))
                 return TuplesEqual (left, right);
             if (leftType != rightType && IsNumericType (leftType) && IsNumericType (rightType))
@@ -1501,10 +1328,8 @@ namespace KRPC.Service.KRPC
                 return false;
             if (leftType == rightType)
                 return ((IStructuralEquatable)left).Equals (right, ValueComparer<object>.Instance);
-            for (int i = 1; i <= count; i++) {
-                var name = "Item" + i;
-                if (!ValueEquals (leftType.GetProperty (name).GetValue (left, null),
-                                  rightType.GetProperty (name).GetValue (right, null)))
+            for (int i = 0; i < count; i++) {
+                if (!ValueEquals (TypeUtils.TupleItem (left, i), TypeUtils.TupleItem (right, i)))
                     return false;
             }
             return true;
@@ -1600,32 +1425,32 @@ namespace KRPC.Service.KRPC
                 return value.GetHashCode ();
             var bytes = value as byte[];
             if (bytes != null)
-                return CombineHashes (bytes.Select (x => (int)x));
+                return CombineHashes (bytes.Length, bytes.Select (x => (int)x));
             var dictionary = value as IDictionary;
             if (dictionary != null)
                 return CombineUnorderedHashes (dictionary.Cast<DictionaryEntry> ().Select (
-                    x => CombineHashes (new [] { ValueHash (x.Key), ValueHash (x.Value) })));
+                    x => Hash.Of (ValueHash (x.Key)).And (ValueHash (x.Value)).Value));
             if (TypeUtils.IsASetCollectionType (type))
                 return CombineUnorderedHashes (((IEnumerable)value).Cast<object> ().Select (ValueHash));
             var list = value as IList;
             if (list != null)
-                return CombineHashes (list.Cast<object> ().Select (ValueHash));
+                return CombineHashes (list.Count, list.Cast<object> ().Select (ValueHash));
             if (TypeUtils.IsATupleCollectionType (type))
                 return ((IStructuralEquatable)value).GetHashCode (ValueComparer<object>.Instance);
-            if (TypeUtils.IsAStructType (type))
-                return CombineHashes (TypeUtils.GetStructFields (type).Select (
-                    field => ValueHash (field.GetValue (value, null))));
+            if (TypeUtils.IsAStructType (type)) {
+                var fields = TypeUtils.GetStructFields (type);
+                return CombineHashes (fields.Count, fields.Select (field => ValueHash (field.GetValue (value, null))));
+            }
             return value.GetHashCode ();
         }
 
-        static int CombineHashes (IEnumerable<int> hashes)
+        // The count, then the hashes of a sequence's values in order, folded into one
+        static int CombineHashes (int count, IEnumerable<int> hashes)
         {
-            unchecked {
-                var hash = 17;
-                foreach (var x in hashes)
-                    hash = hash * 31 + x;
-                return hash;
-            }
+            var hash = Hash.Of (count);
+            foreach (var x in hashes)
+                hash = hash.And (x);
+            return hash;
         }
 
         // Each hash counts once, as a set can hold two values that are equal here
@@ -1671,9 +1496,9 @@ namespace KRPC.Service.KRPC
         /// The comparer for the values of a collection. A number, boolean, enumeration or
         /// string is equal by value under the default comparer.
         /// </summary>
-        internal static IEqualityComparer<T> ValuesComparer<T> ()
+        static IEqualityComparer<T> ValuesComparer<T> ()
         {
-            var type = Nullable.GetUnderlyingType (typeof (T)) ?? typeof (T);
+            var type = NonNullableType (typeof (T));
             if (type == typeof (string) || (type.IsValueType && !TypeUtils.IsAStructType (type)))
                 return EqualityComparer<T>.Default;
             return ValueComparer<T>.Instance;
@@ -1684,15 +1509,13 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression ValuesComparerCall (System.Type type)
         {
-            return LinqExpression.Call (typeof (Expression)
-                .GetMethod (nameof (ValuesComparer), BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (type));
+            return LinqExpression.Call (Helper (nameof (ValuesComparer), type));
         }
 
         /// <summary>
         /// A set of the given values, compared with <see cref="ValueEquals"/>.
         /// </summary>
-        internal static HashSet<T> SetOf<T> (IEnumerable<T> values)
+        static HashSet<T> SetOf<T> (IEnumerable<T> values)
         {
             return new HashSet<T> (values, ValuesComparer<T> ());
         }
@@ -1702,9 +1525,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression SetOfCall (System.Type valueType, LinqExpression values)
         {
-            return LinqExpression.Call (typeof (Expression)
-                .GetMethod (nameof (SetOf), BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (valueType), values);
+            return LinqExpression.Call (Helper (nameof (SetOf), valueType), values);
         }
 
         /// <summary>
@@ -1787,10 +1608,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ConditionalAnd (Expression arg0, Expression arg1)
         {
-            CheckOperands (arg0, arg1);
-            return new Expression (LinqExpression.AndAlso (
-                UnwrapNullable (arg0, "The first operand of ConditionalAnd"),
-                UnwrapNullable (arg1, "The second operand of ConditionalAnd")));
+            Operands (arg0, arg1, nameof (ConditionalAnd), out var left, out var right);
+            return new Expression (LinqExpression.AndAlso (left, right));
         }
 
         /// <summary>
@@ -1801,10 +1620,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression ConditionalOr (Expression arg0, Expression arg1)
         {
-            CheckOperands (arg0, arg1);
-            return new Expression (LinqExpression.OrElse (
-                UnwrapNullable (arg0, "The first operand of ConditionalOr"),
-                UnwrapNullable (arg1, "The second operand of ConditionalOr")));
+            Operands (arg0, arg1, nameof (ConditionalOr), out var left, out var right);
+            return new Expression (LinqExpression.OrElse (left, right));
         }
 
         /// <summary>
@@ -1831,9 +1648,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Not(Expression arg)
         {
-            if (ReferenceEquals (arg, null))
-                throw new ArgumentNullException (nameof (arg));
-            var operand = UnwrapNullable (arg, "The operand of Not");
+            var operand = Operand (arg, nameof (Not));
             var type = operand.Type;
             if (type.IsEnum) {
                 if (!Enumerations.IsFlags (type))
@@ -1856,9 +1671,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Negate (Expression arg)
         {
-            if (ReferenceEquals (arg, null))
-                throw new ArgumentNullException (nameof (arg));
-            var operand = UnwrapNullable (arg, "The operand of Negate");
+            var operand = Operand (arg, nameof (Negate));
             if (operand.Type == typeof (uint))
                 operand = LinqExpression.Convert (operand, typeof (long));
             else if (operand.Type == typeof (ulong) || !IsNumericType (operand.Type))
@@ -1879,12 +1692,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Conditional(Expression condition, Expression ifTrue, Expression ifFalse)
         {
-            if (ReferenceEquals (condition, null))
-                throw new ArgumentNullException (nameof (condition));
-            if (ReferenceEquals (ifTrue, null))
-                throw new ArgumentNullException (nameof (ifTrue));
-            if (ReferenceEquals (ifFalse, null))
-                throw new ArgumentNullException (nameof (ifFalse));
             LinqExpression left = ifTrue;
             LinqExpression right = ifFalse;
             // A branch that throws takes the type of the other branch
@@ -1893,7 +1700,7 @@ namespace KRPC.Service.KRPC
             PromoteNullableOperands (ref left, ref right);
             if (left.Type != right.Type) {
                 // Tuples and collections join position by position
-                var common = CommonType (new [] { left.Type, right.Type });
+                var common = FindCommonType (new [] { left.Type, right.Type });
                 if (common != null) {
                     left = Widen (left, common);
                     right = Widen (right, common);
@@ -1904,23 +1711,16 @@ namespace KRPC.Service.KRPC
                     "The branches of Conditional must be of the same type, or numbers with a " +
                     "common type, got " + left.Type + " and " + right.Type);
             var result = LinqExpression.Condition (UnwrapNullable (condition, "The condition"), left, right);
-            TypeSpec resultSpec = null;
-            if (result.Type != typeof (void)) {
-                foreach (var branch in new [] { ifTrue, ifFalse }) {
-                    // A branch that throws has no spec to join
-                    if (branch.Type == typeof (void))
-                        continue;
-                    var branchSpec = SpecAs (branch, result.Type);
-                    resultSpec = resultSpec == null ? branchSpec : TypeSpec.Join (resultSpec, branchSpec);
-                }
-            }
+            // A branch that throws has no spec to join
+            var resultSpec = CommonSpec (
+                new [] { ifTrue, ifFalse }.Where (x => x.Type != typeof (void)), result.Type);
             return new Expression (result, resultSpec);
         }
 
         static LinqExpression ThrowAs (LinqExpression branch, LinqExpression other)
         {
-            if (branch == null || other == null || branch.NodeType != ExpressionType.Throw ||
-                branch.Type != typeof (void) || other.Type == typeof (void))
+            if (branch.NodeType != ExpressionType.Throw || branch.Type != typeof (void) ||
+                other.Type == typeof (void))
                 return branch;
             return LinqExpression.Throw (((UnaryExpression)branch).Operand, other.Type);
         }
@@ -1989,19 +1789,14 @@ namespace KRPC.Service.KRPC
             Func<LinqExpression, LinqExpression, LinqExpression> op, bool remainder,
             Expression arg0, Expression arg1, string name)
         {
-            CheckOperands (arg0, arg1);
-            LinqExpression left = arg0;
-            LinqExpression right = arg1;
-            PromoteOperands (ref left, ref right, name);
+            PromoteOperands (arg0, arg1, name, out var left, out var right);
             var type = left.Type;
             if (right.Type != type || (type != typeof (int) && type != typeof (long)))
                 return new Expression (op (left, right));
             var dividend = LinqExpression.Variable (type, "dividend");
             var divisor = LinqExpression.Variable (type, "divisor");
-            var minusOne = LinqExpression.Constant (Convert.ChangeType (-1, type, CultureInfo.InvariantCulture), type);
-            var wrapped = remainder
-                ? (LinqExpression)LinqExpression.Constant (Convert.ChangeType (0, type, CultureInfo.InvariantCulture), type)
-                : LinqExpression.Negate (dividend);
+            var minusOne = NumberConstant (-1, type);
+            var wrapped = remainder ? NumberConstant (0, type) : (LinqExpression)LinqExpression.Negate (dividend);
             return new Expression (LinqExpression.Block (
                 new [] { dividend, divisor },
                 LinqExpression.Assign (dividend, left),
@@ -2019,12 +1814,9 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Power(Expression arg0, Expression arg1)
         {
-            CheckOperands (arg0, arg1);
-            LinqExpression left = arg0;
-            LinqExpression right = arg1;
-            PromoteOperands (ref left, ref right, nameof (Power));
+            PromoteOperands (arg0, arg1, nameof (Power), out var left, out var right);
             var type = left.Type;
-            if (type == typeof (double) || type == typeof (float) || !IsNumericType (type))
+            if (!IsIntegerType (type))
                 return new Expression (DoublePower (left, right, type));
             // An integer power is exact, and wraps on overflow as the other integer
             // operators do. A negative exponent gives a fraction, truncated to an integer
@@ -2032,15 +1824,13 @@ namespace KRPC.Service.KRPC
             var exponent = LinqExpression.Variable (type, "exponent");
             LinqExpression power = LinqExpression.Convert (
                 LinqExpression.Call (
-                    typeof (Expression).GetMethod (
-                        nameof (WrappingPower), BindingFlags.Static | BindingFlags.NonPublic),
+                    Helper (nameof (WrappingPower)),
                     LinqExpression.Convert (value, typeof (ulong)),
                     LinqExpression.Convert (exponent, typeof (ulong))),
                 type);
             if (type == typeof (int) || type == typeof (long))
                 power = LinqExpression.Condition (
-                    LinqExpression.LessThan (
-                        exponent, LinqExpression.Constant (Convert.ChangeType (0, type, CultureInfo.InvariantCulture), type)),
+                    LinqExpression.LessThan (exponent, NumberConstant (0, type)),
                     DoublePower (value, exponent, type), power);
             return new Expression (LinqExpression.Block (
                 new [] { value, exponent },
@@ -2110,12 +1900,9 @@ namespace KRPC.Service.KRPC
         static Expression ShiftOp (
             Func<LinqExpression, LinqExpression, LinqExpression> op, Expression arg0, Expression arg1, string name)
         {
-            CheckOperands (arg0, arg1);
-            var value = UnwrapNullable (arg0, "The first operand of " + name);
-            var count = UnwrapNullable (arg1, "The second operand of " + name);
+            Operands (arg0, arg1, name, out var value, out var count);
             // The count of a shift is an int
-            if (count.Type != typeof (int) && IsNumericType (count.Type) &&
-                count.Type != typeof (double) && count.Type != typeof (float))
+            if (count.Type != typeof (int) && IsIntegerType (count.Type))
                 count = LinqExpression.Convert (count, typeof (int));
             return new Expression (op (value, count));
         }
@@ -2131,10 +1918,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Cast(Expression arg, Type type)
         {
-            if (ReferenceEquals (arg, null))
-                throw new ArgumentNullException (nameof (arg));
-            if (ReferenceEquals (type, null))
-                throw new ArgumentNullException (nameof (type));
             var target = type.InternalType;
             if (IsALazySequence (arg.Type) && !target.IsAssignableFrom (arg.Type))
                 throw new InvalidOperationException (
@@ -2171,10 +1954,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Parameter (string name, Type type)
         {
-            if (ReferenceEquals (name, null))
-                throw new ArgumentNullException (nameof (name));
-            if (ReferenceEquals (type, null))
-                throw new ArgumentNullException (nameof (type));
             return new Expression (LinqExpression.Parameter (type.InternalType, name), type.Spec);
         }
 
@@ -2192,10 +1971,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Lambda (IList<Expression> parameters, Expression body)
         {
-            if (ReferenceEquals (parameters, null))
-                throw new ArgumentNullException (nameof (parameters));
-            if (ReferenceEquals (body, null))
-                throw new ArgumentNullException (nameof (body));
             TypeSpec bodySpec;
             var boundBody = BindReturns (body, out bodySpec);
             var parameterNodes = new ParameterExpression [parameters.Count];
@@ -2213,12 +1988,14 @@ namespace KRPC.Service.KRPC
             return lambda;
         }
 
+        const string FunctionValuePosition = "A value given to the function";
+
         /// <summary>
         /// A function given to an operation that passes it values of the given specs. Where
         /// a value can hold a null that the parameter cannot, the function is wrapped in one
         /// that checks the value first.
         /// </summary>
-        static LinqExpression AdaptFunction (Expression function, string position, params TypeSpec[] argumentSpecs)
+        static LinqExpression AdaptFunction (Expression function, params TypeSpec[] argumentSpecs)
         {
             var lambda = function.internalExpression as LambdaExpression;
             var parameterSpecs = function.parameterSpecs;
@@ -2230,7 +2007,7 @@ namespace KRPC.Service.KRPC
             for (int i = 0; i < parameters.Length; i++) {
                 arguments [i] = argumentSpecs [i] == null ? parameters [i] : CheckNulls (
                     parameters [i], TypeSpec.Create (parameters [i].Type, argumentSpecs [i]),
-                    parameterSpecs [i], position);
+                    parameterSpecs [i], FunctionValuePosition);
                 adapted |= arguments [i] != parameters [i];
             }
             if (!adapted)
@@ -2244,8 +2021,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static TypeSpec ResultSpec (Expression function, System.Type type)
         {
-            return function.resultSpec == null
-                ? TypeSpec.Create (type) : TypeSpec.Create (type, function.resultSpec);
+            return SpecLike (type, function.resultSpec);
         }
 
         /// <summary>
@@ -2257,10 +2033,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Invoke (Expression function, IDictionary<string, Expression> args)
         {
-            if (ReferenceEquals (function, null))
-                throw new ArgumentNullException (nameof (function));
-            if (ReferenceEquals (args, null))
-                throw new ArgumentNullException (nameof (args));
             var lambda = function.internalExpression as LambdaExpression;
             if (lambda == null)
                 throw new ArgumentException ("Expected a function, created with Lambda");
@@ -2291,267 +2063,6 @@ namespace KRPC.Service.KRPC
         {
             return "The function takes " + parameters + (parameters == 1 ? " argument" : " arguments") +
                 ", got " + arguments;
-        }
-
-        /// <summary>
-        /// The type a collection is used through, which is the type <see cref="Type"/>
-        /// gives a variable of it: <c>IList</c> for a list and <c>IDictionary</c> for a
-        /// dictionary. A list of lists built as <c>List&lt;IList&lt;T&gt;&gt;</c> can be
-        /// assigned to a variable, whereas a <c>List&lt;List&lt;T&gt;&gt;</c> cannot.
-        /// </summary>
-        static System.Type CollectionInterfaceType (System.Type type)
-        {
-            if (!type.IsGenericType)
-                return type;
-            var definition = type.GetGenericTypeDefinition ();
-            if (definition == typeof (List<>))
-                return typeof (IList<>).MakeGenericType (type.GetGenericArguments ());
-            if (definition == typeof (Dictionary<,>))
-                return typeof (IDictionary<,>).MakeGenericType (type.GetGenericArguments ());
-            return type;
-        }
-
-        static LinqExpression AsCollectionInterface (LinqExpression expression)
-        {
-            var type = CollectionInterfaceType (expression.Type);
-            return type == expression.Type ? expression : LinqExpression.Convert (expression, type);
-        }
-
-        /// <summary>
-        /// Convert a value to the type of the position it is used in: a collection's
-        /// element, a structure's field or the variable it is assigned to. A numeric
-        /// conversion that widens is implicit; one that narrows requires a cast. Position
-        /// describes the value, for the error when a null goes to a plain value type.
-        /// </summary>
-        static LinqExpression ConvertElement (Expression value, System.Type type, string position)
-        {
-            CheckHasValue (value, position);
-            LinqExpression expression = value;
-            // A nullable position takes a plain or nullable value that widens to it
-            var nullableValueType = NullableValueType (type);
-            if (nullableValueType != null && expression.Type != type) {
-                var valueType = NullableValueType (expression.Type) ?? expression.Type;
-                if (valueType == nullableValueType)
-                    return LinqExpression.Convert (expression, type);
-                if (IsNumericType (valueType) && IsNumericType (nullableValueType)) {
-                    if (FindCommonNumericType (valueType, nullableValueType) != nullableValueType)
-                        throw new InvalidOperationException (
-                            "No implicit conversion from " + expression.Type + " to " + type + ". " +
-                            "Use a cast to convert the value.");
-                    return LinqExpression.Convert (expression, type);
-                }
-            }
-            if (type.IsValueType && Nullable.GetUnderlyingType (type) == null)
-                expression = UnwrapNullable (expression, position);
-            if (expression.Type != type &&
-                TypeUtils.IsATupleCollectionType (expression.Type) &&
-                TypeUtils.IsATupleCollectionType (type)) {
-                var widened = WidenTuple (expression, type);
-                if (widened == null)
-                    throw new InvalidOperationException (
-                        "No implicit conversion from " + expression.Type + " to " + type +
-                        NestedNullabilityHint (expression.Type, type));
-                return widened;
-            }
-            if (IsATupleOrCollection (expression.Type) && !type.IsAssignableFrom (expression.Type)) {
-                var widened = WidenCollection (expression, type);
-                if (widened == null)
-                    throw new InvalidOperationException (
-                        "No implicit conversion from " + expression.Type + " to " + type +
-                        NestedNullabilityHint (expression.Type, type));
-                return widened;
-            }
-            if (expression.Type == type ||
-                !IsNumericType (expression.Type) || !IsNumericType (type))
-                return expression;
-            if (FindCommonNumericType (expression.Type, type) != type)
-                throw new InvalidOperationException (
-                    "No implicit conversion from " + expression.Type + " to " + type + ". " +
-                    "Use a cast to convert the value.");
-            return LinqExpression.Convert (expression, type);
-        }
-
-        /// <summary>
-        /// Throws an exception if an expression has no value, such as a statement.
-        /// Position describes where the value is going, for the error.
-        /// </summary>
-        static void CheckHasValue (Expression value, string position)
-        {
-            if (value.Type == typeof (void))
-                throw new ArgumentException (position + " is an expression with no value");
-        }
-
-        /// <summary>
-        /// Convert a value to a type it widens to: a number to a wider or nullable number, a
-        /// value to a type it is assignable to, or a tuple or collection to one whose
-        /// elements it widens to. Null if the value does not widen to the type. With cast, a
-        /// number converts to any number, as <see cref="Cast"/> converts it.
-        /// </summary>
-        static LinqExpression Widen (LinqExpression expression, System.Type type, bool cast = false)
-        {
-            if (expression.Type == type)
-                return expression;
-            var valueType = NullableValueType (expression.Type);
-            var targetType = NullableValueType (type);
-            var from = valueType ?? expression.Type;
-            var to = targetType ?? type;
-            // A nullable number widens only to a nullable number
-            var widensNumerically =
-                IsNumericType (from) && IsNumericType (to) && (cast || FindCommonNumericType (from, to) == to) &&
-                (valueType == null || targetType != null);
-            if (type.IsAssignableFrom (expression.Type) || widensNumerically)
-                return LinqExpression.Convert (expression, type);
-            return WidenTuple (expression, type, cast) ?? WidenCollection (expression, type, cast);
-        }
-
-        /// <summary>
-        /// Whether a type is a tuple, or a list, set or dictionary as
-        /// <see cref="CollectionInterfaceType"/> gives it.
-        /// </summary>
-        static bool IsAJoinableType (System.Type type)
-        {
-            if (!type.IsGenericType)
-                return false;
-            var definition = type.GetGenericTypeDefinition ();
-            return TypeUtils.IsATupleCollectionType (type) ||
-                definition == typeof (IList<>) ||
-                definition == typeof (HashSet<>) ||
-                definition == typeof (IDictionary<,>);
-        }
-
-        static bool IsATupleOrCollection (System.Type type)
-        {
-            return IsAJoinableType (CollectionInterfaceType (type));
-        }
-
-        /// <summary>
-        /// Whether a type is a lazily evaluated sequence, such as the result of Select, which
-        /// is enumerable and is not a list, set or dictionary.
-        /// </summary>
-        static bool IsALazySequence (System.Type type)
-        {
-            return TypeSpec.SequenceElementType (type) != null && !IsATupleOrCollection (type) &&
-                !global::KRPC.Utils.Reflection.IsGenericType (type, typeof (IList<>)) &&
-                !global::KRPC.Utils.Reflection.IsGenericType (type, typeof (ISet<>)) &&
-                !global::KRPC.Utils.Reflection.IsGenericType (type, typeof (IDictionary<,>));
-        }
-
-        /// <summary>
-        /// The end of the message for a tuple or collection that does not widen to a type,
-        /// which explains the cause when a nullable value type inside it is going to a
-        /// position that is not nullable. Empty otherwise.
-        /// </summary>
-        static string NestedNullabilityHint (System.Type from, System.Type to)
-        {
-            if (!HasNullableValueTypeWhereNotNullable (from, to))
-                return string.Empty;
-            return ". The nullability of a value type inside a collection or tuple must match. " +
-                "Use Select to convert the values.";
-        }
-
-        static bool HasNullableValueTypeWhereNotNullable (System.Type from, System.Type to)
-        {
-            from = CollectionInterfaceType (NullableValueType (from) ?? from);
-            to = CollectionInterfaceType (NullableValueType (to) ?? to);
-            if (!IsAJoinableType (from) || !IsAJoinableType (to))
-                return false;
-            var fromArguments = from.GetGenericArguments ();
-            var toArguments = to.GetGenericArguments ();
-            if (fromArguments.Length != toArguments.Length)
-                return false;
-            for (int i = 0; i < fromArguments.Length; i++) {
-                if ((NullableValueType (fromArguments [i]) != null &&
-                     toArguments [i].IsValueType && NullableValueType (toArguments [i]) == null) ||
-                    HasNullableValueTypeWhereNotNullable (fromArguments [i], toArguments [i]))
-                    return true;
-            }
-            return false;
-        }
-
-        /// <summary>
-        /// Rebuild a list, set or dictionary with each element widened to the matching
-        /// element type of another collection type of the same kind. Null if either is not
-        /// such a collection, or an element does not widen.
-        /// </summary>
-        static LinqExpression WidenCollection (LinqExpression collection, System.Type type, bool cast = false)
-        {
-            var source = CollectionInterfaceType (collection.Type);
-            if (TypeUtils.IsATupleCollectionType (type) ||
-                !IsAJoinableType (source) || !IsAJoinableType (type) ||
-                source.GetGenericTypeDefinition () != type.GetGenericTypeDefinition ())
-                return null;
-            var sourceArguments = source.GetGenericArguments ();
-            var arguments = type.GetGenericArguments ();
-            var helperArguments = new List<LinqExpression> {
-                collection.Type == source ? collection : LinqExpression.Convert (collection, source)
-            };
-            for (int i = 0; i < arguments.Length; i++) {
-                var element = LinqExpression.Parameter (sourceArguments [i]);
-                var widened = Widen (element, arguments [i], cast);
-                if (widened == null)
-                    return null;
-                helperArguments.Add (LinqExpression.Lambda (widened, element));
-            }
-            var definition = type.GetGenericTypeDefinition ();
-            var helper = definition == typeof (IDictionary<,>) ? nameof (WidenDictionary)
-                : definition == typeof (HashSet<>) ? nameof (WidenSet) : nameof (WidenList);
-            var method = typeof (Expression)
-                .GetMethod (helper, BindingFlags.Static | BindingFlags.NonPublic)
-                .MakeGenericMethod (sourceArguments.Concat (arguments).ToArray ());
-            var call = LinqExpression.Call (method, helperArguments);
-            return call.Type == type ? (LinqExpression)call : LinqExpression.Convert (call, type);
-        }
-
-        static IList<TTo> WidenList<TFrom, TTo> (IList<TFrom> values, Func<TFrom, TTo> widen)
-        {
-            return values == null ? null : values.Select (widen).ToList ();
-        }
-
-        static HashSet<TTo> WidenSet<TFrom, TTo> (HashSet<TFrom> values, Func<TFrom, TTo> widen)
-        {
-            return values == null ? null : SetOf (values.Select (widen));
-        }
-
-        static IDictionary<TKeyTo, TValueTo> WidenDictionary<TKeyFrom, TValueFrom, TKeyTo, TValueTo> (
-            IDictionary<TKeyFrom, TValueFrom> values, Func<TKeyFrom, TKeyTo> widenKey,
-            Func<TValueFrom, TValueTo> widenValue)
-        {
-            return values == null ? null : values.ToDictionary (
-                x => widenKey (x.Key), x => widenValue (x.Value));
-        }
-
-        /// <summary>
-        /// Rebuild a tuple with each element widened to the matching element type of
-        /// another tuple type, with a null kept. Null if either is not a tuple, or an element
-        /// does not widen.
-        /// </summary>
-        static LinqExpression WidenTuple (LinqExpression tuple, System.Type type, bool cast = false)
-        {
-            if (!TypeUtils.IsATupleCollectionType (tuple.Type) ||
-                !TypeUtils.IsATupleCollectionType (type))
-                return null;
-            var elementTypes = type.GetGenericArguments ();
-            if (tuple.Type.GetGenericArguments ().Length != elementTypes.Length)
-                return null;
-            var variable = LinqExpression.Variable (tuple.Type);
-            var elements = new LinqExpression [elementTypes.Length];
-            for (int i = 0; i < elementTypes.Length; i++) {
-                elements [i] = Widen (
-                    LinqExpression.Property (variable, "Item" + (i + 1)), elementTypes [i], cast);
-                if (elements [i] == null)
-                    return null;
-            }
-            var create = typeof (Tuple)
-                .GetMethods ()
-                .First (m => m.Name == "Create" && m.GetGenericArguments ().Length == elementTypes.Length)
-                .MakeGenericMethod (elementTypes);
-            var widened = LinqExpression.Call (create, elements);
-            return LinqExpression.Block (
-                new [] { variable },
-                LinqExpression.Assign (variable, tuple),
-                LinqExpression.Condition (
-                    LinqExpression.Equal (variable, LinqExpression.Constant (null, tuple.Type)),
-                    LinqExpression.Constant (null, widened.Type), widened));
         }
 
         /// <summary>

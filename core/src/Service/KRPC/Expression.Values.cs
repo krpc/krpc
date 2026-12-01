@@ -19,8 +19,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateTuple (IList<Expression> elements)
         {
-            if (ReferenceEquals (elements, null))
-                throw new ArgumentNullException (nameof (elements));
             if (elements.Count == 0)
                 throw new ArgumentException ("A tuple must have at least one element");
             if (elements.Count > TypeUtils.MaxTupleElements)
@@ -29,11 +27,7 @@ namespace KRPC.Service.KRPC
             CheckNoNullElements (elements, "elements of a tuple");
             CheckEachHasValue (elements, "An element of a tuple");
             var values = elements.Select (x => AsCollectionInterface (x.internalExpression)).ToArray ();
-            var method = typeof (Tuple)
-                .GetMethods ()
-                .First (m => m.Name == "Create" && m.GetGenericArguments ().Length == elements.Count);
-            method = method.MakeGenericMethod (values.Select (x => x.Type).ToArray ());
-            var call = LinqExpression.Call (method, values);
+            var call = TupleOf (values);
             return new Expression (call, SpecWith (
                 call.Type, elements.Select ((x, i) => SpecAs (x, values [i].Type)).ToArray ()));
         }
@@ -49,10 +43,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateStruct (Type type, IList<Expression> fieldValues)
         {
-            if (ReferenceEquals (type, null))
-                throw new ArgumentNullException (nameof (type));
-            if (ReferenceEquals (fieldValues, null))
-                throw new ArgumentNullException (nameof (fieldValues));
             // A nullable structure type constructs the structure it holds
             var structType = type.Spec.Type;
             if (!TypeUtils.IsAStructType (structType))
@@ -89,9 +79,9 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateList (IList<Expression> values)
         {
-            CheckHasValues (values, nameof (values), "list", "CreateEmptyList");
+            CheckHasValues (values, "list", "CreateEmptyList");
             CheckNoNullElements (values, "values of a list");
-            CheckEachHasValue (values, "A value of a list");
+            CheckEachHasValue (values, ListValuePosition);
             var valueType = CommonType (values, "values of a list");
             var listType = typeof (List<>).MakeGenericType (valueType);
             var ctor = listType.GetConstructor (new [] { typeof (IEnumerable<>).MakeGenericType (valueType) });
@@ -112,7 +102,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateSet (HashSet<Expression> values)
         {
-            CheckHasValues (values, nameof (values), "set", "CreateEmptySet");
+            CheckHasValues (values, "set", "CreateEmptySet");
             CheckNoNullElements (values, "values of a set");
             CheckEachHasValue (values, SetValuePosition);
             var valueType = NonNullableType (CommonType (values, "values of a set"));
@@ -137,8 +127,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateDictionary (IList<Expression> keys, IList<Expression> values)
         {
-            CheckHasValues (keys, nameof (keys), "dictionary", "CreateEmptyDictionary");
-            CheckHasValues (values, nameof (values), "dictionary", "CreateEmptyDictionary");
+            CheckHasValues (keys, "dictionary", "CreateEmptyDictionary");
+            CheckHasValues (values, "dictionary", "CreateEmptyDictionary");
             if (keys.Count != values.Count)
                 throw new ArgumentException (
                     "A dictionary needs as many values as keys, got " + keys.Count +
@@ -146,13 +136,12 @@ namespace KRPC.Service.KRPC
             CheckNoNullElements (keys, "keys of a dictionary");
             CheckNoNullElements (values, "values of a dictionary");
             CheckEachHasValue (keys, DictionaryKeyPosition);
-            CheckEachHasValue (values, "A value of a dictionary");
+            CheckEachHasValue (values, DictionaryValuePosition);
             var keyType = NonNullableType (CommonType (keys, "keys of a dictionary"));
             var valueType = CommonType (values, "values of a dictionary");
             if (!TypeUtils.IsAValidKeyType (keyType))
                 throw new ArgumentException (keyType + " is not a valid dictionary key type");
-            var method = typeof(Expression).GetMethod("CreateDictionaryHelper", BindingFlags.Static | BindingFlags.NonPublic);
-            method = method.MakeGenericMethod (keyType, valueType);
+            var method = Helper (nameof (CreateDictionaryHelper), keyType, valueType);
             var keysArg = LinqExpression.NewArrayInit (
                 keyType, Widened (keys, keyType, TypeSpec.Create (keyType), DictionaryKeyPosition));
             var valuesArg = LinqExpression.NewArrayInit (valueType, Widened (values, valueType));
@@ -183,141 +172,22 @@ namespace KRPC.Service.KRPC
         /// constructed by the factory that is given the type instead.
         /// </summary>
         static void CheckHasValues (
-            ICollection<Expression> values, string name, string kind, string emptyFactory)
+            ICollection<Expression> values, string kind, string emptyFactory)
         {
-            if (ReferenceEquals (values, null))
-                throw new ArgumentNullException (name);
             if (values.Count == 0)
                 throw new ArgumentException (
                     "Cannot determine the element type of an empty " + kind +
                     ". Use " + emptyFactory + " to construct one.");
         }
 
-        /// <summary>
-        /// The common type of the values a collection is being constructed from. Throws
-        /// when there is none.
-        /// </summary>
-        static System.Type CommonType (IEnumerable<Expression> values, string what)
-        {
-            return CommonType (values.Select (x => x.Type).ToList (), what);
-        }
-
-        static System.Type CommonType (IList<System.Type> types, string what)
-        {
-            var common = CommonType (types);
-            if (common == null) {
-                // Sorted, so the message does not depend on the order of a set's values
-                var names = types.Select (x => CollectionInterfaceType (x).ToString ())
-                    .Distinct ().OrderBy (x => x, StringComparer.Ordinal);
-                throw new InvalidOperationException (
-                    "The " + what + " must all be of the same type, or numbers with a " +
-                    "common type, got " + string.Join (", ", names.ToArray ()));
-            }
-            return common;
-        }
-
-        /// <summary>
-        /// The common type of a set of types, or null when there is none. It depends only
-        /// on which types are present: it is nullable wherever any type is, the widest of
-        /// a set of numbers, and tuples and collections join position by position.
-        /// </summary>
-        static System.Type CommonType (IEnumerable<System.Type> types)
-        {
-            var distinct = types.Select (CollectionInterfaceType).Distinct ().ToList ();
-            if (distinct.Count == 1)
-                return distinct [0];
-            var nullable = distinct.Any (x => NullableValueType (x) != null);
-            var values = distinct.Select (NonNullableType).Distinct ().ToList ();
-            System.Type common = null;
-            if (values.Count == 1)
-                common = values [0];
-            else if (values.All (IsNumericType))
-                common = FindCommonNumericType (values);
-            else
-                common = CommonContainedType (values);
-            if (common == null || !nullable)
-                return common;
-            return typeof (Nullable<>).MakeGenericType (common);
-        }
-
-        /// <summary>
-        /// The common type of a set of tuples, or of collections of one kind, with the
-        /// common type at each position. Null when there is none.
-        /// </summary>
-        static System.Type CommonContainedType (IList<System.Type> types)
-        {
-            if (!types.All (IsAJoinableType))
-                return null;
-            var definition = types [0].GetGenericTypeDefinition ();
-            if (types.Any (x => x.GetGenericTypeDefinition () != definition))
-                return null;
-            var common = new System.Type [definition.GetGenericArguments ().Length];
-            for (int i = 0; i < common.Length; i++) {
-                var position = i;
-                common [i] = CommonType (types.Select (x => x.GetGenericArguments () [position]));
-                if (common [i] == null)
-                    return null;
-            }
-            return definition.MakeGenericType (common);
-        }
-
-        static IEnumerable<LinqExpression> Widened (IEnumerable<Expression> values, System.Type type)
-        {
-            return values.Select (x => Widen (x.internalExpression, type));
-        }
-
-        /// <summary>
-        /// The values a collection is constructed from, widened to its element type and
-        /// checked to hold no null the element type cannot.
-        /// </summary>
-        static IEnumerable<LinqExpression> Widened (
-            IEnumerable<Expression> values, System.Type type, TypeSpec element, string position)
-        {
-            return values.Select (x => CheckNulls (
-                Widen (UnwrapNotNull (x.internalExpression, type, position), type),
-                SpecAs (x, type), element, position));
-        }
-
+        const string ListValuePosition = "A value of a list";
         const string SetValuePosition = "A value of a set";
+        const string DictionaryValuePosition = "A value of a dictionary";
         const string DictionaryKeyPosition = "A key of a dictionary";
 
-        /// <summary>
-        /// The given type, or the value type a nullable value type holds. A set's values and
-        /// a dictionary's keys cannot be null.
-        /// </summary>
-        static System.Type NonNullableType (System.Type type)
+        static IDictionary<TKey, TValue> CreateDictionaryHelper<TKey, TValue> (TKey[] keys, TValue[] values)
         {
-            return NullableValueType (type) ?? type;
-        }
-
-        /// <summary>
-        /// The value a nullable value type holds, when going to a position of the given type
-        /// that cannot hold null. Throws when evaluated if the value is null.
-        /// </summary>
-        static LinqExpression UnwrapNotNull (LinqExpression value, System.Type type, string position)
-        {
-            if (NullableValueType (type) != null)
-                return value;
-            return UnwrapNullable (value, position);
-        }
-
-        /// <summary>
-        /// The spec of the element type of a collection being constructed from the given
-        /// values, nullable wherever one of the values is.
-        /// </summary>
-        static TypeSpec CommonSpec (IEnumerable<Expression> values, System.Type type)
-        {
-            TypeSpec result = null;
-            foreach (var value in values) {
-                var valueSpec = SpecAs (value, type);
-                result = result == null ? valueSpec : TypeSpec.Join (result, valueSpec);
-            }
-            return result;
-        }
-
-        static IDictionary<Key, Value> CreateDictionaryHelper<Key, Value> (Key[] keys, Value[] values)
-        {
-            var dictionary = new Dictionary<Key, Value> ();
+            var dictionary = new Dictionary<TKey, TValue> ();
             for (int i = 0; i < keys.Length; i++)
                 dictionary [keys [i]] = values [i];
             return dictionary;
@@ -331,11 +201,10 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateEmptyList (Type valueType)
         {
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
-            var listType = typeof (List<>).MakeGenericType (valueType.InternalType);
-            var list = AsCollectionInterface (LinqExpression.New (listType.GetConstructor (System.Type.EmptyTypes)));
-            return new Expression (list, SpecWith (list.Type, valueType.Spec));
+            var listType = global::KRPC.Service.KRPC.Type.ListType (valueType);
+            var list = AsCollectionInterface (LinqExpression.New (
+                typeof (List<>).MakeGenericType (valueType.InternalType).GetConstructor (System.Type.EmptyTypes)));
+            return new Expression (list, listType.Spec);
         }
 
         /// <summary>
@@ -347,12 +216,9 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateEmptySet (Type valueType)
         {
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
-            if (valueType.Nullable)
-                throw new ArgumentException ("The elements of a set cannot be nullable");
+            var setType = global::KRPC.Service.KRPC.Type.SetType (valueType);
             var set = SetOfCall (valueType.InternalType, LinqExpression.NewArrayInit (valueType.InternalType));
-            return new Expression (set, SpecWith (set.Type, valueType.Spec));
+            return new Expression (set, setType.Spec);
         }
 
         /// <summary>
@@ -365,20 +231,11 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression CreateEmptyDictionary (Type keyType, Type valueType)
         {
-            if (ReferenceEquals (keyType, null))
-                throw new ArgumentNullException (nameof (keyType));
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
-            if (keyType.Nullable)
-                throw new ArgumentException ("The keys of a dictionary cannot be nullable");
-            if (!TypeUtils.IsAValidKeyType (keyType.InternalType))
-                throw new ArgumentException (
-                    keyType.InternalType + " is not a valid dictionary key type");
-            var dictionaryType = typeof (Dictionary<,>).MakeGenericType (
-                keyType.InternalType, valueType.InternalType);
-            var dictionary = AsCollectionInterface (
-                LinqExpression.New (dictionaryType.GetConstructor (System.Type.EmptyTypes)));
-            return new Expression (dictionary, SpecWith (dictionary.Type, null, valueType.Spec));
+            var dictionaryType = global::KRPC.Service.KRPC.Type.DictionaryType (keyType, valueType);
+            var dictionary = AsCollectionInterface (LinqExpression.New (
+                typeof (Dictionary<,>).MakeGenericType (keyType.InternalType, valueType.InternalType)
+                    .GetConstructor (System.Type.EmptyTypes)));
+            return new Expression (dictionary, dictionaryType.Spec);
         }
 
         /// <summary>
@@ -423,8 +280,6 @@ namespace KRPC.Service.KRPC
 
         static LinqExpression StructOperand (Expression arg)
         {
-            if (ReferenceEquals (arg, null))
-                throw new ArgumentNullException (nameof (arg));
             var structure = UnwrapNullable (arg, "The structure");
             if (!TypeUtils.IsAStructType (structure.Type))
                 throw new ArgumentException (structure.Type + " is not a structure type");

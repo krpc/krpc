@@ -113,6 +113,26 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
+        public void CallGivesACopyOfATupleHoldingACollection ()
+        {
+            var held = System.Tuple.Create (1, (IList<string>)new List<string> { "a" });
+            System.Tuple<int, IList<string>> returned = held;
+            var mock = new Mock<global::KRPC.Test.Service.ITestService> (MockBehavior.Strict);
+            mock.Setup (x => x.EchoNullableTupleOfAList (It.IsAny<System.Tuple<int, IList<string>>> ()))
+                .Returns (() => returned);
+            global::KRPC.Test.Service.TestService.Service = mock.Object;
+            var call = Expression.Call (BuildProcedureCall (
+                "EchoNullableTupleOfAList", new Argument (0, null)));
+            var copy = Eval<System.Tuple<int, IList<string>>> (call);
+            Assert.AreNotSame (held, copy);
+            Assert.AreEqual (1, copy.Item1);
+            Assert.AreNotSame (held.Item2, copy.Item2);
+            CollectionAssert.AreEqual (held.Item2, copy.Item2);
+            returned = null;
+            Assert.IsNull (Eval<System.Tuple<int, IList<string>>> (call));
+        }
+
+        [Test]
         public void CallMissingArgument ()
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
@@ -508,7 +528,6 @@ namespace KRPC.Test.Service.KRPC
             Assert.AreEqual (
                 Type.NullableType (Type.String ()), Expression.ConstantNull (Type.String ()).ReturnType);
             Assert.IsTrue (Eval<bool> (Expression.IsNull (Expression.ConstantNull (Type.String ()))));
-            Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (() => Expression.ConstantNull (null));
         }
 
         [Test]
@@ -1505,6 +1524,35 @@ namespace KRPC.Test.Service.KRPC
             var call = Expression.Invoke (
                 function, new Dictionary<string, Expression> { { "x", ListOfInts (1, 2) } });
             CollectionAssert.AreEqual (new [] { 1L, 2L }, Eval<IList<long>> (call));
+        }
+
+        [Test]
+        public void InvokeArgumentTuplesAndCollectionsAreWidenedNotNarrowed ()
+        {
+            var longs = Expression.Parameter ("x", Type.TupleType (new List<Type> { Type.Long () }));
+            var widening = Expression.Lambda (new List<Expression> { longs }, longs);
+            Assert.AreEqual (System.Tuple.Create (1L), Eval<System.Tuple<long>> (Expression.Invoke (
+                widening, new Dictionary<string, Expression> {
+                    { "x", Expression.CreateTuple (new List<Expression> { Expression.ConstantInt (1) }) } })));
+
+            var ints = Expression.Parameter ("x", Type.TupleType (new List<Type> { Type.Int () }));
+            var narrowing = Expression.Lambda (new List<Expression> { ints }, ints);
+            var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
+                () => Expression.Invoke (narrowing, new Dictionary<string, Expression> {
+                    { "x", Expression.CreateTuple (new List<Expression> { Expression.ConstantLong (1) }) } }));
+            Assert.AreEqual (
+                "No implicit conversion from System.Tuple`1[System.Int64] to System.Tuple`1[System.Int32]",
+                exn.Message);
+
+            var list = Expression.Parameter ("x", Type.ListType (Type.Int ()));
+            var narrowingList = Expression.Lambda (new List<Expression> { list }, list);
+            exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
+                () => Expression.Invoke (narrowingList, new Dictionary<string, Expression> {
+                    { "x", Expression.CreateList (new List<Expression> { Expression.ConstantLong (1) }) } }));
+            Assert.AreEqual (
+                "No implicit conversion from System.Collections.Generic.IList`1[System.Int64] " +
+                "to System.Collections.Generic.IList`1[System.Int32]",
+                exn.Message);
         }
 
         [Test]
