@@ -354,6 +354,28 @@ namespace KRPC.Test
             Assert.AreEqual (1 + 6, stream.Runs);
         }
 
+        [TestCase (float.NaN)]
+        [TestCase (-1f)]
+        [TestCase (float.NegativeInfinity)]
+        public void ARateThatIsNotANumberOrIsNegativeIsRefused (float rate)
+        {
+            var stream = new CountingStream ();
+            var id = Add (stream);
+            core.SetStreamRate (client, id, 10);
+            Update ();
+            CallContext.Set (client);
+            try {
+                Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
+                    () => global::KRPC.Service.KRPC.KRPC.SetStreamRate (id, rate));
+            } finally {
+                CallContext.Clear ();
+            }
+            // The stream keeps its rate of 10 Hz
+            for (int i = 0; i < 5; i++)
+                Update ();
+            Assert.AreEqual (1, stream.Runs);
+        }
+
         [Test]
         public void ManagementCallsOnAnEndedStreamDoNothing ()
         {

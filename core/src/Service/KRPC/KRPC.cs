@@ -178,7 +178,8 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// Set the update rate for a stream in Hz.
+        /// Set the update rate for a stream in Hz. Throws an exception if the rate is negative
+        /// or not a number.
         /// </summary>
         /// <remarks>
         /// Client libraries call this procedure to implement streams. Use the streams of your
@@ -188,6 +189,9 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static void SetStreamRate (ulong id, float rate)
         {
+            // Not a number fails this comparison too
+            if (!(rate >= 0))
+                throw new ArgumentException ("The rate must be 0 or more");
             Core.Instance.SetStreamRate (CallContext.Client, id, rate);
         }
 
