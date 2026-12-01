@@ -84,9 +84,9 @@ namespace KRPC.Test.Service
         [TestCase (typeof(HashSet<int?>))]
         [TestCase (typeof(IDictionary<int?,string>))]
         // Only the messages that the encoder carries are valid
-        [TestCase (typeof(global::KRPC.Service.Messages.Class))]
+        [TestCase (typeof(global::KRPC.Service.Messages.Argument))]
         [TestCase (typeof(global::KRPC.Service.Messages.Request))]
-        [TestCase (typeof(IList<global::KRPC.Service.Messages.Procedure>))]
+        [TestCase (typeof(IList<global::KRPC.Service.Messages.Response>))]
         public void IsNotAValidType (Type type)
         {
             Assert.IsFalse (TypeUtils.IsAValidType (type));

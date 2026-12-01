@@ -56,8 +56,8 @@ namespace KRPC.Test.Scan
         [Test]
         public void MessageTypeThatIsNotEncoded ()
         {
-            Assert.IsFalse (services ["MessageTypes"].Procedures.ContainsKey ("ReturnsAClassMessage"));
-            AssertError ("MessageTypes", "KRPC.Service.Messages.Class is not a valid Procedure return type, in MessageTypes.ReturnsAClassMessage");
+            Assert.IsFalse (services ["MessageTypes"].Procedures.ContainsKey ("ReturnsARequestMessage"));
+            AssertError ("MessageTypes", "KRPC.Service.Messages.Request is not a valid Procedure return type, in MessageTypes.ReturnsARequestMessage");
         }
 
         [Test]

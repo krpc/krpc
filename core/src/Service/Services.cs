@@ -110,12 +110,7 @@ namespace KRPC.Service
         /// </summary>
         public IList<Type> GetExceptionTypes (string service, string name)
         {
-            var signature = GetServiceSignature (service);
-            ExceptionSignature exception;
-            if (!signature.Exceptions.TryGetValue (name, out exception))
-                throw new KRPC.ArgumentException (
-                    "Exception \"" + name + "\" not found in service \"" + service + "\"");
-            return GetExceptionTypes (exception);
+            return GetExceptionTypes (GetTypeSignature (service, name, "Exception", x => x.Exceptions));
         }
 
         /// <summary>
@@ -123,13 +118,39 @@ namespace KRPC.Service
         /// </summary>
         public IList<Type> GetExceptionTypes (uint serviceId, uint exceptionId)
         {
-            var signature = GetServiceSignature (serviceId);
-            var exception = signature.Exceptions.Values.FirstOrDefault (x => x.Id == exceptionId);
-            if (exception == null)
+            return GetExceptionTypes (
+                GetTypeSignature (serviceId, exceptionId, "Exception", x => x.Exceptions));
+        }
+
+        /// <summary>
+        /// The named class, enumeration, structure or exception of a service, from the given
+        /// dictionary of its types. Throws an exception if there is no such type.
+        /// </summary>
+        public T GetTypeSignature<T> (
+            string service, string name, string kind,
+            Func<ServiceSignature, Dictionary<string, T>> types) where T : TypeSignature
+        {
+            T signature;
+            if (!types (GetServiceSignature (service)).TryGetValue (name, out signature))
                 throw new KRPC.ArgumentException (
-                    "Exception with id " + exceptionId + " not found in service \"" +
-                    signature.Name + "\"");
-            return GetExceptionTypes (exception);
+                    kind + " \"" + name + "\" not found in service \"" + service + "\"");
+            return signature;
+        }
+
+        /// <summary>
+        /// The class, enumeration, structure or exception of a service with the given ids,
+        /// from the given dictionary of its types. Throws an exception if there is no such type.
+        /// </summary>
+        public T GetTypeSignature<T> (
+            uint serviceId, uint id, string kind,
+            Func<ServiceSignature, Dictionary<string, T>> types) where T : TypeSignature
+        {
+            var service = GetServiceSignature (serviceId);
+            var signature = types (service).Values.FirstOrDefault (x => x.Id == id);
+            if (signature == null)
+                throw new KRPC.ArgumentException (
+                    kind + " with id " + id + " not found in service \"" + service.Name + "\"");
+            return signature;
         }
 
         IList<Type> GetExceptionTypes (ExceptionSignature exception)

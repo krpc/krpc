@@ -1,15 +1,19 @@
 using System.Collections.Generic;
+using KRPC.Service.Scanner;
 
 namespace KRPC.Service.Messages
 {
     #pragma warning disable 1591
     public class Services : IMessage
     {
-        public IList<Service> ServicesList { get; private set; }
+        /// <summary>
+        /// The signatures of the services, which the wire message is built from.
+        /// </summary>
+        internal IList<ServiceSignature> Signatures { get; private set; }
 
-        public Services ()
+        internal Services (IList<ServiceSignature> signatures)
         {
-            ServicesList = new List<Service> ();
+            Signatures = signatures;
         }
     }
 }

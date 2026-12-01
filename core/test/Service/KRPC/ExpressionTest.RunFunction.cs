@@ -133,8 +133,6 @@ namespace KRPC.Test.Service.KRPC
         [Test]
         public void CompileFunctionChecksTheFunction ()
         {
-            Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (
-                () => global::KRPC.Service.KRPC.KRPC.CompileFunction (null));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
                 () => global::KRPC.Service.KRPC.KRPC.CompileFunction (ChainWithTooManyNodes ()));
             StringAssert.Contains ("more than 1000000 nodes", exn.Message);

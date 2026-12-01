@@ -85,9 +85,8 @@ uint64_t StreamImpl::get_id() const { return id; }
 float StreamImpl::rate() const { return _rate; }
 
 void StreamImpl::set_rate(float value) {
+  if (!has_ended()) internal_procedures::set_stream_rate(&connection, id, value);
   _rate = value;
-  if (has_ended()) return;
-  internal_procedures::set_stream_rate(&connection, id, value);
 }
 
 std::string StreamImpl::get_data(bool* is_null) {

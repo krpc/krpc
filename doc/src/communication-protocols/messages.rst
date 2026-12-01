@@ -482,7 +482,8 @@ SetStreamRate
 
 The ``SetStreamRate`` procedure sets the target update rate of a stream, in hertz. Its arguments
 are the identifier of the stream and the rate, as a ``float``. A rate of zero, the default, updates
-the stream on every physics tick.
+the stream on every physics tick. A negative rate, or one that is not a number, fails with an
+``ArgumentException`` and leaves the stream's rate unchanged.
 
 .. _communication-protocol-remove-stream:
 

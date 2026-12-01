@@ -42,7 +42,7 @@ namespace KRPC.Service
         /// </summary>
         internal static Messages.Event AddStream (EventStream stream)
         {
-            return new Messages.Event (new Messages.Stream (Core.Instance.AddStream (CallContext.Client, stream)));
+            return new Messages.Event (stream.AddForCaller ());
         }
 
         /// <summary>

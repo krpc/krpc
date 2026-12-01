@@ -78,85 +78,7 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure]
         public static Messages.Services GetServices ()
         {
-            var services = new Messages.Services ();
-            foreach (var serviceSignature in Services.Instance.Signatures.Values) {
-                var service = new Messages.Service (serviceSignature.Name, serviceSignature.Id);
-                foreach (var procedureSignature in serviceSignature.Procedures.Values) {
-                    var procedure = new Procedure (procedureSignature.Name, procedureSignature.Id);
-                    if (procedureSignature.HasReturnType)
-                        procedure.ReturnType = procedureSignature.ReturnSpec;
-                    foreach (var parameterSignature in procedureSignature.Parameters) {
-                        var parameter = new Parameter (
-                            parameterSignature.Name, parameterSignature.Spec);
-                        if (parameterSignature.HasDefaultValue)
-                            parameter.DefaultValue = parameterSignature.DefaultValue;
-                        procedure.Parameters.Add (parameter);
-                    }
-                    procedure.GameScene = procedureSignature.GameScene;
-                    if (procedureSignature.Documentation.Length > 0)
-                        procedure.Documentation = procedureSignature.Documentation;
-                    procedure.Deprecated = procedureSignature.Deprecated;
-                    procedure.DeprecatedReason = procedureSignature.DeprecatedReason;
-                    procedure.Internal = procedureSignature.Internal;
-                    service.Procedures.Add (procedure);
-                }
-                foreach (var clsSignature in serviceSignature.Classes.Values) {
-                    var cls = new Class (clsSignature.Name, clsSignature.Id);
-                    if (clsSignature.Documentation.Length > 0)
-                        cls.Documentation = clsSignature.Documentation;
-                    cls.Deprecated = clsSignature.Deprecated;
-                    cls.DeprecatedReason = clsSignature.DeprecatedReason;
-                    service.Classes.Add (cls);
-                }
-                foreach (var enmSignature in serviceSignature.Enumerations.Values) {
-                    var enm = new Enumeration (enmSignature.Name, enmSignature.Id);
-                    if (enmSignature.Documentation.Length > 0)
-                        enm.Documentation = enmSignature.Documentation;
-                    enm.Deprecated = enmSignature.Deprecated;
-                    enm.DeprecatedReason = enmSignature.DeprecatedReason;
-                    enm.Flags = enmSignature.Flags;
-                    foreach (var enmValueSignature in enmSignature.Values) {
-                        var enmValue = new EnumerationValue (enmValueSignature.Name, enmValueSignature.Value);
-                        if (enmValueSignature.Documentation.Length > 0)
-                            enmValue.Documentation = enmValueSignature.Documentation;
-                        enmValue.Deprecated = enmValueSignature.Deprecated;
-                        enmValue.DeprecatedReason = enmValueSignature.DeprecatedReason;
-                        enm.Values.Add (enmValue);
-                    }
-                    service.Enumerations.Add (enm);
-                }
-                foreach (var structSignature in serviceSignature.Structs.Values) {
-                    var str = new Messages.Struct (structSignature.Name, structSignature.Id);
-                    if (structSignature.Documentation.Length > 0)
-                        str.Documentation = structSignature.Documentation;
-                    str.Deprecated = structSignature.Deprecated;
-                    str.DeprecatedReason = structSignature.DeprecatedReason;
-                    foreach (var fieldSignature in structSignature.Fields) {
-                        var field = new StructField (fieldSignature.Name, fieldSignature.Spec);
-                        if (fieldSignature.Documentation.Length > 0)
-                            field.Documentation = fieldSignature.Documentation;
-                        field.Deprecated = fieldSignature.Deprecated;
-                        field.DeprecatedReason = fieldSignature.DeprecatedReason;
-                        str.Fields.Add (field);
-                    }
-                    service.Structs.Add (str);
-                }
-                foreach (var exnSignature in serviceSignature.Exceptions.Values) {
-                    var exn = new Messages.Exception (exnSignature.Name, exnSignature.Id);
-                    if (exnSignature.Documentation.Length > 0)
-                        exn.Documentation = exnSignature.Documentation;
-                    exn.Deprecated = exnSignature.Deprecated;
-                    exn.DeprecatedReason = exnSignature.DeprecatedReason;
-                    exn.MappedType = exnSignature.MappedType;
-                    service.Exceptions.Add (exn);
-                }
-                if (serviceSignature.Documentation.Length > 0)
-                    service.Documentation = serviceSignature.Documentation;
-                service.Deprecated = serviceSignature.Deprecated;
-                service.DeprecatedReason = serviceSignature.DeprecatedReason;
-                services.ServicesList.Add (service);
-            }
-            return services;
+            return new Messages.Services (Services.Instance.Signatures.Values.ToList ());
         }
 
         /// <summary>
@@ -203,12 +125,12 @@ namespace KRPC.Service.KRPC
                     return GameScene.EditorSPH;
                 if ((scene & Service.GameScene.MissionBuilder) != 0)
                     return GameScene.MissionBuilder;
-                throw new System.InvalidOperationException ("Unknown game scene");
+                throw new InvalidOperationException ("Unknown game scene");
             }
             set {
                 var loadScene = CallContext.LoadScene;
                 if (loadScene == null)
-                    throw new System.InvalidOperationException (
+                    throw new InvalidOperationException (
                         "Changing the game scene is not supported by this server");
                 loadScene (value);
             }
@@ -252,12 +174,12 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static Messages.Stream AddStream (ProcedureCall call)
         {
-            var callStream = new ProcedureCallStream (call);
-            return new Messages.Stream (Core.Instance.AddStream (CallContext.Client, callStream));
+            return new ProcedureCallStream (call).AddForCaller ();
         }
 
         /// <summary>
-        /// Set the update rate for a stream in Hz.
+        /// Set the update rate for a stream in Hz. Throws an exception if the rate is negative
+        /// or not a number.
         /// </summary>
         /// <remarks>
         /// Client libraries call this procedure to implement streams. Use the streams of your
@@ -267,6 +189,9 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static void SetStreamRate (ulong id, float rate)
         {
+            // Not a number fails this comparison too
+            if (!(rate >= 0))
+                throw new ArgumentException ("The rate must be 0 or more");
             Core.Instance.SetStreamRate (CallContext.Client, id, rate);
         }
 
@@ -295,10 +220,7 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static Messages.Stream AddFunctionStream (Expression function)
         {
-            if (ReferenceEquals (function, null))
-                throw new ArgumentNullException (nameof (function));
-            var functionStream = new FunctionStream (function);
-            return new Messages.Stream (Core.Instance.AddStream (CallContext.Client, functionStream));
+            return new FunctionStream (function).AddForCaller ();
         }
 
         /// <summary>
@@ -313,8 +235,6 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static void CompileFunction (Expression function)
         {
-            if (ReferenceEquals (function, null))
-                throw new ArgumentNullException (nameof (function));
             function.Check ();
             function.Compile ();
         }
@@ -338,8 +258,6 @@ namespace KRPC.Service.KRPC
             [KRPCDefaultValue (typeof (NoArguments))]
             [KRPCNullable (Position.Element)] IList<byte[]> arguments = null)
         {
-            if (ReferenceEquals (function, null))
-                throw new ArgumentNullException (nameof (function));
             function.Check ();
             // Check the value can be sent and the arguments decode before evaluating, so
             // a call that fails has no effects
@@ -384,8 +302,6 @@ namespace KRPC.Service.KRPC
         /// </summary>
         internal static Func<bool> EventCondition (Expression function)
         {
-            if (ReferenceEquals (function, null))
-                throw new ArgumentNullException (nameof (function));
             function.CheckNoParameters ();
             var type = function.HasReturnType ? function.FunctionSpec.Type : typeof (void);
             if (type != typeof (bool))
@@ -396,7 +312,8 @@ namespace KRPC.Service.KRPC
             return () => {
                 var value = function.Evaluate ();
                 if (ReferenceEquals (value, null))
-                    throw new NullReferenceException (Expression.NullResultMessage);
+                    throw new NullReferenceException (
+                        "The function evaluated to null, which an event does not allow");
                 var isTrue = (bool)value;
                 var becameTrue = isTrue && !wasTrue;
                 wasTrue = isTrue;
@@ -424,6 +341,7 @@ namespace KRPC.Service.KRPC
         /// stream or an event inside a hold waits out the timeout.
         /// </remarks>
         [KRPCProcedure]
+        [NotStreamable]
         public static void HoldTick ()
         {
             Core.Instance.HoldTick (CallContext.Client);
@@ -434,6 +352,7 @@ namespace KRPC.Service.KRPC
         /// nothing when no tick is held, which is the case once a hold has timed out.
         /// </summary>
         [KRPCProcedure]
+        [NotStreamable]
         public static void ReleaseTick ()
         {
             Core.Instance.ReleaseTick (CallContext.Client);
@@ -456,6 +375,7 @@ namespace KRPC.Service.KRPC
         /// the timeout is not reported, and the next call takes whatever tick it lands on.
         /// </remarks>
         [KRPCProcedure]
+        [NotStreamable]
         public static void NextTick ()
         {
             Core.Instance.NextTick (CallContext.Client);

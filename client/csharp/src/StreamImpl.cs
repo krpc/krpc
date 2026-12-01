@@ -55,10 +55,10 @@ namespace KRPC.Client
         public float Rate {
             get { return rate; }
             set {
-                rate = value;
                 // The server has no stream for the id once it ends
                 if (!Ended)
                     InternalProcedures.SetStreamRate (connection, Id, value);
+                rate = value;
             }
         }
 

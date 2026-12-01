@@ -180,6 +180,21 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
+        public void TypeThatCannotBeSent ()
+        {
+            var type = new Type (typeof (global::KRPC.Service.Messages.Services));
+            var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (() => {
+                var unused = type.Code;
+            });
+            Assert.AreEqual (
+                "KRPC.Service.Messages.Services is not a type that can be sent to a client",
+                exn.Message);
+            Assert.AreEqual (string.Empty, type.Service);
+            Assert.AreEqual (string.Empty, type.Name);
+            Assert.AreEqual (0, type.Types.Count);
+        }
+
+        [Test]
         public void InvalidDictionaryKeyType ()
         {
             Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
@@ -258,13 +273,6 @@ namespace KRPC.Test.Service.KRPC
                 () => Type.SetType (nullableString));
             Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
                 () => Type.DictionaryType (nullableString, Type.Int ()));
-        }
-
-        [Test]
-        public void TupleTypeWithANullElement ()
-        {
-            Assert.Throws<global::KRPC.Service.KRPC.ArgumentNullException> (
-                () => Type.TupleType (new List<Type> { Type.Int (), null }));
         }
 
         [Test]

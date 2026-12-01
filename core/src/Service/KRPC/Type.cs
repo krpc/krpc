@@ -31,11 +31,6 @@ namespace KRPC.Service.KRPC
             get { return Spec.DeclaredType; }
         }
 
-        // The type a nullable value holds, which the wire describes it by
-        System.Type DescribedType {
-            get { return Spec.Type; }
-        }
-
         /// <summary>
         /// Whether the given object names the same type, nullable at the same positions.
         /// </summary>
@@ -142,12 +137,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type ClassType (string service, string name)
         {
-            var serviceSignature = Services.Instance.GetServiceSignature (service);
-            ClassSignature cls;
-            if (!serviceSignature.Classes.TryGetValue (name, out cls))
-                throw new ArgumentException (
-                    "Class \"" + name + "\" not found in service \"" + service + "\"");
-            return new Type (cls.UnderlyingType);
+            return new Type (Services.Instance.GetTypeSignature (
+                service, name, "Class", x => x.Classes).UnderlyingType);
         }
 
         /// <summary>
@@ -169,12 +160,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type StructType (string service, string name)
         {
-            var serviceSignature = Services.Instance.GetServiceSignature (service);
-            StructSignature str;
-            if (!serviceSignature.Structs.TryGetValue (name, out str))
-                throw new ArgumentException (
-                    "Structure \"" + name + "\" not found in service \"" + service + "\"");
-            return new Type (str.UnderlyingType);
+            return new Type (Services.Instance.GetTypeSignature (
+                service, name, "Structure", x => x.Structs).UnderlyingType);
         }
 
         /// <summary>
@@ -185,12 +172,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type ClassTypeById (uint serviceId, uint classId)
         {
-            var service = Services.Instance.GetServiceSignature (serviceId);
-            var cls = service.Classes.Values.FirstOrDefault (x => x.Id == classId);
-            if (cls == null)
-                throw new ArgumentException (
-                    "Class with id " + classId + " not found in service \"" + service.Name + "\"");
-            return new Type (cls.UnderlyingType);
+            return new Type (Services.Instance.GetTypeSignature (
+                serviceId, classId, "Class", x => x.Classes).UnderlyingType);
         }
 
         /// <summary>
@@ -212,12 +195,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type StructTypeById (uint serviceId, uint structId)
         {
-            var service = Services.Instance.GetServiceSignature (serviceId);
-            var str = service.Structs.Values.FirstOrDefault (x => x.Id == structId);
-            if (str == null)
-                throw new ArgumentException (
-                    "Structure with id " + structId + " not found in service \"" + service.Name + "\"");
-            return new Type (str.UnderlyingType);
+            return new Type (Services.Instance.GetTypeSignature (
+                serviceId, structId, "Structure", x => x.Structs).UnderlyingType);
         }
 
         /// <summary>
@@ -227,13 +206,11 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type TupleType (IList<Type> valueTypes)
         {
-            if (valueTypes == null || valueTypes.Count == 0)
+            if (valueTypes.Count == 0)
                 throw new ArgumentException ("Tuple types must have at least one element type");
             if (valueTypes.Count > TypeUtils.MaxTupleElements)
                 throw new ArgumentException (
                     "A tuple cannot have more than " + TypeUtils.MaxTupleElements + " elements");
-            if (valueTypes.Any (t => ReferenceEquals (t, null)))
-                throw new ArgumentNullException (nameof (valueTypes));
             var specs = valueTypes.Select (t => t.Spec).ToList ();
             var genericType = System.Type.GetType ("System.Tuple`" + specs.Count);
             return new Type (TypeSpec.Create (
@@ -247,8 +224,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type ListType (Type valueType)
         {
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
             return new Type (TypeSpec.Create (
                 typeof (IList<>).MakeGenericType (valueType.InternalType), false, new [] { valueType.Spec }));
         }
@@ -260,8 +235,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type SetType (Type valueType)
         {
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
             if (valueType.Nullable)
                 throw new ArgumentException ("The elements of a set cannot be nullable");
             return new Type (TypeSpec.Create (
@@ -277,10 +250,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type DictionaryType (Type keyType, Type valueType)
         {
-            if (ReferenceEquals (keyType, null))
-                throw new ArgumentNullException (nameof (keyType));
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
             if (keyType.Nullable)
                 throw new ArgumentException ("The keys of a dictionary cannot be nullable");
             if (!TypeUtils.IsAValidKeyType (keyType.InternalType))
@@ -298,8 +267,6 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Type NullableType (Type valueType)
         {
-            if (ReferenceEquals (valueType, null))
-                throw new ArgumentNullException (nameof (valueType));
             return new Type (valueType.Spec.WithNullable (true));
         }
 
@@ -309,45 +276,43 @@ namespace KRPC.Service.KRPC
         [KRPCProperty]
         public TypeCode Code {
             get {
-                var type = DescribedType;
-                switch (System.Type.GetTypeCode (type)) {
-                case System.TypeCode.Double:
+                switch (Spec.Kind) {
+                case TypeKind.Double:
                     return TypeCode.Double;
-                case System.TypeCode.Single:
+                case TypeKind.Single:
                     return TypeCode.Float;
-                case System.TypeCode.Int32:
-                    if (type.IsEnum)
-                        break;
+                case TypeKind.Int32:
                     return TypeCode.SInt32;
-                case System.TypeCode.Int64:
+                case TypeKind.Int64:
                     return TypeCode.SInt64;
-                case System.TypeCode.UInt32:
+                case TypeKind.UInt32:
                     return TypeCode.UInt32;
-                case System.TypeCode.UInt64:
+                case TypeKind.UInt64:
                     return TypeCode.UInt64;
-                case System.TypeCode.Boolean:
+                case TypeKind.Boolean:
                     return TypeCode.Bool;
-                case System.TypeCode.String:
+                case TypeKind.String:
                     return TypeCode.String;
-                }
-                if (type == typeof (byte[]))
+                case TypeKind.Bytes:
                     return TypeCode.Bytes;
-                if (TypeUtils.IsAClassType (type))
+                case TypeKind.Class:
                     return TypeCode.Class;
-                if (TypeUtils.IsAnEnumType (type))
+                case TypeKind.Enum:
                     return TypeCode.Enumeration;
-                if (TypeUtils.IsAStructType (type))
+                case TypeKind.Struct:
                     return TypeCode.Struct;
-                if (TypeUtils.IsATupleCollectionType (type))
+                case TypeKind.Tuple:
                     return TypeCode.Tuple;
-                if (TypeUtils.IsAListCollectionType (type))
+                case TypeKind.List:
                     return TypeCode.List;
-                if (TypeUtils.IsASetCollectionType (type))
+                case TypeKind.Set:
                     return TypeCode.Set;
-                if (TypeUtils.IsADictionaryCollectionType (type))
+                case TypeKind.Dictionary:
                     return TypeCode.Dictionary;
-                throw new InvalidOperationException (
-                    type + " is not a type that can be sent to a client");
+                default:
+                    throw new InvalidOperationException (
+                        Spec.Type + " is not a type that can be sent to a client");
+                }
             }
         }
 
@@ -357,14 +322,16 @@ namespace KRPC.Service.KRPC
         [KRPCProperty]
         public string Service {
             get {
-                var type = DescribedType;
-                if (TypeUtils.IsAClassType (type))
-                    return AttributeUtils.GetClassServiceName (type);
-                if (TypeUtils.IsAnEnumType (type))
-                    return AttributeUtils.GetEnumServiceName (type);
-                if (TypeUtils.IsAStructType (type))
-                    return AttributeUtils.GetStructServiceName (type);
-                return string.Empty;
+                switch (Spec.Kind) {
+                case TypeKind.Class:
+                    return AttributeUtils.GetClassServiceName (Spec.Type);
+                case TypeKind.Enum:
+                    return AttributeUtils.GetEnumServiceName (Spec.Type);
+                case TypeKind.Struct:
+                    return AttributeUtils.GetStructServiceName (Spec.Type);
+                default:
+                    return string.Empty;
+                }
             }
         }
 
@@ -374,11 +341,14 @@ namespace KRPC.Service.KRPC
         [KRPCProperty]
         public string Name {
             get {
-                var type = DescribedType;
-                if (TypeUtils.IsAClassType (type) || TypeUtils.IsAnEnumType (type) ||
-                    TypeUtils.IsAStructType (type))
-                    return type.Name;
-                return string.Empty;
+                switch (Spec.Kind) {
+                case TypeKind.Class:
+                case TypeKind.Enum:
+                case TypeKind.Struct:
+                    return Spec.Type.Name;
+                default:
+                    return string.Empty;
+                }
             }
         }
 
@@ -391,12 +361,7 @@ namespace KRPC.Service.KRPC
         /// </remarks>
         [KRPCProperty]
         public IList<Type> Types {
-            get {
-                var type = DescribedType;
-                if (TypeUtils.IsACollectionType (type))
-                    return Spec.Types.Select (t => new Type (t)).ToList ();
-                return new List<Type> ();
-            }
+            get { return Spec.Types.Select (t => new Type (t)).ToList (); }
         }
 
         /// <summary>
@@ -413,22 +378,14 @@ namespace KRPC.Service.KRPC
 
         internal static EnumerationSignature GetEnumeration (string service, string name)
         {
-            EnumerationSignature enumeration;
-            if (!Services.Instance.GetServiceSignature (service).Enumerations.TryGetValue (name, out enumeration))
-                throw new ArgumentException (
-                    "Enumeration \"" + name + "\" not found in service \"" + service + "\"");
-            return enumeration;
+            return Services.Instance.GetTypeSignature (
+                service, name, "Enumeration", x => x.Enumerations);
         }
 
         internal static EnumerationSignature GetEnumeration (uint serviceId, uint enumerationId)
         {
-            var service = Services.Instance.GetServiceSignature (serviceId);
-            var enumeration = service.Enumerations.Values.FirstOrDefault (x => x.Id == enumerationId);
-            if (enumeration == null)
-                throw new ArgumentException (
-                    "Enumeration with id " + enumerationId + " not found in service \"" +
-                    service.Name + "\"");
-            return enumeration;
+            return Services.Instance.GetTypeSignature (
+                serviceId, enumerationId, "Enumeration", x => x.Enumerations);
         }
     }
 }
