@@ -53,6 +53,7 @@ Server
 * Report a local socket path in a directory the game cannot write as a server start error (:issue:`1441`)
 * Run the requests a client sends just before it closes its connection (:issue:`1441`)
 * Refuse to create a serial server with an invalid setting, in place of falling back to a default (:issue:`1441`)
+* Build the server and services with compiler optimizations, which released builds left off (:issue:`1442`)
 
 
 SpaceCenter service
@@ -82,10 +83,23 @@ MechJeb service
 * :breaking:`Breaking` Remove ``MJServiceException``. An invalid mode now throws ``ArgumentException``, and a module or operation missing from the installed MechJeb throws the same error as any other missing member (:issue:`1435`)
 
 
+C-nano client
+^^^^^^^^^^^^^
+
+* Build the library optimized, as a Release build, when CMake is given no build type (:issue:`1442`)
+
+
+C# client
+^^^^^^^^^
+
+* Build the client with compiler optimizations, which released builds left off (:issue:`1442`)
+
+
 C++ client
 ^^^^^^^^^^
 
 * Fix the build with ``KRPC_FETCH_PROTOBUF`` failing with ``utf8_validity.h: No such file or directory`` when protobuf is not installed (:issue:`1396`)
+* Build the library optimized, as a Release build, when CMake is given no build type (:issue:`1442`)
 
 
 JavaScript client

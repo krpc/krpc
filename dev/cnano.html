@@ -1773,17 +1773,19 @@ when you configure the project:</p>
 <p>The build requires CMake 3.15 or later, a C99 compiler, <code class="docutils literal notranslate"><span class="pre">protoc</span></code> and Python 3. nanopb uses
 <code class="docutils literal notranslate"><span class="pre">protoc</span></code> and Python to generate its code. <a class="reference external" href="https://github.com/krpc/krpc/releases">Download the source archive</a>, extract it and run:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-B<span class="w"> </span>build
-cmake<span class="w"> </span>--build<span class="w"> </span>build
-cmake<span class="w"> </span>--install<span class="w"> </span>build
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Release
+cmake<span class="w"> </span>--install<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Release
 </pre></div>
 </div>
+<p>The library builds optimized, as a Release build. <code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">Release</span></code> selects that build with a
+multi-configuration generator such as Visual Studio, which builds Debug by default.</p>
 <p>By default, CMake looks for a system-installed nanopb. Pass <code class="docutils literal notranslate"><span class="pre">-DKRPC_FETCH_DEPS=ON</span></code> or
 <code class="docutils literal notranslate"><span class="pre">-DKRPC_FETCH_NANOPB=ON</span></code> to the configure step to download nanopb at build time instead.</p>
 <p>To install the client in a directory of your choice, pass <code class="docutils literal notranslate"><span class="pre">CMAKE_INSTALL_PREFIX</span></code> when you
 configure it:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_INSTALL_PREFIX<span class="o">=</span>/path/to/install
-cmake<span class="w"> </span>--build<span class="w"> </span>build
-cmake<span class="w"> </span>--install<span class="w"> </span>build
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Release
+cmake<span class="w"> </span>--install<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Release
 </pre></div>
 </div>
 </section>

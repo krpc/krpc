@@ -687,6 +687,8 @@ protobuf code for each language.</p></li>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">--subcommands</span></code> prints the commands being run.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">1</span></code> runs one action at a time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-c</span> <span class="pre">dbg</span></code> builds the C# assemblies without optimization, for stepping through them in a
+debugger. Every other mode optimizes them, as the release does.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">fetch</span> <span class="pre">//...</span></code> downloads every dependency up front, for working offline. <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">clean</span></code>
 deletes the build outputs, and <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">clean</span> <span class="pre">--expunge</span></code> also deletes the downloaded dependencies.</p>

@@ -1760,10 +1760,12 @@ packages. On Ubuntu, install them with:</p>
 </div>
 <p>CMake 3.15 or later is required. <a class="reference external" href="https://github.com/krpc/krpc/releases">Download the source archive</a>, extract it and run:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-B<span class="w"> </span>build
-cmake<span class="w"> </span>--build<span class="w"> </span>build
-cmake<span class="w"> </span>--install<span class="w"> </span>build
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Release
+cmake<span class="w"> </span>--install<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Release
 </pre></div>
 </div>
+<p>The library builds optimized, as a Release build. <code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">Release</span></code> selects that build with a
+multi-configuration generator such as Visual Studio, which builds Debug by default.</p>
 <p>Pass <code class="docutils literal notranslate"><span class="pre">-DKRPC_FETCH_DEPS=ON</span></code> when you configure, to download every dependency with FetchContent
 in place of the system packages. The options <code class="docutils literal notranslate"><span class="pre">-DKRPC_FETCH_PROTOBUF=ON</span></code>,
 <code class="docutils literal notranslate"><span class="pre">-DKRPC_FETCH_ASIO=ON</span></code> and <code class="docutils literal notranslate"><span class="pre">-DKRPC_FETCH_ABSL=ON</span></code> choose one dependency each. An option that
@@ -1771,8 +1773,8 @@ is <code class="docutils literal notranslate"><span class="pre">OFF</span></code
 <p>To install the client in a directory of your choice, pass <code class="docutils literal notranslate"><span class="pre">CMAKE_INSTALL_PREFIX</span></code> when you
 configure it:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_INSTALL_PREFIX<span class="o">=</span>/path/to/install
-cmake<span class="w"> </span>--build<span class="w"> </span>build
-cmake<span class="w"> </span>--install<span class="w"> </span>build
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Release
+cmake<span class="w"> </span>--install<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Release
 </pre></div>
 </div>
 </section>

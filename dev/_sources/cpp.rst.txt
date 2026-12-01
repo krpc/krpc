@@ -57,8 +57,11 @@ CMake 3.15 or later is required. `Download the source archive
 .. code-block:: bash
 
    cmake -B build
-   cmake --build build
-   cmake --install build
+   cmake --build build --config Release
+   cmake --install build --config Release
+
+The library builds optimized, as a Release build. ``--config Release`` selects that build with a
+multi-configuration generator such as Visual Studio, which builds Debug by default.
 
 Pass ``-DKRPC_FETCH_DEPS=ON`` when you configure, to download every dependency with FetchContent
 in place of the system packages. The options ``-DKRPC_FETCH_PROTOBUF=ON``,
@@ -71,8 +74,8 @@ configure it:
 .. code-block:: bash
 
    cmake -B build -DCMAKE_INSTALL_PREFIX=/path/to/install
-   cmake --build build
-   cmake --install build
+   cmake --build build --config Release
+   cmake --install build --config Release
 
 Compiling a Program
 -------------------

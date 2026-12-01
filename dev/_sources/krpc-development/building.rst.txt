@@ -116,6 +116,8 @@ Useful options for ``bazel build`` and ``bazel test`` are:
 
 * ``--subcommands`` prints the commands being run.
 * ``--jobs 1`` runs one action at a time.
+* ``-c dbg`` builds the C# assemblies without optimization, for stepping through them in a
+  debugger. Every other mode optimizes them, as the release does.
 
 ``bazel fetch //...`` downloads every dependency up front, for working offline. ``bazel clean``
 deletes the build outputs, and ``bazel clean --expunge`` also deletes the downloaded dependencies.
