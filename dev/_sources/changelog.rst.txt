@@ -116,6 +116,7 @@ Lua client
 
 * Suffix a member named ``is_a`` or ``class_of`` with an underscore (:issue:`1413`)
 * Suffix a service named as a member of the connection, such as ``Close``, with an underscore, as ``conn.close_`` (:issue:`1413`)
+* Leave the client's tests out of the package (:issue:`1443`)
 
 
 Python client
@@ -125,6 +126,7 @@ Python client
 * Fix an enumeration value named ``mro``, which now takes a trailing underscore (:issue:`1413`)
 * Suffix a service named as a keyword or a member of the connection, such as ``Close``, with an underscore, as ``conn.close_`` (:issue:`1413`)
 * Suffix a type named as a keyword, such as ``None``, or as the connection type of its module, such as ``SpaceCenterConnection``, with an underscore (:issue:`1413`)
+* Leave the client's tests out of the package (:issue:`1443`)
 
 
 krpctools
@@ -147,6 +149,7 @@ krpctools
   * Add ``-n`` to the pytest plugin, which runs the tests on several games at once on Linux (:issue:`1427`)
   * Install low graphics settings and a small window with the game, unless ``--keep-game-settings`` is given (:issue:`1427`)
 
+* Leave the tools' tests out of the package (:issue:`1443`)
 
 
 v0.8.0
