@@ -95,16 +95,13 @@ namespace KRPC.Server.HTTP
         // With present, the value follows the bool of a nullable value that is present
         ByteString Encode (object value, Type type, string what, bool present)
         {
-            var stream = buffers.Push ();
-            try {
+            using (var buffer = buffers.Push ()) {
+                var stream = buffer.Start ();
                 if (present)
                     stream.WriteBool (true);
                 Write (stream, value, type, what);
-            } catch {
-                buffers.Abandon ();
-                throw;
+                return buffer.Finish ();
             }
-            return buffers.Pop ();
         }
 
         /// <summary>

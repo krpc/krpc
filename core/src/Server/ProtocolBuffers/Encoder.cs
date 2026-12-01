@@ -23,35 +23,31 @@ namespace KRPC.Server.ProtocolBuffers
                 throw new ArgumentNullException (nameof (spec));
             if (value == null)
                 throw new ArgumentNullException (nameof (value));
-            return EncodeObject (value, spec, false);
+            using (var buffer = buffers.Push ())
+                return EncodeObject (buffer, value, spec, false);
         }
 
         /// <summary>
-        /// Encode a value. At a position that allows a null, a presence bool goes first, followed
-        /// by the value itself when it is present.
+        /// Encode a value into a buffer. At a position that allows a null, a presence bool goes
+        /// first, followed by the value itself when it is present.
         /// </summary>
-        static ByteString EncodeObject (object value, TypeSpec spec, bool nullable)
+        static ByteString EncodeObject (EncodeBuffers.Buffer buffer, object value, TypeSpec spec, bool nullable)
         {
-            var stream = buffers.Push ();
-            try {
-                if (nullable)
-                    stream.WriteBool (value != null);
-                if (value != null)
-                    WriteObject (value, spec, stream);
-            } catch {
-                buffers.Abandon ();
-                throw;
-            }
-            return buffers.Pop ();
+            var stream = buffer.Start ();
+            if (nullable)
+                stream.WriteBool (value != null);
+            if (value != null)
+                WriteObject (value, spec, stream);
+            return buffer.Finish ();
         }
 
         /// <summary>
         /// Encode one of the values a collection holds, at the position the given spec
         /// describes.
         /// </summary>
-        static ByteString EncodeItem (object value, TypeSpec spec)
+        static ByteString EncodeItem (EncodeBuffers.Buffer buffer, object value, TypeSpec spec)
         {
-            return EncodeObject (value, spec, spec.Nullable);
+            return EncodeObject (buffer, value, spec, spec.Nullable);
         }
 
         /// <summary>
@@ -133,14 +129,16 @@ namespace KRPC.Server.ProtocolBuffers
         {
             var encodedTuple = new Schema.KRPC.Tuple ();
             var tupleType = spec.Type;
-            for (int i = 0; i < spec.Types.Count; i++) {
-                var property = tupleType.GetProperty ("Item" + (i + 1));
-                var item = property.GetGetMethod ().Invoke (value, null);
-                var itemSpec = spec.Types [i];
-                if (item == null && !itemSpec.Nullable)
-                    throw NullAt (
-                        "Item " + (i + 1), tupleType, "the item is not nullable");
-                encodedTuple.Items.Add (EncodeItem (item, itemSpec));
+            using (var buffer = buffers.Push ()) {
+                for (int i = 0; i < spec.Types.Count; i++) {
+                    var property = tupleType.GetProperty ("Item" + (i + 1));
+                    var item = property.GetGetMethod ().Invoke (value, null);
+                    var itemSpec = spec.Types [i];
+                    if (item == null && !itemSpec.Nullable)
+                        throw NullAt (
+                            "Item " + (i + 1), tupleType, "the item is not nullable");
+                    encodedTuple.Items.Add (EncodeItem (buffer, item, itemSpec));
+                }
             }
             encodedTuple.WriteTo (stream);
         }
@@ -156,14 +154,16 @@ namespace KRPC.Server.ProtocolBuffers
             System.Collections.Generic.IList<PropertyInfo> fields;
             System.Collections.Generic.IList<TypeSpec> specs;
             TypeUtils.GetStructFieldsAndSpecs (type, out fields, out specs);
-            for (int i = 0; i < fields.Count; i++) {
-                var field = fields [i];
-                var fieldSpec = specs [i];
-                var item = field.GetGetMethod ().Invoke (value, null);
-                if (item == null && !fieldSpec.Nullable)
-                    throw NullAt (
-                        "Field " + field.Name, type, "the field is not nullable");
-                encodedStruct.Items.Add (EncodeItem (item, fieldSpec));
+            using (var buffer = buffers.Push ()) {
+                for (int i = 0; i < fields.Count; i++) {
+                    var field = fields [i];
+                    var fieldSpec = specs [i];
+                    var item = field.GetGetMethod ().Invoke (value, null);
+                    if (item == null && !fieldSpec.Nullable)
+                        throw NullAt (
+                            "Field " + field.Name, type, "the field is not nullable");
+                    encodedStruct.Items.Add (EncodeItem (buffer, item, fieldSpec));
+                }
             }
             encodedStruct.WriteTo (stream);
         }
@@ -175,10 +175,12 @@ namespace KRPC.Server.ProtocolBuffers
             var type = spec.Type;
             var itemSpec = spec.Types [0];
             var nullable = itemSpec.Nullable;
-            foreach (var item in list) {
-                if (item == null && !nullable)
-                    throw NullAt ("An element", type, "the element is not nullable");
-                encodedList.Items.Add (EncodeItem (item, itemSpec));
+            using (var buffer = buffers.Push ()) {
+                foreach (var item in list) {
+                    if (item == null && !nullable)
+                        throw NullAt ("An element", type, "the element is not nullable");
+                    encodedList.Items.Add (EncodeItem (buffer, item, itemSpec));
+                }
             }
             encodedList.WriteTo (stream);
         }
@@ -190,10 +192,12 @@ namespace KRPC.Server.ProtocolBuffers
             var type = spec.Type;
             var itemSpec = spec.Types [0];
             var items = new System.Collections.Generic.List<ByteString> ();
-            foreach (var item in set) {
-                if (item == null)
-                    throw NullAt ("An element", type, "a set element cannot be null");
-                items.Add (EncodeObject (item, itemSpec, false));
+            using (var buffer = buffers.Push ()) {
+                foreach (var item in set) {
+                    if (item == null)
+                        throw NullAt ("An element", type, "a set element cannot be null");
+                    items.Add (EncodeObject (buffer, item, itemSpec, false));
+                }
             }
             // Sorted, so sets with the same elements encode the same
             items.Sort (EncodingOrder.Instance);
@@ -209,15 +213,17 @@ namespace KRPC.Server.ProtocolBuffers
             var valueSpec = spec.Types [1];
             var nullable = valueSpec.Nullable;
             var entries = new System.Collections.Generic.List<Schema.KRPC.DictionaryEntry> ();
-            foreach (DictionaryEntry entry in (IDictionary) value) {
-                if (entry.Key == null)
-                    throw NullAt ("A key", type, "a dictionary key cannot be null");
-                if (entry.Value == null && !nullable)
-                    throw NullAt ("A value", type, "the value is not nullable");
-                var encodedEntry = new Schema.KRPC.DictionaryEntry ();
-                encodedEntry.Key = EncodeObject (entry.Key, keySpec, false);
-                encodedEntry.Value = EncodeItem (entry.Value, valueSpec);
-                entries.Add (encodedEntry);
+            using (var buffer = buffers.Push ()) {
+                foreach (DictionaryEntry entry in (IDictionary) value) {
+                    if (entry.Key == null)
+                        throw NullAt ("A key", type, "a dictionary key cannot be null");
+                    if (entry.Value == null && !nullable)
+                        throw NullAt ("A value", type, "the value is not nullable");
+                    var encodedEntry = new Schema.KRPC.DictionaryEntry ();
+                    encodedEntry.Key = EncodeObject (buffer, entry.Key, keySpec, false);
+                    encodedEntry.Value = EncodeItem (buffer, entry.Value, valueSpec);
+                    entries.Add (encodedEntry);
+                }
             }
             // Sorted by key, so dictionaries with the same entries encode the same
             entries.Sort (CompareKeys);
