@@ -752,14 +752,7 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression Concat (Expression arg1, Expression arg2)
         {
-            arg1 = NotNullOperand (arg1, "The first collection given to Concat");
-            arg2 = NotNullOperand (arg2, "The second collection given to Concat");
-            var valueType = JoinedValueType (arg1, arg2, nameof (Concat));
-            var concat = typeof (Enumerable).GetMethods ().Single (x => x.Name == "Concat");
-            concat = concat.MakeGenericMethod (valueType);
-            return SequenceOf (
-                LinqExpression.Call (concat, WidenedValues (arg1, valueType), WidenedValues (arg2, valueType)),
-                JoinedElementSpec (arg1, arg2, valueType));
+            return SetOperation (nameof (Concat), arg1, arg2, false);
         }
 
         /// <summary>
@@ -940,21 +933,24 @@ namespace KRPC.Service.KRPC
 
         /// <summary>
         /// The named Enumerable method combining two collections, with their values widened
-        /// to their common type.
+        /// to their common type, and compared by value when compared is set.
         /// </summary>
-        static Expression SetOperation (string name, Expression arg1, Expression arg2)
+        static Expression SetOperation (string name, Expression arg1, Expression arg2, bool compared = true)
         {
             arg1 = NotNullOperand (arg1, "The first collection given to " + name);
             arg2 = NotNullOperand (arg2, "The second collection given to " + name);
             var valueType = JoinedValueType (arg1, arg2, name);
             var method = typeof (Enumerable).GetMethods ().Single (
-                x => x.Name == name && x.GetParameters ().Length == 3 && TakesASequence (x) &&
+                x => x.Name == name && x.GetParameters ().Length == (compared ? 3 : 2) && TakesASequence (x) &&
                 x.GetParameters () [1].ParameterType.IsGenericType &&
                 x.GetParameters () [1].ParameterType.GetGenericTypeDefinition () == typeof (IEnumerable<>));
+            var arguments = new List<LinqExpression> {
+                WidenedValues (arg1, valueType), WidenedValues (arg2, valueType)
+            };
+            if (compared)
+                arguments.Add (ValuesComparerCall (valueType));
             return SequenceOf (
-                LinqExpression.Call (
-                    method.MakeGenericMethod (valueType), WidenedValues (arg1, valueType),
-                    WidenedValues (arg2, valueType), ValuesComparerCall (valueType)),
+                LinqExpression.Call (method.MakeGenericMethod (valueType), arguments),
                 JoinedElementSpec (arg1, arg2, valueType));
         }
 
