@@ -105,6 +105,7 @@ class JsGenerator(Generator[JsLanguage]):
 
     def parse_context(self, context):
         service = self._service
+        self.drop_inherited_members(context)
         # The types of the service, by their names in the module, keeping the name the server
         # gives each
         self._local_types = {}
@@ -218,9 +219,8 @@ class JsGenerator(Generator[JsLanguage]):
             classes.append(
                 {
                     "name": name,
-                    "base": self._client_type("RemoteObject"),
+                    "extends": self._class_extends(info),
                     "documentation": doc_comment(self._documentation(info)),
-                    "brand": "%s.%s" % (service, info["remote_name"]),
                     "members": render(class_members),
                 }
             )
@@ -393,6 +393,8 @@ class JsGenerator(Generator[JsLanguage]):
             server_classes.append(
                 {
                     "name": name,
+                    "brand": "%s.%s" % (service, info["remote_name"]),
+                    "extends": self._class_extends(info, server=True),
                     "documentation": doc_comment(
                         self._documentation(
                             dict(
@@ -403,7 +405,6 @@ class JsGenerator(Generator[JsLanguage]):
                             )
                         )
                     ),
-                    "brand": "%s.%s" % (service, info["remote_name"]),
                     "members": indent(
                         render(
                             self._server_members(info["methods"], info["properties"])
@@ -412,6 +413,28 @@ class JsGenerator(Generator[JsLanguage]):
                 }
             )
         return server_members, server_classes, uses_client_service
+
+    def _type_ref(self, service, name, server=False):
+        """A type of a service, named from this module, importing its service when it is
+        another. Within the Server namespace, a class's name is its server form."""
+        if service == self._service:
+            return type_name(name)
+        self._service_imports.add(service)
+        prefix = "Server." if server else ""
+        return "%s.%s%s" % (self._local_name(service), prefix, type_name(name))
+
+    def _class_extends(self, info, server=False):
+        """The type the interface of a class extends, in the module or in the Server
+        namespace: the client's base for a class with no base, or the base class"""
+        brand = "%s.%s" % (self._service, info["remote_name"])
+        if info["base"] is None:
+            root = self._client_type("ServerObject" if server else "RemoteObject")
+            return '%s<"%s">' % (root, brand)
+        base = self._type_ref(*info["base"], server=server)
+        derived = self._client_type(
+            "DerivedServerObject" if server else "DerivedObject"
+        )
+        return '%s<%s, "%s">' % (derived, base, brand)
 
     @staticmethod
     def _static_name(method):
@@ -686,16 +709,10 @@ class JsGenerator(Generator[JsLanguage]):
                 return "schema.ProcedureCall | ((...args: never[]) => unknown)"
             return "schema.%s" % typ.python_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
-            service = typ.protobuf_type.service
-            # Within the Server namespace, a class's name is its server form
-            prefix = "Server." if server and isinstance(typ, ClassType) else ""
-            if service == self._service:
-                return type_name(typ.protobuf_type.name)
-            self._service_imports.add(service)
-            return "%s.%s%s" % (
-                self._local_name(service),
-                prefix,
-                type_name(typ.protobuf_type.name),
+            return self._type_ref(
+                typ.protobuf_type.service,
+                typ.protobuf_type.name,
+                server=server and isinstance(typ, ClassType),
             )
         if isinstance(typ, ListType):
             item = _parenthesize(self.ts_type(typ.value_type, argument, server))

@@ -71,6 +71,7 @@ const PROFILES = [
   "defaults",
   "named-arguments",
   "connections",
+  "inheritance",
   "concurrency",
   "streams",
   "events",
@@ -281,7 +282,9 @@ function toValueCase(
   if (value instanceof RemoteObject) {
     const handle = nextHandle++;
     objects.set(handle, value);
-    return { case: "object", value: { handle, id: getObjectId(value) } };
+    // The class the client gave the object
+    const { service, name } = RemoteObject.classOf(value);
+    return { case: "object", value: { handle, id: getObjectId(value), service, name } };
   }
   if (value instanceof RemoteEnum) {
     const { service, name } = value.enumeration;

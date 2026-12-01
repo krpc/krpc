@@ -1646,6 +1646,14 @@ Service documentation string.
 
    A class derived from :class:`TestService.Shape`.
 
+   | Base class: :class:`TestService.Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`TestService.Shape`: :meth:`areaStream <TestService.Shape.areaStream>`, :meth:`describe <TestService.Shape.describe>`, :meth:`getName <TestService.Shape.getName>`, :meth:`setName <TestService.Shape.setName>`
+
    .. method:: area()
 
       The area of the circle, whose C++ stream helper is named apart from the method of
@@ -1654,34 +1662,11 @@ Service documentation string.
       :rtype: ``number``
    
 
-   .. method:: areaStream()
-
-      A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
-
-      :rtype: ``number``
-   
-
-   .. method:: describe()
-
-      A description of the shape.
-
-      :rtype: ``string``
-   
-
    .. method:: describeStream()
 
       The description of the circle, named as the C++ stream helper of the method of
       the base class, which is named apart from it.
 
-      :rtype: ``string``
-   
-
-   .. method:: getName()
-               setName(value)
-
-      The name of the shape.
-
-      :Property: Can be read or written
       :rtype: ``string``
    
 
@@ -2132,6 +2117,8 @@ Service documentation string.
 
    A base class, for the inheritance requirements.
 
+   | Derived classes: :class:`TestService.Circle`, :class:`TestService.Triangle`
+
    .. method:: areaStream()
 
       A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
@@ -2314,28 +2301,13 @@ Service documentation string.
 
    A second class derived from :class:`TestService.Shape`.
 
-   .. method:: areaStream()
+   | Base class: :class:`TestService.Shape`
 
-      A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
+   .. container:: inherited-members
 
-      :rtype: ``number``
-   
+      .. rubric:: Inherited Members
 
-   .. method:: describe()
-
-      A description of the shape.
-
-      :rtype: ``string``
-   
-
-   .. method:: getName()
-               setName(value)
-
-      The name of the shape.
-
-      :Property: Can be read or written
-      :rtype: ``string``
-   
+      * From :class:`TestService.Shape`: :meth:`areaStream <TestService.Shape.areaStream>`, :meth:`describe <TestService.Shape.describe>`, :meth:`getName <TestService.Shape.getName>`, :meth:`setName <TestService.Shape.setName>`
 
 
 

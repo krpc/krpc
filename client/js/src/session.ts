@@ -13,7 +13,7 @@ import {
 } from "./schema/krpc_pb.js";
 
 /** The protocol version of the messages the client sends and accepts. */
-export const PROTOCOL_VERSION = 2;
+export const PROTOCOL_VERSION = 3;
 
 /** The longest delay setTimeout takes, in milliseconds. */
 const MAX_DELAY = 2 ** 31 - 1;

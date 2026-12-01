@@ -267,6 +267,7 @@ conformance_test(
         "defaults",
         "named-arguments",
         "connections",
+        "inheritance",
         "concurrency",
         "streams",
         "events",
