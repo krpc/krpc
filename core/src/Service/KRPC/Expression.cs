@@ -1081,18 +1081,13 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression CopyOfTuple (LinqExpression tuple, TypeSpec spec)
         {
-            var variable = LinqExpression.Variable (tuple.Type);
-            var elements = new LinqExpression [spec.Types.Count];
             var copied = false;
-            for (int i = 0; i < elements.Length; i++) {
-                var element = LinqExpression.Property (variable, "Item" + (i + 1));
-                var copy = CopyOf (element, spec.Types [i]);
-                copied |= copy != null;
-                elements [i] = copy ?? element;
-            }
-            if (!copied)
-                return null;
-            return RebuildTuple (tuple, variable, tuple.Type.GetGenericArguments (), elements);
+            var copy = RebuildTuple (tuple, (item, i) => {
+                var element = CopyOf (item, spec.Types [i]);
+                copied |= element != null;
+                return element ?? item;
+            });
+            return copied ? copy : null;
         }
 
         /// <summary>

@@ -27,7 +27,7 @@ namespace KRPC.Service.KRPC
             CheckNoNullElements (elements, "elements of a tuple");
             CheckEachHasValue (elements, "An element of a tuple");
             var values = elements.Select (x => AsCollectionInterface (x.internalExpression)).ToArray ();
-            var call = LinqExpression.Call (TupleCreate (values.Select (x => x.Type).ToArray ()), values);
+            var call = TupleOf (values);
             return new Expression (call, SpecWith (
                 call.Type, elements.Select ((x, i) => SpecAs (x, values [i].Type)).ToArray ()));
         }

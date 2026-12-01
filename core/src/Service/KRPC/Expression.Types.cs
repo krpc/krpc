@@ -364,26 +364,24 @@ namespace KRPC.Service.KRPC
             var elementTypes = type.GetGenericArguments ();
             if (tuple.Type.GetGenericArguments ().Length != elementTypes.Length)
                 return null;
-            var variable = LinqExpression.Variable (tuple.Type);
-            var elements = new LinqExpression [elementTypes.Length];
-            for (int i = 0; i < elementTypes.Length; i++) {
-                elements [i] = Widen (
-                    LinqExpression.Property (variable, "Item" + (i + 1)), elementTypes [i], cast);
-                if (elements [i] == null)
-                    return null;
-            }
-            return RebuildTuple (tuple, variable, elementTypes, elements);
+            return RebuildTuple (tuple, (item, i) => Widen (item, elementTypes [i], cast));
         }
 
         /// <summary>
-        /// A tuple of the given elements, read from the variable assigned the given tuple, with
-        /// a null kept.
+        /// A tuple of the elements a function maps each item of a tuple to, with a null
+        /// kept. Null if the function gives null for an item.
         /// </summary>
         static LinqExpression RebuildTuple (
-            LinqExpression tuple, ParameterExpression variable, System.Type[] elementTypes,
-            LinqExpression[] elements)
+            LinqExpression tuple, Func<LinqExpression, int, LinqExpression> element)
         {
-            var rebuilt = LinqExpression.Call (TupleCreate (elementTypes), elements);
+            var variable = LinqExpression.Variable (tuple.Type);
+            var elements = new LinqExpression [tuple.Type.GetGenericArguments ().Length];
+            for (int i = 0; i < elements.Length; i++) {
+                elements [i] = element (LinqExpression.Property (variable, "Item" + (i + 1)), i);
+                if (elements [i] == null)
+                    return null;
+            }
+            var rebuilt = TupleOf (elements);
             return LinqExpression.Block (
                 new [] { variable },
                 LinqExpression.Assign (variable, tuple),
@@ -393,14 +391,15 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// The Tuple.Create overload for the given element types.
+        /// A call of Tuple.Create with the given elements.
         /// </summary>
-        static MethodInfo TupleCreate (System.Type[] elementTypes)
+        static LinqExpression TupleOf (LinqExpression[] elements)
         {
-            return typeof (Tuple)
+            var method = typeof (Tuple)
                 .GetMethods ()
-                .First (m => m.Name == "Create" && m.GetGenericArguments ().Length == elementTypes.Length)
-                .MakeGenericMethod (elementTypes);
+                .First (m => m.Name == "Create" && m.GetGenericArguments ().Length == elements.Length)
+                .MakeGenericMethod (elements.Select (x => x.Type).ToArray ());
+            return LinqExpression.Call (method, elements);
         }
 
         /// <summary>
