@@ -520,7 +520,7 @@ namespace KRPC
             if (heldTick)
                 frameHeld = true;
             if (!hostEndsFrames)
-                FrameEnded (Stopwatch.GetTimestamp (), 0);
+                FrameEnded (0);
         }
 
         readonly FrameBudget frameBudget = new FrameBudget ();
@@ -546,7 +546,7 @@ namespace KRPC
         public void EndFrame ()
         {
             hostEndsFrames = true;
-            FrameEnded (Stopwatch.GetTimestamp (), 0);
+            FrameEnded (0);
         }
 
         /// <summary>
@@ -560,11 +560,12 @@ namespace KRPC
         public void EndFrame (double period)
         {
             hostEndsFrames = true;
-            FrameEnded (Stopwatch.GetTimestamp (), (long)(period * Stopwatch.Frequency));
+            FrameEnded ((long)(period * Stopwatch.Frequency));
         }
 
-        void FrameEnded (long now, long period)
+        void FrameEnded (long period)
         {
+            long now = Stopwatch.GetTimestamp ();
             if (period <= 0 && frameStart != 0)
                 period = now - frameStart;
             if (frameStart != 0 && period > 0) {
@@ -663,12 +664,12 @@ namespace KRPC
                 while (true) {
                     // Cleared before the poll, so that bytes arriving during it end the wait
                     Arrivals.Reset ();
-                    PollRequests (rpcYieldedContinuations);
+                    PollRequests ();
                     // A wake that brought no request may be a new connection, a handshake or a
                     // disconnect, which the servers handle in their update
                     if (rpcContinuations.Count == 0 && woken) {
                         UpdateServers ();
-                        PollRequests (rpcYieldedContinuations);
+                        PollRequests ();
                     }
                     if (rpcContinuations.Count > 0)
                         break;
@@ -738,15 +739,8 @@ namespace KRPC
                     break;
             }
 
-            // Nothing leaves the loop while the tick is held, so a hold still in force here
-            // belongs to an update that failed part way through
+            // Clears the flag left set by an earlier update that threw while executing calls
             executingRPCs = false;
-            if (tickHoldClient != null) {
-                Logger.WriteLine (
-                    "Ending a hold on the tick left behind by client " + tickHoldClient.Label (),
-                    Logger.Severity.Error);
-                ReleaseTickHold ();
-            }
 
             // Send the responses held back for clients with more requests queued, as a
             // request left for the next update holds back the responses before it
@@ -1096,15 +1090,15 @@ namespace KRPC
         /// Adds a continuation to the queue for any client with a new request,
         /// if a continuation is not already being processed for the client.
         /// </summary>
-        void PollRequests (IList<RequestContinuation> yieldedContinuations)
+        void PollRequests ()
         {
             if (clientOrder.Count == 0)
                 return;
             pollRequestsCurrentClients.Clear ();
             for (int i = 0; i < rpcContinuations.Count; i++)
                 pollRequestsCurrentClients.Add (rpcContinuations [i].Client);
-            for (int i = 0; i < yieldedContinuations.Count; i++)
-                pollRequestsCurrentClients.Add (yieldedContinuations [i].Client);
+            for (int i = 0; i < rpcYieldedContinuations.Count; i++)
+                pollRequestsCurrentClients.Add (rpcYieldedContinuations [i].Client);
             for (int i = 0; i < clientOrder.Count; i++) {
                 var client = clientOrder [i];
                 var stream = client.Stream;
