@@ -700,8 +700,6 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static void PromoteNullableOperands (ref LinqExpression arg0, ref LinqExpression arg1)
         {
-            if (arg0 == null || arg1 == null)
-                return;
             var underlying0 = NullableValueType (arg0.Type);
             var underlying1 = NullableValueType (arg1.Type);
             if (underlying0 == null && underlying1 == null) {
@@ -731,8 +729,6 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression UnwrapNullable (LinqExpression expression, string position)
         {
-            if (expression == null)
-                return null;
             var underlying = NullableValueType (expression.Type);
             if (underlying == null)
                 return expression;
@@ -1898,8 +1894,8 @@ namespace KRPC.Service.KRPC
 
         static LinqExpression ThrowAs (LinqExpression branch, LinqExpression other)
         {
-            if (branch == null || other == null || branch.NodeType != ExpressionType.Throw ||
-                branch.Type != typeof (void) || other.Type == typeof (void))
+            if (branch.NodeType != ExpressionType.Throw || branch.Type != typeof (void) ||
+                other.Type == typeof (void))
                 return branch;
             return LinqExpression.Throw (((UnaryExpression)branch).Operand, other.Type);
         }
