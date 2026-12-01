@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using KRPC.Server;
 using KRPC.Service;
 using KRPC.Service.Messages;
@@ -62,6 +63,47 @@ namespace KRPC.Test
                 core.Remove (first.Id);
                 core.Remove (failing.Id);
                 core.Remove (last.Id);
+            }
+        }
+
+        const string SharedSettingsText =
+            ", logLevel = Info, autoStartServers = True, autoAcceptConnections = True" +
+            ", pauseServerWithGame = False, verboseErrors = True, adaptiveRateControl = True" +
+            ", targetFrameRate = 60, maxTimePerFrame = 10000, maxCallWait = 5000" +
+            ", tickHoldTimeout = 1000000";
+
+        static string SettingsText (ProtocolDescriptor protocol, IDictionary<string, string> settings = null)
+        {
+            var server = protocol.Create (settings ?? new Dictionary<string, string> ());
+            return Core.SettingsText (new KRPC.Server.Server (Guid.NewGuid (), protocol.Id, "Server", server));
+        }
+
+        [Test]
+        public void SettingsTextNamesEachServersSettings ()
+        {
+            var level = Logger.Level;
+            Logger.Level = Logger.Severity.Info;
+            try {
+                Assert.AreEqual (
+                    "protocol = ProtocolBuffersOverTCP, address = 127.0.0.1:50000" + SharedSettingsText,
+                    SettingsText (new KRPC.Server.TCP.Protocol ()));
+                Assert.AreEqual (
+                    "protocol = ProtocolBuffersOverSerialIO, address = COM1, serialio_baud_rate = 9600" +
+                    ", serialio_data_bits = 8, serialio_parity = None, serialio_stop_bits = One" +
+                    ", serialio_flow_control = RequestToSend" + SharedSettingsText,
+                    SettingsText (new KRPC.Server.SerialIO.Protocol (), new Dictionary<string, string> {
+                        { "serialio_port", "COM1" }, { "serialio_flow_control", "RequestToSend" } }));
+                Assert.AreEqual (
+                    "protocol = JSONOverHTTP, address = http://127.0.0.1:50003, http_allowed_origins = " +
+                    SharedSettingsText,
+                    SettingsText (new KRPC.Server.HTTP.Protocol ()));
+                Assert.AreEqual (
+                    "protocol = ProtocolBuffersOverWebsockets, address = ws://127.0.0.1:50001" +
+                    ", ws_allowed_origins = localhost, http://a.example, http://b.example" + SharedSettingsText,
+                    SettingsText (new KRPC.Server.WebSockets.Protocol (), new Dictionary<string, string> {
+                        { "ws_allowed_origins", "http://b.example, localhost, http://a.example" } }));
+            } finally {
+                Logger.Level = level;
             }
         }
 

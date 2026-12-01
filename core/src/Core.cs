@@ -203,7 +203,7 @@ namespace KRPC
         /// The settings a server runs with, its own and those every server shares, for a log
         /// line. The shared settings are named as in the settings file.
         /// </summary>
-        static string SettingsText (Server.Server server)
+        internal static string SettingsText (Server.Server server)
         {
             var config = Configuration.Instance;
             var text = new StringBuilder ();
