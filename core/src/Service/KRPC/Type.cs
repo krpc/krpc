@@ -31,11 +31,6 @@ namespace KRPC.Service.KRPC
             get { return Spec.DeclaredType; }
         }
 
-        // The type a nullable value holds, which the wire describes it by
-        System.Type DescribedType {
-            get { return Spec.Type; }
-        }
-
         /// <summary>
         /// Whether the given object names the same type, nullable at the same positions.
         /// </summary>
@@ -297,45 +292,43 @@ namespace KRPC.Service.KRPC
         [KRPCProperty]
         public TypeCode Code {
             get {
-                var type = DescribedType;
-                switch (System.Type.GetTypeCode (type)) {
-                case System.TypeCode.Double:
+                switch (Spec.Kind) {
+                case TypeKind.Double:
                     return TypeCode.Double;
-                case System.TypeCode.Single:
+                case TypeKind.Single:
                     return TypeCode.Float;
-                case System.TypeCode.Int32:
-                    if (type.IsEnum)
-                        break;
+                case TypeKind.Int32:
                     return TypeCode.SInt32;
-                case System.TypeCode.Int64:
+                case TypeKind.Int64:
                     return TypeCode.SInt64;
-                case System.TypeCode.UInt32:
+                case TypeKind.UInt32:
                     return TypeCode.UInt32;
-                case System.TypeCode.UInt64:
+                case TypeKind.UInt64:
                     return TypeCode.UInt64;
-                case System.TypeCode.Boolean:
+                case TypeKind.Boolean:
                     return TypeCode.Bool;
-                case System.TypeCode.String:
+                case TypeKind.String:
                     return TypeCode.String;
-                }
-                if (type == typeof (byte[]))
+                case TypeKind.Bytes:
                     return TypeCode.Bytes;
-                if (TypeUtils.IsAClassType (type))
+                case TypeKind.Class:
                     return TypeCode.Class;
-                if (TypeUtils.IsAnEnumType (type))
+                case TypeKind.Enum:
                     return TypeCode.Enumeration;
-                if (TypeUtils.IsAStructType (type))
+                case TypeKind.Struct:
                     return TypeCode.Struct;
-                if (TypeUtils.IsATupleCollectionType (type))
+                case TypeKind.Tuple:
                     return TypeCode.Tuple;
-                if (TypeUtils.IsAListCollectionType (type))
+                case TypeKind.List:
                     return TypeCode.List;
-                if (TypeUtils.IsASetCollectionType (type))
+                case TypeKind.Set:
                     return TypeCode.Set;
-                if (TypeUtils.IsADictionaryCollectionType (type))
+                case TypeKind.Dictionary:
                     return TypeCode.Dictionary;
-                throw new InvalidOperationException (
-                    type + " is not a type that can be sent to a client");
+                default:
+                    throw new InvalidOperationException (
+                        Spec.Type + " is not a type that can be sent to a client");
+                }
             }
         }
 
@@ -345,14 +338,16 @@ namespace KRPC.Service.KRPC
         [KRPCProperty]
         public string Service {
             get {
-                var type = DescribedType;
-                if (TypeUtils.IsAClassType (type))
-                    return AttributeUtils.GetClassServiceName (type);
-                if (TypeUtils.IsAnEnumType (type))
-                    return AttributeUtils.GetEnumServiceName (type);
-                if (TypeUtils.IsAStructType (type))
-                    return AttributeUtils.GetStructServiceName (type);
-                return string.Empty;
+                switch (Spec.Kind) {
+                case TypeKind.Class:
+                    return AttributeUtils.GetClassServiceName (Spec.Type);
+                case TypeKind.Enum:
+                    return AttributeUtils.GetEnumServiceName (Spec.Type);
+                case TypeKind.Struct:
+                    return AttributeUtils.GetStructServiceName (Spec.Type);
+                default:
+                    return string.Empty;
+                }
             }
         }
 
@@ -362,11 +357,14 @@ namespace KRPC.Service.KRPC
         [KRPCProperty]
         public string Name {
             get {
-                var type = DescribedType;
-                if (TypeUtils.IsAClassType (type) || TypeUtils.IsAnEnumType (type) ||
-                    TypeUtils.IsAStructType (type))
-                    return type.Name;
-                return string.Empty;
+                switch (Spec.Kind) {
+                case TypeKind.Class:
+                case TypeKind.Enum:
+                case TypeKind.Struct:
+                    return Spec.Type.Name;
+                default:
+                    return string.Empty;
+                }
             }
         }
 
@@ -379,12 +377,7 @@ namespace KRPC.Service.KRPC
         /// </remarks>
         [KRPCProperty]
         public IList<Type> Types {
-            get {
-                var type = DescribedType;
-                if (TypeUtils.IsACollectionType (type))
-                    return Spec.Types.Select (t => new Type (t)).ToList ();
-                return new List<Type> ();
-            }
+            get { return Spec.Types.Select (t => new Type (t)).ToList (); }
         }
 
         /// <summary>
