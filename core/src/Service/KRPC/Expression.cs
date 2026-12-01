@@ -1226,16 +1226,7 @@ namespace KRPC.Service.KRPC
             }
             if (!copied)
                 return null;
-            var create = typeof (Tuple)
-                .GetMethods ()
-                .First (m => m.Name == "Create" && m.GetGenericArguments ().Length == elements.Length)
-                .MakeGenericMethod (tuple.Type.GetGenericArguments ());
-            return LinqExpression.Block (
-                new [] { variable },
-                LinqExpression.Assign (variable, tuple),
-                LinqExpression.Condition (
-                    LinqExpression.Equal (variable, LinqExpression.Constant (null, tuple.Type)),
-                    LinqExpression.Constant (null, tuple.Type), LinqExpression.Call (create, elements)));
+            return RebuildTuple (tuple, variable, tuple.Type.GetGenericArguments (), elements);
         }
 
         /// <summary>
@@ -2469,17 +2460,35 @@ namespace KRPC.Service.KRPC
                 if (elements [i] == null)
                     return null;
             }
-            var create = typeof (Tuple)
-                .GetMethods ()
-                .First (m => m.Name == "Create" && m.GetGenericArguments ().Length == elementTypes.Length)
-                .MakeGenericMethod (elementTypes);
-            var widened = LinqExpression.Call (create, elements);
+            return RebuildTuple (tuple, variable, elementTypes, elements);
+        }
+
+        /// <summary>
+        /// A tuple of the given elements, read from the variable assigned the given tuple, with
+        /// a null kept.
+        /// </summary>
+        static LinqExpression RebuildTuple (
+            LinqExpression tuple, ParameterExpression variable, System.Type[] elementTypes,
+            LinqExpression[] elements)
+        {
+            var rebuilt = LinqExpression.Call (TupleCreate (elementTypes), elements);
             return LinqExpression.Block (
                 new [] { variable },
                 LinqExpression.Assign (variable, tuple),
                 LinqExpression.Condition (
                     LinqExpression.Equal (variable, LinqExpression.Constant (null, tuple.Type)),
-                    LinqExpression.Constant (null, widened.Type), widened));
+                    LinqExpression.Constant (null, rebuilt.Type), rebuilt));
+        }
+
+        /// <summary>
+        /// The Tuple.Create overload for the given element types.
+        /// </summary>
+        static MethodInfo TupleCreate (System.Type[] elementTypes)
+        {
+            return typeof (Tuple)
+                .GetMethods ()
+                .First (m => m.Name == "Create" && m.GetGenericArguments ().Length == elementTypes.Length)
+                .MakeGenericMethod (elementTypes);
         }
 
         /// <summary>
