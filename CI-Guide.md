@@ -147,7 +147,7 @@ output root at `D:/b`. The default root, under the runner's profile, puts DLLs i
 sphinx-build runfiles past `MAX_PATH`. The action also sets `MSYS2_ARG_CONV_EXCL=*`, as Git
 Bash otherwise rewrites `//pkg:target` patterns as paths.
 The jobs build in `dbg` mode, whose `/DEBUG:FULL` link flag avoids the LNK4315 warning rules_cc
-causes in fastbuild.
+causes in fastbuild. In that mode the C# assemblies are not optimized.
 
 ### Limits
 

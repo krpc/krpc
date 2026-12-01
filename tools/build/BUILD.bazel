@@ -15,6 +15,12 @@ exports_files([
     "run_sphinx_test.py",
 ])
 
+# A build in dbg mode, whose C# assemblies are left unoptimized for a debugger (see csharp.bzl)
+config_setting(
+    name = "dbg",
+    values = {"compilation_mode": "dbg"},
+)
+
 py_binary(
     name = "rasterize",
     srcs = ["rasterize.py"],

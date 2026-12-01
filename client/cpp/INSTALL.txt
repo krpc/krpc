@@ -9,5 +9,5 @@ https://krpc.github.io/krpc/latest/cpp/client.html#installing-the-library
 To build and install the library from this archive, with CMake 3.15 or later:
 
     cmake -B build -DCMAKE_INSTALL_PREFIX=/path/to/install
-    cmake --build build
-    cmake --install build
+    cmake --build build --config Release
+    cmake --install build --config Release
