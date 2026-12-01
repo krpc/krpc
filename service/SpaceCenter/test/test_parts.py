@@ -432,6 +432,24 @@ class TestParts(TestCase):
                 == space_center.DeployableState.deployed,
             )
 
+    def test_undercarriages(self):
+        space_center = self.connect().space_center
+        for undercarriage in self.parts.legs + self.parts.wheels:
+            self.assertIsInstance(undercarriage, space_center.Undercarriage)
+            self.assertIsInstance(undercarriage, space_center.DeployablePart)
+            # Members of the base class, called through the base class
+            base = space_center.Undercarriage
+            self.assertEqual(
+                undercarriage.grounded, base.grounded.__get__(undercarriage)
+            )
+            self.assertEqual(
+                undercarriage.has_suspension,
+                base.has_suspension.__get__(undercarriage),
+            )
+        others = self.parts.antennas + self.parts.radiators + self.parts.solar_panels
+        for deployable_part in others:
+            self.assertNotIsInstance(deployable_part, space_center.Undercarriage)
+
 
 if __name__ == "__main__":
     unittest.main()

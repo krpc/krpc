@@ -40,7 +40,7 @@ class TestPartsLeg(TestCase):
             self.wait()
         self.assertEqual(self.State.retracted, self.leg.state)
         self.assertFalse(self.leg.deployed)
-        self.assertFalse(self.leg.is_grounded)
+        self.assertFalse(self.leg.grounded)
         self.assertFalse(self.control.legs)
 
     def test_control_deploy(self):
@@ -102,7 +102,7 @@ class TestPartsLegLanded(TestCase):
     def test_grounded(self):
         self.assertEqual(4, len(self.standing))
         for leg in self.legs:
-            self.assertEqual(leg in self.standing, leg.is_grounded)
+            self.assertEqual(leg in self.standing, leg.grounded)
         for wheel in self.vessel.parts.wheels:
             self.assertFalse(wheel.grounded)
 

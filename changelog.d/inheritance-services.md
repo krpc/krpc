@@ -6,6 +6,9 @@
   wheels
 - **Breaking:** Report `Radiator.Deployed`, `SolarPanel.Deployed`, `Control.Radiators` and
   `Control.SolarPanels` as false until the parts are fully deployed
+- Add the base class `Undercarriage` for landing legs and wheels
+- Add `Leg.Grounded` and `Leg.HasSuspension`
+- **Deprecated:** `Leg.IsGrounded`, superseded by `Leg.Grounded`
 
 ## service/Drawing
 
