@@ -252,8 +252,7 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static Messages.Stream AddStream (ProcedureCall call)
         {
-            var callStream = new ProcedureCallStream (call);
-            return new Messages.Stream (Core.Instance.AddStream (CallContext.Client, callStream));
+            return new ProcedureCallStream (call).AddForCaller ();
         }
 
         /// <summary>
@@ -295,8 +294,7 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static Messages.Stream AddFunctionStream (Expression function)
         {
-            var functionStream = new FunctionStream (function);
-            return new Messages.Stream (Core.Instance.AddStream (CallContext.Client, functionStream));
+            return new FunctionStream (function).AddForCaller ();
         }
 
         /// <summary>

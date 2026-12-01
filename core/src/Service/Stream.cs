@@ -49,6 +49,14 @@ namespace KRPC.Service
         }
 
         /// <summary>
+        /// Add the stream for the calling client, and return the message that names it.
+        /// </summary>
+        internal Messages.Stream AddForCaller ()
+        {
+            return new Messages.Stream (Core.Instance.AddStream (CallContext.Client, this));
+        }
+
+        /// <summary>
         /// Construct a stream.
         /// </summary>
         protected Stream ()
