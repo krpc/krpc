@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using KRPC.Service;
 using NUnit.Framework;
+using KRPCGameScene = KRPC.Service.KRPC.GameScene;
 
 namespace KRPC.Test.Service.KRPC
 {
@@ -258,6 +260,43 @@ namespace KRPC.Test.Service.KRPC
                     Assert.AreEqual (signature.Structs [str.Name].Id, str.Id);
                 foreach (var exception in service.Exceptions)
                     Assert.AreEqual (signature.Exceptions [exception.Name].Id, exception.Id);
+            }
+        }
+
+        [TestCase (GameScene.SpaceCenter, KRPCGameScene.SpaceCenter)]
+        [TestCase (GameScene.Flight, KRPCGameScene.Flight)]
+        [TestCase (GameScene.TrackingStation, KRPCGameScene.TrackingStation)]
+        [TestCase (GameScene.EditorVAB, KRPCGameScene.EditorVAB)]
+        [TestCase (GameScene.EditorSPH, KRPCGameScene.EditorSPH)]
+        [TestCase (GameScene.MissionBuilder, KRPCGameScene.MissionBuilder)]
+        [TestCase (GameScene.SpaceCenter | GameScene.AstronautComplex, KRPCGameScene.AstronautComplex)]
+        [TestCase (GameScene.SpaceCenter | GameScene.MissionControl, KRPCGameScene.MissionControl)]
+        [TestCase (GameScene.SpaceCenter | GameScene.ResearchAndDevelopment,
+                   KRPCGameScene.ResearchAndDevelopment)]
+        [TestCase (GameScene.SpaceCenter | GameScene.Administration, KRPCGameScene.Administration)]
+        public void GetGameScene (GameScene scene, KRPCGameScene expected)
+        {
+            var previous = CallContext.GameScene;
+            try {
+                CallContext.GameScene = scene;
+                Assert.AreEqual (expected, global::KRPC.Service.KRPC.KRPC.GameScene);
+            } finally {
+                CallContext.GameScene = previous;
+            }
+        }
+
+        [Test]
+        public void GetGameSceneWithNoScene ()
+        {
+            var previous = CallContext.GameScene;
+            try {
+                CallContext.GameScene = GameScene.None;
+                var exn = Assert.Catch<Exception> (() => {
+                    var unused = global::KRPC.Service.KRPC.KRPC.GameScene;
+                });
+                Assert.AreEqual ("Unknown game scene", exn.Message);
+            } finally {
+                CallContext.GameScene = previous;
             }
         }
 
