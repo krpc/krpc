@@ -47,6 +47,5 @@
     <Compile Include="Utils\ImageEncoder.cs" />
     <Compile Include="Utils\ModAssembly.cs" />
     <Compile Include="Utils\RectExtensions.cs" />
-    <Compile Include="Utils\RectStorage.cs" />
   </ItemGroup>
 </Project>

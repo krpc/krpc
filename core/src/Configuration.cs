@@ -161,12 +161,19 @@ namespace KRPC
             public IDictionary<string, string> Settings { get; set; }
 
             /// <summary>
+            /// The keys of the settings the settings file holds as numbers, so a server whose
+            /// protocol is not available is saved as it was read.
+            /// </summary>
+            internal ISet<string> NumberSettings { get; private set; }
+
+            /// <summary>
             /// Construct a server with a new id and no protocol or settings
             /// </summary>
             public Server ()
             {
                 Id = Guid.NewGuid ();
                 Settings = new Dictionary<string, string> ();
+                NumberSettings = new HashSet<string> ();
             }
 
             /// <summary>
@@ -529,7 +536,7 @@ namespace KRPC
         /// </summary>
         internal void AppendSettings (StringBuilder text)
         {
-            text.Append (", logLevel = ").Append (Logger.Level);
+            text.Append (", debugLogging = ").Append (DebugLogging);
             text.Append (", autoStartServers = ").Append (AutoStartServers);
             text.Append (", autoAcceptConnections = ").Append (AutoAcceptConnections);
             text.Append (", pauseServerWithGame = ").Append (PauseServerWithGame);

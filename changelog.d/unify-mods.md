@@ -7,6 +7,14 @@
     of disabling kRPC
   - Remove the Problems window's "Don't show again" button when kRPC is disabled
 
+- Servers and settings
+  - **Breaking:** Replace the `logLevel` setting in `settings.cfg` with `debugLogging`, which the
+    "Debug logging" option sets
+  - Fix a server whose id in `settings.cfg` is not valid stopping the settings from loading
+  - Leave out a server with no protocol in `settings.cfg`, with a warning in the log
+  - Name a server with no name in `settings.cfg` "Server N"
+  - Use the default for a setting in `settings.cfg` that is not valid, with a warning in the log
+
 ## experimental/ksa
 
 - Mod
@@ -16,3 +24,4 @@
   - Show the Problems window when kRPC cannot load its services, in place of failing to start
   - Disable only the service that throws an unexpected exception as the services load, in place
     of disabling kRPC
+  - Open the server window the first time the game runs with the mod

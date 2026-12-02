@@ -101,7 +101,7 @@ namespace KRPC.Test
         }
 
         const string SharedSettingsText =
-            ", logLevel = Info, autoStartServers = True, autoAcceptConnections = True" +
+            ", debugLogging = False, autoStartServers = True, autoAcceptConnections = True" +
             ", pauseServerWithGame = False, verboseErrors = True, adaptiveRateControl = True" +
             ", targetFrameRate = 60, maxTimePerFrame = 10000, maxCallWait = 5000" +
             ", tickHoldTimeout = 1000000";

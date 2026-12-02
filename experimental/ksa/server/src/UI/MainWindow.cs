@@ -5,6 +5,7 @@ using System.Linq;
 using Brutal.ImGuiApi;
 using Brutal.Numerics;
 using KRPC.Server;
+using KRPC.Settings;
 using KRPC.UI;
 using KSA;
 
@@ -24,7 +25,7 @@ namespace KRPC.KSA.UI
             Configuration.Presets.Select (x => x.Name).Concat (new [] { "Custom" }).ToArray ();
 
         readonly Core core;
-        readonly ConfigurationFile config;
+        readonly SettingsStore config;
         readonly Addon addon;
         readonly Dictionary<Guid, EditServer> editServers = new Dictionary<Guid, EditServer> ();
         string targetFrameRate;
@@ -32,7 +33,7 @@ namespace KRPC.KSA.UI
         string maxCallWait;
         string tickHoldTimeout;
 
-        public MainWindow (Addon addon, Core core, ConfigurationFile config)
+        public MainWindow (Addon addon, Core core, SettingsStore config)
             : base ("kRPC", "KRPC-SRV", new float2 (400, 520), config.Configuration.MainWindowVisible,
                 config.Configuration.MainWindowPosition)
         {

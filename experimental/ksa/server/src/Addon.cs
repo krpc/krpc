@@ -12,6 +12,7 @@ using HarmonyLib;
 using KRPC.KSA.UI;
 using KRPC.Mods;
 using KRPC.Server;
+using KRPC.Settings;
 using KRPC.Service;
 using KRPC.UI;
 using KRPC.Utils;
@@ -37,7 +38,7 @@ namespace KRPC.KSA
         readonly string modDirectory;
         readonly IModMenuService menu;
         Core core;
-        ConfigurationFile config;
+        SettingsStore config;
         ConnectionPrompt connectionPrompt;
         // Whether the server was updated before the solver step of the current frame
         bool updatedThisFrame;
@@ -80,7 +81,7 @@ namespace KRPC.KSA
             connectionPrompt = new ConnectionPrompt (OpenConnectionPrompt, CloseConnectionPrompt, () => config.Save ());
             core.Version = typeof (Addon).Assembly.InformationalVersion ();
             Configuration.RegisterProtocols ();
-            config = new ConfigurationFile ();
+            config = new SettingsStore (TomlSettings.Path, new TomlSettings (), Configuration.Instance);
             config.Load ();
             Problems = new ProblemsModel (config.Configuration, config.Save, LogDirectory);
             core.LoadServers ();

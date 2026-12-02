@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using KRPC.Settings;
 using KRPC.Utils;
 
 namespace KRPC.Scheduling
@@ -71,8 +72,8 @@ namespace KRPC.Scheduling
         /// </summary>
         public void Configure (bool adaptiveRateControl, uint targetRate, uint maxMicroseconds)
         {
-            targetRate = Clamp (targetRate, Configuration.TargetFrameRateMin, Configuration.TargetFrameRateMax);
-            maxMicroseconds = Clamp (maxMicroseconds, Configuration.MaxTimePerFrameMin, Configuration.MaxTimePerFrameMax);
+            targetRate = StoredSettings.TargetFrameRate.Clamp (targetRate);
+            maxMicroseconds = StoredSettings.MaxTimePerFrame.Clamp (maxMicroseconds);
             if (configured && adaptive == adaptiveRateControl && targetFrameRate == targetRate &&
                 maxTimePerFrame == maxMicroseconds)
                 return;
@@ -87,11 +88,6 @@ namespace KRPC.Scheduling
             next = 0;
             sinceCut = cutInterval;
             Budget = max;
-        }
-
-        static uint Clamp (uint value, uint min, uint max)
-        {
-            return Math.Max (min, Math.Min (max, value));
         }
 
         /// <summary>

@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using KRPC.Server;
+using KRPC.Settings;
 using KRPC.Utils;
 using UnityEngine;
 
@@ -13,7 +14,7 @@ namespace KRPC.UI
     sealed class MainWindow : Window
     {
         Core core;
-        ConfigurationFile config;
+        SettingsStore config;
 
         public InfoWindow InfoWindow { private get; set; }
 

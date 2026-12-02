@@ -1,267 +1,259 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
-using KRPC.Server;
-using KRPC.Utils;
-using Logger = KRPC.Utils.Logger;
+using KRPC.Settings;
 
 namespace KRPC
 {
-    sealed class ConfigurationFile : IPersistenceLoad, IPersistenceSave
+    /// <summary>
+    /// The server settings, in GameData/kRPC/PluginData/settings.cfg.
+    /// </summary>
+    static class ConfigurationFile
     {
-        const string nodeName = "KRPCConfiguration";
-        static ConfigurationFile instance;
+        static SettingsStore instance;
 
-        public static ConfigurationFile Instance {
+        /// <summary>
+        /// The settings, loaded on first use.
+        /// </summary>
+        public static SettingsStore Instance {
             get {
                 if (instance == null) {
                     // The protocols give the default settings, so they come before the file
                     Configuration.RegisterProtocols ();
-                    instance = new ConfigurationFile ();
+                    // The file is relative to the directory of this assembly
+                    var assembly = System.Reflection.Assembly.GetExecutingAssembly ().Location;
+                    var path = Path.GetDirectoryName (assembly).Replace ('\\', '/') + "/PluginData/settings.cfg";
+                    instance = new SettingsStore (path, new ConfigNodeSettings (), Configuration.Instance);
+                    instance.Load ();
                 }
                 return instance;
             }
         }
+    }
 
-        public sealed class KeyValuePair
+    /// <summary>
+    /// The config node format of the server settings, with KSP's names for the settings.
+    /// </summary>
+    sealed class ConfigNodeSettings : ISettingsFormat
+    {
+        const string nodeName = "KRPCConfiguration";
+        const string itemName = "Item";
+
+        // The name in the file of each setting
+        static readonly Dictionary<string, string> keys = new Dictionary<string, string> {
+            { "auto_start", "autoStartServers" },
+            { "auto_accept_connections", "autoAcceptConnections" },
+            { "confirm_remove_client", "confirmRemoveClient" },
+            { "pause_server_with_game", "pauseServerWithGame" },
+            { "adaptive_rate_control", "adaptiveRateControl" },
+            { "target_frame_rate", "targetFrameRate" },
+            { "max_time_per_frame", "maxTimePerFrame" },
+            { "max_call_wait", "maxCallWait" },
+            { "tick_hold_timeout", "tickHoldTimeout" },
+            { "verbose_errors", "verboseErrors" },
+            { "debug_logging", "debugLogging" },
+            { "hidden_problems", "hiddenServiceProblems" },
+            { "main_window_visible", "mainWindowVisible" },
+            { "info_window_visible", "infoWindowVisible" },
+            { "main_window_rect", "mainWindowPosition" },
+            { "info_window_rect", "infoWindowPosition" },
+            { "expanded_servers", "expandedServers" },
+        };
+
+        static string Key (string key)
         {
-            [Persistent] public string key = string.Empty;
-            [Persistent] public string value = string.Empty;
+            string name;
+            return keys.TryGetValue (key, out name) ? name : key;
         }
 
-        public sealed class Server
+        public ISettingsReader Parse (string text)
         {
-            [Persistent] string id;
-            [Persistent] string name;
-            [Persistent] string protocol;
-            [Persistent] List<KeyValuePair> settings;
+            var node = ConfigNode.Parse (text);
+            if (node == null || !node.HasNode (nodeName))
+                throw new FormatException ();
+            return new NodeReader (node.GetNode (nodeName));
+        }
 
-            // A field missing from the file keeps the default TCP/IP server's value. The
-            // settings start empty, as loading an empty settings node keeps the list as it is.
-            // A missing setting takes its default when the server is created.
-            public Server ()
+        public void Save (string path, Action<ISettingsWriter> write)
+        {
+            var root = new ConfigNode ();
+            write (new NodeWriter (root.AddNode (nodeName)));
+            root.Save (path);
+        }
+
+        // The settings file reads "//" as the start of a comment. A value such as
+        // http://localhost:8080 is written with %2F%2F in its place. A % is written as %25, so
+        // a value holding %2F%2F reads back as written
+        static string Encode (string value)
+        {
+            return value.Replace ("%", "%25").Replace ("//", "%2F%2F");
+        }
+
+        static string Decode (string value)
+        {
+            return value.Replace ("%2F%2F", "//").Replace ("%25", "%");
+        }
+
+        sealed class NodeReader : ISettingsReader
+        {
+            readonly ConfigNode node;
+
+            public NodeReader (ConfigNode node)
             {
-                BeforeSave (new Configuration.Server (new KRPC.Server.TCP.Protocol ()));
-                settings = new List<KeyValuePair> ();
+                this.node = node;
             }
 
-            public void BeforeSave (Configuration.Server server)
+            public bool Contains (string key)
             {
-                id = server.Id.ToString ();
-                name = server.Name;
-                protocol = server.Protocol;
-                settings = server.Settings.Select(x => new KeyValuePair { key = x.Key, value = Encode (x.Value)}).ToList();
+                key = Key (key);
+                return node.HasValue (key) || node.HasNode (key);
             }
 
-            public void AfterLoad (Configuration.Server server)
+            public bool GetBoolean (string key)
             {
-                server.Id = new Guid (id);
-                server.Name = name;
-                // A protocol no game or mod registered keeps its entry, which the server
-                // window shows as unavailable
-                server.Protocol = protocol;
-                server.Settings = settings.ToDictionary(x => x.key, x => Decode (x.value));
+                bool value;
+                if (!bool.TryParse (Value (key), out value))
+                    throw new FormatException ();
+                return value;
             }
 
-            // The settings file reads "//" as the start of a comment, which would cut an origin
-            // such as http://localhost:8080 short, so it is written as %2F%2F. A % is written as
-            // %25, so that a value holding %2F%2F reads back as written
-            static string Encode (string value)
+            public uint GetUInt (string key)
             {
-                return value.Replace ("%", "%25").Replace ("//", "%2F%2F");
+                return uint.Parse (Value (key), NumberStyles.None, CultureInfo.InvariantCulture);
             }
 
-            static string Decode (string value)
+            public string GetString (string key)
             {
-                return value.Replace ("%2F%2F", "//").Replace ("%25", "%");
+                return Decode (Value (key));
             }
-        }
 
-        public Configuration Configuration { get; private set; }
+            // A comma-separated list
+            public IList<string> GetStrings (string key)
+            {
+                var value = GetString (key);
+                return value.Length == 0 ? new List<string> () : value.Split (',').ToList ();
+            }
 
-        [Persistent] readonly List<Server> servers = new List<Server> ();
-        [Persistent] bool mainWindowVisible;
-        [Persistent] RectStorage mainWindowPosition = new RectStorage ();
-        [Persistent] bool infoWindowVisible;
-        [Persistent] RectStorage infoWindowPosition = new RectStorage ();
-        [Persistent] string expandedServers = string.Empty;
-        [Persistent] string hiddenServiceProblems = string.Empty;
-        [Persistent] bool autoStartServers;
-        [Persistent] bool autoAcceptConnections;
-        [Persistent] bool confirmRemoveClient;
-        [Persistent] bool pauseServerWithGame;
-        [Persistent] string logLevel = Logger.Severity.Info.ToString ();
-        [Persistent] bool verboseErrors;
-        [Persistent] bool adaptiveRateControl;
-        [Persistent] uint targetFrameRate;
-        [Persistent] uint maxTimePerFrame;
-        [Persistent] uint maxCallWait;
-        [Persistent] uint tickHoldTimeout;
+            public Tuple<float, float, float, float> GetRect (string key)
+            {
+                var rect = Node (key);
+                return Tuple.Create (Float (rect, "x"), Float (rect, "y"), Float (rect, "width"), Float (rect, "height"));
+            }
 
-        readonly SettingsFile file;
+            public IList<ISettingsReader> GetTables (string key)
+            {
+                return Node (key).GetNodes (itemName).Select (x => (ISettingsReader)new NodeReader (x)).ToList ();
+            }
 
-        ConfigurationFile ()
-        {
-            // The file is relative to the directory of this assembly
-            var assembly = System.Reflection.Assembly.GetExecutingAssembly ().Location;
-            file = new SettingsFile (Path.GetDirectoryName (assembly).Replace ('\\', '/') + "/PluginData/settings.cfg");
-            Configuration = Configuration.Instance;
-            LoadAndSave (file.Read (SettingsFile.StartupAttempts));
-        }
-
-        /// <summary>
-        /// The settings file, which holds the errors the server window shows.
-        /// </summary>
-        public SettingsFile SettingsFile {
-            get { return file; }
-        }
-
-        /// <summary>
-        /// Read the file again, in one attempt, after a read that kept it. A file that is read
-        /// has its settings loaded as at startup.
-        /// </summary>
-        public void Retry ()
-        {
-            LoadAndSave (file.Retry ());
-        }
-
-        /// <summary>
-        /// Copy a file that cannot be read to a .bak file, when it can, then save the defaults
-        /// and the default servers.
-        /// </summary>
-        public void UseDefaults ()
-        {
-            file.UseDefaults ();
-            AddDefaultServers ();
-            Save ();
-        }
-
-        // Load the settings, then save them. Without settings, as in a new install, start with
-        // the default servers. A file that cannot be read gives no servers, until the player
-        // answers in the server window
-        void LoadAndSave (string text)
-        {
-            // Start each setting at its default, so a setting missing from the file, or with a
-            // value that does not parse, keeps it
-            BeforeSave ();
-            if (!Load (text) && file.ReadError == null)
-                AddDefaultServers ();
-            Save ();
-        }
-
-        void AddDefaultServers ()
-        {
-            foreach (var server in Configuration.DefaultServers ())
-                Configuration.Servers.Add (server);
-        }
-
-        /// <summary>
-        /// Load settings from the text of the file, or null for none. Returns whether the file
-        /// held settings. A blank file gives the defaults, and is not backed up.
-        /// </summary>
-        bool Load (string text)
-        {
-            if (text == null)
-                return false;
-            ConfigNode node = ConfigNode.Parse (text);
-            if (node == null || !node.HasNode (nodeName)) {
-                if (text.Trim ().Length > 0)
-                    file.BackUp ();
+            // Every value is text
+            public bool IsNumber (string key)
+            {
                 return false;
             }
-            ConfigNode.LoadObjectFromConfig (this, node.GetNode (nodeName));
-            return true;
-        }
 
-        /// <summary>
-        /// Save the settings to the file, unless the load kept it.
-        /// </summary>
-        public void Save ()
-        {
-            file.Save (path => {
-                var clsNode = new ConfigNode (nodeName);
-                clsNode.AddNode (ConfigNode.CreateConfigFromObject (this, new ConfigNode (nodeName)));
-                clsNode.Save (path);
-            });
-        }
-
-        void IPersistenceSave.PersistenceSave ()
-        {
-            BeforeSave ();
-        }
-
-        void IPersistenceLoad.PersistenceLoad ()
-        {
-            AfterLoad ();
-        }
-
-        // Copy the settings into the persistent fields
-        void BeforeSave ()
-        {
-            Logger.WriteLine ("Saving configuration", Logger.Severity.Debug);
-            servers.Clear ();
-            foreach (var server in Configuration.Servers) {
-                var newServer = new Server ();
-                newServer.BeforeSave (server);
-                servers.Add (newServer);
+            // In their own node, apart from the server's other settings
+            public IEnumerable<KeyValuePair<string, string>> ProtocolSettings (ICollection<string> serverKeys)
+            {
+                if (!node.HasNode ("settings"))
+                    yield break;
+                foreach (var item in node.GetNode ("settings").GetNodes (itemName)) {
+                    var key = item.GetValue ("key");
+                    var value = item.GetValue ("value");
+                    if (key != null)
+                        yield return new KeyValuePair<string, string> (key, value == null ? null : Decode (value));
+                }
             }
-            mainWindowVisible = Configuration.MainWindowVisible;
-            mainWindowPosition = RectStorage.FromTuple (Configuration.MainWindowPosition);
-            infoWindowVisible = Configuration.InfoWindowVisible;
-            infoWindowPosition = RectStorage.FromTuple (Configuration.InfoWindowPosition);
-            expandedServers = string.Join (",", Configuration.ExpandedServers.Select (x => x.ToString ()).ToArray ());
-            hiddenServiceProblems = Configuration.HiddenProblems;
-            autoStartServers = Configuration.AutoStartServers;
-            autoAcceptConnections = Configuration.AutoAcceptConnections;
-            confirmRemoveClient = Configuration.ConfirmRemoveClient;
-            pauseServerWithGame = Configuration.PauseServerWithGame;
-            logLevel = Logger.Level.ToString ();
-            verboseErrors = Configuration.VerboseErrors;
-            adaptiveRateControl = Configuration.AdaptiveRateControl;
-            targetFrameRate = Configuration.TargetFrameRate;
-            maxTimePerFrame = Configuration.MaxTimePerFrame;
-            maxCallWait = Configuration.MaxCallWait;
-            tickHoldTimeout = Configuration.TickHoldTimeout;
+
+            string Value (string key)
+            {
+                var value = node.GetValue (Key (key));
+                if (value == null)
+                    throw new FormatException ();
+                return value;
+            }
+
+            ConfigNode Node (string key)
+            {
+                var child = node.GetNode (Key (key));
+                if (child == null)
+                    throw new FormatException ();
+                return child;
+            }
+
+            static float Float (ConfigNode rect, string key)
+            {
+                var value = rect.GetValue (key);
+                if (value == null)
+                    throw new FormatException ();
+                return float.Parse (value, NumberStyles.Float, CultureInfo.InvariantCulture);
+            }
         }
 
-        // Copy the persistent fields into the settings
-        void AfterLoad ()
+        sealed class NodeWriter : ISettingsWriter
         {
-            Configuration.Servers.Clear ();
-            foreach (var server in servers) {
-                var newServer = new Configuration.Server ();
-                server.AfterLoad (newServer);
-                Configuration.Servers.Add (newServer);
+            readonly ConfigNode node;
+
+            public NodeWriter (ConfigNode node)
+            {
+                this.node = node;
             }
-            Configuration.MainWindowVisible = mainWindowVisible;
-            Configuration.MainWindowPosition = mainWindowPosition.AsTuple ();
-            Configuration.InfoWindowVisible = infoWindowVisible;
-            Configuration.InfoWindowPosition = infoWindowPosition.AsTuple ();
-            Configuration.SetExpandedServers ((expandedServers ?? string.Empty).Split (','));
-            Configuration.HiddenProblems = hiddenServiceProblems ?? string.Empty;
-            Configuration.AutoStartServers = autoStartServers;
-            Configuration.AutoAcceptConnections = autoAcceptConnections;
-            Configuration.ConfirmRemoveClient = confirmRemoveClient;
-            Configuration.PauseServerWithGame = pauseServerWithGame;
-            // Enum.Parse also takes a number, so look the name up
-            if (Array.IndexOf (Enum.GetNames (typeof (Logger.Severity)), logLevel) >= 0) {
-                Logger.Level = (Logger.Severity)Enum.Parse (typeof (Logger.Severity), logLevel);
-            } else {
-                Logger.Level = Logger.Severity.Info;
-                Logger.WriteLine (
-                    "Error parsing log level from configuration file. Got '" + logLevel + "'. " +
-                    "Defaulting to " + Logger.Severity.Info, Logger.Severity.Warning);
+
+            public void Comment (string text)
+            {
             }
-            Configuration.VerboseErrors = verboseErrors;
-            Configuration.AdaptiveRateControl = adaptiveRateControl;
-            Configuration.TargetFrameRate = Math.Max (
-                KRPC.Configuration.TargetFrameRateMin, Math.Min (KRPC.Configuration.TargetFrameRateMax, targetFrameRate));
-            Configuration.MaxTimePerFrame = Math.Max (
-                KRPC.Configuration.MaxTimePerFrameMin, Math.Min (KRPC.Configuration.MaxTimePerFrameMax, maxTimePerFrame));
-            Configuration.MaxCallWait = maxCallWait;
-            Configuration.TickHoldTimeout = tickHoldTimeout;
-            Logger.WriteLine ("Loaded configuration", Logger.Severity.Debug);
+
+            public void BlankLine ()
+            {
+            }
+
+            public void Write (string key, bool value)
+            {
+                node.AddValue (Key (key), value.ToString ());
+            }
+
+            public void Write (string key, uint value)
+            {
+                node.AddValue (Key (key), value.ToString (CultureInfo.InvariantCulture));
+            }
+
+            public void Write (string key, string value)
+            {
+                node.AddValue (Key (key), Encode (value));
+            }
+
+            public void Write (string key, IList<string> values)
+            {
+                Write (key, string.Join (",", values.ToArray ()));
+            }
+
+            public void Write (string key, Tuple<float, float, float, float> value)
+            {
+                var rect = node.AddNode (Key (key));
+                rect.AddValue ("x", value.Item1.ToString (CultureInfo.InvariantCulture));
+                rect.AddValue ("y", value.Item2.ToString (CultureInfo.InvariantCulture));
+                rect.AddValue ("width", value.Item3.ToString (CultureInfo.InvariantCulture));
+                rect.AddValue ("height", value.Item4.ToString (CultureInfo.InvariantCulture));
+            }
+
+            public ISettingsWriter AddTable (string key)
+            {
+                var list = node.GetNode (Key (key)) ?? node.AddNode (Key (key));
+                return new NodeWriter (list.AddNode (itemName));
+            }
+
+            public void WriteProtocolSetting (string key, uint value)
+            {
+                WriteProtocolSetting (key, value.ToString (CultureInfo.InvariantCulture));
+            }
+
+            public void WriteProtocolSetting (string key, string value)
+            {
+                var item = (node.GetNode ("settings") ?? node.AddNode ("settings")).AddNode (itemName);
+                item.AddValue ("key", key);
+                item.AddValue ("value", Encode (value));
+            }
         }
     }
 }
