@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using UnityEngine;
 
 namespace KRPC.UI
@@ -73,7 +74,7 @@ namespace KRPC.UI
         }
 
         const float updateTime = 0.2f;
-        DateTime lastUpdate = DateTime.Now;
+        readonly Stopwatch sinceUpdate = Stopwatch.StartNew ();
         bool update = true;
         // The value shown in each row, by label, refreshed every updateTime seconds
         readonly IDictionary<string, string> values = new Dictionary<string, string> ();
@@ -112,9 +113,9 @@ namespace KRPC.UI
                 ResetHeight ();
             }
 
-            update = ((DateTime.Now - lastUpdate).TotalSeconds > updateTime);
+            update = sinceUpdate.Elapsed.TotalSeconds > updateTime;
             if (update)
-                lastUpdate = DateTime.Now;
+                sinceUpdate.Restart ();
 
             GUILayout.BeginVertical ();
 
