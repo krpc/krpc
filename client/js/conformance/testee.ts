@@ -189,12 +189,19 @@ function fromValue(conn: DynamicConnection, value: Value | undefined): unknown {
       return result;
     }
     case "enum": {
-      const { service, name, value: number, declared } = content.value;
+      const { service, name, value: number, declared, member } = content.value;
       const enumeration = declared
         ? declaredType(service, name, "enumeration").enumeration
         : contextOf(conn).types.enumeration(service, name);
       if (enumeration === undefined) {
         throw new Unsupported(`No ${service}.${name}`);
+      }
+      if (member !== "") {
+        const result = enumeration.values[memberName(member)];
+        if (result === undefined) {
+          throw new TypeError(`${service}.${name} has no member ${member}`);
+        }
+        return result;
       }
       try {
         return enumeration.fromNumber(number);

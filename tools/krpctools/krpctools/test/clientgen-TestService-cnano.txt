@@ -980,6 +980,15 @@ typedef enum {
 } krpc_TestService_PartlyDeprecatedEnum_t;
 
 /**
+ * Enum with sparse, unordered and negative values.
+ */
+typedef enum {
+  KRPC_TESTSERVICE_SPARSEENUM_VALUEA = 2,
+  KRPC_TESTSERVICE_SPARSEENUM_VALUEB = -1,
+  KRPC_TESTSERVICE_SPARSEENUM_VALUEC = 100
+} krpc_TestService_SparseEnum_t;
+
+/**
  * Enum documentation string.
  */
 typedef enum {
@@ -1060,6 +1069,7 @@ typedef enum {
 #define KRPC_ENUMERATION_TESTSERVICE_DEPRECATEDENUM 857051661u, 698911118u
 #define KRPC_ENUMERATION_TESTSERVICE_NAMESENUM 857051661u, 3464944780u
 #define KRPC_ENUMERATION_TESTSERVICE_PARTLYDEPRECATEDENUM 857051661u, 210444072u
+#define KRPC_ENUMERATION_TESTSERVICE_SPARSEENUM 857051661u, 3621655019u
 #define KRPC_ENUMERATION_TESTSERVICE_TESTENUM 857051661u, 1281753798u
 #define KRPC_ENUMERATION_TESTSERVICE_TESTFLAGS 857051661u, 111077217u
 #define KRPC_STRUCT_TESTSERVICE_DEPRECATEDSTRUCT 857051661u, 3811447275u
@@ -2245,6 +2255,21 @@ static inline krpc_error_t krpc_TestService_IntToFlags_call(krpc_schema_Procedur
  */
 static inline krpc_error_t krpc_TestService_IntToFlags_call_template(krpc_schema_ProcedureCall * procedureCall);
 
+static inline krpc_error_t krpc_TestService_IntToSparseEnum(krpc_connection_t connection, krpc_TestService_SparseEnum_t * returnValue, int32_t x);
+
+/**
+ * Fills in the call krpc_TestService_IntToSparseEnum() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_IntToSparseEnum_call(krpc_schema_ProcedureCall * procedureCall, int32_t x);
+
+/**
+ * Fills in the call template of krpc_TestService_IntToSparseEnum(), which names the procedure and carries no
+ * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_IntToSparseEnum_call_template(krpc_schema_ProcedureCall * procedureCall);
+
 /**
  * Returns firstValue and from joined by an at
  * sign, e.g. `name@host`. The parameter names are:
@@ -2552,6 +2577,21 @@ static inline krpc_error_t krpc_TestService_SetLevelCall_call(krpc_schema_Proced
  * krpc_free_procedure_call().
  */
 static inline krpc_error_t krpc_TestService_SetLevelCall_call_template(krpc_schema_ProcedureCall * procedureCall);
+
+static inline krpc_error_t krpc_TestService_SparseEnumToInt(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_SparseEnum_t x);
+
+/**
+ * Fills in the call krpc_TestService_SparseEnumToInt() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_SparseEnumToInt_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_SparseEnum_t x);
+
+/**
+ * Fills in the call template of krpc_TestService_SparseEnumToInt(), which names the procedure and carries no
+ * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_SparseEnumToInt_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 static inline krpc_error_t krpc_TestService_StringDefault(krpc_connection_t connection, char * * returnValue, const char * x);
 
@@ -9643,6 +9683,33 @@ static inline krpc_error_t krpc_TestService_IntToFlags_call_template(krpc_schema
   return krpc_procedure_call(procedureCall, 857051661, 1767244251, 0);
 }
 
+static inline krpc_error_t krpc_TestService_IntToSparseEnum(krpc_connection_t connection, krpc_TestService_SparseEnum_t * returnValue, int32_t x) {
+  krpc_call_t _call;
+  krpc_argument_t _arguments[1];
+  KRPC_CHECK(krpc_call(&_call, 857051661, 2745786765, 1, _arguments));
+  KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_int32, &x));
+  krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
+  KRPC_CHECK(krpc_init_result(&_result));
+  KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  if (returnValue) {
+    pb_istream_t _stream;
+    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
+    KRPC_CHECK(krpc_decode_enum(&_stream, (int*)returnValue));
+  }
+  KRPC_CHECK(krpc_free_result(&_result));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_IntToSparseEnum_call(krpc_schema_ProcedureCall * procedureCall, int32_t x) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 2745786765, 1));
+  KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_int32, &x));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_IntToSparseEnum_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 2745786765, 0);
+}
+
 static inline krpc_error_t krpc_TestService_JoinWithAtSign(krpc_connection_t connection, char * * returnValue, const char * firstValue, const char * from) {
   krpc_call_t _call;
   krpc_argument_t _arguments[2];
@@ -10144,6 +10211,33 @@ static inline krpc_error_t krpc_TestService_SetLevelCall_call(krpc_schema_Proced
 
 static inline krpc_error_t krpc_TestService_SetLevelCall_call_template(krpc_schema_ProcedureCall * procedureCall) {
   return krpc_procedure_call(procedureCall, 857051661, 4005146801, 0);
+}
+
+static inline krpc_error_t krpc_TestService_SparseEnumToInt(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_SparseEnum_t x) {
+  krpc_call_t _call;
+  krpc_argument_t _arguments[1];
+  KRPC_CHECK(krpc_call(&_call, 857051661, 1765097128, 1, _arguments));
+  KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_enum, &x));
+  krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
+  KRPC_CHECK(krpc_init_result(&_result));
+  KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  if (returnValue) {
+    pb_istream_t _stream;
+    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
+    KRPC_CHECK(krpc_decode_int32(&_stream, returnValue));
+  }
+  KRPC_CHECK(krpc_free_result(&_result));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_SparseEnumToInt_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_SparseEnum_t x) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 1765097128, 1));
+  KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_enum, &x));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_SparseEnumToInt_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 1765097128, 0);
 }
 
 static inline krpc_error_t krpc_TestService_StringDefault(krpc_connection_t connection, char * * returnValue, const char * x) {

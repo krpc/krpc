@@ -117,6 +117,15 @@ def enum(service: str, name: str, value: int, declared: bool = False) -> pb.Valu
     )
 
 
+def enum_member(
+    service: str, name: str, member: str, declared: bool = False
+) -> pb.Value:
+    """An enum value the testee builds from the client's member of the given name."""
+    return pb.Value(
+        enum=pb.Enum(service=service, name=name, member=member, declared=declared)
+    )
+
+
 def list_of(items: Iterable[pb.Value]) -> pb.Value:
     return pb.Value(list=pb.Items(items=items))
 

@@ -689,6 +689,8 @@ class Testee:
                 if value.enum.declared
                 else self._type(value.enum.service, value.enum.name)
             )
+            if value.enum.member:
+                return getattr(enum_type, enum_value_name(value.enum.member))
             return enum_type(value.enum.value)
         if case == "list":
             return [self._from_value(x) for x in value.list.items]

@@ -628,6 +628,14 @@ Service documentation string.
 
 
 
+.. staticmethod:: int_to_sparse_enum(x: number): TestService.SparseEnum
+
+
+
+
+
+
+
 .. staticmethod:: join_with_at_sign(first_value: string, from: string): string
 
    Returns *first_value* and *from* joined by an at
@@ -817,6 +825,14 @@ Service documentation string.
 .. staticmethod:: set_level_call(): number
 
    A procedure named after the C++ call helper of the setter of Level.
+
+
+
+
+
+.. staticmethod:: sparse_enum_to_int(x: TestService.SparseEnum): number
+
+
 
 
 
@@ -1528,6 +1544,27 @@ Service documentation string.
       .. warning:: Deprecated. Use :data:`TestService.PartlyDeprecatedEnum.value_a` instead.
 
       Partly deprecated enum ValueB documentation string.
+
+
+
+.. class:: SparseEnum
+
+   Enum with sparse, unordered and negative values.
+
+
+   .. data:: value_a
+
+
+
+
+   .. data:: value_b
+
+
+
+
+   .. data:: value_c
+
+
 
 
 

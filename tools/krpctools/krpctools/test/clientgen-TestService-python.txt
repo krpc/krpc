@@ -58,6 +58,15 @@ Partly deprecated enum ValueB documentation string.
 _deprecate_attribute(PartlyDeprecatedEnum, "value_b", "TestService.PartlyDeprecatedEnum.value_b is deprecated: Use PartlyDeprecatedEnum.value_a instead.")
 
 
+class SparseEnum(_RemoteEnum):
+    """
+    Enum with sparse, unordered and negative values.
+    """
+    value_a = 2
+    value_b = -1
+    value_c = 100
+
+
 class TestEnum(_RemoteEnum):
     """
     Enum documentation string.
@@ -870,6 +879,7 @@ if TYPE_CHECKING:
     _type_DeprecatedEnum = DeprecatedEnum
     _type_NamesEnum = NamesEnum
     _type_PartlyDeprecatedEnum = PartlyDeprecatedEnum
+    _type_SparseEnum = SparseEnum
     _type_TestEnum = TestEnum
     _type_TestFlags = TestFlags
     _type_DeprecatedStruct = DeprecatedStruct
@@ -928,6 +938,7 @@ class TestService(metaclass=_DeclaredClass):
     DeprecatedEnum: type[_type_DeprecatedEnum] = DeprecatedEnum
     NamesEnum: type[_type_NamesEnum] = NamesEnum
     PartlyDeprecatedEnum: type[_type_PartlyDeprecatedEnum] = PartlyDeprecatedEnum
+    SparseEnum: type[_type_SparseEnum] = SparseEnum
     TestEnum: type[_type_TestEnum] = TestEnum
     TestFlags: type[_type_TestFlags] = TestFlags
     DeprecatedStruct: type[_type_DeprecatedStruct] = DeprecatedStruct
@@ -1298,6 +1309,9 @@ class TestService(metaclass=_DeclaredClass):
     def int_to_flags(self, x: _builtins.int) -> TestFlags:
         raise _declaration("TestService", None)
 
+    def int_to_sparse_enum(self, x: _builtins.int) -> SparseEnum:
+        raise _declaration("TestService", None)
+
     def join_with_at_sign(self, first_value: _builtins.str, from_: _builtins.str) -> _builtins.str:
         """
         Returns *first_value* and *from_* joined by an at
@@ -1378,6 +1392,9 @@ class TestService(metaclass=_DeclaredClass):
         """
         A procedure named after the C++ call helper of the setter of Level.
         """
+        raise _declaration("TestService", None)
+
+    def sparse_enum_to_int(self, x: SparseEnum) -> _builtins.int:
         raise _declaration("TestService", None)
 
     def string_default(self, x: _builtins.str = 'foo') -> _builtins.str:
@@ -1502,6 +1519,7 @@ _register(
     DeprecatedEnum,
     NamesEnum,
     PartlyDeprecatedEnum,
+    SparseEnum,
     TestEnum,
     TestFlags,
     DeprecatedStruct,

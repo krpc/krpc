@@ -955,6 +955,19 @@ Service documentation string.
 
 
 
+.. function:: krpc_error_t krpc_TestService_IntToSparseEnum(krpc_connection_t connection, krpc_TestService_SparseEnum_t * returnValue, int32_t x)
+
+
+
+   :Parameters:
+
+
+
+   
+
+
+
+
 .. function:: krpc_error_t krpc_TestService_JoinWithAtSign(krpc_connection_t connection, char * * returnValue, const char * firstValue, const char * from)
 
    Returns *firstValue* and *from* joined by an at
@@ -1215,6 +1228,19 @@ Service documentation string.
 .. function:: krpc_error_t krpc_TestService_SetLevelCall(krpc_connection_t connection, int32_t * returnValue)
 
    A procedure named after the C++ call helper of the setter of Level.
+
+
+   
+
+
+
+
+.. function:: krpc_error_t krpc_TestService_SparseEnumToInt(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_SparseEnum_t x)
+
+
+
+   :Parameters:
+
 
 
    
@@ -2358,6 +2384,32 @@ Service documentation string.
       .. warning:: Deprecated. Use :macro:`KRPC_TESTSERVICE_PARTLYDEPRECATEDENUM_VALUEA` instead.
 
       Partly deprecated enum ValueB documentation string.
+
+
+
+.. type:: krpc_TestService_SparseEnum_t
+
+   Enum with sparse, unordered and negative values.
+
+   .. macro:: KRPC_ENUMERATION_TESTSERVICE_SPARSEENUM
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_TESTSERVICE_SPARSEENUM_VALUEA
+
+
+
+
+   .. macro:: KRPC_TESTSERVICE_SPARSEENUM_VALUEB
+
+
+
+
+   .. macro:: KRPC_TESTSERVICE_SPARSEENUM_VALUEC
+
+
 
 
 

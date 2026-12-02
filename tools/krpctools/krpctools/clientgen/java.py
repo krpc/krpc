@@ -121,7 +121,7 @@ class JavaGenerator(Generator[JavaLanguage]):
             else:
                 member = self.language.accessor_name("set", target.member)
         elif target.kind == crefs.ENUMERATION_VALUE:
-            member = self.language.parse_const_name(target.member)
+            member = self.language.parse_enum_value_name(target.member)
         elif target.kind == crefs.STRUCT_FIELD:
             member = self.language.accessor_name("get", target.member) + "()"
         else:
@@ -260,11 +260,6 @@ class JavaGenerator(Generator[JavaLanguage]):
                         "spec": self._at_position(param_type),
                     }
                     pos += 1
-
-        # Make enumeration members UPPER_SNAKE_CASE
-        for enm in context["enumerations"].values():
-            for value in enm["values"]:
-                value["name"] = self.language.parse_const_name(value["remote_name"])
 
         self.add_struct_field_specifications(context)
 

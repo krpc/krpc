@@ -94,7 +94,11 @@ namespace KRPC.Client.Conformance
 
         public static T Enum<T> (Value value)
         {
-            return (T)global::System.Enum.ToObject (typeof (T), NotNull (value).Enum.Value);
+            var enumValue = NotNull (value).Enum;
+            // The members of a generated enum have the names the server gives them
+            if (enumValue.Member.Length > 0)
+                return (T)global::System.Enum.Parse (typeof (T), enumValue.Member);
+            return (T)global::System.Enum.ToObject (typeof (T), enumValue.Value);
         }
 
         public static Func<Value, T?> Nullable<T> (Func<Value, T> convert) where T : struct

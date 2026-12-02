@@ -141,6 +141,7 @@ export interface Service extends RemoteService<"TestService"> {
   int64SpecialDefaults(options: { maximum?: number | bigint; minimum?: number | bigint }): Promise<bigint[]>;
   int64ToString(value: number | bigint): Promise<string>;
   intToFlags(x: number): Promise<TestFlags>;
+  intToSparseEnum(x: number): Promise<SparseEnum>;
   /**
    * Returns `firstValue` and `from` joined by an at
    * sign, e.g. `name@host`. The parameter names are:
@@ -183,6 +184,7 @@ export interface Service extends RemoteService<"TestService"> {
   setDefault(options: { x?: ReadonlySet<number> }): Promise<Set<number>>;
   /** A procedure named after the C++ call helper of the setter of Level. */
   setLevelCall(): Promise<number>;
+  sparseEnumToInt(x: SparseEnum): Promise<number>;
   stringDefault(x?: string): Promise<string>;
   stringDefault(options: { x?: string }): Promise<string>;
   stringToBool(value: string): Promise<boolean>;
@@ -512,6 +514,12 @@ export interface Service extends RemoteService<"TestService"> {
      */
     readonly valueB: PartlyDeprecatedEnum;
   };
+  /** Enum with sparse, unordered and negative values. */
+  readonly SparseEnum: {
+    readonly valueA: SparseEnum;
+    readonly valueB: SparseEnum;
+    readonly valueC: SparseEnum;
+  };
   /** Enum documentation string. */
   readonly TestEnum: {
     /** Enum ValueA documentation string. */
@@ -813,6 +821,10 @@ export const NamesEnum = declareEnumeration<Service["NamesEnum"]>("TestService",
 export type PartlyDeprecatedEnum = RemoteEnum<"TestService.PartlyDeprecatedEnum">;
 export const PartlyDeprecatedEnum = declareEnumeration<Service["PartlyDeprecatedEnum"]>("TestService", "PartlyDeprecatedEnum", [["valueA", 0], ["valueB", 1, "TestService.PartlyDeprecatedEnum.valueB is deprecated: Use PartlyDeprecatedEnum.valueA instead."]]);
 
+/** Enum with sparse, unordered and negative values. */
+export type SparseEnum = RemoteEnum<"TestService.SparseEnum">;
+export const SparseEnum = declareEnumeration<Service["SparseEnum"]>("TestService", "SparseEnum", [["valueA", 2], ["valueB", -1], ["valueC", 100]]);
+
 /** Enum documentation string. */
 export type TestEnum = RemoteEnum<"TestService.TestEnum">;
 export const TestEnum = declareEnumeration<Service["TestEnum"]>("TestService", "TestEnum", [["valueA", 0], ["valueB", 1], ["valueC", 2]]);
@@ -1071,6 +1083,7 @@ export declare namespace Server {
     int64SpecialDefaults(options: { maximum?: number | bigint; minimum?: number | bigint }): bigint[];
     int64ToString(value: number | bigint): string;
     intToFlags(x: number): TestFlags;
+    intToSparseEnum(x: number): SparseEnum;
     /**
      * Returns `firstValue` and `from` joined by an at
      * sign, e.g. `name@host`. The parameter names are:
@@ -1113,6 +1126,7 @@ export declare namespace Server {
     setDefault(options: { x?: ReadonlySet<number> }): Set<number>;
     /** A procedure named after the C++ call helper of the setter of Level. */
     setLevelCall(): number;
+    sparseEnumToInt(x: SparseEnum): number;
     stringDefault(x?: string): string;
     stringDefault(options: { x?: string }): string;
     stringToBool(value: string): boolean;
@@ -1369,6 +1383,8 @@ export declare namespace Server {
     readonly NamesEnum: ClientService["NamesEnum"];
     /** Partly deprecated enum documentation string. */
     readonly PartlyDeprecatedEnum: ClientService["PartlyDeprecatedEnum"];
+    /** Enum with sparse, unordered and negative values. */
+    readonly SparseEnum: ClientService["SparseEnum"];
     /** Enum documentation string. */
     readonly TestEnum: ClientService["TestEnum"];
     /** Flags documentation string. */

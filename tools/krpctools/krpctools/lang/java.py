@@ -205,6 +205,9 @@ class JavaLanguage(Language):
         # A const name is upper case and a Java keyword lower case, so the two never collide
         return upper_snake_case(name)
 
+    def parse_enum_value_name(self, name):
+        return self.parse_const_name(name)
+
     def parse_type(self, typ):
         return self._parse_type(typ)
 

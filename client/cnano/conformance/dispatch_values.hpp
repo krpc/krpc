@@ -206,10 +206,31 @@ struct Message {
   }
 };
 
+// The members of an enum by the names the server gives them, which the dispatch of the enum's
+// service specializes
 template <typename T>
+struct EnumMembers;
+
+// An enum value from its number, or from the member it names
+template <typename T, typename E>
+T enum_arg(const Value& value) {
+  const auto& enum_value = not_null(value).enum_();
+  if (enum_value.member().empty()) {
+    return static_cast<T>(enum_value.value());
+  }
+  for (const auto& [name, member] : EnumMembers<E>::members) {
+    if (enum_value.member() == name) {
+      return static_cast<T>(member);
+    }
+  }
+  throw std::invalid_argument("No enum member " + enum_value.member());
+}
+
+// An enum of type E, held as T, which is krpc_enum_t in a struct or a collection
+template <typename T, typename E = T>
 struct Enum {
   using type = T;
-  static type arg(const Value& value) { return static_cast<T>(not_null(value).enum_().value()); }
+  static type arg(const Value& value) { return enum_arg<T, E>(value); }
   static Value result(const type& x) {
     Value value;
     value.mutable_enum_()->set_value(static_cast<int32_t>(x));

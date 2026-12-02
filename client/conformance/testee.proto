@@ -634,6 +634,9 @@ message Enum {
   // Made from the client's generated module for the service, with no connection, for a testee
   // with the declarations profile.
   bool declared = 4;
+  // The value's member, by the name the server gives it, in place of value. The testee builds
+  // the value from the client's member of that name.
+  string member = 5;
 }
 
 message Items {

@@ -132,7 +132,24 @@ final class Values {
   }
 
   static <T> Function<Value, T> argEnum(IntFunction<T> fromValue) {
-    return value -> isNull(value) ? null : fromValue.apply(value.getEnum().getValue());
+    return argEnum(
+        fromValue,
+        name -> {
+          throw new UnsupportedOperationException("No member lookup for " + name);
+        });
+  }
+
+  /** An enum value from its number, or from the member it names. */
+  static <T> Function<Value, T> argEnum(IntFunction<T> fromValue, Function<String, T> member) {
+    return value -> {
+      if (isNull(value)) {
+        return null;
+      }
+      var enumValue = value.getEnum();
+      return enumValue.getMember().isEmpty()
+          ? fromValue.apply(enumValue.getValue())
+          : member.apply(enumValue.getMember());
+    };
   }
 
   static <T> Function<Value, List<T>> argList(Function<Value, T> item) {

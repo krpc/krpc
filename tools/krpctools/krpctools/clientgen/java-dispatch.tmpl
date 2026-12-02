@@ -142,4 +142,18 @@ final class {{ service_name }}Dispatch {
     return Value.newBuilder().setStruct(value).build();
   }
   {% endfor %}
+  {% for enum in enums %}
+
+  static {{ enum.class }} member{{ service_name }}{{ enum.name }}(String name) {
+    switch (name) {
+      {% for member in enum.members %}
+      case "{{ member.remote_name }}":
+        return {{ member.constant }};
+      {% endfor %}
+      default:
+        throw new IllegalArgumentException(
+            "{{ service_name }}.{{ enum.name }} has no member " + name);
+    }
+  }
+  {% endfor %}
 }

@@ -540,6 +540,13 @@
       :param int x:
    
 
+   .. method:: SparseEnum intToSparseEnum(int x)
+
+
+
+      :param int x:
+   
+
    .. method:: String joinWithAtSign(String firstValue, String from)
 
       Returns *firstValue* and *from* joined by an at
@@ -699,6 +706,13 @@
 
       A procedure named after the C++ call helper of the setter of Level.
 
+   
+
+   .. method:: int sparseEnumToInt(SparseEnum x)
+
+
+
+      :param SparseEnum x:
    
 
    .. method:: String stringDefault(String x)
@@ -1484,6 +1498,27 @@
       .. warning:: Deprecated. Use :field:`PartlyDeprecatedEnum.VALUE_A` instead.
 
       Partly deprecated enum ValueB documentation string.
+
+
+
+.. type:: public enum SparseEnum
+
+   Enum with sparse, unordered and negative values.
+
+
+   .. field:: public SparseEnum VALUE_A
+
+
+
+
+   .. field:: public SparseEnum VALUE_B
+
+
+
+
+   .. field:: public SparseEnum VALUE_C
+
+
 
 
 

@@ -294,6 +294,24 @@ def test_enum(connected):
     assert result == [values.Enum(0), values.Enum(2)]
 
 
+# The members of TestService.SparseEnum, in the order it declares them, with their values
+SPARSE_ENUM = {"ValueA": 2, "ValueB": -1, "ValueC": 100}
+
+
+def test_enum_declared_values(connected):
+    """An enumeration member is encoded as the value the enumeration declares for it, in both
+    directions. The value can be negative, and can differ from its position in the
+    enumeration."""
+    for member, value in SPARSE_ENUM.items():
+        argument = values.enum_member("TestService", "SparseEnum", member)
+        result = connected.invoke("TestService", "SparseEnumToInt", argument)
+        assert result == value
+        result = connected.invoke(
+            "TestService", "IntToSparseEnum", values.sint32(value)
+        )
+        assert result == values.Enum(value)
+
+
 def assert_malformed_result(client, procedure, *arguments):
     """Check that a call raises the encoding error, and that the next call succeeds."""
     with pytest.raises(TesteeError) as info:
@@ -1060,6 +1078,11 @@ def test_declared_values_as_arguments(connected):
     passes as an argument."""
     result = connected.invoke("TestService", "EnumEcho", declared_enum(2))
     assert result == values.Enum(2)
+    for member, value in SPARSE_ENUM.items():
+        argument = values.enum_member(
+            "TestService", "SparseEnum", member, declared=True
+        )
+        assert connected.invoke("TestService", "SparseEnumToInt", argument) == value
     result = connected.invoke("TestService", "StructEcho", declared_struct())
     assert result == values.Struct((42, "alpha", values.Enum(1), [1]))
 
