@@ -116,7 +116,7 @@ namespace KRPC.Utils
                 var status = FlightGlobals.ActiveVessel == null ?
                     ClearToSaveStatus.CLEAR : FlightGlobals.ClearToSave (false);
                 if (status == ClearToSaveStatus.CLEAR)
-                    GamePersistence.SaveGame ("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
+                    SavePersistent ();
                 else
                     Logger.WriteLine ("Leaving flight without saving, as the game cannot be saved (" + status + ")", Logger.Severity.Warning);
                 load ();
@@ -158,9 +158,14 @@ namespace KRPC.Utils
             // Save and reload the game state before entering flight, as KSP
             // does when resuming a flight from the space center
             Defer (() => {
-                GamePersistence.SaveGame ("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
+                SavePersistent ();
                 FlightDriver.StartAndFocusVessel ("persistent", vesselIdx);
             });
+        }
+
+        static void SavePersistent ()
+        {
+            GamePersistence.SaveGame ("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
         }
 
         static void OpenFacility (GameScene current, GameScene facility, EventVoid spawnEvent, bool available)

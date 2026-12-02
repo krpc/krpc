@@ -126,9 +126,9 @@ namespace KRPC
                 servers.Add (newServer);
             }
             mainWindowVisible = Configuration.MainWindowVisible;
-            mainWindowPosition = RectStorage.FromRect (Configuration.MainWindowPosition.ToRect ());
+            mainWindowPosition = RectStorage.FromTuple (Configuration.MainWindowPosition);
             infoWindowVisible = Configuration.InfoWindowVisible;
-            infoWindowPosition = RectStorage.FromRect (Configuration.InfoWindowPosition.ToRect ());
+            infoWindowPosition = RectStorage.FromTuple (Configuration.InfoWindowPosition);
             expandedServers = string.Join (",", Configuration.ExpandedServers.Select (x => x.ToString ()).ToArray ());
             hiddenServiceProblems = Configuration.HiddenServiceProblems;
             autoStartServers = Configuration.AutoStartServers;
@@ -153,9 +153,9 @@ namespace KRPC
                 Configuration.Servers.Add (newServer);
             }
             Configuration.MainWindowVisible = mainWindowVisible;
-            Configuration.MainWindowPosition = mainWindowPosition.AsRect ().ToTuple ();
+            Configuration.MainWindowPosition = mainWindowPosition.AsTuple ();
             Configuration.InfoWindowVisible = infoWindowVisible;
-            Configuration.InfoWindowPosition = infoWindowPosition.AsRect ().ToTuple ();
+            Configuration.InfoWindowPosition = infoWindowPosition.AsTuple ();
             Configuration.ExpandedServers.Clear ();
             // Ignore an identifier that does not parse, or names no server
             foreach (var id in (expandedServers ?? string.Empty).Split (',')) {

@@ -60,7 +60,7 @@ namespace KRPC.UI
                 lineStyle.fontSize = scaledFontSize;
                 lineStyle.margin.left = (int)(indentWidth * GameSettings.UI_SCALE);
                 buttonStyle.fontSize = scaledFontSize;
-                Position = new Rect (Position.x, Position.y, Position.width, 0f);
+                ResetHeight ();
             }
 
             GUILayout.BeginVertical ();

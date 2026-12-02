@@ -67,10 +67,7 @@ namespace KRPC.UI
             valueLabelStyle.margin = new RectOffset (0, 0, 0, 0);
             valueLabelStyle.fixedWidth = valueWidth;
 
-            separatorStyle = GUILayoutExtensions.SeparatorStyle (new Color (0f, 0f, 0f, 0.25f));
-            separatorStyle.fixedHeight = 2;
-            separatorStyle.stretchWidth = true;
-            separatorStyle.margin = new RectOffset (2, 2, 3, 3);
+            separatorStyle = GUILayoutExtensions.SectionSeparatorStyle ();
 
             buttonStyle = new GUIStyle (skin.button);
             buttonStyle.margin = new RectOffset (0, 0, 0, 0);
@@ -111,9 +108,7 @@ namespace KRPC.UI
                 valueLabelStyle.fontSize = scaledFontSize;
                 valueLabelStyle.fixedWidth = valueWidth * GameSettings.UI_SCALE;
                 buttonStyle.fontSize = scaledFontSize;
-
-                // Force window to resize to height of content
-                Position = new Rect (Position.x, Position.y, Position.width, 0f);
+                ResetHeight ();
             }
 
             update = ((DateTime.Now - lastUpdate).TotalSeconds > updateTime);

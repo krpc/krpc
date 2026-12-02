@@ -53,6 +53,8 @@ namespace KRPC.UI
         internal readonly Color errorColor = Color.yellow;
         internal GUIStyle labelStyle, stretchyLabelStyle, fixedLabelStyle, longTextFieldStyle, stretchyTextFieldStyle,
             buttonStyle, toggleStyle, expandStyle, separatorStyle, lightStyle, errorLabelStyle, comboOptionsStyle, comboOptionStyle;
+        // The styles whose font size follows the window's
+        GUIStyle[] scaledStyles;
         const float windowWidth = 310f;
         const float longTextFieldWidth = 80f;
         const float fixedLabelWidth = 160f;
@@ -139,10 +141,7 @@ namespace KRPC.UI
             expandStyle.fixedWidth = 16;
             expandStyle.fixedHeight = 16;
 
-            separatorStyle = GUILayoutExtensions.SeparatorStyle (new Color (0f, 0f, 0f, 0.25f));
-            separatorStyle.fixedHeight = 2;
-            separatorStyle.stretchWidth = true;
-            separatorStyle.margin = new RectOffset (2, 2, 3, 3);
+            separatorStyle = GUILayoutExtensions.SectionSeparatorStyle ();
 
             lightStyle = GUILayoutExtensions.LightStyle ();
 
@@ -154,6 +153,10 @@ namespace KRPC.UI
             comboOptionsStyle = GUILayoutExtensions.ComboOptionsStyle ();
             comboOptionStyle = GUILayoutExtensions.ComboOptionStyle ();
 
+            scaledStyles = new [] {
+                labelStyle, stretchyLabelStyle, fixedLabelStyle, longTextFieldStyle, stretchyTextFieldStyle, buttonStyle,
+                toggleStyle, separatorStyle, lightStyle, errorLabelStyle, comboOptionsStyle, comboOptionStyle
+            };
             ShowRateSettings ();
             tickHoldTimeout = config.Configuration.TickHoldTimeout.ToString (CultureInfo.CurrentCulture);
         }
@@ -171,28 +174,17 @@ namespace KRPC.UI
                 scaledIndentWidth = indentWidth * GameSettings.UI_SCALE;
                 Style.fixedWidth = windowWidth * GameSettings.UI_SCALE;
 
-                labelStyle.fontSize = scaledFontSize;
-                stretchyLabelStyle.fontSize = scaledFontSize;
-                fixedLabelStyle.fontSize = scaledFontSize;
+                foreach (var style in scaledStyles)
+                    style.fontSize = scaledFontSize;
                 fixedLabelStyle.fixedWidth = fixedLabelWidth * GameSettings.UI_SCALE;
-                longTextFieldStyle.fontSize = scaledFontSize;
                 longTextFieldStyle.fixedWidth = longTextFieldWidth * GameSettings.UI_SCALE;
-                stretchyTextFieldStyle.fontSize = scaledFontSize;
-                buttonStyle.fontSize = scaledFontSize;
-                toggleStyle.fontSize = scaledFontSize;
-                separatorStyle.fontSize = scaledFontSize;
-                lightStyle.fontSize = scaledFontSize;
-                errorLabelStyle.fontSize = scaledFontSize;
-                comboOptionsStyle.fontSize = scaledFontSize;
-                comboOptionStyle.fontSize = scaledFontSize;
                 GUILayoutExtensions.SetLightStyleSize (lightStyle, Style.lineHeight);
                 Resized = true;
             }
 
-            // Force window to resize to height of content
             if (Resized)
             {
-                Position = new Rect(Position.x, Position.y, Position.width, 0f);
+                ResetHeight ();
                 Resized = false;
             }
 
@@ -239,7 +231,7 @@ namespace KRPC.UI
                 Resized = true;
                 foreach (var server in core.Servers)
                     if (server.Running == running)
-                        (running ? OnStopServerPressed : OnStartServerPressed)?.Invoke(this, new ServerEventArgs(server));
+                        StartOrStop (server, running);
             }
             GUI.enabled = true;
         }
@@ -270,7 +262,7 @@ namespace KRPC.UI
             if (GUILayout.Button(running ? stopServerText : startServerText, buttonStyle)) {
                 Errors.Remove(server.Id);
                 Resized = true;
-                (running ? OnStopServerPressed : OnStartServerPressed)?.Invoke(this, new ServerEventArgs(server));
+                StartOrStop (server, running);
             }
             GUI.enabled = !running;
             if (GUILayout.Button(editingServer ? saveServerText : editServerText, buttonStyle))
@@ -306,6 +298,11 @@ namespace KRPC.UI
             if (Errors.TryGetValue (server.Id, out errors))
                 foreach (var error in errors)
                     DrawError (error);
+        }
+
+        void StartOrStop (Server.Server server, bool running)
+        {
+            (running ? OnStopServerPressed : OnStartServerPressed)?.Invoke (this, new ServerEventArgs (server));
         }
 
         // The header row of a server: the expand arrow, the activity light, the name and
@@ -485,122 +482,77 @@ namespace KRPC.UI
             GUILayout.EndHorizontal ();
 
             if (showAdvancedServerOptions) {
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawAutoStartServerToggle ();
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawAutoAcceptConnectionsToggle ();
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawConfirmRemoveClientToggle ();
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawPauseServerWithGameToggle ();
-                GUILayout.EndHorizontal ();
-
-                var settings = config.Configuration;
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawDebugLogging ();
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                tickHoldTimeout = DrawNumberField (tickHoldTimeoutText, tickHoldTimeout, microsecondsUnitText,
-                                                   0, uint.MaxValue, x => settings.TickHoldTimeout = x);
-                GUILayout.EndHorizontal ();
+                DrawSettingToggle (autoStartServerText,
+                    x => x.AutoStartServers, (x, value) => x.AutoStartServers = value);
+                DrawSettingToggle (autoAcceptConnectionsText,
+                    x => x.AutoAcceptConnections, (x, value) => x.AutoAcceptConnections = value);
+                DrawSettingToggle (confirmRemoveClientText,
+                    x => x.ConfirmRemoveClient, (x, value) => x.ConfirmRemoveClient = value);
+                DrawSettingToggle (pauseServerWithGameText,
+                    x => x.PauseServerWithGame, (x, value) => x.PauseServerWithGame = value);
+                DrawSettingToggle (debugLoggingText,
+                    x => x.DebugLogging, (x, value) => x.DebugLogging = value);
+                tickHoldTimeout = DrawNumberField (
+                    tickHoldTimeoutText, tickHoldTimeout, microsecondsUnitText,
+                    0, uint.MaxValue, (x, value) => x.TickHoldTimeout = value);
 
                 // The rows below the preset are the settings a preset sets
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
                 DrawPreset ();
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawAdaptiveRateControlToggle ();
-                GUILayout.EndHorizontal ();
+                DrawSettingToggle (adaptiveRateControlText,
+                    x => x.AdaptiveRateControl, (x, value) => x.AdaptiveRateControl = value);
 
                 // The target applies only with adaptive rate control
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                GUI.enabled = settings.AdaptiveRateControl;
-                targetFrameRate = DrawNumberField (targetFrameRateText, targetFrameRate, framesPerSecondUnitText,
-                                                   Configuration.TargetFrameRateMin, Configuration.TargetFrameRateMax,
-                                                   x => settings.TargetFrameRate = x);
+                GUI.enabled = config.Configuration.AdaptiveRateControl;
+                targetFrameRate = DrawNumberField (
+                    targetFrameRateText, targetFrameRate, framesPerSecondUnitText,
+                    Configuration.TargetFrameRateMin, Configuration.TargetFrameRateMax,
+                    (x, value) => x.TargetFrameRate = value);
                 GUI.enabled = true;
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                maxTimePerFrame = DrawNumberField (maxTimePerFrameText, maxTimePerFrame, microsecondsUnitText,
-                                                   Configuration.MaxTimePerFrameMin, Configuration.MaxTimePerFrameMax,
-                                                   x => settings.MaxTimePerFrame = x);
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                maxCallWait = DrawNumberField (maxCallWaitText, maxCallWait, microsecondsUnitText,
-                                               0, uint.MaxValue, x => settings.MaxCallWait = x);
-                GUILayout.EndHorizontal ();
+                maxTimePerFrame = DrawNumberField (
+                    maxTimePerFrameText, maxTimePerFrame, microsecondsUnitText,
+                    Configuration.MaxTimePerFrameMin, Configuration.MaxTimePerFrameMax,
+                    (x, value) => x.MaxTimePerFrame = value);
+                maxCallWait = DrawNumberField (
+                    maxCallWaitText, maxCallWait, microsecondsUnitText,
+                    0, uint.MaxValue, (x, value) => x.MaxCallWait = value);
             }
+        }
+
+        // A row of the advanced settings, indented under their toggle
+        void BeginIndentedRow ()
+        {
+            GUILayout.BeginHorizontal ();
+            GUILayout.Space (scaledIndentWidth);
         }
 
         void DrawAdvancedServerOptionsToggle ()
         {
-            bool value = GUILayout.Toggle (showAdvancedServerOptions, advancedServerOptionsText, toggleStyle, new GUILayoutOption[] { });
+            bool value = GUILayout.Toggle (showAdvancedServerOptions, advancedServerOptionsText, toggleStyle);
             if (value != showAdvancedServerOptions) {
                 showAdvancedServerOptions = value;
                 Resized = true;
             }
         }
 
-        void DrawAutoStartServerToggle ()
+        /// <summary>
+        /// Draw a toggle for a setting, and save a change to it.
+        /// </summary>
+        void DrawSettingToggle (string label, Func<Configuration, bool> get, Action<Configuration, bool> set)
         {
-            bool autoStartServers = GUILayout.Toggle (config.Configuration.AutoStartServers, autoStartServerText, toggleStyle, new GUILayoutOption[] { });
-            if (autoStartServers != config.Configuration.AutoStartServers) {
-                config.Configuration.AutoStartServers = autoStartServers;
+            var settings = config.Configuration;
+            var value = get (settings);
+            BeginIndentedRow ();
+            if (GUILayout.Toggle (value, label, toggleStyle) != value) {
+                set (settings, !value);
                 config.Save ();
             }
-        }
-
-        void DrawAutoAcceptConnectionsToggle ()
-        {
-            bool autoAcceptConnections = GUILayout.Toggle (config.Configuration.AutoAcceptConnections, autoAcceptConnectionsText, toggleStyle, new GUILayoutOption [] { });
-            if (autoAcceptConnections != config.Configuration.AutoAcceptConnections) {
-                config.Configuration.AutoAcceptConnections = autoAcceptConnections;
-                config.Save ();
-            }
-        }
-
-        void DrawPauseServerWithGameToggle ()
-        {
-            bool pauseServerWithGame = GUILayout.Toggle (config.Configuration.PauseServerWithGame, pauseServerWithGameText, toggleStyle, new GUILayoutOption [] { });
-            if (pauseServerWithGame != config.Configuration.PauseServerWithGame) {
-                config.Configuration.PauseServerWithGame = pauseServerWithGame;
-                config.Save ();
-            }
-        }
-
-        void DrawConfirmRemoveClientToggle ()
-        {
-            bool confirmRemoveClient = GUILayout.Toggle (config.Configuration.ConfirmRemoveClient, confirmRemoveClientText, toggleStyle, new GUILayoutOption[] { });
-            if (confirmRemoveClient != config.Configuration.ConfirmRemoveClient) {
-                config.Configuration.ConfirmRemoveClient = confirmRemoveClient;
-                config.Save ();
-            }
+            GUILayout.EndHorizontal ();
         }
 
         void DrawPreset ()
         {
             var settings = config.Configuration;
+            BeginIndentedRow ();
             GUILayout.Label (presetText, fixedLabelStyle);
             var current = settings.CurrentPreset;
             var selected = current == null ? presetNames.Length - 1 : Configuration.Presets.IndexOf (current);
@@ -611,6 +563,7 @@ namespace KRPC.UI
                 config.Save ();
                 ShowRateSettings ();
             }
+            GUILayout.EndHorizontal ();
         }
 
         /// <summary>
@@ -624,46 +577,34 @@ namespace KRPC.UI
             maxCallWait = settings.MaxCallWait.ToString (CultureInfo.CurrentCulture);
         }
 
-        void DrawAdaptiveRateControlToggle ()
-        {
-            bool adaptiveRateControl = GUILayout.Toggle (config.Configuration.AdaptiveRateControl, adaptiveRateControlText, toggleStyle, new GUILayoutOption[] { });
-            if (adaptiveRateControl != config.Configuration.AdaptiveRateControl) {
-                config.Configuration.AdaptiveRateControl = adaptiveRateControl;
-                config.Save ();
-            }
-        }
-
         /// <summary>
         /// Draw a field for a whole number setting, with its label and unit, and apply a valid
         /// edit. Returns the field's text.
         /// </summary>
-        string DrawNumberField (string label, string text, string unit, uint min, uint max, Action<uint> apply)
+        string DrawNumberField (string label, string text, string unit, uint min, uint max, Action<Configuration, uint> apply)
         {
+            BeginIndentedRow ();
             GUILayout.Label (label, fixedLabelStyle);
             uint value;
-            bool valid = uint.TryParse (text, out value) && value >= min && value <= max;
-            var newText = GUILayoutExtensions.FilterDigits (
-                GUILayoutExtensions.ValidatedTextField (text, numberMaxLength, longTextFieldStyle, valid, errorColor));
+            var newText = GUILayoutExtensions.FilterDigits (GUILayoutExtensions.ValidatedTextField (
+                text, numberMaxLength, longTextFieldStyle, ParseNumber (text, min, max, out value), errorColor));
             GUILayout.Label (unit, labelStyle);
-            if (newText != text && uint.TryParse (newText, out value) && value >= min && value <= max) {
-                apply (value);
+            GUILayout.EndHorizontal ();
+            if (newText != text && ParseNumber (newText, min, max, out value)) {
+                apply (config.Configuration, value);
                 config.Save ();
             }
             return newText;
         }
 
-        void DrawDebugLogging ()
+        static bool ParseNumber (string text, uint min, uint max, out uint value)
         {
-            bool debugLogging = GUILayout.Toggle (config.Configuration.DebugLogging, debugLoggingText, toggleStyle, new GUILayoutOption[] { });
-            if (debugLogging != config.Configuration.DebugLogging) {
-                config.Configuration.DebugLogging = debugLogging;
-                config.Save ();
-            }
+            return uint.TryParse (text, out value) && value >= min && value <= max;
         }
 
         void DrawShowInfoWindow ()
         {
-            bool value = GUILayout.Toggle (InfoWindow.Visible, showInfoWindowText, toggleStyle, new GUILayoutOption[] { });
+            bool value = GUILayout.Toggle (InfoWindow.Visible, showInfoWindowText, toggleStyle);
             if (value != InfoWindow.Visible)
                 InfoWindow.Visible = value;
         }
@@ -672,7 +613,7 @@ namespace KRPC.UI
         {
             if (KRPC.Service.ServiceProblems.Digest == null)
                 return;
-            bool value = GUILayout.Toggle (ProblemsWindow.Visible, showProblemsWindowText, toggleStyle, new GUILayoutOption[] { });
+            bool value = GUILayout.Toggle (ProblemsWindow.Visible, showProblemsWindowText, toggleStyle);
             if (value != ProblemsWindow.Visible)
                 ProblemsWindow.Visible = value;
         }

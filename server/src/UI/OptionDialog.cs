@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace KRPC.UI
@@ -23,7 +21,7 @@ namespace KRPC.UI
 
         protected abstract void Closed ();
 
-        protected abstract IList<DialogGUIButton> Options { get; }
+        protected abstract DialogGUIButton[] Options { get; }
 
         public void Open ()
         {
@@ -34,7 +32,7 @@ namespace KRPC.UI
             if (!Visible) {
                 Visible = true;
                 Opened ();
-                var dialog = new MultiOptionDialog (Name, Message, Title, HighLogic.UISkin, Options.ToArray ());
+                var dialog = new MultiOptionDialog (Name, Message, Title, HighLogic.UISkin, Options);
                 popup = PopupDialog.SpawnPopupDialog (new Vector2 (0.5f, 0.5f), new Vector2 (0.5f, 0.5f), dialog, false, HighLogic.UISkin);
             }
         }

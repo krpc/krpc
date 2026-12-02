@@ -22,13 +22,21 @@ namespace KRPC.UI
         /// </summary>
         public static Texture2D WindowBackground {
             get {
-                if (windowBackground == null) {
-                    windowBackground = new Texture2D (1, 1);
-                    windowBackground.SetPixel (0, 0, new Color (0.19f, 0.19f, 0.2f, 1f));
-                    windowBackground.Apply ();
-                }
+                if (windowBackground == null)
+                    windowBackground = SolidTexture (new Color (0.19f, 0.19f, 0.2f, 1f));
                 return windowBackground;
             }
+        }
+
+        /// <summary>
+        /// A texture of a single color.
+        /// </summary>
+        internal static Texture2D SolidTexture (Color color)
+        {
+            var texture = new Texture2D (1, 1);
+            texture.SetPixel (0, 0, color);
+            texture.Apply ();
+            return texture;
         }
     }
 }

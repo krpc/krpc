@@ -142,6 +142,14 @@ namespace KRPC.UI
             rescale = false;
         }
 
+        /// <summary>
+        /// Shrink the window to the height of its content.
+        /// </summary>
+        protected void ResetHeight ()
+        {
+            Position = new Rect (Position.x, Position.y, Position.width, 0f);
+        }
+
         static void ConstrainToScreen (ref Rect rect)
         {
             const int border = 10;

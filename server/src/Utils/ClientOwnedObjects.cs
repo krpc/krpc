@@ -151,17 +151,7 @@ namespace KRPC.Utils
         /// </summary>
         public void Sweep ()
         {
-            var released = 0;
-            for (var i = entries.Count - 1; i >= 0; i--) {
-                var entry = entries [i];
-                if (ClientConnections.Disconnected (entry.Owner)) {
-                    entries.RemoveAt (i);
-                    released++;
-                    if (release != null)
-                        release (entry.Object);
-                }
-            }
-            LetGo (released);
+            ReleaseWhere (x => ClientConnections.Disconnected (x.Owner));
         }
 
         /// <summary>
@@ -169,10 +159,15 @@ namespace KRPC.Utils
         /// </summary>
         public void Clear (IClient owner)
         {
+            ReleaseWhere (x => x.Owner == owner);
+        }
+
+        void ReleaseWhere (Predicate<Entry> match)
+        {
             var released = 0;
             for (var i = entries.Count - 1; i >= 0; i--) {
                 var entry = entries [i];
-                if (entry.Owner == owner) {
+                if (match (entry)) {
                     entries.RemoveAt (i);
                     released++;
                     if (release != null)
@@ -187,12 +182,7 @@ namespace KRPC.Utils
         /// </summary>
         public void Clear ()
         {
-            var released = entries.ToList ();
-            entries.Clear ();
-            if (release != null)
-                foreach (var entry in released)
-                    release (entry.Object);
-            LetGo (released.Count);
+            ReleaseAll (entries);
         }
 
         /// <summary>
@@ -210,8 +200,14 @@ namespace KRPC.Utils
         /// </summary>
         public void ReleaseDetached ()
         {
-            var released = detached.ToList ();
-            detached.Clear ();
+            ReleaseAll (detached);
+        }
+
+        // Empty the list, then release what it held
+        void ReleaseAll (List<Entry> list)
+        {
+            var released = list.ToList ();
+            list.Clear ();
             if (release != null)
                 foreach (var entry in released)
                     release (entry.Object);

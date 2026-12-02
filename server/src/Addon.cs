@@ -61,10 +61,7 @@ namespace KRPC
                 return;
 
             Init ();
-
-            var gameScene = GameScenesExtensions.CurrentGameScene();
-            Service.CallContext.GameScene = gameScene;
-            Utils.Logger.WriteLine ("Game scene switched to " + Service.GameSceneUtils.Name (gameScene));
+            SetGameScene ();
 
             // The scene being left takes its game objects with it, so the service objects
             // standing for them are due to be swept once the new scene is built.
@@ -138,8 +135,8 @@ namespace KRPC
             }
             GameEvents.onGUIApplicationLauncherReady.Add (OnGUIApplicationLauncherReady);
             GameEvents.onGUIApplicationLauncherDestroyed.Add (OnGUIApplicationLauncherDestroyed);
-            core.OnServerStarted += OnServerStarted;
-            core.OnServerStopped += OnServerStopped;
+            core.OnServerStarted += OnServerStartedOrStopped;
+            core.OnServerStopped += OnServerStartedOrStopped;
         }
 
         /// <summary>
@@ -200,16 +197,14 @@ namespace KRPC
             GameEvents.onGUIAdministrationFacilityDespawn.Add(OnAdministrationFacilityDespawn);
         }
 
-        void OnServerStarted(object s, ServerStartedEventArgs e)
+        void OnServerStartedOrStopped (object s, EventArgs e)
         {
             if (applauncherButton != null)
-                applauncherButton.SetTexture(core.AnyRunning ? textureOnline : textureOffline);
+                applauncherButton.SetTexture (ButtonTexture);
         }
 
-        void OnServerStopped(object s, ServerStoppedEventArgs e)
-        {
-            if (applauncherButton != null)
-                applauncherButton.SetTexture(core.AnyRunning ? textureOnline : textureOffline);
+        static Texture ButtonTexture {
+            get { return core.AnyRunning ? textureOnline : textureOffline; }
         }
 
         void OnGameStatePostLoad(ConfigNode node)
@@ -283,9 +278,33 @@ namespace KRPC
             // Moving from one editor to the other restarts the editor in place rather
             // than loading a scene, so Awake does not run to pick the change up. The
             // editor being started is already the current one by the time this fires.
-            var gameScene = GameScenesExtensions.CurrentGameScene();
+            SetGameScene ();
+        }
+
+        static void SetGameScene ()
+        {
+            var gameScene = LoadedGameScene ();
             Service.CallContext.GameScene = gameScene;
-            Utils.Logger.WriteLine("Game scene switched to " + Service.GameSceneUtils.Name (gameScene));
+            Utils.Logger.WriteLine ("Game scene switched to " + Service.GameSceneUtils.Name (gameScene));
+        }
+
+        static Service.GameScene LoadedGameScene ()
+        {
+            switch (HighLogic.LoadedScene) {
+            case GameScenes.SPACECENTER:
+                return Service.GameScene.SpaceCenter;
+            case GameScenes.FLIGHT:
+                return Service.GameScene.Flight;
+            case GameScenes.TRACKSTATION:
+                return Service.GameScene.TrackingStation;
+            case GameScenes.EDITOR:
+                return EditorDriver.editorFacility == EditorFacility.VAB ?
+                    Service.GameScene.EditorVAB : Service.GameScene.EditorSPH;
+            case GameScenes.MISSIONBUILDER:
+                return Service.GameScene.MissionBuilder;
+            default:
+                return Service.GameScene.None;
+            }
         }
 
         void OnAstronautComplexSpawn()
@@ -333,11 +352,15 @@ namespace KRPC
             if (applauncherButton != null)
                 return;
             applauncherButton = ApplicationLauncher.Instance.AddModApplication (
-                () => mainWindow.Visible = !mainWindow.Visible,
-                () => mainWindow.Visible = !mainWindow.Visible,
+                ToggleMainWindow, ToggleMainWindow,
                 null, null, null, null,
                 ApplicationLauncher.AppScenes.ALWAYS,
-                core.AnyRunning ? textureOnline : textureOffline);
+                ButtonTexture);
+        }
+
+        void ToggleMainWindow ()
+        {
+            mainWindow.Visible = !mainWindow.Visible;
         }
 
         void OnGUIApplicationLauncherDestroyed ()
@@ -371,8 +394,8 @@ namespace KRPC
             if (!ServicesChecker.OK)
                 return;
 
-            core.OnServerStarted -= OnServerStarted;
-            core.OnServerStopped -= OnServerStopped;
+            core.OnServerStarted -= OnServerStartedOrStopped;
+            core.OnServerStopped -= OnServerStartedOrStopped;
             core.OnClientRequestingConnection -= clientConnectingDialog.OnClientRequestingConnection;
 
             // Destroy the UI
@@ -452,10 +475,9 @@ namespace KRPC
                 return;
             }
             if (count != lastCount) {
-                countHeld.Reset ();
+                countHeld.Restart ();
                 countHeldUpdates = 0;
             }
-            countHeld.Start ();
             countHeldUpdates++;
             var settled = count == lastCount &&
                 (count > 0 ||

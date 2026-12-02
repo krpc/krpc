@@ -35,6 +35,8 @@ namespace KRPC.UI
         // How far each text field has been scrolled sideways, by setting key. The field is a
         // window onto its value that follows the caret
         readonly Dictionary<string, float> scrolls = new Dictionary<string, float> ();
+        // The names of the text fields, by setting key
+        readonly Dictionary<string, string> controlNames = new Dictionary<string, string> ();
 
         public EditServer (MainWindow mainWindow, Configuration.Server server)
         {
@@ -65,6 +67,14 @@ namespace KRPC.UI
             return comboId;
         }
 
+        string ControlName (string key)
+        {
+            string controlName;
+            if (!controlNames.TryGetValue (key, out controlName))
+                controlNames [key] = controlName = key + " " + id;
+            return controlName;
+        }
+
         public void Draw ()
         {
             GUILayout.BeginHorizontal ();
@@ -87,7 +97,7 @@ namespace KRPC.UI
             var valid = setting.IsValid (value);
             switch (setting.Kind) {
             case SettingKind.Address:
-                return DrawAddress (setting, value);
+                return DrawAddress (setting, value, valid);
             case SettingKind.Integer:
                 return GUILayoutExtensions.FilterDigits (GUILayoutExtensions.ValidatedTextField (
                     value, setting.MaxLength, window.stretchyTextFieldStyle, valid, window.errorColor));
@@ -99,14 +109,14 @@ namespace KRPC.UI
                 float scroll;
                 scrolls.TryGetValue (setting.Key, out scroll);
                 value = GUILayoutExtensions.ValidatedScrollingTextField (
-                    setting.Key + " " + id, value, ref scroll, setting.MaxLength,
+                    ControlName (setting.Key), value, ref scroll, setting.MaxLength,
                     window.stretchyTextFieldStyle, valid, window.errorColor);
                 scrolls [setting.Key] = scroll;
                 return value;
             }
         }
 
-        string DrawAddress (Setting setting, string address)
+        string DrawAddress (Setting setting, string address, bool valid)
         {
             var selected = manualAddresses.Contains (setting.Key) ? addressChoices.Manual : addressChoices.IndexOf (address);
             selected = GUILayoutExtensions.ComboBox (ComboId (setting.Key), selected, addressChoices.Names, window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle);
@@ -117,7 +127,7 @@ namespace KRPC.UI
             }
             manualAddresses.Add (setting.Key);
             return GUILayoutExtensions.FilterDigitsAndPeriods (GUILayoutExtensions.ValidatedTextField (
-                address, setting.MaxLength, window.stretchyTextFieldStyle, setting.IsValid (address), window.errorColor));
+                address, setting.MaxLength, window.stretchyTextFieldStyle, valid, window.errorColor));
         }
 
         public Configuration.Server Save ()

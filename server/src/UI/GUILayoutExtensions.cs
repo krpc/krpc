@@ -154,10 +154,19 @@ namespace KRPC.UI
         public static GUIStyle SeparatorStyle (Color color)
         {
             var style = new GUIStyle ();
-            var texture = new Texture2D (1, 1);
-            texture.SetPixel (0, 0, color);
-            texture.Apply ();
-            style.normal.background = texture;
+            style.normal.background = Skin.SolidTexture (color);
+            return style;
+        }
+
+        /// <summary>
+        /// The style of the line between the sections of a window.
+        /// </summary>
+        internal static GUIStyle SectionSeparatorStyle ()
+        {
+            var style = SeparatorStyle (new Color (0f, 0f, 0f, 0.25f));
+            style.fixedHeight = 2;
+            style.stretchWidth = true;
+            style.margin = new RectOffset (2, 2, 3, 3);
             return style;
         }
 
@@ -229,9 +238,7 @@ namespace KRPC.UI
             style.active.textColor = style.normal.textColor;
             style.onHover.textColor = style.normal.textColor;
             style.onActive.textColor = style.normal.textColor;
-            var texture = new Texture2D (1, 1);
-            texture.SetPixel (0, 0, new Color (0, 0, 0, 0));
-            texture.Apply ();
+            var texture = Skin.SolidTexture (new Color (0, 0, 0, 0));
             style.hover.background = texture;
             style.active.background = texture;
             return style;
@@ -327,9 +334,7 @@ namespace KRPC.UI
                 Title = string.Empty;
                 Visible = false;
                 stalePosition = true;
-                hoverBackground = new Texture2D (1, 1);
-                hoverBackground.SetPixel (0, 0, new Color (0.5f, 0.5f, 0.5f, 0.4f));
-                hoverBackground.Apply ();
+                hoverBackground = Skin.SolidTexture (new Color (0.5f, 0.5f, 0.5f, 0.4f));
             }
 
             protected override void Draw (bool needRescale)
