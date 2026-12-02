@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using KRPC.Server;
 using KRPC.Utils;
@@ -7,8 +8,9 @@ using Logger = KRPC.Utils.Logger;
 
 namespace KRPC
 {
-    sealed class ConfigurationFile : ConfigurationStorage
+    sealed class ConfigurationFile : IPersistenceLoad, IPersistenceSave
     {
+        const string nodeName = "KRPCConfiguration";
         static ConfigurationFile instance;
         static bool protocolsRegistered;
 
@@ -102,8 +104,16 @@ namespace KRPC
         [Persistent] uint maxCallWait;
         [Persistent] uint tickHoldTimeout;
 
-        ConfigurationFile () : base ("PluginData/settings.cfg", "KRPCConfiguration")
+        readonly string path;
+        // Whether the file could not be read when the settings loaded, so saving would replace
+        // the player's settings with the defaults
+        bool keepFile;
+
+        ConfigurationFile ()
         {
+            // The file is relative to the directory of this assembly
+            var assembly = System.Reflection.Assembly.GetExecutingAssembly ().Location;
+            path = Path.GetDirectoryName (assembly).Replace ('\\', '/') + "/PluginData/settings.cfg";
             Configuration = Configuration.Instance;
             // Start each setting at its default, so a setting missing from the file, or with a
             // value that does not parse, keeps it
@@ -116,7 +126,71 @@ namespace KRPC
             Save ();
         }
 
-        protected override void BeforeSave ()
+        /// <summary>
+        /// Load settings from the file. Returns whether the file held settings.
+        /// A file that does not parse is copied to a .bak file, as the next save replaces it. A
+        /// file that cannot be read, such as while another program holds it open, is kept, and
+        /// the settings are not saved until a load reads it.
+        /// </summary>
+        public bool Load ()
+        {
+            keepFile = false;
+            if (!File.Exists (path))
+                return false;
+            string text;
+            try {
+                text = File.ReadAllText (path);
+            } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) {
+                Logger.WriteLine ("Failed to read settings from " + path + ", using the defaults and keeping the file: " + e.Message, Logger.Severity.Warning);
+                keepFile = true;
+                return false;
+            }
+            ConfigNode node = ConfigNode.Parse (text);
+            if (node == null || !node.HasNode (nodeName)) {
+                if (text.Trim ().Length > 0) {
+                    try {
+                        File.Copy (path, path + ".bak", true);
+                        Logger.WriteLine ("Failed to parse settings from " + path + ", copied it to " + path + ".bak and replacing it with the defaults", Logger.Severity.Warning);
+                    } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) {
+                        Logger.WriteLine ("Failed to parse settings from " + path + ", using the defaults and keeping the file, as it could not be copied: " + e.Message, Logger.Severity.Warning);
+                        keepFile = true;
+                    }
+                }
+                return false;
+            }
+            ConfigNode.LoadObjectFromConfig (this, node.GetNode (nodeName));
+            return true;
+        }
+
+        /// <summary>
+        /// Save the settings to the file, unless the load kept it.
+        /// </summary>
+        public void Save ()
+        {
+            if (keepFile)
+                return;
+            var clsNode = new ConfigNode (nodeName);
+            clsNode.AddNode (ConfigNode.CreateConfigFromObject (this, new ConfigNode (nodeName)));
+            try {
+                Directory.CreateDirectory (Path.GetDirectoryName (path));
+                clsNode.Save (path);
+            } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) {
+                Logger.WriteLine ("Failed to save settings to " + path + ": " + e.Message, Logger.Severity.Warning);
+            }
+        }
+
+        void IPersistenceSave.PersistenceSave ()
+        {
+            BeforeSave ();
+        }
+
+        void IPersistenceLoad.PersistenceLoad ()
+        {
+            AfterLoad ();
+        }
+
+        // Copy the settings into the persistent fields
+        void BeforeSave ()
         {
             Logger.WriteLine ("Saving configuration", Logger.Severity.Debug);
             servers.Clear ();
@@ -144,7 +218,8 @@ namespace KRPC
             tickHoldTimeout = Configuration.TickHoldTimeout;
         }
 
-        protected override void AfterLoad ()
+        // Copy the persistent fields into the settings
+        void AfterLoad ()
         {
             Configuration.Servers.Clear ();
             foreach (var server in servers) {

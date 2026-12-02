@@ -2,7 +2,7 @@ using System;
 
 namespace KRPC.Utils
 {
-    sealed class RectStorage : ConfigurationStorageNode
+    sealed class RectStorage
     {
         [Persistent]
         float x;
