@@ -22,7 +22,7 @@ namespace KRPC
                         Configuration.CompleteProtocolRegistration ();
                         protocolsRegistered = true;
                     }
-                    instance = new ConfigurationFile ("PluginData/settings.cfg", Configuration.Instance);
+                    instance = new ConfigurationFile ();
                 }
                 return instance;
             }
@@ -102,9 +102,9 @@ namespace KRPC
         [Persistent] uint maxCallWait;
         [Persistent] uint tickHoldTimeout;
 
-        public ConfigurationFile (string filePath, Configuration configuration) : base (filePath, "KRPCConfiguration")
+        ConfigurationFile () : base ("PluginData/settings.cfg", "KRPCConfiguration")
         {
-            Configuration = configuration;
+            Configuration = Configuration.Instance;
             // Start each setting at its default, so a setting missing from the file, or with a
             // value that does not parse, keeps it
             BeforeSave ();

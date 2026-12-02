@@ -1,7 +1,6 @@
 #pragma warning disable 1591
 
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using UnityEngine;
 
@@ -327,8 +326,6 @@ namespace KRPC.UI
             {
                 Title = string.Empty;
                 Visible = false;
-                Style.border.top = Style.border.bottom;
-                Style.padding.top = Style.padding.bottom;
                 stalePosition = true;
                 hoverBackground = new Texture2D (1, 1);
                 hoverBackground.SetPixel (0, 0, new Color (0.5f, 0.5f, 0.5f, 0.4f));

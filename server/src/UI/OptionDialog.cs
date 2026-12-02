@@ -6,7 +6,6 @@ namespace KRPC.UI
 {
     abstract class OptionDialog : MonoBehaviour
     {
-        MultiOptionDialog dialog;
         PopupDialog popup;
         bool hasInit;
 
@@ -35,7 +34,7 @@ namespace KRPC.UI
             if (!Visible) {
                 Visible = true;
                 Opened ();
-                dialog = new MultiOptionDialog (Name, Message, Title, HighLogic.UISkin, Options.ToArray ());
+                var dialog = new MultiOptionDialog (Name, Message, Title, HighLogic.UISkin, Options.ToArray ());
                 popup = PopupDialog.SpawnPopupDialog (new Vector2 (0.5f, 0.5f), new Vector2 (0.5f, 0.5f), dialog, false, HighLogic.UISkin);
             }
         }
@@ -48,7 +47,6 @@ namespace KRPC.UI
                 if (popup != null)
                     Destroy (popup.gameObject);
                 Visible = false;
-                dialog = null;
                 popup = null;
                 Closed ();
             }

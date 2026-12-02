@@ -33,27 +33,8 @@ namespace KRPC
         ClientConnectingDialog clientConnectingDialog;
         ClientDisconnectDialog clientDisconnectDialog;
 
-        internal static void InitLogger ()
-        {
-            KRPC.Utils.Logger.Writer = (msg, severity) => {
-                switch (severity) {
-                    case KRPC.Utils.Logger.Severity.Warning:
-                        UnityEngine.Debug.LogWarning (msg);
-                        break;
-                    case KRPC.Utils.Logger.Severity.Error:
-                        UnityEngine.Debug.LogError (msg);
-                        break;
-                    default:
-                        UnityEngine.Debug.Log (msg);
-                        break;
-                }
-            };
-        }
-
         static void Init ()
         {
-            InitLogger ();
-
             if (core == null) {
                 core = Core.Instance;
                 core.Version = typeof (Addon).Assembly.InformationalVersion ();
@@ -515,7 +496,7 @@ namespace KRPC
                 SweepObjectStore ();
             else
                 lastCount = -1;
-            if (core != null && core.AnyRunning)
+            if (core.AnyRunning)
                 core.Update ();
         }
 

@@ -64,16 +64,15 @@ namespace KRPC.Utils
 
         /// <summary>
         /// Remove an object, regardless of its owner, without invoking the release
-        /// action. Returns false if it was not in the collection.
+        /// action.
         /// </summary>
-        public bool Remove (T obj)
+        public void Remove (T obj)
         {
             var index = entries.FindIndex (x => ReferenceEquals (x.Object, obj));
             if (index < 0)
-                return false;
+                return;
             entries.RemoveAt (index);
             LetGo (1);
-            return true;
         }
 
         /// <summary>
