@@ -33,7 +33,7 @@ namespace KRPC
         {
             if (ok.HasValue)
                 return;
-            Addon.InitLogger ();
+            InitLogger ();
             ModAPI.LoadAll (new Utils.GameModAssemblies ());
             ok = ServiceProblems.Load ();
             if (!ok.Value)
@@ -44,6 +44,23 @@ namespace KRPC
             } catch (Exception exn) {
                 Utils.Logger.WriteLine ("Failed to check the RPCs for missing members: " + exn, Utils.Logger.Severity.Error);
             }
+        }
+
+        static void InitLogger ()
+        {
+            Utils.Logger.Writer = (msg, severity) => {
+                switch (severity) {
+                    case Utils.Logger.Severity.Warning:
+                        UnityEngine.Debug.LogWarning (msg);
+                        break;
+                    case Utils.Logger.Severity.Error:
+                        UnityEngine.Debug.LogError (msg);
+                        break;
+                    default:
+                        UnityEngine.Debug.Log (msg);
+                        break;
+                }
+            };
         }
 
         /// <summary>
@@ -84,7 +101,7 @@ namespace KRPC
         {
             ServicesChecker.Run ();
             var digest = ServiceProblems.Digest;
-            if (digest == null || digest == ConfigurationFile.Instance.Configuration.HiddenServiceProblems)
+            if (digest == null || digest == ConfigurationFile.Instance.HiddenServiceProblems)
                 return;
             var window = gameObject.AddComponent<UI.ProblemsWindow> ();
             window.Closable = true;

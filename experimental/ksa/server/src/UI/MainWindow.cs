@@ -21,14 +21,11 @@ namespace KRPC.KSA.UI
         // The presets' names, then the entry for settings that match none
         static readonly string[] PresetNames =
             Configuration.Presets.Select (x => x.Name).Concat (new [] { "Custom" }).ToArray ();
-        // Milliseconds a client stays marked active after it sends or receives
-        const long ActivityInterval = 100;
 
         readonly Core core;
         readonly ConfigurationFile config;
         readonly Addon addon;
         readonly Dictionary<Guid, EditServer> editServers = new Dictionary<Guid, EditServer> ();
-        readonly Dictionary<IClient, long> lastClientActivity = new Dictionary<IClient, long> ();
         string targetFrameRate;
         string maxTimePerFrame;
         string maxCallWait;
@@ -43,8 +40,6 @@ namespace KRPC.KSA.UI
             this.config = config;
             ShowRateSettings ();
             tickHoldTimeout = config.Configuration.TickHoldTimeout.ToString (CultureInfo.InvariantCulture);
-            core.OnClientActivity += (s, e) => lastClientActivity [e.Client] = Environment.TickCount64;
-            core.OnClientDisconnected += (s, e) => lastClientActivity.Remove (e.Client);
         }
 
         protected override void DrawWindow (IViewport viewport)
@@ -232,16 +227,11 @@ namespace KRPC.KSA.UI
                 var trimmed = line.Trim ();
                 if (trimmed.Length == 0)
                     continue;
-                var separator = trimmed.IndexOf (" = ", StringComparison.Ordinal);
-                var separatorLength = 3;
-                if (separator < 0) {
-                    separator = trimmed.IndexOf (": ", StringComparison.Ordinal);
-                    separatorLength = 2;
-                }
-                if (separator >= 0)
-                    ConsoleWidgets.Readout (trimmed.Substring (0, separator), trimmed.Substring (separator + separatorLength));
+                var row = Server.Server.SplitInfoLine (trimmed);
+                if (row.Key != null)
+                    ConsoleWidgets.Readout (row.Key, row.Value);
                 else
-                    ConsoleWidgets.ValueText (trimmed);
+                    ConsoleWidgets.ValueText (row.Value);
             }
         }
 
@@ -264,7 +254,7 @@ namespace KRPC.KSA.UI
                 var client = entry.Key;
                 ImGui.PushID (client.Guid.ToString ());
                 ImGui.AlignTextToFramePadding ();
-                if (IsClientActive (client))
+                if (core.IsClientActive (client))
                     ImGui.TextColored (ConsoleStyle.Positive, entry.Value);
                 else
                     ImGui.TextColored (ConsoleStyle.TextPrimary, entry.Value);
@@ -277,12 +267,6 @@ namespace KRPC.KSA.UI
                 }
                 ImGui.PopID ();
             }
-        }
-
-        bool IsClientActive (IClient client)
-        {
-            return lastClientActivity.TryGetValue (client, out var lastActivity) &&
-                Environment.TickCount64 - lastActivity < ActivityInterval;
         }
 
         void DrawSettings ()

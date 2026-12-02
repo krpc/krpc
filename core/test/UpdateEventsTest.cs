@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using NUnit.Framework;
 
 namespace KRPC.Test
@@ -60,6 +61,28 @@ namespace KRPC.Test
             core.ClientConnected (client);
             clients.Add (client);
             return client;
+        }
+
+        [Test]
+        public void AClientIsActiveBrieflyAfterARequest ()
+        {
+            var client = Connect (0, "GetClientName");
+            Assert.IsFalse (core.IsClientActive (client));
+            var before = Stopwatch.GetTimestamp ();
+            core.Update ();
+            var after = Stopwatch.GetTimestamp ();
+            Assert.IsTrue (core.IsClientActive (client, before));
+            Assert.IsFalse (core.IsClientActive (client, after + Stopwatch.Frequency));
+        }
+
+        [Test]
+        public void ADisconnectedClientIsNotActive ()
+        {
+            var client = Connect (0, "GetClientName");
+            core.Update ();
+            core.ClientDisconnected (client);
+            clients.Remove (client);
+            Assert.IsFalse (core.IsClientActive (client));
         }
 
         [Test]

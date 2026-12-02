@@ -1,4 +1,4 @@
-load("//:config.bzl", "author", "ksp_version_max", "ksp_version_min", "versions")
+load("//:config.bzl", "author", "ksp_version_max", "versions")
 load("//tools/build:assembly_info.bzl", "csharp_assembly_info")
 load("//tools/build:csharp.bzl", "csharp_library")
 load("//tools/build:image.bzl", "png_images")
@@ -21,40 +21,21 @@ csharp_assembly_info(
     name = "AssemblyInfo",
     cls_compliant = False,
     copyright = author,
-    custom = {"AssemblyKSPVersion": '"%s", "%s"' % (ksp_version_max, ksp_version_min)},
+    custom = {"AssemblyKSPVersion": '"%s"' % ksp_version_max},
     description = "RPC server for Kerbal Space Program",
     title = "KRPC",
     version = versions["ksp"],
-    visibility = [
-        "//:__pkg__",  # Make visible to //:csproj-deps so it can copy AssemblyInfo.cs to generated_deps
-        "//tools/ServiceDefinitions:__pkg__",  # Make visible to ServiceDefinitions so it can build KRPC.dll with .NET 4.5 references
-    ],
 )
 
-# Make sources visible to ServiceDefinitions so it can build KRPC.dll with .NET 4.5 references
-filegroup(
-    name = "KRPC-src",
-    srcs = glob(["src/**/*.cs"]),
-    visibility = ["//tools/ServiceDefinitions:__pkg__"],
-)
-
-srcs = [
-    ":KRPC-src",
-    ":AssemblyInfo",
-]
+srcs = glob(["src/**/*.cs"]) + [":AssemblyInfo"]
 
 deps = [
     "//core:KRPC.Core.net472",
-    "//tools/build/ksp:Google.Protobuf",
 ] + ksp_unity_libs
 
 csharp_library(
     name = "KRPC",
     srcs = srcs,
-    internals_visible_to = [
-        "KRPC.Test",
-        "DynamicProxyGenAssembly2",
-    ],
     target_frameworks = ["net472"],
     treat_warnings_as_errors = True,
     visibility = ["//visibility:public"],

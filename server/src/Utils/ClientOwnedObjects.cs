@@ -25,16 +25,10 @@ namespace KRPC.Utils
         readonly bool givenToClients;
 
         /// <summary>
-        /// Create a collection. The release action, if any, is invoked on each object
-        /// released by <see cref="Sweep" /> and <see cref="Clear()" /> (but not on
-        /// objects removed with <see cref="Remove" />, whose callers do their own
-        /// teardown). The collection adds itself to <see cref="ClientOwnedState" />, so
-        /// that its state is released along with everything else when there is no game
-        /// left to hold it.
-        ///
-        /// An object a client is given holds an identifier in the object store, so the
-        /// collection letting go of one asks for the store to be swept. A collection whose
-        /// objects are never handed out passes false, having nothing there to sweep.
+        /// Create a collection, registered with <see cref="ClientOwnedState" />. The release
+        /// action runs on each object that <see cref="Sweep" /> and the Clear methods
+        /// release. A collection whose objects are never given to clients passes false for
+        /// <paramref name="givenToClients" />, as it has no object store entries to sweep.
         /// </summary>
         public ClientOwnedObjects (Action<T> release = null, bool givenToClients = true)
         {
@@ -53,45 +47,31 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Whether the collection contains the given object and it is owned by the
-        /// client making the current RPC.
-        /// </summary>
-        public bool OwnedByCaller (T obj)
-        {
-            var entry = entries.Find (x => ReferenceEquals (x.Object, obj));
-            return entry != null && entry.Owner == CallContext.Client;
-        }
-
-        /// <summary>
         /// Remove an object, regardless of its owner, without invoking the release
-        /// action. Returns false if it was not in the collection.
+        /// action.
         /// </summary>
-        public bool Remove (T obj)
+        public void Remove (T obj)
         {
             var index = entries.FindIndex (x => ReferenceEquals (x.Object, obj));
             if (index < 0)
-                return false;
+                return;
             entries.RemoveAt (index);
             LetGo (1);
-            return true;
         }
 
         /// <summary>
-        /// Remove an object that the client making the current RPC owns, naming it as
-        /// given if it does not. The collection's release action is not invoked: the
-        /// caller is the object's own removal, so any teardown it needs is passed in and
-        /// runs only once the object is known to be the caller's.
+        /// Remove an object that the client making the current RPC owns, without invoking
+        /// the release action. The teardown runs once the object is known to be the
+        /// client's. Throws an exception if the client did not add the object.
         /// </summary>
         /// <remarks>
-        /// What a client may take out is what it put in, and everything else is one
-        /// error however it came about: an object another client owns, one that was
-        /// never here, and one the collection let go of on leaving a scene are alike
-        /// from here. So the message says only that this client did not create it,
-        /// rather than blaming another client for a collection that has been detached.
+        /// The message names one cause for an object another client owns, an object never
+        /// added, and an object the collection detached on a scene change.
         /// </remarks>
         public void RemoveOwnedByCaller (T obj, string name, Action<T> teardown = null)
         {
-            if (!OwnedByCaller (obj))
+            var entry = entries.Find (x => ReferenceEquals (x.Object, obj));
+            if (entry == null || entry.Owner != CallContext.Client)
                 throw new InvalidOperationException (
                     name + " not found among those created by this client");
             if (teardown != null)
@@ -100,19 +80,14 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Remove the objects that stand for something the game has destroyed, without
-        /// invoking the release action: what they held is already gone, so there is
-        /// nothing left to tear down. An object that does not say what the game holds for
-        /// it is kept, as is one that is merely not loaded, which the game can bring back.
+        /// Remove the objects for something the game has destroyed, without invoking the
+        /// release action, as there is nothing left to tear down. An object that is not an
+        /// <see cref="IGameObjectState" />, or is only unloaded, stays.
         /// </summary>
         /// <remarks>
-        /// Called on every collection by the object store's sweep, so that a collection
-        /// never holds more than the store does; an addon that acts on its objects every
-        /// frame also calls it first, so that a destroyed object is dropped rather than
-        /// reached into from the frame loop, where there is no client call to report the
-        /// failure to. An addon with nothing to do to its objects per frame needs only the
-        /// sweep: classifying is allowed to search as widely as it needs to, so it is not
-        /// something to do to a whole collection on every frame.
+        /// The object store's sweep calls this on every collection. An addon that acts on
+        /// its objects every frame also calls it first. Classifying an object can be
+        /// costly, so other addons leave it to the sweep.
         /// </remarks>
         public void RemoveDestroyed ()
         {
@@ -123,15 +98,11 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Record that the collection has let go of the given number of objects, so that
-        /// the object store is swept.
+        /// Request a sweep of the object store, if the collection let go of any objects.
         /// </summary>
         /// <remarks>
-        /// What the collection lets go of is either already gone from the game or torn
-        /// down by the release action, so the objects standing for it are due to leave the
-        /// object store as well. Nothing else says so: a client removing its own line,
-        /// panel or force destroys nothing the game raises an event for, so without this
-        /// the object would sit in the store until something unrelated was destroyed.
+        /// Removing a line, panel or force raises no game event, so no other sweep request
+        /// follows.
         /// </remarks>
         void LetGo (int count)
         {
@@ -152,17 +123,7 @@ namespace KRPC.Utils
         /// </summary>
         public void Sweep ()
         {
-            var released = 0;
-            for (var i = entries.Count - 1; i >= 0; i--) {
-                var entry = entries [i];
-                if (ClientConnections.Disconnected (entry.Owner)) {
-                    entries.RemoveAt (i);
-                    released++;
-                    if (release != null)
-                        release (entry.Object);
-                }
-            }
-            LetGo (released);
+            ReleaseWhere (x => ClientConnections.Disconnected (x.Owner));
         }
 
         /// <summary>
@@ -170,10 +131,15 @@ namespace KRPC.Utils
         /// </summary>
         public void Clear (IClient owner)
         {
+            ReleaseWhere (x => x.Owner == owner);
+        }
+
+        void ReleaseWhere (Predicate<Entry> match)
+        {
             var released = 0;
             for (var i = entries.Count - 1; i >= 0; i--) {
                 var entry = entries [i];
-                if (entry.Owner == owner) {
+                if (match (entry)) {
                     entries.RemoveAt (i);
                     released++;
                     if (release != null)
@@ -188,12 +154,7 @@ namespace KRPC.Utils
         /// </summary>
         public void Clear ()
         {
-            var released = entries.ToList ();
-            entries.Clear ();
-            if (release != null)
-                foreach (var entry in released)
-                    release (entry.Object);
-            LetGo (released.Count);
+            ReleaseAll (entries);
         }
 
         /// <summary>
@@ -211,8 +172,14 @@ namespace KRPC.Utils
         /// </summary>
         public void ReleaseDetached ()
         {
-            var released = detached.ToList ();
-            detached.Clear ();
+            ReleaseAll (detached);
+        }
+
+        // Empty the list, then release what it held
+        void ReleaseAll (List<Entry> list)
+        {
+            var released = list.ToList ();
+            list.Clear ();
             if (release != null)
                 foreach (var entry in released)
                     release (entry.Object);

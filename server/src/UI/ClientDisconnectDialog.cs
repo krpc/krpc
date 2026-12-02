@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using KRPC.Server;
 
 namespace KRPC.UI
@@ -7,27 +6,25 @@ namespace KRPC.UI
     {
         IClient client;
 
-        protected override void Init ()
-        {
-            Name = "krpc-client-disconnect";
-            Title = "kRPC";
+        protected override string Name {
+            get { return "krpc-client-disconnect"; }
         }
 
-        protected override IList<DialogGUIButton> Options {
+        protected override DialogGUIButton[] Options {
             get {
-                var options = new List<DialogGUIButton> ();
-                options.Add (new DialogGUIButton ("Yes", () => {
-                    client.Close ();
-                    Close ();
-                }));
-                options.Add (new DialogGUIButton ("Yes (don't ask again)", () => {
-                    client.Close ();
-                    Close ();
-                    Addon.config.Configuration.ConfirmRemoveClient = false;
-                    Addon.config.Save ();
-                }));
-                options.Add (new DialogGUIButton ("No", Close));
-                return options;
+                return new [] {
+                    new DialogGUIButton ("Yes", () => {
+                        client.Close ();
+                        Close ();
+                    }),
+                    new DialogGUIButton ("Yes (don't ask again)", () => {
+                        client.Close ();
+                        Close ();
+                        ConfigurationFile.Instance.Configuration.ConfirmRemoveClient = false;
+                        ConfigurationFile.Instance.Save ();
+                    }),
+                    new DialogGUIButton ("No", Close)
+                };
             }
         }
 
@@ -44,10 +41,10 @@ namespace KRPC.UI
             client = null;
         }
 
-        public void Show (IClient connectingClient)
+        public void Show (IClient client)
         {
             if (!Visible) {
-                client = connectingClient;
+                this.client = client;
                 Open ();
             }
         }

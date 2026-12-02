@@ -11,6 +11,7 @@ namespace KRPC.UI
         int id;
         bool hasInit;
         GUIStyle closeButtonStyle;
+        GUIContent closeButtonContent;
         bool rescale = true;
         int uiScale;
 
@@ -20,11 +21,10 @@ namespace KRPC.UI
 
         protected GUIStyle Style { get; set; }
 
-        public event EventHandler OnShow;
+        internal event EventHandler OnShow;
         public event EventHandler OnHide;
-        public event EventHandler<MovedEventArgs> OnStartMoving;
-        public event EventHandler<MovedEventArgs> OnMoved;
-        public event EventHandler<MovedEventArgs> OnFinishMoving;
+        internal event EventHandler<MovedEventArgs> OnMoved;
+        internal event EventHandler<MovedEventArgs> OnFinishMoving;
 
         bool visible = true;
 
@@ -96,6 +96,7 @@ namespace KRPC.UI
                 closeButtonStyle = new GUIStyle (skin.button);
                 closeButtonStyle.margin = new RectOffset (0, 0, 0, 0);
                 closeButtonStyle.padding = new RectOffset (0, 0, 0, 0);
+                closeButtonContent = new GUIContent (Icons.Instance.ButtonCloseWindow, "Close window");
                 hasInit = true;
             }
             if (Visible) {
@@ -109,10 +110,7 @@ namespace KRPC.UI
                 }
                 var newPosition = GUILayout.Window (id, Position, DrawWindow, Title, Style);
                 if (newPosition != Position) {
-                    if (!moving) {
-                        moving = true;
-                        OnStartMoving?.Invoke(this, new MovedEventArgs(Position));
-                    }
+                    moving = true;
                     movingCounter = 0;
                 }
                 Position = newPosition;
@@ -130,7 +128,7 @@ namespace KRPC.UI
         {
             if (Closable) {
                 if (GUI.Button (new Rect (Position.width - (2 + closeButtonStyle.fixedWidth), 2, closeButtonStyle.fixedWidth, closeButtonStyle.fixedHeight),
-                        new GUIContent (Icons.Instance.ButtonCloseWindow, "Close window"), closeButtonStyle)) {
+                        closeButtonContent, closeButtonStyle)) {
                     Visible = false;
                 }
             }
@@ -140,6 +138,14 @@ namespace KRPC.UI
             GUILayout.Space ((int)(20 * (GameSettings.UI_SCALE - 1)));
             Draw (rescale);
             rescale = false;
+        }
+
+        /// <summary>
+        /// Shrink the window to the height of its content.
+        /// </summary>
+        protected void ResetHeight ()
+        {
+            Position = new Rect (Position.x, Position.y, Position.width, 0f);
         }
 
         static void ConstrainToScreen (ref Rect rect)

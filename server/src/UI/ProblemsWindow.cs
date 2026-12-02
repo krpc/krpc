@@ -21,11 +21,13 @@ namespace KRPC.UI
         Vector2 scroll;
         readonly HashSet<string> expanded = new HashSet<string> ();
         ConfigurationFile config;
+        string logLabel;
 
         protected override void Init ()
         {
             Title = "kRPC Problems";
             config = ConfigurationFile.Instance;
+            logLabel = logText + System.IO.Path.GetFullPath (KSPUtil.ApplicationRootPath + "KSP.log");
             Style.fixedWidth = windowWidth;
             Position = new Rect ((Screen.width - windowWidth) / 2, Screen.height / 4, windowWidth, 0f);
 
@@ -60,7 +62,7 @@ namespace KRPC.UI
                 lineStyle.fontSize = scaledFontSize;
                 lineStyle.margin.left = (int)(indentWidth * GameSettings.UI_SCALE);
                 buttonStyle.fontSize = scaledFontSize;
-                Position = new Rect (Position.x, Position.y, Position.width, 0f);
+                ResetHeight ();
             }
 
             GUILayout.BeginVertical ();
@@ -80,7 +82,7 @@ namespace KRPC.UI
                 }
             }
             GUILayout.EndScrollView ();
-            GUILayout.Label (logText + System.IO.Path.GetFullPath (KSPUtil.ApplicationRootPath + "KSP.log"), labelStyle);
+            GUILayout.Label (logLabel, labelStyle);
             DrawButtons ();
             GUILayout.EndVertical ();
             GUI.DragWindow ();
@@ -91,8 +93,7 @@ namespace KRPC.UI
             GUILayout.BeginHorizontal ();
             // Close is on the right, where a player who clicks without reading clicks
             if (GUILayout.Button (hideText, buttonStyle)) {
-                config.Load ();
-                config.Configuration.HiddenServiceProblems = ServiceProblems.Digest ?? string.Empty;
+                config.HiddenServiceProblems = ServiceProblems.Digest ?? string.Empty;
                 config.Save ();
                 Visible = false;
             }

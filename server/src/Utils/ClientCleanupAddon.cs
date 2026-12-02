@@ -4,28 +4,16 @@ using UnityEngine;
 namespace KRPC.Utils
 {
     /// <summary>
-    /// Base class for addons that hold in-game state on behalf of clients. Gives up
-    /// all of the addon's client-owned collections when the addon is created, which is on
-    /// entering a game scene, and provides Sweep to release state owned by disconnected
-    /// clients, so that a disconnecting client cannot leave the game in a stuck state.
+    /// Base class for addons that hold in-game state for clients. The addon detaches its
+    /// collections as it is created in a scene, and <see cref="Sweep" /> releases the
+    /// detached state and the state of disconnected clients.
     /// </summary>
     /// <remarks>
-    /// Subclasses call Sweep from their own Update or FixedUpdate, before acting on
-    /// any client-owned state: addons that affect physics sweep at the top of
-    /// FixedUpdate, so a disconnected client's state is never applied in the physics
-    /// step in which the disconnect is detected; purely visual addons sweep in Update,
-    /// which, unlike FixedUpdate, still runs while the game is paused. An addon has to
-    /// sweep for the state of the previous scene to be released at all. Subclasses that
-    /// need their own Awake must override it and call the base implementation (a
-    /// same-name non-override method would silently shadow it).
-    ///
-    /// Nothing is released when a scene is left. An addon that runs in only some scenes,
-    /// a flight-only one for instance, therefore holds the state of the scene it last ran
-    /// in until it next runs and sweeps, which can be a long time later or never. That
-    /// state stays in the collections and a client can still reach it in the meantime, so
-    /// a release action has to tolerate its subject having been destroyed by the scene
-    /// being unloaded. The game objects behind it are taken away by that unload whether or
-    /// not the release has run, unless they are ones the game keeps across a scene change.
+    /// A subclass calls Sweep before acting on its state: at the top of FixedUpdate if it
+    /// affects physics, or in Update, which also runs while the game is paused. A subclass
+    /// with its own Awake overrides this one and calls it. An addon that runs in some
+    /// scenes only holds the state of the last one until it next sweeps. So a release
+    /// action must handle a subject that the scene unload destroyed.
     /// </remarks>
     public abstract class ClientCleanupAddon : MonoBehaviour
     {
@@ -56,17 +44,13 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Wake the addon, giving up the state left over from the previous scene.
+        /// Detach the state left over from the previous scene.
         /// </summary>
         /// <remarks>
-        /// The state is taken out of the collections here, so a client cannot reach it
-        /// any more, but it is released on the first sweep of this scene rather than now.
-        /// A game object the game keeps across a scene change, such as anything parented
-        /// to the stock user interface canvas, is not taken away by a destroy asked for
-        /// while a scene is loading: it lives on into the scene being entered and is only
-        /// collected by the one after that. Asking once the scene is running takes effect
-        /// on the next frame. Taking the state out now and releasing it later also means
-        /// whatever a client adds in between is not released along with it.
+        /// The first sweep releases the state. A destroy requested while a scene loads
+        /// leaves a game object the game keeps across scenes, such as one on the stock UI
+        /// canvas, in place until the next scene change. Requested from a running scene, it
+        /// takes effect on the next frame.
         /// </remarks>
         protected virtual void Awake ()
         {

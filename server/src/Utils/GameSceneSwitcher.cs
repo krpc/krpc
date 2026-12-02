@@ -5,10 +5,8 @@ using PublicGameScene = KRPC.Service.KRPC.GameScene;
 namespace KRPC.Utils
 {
     /// <summary>
-    /// Switches the game to a given scene, and tracks which space center
-    /// facility UI is open. Setting KRPC.GameScene calls LoadScene via
-    /// the CallContext.LoadScene delegate. Services queue their own scene loads
-    /// with <see cref="QueueLoad" />.
+    /// Switches the game to a given scene, and tracks which space center facility UI is
+    /// open. Setting KRPC.GameScene calls <see cref="LoadScene" />.
     /// </summary>
     public static class GameSceneSwitcher
     {
@@ -71,8 +69,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Runs the scene load requested by the last call to <see cref="LoadScene" />.
-        /// Called from the addon's Update.
+        /// Run the scene load queued by <see cref="QueueLoad" />, from the addon's Update.
         /// </summary>
         internal static void Update ()
         {
@@ -83,20 +80,22 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Queues a scene load for the next Update, where the game's own buttons load
-        /// scenes. RPCs run in FixedUpdate. A load requested there is followed by
+        /// Queue a scene load for the next Update, where the game's own buttons load scenes.
+        /// </summary>
+        /// <remarks>
+        /// A load requested from an RPC, in FixedUpdate, is followed by
         /// FlightGlobals.FixedUpdate in the same physics step, which sets FlightGlobals.ready
         /// again. Out of flight, the flag then stays set in the next scene with no active
         /// vessel. In flight, the next flight scene targets the destroyed vessel and stalls
         /// on the loading screen.
-        /// </summary>
+        /// </remarks>
         public static void QueueLoad (Action load)
         {
             pendingLoad = load;
         }
 
         /// <summary>
-        /// Queues a scene load, saving the game first when leaving flight.
+        /// Queue a scene load, saving the game first when leaving flight.
         /// </summary>
         static void Defer (Action load)
         {
@@ -106,9 +105,9 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Saves the game before leaving flight, as the game's own leave buttons do.
-        /// When the game cannot be saved, e.g. while under acceleration, we leave
-        /// without saving, as the game's "Leave Anyway" option does.
+        /// Save the game before leaving flight, as the game's own leave buttons do. When
+        /// the game cannot be saved, e.g. under acceleration, we leave without saving, as
+        /// the game's "Leave Anyway" option does.
         /// </summary>
         static Action LeaveFlight (Action load)
         {
@@ -116,7 +115,7 @@ namespace KRPC.Utils
                 var status = FlightGlobals.ActiveVessel == null ?
                     ClearToSaveStatus.CLEAR : FlightGlobals.ClearToSave (false);
                 if (status == ClearToSaveStatus.CLEAR)
-                    GamePersistence.SaveGame ("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
+                    SavePersistent ();
                 else
                     Logger.WriteLine ("Leaving flight without saving, as the game cannot be saved (" + status + ")", Logger.Severity.Warning);
                 load ();
@@ -124,8 +123,8 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Opens the given editor. Moving between the two editors keeps the vessel that
-        /// is being constructed, as the game's own switch button does.
+        /// Open the given editor. A switch between the editors keeps the vessel under
+        /// construction, as the game's own switch button does.
         /// </summary>
         static void StartEditor (GameScene current, GameScene editor, EditorFacility facility)
         {
@@ -137,9 +136,8 @@ namespace KRPC.Utils
             }
             // Loading the editor scene while it is already the loaded scene leaves the
             // flight camera unable to target a vessel for the rest of the session. The
-            // game's own switch button restarts the editor in place, which also carries
-            // the vessel being constructed across. There are only two editors, so a switch
-            // always lands on the one wanted
+            // game's own switch button restarts the editor in place, and with two editors
+            // it always lands on the one wanted
             var driver = EditorDriver.fetch;
             var logic = EditorLogic.fetch;
             if (driver == null || logic == null || driver.restartingEditor)
@@ -155,12 +153,17 @@ namespace KRPC.Utils
             var vesselIdx = flightState == null ? -1 : flightState.activeVesselIdx;
             if (flightState == null || vesselIdx < 0 || vesselIdx >= flightState.protoVessels.Count)
                 throw new InvalidOperationException ("No active vessel to resume");
-            // Save and reload the game state before entering flight, as KSP
-            // does when resuming a flight from the space center
+            // Save and reload the game state before entering flight, as the game does
+            // when resuming a flight from the space center
             Defer (() => {
-                GamePersistence.SaveGame ("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
+                SavePersistent ();
                 FlightDriver.StartAndFocusVessel ("persistent", vesselIdx);
             });
+        }
+
+        static void SavePersistent ()
+        {
+            GamePersistence.SaveGame ("persistent", HighLogic.SaveFolder, SaveMode.OVERWRITE);
         }
 
         static void OpenFacility (GameScene current, GameScene facility, EventVoid spawnEvent, bool available)
@@ -170,11 +173,9 @@ namespace KRPC.Utils
             if ((current & GameScene.SpaceCenter) == 0)
                 throw new InvalidOperationException (
                     "Facilities can only be opened from the space center scene");
-            // Replicate the availability check that the in-game building click handlers
-            // apply (e.g. MissionControlBuilding.OnClicked). A facility whose backing
-            // system is disabled in the current game mode, such as mission control, R&D
-            // and administration in a sandbox game, cannot be opened. Firing its spawn
-            // event regardless makes KSP throw
+            // The availability check of the game's building click handlers, such as
+            // MissionControlBuilding.OnClicked. The spawn event of a facility whose system
+            // is disabled in the game mode, as in a sandbox game, throws
             if (!available)
                 throw new InvalidOperationException (
                     "This facility is not available in the current game");
@@ -183,9 +184,8 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Whether the given predicate over the current game's space center
-        /// parameters holds. Used to check facility availability. Returns false
-        /// if there is no current game.
+        /// Whether the predicate holds for the current game's space center parameters, or
+        /// false with no current game.
         /// </summary>
         static bool CanGoTo (Func<GameParameters.SpaceCenterParams, bool> predicate)
         {
@@ -208,8 +208,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Called when a facility UI is opened. Reports the facility via the
-        /// current game scene, alongside the space center scene itself.
+        /// Add an opened facility UI to the game scene, alongside the space center.
         /// </summary>
         internal static void SetFacility (GameScene facility)
         {
@@ -218,7 +217,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Called when a facility UI is closed.
+        /// Remove a closed facility UI from the game scene.
         /// </summary>
         internal static void ClearFacility (GameScene facility)
         {

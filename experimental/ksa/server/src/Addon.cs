@@ -68,8 +68,7 @@ namespace KRPC.KSA
             core = Core.Instance;
             core.Version = typeof (Addon).Assembly.InformationalVersion ();
             // The protocols give the default settings, so they come before the file
-            Configuration.RegisterBuiltInProtocols ();
-            Configuration.CompleteProtocolRegistration ();
+            Configuration.RegisterProtocols ();
             config = new ConfigurationFile (ConfigurationFile.DefaultPath);
             config.Load ();
             foreach (var server in config.Configuration.CreateServers ())

@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using KRPC.Server;
+using KRPC.Utils;
 using Tomlet;
 using Tomlet.Exceptions;
 using Tomlet.Models;
@@ -19,14 +20,11 @@ namespace KRPC.KSA
     /// </summary>
     sealed class ConfigurationFile
     {
-        readonly string path;
-        // Whether the file could not be read when the settings loaded, so saving would replace
-        // the player's settings with the defaults
-        bool keepFile;
+        readonly SettingsFile file;
 
         public ConfigurationFile (string path)
         {
-            this.path = path;
+            file = new SettingsFile (path);
             // Defaults that differ from the core's, for a game with no other way to start the server
             Configuration.AutoStartServers = true;
             Configuration.AutoAcceptConnections = true;
@@ -61,7 +59,7 @@ namespace KRPC.KSA
             var config = Configuration;
             config.Servers.Clear ();
             config.ExpandedServers.Clear ();
-            var document = Read (out keepFile);
+            var document = Read ();
             if (document != null)
                 Load (document);
             if (config.Servers.Count == 0) {
@@ -73,33 +71,19 @@ namespace KRPC.KSA
             Save ();
         }
 
-        // The settings document, or null for the defaults. Whether the file is to be kept: it could
-        // not be read, such as while another program holds it open, or not be backed up.
-        TomlDocument Read (out bool unreadable)
+        // The settings document, or null for the defaults
+        TomlDocument Read ()
         {
-            unreadable = false;
-            if (!File.Exists (path)) {
-                Logger.WriteLine ("No settings file at " + path + ", creating one with the defaults");
-                return null;
-            }
-            string text;
-            try {
-                text = File.ReadAllText (path);
-            } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) {
-                Logger.WriteLine ("Failed to read the settings file " + path + ", using the defaults and keeping the file: " + e.Message, Logger.Severity.Warning);
-                unreadable = true;
+            var text = file.Read ();
+            if (text == null) {
+                if (!file.Kept)
+                    Logger.WriteLine ("No settings file at " + file.Path + ", creating one with the defaults");
                 return null;
             }
             try {
                 return new TomlParser ().Parse (text);
-            } catch (TomlException e) {
-                try {
-                    File.Copy (path, path + ".bak", true);
-                    Logger.WriteLine ("Failed to parse the settings file " + path + ", copied it to " + path + ".bak and replacing it with the defaults: " + e.Message, Logger.Severity.Warning);
-                } catch (Exception copyError) when (copyError is IOException || copyError is UnauthorizedAccessException) {
-                    Logger.WriteLine ("Failed to parse the settings file " + path + ", using the defaults and keeping the file, as it could not be copied: " + copyError.Message, Logger.Severity.Warning);
-                    unreadable = true;
-                }
+            } catch (TomlException) {
+                file.BackUp ();
                 return null;
             }
         }
@@ -141,12 +125,8 @@ namespace KRPC.KSA
         // After the servers, as an id that names no server is left out
         void LoadExpandedServers (TomlDocument document)
         {
-            var config = Configuration;
             var ids = Get<IEnumerable<TomlValue>> (document, "expanded_servers", Array.Empty<TomlValue> (), x => (TomlArray)x);
-            foreach (var value in ids) {
-                if (value is TomlString id && Guid.TryParse (id.Value, out var guid) && config.Servers.Any (x => x.Id == guid))
-                    config.ExpandedServers.Add (guid);
-            }
+            Configuration.SetExpandedServers (ids.OfType<TomlString> ().Select (x => x.Value));
         }
 
         // The value of a setting, or the default when it is missing or does not convert
@@ -219,8 +199,11 @@ namespace KRPC.KSA
 
         public void Save ()
         {
-            if (keepFile)
-                return;
+            file.Save (path => File.WriteAllText (path, SettingsText ()));
+        }
+
+        string SettingsText ()
+        {
             var config = Configuration;
             var toml = new StringBuilder ();
             toml.Append ("# kRPC for KSA server settings, also set from the kRPC window in game.\n\n");
@@ -263,14 +246,7 @@ namespace KRPC.KSA
                         AppendValue (toml, setting.Key, setting.Value);
                 }
             }
-            try {
-                Directory.CreateDirectory (Path.GetDirectoryName (path));
-                File.WriteAllText (path, toml.ToString ());
-            } catch (IOException e) {
-                Logger.WriteLine ("Failed to save settings to " + path + ": " + e.Message, Logger.Severity.Warning);
-            } catch (UnauthorizedAccessException e) {
-                Logger.WriteLine ("Failed to save settings to " + path + ": " + e.Message, Logger.Severity.Warning);
-            }
+            return toml.ToString ();
         }
 
         static void AppendValue (StringBuilder toml, string key, bool value)

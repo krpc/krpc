@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace KRPC.UI
 {
-    public sealed class MovedEventArgs : EventArgs
+    sealed class MovedEventArgs : EventArgs
     {
         public Rect Position { get; private set; }
 

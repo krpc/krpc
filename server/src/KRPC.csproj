@@ -14,11 +14,6 @@
   </ItemGroup>
   <Import Project="$(SolutionDir)tools\build\msbuild\ksplibs.props" />
   <ItemGroup>
-    <Reference Include="Google.Protobuf">
-      <HintPath>$(bazel-bin)\tools\build\ksp\Google.Protobuf.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\..\core\src\KRPC.Core.csproj">
       <Project>{2abfaf25-93f4-4ad2-a85b-6b92786e26e9}</Project>
       <Name>KRPC.Core</Name>
@@ -51,11 +46,8 @@
     <Compile Include="Utils\ClientOwnedOverrides.cs" />
     <Compile Include="Utils\ClientOwnedState.cs" />
     <Compile Include="Utils\IClientOwnedCollection.cs" />
-    <Compile Include="Utils\ConfigurationStorage.cs" />
-    <Compile Include="Utils\ConfigurationStorageNode.cs" />
     <Compile Include="Utils\GameModAssemblies.cs" />
     <Compile Include="Utils\GameSceneSwitcher.cs" />
-    <Compile Include="Utils\GameScenesExtensions.cs" />
     <Compile Include="Utils\ImageEncoder.cs" />
     <Compile Include="Utils\ModAssembly.cs" />
     <Compile Include="Utils\RectExtensions.cs" />

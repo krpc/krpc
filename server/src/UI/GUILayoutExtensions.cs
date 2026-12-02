@@ -1,7 +1,6 @@
 #pragma warning disable 1591
 
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using UnityEngine;
 
@@ -9,15 +8,15 @@ namespace KRPC.UI
 {
     public static class GUILayoutExtensions
     {
-        public static void Init (GameObject gameObject)
+        internal static void Init (GameObject gameObject)
         {
             ComboBoxWindow.MainInit (gameObject);
         }
 
         /// <summary>
-        /// A text field that is tinted with the given colour when its current value is not valid.
+        /// A text field tinted with the given color while its value is not valid.
         /// </summary>
-        public static string ValidatedTextField (string value, int maxLength, GUIStyle style, bool valid, Color invalidColor)
+        internal static string ValidatedTextField (string value, int maxLength, GUIStyle style, bool valid, Color invalidColor)
         {
             Color background, content;
             BeginTint (valid, invalidColor, out background, out content);
@@ -27,10 +26,9 @@ namespace KRPC.UI
         }
 
         /// <summary>
-        /// A scrolling text field that is tinted with the given colour when its current value
-        /// is not valid.
+        /// A scrolling text field tinted with the given color while its value is not valid.
         /// </summary>
-        public static string ValidatedScrollingTextField (string name, string value, ref float offset, int maxLength, GUIStyle style, bool valid, Color invalidColor)
+        internal static string ValidatedScrollingTextField (string name, string value, ref float offset, int maxLength, GUIStyle style, bool valid, Color invalidColor)
         {
             Color background, content;
             BeginTint (valid, invalidColor, out background, out content);
@@ -61,6 +59,11 @@ namespace KRPC.UI
         static readonly GUIContent singleLine = new GUIContent (" ");
 
         /// <summary>
+        /// The content of the scrolling text field being drawn, reused to measure each field.
+        /// </summary>
+        static readonly GUIContent fieldContent = new GUIContent ();
+
+        /// <summary>
         /// How much room to leave beyond the caret, so that it is never drawn against the edge
         /// of the field and the character it sits after stays readable.
         /// </summary>
@@ -77,10 +80,11 @@ namespace KRPC.UI
         /// to be unique within the window, as it is what tells whether this field has the
         /// keyboard, and so whether there is a caret to follow.
         /// </summary>
-        public static string ScrollingTextField (string name, string value, ref float offset, int maxLength, GUIStyle style)
+        internal static string ScrollingTextField (string name, string value, ref float offset, int maxLength, GUIStyle style)
         {
             var area = GUILayoutUtility.GetRect (singleLine, style, GUILayout.ExpandWidth (true));
-            var content = new GUIContent (value);
+            var content = fieldContent;
+            content.text = value;
             var width = Mathf.Max (area.width, style.CalcSize (content).x + caretRoom);
             // A field's width is only settled once the layout has been worked out, so the
             // window onto its content moves on the passes that know it and holds still on
@@ -120,7 +124,7 @@ namespace KRPC.UI
         /// <summary>
         /// Strip any character that is not a digit.
         /// </summary>
-        public static string FilterDigits (string value)
+        internal static string FilterDigits (string value)
         {
             return Filter (value, false);
         }
@@ -128,26 +132,33 @@ namespace KRPC.UI
         /// <summary>
         /// Strip any character that is not a digit or a period.
         /// </summary>
-        public static string FilterDigitsAndPeriods (string value)
+        internal static string FilterDigitsAndPeriods (string value)
         {
             return Filter (value, true);
         }
 
+        // Copies the value only when it has a character to strip
         static string Filter (string value, bool allowPeriod)
         {
-            var result = new StringBuilder (value.Length);
-            foreach (char c in value)
-                if ((c >= '0' && c <= '9') || (allowPeriod && c == '.'))
-                    result.Append (c);
-            return result.ToString ();
+            StringBuilder result = null;
+            for (var i = 0; i < value.Length; i++) {
+                var c = value [i];
+                if ((c >= '0' && c <= '9') || (allowPeriod && c == '.')) {
+                    if (result != null)
+                        result.Append (c);
+                } else if (result == null) {
+                    result = new StringBuilder (value, 0, i, value.Length);
+                }
+            }
+            return result == null ? value : result.ToString ();
         }
 
-        public static void Destroy ()
+        internal static void Destroy ()
         {
             ComboBoxWindow.MainDestroy ();
         }
 
-        public static void OnGUI ()
+        internal static void OnGUI ()
         {
             ComboBoxWindow.MainUpdateGUI ();
         }
@@ -155,10 +166,19 @@ namespace KRPC.UI
         public static GUIStyle SeparatorStyle (Color color)
         {
             var style = new GUIStyle ();
-            var texture = new Texture2D (1, 1);
-            texture.SetPixel (0, 0, color);
-            texture.Apply ();
-            style.normal.background = texture;
+            style.normal.background = Skin.SolidTexture (color);
+            return style;
+        }
+
+        /// <summary>
+        /// The style of the line between the sections of a window.
+        /// </summary>
+        internal static GUIStyle SectionSeparatorStyle ()
+        {
+            var style = SeparatorStyle (new Color (0f, 0f, 0f, 0.25f));
+            style.fixedHeight = 2;
+            style.stretchWidth = true;
+            style.margin = new RectOffset (2, 2, 3, 3);
             return style;
         }
 
@@ -167,7 +187,7 @@ namespace KRPC.UI
             GUILayout.Label (string.Empty, style, options);
         }
 
-        public static GUIStyle LightStyle ()
+        internal static GUIStyle LightStyle ()
         {
             var style = new GUIStyle (HighLogic.Skin.toggle);
             style.active = HighLogic.Skin.toggle.normal;
@@ -181,7 +201,7 @@ namespace KRPC.UI
             return style;
         }
 
-        public static void SetLightStyleSize (GUIStyle style, float size)
+        internal static void SetLightStyleSize (GUIStyle style, float size)
         {
             style.fixedWidth = size;
             style.fixedHeight = size;
@@ -190,12 +210,12 @@ namespace KRPC.UI
             style.margin = new RectOffset (4, 0, 0, 0);
         }
 
-        public static void Light (bool enabled, GUIStyle style, params GUILayoutOption[] options)
+        internal static void Light (bool enabled, GUIStyle style, params GUILayoutOption[] options)
         {
             GUILayout.Toggle (enabled, string.Empty, style, options);
         }
 
-        public static GUIStyle ComboOptionsStyle ()
+        internal static GUIStyle ComboOptionsStyle ()
         {
             var style = new GUIStyle (Skin.DefaultSkin.window);
             var texture = new Texture2D (16, 16, TextureFormat.RGBA32, false);
@@ -217,7 +237,7 @@ namespace KRPC.UI
             return style;
         }
 
-        public static GUIStyle ComboOptionStyle ()
+        internal static GUIStyle ComboOptionStyle ()
         {
             var style = new GUIStyle (Skin.DefaultSkin.label);
             // Highlighting of the hovered option (a gray background and lighter text) is
@@ -230,9 +250,7 @@ namespace KRPC.UI
             style.active.textColor = style.normal.textColor;
             style.onHover.textColor = style.normal.textColor;
             style.onActive.textColor = style.normal.textColor;
-            var texture = new Texture2D (1, 1);
-            texture.SetPixel (0, 0, new Color (0, 0, 0, 0));
-            texture.Apply ();
+            var texture = Skin.SolidTexture (new Color (0, 0, 0, 0));
             style.hover.background = texture;
             style.active.background = texture;
             return style;
@@ -240,12 +258,11 @@ namespace KRPC.UI
 
         static readonly IDictionary<object, Rect> comboButtonPositions = new Dictionary<object, Rect> ();
 
-        public static int ComboBox (object caller, int selectedItem, IList<string> entries, GUIStyle buttonStyle, GUIStyle optionsStyle, GUIStyle optionStyle)
+        internal static int ComboBox (object caller, int selectedItem, IList<string> entries, GUIStyle buttonStyle, GUIStyle optionsStyle, GUIStyle optionStyle)
         {
-            // Main button. Expand to fill the row so that combo boxes line up with the text
-            // fields in the edit-server form, and left-align the label to match the
-            // drop-down items. buttonStyle is shared with the action buttons, so its
-            // alignment is restored below
+            // The button fills the row, to line up with the text fields of the edit form,
+            // and its label is left-aligned like the options. The style is shared with the
+            // action buttons, so its alignment is restored
             var oldAlignment = buttonStyle.alignment;
             buttonStyle.alignment = TextAnchor.MiddleLeft;
             var clicked = GUILayout.Button (entries [selectedItem], buttonStyle, GUILayout.ExpandWidth (true));
@@ -253,28 +270,27 @@ namespace KRPC.UI
             if (clicked) {
                 if (ComboBoxWindow.Instance.Caller != caller || !ComboBoxWindow.Instance.Visible) {
                     ComboBoxWindow.Instance.Show (caller, entries, optionsStyle, optionStyle);
-                } else if (ComboBoxWindow.Instance.Caller == caller && ComboBoxWindow.Instance.Visible) {
+                } else {
                     ComboBoxWindow.Instance.Hide ();
                 }
             }
 
-            // On repaint, store the position of the main button so that it can
-            // be used to set the position of the combo window later
+            // The button's position, known on repaint, places the options window
             if (Event.current.type == EventType.Repaint) {
                 var position = GUILayoutUtility.GetLastRect ();
-                // Convert from GUI-space (window-relative) to screen coordinates
+                // From window to screen coordinates
                 var screenPosition = GUIUtility.GUIToScreenPoint (new Vector2 (position.x, position.y));
                 position.x = screenPosition.x;
                 position.y = screenPosition.y;
                 comboButtonPositions [caller] = position;
             }
 
-            // Set the position of the combo box window
-            if (ComboBoxWindow.Instance.Caller == caller && ComboBoxWindow.Instance.Visible && comboButtonPositions.ContainsKey (caller)) {
-                ComboBoxWindow.Instance.SetPosition (comboButtonPositions [caller]);
+            Rect buttonPosition;
+            if (ComboBoxWindow.Instance.Caller == caller && ComboBoxWindow.Instance.Visible &&
+                comboButtonPositions.TryGetValue (caller, out buttonPosition)) {
+                ComboBoxWindow.Instance.SetPosition (buttonPosition);
             }
 
-            // Return the selected item
             if (ComboBoxWindow.Instance.Caller == caller && ComboBoxWindow.Instance.SelectedOption != -1) {
                 ComboBoxWindow.Instance.Hide ();
                 return ComboBoxWindow.Instance.SelectedOption;
@@ -296,11 +312,10 @@ namespace KRPC.UI
 
             bool stalePosition;
 
-            // Screen positions of the drawn options, used to highlight the one under
-            // the mouse (see Draw).
+            // The positions of the drawn options, to highlight the one under the mouse
             readonly List<Rect> optionRects = new List<Rect> ();
 
-            // Grey background drawn behind the hovered option.
+            // The background of the hovered option
             Texture2D hoverBackground;
             static readonly Color hoverTextColor = Color.white;
             static readonly Color normalTextColor = new Color (0.8f, 0.8f, 0.8f);
@@ -327,12 +342,8 @@ namespace KRPC.UI
             {
                 Title = string.Empty;
                 Visible = false;
-                Style.border.top = Style.border.bottom;
-                Style.padding.top = Style.padding.bottom;
                 stalePosition = true;
-                hoverBackground = new Texture2D (1, 1);
-                hoverBackground.SetPixel (0, 0, new Color (0.5f, 0.5f, 0.5f, 0.4f));
-                hoverBackground.Apply ();
+                hoverBackground = Skin.SolidTexture (new Color (0.5f, 0.5f, 0.5f, 0.4f));
             }
 
             protected override void Draw (bool needRescale)
@@ -357,8 +368,6 @@ namespace KRPC.UI
                 var contentColor = GUI.contentColor;
                 for (int i = 0; i < Options.Count; i++) {
                     bool hover = optionRects [i].Contains (mouse);
-                    // Draw the grey highlight behind the hovered option, using the rect
-                    // captured on the previous repaint (the options do not move).
                     if (hover && Event.current.type == EventType.Repaint)
                         GUI.DrawTexture (optionRects [i], hoverBackground);
                     GUI.contentColor = hover ? hoverTextColor : normalTextColor;

@@ -42,6 +42,17 @@ namespace KRPC.Test
         }
 
         [Test]
+        public void SetExpandedServersKeepsTheKnownServers ()
+        {
+            var config = new Configuration ();
+            var server = config.NewServer (new KRPC.Server.TCP.Protocol ());
+            config.Servers.Add (server);
+            config.ExpandedServers.Add (Guid.NewGuid ());
+            config.SetExpandedServers (new [] { " " + server.Id + " ", Guid.NewGuid ().ToString (), "not an id", string.Empty });
+            CollectionAssert.AreEquivalent (new [] { server.Id }, config.ExpandedServers);
+        }
+
+        [Test]
         public void DefaultsAreTheBalancedPreset ()
         {
             var config = new Configuration ();
@@ -141,13 +152,29 @@ namespace KRPC.Test
         }
 
         [Test]
-        public void CompleteRegistrationAddsModProtocols ()
+        public void RegistrationAddsModProtocols ()
         {
             try {
-                Configuration.CompleteProtocolRegistration ();
+                Configuration.RegisterProtocols ();
                 Assert.IsInstanceOf<ModProtocol> (Configuration.GetProtocol ("TestModProtocol"));
                 // A protocol registered after the settings loaded would leave its servers unavailable
                 Assert.Throws<InvalidOperationException> (() => Configuration.RegisterProtocol (new KRPC.Server.TCP.Protocol ()));
+            } finally {
+                Configuration.ResetProtocols ();
+            }
+        }
+
+        [Test]
+        public void RegistrationRunsOnce ()
+        {
+            try {
+                Configuration.RegisterProtocols ();
+                var ids = Configuration.Protocols.Select (x => x.Id).ToList ();
+                // The built-in protocols come first, then the mod protocols
+                Assert.AreEqual (KRPC.Server.TCP.Protocol.ProtocolId, ids [0]);
+                Assert.Greater (ids.IndexOf ("TestModProtocol"), ids.IndexOf (KRPC.Server.HTTP.Protocol.ProtocolId));
+                Configuration.RegisterProtocols ();
+                CollectionAssert.AreEqual (ids, Configuration.Protocols.Select (x => x.Id).ToList ());
             } finally {
                 Configuration.ResetProtocols ();
             }

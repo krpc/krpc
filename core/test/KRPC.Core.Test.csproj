@@ -49,6 +49,7 @@
     <Compile Include="Service\KRPC\TypeTest.cs" />
     <Compile Include="Service\StdLib\StdLibTest.cs" />
     <Compile Include="StreamUpdateTest.cs" />
+    <Compile Include="StatisticsTextTest.cs" />
     <Compile Include="TickHoldTest.cs" />
     <Compile Include="UpdateFailureTest.cs" />
     <Compile Include="UpdateEventsTest.cs" />
@@ -78,6 +79,7 @@
     <Compile Include="Server\SocketClientTest.cs" />
     <Compile Include="Server\SocketServerTest.cs" />
     <Compile Include="Server\SocketStreamTest.cs" />
+    <Compile Include="Server\ServerTest.cs" />
     <Compile Include="Server\TCP\AddressChoicesTest.cs" />
     <Compile Include="Server\TCP\AssumptionsTest.cs" />
     <Compile Include="Server\TCP\NetworkInformationTest.cs" />
@@ -127,6 +129,7 @@
     <Compile Include="Utils\HashTest.cs" />
     <Compile Include="Utils\NamingTest.cs" />
     <Compile Include="Utils\ReflectionTest.cs" />
+    <Compile Include="Utils\SettingsFileTest.cs" />
     <Compile Include="Utils\TextTest.cs" />
   </ItemGroup>
   <ItemGroup>

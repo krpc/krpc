@@ -19,7 +19,7 @@ namespace KRPC.UI
 
         public ProblemsWindow ProblemsWindow { private get; set; }
 
-        public ClientDisconnectDialog ClientDisconnectDialog { get; set; }
+        public ClientDisconnectDialog ClientDisconnectDialog { private get; set; }
 
         /// <summary>
         /// Errors from the last start of each server or save of its settings, by server id.
@@ -31,10 +31,8 @@ namespace KRPC.UI
 
         readonly IDictionary<Guid, EditServer> editServers = new Dictionary<Guid, EditServer> ();
         readonly Dictionary<string, string> allowedOriginsTexts = new Dictionary<string, string> ();
-        readonly IDictionary<IClient, long> lastClientActivity = new Dictionary<IClient, long> ();
-        const long lastActivityMillisecondsInterval = 100;
 
-        internal bool Resized { get; set; }
+        bool Resized { get; set; }
 
         // Rows whose number changes outside the window, i.e. clients, server info and errors
         int rows;
@@ -51,8 +49,12 @@ namespace KRPC.UI
         string tickHoldTimeout;
         // Style settings
         internal readonly Color errorColor = Color.yellow;
-        internal GUIStyle labelStyle, stretchyLabelStyle, fixedLabelStyle, longTextFieldStyle, stretchyTextFieldStyle,
-            buttonStyle, toggleStyle, expandStyle, separatorStyle, lightStyle, errorLabelStyle, comboOptionsStyle, comboOptionStyle;
+        internal GUIStyle labelStyle, stretchyTextFieldStyle, buttonStyle, comboOptionsStyle, comboOptionStyle;
+        GUIStyle stretchyLabelStyle, fixedLabelStyle, longTextFieldStyle, toggleStyle, expandStyle, separatorStyle, lightStyle,
+            errorLabelStyle;
+        // The styles whose font size follows the window's
+        GUIStyle[] scaledStyles;
+        GUIContent expandContent, collapseContent, disconnectClientContent;
         const float windowWidth = 310f;
         const float longTextFieldWidth = 80f;
         const float fixedLabelWidth = 160f;
@@ -100,9 +102,6 @@ namespace KRPC.UI
             var version = FileVersionInfo.GetVersionInfo (Assembly.GetExecutingAssembly ().Location);
             Title = "kRPC v" + version.FileMajorPart + "." + version.FileMinorPart + "." + version.FileBuildPart;
 
-            core.OnClientActivity += SawClientActivity;
-            core.OnClientDisconnected += ForgetClient;
-
             Style.fixedWidth = windowWidth;
 
             var skin = Skin.DefaultSkin;
@@ -139,10 +138,7 @@ namespace KRPC.UI
             expandStyle.fixedWidth = 16;
             expandStyle.fixedHeight = 16;
 
-            separatorStyle = GUILayoutExtensions.SeparatorStyle (new Color (0f, 0f, 0f, 0.25f));
-            separatorStyle.fixedHeight = 2;
-            separatorStyle.stretchWidth = true;
-            separatorStyle.margin = new RectOffset (2, 2, 3, 3);
+            separatorStyle = GUILayoutExtensions.SectionSeparatorStyle ();
 
             lightStyle = GUILayoutExtensions.LightStyle ();
 
@@ -154,14 +150,17 @@ namespace KRPC.UI
             comboOptionsStyle = GUILayoutExtensions.ComboOptionsStyle ();
             comboOptionStyle = GUILayoutExtensions.ComboOptionStyle ();
 
+            scaledStyles = new [] {
+                labelStyle, stretchyLabelStyle, fixedLabelStyle, longTextFieldStyle, stretchyTextFieldStyle, buttonStyle,
+                toggleStyle, separatorStyle, lightStyle, errorLabelStyle, comboOptionsStyle, comboOptionStyle
+            };
+            var icons = Icons.Instance;
+            expandContent = new GUIContent (icons.ButtonExpand, "Expand");
+            collapseContent = new GUIContent (icons.ButtonCollapse, "Collapse");
+            disconnectClientContent = new GUIContent (icons.ButtonDisconnectClient, "Disconnect client");
+
             ShowRateSettings ();
             tickHoldTimeout = config.Configuration.TickHoldTimeout.ToString (CultureInfo.CurrentCulture);
-        }
-
-        void OnDestroy()
-        {
-            core.OnClientActivity -= SawClientActivity;
-            core.OnClientDisconnected -= ForgetClient;
         }
 
         protected override void Draw (bool needRescale)
@@ -171,28 +170,17 @@ namespace KRPC.UI
                 scaledIndentWidth = indentWidth * GameSettings.UI_SCALE;
                 Style.fixedWidth = windowWidth * GameSettings.UI_SCALE;
 
-                labelStyle.fontSize = scaledFontSize;
-                stretchyLabelStyle.fontSize = scaledFontSize;
-                fixedLabelStyle.fontSize = scaledFontSize;
+                foreach (var style in scaledStyles)
+                    style.fontSize = scaledFontSize;
                 fixedLabelStyle.fixedWidth = fixedLabelWidth * GameSettings.UI_SCALE;
-                longTextFieldStyle.fontSize = scaledFontSize;
                 longTextFieldStyle.fixedWidth = longTextFieldWidth * GameSettings.UI_SCALE;
-                stretchyTextFieldStyle.fontSize = scaledFontSize;
-                buttonStyle.fontSize = scaledFontSize;
-                toggleStyle.fontSize = scaledFontSize;
-                separatorStyle.fontSize = scaledFontSize;
-                lightStyle.fontSize = scaledFontSize;
-                errorLabelStyle.fontSize = scaledFontSize;
-                comboOptionsStyle.fontSize = scaledFontSize;
-                comboOptionStyle.fontSize = scaledFontSize;
                 GUILayoutExtensions.SetLightStyleSize (lightStyle, Style.lineHeight);
                 Resized = true;
             }
 
-            // Force window to resize to height of content
             if (Resized)
             {
-                Position = new Rect(Position.x, Position.y, Position.width, 0f);
+                ResetHeight ();
                 Resized = false;
             }
 
@@ -233,13 +221,13 @@ namespace KRPC.UI
         {
             var running = core.AnyRunning;
             var label = (running ? stopAllServersText : startAllServersText) + (core.Servers.Count > 1 ? "s" : string.Empty);
-            GUI.enabled = !editServers.Any();
+            GUI.enabled = editServers.Count == 0;
             if (GUILayout.Button(label, buttonStyle)) {
                 Errors.Clear ();
                 Resized = true;
                 foreach (var server in core.Servers)
                     if (server.Running == running)
-                        (running ? OnStopServerPressed : OnStartServerPressed)?.Invoke(this, new ServerEventArgs(server));
+                        StartOrStop (server, running);
             }
             GUI.enabled = true;
         }
@@ -270,7 +258,7 @@ namespace KRPC.UI
             if (GUILayout.Button(running ? stopServerText : startServerText, buttonStyle)) {
                 Errors.Remove(server.Id);
                 Resized = true;
-                (running ? OnStopServerPressed : OnStartServerPressed)?.Invoke(this, new ServerEventArgs(server));
+                StartOrStop (server, running);
             }
             GUI.enabled = !running;
             if (GUILayout.Button(editingServer ? saveServerText : editServerText, buttonStyle))
@@ -280,10 +268,16 @@ namespace KRPC.UI
                     var newServer = editServers[server.Id].Save();
                     if (newServer != null)
                     {
-                        editServers.Remove(server.Id);
-                        config.Configuration.ReplaceServer(newServer);
-                        config.Save();
-                        core.Replace(newServer.Create());
+                        // Create the server first, so that a failure leaves the settings as
+                        // they were
+                        try {
+                            core.Replace(newServer.Create());
+                            editServers.Remove(server.Id);
+                            config.Configuration.ReplaceServer(newServer);
+                            config.Save();
+                        } catch (Exception e) {
+                            Errors[server.Id] = new [] { e.Message };
+                        }
                     }
                 }
                 else {
@@ -308,6 +302,11 @@ namespace KRPC.UI
                     DrawError (error);
         }
 
+        void StartOrStop (Server.Server server, bool running)
+        {
+            (running ? OnStopServerPressed : OnStartServerPressed)?.Invoke (this, new ServerEventArgs (server));
+        }
+
         // The header row of a server: the expand arrow, the activity light, the name and
         // the number of clients. Returns whether the server is expanded.
         bool DrawServerHeader (Guid id, string name, bool running, int clients)
@@ -317,14 +316,13 @@ namespace KRPC.UI
             var expanded = expandedServers.Contains (id);
 
             GUILayout.BeginHorizontal ();
-            var icons = Icons.Instance;
             // Vertically center the expand/collapse arrow in the row. It is shorter than
             // the activity light and name, and would otherwise sit at the top. A fixed top
             // space keeps the column from grabbing the window's spare height and pushing
             // the arrow onto its own line
             GUILayout.BeginVertical (GUILayout.Width (20));
             GUILayout.Space (Mathf.Max (0f, (Style.lineHeight - 16f) / 2f));
-            GUILayout.Label (new GUIContent (expanded ? icons.ButtonCollapse : icons.ButtonExpand, expanded ? "Collapse" : "Expand"),
+            GUILayout.Label (expanded ? collapseContent : expandContent,
                 expandStyle, GUILayout.MaxWidth (20), GUILayout.MaxHeight (20));
             GUILayout.EndVertical ();
             GUILayoutExtensions.Light (running, lightStyle);
@@ -386,8 +384,7 @@ namespace KRPC.UI
         // protocol and setting, as the window is drawn every frame.
         string AllowedOriginsText (KRPC.Server.Server server, ProtocolDescriptor protocol)
         {
-            var saved = config.Configuration.Servers.FirstOrDefault (x => x.Id == server.Id);
-            var settings = saved != null ? saved.Settings : new Dictionary<string, string> ();
+            var settings = config.Configuration.GetServer (server.Id).Settings;
             var key = server.Protocol + ":" + protocol.Value (settings, protocol.AllowedOriginsKey);
             string text;
             if (!allowedOriginsTexts.TryGetValue (key, out text)) {
@@ -408,51 +405,38 @@ namespace KRPC.UI
             GUILayout.EndHorizontal ();
         }
 
-        // Split a multi-line server detail string (e.g. Info) into name/value
-        // rows, splitting each line on its "name = value" or "name: value" separator.
-        // Lines with no separator are shown in the value column.
+        // Draw a multi-line server detail, such as Info, as name/value rows
         void DrawServerInfoLines (string text)
         {
             foreach (var line in text.Split ('\n')) {
                 var trimmed = line.Trim ();
                 if (trimmed.Length == 0)
                     continue;
-                var separator = trimmed.IndexOf (" = ", StringComparison.Ordinal);
-                var separatorLength = 3;
-                if (separator < 0) {
-                    separator = trimmed.IndexOf (": ", StringComparison.Ordinal);
-                    separatorLength = 2;
-                }
-                if (separator >= 0)
-                    DrawServerInfoRow (trimmed.Substring (0, separator), trimmed.Substring (separator + separatorLength));
-                else
-                    DrawServerInfoRow (string.Empty, trimmed);
+                var row = KRPC.Server.Server.SplitInfoLine (trimmed);
+                DrawServerInfoRow (row.Key ?? string.Empty, row.Value);
             }
         }
 
         void DrawClients (KRPC.Server.Server server)
         {
-            var clients = server.Clients.ToList ();
             IDictionary<IClient,string> clientDescriptions = new Dictionary<IClient,string> ();
-            if (clients.Count > 0) {
-                foreach (var client in clients) {
-                    try {
-                        var clientName = client.Name;
-                        clientDescriptions [client] = (clientName.Length == 0 ? unknownClientNameText : clientName) + " @ " + client.Address;
-                    } catch (ClientDisconnectedException) {
-                    }
+            foreach (var client in server.Clients) {
+                try {
+                    var clientName = client.Name;
+                    clientDescriptions [client] = (clientName.Length == 0 ? unknownClientNameText : clientName) + " @ " + client.Address;
+                } catch (ClientDisconnectedException) {
                 }
             }
 
-            if (clientDescriptions.Any ()) {
+            if (clientDescriptions.Count > 0) {
                 foreach (var entry in clientDescriptions) {
                     var client = entry.Key;
                     var description = entry.Value;
                     rows++;
                     GUILayout.BeginHorizontal ();
-                    GUILayoutExtensions.Light (IsClientActive (client), lightStyle);
+                    GUILayoutExtensions.Light (core.IsClientActive (client), lightStyle);
                     GUILayout.Label (description, stretchyLabelStyle);
-                    if (GUILayout.Button (new GUIContent (Icons.Instance.ButtonDisconnectClient, "Disconnect client"),
+                    if (GUILayout.Button (disconnectClientContent,
                             buttonStyle, GUILayout.MaxWidth (20), GUILayout.MaxHeight (20))) {
                         if (config.Configuration.ConfirmRemoveClient)
                             ClientDisconnectDialog.Show (client);
@@ -485,122 +469,77 @@ namespace KRPC.UI
             GUILayout.EndHorizontal ();
 
             if (showAdvancedServerOptions) {
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawAutoStartServerToggle ();
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawAutoAcceptConnectionsToggle ();
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawConfirmRemoveClientToggle ();
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawPauseServerWithGameToggle ();
-                GUILayout.EndHorizontal ();
-
-                var settings = config.Configuration;
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawDebugLogging ();
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                tickHoldTimeout = DrawNumberField (tickHoldTimeoutText, tickHoldTimeout, microsecondsUnitText,
-                                                   0, uint.MaxValue, x => settings.TickHoldTimeout = x);
-                GUILayout.EndHorizontal ();
+                DrawSettingToggle (autoStartServerText,
+                    x => x.AutoStartServers, (x, value) => x.AutoStartServers = value);
+                DrawSettingToggle (autoAcceptConnectionsText,
+                    x => x.AutoAcceptConnections, (x, value) => x.AutoAcceptConnections = value);
+                DrawSettingToggle (confirmRemoveClientText,
+                    x => x.ConfirmRemoveClient, (x, value) => x.ConfirmRemoveClient = value);
+                DrawSettingToggle (pauseServerWithGameText,
+                    x => x.PauseServerWithGame, (x, value) => x.PauseServerWithGame = value);
+                DrawSettingToggle (debugLoggingText,
+                    x => x.DebugLogging, (x, value) => x.DebugLogging = value);
+                tickHoldTimeout = DrawNumberField (
+                    tickHoldTimeoutText, tickHoldTimeout, microsecondsUnitText,
+                    0, uint.MaxValue, (x, value) => x.TickHoldTimeout = value);
 
                 // The rows below the preset are the settings a preset sets
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
                 DrawPreset ();
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                DrawAdaptiveRateControlToggle ();
-                GUILayout.EndHorizontal ();
+                DrawSettingToggle (adaptiveRateControlText,
+                    x => x.AdaptiveRateControl, (x, value) => x.AdaptiveRateControl = value);
 
                 // The target applies only with adaptive rate control
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                GUI.enabled = settings.AdaptiveRateControl;
-                targetFrameRate = DrawNumberField (targetFrameRateText, targetFrameRate, framesPerSecondUnitText,
-                                                   Configuration.TargetFrameRateMin, Configuration.TargetFrameRateMax,
-                                                   x => settings.TargetFrameRate = x);
+                GUI.enabled = config.Configuration.AdaptiveRateControl;
+                targetFrameRate = DrawNumberField (
+                    targetFrameRateText, targetFrameRate, framesPerSecondUnitText,
+                    Configuration.TargetFrameRateMin, Configuration.TargetFrameRateMax,
+                    (x, value) => x.TargetFrameRate = value);
                 GUI.enabled = true;
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                maxTimePerFrame = DrawNumberField (maxTimePerFrameText, maxTimePerFrame, microsecondsUnitText,
-                                                   Configuration.MaxTimePerFrameMin, Configuration.MaxTimePerFrameMax,
-                                                   x => settings.MaxTimePerFrame = x);
-                GUILayout.EndHorizontal ();
-
-                GUILayout.BeginHorizontal ();
-                GUILayout.Space (scaledIndentWidth);
-                maxCallWait = DrawNumberField (maxCallWaitText, maxCallWait, microsecondsUnitText,
-                                               0, uint.MaxValue, x => settings.MaxCallWait = x);
-                GUILayout.EndHorizontal ();
+                maxTimePerFrame = DrawNumberField (
+                    maxTimePerFrameText, maxTimePerFrame, microsecondsUnitText,
+                    Configuration.MaxTimePerFrameMin, Configuration.MaxTimePerFrameMax,
+                    (x, value) => x.MaxTimePerFrame = value);
+                maxCallWait = DrawNumberField (
+                    maxCallWaitText, maxCallWait, microsecondsUnitText,
+                    0, uint.MaxValue, (x, value) => x.MaxCallWait = value);
             }
+        }
+
+        // A row of the advanced settings, indented under their toggle
+        void BeginIndentedRow ()
+        {
+            GUILayout.BeginHorizontal ();
+            GUILayout.Space (scaledIndentWidth);
         }
 
         void DrawAdvancedServerOptionsToggle ()
         {
-            bool value = GUILayout.Toggle (showAdvancedServerOptions, advancedServerOptionsText, toggleStyle, new GUILayoutOption[] { });
+            bool value = GUILayout.Toggle (showAdvancedServerOptions, advancedServerOptionsText, toggleStyle);
             if (value != showAdvancedServerOptions) {
                 showAdvancedServerOptions = value;
                 Resized = true;
             }
         }
 
-        void DrawAutoStartServerToggle ()
+        /// <summary>
+        /// Draw a toggle for a setting, and save a change to it.
+        /// </summary>
+        void DrawSettingToggle (string label, Func<Configuration, bool> get, Action<Configuration, bool> set)
         {
-            bool autoStartServers = GUILayout.Toggle (config.Configuration.AutoStartServers, autoStartServerText, toggleStyle, new GUILayoutOption[] { });
-            if (autoStartServers != config.Configuration.AutoStartServers) {
-                config.Configuration.AutoStartServers = autoStartServers;
+            var settings = config.Configuration;
+            var value = get (settings);
+            BeginIndentedRow ();
+            if (GUILayout.Toggle (value, label, toggleStyle) != value) {
+                set (settings, !value);
                 config.Save ();
             }
-        }
-
-        void DrawAutoAcceptConnectionsToggle ()
-        {
-            bool autoAcceptConnections = GUILayout.Toggle (config.Configuration.AutoAcceptConnections, autoAcceptConnectionsText, toggleStyle, new GUILayoutOption [] { });
-            if (autoAcceptConnections != config.Configuration.AutoAcceptConnections) {
-                config.Configuration.AutoAcceptConnections = autoAcceptConnections;
-                config.Save ();
-            }
-        }
-
-        void DrawPauseServerWithGameToggle ()
-        {
-            bool pauseServerWithGame = GUILayout.Toggle (config.Configuration.PauseServerWithGame, pauseServerWithGameText, toggleStyle, new GUILayoutOption [] { });
-            if (pauseServerWithGame != config.Configuration.PauseServerWithGame) {
-                config.Configuration.PauseServerWithGame = pauseServerWithGame;
-                config.Save ();
-            }
-        }
-
-        void DrawConfirmRemoveClientToggle ()
-        {
-            bool confirmRemoveClient = GUILayout.Toggle (config.Configuration.ConfirmRemoveClient, confirmRemoveClientText, toggleStyle, new GUILayoutOption[] { });
-            if (confirmRemoveClient != config.Configuration.ConfirmRemoveClient) {
-                config.Configuration.ConfirmRemoveClient = confirmRemoveClient;
-                config.Save ();
-            }
+            GUILayout.EndHorizontal ();
         }
 
         void DrawPreset ()
         {
             var settings = config.Configuration;
+            BeginIndentedRow ();
             GUILayout.Label (presetText, fixedLabelStyle);
             var current = settings.CurrentPreset;
             var selected = current == null ? presetNames.Length - 1 : Configuration.Presets.IndexOf (current);
@@ -611,6 +550,7 @@ namespace KRPC.UI
                 config.Save ();
                 ShowRateSettings ();
             }
+            GUILayout.EndHorizontal ();
         }
 
         /// <summary>
@@ -624,76 +564,41 @@ namespace KRPC.UI
             maxCallWait = settings.MaxCallWait.ToString (CultureInfo.CurrentCulture);
         }
 
-        void DrawAdaptiveRateControlToggle ()
-        {
-            bool adaptiveRateControl = GUILayout.Toggle (config.Configuration.AdaptiveRateControl, adaptiveRateControlText, toggleStyle, new GUILayoutOption[] { });
-            if (adaptiveRateControl != config.Configuration.AdaptiveRateControl) {
-                config.Configuration.AdaptiveRateControl = adaptiveRateControl;
-                config.Save ();
-            }
-        }
-
         /// <summary>
         /// Draw a field for a whole number setting, with its label and unit, and apply a valid
         /// edit. Returns the field's text.
         /// </summary>
-        string DrawNumberField (string label, string text, string unit, uint min, uint max, Action<uint> apply)
+        string DrawNumberField (string label, string text, string unit, uint min, uint max, Action<Configuration, uint> apply)
         {
+            BeginIndentedRow ();
             GUILayout.Label (label, fixedLabelStyle);
             uint value;
-            bool valid = uint.TryParse (text, out value) && value >= min && value <= max;
-            var newText = GUILayoutExtensions.FilterDigits (
-                GUILayoutExtensions.ValidatedTextField (text, numberMaxLength, longTextFieldStyle, valid, errorColor));
+            var newText = GUILayoutExtensions.FilterDigits (GUILayoutExtensions.ValidatedTextField (
+                text, numberMaxLength, longTextFieldStyle, ParseNumber (text, min, max, out value), errorColor));
             GUILayout.Label (unit, labelStyle);
-            if (newText != text && uint.TryParse (newText, out value) && value >= min && value <= max) {
-                apply (value);
+            GUILayout.EndHorizontal ();
+            if (newText != text && ParseNumber (newText, min, max, out value)) {
+                apply (config.Configuration, value);
                 config.Save ();
             }
             return newText;
         }
 
-        void DrawDebugLogging ()
+        static bool ParseNumber (string text, uint min, uint max, out uint value)
         {
-            bool debugLogging = GUILayout.Toggle (config.Configuration.DebugLogging, debugLoggingText, toggleStyle, new GUILayoutOption[] { });
-            if (debugLogging != config.Configuration.DebugLogging) {
-                config.Configuration.DebugLogging = debugLogging;
-                config.Save ();
-            }
+            return uint.TryParse (text, out value) && value >= min && value <= max;
         }
 
         void DrawShowInfoWindow ()
         {
-            bool value = GUILayout.Toggle (InfoWindow.Visible, showInfoWindowText, toggleStyle, new GUILayoutOption[] { });
-            if (value != InfoWindow.Visible)
-                InfoWindow.Visible = value;
+            InfoWindow.Visible = GUILayout.Toggle (InfoWindow.Visible, showInfoWindowText, toggleStyle);
         }
 
         void DrawShowProblemsWindow ()
         {
             if (KRPC.Service.ServiceProblems.Digest == null)
                 return;
-            bool value = GUILayout.Toggle (ProblemsWindow.Visible, showProblemsWindowText, toggleStyle, new GUILayoutOption[] { });
-            if (value != ProblemsWindow.Visible)
-                ProblemsWindow.Visible = value;
-        }
-
-        void SawClientActivity (object sender, ClientActivityEventArgs e)
-        {
-            lastClientActivity [e.Client] = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
-        }
-
-        void ForgetClient (object sender, ClientDisconnectedEventArgs e)
-        {
-            lastClientActivity.Remove (e.Client);
-        }
-
-        bool IsClientActive (IClient client)
-        {
-            if (!lastClientActivity.ContainsKey (client))
-                return false;
-            long now = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
-            long lastActivity = lastClientActivity [client];
-            return now - lastActivityMillisecondsInterval < lastActivity;
+            ProblemsWindow.Visible = GUILayout.Toggle (ProblemsWindow.Visible, showProblemsWindowText, toggleStyle);
         }
     }
 }

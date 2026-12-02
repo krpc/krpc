@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using KRPC.Server;
 using KRPC.Utils;
@@ -7,22 +8,17 @@ using Logger = KRPC.Utils.Logger;
 
 namespace KRPC
 {
-    sealed class ConfigurationFile : ConfigurationStorage
+    sealed class ConfigurationFile : IPersistenceLoad, IPersistenceSave
     {
+        const string nodeName = "KRPCConfiguration";
         static ConfigurationFile instance;
-        static bool protocolsRegistered;
 
         public static ConfigurationFile Instance {
             get {
                 if (instance == null) {
-                    // The protocols give the default settings, so they come before the file.
-                    // Registration ends once, though the load may fail and run again
-                    if (!protocolsRegistered) {
-                        Configuration.RegisterBuiltInProtocols ();
-                        Configuration.CompleteProtocolRegistration ();
-                        protocolsRegistered = true;
-                    }
-                    instance = new ConfigurationFile ("PluginData/settings.cfg", Configuration.Instance);
+                    // The protocols give the default settings, so they come before the file
+                    Configuration.RegisterProtocols ();
+                    instance = new ConfigurationFile ();
                 }
                 return instance;
             }
@@ -69,19 +65,29 @@ namespace KRPC
             }
 
             // The settings file reads "//" as the start of a comment, which would cut an origin
-            // such as http://localhost:8080 short, so it is written as %2F%2F
+            // such as http://localhost:8080 short, so it is written as %2F%2F. A % is written as
+            // %25, so that a value holding %2F%2F reads back as written
             static string Encode (string value)
             {
-                return value.Replace ("//", "%2F%2F");
+                return value.Replace ("%", "%25").Replace ("//", "%2F%2F");
             }
 
             static string Decode (string value)
             {
-                return value.Replace ("%2F", "/");
+                return value.Replace ("%2F%2F", "//").Replace ("%25", "%");
             }
         }
 
         public Configuration Configuration { get; private set; }
+
+        /// <summary>
+        /// The digest of the service problems the player chose not to be shown again, or an
+        /// empty string.
+        /// </summary>
+        public string HiddenServiceProblems {
+            get { return hiddenServiceProblems ?? string.Empty; }
+            set { hiddenServiceProblems = value; }
+        }
 
         [Persistent] readonly List<Server> servers = new List<Server> ();
         [Persistent] bool mainWindowVisible;
@@ -102,9 +108,14 @@ namespace KRPC
         [Persistent] uint maxCallWait;
         [Persistent] uint tickHoldTimeout;
 
-        public ConfigurationFile (string filePath, Configuration configuration) : base (filePath, "KRPCConfiguration")
+        readonly SettingsFile file;
+
+        ConfigurationFile ()
         {
-            Configuration = configuration;
+            // The file is relative to the directory of this assembly
+            var assembly = System.Reflection.Assembly.GetExecutingAssembly ().Location;
+            file = new SettingsFile (Path.GetDirectoryName (assembly).Replace ('\\', '/') + "/PluginData/settings.cfg");
+            Configuration = Configuration.Instance;
             // Start each setting at its default, so a setting missing from the file, or with a
             // value that does not parse, keeps it
             BeforeSave ();
@@ -116,7 +127,58 @@ namespace KRPC
             Save ();
         }
 
-        protected override void BeforeSave ()
+        /// <summary>
+        /// Load the settings again while the file is kept. Does nothing before the first load.
+        /// </summary>
+        public static void RetryKeptFile ()
+        {
+            if (instance != null && instance.file.Kept)
+                instance.Load ();
+        }
+
+        /// <summary>
+        /// Load settings from the file. Returns whether the file held settings. A blank file
+        /// gives the defaults, and is not backed up.
+        /// </summary>
+        bool Load ()
+        {
+            var text = file.Read ();
+            if (text == null)
+                return false;
+            ConfigNode node = ConfigNode.Parse (text);
+            if (node == null || !node.HasNode (nodeName)) {
+                if (text.Trim ().Length > 0)
+                    file.BackUp ();
+                return false;
+            }
+            ConfigNode.LoadObjectFromConfig (this, node.GetNode (nodeName));
+            return true;
+        }
+
+        /// <summary>
+        /// Save the settings to the file, unless the load kept it.
+        /// </summary>
+        public void Save ()
+        {
+            file.Save (path => {
+                var clsNode = new ConfigNode (nodeName);
+                clsNode.AddNode (ConfigNode.CreateConfigFromObject (this, new ConfigNode (nodeName)));
+                clsNode.Save (path);
+            });
+        }
+
+        void IPersistenceSave.PersistenceSave ()
+        {
+            BeforeSave ();
+        }
+
+        void IPersistenceLoad.PersistenceLoad ()
+        {
+            AfterLoad ();
+        }
+
+        // Copy the settings into the persistent fields
+        void BeforeSave ()
         {
             Logger.WriteLine ("Saving configuration", Logger.Severity.Debug);
             servers.Clear ();
@@ -126,11 +188,10 @@ namespace KRPC
                 servers.Add (newServer);
             }
             mainWindowVisible = Configuration.MainWindowVisible;
-            mainWindowPosition = RectStorage.FromRect (Configuration.MainWindowPosition.ToRect ());
+            mainWindowPosition = RectStorage.FromTuple (Configuration.MainWindowPosition);
             infoWindowVisible = Configuration.InfoWindowVisible;
-            infoWindowPosition = RectStorage.FromRect (Configuration.InfoWindowPosition.ToRect ());
+            infoWindowPosition = RectStorage.FromTuple (Configuration.InfoWindowPosition);
             expandedServers = string.Join (",", Configuration.ExpandedServers.Select (x => x.ToString ()).ToArray ());
-            hiddenServiceProblems = Configuration.HiddenServiceProblems;
             autoStartServers = Configuration.AutoStartServers;
             autoAcceptConnections = Configuration.AutoAcceptConnections;
             confirmRemoveClient = Configuration.ConfirmRemoveClient;
@@ -144,7 +205,8 @@ namespace KRPC
             tickHoldTimeout = Configuration.TickHoldTimeout;
         }
 
-        protected override void AfterLoad ()
+        // Copy the persistent fields into the settings
+        void AfterLoad ()
         {
             Configuration.Servers.Clear ();
             foreach (var server in servers) {
@@ -153,28 +215,22 @@ namespace KRPC
                 Configuration.Servers.Add (newServer);
             }
             Configuration.MainWindowVisible = mainWindowVisible;
-            Configuration.MainWindowPosition = mainWindowPosition.AsRect ().ToTuple ();
+            Configuration.MainWindowPosition = mainWindowPosition.AsTuple ();
             Configuration.InfoWindowVisible = infoWindowVisible;
-            Configuration.InfoWindowPosition = infoWindowPosition.AsRect ().ToTuple ();
-            Configuration.ExpandedServers.Clear ();
-            // Ignore an identifier that does not parse, or names no server
-            foreach (var id in (expandedServers ?? string.Empty).Split (',')) {
-                Guid guid;
-                if (Guid.TryParse (id.Trim (), out guid) && Configuration.Servers.Any (x => x.Id == guid))
-                    Configuration.ExpandedServers.Add (guid);
-            }
-            Configuration.HiddenServiceProblems = hiddenServiceProblems ?? string.Empty;
+            Configuration.InfoWindowPosition = infoWindowPosition.AsTuple ();
+            Configuration.SetExpandedServers ((expandedServers ?? string.Empty).Split (','));
             Configuration.AutoStartServers = autoStartServers;
             Configuration.AutoAcceptConnections = autoAcceptConnections;
             Configuration.ConfirmRemoveClient = confirmRemoveClient;
             Configuration.PauseServerWithGame = pauseServerWithGame;
-            try {
-                Logger.Level = (Logger.Severity)Enum.Parse (typeof(Logger.Severity), logLevel);
-            } catch (ArgumentException) {
-                Console.WriteLine (
-                    "[kRPC] Error parsing log level from configuration file. Got '" + logLevel + "'. " +
-                    "Defaulting to " + Logger.Severity.Info);
+            // Enum.Parse also takes a number, so look the name up
+            if (Array.IndexOf (Enum.GetNames (typeof (Logger.Severity)), logLevel) >= 0) {
+                Logger.Level = (Logger.Severity)Enum.Parse (typeof (Logger.Severity), logLevel);
+            } else {
                 Logger.Level = Logger.Severity.Info;
+                Logger.WriteLine (
+                    "Error parsing log level from configuration file. Got '" + logLevel + "'. " +
+                    "Defaulting to " + Logger.Severity.Info, Logger.Severity.Warning);
             }
             Configuration.VerboseErrors = verboseErrors;
             Configuration.AdaptiveRateControl = adaptiveRateControl;
