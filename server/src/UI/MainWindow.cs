@@ -55,6 +55,7 @@ namespace KRPC.UI
             buttonStyle, toggleStyle, expandStyle, separatorStyle, lightStyle, errorLabelStyle, comboOptionsStyle, comboOptionStyle;
         // The styles whose font size follows the window's
         GUIStyle[] scaledStyles;
+        GUIContent expandContent, collapseContent, disconnectClientContent;
         const float windowWidth = 310f;
         const float longTextFieldWidth = 80f;
         const float fixedLabelWidth = 160f;
@@ -157,6 +158,11 @@ namespace KRPC.UI
                 labelStyle, stretchyLabelStyle, fixedLabelStyle, longTextFieldStyle, stretchyTextFieldStyle, buttonStyle,
                 toggleStyle, separatorStyle, lightStyle, errorLabelStyle, comboOptionsStyle, comboOptionStyle
             };
+            var icons = Icons.Instance;
+            expandContent = new GUIContent (icons.ButtonExpand, "Expand");
+            collapseContent = new GUIContent (icons.ButtonCollapse, "Collapse");
+            disconnectClientContent = new GUIContent (icons.ButtonDisconnectClient, "Disconnect client");
+
             ShowRateSettings ();
             tickHoldTimeout = config.Configuration.TickHoldTimeout.ToString (CultureInfo.CurrentCulture);
         }
@@ -314,14 +320,13 @@ namespace KRPC.UI
             var expanded = expandedServers.Contains (id);
 
             GUILayout.BeginHorizontal ();
-            var icons = Icons.Instance;
             // Vertically center the expand/collapse arrow in the row. It is shorter than
             // the activity light and name, and would otherwise sit at the top. A fixed top
             // space keeps the column from grabbing the window's spare height and pushing
             // the arrow onto its own line
             GUILayout.BeginVertical (GUILayout.Width (20));
             GUILayout.Space (Mathf.Max (0f, (Style.lineHeight - 16f) / 2f));
-            GUILayout.Label (new GUIContent (expanded ? icons.ButtonCollapse : icons.ButtonExpand, expanded ? "Collapse" : "Expand"),
+            GUILayout.Label (expanded ? collapseContent : expandContent,
                 expandStyle, GUILayout.MaxWidth (20), GUILayout.MaxHeight (20));
             GUILayout.EndVertical ();
             GUILayoutExtensions.Light (running, lightStyle);
@@ -445,7 +450,7 @@ namespace KRPC.UI
                     GUILayout.BeginHorizontal ();
                     GUILayoutExtensions.Light (IsClientActive (client), lightStyle);
                     GUILayout.Label (description, stretchyLabelStyle);
-                    if (GUILayout.Button (new GUIContent (Icons.Instance.ButtonDisconnectClient, "Disconnect client"),
+                    if (GUILayout.Button (disconnectClientContent,
                             buttonStyle, GUILayout.MaxWidth (20), GUILayout.MaxHeight (20))) {
                         if (config.Configuration.ConfirmRemoveClient)
                             ClientDisconnectDialog.Show (client);

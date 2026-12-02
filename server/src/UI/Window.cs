@@ -11,6 +11,7 @@ namespace KRPC.UI
         int id;
         bool hasInit;
         GUIStyle closeButtonStyle;
+        GUIContent closeButtonContent;
         bool rescale = true;
         int uiScale;
 
@@ -96,6 +97,7 @@ namespace KRPC.UI
                 closeButtonStyle = new GUIStyle (skin.button);
                 closeButtonStyle.margin = new RectOffset (0, 0, 0, 0);
                 closeButtonStyle.padding = new RectOffset (0, 0, 0, 0);
+                closeButtonContent = new GUIContent (Icons.Instance.ButtonCloseWindow, "Close window");
                 hasInit = true;
             }
             if (Visible) {
@@ -130,7 +132,7 @@ namespace KRPC.UI
         {
             if (Closable) {
                 if (GUI.Button (new Rect (Position.width - (2 + closeButtonStyle.fixedWidth), 2, closeButtonStyle.fixedWidth, closeButtonStyle.fixedHeight),
-                        new GUIContent (Icons.Instance.ButtonCloseWindow, "Close window"), closeButtonStyle)) {
+                        closeButtonContent, closeButtonStyle)) {
                     Visible = false;
                 }
             }

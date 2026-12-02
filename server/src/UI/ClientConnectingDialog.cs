@@ -18,8 +18,8 @@ namespace KRPC.UI
                 return new [] {
                     new DialogGUIButton ("Allow", () => args.Request.Allow ()),
                     new DialogGUIButton ("Allow (don't ask again)", () => {
-                        Addon.config.Configuration.AutoAcceptConnections = true;
-                        Addon.config.Save ();
+                        ConfigurationFile.Instance.Configuration.AutoAcceptConnections = true;
+                        ConfigurationFile.Instance.Save ();
                         args.Request.Allow ();
                     }),
                     new DialogGUIButton ("Deny", args.Request.Deny)

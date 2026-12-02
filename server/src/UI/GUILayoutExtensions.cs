@@ -60,6 +60,11 @@ namespace KRPC.UI
         static readonly GUIContent singleLine = new GUIContent (" ");
 
         /// <summary>
+        /// The content of the scrolling text field being drawn, reused to measure each field.
+        /// </summary>
+        static readonly GUIContent fieldContent = new GUIContent ();
+
+        /// <summary>
         /// How much room to leave beyond the caret, so that it is never drawn against the edge
         /// of the field and the character it sits after stays readable.
         /// </summary>
@@ -79,7 +84,8 @@ namespace KRPC.UI
         public static string ScrollingTextField (string name, string value, ref float offset, int maxLength, GUIStyle style)
         {
             var area = GUILayoutUtility.GetRect (singleLine, style, GUILayout.ExpandWidth (true));
-            var content = new GUIContent (value);
+            var content = fieldContent;
+            content.text = value;
             var width = Mathf.Max (area.width, style.CalcSize (content).x + caretRoom);
             // A field's width is only settled once the layout has been worked out, so the
             // window onto its content moves on the passes that know it and holds still on
@@ -132,13 +138,20 @@ namespace KRPC.UI
             return Filter (value, true);
         }
 
+        // Copies the value only when it has a character to strip
         static string Filter (string value, bool allowPeriod)
         {
-            var result = new StringBuilder (value.Length);
-            foreach (char c in value)
-                if ((c >= '0' && c <= '9') || (allowPeriod && c == '.'))
-                    result.Append (c);
-            return result.ToString ();
+            StringBuilder result = null;
+            for (var i = 0; i < value.Length; i++) {
+                var c = value [i];
+                if ((c >= '0' && c <= '9') || (allowPeriod && c == '.')) {
+                    if (result != null)
+                        result.Append (c);
+                } else if (result == null) {
+                    result = new StringBuilder (value, 0, i, value.Length);
+                }
+            }
+            return result == null ? value : result.ToString ();
         }
 
         public static void Destroy ()

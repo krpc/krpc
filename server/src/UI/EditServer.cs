@@ -21,7 +21,7 @@ namespace KRPC.UI
         // Editable fields
         ProtocolDescriptor protocol;
         string name;
-        IDictionary<string, string> settings;
+        readonly IDictionary<string, string> settings;
         // The keys of the address settings entered by hand
         readonly HashSet<string> manualAddresses = new HashSet<string> ();
         readonly AddressChoices addressChoices = new AddressChoices ();

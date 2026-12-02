@@ -22,8 +22,8 @@ namespace KRPC.UI
                     new DialogGUIButton ("Yes (don't ask again)", () => {
                         client.Close ();
                         Close ();
-                        Addon.config.Configuration.ConfirmRemoveClient = false;
-                        Addon.config.Save ();
+                        ConfigurationFile.Instance.Configuration.ConfirmRemoveClient = false;
+                        ConfigurationFile.Instance.Save ();
                     }),
                     new DialogGUIButton ("No", Close)
                 };
@@ -43,10 +43,10 @@ namespace KRPC.UI
             client = null;
         }
 
-        public void Show (IClient connectingClient)
+        public void Show (IClient client)
         {
             if (!Visible) {
-                client = connectingClient;
+                this.client = client;
                 Open ();
             }
         }

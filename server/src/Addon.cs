@@ -19,9 +19,8 @@ namespace KRPC
     public sealed class Addon : MonoBehaviour
     {
         // A new addon instance is created on every scene change (KSPAddon.AllGameScenes with
-        // once: false), so state that must survive scene switches is static: the loaded
-        // configuration, the running server core and the cached button textures
-        internal static ConfigurationFile config;
+        // once: false), so state that must survive scene switches is static: the running
+        // server core and the cached button textures
         static Core core;
         static Texture textureOnline;
         static Texture textureOffline;
@@ -38,8 +37,7 @@ namespace KRPC
             if (core == null) {
                 core = Core.Instance;
                 core.Version = typeof (Addon).Assembly.InformationalVersion ();
-                config = ConfigurationFile.Instance;
-                foreach (var server in config.Configuration.CreateServers ())
+                foreach (var server in ConfigurationFile.Instance.Configuration.CreateServers ())
                     core.Add (server);
             }
 
@@ -72,7 +70,7 @@ namespace KRPC
             InitUI ();
 
             // Auto-start the servers, if required, after the UI exists to show their errors
-            if (config.Configuration.AutoStartServers && core.Servers.Any (server => !server.Running)) {
+            if (ConfigurationFile.Instance.Configuration.AutoStartServers && core.Servers.Any (server => !server.Running)) {
                 Utils.Logger.WriteLine ("Auto-starting server");
                 foreach (var failure in core.StartAll ())
                     ShowStartError (failure.Key, failure.Value);
@@ -96,6 +94,8 @@ namespace KRPC
 
         void InitUI ()
         {
+            var settings = ConfigurationFile.Instance.Configuration;
+
             // Layout extensions
             GUILayoutExtensions.Init (gameObject);
 
@@ -105,8 +105,8 @@ namespace KRPC
             // Info window
             infoWindow = gameObject.AddComponent<InfoWindow> ();
             infoWindow.Closable = true;
-            infoWindow.Visible = config.Configuration.InfoWindowVisible;
-            infoWindow.Position = config.Configuration.InfoWindowPosition.ToRect ();
+            infoWindow.Visible = settings.InfoWindowVisible;
+            infoWindow.Position = settings.InfoWindowPosition.ToRect ();
 
             // Service problems window, opened from the main window
             problemsWindow = gameObject.AddComponent<ProblemsWindow> ();
@@ -115,8 +115,8 @@ namespace KRPC
 
             // Main window
             mainWindow = gameObject.AddComponent<MainWindow> ();
-            mainWindow.Visible = config.Configuration.MainWindowVisible;
-            mainWindow.Position = config.Configuration.MainWindowPosition.ToRect ();
+            mainWindow.Visible = settings.MainWindowVisible;
+            mainWindow.Position = settings.MainWindowPosition.ToRect ();
             mainWindow.ClientDisconnectDialog = clientDisconnectDialog;
             mainWindow.InfoWindow = infoWindow;
             mainWindow.ProblemsWindow = problemsWindow;
@@ -142,8 +142,9 @@ namespace KRPC
         /// <summary>
         /// Save a window's visibility and position to the configuration as they change.
         /// </summary>
-        void PersistWindow (Window window, Action<bool> setVisible, Action<Tuple<float,float,float,float>> setPosition)
+        static void PersistWindow (Window window, Action<bool> setVisible, Action<Tuple<float,float,float,float>> setPosition)
         {
+            var config = ConfigurationFile.Instance;
             window.OnHide += (s, e) => {
                 config.Load ();
                 setVisible (false);
@@ -167,12 +168,13 @@ namespace KRPC
                 e.Server.Stop ();
                 clientConnectingDialog.Close ();
             };
+            var settings = ConfigurationFile.Instance.Configuration;
             PersistWindow (mainWindow,
-                visible => config.Configuration.MainWindowVisible = visible,
-                position => config.Configuration.MainWindowPosition = position);
+                visible => settings.MainWindowVisible = visible,
+                position => settings.MainWindowPosition = position);
             PersistWindow (infoWindow,
-                visible => config.Configuration.InfoWindowVisible = visible,
-                position => config.Configuration.InfoWindowPosition = position);
+                visible => settings.InfoWindowVisible = visible,
+                position => settings.InfoWindowPosition = position);
 
             // Server events
             core.OnClientRequestingConnection += clientConnectingDialog.OnClientRequestingConnection;
@@ -539,7 +541,7 @@ namespace KRPC
             if (core != null)
                 core.EndFrame (Time.unscaledDeltaTime);
             GameSceneSwitcher.Update ();
-            if (IsPaused && !config.Configuration.PauseServerWithGame)
+            if (IsPaused && !ConfigurationFile.Instance.Configuration.PauseServerWithGame)
                 FixedUpdate();
         }
     }
