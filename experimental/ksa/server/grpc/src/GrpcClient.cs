@@ -126,8 +126,15 @@ namespace KRPC.KSA.Grpc
 
         public string Address { get; }
 
+        /// <summary>
+        /// Whether the connection is open, while the client waits for an answer and once
+        /// it is allowed.
+        /// </summary>
         public bool Connected {
-            get { return state == State.Allowed; }
+            get {
+                var current = state;
+                return current == State.Pending || current == State.Allowed;
+            }
         }
 
         public IMessageStream Stream {
