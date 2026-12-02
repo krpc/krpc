@@ -13,7 +13,7 @@ namespace KRPC.Utils
     /// once it is gone. Collections therefore add themselves here as they are created, and
     /// releasing goes through the collections rather than through the addons.
     /// </remarks>
-    public static class ClientOwnedState
+    static class ClientOwnedState
     {
         static readonly List<IClientOwnedCollection> collections =
             new List<IClientOwnedCollection> ();
@@ -21,7 +21,7 @@ namespace KRPC.Utils
         /// <summary>
         /// Add a collection, which is done by the collection itself as it is created.
         /// </summary>
-        public static void Register (IClientOwnedCollection collection)
+        internal static void Register (IClientOwnedCollection collection)
         {
             collections.Add (collection);
         }
@@ -39,7 +39,7 @@ namespace KRPC.Utils
         /// is the order they happened to be created in, so without this the state a
         /// failure strands would be whatever came after it.
         /// </remarks>
-        public static void ReleaseAll ()
+        internal static void ReleaseAll ()
         {
             foreach (var collection in collections) {
                 Guarded (collection.Clear, "Failed to release client-owned state");
@@ -61,7 +61,7 @@ namespace KRPC.Utils
         /// collection whose objects are not acted on every frame has nothing else to do
         /// there.
         /// </remarks>
-        public static void RemoveDestroyed ()
+        internal static void RemoveDestroyed ()
         {
             foreach (var collection in collections)
                 Guarded (

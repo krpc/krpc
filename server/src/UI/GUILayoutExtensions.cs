@@ -8,7 +8,7 @@ namespace KRPC.UI
 {
     public static class GUILayoutExtensions
     {
-        public static void Init (GameObject gameObject)
+        internal static void Init (GameObject gameObject)
         {
             ComboBoxWindow.MainInit (gameObject);
         }
@@ -16,7 +16,7 @@ namespace KRPC.UI
         /// <summary>
         /// A text field that is tinted with the given colour when its current value is not valid.
         /// </summary>
-        public static string ValidatedTextField (string value, int maxLength, GUIStyle style, bool valid, Color invalidColor)
+        internal static string ValidatedTextField (string value, int maxLength, GUIStyle style, bool valid, Color invalidColor)
         {
             Color background, content;
             BeginTint (valid, invalidColor, out background, out content);
@@ -29,7 +29,7 @@ namespace KRPC.UI
         /// A scrolling text field that is tinted with the given colour when its current value
         /// is not valid.
         /// </summary>
-        public static string ValidatedScrollingTextField (string name, string value, ref float offset, int maxLength, GUIStyle style, bool valid, Color invalidColor)
+        internal static string ValidatedScrollingTextField (string name, string value, ref float offset, int maxLength, GUIStyle style, bool valid, Color invalidColor)
         {
             Color background, content;
             BeginTint (valid, invalidColor, out background, out content);
@@ -81,7 +81,7 @@ namespace KRPC.UI
         /// to be unique within the window, as it is what tells whether this field has the
         /// keyboard, and so whether there is a caret to follow.
         /// </summary>
-        public static string ScrollingTextField (string name, string value, ref float offset, int maxLength, GUIStyle style)
+        internal static string ScrollingTextField (string name, string value, ref float offset, int maxLength, GUIStyle style)
         {
             var area = GUILayoutUtility.GetRect (singleLine, style, GUILayout.ExpandWidth (true));
             var content = fieldContent;
@@ -125,7 +125,7 @@ namespace KRPC.UI
         /// <summary>
         /// Strip any character that is not a digit.
         /// </summary>
-        public static string FilterDigits (string value)
+        internal static string FilterDigits (string value)
         {
             return Filter (value, false);
         }
@@ -133,7 +133,7 @@ namespace KRPC.UI
         /// <summary>
         /// Strip any character that is not a digit or a period.
         /// </summary>
-        public static string FilterDigitsAndPeriods (string value)
+        internal static string FilterDigitsAndPeriods (string value)
         {
             return Filter (value, true);
         }
@@ -154,12 +154,12 @@ namespace KRPC.UI
             return result == null ? value : result.ToString ();
         }
 
-        public static void Destroy ()
+        internal static void Destroy ()
         {
             ComboBoxWindow.MainDestroy ();
         }
 
-        public static void OnGUI ()
+        internal static void OnGUI ()
         {
             ComboBoxWindow.MainUpdateGUI ();
         }
@@ -188,7 +188,7 @@ namespace KRPC.UI
             GUILayout.Label (string.Empty, style, options);
         }
 
-        public static GUIStyle LightStyle ()
+        internal static GUIStyle LightStyle ()
         {
             var style = new GUIStyle (HighLogic.Skin.toggle);
             style.active = HighLogic.Skin.toggle.normal;
@@ -202,7 +202,7 @@ namespace KRPC.UI
             return style;
         }
 
-        public static void SetLightStyleSize (GUIStyle style, float size)
+        internal static void SetLightStyleSize (GUIStyle style, float size)
         {
             style.fixedWidth = size;
             style.fixedHeight = size;
@@ -211,12 +211,12 @@ namespace KRPC.UI
             style.margin = new RectOffset (4, 0, 0, 0);
         }
 
-        public static void Light (bool enabled, GUIStyle style, params GUILayoutOption[] options)
+        internal static void Light (bool enabled, GUIStyle style, params GUILayoutOption[] options)
         {
             GUILayout.Toggle (enabled, string.Empty, style, options);
         }
 
-        public static GUIStyle ComboOptionsStyle ()
+        internal static GUIStyle ComboOptionsStyle ()
         {
             var style = new GUIStyle (Skin.DefaultSkin.window);
             var texture = new Texture2D (16, 16, TextureFormat.RGBA32, false);
@@ -238,7 +238,7 @@ namespace KRPC.UI
             return style;
         }
 
-        public static GUIStyle ComboOptionStyle ()
+        internal static GUIStyle ComboOptionStyle ()
         {
             var style = new GUIStyle (Skin.DefaultSkin.label);
             // Highlighting of the hovered option (a gray background and lighter text) is
@@ -259,7 +259,7 @@ namespace KRPC.UI
 
         static readonly IDictionary<object, Rect> comboButtonPositions = new Dictionary<object, Rect> ();
 
-        public static int ComboBox (object caller, int selectedItem, IList<string> entries, GUIStyle buttonStyle, GUIStyle optionsStyle, GUIStyle optionStyle)
+        internal static int ComboBox (object caller, int selectedItem, IList<string> entries, GUIStyle buttonStyle, GUIStyle optionsStyle, GUIStyle optionStyle)
         {
             // Main button. Expand to fill the row so that combo boxes line up with the text
             // fields in the edit-server form, and left-align the label to match the

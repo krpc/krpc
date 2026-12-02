@@ -22,9 +22,9 @@ namespace KRPC.UI
             }
         }
 
-        public Texture2D ButtonDisconnectClient { get; private set; }
+        internal Texture2D ButtonDisconnectClient { get; private set; }
 
-        public Texture2D ButtonCloseWindow { get; private set; }
+        internal Texture2D ButtonCloseWindow { get; private set; }
 
         public Texture2D ButtonExpand { get; private set; }
 

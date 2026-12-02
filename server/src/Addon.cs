@@ -527,7 +527,7 @@ namespace KRPC
         /// <summary>
         /// Whether the game is paused
         /// </summary>
-        public static bool IsPaused { get; private set; }
+        internal static bool IsPaused { get; private set; }
 
         /// <summary>
         /// Trigger server update, when the game is paused

@@ -53,16 +53,6 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Whether the collection contains the given object and it is owned by the
-        /// client making the current RPC.
-        /// </summary>
-        public bool OwnedByCaller (T obj)
-        {
-            var entry = entries.Find (x => ReferenceEquals (x.Object, obj));
-            return entry != null && entry.Owner == CallContext.Client;
-        }
-
-        /// <summary>
         /// Remove an object, regardless of its owner, without invoking the release
         /// action.
         /// </summary>
@@ -90,7 +80,8 @@ namespace KRPC.Utils
         /// </remarks>
         public void RemoveOwnedByCaller (T obj, string name, Action<T> teardown = null)
         {
-            if (!OwnedByCaller (obj))
+            var entry = entries.Find (x => ReferenceEquals (x.Object, obj));
+            if (entry == null || entry.Owner != CallContext.Client)
                 throw new InvalidOperationException (
                     name + " not found among those created by this client");
             if (teardown != null)

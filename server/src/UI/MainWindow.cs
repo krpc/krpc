@@ -19,7 +19,7 @@ namespace KRPC.UI
 
         public ProblemsWindow ProblemsWindow { private get; set; }
 
-        public ClientDisconnectDialog ClientDisconnectDialog { get; set; }
+        public ClientDisconnectDialog ClientDisconnectDialog { private get; set; }
 
         /// <summary>
         /// Errors from the last start of each server or save of its settings, by server id.
@@ -34,7 +34,7 @@ namespace KRPC.UI
         readonly IDictionary<IClient, long> lastClientActivity = new Dictionary<IClient, long> ();
         const long lastActivityMillisecondsInterval = 100;
 
-        internal bool Resized { get; set; }
+        bool Resized { get; set; }
 
         // Rows whose number changes outside the window, i.e. clients, server info and errors
         int rows;
@@ -51,8 +51,9 @@ namespace KRPC.UI
         string tickHoldTimeout;
         // Style settings
         internal readonly Color errorColor = Color.yellow;
-        internal GUIStyle labelStyle, stretchyLabelStyle, fixedLabelStyle, longTextFieldStyle, stretchyTextFieldStyle,
-            buttonStyle, toggleStyle, expandStyle, separatorStyle, lightStyle, errorLabelStyle, comboOptionsStyle, comboOptionStyle;
+        internal GUIStyle labelStyle, stretchyTextFieldStyle, buttonStyle, comboOptionsStyle, comboOptionStyle;
+        GUIStyle stretchyLabelStyle, fixedLabelStyle, longTextFieldStyle, toggleStyle, expandStyle, separatorStyle, lightStyle,
+            errorLabelStyle;
         // The styles whose font size follows the window's
         GUIStyle[] scaledStyles;
         GUIContent expandContent, collapseContent, disconnectClientContent;

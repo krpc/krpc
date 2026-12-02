@@ -21,11 +21,11 @@ namespace KRPC.UI
 
         protected GUIStyle Style { get; set; }
 
-        public event EventHandler OnShow;
+        internal event EventHandler OnShow;
         public event EventHandler OnHide;
-        public event EventHandler<MovedEventArgs> OnStartMoving;
-        public event EventHandler<MovedEventArgs> OnMoved;
-        public event EventHandler<MovedEventArgs> OnFinishMoving;
+        internal event EventHandler<MovedEventArgs> OnStartMoving;
+        internal event EventHandler<MovedEventArgs> OnMoved;
+        internal event EventHandler<MovedEventArgs> OnFinishMoving;
 
         bool visible = true;
 

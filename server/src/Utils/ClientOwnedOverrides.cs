@@ -15,7 +15,7 @@ namespace KRPC.Utils
         /// <summary>
         /// The client that owns this entry, or null if it was set outside an RPC.
         /// </summary>
-        public IClient Owner { get; set; }
+        internal IClient Owner { get; set; }
     }
 
     /// <summary>

@@ -20,7 +20,7 @@ namespace KRPC.UI
         /// <summary>
         /// An opaque background for the windows, in place of the skin's translucent one.
         /// </summary>
-        public static Texture2D WindowBackground {
+        internal static Texture2D WindowBackground {
             get {
                 if (windowBackground == null)
                     windowBackground = SolidTexture (new Color (0.19f, 0.19f, 0.2f, 1f));
