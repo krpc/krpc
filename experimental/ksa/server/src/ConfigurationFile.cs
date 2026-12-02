@@ -41,9 +41,7 @@ namespace KRPC.KSA
         /// <summary>
         /// Load the settings, then save them. A missing file, or one that does not parse, gives
         /// the defaults. A setting or server that does not parse takes its default, or is left
-        /// out. Saving writes the settings in use over the file. A file that does not parse is
-        /// first copied to settings.toml.bak. A file that could not be read is kept, and the
-        /// settings are not saved until the next load.
+        /// out.
         /// </summary>
         public void Load ()
         {
