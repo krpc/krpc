@@ -30,7 +30,8 @@ namespace KRPC.KSA.Services
         bool created;
         bool removed;
 
-        static readonly ClientObjects<Orbit> createdOrbits = new ClientObjects<Orbit> (x => x.removed = true);
+        static readonly ClientOwnedObjects<Orbit> createdOrbits =
+            new ClientOwnedObjects<Orbit> (x => x.removed = true);
 
         internal Orbit (global::KSA.Vehicle vehicle, int patchIndex = 0)
         {
@@ -234,7 +235,8 @@ namespace KRPC.KSA.Services
         {
             if (!created)
                 throw new InvalidOperationException ("The orbit was not created by a client");
-            createdOrbits.Remove (this);
+            createdOrbits.ReleaseOwnedByCaller (this, "Orbit");
+            ObjectSweep.Flush ();
         }
 
         /// <summary>

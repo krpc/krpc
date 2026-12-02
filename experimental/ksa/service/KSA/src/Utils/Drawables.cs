@@ -1,6 +1,7 @@
 using System;
 using Brutal.ImGuiApi;
 using KRPC.KSA.Services;
+using KRPC.Utils;
 using KSA;
 
 namespace KRPC.KSA.Utils
@@ -11,7 +12,8 @@ namespace KRPC.KSA.Utils
     /// </summary>
     public static class Drawables
     {
-        static readonly ClientObjects<Drawable> objects = new ClientObjects<Drawable> (x => x.Removed ());
+        static readonly ClientOwnedObjects<Drawable> objects =
+            new ClientOwnedObjects<Drawable> (x => x.Removed ());
 
         /// <summary>
         /// Add an object, owned by the calling client.
@@ -21,9 +23,13 @@ namespace KRPC.KSA.Utils
             return objects.Add (obj);
         }
 
+        /// <summary>
+        /// Remove an object the calling client added.
+        /// </summary>
         internal static void Remove (Drawable obj)
         {
-            objects.Remove (obj);
+            objects.ReleaseOwnedByCaller (obj, "Drawing object");
+            ObjectSweep.Flush ();
         }
 
         /// <summary>
@@ -32,6 +38,7 @@ namespace KRPC.KSA.Utils
         internal static void Clear (bool clientOnly)
         {
             objects.Clear (clientOnly);
+            ObjectSweep.Flush ();
         }
 
         /// <summary>

@@ -27,6 +27,7 @@ Lifetime
 
 The windows are removed when the client that added them disconnects, along with their widgets.
 ``Remove`` removes one widget, or a window and its widgets, and ``UI.Clear`` removes every window.
+A client can remove only the windows it added.
 A call through a removed widget raises ``ObjectDestroyedException``.
 
 The windows are hidden with the game's UI. Closing a window makes it invisible, and setting

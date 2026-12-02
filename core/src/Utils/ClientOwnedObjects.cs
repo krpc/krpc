@@ -41,9 +41,11 @@ namespace KRPC.Utils
         /// Add an object, owned by the client making the current RPC (or unowned if
         /// there is no current RPC).
         /// </summary>
-        public void Add (T obj)
+        /// <returns>The object.</returns>
+        public TObject Add<TObject> (TObject obj) where TObject : T
         {
             entries.Add (new Entry { Object = obj, Owner = CallContext.Client });
+            return obj;
         }
 
         /// <summary>
@@ -61,22 +63,36 @@ namespace KRPC.Utils
 
         /// <summary>
         /// Remove an object that the client making the current RPC owns, without invoking
-        /// the release action. The teardown runs once the object is known to be the
-        /// client's. Throws an exception if the client did not add the object.
+        /// the release action. Throws an exception if the client did not add the object.
         /// </summary>
         /// <remarks>
         /// The message names one cause for an object another client owns, an object never
         /// added, and an object the collection detached on a scene change.
         /// </remarks>
-        public void RemoveOwnedByCaller (T obj, string name, Action<T> teardown = null)
+        public void RemoveOwnedByCaller (T obj, string name)
+        {
+            CheckOwnedByCaller (obj, name);
+            Remove (obj);
+        }
+
+        /// <summary>
+        /// Remove an object that the client making the current RPC owns, and invoke the
+        /// release action on it. Throws an exception if the client did not add the object.
+        /// </summary>
+        public void ReleaseOwnedByCaller (T obj, string name)
+        {
+            CheckOwnedByCaller (obj, name);
+            if (release != null)
+                release (obj);
+            Remove (obj);
+        }
+
+        void CheckOwnedByCaller (T obj, string name)
         {
             var entry = entries.Find (x => ReferenceEquals (x.Object, obj));
             if (entry == null || entry.Owner != CallContext.Client)
                 throw new InvalidOperationException (
                     name + " not found among those created by this client");
-            if (teardown != null)
-                teardown (obj);
-            Remove (obj);
         }
 
         /// <summary>
@@ -119,6 +135,23 @@ namespace KRPC.Utils
         }
 
         /// <summary>
+        /// The number of objects in the collection.
+        /// </summary>
+        public int Count {
+            get { return entries.Count; }
+        }
+
+        /// <summary>
+        /// The object at an index, in the order added.
+        /// </summary>
+        /// <remarks>
+        /// For a loop that runs every frame, as <see cref="Items" /> copies the collection.
+        /// </remarks>
+        public T this [int index] {
+            get { return entries [index].Object; }
+        }
+
+        /// <summary>
         /// Release the objects whose owning client has disconnected.
         /// </summary>
         public void Sweep ()
@@ -155,6 +188,17 @@ namespace KRPC.Utils
         public void Clear ()
         {
             ReleaseAll (entries);
+        }
+
+        /// <summary>
+        /// Release the objects owned by the client making the current RPC, or all objects.
+        /// </summary>
+        public void Clear (bool callerOnly)
+        {
+            if (callerOnly)
+                Clear (CallContext.Client);
+            else
+                Clear ();
         }
 
         /// <summary>

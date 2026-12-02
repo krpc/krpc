@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using KRPC.Service;
 using KRPC.Utils;
 using UnityEngine;
 
@@ -30,15 +29,12 @@ namespace KRPC.UI
 
         internal static void Remove (Object obj)
         {
-            objects.RemoveOwnedByCaller (obj, "UI object", x => x.Destroy ());
+            objects.ReleaseOwnedByCaller (obj, "UI object");
         }
 
         internal static void Clear (bool clientOnly)
         {
-            if (clientOnly)
-                objects.Clear (CallContext.Client);
-            else
-                objects.Clear ();
+            objects.Clear (clientOnly);
         }
 
         /// <summary>

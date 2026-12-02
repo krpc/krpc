@@ -1,4 +1,5 @@
 using KRPC.KSA.Services;
+using KRPC.Utils;
 
 namespace KRPC.KSA.Utils
 {
@@ -8,7 +9,8 @@ namespace KRPC.KSA.Utils
     /// </summary>
     public static class Windows
     {
-        static readonly ClientObjects<Window> windows = new ClientObjects<Window> (x => x.Removed ());
+        static readonly ClientOwnedObjects<Window> windows =
+            new ClientOwnedObjects<Window> (x => x.Removed ());
 
         internal static int Count {
             get { return windows.Count; }
@@ -22,9 +24,13 @@ namespace KRPC.KSA.Utils
             return windows.Add (window);
         }
 
+        /// <summary>
+        /// Remove a window the calling client added.
+        /// </summary>
         internal static void Remove (Window window)
         {
-            windows.Remove (window);
+            windows.ReleaseOwnedByCaller (window, "Window");
+            ObjectSweep.Flush ();
         }
 
         /// <summary>
@@ -33,6 +39,7 @@ namespace KRPC.KSA.Utils
         internal static void Clear (bool clientOnly)
         {
             windows.Clear (clientOnly);
+            ObjectSweep.Flush ();
         }
 
         /// <summary>

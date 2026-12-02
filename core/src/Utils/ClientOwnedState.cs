@@ -40,6 +40,25 @@ namespace KRPC.Utils
         }
 
         /// <summary>
+        /// Release the state of the clients that have disconnected, from every collection.
+        /// </summary>
+        /// <remarks>
+        /// For a game that sweeps every collection in one place. A failure in one collection
+        /// is logged, and the rest are still swept.
+        /// </remarks>
+        public static void Sweep ()
+        {
+            // A loop with no delegate, as this runs every frame
+            foreach (var collection in collections) {
+                try {
+                    collection.Sweep ();
+                } catch (Exception exn) {
+                    Logger.WriteLine ("Failed to release client-owned state; " + exn, Logger.Severity.Error);
+                }
+            }
+        }
+
+        /// <summary>
         /// Drop from every collection the entries for something the game has destroyed,
         /// after the object store's sweep.
         /// </summary>

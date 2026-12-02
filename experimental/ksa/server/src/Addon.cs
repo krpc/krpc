@@ -286,6 +286,9 @@ namespace KRPC.KSA
             // at the solver step or here
             if (core != null)
                 core.EndFrame ();
+            // Every frame, so that a disconnected client's objects go while the game is
+            // paused or no server runs
+            ClientOwnedState.Sweep ();
             Utils.AfterFrame.RunAll ();
         }
 

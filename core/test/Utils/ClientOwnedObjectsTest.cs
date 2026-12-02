@@ -44,6 +44,8 @@ namespace KRPC.Test.Utils
         [TearDown]
         public void TearDown ()
         {
+            // The collection stays registered with ClientOwnedState
+            objects.Clear ();
             CallContext.Clear ();
             ClientConnections.EndFrame ();
         }
@@ -55,8 +57,7 @@ namespace KRPC.Test.Utils
                 CallContext.Set (client.Object);
             else
                 CallContext.Clear ();
-            var obj = new Thing { Name = name };
-            objects.Add (obj);
+            var obj = objects.Add (new Thing { Name = name });
             CallContext.Clear ();
             return obj;
         }
@@ -76,13 +77,18 @@ namespace KRPC.Test.Utils
         }
 
         [Test]
+        public void AddReturnsTheObject ()
+        {
+            var obj = new Thing { Name = "a" };
+            Assert.AreSame (obj, objects.Add (obj));
+        }
+
+        [Test]
         public void RemoveOwnedByCaller ()
         {
             var obj = Add (first, "a");
-            var tornDown = new List<Thing> ();
             CallContext.Set (first.Object);
-            objects.RemoveOwnedByCaller (obj, "Thing", tornDown.Add);
-            CollectionAssert.AreEqual (new [] { obj }, tornDown);
+            objects.RemoveOwnedByCaller (obj, "Thing");
             CollectionAssert.IsEmpty (Names);
             CollectionAssert.IsEmpty (released);
         }
@@ -91,13 +97,57 @@ namespace KRPC.Test.Utils
         public void RemoveOwnedByAnotherClientThrows ()
         {
             var obj = Add (first, "a");
-            var tornDown = new List<Thing> ();
             CallContext.Set (second.Object);
             var exn = Assert.Throws<InvalidOperationException> (
-                () => objects.RemoveOwnedByCaller (obj, "Thing", tornDown.Add));
+                () => objects.RemoveOwnedByCaller (obj, "Thing"));
             Assert.AreEqual ("Thing not found among those created by this client", exn.Message);
-            CollectionAssert.IsEmpty (tornDown);
             CollectionAssert.AreEqual (new [] { "a" }, Names);
+        }
+
+        [Test]
+        public void ReleaseOwnedByCaller ()
+        {
+            var obj = Add (first, "a");
+            Add (first, "b");
+            CallContext.Set (first.Object);
+            objects.ReleaseOwnedByCaller (obj, "Thing");
+            CollectionAssert.AreEqual (new [] { "a" }, released);
+            CollectionAssert.AreEqual (new [] { "b" }, Names);
+        }
+
+        [Test]
+        public void ReleaseOwnedByAnotherClientThrows ()
+        {
+            var obj = Add (first, "a");
+            CallContext.Set (second.Object);
+            var exn = Assert.Throws<InvalidOperationException> (
+                () => objects.ReleaseOwnedByCaller (obj, "Thing"));
+            Assert.AreEqual ("Thing not found among those created by this client", exn.Message);
+            CollectionAssert.IsEmpty (released);
+            CollectionAssert.AreEqual (new [] { "a" }, Names);
+        }
+
+        [Test]
+        public void ClearCallerOnly ()
+        {
+            Add (first, "a");
+            Add (second, "b");
+            Add (null, "c");
+            CallContext.Set (second.Object);
+            objects.Clear (true);
+            CollectionAssert.AreEqual (new [] { "b" }, released);
+            CollectionAssert.AreEqual (new [] { "a", "c" }, Names);
+        }
+
+        [Test]
+        public void ClearNotCallerOnly ()
+        {
+            Add (first, "a");
+            Add (second, "b");
+            CallContext.Set (second.Object);
+            objects.Clear (false);
+            CollectionAssert.AreEqual (new [] { "a", "b" }, released);
+            CollectionAssert.IsEmpty (Names);
         }
 
         [Test]
@@ -155,6 +205,27 @@ namespace KRPC.Test.Utils
             objects.ReleaseDetached ();
             CollectionAssert.AreEqual (new [] { "a", "b" }, released);
             CollectionAssert.AreEqual (new [] { "c" }, Names);
+        }
+
+        [Test]
+        public void SweepEveryCollection ()
+        {
+            Add (first, "a");
+            Add (second, "b");
+            firstConnected = false;
+            ClientOwnedState.Sweep ();
+            CollectionAssert.AreEqual (new [] { "a" }, released);
+            CollectionAssert.AreEqual (new [] { "b" }, Names);
+        }
+
+        [Test]
+        public void IndexInAddOrder ()
+        {
+            Add (first, "a");
+            Add (second, "b");
+            Assert.AreEqual (2, objects.Count);
+            Assert.AreEqual ("a", objects [0].Name);
+            Assert.AreEqual ("b", objects [1].Name);
         }
 
         [Test]
