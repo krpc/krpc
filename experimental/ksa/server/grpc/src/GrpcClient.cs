@@ -15,13 +15,13 @@ namespace KRPC.KSA.Grpc
     {
         readonly TaskCompletionSource<byte[]> result =
             new TaskCompletionSource<byte[]> (TaskCreationOptions.RunContinuationsAsynchronously);
-        readonly GrpcStream stream;
+        readonly GrpcClient client;
         readonly ProcedureSignature procedure;
         readonly byte[] message;
 
-        public PendingCall (GrpcStream stream, ProcedureSignature procedure, byte[] message) : base (Stopwatch.GetTimestamp ())
+        public PendingCall (GrpcClient client, ProcedureSignature procedure, byte[] message) : base (Stopwatch.GetTimestamp ())
         {
-            this.stream = stream;
+            this.client = client;
             this.procedure = procedure;
             this.message = message;
         }
@@ -33,7 +33,7 @@ namespace KRPC.KSA.Grpc
         public override Request Decode ()
         {
             var request = ProtoCodec.DecodeRequest (procedure, message);
-            stream.AddRead (message.Length);
+            client.GrpcStream.AddRead (message.Length);
             return request;
         }
 
@@ -44,7 +44,7 @@ namespace KRPC.KSA.Grpc
                 if (status != null) {
                     Fail (status.Value.Code, status.Value.Message, status.Value.Trailers);
                 } else {
-                    stream.AddWritten (encoded.Length);
+                    client.GrpcStream.AddWritten (encoded.Length);
                     result.TrySetResult (encoded);
                 }
             } catch (System.Exception e) {
@@ -54,7 +54,7 @@ namespace KRPC.KSA.Grpc
 
         public override void Abort ()
         {
-            if (stream.Denied)
+            if (client.Denied)
                 Fail (StatusCode.PermissionDenied, "The server denied the connection");
             else
                 Fail (StatusCode.Unavailable, "The client disconnected");
@@ -150,14 +150,14 @@ namespace KRPC.KSA.Grpc
             stream.End ();
         }
 
-        public bool Equals (IClient<IMessageStream> other)
-        {
-            return other != null && Guid == other.Guid;
-        }
-
         public override bool Equals (object obj)
         {
-            return Equals (obj as IClient<IMessageStream>);
+            return ReferenceEquals (this, obj);
+        }
+
+        public bool Equals (IClient<IMessageStream> other)
+        {
+            return ReferenceEquals (this, other);
         }
 
         public override int GetHashCode ()
@@ -181,13 +181,6 @@ namespace KRPC.KSA.Grpc
         public ulong BytesRead { get; private set; }
 
         public ulong BytesWritten { get; private set; }
-
-        /// <summary>
-        /// Whether the server denied the client's connection.
-        /// </summary>
-        public bool Denied {
-            get { return client.Denied; }
-        }
 
         public void AddRead (int bytes)
         {

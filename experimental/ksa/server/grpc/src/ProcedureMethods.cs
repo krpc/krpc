@@ -70,7 +70,7 @@ namespace KRPC.KSA.Grpc
         /// name, as protogen.py names them. C_get_Name is CService.GetName, C_static_Create is
         /// CService.Create and get_UT is the service's GetUT.
         /// </summary>
-        internal static (string Holder, string Name) GrpcName (string service, ProcedureSignature procedure)
+        static (string Holder, string Name) GrpcName (string service, ProcedureSignature procedure)
         {
             var holder = procedure.ClassName ?? service;
             switch (procedure.Kind) {
@@ -87,7 +87,7 @@ namespace KRPC.KSA.Grpc
         {
             var name = context.RequestHeaders.GetValue ("krpc-client-name") ?? string.Empty;
             var client = server.GetClient (context.GetHttpContext ().Connection.Id, name, context.Peer);
-            var call = new PendingCall (client.GrpcStream, procedure, request);
+            var call = new PendingCall (client, procedure, request);
             client.GrpcStream.Enqueue (call);
             // Note: the call runs to completion in game even when the client cancels it or its
             // deadline passes, and the response is dropped
@@ -102,8 +102,6 @@ namespace KRPC.KSA.Grpc
             Error error = null;
             if (response.HasError)
                 error = response.Error;
-            else if (response.Results.Count != 1)
-                error = new Error ("Expected 1 result, got " + response.Results.Count, string.Empty);
             else if (response.Results [0].HasError)
                 error = response.Results [0].Error;
             if (error != null) {

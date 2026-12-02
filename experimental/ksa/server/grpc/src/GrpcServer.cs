@@ -5,7 +5,6 @@ using System.Net;
 using Grpc.AspNetCore.Server.Model;
 using KRPC.Server;
 using KRPC.Server.Transport;
-using KRPC.Service.Messages;
 using KRPC.Utils;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Connections;
@@ -61,7 +60,7 @@ namespace KRPC.KSA.Grpc
         readonly ushort port;
         WebApplication app;
 
-        // Written by Kestrel threads
+        // Shared with Kestrel threads
         readonly ConcurrentDictionary<string, GrpcClient> connections = new ConcurrentDictionary<string, GrpcClient> ();
         readonly ConcurrentQueue<GrpcClient> connecting = new ConcurrentQueue<GrpcClient> ();
         readonly ConcurrentQueue<GrpcClient> disconnecting = new ConcurrentQueue<GrpcClient> ();
