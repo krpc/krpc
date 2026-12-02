@@ -3,12 +3,10 @@ using System;
 [AttributeUsage (AttributeTargets.Assembly)]
 sealed class AssemblyKSPVersionAttribute : Attribute
 {
-    public AssemblyKSPVersionAttribute (string maxVersion, string minVersion)
+    public AssemblyKSPVersionAttribute (string maxVersion)
     {
         MaxVersion = maxVersion;
-        MinVersion = minVersion;
     }
 
     public string MaxVersion { get; private set; }
-    public string MinVersion { get; private set; }
 }
