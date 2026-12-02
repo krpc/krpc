@@ -136,6 +136,15 @@ namespace KRPC.Test.Server.TCP
         {
             Assert.AreEqual ("Any client", new TCPServer (IPAddress.Parse ("0.0.0.0"), 0).Info);
             Assert.AreEqual ("Local clients only", new TCPServer (IPAddress.Parse ("127.0.0.1"), 0).Info);
+            Assert.AreEqual ("Any client", new TCPServer (IPAddress.Parse ("::"), 0).Info);
+            Assert.AreEqual ("Local clients only", new TCPServer (IPAddress.Parse ("::1"), 0).Info);
+        }
+
+        [Test]
+        public void AddressBracketsAnIPv6Address ()
+        {
+            Assert.AreEqual ("127.0.0.1:50000", new TCPServer (IPAddress.Parse ("127.0.0.1"), 50000).Address);
+            Assert.AreEqual ("[::1]:50000", new TCPServer (IPAddress.Parse ("::1"), 50000).Address);
         }
 
         [Test]

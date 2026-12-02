@@ -47,7 +47,8 @@ Stop a server, then click its "Edit" button to change its settings. Click "Save"
    supports.
 2. **Address**: The address the server listens on. "localhost", the default, accepts connections
    from the same machine only. To accept connections over a network, select one of the machine's
-   addresses, "Any" for all of them, or "Manual" to type one in.
+   addresses, "Any" for all of them, or "Manual" to type one in. A typed address can be IPv4 or
+   IPv6, such as ``::`` for any IPv6 address.
 3. **Port**: The TCP port, 50000 by default for TCP/IP, 50001 for WebSockets and 50003 for HTTP.
    Change it only if another program uses that port.
 4. **Origins**: For WebSockets and HTTP, the web pages on other sites that may connect. See

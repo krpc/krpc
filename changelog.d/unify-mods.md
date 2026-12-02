@@ -17,6 +17,7 @@
   - Start the servers when a game starts, a save loads or a flight reverts, and leave a server
     stopped by hand stopped across scene changes
   - Keep a server's start error in the server window across scene changes
+  - Accept an IPv6 address for a TCP/IP, WebSockets or HTTP server
 
 ## experimental/ksa
 
@@ -29,3 +30,4 @@
     of disabling kRPC
   - Open the server window the first time the game runs with the mod
   - Start the servers once the game loads a system, and again when it loads a save
+  - Accept an IPv6 address for a TCP/IP, WebSockets or HTTP server

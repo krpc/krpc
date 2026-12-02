@@ -78,14 +78,15 @@ namespace KRPC.Server
         }
 
         /// <summary>
-        /// An IP address setting, in dot-decimal notation.
+        /// An IP address setting, IPv4 or IPv6.
         /// </summary>
         public static Setting Address (string key, string defaultValue)
         {
+            // 45 characters is the longest IPv6 address, with an IPv4 tail
             return new Setting (
-                key, "Address", SettingKind.Address, defaultValue, 15,
+                key, "Address", SettingKind.Address, defaultValue, 45,
                 value => IPAddress.TryParse (value, out _),
-                "Invalid IP address. Must be in dot-decimal notation, e.g. \"192.168.1.0\"");
+                "Invalid IP address. Must be an IPv4 address, e.g. \"192.168.1.0\", or an IPv6 address, e.g. \"::1\"");
         }
 
         /// <summary>

@@ -77,7 +77,8 @@ namespace KRPC.Server.TCP
         /// The address and port the server listens on.
         /// </summary>
         public override string Address {
-            get { return ListenAddress + ":" + (Running ? ActualPort : ListenPort); }
+            // An IPv6 address is bracketed
+            get { return new IPEndPoint (ListenAddress, Running ? ActualPort : ListenPort).ToString (); }
         }
 
         /// <summary>
@@ -87,7 +88,7 @@ namespace KRPC.Server.TCP
             get {
                 if (IPAddress.IsLoopback (ListenAddress))
                     return "Local clients only";
-                if (ListenAddress.Equals (IPAddress.Any))
+                if (ListenAddress.Equals (IPAddress.Any) || ListenAddress.Equals (IPAddress.IPv6Any))
                     return "Any client";
                 try {
                     var subnet = NetworkInformation.GetSubnetMask (ListenAddress);
