@@ -876,8 +876,7 @@ version = "1.12.5"
 hold = "the KSP release the mod supports"
 at = [
   { file = "MODULE.bazel", text = "https://github.com/krpc/ksp-lib/raw/main/ksp/ksp-{version}.zip", sha256 = true },
-  'config.bzl: ksp_version_max = "{version}.',
-  'config.bzl: ksp_version_min = "{version}.',
+  'config.bzl: ksp_version = "{version}.',
 ]
 
 [[dep]]

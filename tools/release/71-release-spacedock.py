@@ -30,15 +30,15 @@ def ksp_version():
     """The KSP version the mod is built for, as SpaceDock names it.
 
     SpaceDock names KSP versions by major, minor and patch, so the build
-    number of ksp_version_max in config.bzl is dropped.
+    number of ksp_version in config.bzl is dropped.
     """
     match = re.search(
-        r'^ksp_version_max\s*=\s*"(\d+\.\d+\.\d+)(\.\d+)?"$',
+        r'^ksp_version\s*=\s*"(\d+\.\d+\.\d+)(\.\d+)?"$',
         Path("config.bzl").read_text(),
         re.MULTILINE,
     )
     if match is None:
-        raise lib.ReleaseError("no ksp_version_max found in config.bzl")
+        raise lib.ReleaseError("no ksp_version found in config.bzl")
     return match.group(1)
 
 
