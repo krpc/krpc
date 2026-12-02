@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using KRPC.Utils;
 
 namespace KRPC.UI
@@ -71,7 +70,7 @@ namespace KRPC.UI
         readonly Func<double> clock;
         double refreshed;
 
-        internal InfoModel (Core core) : this (core, StopwatchSeconds ())
+        internal InfoModel (Core core) : this (core, StopwatchExtensions.StartClock ())
         {
         }
 
@@ -110,12 +109,6 @@ namespace KRPC.UI
                 }.AsReadOnly ())
             }.AsReadOnly ();
             Refresh ();
-        }
-
-        static Func<double> StopwatchSeconds ()
-        {
-            var stopwatch = Stopwatch.StartNew ();
-            return () => stopwatch.ElapsedSeconds ();
         }
 
         /// <summary>

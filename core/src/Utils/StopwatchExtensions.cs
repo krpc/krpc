@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 
 namespace KRPC.Utils
@@ -10,6 +11,13 @@ namespace KRPC.Utils
         public static double ElapsedSeconds (this Stopwatch stopwatch)
         {
             return stopwatch.ElapsedTicks * ticksToSeconds;
+        }
+
+        // A clock in seconds since it was made
+        public static Func<double> StartClock ()
+        {
+            var stopwatch = Stopwatch.StartNew ();
+            return () => stopwatch.ElapsedSeconds ();
         }
 
         public static long MicrosecondsToTicks (long microseconds)

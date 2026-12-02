@@ -194,7 +194,7 @@ namespace KRPC
         static void GameStateChanged ()
         {
             Service.GameState.Changed ();
-            lastCount = -1;
+            settle.Reset ();
         }
 
         void OnGameSceneLoadRequested(GameScenes scene)
@@ -336,53 +336,23 @@ namespace KRPC
             GUILayoutExtensions.OnGUI ();
         }
 
-        // The count the game had on the previous update of the pending sweep: the number of
-        // vessels, or in an editor the number of parts in the vessel it has open. -1 means
-        // nothing counted yet
-        static int lastCount = -1;
-
-        // The time, and the number of updates, the count has held its value for
-        static readonly System.Diagnostics.Stopwatch countHeld = new System.Diagnostics.Stopwatch ();
-        static int countHeldUpdates;
-
-        // How long a count of zero holds before it settles, in time and in updates. A load
-        // has not been seen to list zero vessels before its first one, so this is a margin.
-        // The update count keeps a single long frame from settling it
-        const long ZeroCountSettleMilliseconds = 1000;
-        const int ZeroCountSettleUpdates = 10;
+        // Tells when the vessel count, or in an editor the part count, has settled
+        static readonly SettleDetector settle = new SettleDetector ();
 
         /// <summary>
         /// Sweep the object store, once the game has finished building the state it loaded.
         /// </summary>
         /// <remarks>
-        /// The game adds a scene's vessels over several frames, with no event at the end. An
-        /// editor rebuilds its vessel a part at a time in the same way. So the sweep waits
-        /// for the vessel count, or in an editor the part count, to hold. A count of zero
-        /// holds for longer, as a save can have no vessels. The count restarts whenever no
-        /// sweep is due, as an old count can match a new one by chance.
+        /// The sweep waits for the vessel count, or in an editor the part count, to settle.
+        /// The count restarts whenever no sweep is due.
         /// </remarks>
         static void SweepObjectStore ()
         {
             if (HighLogic.CurrentGame == null || sceneLoadRequested) {
-                lastCount = -1;
+                settle.Reset ();
                 return;
             }
-            var count = HighLogic.LoadedSceneIsEditor ? EditorPartCount : VesselCount;
-            if (count < 0) {
-                lastCount = -1;
-                return;
-            }
-            if (count != lastCount) {
-                countHeld.Restart ();
-                countHeldUpdates = 0;
-            }
-            countHeldUpdates++;
-            var settled = count == lastCount &&
-                (count > 0 ||
-                 (countHeld.ElapsedMilliseconds >= ZeroCountSettleMilliseconds &&
-                  countHeldUpdates >= ZeroCountSettleUpdates));
-            lastCount = count;
-            if (settled) {
+            if (settle.Update (HighLogic.LoadedSceneIsEditor ? EditorPartCount : VesselCount)) {
                 Service.GameState.Sweep ();
                 // After the store's sweep, so that objects are classified in a settled state.
                 // A dropped object requests one further sweep, which finds nothing
@@ -414,7 +384,7 @@ namespace KRPC
             if (Service.GameState.SweepPending)
                 SweepObjectStore ();
             else
-                lastCount = -1;
+                settle.Reset ();
             if (core.AnyRunning)
                 core.Update ();
         }

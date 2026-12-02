@@ -140,6 +140,7 @@
     <Compile Include="Utils\NamingTest.cs" />
     <Compile Include="Utils\ReflectionTest.cs" />
     <Compile Include="Utils\SettingsFileTest.cs" />
+    <Compile Include="Utils\SettleDetectorTest.cs" />
     <Compile Include="Utils\TextTest.cs" />
   </ItemGroup>
   <ItemGroup>
