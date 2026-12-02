@@ -352,12 +352,8 @@ namespace KRPC
                 settle.Reset ();
                 return;
             }
-            if (settle.Update (HighLogic.LoadedSceneIsEditor ? EditorPartCount : VesselCount)) {
+            if (settle.Update (HighLogic.LoadedSceneIsEditor ? EditorPartCount : VesselCount))
                 Service.GameState.Sweep ();
-                // After the store's sweep, so that objects are classified in a settled state.
-                // A dropped object requests one further sweep, which finds nothing
-                ClientOwnedState.RemoveDestroyed ();
-            }
         }
 
         // The number of vessels the game lists, or -1 if it is not listing them yet.

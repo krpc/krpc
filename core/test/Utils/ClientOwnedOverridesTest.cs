@@ -93,6 +93,16 @@ namespace KRPC.Test.Utils
         }
 
         [Test]
+        public void TheGameStateSweepReleasesADestroyedObjectsOverride ()
+        {
+            var destroyed = new Thing { Name = "destroyed" };
+            Set (destroyed, true);
+            destroyed.Destroyed = true;
+            GameState.Sweep ();
+            CollectionAssert.AreEqual (new [] { "destroyed" }, released);
+        }
+
+        [Test]
         public void SweepReleasesADisconnectedClientsOverride ()
         {
             var thing = new Thing { Name = "a" };
