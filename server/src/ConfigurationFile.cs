@@ -116,33 +116,61 @@ namespace KRPC
             var assembly = System.Reflection.Assembly.GetExecutingAssembly ().Location;
             file = new SettingsFile (Path.GetDirectoryName (assembly).Replace ('\\', '/') + "/PluginData/settings.cfg");
             Configuration = Configuration.Instance;
-            // Start each setting at its default, so a setting missing from the file, or with a
-            // value that does not parse, keeps it
-            BeforeSave ();
-            // Without settings, as in a new install, start with the default servers
-            if (!Load ()) {
-                foreach (var server in Configuration.DefaultServers ())
-                    Configuration.Servers.Add (server);
-            }
+            LoadAndSave (file.Read (SettingsFile.StartupAttempts));
+        }
+
+        /// <summary>
+        /// The settings file, which holds the errors the server window shows.
+        /// </summary>
+        public SettingsFile SettingsFile {
+            get { return file; }
+        }
+
+        /// <summary>
+        /// Read the file again, in one attempt, after a read that kept it. A file that is read
+        /// has its settings loaded as at startup.
+        /// </summary>
+        public void Retry ()
+        {
+            LoadAndSave (file.Retry ());
+        }
+
+        /// <summary>
+        /// Copy a file that cannot be read to a .bak file, when it can, then save the defaults
+        /// and the default servers.
+        /// </summary>
+        public void UseDefaults ()
+        {
+            file.UseDefaults ();
+            AddDefaultServers ();
             Save ();
         }
 
-        /// <summary>
-        /// Load the settings again while the file is kept. Does nothing before the first load.
-        /// </summary>
-        public static void RetryKeptFile ()
+        // Load the settings, then save them. Without settings, as in a new install, start with
+        // the default servers. A file that cannot be read gives no servers, until the player
+        // answers in the server window
+        void LoadAndSave (string text)
         {
-            if (instance != null && instance.file.Kept)
-                instance.Load ();
+            // Start each setting at its default, so a setting missing from the file, or with a
+            // value that does not parse, keeps it
+            BeforeSave ();
+            if (!Load (text) && file.ReadError == null)
+                AddDefaultServers ();
+            Save ();
+        }
+
+        void AddDefaultServers ()
+        {
+            foreach (var server in Configuration.DefaultServers ())
+                Configuration.Servers.Add (server);
         }
 
         /// <summary>
-        /// Load settings from the file. Returns whether the file held settings. A blank file
-        /// gives the defaults, and is not backed up.
+        /// Load settings from the text of the file, or null for none. Returns whether the file
+        /// held settings. A blank file gives the defaults, and is not backed up.
         /// </summary>
-        bool Load ()
+        bool Load (string text)
         {
-            var text = file.Read ();
             if (text == null)
                 return false;
             ConfigNode node = ConfigNode.Parse (text);

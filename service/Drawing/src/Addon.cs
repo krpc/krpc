@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using KRPC.Service;
 using KRPC.Utils;
 
 namespace KRPC.Drawing
@@ -35,7 +34,7 @@ namespace KRPC.Drawing
 
         internal static void RemoveObject (IDrawable obj)
         {
-            objects.RemoveOwnedByCaller (obj, "Drawing object", x => x.Destroy ());
+            objects.ReleaseOwnedByCaller (obj, "Drawing object");
         }
 
         internal static void AddImage (Image image)
@@ -45,15 +44,12 @@ namespace KRPC.Drawing
 
         internal static void RemoveImage (Image image)
         {
-            images.RemoveOwnedByCaller (image, "Image", x => x.Destroy ());
+            images.ReleaseOwnedByCaller (image, "Image");
         }
 
         internal static void Clear (bool clientOnly)
         {
-            if (clientOnly)
-                objects.Clear (CallContext.Client);
-            else
-                objects.Clear ();
+            objects.Clear (clientOnly);
         }
 
         /// <summary>

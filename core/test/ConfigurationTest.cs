@@ -223,6 +223,18 @@ namespace KRPC.Test
         }
 
         [Test]
+        public void AllowedOriginsTextIsCachedByValue ()
+        {
+            var ws = new KRPC.Server.WebSockets.Protocol ();
+            var any = new Dictionary<string, string> { { "ws_allowed_origins", "*" } };
+            var text = ws.AllowedOriginsText (any);
+            Assert.AreSame (text, ws.AllowedOriginsText (any));
+            var local = ws.AllowedOriginsText (new Dictionary<string, string> { { "ws_allowed_origins", "localhost" } });
+            Assert.AreNotEqual (text, local);
+            Assert.AreEqual (new AllowedOrigins ("localhost").ToString (), local);
+        }
+
+        [Test]
         public void ValuesAndErrors ()
         {
             var tcp = new KRPC.Server.TCP.Protocol ();
@@ -283,6 +295,19 @@ namespace KRPC.Test
             Assert.AreEqual ("Server 2", config.NewServer (new KRPC.Server.WebSockets.Protocol ()).Name);
             config.Servers.Add (config.NewServer (new KRPC.Server.TCP.Protocol ()));
             Assert.AreEqual ("Server 3", config.NewServer (new KRPC.Server.TCP.Protocol ()).Name);
+        }
+
+        [Test]
+        public void NewServerName ()
+        {
+            var config = new Configuration ();
+            Assert.AreEqual ("Server", config.NewServerName ());
+            config.Servers.Add (new Configuration.Server (new KRPC.Server.TCP.Protocol ()) { Name = "Server" });
+            Assert.AreEqual ("Server 2", config.NewServerName ());
+            config.Servers.Add (new Configuration.Server (new KRPC.Server.TCP.Protocol ()) { Name = "Server 3" });
+            Assert.AreEqual ("Server 2", config.NewServerName ());
+            config.Servers.Add (new Configuration.Server (new KRPC.Server.TCP.Protocol ()) { Name = "Server 2" });
+            Assert.AreEqual ("Server 4", config.NewServerName ());
         }
 
         [Test]

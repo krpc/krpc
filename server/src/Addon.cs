@@ -37,8 +37,10 @@ namespace KRPC
             if (core == null) {
                 core = Core.Instance;
                 core.Version = typeof (Addon).Assembly.InformationalVersion ();
-                foreach (var server in ConfigurationFile.Instance.Configuration.CreateServers ())
-                    core.Add (server);
+                // The first use of the instance loads the settings file. A file that cannot be
+                // read gives no servers until the player answers in the server window
+                if (ConfigurationFile.Instance.SettingsFile.ReadError == null)
+                    core.LoadServers ();
             }
 
             Service.CallContext.IsPaused = () => IsPaused;
@@ -55,8 +57,6 @@ namespace KRPC
             if (!ServicesChecker.OK)
                 return;
 
-            // Retry a settings file an earlier load kept, before the settings are read
-            ConfigurationFile.RetryKeptFile ();
             Init ();
             SetGameScene ();
 
@@ -66,7 +66,15 @@ namespace KRPC
 
             InitUI ();
 
-            // Auto-start the servers, if required, after the UI exists to show their errors
+            // After the UI exists to show their errors
+            AutoStartServers ();
+        }
+
+        /// <summary>
+        /// Start the servers, if the settings ask for it.
+        /// </summary>
+        void AutoStartServers ()
+        {
             if (ConfigurationFile.Instance.Configuration.AutoStartServers && core.Servers.Any (server => !server.Running)) {
                 Utils.Logger.WriteLine ("Auto-starting server");
                 foreach (var failure in core.StartAll ())
@@ -112,7 +120,8 @@ namespace KRPC
 
             // Main window
             mainWindow = gameObject.AddComponent<MainWindow> ();
-            mainWindow.Visible = settings.MainWindowVisible;
+            // Open while the settings file cannot be read, to ask the player what to do
+            mainWindow.Visible = settings.MainWindowVisible || ConfigurationFile.Instance.SettingsFile.ReadError != null;
             mainWindow.Position = settings.MainWindowPosition.ToRect ();
             mainWindow.ClientDisconnectDialog = clientDisconnectDialog;
             mainWindow.InfoWindow = infoWindow;
@@ -157,9 +166,10 @@ namespace KRPC
         {
             // Main window events
             mainWindow.OnStartServerPressed += (s, e) => StartServer (e.Server);
-            mainWindow.OnStopServerPressed += (s, e) => {
-                e.Server.Stop ();
-                clientConnectingDialog.Close ();
+            mainWindow.OnStopServerPressed += (s, e) => e.Server.Stop ();
+            mainWindow.OnSettingsLoaded += (s, e) => {
+                core.LoadServers ();
+                AutoStartServers ();
             };
             var settings = ConfigurationFile.Instance.Configuration;
             PersistWindow (mainWindow,
@@ -170,7 +180,7 @@ namespace KRPC
                 position => settings.InfoWindowPosition = position);
 
             // Server events
-            core.OnClientRequestingConnection += clientConnectingDialog.OnClientRequestingConnection;
+            core.OnClientRequestingConnection += clientConnectingDialog.Prompt.OnClientRequestingConnection;
 
             // KSP events
             IsPaused = false;
@@ -341,7 +351,7 @@ namespace KRPC
 
             core.OnServerStarted -= OnServerStartedOrStopped;
             core.OnServerStopped -= OnServerStartedOrStopped;
-            core.OnClientRequestingConnection -= clientConnectingDialog.OnClientRequestingConnection;
+            core.OnClientRequestingConnection -= clientConnectingDialog.Prompt.OnClientRequestingConnection;
 
             // Destroy the UI
             if (applauncherButton != null)

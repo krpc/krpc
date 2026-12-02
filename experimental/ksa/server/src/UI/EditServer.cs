@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KRPC.Server;
-using KRPC.Server.TCP;
-using KSA;
 
 namespace KRPC.KSA.UI
 {
@@ -15,30 +13,23 @@ namespace KRPC.KSA.UI
         static readonly IList<ProtocolDescriptor> Protocols = Configuration.Protocols;
         static readonly string [] ProtocolNames = Protocols.Select (x => x.DisplayName).ToArray ();
 
-        readonly Guid id;
-        readonly AddressChoices addressChoices = new AddressChoices ();
-        ProtocolDescriptor protocol;
-        string name;
-        // The keys of the address settings entered by hand
-        readonly HashSet<string> manualAddresses = new HashSet<string> ();
-        readonly Dictionary<string, string> settings;
+        readonly ServerEdit edit;
 
         public EditServer (Configuration.Server server)
         {
-            id = server.Id;
-            name = server.Name;
-            protocol = server.Descriptor;
-            settings = new Dictionary<string, string> (server.Settings);
+            edit = new ServerEdit (server);
         }
 
         public void Draw ()
         {
+            var name = edit.Name;
             ConsoleWindow.DrawTextRow ("Name", "name", ref name, false, false);
-            var selected = Protocols.IndexOf (protocol);
+            edit.Name = name;
+            var selected = Protocols.IndexOf (edit.Protocol);
             if (ConsoleWindow.DrawComboRow ("Protocol", "protocol", ProtocolNames, ref selected))
-                protocol = Protocols [selected];
-            foreach (var setting in protocol.Settings) {
-                var value = settings.GetValueOrDefault (setting.Key, setting.Default);
+                edit.Protocol = Protocols [selected];
+            foreach (var setting in edit.Protocol.Settings) {
+                var value = edit.Value (setting);
                 switch (setting.Kind) {
                 case SettingKind.Address:
                     value = DrawAddress (setting, value);
@@ -52,22 +43,17 @@ namespace KRPC.KSA.UI
                     ConsoleWindow.DrawTextRow (setting.Label, setting.Key, ref value, !setting.IsValid (value), setting.Kind == SettingKind.Integer);
                     break;
                 }
-                settings [setting.Key] = value;
+                edit.SetValue (setting, value);
             }
         }
 
         string DrawAddress (Setting setting, string address)
         {
-            var selected = manualAddresses.Contains (setting.Key) ? addressChoices.Manual : addressChoices.IndexOf (address);
-            var changed = ConsoleWindow.DrawComboRow (setting.Label, setting.Key, addressChoices.Names, ref selected);
-            var listed = addressChoices.Address (selected);
-            if (listed == null) {
-                manualAddresses.Add (setting.Key);
-                ConsoleWindow.DrawTextRow ("Manual " + setting.Label.ToLowerInvariant (), "manual_" + setting.Key, ref address, !setting.IsValid (address), false);
-            } else if (changed) {
-                manualAddresses.Remove (setting.Key);
-                address = listed;
-            }
+            var selected = edit.SelectedAddress (setting);
+            ConsoleWindow.DrawComboRow (setting.Label, setting.Key, edit.AddressChoices.Names, ref selected);
+            if (!edit.SelectAddress (setting, selected))
+                return edit.Value (setting);
+            ConsoleWindow.DrawTextRow ("Manual " + setting.Label.ToLowerInvariant (), "manual_" + setting.Key, ref address, !setting.IsValid (address), false);
             return address;
         }
 
@@ -76,17 +62,11 @@ namespace KRPC.KSA.UI
         /// </summary>
         public Configuration.Server Save (IList<string> errors)
         {
+            var server = edit.Save (out var settingErrors);
             errors.Clear ();
-            foreach (var error in protocol.Errors (settings))
+            foreach (var error in settingErrors)
                 errors.Add (error);
-            if (errors.Count > 0)
-                return null;
-            return new Configuration.Server {
-                Id = id,
-                Protocol = protocol.Id,
-                Name = name,
-                Settings = protocol.Values (settings)
-            };
+            return server;
         }
     }
 }

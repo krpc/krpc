@@ -6,6 +6,7 @@ using Brutal.ImGuiApi;
 using Brutal.Numerics;
 using HarmonyLib;
 using KSA;
+using Accessor = KRPC.Utils.Accessor;
 using Logger = KRPC.Utils.Logger;
 
 namespace KRPC.KSA.UI
@@ -16,10 +17,12 @@ namespace KRPC.KSA.UI
     /// </summary>
     abstract class ConsoleWindow : ImGuiWindow, IStaticWindow
     {
+        static MethodInfo computeSafeWindowSizeMethod;
+        static MethodInfo computeCenteredWindowPositionMethod;
         static Func<ImGuiWindow, float2> computeSafeWindowSize;
         static Func<float2, float2> computeCenteredWindowPosition;
-        static FieldInfo windowPos;
-        static FieldInfo windowSize;
+        static Func<float2> windowPos;
+        static Func<float2> windowSize;
         readonly Tuple<float, float, float, float> savedRect;
 
         /// <summary>
@@ -45,9 +48,15 @@ namespace KRPC.KSA.UI
         {
             // The game's console style records the window it is drawing
             if (windowPos != null) {
-                var pos = (float2)windowPos.GetValue (null);
-                var size = (float2)windowSize.GetValue (null);
-                Rect = Tuple.Create (MathF.Round (pos.X), MathF.Round (pos.Y), MathF.Round (size.X), MathF.Round (size.Y));
+                var pos = windowPos ();
+                var size = windowSize ();
+                var x = MathF.Round (pos.X);
+                var y = MathF.Round (pos.Y);
+                var width = MathF.Round (size.X);
+                var height = MathF.Round (size.Y);
+                // A new rectangle only on a change, as this runs every frame
+                if (x != Rect.Item1 || y != Rect.Item2 || width != Rect.Item3 || height != Rect.Item4)
+                    Rect = Tuple.Create (x, y, width, height);
             }
             DrawWindow (viewport);
         }
@@ -65,13 +74,13 @@ namespace KRPC.KSA.UI
         /// </remarks>
         public static void Patch (Harmony harmony)
         {
-            var compute = Addon.Required (typeof (ImGuiWindow), "ComputeSafeWindowSize");
-            var center = Addon.Required (typeof (ImGuiWindow), "ComputeCenteredWindowPosition");
+            computeSafeWindowSizeMethod = Addon.Required (typeof (ImGuiWindow), "ComputeSafeWindowSize");
+            computeCenteredWindowPositionMethod = Addon.Required (typeof (ImGuiWindow), "ComputeCenteredWindowPosition");
             var draw = Addon.Required (typeof (ImGuiWindow), "OnDrawUiConsole");
-            computeSafeWindowSize = AccessTools.MethodDelegate<Func<ImGuiWindow, float2>> (compute);
-            computeCenteredWindowPosition = AccessTools.MethodDelegate<Func<float2, float2>> (center);
-            windowPos = AccessTools.Field (typeof (ConsoleStyle), "_windowPos");
-            windowSize = AccessTools.Field (typeof (ConsoleStyle), "_windowSize");
+            computeSafeWindowSize = AccessTools.MethodDelegate<Func<ImGuiWindow, float2>> (computeSafeWindowSizeMethod);
+            computeCenteredWindowPosition = AccessTools.MethodDelegate<Func<float2, float2>> (computeCenteredWindowPositionMethod);
+            windowPos = Accessor.StaticGetter<float2> (typeof (ConsoleStyle), "_windowPos");
+            windowSize = Accessor.StaticGetter<float2> (typeof (ConsoleStyle), "_windowSize");
             if (windowPos == null || windowSize == null) {
                 Logger.WriteLine ("ConsoleStyle window fields not found, kRPC window positions are not saved", Logger.Severity.Error);
                 windowPos = null;
@@ -81,17 +90,15 @@ namespace KRPC.KSA.UI
 
         static IEnumerable<CodeInstruction> Transpiler (IEnumerable<CodeInstruction> instructions)
         {
-            var compute = AccessTools.Method (typeof (ImGuiWindow), "ComputeSafeWindowSize");
-            var center = AccessTools.Method (typeof (ImGuiWindow), "ComputeCenteredWindowPosition");
             var result = new List<CodeInstruction> ();
             var computed = false;
             var centered = false;
             foreach (var instruction in instructions) {
-                if (instruction.Calls (compute)) {
+                if (instruction.Calls (computeSafeWindowSizeMethod)) {
                     instruction.opcode = OpCodes.Call;
                     instruction.operand = AccessTools.Method (typeof (ConsoleWindow), nameof (ComputeSafeWindowSize));
                     computed = true;
-                } else if (instruction.Calls (center)) {
+                } else if (instruction.Calls (computeCenteredWindowPositionMethod)) {
                     // The size is on the stack, and the window is passed after it
                     result.Add (new CodeInstruction (OpCodes.Ldarg_0));
                     instruction.operand = AccessTools.Method (typeof (ConsoleWindow), nameof (ComputeWindowPosition));
@@ -128,7 +135,7 @@ namespace KRPC.KSA.UI
         /// Draw a labeled text field that takes every edit, and marks a value that cannot be
         /// saved. <c>ConsoleWidgets.TextLine</c> takes an edit only when Enter is pressed.
         /// </summary>
-        internal static bool DrawTextRow (string label, string id, ref string text, bool invalid, bool number = false)
+        internal static bool DrawTextRow (string label, string id, ref string text, bool invalid, bool number)
         {
             ConsoleWidgets.BeginRow (label);
             if (invalid)

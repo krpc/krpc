@@ -29,8 +29,13 @@ namespace KRPC.UI
         public event EventHandler<ServerEventArgs> OnStartServerPressed;
         public event EventHandler<ServerEventArgs> OnStopServerPressed;
 
+        /// <summary>
+        /// Raised when the player's answer to a settings file that cannot be read loads the
+        /// settings, so that the servers can be added.
+        /// </summary>
+        public event EventHandler OnSettingsLoaded;
+
         readonly IDictionary<Guid, EditServer> editServers = new Dictionary<Guid, EditServer> ();
-        readonly Dictionary<string, string> allowedOriginsTexts = new Dictionary<string, string> ();
 
         bool Resized { get; set; }
 
@@ -93,6 +98,8 @@ namespace KRPC.UI
         const string debugLoggingText = "Debug logging";
         const string showInfoWindowText = "Show info";
         const string showProblemsWindowText = "Show problems";
+        const string retryReadSettingsText = "Retry";
+        const string useDefaultSettingsText = "Use defaults";
 
         protected override void Init ()
         {
@@ -159,8 +166,7 @@ namespace KRPC.UI
             collapseContent = new GUIContent (icons.ButtonCollapse, "Collapse");
             disconnectClientContent = new GUIContent (icons.ButtonDisconnectClient, "Disconnect client");
 
-            ShowRateSettings ();
-            tickHoldTimeout = config.Configuration.TickHoldTimeout.ToString (CultureInfo.CurrentCulture);
+            ShowLoadedSettings ();
         }
 
         protected override void Draw (bool needRescale)
@@ -186,7 +192,50 @@ namespace KRPC.UI
 
             rows = 0;
             GUILayout.BeginVertical();
+            var file = config.SettingsFile;
+            if (file.SaveError != null)
+                DrawError (file.SaveError);
+            if (file.ReadError != null)
+                DrawUnreadSettings (file);
+            else
+                DrawServers ();
+            GUILayout.EndVertical();
 
+            // The window grows to fit its content, but only shrinks when its height is reset
+            if (rows < previousRows)
+                Resized = true;
+            previousRows = rows;
+
+            GUI.DragWindow ();
+        }
+
+        // In place of the servers while the settings file cannot be read
+        void DrawUnreadSettings (SettingsFile file)
+        {
+            var retrying = file.Retrying;
+            if (!retrying)
+                DrawError (file.ReadError);
+            GUI.enabled = !retrying;
+            GUILayout.BeginHorizontal ();
+            var retry = GUILayout.Button (retryReadSettingsText, buttonStyle);
+            var useDefaults = GUILayout.Button (useDefaultSettingsText, buttonStyle);
+            GUILayout.EndHorizontal ();
+            GUI.enabled = true;
+            if (!retry && !useDefaults)
+                return;
+            Resized = true;
+            if (retry)
+                config.Retry ();
+            else
+                config.UseDefaults ();
+            if (file.ReadError == null) {
+                ShowLoadedSettings ();
+                OnSettingsLoaded?.Invoke (this, EventArgs.Empty);
+            }
+        }
+
+        void DrawServers ()
+        {
             DrawStartServer();
             GUILayoutExtensions.Separator(separatorStyle);
 
@@ -207,14 +256,6 @@ namespace KRPC.UI
             DrawAdvancedServerOptions();
             DrawShowInfoWindow();
             DrawShowProblemsWindow();
-            GUILayout.EndVertical();
-
-            // The window grows to fit its content, but only shrinks when its height is reset
-            if (rows < previousRows)
-                Resized = true;
-            previousRows = rows;
-
-            GUI.DragWindow ();
         }
 
         void DrawStartServer()
@@ -247,7 +288,7 @@ namespace KRPC.UI
                 DrawServerInfoRow (protocolText, protocol.DisplayName);
                 DrawServerInfoRow (addressText, server.Address);
                 if (protocol.AllowedOriginsKey != null)
-                    DrawServerInfoRow (originsText, AllowedOriginsText (server, protocol));
+                    DrawServerInfoRow (originsText, protocol.AllowedOriginsText (config.Configuration.GetServer (server.Id).Settings));
                 DrawServerInfoLines (server.Info);
                 if (listsClients)
                     DrawClients (server);
@@ -378,20 +419,6 @@ namespace KRPC.UI
         {
             GUILayout.Label (error, errorLabelStyle);
             rows++;
-        }
-
-        // The origins a server allows, from its saved settings. The text is cached by
-        // protocol and setting, as the window is drawn every frame.
-        string AllowedOriginsText (KRPC.Server.Server server, ProtocolDescriptor protocol)
-        {
-            var settings = config.Configuration.GetServer (server.Id).Settings;
-            var key = server.Protocol + ":" + protocol.Value (settings, protocol.AllowedOriginsKey);
-            string text;
-            if (!allowedOriginsTexts.TryGetValue (key, out text)) {
-                text = protocol.AllowedOriginsText (settings);
-                allowedOriginsTexts [key] = text;
-            }
-            return text;
         }
 
         // Draw a name/value row with an aligned name column, for the server details
@@ -551,6 +578,13 @@ namespace KRPC.UI
                 ShowRateSettings ();
             }
             GUILayout.EndHorizontal ();
+        }
+
+        // Set the text of the settings' fields from the configuration, as loaded
+        void ShowLoadedSettings ()
+        {
+            ShowRateSettings ();
+            tickHoldTimeout = config.Configuration.TickHoldTimeout.ToString (CultureInfo.CurrentCulture);
         }
 
         /// <summary>

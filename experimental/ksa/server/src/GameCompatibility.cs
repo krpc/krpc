@@ -20,14 +20,14 @@ namespace KRPC.KSA
         /// <summary>
         /// The KSA version the mod was built against.
         /// </summary>
-        public static Version BuiltFor {
+        internal static Version BuiltFor {
             get { return typeof (GameCompatibility).Assembly.GetReferencedAssemblies ().First (x => x.Name == "KSA").Version; }
         }
 
         /// <summary>
         /// The version of the running game.
         /// </summary>
-        public static Version Running {
+        internal static Version Running {
             get { return typeof (Universe).Assembly.GetName ().Version; }
         }
 
@@ -57,7 +57,7 @@ namespace KRPC.KSA
         /// <summary>
         /// Record a game patch that failed to apply, and log the RPCs that need it.
         /// </summary>
-        public static void PatchFailed (string patch, string error, params string [] rpcs)
+        internal static void PatchFailed (string patch, string error, params string [] rpcs)
         {
             Logger.WriteLine ("Failed to patch " + patch + ", needed by " + string.Join (", ", rpcs) + ": " + error, Logger.Severity.Error);
             foreach (var rpc in rpcs)

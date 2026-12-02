@@ -77,6 +77,7 @@
     <Compile Include="Server\ClientEventArgs.cs" />
     <Compile Include="Server\ClientLabel.cs" />
     <Compile Include="Server\ClientRequestingConnectionEventArgs.cs" />
+    <Compile Include="Server\ConnectionPrompt.cs" />
     <Compile Include="Server\DisconnectReason.cs" />
     <Compile Include="Server\IClient.cs" />
     <Compile Include="Server\IReaderThreadStream.cs" />
@@ -92,6 +93,7 @@
     <Compile Include="Server\Message\Stream.cs" />
     <Compile Include="Server\ProtocolDescriptor.cs" />
     <Compile Include="Server\ReceiveBuffer.cs" />
+    <Compile Include="Server\ServerEdit.cs" />
     <Compile Include="Server\Setting.cs" />
     <Compile Include="Server\SettingKind.cs" />
     <Compile Include="Server\ProtocolBuffers\EncodeBuffers.cs" />
@@ -267,11 +269,15 @@
     <Compile Include="Service\YieldException.cs" />
     <Compile Include="Utils\Accessor.cs" />
     <Compile Include="Utils\AssemblyExtensions.cs" />
+    <Compile Include="Utils\ClientConnections.cs" />
+    <Compile Include="Utils\ClientOwnedObjects.cs" />
+    <Compile Include="Utils\ClientOwnedState.cs" />
     <Compile Include="Utils\DictionaryExtensions.cs" />
     <Compile Include="Utils\Equatable.cs" />
     <Compile Include="Utils\ExponentialMovingAverage.cs" />
     <Compile Include="Utils\GameObjectState.cs" />
     <Compile Include="Utils\Hash.cs" />
+    <Compile Include="Utils\IClientOwnedCollection.cs" />
     <Compile Include="Utils\IGameObjectState.cs" />
     <Compile Include="Utils\Logger.cs" />
     <Compile Include="Utils\Naming.cs" />

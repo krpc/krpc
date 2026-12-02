@@ -22,24 +22,22 @@ namespace KRPC.KSA
     {
         readonly SettingsFile file;
 
-        public ConfigurationFile (string path)
+        public ConfigurationFile ()
         {
-            file = new SettingsFile (path);
-            // Defaults that differ from the core's, for a game with no other way to start the server
-            Configuration.AutoStartServers = true;
-            Configuration.AutoAcceptConnections = true;
+            file = new SettingsFile (Path.Combine (global::KSA.Constants.DocumentsFolderPath, "kRPC", "settings.toml"));
+            // The window starts hidden, and opens from StarMap's Mods menu
             Configuration.MainWindowVisible = false;
-        }
-
-        /// <summary>
-        /// The settings file in the game's user folder.
-        /// </summary>
-        public static string DefaultPath {
-            get { return Path.Combine (global::KSA.Constants.DocumentsFolderPath, "kRPC", "settings.toml"); }
         }
 
         public Configuration Configuration {
             get { return Configuration.Instance; }
+        }
+
+        /// <summary>
+        /// The settings file, which holds the errors the server window shows.
+        /// </summary>
+        public SettingsFile SettingsFile {
+            get { return file; }
         }
 
         /// <summary>
@@ -48,38 +46,61 @@ namespace KRPC.KSA
         public string IgnoredGameVersion { get; set; }
 
         /// <summary>
-        /// Load the settings, then save them. A missing file, or one that does not parse, gives
-        /// the defaults. A setting or server that does not parse takes its default, or is left
-        /// out. Saving writes the settings in use over the file. A file that does not parse is
-        /// first copied to settings.toml.bak. A file that could not be read is kept, and the
-        /// settings are not saved until the next load.
+        /// Load the settings, then save them. A missing or blank file, or one that does not
+        /// parse, gives the defaults and the default servers. A setting or server that does not
+        /// parse takes its default, or is left out. A file that cannot be read is tried
+        /// again, one second apart, then gives no servers, until the player answers in the
+        /// server window.
         /// </summary>
         public void Load ()
+        {
+            Load (Parse (file.Read (SettingsFile.StartupAttempts)));
+        }
+
+        /// <summary>
+        /// Read the file again, in one attempt, after a read that kept it. A file that is read
+        /// has its settings loaded as at startup.
+        /// </summary>
+        public void Retry ()
+        {
+            Load (Parse (file.Retry ()));
+        }
+
+        /// <summary>
+        /// Copy a file that cannot be read to a .bak file, when it can, then save the defaults
+        /// and the default servers.
+        /// </summary>
+        public void UseDefaults ()
+        {
+            file.UseDefaults ();
+            Load (null);
+        }
+
+        void Load (TomlDocument document)
         {
             var config = Configuration;
             config.Servers.Clear ();
             config.ExpandedServers.Clear ();
-            var document = Read ();
-            if (document != null)
-                Load (document);
-            if (config.Servers.Count == 0) {
+            if (document != null) {
+                LoadSettings (document);
+                LoadExpandedServers (document);
+            } else if (file.ReadError == null) {
                 foreach (var server in Configuration.DefaultServers ())
                     config.Servers.Add (server);
             }
-            if (document != null)
-                LoadExpandedServers (document);
             Save ();
         }
 
-        // The settings document, or null for the defaults
-        TomlDocument Read ()
+        // The settings document of the file's text, or null for the defaults
+        TomlDocument Parse (string text)
         {
-            var text = file.Read ();
             if (text == null) {
                 if (!file.Kept)
                     Logger.WriteLine ("No settings file at " + file.Path + ", creating one with the defaults");
                 return null;
             }
+            if (text.Trim ().Length == 0)
+                return null;
             try {
                 return new TomlParser ().Parse (text);
             } catch (TomlException) {
@@ -88,7 +109,7 @@ namespace KRPC.KSA
             }
         }
 
-        void Load (TomlDocument document)
+        void LoadSettings (TomlDocument document)
         {
             var config = Configuration;
             config.AutoStartServers = GetBoolean (document, "auto_start", config.AutoStartServers);
@@ -119,7 +140,7 @@ namespace KRPC.KSA
             }
             // After the named servers, so a new name is clear of every one of them
             foreach (var server in config.Servers.Where (x => x.Name == null))
-                server.Name = NewServerName (config);
+                server.Name = config.NewServerName ();
         }
 
         // After the servers, as an id that names no server is left out
@@ -185,16 +206,6 @@ namespace KRPC.KSA
                     Logger.WriteLine ("The setting " + entry.Key + " of server " + (server.Name ?? server.Id.ToString ()) + " in the settings file is not valid, leaving it out", Logger.Severity.Warning);
             }
             return server;
-        }
-
-        // The name of a new server, as Configuration.NewServer gives: "Server", numbered when a
-        // server already has that name
-        static string NewServerName (Configuration config)
-        {
-            var name = "Server";
-            for (var i = 2; config.Servers.Any (x => x.Name == name); i++)
-                name = "Server " + i.ToString (CultureInfo.InvariantCulture);
-            return name;
         }
 
         public void Save ()

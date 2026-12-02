@@ -54,9 +54,11 @@
     <Compile Include="UpdateFailureTest.cs" />
     <Compile Include="UpdateEventsTest.cs" />
     <Compile Include="Server\ClientRequestingConnectionArgsTest.cs" />
+    <Compile Include="Server\ConnectionPromptTest.cs" />
     <Compile Include="Server\Delimited\ServerTest.cs" />
     <Compile Include="Server\AllowedOriginsTest.cs" />
     <Compile Include="Server\CallQueueTest.cs" />
+    <Compile Include="Server\ServerEditTest.cs" />
     <Compile Include="Server\HTTP\CodecTest.cs" />
     <Compile Include="Server\HTTP\JsonTest.cs" />
     <Compile Include="Server\HTTP\RoutesTest.cs" />
@@ -124,6 +126,7 @@
     <Compile Include="Service\TypeUtilsTest.cs" />
     <Compile Include="TestingTools.cs" />
     <Compile Include="Utils\AccessorTest.cs" />
+    <Compile Include="Utils\ClientOwnedObjectsTest.cs" />
     <Compile Include="Utils\DictionaryExtensionsTest.cs" />
     <Compile Include="Utils\EquatableTest.cs" />
     <Compile Include="Utils\HashTest.cs" />

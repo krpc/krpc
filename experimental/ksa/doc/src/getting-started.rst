@@ -63,6 +63,10 @@ The window saves its settings to ``<Documents>/My Games/Kitten Space Agency/kRPC
 beside the game's own settings. They apply to every save, and are kept when you update the mod.
 Delete the file to restore the default settings.
 
+When the file cannot be read, such as while a file sync client holds it open, the server window
+opens in place of starting the servers. **Retry** reads the file again, and **Use defaults**
+copies it to ``settings.toml.bak``, when it can, and replaces it with the default settings.
+
 The Python Client
 -----------------
 

@@ -160,12 +160,10 @@ namespace KRPC.KSA.Grpc
             var call = new ProcedureCall (procedure);
             for (int i = 0; i < procedure.Parameters.Count; i++) {
                 var parameter = procedure.Parameters [i];
-                if (!fields.TryGetValue (i + 1, out var raws)) {
-                    // The server core fills in the default value of an argument left out
-                    if (parameter.HasDefaultValue)
-                        continue;
-                    raws = null;
-                }
+                var raws = Field (fields, i + 1);
+                // The server core fills in the default value of an argument left out
+                if (raws == null && parameter.HasDefaultValue)
+                    continue;
                 call.Arguments.Add (new Argument ((uint)i, Decode (parameter.Spec, raws)));
             }
             var request = new Request ();
@@ -380,7 +378,7 @@ namespace KRPC.KSA.Grpc
                 return DecodeDictionary (spec, raws);
             }
             if (raws == null || raws.Count == 0) {
-                if (spec.Nullable && spec.Kind != TypeKind.Tuple)
+                if (spec.Nullable)
                     return null;
                 return DecodeElement (spec, Default (spec));
             }

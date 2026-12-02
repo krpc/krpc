@@ -28,7 +28,6 @@ csharp_library(
         "@ksa//:Brutal",
         "@ksa//:KSA",
         "@ksa//:Tomlet",
-        "@paket.main//google.protobuf",
         "@paket.main//lib.harmony",
         "@paket.main//starmap.api",
         "@paket.main//system.io.ports",

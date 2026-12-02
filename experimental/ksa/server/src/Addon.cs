@@ -37,7 +37,7 @@ namespace KRPC.KSA
         readonly IModMenuService menu;
         Core core;
         ConfigurationFile config;
-        ClientRequestingConnectionEventArgs connectionRequest;
+        ConnectionPrompt connectionPrompt;
         // Whether the server was updated before the solver step of the current frame
         bool updatedThisFrame;
         double unpausedSpeed = 1.0;
@@ -66,14 +66,14 @@ namespace KRPC.KSA
             LoadServiceAssemblies ();
 
             core = Core.Instance;
+            // Before anything that can throw, as the frame hooks update it once core is set
+            connectionPrompt = new ConnectionPrompt (OpenConnectionPrompt, CloseConnectionPrompt, () => config.Save ());
             core.Version = typeof (Addon).Assembly.InformationalVersion ();
-            // The protocols give the default settings, so they come before the file
             Configuration.RegisterProtocols ();
-            config = new ConfigurationFile (ConfigurationFile.DefaultPath);
+            config = new ConfigurationFile ();
             config.Load ();
-            foreach (var server in config.Configuration.CreateServers ())
-                core.Add (server);
-            core.OnClientRequestingConnection += OnClientRequestingConnection;
+            core.LoadServers ();
+            core.OnClientRequestingConnection += connectionPrompt.OnClientRequestingConnection;
 
             CallContext.GameScene = GameScene.None;
             CallContext.IsPaused = Universe.IsPaused;
@@ -106,12 +106,27 @@ namespace KRPC.KSA
 
             TryPatch ("ImGuiWindow.OnDrawUiConsole", "kRPC windows open at the game's size", () => ConsoleWindow.Patch (harmony));
 
-            if (config.Configuration.AutoStartServers) {
+            AutoStartServers ();
+            CheckGameVersion ();
+        }
+
+        void AutoStartServers ()
+        {
+            // A settings file that cannot be read gives no servers
+            if (config.Configuration.AutoStartServers && core.Servers.Count > 0) {
                 Logger.WriteLine ("Auto-starting server");
                 StartAllServers ();
             }
+        }
 
-            CheckGameVersion ();
+        /// <summary>
+        /// Add the servers, as at startup, once the player's answer to a settings file that
+        /// cannot be read loads the settings.
+        /// </summary>
+        internal void OnSettingsLoaded ()
+        {
+            core.LoadServers ();
+            AutoStartServers ();
         }
 
         /// <summary>
@@ -147,16 +162,9 @@ namespace KRPC.KSA
         }
 
         /// <summary>
-        /// The server.
-        /// </summary>
-        internal Core Core {
-            get { return core; }
-        }
-
-        /// <summary>
         /// The kRPC window, created on the first UI frame.
         /// </summary>
-        internal MainWindow MainWindow { get; private set; }
+        MainWindow MainWindow { get; set; }
 
         /// <summary>
         /// Errors from the last start of each server or save of its settings, by server id.
@@ -168,11 +176,7 @@ namespace KRPC.KSA
         /// </summary>
         internal List<string> ServerErrors (Guid id)
         {
-            if (!Errors.TryGetValue (id, out var errors)) {
-                errors = new List<string> ();
-                Errors [id] = errors;
-            }
-            return errors;
+            return Errors.GetOrAdd (id, _ => new List<string> ());
         }
 
 
@@ -199,6 +203,9 @@ namespace KRPC.KSA
             if (MainWindow == null) {
                 InfoWindow = new InfoWindow (core, c.InfoWindowVisible, c.InfoWindowPosition);
                 MainWindow = new MainWindow (this, core, config);
+                // Open while the settings file cannot be read, to ask the player what to do
+                if (config.SettingsFile.ReadError != null)
+                    MainWindow.SetShown (true);
                 if (showCompatibilityWarning) {
                     try {
                         ShowCompatibilityPopup ();
@@ -235,16 +242,6 @@ namespace KRPC.KSA
         }
 
         /// <summary>
-        /// Stop a server.
-        /// </summary>
-        internal void StopServer (Server.Server server)
-        {
-            server.Stop ();
-            if (!core.AnyRunning)
-                CloseConnectionRequest ();
-        }
-
-        /// <summary>
         /// Start every server that is not running.
         /// </summary>
         internal void StartAllServers ()
@@ -259,10 +256,8 @@ namespace KRPC.KSA
         /// </summary>
         internal void StopAllServers ()
         {
-            foreach (var server in core.Servers) {
-                if (server.Running)
-                    StopServer (server);
-            }
+            Errors.Clear ();
+            core.StopAll ();
         }
 
         /// <summary>
@@ -295,20 +290,28 @@ namespace KRPC.KSA
             updatedThisFrame = false;
             // The frame's length runs from the end of the previous frame, as the server updates
             // at the solver step or here
-            if (core != null)
+            if (core != null) {
                 core.EndFrame ();
+                connectionPrompt.Update ();
+            }
+            // Every frame, so that a disconnected client's objects go while the game is
+            // paused or no server runs
+            ClientOwnedState.Sweep ();
             Utils.AfterFrame.RunAll ();
         }
 
         /// <summary>
-        /// Stop the server.
+        /// Stop the server, and close the connection prompt.
         /// </summary>
         [StarMapUnload]
         public void OnUnload ()
         {
             harmony.UnpatchAll (harmony.Id);
-            if (core != null)
+            if (core != null) {
                 core.StopAll ();
+                // The stop disconnects a client waiting for the player's answer
+                connectionPrompt.Update ();
+            }
         }
 
         /// <summary>
@@ -346,8 +349,6 @@ namespace KRPC.KSA
         /// </summary>
         internal static MethodInfo Required (Type type, string name)
         {
-            if (type == null)
-                throw new TypeLoadException ("Type not found for " + name);
             return AccessTools.Method (type, name) ?? throw new MissingMethodException (type.FullName, name);
         }
 
@@ -428,47 +429,21 @@ namespace KRPC.KSA
             }
         }
 
-        void OnClientRequestingConnection (object sender, ClientRequestingConnectionEventArgs e)
+        void OpenConnectionPrompt (IClient client)
         {
-            // The core raises the event on every update until the request is answered. The
-            // player answers the stored request, and the answer is passed on to the next event
-            // Another client waits for the stored request, unless that request was answered
-            // for a client that has since gone
-            if (connectionRequest != null && connectionRequest.Client != e.Client) {
-                if (connectionRequest.Request.StillPending)
-                    return;
-                connectionRequest = null;
-            }
-            if (connectionRequest == null) {
-                Logger.WriteLine ("Asking the player to allow or deny a client connection (" + e.Client.Address + ")");
-                connectionRequest = e;
-                var request = e.Request;
-                var name = e.Client.Name;
-                connectingPrompt = new PromptPopup (
-                    (name.Length == 0 ? "A client" : "'" + name + "'") + " is attempting to connect from " + e.Client.Address,
-                    new [] {
-                        new KeyValuePair<string, Action> ("Allow", request.Allow),
-                        new KeyValuePair<string, Action> ("Allow (don't ask again)", () => {
-                            config.Configuration.AutoAcceptConnections = true;
-                            config.Save ();
-                            request.Allow ();
-                        }),
-                        new KeyValuePair<string, Action> ("Deny", request.Deny)
-                    });
-            } else if (!connectionRequest.Request.StillPending) {
-                if (connectionRequest.Request.ShouldAllow)
-                    e.Request.Allow ();
-                else
-                    e.Request.Deny ();
-                CloseConnectionRequest ();
-            }
+            var name = client.Name;
+            connectingPrompt = new PromptPopup (
+                (name.Length == 0 ? "A client" : "'" + name + "'") + " is attempting to connect from " + client.Address,
+                new [] {
+                    new KeyValuePair<string, Action> ("Allow", connectionPrompt.Allow),
+                    new KeyValuePair<string, Action> ("Allow (don't ask again)", connectionPrompt.AllowAlways),
+                    new KeyValuePair<string, Action> ("Deny", connectionPrompt.Deny)
+                });
         }
 
-        void CloseConnectionRequest ()
+        void CloseConnectionPrompt ()
         {
-            connectionRequest = null;
-            if (connectingPrompt != null)
-                connectingPrompt.Active = false;
+            connectingPrompt.Active = false;
             connectingPrompt = null;
         }
 
@@ -491,20 +466,15 @@ namespace KRPC.KSA
         /// </summary>
         void ResolveSerialPortsNative ()
         {
-            string os, extension;
-            if (OperatingSystem.IsLinux ()) {
-                os = "linux";
-                extension = ".so";
-            } else if (OperatingSystem.IsMacOS ()) {
-                os = "osx";
-                extension = ".dylib";
-            } else {
-                // System.IO.Ports calls the Windows API directly
+            // System.IO.Ports calls the Windows API directly
+            if (OperatingSystem.IsWindows ())
                 return;
-            }
+            var rid = RuntimeFolder ();
+            if (rid == null)
+                return;
+            var extension = OperatingSystem.IsMacOS () ? ".dylib" : ".so";
             // A platform the mod carries no library for has no folder, and falls through to the
             // default probing
-            var rid = os + "-" + RuntimeInformation.ProcessArchitecture.ToString ().ToLowerInvariant ();
             var context = AssemblyLoadContext.GetLoadContext (typeof (System.IO.Ports.SerialPort).Assembly);
             context.ResolvingUnmanagedDll += (assembly, name) => {
                 if (name != "libSystem.IO.Ports.Native")
@@ -512,6 +482,24 @@ namespace KRPC.KSA
                 var path = Path.Combine (modDirectory, "runtimes", rid, "native", name + extension);
                 return NativeLibrary.TryLoad (path, out var handle) ? handle : IntPtr.Zero;
             };
+        }
+
+        /// <summary>
+        /// The name of the mod's folders for the running platform, as <c>os-arch</c>, or null
+        /// for an operating system the mod has no builds for.
+        /// </summary>
+        internal static string RuntimeFolder ()
+        {
+            string os;
+            if (OperatingSystem.IsWindows ())
+                os = "win";
+            else if (OperatingSystem.IsLinux ())
+                os = "linux";
+            else if (OperatingSystem.IsMacOS ())
+                os = "osx";
+            else
+                return null;
+            return os + "-" + RuntimeInformation.ProcessArchitecture.ToString ().ToLowerInvariant ();
         }
 
         static void InitLogger ()
