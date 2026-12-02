@@ -69,6 +69,25 @@ namespace KRPC.Server
         }
 
         /// <summary>
+        /// Split a line of <see cref="Info"/> into a name and a value, on its first
+        /// <c>" = "</c>, or else its first <c>": "</c>. The name is null for a line with
+        /// neither.
+        /// </summary>
+        public static KeyValuePair<string, string> SplitInfoLine (string line)
+        {
+            var separator = line.IndexOf (" = ", StringComparison.Ordinal);
+            var separatorLength = 3;
+            if (separator < 0) {
+                separator = line.IndexOf (": ", StringComparison.Ordinal);
+                separatorLength = 2;
+            }
+            if (separator < 0)
+                return new KeyValuePair<string, string> (null, line);
+            return new KeyValuePair<string, string> (
+                line.Substring (0, separator), line.Substring (separator + separatorLength));
+        }
+
+        /// <summary>
         /// Whether the server is running.
         /// </summary>
         public bool Running {

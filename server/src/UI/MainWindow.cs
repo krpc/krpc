@@ -399,25 +399,15 @@ namespace KRPC.UI
             GUILayout.EndHorizontal ();
         }
 
-        // Split a multi-line server detail string (e.g. Info) into name/value
-        // rows, splitting each line on its "name = value" or "name: value" separator.
-        // Lines with no separator are shown in the value column.
+        // Draw a multi-line server detail, such as Info, as name/value rows
         void DrawServerInfoLines (string text)
         {
             foreach (var line in text.Split ('\n')) {
                 var trimmed = line.Trim ();
                 if (trimmed.Length == 0)
                     continue;
-                var separator = trimmed.IndexOf (" = ", StringComparison.Ordinal);
-                var separatorLength = 3;
-                if (separator < 0) {
-                    separator = trimmed.IndexOf (": ", StringComparison.Ordinal);
-                    separatorLength = 2;
-                }
-                if (separator >= 0)
-                    DrawServerInfoRow (trimmed.Substring (0, separator), trimmed.Substring (separator + separatorLength));
-                else
-                    DrawServerInfoRow (string.Empty, trimmed);
+                var row = KRPC.Server.Server.SplitInfoLine (trimmed);
+                DrawServerInfoRow (row.Key ?? string.Empty, row.Value);
             }
         }
 

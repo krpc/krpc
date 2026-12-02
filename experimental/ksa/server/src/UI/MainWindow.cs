@@ -227,16 +227,11 @@ namespace KRPC.KSA.UI
                 var trimmed = line.Trim ();
                 if (trimmed.Length == 0)
                     continue;
-                var separator = trimmed.IndexOf (" = ", StringComparison.Ordinal);
-                var separatorLength = 3;
-                if (separator < 0) {
-                    separator = trimmed.IndexOf (": ", StringComparison.Ordinal);
-                    separatorLength = 2;
-                }
-                if (separator >= 0)
-                    ConsoleWidgets.Readout (trimmed.Substring (0, separator), trimmed.Substring (separator + separatorLength));
+                var row = Server.Server.SplitInfoLine (trimmed);
+                if (row.Key != null)
+                    ConsoleWidgets.Readout (row.Key, row.Value);
                 else
-                    ConsoleWidgets.ValueText (trimmed);
+                    ConsoleWidgets.ValueText (row.Value);
             }
         }
 
