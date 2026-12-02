@@ -1,11 +1,8 @@
 using System;
-using System.Text;
 using System.Threading.Tasks;
 using Grpc.AspNetCore.Server.Model;
 using Grpc.Core;
 using KRPC.Server.Transport;
-using KRPC.Service;
-using KRPC.Service.Messages;
 using KRPC.Service.Scanner;
 using KRPC.Utils;
 
@@ -92,51 +89,6 @@ namespace KRPC.KSA.Grpc
             // Note: the call runs to completion in game even when the client cancels it or its
             // deadline passes, and the response is dropped
             return call.Result;
-        }
-
-        /// <summary>
-        /// Encode the response to a call, or the status for an error.
-        /// </summary>
-        public static byte[] EncodeResponse (ProcedureSignature procedure, Response response, out (StatusCode Code, string Message, Metadata Trailers)? status)
-        {
-            Error error = null;
-            if (response.HasError)
-                error = response.Error;
-            else if (response.Results [0].HasError)
-                error = response.Results [0].Error;
-            if (error != null) {
-                status = ErrorStatus (error);
-                return null;
-            }
-            status = null;
-            return ProtoCodec.EncodeResponse (procedure, response.Results [0].Value);
-        }
-
-        static (StatusCode, string, Metadata) ErrorStatus (Error error)
-        {
-            StatusCode code;
-            switch (error.Category) {
-            case ErrorCategory.InvalidArgument:
-                code = StatusCode.InvalidArgument;
-                break;
-            case ErrorCategory.FailedPrecondition:
-                code = StatusCode.FailedPrecondition;
-                break;
-            case ErrorCategory.NotFound:
-                code = StatusCode.NotFound;
-                break;
-            default:
-                code = StatusCode.Unknown;
-                break;
-            }
-            var trailers = new Metadata ();
-            if (!string.IsNullOrEmpty (error.Service))
-                trailers.Add ("krpc-error-service", error.Service);
-            if (!string.IsNullOrEmpty (error.Exception))
-                trailers.Add ("krpc-error-name", error.Exception);
-            if (!string.IsNullOrEmpty (error.StackTrace))
-                trailers.Add ("krpc-error-stack-trace-bin", Encoding.UTF8.GetBytes (error.StackTrace));
-            return (code, error.Description, trailers);
         }
     }
 }

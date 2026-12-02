@@ -1,8 +1,10 @@
 using System;
 using System.Diagnostics;
+using System.Text;
 using System.Threading.Tasks;
 using Grpc.Core;
 using KRPC.Server;
+using KRPC.Service;
 using KRPC.Service.Messages;
 using KRPC.Service.Scanner;
 
@@ -40,16 +42,48 @@ namespace KRPC.KSA.Grpc
         public override void Complete (Response response)
         {
             try {
-                var encoded = ProcedureMethods.EncodeResponse (procedure, response, out var status);
-                if (status != null) {
-                    Fail (status.Value.Code, status.Value.Message, status.Value.Trailers);
-                } else {
-                    client.GrpcStream.AddWritten (encoded.Length);
-                    result.TrySetResult (encoded);
+                Error error = null;
+                if (response.HasError)
+                    error = response.Error;
+                else if (response.Results [0].HasError)
+                    error = response.Results [0].Error;
+                if (error != null) {
+                    result.TrySetException (ErrorException (error));
+                    return;
                 }
+                var encoded = ProtoCodec.EncodeResponse (procedure, response.Results [0].Value);
+                client.GrpcStream.AddWritten (encoded.Length);
+                result.TrySetResult (encoded);
             } catch (System.Exception e) {
                 Fail (StatusCode.Internal, "Failed to encode the response: " + e.Message);
             }
+        }
+
+        static RpcException ErrorException (Error error)
+        {
+            StatusCode code;
+            switch (error.Category) {
+            case ErrorCategory.InvalidArgument:
+                code = StatusCode.InvalidArgument;
+                break;
+            case ErrorCategory.FailedPrecondition:
+                code = StatusCode.FailedPrecondition;
+                break;
+            case ErrorCategory.NotFound:
+                code = StatusCode.NotFound;
+                break;
+            default:
+                code = StatusCode.Unknown;
+                break;
+            }
+            var trailers = new Metadata ();
+            if (!string.IsNullOrEmpty (error.Service))
+                trailers.Add ("krpc-error-service", error.Service);
+            if (!string.IsNullOrEmpty (error.Exception))
+                trailers.Add ("krpc-error-name", error.Exception);
+            if (!string.IsNullOrEmpty (error.StackTrace))
+                trailers.Add ("krpc-error-stack-trace-bin", Encoding.UTF8.GetBytes (error.StackTrace));
+            return new RpcException (new global::Grpc.Core.Status (code, error.Description), trailers);
         }
 
         public override void Abort ()
@@ -60,9 +94,9 @@ namespace KRPC.KSA.Grpc
                 Fail (StatusCode.Unavailable, "The client disconnected");
         }
 
-        void Fail (StatusCode code, string text, Metadata trailers = null)
+        void Fail (StatusCode code, string text)
         {
-            result.TrySetException (new RpcException (new global::Grpc.Core.Status (code, text), trailers ?? new Metadata ()));
+            result.TrySetException (new RpcException (new global::Grpc.Core.Status (code, text), new Metadata ()));
         }
     }
 
