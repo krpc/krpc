@@ -70,6 +70,8 @@ namespace KRPC.SpaceCenter.Services.Parts
 
         /// <summary>
         /// Jettison the fairing. Has no effect if it has already been jettisoned.
+        /// Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+        /// fairing with its "Fairing Decoupler" option off.
         /// </summary>
         [KRPCMethod]
         public void Jettison ()
@@ -78,6 +80,8 @@ namespace KRPC.SpaceCenter.Services.Parts
                 if (fairing != null) {
                     fairing.TriggerVisibleEventById("DeployFairing");
                 } else {
+                    if (!ExternalAPI.ProceduralFairings.FairingStaged (proceduralFairing.InternalModule))
+                        throw new InvalidOperationException ("The fairing has no decoupler");
                     // Older versions of ProceduralFairings have the "Jettison" event, newer
                     // versions have the "Jettison Fairing" event. These match the display
                     // name, as the mod's method names are not known here, and the mod does
