@@ -67,6 +67,11 @@ Server
 * Fix the error message of an event whose nullable boolean function evaluates to null (:issue:`1447`)
 * Refuse a stream rate that is negative or not a number (:issue:`1447`)
 * Fix the calls of an update running a second time after sending a response fails (:issue:`1448`)
+* Stop reloading ``settings.cfg`` when a window is shown, hidden or moved (:issue:`1451`)
+* Keep a server's saved settings when its edited settings fail to create a server, and show the error under it (:issue:`1451`)
+* Log an unknown ``logLevel`` in the settings file to ``KSP.log``, and treat a number there as unknown (:issue:`1451`)
+* Keep a ``%`` in a server setting as written, in place of reading ``%2F`` back as ``/`` (:issue:`1451`)
+* Keep the info window and the client activity lights updating when the system clock goes back (:issue:`1451`)
 
 
 SpaceCenter service
