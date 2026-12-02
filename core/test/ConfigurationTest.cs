@@ -223,6 +223,18 @@ namespace KRPC.Test
         }
 
         [Test]
+        public void AllowedOriginsTextIsCachedByValue ()
+        {
+            var ws = new KRPC.Server.WebSockets.Protocol ();
+            var any = new Dictionary<string, string> { { "ws_allowed_origins", "*" } };
+            var text = ws.AllowedOriginsText (any);
+            Assert.AreSame (text, ws.AllowedOriginsText (any));
+            var local = ws.AllowedOriginsText (new Dictionary<string, string> { { "ws_allowed_origins", "localhost" } });
+            Assert.AreNotEqual (text, local);
+            Assert.AreEqual (new AllowedOrigins ("localhost").ToString (), local);
+        }
+
+        [Test]
         public void ValuesAndErrors ()
         {
             var tcp = new KRPC.Server.TCP.Protocol ();

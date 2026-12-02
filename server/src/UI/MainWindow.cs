@@ -30,7 +30,6 @@ namespace KRPC.UI
         public event EventHandler<ServerEventArgs> OnStopServerPressed;
 
         readonly IDictionary<Guid, EditServer> editServers = new Dictionary<Guid, EditServer> ();
-        readonly Dictionary<string, string> allowedOriginsTexts = new Dictionary<string, string> ();
 
         bool Resized { get; set; }
 
@@ -247,7 +246,7 @@ namespace KRPC.UI
                 DrawServerInfoRow (protocolText, protocol.DisplayName);
                 DrawServerInfoRow (addressText, server.Address);
                 if (protocol.AllowedOriginsKey != null)
-                    DrawServerInfoRow (originsText, AllowedOriginsText (server, protocol));
+                    DrawServerInfoRow (originsText, protocol.AllowedOriginsText (config.Configuration.GetServer (server.Id).Settings));
                 DrawServerInfoLines (server.Info);
                 if (listsClients)
                     DrawClients (server);
@@ -378,20 +377,6 @@ namespace KRPC.UI
         {
             GUILayout.Label (error, errorLabelStyle);
             rows++;
-        }
-
-        // The origins a server allows, from its saved settings. The text is cached by
-        // protocol and setting, as the window is drawn every frame.
-        string AllowedOriginsText (KRPC.Server.Server server, ProtocolDescriptor protocol)
-        {
-            var settings = config.Configuration.GetServer (server.Id).Settings;
-            var key = server.Protocol + ":" + protocol.Value (settings, protocol.AllowedOriginsKey);
-            string text;
-            if (!allowedOriginsTexts.TryGetValue (key, out text)) {
-                text = protocol.AllowedOriginsText (settings);
-                allowedOriginsTexts [key] = text;
-            }
-            return text;
         }
 
         // Draw a name/value row with an aligned name column, for the server details

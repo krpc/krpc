@@ -11,6 +11,9 @@ namespace KRPC.Server
     /// </summary>
     public abstract class ProtocolDescriptor
     {
+        // The allowed origins text, by setting value
+        readonly Dictionary<string, string> allowedOriginsTexts = new Dictionary<string, string> ();
+
         /// <summary>
         /// The id of the protocol, which names it in a settings file, e.g.
         /// <c>ProtocolBuffersOverTCP</c>.
@@ -115,8 +118,16 @@ namespace KRPC.Server
         {
             if (AllowedOriginsKey == null)
                 return null;
-            var origins = AllowedOrigins (settings);
-            return origins.None ? NoOriginsText : origins.ToString ();
+            // Cached, as a server window calls this every frame. Only the UI thread calls it,
+            // so the cache takes no lock
+            var setting = Value (settings, AllowedOriginsKey) ?? string.Empty;
+            string text;
+            if (!allowedOriginsTexts.TryGetValue (setting, out text)) {
+                var origins = AllowedOrigins (settings);
+                text = origins.None ? NoOriginsText : origins.ToString ();
+                allowedOriginsTexts [setting] = text;
+            }
+            return text;
         }
 
         /// <summary>
