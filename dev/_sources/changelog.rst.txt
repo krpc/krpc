@@ -167,6 +167,10 @@ krpctools
   * Install low graphics settings and a small window with the game, unless ``--keep-game-settings`` is given (:issue:`1427`)
 
 * Leave the tools' tests out of the package (:issue:`1443`)
+* Testing
+
+  * Add ``Enum.member`` to the testee protocol, which names an enumeration value by its member (:issue:`1450`)
+
 
 
 v0.8.0

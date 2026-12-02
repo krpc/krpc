@@ -622,6 +622,12 @@ also when its value is a whole number.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">values-enum</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An enumeration value arrives intact in both directions, also in a list.</p>
 </dd>
 </dl>
+<dl class="simple" id="spec-values-enum-declared-values">
+<dt><code class="docutils literal notranslate"><span class="pre">values-enum-declared-values</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An enumeration member is encoded as the value the enumeration declares for it, in both
+directions. The value can be negative, and can differ from its position in the
+enumeration.</p>
+</dd>
+</dl>
 <dl class="simple" id="spec-values-undeclared-enum-result">
 <dt><code class="docutils literal notranslate"><span class="pre">values-undeclared-enum-result</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An enumeration result with a value the enumeration does not declare raises the
 encoding error. The next call succeeds.</p>
