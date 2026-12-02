@@ -19,6 +19,7 @@ namespace KRPC.UI
                         ConfigurationFile.Instance.Configuration.AutoAcceptConnections = true;
                         ConfigurationFile.Instance.Save ();
                         args.Request.Allow ();
+                        Close ();
                     }),
                     new DialogGUIButton ("Deny", args.Request.Deny)
                 };
