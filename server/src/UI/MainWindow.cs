@@ -97,7 +97,6 @@ namespace KRPC.UI
         const string framesPerSecondUnitText = "fps";
         const string debugLoggingText = "Debug logging";
         const string showInfoWindowText = "Show info";
-        const string showProblemsWindowText = "Show problems";
         const string retryReadSettingsText = "Retry";
         const string useDefaultSettingsText = "Use defaults";
 
@@ -630,9 +629,9 @@ namespace KRPC.UI
 
         void DrawShowProblemsWindow ()
         {
-            if (KRPC.Service.ServiceProblems.Digest == null)
+            if (!ProblemsWindow.Model.Any)
                 return;
-            ProblemsWindow.Visible = GUILayout.Toggle (ProblemsWindow.Visible, showProblemsWindowText, toggleStyle);
+            ProblemsWindow.Visible = GUILayout.Toggle (ProblemsWindow.Visible, ProblemsModel.ShowText, toggleStyle);
         }
     }
 }

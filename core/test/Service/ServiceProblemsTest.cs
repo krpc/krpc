@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using KRPC.Service;
 using KRPC.Service.Scanner;
@@ -65,6 +66,44 @@ namespace KRPC.Test.Service
             Assert.AreEqual (64, first.Length);
             Assert.AreEqual (first, same);
             Assert.AreNotEqual (first, other);
+        }
+
+        static readonly KeyValuePair<string, string> [] noneBroken = new KeyValuePair<string, string> [0];
+
+        [Test]
+        public void GameAsBuilt ()
+        {
+            Assert.IsNull (ServiceProblems.GetVersionCategory ("KSP", "1.12.5", "1.12.5"));
+        }
+
+        [Test]
+        public void GameVersionOtherThanBuilt ()
+        {
+            var category = ServiceProblems.GetVersionCategory ("KSA", "2026.11.16.5901", "2026.11.20.5949");
+            Assert.AreEqual ("Untested game version", category.Title);
+            Assert.AreEqual (new [] { "kRPC was built for KSA 2026.11.20.5949, and this is KSA 2026.11.16.5901" }, category.Lines.ToArray ());
+        }
+
+        [Test]
+        public void NoBrokenRPCs ()
+        {
+            Assert.IsNull (ServiceProblems.GetBrokenCategory (noneBroken, noneBroken));
+        }
+
+        [Test]
+        public void BrokenRPCs ()
+        {
+            var category = ServiceProblems.GetBrokenCategory (new [] {
+                new KeyValuePair<string, string> ("KSA.Vehicle.Name", "missing member KSA.Vehicle.get_Id")
+            }, new [] {
+                new KeyValuePair<string, string> ("KRPC.GameStateLoads", "Universe.DeserializeSave"),
+                new KeyValuePair<string, string> ("KSA.Vehicle.Name", "X")
+            });
+            Assert.AreEqual ("Broken RPCs", category.Title);
+            Assert.AreEqual (new [] {
+                "KRPC.GameStateLoads: needs the patch of Universe.DeserializeSave",
+                "KSA.Vehicle.Name: missing member KSA.Vehicle.get_Id"
+            }, category.Lines.ToArray ());
         }
     }
 }

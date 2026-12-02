@@ -34,15 +34,19 @@ To install the mod by hand:
 The servers start once the game has loaded its mods. They listen on ``127.0.0.1``, with TCP/IP on
 port 50000 and WebSockets on port 50001, and accept every connection.
 
-Game Versions
-^^^^^^^^^^^^^
+Problems
+^^^^^^^^
 
-kRPC for KSA @VERSION@ is built for KSA @KSA_VERSION@, and may run on other versions. On another
-version, a pop-up warns you, and lists the RPCs that use game code missing from it, or that rely
-on a patch to the game that failed. An RPC that uses missing code throws an exception when
-called, and one that relies on a failed patch may not take effect. Other RPCs may still behave
-differently, as the check finds only missing code. **Don't show again for this version** hides
-the pop-up until the game updates.
+kRPC for KSA @VERSION@ is built and tested for KSA @KSA_VERSION@, and may run on other versions.
+On another version, the kRPC Problems window opens as the game starts. It lists the RPCs that use
+game code missing from the running game, or that rely on a patch to the game that failed, and
+any service that failed to load. An RPC that uses missing code throws an exception when called,
+and one that relies on a failed patch may not take effect. Other RPCs may still behave
+differently, as the check finds only missing code.
+
+**Don't show again (until problems change)** hides the window until the problems change, such as
+when the game updates. **Show problems** under **Advanced settings** in the server window opens it
+again.
 
 Configuration
 ^^^^^^^^^^^^^

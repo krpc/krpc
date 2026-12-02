@@ -88,12 +88,12 @@ namespace KRPC.KSA.Testing
         }
 
         /// <summary>
-        /// The RPCs that use game members missing from the running game, found whatever the
-        /// game version, and the RPCs that need a game patch that failed to apply.
+        /// The problems found as kRPC loaded, as the problems window lists them, each as
+        /// <c>Title: line</c>.
         /// </summary>
         [KRPCProperty]
-        public static IList<string> CompatibilityBreakages {
-            get { return GameCompatibility.FindBreakages ().Union (GameCompatibility.PatchBreakages).ToList (); }
+        public static IList<string> Problems {
+            get { return ServiceProblems.Categories.SelectMany (x => x.Lines.Select (line => x.Title + ": " + line)).ToList (); }
         }
 
         /// <summary>

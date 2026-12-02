@@ -1,7 +1,5 @@
 using System;
-using System.Diagnostics;
-using System.Linq;
-using KRPC.Mods;
+using System.Collections.Generic;
 using KRPC.Service;
 using UnityEngine;
 
@@ -34,15 +32,16 @@ namespace KRPC
             if (ok.HasValue)
                 return;
             InitLogger ();
-            ModAPI.LoadAll (new Utils.GameModAssemblies ());
-            ok = ServiceProblems.Load ();
-            if (!ok.Value)
-                return;
+            ok = ServiceProblems.Load (new Utils.GameModAssemblies ());
             // The check is best effort, and kRPC runs without it
             try {
-                CheckMissingMembers ();
+                var running = new Version (Versioning.version_major, Versioning.version_minor, Versioning.Revision);
+                var builtFor = new Version (((AssemblyKSPVersionAttribute)typeof (ServicesChecker).Assembly
+                    .GetCustomAttributes (typeof (AssemblyKSPVersionAttribute), false) [0]).Version);
+                builtFor = new Version (builtFor.Major, builtFor.Minor, builtFor.Build);
+                ServiceProblems.CheckGame ("KSP", running.ToString (), builtFor.ToString (), new KeyValuePair<string, string> [0]);
             } catch (Exception exn) {
-                Utils.Logger.WriteLine ("Failed to check the RPCs for missing members: " + exn, Utils.Logger.Severity.Error);
+                Utils.Logger.WriteLine ("Failed to check the game: " + exn, Utils.Logger.Severity.Error);
             }
         }
 
@@ -62,29 +61,6 @@ namespace KRPC
                 }
             };
         }
-
-        /// <summary>
-        /// List the RPCs that use a missing member as a problem.
-        /// </summary>
-        static void CheckMissingMembers ()
-        {
-            var running = new Version (Versioning.version_major, Versioning.version_minor, Versioning.Revision);
-            var builtFor = new Version (((AssemblyKSPVersionAttribute)typeof (ServicesChecker).Assembly
-                .GetCustomAttributes (typeof (AssemblyKSPVersionAttribute), false) [0]).MaxVersion);
-            builtFor = new Version (builtFor.Major, builtFor.Minor, builtFor.Build);
-            if (running != builtFor)
-                Utils.Logger.WriteLine ("kRPC was built for KSP " + builtFor + ", and this is KSP " + running, Utils.Logger.Severity.Warning);
-            var timer = Stopwatch.StartNew ();
-            var broken = BrokenProcedures.Find ();
-            Utils.Logger.WriteLine ("Checked the RPCs for missing members in " + timer.ElapsedMilliseconds + " ms", Utils.Logger.Severity.Debug);
-            if (broken.Count == 0)
-                return;
-            var title = running == builtFor ? "RPCs broken by missing members" :
-                "RPCs broken by KSP " + running + " (kRPC was built for KSP " + builtFor + ")";
-            var lines = broken.Select (x => x.Key + ": " + x.Value).ToList ();
-            Utils.Logger.WriteLine (title + ":\n  " + string.Join ("\n  ", lines.ToArray ()), Utils.Logger.Severity.Error);
-            ServiceProblems.Add (new ProblemCategory (title, lines));
-        }
     }
 
     /// <summary>
@@ -100,8 +76,7 @@ namespace KRPC
         public void Start ()
         {
             ServicesChecker.Run ();
-            var digest = ServiceProblems.Digest;
-            if (digest == null || digest == ConfigurationFile.Instance.HiddenServiceProblems)
+            if (!UI.ProblemsWindow.Model.ShowAtStart)
                 return;
             var window = gameObject.AddComponent<UI.ProblemsWindow> ();
             window.Closable = true;

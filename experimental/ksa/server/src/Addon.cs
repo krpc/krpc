@@ -4,15 +4,16 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Loader;
 using Brutal.ImGuiApi;
 using Brutal.Logging;
 using HarmonyLib;
 using KRPC.KSA.UI;
+using KRPC.Mods;
 using KRPC.Server;
 using KRPC.Service;
+using KRPC.UI;
 using KRPC.Utils;
 using KSA;
 using StarMap.API;
@@ -41,9 +42,6 @@ namespace KRPC.KSA
         // Whether the server was updated before the solver step of the current frame
         bool updatedThisFrame;
         double unpausedSpeed = 1.0;
-        // The RPCs broken by the running game, when it is not the version the mod was built against
-        IList<string> breakages;
-        bool showCompatibilityWarning;
 
         /// <summary>
         /// Construct the addon. StarMap creates one instance, and passes its mod menu.
@@ -65,6 +63,18 @@ namespace KRPC.KSA
             ResolveSerialPortsNative ();
             LoadServiceAssemblies ();
 
+            // The kRPC item in StarMap's Mods menu, kept for the life of the game
+            menu.AddModMenuItem ("kRPC", () => (MainWindow ?? (ConsoleWindow)ProblemsWindow)?.SetShown (true));
+
+            // Before the services load, as the problems window of a failed load needs it too
+            TryPatch ("ImGuiWindow.OnDrawUiConsole", "kRPC windows open at the game's size", () => ConsoleWindow.Patch (harmony));
+
+            if (!ServiceProblems.Load (new AppDomainAssemblies ())) {
+                Problems = new ProblemsModel (Configuration.Instance, () => { }, LogDirectory);
+                CheckGame ();
+                return;
+            }
+
             core = Core.Instance;
             // Before anything that can throw, as the frame hooks update it once core is set
             connectionPrompt = new ConnectionPrompt (OpenConnectionPrompt, CloseConnectionPrompt, () => config.Save ());
@@ -72,6 +82,7 @@ namespace KRPC.KSA
             Configuration.RegisterProtocols ();
             config = new ConfigurationFile ();
             config.Load ();
+            Problems = new ProblemsModel (config.Configuration, config.Save, LogDirectory);
             core.LoadServers ();
             core.OnClientRequestingConnection += connectionPrompt.OnClientRequestingConnection;
 
@@ -101,13 +112,20 @@ namespace KRPC.KSA
                 "KSA.Drawing.AddArc", "KSA.Drawing.AddBox", "KSA.Drawing.AddSphere"
             }, () => harmony.Patch (Required (typeof (Program), "OnPreRender"), prefix: Hook (nameof (BeforePreRender))));
 
-            // The kRPC item in StarMap's Mods menu, kept for the life of the game
-            menu.AddModMenuItem ("kRPC", () => MainWindow?.SetShown (true));
-
-            TryPatch ("ImGuiWindow.OnDrawUiConsole", "kRPC windows open at the game's size", () => ConsoleWindow.Patch (harmony));
-
             AutoStartServers ();
-            CheckGameVersion ();
+            CheckGame ();
+        }
+
+        // After the patches, as the RPCs that need a patch that failed are broken
+        static void CheckGame ()
+        {
+            ServiceProblems.CheckGame ("KSA", GameCompatibility.Running.ToString (), GameCompatibility.BuiltFor.ToString (),
+                GameCompatibility.PatchBreakages);
+        }
+
+        // The folder of the game's log files
+        static string LogDirectory {
+            get { return Path.Combine (global::KSA.Constants.DocumentsFolderPath, "logs"); }
         }
 
         void AutoStartServers ()
@@ -127,38 +145,6 @@ namespace KRPC.KSA
         {
             core.LoadServers ();
             AutoStartServers ();
-        }
-
-        /// <summary>
-        /// Find the RPCs broken by the running game, when it is not the version the mod was
-        /// built against.
-        /// </summary>
-        void CheckGameVersion ()
-        {
-            var running = GameCompatibility.Running;
-            var mismatch = running != GameCompatibility.BuiltFor;
-            IList<string> missing = new List<string> ();
-            if (mismatch) {
-                Logger.WriteLine ("Built for KSA " + GameCompatibility.BuiltFor + ", running on KSA " + running, Logger.Severity.Warning);
-                try {
-                    missing = GameCompatibility.FindBreakages ();
-                    Logger.WriteLine (missing.Count + " RPCs use game members missing from KSA " + running, Logger.Severity.Warning);
-                } catch (Exception e) {
-                    Logger.WriteLine ("Failed to check the RPCs against the game: " + e, Logger.Severity.Error);
-                }
-            }
-            breakages = missing.Union (GameCompatibility.PatchBreakages).OrderBy (x => x, StringComparer.Ordinal).ToList ();
-            showCompatibilityWarning = (mismatch || breakages.Count > 0) && config.IgnoredGameVersion != running.ToString ();
-        }
-
-        // In a method of its own, so that a popup broken by the running game fails only here
-        [MethodImpl (MethodImplOptions.NoInlining)]
-        void ShowCompatibilityPopup ()
-        {
-            new CompatibilityPopup (core.Version, breakages, () => {
-                config.IgnoredGameVersion = GameCompatibility.Running.ToString ();
-                config.Save ();
-            });
         }
 
         /// <summary>
@@ -185,6 +171,17 @@ namespace KRPC.KSA
         /// </summary>
         internal InfoWindow InfoWindow { get; private set; }
 
+        /// <summary>
+        /// The problems found as kRPC loaded.
+        /// </summary>
+        internal ProblemsModel Problems { get; private set; }
+
+        /// <summary>
+        /// The problems window, created on the first UI frame. Shown then if there are problems
+        /// the player has not hidden.
+        /// </summary>
+        internal ProblemsWindow ProblemsWindow { get; private set; }
+
         PromptPopup connectingPrompt;
 
         /// <summary>
@@ -195,6 +192,9 @@ namespace KRPC.KSA
         [StarMapBeforeGui]
         public void OnBeforeGui (double dt)
         {
+            if (Problems == null)
+                return;
+            ProblemsWindow ??= new ProblemsWindow (Problems);
             if (core == null)
                 return;
             Utils.Drawables.DrawOverlay ();
@@ -206,13 +206,6 @@ namespace KRPC.KSA
                 // Open while the settings file cannot be read, to ask the player what to do
                 if (config.SettingsFile.ReadError != null)
                     MainWindow.SetShown (true);
-                if (showCompatibilityWarning) {
-                    try {
-                        ShowCompatibilityPopup ();
-                    } catch (Exception e) {
-                        Logger.WriteLine ("Failed to show the game version warning: " + e, Logger.Severity.Error);
-                    }
-                }
             }
             // Window rectangles are saved once a move or resize has finished
             var moving = ImGui.IsMouseDown (ImGuiMouseButton.Left);
@@ -329,7 +322,7 @@ namespace KRPC.KSA
 
         /// <summary>
         /// Apply a game patch that RPCs need. A patch that does not fit the running game reports
-        /// the RPCs broken, in the game version pop-up.
+        /// the RPCs broken, in the kRPC Problems window.
         /// </summary>
         /// <remarks>
         /// The patch is applied in a method of its own, the delegate, so that a game member

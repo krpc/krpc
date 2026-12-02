@@ -68,7 +68,8 @@ Stop a server, then click its "Edit" button to change its settings. Click "Save"
 The other advanced settings control the :ref:`performance of the server
 <server-performance-settings>`.
 
-When a service fails to load, for example after another mod updates, a window lists the problems.
+When a service fails to load, for example after another mod updates, or the game is not the
+version kRPC was built for, a window lists the problems.
 "Show problems" in the server window opens it again.
 
 The Python Client

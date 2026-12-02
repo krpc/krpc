@@ -41,11 +41,6 @@ namespace KRPC.KSA
         }
 
         /// <summary>
-        /// The game version the player chose not to be warned about, or null for none.
-        /// </summary>
-        public string IgnoredGameVersion { get; set; }
-
-        /// <summary>
         /// Load the settings, then save them. A missing or blank file, or one that does not
         /// parse, gives the defaults and the default servers. A setting or server that does not
         /// parse takes its default, or is left out. A file that cannot be read is tried
@@ -116,7 +111,6 @@ namespace KRPC.KSA
             config.AutoAcceptConnections = GetBoolean (document, "auto_accept_connections", config.AutoAcceptConnections);
             config.ConfirmRemoveClient = GetBoolean (document, "confirm_remove_client", config.ConfirmRemoveClient);
             config.PauseServerWithGame = GetBoolean (document, "pause_server_with_game", config.PauseServerWithGame);
-            IgnoredGameVersion = Get (document, "ignored_ksa_version", null, x => ((TomlString)x).Value);
             config.AdaptiveRateControl = GetBoolean (document, "adaptive_rate_control", config.AdaptiveRateControl);
             config.TargetFrameRate = Math.Clamp (GetUInt (document, "target_frame_rate", config.TargetFrameRate),
                 Configuration.TargetFrameRateMin, Configuration.TargetFrameRateMax);
@@ -126,6 +120,7 @@ namespace KRPC.KSA
             config.TickHoldTimeout = GetUInt (document, "tick_hold_timeout", config.TickHoldTimeout);
             config.VerboseErrors = GetBoolean (document, "verbose_errors", config.VerboseErrors);
             config.DebugLogging = GetBoolean (document, "debug_logging", config.DebugLogging);
+            config.HiddenProblems = Get (document, "hidden_problems", config.HiddenProblems, x => ((TomlString)x).Value);
             config.MainWindowVisible = GetBoolean (document, "main_window_visible", config.MainWindowVisible);
             config.InfoWindowVisible = GetBoolean (document, "info_window_visible", config.InfoWindowVisible);
             config.MainWindowPosition = GetRect (document, "main_window_rect", config.MainWindowPosition);
@@ -222,10 +217,6 @@ namespace KRPC.KSA
             AppendValue (toml, "auto_accept_connections", config.AutoAcceptConnections);
             AppendValue (toml, "confirm_remove_client", config.ConfirmRemoveClient);
             AppendValue (toml, "pause_server_with_game", config.PauseServerWithGame);
-            if (IgnoredGameVersion != null) {
-                toml.Append ("# The KSA version with no warning that kRPC was built for another version\n");
-                AppendValue (toml, "ignored_ksa_version", IgnoredGameVersion);
-            }
             toml.Append ('\n');
             toml.Append ("# Rate control. Times are in microseconds, and the frame rate in frames per second\n");
             AppendValue (toml, "adaptive_rate_control", config.AdaptiveRateControl);
@@ -236,6 +227,8 @@ namespace KRPC.KSA
             toml.Append ('\n');
             AppendValue (toml, "verbose_errors", config.VerboseErrors);
             AppendValue (toml, "debug_logging", config.DebugLogging);
+            toml.Append ("# The digest of the problems the player chose not to be shown again\n");
+            AppendValue (toml, "hidden_problems", config.HiddenProblems);
             AppendValue (toml, "main_window_visible", config.MainWindowVisible);
             AppendValue (toml, "info_window_visible", config.InfoWindowVisible);
             toml.Append ("# Window (x, y, width, height) in pixels, with a zero width for the default\n");

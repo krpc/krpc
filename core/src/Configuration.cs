@@ -33,6 +33,7 @@ namespace KRPC
             InfoWindowVisible = false;
             InfoWindowPosition = new Tuple<float,float,float,float> (0, 0, 0, 0);
             ExpandedServers = new HashSet<Guid> ();
+            HiddenProblems = string.Empty;
             AutoStartServers = true;
             AutoAcceptConnections = true;
             ConfirmRemoveClient = true;
@@ -329,6 +330,12 @@ namespace KRPC
         /// Screen position of the info window
         /// </summary>
         public Tuple<float,float,float,float> InfoWindowPosition { get; set; }
+
+        /// <summary>
+        /// The digest of the problems the player chose not to be shown again, or an empty
+        /// string
+        /// </summary>
+        public string HiddenProblems { get; set; }
 
         /// <summary>
         /// The identifiers of the servers expanded in the main server window

@@ -125,6 +125,7 @@
     <Compile Include="Service\TypeSpecTest.cs" />
     <Compile Include="Service\TypeUtilsTest.cs" />
     <Compile Include="TestingTools.cs" />
+    <Compile Include="UI\ProblemsModelTest.cs" />
     <Compile Include="Utils\AccessorTest.cs" />
     <Compile Include="Utils\ClientOwnedObjectsTest.cs" />
     <Compile Include="Utils\DictionaryExtensionsTest.cs" />

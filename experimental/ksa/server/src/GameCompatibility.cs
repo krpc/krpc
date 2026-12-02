@@ -7,15 +7,10 @@ using Logger = KRPC.Utils.Logger;
 namespace KRPC.KSA
 {
     /// <summary>
-    /// Checks the mod against the running game, for a game version other than the one the
-    /// mod was built against.
+    /// The game version the mod was built against, the running one, and the RPCs broken by a
+    /// game patch that failed to apply.
     /// </summary>
-    /// <remarks>
-    /// A game member missing from the running game throws when the method using it is first
-    /// compiled, so only the RPCs that reach that method fail. KRPC.Service.BrokenProcedures
-    /// finds them without running them.
-    /// </remarks>
-    public static class GameCompatibility
+    static class GameCompatibility
     {
         /// <summary>
         /// The KSA version the mod was built against.
@@ -31,27 +26,14 @@ namespace KRPC.KSA
             get { return typeof (Universe).Assembly.GetName ().Version; }
         }
 
-        /// <summary>
-        /// The RPCs that use game members missing from the running game, as service, class and
-        /// member names. Logs the missing member of each, in one entry.
-        /// </summary>
-        public static IList<string> FindBreakages ()
-        {
-            var broken = KRPC.Service.BrokenProcedures.Find ();
-            if (broken.Count > 0)
-                Logger.WriteLine ("RPCs broken by KSA " + Running + ":\n  " +
-                    string.Join ("\n  ", broken.Select (x => x.Key + ": " + x.Value)));
-            return broken.Select (x => x.Key).ToList ();
-        }
-
-        static readonly SortedSet<string> patchBreakages = new SortedSet<string> (StringComparer.Ordinal);
+        static readonly List<KeyValuePair<string, string>> patchBreakages = new List<KeyValuePair<string, string>> ();
 
         /// <summary>
         /// The RPCs that need a game patch that failed to apply, as service, class and member
-        /// names.
+        /// names, each with the patch.
         /// </summary>
-        public static IList<string> PatchBreakages {
-            get { return patchBreakages.ToList (); }
+        internal static IList<KeyValuePair<string, string>> PatchBreakages {
+            get { return patchBreakages; }
         }
 
         /// <summary>
@@ -61,7 +43,7 @@ namespace KRPC.KSA
         {
             Logger.WriteLine ("Failed to patch " + patch + ", needed by " + string.Join (", ", rpcs) + ": " + error, Logger.Severity.Error);
             foreach (var rpc in rpcs)
-                patchBreakages.Add (rpc);
+                patchBreakages.Add (new KeyValuePair<string, string> (rpc, patch));
         }
     }
 }

@@ -56,6 +56,7 @@
     <Compile Include="Core.TickHold.cs" />
     <Compile Include="Core.Update.cs" />
     <Compile Include="StatisticsText.cs" />
+    <Compile Include="Mods\AppDomainAssemblies.cs" />
     <Compile Include="Mods\Field.cs" />
     <Compile Include="Mods\IModAssemblies.cs" />
     <Compile Include="Mods\MemberBinder.cs" />
@@ -267,6 +268,7 @@
     <Compile Include="Service\TypeUtils.cs" />
     <Compile Include="Service\ValidationUtils.cs" />
     <Compile Include="Service\YieldException.cs" />
+    <Compile Include="UI\ProblemsModel.cs" />
     <Compile Include="Utils\Accessor.cs" />
     <Compile Include="Utils\AssemblyExtensions.cs" />
     <Compile Include="Utils\ClientConnections.cs" />

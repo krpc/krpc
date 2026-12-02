@@ -53,7 +53,8 @@ class TestServer(ksatest.TestCase):
         self.assertEqual(1, self.ksa.simulation_speed)
 
 
-class TestGameCompatibility(ksatest.TestCase):
-    def test_no_breakages(self):
-        # The game the mod was built against has every member the mod uses
-        self.assertEqual([], self.conn.testing_tools.compatibility_breakages)
+class TestProblems(ksatest.TestCase):
+    def test_no_problems(self):
+        # The game the mod was built against has every member the mod uses, and every
+        # patch applies
+        self.assertEqual([], self.conn.testing_tools.problems)

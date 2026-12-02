@@ -5,6 +5,7 @@ using System.Linq;
 using Brutal.ImGuiApi;
 using Brutal.Numerics;
 using KRPC.Server;
+using KRPC.UI;
 using KSA;
 
 namespace KRPC.KSA.UI
@@ -333,6 +334,8 @@ namespace KRPC.KSA.UI
             if (changed)
                 config.Save ();
             DrawCheckboxRow ("Show info", "show_info", addon.InfoWindow, addon.InfoWindow.IsShown, (x, v) => x.SetShown (v));
+            if (addon.Problems.Any)
+                DrawCheckboxRow (ProblemsModel.ShowText, "show_problems", addon.ProblemsWindow, addon.ProblemsWindow.IsShown, (x, v) => x.SetShown (v));
         }
 
         // The setter is passed the target, so that it captures nothing
