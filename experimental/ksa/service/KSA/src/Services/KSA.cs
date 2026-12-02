@@ -299,7 +299,7 @@ namespace KRPC.KSA.Services
             Exception error = null;
             // The load replaces every vehicle, so it runs once the vehicle solver step that
             // follows the server update has been queued
-            AfterFrame.Enqueue (() => {
+            KRPC.Utils.DeferredActions.Enqueue (() => {
                 try {
                     save.Load ();
                 } catch (Exception e) {

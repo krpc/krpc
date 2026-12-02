@@ -69,17 +69,6 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Run the scene load queued by <see cref="QueueLoad" />, from the addon's Update.
-        /// </summary>
-        internal static void Update ()
-        {
-            var load = pendingLoad;
-            pendingLoad = null;
-            if (load != null)
-                load ();
-        }
-
-        /// <summary>
         /// Queue a scene load for the next Update, where the game's own buttons load scenes.
         /// </summary>
         /// <remarks>
@@ -91,7 +80,17 @@ namespace KRPC.Utils
         /// </remarks>
         public static void QueueLoad (Action load)
         {
+            // The last load queued before the next Update is the one that runs
+            if (pendingLoad == null)
+                DeferredActions.Enqueue (RunPendingLoad);
             pendingLoad = load;
+        }
+
+        static void RunPendingLoad ()
+        {
+            var load = pendingLoad;
+            pendingLoad = null;
+            load ();
         }
 
         /// <summary>

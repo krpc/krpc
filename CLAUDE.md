@@ -127,8 +127,8 @@ The whole game is in that one assembly, and the listing is millions of lines —
 
 RPCs run in kRPC's `FixedUpdate`, in the middle of a physics step. A scene load or a spawn of a
 physics object issued there misbehaves, as a stale `FlightGlobals.ready` or a flung kerbal. Run it
-from `Update`, as the game's own buttons do: `GameSceneSwitcher` queues scene loads, and
-`EVAAddon.RunInUpdate` runs EVA actions.
+from `Update`, as the game's own buttons do: `DeferredActions.Enqueue` runs an action there, and
+`GameSceneSwitcher.QueueLoad` queues a scene load through it.
 
 ### Reflection
 

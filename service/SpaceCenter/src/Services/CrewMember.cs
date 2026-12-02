@@ -285,7 +285,7 @@ namespace KRPC.SpaceCenter.Services
             // at tens of meters per second and be thrown off the ladder. We spawn it from
             // Update, as the game's EVA button does
             var spawn = new EVASpawn ();
-            EVAAddon.RunInUpdate (() => {
+            DeferredActions.Enqueue (() => {
                 if (part != null && part.vessel != null && part.vessel.loaded)
                     spawn.Kerbal = FlightEVA.fetch.spawnEVA (crewMember, part, part.airlock, true);
                 spawn.Done = true;

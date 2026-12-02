@@ -425,8 +425,8 @@ namespace KRPC
         internal static bool IsPaused { get; private set; }
 
         /// <summary>
-        /// End the server's frame, run a queued scene load, and update the server while the
-        /// game is paused.
+        /// End the server's frame, which runs a queued scene load, and update the server while
+        /// the game is paused.
         /// </summary>
         public void Update()
         {
@@ -435,7 +435,6 @@ namespace KRPC
             // budget's averages absorb
             if (core != null)
                 core.EndFrame (Time.unscaledDeltaTime);
-            GameSceneSwitcher.Update ();
             if (IsPaused && !core.Configuration.PauseServerWithGame)
                 FixedUpdate();
         }

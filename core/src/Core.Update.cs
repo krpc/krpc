@@ -84,8 +84,7 @@ namespace KRPC
         /// </summary>
         public void EndFrame ()
         {
-            hostEndsFrames = true;
-            FrameEnded (0);
+            HostEndedFrame (0);
         }
 
         /// <summary>
@@ -98,8 +97,16 @@ namespace KRPC
         /// </remarks>
         public void EndFrame (double period)
         {
+            HostEndedFrame ((long)(period * Stopwatch.Frequency));
+        }
+
+        // The deferred actions run here, and not when an update ends the frame, as an update
+        // runs in the game's physics step
+        void HostEndedFrame (long period)
+        {
             hostEndsFrames = true;
-            FrameEnded ((long)(period * Stopwatch.Frequency));
+            FrameEnded (period);
+            DeferredActions.RunAll ();
         }
 
         void FrameEnded (long period)

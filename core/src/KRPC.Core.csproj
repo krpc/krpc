@@ -288,6 +288,7 @@
     <Compile Include="Utils\ClientConnections.cs" />
     <Compile Include="Utils\ClientOwnedObjects.cs" />
     <Compile Include="Utils\ClientOwnedState.cs" />
+    <Compile Include="Utils\DeferredActions.cs" />
     <Compile Include="Utils\DictionaryExtensions.cs" />
     <Compile Include="Utils\Equatable.cs" />
     <Compile Include="Utils\ExponentialMovingAverage.cs" />
