@@ -10151,7 +10151,9 @@ an object takes it as <code class="docutils literal notranslate"><span class="pr
 <dl class="http post">
 <dt class="sig sig-object http" id="post--space-center-fairing-(id)-jettison">
 <span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/space-center/fairing/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/jettison</span></span><a class="headerlink" href="#post--space-center-fairing-(id)-jettison" title="Link to this definition">#</a></dt>
-<dd><p>Jettison the fairing. Has no effect if it has already been jettisoned.</p>
+<dd><p>Jettison the fairing. Has no effect if it has already been jettisoned.
+Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+fairing with its “Fairing Decoupler” option off.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

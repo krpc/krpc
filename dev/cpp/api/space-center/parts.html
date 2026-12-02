@@ -6714,7 +6714,9 @@ experiments.</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter7Fairing8jettisonEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter7Fairing8jettisonEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter7Fairing8jettisonEv"></span><span id="krpc::services::SpaceCenter::Fairing::jettison"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">jettison</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter7Fairing8jettisonEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Jettison the fairing. Has no effect if it has already been jettisoned.</p>
+<dd><p>Jettison the fairing. Has no effect if it has already been jettisoned.
+Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+fairing with its “Fairing Decoupler” option off.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>

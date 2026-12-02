@@ -6929,7 +6929,9 @@ experiments.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_SpaceCenter_Fairing_t.krpc_SpaceCenter_Fairing_Jettison">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_SpaceCenter_Fairing_Jettison</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_SpaceCenter_Fairing_t" title="krpc_SpaceCenter_Fairing_t"><span class="n"><span class="pre">krpc_SpaceCenter_Fairing_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_SpaceCenter_Fairing_t.krpc_SpaceCenter_Fairing_Jettison" title="Link to this definition">#</a><br /></dt>
-<dd><p>Jettison the fairing. Has no effect if it has already been jettisoned.</p>
+<dd><p>Jettison the fairing. Has no effect if it has already been jettisoned.
+Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+fairing with its “Fairing Decoupler” option off.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>

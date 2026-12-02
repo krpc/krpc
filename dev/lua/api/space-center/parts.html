@@ -6854,7 +6854,9 @@ experiments.</p>
 <dl class="lua method">
 <dt class="sig sig-object lua" id="lua-SpaceCenter.Fairing.jettison">
 <span class="sig-name descname"><span class="pre">jettison</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#lua-SpaceCenter.Fairing.jettison" title="Link to this definition">#</a></dt>
-<dd><p>Jettison the fairing. Has no effect if it has already been jettisoned.</p>
+<dd><p>Jettison the fairing. Has no effect if it has already been jettisoned.
+Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+fairing with its “Fairing Decoupler” option off.</p>
 </dd></dl>
 
 <dl class="lua attribute">

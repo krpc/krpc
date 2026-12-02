@@ -6059,6 +6059,8 @@ an object takes it as ``(id)``.
 .. http:post:: /space-center/fairing/(id)/jettison
 
    Jettison the fairing. Has no effect if it has already been jettisoned.
+   Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+   fairing with its "Fairing Decoupler" option off.
 
 
    :param id: The identifier of the :ref:`Fairing <http-SpaceCenter.Fairing>` object.

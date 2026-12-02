@@ -3716,6 +3716,8 @@ Fairing
    .. function:: krpc_error_t krpc_SpaceCenter_Fairing_Jettison(krpc_connection_t connection, krpc_SpaceCenter_Fairing_t instance)
 
       Jettison the fairing. Has no effect if it has already been jettisoned.
+      Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+      fairing with its "Fairing Decoupler" option off.
 
 
       :Game Scenes: Flight

@@ -4138,6 +4138,8 @@ Fairing
    .. method:: jettison()
 
       Jettison the fairing. Has no effect if it has already been jettisoned.
+      Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+      fairing with its "Fairing Decoupler" option off.
 
       :Game Scenes: Flight
 

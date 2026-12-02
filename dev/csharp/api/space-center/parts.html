@@ -7099,7 +7099,9 @@ experiments.</p>
 <dl class="cs function">
 <dt class="sig sig-object cs" id="function-KRPC.Client.Services.SpaceCenter.Fairing.Jettison">
 <span id="function-KRPC.Client.Services.SpaceCenter.Fairing.Jettison()"></span><span class="pre">void</span><span class="w"> </span><span class="sig-name descname"><span class="pre">Jettison</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.SpaceCenter.Fairing.Jettison" title="Link to this definition">#</a></dt>
-<dd><p>Jettison the fairing. Has no effect if it has already been jettisoned.</p>
+<dd><p>Jettison the fairing. Has no effect if it has already been jettisoned.
+Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+fairing with its “Fairing Decoupler” option off.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
