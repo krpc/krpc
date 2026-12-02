@@ -161,11 +161,7 @@ namespace KRPC.KSA
         /// </summary>
         internal List<string> ServerErrors (Guid id)
         {
-            if (!Errors.TryGetValue (id, out var errors)) {
-                errors = new List<string> ();
-                Errors [id] = errors;
-            }
-            return errors;
+            return Errors.GetOrAdd (id, _ => new List<string> ());
         }
 
 

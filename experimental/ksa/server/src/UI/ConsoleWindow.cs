@@ -6,6 +6,7 @@ using Brutal.ImGuiApi;
 using Brutal.Numerics;
 using HarmonyLib;
 using KSA;
+using Accessor = KRPC.Utils.Accessor;
 using Logger = KRPC.Utils.Logger;
 
 namespace KRPC.KSA.UI
@@ -20,8 +21,8 @@ namespace KRPC.KSA.UI
         static MethodInfo computeCenteredWindowPositionMethod;
         static Func<ImGuiWindow, float2> computeSafeWindowSize;
         static Func<float2, float2> computeCenteredWindowPosition;
-        static FieldInfo windowPos;
-        static FieldInfo windowSize;
+        static Func<float2> windowPos;
+        static Func<float2> windowSize;
         readonly Tuple<float, float, float, float> savedRect;
 
         /// <summary>
@@ -47,8 +48,8 @@ namespace KRPC.KSA.UI
         {
             // The game's console style records the window it is drawing
             if (windowPos != null) {
-                var pos = (float2)windowPos.GetValue (null);
-                var size = (float2)windowSize.GetValue (null);
+                var pos = windowPos ();
+                var size = windowSize ();
                 Rect = Tuple.Create (MathF.Round (pos.X), MathF.Round (pos.Y), MathF.Round (size.X), MathF.Round (size.Y));
             }
             DrawWindow (viewport);
@@ -72,8 +73,8 @@ namespace KRPC.KSA.UI
             var draw = Addon.Required (typeof (ImGuiWindow), "OnDrawUiConsole");
             computeSafeWindowSize = AccessTools.MethodDelegate<Func<ImGuiWindow, float2>> (computeSafeWindowSizeMethod);
             computeCenteredWindowPosition = AccessTools.MethodDelegate<Func<float2, float2>> (computeCenteredWindowPositionMethod);
-            windowPos = AccessTools.Field (typeof (ConsoleStyle), "_windowPos");
-            windowSize = AccessTools.Field (typeof (ConsoleStyle), "_windowSize");
+            windowPos = Accessor.StaticGetter<float2> (typeof (ConsoleStyle), "_windowPos");
+            windowSize = Accessor.StaticGetter<float2> (typeof (ConsoleStyle), "_windowSize");
             if (windowPos == null || windowSize == null) {
                 Logger.WriteLine ("ConsoleStyle window fields not found, kRPC window positions are not saved", Logger.Severity.Error);
                 windowPos = null;
