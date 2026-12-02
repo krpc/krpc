@@ -14,21 +14,10 @@ namespace KRPC.UI
         GUIStyle labelStyle, categoryStyle, lineStyle, buttonStyle;
         Vector2 scroll;
 
-        static ProblemsModel model;
-
-        /// <summary>
-        /// The model of the window, which saves to the settings file. The windows of every
-        /// scene share it, so the expanded categories carry over a scene change.
-        /// </summary>
-        internal static ProblemsModel Model {
-            get {
-                if (model == null) {
-                    var config = ConfigurationFile.Instance;
-                    model = new ProblemsModel (config.Configuration, config.Save,
-                        System.IO.Path.GetFullPath (KSPUtil.ApplicationRootPath + "KSP.log"));
-                }
-                return model;
-            }
+        // The windows of every scene share one model, so the expanded categories carry over
+        // a scene change
+        static ProblemsModel Model {
+            get { return ServicesChecker.Problems; }
         }
 
         protected override void Init ()

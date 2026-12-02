@@ -33,7 +33,7 @@ namespace KRPC.KSA.UI
                 sinceUpdate.Restart ();
 
             ConsoleWidgets.RegionHeader ("Frame");
-            DrawInfo ("Frame rate", x => StatisticsText.FrameRate (x.FrameRate, Configuration.Instance));
+            DrawInfo ("Frame rate", x => StatisticsText.FrameRate (x.FrameRate, x.Configuration));
             DrawInfo ("Budget", x => StatisticsText.Milliseconds (x.BudgetPerFrame));
             DrawInfo ("Server time", x => StatisticsText.Milliseconds (x.TimePerFrame));
             DrawInfo ("  Executing", x => StatisticsText.Milliseconds (x.ExecTimePerFrame));

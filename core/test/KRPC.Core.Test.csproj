@@ -25,6 +25,7 @@
     </Compile>
     <Compile Include="CallWaitUpdateTest.cs" />
     <Compile Include="ConfigurationTest.cs" />
+    <Compile Include="CoreGameTest.cs" />
     <Compile Include="CoreTest.cs" />
     <Compile Include="Mods\MemberBinderTest.cs" />
     <Compile Include="Mods\ModAPITest.cs" />
@@ -125,6 +126,7 @@
     <Compile Include="Service\TypeSpecTest.cs" />
     <Compile Include="Service\TypeUtilsTest.cs" />
     <Compile Include="Settings\SettingsStoreTest.cs" />
+    <Compile Include="Settings\TestSettingsFormat.cs" />
     <Compile Include="TestingTools.cs" />
     <Compile Include="UI\ProblemsModelTest.cs" />
     <Compile Include="Utils\AccessorTest.cs" />

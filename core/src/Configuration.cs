@@ -13,20 +13,10 @@ namespace KRPC
     /// </summary>
     public sealed class Configuration
     {
-        static Configuration instance;
-
         /// <summary>
-        /// Returns the static configuration instance
+        /// The default settings.
         /// </summary>
-        public static Configuration Instance {
-            get {
-                if (instance == null)
-                    instance = new Configuration ();
-                return instance;
-            }
-        }
-
-        internal Configuration ()
+        public Configuration ()
         {
             MainWindowVisible = true;
             MainWindowPosition = new Tuple<float,float,float,float> (0, 0, 0, 0);
@@ -52,9 +42,8 @@ namespace KRPC
 
         /// <summary>
         /// Add a protocol the game's servers can use, or replace the protocol with its id.
-        /// A game registers its protocols before it loads its settings, as a protocol gives
-        /// the default settings of its servers. Throws an exception after
-        /// <see cref="RegisterProtocols"/>.
+        /// A protocol is registered before the settings load, as it gives the default settings
+        /// of its servers. Throws an exception after <see cref="RegisterProtocols"/>.
         /// </summary>
         public static void RegisterProtocol (ProtocolDescriptor protocol)
         {
@@ -80,11 +69,11 @@ namespace KRPC
 
         /// <summary>
         /// Register the protocols built into kRPC, then those that mods mark with
-        /// <see cref="KRPCProtocolAttribute"/>, and end registration. A game calls it just
-        /// before it loads its settings. A protocol that cannot be created is left out, and
+        /// <see cref="KRPCProtocolAttribute"/>, and end registration. <see cref="GameMod.Start"/>
+        /// calls it just before it loads the settings. A protocol that cannot be created is left out, and
         /// the problem is logged. Does nothing once registration has ended.
         /// </summary>
-        public static void RegisterProtocols ()
+        internal static void RegisterProtocols ()
         {
             if (protocolsComplete)
                 return;

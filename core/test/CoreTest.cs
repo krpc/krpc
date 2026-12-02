@@ -4,6 +4,7 @@ using System.Linq;
 using KRPC.Server;
 using KRPC.Service;
 using KRPC.Service.Messages;
+using KRPC.Settings;
 using KRPC.Utils;
 using Moq;
 using NUnit.Framework;
@@ -53,9 +54,8 @@ namespace KRPC.Test
         [TestCase (false)]
         public void AutoAcceptConnectionsAllowsAClientWithoutRaisingTheEvent (bool autoAccept)
         {
-            var core = Core.Instance;
-            var config = Configuration.Instance;
-            var saved = config.AutoAcceptConnections;
+            var core = new Core (new SettingsStore (new Configuration ()));
+            var config = core.Configuration;
             var server = new TestServer ();
             var raised = 0;
             EventHandler<ClientRequestingConnectionEventArgs> handler = (s, e) => raised++;
@@ -69,14 +69,13 @@ namespace KRPC.Test
             } finally {
                 core.OnClientRequestingConnection -= handler;
                 core.Remove (server.Server.Id);
-                config.AutoAcceptConnections = saved;
             }
         }
 
         [Test]
         public void StartAllStartsTheServersAfterOneThatFails ()
         {
-            var core = Core.Instance;
+            var core = new Core (new SettingsStore (new Configuration ()));
             var first = new TestServer ().Server;
             var failing = new TestServer (true).Server;
             var last = new TestServer ().Server;
@@ -85,10 +84,8 @@ namespace KRPC.Test
             core.Add (failing);
             core.Add (last);
             try {
-                var failures = core.StartAll ();
-                Assert.AreEqual (1, failures.Count);
-                Assert.AreSame (failing, failures [0].Key);
-                Assert.AreEqual ("address in use", failures [0].Value.Message);
+                Assert.IsFalse (core.StartAll ());
+                Assert.AreEqual (new [] { "address in use" }, core.Errors [failing.Id].ToArray ());
                 Assert.IsTrue (first.Running);
                 Assert.IsFalse (failing.Running);
                 Assert.IsTrue (last.Running);
@@ -109,7 +106,7 @@ namespace KRPC.Test
         static string SettingsText (ProtocolDescriptor protocol, IDictionary<string, string> settings = null)
         {
             var server = protocol.Create (settings ?? new Dictionary<string, string> ());
-            return Core.SettingsText (new KRPC.Server.Server (Guid.NewGuid (), protocol.Id, "Server", server));
+            return new Core (new SettingsStore (new Configuration ())).SettingsText (new KRPC.Server.Server (Guid.NewGuid (), protocol.Id, "Server", server));
         }
 
         [Test]
@@ -144,9 +141,8 @@ namespace KRPC.Test
         [Test]
         public void LoadServersReplacesTheServers ()
         {
-            var core = Core.Instance;
-            var config = Configuration.Instance;
-            var saved = config.Servers.ToList ();
+            var core = new Core (new SettingsStore (new Configuration ()));
+            var config = core.Configuration;
             var old = new TestServer ().Server;
             var loaded = new Configuration.Server (new KRPC.Server.TCP.Protocol ());
             core.Add (old);
@@ -161,16 +157,13 @@ namespace KRPC.Test
             } finally {
                 foreach (var server in core.Servers.ToList ())
                     core.Remove (server.Id);
-                config.Servers.Clear ();
-                foreach (var server in saved)
-                    config.Servers.Add (server);
             }
         }
 
         [Test]
         public void TooFewCallsHaveNoCallRateLimit ()
         {
-            var core = Core.Instance;
+            var core = new Core (new SettingsStore (new Configuration ()));
             core.ClearStats ();
             Assert.AreEqual (CallRateLimit.None, core.CallRateLimit);
         }
@@ -178,7 +171,7 @@ namespace KRPC.Test
         [Test]
         public void TheObjectStoreOutlivesAServerThatStops ()
         {
-            var core = Core.Instance;
+            var core = new Core (new SettingsStore (new Configuration ()));
             var first = new TestServer ().Server;
             var second = new TestServer ().Server;
             core.Add (first);
@@ -203,9 +196,8 @@ namespace KRPC.Test
         [Test]
         public void AnUnknownProcedureLoggedAtDebugGetsAnError ()
         {
-            var core = Core.Instance;
-            var config = Configuration.Instance;
-            var maxCallWait = config.MaxCallWait;
+            var core = new Core (new SettingsStore (new Configuration ()));
+            var config = core.Configuration;
             var enabled = Logger.Enabled;
             var level = Logger.Level;
             var writer = Logger.Writer;
@@ -213,7 +205,7 @@ namespace KRPC.Test
             Logger.Enabled = true;
             Logger.Level = Logger.Severity.Debug;
             Logger.Writer = (message, severity) => { };
-            var updateTime = new PinnedUpdateTime ();
+            PinnedUpdateTime.Pin (config);
             var client = new ScriptedClient (0, 0, "NoSuchProcedure");
             core.ClientConnected (client);
             try {
@@ -223,8 +215,6 @@ namespace KRPC.Test
                 Assert.IsTrue (client.Written [0].Results [0].HasError);
             } finally {
                 core.ClientDisconnected (client);
-                updateTime.Restore ();
-                config.MaxCallWait = maxCallWait;
                 Logger.Enabled = enabled;
                 Logger.Level = level;
                 Logger.Writer = writer;
@@ -234,35 +224,98 @@ namespace KRPC.Test
         [Test]
         public void AdaptiveRateControlKeepsTheConfiguredMaxTimePerFrame ()
         {
-            var core = Core.Instance;
-            var config = Configuration.Instance;
-            var maxCallWait = config.MaxCallWait;
-            var maxTimePerFrame = config.MaxTimePerFrame;
-            var adaptiveRateControl = config.AdaptiveRateControl;
+            var core = new Core (new SettingsStore (new Configuration ()));
+            var config = core.Configuration;
             config.MaxCallWait = 0;
             config.AdaptiveRateControl = true;
             config.MaxTimePerFrame = 5000;
-            try {
-                Assert.AreEqual (0.005f, core.BudgetPerFrame);
-                core.Update ();
-                Assert.AreEqual (5000, config.MaxTimePerFrame);
+            Assert.AreEqual (0.005f, core.BudgetPerFrame);
+            core.Update ();
+            Assert.AreEqual (5000, config.MaxTimePerFrame);
 
-                // A change to the settings restarts the budget from the maximum
-                config.MaxTimePerFrame = 2000;
-                Assert.AreEqual (0.002f, core.BudgetPerFrame);
-                config.AdaptiveRateControl = false;
-                Assert.AreEqual (0.002f, core.BudgetPerFrame);
-                core.Update ();
-                Assert.AreEqual (0.002f, core.BudgetPerFrame);
+            // A change to the settings restarts the budget from the maximum
+            config.MaxTimePerFrame = 2000;
+            Assert.AreEqual (0.002f, core.BudgetPerFrame);
+            config.AdaptiveRateControl = false;
+            Assert.AreEqual (0.002f, core.BudgetPerFrame);
+            core.Update ();
+            Assert.AreEqual (0.002f, core.BudgetPerFrame);
 
-                // At most one second
-                config.MaxTimePerFrame = 5000000;
-                Assert.AreEqual (1f, core.BudgetPerFrame);
-            } finally {
-                config.MaxCallWait = maxCallWait;
-                config.MaxTimePerFrame = maxTimePerFrame;
-                config.AdaptiveRateControl = adaptiveRateControl;
-            }
+            // At most one second
+            config.MaxTimePerFrame = 5000000;
+            Assert.AreEqual (1f, core.BudgetPerFrame);
+        }
+
+        [Test]
+        public void AStartFailureIsTheServersError ()
+        {
+            var core = new Core (new SettingsStore (new Configuration ()));
+            var failing = new TestServer (true).Server;
+            core.Add (failing);
+            core.Start (failing);
+            core.Start (failing);
+            Assert.AreEqual (new [] { "address in use" }, core.Errors [failing.Id].ToArray ());
+        }
+
+        [Test]
+        public void StartStopAndRemoveClearTheServersErrors ()
+        {
+            var core = new Core (new SettingsStore (new Configuration ()));
+            var server = new TestServer ().Server;
+            core.Add (server);
+            core.Errors.Set (server.Id, new [] { "save failed" });
+            core.Start (server);
+            CollectionAssert.IsEmpty (core.Errors [server.Id]);
+            core.Errors.Set (server.Id, new [] { "save failed" });
+            core.Stop (server);
+            CollectionAssert.IsEmpty (core.Errors [server.Id]);
+            core.Errors.Set (server.Id, new [] { "save failed" });
+            core.Remove (server.Id);
+            CollectionAssert.IsEmpty (core.Errors [server.Id]);
+        }
+
+        [Test]
+        public void EnteringAGameAutoStartsTheServers ()
+        {
+            var core = new Core (new SettingsStore (new Configuration ()));
+            var server = new TestServer ().Server;
+            core.Add (server);
+            Assert.IsFalse (core.InGame);
+            core.SetInGame (true);
+            Assert.IsTrue (core.InGame);
+            Assert.IsTrue (server.Running);
+            // A scene change within the game starts nothing
+            core.Stop (server);
+            core.SetInGame (true);
+            Assert.IsFalse (server.Running);
+            // A save load starts the servers again
+            core.GameLoaded ();
+            Assert.IsTrue (server.Running);
+            core.SetInGame (false);
+            Assert.IsFalse (core.InGame);
+            Assert.IsFalse (server.Running);
+        }
+
+        [Test]
+        public void EnteringAGameWithoutAutoStart ()
+        {
+            var core = new Core (new SettingsStore (new Configuration { AutoStartServers = false }));
+            var server = new TestServer ().Server;
+            core.Add (server);
+            core.SetInGame (true);
+            Assert.IsFalse (server.Running);
+        }
+
+        [Test]
+        public void DisposeStopsTheServers ()
+        {
+            var core = new Core (new SettingsStore (new Configuration ()));
+            var server = new TestServer ().Server;
+            core.Add (server);
+            core.Start (server);
+            core.Dispose ();
+            Assert.IsFalse (server.Running);
+            Assert.IsNull (Core.Instance);
         }
     }
 }

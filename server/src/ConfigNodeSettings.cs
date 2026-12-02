@@ -1,43 +1,27 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using KRPC.Settings;
 
 namespace KRPC
 {
     /// <summary>
-    /// The server settings, in GameData/kRPC/PluginData/settings.cfg.
-    /// </summary>
-    static class ConfigurationFile
-    {
-        static SettingsStore instance;
-
-        /// <summary>
-        /// The settings, loaded on first use.
-        /// </summary>
-        public static SettingsStore Instance {
-            get {
-                if (instance == null) {
-                    // The protocols give the default settings, so they come before the file
-                    Configuration.RegisterProtocols ();
-                    // The file is relative to the directory of this assembly
-                    var assembly = System.Reflection.Assembly.GetExecutingAssembly ().Location;
-                    var path = Path.GetDirectoryName (assembly).Replace ('\\', '/') + "/PluginData/settings.cfg";
-                    instance = new SettingsStore (path, new ConfigNodeSettings (), Configuration.Instance);
-                    instance.Load ();
-                }
-                return instance;
-            }
-        }
-    }
-
-    /// <summary>
     /// The config node format of the server settings, with KSP's names for the settings.
     /// </summary>
     sealed class ConfigNodeSettings : ISettingsFormat
     {
+        /// <summary>
+        /// The path of the settings file, GameData/kRPC/PluginData/settings.cfg.
+        /// </summary>
+        internal static string Path {
+            get {
+                // The file is relative to the directory of this assembly
+                var assembly = System.Reflection.Assembly.GetExecutingAssembly ().Location;
+                return System.IO.Path.GetDirectoryName (assembly).Replace ('\\', '/') + "/PluginData/settings.cfg";
+            }
+        }
+
         const string nodeName = "KRPCConfiguration";
         const string itemName = "Item";
 

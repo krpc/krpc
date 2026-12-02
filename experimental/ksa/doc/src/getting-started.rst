@@ -31,7 +31,7 @@ To install the mod by hand:
 
 4. Launch the game through StarMap.
 
-The servers start once the game has loaded its mods. They listen on ``127.0.0.1``, with TCP/IP on
+The servers start once the game loads a system. They listen on ``127.0.0.1``, with TCP/IP on
 port 50000 and WebSockets on port 50001, and accept every connection.
 
 Problems
@@ -64,6 +64,9 @@ control settings, and shows the server info window. The kRPC documentation descr
 more detail.
 
 Set the address to **Any** to accept connections from other machines.
+
+The servers run while the game has a system loaded, and start once it loads one, unless
+**Auto-start server** under **Advanced settings** is off. Loading a save starts them again.
 
 The window saves its settings to ``<Documents>/My Games/Kitten Space Agency/kRPC/settings.toml``,
 beside the game's own settings. They apply to every save, and are kept when you update the mod.

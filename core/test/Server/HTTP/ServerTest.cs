@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text;
 using KRPC.Server;
+using KRPC.Settings;
 using Moq;
 using NUnit.Framework;
 
@@ -17,6 +18,8 @@ namespace KRPC.Test.Server.HTTP
         [SetUp]
         public void SetUp ()
         {
+            // The definitions the server serves carry the core's version
+            new Core (new SettingsStore (new Configuration ()));
             input = new MemoryStream ();
             output = new MemoryStream ();
             stream = new TestStream (input, output);

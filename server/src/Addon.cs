@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using KRPC.Server;
 using KRPC.UI;
 using KRPC.Utils;
@@ -21,7 +20,9 @@ namespace KRPC
     {
         // The game creates the addon again on every scene change, so the state kept across
         // scenes is static
-        static Core core;
+        static Core core {
+            get { return ServicesChecker.Core; }
+        }
         static Texture textureOnline;
         static Texture textureOffline;
 
@@ -34,15 +35,6 @@ namespace KRPC
 
         static void Init ()
         {
-            if (core == null) {
-                core = Core.Instance;
-                core.Version = typeof (Addon).Assembly.InformationalVersion ();
-                // The first use of the instance loads the settings file. A file that cannot be
-                // read gives no servers until the player answers in the server window
-                if (ConfigurationFile.Instance.SettingsFile.ReadError == null)
-                    core.LoadServers ();
-            }
-
             Service.CallContext.IsPaused = () => IsPaused;
             Service.CallContext.Pause = () => PauseMenu.Display ();
             Service.CallContext.Unpause = () => PauseMenu.Close ();
@@ -54,7 +46,7 @@ namespace KRPC
         /// </summary>
         public void Awake ()
         {
-            if (!ServicesChecker.OK)
+            if (core == null)
                 return;
 
             Init ();
@@ -66,40 +58,12 @@ namespace KRPC
 
             InitUI ();
 
-            // After the UI exists to show their errors
-            AutoStartServers ();
-        }
-
-        /// <summary>
-        /// Start the servers, if the settings ask for it.
-        /// </summary>
-        void AutoStartServers ()
-        {
-            if (ConfigurationFile.Instance.Configuration.AutoStartServers && core.Servers.Any (server => !server.Running)) {
-                Utils.Logger.WriteLine ("Auto-starting server");
-                foreach (var failure in core.StartAll ())
-                    ShowStartError (failure.Key, failure.Value);
-            }
-        }
-
-        /// <summary>
-        /// Start a server, showing a failure under the server in the main window.
-        /// </summary>
-        void StartServer (Server.Server server)
-        {
-            var exn = core.Start (server);
-            if (exn != null)
-                ShowStartError (server, exn);
-        }
-
-        void ShowStartError (Server.Server server, ServerException exn)
-        {
-            mainWindow.Errors [server.Id] = new [] { exn.Message };
+            core.SetInGame (true);
         }
 
         void InitUI ()
         {
-            var settings = ConfigurationFile.Instance.Configuration;
+            var settings = core.Configuration;
 
             // Layout extensions
             GUILayoutExtensions.Init (gameObject);
@@ -121,7 +85,7 @@ namespace KRPC
             // Main window
             mainWindow = gameObject.AddComponent<MainWindow> ();
             // Open while the settings file cannot be read, to ask the player what to do
-            mainWindow.Visible = settings.MainWindowVisible || ConfigurationFile.Instance.SettingsFile.ReadError != null;
+            mainWindow.Visible = settings.MainWindowVisible || core.Settings.ReadError != null;
             mainWindow.Position = settings.MainWindowPosition.ToRect ();
             mainWindow.ClientDisconnectDialog = clientDisconnectDialog;
             mainWindow.InfoWindow = infoWindow;
@@ -149,7 +113,7 @@ namespace KRPC
         /// </summary>
         static void PersistWindow (Window window, Action<bool> setVisible, Action<Tuple<float,float,float,float>> setPosition)
         {
-            var config = ConfigurationFile.Instance;
+            var config = core.Settings;
             window.OnHide += (s, e) => {
                 setVisible (false);
                 config.Save ();
@@ -165,13 +129,7 @@ namespace KRPC
         void InitEvents ()
         {
             // Main window events
-            mainWindow.OnStartServerPressed += (s, e) => StartServer (e.Server);
-            mainWindow.OnStopServerPressed += (s, e) => e.Server.Stop ();
-            mainWindow.OnSettingsLoaded += (s, e) => {
-                core.LoadServers ();
-                AutoStartServers ();
-            };
-            var settings = ConfigurationFile.Instance.Configuration;
+            var settings = core.Configuration;
             PersistWindow (mainWindow,
                 visible => settings.MainWindowVisible = visible,
                 position => settings.MainWindowPosition = position);
@@ -232,6 +190,7 @@ namespace KRPC
             // Fired when a game is loaded, quickloaded or reverted, which replaces every
             // game object the service objects stand for
             GameStateChanged();
+            core.GameLoaded ();
         }
 
         /// <summary>
@@ -346,7 +305,7 @@ namespace KRPC
                 unsubscribe ();
             unsubscribers.Clear ();
 
-            if (!ServicesChecker.OK)
+            if (core == null)
                 return;
 
             core.OnServerStarted -= OnServerStartedOrStopped;
@@ -368,9 +327,9 @@ namespace KRPC
         /// </summary>
         public void OnApplicationQuit ()
         {
-            if (!ServicesChecker.OK)
+            if (core == null)
                 return;
-            core.StopAll ();
+            core.Dispose ();
         }
 
         /// <summary>
@@ -454,7 +413,7 @@ namespace KRPC
         /// </summary>
         public void FixedUpdate ()
         {
-            if (!ServicesChecker.OK)
+            if (core == null)
                 return;
             if (Service.GameState.SweepPending)
                 SweepObjectStore ();
@@ -481,7 +440,7 @@ namespace KRPC
             if (core != null)
                 core.EndFrame (Time.unscaledDeltaTime);
             GameSceneSwitcher.Update ();
-            if (IsPaused && !ConfigurationFile.Instance.Configuration.PauseServerWithGame)
+            if (IsPaused && !core.Configuration.PauseServerWithGame)
                 FixedUpdate();
         }
     }

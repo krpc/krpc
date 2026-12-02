@@ -13,7 +13,7 @@ namespace KRPC.Test.Settings
     {
         string directory;
         string path;
-        TestFormat format;
+        TestSettingsFormat format;
         Configuration config;
         SettingsStore store;
         Action<string, Logger.Severity> writer;
@@ -32,9 +32,9 @@ namespace KRPC.Test.Settings
             directory = Path.Combine (Path.GetTempPath (), Path.GetRandomFileName ());
             Directory.CreateDirectory (directory);
             path = Path.Combine (directory, "settings.cfg");
-            format = new TestFormat ();
-            config = new Configuration ();
-            store = new SettingsStore (path, format, config);
+            format = new TestSettingsFormat ();
+            store = new SettingsStore (path, format);
+            config = store.Configuration;
             writer = Logger.Writer;
             level = Logger.Level;
             messages = new List<string> ();
@@ -51,15 +51,15 @@ namespace KRPC.Test.Settings
         }
 
         // A file holding the settings
-        void File (TestTable settings)
+        void File (TestSettingsTable settings)
         {
             System.IO.File.WriteAllText (path, "settings");
             format.Next = settings;
         }
 
-        static TestTable Server (params object [] entries)
+        static TestSettingsTable Server (params object [] entries)
         {
-            var table = new TestTable ();
+            var table = new TestSettingsTable ();
             for (var i = 0; i < entries.Length; i += 2)
                 table.Values [(string)entries [i]] = entries [i + 1];
             return table;
@@ -98,7 +98,7 @@ namespace KRPC.Test.Settings
         [Test]
         public void Settings ()
         {
-            var settings = new TestTable ();
+            var settings = new TestSettingsTable ();
             settings.Values ["auto_start"] = false;
             settings.Values ["max_call_wait"] = 42L;
             settings.Values ["debug_logging"] = true;
@@ -118,7 +118,7 @@ namespace KRPC.Test.Settings
         [Test]
         public void SettingNotValid ()
         {
-            var settings = new TestTable ();
+            var settings = new TestSettingsTable ();
             settings.Values ["auto_start"] = "yes";
             settings.Values ["max_call_wait"] = -1L;
             File (settings);
@@ -132,7 +132,7 @@ namespace KRPC.Test.Settings
         [Test]
         public void Clamped ()
         {
-            var settings = new TestTable ();
+            var settings = new TestSettingsTable ();
             settings.Values ["target_frame_rate"] = 100000L;
             settings.Values ["max_time_per_frame"] = 0L;
             File (settings);
@@ -145,12 +145,12 @@ namespace KRPC.Test.Settings
         public void ServerEntries ()
         {
             var id = Guid.NewGuid ();
-            var settings = new TestTable ();
+            var settings = new TestSettingsTable ();
             var named = Server ("id", id.ToString (), "name", "Server", "protocol", "ProtocolBuffersOverTCP");
             named.Protocol.Add (new KeyValuePair<string, string> ("tcpip_port", "1"));
             named.Protocol.Add (new KeyValuePair<string, string> ("tcpip_port", "2"));
             named.Protocol.Add (new KeyValuePair<string, string> ("tcpip_address", null));
-            settings.Tables ["servers"] = new List<TestTable> {
+            settings.Tables ["servers"] = new List<TestSettingsTable> {
                 named,
                 Server ("id", "not an id", "name", "", "protocol", "ProtocolBuffersOverWebsockets"),
                 Server ("id", Guid.NewGuid ().ToString (), "name", "No protocol"),
@@ -180,9 +180,10 @@ namespace KRPC.Test.Settings
             config.ExpandedServers.Add (config.Servers [1].Id);
             store.Save ();
             var ids = config.Servers.Select (x => x.Id).ToArray ();
-            var other = new Configuration ();
             format.Next = format.Saved;
-            new SettingsStore (path, format, other).Load ();
+            var otherStore = new SettingsStore (path, format);
+            otherStore.Load ();
+            var other = otherStore.Configuration;
             Assert.IsFalse (other.AutoAcceptConnections);
             Assert.AreEqual (7, other.TickHoldTimeout);
             Assert.AreEqual (ids, other.Servers.Select (x => x.Id).ToArray ());
@@ -207,12 +208,12 @@ namespace KRPC.Test.Settings
         [Test]
         public void ProtocolNotAvailableSavedAsRead ()
         {
-            var settings = new TestTable ();
+            var settings = new TestSettingsTable ();
             var server = Server ("name", "Server", "protocol", "NotAProtocol");
             server.Protocol.Add (new KeyValuePair<string, string> ("port", "50000"));
             server.Protocol.Add (new KeyValuePair<string, string> ("code", "007"));
             server.Numbers.Add ("port");
-            settings.Tables ["servers"] = new List<TestTable> { server };
+            settings.Tables ["servers"] = new List<TestSettingsTable> { server };
             File (settings);
             store.Load ();
             var saved = format.Saved.Tables ["servers"] [0];
@@ -235,150 +236,6 @@ namespace KRPC.Test.Settings
             Assert.IsNull (store.SettingsFile.ReadError);
             Assert.AreEqual (2, config.Servers.Count);
             Assert.IsNotNull (format.Saved);
-        }
-
-        // Settings as values by key, and lists of tables by key
-        sealed class TestTable : ISettingsReader, ISettingsWriter
-        {
-            public readonly Dictionary<string, object> Values = new Dictionary<string, object> ();
-            public readonly Dictionary<string, List<TestTable>> Tables = new Dictionary<string, List<TestTable>> ();
-            public readonly List<KeyValuePair<string, string>> Protocol = new List<KeyValuePair<string, string>> ();
-
-            public bool Contains (string key)
-            {
-                return Values.ContainsKey (key) || Tables.ContainsKey (key);
-            }
-
-            public bool GetBoolean (string key)
-            {
-                return Get<bool> (key);
-            }
-
-            public uint GetUInt (string key)
-            {
-                return checked ((uint)Get<long> (key));
-            }
-
-            public string GetString (string key)
-            {
-                return Get<string> (key);
-            }
-
-            public IList<string> GetStrings (string key)
-            {
-                return Get<List<string>> (key);
-            }
-
-            public Tuple<float, float, float, float> GetRect (string key)
-            {
-                return Get<Tuple<float, float, float, float>> (key);
-            }
-
-            public IList<ISettingsReader> GetTables (string key)
-            {
-                return Tables [key].Cast<ISettingsReader> ().ToList ();
-            }
-
-            // The protocol settings that are numbers
-            public readonly HashSet<string> Numbers = new HashSet<string> ();
-
-            public bool IsNumber (string key)
-            {
-                return Numbers.Contains (key);
-            }
-
-            public IEnumerable<KeyValuePair<string, string>> ProtocolSettings (ICollection<string> serverKeys)
-            {
-                return Protocol;
-            }
-
-            T Get<T> (string key)
-            {
-                var value = Values [key];
-                if (!(value is T))
-                    throw new FormatException ();
-                return (T)value;
-            }
-
-            public void Comment (string text)
-            {
-            }
-
-            public void BlankLine ()
-            {
-            }
-
-            public void Write (string key, bool value)
-            {
-                Values [key] = value;
-            }
-
-            public void Write (string key, uint value)
-            {
-                Values [key] = (long)value;
-            }
-
-            public void Write (string key, string value)
-            {
-                Values [key] = value;
-            }
-
-            public void Write (string key, IList<string> values)
-            {
-                Values [key] = values.ToList ();
-            }
-
-            public void Write (string key, Tuple<float, float, float, float> value)
-            {
-                Values [key] = value;
-            }
-
-            public ISettingsWriter AddTable (string key)
-            {
-                if (!Tables.ContainsKey (key))
-                    Tables [key] = new List<TestTable> ();
-                var table = new TestTable ();
-                Tables [key].Add (table);
-                return table;
-            }
-
-            // The kind of each protocol setting written, as the key and the value's type
-            public readonly List<string> ProtocolKinds = new List<string> ();
-
-            public void WriteProtocolSetting (string key, uint value)
-            {
-                Protocol.Add (new KeyValuePair<string, string> (key, value.ToString (System.Globalization.CultureInfo.InvariantCulture)));
-                ProtocolKinds.Add (key + ": number");
-            }
-
-            public void WriteProtocolSetting (string key, string value)
-            {
-                Protocol.Add (new KeyValuePair<string, string> (key, value));
-                ProtocolKinds.Add (key + ": text");
-            }
-        }
-
-        // Parses any text as the next settings, or fails to parse with none
-        sealed class TestFormat : ISettingsFormat
-        {
-            public TestTable Next { get; set; }
-
-            public TestTable Saved { get; private set; }
-
-            public ISettingsReader Parse (string text)
-            {
-                if (Next == null)
-                    throw new FormatException ();
-                return Next;
-            }
-
-            public void Save (string path, Action<ISettingsWriter> write)
-            {
-                var table = new TestTable ();
-                write (table);
-                System.IO.File.WriteAllText (path, "saved");
-                Saved = table;
-            }
         }
     }
 }

@@ -12,7 +12,8 @@ namespace KRPC.UI
 
         void Awake ()
         {
-            Prompt = new ConnectionPrompt (Open, Close, ConfigurationFile.Instance.Save);
+            var settings = Core.Instance.Settings;
+            Prompt = new ConnectionPrompt (settings.Configuration, Open, Close, settings.Save);
         }
 
         protected override string Name {

@@ -14,6 +14,7 @@ namespace KRPC.Server
     /// </remarks>
     public sealed class ConnectionPrompt
     {
+        readonly Configuration configuration;
         readonly Action<IClient> open;
         readonly Action close;
         readonly Action save;
@@ -23,8 +24,9 @@ namespace KRPC.Server
         /// Create a prompt that opens and closes the game's prompt window, and saves the
         /// configuration once the player turns on auto-accept.
         /// </summary>
-        public ConnectionPrompt (Action<IClient> open, Action close, Action save)
+        public ConnectionPrompt (Configuration configuration, Action<IClient> open, Action close, Action save)
         {
+            this.configuration = configuration;
             this.open = open;
             this.close = close;
             this.save = save;
@@ -74,7 +76,7 @@ namespace KRPC.Server
         /// </summary>
         public void AllowAlways ()
         {
-            Configuration.Instance.AutoAcceptConnections = true;
+            configuration.AutoAcceptConnections = true;
             save ();
             stored.Request.Allow ();
             // The core allows the client with no further event

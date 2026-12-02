@@ -123,7 +123,7 @@ namespace KRPC
         /// </summary>
         void ConfigureBudget ()
         {
-            var config = Configuration.Instance;
+            var config = Configuration;
             frameBudget.Configure (config.AdaptiveRateControl, config.TargetFrameRate, config.MaxTimePerFrame);
         }
 
@@ -164,7 +164,7 @@ namespace KRPC
             rpcPollTimer.Reset ();
             rpcExecTimer.Reset ();
             heldTick = false;
-            long maxCallWaitTicks = StopwatchExtensions.MicrosecondsToTicks (Configuration.Instance.MaxCallWait);
+            long maxCallWaitTicks = StopwatchExtensions.MicrosecondsToTicks (Configuration.MaxCallWait);
             ulong rpcsExecuted = 0;
 
             // Calls left for later by an update that threw
@@ -371,13 +371,13 @@ namespace KRPC
         /// Execute the continuation and send a response to the client,
         /// or throw a YieldException if the continuation is not complete.
         /// </summary>
-        static void ExecuteContinuation (RequestContinuation continuation)
+        void ExecuteContinuation (RequestContinuation continuation)
         {
             var client = continuation.Client;
 
             Response response;
             try {
-                CallContext.Set (client);
+                CallContext.Set (client, Configuration.VerboseErrors);
                 response = continuation.Run ();
             } catch (YieldException) {
                 throw;

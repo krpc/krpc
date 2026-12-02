@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using KRPC.Service;
+using KRPC.Settings;
 using NUnit.Framework;
 
 namespace KRPC.Test
@@ -9,18 +10,15 @@ namespace KRPC.Test
     public class CallWaitUpdateTest
     {
         Core core;
-        uint maxCallWait;
-        PinnedUpdateTime updateTime;
         readonly List<ScriptedClient> clients = new List<ScriptedClient> ();
 
         [SetUp]
         public void SetUp ()
         {
-            core = Core.Instance;
+            core = new Core (new SettingsStore (new Configuration ()));
             CallContext.GameScene = GameScene.Flight;
-            maxCallWait = Configuration.Instance.MaxCallWait;
-            Configuration.Instance.MaxCallWait = 5000;
-            updateTime = new PinnedUpdateTime ();
+            core.Configuration.MaxCallWait = 5000;
+            PinnedUpdateTime.Pin (core.Configuration);
         }
 
         [TearDown]
@@ -29,8 +27,6 @@ namespace KRPC.Test
             foreach (var client in clients)
                 core.ClientDisconnected (client);
             clients.Clear ();
-            Configuration.Instance.MaxCallWait = maxCallWait;
-            updateTime.Restore ();
         }
 
         ScriptedClient Connect (int pollsBeforeReady, params string[] procedures)
@@ -56,7 +52,7 @@ namespace KRPC.Test
         [Test]
         public void WithNoCallWaitASecondCallRunsInALaterUpdate ()
         {
-            Configuration.Instance.MaxCallWait = 0;
+            core.Configuration.MaxCallWait = 0;
             var client = Connect (2, "GetClientName", "GetClientName");
             core.Update ();
             core.Update ();
@@ -82,7 +78,7 @@ namespace KRPC.Test
         {
             // A budget of 0.9 ms is too little for the millisecond wait of a client with no
             // turnarounds measured, so the update that runs its call is bound
-            Configuration.Instance.MaxTimePerFrame = 900;
+            core.Configuration.MaxTimePerFrame = 900;
             Connect (0, "GetClientName");
             core.Update ();
             core.ClearStats ();
@@ -94,7 +90,7 @@ namespace KRPC.Test
         [Test]
         public void AMaxTimePerFrameOfZeroStillRunsCalls ()
         {
-            Configuration.Instance.MaxTimePerFrame = 0;
+            core.Configuration.MaxTimePerFrame = 0;
             var client = Connect (0, "GetClientName");
             // The least time per frame is short, so a slow machine may leave the call to a
             // later update

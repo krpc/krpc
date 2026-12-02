@@ -77,6 +77,13 @@ namespace KRPC.Test.Service
         }
 
         [Test]
+        public void GameVersionNotKnown ()
+        {
+            Assert.IsNull (ServiceProblems.GetVersionCategory ("KSP", null, "1.12.5"));
+            Assert.IsNull (ServiceProblems.GetVersionCategory ("KSP", "1.12.5", null));
+        }
+
+        [Test]
         public void GameVersionOtherThanBuilt ()
         {
             var category = ServiceProblems.GetVersionCategory ("KSA", "2026.11.16.5901", "2026.11.20.5949");

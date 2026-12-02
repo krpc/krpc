@@ -23,18 +23,11 @@ namespace KRPC.UI
         public ClientDisconnectDialog ClientDisconnectDialog { private get; set; }
 
         /// <summary>
-        /// Errors from the last start of each server or save of its settings, by server id.
+        /// Errors from the last start or stop of each server or save of its settings.
         /// </summary>
-        public Dictionary<Guid, IList<string>> Errors { get; } = new Dictionary<Guid, IList<string>> ();
-
-        public event EventHandler<ServerEventArgs> OnStartServerPressed;
-        public event EventHandler<ServerEventArgs> OnStopServerPressed;
-
-        /// <summary>
-        /// Raised when the player's answer to a settings file that cannot be read loads the
-        /// settings, so that the servers can be added.
-        /// </summary>
-        public event EventHandler OnSettingsLoaded;
+        public ServerErrors Errors {
+            get { return core.Errors; }
+        }
 
         readonly IDictionary<Guid, EditServer> editServers = new Dictionary<Guid, EditServer> ();
 
@@ -104,7 +97,7 @@ namespace KRPC.UI
         protected override void Init ()
         {
             core = Core.Instance;
-            config = ConfigurationFile.Instance;
+            config = core.Settings;
 
             var version = FileVersionInfo.GetVersionInfo (Assembly.GetExecutingAssembly ().Location);
             Title = "kRPC v" + version.FileMajorPart + "." + version.FileMinorPart + "." + version.FileBuildPart;
@@ -225,13 +218,11 @@ namespace KRPC.UI
                 return;
             Resized = true;
             if (retry)
-                config.Retry ();
+                core.RetrySettings ();
             else
-                config.UseDefaults ();
-            if (file.ReadError == null) {
+                core.UseDefaultSettings ();
+            if (file.ReadError == null)
                 ShowLoadedSettings ();
-                OnSettingsLoaded?.Invoke (this, EventArgs.Empty);
-            }
         }
 
         void DrawServers ()
@@ -264,7 +255,6 @@ namespace KRPC.UI
             var label = (running ? stopAllServersText : startAllServersText) + (core.Servers.Count > 1 ? "s" : string.Empty);
             GUI.enabled = editServers.Count == 0;
             if (GUILayout.Button(label, buttonStyle)) {
-                Errors.Clear ();
                 Resized = true;
                 foreach (var server in core.Servers)
                     if (server.Running == running)
@@ -297,7 +287,6 @@ namespace KRPC.UI
             GUILayout.BeginHorizontal();
             GUI.enabled = !editingServer;
             if (GUILayout.Button(running ? stopServerText : startServerText, buttonStyle)) {
-                Errors.Remove(server.Id);
                 Resized = true;
                 StartOrStop (server, running);
             }
@@ -317,11 +306,12 @@ namespace KRPC.UI
                             config.Configuration.ReplaceServer(newServer);
                             config.Save();
                         } catch (Exception e) {
-                            Errors[server.Id] = new [] { e.Message };
+                            Errors.Set (server.Id, new [] { e.Message });
                         }
                     }
                 }
                 else {
+                    Errors.Clear (server.Id);
                     editServers[server.Id] = new EditServer(this, config.Configuration.GetServer(server.Id));
                 }
                 Resized = true;
@@ -332,20 +322,21 @@ namespace KRPC.UI
                 config.Configuration.RemoveServer(server.Id);
                 config.Save();
                 core.Remove(server.Id);
-                Errors.Remove(server.Id);
                 Resized = true;
             }
             GUI.enabled = true;
             GUILayout.EndHorizontal ();
-            IList<string> errors;
-            if (Errors.TryGetValue (server.Id, out errors))
-                foreach (var error in errors)
-                    DrawError (error);
+            var errors = Errors [server.Id];
+            for (var i = 0; i < errors.Count; i++)
+                DrawError (errors [i]);
         }
 
         void StartOrStop (Server.Server server, bool running)
         {
-            (running ? OnStopServerPressed : OnStartServerPressed)?.Invoke (this, new ServerEventArgs (server));
+            if (running)
+                core.Stop (server);
+            else
+                core.Start (server);
         }
 
         // The header row of a server: the expand arrow, the activity light, the name and
@@ -630,7 +621,7 @@ namespace KRPC.UI
 
         void DrawShowProblemsWindow ()
         {
-            if (!ProblemsWindow.Model.Any)
+            if (!ServicesChecker.Problems.Any)
                 return;
             ProblemsWindow.Visible = GUILayout.Toggle (ProblemsWindow.Visible, ProblemsModel.ShowText, toggleStyle);
         }

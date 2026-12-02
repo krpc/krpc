@@ -1,47 +1,81 @@
 using System;
-using System.Collections.Generic;
-using KRPC.Service;
+using System.IO;
+using KRPC.UI;
+using KRPC.Utils;
 using UnityEngine;
 
 namespace KRPC
 {
     /// <summary>
-    /// Binds the mod integrations and checks the kRPC services, once. The loading screen runs
-    /// the check as its last step, after each mod has set up and the parts have loaded.
+    /// Starts kRPC once, which checks the services and creates the core when kRPC can run.
+    /// The loading screen runs it as its last step, after each mod has set up and the parts
+    /// have loaded.
     /// </summary>
     static class ServicesChecker
     {
-        static bool? ok;
+        static GameMod mod;
+        static bool started;
 
         /// <summary>
-        /// Whether kRPC can run. A service with errors leaves out only the members with them.
-        /// Runs the check if the loading screen has not.
+        /// The core, or null when kRPC cannot run. Starts kRPC if the loading screen has not.
         /// </summary>
-        internal static bool OK {
+        internal static Core Core {
             get {
                 Run ();
-                return ok.Value;
+                return mod == null ? null : mod.Core;
             }
         }
 
         /// <summary>
-        /// Run the check, if it has not run.
+        /// The problems found as kRPC started, or null if the start failed. Starts kRPC if the
+        /// loading screen has not.
+        /// </summary>
+        internal static ProblemsModel Problems {
+            get {
+                Run ();
+                return mod == null ? null : mod.Problems;
+            }
+        }
+
+        /// <summary>
+        /// Start kRPC, if it has not started.
         /// </summary>
         internal static void Run ()
         {
-            if (ok.HasValue)
+            if (started)
                 return;
+            started = true;
             InitLogger ();
-            ok = ServiceProblems.Load (new Utils.GameModAssemblies ());
-            // The check is best effort, and kRPC runs without it
+            string running, builtFor;
+            GameVersions (out running, out builtFor);
             try {
-                var running = new Version (Versioning.version_major, Versioning.version_minor, Versioning.Revision);
-                var builtFor = new Version (((AssemblyKSPVersionAttribute)typeof (ServicesChecker).Assembly
-                    .GetCustomAttributes (typeof (AssemblyKSPVersionAttribute), false) [0]).Version);
-                builtFor = new Version (builtFor.Major, builtFor.Minor, builtFor.Build);
-                ServiceProblems.CheckGame ("KSP", running.ToString (), builtFor.ToString (), new KeyValuePair<string, string> [0]);
+                mod = GameMod.Start (new GameModInfo {
+                    Game = "KSP",
+                    RunningVersion = running,
+                    BuiltForVersion = builtFor,
+                    Assemblies = new Utils.GameModAssemblies (),
+                    SettingsPath = ConfigNodeSettings.Path,
+                    SettingsFormat = new ConfigNodeSettings (),
+                    LogPath = Path.GetFullPath (KSPUtil.ApplicationRootPath + "KSP.log"),
+                    Version = typeof (ServicesChecker).Assembly.InformationalVersion ()
+                });
             } catch (Exception exn) {
-                Utils.Logger.WriteLine ("Failed to check the game: " + exn, Utils.Logger.Severity.Error);
+                Utils.Logger.WriteLine ("kRPC is disabled, as it failed to start: " + exn, Utils.Logger.Severity.Error);
+            }
+        }
+
+        // The version check is best effort, and kRPC runs without it
+        static void GameVersions (out string running, out string builtFor)
+        {
+            running = null;
+            builtFor = null;
+            try {
+                running = new Version (Versioning.version_major, Versioning.version_minor, Versioning.Revision).ToString ();
+                var version = new Version (((AssemblyKSPVersionAttribute)typeof (ServicesChecker).Assembly
+                    .GetCustomAttributes (typeof (AssemblyKSPVersionAttribute), false) [0]).Version);
+                builtFor = new Version (version.Major, version.Minor, version.Build).ToString ();
+            } catch (Exception exn) {
+                Utils.Logger.WriteLine ("Failed to read the game version: " + exn, Utils.Logger.Severity.Error);
             }
         }
 
@@ -75,8 +109,8 @@ namespace KRPC
         /// </summary>
         public void Start ()
         {
-            ServicesChecker.Run ();
-            if (!UI.ProblemsWindow.Model.ShowAtStart)
+            var problems = ServicesChecker.Problems;
+            if (problems == null || !problems.ShowAtStart)
                 return;
             var window = gameObject.AddComponent<UI.ProblemsWindow> ();
             window.Closable = true;
@@ -121,7 +155,7 @@ namespace KRPC
     {
         /// <summary>
         /// Add the step. Without a loading screen, the first read of
-        /// <see cref="ServicesChecker.OK"/> runs the check.
+        /// <see cref="ServicesChecker.Core"/> starts kRPC.
         /// </summary>
         public void Awake ()
         {

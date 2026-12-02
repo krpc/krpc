@@ -60,12 +60,10 @@ namespace KRPC.KSA.UI
         /// <summary>
         /// The edited server, or <c>null</c> after adding its errors to <paramref name="errors"/>.
         /// </summary>
-        public Configuration.Server Save (IList<string> errors)
+        public Configuration.Server Save (ServerErrors errors)
         {
             var server = edit.Save (out var settingErrors);
-            errors.Clear ();
-            foreach (var error in settingErrors)
-                errors.Add (error);
+            errors.Set (edit.Id, settingErrors);
             return server;
         }
     }

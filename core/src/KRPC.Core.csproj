@@ -51,6 +51,8 @@
     <Compile Include="CallRateLimit.cs" />
     <Compile Include="Configuration.cs" />
     <Compile Include="Core.cs" />
+    <Compile Include="Core.Game.cs" />
+    <Compile Include="GameMod.cs" />
     <Compile Include="Core.Statistics.cs" />
     <Compile Include="Core.Streams.cs" />
     <Compile Include="Core.TickHold.cs" />
@@ -111,6 +113,7 @@
     <Compile Include="Server\SerialIO\IPort.cs" />
     <Compile Include="Server\SerialIO\SerialPortAdapter.cs" />
     <Compile Include="Server\Server.cs" />
+    <Compile Include="Server\ServerErrors.cs" />
     <Compile Include="Server\ServerEventArgs.cs" />
     <Compile Include="Server\ServerException.cs" />
     <Compile Include="Server\ServerStartedEventArgs.cs" />

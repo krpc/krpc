@@ -33,13 +33,13 @@ namespace KRPC.KSA.UI
         string maxCallWait;
         string tickHoldTimeout;
 
-        public MainWindow (Addon addon, Core core, SettingsStore config)
-            : base ("kRPC", "KRPC-SRV", new float2 (400, 520), config.Configuration.MainWindowVisible,
-                config.Configuration.MainWindowPosition)
+        public MainWindow (Addon addon, Core core)
+            : base ("kRPC", "KRPC-SRV", new float2 (400, 520), core.Configuration.MainWindowVisible,
+                core.Configuration.MainWindowPosition)
         {
             this.addon = addon;
             this.core = core;
-            this.config = config;
+            config = core.Settings;
             ShowLoadedSettings ();
         }
 
@@ -94,13 +94,11 @@ namespace KRPC.KSA.UI
             var useDefaults = ConsoleWidgets.Button ("Use defaults");
             ImGui.EndDisabled ();
             if (retry)
-                config.Retry ();
+                core.RetrySettings ();
             else if (useDefaults)
-                config.UseDefaults ();
-            if ((retry || useDefaults) && file.ReadError == null) {
+                core.UseDefaultSettings ();
+            if ((retry || useDefaults) && file.ReadError == null)
                 ShowLoadedSettings ();
-                addon.OnSettingsLoaded ();
-            }
         }
 
         static void DrawError (string text)
@@ -125,9 +123,9 @@ namespace KRPC.KSA.UI
             ImGui.BeginDisabled (editServers.Count > 0);
             if (running ? ConsoleWidgets.DangerButton (label) : ConsoleWidgets.PositiveButton (label)) {
                 if (running)
-                    addon.StopAllServers ();
+                    core.StopAll ();
                 else
-                    addon.StartAllServers ();
+                    core.StartAll ();
             }
             ImGui.EndDisabled ();
         }
@@ -158,18 +156,17 @@ namespace KRPC.KSA.UI
 
             ImGui.BeginDisabled (edit != null);
             if (ConsoleWidgets.Button (running ? "Stop" : "Start")) {
-                addon.Errors.Remove (server.Id);
                 if (running)
-                    server.Stop ();
+                    core.Stop (server);
                 else
-                    addon.StartServer (server);
+                    core.Start (server);
             }
             ImGui.EndDisabled ();
             ImGui.SameLine ();
             ImGui.BeginDisabled (running);
             if (ConsoleWidgets.Button (edit != null ? "Save" : "Edit")) {
                 if (edit != null) {
-                    var newServer = edit.Save (addon.ServerErrors (server.Id));
+                    var newServer = edit.Save (core.Errors);
                     if (newServer != null) {
                         try {
                             core.Replace (newServer.Create ());
@@ -177,11 +174,11 @@ namespace KRPC.KSA.UI
                             config.Configuration.ReplaceServer (newServer);
                             config.Save ();
                         } catch (Exception e) {
-                            addon.ServerErrors (server.Id).Add (e.Message);
+                            core.Errors.Set (server.Id, new [] { e.Message });
                         }
                     }
                 } else {
-                    addon.Errors.Remove (server.Id);
+                    core.Errors.Clear (server.Id);
                     editServers [server.Id] = new EditServer (config.Configuration.GetServer (server.Id));
                     if (expandedServers.Add (server.Id))
                         config.Save ();
@@ -191,7 +188,7 @@ namespace KRPC.KSA.UI
             if (edit != null) {
                 ImGui.SameLine ();
                 if (ConsoleWidgets.Button ("Cancel")) {
-                    addon.Errors.Remove (server.Id);
+                    core.Errors.Clear (server.Id);
                     editServers.Remove (server.Id);
                 }
             }
@@ -201,12 +198,11 @@ namespace KRPC.KSA.UI
                 config.Configuration.RemoveServer (server.Id);
                 config.Save ();
                 core.Remove (server.Id);
-                addon.Errors.Remove (server.Id);
             }
             ImGui.EndDisabled ();
-            if (addon.Errors.TryGetValue (server.Id, out var errors))
-                foreach (var error in errors)
-                    ImGui.TextColored (ConsoleStyle.Danger, error);
+            var errors = core.Errors [server.Id];
+            for (var i = 0; i < errors.Count; i++)
+                ImGui.TextColored (ConsoleStyle.Danger, errors [i]);
             ImGui.PopID ();
         }
 

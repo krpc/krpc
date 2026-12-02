@@ -20,8 +20,9 @@ namespace KRPC.UI
                     new DialogGUIButton ("Yes (don't ask again)", () => {
                         client.Close ();
                         Close ();
-                        ConfigurationFile.Instance.Configuration.ConfirmRemoveClient = false;
-                        ConfigurationFile.Instance.Save ();
+                        var settings = Core.Instance.Settings;
+                        settings.Configuration.ConfirmRemoveClient = false;
+                        settings.Save ();
                     }),
                     new DialogGUIButton ("No", Close)
                 };

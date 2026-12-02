@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using KRPC.Settings;
 using NUnit.Framework;
 
 namespace KRPC.Test
@@ -9,9 +10,6 @@ namespace KRPC.Test
     public class UpdateEventsTest
     {
         Core core;
-        uint maxCallWait;
-        uint tickHoldTimeout;
-        PinnedUpdateTime updateTime;
         readonly List<ScriptedClient> clients = new List<ScriptedClient> ();
         int beforeCalls;
         int afterCalls;
@@ -19,12 +17,10 @@ namespace KRPC.Test
         [SetUp]
         public void SetUp ()
         {
-            core = Core.Instance;
-            var config = Configuration.Instance;
-            maxCallWait = config.MaxCallWait;
-            tickHoldTimeout = config.TickHoldTimeout;
+            core = new Core (new SettingsStore (new Configuration ()));
+            var config = core.Configuration;
             config.MaxCallWait = 0;
-            updateTime = new PinnedUpdateTime ();
+            PinnedUpdateTime.Pin (core.Configuration);
             beforeCalls = 0;
             afterCalls = 0;
             core.OnBeforeCalls += OnBeforeCalls;
@@ -39,10 +35,6 @@ namespace KRPC.Test
             foreach (var client in clients)
                 core.ClientDisconnected (client);
             clients.Clear ();
-            var config = Configuration.Instance;
-            config.MaxCallWait = maxCallWait;
-            config.TickHoldTimeout = tickHoldTimeout;
-            updateTime.Restore ();
         }
 
         void OnBeforeCalls (object sender, EventArgs args)

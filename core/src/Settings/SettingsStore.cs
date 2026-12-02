@@ -24,17 +24,34 @@ namespace KRPC.Settings
         /// <summary>
         /// A store of the settings in the file at the path, in the given format.
         /// </summary>
-        public SettingsStore (string path, ISettingsFormat format, Configuration configuration)
+        public SettingsStore (string path, ISettingsFormat format)
         {
             SettingsFile = new SettingsFile (path);
             this.format = format;
+            Configuration = new Configuration ();
+        }
+
+        /// <summary>
+        /// A store of settings with no file, such as for a server outside a game. Loading and
+        /// saving do nothing.
+        /// </summary>
+        public SettingsStore (Configuration configuration)
+        {
             Configuration = configuration;
         }
 
         /// <summary>
-        /// The settings file, which holds the errors the server window shows.
+        /// The settings file, which holds the errors the server window shows, or null for a
+        /// store with no file.
         /// </summary>
         public SettingsFile SettingsFile { get; private set; }
+
+        /// <summary>
+        /// Why the file could not be read, or null.
+        /// </summary>
+        public string ReadError {
+            get { return SettingsFile == null ? null : SettingsFile.ReadError; }
+        }
 
         /// <summary>
         /// The settings.
@@ -46,6 +63,8 @@ namespace KRPC.Settings
         /// </summary>
         public void Load ()
         {
+            if (SettingsFile == null)
+                return;
             Load (Parse (SettingsFile.Read (SettingsFile.StartupAttempts)));
         }
 
@@ -55,6 +74,8 @@ namespace KRPC.Settings
         /// </summary>
         public void Retry ()
         {
+            if (SettingsFile == null)
+                return;
             Load (Parse (SettingsFile.Retry ()));
         }
 
@@ -64,6 +85,8 @@ namespace KRPC.Settings
         /// </summary>
         public void UseDefaults ()
         {
+            if (SettingsFile == null)
+                return;
             SettingsFile.UseDefaults ();
             Load (null);
         }
@@ -73,7 +96,8 @@ namespace KRPC.Settings
         /// </summary>
         public void Save ()
         {
-            SettingsFile.Save (path => format.Save (path, Write));
+            if (SettingsFile != null)
+                SettingsFile.Save (path => format.Save (path, Write));
         }
 
         void Load (ISettingsReader settings)

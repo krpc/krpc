@@ -16,7 +16,7 @@ facility instead: ``AstronautComplex``, ``MissionControl``, ``ResearchAndDevelop
 ``Administration``.
 
 The server runs only while a save is loaded. Returning to the main menu stops it, and closes every
-connection.
+connection. A server you stop stays stopped across scene changes, until you load a save or revert.
 
 What Works Where
 ----------------

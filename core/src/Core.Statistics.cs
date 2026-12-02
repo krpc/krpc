@@ -139,7 +139,7 @@ namespace KRPC
         /// </summary>
         public CallRateLimit CallRateLimit {
             get {
-                var config = Configuration.Instance;
+                var config = Configuration;
                 if (RPCRate < 1)
                     return CallRateLimit.None;
                 if (config.AdaptiveRateControl && BudgetAtFloor &&

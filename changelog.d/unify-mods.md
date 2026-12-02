@@ -14,6 +14,9 @@
   - Leave out a server with no protocol in `settings.cfg`, with a warning in the log
   - Name a server with no name in `settings.cfg` "Server N"
   - Use the default for a setting in `settings.cfg` that is not valid, with a warning in the log
+  - Start the servers when a game starts, a save loads or a flight reverts, and leave a server
+    stopped by hand stopped across scene changes
+  - Keep a server's start error in the server window across scene changes
 
 ## experimental/ksa
 
@@ -25,3 +28,4 @@
   - Disable only the service that throws an unexpected exception as the services load, in place
     of disabling kRPC
   - Open the server window the first time the game runs with the mod
+  - Start the servers once the game loads a system, and again when it loads a save

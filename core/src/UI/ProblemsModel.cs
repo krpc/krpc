@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using KRPC.Service;
+using KRPC.Settings;
 
 namespace KRPC.UI
 {
@@ -47,11 +48,12 @@ namespace KRPC.UI
         string digest;
 
         /// <summary>
-        /// Create the model. <paramref name="save"/> saves the settings, and
-        /// <paramref name="log"/> is where the game writes its log.
+        /// Create the model, which hides the problems in the settings, or with no settings
+        /// when kRPC is disabled. <paramref name="log"/> is where the game writes its log.
         /// </summary>
-        public ProblemsModel (Configuration config, Action save, string log)
-            : this (config, save, log, () => ServiceProblems.Categories, () => ServiceProblems.Disabled)
+        public ProblemsModel (SettingsStore settings, string log)
+            : this (settings == null ? null : settings.Configuration, settings == null ? null : (Action)settings.Save, log,
+                () => ServiceProblems.Categories, () => ServiceProblems.Disabled)
         {
         }
 

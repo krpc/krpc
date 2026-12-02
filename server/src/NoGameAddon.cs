@@ -25,15 +25,11 @@ namespace KRPC
         /// </summary>
         public void Awake ()
         {
-            if (!ServicesChecker.OK)
+            var core = ServicesChecker.Core;
+            if (core == null)
                 return;
-            Utils.Logger.WriteLine ("No game is loaded");
             Service.CallContext.GameScene = Service.GameScene.None;
-            var core = Core.Instance;
-            if (core.AnyRunning) {
-                Utils.Logger.WriteLine ("Stopping the server, as no game is loaded");
-                core.StopAll ();
-            }
+            core.SetInGame (false);
             releasePending = true;
         }
 

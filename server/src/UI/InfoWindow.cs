@@ -120,7 +120,7 @@ namespace KRPC.UI
             GUILayout.BeginVertical ();
 
             DrawSection (frameText);
-            DrawInfo (frameRateText, () => StatisticsText.FrameRate (Core.Instance.FrameRate, Configuration.Instance));
+            DrawInfo (frameRateText, () => StatisticsText.FrameRate (Core.Instance.FrameRate, Core.Instance.Configuration));
             DrawInfo (budgetText, () => StatisticsText.Milliseconds (Core.Instance.BudgetPerFrame));
             DrawInfo (serverTimeText, () => StatisticsText.Milliseconds (Core.Instance.TimePerFrame));
             DrawInfo (executingText, () => StatisticsText.Milliseconds (Core.Instance.ExecTimePerFrame), true);

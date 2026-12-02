@@ -103,5 +103,16 @@ namespace KRPC.Test.UI
             model.Hide ();
             Assert.AreEqual (0, saves);
         }
+
+        [Test]
+        public void DisabledWithNoSettings ()
+        {
+            problems = new [] { Category ("kRPC is disabled, as its services failed to load", "KRPC service could not be found") };
+            disabled = true;
+            var model = new ProblemsModel (null, null, "/logs/game.log", () => problems, () => disabled);
+            Assert.IsFalse (model.CanHide);
+            Assert.IsTrue (model.ShowAtStart);
+            model.Hide ();
+        }
     }
 }

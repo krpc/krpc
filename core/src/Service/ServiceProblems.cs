@@ -24,7 +24,7 @@ namespace KRPC.Service
         /// Returns false if kRPC cannot run, as when the KRPC service is not available. A
         /// problem in any other service leaves out only the members it affects.
         /// </summary>
-        public static bool Load (IModAssemblies assemblies)
+        internal static bool Load (IModAssemblies assemblies)
         {
             if (!loaded) {
                 loaded = true;
@@ -45,11 +45,24 @@ namespace KRPC.Service
         /// </summary>
         static Exception failure;
 
+        // Whether kRPC failed to start after its services loaded
+        static bool startFailed;
+
         /// <summary>
-        /// Whether kRPC cannot run, as its services failed to load.
+        /// Whether kRPC cannot run, as its services failed to load or it failed to start.
         /// </summary>
         public static bool Disabled {
-            get { return failure != null; }
+            get { return failure != null || startFailed; }
+        }
+
+        /// <summary>
+        /// Record that kRPC failed to start after its services loaded, which disables it.
+        /// </summary>
+        internal static void StartFailed (Exception exn)
+        {
+            startFailed = true;
+            Logger.WriteLine ("kRPC is disabled, as it failed to start: " + exn, Logger.Severity.Error);
+            Add (new ProblemCategory ("kRPC is disabled, as it failed to start", new [] { exn.Message }));
         }
 
         /// <summary>
@@ -62,7 +75,7 @@ namespace KRPC.Service
         /// The check for missing members is best effort, so a game version other than the one
         /// kRPC was built and tested for is a problem even when it finds none.
         /// </remarks>
-        public static void CheckGame (string game, string running, string builtFor, IEnumerable<KeyValuePair<string, string>> failedPatches)
+        internal static void CheckGame (string game, string running, string builtFor, IEnumerable<KeyValuePair<string, string>> failedPatches)
         {
             var version = GetVersionCategory (game, running, builtFor);
             if (version != null)
@@ -90,11 +103,11 @@ namespace KRPC.Service
 
         /// <summary>
         /// The category for a game version other than the one kRPC was built for, or null if
-        /// it is that version.
+        /// it is that version, or either version is not known.
         /// </summary>
         internal static ProblemCategory GetVersionCategory (string game, string running, string builtFor)
         {
-            if (running == builtFor)
+            if (running == null || builtFor == null || running == builtFor)
                 return null;
             return new ProblemCategory ("Untested game version", new [] { "kRPC was built for " + game + " " + builtFor + ", and this is " + game + " " + running });
         }

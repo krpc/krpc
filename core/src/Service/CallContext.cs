@@ -40,14 +40,21 @@ namespace KRPC.Service
         /// </summary>
         public static Action<global::KRPC.Service.KRPC.GameScene> LoadScene { get; set; }
 
-        internal static void Set (IClient client)
+        /// <summary>
+        /// Whether an error carries the stack trace of its exception. True outside a call.
+        /// </summary>
+        internal static bool VerboseErrors { get; private set; } = true;
+
+        internal static void Set (IClient client, bool verboseErrors = true)
         {
             Client = client;
+            VerboseErrors = verboseErrors;
         }
 
         internal static void Clear ()
         {
             Client = null;
+            VerboseErrors = true;
         }
     }
 }

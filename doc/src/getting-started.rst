@@ -55,7 +55,8 @@ Stop a server, then click its "Edit" button to change its settings. Click "Save"
 
 "Show advanced settings" reveals these settings:
 
-1. **Auto-start server**: On by default. Starts the servers when the game loads.
+1. **Auto-start server**: On by default. Starts the servers when you start a new game or load a
+   save.
 2. **Auto-accept new clients**: On by default. When off, a pop-up asks whether to allow each new
    client. A client stops waiting after its handshake timeout, 5 seconds by default, so connect
    with no handshake timeout to leave time to answer. HTTP requests need no approval.

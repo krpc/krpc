@@ -18,7 +18,7 @@ namespace KRPC.Test.Server
         Mock<IClient> first;
         Mock<IClient> second;
         bool firstConnected;
-        bool autoAccept;
+        Configuration config;
         bool logEnabled;
         Logger.Severity logLevel;
         Action<string, Logger.Severity> logWriter;
@@ -26,6 +26,8 @@ namespace KRPC.Test.Server
         [SetUp]
         public void SetUp ()
         {
+            config = new Configuration ();
+            config.AutoAcceptConnections = false;
             opened.Clear ();
             log.Clear ();
             closed = 0;
@@ -36,8 +38,6 @@ namespace KRPC.Test.Server
             first.Setup (x => x.Connected).Returns (() => firstConnected);
             second = NewClient ("second", "00000002-0000-0000-0000-000000000000");
             second.Setup (x => x.Connected).Returns (true);
-            autoAccept = Configuration.Instance.AutoAcceptConnections;
-            Configuration.Instance.AutoAcceptConnections = false;
             logEnabled = Logger.Enabled;
             logLevel = Logger.Level;
             logWriter = Logger.Writer;
@@ -49,7 +49,6 @@ namespace KRPC.Test.Server
         [TearDown]
         public void TearDown ()
         {
-            Configuration.Instance.AutoAcceptConnections = autoAccept;
             Logger.Enabled = logEnabled;
             Logger.Level = logLevel;
             Logger.Writer = logWriter;
@@ -57,7 +56,7 @@ namespace KRPC.Test.Server
 
         ConnectionPrompt NewPrompt ()
         {
-            return new ConnectionPrompt (client => opened.Add (client.Name), () => closed++, () => saved++);
+            return new ConnectionPrompt (config, client => opened.Add (client.Name), () => closed++, () => saved++);
         }
 
         static Mock<IClient> NewClient (string name, string guid)
@@ -136,7 +135,7 @@ namespace KRPC.Test.Server
         {
             Request (prompt, first);
             prompt.AllowAlways ();
-            Assert.IsTrue (Configuration.Instance.AutoAcceptConnections);
+            Assert.IsTrue (config.AutoAcceptConnections);
             Assert.AreEqual (1, saved);
             Assert.AreEqual (1, closed);
         }

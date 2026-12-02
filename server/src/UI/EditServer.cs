@@ -115,10 +115,7 @@ namespace KRPC.UI
         {
             IList<string> errors;
             var server = edit.Save (out errors);
-            if (server == null)
-                window.Errors [edit.Id] = errors;
-            else
-                window.Errors.Remove (edit.Id);
+            window.Errors.Set (edit.Id, errors);
             return server;
         }
     }
