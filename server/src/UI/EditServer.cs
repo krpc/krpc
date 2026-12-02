@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KRPC.Server;
-using KRPC.Server.TCP;
 using UnityEngine;
 
 namespace KRPC.UI
@@ -10,21 +9,13 @@ namespace KRPC.UI
     sealed class EditServer
     {
         readonly MainWindow window;
-        readonly Guid id;
+        readonly ServerEdit edit;
 
         const int nameMaxLength = 30;
         const float labelWidth = 90f;
         const string protocolLabelText = "Protocol:";
         static readonly IList<ProtocolDescriptor> protocols = Configuration.Protocols;
         static readonly string[] protocolNames = protocols.Select (x => x.DisplayName).ToArray ();
-
-        // Editable fields
-        ProtocolDescriptor protocol;
-        string name;
-        readonly IDictionary<string, string> settings;
-        // The keys of the address settings entered by hand
-        readonly HashSet<string> manualAddresses = new HashSet<string> ();
-        readonly AddressChoices addressChoices = new AddressChoices ();
 
         // Unique identifiers for the combo boxes, so that they do not collide with
         // the combo boxes of other servers being edited at the same time. These must
@@ -41,15 +32,12 @@ namespace KRPC.UI
         public EditServer (MainWindow mainWindow, Configuration.Server server)
         {
             window = mainWindow;
-            id = server.Id;
-            name = server.Name;
-            protocol = server.Descriptor;
-            settings = new Dictionary<string,string>(server.Settings);
+            edit = new ServerEdit (server);
         }
 
         public void DrawName ()
         {
-            name = GUILayout.TextField (name, nameMaxLength, window.stretchyTextFieldStyle);
+            edit.Name = GUILayout.TextField (edit.Name, nameMaxLength, window.stretchyTextFieldStyle);
         }
 
         // A fixed-width field label, so every field in the form starts at the same
@@ -71,7 +59,7 @@ namespace KRPC.UI
         {
             string controlName;
             if (!controlNames.TryGetValue (key, out controlName))
-                controlNames [key] = controlName = key + " " + id;
+                controlNames [key] = controlName = key + " " + edit.Id;
             return controlName;
         }
 
@@ -79,15 +67,13 @@ namespace KRPC.UI
         {
             GUILayout.BeginHorizontal ();
             DrawFieldLabel (protocolLabelText);
-            protocol = protocols [GUILayoutExtensions.ComboBox (protocolComboId, protocols.IndexOf (protocol), protocolNames, window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle)];
+            edit.Protocol = protocols [GUILayoutExtensions.ComboBox (protocolComboId, protocols.IndexOf (edit.Protocol), protocolNames, window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle)];
             GUILayout.EndHorizontal ();
 
-            foreach (var setting in protocol.Settings) {
-                if (!settings.ContainsKey (setting.Key))
-                    settings [setting.Key] = setting.Default;
+            foreach (var setting in edit.Protocol.Settings) {
                 GUILayout.BeginHorizontal ();
                 DrawFieldLabel (setting.Label + ":");
-                settings [setting.Key] = DrawSetting (setting, settings [setting.Key]);
+                edit.SetValue (setting, DrawSetting (setting, edit.Value (setting)));
                 GUILayout.EndHorizontal ();
             }
         }
@@ -118,32 +104,22 @@ namespace KRPC.UI
 
         string DrawAddress (Setting setting, string address, bool valid)
         {
-            var selected = manualAddresses.Contains (setting.Key) ? addressChoices.Manual : addressChoices.IndexOf (address);
-            selected = GUILayoutExtensions.ComboBox (ComboId (setting.Key), selected, addressChoices.Names, window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle);
-            var listed = addressChoices.Address (selected);
-            if (listed != null) {
-                manualAddresses.Remove (setting.Key);
-                return listed;
-            }
-            manualAddresses.Add (setting.Key);
+            var selected = GUILayoutExtensions.ComboBox (ComboId (setting.Key), edit.SelectedAddress (setting), edit.AddressChoices.Names, window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle);
+            if (!edit.SelectAddress (setting, selected))
+                return edit.Value (setting);
             return GUILayoutExtensions.FilterDigitsAndPeriods (GUILayoutExtensions.ValidatedTextField (
                 address, setting.MaxLength, window.stretchyTextFieldStyle, valid, window.errorColor));
         }
 
         public Configuration.Server Save ()
         {
-            var errors = protocol.Errors (settings);
-            if (errors.Count > 0) {
-                window.Errors [id] = errors;
-                return null;
-            }
-            window.Errors.Remove (id);
-            return new Configuration.Server {
-                Id = id,
-                Protocol = protocol.Id,
-                Name = name,
-                Settings = protocol.Values (settings)
-            };
+            IList<string> errors;
+            var server = edit.Save (out errors);
+            if (server == null)
+                window.Errors [edit.Id] = errors;
+            else
+                window.Errors.Remove (edit.Id);
+            return server;
         }
     }
 }

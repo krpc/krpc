@@ -92,6 +92,7 @@
     <Compile Include="Server\Message\Stream.cs" />
     <Compile Include="Server\ProtocolDescriptor.cs" />
     <Compile Include="Server\ReceiveBuffer.cs" />
+    <Compile Include="Server\ServerEdit.cs" />
     <Compile Include="Server\Setting.cs" />
     <Compile Include="Server\SettingKind.cs" />
     <Compile Include="Server\ProtocolBuffers\EncodeBuffers.cs" />

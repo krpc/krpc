@@ -57,6 +57,7 @@
     <Compile Include="Server\Delimited\ServerTest.cs" />
     <Compile Include="Server\AllowedOriginsTest.cs" />
     <Compile Include="Server\CallQueueTest.cs" />
+    <Compile Include="Server\ServerEditTest.cs" />
     <Compile Include="Server\HTTP\CodecTest.cs" />
     <Compile Include="Server\HTTP\JsonTest.cs" />
     <Compile Include="Server\HTTP\RoutesTest.cs" />
