@@ -6,10 +6,8 @@ namespace KRPC.UI
     {
         IClient client;
 
-        protected override void Init ()
-        {
-            Name = "krpc-client-disconnect";
-            Title = "kRPC";
+        protected override string Name {
+            get { return "krpc-client-disconnect"; }
         }
 
         protected override DialogGUIButton[] Options {

@@ -7,10 +7,8 @@ namespace KRPC.UI
     {
         ClientRequestingConnectionEventArgs args;
 
-        protected override void Init ()
-        {
-            Name = "krpc-client-connecting";
-            Title = "kRPC";
+        protected override string Name {
+            get { return "krpc-client-connecting"; }
         }
 
         protected override DialogGUIButton[] Options {
