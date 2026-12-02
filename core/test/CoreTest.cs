@@ -72,6 +72,14 @@ namespace KRPC.Test
             }
         }
 
+        [TestCase (2ul, 5ul, 3ul)]
+        [TestCase (5ul, 5ul, 0ul)]
+        [TestCase (5ul, 2ul, 0ul)]
+        public void IncreaseIsZeroWhenTheCountWentDown (ulong start, ulong end, ulong increase)
+        {
+            Assert.AreEqual (increase, Core.Increase (start, end));
+        }
+
         [Test]
         public void StartAllStartsTheServersAfterOneThatFails ()
         {

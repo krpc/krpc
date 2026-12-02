@@ -35,6 +35,10 @@
   - Close the prompt to disconnect a client once the client leaves
   - Show errors in red
 
+- Info window
+  - Fix a huge read or write rate after a server is removed
+  - Show "1 MB" in place of "1024 KB"
+
 ## experimental/ksa
 
 - Mod
@@ -61,3 +65,7 @@
   - Name the client's address when asking to disconnect it
   - Ask to disconnect one client at a time
   - Close the prompt to disconnect a client once the client leaves
+
+- Info window
+  - Fix a huge read or write rate after a server is removed
+  - Show "1 MB" in place of "1024 KB"

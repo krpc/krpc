@@ -18,6 +18,15 @@ namespace KRPC
         Stopwatch updateTimer = Stopwatch.StartNew ();
 
         /// <summary>
+        /// The increase of a count, or zero when it went down, as when a server is removed or
+        /// the statistics are cleared during an update.
+        /// </summary>
+        internal static ulong Increase (ulong start, ulong end)
+        {
+            return end >= start ? end - start : 0;
+        }
+
+        /// <summary>
         /// Update the server
         /// </summary>
         public void Update ()
@@ -41,10 +50,10 @@ namespace KRPC
             var timeElapsed = updateTimer.ElapsedSeconds ();
             updateTimer.Restart ();
 
-            rpcRate.Update ((float)((RPCsExecuted - startRPCsExecuted) / timeElapsed));
-            streamEvaluationRate.Update ((float)((StreamEvaluations - startStreamEvaluations) / timeElapsed));
-            bytesReadRate.Update ((float)((BytesRead - startBytesRead) / timeElapsed));
-            bytesWrittenRate.Update ((float)((BytesWritten - startBytesWritten) / timeElapsed));
+            rpcRate.Update ((float)(Increase (startRPCsExecuted, RPCsExecuted) / timeElapsed));
+            streamEvaluationRate.Update ((float)(Increase (startStreamEvaluations, StreamEvaluations) / timeElapsed));
+            bytesReadRate.Update ((float)(Increase (startBytesRead, BytesRead) / timeElapsed));
+            bytesWrittenRate.Update ((float)(Increase (startBytesWritten, BytesWritten) / timeElapsed));
 
             frameSpent += Stopwatch.GetTimestamp () - updateStart;
             if (heldTick)

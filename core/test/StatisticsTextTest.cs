@@ -37,6 +37,7 @@ namespace KRPC.Test
         [TestCase (0ul, "0 B")]
         [TestCase (1023ul, "1023 B")]
         [TestCase (1536ul, "1.5 KB")]
+        [TestCase (1048575ul, "1 MB")]
         [TestCase (3145728ul, "3 MB")]
         [TestCase (5500000000ul, "5.1 GB")]
         public void BytesToString (ulong bytes, string text)

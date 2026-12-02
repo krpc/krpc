@@ -64,6 +64,11 @@ namespace KRPC
                 return "0 " + byteSuffixes [0];
             int place = Convert.ToInt32 (Math.Floor (Math.Log (bytes, 1024)));
             double num = Math.Round (bytes / Math.Pow (1024, place), 1);
+            // Rounding can reach the next unit
+            if (num >= 1024 && place < byteSuffixes.Length - 1) {
+                place++;
+                num = Math.Round (num / 1024, 1);
+            }
             return num.ToString (CultureInfo.CurrentCulture) + " " + byteSuffixes [place];
         }
     }
