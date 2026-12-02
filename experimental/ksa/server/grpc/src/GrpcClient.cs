@@ -8,7 +8,7 @@ using KRPC.Service;
 using KRPC.Service.Messages;
 using KRPC.Service.Scanner;
 
-namespace KRPC.KSA.Grpc
+namespace KRPC.Grpc
 {
     /// <summary>
     /// A call waiting for the server core to run it.

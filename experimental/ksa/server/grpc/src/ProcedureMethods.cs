@@ -6,7 +6,7 @@ using KRPC.Server.Transport;
 using KRPC.Service.Scanner;
 using KRPC.Utils;
 
-namespace KRPC.KSA.Grpc
+namespace KRPC.Grpc
 {
     /// <summary>
     /// Registers a unary gRPC method for each procedure of the services, named

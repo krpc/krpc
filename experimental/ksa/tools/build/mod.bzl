@@ -27,7 +27,7 @@ NATIVE_PORTS = {
 ASPNETCORE_RIDS = ["linux-x64", "osx-arm64", "win-x64"]
 
 def deps_json(mod_version, core_version, protobuf_version, ports_version):
-    """The deps.json of KRPC.KSA, from which StarMap's load context resolves the mod's assemblies.
+    """The deps.json of KRPC, from which StarMap's load context resolves the mod's assemblies.
 
     It picks the System.IO.Ports build for the platform from the runtimes folder.
 
@@ -42,14 +42,14 @@ def deps_json(mod_version, core_version, protobuf_version, ports_version):
     """
     native_ports = {rid: "runtime.%s.runtime.native.System.IO.Ports" % rid for rid in NATIVE_PORTS}
     targets = {
-        "KRPC.KSA/" + mod_version: {
+        "KRPC/" + mod_version: {
             "dependencies": {
                 "Google.Protobuf": protobuf_version,
                 "KRPC.Core": core_version,
                 "KRPC.KSA.Service": mod_version,
                 "System.IO.Ports": ports_version,
             },
-            "runtime": {"KRPC.KSA.dll": {}},
+            "runtime": {"KRPC.dll": {}},
         },
         "KRPC.KSA.Service/" + mod_version: {"runtime": {"KRPC.KSA.Service.dll": {}}},
         "KRPC.Core/" + core_version: {"runtime": {"KRPC.Core.dll": {}}},

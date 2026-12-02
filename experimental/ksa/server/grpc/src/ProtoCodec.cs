@@ -12,7 +12,7 @@ using KRPC.Service.Messages;
 using KRPC.Service.Scanner;
 using WireType = Google.Protobuf.WireFormat.WireType;
 
-namespace KRPC.KSA.Grpc
+namespace KRPC.Grpc
 {
     /// <summary>
     /// Encodes kRPC values as the fields of the typed messages in the generated .proto, which

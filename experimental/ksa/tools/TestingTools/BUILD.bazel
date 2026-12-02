@@ -23,7 +23,7 @@ csharp_library(
     warning_level = 4,
     deps = [
         "//core:KRPC.Core.net10",
-        "//experimental/ksa/server:KRPC.KSA",
+        "//experimental/ksa/server:KRPC",
         "//experimental/ksa/service/KSA:KRPC.KSA.Service",
         "@ksa//:Brutal",
         "@ksa//:KSA",

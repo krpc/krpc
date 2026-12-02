@@ -49,7 +49,7 @@ namespace KRPC.KSA
         {
             context ??= new GrpcLoadContext (
                 Path.Combine (modDirectory, "grpc"), AssemblyLoadContext.GetLoadContext (typeof (GrpcProtocol).Assembly));
-            var type = context.LoadFromAssemblyName (new AssemblyName ("KRPC.KSA.Grpc")).GetType ("KRPC.KSA.Grpc.GrpcServer");
+            var type = context.LoadFromAssemblyName (new AssemblyName ("KRPC.Grpc")).GetType ("KRPC.Grpc.GrpcServer");
             return (IMessageServer)type.GetMethod ("Create").Invoke (
                 null, BindingFlags.DoNotWrapExceptions, null,
                 new object [] { Address (settings), Port (settings) }, CultureInfo.InvariantCulture);
