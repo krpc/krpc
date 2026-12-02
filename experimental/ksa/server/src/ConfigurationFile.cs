@@ -34,6 +34,13 @@ namespace KRPC.KSA
         }
 
         /// <summary>
+        /// The settings file, which holds the errors the server window shows.
+        /// </summary>
+        public SettingsFile SettingsFile {
+            get { return file; }
+        }
+
+        /// <summary>
         /// The game version the player chose not to be warned about, or null for none.
         /// </summary>
         public string IgnoredGameVersion { get; set; }
@@ -41,28 +48,52 @@ namespace KRPC.KSA
         /// <summary>
         /// Load the settings, then save them. A missing or blank file, or one that does not
         /// parse, gives the defaults and the default servers. A setting or server that does not
-        /// parse takes its default, or is left out.
+        /// parse takes its default, or is left out. A file that cannot be read is tried
+        /// again, one second apart, then gives no servers, until the player answers in the
+        /// server window.
         /// </summary>
         public void Load ()
+        {
+            Load (Parse (file.Read (SettingsFile.StartupAttempts)));
+        }
+
+        /// <summary>
+        /// Read the file again, in one attempt, after a read that kept it. A file that is read
+        /// has its settings loaded as at startup.
+        /// </summary>
+        public void Retry ()
+        {
+            Load (Parse (file.Retry ()));
+        }
+
+        /// <summary>
+        /// Copy a file that cannot be read to a .bak file, when it can, then save the defaults
+        /// and the default servers.
+        /// </summary>
+        public void UseDefaults ()
+        {
+            file.UseDefaults ();
+            Load (null);
+        }
+
+        void Load (TomlDocument document)
         {
             var config = Configuration;
             config.Servers.Clear ();
             config.ExpandedServers.Clear ();
-            var document = Read ();
             if (document != null) {
-                Load (document);
+                LoadSettings (document);
                 LoadExpandedServers (document);
-            } else {
+            } else if (file.ReadError == null) {
                 foreach (var server in Configuration.DefaultServers ())
                     config.Servers.Add (server);
             }
             Save ();
         }
 
-        // The settings document, or null for the defaults
-        TomlDocument Read ()
+        // The settings document of the file's text, or null for the defaults
+        TomlDocument Parse (string text)
         {
-            var text = file.Read ();
             if (text == null) {
                 if (!file.Kept)
                     Logger.WriteLine ("No settings file at " + file.Path + ", creating one with the defaults");
@@ -78,7 +109,7 @@ namespace KRPC.KSA
             }
         }
 
-        void Load (TomlDocument document)
+        void LoadSettings (TomlDocument document)
         {
             var config = Configuration;
             config.AutoStartServers = GetBoolean (document, "auto_start", config.AutoStartServers);

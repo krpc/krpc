@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using KRPC.Server;
 using KRPC.Service;
 using KRPC.Service.Messages;
@@ -137,6 +138,32 @@ namespace KRPC.Test
                         { "ws_allowed_origins", "http://b.example, localhost, http://a.example" } }));
             } finally {
                 Logger.Level = level;
+            }
+        }
+
+        [Test]
+        public void LoadServersReplacesTheServers ()
+        {
+            var core = Core.Instance;
+            var config = Configuration.Instance;
+            var saved = config.Servers.ToList ();
+            var old = new TestServer ().Server;
+            var loaded = new Configuration.Server (new KRPC.Server.TCP.Protocol ());
+            core.Add (old);
+            config.Servers.Clear ();
+            config.Servers.Add (loaded);
+            try {
+                old.Start ();
+                core.LoadServers ();
+                Assert.IsFalse (old.Running);
+                CollectionAssert.AreEqual (new [] { loaded.Id }, core.Servers.Select (x => x.Id));
+                Assert.IsFalse (core.Servers [0].Running);
+            } finally {
+                foreach (var server in core.Servers.ToList ())
+                    core.Remove (server.Id);
+                config.Servers.Clear ();
+                foreach (var server in saved)
+                    config.Servers.Add (server);
             }
         }
 

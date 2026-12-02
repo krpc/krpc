@@ -72,8 +72,7 @@ namespace KRPC.KSA
             Configuration.RegisterProtocols ();
             config = new ConfigurationFile ();
             config.Load ();
-            foreach (var server in config.Configuration.CreateServers ())
-                core.Add (server);
+            core.LoadServers ();
             core.OnClientRequestingConnection += connectionPrompt.OnClientRequestingConnection;
 
             CallContext.GameScene = GameScene.None;
@@ -107,12 +106,27 @@ namespace KRPC.KSA
 
             TryPatch ("ImGuiWindow.OnDrawUiConsole", "kRPC windows open at the game's size", () => ConsoleWindow.Patch (harmony));
 
-            if (config.Configuration.AutoStartServers) {
+            AutoStartServers ();
+            CheckGameVersion ();
+        }
+
+        void AutoStartServers ()
+        {
+            // A settings file that cannot be read gives no servers
+            if (config.Configuration.AutoStartServers && core.Servers.Count > 0) {
                 Logger.WriteLine ("Auto-starting server");
                 StartAllServers ();
             }
+        }
 
-            CheckGameVersion ();
+        /// <summary>
+        /// Add the servers, as at startup, once the player's answer to a settings file that
+        /// cannot be read loads the settings.
+        /// </summary>
+        internal void OnSettingsLoaded ()
+        {
+            core.LoadServers ();
+            AutoStartServers ();
         }
 
         /// <summary>
@@ -189,6 +203,9 @@ namespace KRPC.KSA
             if (MainWindow == null) {
                 InfoWindow = new InfoWindow (core, c.InfoWindowVisible, c.InfoWindowPosition);
                 MainWindow = new MainWindow (this, core, config);
+                // Open while the settings file cannot be read, to ask the player what to do
+                if (config.SettingsFile.ReadError != null)
+                    MainWindow.SetShown (true);
                 if (showCompatibilityWarning) {
                     try {
                         ShowCompatibilityPopup ();

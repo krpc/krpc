@@ -38,12 +38,25 @@ namespace KRPC.KSA.UI
             this.addon = addon;
             this.core = core;
             this.config = config;
+            ShowLoadedSettings ();
+        }
+
+        // Set the text of the settings' fields from the configuration, as loaded
+        void ShowLoadedSettings ()
+        {
             ShowRateSettings ();
             tickHoldTimeout = config.Configuration.TickHoldTimeout.ToString (CultureInfo.InvariantCulture);
         }
 
         protected override void DrawWindow (IViewport viewport)
         {
+            var file = config.SettingsFile;
+            if (file.SaveError != null)
+                DrawError (file.SaveError);
+            if (file.ReadError != null) {
+                DrawUnreadSettings ();
+                return;
+            }
             DrawStartServer ();
             ConsoleWidgets.Rule ();
             // The servers in the order of the configuration, which lists the unavailable ones too
@@ -64,6 +77,35 @@ namespace KRPC.KSA.UI
             }
             ConsoleWidgets.Rule ();
             DrawSettings ();
+        }
+
+        // In place of the servers while the settings file cannot be read
+        void DrawUnreadSettings ()
+        {
+            var file = config.SettingsFile;
+            var retrying = file.Retrying;
+            if (!retrying)
+                DrawError (file.ReadError);
+            ImGui.BeginDisabled (retrying);
+            var retry = ConsoleWidgets.Button ("Retry");
+            ImGui.SameLine ();
+            var useDefaults = ConsoleWidgets.Button ("Use defaults");
+            ImGui.EndDisabled ();
+            if (retry)
+                config.Retry ();
+            else if (useDefaults)
+                config.UseDefaults ();
+            if ((retry || useDefaults) && file.ReadError == null) {
+                ShowLoadedSettings ();
+                addon.OnSettingsLoaded ();
+            }
+        }
+
+        static void DrawError (string text)
+        {
+            ImGui.PushStyleColor (ImGuiCol.Text, ConsoleStyle.Danger);
+            ImGui.TextWrapped (text);
+            ImGui.PopStyleColor ();
         }
 
         protected override void DrawConsoleFooter ()

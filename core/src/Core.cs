@@ -182,6 +182,18 @@ namespace KRPC
         }
 
         /// <summary>
+        /// Replace the servers with those of <see cref="Configuration.Instance" />, after
+        /// its settings are loaded. Stops the running servers.
+        /// </summary>
+        public void LoadServers ()
+        {
+            foreach (var server in Servers.ToList ())
+                Remove (server.Id);
+            foreach (var server in Configuration.Instance.CreateServers ())
+                Add (server);
+        }
+
+        /// <summary>
         /// Replace a server object. The object is matched using the id of the replacement.
         /// </summary>
         public void Replace (Server.Server newServer)
