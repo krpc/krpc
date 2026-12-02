@@ -79,6 +79,15 @@ namespace KRPC
 
         public Configuration Configuration { get; private set; }
 
+        /// <summary>
+        /// The digest of the service problems the player chose not to be shown again, or an
+        /// empty string.
+        /// </summary>
+        public string HiddenServiceProblems {
+            get { return hiddenServiceProblems ?? string.Empty; }
+            set { hiddenServiceProblems = value; }
+        }
+
         [Persistent] readonly List<Server> servers = new List<Server> ();
         [Persistent] bool mainWindowVisible;
         [Persistent] RectStorage mainWindowPosition = new RectStorage ();
@@ -207,7 +216,6 @@ namespace KRPC
             infoWindowVisible = Configuration.InfoWindowVisible;
             infoWindowPosition = RectStorage.FromTuple (Configuration.InfoWindowPosition);
             expandedServers = string.Join (",", Configuration.ExpandedServers.Select (x => x.ToString ()).ToArray ());
-            hiddenServiceProblems = Configuration.HiddenServiceProblems;
             autoStartServers = Configuration.AutoStartServers;
             autoAcceptConnections = Configuration.AutoAcceptConnections;
             confirmRemoveClient = Configuration.ConfirmRemoveClient;
@@ -235,7 +243,6 @@ namespace KRPC
             Configuration.InfoWindowVisible = infoWindowVisible;
             Configuration.InfoWindowPosition = infoWindowPosition.AsTuple ();
             Configuration.SetExpandedServers ((expandedServers ?? string.Empty).Split (','));
-            Configuration.HiddenServiceProblems = hiddenServiceProblems ?? string.Empty;
             Configuration.AutoStartServers = autoStartServers;
             Configuration.AutoAcceptConnections = autoAcceptConnections;
             Configuration.ConfirmRemoveClient = confirmRemoveClient;

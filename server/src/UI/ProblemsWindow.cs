@@ -93,7 +93,7 @@ namespace KRPC.UI
             GUILayout.BeginHorizontal ();
             // Close is on the right, where a player who clicks without reading clicks
             if (GUILayout.Button (hideText, buttonStyle)) {
-                config.Configuration.HiddenServiceProblems = ServiceProblems.Digest ?? string.Empty;
+                config.HiddenServiceProblems = ServiceProblems.Digest ?? string.Empty;
                 config.Save ();
                 Visible = false;
             }

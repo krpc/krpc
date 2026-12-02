@@ -101,7 +101,7 @@ namespace KRPC
         {
             ServicesChecker.Run ();
             var digest = ServiceProblems.Digest;
-            if (digest == null || digest == ConfigurationFile.Instance.Configuration.HiddenServiceProblems)
+            if (digest == null || digest == ConfigurationFile.Instance.HiddenServiceProblems)
                 return;
             var window = gameObject.AddComponent<UI.ProblemsWindow> ();
             window.Closable = true;

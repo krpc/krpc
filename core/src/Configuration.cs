@@ -33,7 +33,6 @@ namespace KRPC
             InfoWindowVisible = false;
             InfoWindowPosition = new Tuple<float,float,float,float> (0, 0, 0, 0);
             ExpandedServers = new HashSet<Guid> ();
-            HiddenServiceProblems = string.Empty;
             AutoStartServers = true;
             AutoAcceptConnections = true;
             ConfirmRemoveClient = true;
@@ -342,12 +341,6 @@ namespace KRPC
                     ExpandedServers.Add (guid);
             }
         }
-
-        /// <summary>
-        /// The digest of the service problems the player chose not to be shown again, or an
-        /// empty string
-        /// </summary>
-        public string HiddenServiceProblems { get; set; }
 
         /// <summary>
         /// Whether servers should be started when the game loads
