@@ -127,12 +127,21 @@ namespace KRPC
         }
 
         /// <summary>
+        /// Load the settings again while the file is kept. Does nothing before the first load.
+        /// </summary>
+        public static void RetryKeptFile ()
+        {
+            if (instance != null && instance.keepFile)
+                instance.Load ();
+        }
+
+        /// <summary>
         /// Load settings from the file. Returns whether the file held settings.
         /// A file that does not parse is copied to a .bak file, as the next save replaces it. A
         /// file that cannot be read, such as while another program holds it open, is kept, and
         /// the settings are not saved until a load reads it.
         /// </summary>
-        public bool Load ()
+        bool Load ()
         {
             keepFile = false;
             if (!File.Exists (path))

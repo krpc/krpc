@@ -23,7 +23,6 @@ namespace KRPC.UI
 
         internal event EventHandler OnShow;
         public event EventHandler OnHide;
-        internal event EventHandler<MovedEventArgs> OnStartMoving;
         internal event EventHandler<MovedEventArgs> OnMoved;
         internal event EventHandler<MovedEventArgs> OnFinishMoving;
 
@@ -111,10 +110,7 @@ namespace KRPC.UI
                 }
                 var newPosition = GUILayout.Window (id, Position, DrawWindow, Title, Style);
                 if (newPosition != Position) {
-                    if (!moving) {
-                        moving = true;
-                        OnStartMoving?.Invoke(this, new MovedEventArgs(Position));
-                    }
+                    moving = true;
                     movingCounter = 0;
                 }
                 Position = newPosition;

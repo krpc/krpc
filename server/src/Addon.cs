@@ -55,6 +55,8 @@ namespace KRPC
             if (!ServicesChecker.OK)
                 return;
 
+            // Retry a settings file an earlier load kept, before the settings are read
+            ConfigurationFile.RetryKeptFile ();
             Init ();
             SetGameScene ();
 
@@ -140,16 +142,13 @@ namespace KRPC
         {
             var config = ConfigurationFile.Instance;
             window.OnHide += (s, e) => {
-                config.Load ();
                 setVisible (false);
                 config.Save ();
             };
             window.OnShow += (s, e) => {
-                config.Load ();
                 setVisible (true);
                 config.Save ();
             };
-            window.OnStartMoving += (s, e) => config.Load ();
             window.OnMoved += (s, e) => setPosition (e.Position.ToTuple ());
             window.OnFinishMoving += (s, e) => config.Save ();
         }
