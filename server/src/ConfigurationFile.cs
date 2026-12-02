@@ -12,18 +12,12 @@ namespace KRPC
     {
         const string nodeName = "KRPCConfiguration";
         static ConfigurationFile instance;
-        static bool protocolsRegistered;
 
         public static ConfigurationFile Instance {
             get {
                 if (instance == null) {
-                    // The protocols give the default settings, so they come before the file.
-                    // Registration ends once, though the load may fail and run again
-                    if (!protocolsRegistered) {
-                        Configuration.RegisterBuiltInProtocols ();
-                        Configuration.CompleteProtocolRegistration ();
-                        protocolsRegistered = true;
-                    }
+                    // The protocols give the default settings, so they come before the file
+                    Configuration.RegisterProtocols ();
                     instance = new ConfigurationFile ();
                 }
                 return instance;

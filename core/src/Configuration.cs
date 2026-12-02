@@ -54,7 +54,7 @@ namespace KRPC
         /// Add a protocol the game's servers can use, or replace the protocol with its id.
         /// A game registers its protocols before it loads its settings, as a protocol gives
         /// the default settings of its servers. Throws an exception after
-        /// <see cref="CompleteProtocolRegistration"/>.
+        /// <see cref="RegisterProtocols"/>.
         /// </summary>
         public static void RegisterProtocol (ProtocolDescriptor protocol)
         {
@@ -69,11 +69,7 @@ namespace KRPC
                 protocols.Add (protocol);
         }
 
-        /// <summary>
-        /// Register the protocols built into kRPC: TCP/IP, WebSockets, serial IO, local
-        /// socket and HTTP.
-        /// </summary>
-        public static void RegisterBuiltInProtocols ()
+        static void RegisterBuiltInProtocols ()
         {
             RegisterProtocol (new KRPC.Server.TCP.Protocol ());
             RegisterProtocol (new KRPC.Server.WebSockets.Protocol ());
@@ -83,12 +79,16 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Register the protocols that mods mark with <see cref="KRPCProtocolAttribute"/>,
-        /// and end registration. A game calls it just before it loads its settings. A protocol
-        /// that cannot be created is left out, and the problem is logged.
+        /// Register the protocols built into kRPC, then those that mods mark with
+        /// <see cref="KRPCProtocolAttribute"/>, and end registration. A game calls it just
+        /// before it loads its settings. A protocol that cannot be created is left out, and
+        /// the problem is logged. Does nothing once registration has ended.
         /// </summary>
-        public static void CompleteProtocolRegistration ()
+        public static void RegisterProtocols ()
         {
+            if (protocolsComplete)
+                return;
+            RegisterBuiltInProtocols ();
             foreach (var type in Reflection.GetTypesWith<KRPCProtocolAttribute> ()) {
                 if (!typeof (ProtocolDescriptor).IsAssignableFrom (type) || type.IsAbstract || type.GetConstructor (Type.EmptyTypes) == null) {
                     Logger.WriteLine ("The protocol " + type + " is not a ProtocolDescriptor with a public parameterless constructor", Logger.Severity.Error);
