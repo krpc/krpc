@@ -276,7 +276,12 @@
     <Compile Include="Settings\ISettingsWriter.cs" />
     <Compile Include="Settings\SettingsStore.cs" />
     <Compile Include="Settings\StoredSettings.cs" />
+    <Compile Include="UI\ErrorColor.cs" />
     <Compile Include="UI\ProblemsModel.cs" />
+    <Compile Include="UI\Prompt.cs" />
+    <Compile Include="UI\ServerRow.cs" />
+    <Compile Include="UI\ServerWindow.cs" />
+    <Compile Include="UI\SettingsForm.cs" />
     <Compile Include="Utils\Accessor.cs" />
     <Compile Include="Utils\AssemblyExtensions.cs" />
     <Compile Include="Utils\ClientConnections.cs" />

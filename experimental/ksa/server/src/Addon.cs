@@ -38,7 +38,6 @@ namespace KRPC.KSA
         readonly string modDirectory;
         readonly IModMenuService menu;
         Core core;
-        ConnectionPrompt connectionPrompt;
         // Whether the server was updated before the solver step of the current frame
         bool updatedThisFrame;
         double unpausedSpeed = 1.0;
@@ -90,11 +89,8 @@ namespace KRPC.KSA
             Problems = mod.Problems;
             if (mod.Core == null)
                 return;
-            var settings = mod.Core.Settings;
-            // Before the core is set, as the frame hooks update it once it is
-            connectionPrompt = new ConnectionPrompt (settings.Configuration, OpenConnectionPrompt, CloseConnectionPrompt, settings.Save);
             core = mod.Core;
-            core.OnClientRequestingConnection += connectionPrompt.OnClientRequestingConnection;
+            core.Prompts.View = new PromptPopup.View ();
 
             CallContext.GameScene = GameScene.None;
             CallContext.IsPaused = Universe.IsPaused;
@@ -153,8 +149,6 @@ namespace KRPC.KSA
         /// </summary>
         internal ProblemsWindow ProblemsWindow { get; private set; }
 
-        PromptPopup connectingPrompt;
-
         /// <summary>
         /// Create the windows, which need the game's UI to be up, and save their visibility,
         /// position and size when they change. Draw the overlay of the drawing objects, and
@@ -173,7 +167,7 @@ namespace KRPC.KSA
             var c = core.Configuration;
             if (MainWindow == null) {
                 InfoWindow = new InfoWindow (core, c.InfoWindowVisible, c.InfoWindowPosition);
-                MainWindow = new MainWindow (this, core);
+                MainWindow = new MainWindow (this, core, core.ServerWindow);
                 // Open while the settings file cannot be read, to ask the player what to do
                 if (core.Settings.ReadError != null)
                     MainWindow.SetShown (true);
@@ -191,25 +185,6 @@ namespace KRPC.KSA
         }
 
         /// <summary>
-        /// Ask the player to confirm disconnecting a client.
-        /// </summary>
-        internal void ConfirmDisconnect (IClient client)
-        {
-            var name = client.Name;
-            new PromptPopup (
-                "Are you sure you want to disconnect " + (name.Length == 0 ? "the client" : "'" + name + "'") + "?",
-                new [] {
-                    new KeyValuePair<string, Action> ("Yes", client.Close),
-                    new KeyValuePair<string, Action> ("Yes (don't ask again)", () => {
-                        core.Configuration.ConfirmRemoveClient = false;
-                        core.Settings.Save ();
-                        client.Close ();
-                    }),
-                    new KeyValuePair<string, Action> ("No", () => { })
-                });
-        }
-
-        /// <summary>
         /// Update the server after a frame that did not reach the solver step.
         /// </summary>
         [StarMapAfterOnFrame]
@@ -224,7 +199,6 @@ namespace KRPC.KSA
                 // A game is loaded while the game has a system
                 core.SetInGame (Universe.CurrentSystem != null);
                 core.EndFrame ();
-                connectionPrompt.Update ();
             }
             // Every frame, so that a disconnected client's objects go while the game is
             // paused or no server runs
@@ -241,8 +215,6 @@ namespace KRPC.KSA
             harmony.UnpatchAll (harmony.Id);
             if (core != null) {
                 core.Dispose ();
-                // The stop disconnects a client waiting for the player's answer
-                connectionPrompt.Update ();
             }
         }
 
@@ -360,24 +332,6 @@ namespace KRPC.KSA
                 // An exception escaping the patch would take the game's frame down with it
                 Logger.WriteLine ("Server update failed: " + e, Logger.Severity.Error);
             }
-        }
-
-        void OpenConnectionPrompt (IClient client)
-        {
-            var name = client.Name;
-            connectingPrompt = new PromptPopup (
-                (name.Length == 0 ? "A client" : "'" + name + "'") + " is attempting to connect from " + client.Address,
-                new [] {
-                    new KeyValuePair<string, Action> ("Allow", connectionPrompt.Allow),
-                    new KeyValuePair<string, Action> ("Allow (don't ask again)", connectionPrompt.AllowAlways),
-                    new KeyValuePair<string, Action> ("Deny", connectionPrompt.Deny)
-                });
-        }
-
-        void CloseConnectionPrompt ()
-        {
-            connectingPrompt.Active = false;
-            connectingPrompt = null;
         }
 
         void Pause ()

@@ -38,6 +38,8 @@ namespace KRPC
 
         static readonly List<ProtocolDescriptor> protocols = new List<ProtocolDescriptor> ();
         static readonly IList<ProtocolDescriptor> readOnlyProtocols = protocols.AsReadOnly ();
+        static readonly List<string> protocolNames = new List<string> ();
+        static readonly IList<string> readOnlyProtocolNames = protocolNames.AsReadOnly ();
         static bool protocolsComplete;
 
         /// <summary>
@@ -52,10 +54,13 @@ namespace KRPC
                     "The protocol " + protocol.Id + " was registered after the settings loaded. " +
                     "Mark the protocol with KRPCProtocol, so the game registers it in time");
             var index = protocols.FindIndex (x => x.Id == protocol.Id);
-            if (index >= 0)
+            if (index >= 0) {
                 protocols [index] = protocol;
-            else
+                protocolNames [index] = protocol.DisplayName;
+            } else {
                 protocols.Add (protocol);
+                protocolNames.Add (protocol.DisplayName);
+            }
         }
 
         static void RegisterBuiltInProtocols ()
@@ -102,6 +107,7 @@ namespace KRPC
         internal static void ResetProtocols ()
         {
             protocols.Clear ();
+            protocolNames.Clear ();
             protocolsComplete = false;
             RegisterBuiltInProtocols ();
         }
@@ -122,6 +128,14 @@ namespace KRPC
                 if (protocol.Id == id)
                     return protocol;
             return null;
+        }
+
+        /// <summary>
+        /// The display names of the registered protocols, in the order of
+        /// <see cref="Protocols"/>.
+        /// </summary>
+        public static IList<string> ProtocolNames {
+            get { return readOnlyProtocolNames; }
         }
 
         /// <summary>
@@ -483,9 +497,11 @@ namespace KRPC
         /// </summary>
         public Preset CurrentPreset {
             get {
-                foreach (var preset in Presets)
-                    if (preset.Matches (this))
-                        return preset;
+                // Read each frame by the server window, so a loop by index
+                for (var i = 0; i < Presets.Count; i++) {
+                    if (Presets [i].Matches (this))
+                        return Presets [i];
+                }
                 return null;
             }
         }

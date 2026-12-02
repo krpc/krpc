@@ -40,7 +40,8 @@ Installation
 Configuration
 ^^^^^^^^^^^^^
 
-Stop a server, then click its "Edit" button to change its settings. Click "Save" to keep them:
+Stop a server, then click its "Edit" button to change its settings. Click "Save" to keep them,
+or "Cancel" to drop them:
 
 1. **Protocol**: How clients connect. The Python client connects over "Protobuf over TCP/IP",
    the default, or "Protobuf over local socket". Each client guide lists the protocols its client
@@ -54,7 +55,7 @@ Stop a server, then click its "Edit" button to change its settings. Click "Save"
 4. **Origins**: For WebSockets and HTTP, the web pages on other sites that may connect. See
    :ref:`communication-protocol-websockets-origins` and :doc:`the HTTP guide </http>`.
 
-"Show advanced settings" reveals these settings:
+"Advanced settings" reveals these settings:
 
 1. **Auto-start server**: On by default. Starts the servers when you start a new game or load a
    save.
@@ -63,7 +64,7 @@ Stop a server, then click its "Edit" button to change its settings. Click "Save"
    with no handshake timeout to leave time to answer. HTTP requests need no approval.
 3. **Confirm disconnecting a client**: Asks before the disconnect button next to a client closes
    its connection.
-4. **Pause the server when the game pauses**: While the game is paused, calls wait until it
+4. **Pause the server with the game**: While the game is paused, calls wait until it
    resumes.
 5. **Debug logging**: Writes more detail to the game's log file, ``KSP.log``.
 

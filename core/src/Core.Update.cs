@@ -96,6 +96,7 @@ namespace KRPC
         void FrameEnded (long period)
         {
             ClientConnections.EndFrame ();
+            UpdatePrompts ();
             long now = Stopwatch.GetTimestamp ();
             if (period <= 0 && frameStart != 0)
                 period = now - frameStart;

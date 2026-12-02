@@ -62,16 +62,22 @@ namespace KRPC
         }
 
         /// <summary>
+        /// The prompts open for the player, which the game shows.
+        /// </summary>
+        public UI.Prompts Prompts { get; private set; }
+
+        /// <summary>
         /// The settings.
         /// </summary>
         public Configuration Configuration { get; private set; }
 
         /// <summary>
-        /// Stop the servers, and stop being the current core.
+        /// Stop the servers, close the prompts, and stop being the current core.
         /// </summary>
         public void Dispose ()
         {
             StopAll ();
+            Prompts.CloseAll ();
             if (instance == this)
                 instance = null;
         }
@@ -107,8 +113,14 @@ namespace KRPC
         /// </summary>
         public event EventHandler OnAfterCalls;
 
+        /// <summary>
+        /// A count that changes whenever a client connects or disconnects.
+        /// </summary>
+        public int ClientsVersion { get; private set; }
+
         internal void ClientConnected (IClient<IMessageStream> client)
         {
+            ClientsVersion++;
             var state = new ClientState (client);
             clients [client.Guid] = state;
             clientOrder.Add (state);
@@ -117,6 +129,7 @@ namespace KRPC
 
         internal void ClientDisconnected (IClient<IMessageStream> client)
         {
+            ClientsVersion++;
             ClientState state;
             if (clients.TryGetValue (client.Guid, out state)) {
                 foreach (var id in state.Streams.Keys.ToArray ())
@@ -174,18 +187,33 @@ namespace KRPC
         /// </summary>
         public void Remove (Guid id)
         {
-            for (var i = 0; i < Servers.Count; i++) {
-                var server = Servers [i];
-                if (server.Id == id) {
-                    if (server.Running)
-                        server.Stop ();
-                    servers.RemoveAt (i);
-                    Errors.Clear (id);
-                    Logger.WriteLine ("Removed server '" + server.Name + "'");
-                    return;
-                }
+            var i = IndexOf (id);
+            if (i < 0)
+                throw new KeyNotFoundException (id.ToString ());
+            var server = servers [i];
+            if (server.Running)
+                server.Stop ();
+            servers.RemoveAt (i);
+            Errors.Clear (id);
+            Logger.WriteLine ("Removed server '" + server.Name + "'");
+        }
+
+        /// <summary>
+        /// The server with the given id, or null if there is none.
+        /// </summary>
+        internal Server.Server GetServer (Guid id)
+        {
+            var i = IndexOf (id);
+            return i < 0 ? null : servers [i];
+        }
+
+        int IndexOf (Guid id)
+        {
+            for (var i = 0; i < servers.Count; i++) {
+                if (servers [i].Id == id)
+                    return i;
             }
-            throw new KeyNotFoundException (id.ToString ());
+            return -1;
         }
 
         /// <summary>
@@ -205,18 +233,15 @@ namespace KRPC
         /// </summary>
         public void Replace (Server.Server newServer)
         {
-            for (var i = 0; i < Servers.Count; i++) {
-                var server = Servers [i];
-                if (server.Id == newServer.Id) {
-                    if (server.Running)
-                        server.Stop ();
-                    servers [i] = newServer;
-                    Configure (newServer);
-                    Logger.WriteLine ("Updated server '" + server.Name + "' to '" + newServer.Name + "'");
-                    return;
-                }
-            }
-            throw new KeyNotFoundException (newServer.Id.ToString ());
+            var i = IndexOf (newServer.Id);
+            if (i < 0)
+                throw new KeyNotFoundException (newServer.Id.ToString ());
+            var server = servers [i];
+            if (server.Running)
+                server.Stop ();
+            servers [i] = newServer;
+            Configure (newServer);
+            Logger.WriteLine ("Updated server '" + server.Name + "' to '" + newServer.Name + "'");
         }
 
         /// <summary>

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using KRPC.Server;
+using KRPC.UI;
 using KRPC.Utils;
 using Moq;
 using NUnit.Framework;
@@ -10,7 +11,31 @@ namespace KRPC.Test.Server
     [TestFixture]
     public class ConnectionPromptTest
     {
+        // Records the prompts the view opens and closes
+        sealed class TestView : IPromptView
+        {
+            readonly ConnectionPromptTest test;
+
+            public TestView (ConnectionPromptTest test)
+            {
+                this.test = test;
+            }
+
+            public void Open (Prompt prompt)
+            {
+                test.opened.Add (prompt.Message);
+                test.shown = prompt;
+            }
+
+            public void Close (Prompt prompt)
+            {
+                test.closed++;
+            }
+        }
+
         readonly List<string> opened = new List<string> ();
+        Prompts prompts;
+        Prompt shown;
         readonly List<string> log = new List<string> ();
         int closed;
         int saved;
@@ -32,7 +57,8 @@ namespace KRPC.Test.Server
             log.Clear ();
             closed = 0;
             saved = 0;
-            prompt = NewPrompt ();
+            prompts = new Prompts { View = new TestView (this) };
+            prompt = new ConnectionPrompt (config, prompts, () => saved++);
             firstConnected = true;
             first = NewClient ("first", "00000001-0000-0000-0000-000000000000");
             first.Setup (x => x.Connected).Returns (() => firstConnected);
@@ -54,10 +80,8 @@ namespace KRPC.Test.Server
             Logger.Writer = logWriter;
         }
 
-        ConnectionPrompt NewPrompt ()
-        {
-            return new ConnectionPrompt (config, client => opened.Add (client.Name), () => closed++, () => saved++);
-        }
+        const string FirstMessage = "'first' is attempting to connect from 127.0.0.1";
+        const string SecondMessage = "'second' is attempting to connect from 127.0.0.1";
 
         static Mock<IClient> NewClient (string name, string guid)
         {
@@ -80,7 +104,7 @@ namespace KRPC.Test.Server
         public void TheFirstRequestOpensThePrompt ()
         {
             var request = Request (prompt, first);
-            CollectionAssert.AreEqual (new [] { "first" }, opened);
+            CollectionAssert.AreEqual (new [] { FirstMessage }, opened);
             CollectionAssert.AreEqual (new [] { "[kRPC] Info - Asking the player to allow the connection from client 127.0.0.1 (01000000) ('first')" }, log);
             Assert.IsTrue (request.StillPending);
             Assert.AreEqual (0, closed);
@@ -126,7 +150,7 @@ namespace KRPC.Test.Server
             // The answer is kept for its client
             Assert.IsTrue (Request (prompt, second).StillPending);
             Assert.IsTrue (Request (prompt, first).ShouldAllow);
-            CollectionAssert.AreEqual (new [] { "first" }, opened);
+            CollectionAssert.AreEqual (new [] { FirstMessage }, opened);
             Assert.AreEqual (1, closed);
         }
 
@@ -170,18 +194,30 @@ namespace KRPC.Test.Server
             prompt.Deny ();
             Request (prompt, first);
             Request (prompt, second);
-            CollectionAssert.AreEqual (new [] { "first", "second" }, opened);
+            CollectionAssert.AreEqual (new [] { FirstMessage, SecondMessage }, opened);
         }
 
         [Test]
-        public void ANewPromptAsksAgainForAStoredRequest ()
+        public void TheAnswersAreAllowAllowAlwaysAndDeny ()
         {
-            // A scene change replaces the game's prompt, and the old one is dropped unanswered
             Request (prompt, first);
-            var next = NewPrompt ();
-            var request = Request (next, first);
-            Assert.IsTrue (request.StillPending);
-            CollectionAssert.AreEqual (new [] { "first", "first" }, opened);
+            CollectionAssert.AreEqual (new [] { "Allow", "Allow (don't ask again)", "Deny" },
+                new [] { shown.Answers [0].Label, shown.Answers [1].Label, shown.Answers [2].Label });
+            shown.Answers [2].Choose ();
+            Assert.AreEqual (1, closed);
+            Assert.IsFalse (shown.Open);
+            Assert.IsTrue (Request (prompt, first).ShouldDeny);
+            Assert.AreEqual (1, closed);
+        }
+
+        [Test]
+        public void ANewViewShowsTheOpenPrompt ()
+        {
+            // A scene change replaces the game's view, and the open prompt shows in the new one
+            Request (prompt, first);
+            prompts.View = new TestView (this);
+            CollectionAssert.AreEqual (new [] { FirstMessage, FirstMessage }, opened);
+            Assert.IsTrue (Request (prompt, first).StillPending);
         }
     }
 }

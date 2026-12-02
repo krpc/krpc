@@ -19,6 +19,22 @@
   - Keep a server's start error in the server window across scene changes
   - Accept an IPv6 address for a TCP/IP, WebSockets or HTTP server
 
+- Server window
+  - Add a "Cancel" button to the edit form
+  - Type a manual address in its own row
+  - Open a new server's edit form when you add it, and remove the server if you cancel the form
+  - Expand a server's row when you edit it
+  - Clear a server's errors when you edit it
+  - Keep the open edits, the errors and the advanced settings across scene changes
+  - Show the error of a setting that is not valid under its field as you type, and disable "Save"
+    until it is fixed
+  - Accept only digits in a number setting
+  - Rename "Show advanced settings" to "Advanced settings"
+  - Rename "Pause the server when the game pauses" to "Pause the server with the game"
+  - Show a connection prompt that is still open again after a scene change
+  - Close the prompt to disconnect a client once the client leaves
+  - Show errors in red
+
 ## experimental/ksa
 
 - Mod
@@ -31,3 +47,17 @@
   - Open the server window the first time the game runs with the mod
   - Start the servers once the game loads a system, and again when it loads a save
   - Accept an IPv6 address for a TCP/IP, WebSockets or HTTP server
+
+- Server window
+  - Show the version of kRPC in the window title
+  - Label a server's address
+  - Move "Show info" out of "Advanced settings"
+  - Open a new server's edit form when you add it, and remove the server if you cancel the form
+  - Show the unit of a number setting after its field
+  - Show the error of a setting that is not valid under its field as you type, and disable "Save"
+    until it is fixed
+  - Limit each field to the length of its setting
+  - Mark a setting that is not valid in red
+  - Name the client's address when asking to disconnect it
+  - Ask to disconnect one client at a time
+  - Close the prompt to disconnect a client once the client leaves

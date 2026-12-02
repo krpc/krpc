@@ -1,4 +1,5 @@
 using System.Linq;
+using KRPC.Server;
 using KRPC.Settings;
 using KRPC.Utils;
 
@@ -18,10 +19,22 @@ namespace KRPC
         {
             Settings = settings;
             Configuration = settings.Configuration;
+            Prompts = new UI.Prompts ();
             instance = this;
+            connectionPrompt = new ConnectionPrompt (Configuration, Prompts, settings.Save);
+            OnClientRequestingConnection += connectionPrompt.OnClientRequestingConnection;
             settings.Load ();
             OnSettingsLoaded ();
+            ServerWindow = new UI.ServerWindow (this);
         }
+
+        /// <summary>
+        /// The model of the server window.
+        /// </summary>
+        public UI.ServerWindow ServerWindow { get; private set; }
+
+        // Asks the player about each client while auto-accept is off
+        readonly ConnectionPrompt connectionPrompt;
 
         /// <summary>
         /// The settings, and their file.
@@ -83,7 +96,16 @@ namespace KRPC
             if (AnyRunning) {
                 Logger.WriteLine ("Stopping the server, as no game is loaded");
                 StopAll ();
+                // Now, as no frames end outside a game to close them
+                UpdatePrompts ();
             }
+        }
+
+        // Close the prompts about clients that have left
+        void UpdatePrompts ()
+        {
+            Prompts.Update ();
+            connectionPrompt.Update ();
         }
 
         /// <summary>

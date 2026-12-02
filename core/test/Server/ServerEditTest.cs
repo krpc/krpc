@@ -79,13 +79,15 @@ namespace KRPC.Test.Server
         }
 
         [Test]
-        public void SaveWithErrors ()
+        public void SaveWithASettingThatIsNotValid ()
         {
             var edit = new ServerEdit (new Configuration.Server (tcp));
+            Assert.IsTrue (edit.Valid);
+            Assert.IsNull (edit.ErrorText (port));
             edit.SetValue (port, "70000");
-            IList<string> errors;
-            Assert.IsNull (edit.Save (out errors));
-            CollectionAssert.AreEqual (new [] { "Port must be between 0 and 65535" }, errors);
+            Assert.IsFalse (edit.Valid);
+            Assert.AreEqual ("Port must be between 0 and 65535", edit.ErrorText (port));
+            Assert.IsNull (edit.Save ());
         }
 
         [Test]
@@ -97,15 +99,36 @@ namespace KRPC.Test.Server
             var edit = new ServerEdit (server);
             edit.Name = "Renamed";
             edit.SetValue (address, "0.0.0.0");
-            IList<string> errors;
-            var saved = edit.Save (out errors);
-            CollectionAssert.IsEmpty (errors);
+            var saved = edit.Save ();
             Assert.AreEqual (server.Id, saved.Id);
             Assert.AreEqual ("Renamed", saved.Name);
             Assert.AreEqual (KRPC.Server.TCP.Protocol.ProtocolId, saved.Protocol);
             CollectionAssert.AreEquivalent (
                 new Dictionary<string, string> { { "tcpip_address", "0.0.0.0" }, { "tcpip_port", "50000" } },
                 saved.Settings);
+        }
+
+        [Test]
+        public void ChoiceAndValidity ()
+        {
+            var flowControl = Setting.Choice ("flow", "Flow control", "None", new [] { "None", "RequestToSend" });
+            var edit = new ServerEdit (new Configuration.Server (tcp));
+            Assert.AreEqual (0, edit.SelectedOption (flowControl));
+            edit.SelectOption (flowControl, 1);
+            Assert.AreEqual ("RequestToSend", edit.Value (flowControl));
+            Assert.AreEqual (1, edit.SelectedOption (flowControl));
+            Assert.IsNull (edit.ErrorText (port));
+            edit.SetValue (port, "99999");
+            Assert.IsNotNull (edit.ErrorText (port));
+        }
+
+        [Test]
+        public void IntegerIsCutToItsLengthAndKeepsOtherCharacters ()
+        {
+            var edit = new ServerEdit (new Configuration.Server (tcp));
+            edit.SetValue (port, "1.2345678");
+            Assert.AreEqual ("1.234", edit.Value (port));
+            Assert.IsNotNull (edit.ErrorText (port));
         }
     }
 }

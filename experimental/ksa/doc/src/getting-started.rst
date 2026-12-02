@@ -45,8 +45,7 @@ and one that relies on a failed patch may not take effect. Other RPCs may still 
 differently, as the check finds only missing code.
 
 **Don't show again (until problems change)** hides the window until the problems change, such as
-when the game updates. **Show problems** under **Advanced settings** in the server window opens it
-again.
+when the game updates. **Show problems** in the server window opens it again.
 
 Configuration
 ^^^^^^^^^^^^^
@@ -57,8 +56,8 @@ and edits its protocol, address and ports. For a
 WebSockets or HTTP server, **Origins** lists the other sites whose web pages may connect, as the
 `WebSockets protocol page
 <https://krpc.github.io/krpc/@KRPC_VERSION@/communication-protocols/websockets.html#web-pages>`_
-and the :ref:`HTTP page <ksa-http-origins>` describe. **Advanced settings** at the bottom of the window holds the connection and rate
-control settings, and shows the server info window. The kRPC documentation describes the
+and the :ref:`HTTP page <ksa-http-origins>` describe. **Show info** opens the server info window, and **Advanced settings** at the bottom of the
+window holds the connection and rate control settings. The kRPC documentation describes the
 `rate control settings
 <https://krpc.github.io/krpc/@KRPC_VERSION@/user-guide/server-performance.html#settings>`_ in
 more detail.

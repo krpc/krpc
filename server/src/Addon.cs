@@ -30,8 +30,7 @@ namespace KRPC
         MainWindow mainWindow;
         InfoWindow infoWindow;
         ProblemsWindow problemsWindow;
-        ClientConnectingDialog clientConnectingDialog;
-        ClientDisconnectDialog clientDisconnectDialog;
+        PromptDialogs promptDialogs;
 
         static void Init ()
         {
@@ -68,8 +67,9 @@ namespace KRPC
             // Layout extensions
             GUILayoutExtensions.Init (gameObject);
 
-            // Disconnect client dialog
-            clientDisconnectDialog = gameObject.AddComponent<ClientDisconnectDialog> ();
+            // The prompts, which show again in each scene until answered
+            promptDialogs = gameObject.AddComponent<PromptDialogs> ();
+            core.Prompts.View = promptDialogs;
 
             // Info window
             infoWindow = gameObject.AddComponent<InfoWindow> ();
@@ -87,12 +87,9 @@ namespace KRPC
             // Open while the settings file cannot be read, to ask the player what to do
             mainWindow.Visible = settings.MainWindowVisible || core.Settings.ReadError != null;
             mainWindow.Position = settings.MainWindowPosition.ToRect ();
-            mainWindow.ClientDisconnectDialog = clientDisconnectDialog;
+            mainWindow.Model = core.ServerWindow;
             mainWindow.InfoWindow = infoWindow;
             mainWindow.ProblemsWindow = problemsWindow;
-
-            // New connection dialog
-            clientConnectingDialog = gameObject.AddComponent<ClientConnectingDialog> ();
 
             InitEvents ();
 
@@ -136,9 +133,6 @@ namespace KRPC
             PersistWindow (infoWindow,
                 visible => settings.InfoWindowVisible = visible,
                 position => settings.InfoWindowPosition = position);
-
-            // Server events
-            core.OnClientRequestingConnection += clientConnectingDialog.Prompt.OnClientRequestingConnection;
 
             // KSP events
             IsPaused = false;
@@ -310,7 +304,8 @@ namespace KRPC
 
             core.OnServerStarted -= OnServerStartedOrStopped;
             core.OnServerStopped -= OnServerStartedOrStopped;
-            core.OnClientRequestingConnection -= clientConnectingDialog.Prompt.OnClientRequestingConnection;
+            if (ReferenceEquals (core.Prompts.View, promptDialogs))
+                core.Prompts.View = null;
 
             // Destroy the UI
             if (applauncherButton != null)
@@ -318,7 +313,7 @@ namespace KRPC
             GameEvents.onGUIApplicationLauncherReady.Remove (OnGUIApplicationLauncherReady);
             GameEvents.onGUIApplicationLauncherDestroyed.Remove (OnGUIApplicationLauncherDestroyed);
             Destroy (mainWindow);
-            Destroy (clientConnectingDialog);
+            Destroy (promptDialogs);
             GUILayoutExtensions.Destroy ();
         }
 

@@ -129,6 +129,7 @@
     <Compile Include="Settings\TestSettingsFormat.cs" />
     <Compile Include="TestingTools.cs" />
     <Compile Include="UI\ProblemsModelTest.cs" />
+    <Compile Include="UI\ServerWindowTest.cs" />
     <Compile Include="Utils\AccessorTest.cs" />
     <Compile Include="Utils\ClientOwnedObjectsTest.cs" />
     <Compile Include="Utils\DictionaryExtensionsTest.cs" />
