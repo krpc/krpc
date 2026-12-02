@@ -100,6 +100,7 @@ namespace KRPC
         public static GameMod Start (GameModInfo info)
         {
             Core core = null;
+            ModAssembly.Load (info.Assemblies);
             if (ServiceProblems.Load (info.Assemblies)) {
                 try {
                     // The protocols give the default settings, so they come before the file

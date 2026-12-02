@@ -63,6 +63,7 @@
     <Compile Include="Mods\IModAssemblies.cs" />
     <Compile Include="Mods\MemberBinder.cs" />
     <Compile Include="Mods\ModAPI.cs" />
+    <Compile Include="Mods\ModAssembly.cs" />
     <Compile Include="Mods\ModBinder.cs" />
     <Compile Include="Mods\ModMemberMissingException.cs" />
     <Compile Include="Mods\ModRequirement.cs" />

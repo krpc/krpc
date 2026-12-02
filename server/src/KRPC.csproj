@@ -43,7 +43,6 @@
     <Compile Include="Utils\GameModAssemblies.cs" />
     <Compile Include="Utils\GameSceneSwitcher.cs" />
     <Compile Include="Utils\ImageEncoder.cs" />
-    <Compile Include="Utils\ModAssembly.cs" />
     <Compile Include="Utils\RectExtensions.cs" />
   </ItemGroup>
 </Project>

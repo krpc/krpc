@@ -150,6 +150,13 @@ namespace KRPC.Test.Mods
             }
         }
 
+        sealed class NoAssemblies : IModAssemblies
+        {
+            public IEnumerable<LoadedAssembly> Loaded {
+                get { return new LoadedAssembly [0]; }
+            }
+        }
+
         Action<string, Logger.Severity> writer;
         List<KeyValuePair<Logger.Severity, string>> log;
 
@@ -174,6 +181,18 @@ namespace KRPC.Test.Mods
         IList<string> Messages (Logger.Severity severity)
         {
             return log.Where (x => x.Key == severity).Select (x => x.Value.Substring (x.Value.IndexOf (" - ", StringComparison.Ordinal) + 3)).ToList ();
+        }
+
+        [Test]
+        public void ModAssemblyIsLoaded ()
+        {
+            ModAssembly.Load (new Assemblies ());
+            try {
+                Assert.IsTrue (ModAssembly.IsLoaded (typeof (ModAPITest).Assembly.GetName ().Name));
+                Assert.IsFalse (ModAssembly.IsLoaded ("NoSuchMod"));
+            } finally {
+                ModAssembly.Load (new NoAssemblies ());
+            }
         }
 
         [Test]
