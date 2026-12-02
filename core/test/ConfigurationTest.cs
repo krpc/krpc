@@ -42,6 +42,17 @@ namespace KRPC.Test
         }
 
         [Test]
+        public void SetExpandedServersKeepsTheKnownServers ()
+        {
+            var config = new Configuration ();
+            var server = config.NewServer (new KRPC.Server.TCP.Protocol ());
+            config.Servers.Add (server);
+            config.ExpandedServers.Add (Guid.NewGuid ());
+            config.SetExpandedServers (new [] { " " + server.Id + " ", Guid.NewGuid ().ToString (), "not an id", string.Empty });
+            CollectionAssert.AreEquivalent (new [] { server.Id }, config.ExpandedServers);
+        }
+
+        [Test]
         public void DefaultsAreTheBalancedPreset ()
         {
             var config = new Configuration ();

@@ -141,12 +141,8 @@ namespace KRPC.KSA
         // After the servers, as an id that names no server is left out
         void LoadExpandedServers (TomlDocument document)
         {
-            var config = Configuration;
             var ids = Get<IEnumerable<TomlValue>> (document, "expanded_servers", Array.Empty<TomlValue> (), x => (TomlArray)x);
-            foreach (var value in ids) {
-                if (value is TomlString id && Guid.TryParse (id.Value, out var guid) && config.Servers.Any (x => x.Id == guid))
-                    config.ExpandedServers.Add (guid);
-            }
+            Configuration.SetExpandedServers (ids.OfType<TomlString> ().Select (x => x.Value));
         }
 
         // The value of a setting, or the default when it is missing or does not convert

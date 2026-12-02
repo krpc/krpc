@@ -330,6 +330,20 @@ namespace KRPC
         public ISet<Guid> ExpandedServers { get; private set; }
 
         /// <summary>
+        /// Set the expanded servers from their identifiers in a settings file. An identifier
+        /// that does not parse, or names no server, is left out.
+        /// </summary>
+        public void SetExpandedServers (IEnumerable<string> ids)
+        {
+            ExpandedServers.Clear ();
+            foreach (var id in ids) {
+                Guid guid;
+                if (Guid.TryParse (id.Trim (), out guid) && servers.Exists (x => x.Id == guid))
+                    ExpandedServers.Add (guid);
+            }
+        }
+
+        /// <summary>
         /// The digest of the service problems the player chose not to be shown again, or an
         /// empty string
         /// </summary>

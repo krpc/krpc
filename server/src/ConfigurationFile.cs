@@ -234,13 +234,7 @@ namespace KRPC
             Configuration.MainWindowPosition = mainWindowPosition.AsTuple ();
             Configuration.InfoWindowVisible = infoWindowVisible;
             Configuration.InfoWindowPosition = infoWindowPosition.AsTuple ();
-            Configuration.ExpandedServers.Clear ();
-            // Ignore an identifier that does not parse, or names no server
-            foreach (var id in (expandedServers ?? string.Empty).Split (',')) {
-                Guid guid;
-                if (Guid.TryParse (id.Trim (), out guid) && Configuration.Servers.Any (x => x.Id == guid))
-                    Configuration.ExpandedServers.Add (guid);
-            }
+            Configuration.SetExpandedServers ((expandedServers ?? string.Empty).Split (','));
             Configuration.HiddenServiceProblems = hiddenServiceProblems ?? string.Empty;
             Configuration.AutoStartServers = autoStartServers;
             Configuration.AutoAcceptConnections = autoAcceptConnections;
