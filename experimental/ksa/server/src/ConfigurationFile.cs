@@ -110,7 +110,7 @@ namespace KRPC.KSA
             }
             // After the named servers, so a new name is clear of every one of them
             foreach (var server in config.Servers.Where (x => x.Name == null))
-                server.Name = NewServerName (config);
+                server.Name = config.NewServerName ();
         }
 
         // After the servers, as an id that names no server is left out
@@ -176,16 +176,6 @@ namespace KRPC.KSA
                     Logger.WriteLine ("The setting " + entry.Key + " of server " + (server.Name ?? server.Id.ToString ()) + " in the settings file is not valid, leaving it out", Logger.Severity.Warning);
             }
             return server;
-        }
-
-        // The name of a new server, as Configuration.NewServer gives: "Server", numbered when a
-        // server already has that name
-        static string NewServerName (Configuration config)
-        {
-            var name = "Server";
-            for (var i = 2; config.Servers.Any (x => x.Name == name); i++)
-                name = "Server " + i.ToString (CultureInfo.InvariantCulture);
-            return name;
         }
 
         public void Save ()

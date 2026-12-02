@@ -259,15 +259,22 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Default settings for a new server of the protocol, named "Server" and numbered
-        /// when a server already has that name
+        /// Default settings for a new server of the protocol, named by <see cref="NewServerName"/>
         /// </summary>
         public Server NewServer (ProtocolDescriptor protocol)
         {
-            var server = new Server (protocol) { Name = "Server" };
-            for (var i = 2; servers.Exists (x => x.Name == server.Name); i++)
-                server.Name = "Server " + i.ToString (CultureInfo.InvariantCulture);
-            return server;
+            return new Server (protocol) { Name = NewServerName () };
+        }
+
+        /// <summary>
+        /// The name of a new server, "Server", numbered when a server already has that name
+        /// </summary>
+        public string NewServerName ()
+        {
+            var name = "Server";
+            for (var i = 2; servers.Exists (x => x.Name == name); i++)
+                name = "Server " + i.ToString (CultureInfo.InvariantCulture);
+            return name;
         }
 
         /// <summary>

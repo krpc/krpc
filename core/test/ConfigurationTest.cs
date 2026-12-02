@@ -286,6 +286,19 @@ namespace KRPC.Test
         }
 
         [Test]
+        public void NewServerName ()
+        {
+            var config = new Configuration ();
+            Assert.AreEqual ("Server", config.NewServerName ());
+            config.Servers.Add (new Configuration.Server (new KRPC.Server.TCP.Protocol ()) { Name = "Server" });
+            Assert.AreEqual ("Server 2", config.NewServerName ());
+            config.Servers.Add (new Configuration.Server (new KRPC.Server.TCP.Protocol ()) { Name = "Server 3" });
+            Assert.AreEqual ("Server 2", config.NewServerName ());
+            config.Servers.Add (new Configuration.Server (new KRPC.Server.TCP.Protocol ()) { Name = "Server 2" });
+            Assert.AreEqual ("Server 4", config.NewServerName ());
+        }
+
+        [Test]
         public void ServerWithoutPortSetting ()
         {
             // A server whose settings have no port listens on its protocol's default port

@@ -25,18 +25,10 @@ namespace KRPC.KSA
         {
             // The ASP.NET Core assemblies are compiled ahead of time for one platform, and do
             // not load on another
-            string os;
-            if (OperatingSystem.IsWindows ())
-                os = "win";
-            else if (OperatingSystem.IsLinux ())
-                os = "linux";
-            else if (OperatingSystem.IsMacOS ())
-                os = "osx";
-            else
-                os = null;
-            var rid = os + "-" + RuntimeInformation.ProcessArchitecture.ToString ().ToLowerInvariant ();
-            var platformDirectory = Path.Combine (directory, rid);
-            if (os == null || !Directory.Exists (platformDirectory))
+            var rid = Addon.RuntimeFolder ();
+            var platformDirectory = rid == null ? null : Path.Combine (directory, rid);
+            // Directory.Exists is false for null
+            if (!Directory.Exists (platformDirectory))
                 throw new PlatformNotSupportedException ("The gRPC server does not run on " + RuntimeInformation.RuntimeIdentifier);
             directories = new [] { directory, platformDirectory };
             this.parent = parent;

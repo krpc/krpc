@@ -252,6 +252,7 @@ namespace KRPC.KSA
         /// </summary>
         internal void StopAllServers ()
         {
+            Errors.Clear ();
             foreach (var server in core.Servers) {
                 if (server.Running)
                     StopServer (server);
@@ -482,20 +483,15 @@ namespace KRPC.KSA
         /// </summary>
         void ResolveSerialPortsNative ()
         {
-            string os, extension;
-            if (OperatingSystem.IsLinux ()) {
-                os = "linux";
-                extension = ".so";
-            } else if (OperatingSystem.IsMacOS ()) {
-                os = "osx";
-                extension = ".dylib";
-            } else {
-                // System.IO.Ports calls the Windows API directly
+            // System.IO.Ports calls the Windows API directly
+            if (OperatingSystem.IsWindows ())
                 return;
-            }
+            var rid = RuntimeFolder ();
+            if (rid == null)
+                return;
+            var extension = OperatingSystem.IsMacOS () ? ".dylib" : ".so";
             // A platform the mod carries no library for has no folder, and falls through to the
             // default probing
-            var rid = os + "-" + RuntimeInformation.ProcessArchitecture.ToString ().ToLowerInvariant ();
             var context = AssemblyLoadContext.GetLoadContext (typeof (System.IO.Ports.SerialPort).Assembly);
             context.ResolvingUnmanagedDll += (assembly, name) => {
                 if (name != "libSystem.IO.Ports.Native")
@@ -503,6 +499,24 @@ namespace KRPC.KSA
                 var path = Path.Combine (modDirectory, "runtimes", rid, "native", name + extension);
                 return NativeLibrary.TryLoad (path, out var handle) ? handle : IntPtr.Zero;
             };
+        }
+
+        /// <summary>
+        /// The name of the mod's folders for the running platform, as <c>os-arch</c>, or null
+        /// for an operating system the mod has no builds for.
+        /// </summary>
+        internal static string RuntimeFolder ()
+        {
+            string os;
+            if (OperatingSystem.IsWindows ())
+                os = "win";
+            else if (OperatingSystem.IsLinux ())
+                os = "linux";
+            else if (OperatingSystem.IsMacOS ())
+                os = "osx";
+            else
+                return null;
+            return os + "-" + RuntimeInformation.ProcessArchitecture.ToString ().ToLowerInvariant ();
         }
 
         static void InitLogger ()

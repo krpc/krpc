@@ -16,6 +16,8 @@ namespace KRPC.KSA.UI
     /// </summary>
     abstract class ConsoleWindow : ImGuiWindow, IStaticWindow
     {
+        static MethodInfo computeSafeWindowSizeMethod;
+        static MethodInfo computeCenteredWindowPositionMethod;
         static Func<ImGuiWindow, float2> computeSafeWindowSize;
         static Func<float2, float2> computeCenteredWindowPosition;
         static FieldInfo windowPos;
@@ -65,11 +67,11 @@ namespace KRPC.KSA.UI
         /// </remarks>
         public static void Patch (Harmony harmony)
         {
-            var compute = Addon.Required (typeof (ImGuiWindow), "ComputeSafeWindowSize");
-            var center = Addon.Required (typeof (ImGuiWindow), "ComputeCenteredWindowPosition");
+            computeSafeWindowSizeMethod = Addon.Required (typeof (ImGuiWindow), "ComputeSafeWindowSize");
+            computeCenteredWindowPositionMethod = Addon.Required (typeof (ImGuiWindow), "ComputeCenteredWindowPosition");
             var draw = Addon.Required (typeof (ImGuiWindow), "OnDrawUiConsole");
-            computeSafeWindowSize = AccessTools.MethodDelegate<Func<ImGuiWindow, float2>> (compute);
-            computeCenteredWindowPosition = AccessTools.MethodDelegate<Func<float2, float2>> (center);
+            computeSafeWindowSize = AccessTools.MethodDelegate<Func<ImGuiWindow, float2>> (computeSafeWindowSizeMethod);
+            computeCenteredWindowPosition = AccessTools.MethodDelegate<Func<float2, float2>> (computeCenteredWindowPositionMethod);
             windowPos = AccessTools.Field (typeof (ConsoleStyle), "_windowPos");
             windowSize = AccessTools.Field (typeof (ConsoleStyle), "_windowSize");
             if (windowPos == null || windowSize == null) {
@@ -81,17 +83,15 @@ namespace KRPC.KSA.UI
 
         static IEnumerable<CodeInstruction> Transpiler (IEnumerable<CodeInstruction> instructions)
         {
-            var compute = AccessTools.Method (typeof (ImGuiWindow), "ComputeSafeWindowSize");
-            var center = AccessTools.Method (typeof (ImGuiWindow), "ComputeCenteredWindowPosition");
             var result = new List<CodeInstruction> ();
             var computed = false;
             var centered = false;
             foreach (var instruction in instructions) {
-                if (instruction.Calls (compute)) {
+                if (instruction.Calls (computeSafeWindowSizeMethod)) {
                     instruction.opcode = OpCodes.Call;
                     instruction.operand = AccessTools.Method (typeof (ConsoleWindow), nameof (ComputeSafeWindowSize));
                     computed = true;
-                } else if (instruction.Calls (center)) {
+                } else if (instruction.Calls (computeCenteredWindowPositionMethod)) {
                     // The size is on the stack, and the window is passed after it
                     result.Add (new CodeInstruction (OpCodes.Ldarg_0));
                     instruction.operand = AccessTools.Method (typeof (ConsoleWindow), nameof (ComputeWindowPosition));

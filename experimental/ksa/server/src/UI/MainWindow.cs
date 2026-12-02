@@ -80,15 +80,10 @@ namespace KRPC.KSA.UI
             var label = (running ? "Stop server" : "Start server") + (core.Servers.Count > 1 ? "s" : string.Empty);
             ImGui.BeginDisabled (editServers.Count > 0);
             if (running ? ConsoleWidgets.DangerButton (label) : ConsoleWidgets.PositiveButton (label)) {
-                addon.Errors.Clear ();
-                foreach (var server in core.Servers) {
-                    if (server.Running == running) {
-                        if (running)
-                            addon.StopServer (server);
-                        else
-                            addon.StartServer (server);
-                    }
-                }
+                if (running)
+                    addon.StopAllServers ();
+                else
+                    addon.StartAllServers ();
             }
             ImGui.EndDisabled ();
         }
@@ -101,9 +96,8 @@ namespace KRPC.KSA.UI
 
             var protocol = Configuration.GetProtocol (server.Protocol);
             var clients = protocol.ListsClients ? server.Clients.Count () : 0;
-            var expanded = running ?
-                DrawServerHeader (server.Id, server.Name, "ONLINE", ConsoleStyle.Positive, clients) :
-                DrawServerHeader (server.Id, server.Name, "OFFLINE", ConsoleStyle.TextMuted, clients);
+            var expanded = DrawServerHeader (server.Id, server.Name, running ? "ONLINE" : "OFFLINE",
+                running ? ConsoleStyle.Positive : ConsoleStyle.TextMuted, clients);
             var expandedServers = config.Configuration.ExpandedServers;
 
             if (edit != null) {
@@ -275,37 +269,38 @@ namespace KRPC.KSA.UI
                 return;
             var c = config.Configuration;
             var changed = false;
-            changed |= DrawCheckboxRow ("Auto-start server", "auto_start", c.AutoStartServers, v => c.AutoStartServers = v);
-            changed |= DrawCheckboxRow ("Auto-accept new clients", "auto_accept", c.AutoAcceptConnections, v => c.AutoAcceptConnections = v);
-            changed |= DrawCheckboxRow ("Confirm disconnecting a client", "confirm_remove", c.ConfirmRemoveClient, v => c.ConfirmRemoveClient = v);
-            changed |= DrawCheckboxRow ("Pause the server with the game", "pause", c.PauseServerWithGame, v => c.PauseServerWithGame = v);
-            changed |= DrawCheckboxRow ("Debug logging", "debug_logging", c.DebugLogging, v => c.DebugLogging = v);
+            changed |= DrawCheckboxRow ("Auto-start server", "auto_start", c, c.AutoStartServers, (x, v) => x.AutoStartServers = v);
+            changed |= DrawCheckboxRow ("Auto-accept new clients", "auto_accept", c, c.AutoAcceptConnections, (x, v) => x.AutoAcceptConnections = v);
+            changed |= DrawCheckboxRow ("Confirm disconnecting a client", "confirm_remove", c, c.ConfirmRemoveClient, (x, v) => x.ConfirmRemoveClient = v);
+            changed |= DrawCheckboxRow ("Pause the server with the game", "pause", c, c.PauseServerWithGame, (x, v) => x.PauseServerWithGame = v);
+            changed |= DrawCheckboxRow ("Debug logging", "debug_logging", c, c.DebugLogging, (x, v) => x.DebugLogging = v);
             changed |= DrawNumberRow ("Tick hold timeout", MicrosecondsUnitText, "tick_hold", ref tickHoldTimeout,
-                0, uint.MaxValue, v => c.TickHoldTimeout = v);
+                0, uint.MaxValue, c, (x, v) => x.TickHoldTimeout = v);
             // The rows below the preset are the settings a preset sets
             changed |= DrawPreset ();
-            changed |= DrawCheckboxRow ("Adaptive rate control", "adaptive", c.AdaptiveRateControl, v => c.AdaptiveRateControl = v);
+            changed |= DrawCheckboxRow ("Adaptive rate control", "adaptive", c, c.AdaptiveRateControl, (x, v) => x.AdaptiveRateControl = v);
             // The target applies only with adaptive rate control
             ImGui.BeginDisabled (!c.AdaptiveRateControl);
             changed |= DrawNumberRow ("Target frame rate", FramesPerSecondUnitText, "target_frame_rate", ref targetFrameRate,
-                Configuration.TargetFrameRateMin, Configuration.TargetFrameRateMax, v => c.TargetFrameRate = v);
+                Configuration.TargetFrameRateMin, Configuration.TargetFrameRateMax, c, (x, v) => x.TargetFrameRate = v);
             ImGui.EndDisabled ();
             changed |= DrawNumberRow ("Max. time per frame", MicrosecondsUnitText, "max_time_per_frame", ref maxTimePerFrame,
-                Configuration.MaxTimePerFrameMin, Configuration.MaxTimePerFrameMax, v => c.MaxTimePerFrame = v);
+                Configuration.MaxTimePerFrameMin, Configuration.MaxTimePerFrameMax, c, (x, v) => x.MaxTimePerFrame = v);
             changed |= DrawNumberRow ("Max. call wait", MicrosecondsUnitText, "max_call_wait", ref maxCallWait,
-                0, uint.MaxValue, v => c.MaxCallWait = v);
+                0, uint.MaxValue, c, (x, v) => x.MaxCallWait = v);
             if (changed)
                 config.Save ();
-            DrawCheckboxRow ("Show info", "show_info", addon.InfoWindow.IsShown, addon.InfoWindow.SetShown);
+            DrawCheckboxRow ("Show info", "show_info", addon.InfoWindow, addon.InfoWindow.IsShown, (x, v) => x.SetShown (v));
         }
 
-        static bool DrawCheckboxRow (string label, string id, bool value, Action<bool> set)
+        // The setter is passed the target, so that it captures nothing
+        static bool DrawCheckboxRow<T> (string label, string id, T target, bool value, Action<T, bool> set)
         {
             ConsoleWidgets.BeginRow (label);
             var changed = ConsoleWidgets.Checkbox (id, ref value, false);
             ConsoleWidgets.EndRow ();
             if (changed)
-                set (value);
+                set (target, value);
             return changed;
         }
 
@@ -332,23 +327,27 @@ namespace KRPC.KSA.UI
         }
 
         // A whole number from min to max, applied whenever the text holds a valid value
-        static bool DrawNumberRow (string label, string unit, string id, ref string text, uint min, uint max, Action<uint> set)
+        static bool DrawNumberRow (string label, string unit, string id, ref string text, uint min, uint max,
+            Configuration config, Action<Configuration, uint> set)
         {
-            var changed = DrawTextRow (label + " (" + unit + ")", id, ref text, !Valid (text, min, max), true);
-            if (!Valid (text, min, max)) {
+            var valid = TryParse (text, min, max, out var value);
+            var changed = DrawTextRow (label + " (" + unit + ")", id, ref text, !valid, true);
+            if (changed)
+                valid = TryParse (text, min, max, out value);
+            if (!valid) {
                 var range = max == uint.MaxValue ? string.Empty :
                     string.Format (CultureInfo.InvariantCulture, " from {0} to {1}", min, max);
                 ImGui.TextColored (ConsoleStyle.Danger, label + " must be a whole number" + range);
                 return false;
             }
             if (changed)
-                set (uint.Parse (text, NumberStyles.None, CultureInfo.InvariantCulture));
+                set (config, value);
             return changed;
         }
 
-        static bool Valid (string text, uint min, uint max)
+        static bool TryParse (string text, uint min, uint max, out uint value)
         {
-            return uint.TryParse (text, NumberStyles.None, CultureInfo.InvariantCulture, out var value) &&
+            return uint.TryParse (text, NumberStyles.None, CultureInfo.InvariantCulture, out value) &&
                 value >= min && value <= max;
         }
     }
