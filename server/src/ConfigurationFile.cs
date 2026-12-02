@@ -65,15 +65,16 @@ namespace KRPC
             }
 
             // The settings file reads "//" as the start of a comment, which would cut an origin
-            // such as http://localhost:8080 short, so it is written as %2F%2F
+            // such as http://localhost:8080 short, so it is written as %2F%2F. A % is written as
+            // %25, so that a value holding %2F%2F reads back as written
             static string Encode (string value)
             {
-                return value.Replace ("//", "%2F%2F");
+                return value.Replace ("%", "%25").Replace ("//", "%2F%2F");
             }
 
             static string Decode (string value)
             {
-                return value.Replace ("%2F", "/");
+                return value.Replace ("%2F%2F", "//").Replace ("%25", "%");
             }
         }
 
