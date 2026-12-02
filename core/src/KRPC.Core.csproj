@@ -276,6 +276,7 @@
     <Compile Include="Utils\Logger.cs" />
     <Compile Include="Utils\Naming.cs" />
     <Compile Include="Utils\Reflection.cs" />
+    <Compile Include="Utils\SettingsFile.cs" />
     <Compile Include="Utils\StopwatchExtensions.cs" />
     <Compile Include="Utils\Text.cs" />
   </ItemGroup>
