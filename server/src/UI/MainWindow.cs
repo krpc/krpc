@@ -268,10 +268,16 @@ namespace KRPC.UI
                     var newServer = editServers[server.Id].Save();
                     if (newServer != null)
                     {
-                        editServers.Remove(server.Id);
-                        config.Configuration.ReplaceServer(newServer);
-                        config.Save();
-                        core.Replace(newServer.Create());
+                        // Create the server first, so that a failure leaves the settings as
+                        // they were
+                        try {
+                            core.Replace(newServer.Create());
+                            editServers.Remove(server.Id);
+                            config.Configuration.ReplaceServer(newServer);
+                            config.Save();
+                        } catch (Exception e) {
+                            Errors[server.Id] = new [] { e.Message };
+                        }
                     }
                 }
                 else {
