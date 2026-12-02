@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using KRPC.Server;
 using KRPC.Server.TCP;
-using KSA;
 
 namespace KRPC.KSA.UI
 {

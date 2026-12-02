@@ -128,7 +128,7 @@ namespace KRPC.KSA.UI
         /// Draw a labeled text field that takes every edit, and marks a value that cannot be
         /// saved. <c>ConsoleWidgets.TextLine</c> takes an edit only when Enter is pressed.
         /// </summary>
-        internal static bool DrawTextRow (string label, string id, ref string text, bool invalid, bool number = false)
+        internal static bool DrawTextRow (string label, string id, ref string text, bool invalid, bool number)
         {
             ConsoleWidgets.BeginRow (label);
             if (invalid)

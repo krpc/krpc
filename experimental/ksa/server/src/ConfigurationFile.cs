@@ -22,20 +22,11 @@ namespace KRPC.KSA
     {
         readonly SettingsFile file;
 
-        public ConfigurationFile (string path)
+        public ConfigurationFile ()
         {
-            file = new SettingsFile (path);
-            // Defaults that differ from the core's, for a game with no other way to start the server
-            Configuration.AutoStartServers = true;
-            Configuration.AutoAcceptConnections = true;
+            file = new SettingsFile (Path.Combine (global::KSA.Constants.DocumentsFolderPath, "kRPC", "settings.toml"));
+            // The window starts hidden, and opens from StarMap's Mods menu
             Configuration.MainWindowVisible = false;
-        }
-
-        /// <summary>
-        /// The settings file in the game's user folder.
-        /// </summary>
-        public static string DefaultPath {
-            get { return Path.Combine (global::KSA.Constants.DocumentsFolderPath, "kRPC", "settings.toml"); }
         }
 
         public Configuration Configuration {

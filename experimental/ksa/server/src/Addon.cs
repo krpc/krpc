@@ -69,7 +69,7 @@ namespace KRPC.KSA
             core.Version = typeof (Addon).Assembly.InformationalVersion ();
             // The protocols give the default settings, so they come before the file
             Configuration.RegisterProtocols ();
-            config = new ConfigurationFile (ConfigurationFile.DefaultPath);
+            config = new ConfigurationFile ();
             config.Load ();
             foreach (var server in config.Configuration.CreateServers ())
                 core.Add (server);
@@ -147,16 +147,9 @@ namespace KRPC.KSA
         }
 
         /// <summary>
-        /// The server.
-        /// </summary>
-        internal Core Core {
-            get { return core; }
-        }
-
-        /// <summary>
         /// The kRPC window, created on the first UI frame.
         /// </summary>
-        internal MainWindow MainWindow { get; private set; }
+        MainWindow MainWindow { get; set; }
 
         /// <summary>
         /// Errors from the last start of each server or save of its settings, by server id.
@@ -346,8 +339,6 @@ namespace KRPC.KSA
         /// </summary>
         internal static MethodInfo Required (Type type, string name)
         {
-            if (type == null)
-                throw new TypeLoadException ("Type not found for " + name);
             return AccessTools.Method (type, name) ?? throw new MissingMethodException (type.FullName, name);
         }
 
