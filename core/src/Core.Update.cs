@@ -362,7 +362,7 @@ namespace KRPC
                 }
                 state.CallWait.RequestArrived (request.Arrived != 0 ? request.Arrived : Stopwatch.GetTimestamp ());
                 rpcContinuations.Add (continuation);
-                OnClientActivity?.Invoke (this, new ClientActivityEventArgs (client));
+                state.LastActivity = Stopwatch.GetTimestamp ();
             }
         }
 

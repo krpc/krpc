@@ -66,7 +66,6 @@
     <Compile Include="Scheduling\CallWait.cs" />
     <Compile Include="Scheduling\FrameBudget.cs" />
     <Compile Include="Server\Arrivals.cs" />
-    <Compile Include="Server\ClientActivityEventArgs.cs" />
     <Compile Include="Server\ClientConnectedEventArgs.cs" />
     <Compile Include="Server\ClientConnectionRequest.cs" />
     <Compile Include="Server\ClientDisconnectedEventArgs.cs" />

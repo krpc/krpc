@@ -21,14 +21,11 @@ namespace KRPC.KSA.UI
         // The presets' names, then the entry for settings that match none
         static readonly string[] PresetNames =
             Configuration.Presets.Select (x => x.Name).Concat (new [] { "Custom" }).ToArray ();
-        // Milliseconds a client stays marked active after it sends or receives
-        const long ActivityInterval = 100;
 
         readonly Core core;
         readonly ConfigurationFile config;
         readonly Addon addon;
         readonly Dictionary<Guid, EditServer> editServers = new Dictionary<Guid, EditServer> ();
-        readonly Dictionary<IClient, long> lastClientActivity = new Dictionary<IClient, long> ();
         string targetFrameRate;
         string maxTimePerFrame;
         string maxCallWait;
@@ -43,8 +40,6 @@ namespace KRPC.KSA.UI
             this.config = config;
             ShowRateSettings ();
             tickHoldTimeout = config.Configuration.TickHoldTimeout.ToString (CultureInfo.InvariantCulture);
-            core.OnClientActivity += (s, e) => lastClientActivity [e.Client] = Environment.TickCount64;
-            core.OnClientDisconnected += (s, e) => lastClientActivity.Remove (e.Client);
         }
 
         protected override void DrawWindow (IViewport viewport)
@@ -264,7 +259,7 @@ namespace KRPC.KSA.UI
                 var client = entry.Key;
                 ImGui.PushID (client.Guid.ToString ());
                 ImGui.AlignTextToFramePadding ();
-                if (IsClientActive (client))
+                if (core.IsClientActive (client))
                     ImGui.TextColored (ConsoleStyle.Positive, entry.Value);
                 else
                     ImGui.TextColored (ConsoleStyle.TextPrimary, entry.Value);
@@ -277,12 +272,6 @@ namespace KRPC.KSA.UI
                 }
                 ImGui.PopID ();
             }
-        }
-
-        bool IsClientActive (IClient client)
-        {
-            return lastClientActivity.TryGetValue (client, out var lastActivity) &&
-                Environment.TickCount64 - lastActivity < ActivityInterval;
         }
 
         void DrawSettings ()

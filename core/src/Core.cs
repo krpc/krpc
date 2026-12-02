@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using KRPC.Scheduling;
@@ -33,6 +34,8 @@ namespace KRPC
             public readonly CallWait CallWait = new CallWait ();
             public readonly Dictionary<ulong, Service.Stream> Streams = new Dictionary<ulong, Service.Stream> ();
             public readonly StreamUpdate StreamUpdate = new StreamUpdate ();
+            // The Stopwatch timestamp of the last request, or zero
+            public long LastActivity;
 
             public ClientState (IClient<IMessageStream> client)
             {
@@ -131,10 +134,24 @@ namespace KRPC
         // The connected clients, in the order they connected, as Clients lists them
         readonly List<IClient<IMessageStream>> connectedClients = new List<IClient<IMessageStream>> ();
 
+        // How long a client counts as active after a request, in Stopwatch ticks
+        static readonly long activeTicks = StopwatchExtensions.MicrosecondsToTicks (100000);
+
         /// <summary>
-        /// Event triggered when a client performs some activity
+        /// Whether the client sent a request in the last 100 milliseconds.
         /// </summary>
-        public event EventHandler<ClientActivityEventArgs> OnClientActivity;
+        public bool IsClientActive (IClient client)
+        {
+            return IsClientActive (client, Stopwatch.GetTimestamp ());
+        }
+
+        // Whether the client is active at the given Stopwatch timestamp
+        internal bool IsClientActive (IClient client, long now)
+        {
+            ClientState state;
+            return clients.TryGetValue (client.Guid, out state) && state.LastActivity != 0 &&
+                now - state.LastActivity < activeTicks;
+        }
 
         /// <summary>
         /// Add a server to the core.

@@ -31,8 +31,6 @@ namespace KRPC.UI
 
         readonly IDictionary<Guid, EditServer> editServers = new Dictionary<Guid, EditServer> ();
         readonly Dictionary<string, string> allowedOriginsTexts = new Dictionary<string, string> ();
-        readonly IDictionary<IClient, long> lastClientActivity = new Dictionary<IClient, long> ();
-        const long lastActivityMillisecondsInterval = 100;
 
         bool Resized { get; set; }
 
@@ -104,9 +102,6 @@ namespace KRPC.UI
             var version = FileVersionInfo.GetVersionInfo (Assembly.GetExecutingAssembly ().Location);
             Title = "kRPC v" + version.FileMajorPart + "." + version.FileMinorPart + "." + version.FileBuildPart;
 
-            core.OnClientActivity += SawClientActivity;
-            core.OnClientDisconnected += ForgetClient;
-
             Style.fixedWidth = windowWidth;
 
             var skin = Skin.DefaultSkin;
@@ -166,12 +161,6 @@ namespace KRPC.UI
 
             ShowRateSettings ();
             tickHoldTimeout = config.Configuration.TickHoldTimeout.ToString (CultureInfo.CurrentCulture);
-        }
-
-        void OnDestroy()
-        {
-            core.OnClientActivity -= SawClientActivity;
-            core.OnClientDisconnected -= ForgetClient;
         }
 
         protected override void Draw (bool needRescale)
@@ -449,7 +438,7 @@ namespace KRPC.UI
                     var description = entry.Value;
                     rows++;
                     GUILayout.BeginHorizontal ();
-                    GUILayoutExtensions.Light (IsClientActive (client), lightStyle);
+                    GUILayoutExtensions.Light (core.IsClientActive (client), lightStyle);
                     GUILayout.Label (description, stretchyLabelStyle);
                     if (GUILayout.Button (disconnectClientContent,
                             buttonStyle, GUILayout.MaxWidth (20), GUILayout.MaxHeight (20))) {
@@ -614,25 +603,6 @@ namespace KRPC.UI
             if (KRPC.Service.ServiceProblems.Digest == null)
                 return;
             ProblemsWindow.Visible = GUILayout.Toggle (ProblemsWindow.Visible, showProblemsWindowText, toggleStyle);
-        }
-
-        void SawClientActivity (object sender, ClientActivityEventArgs e)
-        {
-            lastClientActivity [e.Client] = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
-        }
-
-        void ForgetClient (object sender, ClientDisconnectedEventArgs e)
-        {
-            lastClientActivity.Remove (e.Client);
-        }
-
-        bool IsClientActive (IClient client)
-        {
-            if (!lastClientActivity.ContainsKey (client))
-                return false;
-            long now = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
-            long lastActivity = lastClientActivity [client];
-            return now - lastActivityMillisecondsInterval < lastActivity;
         }
     }
 }
