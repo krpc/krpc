@@ -133,6 +133,7 @@
     <Compile Include="UI\ServerWindowTest.cs" />
     <Compile Include="Utils\AccessorTest.cs" />
     <Compile Include="Utils\ClientOwnedObjectsTest.cs" />
+    <Compile Include="Utils\ClientOwnedOverridesTest.cs" />
     <Compile Include="Utils\DeferredActionsTest.cs" />
     <Compile Include="Utils\DictionaryExtensionsTest.cs" />
     <Compile Include="Utils\EquatableTest.cs" />
