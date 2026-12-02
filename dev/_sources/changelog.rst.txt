@@ -17,10 +17,12 @@ Server
 
 * Servers and settings
 
-  * Keep ``settings.cfg`` when it cannot be read, such as while a sync tool holds it open, where the server failed to start (:issue:`1398`)
+  * Ask in the server window whether to retry or use the defaults when ``settings.cfg`` cannot be read, such as while a sync tool holds it open, where the server failed to start (:issue:`1398`)
+  * Show a failed save of the settings in the server window (:issue:`1398`)
   * :breaking:`Breaking` Return status 409 from a JSON over HTTP server for a call the game state does not allow, and 404 for an object that no longer exists, where both were 500 (:issue:`1429`)
   * Keep a server in ``settings.cfg`` whose protocol is not available, where it became a TCP/IP server (:issue:`1431`)
   * Add an API for a mod to add a transport, as a protocol the server window offers (:issue:`1433`)
+  * Keep the connection prompt open when a server other than its client's stops (:issue:`1452`)
 
 * Server windows
 

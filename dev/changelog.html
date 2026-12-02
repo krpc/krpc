@@ -534,10 +534,12 @@
 <ul class="simple">
 <li><p>Servers and settings</p>
 <ul>
-<li><p>Keep <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> when it cannot be read, such as while a sync tool holds it open, where the server failed to start (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
+<li><p>Ask in the server window whether to retry or use the defaults when <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> cannot be read, such as while a sync tool holds it open, where the server failed to start (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
+<li><p>Show a failed save of the settings in the server window (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Return status 409 from a JSON over HTTP server for a call the game state does not allow, and 404 for an object that no longer exists, where both were 500 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1429">#1429</a>)</p></li>
 <li><p>Keep a server in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> whose protocol is not available, where it became a TCP/IP server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
 <li><p>Add an API for a mod to add a transport, as a protocol the server window offers (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1433">#1433</a>)</p></li>
+<li><p>Keep the connection prompt open when a server other than its client’s stops (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1452">#1452</a>)</p></li>
 </ul>
 </li>
 <li><p>Server windows</p>
