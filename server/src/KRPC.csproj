@@ -41,11 +41,7 @@
     <Compile Include="UI\Skin.cs" />
     <Compile Include="UI\Window.cs" />
     <Compile Include="Utils\ClientCleanupAddon.cs" />
-    <Compile Include="Utils\ClientConnections.cs" />
-    <Compile Include="Utils\ClientOwnedObjects.cs" />
     <Compile Include="Utils\ClientOwnedOverrides.cs" />
-    <Compile Include="Utils\ClientOwnedState.cs" />
-    <Compile Include="Utils\IClientOwnedCollection.cs" />
     <Compile Include="Utils\GameModAssemblies.cs" />
     <Compile Include="Utils\GameSceneSwitcher.cs" />
     <Compile Include="Utils\ImageEncoder.cs" />

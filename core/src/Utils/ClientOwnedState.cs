@@ -11,7 +11,7 @@ namespace KRPC.Utils
     /// The collections register here as they are created, as the addon that owns one
     /// exists only in the scenes it is declared for.
     /// </remarks>
-    static class ClientOwnedState
+    public static class ClientOwnedState
     {
         static readonly List<IClientOwnedCollection> collections =
             new List<IClientOwnedCollection> ();
@@ -19,7 +19,7 @@ namespace KRPC.Utils
         /// <summary>
         /// Add a collection, as it is created.
         /// </summary>
-        internal static void Register (IClientOwnedCollection collection)
+        public static void Register (IClientOwnedCollection collection)
         {
             collections.Add (collection);
         }
@@ -31,7 +31,7 @@ namespace KRPC.Utils
         /// <remarks>
         /// A failure in one collection is logged, and the rest are still released.
         /// </remarks>
-        internal static void ReleaseAll ()
+        public static void ReleaseAll ()
         {
             foreach (var collection in collections) {
                 Guarded (collection.Clear, "Failed to release client-owned state");
@@ -43,7 +43,7 @@ namespace KRPC.Utils
         /// Drop from every collection the entries for something the game has destroyed,
         /// after the object store's sweep.
         /// </summary>
-        internal static void RemoveDestroyed ()
+        public static void RemoveDestroyed ()
         {
             foreach (var collection in collections)
                 Guarded (
