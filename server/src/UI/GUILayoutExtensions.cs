@@ -14,7 +14,7 @@ namespace KRPC.UI
         }
 
         /// <summary>
-        /// A text field that is tinted with the given colour when its current value is not valid.
+        /// A text field tinted with the given color while its value is not valid.
         /// </summary>
         internal static string ValidatedTextField (string value, int maxLength, GUIStyle style, bool valid, Color invalidColor)
         {
@@ -26,8 +26,7 @@ namespace KRPC.UI
         }
 
         /// <summary>
-        /// A scrolling text field that is tinted with the given colour when its current value
-        /// is not valid.
+        /// A scrolling text field tinted with the given color while its value is not valid.
         /// </summary>
         internal static string ValidatedScrollingTextField (string name, string value, ref float offset, int maxLength, GUIStyle style, bool valid, Color invalidColor)
         {
@@ -261,10 +260,9 @@ namespace KRPC.UI
 
         internal static int ComboBox (object caller, int selectedItem, IList<string> entries, GUIStyle buttonStyle, GUIStyle optionsStyle, GUIStyle optionStyle)
         {
-            // Main button. Expand to fill the row so that combo boxes line up with the text
-            // fields in the edit-server form, and left-align the label to match the
-            // drop-down items. buttonStyle is shared with the action buttons, so its
-            // alignment is restored below
+            // The button fills the row, to line up with the text fields of the edit form,
+            // and its label is left-aligned like the options. The style is shared with the
+            // action buttons, so its alignment is restored
             var oldAlignment = buttonStyle.alignment;
             buttonStyle.alignment = TextAnchor.MiddleLeft;
             var clicked = GUILayout.Button (entries [selectedItem], buttonStyle, GUILayout.ExpandWidth (true));
@@ -277,25 +275,22 @@ namespace KRPC.UI
                 }
             }
 
-            // On repaint, store the position of the main button so that it can
-            // be used to set the position of the combo window later
+            // The button's position, known on repaint, places the options window
             if (Event.current.type == EventType.Repaint) {
                 var position = GUILayoutUtility.GetLastRect ();
-                // Convert from GUI-space (window-relative) to screen coordinates
+                // From window to screen coordinates
                 var screenPosition = GUIUtility.GUIToScreenPoint (new Vector2 (position.x, position.y));
                 position.x = screenPosition.x;
                 position.y = screenPosition.y;
                 comboButtonPositions [caller] = position;
             }
 
-            // Set the position of the combo box window
             Rect buttonPosition;
             if (ComboBoxWindow.Instance.Caller == caller && ComboBoxWindow.Instance.Visible &&
                 comboButtonPositions.TryGetValue (caller, out buttonPosition)) {
                 ComboBoxWindow.Instance.SetPosition (buttonPosition);
             }
 
-            // Return the selected item
             if (ComboBoxWindow.Instance.Caller == caller && ComboBoxWindow.Instance.SelectedOption != -1) {
                 ComboBoxWindow.Instance.Hide ();
                 return ComboBoxWindow.Instance.SelectedOption;
@@ -317,11 +312,10 @@ namespace KRPC.UI
 
             bool stalePosition;
 
-            // Screen positions of the drawn options, used to highlight the one under
-            // the mouse (see Draw).
+            // The positions of the drawn options, to highlight the one under the mouse
             readonly List<Rect> optionRects = new List<Rect> ();
 
-            // Grey background drawn behind the hovered option.
+            // The background of the hovered option
             Texture2D hoverBackground;
             static readonly Color hoverTextColor = Color.white;
             static readonly Color normalTextColor = new Color (0.8f, 0.8f, 0.8f);
@@ -374,8 +368,6 @@ namespace KRPC.UI
                 var contentColor = GUI.contentColor;
                 for (int i = 0; i < Options.Count; i++) {
                     bool hover = optionRects [i].Contains (mouse);
-                    // Draw the grey highlight behind the hovered option, using the rect
-                    // captured on the previous repaint (the options do not move).
                     if (hover && Event.current.type == EventType.Repaint)
                         GUI.DrawTexture (optionRects [i], hoverBackground);
                     GUI.contentColor = hover ? hoverTextColor : normalTextColor;

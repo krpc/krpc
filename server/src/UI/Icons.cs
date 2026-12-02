@@ -7,7 +7,7 @@ namespace KRPC.UI
     public sealed class Icons
     {
         /// <summary>
-        /// Path to directory in GameData when icons are stored
+        /// The directory in GameData that holds the icons.
         /// </summary>
         const string iconsPath = "kRPC/icons";
 

@@ -12,8 +12,8 @@ namespace KRPC.Utils
         bool keepFile;
 
         /// <summary>
-        /// Create a configuration object with default values. Call Load() to load from the file.
-        /// The file path is relative to the directory containing this assembly.
+        /// Store settings in a file, relative to the directory of this assembly, under a node
+        /// with the given name.
         /// </summary>
         protected ConfigurationStorage (string filePath, string name)
         {
@@ -60,7 +60,7 @@ namespace KRPC.Utils
         }
 
         /// <summary>
-        /// Save settings to the underlying storage
+        /// Save the settings to the file, unless the load kept it.
         /// </summary>
         public void Save ()
         {

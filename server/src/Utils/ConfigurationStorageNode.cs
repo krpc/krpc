@@ -3,14 +3,14 @@ namespace KRPC.Utils
     abstract class ConfigurationStorageNode : IPersistenceLoad, IPersistenceSave
     {
         /// <summary>
-        /// Override to provide custom behaviour before saving.
+        /// Copy the settings into the persistent fields, before a save.
         /// </summary>
         protected virtual void BeforeSave ()
         {
         }
 
         /// <summary>
-        /// Override to provide custom behaviour after loading.
+        /// Copy the persistent fields into the settings, after a load.
         /// </summary>
         protected virtual void AfterLoad ()
         {

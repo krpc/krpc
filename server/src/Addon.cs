@@ -9,18 +9,17 @@ using UnityEngine;
 namespace KRPC
 {
     /// <summary>
-    /// Main KRPC addon. Contains the kRPC core, config and UI.
+    /// Runs the server in the scenes a game is loaded in, and shows its windows.
     /// </summary>
     // Ordered ahead of the game's own scripts, so that the server executes a tick's calls
     // before the game collects control inputs for it. Under Unity's default order a value
-    // written by a call in one tick is not acted on until the next
+    // written by a call in one tick takes effect in the next
     [DefaultExecutionOrder (-100)]
     [KSPAddon (KSPAddon.Startup.AllGameScenes, false)]
     public sealed class Addon : MonoBehaviour
     {
-        // A new addon instance is created on every scene change (KSPAddon.AllGameScenes with
-        // once: false), so state that must survive scene switches is static: the running
-        // server core and the cached button textures
+        // The game creates the addon again on every scene change, so the state kept across
+        // scenes is static
         static Core core;
         static Texture textureOnline;
         static Texture textureOffline;
@@ -48,10 +47,7 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Called whenever a scene change occurs. Ensures the server has been initialized
-        /// and (re)creates the UI. The addon is declared for the scenes a game is loaded
-        /// in, so it is only ever entered with a game to serve; shutting kRPC down while
-        /// there is none is <see cref="NoGameAddon" />'s to do.
+        /// Set up the server in the first game scene, and create the UI for each scene.
         /// </summary>
         public void Awake ()
         {
@@ -61,12 +57,10 @@ namespace KRPC
             Init ();
             SetGameScene ();
 
-            // The scene being left takes its game objects with it, so the service objects
-            // standing for them are due to be swept once the new scene is built.
+            // Sweep the objects of the scene left behind, once this one is built
             sceneLoadRequested = false;
             GameStateChanged ();
 
-            // (Re)create the UI
             InitUI ();
 
             // Auto-start the servers, if required, after the UI exists to show their errors
@@ -124,7 +118,6 @@ namespace KRPC
             // New connection dialog
             clientConnectingDialog = gameObject.AddComponent<ClientConnectingDialog> ();
 
-            // Set up events
             InitEvents ();
 
             // Add button to the applauncher
@@ -212,20 +205,13 @@ namespace KRPC
         void OnGameStatePostLoad(ConfigNode node)
         {
             // Fired when a game is loaded, quickloaded or reverted, which replaces every
-            // game object the service objects stand for.
+            // game object the service objects stand for
             GameStateChanged();
         }
 
         /// <summary>
-        /// Record that the game has replaced the state its game objects belong to.
+        /// Record that the game has replaced its state, and restart the settle count.
         /// </summary>
-        /// <remarks>
-        /// The count that says whether the game has finished building a state starts
-        /// again, because what the state being replaced counted says nothing about the
-        /// one being built, and a count carried over from it can equal the first count of
-        /// the new one by coincidence and report a state that has not begun to settle as
-        /// settled.
-        /// </remarks>
         static void GameStateChanged ()
         {
             Service.GameState.Changed ();
@@ -234,9 +220,8 @@ namespace KRPC
 
         void OnGameSceneLoadRequested(GameScenes scene)
         {
-            // The game fills in the next scene's game objects while it loads it, so the game
-            // is between states from the request. The scene being left can run further
-            // physics ticks before it unloads, so nothing settles until the next scene starts
+            // The scene being left can run physics ticks before it unloads, so the state
+            // settles only once the next scene starts
             sceneLoadRequested = true;
             GameStateChanged();
         }
@@ -246,17 +231,14 @@ namespace KRPC
 
         void OnPartDie(Part part)
         {
-            // The part is gone, so the objects standing for it and for its modules can go
-            // too, without waiting for the next game to be loaded.
+            // Sweep the objects for the part and its modules
             Service.GameState.RequestSweep();
         }
 
         void OnEditorShipModified(ShipConstruct ship)
         {
-            // Anything no longer in the vessel under construction is gone, as the editor
-            // holds no other vessel. The game raises no part-died event in the editor, and
-            // fires this for every change to the vessel, including a deleted part and a
-            // newly loaded craft
+            // The editor has no part-died event. This event fires on every change to the
+            // vessel, including a deleted part and a newly loaded craft
             Service.GameState.RequestSweep();
         }
 
@@ -277,9 +259,8 @@ namespace KRPC
 
         void OnEditorRestart()
         {
-            // Moving from one editor to the other restarts the editor in place rather
-            // than loading a scene, so Awake does not run to pick the change up. The
-            // editor being started is already the current one by the time this fires.
+            // A switch between editors restarts the editor in place, with no scene load and
+            // so no Awake. The new editor is already the loaded scene when this event fires
             SetGameScene ();
         }
 
@@ -372,7 +353,7 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Destroy the UI.
+        /// Remove the event handlers and destroy the UI.
         /// </summary>
         public void OnDestroy ()
         {
@@ -411,7 +392,7 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Stop the server if running
+        /// Stop the servers.
         /// </summary>
         public void OnApplicationQuit ()
         {
@@ -421,7 +402,7 @@ namespace KRPC
         }
 
         /// <summary>
-        /// GUI update
+        /// Hide an open combo box on a click outside it.
         /// </summary>
         public void OnGUI ()
         {
@@ -447,23 +428,11 @@ namespace KRPC
         /// Sweep the object store, once the game has finished building the state it loaded.
         /// </summary>
         /// <remarks>
-        /// A scene is not populated at the moment it is switched to: the game adds its
-        /// vessels over the following frames, and a sweep run before it has finished sees
-        /// objects that are about to exist as gone. There is no event for having finished,
-        /// so wait for the count to stop changing, which also covers a game that adds
-        /// vessels more slowly than usual. A count of zero has to hold for longer, as a
-        /// save can have no vessels.
-        ///
-        /// In an editor the objects stand for the vessel it has open rather than for
-        /// anything in the vessel list, which is empty on a save with nothing in flight,
-        /// and that vessel is rebuilt a part at a time in the same way. Its part count is
-        /// what settles there, which is what keeps a sweep out of the middle of a craft
-        /// being loaded, where the parts of the craft being reloaded are briefly absent.
-        ///
-        /// Only counts taken since the sweep was asked for say anything about whether the
-        /// game has finished: one left over from an earlier sweep can equal the first count
-        /// of this one by coincidence, which would report a state that has not begun to
-        /// settle as settled. The count is therefore forgotten whenever no sweep is due.
+        /// The game adds a scene's vessels over several frames, with no event at the end. An
+        /// editor rebuilds its vessel a part at a time in the same way. So the sweep waits
+        /// for the vessel count, or in an editor the part count, to hold. A count of zero
+        /// holds for longer, as a save can have no vessels. The count restarts whenever no
+        /// sweep is due, as an old count can match a new one by chance.
         /// </remarks>
         static void SweepObjectStore ()
         {
@@ -488,9 +457,8 @@ namespace KRPC
             lastCount = count;
             if (settled) {
                 Service.GameState.Sweep ();
-                // After the store, so that the objects are classified with the game state
-                // settled. A collection that drops something requests a sweep, so this
-                // costs one further pass that finds nothing
+                // After the store's sweep, so that objects are classified in a settled state.
+                // A dropped object requests one further sweep, which finds nothing
                 ClientOwnedState.RemoveDestroyed ();
             }
         }
@@ -510,7 +478,7 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Trigger server update
+        /// Run a pending sweep and update the server.
         /// </summary>
         public void FixedUpdate ()
         {
@@ -530,14 +498,14 @@ namespace KRPC
         internal static bool IsPaused { get; private set; }
 
         /// <summary>
-        /// Trigger server update, when the game is paused
+        /// End the server's frame, run a queued scene load, and update the server while the
+        /// game is paused.
         /// </summary>
         public void Update()
         {
-            // The game runs a frame's fixed updates before its Update, and their work, the
-            // server's included, moves the time Update runs at. So the frame's length is the
-            // game's own. It is the previous frame's, one frame behind the server's time, which
-            // the budget's averages over its window of frames absorb
+            // Update runs after the frame's fixed updates, so the time between Updates
+            // includes the server's work. It is the previous frame's length, which the
+            // budget's averages absorb
             if (core != null)
                 core.EndFrame (Time.unscaledDeltaTime);
             GameSceneSwitcher.Update ();

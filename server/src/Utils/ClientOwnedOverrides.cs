@@ -19,10 +19,9 @@ namespace KRPC.Utils
     }
 
     /// <summary>
-    /// A set of overrides of one kind, keyed by the in-game object being overridden.
-    /// Owns the shared lifecycle: installing an override on enable, releasing it on
-    /// disable, and dropping overrides whose owning client has disconnected or whose
-    /// key object has been destroyed. The per-kind behaviour is supplied as delegates.
+    /// A set of overrides of one kind, keyed by the in-game object being overridden. An
+    /// override is installed on enable, and released on disable, when its client
+    /// disconnects, or when its object is destroyed. Delegates install and release it.
     /// </summary>
     public sealed class ClientOwnedOverrides<TKey, TEntry> : IClientOwnedCollection
         where TKey : UnityEngine.Object
@@ -37,11 +36,9 @@ namespace KRPC.Utils
         readonly Action<TKey, TEntry> release;
 
         /// <summary>
-        /// Create a set of overrides, installed and released by the given delegates.
-        /// The release delegate should restore any state saved by the install
-        /// delegate, and must handle its key having been destroyed. The set adds itself
-        /// to <see cref="ClientOwnedState" />, so that its overrides are released along
-        /// with everything else when there is no game left to hold them.
+        /// Create a set of overrides, registered with <see cref="ClientOwnedState" />. The
+        /// release delegate restores the state the install delegate saved, and must handle
+        /// a destroyed key.
         /// </summary>
         public ClientOwnedOverrides (Func<TKey, TEntry> install, Action<TKey, TEntry> release)
         {

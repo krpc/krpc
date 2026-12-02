@@ -4,24 +4,13 @@ using UnityEngine;
 namespace KRPC
 {
     /// <summary>
-    /// Shuts kRPC down for as long as no game is loaded: stops the servers, so that a
-    /// client is disconnected rather than left waiting on a server nothing is driving,
-    /// and releases the state kRPC holds on behalf of clients.
+    /// Stops the servers and releases the state held for clients while no game is loaded.
     /// </summary>
     /// <remarks>
-    /// Every other addon is declared for the scenes a game is loaded in, so none of them
-    /// exists in the main menu and nothing there drives the servers or sweeps up after a
-    /// client. The servers were left listening, and the state of the game just left was
-    /// held until a game was loaded again: anything the game keeps across a scene change,
-    /// such as a user interface element on the stock canvas, stayed on the screen for the
-    /// whole of the main menu.
-    ///
-    /// Declared for the main menu rather than for every scene. The game starts the addons
-    /// of a scene as that scene finishes loading, and it loads a scene of its own between
-    /// two game scenes, which is not a scene a game is loaded in either: an addon declared
-    /// for every scene would be started there and would take a switch from one game scene
-    /// to another for the game being unloaded. The main menu is the only way out of a
-    /// game other than quitting, which stops the servers on its way out.
+    /// The other addons exist only in the scenes a game is loaded in, so none of them
+    /// updates the servers here. This addon is declared for the main menu, the one way out
+    /// of a game other than quitting. The game loads a scene of its own between two game
+    /// scenes, so an addon declared for every scene would also start there.
     /// </remarks>
     [KSPAddon (KSPAddon.Startup.MainMenu, false)]
     public sealed class NoGameAddon : MonoBehaviour
@@ -32,7 +21,7 @@ namespace KRPC
         bool releasePending;
 
         /// <summary>
-        /// Stop the servers, as soon as the main menu is being entered.
+        /// Stop the servers as the main menu loads.
         /// </summary>
         public void Awake ()
         {
@@ -52,10 +41,8 @@ namespace KRPC
         /// Release the state kRPC holds on behalf of clients.
         /// </summary>
         /// <remarks>
-        /// Not done in Awake, which runs while the scene is still loading: a destroy asked
-        /// for then does not take effect during that load, and the object it was asked for
-        /// lives on through the whole of the scene being entered. Asking once the scene is
-        /// running takes effect on the next frame.
+        /// Not in Awake, as a destroy requested while a scene loads is deferred. See
+        /// <see cref="ClientCleanupAddon" />.
         /// </remarks>
         public void Update ()
         {
