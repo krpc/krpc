@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using KRPC.Server;
 using KRPC.UI;
@@ -174,22 +175,37 @@ namespace KRPC
 
             // KSP events
             IsPaused = false;
-            GameEvents.onGameStatePostLoad.Add(OnGameStatePostLoad);
-            GameEvents.onGameSceneLoadRequested.Add(OnGameSceneLoadRequested);
-            GameEvents.onPartDie.Add(OnPartDie);
-            GameEvents.onEditorShipModified.Add(OnEditorShipModified);
-            GameEvents.onVesselDestroy.Add(OnVesselDestroy);
-            GameEvents.onGamePause.Add(OnGamePause);
-            GameEvents.onGameUnpause.Add(OnGameUnpause);
-            GameEvents.onEditorRestart.Add(OnEditorRestart);
-            GameEvents.onGUIAstronautComplexSpawn.Add(OnAstronautComplexSpawn);
-            GameEvents.onGUIAstronautComplexDespawn.Add(OnAstronautComplexDespawn);
-            GameEvents.onGUIMissionControlSpawn.Add(OnMissionControlSpawn);
-            GameEvents.onGUIMissionControlDespawn.Add(OnMissionControlDespawn);
-            GameEvents.onGUIRnDComplexSpawn.Add(OnRnDComplexSpawn);
-            GameEvents.onGUIRnDComplexDespawn.Add(OnRnDComplexDespawn);
-            GameEvents.onGUIAdministrationFacilitySpawn.Add(OnAdministrationFacilitySpawn);
-            GameEvents.onGUIAdministrationFacilityDespawn.Add(OnAdministrationFacilityDespawn);
+            Subscribe (GameEvents.onGameStatePostLoad, OnGameStatePostLoad);
+            Subscribe (GameEvents.onGameSceneLoadRequested, OnGameSceneLoadRequested);
+            Subscribe (GameEvents.onPartDie, OnPartDie);
+            Subscribe (GameEvents.onEditorShipModified, OnEditorShipModified);
+            Subscribe (GameEvents.onVesselDestroy, OnVesselDestroy);
+            Subscribe (GameEvents.onGamePause, OnGamePause);
+            Subscribe (GameEvents.onGameUnpause, OnGameUnpause);
+            Subscribe (GameEvents.onEditorRestart, OnEditorRestart);
+            Subscribe (GameEvents.onGUIAstronautComplexSpawn, () => GameSceneSwitcher.SetFacility (Service.GameScene.AstronautComplex));
+            Subscribe (GameEvents.onGUIAstronautComplexDespawn, () => GameSceneSwitcher.ClearFacility (Service.GameScene.AstronautComplex));
+            Subscribe (GameEvents.onGUIMissionControlSpawn, () => GameSceneSwitcher.SetFacility (Service.GameScene.MissionControl));
+            Subscribe (GameEvents.onGUIMissionControlDespawn, () => GameSceneSwitcher.ClearFacility (Service.GameScene.MissionControl));
+            Subscribe (GameEvents.onGUIRnDComplexSpawn, () => GameSceneSwitcher.SetFacility (Service.GameScene.ResearchAndDevelopment));
+            Subscribe (GameEvents.onGUIRnDComplexDespawn, () => GameSceneSwitcher.ClearFacility (Service.GameScene.ResearchAndDevelopment));
+            Subscribe (GameEvents.onGUIAdministrationFacilitySpawn, () => GameSceneSwitcher.SetFacility (Service.GameScene.Administration));
+            Subscribe (GameEvents.onGUIAdministrationFacilityDespawn, () => GameSceneSwitcher.ClearFacility (Service.GameScene.Administration));
+        }
+
+        // Removers of the game event handlers added by Subscribe
+        readonly List<Action> unsubscribers = new List<Action> ();
+
+        void Subscribe (EventVoid gameEvent, EventVoid.OnEvent handler)
+        {
+            gameEvent.Add (handler);
+            unsubscribers.Add (() => gameEvent.Remove (handler));
+        }
+
+        void Subscribe<T> (EventData<T> gameEvent, EventData<T>.OnEvent handler)
+        {
+            gameEvent.Add (handler);
+            unsubscribers.Add (() => gameEvent.Remove (handler));
         }
 
         void OnServerStartedOrStopped (object s, EventArgs e)
@@ -290,46 +306,6 @@ namespace KRPC
             }
         }
 
-        void OnAstronautComplexSpawn()
-        {
-            GameSceneSwitcher.SetFacility(Service.GameScene.AstronautComplex);
-        }
-
-        void OnAstronautComplexDespawn()
-        {
-            GameSceneSwitcher.ClearFacility(Service.GameScene.AstronautComplex);
-        }
-
-        void OnMissionControlSpawn()
-        {
-            GameSceneSwitcher.SetFacility(Service.GameScene.MissionControl);
-        }
-
-        void OnMissionControlDespawn()
-        {
-            GameSceneSwitcher.ClearFacility(Service.GameScene.MissionControl);
-        }
-
-        void OnRnDComplexSpawn()
-        {
-            GameSceneSwitcher.SetFacility(Service.GameScene.ResearchAndDevelopment);
-        }
-
-        void OnRnDComplexDespawn()
-        {
-            GameSceneSwitcher.ClearFacility(Service.GameScene.ResearchAndDevelopment);
-        }
-
-        void OnAdministrationFacilitySpawn()
-        {
-            GameSceneSwitcher.SetFacility(Service.GameScene.Administration);
-        }
-
-        void OnAdministrationFacilityDespawn()
-        {
-            GameSceneSwitcher.ClearFacility(Service.GameScene.Administration);
-        }
-
         void OnGUIApplicationLauncherReady ()
         {
             if (applauncherButton != null)
@@ -357,22 +333,9 @@ namespace KRPC
         /// </summary>
         public void OnDestroy ()
         {
-            GameEvents.onGameStatePostLoad.Remove(OnGameStatePostLoad);
-            GameEvents.onGameSceneLoadRequested.Remove(OnGameSceneLoadRequested);
-            GameEvents.onPartDie.Remove(OnPartDie);
-            GameEvents.onEditorShipModified.Remove(OnEditorShipModified);
-            GameEvents.onVesselDestroy.Remove(OnVesselDestroy);
-            GameEvents.onGamePause.Remove(OnGamePause);
-            GameEvents.onGameUnpause.Remove(OnGameUnpause);
-            GameEvents.onEditorRestart.Remove(OnEditorRestart);
-            GameEvents.onGUIAstronautComplexSpawn.Remove(OnAstronautComplexSpawn);
-            GameEvents.onGUIAstronautComplexDespawn.Remove(OnAstronautComplexDespawn);
-            GameEvents.onGUIMissionControlSpawn.Remove(OnMissionControlSpawn);
-            GameEvents.onGUIMissionControlDespawn.Remove(OnMissionControlDespawn);
-            GameEvents.onGUIRnDComplexSpawn.Remove(OnRnDComplexSpawn);
-            GameEvents.onGUIRnDComplexDespawn.Remove(OnRnDComplexDespawn);
-            GameEvents.onGUIAdministrationFacilitySpawn.Remove(OnAdministrationFacilitySpawn);
-            GameEvents.onGUIAdministrationFacilityDespawn.Remove(OnAdministrationFacilityDespawn);
+            foreach (var unsubscribe in unsubscribers)
+                unsubscribe ();
+            unsubscribers.Clear ();
 
             if (!ServicesChecker.OK)
                 return;
