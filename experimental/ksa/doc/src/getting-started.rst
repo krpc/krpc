@@ -19,7 +19,8 @@ To install the mod by hand:
 1. Install `StarMap <https://github.com/StarMapLoader/StarMap/releases>`_
    @STARMAP_VERSION@.
 2. Copy the ``kRPC`` folder from the release archive into the KSA mods folder,
-   ``<Documents>/My Games/Kitten Space Agency/mods``.
+   ``<Documents>/My Games/Kitten Space Agency/mods``. Delete any existing
+   ``kRPC`` folder there first.
 3. Enable the mod in ``<Documents>/My Games/Kitten Space Agency/manifest.toml``:
 
    .. code-block:: toml

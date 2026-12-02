@@ -536,11 +536,7 @@ namespace KRPC.KSA
                 var path = Path.Combine (modDirectory, name.Name + ".dll");
                 return File.Exists (path) ? ctx.LoadFromAssemblyPath (path) : null;
             };
-            var self = typeof (Addon).Assembly.GetName ().Name;
             foreach (var path in Directory.GetFiles (modDirectory, "KRPC.KSA.*.dll")) {
-                var name = Path.GetFileNameWithoutExtension (path);
-                if (name == self)
-                    continue;
                 var assembly = context.LoadFromAssemblyPath (path);
                 Logger.WriteLine ("Loaded " + assembly.GetName ().Name);
             }

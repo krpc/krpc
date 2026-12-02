@@ -7,14 +7,14 @@ csharp_assembly_info(
     cls_compliant = False,
     copyright = author,
     description = "gRPC server for kRPC for KSA",
-    title = "KRPC.KSA.Grpc",
+    title = "KRPC.Grpc",
     version = versions["ksa"],
 )
 
 # Built against ASP.NET Core and not the game assemblies, as the game references newer
 # Microsoft.Extensions builds than ASP.NET Core
 csharp_library(
-    name = "KRPC.KSA.Grpc",
+    name = "KRPC.Grpc",
     srcs = glob(["src/**/*.cs"]) + [":AssemblyInfo"],
     generate_documentation_file = True,
     project_sdk = "web",

@@ -1,4 +1,4 @@
 name = "kRPC"
 
 [StarMap]
-EntryAssembly = "KRPC.KSA"
+EntryAssembly = "KRPC"

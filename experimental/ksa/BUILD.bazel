@@ -26,7 +26,7 @@ grpc_version = "2.71.0"
 
 write_file(
     name = "deps-json",
-    out = "KRPC.KSA.deps.json",
+    out = "KRPC.deps.json",
     content = [deps_json(
         version,
         core_version,
@@ -38,7 +38,7 @@ write_file(
 # Loaded by StarMap into its own load context, as a component
 write_file(
     name = "runtimeconfig-json",
-    out = "KRPC.KSA.runtimeconfig.json",
+    out = "KRPC.runtimeconfig.json",
     content = [json.encode_indent(
         {
             "runtimeOptions": {
@@ -60,7 +60,7 @@ pkg_files(
         ":deps-json",
         ":runtimeconfig-json",
         "//core:KRPC.Core.net10",
-        "//experimental/ksa/server:KRPC.KSA",
+        "//experimental/ksa/server:KRPC",
         "//experimental/ksa/server:mod.toml",
         "//experimental/ksa/service/KFS:KRPC.KSA.KFS",
         "//experimental/ksa/service/KSA:KRPC.KSA.Service",
@@ -97,7 +97,7 @@ pkg_files(
 pkg_files(
     name = "mod-grpc",
     srcs = [
-        "//experimental/ksa/server/grpc:KRPC.KSA.Grpc",
+        "//experimental/ksa/server/grpc:KRPC.Grpc",
         "@nuget.grpc.aspnetcore.server.v%s//:lib/net9.0/Grpc.AspNetCore.Server.dll" % grpc_version,
         "@nuget.grpc.core.api.v%s//:lib/netstandard2.1/Grpc.Core.Api.dll" % grpc_version,
         "@nuget.grpc.net.common.v%s//:lib/net8.0/Grpc.Net.Common.dll" % grpc_version,

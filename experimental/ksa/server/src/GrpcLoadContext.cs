@@ -21,7 +21,7 @@ namespace KRPC.KSA
         readonly string[] directories;
         readonly AssemblyLoadContext parent;
 
-        public GrpcLoadContext (string directory, AssemblyLoadContext parent) : base ("kRPC.KSA.Grpc")
+        public GrpcLoadContext (string directory, AssemblyLoadContext parent) : base ("kRPC.Grpc")
         {
             // The ASP.NET Core assemblies are compiled ahead of time for one platform, and do
             // not load on another

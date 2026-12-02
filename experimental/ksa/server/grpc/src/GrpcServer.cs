@@ -14,7 +14,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 
-namespace KRPC.KSA.Grpc
+namespace KRPC.Grpc
 {
     /// <summary>
     /// A server for gRPC clients, with one kRPC client per HTTP/2 connection. Kestrel runs the
