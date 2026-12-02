@@ -49,6 +49,7 @@
     <Compile Include="Service\KRPC\TypeTest.cs" />
     <Compile Include="Service\StdLib\StdLibTest.cs" />
     <Compile Include="StreamUpdateTest.cs" />
+    <Compile Include="StatisticsTextTest.cs" />
     <Compile Include="TickHoldTest.cs" />
     <Compile Include="UpdateFailureTest.cs" />
     <Compile Include="UpdateEventsTest.cs" />

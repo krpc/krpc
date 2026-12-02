@@ -55,6 +55,7 @@
     <Compile Include="Core.Streams.cs" />
     <Compile Include="Core.TickHold.cs" />
     <Compile Include="Core.Update.cs" />
+    <Compile Include="StatisticsText.cs" />
     <Compile Include="Mods\Field.cs" />
     <Compile Include="Mods\IModAssemblies.cs" />
     <Compile Include="Mods\MemberBinder.cs" />

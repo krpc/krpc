@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using Brutal.Numerics;
 using KSA;
 
@@ -35,29 +34,29 @@ namespace KRPC.KSA.UI
             var config = Configuration.Instance;
 
             ConsoleWidgets.RegionHeader ("Frame");
-            DrawInfo ("Frame rate", FrameRate (config));
-            DrawInfo ("Budget", Milliseconds (core.BudgetPerFrame));
-            DrawInfo ("Server time", Milliseconds (core.TimePerFrame));
-            DrawInfo ("  Executing", Milliseconds (core.ExecTimePerFrame));
-            DrawInfo ("  Waiting", Milliseconds (core.WaitTimePerFrame));
-            DrawInfo ("  Streams", Milliseconds (core.StreamTimePerFrame));
+            DrawInfo ("Frame rate", StatisticsText.FrameRate (core.FrameRate, config));
+            DrawInfo ("Budget", StatisticsText.Milliseconds (core.BudgetPerFrame));
+            DrawInfo ("Server time", StatisticsText.Milliseconds (core.TimePerFrame));
+            DrawInfo ("  Executing", StatisticsText.Milliseconds (core.ExecTimePerFrame));
+            DrawInfo ("  Waiting", StatisticsText.Milliseconds (core.WaitTimePerFrame));
+            DrawInfo ("  Streams", StatisticsText.Milliseconds (core.StreamTimePerFrame));
 
             ConsoleWidgets.RegionHeader ("Calls");
-            DrawInfo ("Call rate", Count (core.RPCRate) + " calls/s");
+            DrawInfo ("Call rate", StatisticsText.Count (core.RPCRate) + " calls/s");
             DrawInfo ("Limited by", Limit (core.CallRateLimit));
             var turnaround = core.MedianTurnaround;
-            DrawInfo ("Median turnaround", turnaround > 0 ? Milliseconds (turnaround) : NoValueText);
-            DrawInfo ("Deferred calls", Count (core.DeferredCalls));
-            DrawInfo ("Calls executed", Count (core.RPCsExecuted));
+            DrawInfo ("Median turnaround", turnaround > 0 ? StatisticsText.Milliseconds (turnaround) : NoValueText);
+            DrawInfo ("Deferred calls", StatisticsText.Count (core.DeferredCalls));
+            DrawInfo ("Calls executed", StatisticsText.Count (core.RPCsExecuted));
 
             ConsoleWidgets.RegionHeader ("Streams");
-            DrawInfo ("Open streams", Count (core.Streams));
-            DrawInfo ("Evaluations", Count (core.StreamEvaluationRate) + "/s (" + Count (core.StreamEvaluations) + ")");
-            DrawInfo ("Updates sent", Count (core.StreamUpdatesSent));
+            DrawInfo ("Open streams", StatisticsText.Count (core.Streams));
+            DrawInfo ("Evaluations", StatisticsText.Count (core.StreamEvaluationRate) + "/s (" + StatisticsText.Count (core.StreamEvaluations) + ")");
+            DrawInfo ("Updates sent", StatisticsText.Count (core.StreamUpdatesSent));
 
             ConsoleWidgets.RegionHeader ("Network");
-            DrawInfo ("Read", BytesToString ((ulong)core.BytesReadRate) + "/s (" + BytesToString (core.BytesRead) + ")");
-            DrawInfo ("Written", BytesToString ((ulong)core.BytesWrittenRate) + "/s (" + BytesToString (core.BytesWritten) + ")");
+            DrawInfo ("Read", StatisticsText.BytesToString ((ulong)core.BytesReadRate) + "/s (" + StatisticsText.BytesToString (core.BytesRead) + ")");
+            DrawInfo ("Written", StatisticsText.BytesToString ((ulong)core.BytesWrittenRate) + "/s (" + StatisticsText.BytesToString (core.BytesWritten) + ")");
 
             ConsoleWidgets.Rule ();
             if (ConsoleWidgets.Button ("Clear statistics"))
@@ -69,14 +68,6 @@ namespace KRPC.KSA.UI
             if (update || !values.ContainsKey (label))
                 values [label] = value;
             ConsoleWidgets.Readout (label, values [label]);
-        }
-
-        string FrameRate (Configuration config)
-        {
-            var rate = Count (core.FrameRate) + " fps";
-            if (!config.AdaptiveRateControl)
-                return rate;
-            return rate + " (target " + config.TargetFrameRate.ToString (CultureInfo.CurrentCulture) + ")";
         }
 
         static string Limit (CallRateLimit limit)
@@ -93,27 +84,6 @@ namespace KRPC.KSA.UI
             default:
                 return NoValueText;
             }
-        }
-
-        // A time in seconds, shown in milliseconds
-        static string Milliseconds (float seconds)
-        {
-            return string.Format (CultureInfo.CurrentCulture, "{0:F2} ms", seconds * 1000);
-        }
-
-        static string Count (double value)
-        {
-            return Math.Round (value).ToString ("N0", CultureInfo.CurrentCulture);
-        }
-
-        static string BytesToString (ulong bytes)
-        {
-            string [] suffix = { "B", "KB", "MB", "GB", "TB", "PB", "EB" };
-            if (bytes == 0)
-                return "0 " + suffix [0];
-            var place = Convert.ToInt32 (Math.Floor (Math.Log (bytes, 1024)));
-            var num = Math.Round (bytes / Math.Pow (1024, place), 1);
-            return num.ToString (CultureInfo.CurrentCulture) + " " + suffix [place];
         }
     }
 }

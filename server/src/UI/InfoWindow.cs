@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using UnityEngine;
 
 namespace KRPC.UI
@@ -79,10 +78,12 @@ namespace KRPC.UI
         // The value shown in each row, by label, refreshed every updateTime seconds
         readonly IDictionary<string, string> values = new Dictionary<string, string> ();
 
-        void DrawInfo (string label, string value, bool indented = false)
+        // The value is built only when it is shown for the first time or refreshed. Pass a
+        // lambda that captures nothing, so that a draw allocates no delegate
+        void DrawInfo (string label, Func<string> value, bool indented = false)
         {
             if (update || !values.ContainsKey (label))
-                values [label] = value;
+                values [label] = value ();
             GUILayout.BeginHorizontal ();
             GUILayout.Label (label, indented ? indentedNameLabelStyle : nameLabelStyle);
             GUILayout.Label (values [label], valueLabelStyle);
@@ -114,57 +115,49 @@ namespace KRPC.UI
             update = ((DateTime.Now - lastUpdate).TotalSeconds > updateTime);
             if (update)
                 lastUpdate = DateTime.Now;
-            var core = Core.Instance;
-            var config = Configuration.Instance;
 
             GUILayout.BeginVertical ();
 
             DrawSection (frameText);
-            DrawInfo (frameRateText, FrameRate (core, config));
-            DrawInfo (budgetText, Milliseconds (core.BudgetPerFrame));
-            DrawInfo (serverTimeText, Milliseconds (core.TimePerFrame));
-            DrawInfo (executingText, Milliseconds (core.ExecTimePerFrame), true);
-            DrawInfo (waitingText, Milliseconds (core.WaitTimePerFrame), true);
-            DrawInfo (streamTimeText, Milliseconds (core.StreamTimePerFrame), true);
+            DrawInfo (frameRateText, () => StatisticsText.FrameRate (Core.Instance.FrameRate, Configuration.Instance));
+            DrawInfo (budgetText, () => StatisticsText.Milliseconds (Core.Instance.BudgetPerFrame));
+            DrawInfo (serverTimeText, () => StatisticsText.Milliseconds (Core.Instance.TimePerFrame));
+            DrawInfo (executingText, () => StatisticsText.Milliseconds (Core.Instance.ExecTimePerFrame), true);
+            DrawInfo (waitingText, () => StatisticsText.Milliseconds (Core.Instance.WaitTimePerFrame), true);
+            DrawInfo (streamTimeText, () => StatisticsText.Milliseconds (Core.Instance.StreamTimePerFrame), true);
 
             GUILayoutExtensions.Separator (separatorStyle);
 
             DrawSection (callsText);
-            DrawInfo (callRateText, Count (core.RPCRate) + " calls/s");
-            DrawInfo (limitedByText, Limit (core.CallRateLimit));
-            var turnaround = core.MedianTurnaround;
-            DrawInfo (medianTurnaroundText, turnaround > 0 ? Milliseconds (turnaround) : noValueText);
-            DrawInfo (deferredCallsText, Count (core.DeferredCalls));
-            DrawInfo (callsExecutedText, Count (core.RPCsExecuted));
+            DrawInfo (callRateText, () => StatisticsText.Count (Core.Instance.RPCRate) + " calls/s");
+            DrawInfo (limitedByText, () => Limit (Core.Instance.CallRateLimit));
+            DrawInfo (medianTurnaroundText, () => {
+                var turnaround = Core.Instance.MedianTurnaround;
+                return turnaround > 0 ? StatisticsText.Milliseconds (turnaround) : noValueText;
+            });
+            DrawInfo (deferredCallsText, () => StatisticsText.Count (Core.Instance.DeferredCalls));
+            DrawInfo (callsExecutedText, () => StatisticsText.Count (Core.Instance.RPCsExecuted));
 
             GUILayoutExtensions.Separator (separatorStyle);
 
             DrawSection (streamsText);
-            DrawInfo (openStreamsText, Count (core.Streams));
-            DrawInfo (evaluationsText, Count (core.StreamEvaluationRate) + "/s (" + Count (core.StreamEvaluations) + ")");
-            DrawInfo (updatesSentText, Count (core.StreamUpdatesSent));
+            DrawInfo (openStreamsText, () => StatisticsText.Count (Core.Instance.Streams));
+            DrawInfo (evaluationsText, () => StatisticsText.Count (Core.Instance.StreamEvaluationRate) + "/s (" + StatisticsText.Count (Core.Instance.StreamEvaluations) + ")");
+            DrawInfo (updatesSentText, () => StatisticsText.Count (Core.Instance.StreamUpdatesSent));
 
             GUILayoutExtensions.Separator (separatorStyle);
 
             DrawSection (networkText);
-            DrawInfo (readText, BytesToString ((ulong)core.BytesReadRate) + "/s (" + BytesToString (core.BytesRead) + ")");
-            DrawInfo (writtenText, BytesToString ((ulong)core.BytesWrittenRate) + "/s (" + BytesToString (core.BytesWritten) + ")");
+            DrawInfo (readText, () => StatisticsText.BytesToString ((ulong)Core.Instance.BytesReadRate) + "/s (" + StatisticsText.BytesToString (Core.Instance.BytesRead) + ")");
+            DrawInfo (writtenText, () => StatisticsText.BytesToString ((ulong)Core.Instance.BytesWrittenRate) + "/s (" + StatisticsText.BytesToString (Core.Instance.BytesWritten) + ")");
 
             GUILayoutExtensions.Separator (separatorStyle);
 
             if (GUILayout.Button (clearStatisticsText, buttonStyle))
-                core.ClearStats ();
+                Core.Instance.ClearStats ();
 
             GUILayout.EndVertical ();
             GUI.DragWindow ();
-        }
-
-        static string FrameRate (Core core, Configuration config)
-        {
-            var rate = Count (core.FrameRate) + " fps";
-            if (!config.AdaptiveRateControl)
-                return rate;
-            return rate + " (target " + config.TargetFrameRate.ToString (CultureInfo.CurrentCulture) + ")";
         }
 
         static string Limit (CallRateLimit limit)
@@ -181,27 +174,6 @@ namespace KRPC.UI
             default:
                 return noValueText;
             }
-        }
-
-        // A time in seconds, shown in milliseconds
-        static string Milliseconds (float seconds)
-        {
-            return string.Format (CultureInfo.CurrentCulture, "{0:F2} ms", seconds * 1000);
-        }
-
-        static string Count (double value)
-        {
-            return Math.Round (value).ToString ("N0", CultureInfo.CurrentCulture);
-        }
-
-        static string BytesToString (ulong bytes)
-        {
-            string[] suffix = { "B", "KB", "MB", "GB", "TB", "PB", "EB" };
-            if (bytes == 0)
-                return "0 " + suffix [0];
-            int place = Convert.ToInt32 (Math.Floor (Math.Log (bytes, 1024)));
-            double num = Math.Round (bytes / Math.Pow (1024, place), 1);
-            return num.ToString (CultureInfo.CurrentCulture) + " " + suffix [place];
         }
     }
 }
