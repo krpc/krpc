@@ -222,13 +222,14 @@ namespace KRPC
             Configuration.AutoAcceptConnections = autoAcceptConnections;
             Configuration.ConfirmRemoveClient = confirmRemoveClient;
             Configuration.PauseServerWithGame = pauseServerWithGame;
-            try {
-                Logger.Level = (Logger.Severity)Enum.Parse (typeof(Logger.Severity), logLevel);
-            } catch (ArgumentException) {
-                Console.WriteLine (
-                    "[kRPC] Error parsing log level from configuration file. Got '" + logLevel + "'. " +
-                    "Defaulting to " + Logger.Severity.Info);
+            // Enum.Parse also takes a number, so look the name up
+            if (Array.IndexOf (Enum.GetNames (typeof (Logger.Severity)), logLevel) >= 0) {
+                Logger.Level = (Logger.Severity)Enum.Parse (typeof (Logger.Severity), logLevel);
+            } else {
                 Logger.Level = Logger.Severity.Info;
+                Logger.WriteLine (
+                    "Error parsing log level from configuration file. Got '" + logLevel + "'. " +
+                    "Defaulting to " + Logger.Severity.Info, Logger.Severity.Warning);
             }
             Configuration.VerboseErrors = verboseErrors;
             Configuration.AdaptiveRateControl = adaptiveRateControl;
