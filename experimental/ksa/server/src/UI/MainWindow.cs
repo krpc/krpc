@@ -116,7 +116,7 @@ namespace KRPC.KSA.UI
             if (ConsoleWidgets.Button (running ? "Stop" : "Start")) {
                 addon.Errors.Remove (server.Id);
                 if (running)
-                    addon.StopServer (server);
+                    server.Stop ();
                 else
                     addon.StartServer (server);
             }

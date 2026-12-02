@@ -54,6 +54,7 @@
     <Compile Include="UpdateFailureTest.cs" />
     <Compile Include="UpdateEventsTest.cs" />
     <Compile Include="Server\ClientRequestingConnectionArgsTest.cs" />
+    <Compile Include="Server\ConnectionPromptTest.cs" />
     <Compile Include="Server\Delimited\ServerTest.cs" />
     <Compile Include="Server\AllowedOriginsTest.cs" />
     <Compile Include="Server\CallQueueTest.cs" />

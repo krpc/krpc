@@ -157,10 +157,7 @@ namespace KRPC
         {
             // Main window events
             mainWindow.OnStartServerPressed += (s, e) => StartServer (e.Server);
-            mainWindow.OnStopServerPressed += (s, e) => {
-                e.Server.Stop ();
-                clientConnectingDialog.Close ();
-            };
+            mainWindow.OnStopServerPressed += (s, e) => e.Server.Stop ();
             var settings = ConfigurationFile.Instance.Configuration;
             PersistWindow (mainWindow,
                 visible => settings.MainWindowVisible = visible,
@@ -170,7 +167,7 @@ namespace KRPC
                 position => settings.InfoWindowPosition = position);
 
             // Server events
-            core.OnClientRequestingConnection += clientConnectingDialog.OnClientRequestingConnection;
+            core.OnClientRequestingConnection += clientConnectingDialog.Prompt.OnClientRequestingConnection;
 
             // KSP events
             IsPaused = false;
@@ -341,7 +338,7 @@ namespace KRPC
 
             core.OnServerStarted -= OnServerStartedOrStopped;
             core.OnServerStopped -= OnServerStartedOrStopped;
-            core.OnClientRequestingConnection -= clientConnectingDialog.OnClientRequestingConnection;
+            core.OnClientRequestingConnection -= clientConnectingDialog.Prompt.OnClientRequestingConnection;
 
             // Destroy the UI
             if (applauncherButton != null)

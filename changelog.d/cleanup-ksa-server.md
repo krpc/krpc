@@ -1,6 +1,15 @@
 ## experimental/ksa
 
+- Mod
+  - Close the connection prompt when its client disconnects
+  - Keep the player's answer to the connection prompt when another client connects
+
 - Game
   - Throw an exception when a client removes a drawing object, window or orbit that another
     client added
   - Remove a disconnected client's drawing objects, windows and orbits at the next frame
+
+## server
+
+- Servers and settings
+  - Keep the connection prompt open when a server other than its client's stops

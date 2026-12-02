@@ -37,7 +37,7 @@ namespace KRPC.KSA
         readonly IModMenuService menu;
         Core core;
         ConfigurationFile config;
-        ClientRequestingConnectionEventArgs connectionRequest;
+        ConnectionPrompt connectionPrompt;
         // Whether the server was updated before the solver step of the current frame
         bool updatedThisFrame;
         double unpausedSpeed = 1.0;
@@ -66,13 +66,15 @@ namespace KRPC.KSA
             LoadServiceAssemblies ();
 
             core = Core.Instance;
+            // Before anything that can throw, as the frame hooks update it once core is set
+            connectionPrompt = new ConnectionPrompt (OpenConnectionPrompt, CloseConnectionPrompt, () => config.Save ());
             core.Version = typeof (Addon).Assembly.InformationalVersion ();
             Configuration.RegisterProtocols ();
             config = new ConfigurationFile ();
             config.Load ();
             foreach (var server in config.Configuration.CreateServers ())
                 core.Add (server);
-            core.OnClientRequestingConnection += OnClientRequestingConnection;
+            core.OnClientRequestingConnection += connectionPrompt.OnClientRequestingConnection;
 
             CallContext.GameScene = GameScene.None;
             CallContext.IsPaused = Universe.IsPaused;
@@ -223,16 +225,6 @@ namespace KRPC.KSA
         }
 
         /// <summary>
-        /// Stop a server.
-        /// </summary>
-        internal void StopServer (Server.Server server)
-        {
-            server.Stop ();
-            if (!core.AnyRunning)
-                CloseConnectionRequest ();
-        }
-
-        /// <summary>
         /// Start every server that is not running.
         /// </summary>
         internal void StartAllServers ()
@@ -248,10 +240,7 @@ namespace KRPC.KSA
         internal void StopAllServers ()
         {
             Errors.Clear ();
-            foreach (var server in core.Servers) {
-                if (server.Running)
-                    StopServer (server);
-            }
+            core.StopAll ();
         }
 
         /// <summary>
@@ -284,8 +273,10 @@ namespace KRPC.KSA
             updatedThisFrame = false;
             // The frame's length runs from the end of the previous frame, as the server updates
             // at the solver step or here
-            if (core != null)
+            if (core != null) {
                 core.EndFrame ();
+                connectionPrompt.Update ();
+            }
             // Every frame, so that a disconnected client's objects go while the game is
             // paused or no server runs
             ClientOwnedState.Sweep ();
@@ -293,14 +284,17 @@ namespace KRPC.KSA
         }
 
         /// <summary>
-        /// Stop the server.
+        /// Stop the server, and close the connection prompt.
         /// </summary>
         [StarMapUnload]
         public void OnUnload ()
         {
             harmony.UnpatchAll (harmony.Id);
-            if (core != null)
+            if (core != null) {
                 core.StopAll ();
+                // The stop disconnects a client waiting for the player's answer
+                connectionPrompt.Update ();
+            }
         }
 
         /// <summary>
@@ -418,47 +412,21 @@ namespace KRPC.KSA
             }
         }
 
-        void OnClientRequestingConnection (object sender, ClientRequestingConnectionEventArgs e)
+        void OpenConnectionPrompt (IClient client)
         {
-            // The core raises the event on every update until the request is answered. The
-            // player answers the stored request, and the answer is passed on to the next event
-            // Another client waits for the stored request, unless that request was answered
-            // for a client that has since gone
-            if (connectionRequest != null && connectionRequest.Client != e.Client) {
-                if (connectionRequest.Request.StillPending)
-                    return;
-                connectionRequest = null;
-            }
-            if (connectionRequest == null) {
-                Logger.WriteLine ("Asking the player to allow or deny a client connection (" + e.Client.Address + ")");
-                connectionRequest = e;
-                var request = e.Request;
-                var name = e.Client.Name;
-                connectingPrompt = new PromptPopup (
-                    (name.Length == 0 ? "A client" : "'" + name + "'") + " is attempting to connect from " + e.Client.Address,
-                    new [] {
-                        new KeyValuePair<string, Action> ("Allow", request.Allow),
-                        new KeyValuePair<string, Action> ("Allow (don't ask again)", () => {
-                            config.Configuration.AutoAcceptConnections = true;
-                            config.Save ();
-                            request.Allow ();
-                        }),
-                        new KeyValuePair<string, Action> ("Deny", request.Deny)
-                    });
-            } else if (!connectionRequest.Request.StillPending) {
-                if (connectionRequest.Request.ShouldAllow)
-                    e.Request.Allow ();
-                else
-                    e.Request.Deny ();
-                CloseConnectionRequest ();
-            }
+            var name = client.Name;
+            connectingPrompt = new PromptPopup (
+                (name.Length == 0 ? "A client" : "'" + name + "'") + " is attempting to connect from " + client.Address,
+                new [] {
+                    new KeyValuePair<string, Action> ("Allow", connectionPrompt.Allow),
+                    new KeyValuePair<string, Action> ("Allow (don't ask again)", connectionPrompt.AllowAlways),
+                    new KeyValuePair<string, Action> ("Deny", connectionPrompt.Deny)
+                });
         }
 
-        void CloseConnectionRequest ()
+        void CloseConnectionPrompt ()
         {
-            connectionRequest = null;
-            if (connectingPrompt != null)
-                connectingPrompt.Active = false;
+            connectingPrompt.Active = false;
             connectingPrompt = null;
         }
 
