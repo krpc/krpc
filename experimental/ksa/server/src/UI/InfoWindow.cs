@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using Brutal.Numerics;
 using KSA;
 
@@ -16,7 +17,7 @@ namespace KRPC.KSA.UI
 
         readonly Core core;
         readonly Dictionary<string, string> values = new Dictionary<string, string> ();
-        DateTime lastUpdate = DateTime.MinValue;
+        readonly Stopwatch sinceUpdate = Stopwatch.StartNew ();
         bool update;
 
         public InfoWindow (Core core, bool show, Tuple<float, float, float, float> rect)
@@ -27,10 +28,9 @@ namespace KRPC.KSA.UI
 
         protected override void DrawWindow (IViewport viewport)
         {
-            var now = DateTime.UtcNow;
-            update = (now - lastUpdate).TotalSeconds > UpdateInterval;
+            update = sinceUpdate.Elapsed.TotalSeconds > UpdateInterval;
             if (update)
-                lastUpdate = now;
+                sinceUpdate.Restart ();
 
             ConsoleWidgets.RegionHeader ("Frame");
             DrawInfo ("Frame rate", x => StatisticsText.FrameRate (x.FrameRate, Configuration.Instance));

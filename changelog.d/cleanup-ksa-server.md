@@ -3,6 +3,7 @@
 - Mod
   - Close the connection prompt when its client disconnects
   - Keep the player's answer to the connection prompt when another client connects
+  - Keep the info window updating when the system clock goes back
 
 - Game
   - Throw an exception when a client removes a drawing object, window or orbit that another
