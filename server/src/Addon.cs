@@ -73,6 +73,7 @@ namespace KRPC
 
             // Info window
             infoWindow = gameObject.AddComponent<InfoWindow> ();
+            infoWindow.Model = core.Info;
             infoWindow.Closable = true;
             infoWindow.Visible = settings.InfoWindowVisible;
             infoWindow.Position = settings.InfoWindowPosition.ToRect ();

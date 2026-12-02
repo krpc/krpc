@@ -43,5 +43,12 @@ namespace KRPC.Test
         {
             Assert.AreEqual (text, StatisticsText.BytesToString (bytes));
         }
+
+        [Test]
+        public void Rates ()
+        {
+            Assert.AreEqual ("3/s (1,234)", StatisticsText.CountRate (2.6, 1234));
+            Assert.AreEqual ("1.5 KB/s (3 MB)", StatisticsText.BytesRate (1536.7, 3145728));
+        }
     }
 }

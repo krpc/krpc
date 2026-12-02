@@ -166,7 +166,7 @@ namespace KRPC.KSA
             Utils.Windows.Draw ();
             var c = core.Configuration;
             if (MainWindow == null) {
-                InfoWindow = new InfoWindow (core, c.InfoWindowVisible, c.InfoWindowPosition);
+                InfoWindow = new InfoWindow (core.Info, c.InfoWindowVisible, c.InfoWindowPosition);
                 MainWindow = new MainWindow (this, core, core.ServerWindow);
                 // Open while the settings file cannot be read, to ask the player what to do
                 if (core.Settings.ReadError != null)

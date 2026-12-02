@@ -128,6 +128,7 @@
     <Compile Include="Settings\SettingsStoreTest.cs" />
     <Compile Include="Settings\TestSettingsFormat.cs" />
     <Compile Include="TestingTools.cs" />
+    <Compile Include="UI\InfoModelTest.cs" />
     <Compile Include="UI\ProblemsModelTest.cs" />
     <Compile Include="UI\ServerWindowTest.cs" />
     <Compile Include="Utils\AccessorTest.cs" />

@@ -277,6 +277,7 @@
     <Compile Include="Settings\SettingsStore.cs" />
     <Compile Include="Settings\StoredSettings.cs" />
     <Compile Include="UI\ErrorColor.cs" />
+    <Compile Include="UI\InfoModel.cs" />
     <Compile Include="UI\ProblemsModel.cs" />
     <Compile Include="UI\Prompt.cs" />
     <Compile Include="UI\ServerRow.cs" />

@@ -4,10 +4,10 @@ using System.Globalization;
 namespace KRPC
 {
     /// <summary>
-    /// The server statistics as text, in the current culture, as the server info windows
-    /// show them.
+    /// The server statistics as text, in the current culture, as the info window model
+    /// shows them.
     /// </summary>
-    public static class StatisticsText
+    static class StatisticsText
     {
         static readonly string[] byteSuffixes = { "B", "KB", "MB", "GB", "TB", "PB", "EB" };
 
@@ -37,6 +37,22 @@ namespace KRPC
         public static string Count (double value)
         {
             return Math.Round (value).ToString ("N0", CultureInfo.CurrentCulture);
+        }
+
+        /// <summary>
+        /// A count per second, with the total count.
+        /// </summary>
+        public static string CountRate (double rate, double total)
+        {
+            return Count (rate) + "/s (" + Count (total) + ")";
+        }
+
+        /// <summary>
+        /// A number of bytes per second, with the total number of bytes.
+        /// </summary>
+        public static string BytesRate (double rate, ulong total)
+        {
+            return BytesToString ((ulong)rate) + "/s (" + BytesToString (total) + ")";
         }
 
         /// <summary>

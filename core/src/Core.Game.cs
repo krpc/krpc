@@ -26,12 +26,18 @@ namespace KRPC
             settings.Load ();
             OnSettingsLoaded ();
             ServerWindow = new UI.ServerWindow (this);
+            Info = new UI.InfoModel (this);
         }
 
         /// <summary>
         /// The model of the server window.
         /// </summary>
         public UI.ServerWindow ServerWindow { get; private set; }
+
+        /// <summary>
+        /// The model of the info window.
+        /// </summary>
+        public UI.InfoModel Info { get; private set; }
 
         // Asks the player about each client while auto-accept is off
         readonly ConnectionPrompt connectionPrompt;
