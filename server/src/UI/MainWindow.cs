@@ -225,7 +225,7 @@ namespace KRPC.UI
         {
             var running = core.AnyRunning;
             var label = (running ? stopAllServersText : startAllServersText) + (core.Servers.Count > 1 ? "s" : string.Empty);
-            GUI.enabled = !editServers.Any();
+            GUI.enabled = editServers.Count == 0;
             if (GUILayout.Button(label, buttonStyle)) {
                 Errors.Clear ();
                 Resized = true;
@@ -383,8 +383,7 @@ namespace KRPC.UI
         // protocol and setting, as the window is drawn every frame.
         string AllowedOriginsText (KRPC.Server.Server server, ProtocolDescriptor protocol)
         {
-            var saved = config.Configuration.Servers.FirstOrDefault (x => x.Id == server.Id);
-            var settings = saved != null ? saved.Settings : new Dictionary<string, string> ();
+            var settings = config.Configuration.GetServer (server.Id).Settings;
             var key = server.Protocol + ":" + protocol.Value (settings, protocol.AllowedOriginsKey);
             string text;
             if (!allowedOriginsTexts.TryGetValue (key, out text)) {
@@ -429,19 +428,16 @@ namespace KRPC.UI
 
         void DrawClients (KRPC.Server.Server server)
         {
-            var clients = server.Clients.ToList ();
             IDictionary<IClient,string> clientDescriptions = new Dictionary<IClient,string> ();
-            if (clients.Count > 0) {
-                foreach (var client in clients) {
-                    try {
-                        var clientName = client.Name;
-                        clientDescriptions [client] = (clientName.Length == 0 ? unknownClientNameText : clientName) + " @ " + client.Address;
-                    } catch (ClientDisconnectedException) {
-                    }
+            foreach (var client in server.Clients) {
+                try {
+                    var clientName = client.Name;
+                    clientDescriptions [client] = (clientName.Length == 0 ? unknownClientNameText : clientName) + " @ " + client.Address;
+                } catch (ClientDisconnectedException) {
                 }
             }
 
-            if (clientDescriptions.Any ()) {
+            if (clientDescriptions.Count > 0) {
                 foreach (var entry in clientDescriptions) {
                     var client = entry.Key;
                     var description = entry.Value;
@@ -604,18 +600,14 @@ namespace KRPC.UI
 
         void DrawShowInfoWindow ()
         {
-            bool value = GUILayout.Toggle (InfoWindow.Visible, showInfoWindowText, toggleStyle);
-            if (value != InfoWindow.Visible)
-                InfoWindow.Visible = value;
+            InfoWindow.Visible = GUILayout.Toggle (InfoWindow.Visible, showInfoWindowText, toggleStyle);
         }
 
         void DrawShowProblemsWindow ()
         {
             if (KRPC.Service.ServiceProblems.Digest == null)
                 return;
-            bool value = GUILayout.Toggle (ProblemsWindow.Visible, showProblemsWindowText, toggleStyle);
-            if (value != ProblemsWindow.Visible)
-                ProblemsWindow.Visible = value;
+            ProblemsWindow.Visible = GUILayout.Toggle (ProblemsWindow.Visible, showProblemsWindowText, toggleStyle);
         }
 
         void SawClientActivity (object sender, ClientActivityEventArgs e)

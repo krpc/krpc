@@ -1,6 +1,5 @@
 #pragma warning disable 1591
 
-using System;
 using UnityEngine;
 
 namespace KRPC.UI
@@ -33,20 +32,18 @@ namespace KRPC.UI
 
         Icons ()
         {
-            ButtonDisconnectClient = LoadTexture ("button-disconnect-client.png");
-            ButtonCloseWindow = LoadTexture ("button-close-window.png");
-            ButtonExpand = LoadTexture ("button-expand.png");
-            ButtonCollapse = LoadTexture ("button-collapse.png");
+            ButtonDisconnectClient = LoadTexture ("button-disconnect-client");
+            ButtonCloseWindow = LoadTexture ("button-close-window");
+            ButtonExpand = LoadTexture ("button-expand");
+            ButtonCollapse = LoadTexture ("button-collapse");
         }
 
         /// <summary>
-        /// Load a file as a 2D texture.
+        /// Load an icon from the game database, by its file name without the extension.
         /// </summary>
-        static Texture2D LoadTexture (string filepath)
+        static Texture2D LoadTexture (string name)
         {
-            if (!filepath.EndsWith (".png", StringComparison.OrdinalIgnoreCase))
-                throw new ArgumentException ("Not a PNG file", nameof (filepath));
-            filepath = iconsPath + "/" + filepath.Substring (0, filepath.Length - 4);
+            var filepath = iconsPath + "/" + name;
             Utils.Logger.WriteLine ("Loading texture " + filepath);
             return GameDatabase.Instance.GetTexture (filepath, false);
         }

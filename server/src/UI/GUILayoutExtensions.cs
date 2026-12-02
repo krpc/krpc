@@ -259,7 +259,7 @@ namespace KRPC.UI
             if (clicked) {
                 if (ComboBoxWindow.Instance.Caller != caller || !ComboBoxWindow.Instance.Visible) {
                     ComboBoxWindow.Instance.Show (caller, entries, optionsStyle, optionStyle);
-                } else if (ComboBoxWindow.Instance.Caller == caller && ComboBoxWindow.Instance.Visible) {
+                } else {
                     ComboBoxWindow.Instance.Hide ();
                 }
             }
@@ -276,8 +276,10 @@ namespace KRPC.UI
             }
 
             // Set the position of the combo box window
-            if (ComboBoxWindow.Instance.Caller == caller && ComboBoxWindow.Instance.Visible && comboButtonPositions.ContainsKey (caller)) {
-                ComboBoxWindow.Instance.SetPosition (comboButtonPositions [caller]);
+            Rect buttonPosition;
+            if (ComboBoxWindow.Instance.Caller == caller && ComboBoxWindow.Instance.Visible &&
+                comboButtonPositions.TryGetValue (caller, out buttonPosition)) {
+                ComboBoxWindow.Instance.SetPosition (buttonPosition);
             }
 
             // Return the selected item

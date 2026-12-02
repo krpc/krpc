@@ -50,7 +50,6 @@ namespace KRPC.UI
 
         public void OnClientRequestingConnection (object sender, ClientRequestingConnectionEventArgs eventArgs)
         {
-            // Not open, so open the dialog
             if (!Visible) {
                 Logger.WriteLine ("Asking the player to allow the connection from client " + eventArgs.Client.Label () + " ('" + eventArgs.Client.Name + "')");
                 args = eventArgs;
@@ -58,12 +57,10 @@ namespace KRPC.UI
                 return;
             }
 
-            // Already open for a different request, so ignore
-            if (Visible && args.Client != eventArgs.Client)
+            if (args.Client != eventArgs.Client)
                 return;
-
-            // Open, and we have a decision (must be the correct client at this point), to close the dialog
-            if (Visible && !args.Request.StillPending) {
+            // Pass the player's decision on to the client's latest request
+            if (!args.Request.StillPending) {
                 if (args.Request.ShouldAllow)
                     eventArgs.Request.Allow ();
                 else

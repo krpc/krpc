@@ -133,7 +133,7 @@ namespace KRPC.UI
         public Configuration.Server Save ()
         {
             var errors = protocol.Errors (settings);
-            if (errors.Any ()) {
+            if (errors.Count > 0) {
                 window.Errors [id] = errors;
                 return null;
             }
