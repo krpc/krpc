@@ -39,9 +39,9 @@ namespace KRPC.KSA
         public string IgnoredGameVersion { get; set; }
 
         /// <summary>
-        /// Load the settings, then save them. A missing file, or one that does not parse, gives
-        /// the defaults. A setting or server that does not parse takes its default, or is left
-        /// out.
+        /// Load the settings, then save them. A missing or blank file, or one that does not
+        /// parse, gives the defaults and the default servers. A setting or server that does not
+        /// parse takes its default, or is left out.
         /// </summary>
         public void Load ()
         {
@@ -49,14 +49,13 @@ namespace KRPC.KSA
             config.Servers.Clear ();
             config.ExpandedServers.Clear ();
             var document = Read ();
-            if (document != null)
+            if (document != null) {
                 Load (document);
-            if (config.Servers.Count == 0) {
+                LoadExpandedServers (document);
+            } else {
                 foreach (var server in Configuration.DefaultServers ())
                     config.Servers.Add (server);
             }
-            if (document != null)
-                LoadExpandedServers (document);
             Save ();
         }
 
@@ -69,6 +68,8 @@ namespace KRPC.KSA
                     Logger.WriteLine ("No settings file at " + file.Path + ", creating one with the defaults");
                 return null;
             }
+            if (text.Trim ().Length == 0)
+                return null;
             try {
                 return new TomlParser ().Parse (text);
             } catch (TomlException) {
