@@ -50,7 +50,13 @@ namespace KRPC.KSA.UI
             if (windowPos != null) {
                 var pos = windowPos ();
                 var size = windowSize ();
-                Rect = Tuple.Create (MathF.Round (pos.X), MathF.Round (pos.Y), MathF.Round (size.X), MathF.Round (size.Y));
+                var x = MathF.Round (pos.X);
+                var y = MathF.Round (pos.Y);
+                var width = MathF.Round (size.X);
+                var height = MathF.Round (size.Y);
+                // A new rectangle only on a change, as this runs every frame
+                if (x != Rect.Item1 || y != Rect.Item2 || width != Rect.Item3 || height != Rect.Item4)
+                    Rect = Tuple.Create (x, y, width, height);
             }
             DrawWindow (viewport);
         }
