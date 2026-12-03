@@ -101,8 +101,8 @@ namespace KRPC
             mainWindow.ProblemsWindow = problemsWindow;
 
             // The settings and info windows open beside the windows open then
-            settingsWindow.Beside = new IWindow [] { mainWindow, infoWindow };
-            infoWindow.Beside = new IWindow [] { mainWindow, settingsWindow };
+            settingsWindow.Beside = new Window [] { mainWindow, infoWindow };
+            infoWindow.Beside = new Window [] { mainWindow, settingsWindow };
 
             InitEvents ();
 
@@ -121,7 +121,7 @@ namespace KRPC
         /// <summary>
         /// Save a window's visibility and position to the configuration as they change.
         /// </summary>
-        static void PersistWindow (IWindow window, Action<bool> setVisible, Action<Tuple<float,float,float,float>> setPosition)
+        static void PersistWindow (Window window, Action<bool> setVisible, Action<Tuple<float,float,float,float>> setPosition)
         {
             var config = core.Settings;
             window.OnHide += (s, e) => {

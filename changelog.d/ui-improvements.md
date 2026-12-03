@@ -91,3 +91,4 @@
   - Collapse the sections of the info window other than the target and the attitude error, at
     first
   - Restyle the info window to match the server windows
+  - Show the game's pause menu, settings and dialogs in front of the info window

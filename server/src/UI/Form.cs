@@ -34,8 +34,8 @@ namespace KRPC.UI
             ErrorStyle.wordWrap = true;
             ErrorStyle.normal.textColor = ErrorColor;
 
-            ComboListStyle = GUILayoutExtensions.ComboOptionsStyle ();
-            ComboOptionStyle = GUILayoutExtensions.ComboOptionStyle ();
+            ComboListStyle = ComboList.ListStyle ();
+            ComboOptionStyle = ComboList.OptionStyle ();
             ComboOptionStyle.fontSize = Controls.FontSize;
         }
 

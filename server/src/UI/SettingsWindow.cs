@@ -50,7 +50,7 @@ namespace KRPC.UI
                 else if (row.Kind == SettingsForm.Kind.Number)
                     widths.FitNumber (row.Label, row.Unit);
             }
-            var width = widths.Control (ContentWidth, 1);
+            var width = widths.Control (ContentWidth);
             for (var i = 0; i < rows.Count; i++) {
                 var row = rows [i];
                 Selectable control;

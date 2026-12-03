@@ -54,7 +54,7 @@ namespace KRPC.UI
                     break;
                 }
             }
-            var width = widths.Control (rowWidth, 1);
+            var width = widths.Control (rowWidth);
 
             form.TextField (form.Row (parent, ServerEdit.NameLabel), width, bindings, ServerEdit.NameMaxLength, false,
                 () => edit.Name, x => edit.Name = x, () => true);

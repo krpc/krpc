@@ -9,9 +9,9 @@ namespace KRPC.UI
     /// </summary>
     sealed class FormWidths
     {
-        // The narrowest a control gets, before the scale
+        // The narrowest a control gets
         const float minControlWidth = 80f;
-        // The space between a label and its control, before the scale
+        // The space between a label and its control
         const float labelGap = 8f;
 
         static readonly GUIContent content = new GUIContent ();
@@ -71,14 +71,13 @@ namespace KRPC.UI
         }
 
         /// <summary>
-        /// The width of each control in a row of the given width, kept clear of the labels. The
-        /// scale is the one the styles' sizes are in.
+        /// The width of each control in a row of the given width, kept clear of the labels.
         /// </summary>
-        public float Control (float rowWidth, float scale)
+        public float Control (float rowWidth)
         {
             var width = Mathf.Max (combo, number + unit);
-            var max = rowWidth - label - labelGap * scale;
-            return Mathf.Max (minControlWidth * scale, Mathf.Min (width, max));
+            var max = rowWidth - label - labelGap;
+            return Mathf.Max (minControlWidth, Mathf.Min (width, max));
         }
     }
 }

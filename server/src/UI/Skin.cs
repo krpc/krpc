@@ -27,7 +27,7 @@ namespace KRPC.UI
         /// <summary>
         /// The font of the windows' text.
         /// </summary>
-        internal static Font Font {
+        public static Font Font {
             get {
                 var skin = DefaultSkin;
                 return skin != null && skin.font != null ? skin.font : Resources.GetBuiltinResource<Font> ("Arial.ttf");

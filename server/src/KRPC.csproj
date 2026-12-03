@@ -31,10 +31,8 @@
     <Compile Include="UI\EditServer.cs" />
     <Compile Include="UI\Form.cs" />
     <Compile Include="UI\FormWidths.cs" />
-    <Compile Include="UI\GUILayoutExtensions.cs" />
     <Compile Include="UI\Icons.cs" />
     <Compile Include="UI\InfoWindow.cs" />
-    <Compile Include="UI\IWindow.cs" />
     <Compile Include="UI\MainWindow.cs" />
     <Compile Include="UI\MovedEventArgs.cs" />
     <Compile Include="UI\ProblemsWindow.cs" />
@@ -46,7 +44,6 @@
     <Compile Include="UI\Bindings.cs" />
     <Compile Include="UI\ComboList.cs" />
     <Compile Include="UI\Controls.cs" />
-    <Compile Include="UI\ImmediateWindow.cs" />
     <Compile Include="Utils\ClientCleanupAddon.cs" />
     <Compile Include="Utils\GameModAssemblies.cs" />
     <Compile Include="Utils\GameSceneSwitcher.cs" />

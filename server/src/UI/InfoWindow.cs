@@ -30,7 +30,7 @@ namespace KRPC.UI
             var valueStyle = new GUIStyle (labelStyle);
             valueStyle.stretchWidth = true;
 
-            var separatorStyle = GUILayoutExtensions.SectionSeparatorStyle ();
+            var separatorStyle = Controls.SeparatorStyle ();
 
             var sections = Model.Sections;
             for (var i = 0; i < sections.Count; i++) {

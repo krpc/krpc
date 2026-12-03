@@ -25,7 +25,7 @@ namespace KRPC.UI
 
         /// <summary>
         /// The size of a light's texture against its slot, and its offset from the slot's
-        /// center, measured against the IMGUI light.
+        /// center, which put the bulb in the middle of the slot.
         /// </summary>
         const float lightOverflow = 2.1f;
         static readonly Vector2 lightOffset = new Vector2 (-3, 0.5f);
@@ -319,6 +319,19 @@ namespace KRPC.UI
             icon.gameObject.AddComponent<LayoutElement> ().ignoreLayout = true;
             Stretch (icon.GetComponent<RectTransform> ());
             return icon;
+        }
+
+        /// <summary>
+        /// The style of the line between the sections of a window.
+        /// </summary>
+        internal static GUIStyle SeparatorStyle ()
+        {
+            var style = new GUIStyle ();
+            style.normal.background = Skin.SolidTexture (new Color (0f, 0f, 0f, 0.25f));
+            style.fixedHeight = 2;
+            style.stretchWidth = true;
+            style.margin = new RectOffset (2, 2, 3, 3);
+            return style;
         }
 
         /// <summary>

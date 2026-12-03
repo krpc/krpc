@@ -32,11 +32,11 @@ namespace KRPC.UI
         /// </summary>
         public ServerWindow Model { private get; set; }
 
-        public IWindow SettingsWindow { private get; set; }
+        public Window SettingsWindow { private get; set; }
 
-        public IWindow InfoWindow { private get; set; }
+        public Window InfoWindow { private get; set; }
 
-        public IWindow ProblemsWindow { private get; set; }
+        public Window ProblemsWindow { private get; set; }
 
         Form form;
         GUIStyle valueStyle;
@@ -145,7 +145,7 @@ namespace KRPC.UI
             Controls.FlexibleSpace (buttons);
         }
 
-        static void Toggle (IWindow window)
+        static void Toggle (Window window)
         {
             window.Visible = !window.Visible;
         }

@@ -12,13 +12,56 @@ namespace KRPC.UI
     /// </summary>
     static class ComboList
     {
-        // The background of the option under the mouse, and the text colors of the options
+        // The background of the option under the mouse
         static readonly Color hoverBackground = new Color (0.5f, 0.5f, 0.5f, 0.4f);
-        static readonly Color hoverTextColor = Color.white;
-        static readonly Color normalTextColor = new Color (0.8f, 0.8f, 0.8f);
 
+        static Texture2D listTexture;
         static GameObject blocker;
         static Button openedBy;
+
+        /// <summary>
+        /// The style of the list: a dark box.
+        /// </summary>
+        internal static GUIStyle ListStyle ()
+        {
+            var style = new GUIStyle (Skin.DefaultSkin.window);
+            style.normal.background = ListTexture ();
+            style.border.top = style.border.bottom;
+            style.padding.top = style.padding.bottom;
+            return style;
+        }
+
+        static Texture2D ListTexture ()
+        {
+            if (listTexture != null)
+                return listTexture;
+            var texture = new Texture2D (16, 16, TextureFormat.RGBA32, false);
+            const int border = 2;
+            texture.wrapMode = TextureWrapMode.Clamp;
+            for (int x = 0; x < texture.width; x++) {
+                for (int y = 0; y < texture.height; y++) {
+                    if (x < border || x > texture.width - border || y < border || y > texture.height - border)
+                        texture.SetPixel (x, y, new Color (0, 0, 0, 0));
+                    else
+                        texture.SetPixel (x, y, new Color (0, 0, 0, 0.9f));
+                }
+            }
+            texture.Apply ();
+            listTexture = texture;
+            return texture;
+        }
+
+        /// <summary>
+        /// The style of an option: gray text, white under the mouse.
+        /// </summary>
+        internal static GUIStyle OptionStyle ()
+        {
+            var style = new GUIStyle (Skin.DefaultSkin.label);
+            style.normal.textColor = new Color (0.8f, 0.8f, 0.8f);
+            style.hover.textColor = Color.white;
+            style.active.textColor = Color.white;
+            return style;
+        }
 
         /// <summary>
         /// Open the list of a combo box's button, or close it if it is open.
@@ -50,10 +93,7 @@ namespace KRPC.UI
             // Over the whole screen, under the list, to catch a click outside it
             blocker = Controls.Object (canvas.transform, "kRPC.ComboList");
             var blockerRect = blocker.GetComponent<RectTransform> ();
-            blockerRect.anchorMin = Vector2.zero;
-            blockerRect.anchorMax = Vector2.one;
-            blockerRect.offsetMin = Vector2.zero;
-            blockerRect.offsetMax = Vector2.zero;
+            Controls.Stretch (blockerRect);
             blocker.AddComponent<Image> ().color = Color.clear;
             blocker.AddComponent<CloseOnClick> ();
 
@@ -85,11 +125,7 @@ namespace KRPC.UI
                 // The button draws no sprite of its own, so the highlight is its graphic
                 option.transition = Selectable.Transition.None;
                 highlight.color = Color.clear;
-                var label = option.GetComponentInChildren<Text> ();
-                label.color = normalTextColor;
-                var hover = option.gameObject.AddComponent<OptionHover> ();
-                hover.Highlight = highlight;
-                hover.Label = label;
+                option.gameObject.AddComponent<OptionHover> ().Highlight = highlight;
             }
         }
 
@@ -105,24 +141,20 @@ namespace KRPC.UI
         }
 
         /// <summary>
-        /// Highlights the option under the mouse.
+        /// Highlights the option under the mouse. The button colors its label.
         /// </summary>
         sealed class OptionHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         {
             internal Image Highlight { get; set; }
 
-            internal Text Label { get; set; }
-
             public void OnPointerEnter (PointerEventData eventData)
             {
                 Highlight.color = hoverBackground;
-                Label.color = hoverTextColor;
             }
 
             public void OnPointerExit (PointerEventData eventData)
             {
                 Highlight.color = Color.clear;
-                Label.color = normalTextColor;
             }
         }
     }

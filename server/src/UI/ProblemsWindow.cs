@@ -56,7 +56,7 @@ namespace KRPC.UI
             var content = Controls.ScrollView (Content, skin.verticalScrollbar, skin.verticalScrollbarThumb, out listSize);
             listContent = (RectTransform)content;
             list = new Section (content, "problems");
-            Controls.Separator (Content, GUILayoutExtensions.SectionSeparatorStyle ());
+            Controls.Separator (Content, Controls.SeparatorStyle ());
             Controls.Label (Content, Model.LogText, labelStyle);
 
             // At the right, as in the game's dialogs

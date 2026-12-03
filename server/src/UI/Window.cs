@@ -16,7 +16,7 @@ namespace KRPC.UI
     /// Sizes are in the canvas's units, which the canvas scales by the UI scale. Positions are
     /// in screen pixels from the top left, as the addon saves them.
     /// </remarks>
-    public abstract class Window : MonoBehaviour, IWindow
+    public abstract class Window : MonoBehaviour
     {
         /// <summary>
         /// The size of the windows' text, before the UI scale.
@@ -106,19 +106,29 @@ namespace KRPC.UI
             get { return Width - Style.padding.horizontal; }
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Raised when the window is shown.
+        /// </summary>
         public event EventHandler OnShow;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Raised when the window is hidden.
+        /// </summary>
         public event EventHandler OnHide;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Raised as the player moves the window.
+        /// </summary>
         public event EventHandler<MovedEventArgs> OnMoved;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Raised once the player stops moving the window.
+        /// </summary>
         public event EventHandler<MovedEventArgs> OnFinishMoving;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Whether the window is shown.
+        /// </summary>
         public bool Visible {
             get { return visible; }
             set {
@@ -145,9 +155,11 @@ namespace KRPC.UI
         /// <summary>
         /// The windows this one opens to the right of, by default.
         /// </summary>
-        internal IList<IWindow> Beside { get; set; }
+        internal IList<Window> Beside { get; set; }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// The position and size of the window on the screen, in pixels from the top left.
+        /// </summary>
         public Rect Position {
             get {
                 if (rect == null)
@@ -188,7 +200,7 @@ namespace KRPC.UI
         {
             if (Beside == null)
                 return null;
-            IWindow rightmost = null;
+            Window rightmost = null;
             for (var i = 0; i < Beside.Count; i++) {
                 var window = Beside [i];
                 if (window.Visible && window.Position.width > 0 &&
