@@ -64,6 +64,7 @@ namespace KRPC.KSA
 
             // The kRPC item in StarMap's Mods menu, kept for the life of the game
             menu.AddModMenuItem ("kRPC", () => (MainWindow ?? (ConsoleWindow)ProblemsWindow)?.SetShown (true));
+            ConsoleWindow.BindGame ();
 
             GameMod mod;
             try {

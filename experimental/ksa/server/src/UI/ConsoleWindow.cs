@@ -18,7 +18,7 @@ namespace KRPC.KSA.UI
     /// </remarks>
     abstract class ConsoleWindow
     {
-        static readonly Action<float> setRowControlWidth = Accessor.StaticSetter<float> (typeof (ConsoleWidgets), "_rowControlWidth");
+        static Action<float> setRowControlWidth;
         readonly string id;
         readonly string title;
         readonly float2 initialSize;
@@ -347,6 +347,19 @@ namespace KRPC.KSA.UI
                 if (unitText != null)
                     unit = Math.Max (unit, ImGui.CalcTextSize (unitText).X + ImGui.GetStyle ().ItemSpacing.X);
             }
+        }
+
+        /// <summary>
+        /// Bind the game members the windows use that the game does not expose. One missing
+        /// from the running game is listed in the Problems window, so this runs before the
+        /// game is checked.
+        /// </summary>
+        internal static void BindGame ()
+        {
+            setRowControlWidth = Accessor.StaticSetter<float> (typeof (ConsoleWidgets), "_rowControlWidth");
+            if (setRowControlWidth == null)
+                GameCompatibility.CannotUse ("ConsoleWidgets._rowControlWidth", "not found",
+                    "the drop-downs of kRPC forms take the game's width");
         }
 
         // Begin a row of a form, with its control at the right of the row. Returns the width
