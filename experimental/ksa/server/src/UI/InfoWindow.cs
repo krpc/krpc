@@ -19,7 +19,7 @@ namespace KRPC.KSA.UI
             this.model = model;
         }
 
-        protected override void DrawWindow (IViewport viewport)
+        protected override void DrawWindow ()
         {
             model.Update ();
             var sections = model.Sections;

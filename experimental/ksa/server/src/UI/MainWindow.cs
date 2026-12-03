@@ -57,7 +57,7 @@ namespace KRPC.KSA.UI
             return viewport.Pos + new float2 (min.X + altitude.X + AltitudeOffset.Y * screen.Y, min.Y);
         }
 
-        protected override void DrawWindow (IViewport viewport)
+        protected override void DrawWindow ()
         {
             model.Update ();
             var file = model.File;

@@ -19,7 +19,7 @@ namespace KRPC.KSA.UI
             this.model = model;
         }
 
-        protected override void DrawWindow (IViewport viewport)
+        protected override void DrawWindow ()
         {
             // The server window offers to read the file again, or to use the defaults
             var readError = model.File.ReadError;

@@ -65,9 +65,6 @@ namespace KRPC.KSA
             // The kRPC item in StarMap's Mods menu, kept for the life of the game
             menu.AddModMenuItem ("kRPC", () => (MainWindow ?? (ConsoleWindow)ProblemsWindow)?.SetShown (true));
 
-            // Before the services load, as the problems window of a failed load needs it too
-            TryPatch ("ImGuiWindow.OnDrawUiConsole", "kRPC windows open at the game's size, with a toolbar and footer", () => ConsoleWindow.Patch (harmony));
-
             GameMod mod;
             try {
                 mod = GameMod.Start (new GameModInfo {
@@ -155,9 +152,8 @@ namespace KRPC.KSA
         internal ProblemsWindow ProblemsWindow { get; private set; }
 
         /// <summary>
-        /// Create the windows, which need the game's UI to be up, and save their visibility,
-        /// position and size when they change. Draw the overlay of the drawing objects, and
-        /// the windows added by clients.
+        /// Draw the overlay of the drawing objects, the windows added by clients, and the kRPC
+        /// windows, with the problems window in front.
         /// </summary>
         [StarMapBeforeGui]
         public void OnBeforeGui (double dt)
@@ -165,10 +161,18 @@ namespace KRPC.KSA
             if (Problems == null)
                 return;
             ProblemsWindow ??= new ProblemsWindow (Problems);
-            if (core == null)
-                return;
-            Utils.Drawables.DrawOverlay ();
-            Utils.Windows.Draw ();
+            if (core != null) {
+                Utils.Drawables.DrawOverlay ();
+                Utils.Windows.Draw ();
+                DrawServerWindows ();
+            }
+            ProblemsWindow.Draw ();
+        }
+
+        // Create the server windows, which need the game's UI to be up, draw them, and save
+        // their visibility, position and size when they change
+        void DrawServerWindows ()
+        {
             var c = core.Configuration;
             if (MainWindow == null) {
                 InfoWindow = new InfoWindow (core.Info, c.InfoWindowVisible, c.InfoWindowPosition);
@@ -180,6 +184,9 @@ namespace KRPC.KSA
                 if (core.Settings.ReadError != null)
                     MainWindow.SetShown (true);
             }
+            MainWindow.Draw ();
+            SettingsWindow.Draw ();
+            InfoWindow.Draw ();
             // Window rectangles are saved once a move or resize has finished
             var moving = ImGui.IsMouseDown (ImGuiMouseButton.Left);
             if (MainWindow.IsShown != c.MainWindowVisible || InfoWindow.IsShown != c.InfoWindowVisible ||

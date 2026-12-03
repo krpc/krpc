@@ -1,14 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
-using System.Reflection.Emit;
 using System.Text;
 using Brutal.ImGuiApi;
 using Brutal.Numerics;
-using HarmonyLib;
 using KSA;
 using Accessor = KRPC.Utils.Accessor;
-using Logger = KRPC.Utils.Logger;
 
 namespace KRPC.KSA.UI
 {
@@ -16,17 +12,24 @@ namespace KRPC.KSA.UI
     /// A window in the game's console style, opened at its saved position and size, or at
     /// its own default size. Its view menu opens on a right click, as on the game's HUD.
     /// </summary>
-    abstract class ConsoleWindow : ImGuiWindow, IStaticWindow
+    /// <remarks>
+    /// We draw the window with the game's console style, as the game's own windows open
+    /// centered and at no less than a large size.
+    /// </remarks>
+    abstract class ConsoleWindow
     {
-        static MethodInfo computeSafeWindowSizeMethod;
-        static MethodInfo computeCenteredWindowPositionMethod;
-        static MethodInfo drawConsoleToolbarMethod;
-        static Func<ImGuiWindow, float2> computeSafeWindowSize;
-        static Func<float2, float2> computeCenteredWindowPosition;
-        static Action<ImGuiWindow> drawConsoleToolbar;
         static readonly Action<float> setRowControlWidth = Accessor.StaticSetter<float> (typeof (ConsoleWidgets), "_rowControlWidth");
-        static Func<float2> windowPos;
-        static Func<float2> windowSize;
+        readonly string id;
+        readonly string title;
+        readonly float2 initialSize;
+        bool show;
+        // The options of the view menu
+        bool detached;
+        bool alwaysOnTop = true;
+        bool autohide;
+        // Whether the window had the focus, and the mouse was over it, in the last frame
+        bool focused;
+        bool hovered;
         readonly Tuple<float, float, float, float> savedRect;
         readonly FitHeight fitHeight;
         // The height of the content when it was last drawn, whether the height of the window
@@ -36,12 +39,11 @@ namespace KRPC.KSA.UI
         bool fittedThisFrame;
         // Whether the player has moved or resized the window, in this game or an earlier one
         bool placed;
-        // The frame the window was last drawn in, whether it opens in this frame, where it was
-        // last placed at its default position, and where to place it as it opens again
+        // The frame the window was last drawn in, whether it opens in this frame, and where it
+        // was last placed at its default position
         int drawnFrame = -2;
         bool opening;
         float2? placedAt;
-        float2? placeAt;
 
         /// <summary>
         /// How the height of a window follows its content.
@@ -84,10 +86,11 @@ namespace KRPC.KSA.UI
         /// </summary>
         protected ConsoleWindow (string title, float2 size, bool show, Tuple<float, float, float, float> rect,
             FitHeight fitHeight = FitHeight.None)
-            : base (size, false, show)
         {
-            SetWindowTitle (title);
-            UseConsoleChrome = true;
+            id = GetType ().FullName;
+            this.title = title;
+            initialSize = size;
+            this.show = show;
             savedRect = rect;
             Rect = rect;
             placed = rect.Item3 > 0;
@@ -96,10 +99,41 @@ namespace KRPC.KSA.UI
         }
 
         /// <summary>
-        /// Whether the window has a footer, which <c>DrawConsoleFooter</c> draws.
+        /// Whether the window is shown.
+        /// </summary>
+        public bool IsShown {
+            get { return show; }
+        }
+
+        /// <summary>
+        /// Show or hide the window.
+        /// </summary>
+        public void SetShown (bool shown)
+        {
+            show = shown;
+        }
+
+        /// <summary>
+        /// Show the window if it is hidden, and hide it if it is shown.
+        /// </summary>
+        public void Toggle ()
+        {
+            show = !show;
+        }
+
+        /// <summary>
+        /// Whether the window has a footer, which <see cref="DrawConsoleFooter"/> draws.
+        /// Without one, the body takes its place.
         /// </summary>
         protected virtual bool HasFooter {
             get { return false; }
+        }
+
+        /// <summary>
+        /// Draw the buttons in the footer.
+        /// </summary>
+        protected virtual void DrawConsoleFooter ()
+        {
         }
 
         /// <summary>
@@ -141,120 +175,96 @@ namespace KRPC.KSA.UI
             get { return placed ? Rect : Tuple.Create (0f, 0f, 0f, 0f); }
         }
 
-        public sealed override void DrawContent (IViewport viewport)
+        /// <summary>
+        /// Draw the window, if it is shown.
+        /// </summary>
+        public void Draw ()
         {
-            // The game's console style records the window it is drawing
-            if (windowPos != null) {
-                var pos = windowPos ();
-                var size = windowSize ();
-                var x = MathF.Round (pos.X);
-                var y = MathF.Round (pos.Y);
-                var width = MathF.Round (size.X);
-                var height = MathF.Round (size.Y);
-                // A new rectangle only on a change, as this runs every frame
-                if (x != Rect.Item1 || y != Rect.Item2 || width != Rect.Item3 || height != Rect.Item4) {
-                    // The player moves or resizes the window with the mouse held. The window
-                    // changes size by itself as it opens and as its height fits its content
-                    var resized = width != Rect.Item3 ||
-                        (height != Rect.Item4 && fitHeight != FitHeight.Always && !fittedThisFrame);
-                    if (!opening && ImGui.IsMouseDown (ImGuiMouseButton.Left) &&
-                        (x != Rect.Item1 || y != Rect.Item2 || resized))
-                        placed = true;
-                    Rect = Tuple.Create (x, y, width, height);
-                }
+            if (!show)
+                return;
+            var size = OpeningSize ();
+            bool placeAgain;
+            var position = OpeningPosition (size, out placeAgain);
+            ImGui.SetNextWindowPos (position, placeAgain ? ImGuiCond.Always : ImGuiCond.Once);
+            FitToContent ();
+            ImGuiWindow.SetNextTopMost (detached, alwaysOnTop);
+            // An autohidden window is translucent until the mouse is over it
+            var translucent = !detached && autohide && !hovered;
+            if (translucent)
+                ImGui.PushStyleVar (ImGuiStyleVar.Alpha, 0.5f);
+            if (ConsoleStyle.BeginWindow (id, title, ReadOnlySpan<char>.Empty, ref show, size,
+                    ImGuiWindowFlags.None, ImGuiCond.FirstUseEver, !detached)) {
+                DrawBegunWindow ();
+            } else {
+                show = false;
+                focused = false;
+                hovered = false;
             }
-            fittedThisFrame = false;
-            DrawWindow (viewport);
+            if (translucent)
+                ImGui.PopStyleVar ();
+        }
+
+        // Draw the window, after it has begun
+        void DrawBegunWindow ()
+        {
+            UpdateRect ();
+            BeginBody ();
+            ConsoleStyle.PushWidgetStyle ();
+            if (focused)
+                Program.IsWindowOpen = true;
+            DrawWindow ();
             // The body is a child window, so the cursor is below the content
             contentHeight = ImGui.GetCursorPosY () - ImGui.GetStyle ().ItemSpacing.Y;
             if (ImGui.BeginPopupContextWindow ("##view")) {
                 DrawViewMenu ();
                 ImGui.EndPopup ();
             }
-        }
-
-        protected abstract void DrawWindow (IViewport viewport);
-
-        /// <summary>
-        /// Open our windows at their saved position and size, or default size, and without the
-        /// toolbar that holds the view menu, or a footer unless they have buttons for it. Fit
-        /// their height to their content.
-        /// </summary>
-        /// <remarks>
-        /// The game opens a console window centered, and at no less than
-        /// <c>ImGuiHelper.LargeResizableScaled</c>. We replace the calls in
-        /// <c>ImGuiWindow.OnDrawUiConsole</c> that compute these and draw the toolbar, body and
-        /// footer, and call the originals for the game's windows. We also place the window and
-        /// set its size constraints just before it begins.
-        /// </remarks>
-        public static void Patch (Harmony harmony)
-        {
-            computeSafeWindowSizeMethod = Addon.Required (typeof (ImGuiWindow), "ComputeSafeWindowSize");
-            computeCenteredWindowPositionMethod = Addon.Required (typeof (ImGuiWindow), "ComputeCenteredWindowPosition");
-            drawConsoleToolbarMethod = Addon.Required (typeof (ImGuiWindow), "DrawConsoleToolbar");
-            var draw = Addon.Required (typeof (ImGuiWindow), "OnDrawUiConsole");
-            computeSafeWindowSize = AccessTools.MethodDelegate<Func<ImGuiWindow, float2>> (computeSafeWindowSizeMethod);
-            computeCenteredWindowPosition = AccessTools.MethodDelegate<Func<float2, float2>> (computeCenteredWindowPositionMethod);
-            drawConsoleToolbar = AccessTools.MethodDelegate<Action<ImGuiWindow>> (drawConsoleToolbarMethod);
-            windowPos = Accessor.StaticGetter<float2> (typeof (ConsoleStyle), "_windowPos");
-            windowSize = Accessor.StaticGetter<float2> (typeof (ConsoleStyle), "_windowSize");
-            if (windowPos == null || windowSize == null) {
-                Logger.WriteLine ("ConsoleStyle window fields not found, kRPC window positions are not saved", Logger.Severity.Error);
-                windowPos = null;
+            ConsoleStyle.PopWidgetStyle ();
+            ConsoleStyle.EndBody ();
+            if (HasFooter) {
+                ConsoleStyle.BeginFooter ();
+                DrawConsoleFooter ();
+                ConsoleStyle.EndFooter ();
             }
-            harmony.Patch (draw, transpiler: new HarmonyMethod (typeof (ConsoleWindow), nameof (Transpiler)));
+            focused = ImGui.IsWindowFocused (ImGuiFocusedFlags.RootAndChildWindows);
+            hovered = ImGui.IsWindowHovered (ImGuiHoveredFlags.RootAndChildWindows | ImGuiHoveredFlags.AllowWhenBlockedByPopup);
+            ConsoleStyle.EndWindow ();
         }
 
-        static IEnumerable<CodeInstruction> Transpiler (IEnumerable<CodeInstruction> instructions)
+        // The options of the game's view menu. A detached window can leave the game's window
+        void DrawViewMenu ()
         {
-            var result = new List<CodeInstruction> ();
-            var computed = false;
-            var centered = false;
-            var toolbar = false;
-            var begin = false;
-            var body = false;
-            var footer = 0;
-            var beginBody = AccessTools.Method (typeof (ConsoleStyle), nameof (ConsoleStyle.BeginBody), Type.EmptyTypes);
-            var beginFooter = AccessTools.Method (typeof (ConsoleStyle), nameof (ConsoleStyle.BeginFooter));
-            var endFooter = AccessTools.Method (typeof (ConsoleStyle), nameof (ConsoleStyle.EndFooter));
-            foreach (var instruction in instructions) {
-                if (instruction.Calls (beginBody)) {
-                    result.Add (new CodeInstruction (OpCodes.Ldarg_0));
-                    instruction.operand = AccessTools.Method (typeof (ConsoleWindow), nameof (BeginBody));
-                    body = true;
-                } else if (instruction.Calls (beginFooter) || instruction.Calls (endFooter)) {
-                    result.Add (new CodeInstruction (OpCodes.Ldarg_0));
-                    instruction.operand = AccessTools.Method (typeof (ConsoleWindow),
-                        instruction.Calls (beginFooter) ? nameof (BeginFooter) : nameof (EndFooter));
-                    footer++;
-                } else if (instruction.operand is MethodInfo method && method.DeclaringType == typeof (ConsoleStyle) &&
-                    method.Name == nameof (ConsoleStyle.BeginWindow)) {
-                    // The arguments of BeginWindow are on the stack, and the call leaves them
-                    result.Add (new CodeInstruction (OpCodes.Ldarg_0));
-                    result.Add (new CodeInstruction (OpCodes.Call, AccessTools.Method (typeof (ConsoleWindow), nameof (BeforeBeginWindow))));
-                    begin = true;
-                } else if (instruction.Calls (drawConsoleToolbarMethod)) {
-                    instruction.opcode = OpCodes.Call;
-                    instruction.operand = AccessTools.Method (typeof (ConsoleWindow), nameof (DrawConsoleToolbar));
-                    toolbar = true;
-                } else if (instruction.Calls (computeSafeWindowSizeMethod)) {
-                    instruction.opcode = OpCodes.Call;
-                    instruction.operand = AccessTools.Method (typeof (ConsoleWindow), nameof (ComputeSafeWindowSize));
-                    computed = true;
-                } else if (instruction.Calls (computeCenteredWindowPositionMethod)) {
-                    // The size is on the stack, and the window is passed after it
-                    result.Add (new CodeInstruction (OpCodes.Ldarg_0));
-                    instruction.operand = AccessTools.Method (typeof (ConsoleWindow), nameof (ComputeWindowPosition));
-                    centered = true;
-                }
-                result.Add (instruction);
-            }
-            if (!computed || !centered || !toolbar || !begin || !body || footer != 2)
-                throw new InvalidOperationException (
-                    "ImGuiWindow.OnDrawUiConsole does not compute its window size and position, draw its toolbar, " +
-                    "or begin its window, body and footer");
-            return result;
+            if (ImGui.MenuItem ("Always on Top", default, alwaysOnTop, detached))
+                alwaysOnTop = !alwaysOnTop;
+            if (Program.AllowMultipleWindows && ImGui.MenuItem ("Detached", default, detached))
+                detached = !detached;
+            if (ImGui.MenuItem ("Autohide", default, autohide, !detached))
+                autohide = !autohide;
         }
+
+        // Record where the window is, and whether the player has placed it
+        void UpdateRect ()
+        {
+            var layout = ConsoleStyle.CurrentLayout;
+            var x = MathF.Round (layout.WindowPos.X);
+            var y = MathF.Round (layout.WindowPos.Y);
+            var width = MathF.Round (layout.WindowSize.X);
+            var height = MathF.Round (layout.WindowSize.Y);
+            // A new rectangle only on a change, as this runs every frame
+            if (x != Rect.Item1 || y != Rect.Item2 || width != Rect.Item3 || height != Rect.Item4) {
+                // The player moves or resizes the window with the mouse held. The window
+                // changes size by itself as it opens and as its height fits its content
+                var resized = width != Rect.Item3 ||
+                    (height != Rect.Item4 && fitHeight != FitHeight.Always && !fittedThisFrame);
+                if (!opening && ImGui.IsMouseDown (ImGuiMouseButton.Left) &&
+                    (x != Rect.Item1 || y != Rect.Item2 || resized))
+                    placed = true;
+                Rect = Tuple.Create (x, y, width, height);
+            }
+            fittedThisFrame = false;
+        }
+
+        protected abstract void DrawWindow ();
 
         /// <summary>
         /// Draw an error, wrapped to the window.
@@ -432,104 +442,67 @@ namespace KRPC.KSA.UI
             return field;
         }
 
-        // Place a window that opens again at its default position, and fit its height to the
-        // content drawn in the last frame
-        static void BeforeBeginWindow (ImGuiWindow window)
+        // The size the window opens at: its saved size, or its default size, within the screen
+        float2 OpeningSize ()
         {
-            if (window is not ConsoleWindow consoleWindow)
-                return;
-            if (consoleWindow.placeAt.HasValue) {
-                ImGui.SetNextWindowPos (consoleWindow.placeAt.Value, ImGuiCond.Always);
-                consoleWindow.placeAt = null;
-            }
-            if (consoleWindow.contentHeight <= 0 || consoleWindow.fitHeight == FitHeight.None || consoleWindow.fitted)
-                return;
-            var height = MathF.Ceiling (consoleWindow.contentHeight + ConsoleStyle.TitlebarHeight + 2 * ConsoleStyle.ContentPaddingPx +
-                (consoleWindow.HasFooter ? ConsoleStyle.FooterHeight : 0));
-            ImGui.SetNextWindowSizeConstraints (new float2 (0, height), new float2 (float.MaxValue, height));
-            consoleWindow.fitted = consoleWindow.fitHeight == FitHeight.Open;
-            consoleWindow.fittedThisFrame = true;
-        }
-
-        // Begin the body of the window, which takes the place of the footer of our windows
-        // without one. The body of a window that fits its content has no scrollbar, as the
-        // content outgrows it for the frame before the window fits it
-        static void BeginBody (ImGuiWindow window)
-        {
-            if (window is not ConsoleWindow consoleWindow) {
-                ConsoleStyle.BeginBody ();
-                return;
-            }
-            var layout = ConsoleStyle.CurrentLayout;
-            var padding = ConsoleStyle.ContentPaddingPx;
-            var flags = consoleWindow.fitHeight == FitHeight.Always ?
-                ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse : ImGuiWindowFlags.None;
-            ConsoleStyle.BeginBody ("ConsoleBody", layout.BodyPos + new float2 (padding, padding),
-                layout.BodySize + new float2 (-2 * padding, (consoleWindow.HasFooter ? 0 : ConsoleStyle.FooterHeight) - 2 * padding), flags);
-        }
-
-        // Our windows have a footer only to hold buttons
-        static void BeginFooter (ImGuiWindow window)
-        {
-            if (window is not ConsoleWindow consoleWindow || consoleWindow.HasFooter)
-                ConsoleStyle.BeginFooter ();
-        }
-
-        static void EndFooter (ImGuiWindow window)
-        {
-            if (window is not ConsoleWindow consoleWindow || consoleWindow.HasFooter)
-                ConsoleStyle.EndFooter ();
-        }
-
-        static void DrawConsoleToolbar (ImGuiWindow window)
-        {
-            if (window is not ConsoleWindow)
-                drawConsoleToolbar (window);
-        }
-
-        static float2 ComputeSafeWindowSize (ImGuiWindow window)
-        {
-            if (window is not ConsoleWindow consoleWindow)
-                return computeSafeWindowSize (window);
-            var rect = consoleWindow.savedRect;
-            var size = rect.Item3 > 0 ? new float2 (rect.Item3, rect.Item4) : consoleWindow._initialSize * ImGuiHelper.InterfaceScale;
+            var size = savedRect.Item3 > 0 ? new float2 (savedRect.Item3, savedRect.Item4) : initialSize * ImGuiHelper.InterfaceScale;
             var screen = ImGui.GetMainViewport ().Size;
             return new float2 (Math.Min (size.X, screen.X - 32), Math.Min (size.Y, screen.Y - 32));
         }
 
-        static float2 ComputeWindowPosition (float2 size, ImGuiWindow window)
+        // The position the window opens at, kept in the game's work area. A window the player
+        // has not moved from its default position is placed again each time it opens, beside
+        // the windows open then
+        float2 OpeningPosition (float2 size, out bool placeAgain)
         {
-            if (window is not ConsoleWindow consoleWindow)
-                return computeCenteredWindowPosition (size);
             var frame = ImGui.GetFrameCount ();
-            var opening = frame != consoleWindow.drawnFrame + 1;
-            consoleWindow.opening = opening;
-            consoleWindow.drawnFrame = frame;
+            opening = frame != drawnFrame + 1;
+            drawnFrame = frame;
             var viewport = ImGui.GetMainViewport ();
             var min = viewport.WorkPos;
-            var saved = consoleWindow.savedRect.Item3 > 0;
+            var saved = savedRect.Item3 > 0;
             float2 position;
-            if (saved)
-                position = new float2 (consoleWindow.savedRect.Item1, consoleWindow.savedRect.Item2);
-            else
-                position = consoleWindow.DefaultPosition (size) ?? computeCenteredWindowPosition (size);
-            // Kept in the game's work area, as the game keeps it each frame after
+            if (saved) {
+                position = new float2 (savedRect.Item1, savedRect.Item2);
+            } else {
+                var center = viewport.Pos + (viewport.Size - size) * 0.5f;
+                position = DefaultPosition (size) ?? center;
+            }
             var max = min + viewport.WorkSize - size;
             position = new float2 (
                 MathF.Round (Math.Clamp (position.X, min.X, Math.Max (min.X, max.X))),
                 MathF.Round (Math.Clamp (position.Y, min.Y, Math.Max (min.Y, max.Y))));
-            // The game places the window only as it first opens. A window the player has not
-            // moved from its default position is placed again each time it opens, beside the
-            // windows open then
-            if (opening && !saved) {
-                var rect = consoleWindow.Rect;
-                var placed = consoleWindow.placedAt;
-                if (!placed.HasValue || (placed.Value.X == rect.Item1 && placed.Value.Y == rect.Item2)) {
-                    consoleWindow.placeAt = position;
-                    consoleWindow.placedAt = position;
-                }
+            placeAgain = false;
+            if (opening && !saved && (!placedAt.HasValue || (placedAt.Value.X == Rect.Item1 && placedAt.Value.Y == Rect.Item2))) {
+                placeAgain = true;
+                placedAt = position;
             }
             return position;
+        }
+
+        // Fit the height of the window to the content drawn in the last frame
+        void FitToContent ()
+        {
+            if (contentHeight <= 0 || fitHeight == FitHeight.None || fitted)
+                return;
+            var height = MathF.Ceiling (contentHeight + ConsoleStyle.TitlebarHeight + 2 * ConsoleStyle.ContentPaddingPx +
+                (HasFooter ? ConsoleStyle.FooterHeight : 0));
+            ImGui.SetNextWindowSizeConstraints (new float2 (0, height), new float2 (float.MaxValue, height));
+            fitted = fitHeight == FitHeight.Open;
+            fittedThisFrame = true;
+        }
+
+        // Begin the body of the window, which takes the place of the footer of a window
+        // without one. The body of a window that fits its content has no scrollbar, as the
+        // content outgrows it for the frame before the window fits it
+        void BeginBody ()
+        {
+            var layout = ConsoleStyle.CurrentLayout;
+            var padding = ConsoleStyle.ContentPaddingPx;
+            var flags = fitHeight == FitHeight.Always ?
+                ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse : ImGuiWindowFlags.None;
+            ConsoleStyle.BeginBody ("ConsoleBody", layout.BodyPos + new float2 (padding, padding),
+                layout.BodySize + new float2 (-2 * padding, (HasFooter ? 0 : ConsoleStyle.FooterHeight) - 2 * padding), flags);
         }
     }
 }

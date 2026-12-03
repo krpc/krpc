@@ -29,7 +29,7 @@ namespace KRPC.KSA.UI
             return viewport.WorkPos + new float2 ((viewport.WorkSize.X - size.X) * 0.5f, viewport.WorkSize.Y * 0.25f);
         }
 
-        protected override void DrawWindow (IViewport viewport)
+        protected override void DrawWindow ()
         {
             // The list fits its problems, and scrolls once taller than half the game's window.
             // Its height follows the problems drawn in the last frame
