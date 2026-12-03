@@ -188,4 +188,4 @@ server sends their updates once the hold ends, so waiting for a stream or an eve
 waits until the hold times out.
 
 While the game is paused, the server keeps running calls and updating streams. The *Pause the
-server when the game pauses* setting stops both until the game resumes.
+server with the game* setting stops both until the game resumes.

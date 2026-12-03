@@ -648,9 +648,12 @@ problem, with the member they are missing.</p>
 reach.</p>
 <p>The kRPC Problems window opens at the main menu, with a category for each service with errors,
 one for the warnings and one for the <a class="reference internal" href="other-mods.html#service-api-other-mods"><span class="std std-ref">mod integrations</span></a> that failed
-to load. Click a category to expand it. The log has the full messages.</p>
+to load. Further categories list the RPCs broken by a missing member, and a game version other
+than the one kRPC was built and tested for. Click a category to expand it. The log has the full
+messages.</p>
 <p>The window’s “Don’t show again” button hides it until the problems change. The “Show problems”
-option in the server window opens it again.</p>
+option in the server window opens it again. A missing <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service disables kRPC, and its
+window cannot be hidden.</p>
 <p><code class="docutils literal notranslate"><span class="pre">krpc-servicedefs</span></code> stops at the first error or warning. Running it on your assembly before a
 release checks the service, see <a class="reference internal" href="clientgen.html#service-api-clientgen"><span class="std std-ref">Generating Service Code for Static Clients</span></a>.</p>
 </section>

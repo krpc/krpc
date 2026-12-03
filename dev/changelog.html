@@ -540,6 +540,14 @@
 <li><p>Keep a server in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> whose protocol is not available, where it became a TCP/IP server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
 <li><p>Add an API for a mod to add a transport, as a protocol the server window offers (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1433">#1433</a>)</p></li>
 <li><p>Keep the connection prompt open when a server other than its client’s stops (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1452">#1452</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Replace the <code class="docutils literal notranslate"><span class="pre">logLevel</span></code> setting in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> with <code class="docutils literal notranslate"><span class="pre">debugLogging</span></code>, which the “Debug logging” option sets</p></li>
+<li><p>Fix a server whose id in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> is not valid stopping the settings from loading</p></li>
+<li><p>Leave out a server with no protocol in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code>, with a warning in the log</p></li>
+<li><p>Name a server with no name in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> “Server N”</p></li>
+<li><p>Use the default for a setting in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> that is not valid, with a warning in the log</p></li>
+<li><p>Start the servers when a game starts, a save loads or a flight reverts, and leave a server stopped by hand stopped across scene changes</p></li>
+<li><p>Keep a server’s start error in the server window across scene changes</p></li>
+<li><p>Accept an IPv6 address for a TCP/IP, WebSockets or HTTP server</p></li>
 </ul>
 </li>
 <li><p>Server windows</p>
@@ -547,6 +555,9 @@
 <li><p>Fix the address showing “Manual” after a server’s protocol changes (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
 <li><p>Show a server whose protocol is not available, or that failed to create, to be removed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
 <li><p>Show the error from starting a server under it, including on auto-start (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
+<li><p>Show the kRPC Problems window when the game is not KSP 1.12.5, the version kRPC is built and tested for</p></li>
+<li><p>Disable only the service that throws an unexpected exception as the services load, in place of disabling kRPC</p></li>
+<li><p>Remove the Problems window’s “Don’t show again” button when kRPC is disabled</p></li>
 </ul>
 </li>
 <li><p>Writing services</p>
@@ -592,9 +603,31 @@
 <li><p>Fix the calls of an update running a second time after sending a response fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1448">#1448</a>)</p></li>
 <li><p>Stop reloading <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> when a window is shown, hidden or moved (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
 <li><p>Keep a server’s saved settings when its edited settings fail to create a server, and show the error under it (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
-<li><p>Log an unknown <code class="docutils literal notranslate"><span class="pre">logLevel</span></code> in the settings file to <code class="docutils literal notranslate"><span class="pre">KSP.log</span></code>, and treat a number there as unknown (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
 <li><p>Keep a <code class="docutils literal notranslate"><span class="pre">%</span></code> in a server setting as written, in place of reading <code class="docutils literal notranslate"><span class="pre">%2F</span></code> back as <code class="docutils literal notranslate"><span class="pre">/</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
 <li><p>Keep the info window and the client activity lights updating when the system clock goes back (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
+<li><p>Server window</p>
+<ul>
+<li><p>Add a “Cancel” button to the edit form</p></li>
+<li><p>Type a manual address in its own row</p></li>
+<li><p>Open a new server’s edit form when you add it, and remove the server if you cancel the form</p></li>
+<li><p>Expand a server’s row when you edit it</p></li>
+<li><p>Clear a server’s errors when you edit it</p></li>
+<li><p>Keep the open edits, the errors and the advanced settings across scene changes</p></li>
+<li><p>Show the error of a setting that is not valid under its field as you type, and disable “Save” until it is fixed</p></li>
+<li><p>Accept only digits in a number setting</p></li>
+<li><p>Rename “Show advanced settings” to “Advanced settings”</p></li>
+<li><p>Rename “Pause the server when the game pauses” to “Pause the server with the game”</p></li>
+<li><p>Show a connection prompt that is still open again after a scene change</p></li>
+<li><p>Close the prompt to disconnect a client once the client leaves</p></li>
+<li><p>Show errors in red</p></li>
+</ul>
+</li>
+<li><p>Info window</p>
+<ul>
+<li><p>Fix a huge read or write rate after a server is removed</p></li>
+<li><p>Show “1 MB” in place of “1024 KB”</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="spacecenter-service">
@@ -610,6 +643,11 @@
 <li><p>Fix <code class="docutils literal notranslate"><span class="pre">Fairing.Jettisoned</span></code> reading true for a ProceduralFairings fairing with its decoupler option off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
 <li><p>Throw when setting a <code class="docutils literal notranslate"><span class="pre">PartField</span></code> in flight that the part menu changes only in the editor, such as a B9PartSwitch subtype (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
 <li><p>Make <code class="docutils literal notranslate"><span class="pre">Fairing.Jettison</span></code> throw for a ProceduralFairings fairing with its decoupler option off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1449">#1449</a>)</p></li>
+</ul>
+</li>
+<li><p>Crew</p>
+<ul>
+<li><p>Make <code class="docutils literal notranslate"><span class="pre">CrewMember.EVA</span></code> throw at once with the reason when the game fails to spawn the kerbal</p></li>
 </ul>
 </li>
 </ul>

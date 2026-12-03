@@ -23,12 +23,23 @@ Server
   * Keep a server in ``settings.cfg`` whose protocol is not available, where it became a TCP/IP server (:issue:`1431`)
   * Add an API for a mod to add a transport, as a protocol the server window offers (:issue:`1433`)
   * Keep the connection prompt open when a server other than its client's stops (:issue:`1452`)
+  * :breaking:`Breaking` Replace the ``logLevel`` setting in ``settings.cfg`` with ``debugLogging``, which the "Debug logging" option sets
+  * Fix a server whose id in ``settings.cfg`` is not valid stopping the settings from loading
+  * Leave out a server with no protocol in ``settings.cfg``, with a warning in the log
+  * Name a server with no name in ``settings.cfg`` "Server N"
+  * Use the default for a setting in ``settings.cfg`` that is not valid, with a warning in the log
+  * Start the servers when a game starts, a save loads or a flight reverts, and leave a server stopped by hand stopped across scene changes
+  * Keep a server's start error in the server window across scene changes
+  * Accept an IPv6 address for a TCP/IP, WebSockets or HTTP server
 
 * Server windows
 
   * Fix the address showing "Manual" after a server's protocol changes (:issue:`1398`)
   * Show a server whose protocol is not available, or that failed to create, to be removed (:issue:`1431`)
   * Show the error from starting a server under it, including on auto-start (:issue:`1431`)
+  * Show the kRPC Problems window when the game is not KSP 1.12.5, the version kRPC is built and tested for
+  * Disable only the service that throws an unexpected exception as the services load, in place of disabling kRPC
+  * Remove the Problems window's "Don't show again" button when kRPC is disabled
 
 * Writing services
 
@@ -71,9 +82,29 @@ Server
 * Fix the calls of an update running a second time after sending a response fails (:issue:`1448`)
 * Stop reloading ``settings.cfg`` when a window is shown, hidden or moved (:issue:`1451`)
 * Keep a server's saved settings when its edited settings fail to create a server, and show the error under it (:issue:`1451`)
-* Log an unknown ``logLevel`` in the settings file to ``KSP.log``, and treat a number there as unknown (:issue:`1451`)
 * Keep a ``%`` in a server setting as written, in place of reading ``%2F`` back as ``/`` (:issue:`1451`)
 * Keep the info window and the client activity lights updating when the system clock goes back (:issue:`1451`)
+* Server window
+
+  * Add a "Cancel" button to the edit form
+  * Type a manual address in its own row
+  * Open a new server's edit form when you add it, and remove the server if you cancel the form
+  * Expand a server's row when you edit it
+  * Clear a server's errors when you edit it
+  * Keep the open edits, the errors and the advanced settings across scene changes
+  * Show the error of a setting that is not valid under its field as you type, and disable "Save" until it is fixed
+  * Accept only digits in a number setting
+  * Rename "Show advanced settings" to "Advanced settings"
+  * Rename "Pause the server when the game pauses" to "Pause the server with the game"
+  * Show a connection prompt that is still open again after a scene change
+  * Close the prompt to disconnect a client once the client leaves
+  * Show errors in red
+
+* Info window
+
+  * Fix a huge read or write rate after a server is removed
+  * Show "1 MB" in place of "1024 KB"
+
 
 
 SpaceCenter service
@@ -89,6 +120,10 @@ SpaceCenter service
   * Fix ``Fairing.Jettisoned`` reading true for a ProceduralFairings fairing with its decoupler option off (:issue:`1436`)
   * Throw when setting a ``PartField`` in flight that the part menu changes only in the editor, such as a B9PartSwitch subtype (:issue:`1436`)
   * Make ``Fairing.Jettison`` throw for a ProceduralFairings fairing with its decoupler option off (:issue:`1449`)
+
+* Crew
+
+  * Make ``CrewMember.EVA`` throw at once with the reason when the game fails to spawn the kerbal
 
 
 
