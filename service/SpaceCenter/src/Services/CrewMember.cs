@@ -286,9 +286,15 @@ namespace KRPC.SpaceCenter.Services
             // Update, as the game's EVA button does
             var spawn = new EVASpawn ();
             DeferredActions.Enqueue (() => {
-                if (part != null && part.vessel != null && part.vessel.loaded)
-                    spawn.Kerbal = FlightEVA.fetch.spawnEVA (crewMember, part, part.airlock, true);
-                spawn.Done = true;
+                try {
+                    if (part != null && part.vessel != null && part.vessel.loaded)
+                        spawn.Kerbal = FlightEVA.fetch.spawnEVA (crewMember, part, part.airlock, true);
+                } catch (Exception exn) {
+                    // Passed to the RPC waiting for the spawn
+                    spawn.Error = exn;
+                } finally {
+                    spawn.Done = true;
+                }
             });
             return WaitForSpawn (spawn, crewMember.name, part.partInfo.title, 0);
         }
@@ -297,6 +303,7 @@ namespace KRPC.SpaceCenter.Services
         {
             public bool Done;
             public KerbalEVA Kerbal;
+            public Exception Error;
         }
 
         static Vessel WaitForSpawn (EVASpawn spawn, string name, string title, int tick)
@@ -306,6 +313,8 @@ namespace KRPC.SpaceCenter.Services
                     throw new InvalidOperationException ("The kerbal failed to leave the vessel");
                 throw new YieldException<Func<Vessel>> (() => WaitForSpawn (spawn, name, title, tick + 1));
             }
+            if (spawn.Error != null)
+                throw new InvalidOperationException ("Failed to send " + name + " on EVA: " + spawn.Error.Message, spawn.Error);
             if (spawn.Kerbal == null)
                 throw new InvalidOperationException (
                     "Failed to send " + name + " on EVA; every hatch out of " + title +

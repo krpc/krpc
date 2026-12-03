@@ -69,3 +69,8 @@
 - Info window
   - Fix a huge read or write rate after a server is removed
   - Show "1 MB" in place of "1024 KB"
+
+## service/SpaceCenter
+
+- Crew
+  - Make `CrewMember.EVA` throw at once with the reason when the game fails to spawn the kerbal
