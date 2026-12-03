@@ -28,9 +28,10 @@ Installation
 
    .. image:: /images/getting-started/server-window.png
 
-3. Click a server's name to show or hide its details: the protocol, the address and the
-   connected clients. Its "Stop" and "Start" buttons stop and start it, and "Stop all servers" and
-   "Start all servers" stop and start them all.
+3. Click a server's name to show or hide its details and buttons. The details are the protocol,
+   the address and the connected clients. "Stop" and "Start" stop and start the server, and "Stop
+   all servers" and "Start all servers" stop and start them all. Drag a server's name to move it
+   up or down the list.
 
 4. The close button in the top right hides the window. The kRPC button in the toolbar shows and
    hides it again, and turns green while a server is running:
@@ -55,7 +56,7 @@ or "Cancel" to drop them:
 4. **Origins**: For WebSockets and HTTP, the web pages on other sites that may connect. See
    :ref:`communication-protocol-websockets-origins` and :doc:`the HTTP guide </http>`.
 
-"Advanced settings" reveals these settings:
+"Settings" in the server window opens a window with these settings:
 
 1. **Auto-start servers**: On by default. Starts the servers when you start a new game or load a
    save.
@@ -68,8 +69,7 @@ or "Cancel" to drop them:
    resumes.
 5. **Debug logging**: Writes more detail to the game's log file, ``KSP.log``.
 
-The other advanced settings control the :ref:`performance of the server
-<server-performance-settings>`.
+The other settings control the :ref:`performance of the server <server-performance-settings>`.
 
 When a service fails to load, for example after another mod updates, or the game is not the
 version kRPC was built for, a window lists the problems.

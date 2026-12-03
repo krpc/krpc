@@ -36,10 +36,11 @@ Choosing a Preset
 .. figure:: /images/getting-started/server-window-advanced.png
    :align: right
 
-   Server window showing the advanced settings.
+   The settings window.
 
-The advanced settings in the server window include a performance preset. Choosing a preset sets the
-:ref:`settings <server-performance-settings-list>` below. Choose "Custom" to edit them.
+"Settings" in the server window opens the settings window, which includes a performance preset.
+Choosing a preset sets the :ref:`settings <server-performance-settings-list>` below. Choose
+"Custom" to edit them.
 
 .. list-table::
    :header-rows: 1

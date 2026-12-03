@@ -15,7 +15,7 @@ namespace KRPC.SpaceCenter
     /// oscillation detector/gate/mitigation values and aerodynamic limits. One instance per
     /// vessel, managed by <see cref="AutoPilotInfoAddon"/>.
     /// </summary>
-    public class AutoPilotInfoWindow : Window
+    public class AutoPilotInfoWindow : ImmediateWindow
     {
         // Panel colors, matched to the stock navball's speed display: the register text and the
         // ENGAGED lamp use the navball's readout green, amber is the caution color.
@@ -37,14 +37,18 @@ namespace KRPC.SpaceCenter
 
         public Guid VesselId { get; set; }
 
+        /// <summary>
+        /// The position of the window among the vessels' windows, which cascade.
+        /// </summary>
+        public int Index { get; set; }
+
         Texture2D lampTexture, registerTexture, tooltipTexture;
-        GUIStyle lampStyle, registerStyle, registerCenterStyle, registerLabelStyle, headerStyle, columnHeadStyle, separatorStyle, tooltipStyle, expandStyle;
+        GUIStyle lampStyle, registerStyle, registerCenterStyle, registerLabelStyle, headerStyle, columnHeadStyle, tooltipStyle, expandStyle,
+            nameStyle;
         Font monoFont;
 
-        // The titles of the collapsed sections, shared by the windows of every vessel
-        static readonly HashSet<string> collapsedSections = new HashSet<string> ();
-        // Whether a section was collapsed or expanded, so the window shrinks to its content
-        bool sectionToggled;
+        // The titles of the expanded sections, shared by the windows of every vessel
+        static readonly HashSet<string> expandedSections = new HashSet<string> { "TARGET", "ATTITUDE ERROR" };
 
         // Description of the row currently under the mouse (or null), and that row's rect, which
         // the tooltip is anchored to, so a row's tooltip always appears in the same place.
@@ -89,10 +93,21 @@ namespace KRPC.SpaceCenter
             return texture;
         }
 
+        protected override float Width {
+            get { return baseWidth; }
+        }
+
+        // On the right of the screen, down a little and in from the edge, clear of the
+        // application launcher at the top right. Each further window cascades down and left
+        protected override Vector2? DefaultPosition (Vector2 size)
+        {
+            var scale = GameSettings.UI_SCALE;
+            return new Vector2 (Screen.width - size.x - 60f * scale - 30f * Index, 80f * scale + 30f * Index);
+        }
+
         protected override void Init ()
         {
-            Title = DisplayName () + " — AutoPilot";
-            Style.fixedWidth = baseWidth;
+            Title = "AutoPilot";
 
             var skin = Skin.DefaultSkin;
 
@@ -143,9 +158,13 @@ namespace KRPC.SpaceCenter
             };
 
             // The expand and collapse arrow of a section header, as in the server window
-            expandStyle = new GUIStyle (skin.button) {
-                margin = new RectOffset (0, 4, 4, 1),
-                padding = new RectOffset (0, 0, 0, 0)
+            expandStyle = GUILayoutExtensions.ExpandStyle ();
+            expandStyle.margin.right = 4;
+
+            // The vessel's name, which wraps
+            nameStyle = new GUIStyle (skin.label) {
+                margin = new RectOffset (0, 0, 0, 2),
+                wordWrap = true
             };
 
             // Sub-header that labels the two stretch columns of a register/lamp row. Centered so it
@@ -158,10 +177,6 @@ namespace KRPC.SpaceCenter
                 stretchWidth = true
             };
 
-            separatorStyle = GUILayoutExtensions.SeparatorStyle (new Color (0f, 0f, 0f, 0.4f));
-            separatorStyle.fixedHeight = 2;
-            separatorStyle.stretchWidth = true;
-            separatorStyle.margin = new RectOffset (2, 2, 3, 3);
 
             // The tooltip keeps the skin's default (proportional) font: it is prose, not a
             // register readout, and the proportional face also visually separates it from the
@@ -214,8 +229,8 @@ namespace KRPC.SpaceCenter
             registerCenterStyle.fontSize = body;
             registerLabelStyle.fontSize = body;
             headerStyle.fontSize = body;
-            expandStyle.fixedWidth = 16f * scale;
-            expandStyle.fixedHeight = 16f * scale;
+            GUILayoutExtensions.ScaleExpandStyle (expandStyle, headerStyle);
+            nameStyle.fontSize = (int) (FontSize * scale);
             columnHeadStyle.fontSize = small;
             tooltipStyle.fontSize = body;
         }
@@ -230,14 +245,8 @@ namespace KRPC.SpaceCenter
         {
             if (needRescale) {
                 float scale = GameSettings.UI_SCALE;
-                Style.fixedWidth = baseWidth * scale;
                 ComputeGrid ();
                 ApplyFontSizes (scale);
-            }
-            if (needRescale || sectionToggled) {
-                // Force the window to shrink back to its content height.
-                Position = new Rect (Position.x, Position.y, Position.width, 0f);
-                sectionToggled = false;
             }
 
             var ap = Services.AutoPilot.GetEngaged (VesselId);
@@ -245,6 +254,7 @@ namespace KRPC.SpaceCenter
 
             activeTooltip = null;
             GUILayout.BeginVertical ();
+            GUILayout.Label (DisplayName (), nameStyle);
 
             // Engagement annunciator lamp: green when engaged and controlling, amber HELD while
             // the engaged auto-pilot is held inert on the launch clamps (PRELAUNCH).
@@ -727,8 +737,7 @@ namespace KRPC.SpaceCenter
         // section is expanded. Clicking the header row toggles the section.
         bool Section (string title)
         {
-            GUILayoutExtensions.Separator (separatorStyle);
-            bool expanded = !collapsedSections.Contains (title);
+            bool expanded = expandedSections.Contains (title);
             var icons = Icons.Instance;
             GUILayout.BeginHorizontal ();
             GUILayout.Label (new GUIContent (expanded ? icons.ButtonCollapse : icons.ButtonExpand), expandStyle);
@@ -737,10 +746,9 @@ namespace KRPC.SpaceCenter
             if (Event.current.type == EventType.MouseDown &&
                 GUILayoutUtility.GetLastRect ().Contains (Event.current.mousePosition)) {
                 if (expanded)
-                    collapsedSections.Add (title);
+                    expandedSections.Remove (title);
                 else
-                    collapsedSections.Remove (title);
-                sectionToggled = true;
+                    expandedSections.Add (title);
                 Event.current.Use ();
             }
             return expanded;
@@ -890,8 +898,9 @@ namespace KRPC.SpaceCenter
             return string.Format (CultureInfo.CurrentCulture, "{0:F1}°", Stable (value, 1));
         }
 
-        public void OnDestroy ()
+        public override void OnDestroy ()
         {
+            base.OnDestroy ();
             if (lampTexture != null)
                 Destroy (lampTexture);
             if (registerTexture != null)

@@ -8,7 +8,7 @@ namespace KRPC.UI
 {
     /// <summary>
     /// The model of the server window: the servers, each with its details, clients, edit form
-    /// and errors, and the advanced settings. A game draws it once per frame, after calling
+    /// and errors, and the server settings. A game draws it once per frame, after calling
     /// <see cref="Update"/>, and calls its methods on a click. The core owns it, so its state
     /// outlives a game's window.
     /// </summary>
@@ -22,8 +22,6 @@ namespace KRPC.UI
         public const string UseDefaultsText = "Use defaults";
         /// <summary>The text of the button that adds a server.</summary>
         public const string AddServerText = "Add server";
-        /// <summary>The heading of the advanced settings.</summary>
-        public const string AdvancedText = "Advanced settings";
         /// <summary>The text of the button that shows or hides the settings window.</summary>
         public const string SettingsText = "Settings";
         /// <summary>The title of the settings window.</summary>
@@ -187,12 +185,7 @@ namespace KRPC.UI
         }
 
         /// <summary>
-        /// Whether the advanced settings are shown.
-        /// </summary>
-        public bool AdvancedExpanded { get; set; }
-
-        /// <summary>
-        /// The advanced settings.
+        /// The server settings.
         /// </summary>
         public SettingsForm Settings { get; private set; }
 

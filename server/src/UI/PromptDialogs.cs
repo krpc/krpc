@@ -1,38 +1,100 @@
 using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
 using UnityEngine;
 
 namespace KRPC.UI
 {
     /// <summary>
-    /// Shows each open prompt as the game's modal popup dialog. The game destroys the dialogs
-    /// at a scene change, and the next scene's view shows the prompts that are still open.
+    /// Shows each open prompt as a window in front of the other windows. The windows go with
+    /// the scene, and the next scene's view shows the prompts that are still open.
     /// </summary>
     sealed class PromptDialogs : MonoBehaviour, IPromptView
     {
-        readonly Dictionary<Prompt, PopupDialog> dialogs = new Dictionary<Prompt, PopupDialog> ();
-        static int count;
+        readonly Dictionary<Prompt, PromptWindow> windows = new Dictionary<Prompt, PromptWindow> ();
 
         public void Open (Prompt prompt)
         {
-            // Each button closes its dialog
-            var buttons = prompt.Answers.Select (answer => new DialogGUIButton (answer.Label, answer.Choose)).ToArray ();
-            var name = "krpc-prompt-" + (count++).ToString (CultureInfo.InvariantCulture);
-            var dialog = new MultiOptionDialog (name, prompt.Message, "kRPC", HighLogic.UISkin, buttons);
-            dialogs [prompt] = PopupDialog.SpawnPopupDialog (
-                new Vector2 (0.5f, 0.5f), new Vector2 (0.5f, 0.5f), dialog, false, HighLogic.UISkin);
+            var window = gameObject.AddComponent<PromptWindow> ();
+            window.Prompt = prompt;
+            windows [prompt] = window;
         }
 
         public void Close (Prompt prompt)
         {
-            PopupDialog dialog;
-            if (!dialogs.TryGetValue (prompt, out dialog))
+            PromptWindow window;
+            if (!windows.TryGetValue (prompt, out window))
                 return;
-            dialogs.Remove (prompt);
-            // A dialog that closed itself, or that a scene change destroyed, reads as null
-            if (dialog != null)
-                Destroy (dialog.gameObject);
+            windows.Remove (prompt);
+            Destroy (window);
+        }
+
+        public void OnDestroy ()
+        {
+            foreach (var window in windows.Values)
+                Destroy (window);
+            windows.Clear ();
+        }
+    }
+
+    /// <summary>
+    /// A prompt's message, with a button for each answer. Answering closes it.
+    /// </summary>
+    sealed class PromptWindow : Window
+    {
+        // The widest the window gets, before the UI scale, past which the message wraps
+        const float maxWidth = 30 * FontSize;
+
+        GUIStyle messageStyle, buttonStyle;
+        float width;
+
+        public Prompt Prompt { private get; set; }
+
+        protected override bool InFront {
+            get { return true; }
+        }
+
+        // As wide as the message or the buttons, up to a limit
+        protected override float Width {
+            get {
+                if (width == 0)
+                    width = FitWidth ();
+                return width;
+            }
+        }
+
+        void CreateStyles ()
+        {
+            if (messageStyle != null)
+                return;
+            messageStyle = Skin.LabelStyle ();
+            buttonStyle = Skin.DialogButtonStyle ();
+        }
+
+        float FitWidth ()
+        {
+            CreateStyles ();
+            var buttons = 0f;
+            var answers = Prompt.Answers;
+            for (var i = 0; i < answers.Count; i++)
+                buttons += buttonStyle.CalcSize (new GUIContent (answers [i].Label)).x + buttonStyle.margin.left;
+            var message = messageStyle.CalcSize (new GUIContent (Prompt.Message)).x;
+            return Mathf.Min (Mathf.Ceil (Mathf.Max (message, buttons)) + Style.padding.horizontal, maxWidth);
+        }
+
+        protected override void Build ()
+        {
+            Title = "kRPC";
+            CreateStyles ();
+            var wrapped = new GUIStyle (messageStyle);
+            wrapped.wordWrap = true;
+            Controls.Label (Content, Prompt.Message, wrapped);
+            // At the right, as in the game's dialogs
+            var buttons = Controls.Row (Content, "buttons").transform;
+            Controls.FlexibleSpace (buttons);
+            var answers = Prompt.Answers;
+            for (var i = 0; i < answers.Count; i++) {
+                var answer = answers [i];
+                Controls.Button (buttons, answer.Label, buttonStyle, answer.Choose);
+            }
         }
     }
 }

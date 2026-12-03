@@ -4,84 +4,56 @@ namespace KRPC.UI
 {
     sealed class InfoWindow : Window
     {
-        const float windowWidth = 300f;
         const float nameWidth = 140f;
-        const float valueWidth = 150f;
         const float indentWidth = 12f;
-        GUIStyle labelStyle, nameLabelStyle, indentedNameLabelStyle, valueLabelStyle, separatorStyle, buttonStyle;
+
+        readonly Bindings bindings = new Bindings ();
 
         /// <summary>
         /// The model, which refreshes the values.
         /// </summary>
         public InfoModel Model { private get; set; }
 
-        protected override void Init ()
+        protected override void Build ()
         {
             Title = InfoModel.TitleText;
 
-            Style.fixedWidth = windowWidth;
+            var labelStyle = Skin.LabelStyle ();
 
-            var skin = Skin.DefaultSkin;
+            var nameStyle = new GUIStyle (labelStyle);
+            nameStyle.fixedWidth = nameWidth;
+            nameStyle.stretchWidth = false;
 
-            labelStyle = new GUIStyle (skin.label);
-            labelStyle.margin = new RectOffset (0, 0, 0, 0);
+            var indentedNameStyle = new GUIStyle (nameStyle);
+            indentedNameStyle.padding.left += (int)indentWidth;
 
-            nameLabelStyle = new GUIStyle (skin.label);
-            nameLabelStyle.margin = new RectOffset (0, 0, 0, 0);
-            nameLabelStyle.fixedWidth = nameWidth;
+            var valueStyle = new GUIStyle (labelStyle);
+            valueStyle.stretchWidth = true;
 
-            indentedNameLabelStyle = new GUIStyle (nameLabelStyle);
-            indentedNameLabelStyle.padding.left += (int)indentWidth;
+            var separatorStyle = GUILayoutExtensions.SectionSeparatorStyle ();
 
-            valueLabelStyle = new GUIStyle (skin.label);
-            valueLabelStyle.margin = new RectOffset (0, 0, 0, 0);
-            valueLabelStyle.fixedWidth = valueWidth;
-
-            separatorStyle = GUILayoutExtensions.SectionSeparatorStyle ();
-
-            buttonStyle = new GUIStyle (skin.button);
-            buttonStyle.margin = new RectOffset (0, 0, 0, 0);
-        }
-
-        protected override void Draw (bool needRescale)
-        {
-            if (needRescale) {
-                int scaledFontSize = Style.fontSize;
-                Style.fixedWidth = windowWidth * GameSettings.UI_SCALE;
-                labelStyle.fontSize = scaledFontSize;
-                nameLabelStyle.fontSize = scaledFontSize;
-                nameLabelStyle.fixedWidth = nameWidth * GameSettings.UI_SCALE;
-                indentedNameLabelStyle.fontSize = scaledFontSize;
-                indentedNameLabelStyle.fixedWidth = nameWidth * GameSettings.UI_SCALE;
-                indentedNameLabelStyle.padding.left = nameLabelStyle.padding.left + (int)(indentWidth * GameSettings.UI_SCALE);
-                valueLabelStyle.fontSize = scaledFontSize;
-                valueLabelStyle.fixedWidth = valueWidth * GameSettings.UI_SCALE;
-                buttonStyle.fontSize = scaledFontSize;
-                ResetHeight ();
-            }
-
-            Model.Update ();
-            GUILayout.BeginVertical ();
             var sections = Model.Sections;
             for (var i = 0; i < sections.Count; i++) {
                 var section = sections [i];
-                GUILayout.Label (section.Heading, labelStyle);
+                Controls.Label (Content, section.Heading, labelStyle);
                 var rows = section.Rows;
                 for (var j = 0; j < rows.Count; j++) {
                     var row = rows [j];
-                    GUILayout.BeginHorizontal ();
-                    GUILayout.Label (row.Label, row.Indented ? indentedNameLabelStyle : nameLabelStyle);
-                    GUILayout.Label (row.Value, valueLabelStyle);
-                    GUILayout.EndHorizontal ();
+                    var line = Controls.Row (Content, "row").transform;
+                    Controls.Label (line, row.Label, row.Indented ? indentedNameStyle : nameStyle);
+                    bindings.Text (Controls.Label (line, row.Value, valueStyle), () => row.Value);
                 }
-                GUILayoutExtensions.Separator (separatorStyle);
+                Controls.Separator (Content, separatorStyle);
             }
 
-            if (GUILayout.Button (InfoModel.ClearText, buttonStyle))
-                Model.Clear ();
+            var buttons = Controls.Row (Content, "buttons").transform;
+            Controls.Button (buttons, InfoModel.ClearText, Skin.ButtonStyle (), Model.Clear);
+        }
 
-            GUILayout.EndVertical ();
-            GUI.DragWindow ();
+        protected override void Refresh ()
+        {
+            Model.Update ();
+            bindings.Update ();
         }
     }
 }

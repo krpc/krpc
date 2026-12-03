@@ -7,7 +7,7 @@ using KRPC.Settings;
 namespace KRPC.UI
 {
     /// <summary>
-    /// The advanced settings of the server window. Each change that is valid is applied and
+    /// The server settings, of the settings window. Each change that is valid is applied and
     /// saved at once.
     /// </summary>
     public sealed class SettingsForm

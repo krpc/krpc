@@ -25,11 +25,10 @@
   - Open a new server's edit form when you add it, and remove the server if you cancel the form
   - Expand a server's row when you edit it
   - Clear a server's errors when you edit it
-  - Keep the open edits, the errors and the advanced settings across scene changes
+  - Keep the open edits and the errors across scene changes
   - Show the error of a setting that is not valid under its field as you type, and disable "Save"
     until it is fixed
   - Accept only digits in a number setting
-  - Rename "Show advanced settings" to "Advanced settings"
   - Rename "Pause the server when the game pauses" to "Pause the server with the game"
   - Show a connection prompt that is still open again after a scene change
   - Close the prompt to disconnect a client once the client leaves
