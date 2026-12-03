@@ -5,7 +5,7 @@
     tested for
   - Disable only the service that throws an unexpected exception as the services load, in place
     of disabling kRPC
-  - Remove the Problems window's "Don't show again" button when kRPC is disabled
+  - Remove the Problems window's "Hide" button when kRPC is disabled
 
 - Servers and settings
   - **Breaking:** Replace the `logLevel` setting in `settings.cfg` with `debugLogging`, which the
@@ -25,11 +25,10 @@
   - Open a new server's edit form when you add it, and remove the server if you cancel the form
   - Expand a server's row when you edit it
   - Clear a server's errors when you edit it
-  - Keep the open edits, the errors and the advanced settings across scene changes
+  - Keep the open edits and the errors across scene changes
   - Show the error of a setting that is not valid under its field as you type, and disable "Save"
     until it is fixed
   - Accept only digits in a number setting
-  - Rename "Show advanced settings" to "Advanced settings"
   - Rename "Pause the server when the game pauses" to "Pause the server with the game"
   - Show a connection prompt that is still open again after a scene change
   - Close the prompt to disconnect a client once the client leaves
@@ -44,7 +43,7 @@
 - Mod
   - Replace the game version pop-up with the kRPC Problems window, which also lists services that
     failed to load, and shows again when the problems change
-  - Add "Show problems" to the server window
+  - Add "Problems" to the server window
   - Show the Problems window when kRPC cannot load its services, in place of failing to start
   - Disable only the service that throws an unexpected exception as the services load, in place
     of disabling kRPC
@@ -55,7 +54,6 @@
 - Server window
   - Show the version of kRPC in the window title
   - Label a server's address
-  - Move "Show info" out of "Advanced settings"
   - Open a new server's edit form when you add it, and remove the server if you cancel the form
   - Show the unit of a number setting after its field
   - Show the error of a setting that is not valid under its field as you type, and disable "Save"

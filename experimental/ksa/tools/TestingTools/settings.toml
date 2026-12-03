@@ -1,5 +1,5 @@
-# kRPC for KSA server settings for the tests, which install.py --testing installs. The
-# server window opens at the lower left, clear of the game's windows and those the tests open.
+# kRPC for KSA server settings for the tests, which install.py --testing installs. The windows
+# open at their default position and size.
 
 auto_start = true
 auto_accept_connections = true
@@ -17,9 +17,11 @@ verbose_errors = true
 debug_logging = false
 main_window_visible = true
 info_window_visible = false
+settings_window_visible = false
 # Window (x, y, width, height) in pixels, with a zero width for the default
-main_window_rect = [400, 825, 400, 590]
+main_window_rect = [0, 0, 0, 0]
 info_window_rect = [0, 0, 0, 0]
+settings_window_rect = [0, 0, 0, 0]
 
 [[servers]]
 name = "TCP/IP Server"

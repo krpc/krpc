@@ -28,6 +28,7 @@ namespace KRPC
 
         ApplicationLauncherButton applauncherButton;
         MainWindow mainWindow;
+        SettingsWindow settingsWindow;
         InfoWindow infoWindow;
         ProblemsWindow problemsWindow;
         PromptDialogs promptDialogs;
@@ -64,19 +65,25 @@ namespace KRPC
         {
             var settings = core.Configuration;
 
-            // Layout extensions
-            GUILayoutExtensions.Init (gameObject);
+            gameObject.AddComponent<SkinCapture> ();
 
             // The prompts, which show again in each scene until answered
             promptDialogs = gameObject.AddComponent<PromptDialogs> ();
             core.Prompts.View = promptDialogs;
+
+            // Settings window
+            settingsWindow = gameObject.AddComponent<SettingsWindow> ();
+            settingsWindow.Model = core.ServerWindow;
+            settingsWindow.Closable = true;
+            settingsWindow.Visible = settings.SettingsWindowVisible;
+            settingsWindow.Restore (settings.SettingsWindowPosition);
 
             // Info window
             infoWindow = gameObject.AddComponent<InfoWindow> ();
             infoWindow.Model = core.Info;
             infoWindow.Closable = true;
             infoWindow.Visible = settings.InfoWindowVisible;
-            infoWindow.Position = settings.InfoWindowPosition.ToRect ();
+            infoWindow.Restore (settings.InfoWindowPosition);
 
             // Service problems window, opened from the main window
             problemsWindow = gameObject.AddComponent<ProblemsWindow> ();
@@ -87,10 +94,15 @@ namespace KRPC
             mainWindow = gameObject.AddComponent<MainWindow> ();
             // Open while the settings file cannot be read, to ask the player what to do
             mainWindow.Visible = settings.MainWindowVisible || core.Settings.ReadError != null;
-            mainWindow.Position = settings.MainWindowPosition.ToRect ();
+            mainWindow.Restore (settings.MainWindowPosition);
             mainWindow.Model = core.ServerWindow;
+            mainWindow.SettingsWindow = settingsWindow;
             mainWindow.InfoWindow = infoWindow;
             mainWindow.ProblemsWindow = problemsWindow;
+
+            // The settings and info windows open beside the windows open then
+            settingsWindow.Beside = new Window [] { mainWindow, infoWindow };
+            infoWindow.Beside = new Window [] { mainWindow, settingsWindow };
 
             InitEvents ();
 
@@ -131,6 +143,9 @@ namespace KRPC
             PersistWindow (mainWindow,
                 visible => settings.MainWindowVisible = visible,
                 position => settings.MainWindowPosition = position);
+            PersistWindow (settingsWindow,
+                visible => settings.SettingsWindowVisible = visible,
+                position => settings.SettingsWindowPosition = position);
             PersistWindow (infoWindow,
                 visible => settings.InfoWindowVisible = visible,
                 position => settings.InfoWindowPosition = position);
@@ -315,7 +330,6 @@ namespace KRPC
             GameEvents.onGUIApplicationLauncherDestroyed.Remove (OnGUIApplicationLauncherDestroyed);
             Destroy (mainWindow);
             Destroy (promptDialogs);
-            GUILayoutExtensions.Destroy ();
         }
 
         /// <summary>
@@ -326,14 +340,6 @@ namespace KRPC
             if (core == null)
                 return;
             core.Dispose ();
-        }
-
-        /// <summary>
-        /// Hide an open combo box on a click outside it.
-        /// </summary>
-        public void OnGUI ()
-        {
-            GUILayoutExtensions.OnGUI ();
         }
 
         // Tells when the vessel count, or in an editor the part count, has settled

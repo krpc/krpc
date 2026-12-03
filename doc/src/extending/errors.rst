@@ -51,8 +51,8 @@ to load. Further categories list the RPCs broken by a missing member, and a game
 than the one kRPC was built and tested for. Click a category to expand it. The log has the full
 messages.
 
-The window's "Don't show again" button hides it until the problems change. The "Show problems"
-option in the server window opens it again. A missing ``KRPC`` service disables kRPC, and its
+The window's "Hide" button hides it until the problems change. The "Problems" option in the
+server window opens it again. A missing ``KRPC`` service disables kRPC, and its
 window cannot be hidden.
 
 ``krpc-servicedefs`` stops at the first error or warning. Running it on your assembly before a

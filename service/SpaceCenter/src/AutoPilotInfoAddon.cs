@@ -30,15 +30,7 @@ namespace KRPC.SpaceCenter
                 var window = gameObject.AddComponent<AutoPilotInfoWindow> ();
                 window.VesselId = vessel.id;
                 window.Closable = true;
-                // Open on the right of the screen, down a little and in from the edge, so the window
-                // clears the application-launcher toolbar (top-right) and does not cover the server
-                // window's default top-left position. Subsequent windows cascade down and left. The
-                // rendered width is the base width scaled by the UI scale, so anchor with that.
-                float scale = GameSettings.UI_SCALE;
-                float width = 250f * scale;
-                float x = Screen.width - width - 60f * scale - 30f * index;
-                float y = 80f * scale + 30f * index;
-                window.Position = new Rect (x, y, 250f, 0f);
+                window.Index = index;
                 // Closing the window (via its close button) also clears the flag.
                 window.OnHide += (s, e) => Services.AutoPilot.DisableInfoUI (vessel.id);
                 window.Visible = true;

@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using Brutal.ImGuiApi;
+using Brutal.Numerics;
 using KRPC.UI;
 using KSA;
 
@@ -12,6 +15,7 @@ namespace KRPC.KSA.UI
     {
         readonly string message;
         readonly PopupButton<PromptPopup> [] buttons;
+        const float MaxWidth = 500;
 
         /// <summary>
         /// Open the popup. The first answer is the primary one.
@@ -25,7 +29,7 @@ namespace KRPC.KSA.UI
 
         protected override void OnDrawUi ()
         {
-            if (!BeginConsoleModal (WindowId, "kRPC", DEFAULT_SIZE_UV))
+            if (!BeginConsoleModalSized (WindowId, "kRPC", Size ()))
                 return;
             ConsoleStyle.BeginBody ();
             ConsoleStyle.PushWidgetStyle ();
@@ -33,6 +37,20 @@ namespace KRPC.KSA.UI
             EndConsoleBody ();
             DrawConsoleButtonRow (this, buttons);
             EndConsoleModal ();
+        }
+
+        // As wide as the message or the buttons, up to a limit past which the message wraps.
+        // The game grows the height to fit the message, from a single line
+        float2 Size ()
+        {
+            var padding = ConsoleStyle.ContentPaddingPx;
+            var buttonsWidth = ImGui.GetStyle ().ItemSpacing.X * (buttons.Length - 1) + 2 * ConsoleStyle.FooterHorizontalPaddingPx;
+            for (var i = 0; i < buttons.Length; i++)
+                buttonsWidth += buttons [i].ConsoleWidth;
+            var width = Math.Max (ImGui.CalcTextSize (message).X + 2 * padding, buttonsWidth);
+            width = Math.Min (width, MaxWidth * ImGuiHelper.InterfaceScale);
+            var height = ConsoleStyle.TitlebarHeight + ConsoleStyle.FooterHeight + 2 * padding + ImGui.GetTextLineHeight ();
+            return new float2 (MathF.Ceiling (width), MathF.Ceiling (height));
         }
 
         /// <summary>

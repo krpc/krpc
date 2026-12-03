@@ -64,6 +64,12 @@ namespace KRPC
         /// after <see cref="Patch"/>.
         /// </summary>
         public IEnumerable<KeyValuePair<string, string>> FailedPatches { get; set; } = new KeyValuePair<string, string> [0];
+
+        /// <summary>
+        /// The game code that kRPC cannot use and that no RPC needs, such as a game patch that
+        /// failed to apply, each with what the player loses. Read after <see cref="Patch"/>.
+        /// </summary>
+        public IEnumerable<KeyValuePair<string, string>> UnusableGameCode { get; set; } = new KeyValuePair<string, string> [0];
     }
 
     /// <summary>
@@ -116,7 +122,7 @@ namespace KRPC
                     ServiceProblems.StartFailed (exn);
                 }
             }
-            ServiceProblems.CheckGame (info.Game, info.RunningVersion, info.BuiltForVersion, info.FailedPatches);
+            ServiceProblems.CheckGame (info.Game, info.RunningVersion, info.BuiltForVersion, info.FailedPatches, info.UnusableGameCode);
             return new GameMod (core, new ProblemsModel (core == null ? null : core.Settings, info.LogPath));
         }
     }

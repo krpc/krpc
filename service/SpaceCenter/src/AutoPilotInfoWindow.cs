@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using KRPC.UI;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace KRPC.SpaceCenter
 {
@@ -15,6 +17,10 @@ namespace KRPC.SpaceCenter
     /// oscillation detector/gate/mitigation values and aerodynamic limits. One instance per
     /// vessel, managed by <see cref="AutoPilotInfoAddon"/>.
     /// </summary>
+    /// <remarks>
+    /// The draw methods run each frame in the same order. The first run after the expanded
+    /// sections change builds the cells, and each later run updates the cells in that order.
+    /// </remarks>
     public class AutoPilotInfoWindow : Window
     {
         // Panel colors, matched to the stock navball's speed display: the register text and the
@@ -27,197 +33,160 @@ namespace KRPC.SpaceCenter
         // Text color of an unlit status lamp (and of a data lamp that is not live): faint gray
         // "engraved" text on the dark lamp background.
         static readonly Color engravedGrey = new Color (0.55f, 0.55f, 0.55f);
+        // The tooltip's outline and fill, darker than the registers so it reads as a layer
+        // above them
+        static readonly Color tooltipBorder = new Color (0.55f, 0.55f, 0.55f);
+        static readonly Color tooltipBackground = new Color (0.10f, 0.10f, 0.12f);
 
         const float baseWidth = 250f;
 
-        // Unscaled point sizes of the panel's monospace font: body text (registers, lamps, labels)
-        // and the slightly smaller sub-labels (column headers).
+        // Point sizes of the panel's monospace font: body text (registers, lamps, labels) and
+        // the slightly smaller sub-labels (column headers).
         const int BodyFontSize = 12;
         const int SmallFontSize = 10;
 
+        // The space between the cells of a row, and at its ends
+        const float cellSpacing = 2f;
+        // The space above and below the cells of a row, and of a row of column headers
+        const float cellMargin = 1f;
+        const float headerMargin = 3f;
+        // The width of a section's expand arrow, and the space after it
+        const float arrowWidth = 16f;
+        const float arrowSpacing = 4f;
+
         public Guid VesselId { get; set; }
 
-        Texture2D lampTexture, registerTexture, tooltipTexture;
-        GUIStyle lampStyle, registerStyle, registerCenterStyle, registerLabelStyle, headerStyle, columnHeadStyle, separatorStyle, tooltipStyle, expandStyle;
+        /// <summary>
+        /// The position of the window among the vessels' windows, which cascade.
+        /// </summary>
+        public int Index { get; set; }
+
+        /// <summary>
+        /// How a cell draws its text: font, size, weight, alignment, padding and whether it
+        /// wraps.
+        /// </summary>
+        sealed class CellStyle
+        {
+            public Font Font;
+            public int FontSize;
+            public FontStyle FontStyle;
+            public TextAnchor Alignment;
+            public RectOffset Padding;
+            public bool Wrap;
+        }
+
+        /// <summary>
+        /// A cell built by a draw method, kept to be updated on the later runs.
+        /// </summary>
+        sealed class Cell
+        {
+            public Image Background;
+            public Text Label;
+            public RawImage Icon;
+        }
+
+        CellStyle lampStyle, registerStyle, registerCenterStyle, rowLabelStyle, headerStyle, columnHeadStyle, nameStyle;
+        Color labelColor;
         Font monoFont;
+        // The width of one of the panel's four columns
+        float column;
 
-        // The titles of the collapsed sections, shared by the windows of every vessel
-        static readonly HashSet<string> collapsedSections = new HashSet<string> ();
-        // Whether a section was collapsed or expanded, so the window shrinks to its content
-        bool sectionToggled;
+        // The titles of the expanded sections, shared by the windows of every vessel
+        static readonly HashSet<string> expandedSections = new HashSet<string> { "TARGET", "ATTITUDE ERROR" };
+        static readonly string [] sections = {
+            "TARGET", "ATTITUDE ERROR", "PID GAIN", "OSCILLATION", "GATES", "MITIGATIONS", "AERODYNAMICS"
+        };
 
-        // Description of the row currently under the mouse (or null), and that row's rect, which
-        // the tooltip is anchored to, so a row's tooltip always appears in the same place.
-        // Captured by RowTooltip as the rows are drawn each Repaint pass and rendered by
-        // DrawTooltip at the end of the pass, so the tooltip box draws on top of the panel.
-        string activeTooltip;
-        Rect activeTooltipRow;
+        Transform panel;
+        // The expanded sections the panel was built for, one bit per section
+        int builtFor = -1;
+        bool building;
+        readonly List<Cell> cells = new List<Cell> ();
+        int nextCell;
+        Transform row;
+        Transform lastRow;
 
-        // The panel body is a grid of 4 equal-width columns filling the window. Every cell is
-        // fixed to a whole number of columns (spanOptions [n] sizes an n-column cell), so cells
-        // line up vertically across rows however many cells each row has: a per-axis row is
-        // label + 3 values, a PCH/YAW+RLL group row is label + a 2-column cell + 1, and the
-        // engagement lamp spans all 4. The widths are fixed because IMGUI distributes surplus
-        // width in proportion to each cell's content-derived size, which would let wider text
-        // steal width and break the vertical alignment. Rebuilt by ComputeGrid on rescale.
-        GUILayoutOption[][] spanOptions;
+        RectTransform tooltip;
+        Text tooltipText;
+        Transform tooltipRow;
 
-        // The horizontal gap IMGUI leaves between adjacent cells and at the row edges: the cells'
-        // 2px side margins, adjacent margins collapsing to the larger of the two. Unscaled, like
-        // the style margins it mirrors.
-        const float cellSpacing = 2f;
-
-        static Texture2D FlatTexture (Color color)
-        {
-            var texture = new Texture2D (1, 1);
-            texture.SetPixel (0, 0, color);
-            texture.Apply ();
-            return texture;
+        protected override float Width {
+            get { return baseWidth; }
         }
 
-        // A 3x3 texture with a 1px border color around a fill color. Drawn with a style whose
-        // border is 1px, the edge pixels become a crisp 1px outline at any box size (point
-        // filtering stops the border bleeding into the fill when stretched).
-        static Texture2D BorderedTexture (Color border, Color fill)
+        // On the right of the screen, down a little and in from the edge, clear of the
+        // application launcher at the top right. Each further window cascades down and left
+        protected override Vector2? DefaultPosition (Vector2 size)
         {
-            var texture = new Texture2D (3, 3);
-            for (int x = 0; x < 3; x++)
-                for (int y = 0; y < 3; y++)
-                    texture.SetPixel (x, y, x == 1 && y == 1 ? fill : border);
-            texture.filterMode = FilterMode.Point;
-            texture.Apply ();
-            return texture;
+            var scale = CanvasScale;
+            return new Vector2 (Screen.width - size.x - 60f * scale - 30f * Index, 80f * scale + 30f * Index);
         }
 
-        protected override void Init ()
+        static CellStyle CellStyleOf (Font font, int size, FontStyle fontStyle, TextAnchor alignment, RectOffset padding)
         {
-            Title = DisplayName () + " — AutoPilot";
-            Style.fixedWidth = baseWidth;
+            return new CellStyle {
+                Font = font, FontSize = size, FontStyle = fontStyle, Alignment = alignment, Padding = padding
+            };
+        }
 
+        protected override void Build ()
+        {
+            Title = "AutoPilot";
             var skin = Skin.DefaultSkin;
+            labelColor = skin.label.normal.textColor;
 
-            lampTexture = FlatTexture (Color.white);
-            registerTexture = FlatTexture (registerBackground);
-            // Darker than the registers so the floating tooltip reads as a layer above them,
-            // with a gray outline to separate it from whatever it overlaps.
-            tooltipTexture = BorderedTexture (new Color (0.55f, 0.55f, 0.55f), new Color (0.10f, 0.10f, 0.12f));
-
-            lampStyle = new GUIStyle (skin.box) {
-                alignment = TextAnchor.MiddleCenter,
-                fontStyle = FontStyle.Bold,
-                margin = new RectOffset (2, 2, 1, 1),
-                padding = new RectOffset (4, 4, 4, 4),
-                stretchWidth = true
-            };
-            lampStyle.normal.background = lampTexture;
-
-            registerStyle = new GUIStyle (skin.label) {
-                alignment = TextAnchor.MiddleRight,
-                fontStyle = FontStyle.Bold,
-                margin = new RectOffset (2, 2, 1, 1),
-                padding = new RectOffset (6, 6, 4, 4),
-                stretchWidth = true
-            };
-            registerStyle.normal.background = registerTexture;
-            // Registers carry data, and the lamps carry status, so the registers read in plain
-            // white.
-            registerStyle.normal.textColor = Color.white;
-
-            // Center-aligned register, for cells whose content reads better centered than
-            // right-aligned (the resolved tool name, the percentage readouts).
-            registerCenterStyle = new GUIStyle (registerStyle) {
-                alignment = TextAnchor.MiddleCenter
-            };
-
-            registerLabelStyle = new GUIStyle (skin.label) {
-                alignment = TextAnchor.MiddleLeft,
-                margin = new RectOffset (2, 0, 1, 1),
-                padding = new RectOffset (2, 2, 2, 2),
-                // fixedWidth (one grid column) is set by ComputeGrid.
-                wordWrap = false
-            };
-
-            headerStyle = new GUIStyle (skin.label) {
-                fontStyle = FontStyle.Bold,
-                margin = new RectOffset (0, 0, 4, 1)
-            };
-
-            // The expand and collapse arrow of a section header, as in the server window
-            expandStyle = new GUIStyle (skin.button) {
-                margin = new RectOffset (0, 4, 4, 1),
-                padding = new RectOffset (0, 0, 0, 0)
-            };
-
-            // Sub-header that labels the two stretch columns of a register/lamp row. Centered so it
-            // reads cleanly over both the right-aligned numeric registers and the centered lamps.
-            columnHeadStyle = new GUIStyle (skin.label) {
-                alignment = TextAnchor.MiddleCenter,
-                fontStyle = FontStyle.Bold,
-                margin = new RectOffset (2, 2, 3, 3),
-                padding = new RectOffset (4, 4, 0, 0),
-                stretchWidth = true
-            };
-
-            separatorStyle = GUILayoutExtensions.SeparatorStyle (new Color (0f, 0f, 0f, 0.4f));
-            separatorStyle.fixedHeight = 2;
-            separatorStyle.stretchWidth = true;
-            separatorStyle.margin = new RectOffset (2, 2, 3, 3);
-
-            // The tooltip keeps the skin's default (proportional) font: it is prose, not a
-            // register readout, and the proportional face also visually separates it from the
-            // panel it floats over.
-            tooltipStyle = new GUIStyle (skin.label) {
-                wordWrap = true,
-                border = new RectOffset (1, 1, 1, 1),
-                padding = new RectOffset (6, 6, 4, 4)
-            };
-            tooltipStyle.normal.background = tooltipTexture;
-            tooltipStyle.normal.textColor = Color.white;
-
-            ComputeGrid ();
-
-            // Use a fixed-width (monospace) font across the whole panel so the digital readouts
-            // and columns line up. Several common OS monospace fonts are listed so it resolves on
-            // both Windows and Linux. The title bar is unaffected: it is drawn with the window
-            // Style, which keeps the stock font.
+            // A fixed-width (monospace) font across the panel lines up the digital readouts and
+            // columns. The names cover Windows and Linux. The title keeps the stock font.
             monoFont = Font.CreateDynamicFontFromOSFont (
-                new[] { "Consolas", "Courier New", "DejaVu Sans Mono", "Liberation Mono", "monospace" },
-                (int) (BodyFontSize * GameSettings.UI_SCALE));
-            foreach (var style in new[] {
-                lampStyle, registerStyle, registerCenterStyle, registerLabelStyle, headerStyle,
-                columnHeadStyle })
-                style.font = monoFont;
-            ApplyFontSizes (GameSettings.UI_SCALE);
+                new [] { "Consolas", "Courier New", "DejaVu Sans Mono", "Liberation Mono", "monospace" }, BodyFontSize);
+            lampStyle = CellStyleOf (monoFont, BodyFontSize, FontStyle.Bold, TextAnchor.MiddleCenter, new RectOffset (4, 4, 4, 4));
+            // Registers carry data, and the lamps carry status, so the registers read in plain
+            // white
+            registerStyle = CellStyleOf (monoFont, BodyFontSize, FontStyle.Bold, TextAnchor.MiddleRight, new RectOffset (6, 6, 4, 4));
+            // For cells whose content reads better centered (the tool name, the percentages)
+            registerCenterStyle = CellStyleOf (monoFont, BodyFontSize, FontStyle.Bold, TextAnchor.MiddleCenter, new RectOffset (6, 6, 4, 4));
+            rowLabelStyle = CellStyleOf (monoFont, BodyFontSize, FontStyle.Normal, TextAnchor.MiddleLeft, new RectOffset (2, 2, 2, 2));
+            headerStyle = CellStyleOf (monoFont, BodyFontSize, FontStyle.Bold, TextAnchor.MiddleLeft, new RectOffset (0, 0, 0, 0));
+            // Centered, so it reads over both the right-aligned registers and the centered lamps
+            columnHeadStyle = CellStyleOf (monoFont, SmallFontSize, FontStyle.Bold, TextAnchor.MiddleCenter, new RectOffset (4, 4, 0, 0));
+            // The vessel's name, in the stock font, which wraps
+            nameStyle = CellStyleOf (Skin.Font, FontSize, FontStyle.Normal, TextAnchor.UpperLeft, new RectOffset (0, 0, 0, 2));
+            nameStyle.Wrap = true;
+
+            // Four columns, with the gaps between them and at the ends, fill the content
+            column = (ContentWidth - 5f * cellSpacing) / 4f;
+
+            panel = new GameObject ("panel", typeof (RectTransform)).transform;
+            panel.SetParent (Content, false);
+            var layout = panel.gameObject.AddComponent<VerticalLayoutGroup> ();
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            BuildTooltip ();
         }
 
-        // Recomputes the 4-column grid from the window's current fixed width. The column width
-        // makes 4 columns, the 3 gaps between them and the 2 edge gaps exactly fill the window's
-        // content area. The row-label style is pinned to one column so plain registerLabelStyle
-        // labels land on the grid too.
-        void ComputeGrid ()
+        protected override void Refresh ()
         {
-            float contentWidth = Style.fixedWidth - Style.padding.left - Style.padding.right;
-            float column = (contentWidth - 5f * cellSpacing) / 4f;
-            spanOptions = new GUILayoutOption[5][];
-            for (int n = 1; n <= 4; n++)
-                spanOptions [n] = new[] { GUILayout.Width (column * n + cellSpacing * (n - 1)) };
-            registerLabelStyle.fixedWidth = column;
-        }
-
-        // Applies the scaled monospace point sizes to the panel's text styles.
-        void ApplyFontSizes (float scale)
-        {
-            int body = (int) (BodyFontSize * scale);
-            int small = (int) (SmallFontSize * scale);
-            lampStyle.fontSize = body;
-            registerStyle.fontSize = body;
-            registerCenterStyle.fontSize = body;
-            registerLabelStyle.fontSize = body;
-            headerStyle.fontSize = body;
-            expandStyle.fixedWidth = 16f * scale;
-            expandStyle.fixedHeight = 16f * scale;
-            columnHeadStyle.fontSize = small;
-            tooltipStyle.fontSize = body;
+            var key = 0;
+            for (var i = 0; i < sections.Length; i++) {
+                if (expandedSections.Contains (sections [i]))
+                    key |= 1 << i;
+            }
+            building = key != builtFor;
+            if (building) {
+                builtFor = key;
+                for (var i = panel.childCount - 1; i >= 0; i--) {
+                    var child = panel.GetChild (i);
+                    child.SetParent (null, false);
+                    Destroy (child.gameObject);
+                }
+                cells.Clear ();
+                tooltipRow = null;
+                tooltip.gameObject.SetActive (false);
+            }
+            nextCell = 0;
+            Draw ();
         }
 
         string DisplayName ()
@@ -226,32 +195,21 @@ namespace KRPC.SpaceCenter
             return vessel == null ? "Vessel" : vessel.GetDisplayName ();
         }
 
-        protected override void Draw (bool needRescale)
+        void Draw ()
         {
-            if (needRescale) {
-                float scale = GameSettings.UI_SCALE;
-                Style.fixedWidth = baseWidth * scale;
-                ComputeGrid ();
-                ApplyFontSizes (scale);
-            }
-            if (needRescale || sectionToggled) {
-                // Force the window to shrink back to its content height.
-                Position = new Rect (Position.x, Position.y, Position.width, 0f);
-                sectionToggled = false;
-            }
-
             var ap = Services.AutoPilot.GetEngaged (VesselId);
             bool engaged = ap != null;
 
-            activeTooltip = null;
-            GUILayout.BeginVertical ();
+            BeginRow (0, 0, 0, 0);
+            Text (DisplayName (), nameStyle, 0, null, labelColor);
+            EndRow ();
 
             // Engagement annunciator lamp: green when engaged and controlling, amber HELD while
             // the engaged auto-pilot is held inert on the launch clamps (PRELAUNCH).
             var held = engaged && ap.Held;
-            GUILayout.BeginHorizontal ();
+            BeginRow ();
             Lamp (held ? "HELD" : "ENGAGED", engaged, held ? amber : green, 4);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Auto-pilot engagement. HELD: engaged but held inert on the launch clamps.");
 
             if (Section ("TARGET"))
@@ -268,11 +226,6 @@ namespace KRPC.SpaceCenter
                 DrawMitigations (ap, engaged);
             if (Section ("AERODYNAMICS"))
                 DrawAerodynamics (ap, engaged);
-
-            GUILayout.EndVertical ();
-
-            DrawTooltip ();
-            GUI.DragWindow ();
         }
 
         // Target: axis column headers, then the target the auto-pilot is tracking right now
@@ -284,19 +237,19 @@ namespace KRPC.SpaceCenter
         {
             bool showCmd = engaged && ap.TargetSmoothingTime > 0;
             AxisColumnHeader ("PCH", "HDG", "RLL");
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("CURRENT", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("CURRENT");
             Register (engaged ? Deg (ap.CurrentTargetPitch) : Blank);
             Register (engaged ? Deg (ap.CurrentTargetHeading) : Blank);
             Register (engaged ? DegOrBlank (ap.CurrentTargetRoll) : Blank);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Target the auto-pilot is tracking right now (slewed toward COMMAND when target smoothing is on).");
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("COMMAND", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("COMMAND");
             Register (showCmd ? Deg (ap.TargetPitch) : Blank);
             Register (showCmd ? Deg (ap.TargetHeading) : Blank);
             Register (showCmd ? DegOrBlank (ap.TargetRoll) : Blank);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Commanded (requested) target; shown while target smoothing is still slewing CURRENT toward it.");
         }
 
@@ -306,22 +259,22 @@ namespace KRPC.SpaceCenter
         // smoothed change is being slewed in.
         void DrawAttitudeError (Services.AutoPilot ap, bool engaged)
         {
-            GUILayout.BeginHorizontal ();
+            BeginRow (headerMargin);
             ColumnHead ("TOT");
             ColumnHead ("PCH");
             ColumnHead ("HDG");
             ColumnHead ("RLL");
-            GUILayout.EndHorizontal ();
+            EndRow ();
             // CurrentRollError throws when roll is not held, so only read it when it is (mirrors the
             // CurrentTargetRoll NaN guard the other roll readouts use).
             float errorThreshold = engaged ? ap.StoppingAngleThreshold : 0f;
             bool rollShown = engaged && !float.IsNaN (ap.CurrentTargetRoll);
-            GUILayout.BeginHorizontal ();
+            BeginRow ();
             ErrorLamp (engaged, engaged ? ap.CurrentError : 0f, errorThreshold);
             ErrorLamp (engaged, engaged ? ap.CurrentPitchError : 0f, errorThreshold);
             HeadingErrorLamp (engaged, engaged ? ap.CurrentHeadingError : 0f, errorThreshold, engaged ? ap.CurrentPitch : 0f);
             ErrorLamp (rollShown, rollShown ? ap.CurrentRollError : 0f, errorThreshold);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Attitude error to the current target, total and per axis. Amber when outside the stopping angle threshold.");
         }
 
@@ -333,27 +286,27 @@ namespace KRPC.SpaceCenter
             var gainR = engaged ? ap.RollPIDGains : null;
             var gainY = engaged ? ap.YawPIDGains : null;
             AxisColumnHeader ("PCH", "YAW", "RLL");
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("KP", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("KP");
             Register (gainP == null ? Blank : Gain (gainP.Item1));
             Register (gainY == null ? Blank : Gain (gainY.Item1));
             Register (gainR == null ? Blank : Gain (gainR.Item1));
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Inner rate-loop proportional gain (set by the autotuner each tick when auto-tune is on).");
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("KI", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("KI");
             Register (gainP == null ? Blank : Gain (gainP.Item2));
             Register (gainY == null ? Blank : Gain (gainY.Item2));
             Register (gainR == null ? Blank : Gain (gainR.Item2));
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Inner rate-loop integral gain (set by the autotuner each tick when auto-tune is on).");
             var lag = engaged ? ap.GimbalLag : null;
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("LAG", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("LAG");
             Register (lag == null ? Blank : Seconds (lag.Item1));
             Register (lag == null ? Blank : Seconds (lag.Item3));
             Register (lag == null ? Blank : Seconds (lag.Item2));
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Time constant of the engine gimbals' response, which the autotuner lowers the bandwidth for.");
         }
 
@@ -370,12 +323,12 @@ namespace KRPC.SpaceCenter
             double latchThreshold = engaged ? ap.OscillationLatchThreshold : double.PositiveInfinity;
             AxisColumnHeader ("PCH", "YAW", "RLL");
             // Structural-wobble level the detector reads off the measured angular rate, per axis.
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("STRUC", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("STRUC");
             LevelLamp (engaged, level == null ? 0 : level.Item1, engaged && ap.PitchYawOscillationLatched, latchThreshold);
             LevelLamp (engaged, level == null ? 0 : level.Item3, engaged && ap.PitchYawOscillationLatched, latchThreshold);
             LevelLamp (engaged, level == null ? 0 : level.Item2, engaged && ap.RollOscillationLatched, latchThreshold);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Structural oscillation measurement: bending-mode chatter detected in the measured rate, per axis. Amber: at the latch threshold, or latched.");
 
             TwoColumnHeader ("PCH/YAW", "RLL");
@@ -384,19 +337,19 @@ namespace KRPC.SpaceCenter
             // delivered command that drives the back-off gate, lit amber at or above the engage
             // threshold.
             var oscThreshold = engaged ? ap.OscillationControlThreshold : double.PositiveInfinity;
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("CTRL", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("CTRL");
             OscCell (engaged, engaged ? ap.PitchYawControlOscillation : 0.0, oscThreshold, 2);
             OscCell (engaged, engaged ? ap.RollControlOscillation : 0.0, oscThreshold);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Oscillation envelope of the delivered control output. Amber at the level that engages BACKOFF.");
 
             // Estimated structural mode frequency per group (held estimator value).
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("FREQ", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("FREQ");
             RegisterCentered (engaged ? FreqText (ap.PitchYawOscillationDetectedFrequency) : Blank, 2);
             RegisterCentered (engaged ? FreqText (ap.RollOscillationDetectedFrequency) : Blank);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Estimated structural mode frequency; holds the last acquired lock. Routes the rate filter (FILTER).");
         }
 
@@ -410,35 +363,35 @@ namespace KRPC.SpaceCenter
             var backoff = engaged ? ap.OscillationBackoff : null;
             var mitigation = engaged ? ap.MitigationLevel : null;
             TwoColumnHeader ("PCH/YAW", "RLL");
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("HOLD", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("HOLD");
             RegisterCentered (engaged ? Percent (ap.PitchYawHoldFactor) : Blank, 2);
             RegisterCentered (engaged ? Percent (ap.RollHoldFactor) : Blank);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Hold factor: 100% holding attitude, 0% slewing. Gates the latched mitigations via GATE.");
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("LATCH", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("LATCH");
             LatchLamp (engaged && ap.PitchYawOscillationLatched, 2);
             LatchLamp (engaged && ap.RollOscillationLatched, 1);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("The detector's persistent verdict that the craft is flexible; lasts for the rest of the engagement.");
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("RAMP", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("RAMP");
             GateLamp (engaged, GroupMax (ramp), 2);
             GateLamp (engaged, ramp == null ? 0.0 : ramp.Item2);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Eased weight of the latched mitigations, ramped in/out so the control does not step.");
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("BACKOFF", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("BACKOFF");
             GateLamp (engaged, GroupMax (backoff), 2);
             GateLamp (engaged, backoff == null ? 0.0 : backoff.Item2);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Limit-cycle back-off: keeps the mitigations engaged while CTRL shows a sustained oscillation during a slew.");
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("GATE", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("GATE");
             GateLamp (engaged, GroupMax (mitigation), 2);
             GateLamp (engaged, mitigation == null ? 0.0 : mitigation.Item2);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Net mitigation level, RAMP × max(HOLD, BACKOFF); drives FLOOR and FFCUT.");
         }
 
@@ -452,34 +405,34 @@ namespace KRPC.SpaceCenter
             var ffCut = engaged ? ap.FeedforwardCut : null;
             var outWeight = engaged ? ap.OutputFilterWeight : null;
             TwoColumnHeader ("PCH/YAW", "RLL");
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("FILTER", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("FILTER");
             RateFilterLamp (engaged, engaged ? ap.PitchYawRateFilterMode : default (Services.RateFilterMode),
                 engaged ? ap.ActiveSuppressionTool (0) : 0, 2);
             RateFilterLamp (engaged, engaged ? ap.RollRateFilterMode : default (Services.RateFilterMode),
                 engaged ? ap.ActiveSuppressionTool (1) : 0);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Rate filter suppressing the structural mode in the measured rate: a notch or low-pass, routed by FREQ.");
             var floorMode = engaged ? ap.OscillationBandwidthFloorMode : default (Services.MitigationMode);
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("FLOOR", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("FLOOR");
             MitigationLamp (engaged, floorMode, GroupMax (mitigation), 2);
             MitigationLamp (engaged, floorMode, mitigation == null ? 0.0 : mitigation.Item2);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Bandwidth floor: pulls the inner-loop bandwidth down on a latched axis while holding.");
             var ffMode = engaged ? ap.OscillationFeedforwardMode : default (Services.MitigationMode);
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("FFCUT", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("FFCUT");
             MitigationLamp (engaged, ffMode, GroupMax (ffCut), 2);
             MitigationLamp (engaged, ffMode, ffCut == null ? 0.0 : ffCut.Item2);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Feedforward cut: fraction of the feedforward removed on a latched axis while holding.");
             var outMode = engaged ? ap.OscillationOutputFilterMode : default (Services.MitigationMode);
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("SMOOTH", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("SMOOTH");
             MitigationLamp (engaged, outMode, GroupMax (outWeight), 2);
             MitigationLamp (engaged, outMode, outWeight == null ? 0.0 : outWeight.Item2);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Output smoothing: low-pass blend applied to the delivered control output.");
         }
 
@@ -490,122 +443,49 @@ namespace KRPC.SpaceCenter
         {
             AxisColumnHeader ("PCH", "YAW", "RLL");
             var share = engaged ? ap.SurfaceShare : null;
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("SURF", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("SURF");
             RegisterCentered (share == null ? Blank : Percent (share.Item1));
             RegisterCentered (share == null ? Blank : Percent (share.Item3));
             RegisterCentered (share == null ? Blank : Percent (share.Item2));
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Share of the available torque that comes from control surfaces.");
             bool limitOn = engaged && ap.LimitAngularVelocity;
             var limit = engaged ? ap.AngularVelocityLimit : null;
             var maxRate = engaged ? ap.MaxAngularVelocity : null;
             var target = engaged ? ap.TargetAngularVelocity : null;
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("LIMIT", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("LIMIT");
             RateLimitLamp (limitOn, limit, maxRate, target, t => t.Item1);
             RateLimitLamp (limitOn, limit, maxRate, target, t => t.Item3);
             RateLimitLamp (limitOn, limit, maxRate, target, t => t.Item2);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Angular velocity limit toward the target, in °/s. Amber while the aerodynamic limit holds the target rate.");
             var lag = engaged ? ap.ActuatorLag : null;
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("LAG", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("LAG");
             Register (lag == null ? Blank : Seconds (lag.Item1));
             Register (lag == null ? Blank : Seconds (lag.Item3));
             Register (lag == null ? Blank : Seconds (lag.Item2));
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Time for the control surfaces to reverse, added to the stopping distance.");
             var limited = engaged ? ap.ActuatorLimitedFraction : null;
             double limitedThreshold = engaged ? ap.ActuatorLimitedThreshold : double.PositiveInfinity;
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("SLEW", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("SLEW");
             OscCell (engaged, limited == null ? 0.0 : limited.Item1, limitedThreshold);
             OscCell (engaged, limited == null ? 0.0 : limited.Item3, limitedThreshold);
             OscCell (engaged, limited == null ? 0.0 : limited.Item2, limitedThreshold);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Fraction of recent ticks the control surface speed held back the command. Amber at the level that engages BWCUT.");
             var actuatorBackoff = engaged ? ap.ActuatorBackoff : null;
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label ("BWCUT", registerLabelStyle);
+            BeginRow ();
+            RowLabel ("BWCUT");
             GateLamp (engaged, actuatorBackoff == null ? 0.0 : 1.0 - actuatorBackoff.Item1);
             GateLamp (engaged, actuatorBackoff == null ? 0.0 : 1.0 - actuatorBackoff.Item3);
             GateLamp (engaged, actuatorBackoff == null ? 0.0 : 1.0 - actuatorBackoff.Item2);
-            GUILayout.EndHorizontal ();
+            EndRow ();
             RowTooltip ("Bandwidth cut: reduction in the inner-loop bandwidth while the control surfaces cycle at their speed limit.");
-        }
-
-        // Marks the row group just closed by GUILayout.EndHorizontal as a tooltip hover target:
-        // when the mouse is over it, the description and the row's rect are captured and drawn as
-        // a floating tooltip box by DrawTooltip at the end of the pass. GetLastRect returns the
-        // closed group's rect only during Repaint, which is also the only pass that draws, so the
-        // capture is gated on it.
-        void RowTooltip (string text)
-        {
-            if (Event.current.type != EventType.Repaint)
-                return;
-            var row = GUILayoutUtility.GetLastRect ();
-            // Grow the hit area past the 1px margins between rows, so a slow vertical sweep of
-            // the mouse does not drop the tooltip on the seam where neither row is hit. Adjacent
-            // grown rects overlap slightly, and the later (lower) row overwrites the earlier one.
-            row.yMin -= 2f;
-            row.yMax += 2f;
-            if (row.Contains (Event.current.mousePosition)) {
-                activeTooltip = text;
-                activeTooltipRow = row;
-            }
-        }
-
-        // Draws the captured tooltip anchored to the hovered row: just below it, or just above it
-        // when too close to the window's bottom edge. Anchoring to the row keeps the tooltip still
-        // while the mouse moves within the row. The tooltip is drawn with GUI, so it overlays the
-        // panel without affecting the window's auto-layout height, and stays inside the window
-        // rect because GUI.Window clips its contents.
-        void DrawTooltip ()
-        {
-            if (activeTooltip == null || Event.current.type != EventType.Repaint)
-                return;
-            float scale = GameSettings.UI_SCALE;
-            var content = new GUIContent (activeTooltip);
-            float width = Position.width - 16f * scale;
-            float height = tooltipStyle.CalcHeight (content, width);
-            float x = (Position.width - width) / 2f;
-            float y = activeTooltipRow.yMax + 2f;
-            if (y + height > Position.height - 4f * scale)
-                y = activeTooltipRow.yMin - height - 2f;
-            GUI.Label (new Rect (x, y, width, height), content, tooltipStyle);
-        }
-
-        // Draws one square backlit annunciator lamp spanning the given number of grid columns.
-        // When unlit, the lamp shows the register background with faint gray "engraved" text.
-        // When lit, it shows the full color with black text. The lamp is purely informational,
-        // drawn as a box and never interactive.
-        void Lamp (string label, bool lit, Color colour, int span = 1)
-        {
-            Lamp (label, lit, colour, engravedGrey, span);
-        }
-
-        // Lamp variant for cells that carry a data readout as well as a status color (attitude
-        // error, STRUC, CTRL). The unlit text stays plain white, so the value remains readable
-        // when the status is nominal. Callers blank the label when there is no live value
-        // (auto-pilot disengaged), so white never shows a stale or placeholder reading.
-        void DataLamp (string label, bool lit, Color colour, int span = 1)
-        {
-            Lamp (label, lit, colour, Color.white, span);
-        }
-
-        void Lamp (string label, bool lit, Color colour, Color unlitText, int span)
-        {
-            var prevBg = GUI.backgroundColor;
-            GUI.backgroundColor = lit ? colour : registerBackground;
-            lampStyle.normal.textColor = lit ? Color.black : unlitText;
-            // A box with no measurable content picks up a slightly different line height, so a
-            // blank lamp (e.g. RLL when no roll is held) would render taller than its lit
-            // neighbors. IMGUI trims trailing whitespace when measuring, so a plain space still
-            // measures as empty. A non-breaking space is measured as a real glyph, keeping the
-            // box geometry identical to a populated cell while still reading as blank.
-            GUILayout.Box (string.IsNullOrEmpty (label) ? NonBreakingSpace : label, lampStyle, spanOptions [span]);
-            GUI.backgroundColor = prevBg;
         }
 
         // One control-oscillation envelope lamp, matching the structural LevelLamp: lit amber at
@@ -723,85 +603,339 @@ namespace KRPC.SpaceCenter
             return t == null ? 0.0 : Math.Max (t.Item1, t.Item3);
         }
 
+        // Draws one square backlit annunciator lamp spanning the given number of grid columns.
+        // When unlit, the lamp shows the register background with faint gray "engraved" text.
+        // When lit, it shows the full color with black text.
+        void Lamp (string label, bool lit, Color colour, int span = 1)
+        {
+            Lamp (label, lit, colour, engravedGrey, span);
+        }
+
+        // Lamp variant for cells that carry a data readout as well as a status color (attitude
+        // error, STRUC, CTRL). The unlit text stays plain white, so the value remains readable
+        // when the status is nominal. Callers blank the label when there is no live value
+        // (auto-pilot disengaged), so white never shows a stale or placeholder reading.
+        void DataLamp (string label, bool lit, Color colour, int span = 1)
+        {
+            Lamp (label, lit, colour, Color.white, span);
+        }
+
+        void Lamp (string label, bool lit, Color colour, Color unlitText, int span)
+        {
+            Text (label, lampStyle, SpanWidth (span), lit ? colour : registerBackground, lit ? Color.black : unlitText);
+        }
+
         // Draws a section header with an expand and collapse arrow, and returns whether the
         // section is expanded. Clicking the header row toggles the section.
         bool Section (string title)
         {
-            GUILayoutExtensions.Separator (separatorStyle);
-            bool expanded = !collapsedSections.Contains (title);
-            var icons = Icons.Instance;
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label (new GUIContent (expanded ? icons.ButtonCollapse : icons.ButtonExpand), expandStyle);
-            GUILayout.Label (title, headerStyle);
-            GUILayout.EndHorizontal ();
-            if (Event.current.type == EventType.MouseDown &&
-                GUILayoutUtility.GetLastRect ().Contains (Event.current.mousePosition)) {
-                if (expanded)
-                    collapsedSections.Add (title);
-                else
-                    collapsedSections.Remove (title);
-                sectionToggled = true;
-                Event.current.Use ();
+            bool expanded = expandedSections.Contains (title);
+            BeginRow (0, 4, 1, arrowSpacing);
+            if (building) {
+                row.gameObject.AddComponent<Image> ().color = Color.clear;
+                row.gameObject.AddComponent<SectionToggle> ().Title = title;
             }
+            var icons = Icons.Instance;
+            Icon (expanded ? icons.ButtonCollapse : icons.ButtonExpand);
+            Text (title, headerStyle, 0, null, labelColor);
+            EndRow ();
             return expanded;
-        }
-
-        void RegisterRow (string label, string value)
-        {
-            GUILayout.BeginHorizontal ();
-            GUILayout.Label (label, registerLabelStyle);
-            Register (value);
-            GUILayout.EndHorizontal ();
         }
 
         // Draws one digital-register value cell spanning the given number of grid columns.
         void Register (string value, int span = 1)
         {
-            GUILayout.Label (value, registerStyle, spanOptions [span]);
+            Text (value, registerStyle, SpanWidth (span), registerBackground, Color.white);
         }
 
         // As Register, but the content is centered and not right-aligned.
         void RegisterCentered (string value, int span = 1)
         {
-            GUILayout.Label (value, registerCenterStyle, spanOptions [span]);
+            Text (value, registerCenterStyle, SpanWidth (span), registerBackground, Color.white);
+        }
+
+        // The label of a row, in the first column
+        void RowLabel (string text)
+        {
+            Text (text, rowLabelStyle, column, null, labelColor);
         }
 
         // Draws one centered column-header cell on the grid, matching the value/lamp cells drawn
         // below it.
         void ColumnHead (string text, int span = 1)
         {
-            GUILayout.Label (text, columnHeadStyle, spanOptions [span]);
+            Text (text, columnHeadStyle, SpanWidth (span), null, labelColor);
         }
 
-        // Empty spacer matching the row-label column width, but drawn with the small column-header
-        // style so it does not inflate the header row to body-font height (which would leave an
-        // oversized gap below the small header text). The width matches registerLabelStyle so the
-        // axis columns still line up with the value rows below.
+        // An empty header over the row labels, in the small header font so that it keeps the
+        // header row short
         void ColumnSpacer ()
         {
-            GUILayout.Label (string.Empty, columnHeadStyle, GUILayout.Width (registerLabelStyle.fixedWidth));
+            Text (Blank, columnHeadStyle, column, null, labelColor);
         }
 
         // A sub-header labelling the PCH/YAW group (two grid columns) and RLL (one) over a
         // leading row-label column.
         void TwoColumnHeader (string left, string right)
         {
-            GUILayout.BeginHorizontal ();
+            BeginRow (headerMargin);
             ColumnSpacer ();
             ColumnHead (left, 2);
             ColumnHead (right);
-            GUILayout.EndHorizontal ();
+            EndRow ();
         }
 
         // A sub-header labelling three axis columns over a leading row-label column.
         void AxisColumnHeader (string a, string b, string c)
         {
-            GUILayout.BeginHorizontal ();
+            BeginRow (headerMargin);
             ColumnSpacer ();
             ColumnHead (a);
             ColumnHead (b);
             ColumnHead (c);
-            GUILayout.EndHorizontal ();
+            EndRow ();
+        }
+
+        // The width of a cell spanning the given number of grid columns
+        float SpanWidth (int span)
+        {
+            return column * span + cellSpacing * (span - 1);
+        }
+
+        void BeginRow ()
+        {
+            BeginRow (cellMargin);
+        }
+
+        void BeginRow (float margin)
+        {
+            BeginRow ((int)cellSpacing, (int)margin, (int)margin, cellSpacing);
+        }
+
+        void BeginRow (int horizontal, int top, int bottom, float spacing)
+        {
+            if (!building)
+                return;
+            var obj = new GameObject ("row", typeof (RectTransform));
+            obj.transform.SetParent (panel, false);
+            var layout = obj.AddComponent<HorizontalLayoutGroup> ();
+            layout.padding = new RectOffset (horizontal, horizontal, top, bottom);
+            layout.spacing = spacing;
+            layout.childAlignment = TextAnchor.MiddleLeft;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = false;
+            // The cells of a row are as tall as each other
+            layout.childForceExpandHeight = true;
+            row = obj.transform;
+        }
+
+        void EndRow ()
+        {
+            if (building)
+                lastRow = row;
+            row = null;
+        }
+
+        // Shows a description while the mouse is over the row just drawn
+        void RowTooltip (string text)
+        {
+            if (!building)
+                return;
+            lastRow.gameObject.AddComponent<Image> ().color = Color.clear;
+            var hover = lastRow.gameObject.AddComponent<RowHover> ();
+            hover.Window = this;
+            hover.Text = text;
+        }
+
+        // The next cell: built in the current row on a building run, and updated on the
+        // others. A width of zero makes the cell take the rest of the row
+        void Text (string text, CellStyle style, float width, Color? background, Color color)
+        {
+            // A blank cell holds a non-breaking space, so it keeps the height of a line
+            if (string.IsNullOrEmpty (text))
+                text = NonBreakingSpace;
+            var cell = NextCell ();
+            if (cell == null) {
+                cell = new Cell ();
+                var obj = CellObject (width);
+                var layout = obj.AddComponent<HorizontalLayoutGroup> ();
+                layout.padding = style.Padding;
+                layout.childControlWidth = true;
+                layout.childControlHeight = true;
+                layout.childForceExpandWidth = true;
+                layout.childForceExpandHeight = true;
+                if (background.HasValue) {
+                    cell.Background = obj.AddComponent<Image> ();
+                    cell.Background.raycastTarget = false;
+                }
+                var label = new GameObject ("text", typeof (RectTransform)).AddComponent<Text> ();
+                label.transform.SetParent (obj.transform, false);
+                label.font = style.Font;
+                label.fontSize = style.FontSize;
+                label.fontStyle = style.FontStyle;
+                label.alignment = style.Alignment;
+                label.horizontalOverflow = style.Wrap ? HorizontalWrapMode.Wrap : HorizontalWrapMode.Overflow;
+                label.verticalOverflow = VerticalWrapMode.Overflow;
+                label.supportRichText = false;
+                label.raycastTarget = false;
+                cell.Label = label;
+                cells.Add (cell);
+            }
+            if (cell.Label.text != text)
+                cell.Label.text = text;
+            if (cell.Label.color != color)
+                cell.Label.color = color;
+            if (background.HasValue && cell.Background.color != background.Value)
+                cell.Background.color = background.Value;
+        }
+
+        // An icon, scaled down to fit the width of a section's arrow
+        void Icon (Texture texture)
+        {
+            var cell = NextCell ();
+            if (cell == null) {
+                cell = new Cell ();
+                var obj = CellObject (arrowWidth);
+                cell.Icon = new GameObject ("icon", typeof (RectTransform)).AddComponent<RawImage> ();
+                cell.Icon.transform.SetParent (obj.transform, false);
+                cell.Icon.raycastTarget = false;
+                cell.Icon.gameObject.AddComponent<LayoutElement> ().ignoreLayout = true;
+                var scale = Mathf.Min (1, arrowWidth / texture.width);
+                cell.Icon.rectTransform.sizeDelta = new Vector2 (texture.width, texture.height) * scale;
+                cells.Add (cell);
+            }
+            if (cell.Icon.texture != texture)
+                cell.Icon.texture = texture;
+        }
+
+        // The cell to update, or null on a building run
+        Cell NextCell ()
+        {
+            if (building)
+                return null;
+            return cells [nextCell++];
+        }
+
+        GameObject CellObject (float width)
+        {
+            var obj = new GameObject ("cell", typeof (RectTransform));
+            obj.transform.SetParent (row, false);
+            var element = obj.AddComponent<LayoutElement> ();
+            if (width > 0) {
+                element.minWidth = width;
+                element.preferredWidth = width;
+            } else {
+                element.flexibleWidth = 1;
+            }
+            return obj;
+        }
+
+        // A box over the panel, below or above the row it describes, shown while the mouse is
+        // over the row
+        void BuildTooltip ()
+        {
+            var obj = new GameObject ("tooltip", typeof (RectTransform));
+            obj.transform.SetParent (Content, false);
+            obj.AddComponent<LayoutElement> ().ignoreLayout = true;
+            tooltip = obj.GetComponent<RectTransform> ();
+            tooltip.anchorMin = new Vector2 (0.5f, 1);
+            tooltip.anchorMax = new Vector2 (0.5f, 1);
+            tooltip.pivot = new Vector2 (0.5f, 1);
+            tooltip.sizeDelta = new Vector2 (Width - 16f, 0);
+            var border = obj.AddComponent<Image> ();
+            border.color = tooltipBorder;
+            border.raycastTarget = false;
+            var layout = obj.AddComponent<VerticalLayoutGroup> ();
+            layout.padding = new RectOffset (6, 6, 4, 4);
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            obj.AddComponent<ContentSizeFitter> ().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var fill = new GameObject ("fill", typeof (RectTransform)).AddComponent<Image> ();
+            fill.transform.SetParent (obj.transform, false);
+            fill.gameObject.AddComponent<LayoutElement> ().ignoreLayout = true;
+            fill.color = tooltipBackground;
+            fill.raycastTarget = false;
+            fill.rectTransform.anchorMin = Vector2.zero;
+            fill.rectTransform.anchorMax = Vector2.one;
+            fill.rectTransform.offsetMin = Vector2.one;
+            fill.rectTransform.offsetMax = -Vector2.one;
+
+            // The stock font, as the tooltip is prose rather than a readout
+            tooltipText = new GameObject ("text", typeof (RectTransform)).AddComponent<Text> ();
+            tooltipText.transform.SetParent (obj.transform, false);
+            tooltipText.font = Skin.Font;
+            tooltipText.fontSize = BodyFontSize;
+            tooltipText.color = Color.white;
+            tooltipText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            tooltipText.verticalOverflow = VerticalWrapMode.Overflow;
+            tooltipText.raycastTarget = false;
+            obj.SetActive (false);
+        }
+
+        void ShowTooltip (Transform rowTransform, string text)
+        {
+            tooltipRow = rowTransform;
+            tooltipText.text = text;
+            tooltip.gameObject.SetActive (true);
+            tooltip.SetAsLastSibling ();
+            LayoutRebuilder.ForceRebuildLayoutImmediate (tooltip);
+            // Just below the row, or just above it when it would pass the bottom of the window
+            var content = (RectTransform)Content;
+            var corners = new Vector3 [4];
+            ((RectTransform)rowTransform).GetWorldCorners (corners);
+            var top = content.InverseTransformPoint (corners [1]).y - content.rect.yMax;
+            var bottom = content.InverseTransformPoint (corners [0]).y - content.rect.yMax;
+            var height = tooltip.rect.height;
+            var y = bottom - 2f;
+            if (y - height < content.rect.yMin - content.rect.yMax)
+                y = top + 2f + height;
+            tooltip.anchoredPosition = new Vector2 (0, y);
+        }
+
+        void HideTooltip (Transform rowTransform)
+        {
+            if (tooltipRow != rowTransform)
+                return;
+            tooltipRow = null;
+            tooltip.gameObject.SetActive (false);
+        }
+
+        /// <summary>
+        /// Shows a row's description while the mouse is over it.
+        /// </summary>
+        sealed class RowHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+        {
+            internal AutoPilotInfoWindow Window { get; set; }
+
+            internal string Text { get; set; }
+
+            public void OnPointerEnter (PointerEventData eventData)
+            {
+                Window.ShowTooltip (transform, Text);
+            }
+
+            public void OnPointerExit (PointerEventData eventData)
+            {
+                Window.HideTooltip (transform);
+            }
+        }
+
+        /// <summary>
+        /// Expands or collapses a section on a click of its header.
+        /// </summary>
+        sealed class SectionToggle : MonoBehaviour, IPointerClickHandler
+        {
+            internal string Title { get; set; }
+
+            public void OnPointerClick (PointerEventData eventData)
+            {
+                if (eventData.button != PointerEventData.InputButton.Left)
+                    return;
+                if (!expandedSections.Remove (Title))
+                    expandedSections.Add (Title);
+            }
         }
 
         // Rounds to the displayed number of decimals and normalizes negative zero to positive
@@ -865,9 +999,7 @@ namespace KRPC.SpaceCenter
         // readout.
         const string Blank = "";
 
-        // U+00A0 non-breaking space. Used as the content of a blank lamp box: a plain space is
-        // ignored by IMGUI's width measurement (trailing whitespace is trimmed), so the box would
-        // not stretch to fill its column, but a non-breaking space measures as a real glyph.
+        // U+00A0, the content of a blank cell
         const string NonBreakingSpace = " ";
 
         // An angle readout that is blank for an unset (NaN) roll target, otherwise the degrees.
@@ -890,14 +1022,9 @@ namespace KRPC.SpaceCenter
             return string.Format (CultureInfo.CurrentCulture, "{0:F1}°", Stable (value, 1));
         }
 
-        public void OnDestroy ()
+        public override void OnDestroy ()
         {
-            if (lampTexture != null)
-                Destroy (lampTexture);
-            if (registerTexture != null)
-                Destroy (registerTexture);
-            if (tooltipTexture != null)
-                Destroy (tooltipTexture);
+            base.OnDestroy ();
             if (monoFont != null)
                 Destroy (monoFont);
         }

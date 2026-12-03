@@ -64,7 +64,7 @@ namespace KRPC.Test
         {
             var config = new Configuration ();
             config.TargetFrameRate = 30;
-            var callsFirst = Configuration.Presets [2];
+            var callsFirst = Configuration.Presets [1];
             callsFirst.Apply (config);
             Assert.AreSame (callsFirst, config.CurrentPreset);
             Assert.IsFalse (config.AdaptiveRateControl);

@@ -8,7 +8,7 @@ namespace KRPC.UI
 {
     /// <summary>
     /// The model of the server window: the servers, each with its details, clients, edit form
-    /// and errors, and the advanced settings. A game draws it once per frame, after calling
+    /// and errors, and the server settings. A game draws it once per frame, after calling
     /// <see cref="Update"/>, and calls its methods on a click. The core owns it, so its state
     /// outlives a game's window.
     /// </summary>
@@ -22,15 +22,15 @@ namespace KRPC.UI
         public const string UseDefaultsText = "Use defaults";
         /// <summary>The text of the button that adds a server.</summary>
         public const string AddServerText = "Add server";
-        /// <summary>The heading of the advanced settings.</summary>
-        public const string AdvancedText = "Advanced settings";
-        /// <summary>The label of the toggle that shows the info window.</summary>
-        public const string ShowInfoText = "Show info";
+        /// <summary>The text of the button that shows or hides the settings window.</summary>
+        public const string SettingsText = "Settings";
+        /// <summary>The title of the settings window.</summary>
+        public const string SettingsTitleText = "kRPC Server Settings";
+        /// <summary>The text of the control that shows or hides the info window.</summary>
+        public const string InfoText = "Info";
 
-        const string StartServerText = "Start server";
-        const string StartServersText = "Start servers";
-        const string StopServerText = "Stop server";
-        const string StopServersText = "Stop servers";
+        const string StartAllServersText = "Start all servers";
+        const string StopAllServersText = "Stop all servers";
 
         readonly List<ServerRow> rows = new List<ServerRow> ();
         Prompt disconnectPrompt;
@@ -93,20 +93,17 @@ namespace KRPC.UI
         /// The text of the button that starts or stops every server.
         /// </summary>
         public string StartAllText {
-            get {
-                var several = Core.Servers.Count > 1;
-                if (Core.AnyRunning)
-                    return several ? StopServersText : StopServerText;
-                return several ? StartServersText : StartServerText;
-            }
+            get { return Core.AnyRunning ? StopAllServersText : StartAllServersText; }
         }
 
         /// <summary>
-        /// Whether the button that starts or stops every server is enabled: while no server is
-        /// being edited, and to start them, while a game is loaded.
+        /// Whether the button that starts or stops every server is enabled: while there are
+        /// servers and none is being edited, and to start them, while a game is loaded.
         /// </summary>
         public bool StartAllEnabled {
             get {
+                if (Core.Servers.Count == 0)
+                    return false;
                 for (var i = 0; i < rows.Count; i++) {
                     if (rows [i].Editing)
                         return false;
@@ -173,12 +170,22 @@ namespace KRPC.UI
         }
 
         /// <summary>
-        /// Whether the advanced settings are shown.
+        /// Move the server at one row to another, and save the new order.
         /// </summary>
-        public bool AdvancedExpanded { get; set; }
+        public void MoveServer (int from, int to)
+        {
+            if (from == to)
+                return;
+            var servers = Store.Configuration.Servers;
+            var server = servers [from];
+            servers.RemoveAt (from);
+            servers.Insert (to, server);
+            Store.Save ();
+            Update ();
+        }
 
         /// <summary>
-        /// The advanced settings.
+        /// The server settings.
         /// </summary>
         public SettingsForm Settings { get; private set; }
 

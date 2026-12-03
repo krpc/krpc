@@ -64,9 +64,7 @@ namespace KRPC.KSA
 
             // The kRPC item in StarMap's Mods menu, kept for the life of the game
             menu.AddModMenuItem ("kRPC", () => (MainWindow ?? (ConsoleWindow)ProblemsWindow)?.SetShown (true));
-
-            // Before the services load, as the problems window of a failed load needs it too
-            TryPatch ("ImGuiWindow.OnDrawUiConsole", "kRPC windows open at the game's size", () => ConsoleWindow.Patch (harmony));
+            ConsoleWindow.BindGame ();
 
             GameMod mod;
             try {
@@ -80,7 +78,8 @@ namespace KRPC.KSA
                     LogPath = LogDirectory,
                     Version = typeof (Addon).Assembly.InformationalVersion (),
                     Patch = Patch,
-                    FailedPatches = GameCompatibility.PatchBreakages
+                    FailedPatches = GameCompatibility.PatchBreakages,
+                    UnusableGameCode = GameCompatibility.UnusableCode
                 });
             } catch (Exception exn) {
                 Logger.WriteLine ("kRPC is disabled, as it failed to start: " + exn, Logger.Severity.Error);
@@ -139,6 +138,11 @@ namespace KRPC.KSA
         internal InfoWindow InfoWindow { get; private set; }
 
         /// <summary>
+        /// The server settings window, created on the first UI frame.
+        /// </summary>
+        internal SettingsWindow SettingsWindow { get; private set; }
+
+        /// <summary>
         /// The problems found as kRPC loaded.
         /// </summary>
         internal ProblemsModel Problems { get; private set; }
@@ -150,9 +154,8 @@ namespace KRPC.KSA
         internal ProblemsWindow ProblemsWindow { get; private set; }
 
         /// <summary>
-        /// Create the windows, which need the game's UI to be up, and save their visibility,
-        /// position and size when they change. Draw the overlay of the drawing objects, and
-        /// the windows added by clients.
+        /// Draw the overlay of the drawing objects, the windows added by clients, and the kRPC
+        /// windows, with the problems window in front.
         /// </summary>
         [StarMapBeforeGui]
         public void OnBeforeGui (double dt)
@@ -160,26 +163,45 @@ namespace KRPC.KSA
             if (Problems == null)
                 return;
             ProblemsWindow ??= new ProblemsWindow (Problems);
-            if (core == null)
-                return;
-            Utils.Drawables.DrawOverlay ();
-            Utils.Windows.Draw ();
+            if (core != null) {
+                Utils.Drawables.DrawOverlay ();
+                Utils.Windows.Draw ();
+                DrawServerWindows ();
+            }
+            ProblemsWindow.Draw ();
+        }
+
+        // Create the server windows, which need the game's UI to be up, draw them, and save
+        // their visibility, position and size when they change
+        void DrawServerWindows ()
+        {
             var c = core.Configuration;
             if (MainWindow == null) {
                 InfoWindow = new InfoWindow (core.Info, c.InfoWindowVisible, c.InfoWindowPosition);
+                SettingsWindow = new SettingsWindow (core.ServerWindow, c.SettingsWindowVisible, c.SettingsWindowPosition);
                 MainWindow = new MainWindow (this, core, core.ServerWindow);
+                InfoWindow.Beside = new ConsoleWindow [] { MainWindow, SettingsWindow };
+                SettingsWindow.Beside = new ConsoleWindow [] { MainWindow, InfoWindow };
                 // Open while the settings file cannot be read, to ask the player what to do
                 if (core.Settings.ReadError != null)
                     MainWindow.SetShown (true);
             }
+            MainWindow.Draw ();
+            SettingsWindow.Draw ();
+            InfoWindow.Draw ();
             // Window rectangles are saved once a move or resize has finished
             var moving = ImGui.IsMouseDown (ImGuiMouseButton.Left);
             if (MainWindow.IsShown != c.MainWindowVisible || InfoWindow.IsShown != c.InfoWindowVisible ||
-                (!moving && (!MainWindow.Rect.Equals (c.MainWindowPosition) || !InfoWindow.Rect.Equals (c.InfoWindowPosition)))) {
+                SettingsWindow.IsShown != c.SettingsWindowVisible ||
+                (!moving && (!MainWindow.SavedRect.Equals (c.MainWindowPosition) ||
+                    !InfoWindow.SavedRect.Equals (c.InfoWindowPosition) ||
+                    !SettingsWindow.SavedRect.Equals (c.SettingsWindowPosition)))) {
                 c.MainWindowVisible = MainWindow.IsShown;
                 c.InfoWindowVisible = InfoWindow.IsShown;
-                c.MainWindowPosition = MainWindow.Rect;
-                c.InfoWindowPosition = InfoWindow.Rect;
+                c.SettingsWindowVisible = SettingsWindow.IsShown;
+                c.MainWindowPosition = MainWindow.SavedRect;
+                c.InfoWindowPosition = InfoWindow.SavedRect;
+                c.SettingsWindowPosition = SettingsWindow.SavedRect;
                 core.Settings.Save ();
             }
         }
@@ -219,14 +241,14 @@ namespace KRPC.KSA
 
         /// <summary>
         /// Apply a game patch that no RPC needs. A patch that does not fit the running game is
-        /// logged, with what the player loses.
+        /// listed in the kRPC Problems window, with what the player loses.
         /// </summary>
         static void TryPatch (string patch, string loss, Action apply)
         {
             try {
                 apply ();
             } catch (Exception e) {
-                Logger.WriteLine ("Failed to patch " + patch + ", so " + loss + ": " + e.Message, Logger.Severity.Error);
+                GameCompatibility.CannotUse (patch, e.Message, loss);
             }
         }
 
@@ -298,15 +320,26 @@ namespace KRPC.KSA
             return result;
         }
 
+        // The hooks below run inside game methods, so each catches its exceptions. An
+        // exception escaping a hook would fail the game's method
+
         static void AfterSaveLoaded ()
         {
-            GameState.Changed ();
-            instance.core?.GameLoaded ();
+            try {
+                GameState.Changed ();
+                instance.core?.GameLoaded ();
+            } catch (Exception e) {
+                Logger.WriteLine ("Save load hook failed: " + e, Logger.Severity.Error);
+            }
         }
 
         static void BeforePreRender ()
         {
-            Utils.Drawables.DrawGizmos ();
+            try {
+                Utils.Drawables.DrawGizmos ();
+            } catch (Exception e) {
+                Logger.WriteLine ("Drawing failed: " + e, Logger.Severity.Error);
+            }
         }
 
         static void BeforeVehicleSolvers ()
@@ -319,16 +352,15 @@ namespace KRPC.KSA
         {
             if (core == null || !core.AnyRunning)
                 return;
-            if (core.Configuration.PauseServerWithGame && Universe.IsPaused ())
-                return;
-            // Flight covers a loaded system with no vehicle under control, e.g. after the
-            // controlled vehicle is destroyed
-            CallContext.GameScene = Universe.CurrentSystem != null ? GameScene.Flight : GameScene.None;
             try {
+                if (core.Configuration.PauseServerWithGame && Universe.IsPaused ())
+                    return;
+                // Flight covers a loaded system with no vehicle under control, e.g. after the
+                // controlled vehicle is destroyed
+                CallContext.GameScene = Universe.CurrentSystem != null ? GameScene.Flight : GameScene.None;
                 Utils.ObjectSweep.Update ();
                 core.Update ();
             } catch (Exception e) {
-                // An exception escaping the patch would take the game's frame down with it
                 Logger.WriteLine ("Server update failed: " + e, Logger.Severity.Error);
             }
         }

@@ -22,6 +22,8 @@ namespace KRPC
             MainWindowPosition = new Tuple<float,float,float,float> (0, 0, 0, 0);
             InfoWindowVisible = false;
             InfoWindowPosition = new Tuple<float,float,float,float> (0, 0, 0, 0);
+            SettingsWindowVisible = false;
+            SettingsWindowPosition = new Tuple<float,float,float,float> (0, 0, 0, 0);
             ExpandedServers = new HashSet<Guid> ();
             HiddenProblems = string.Empty;
             AutoStartServers = true;
@@ -342,6 +344,16 @@ namespace KRPC
         public Tuple<float,float,float,float> InfoWindowPosition { get; set; }
 
         /// <summary>
+        /// Whether the settings window should be shown
+        /// </summary>
+        public bool SettingsWindowVisible { get; set; }
+
+        /// <summary>
+        /// Screen position of the settings window
+        /// </summary>
+        public Tuple<float,float,float,float> SettingsWindowPosition { get; set; }
+
+        /// <summary>
         /// The digest of the problems the player chose not to be shown again, or an empty
         /// string
         /// </summary>
@@ -487,9 +499,9 @@ namespace KRPC
         /// </summary>
         public static readonly IList<Preset> Presets = new System.Collections.ObjectModel.ReadOnlyCollection<Preset> (
             new [] {
-                new Preset ("Game first", false, 60, 1000, 1000),
                 new Preset ("Balanced", true, 60, 10000, 5000),
-                new Preset ("Calls first", false, 60, 20000, 20000)
+                new Preset ("Calls first", false, 60, 20000, 20000),
+                new Preset ("Game first", false, 60, 1000, 1000)
             });
 
         /// <summary>

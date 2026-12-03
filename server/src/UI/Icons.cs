@@ -22,8 +22,6 @@ namespace KRPC.UI
             }
         }
 
-        internal Texture2D ButtonDisconnectClient { get; private set; }
-
         internal Texture2D ButtonCloseWindow { get; private set; }
 
         public Texture2D ButtonExpand { get; private set; }
@@ -32,7 +30,6 @@ namespace KRPC.UI
 
         Icons ()
         {
-            ButtonDisconnectClient = LoadTexture ("button-disconnect-client");
             ButtonCloseWindow = LoadTexture ("button-close-window");
             ButtonExpand = LoadTexture ("button-expand");
             ButtonCollapse = LoadTexture ("button-collapse");
