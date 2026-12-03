@@ -77,7 +77,8 @@ namespace KRPC.KSA
                     LogPath = LogDirectory,
                     Version = typeof (Addon).Assembly.InformationalVersion (),
                     Patch = Patch,
-                    FailedPatches = GameCompatibility.PatchBreakages
+                    FailedPatches = GameCompatibility.PatchBreakages,
+                    UnusableGameCode = GameCompatibility.UnusableCode
                 });
             } catch (Exception exn) {
                 Logger.WriteLine ("kRPC is disabled, as it failed to start: " + exn, Logger.Severity.Error);
@@ -239,14 +240,14 @@ namespace KRPC.KSA
 
         /// <summary>
         /// Apply a game patch that no RPC needs. A patch that does not fit the running game is
-        /// logged, with what the player loses.
+        /// listed in the kRPC Problems window, with what the player loses.
         /// </summary>
         static void TryPatch (string patch, string loss, Action apply)
         {
             try {
                 apply ();
             } catch (Exception e) {
-                Logger.WriteLine ("Failed to patch " + patch + ", so " + loss + ": " + e.Message, Logger.Severity.Error);
+                GameCompatibility.CannotUse (patch, e.Message, loss);
             }
         }
 

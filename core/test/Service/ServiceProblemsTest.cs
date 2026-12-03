@@ -112,5 +112,23 @@ namespace KRPC.Test.Service
                 "KSA.Vehicle.Name: missing member KSA.Vehicle.get_Id"
             }, category.Lines.ToArray ());
         }
+
+        [Test]
+        public void NoUnusableGameCode ()
+        {
+            Assert.IsNull (ServiceProblems.GetUnusableCodeCategory (noneBroken));
+        }
+
+        [Test]
+        public void UnusableGameCode ()
+        {
+            var category = ServiceProblems.GetUnusableCodeCategory (new [] {
+                new KeyValuePair<string, string> ("Universe.ExecuteNextVehicleSolvers", "the server updates after each frame instead")
+            });
+            Assert.AreEqual ("Game code kRPC cannot use", category.Title);
+            Assert.AreEqual (new [] {
+                "Universe.ExecuteNextVehicleSolvers: the server updates after each frame instead"
+            }, category.Lines.ToArray ());
+        }
     }
 }

@@ -67,15 +67,18 @@ namespace KRPC.Service
 
         /// <summary>
         /// Check the services against the running game, after <see cref="Load"/>, and add
-        /// the problems found: a game version other than the one kRPC was built for, and the
-        /// RPCs that use a member missing from the game or a mod. The game passes the RPCs that
-        /// need a game patch that failed to apply, each with the patch.
+        /// the problems found: a game version other than the one kRPC was built for, the RPCs
+        /// that use a member missing from the game or a mod, and the game code kRPC cannot
+        /// use. The game passes the RPCs that need a game patch that failed to apply, each with
+        /// the patch, and the game code it cannot use that no RPC needs, each with what the
+        /// player loses.
         /// </summary>
         /// <remarks>
         /// The check for missing members is best effort, so a game version other than the one
         /// kRPC was built and tested for is a problem even when it finds none.
         /// </remarks>
-        internal static void CheckGame (string game, string running, string builtFor, IEnumerable<KeyValuePair<string, string>> failedPatches)
+        internal static void CheckGame (string game, string running, string builtFor,
+            IEnumerable<KeyValuePair<string, string>> failedPatches, IEnumerable<KeyValuePair<string, string>> unusableCode)
         {
             var version = GetVersionCategory (game, running, builtFor);
             if (version != null)
@@ -93,6 +96,9 @@ namespace KRPC.Service
             var broken = GetBrokenCategory (missing, failedPatches);
             if (broken != null)
                 AddAndLog (broken, Logger.Severity.Error);
+            var unusable = GetUnusableCodeCategory (unusableCode);
+            if (unusable != null)
+                AddAndLog (unusable, Logger.Severity.Error);
         }
 
         static void AddAndLog (ProblemCategory category, Logger.Severity severity)
@@ -129,6 +135,18 @@ namespace KRPC.Service
             if (reasons.Count == 0)
                 return null;
             return new ProblemCategory ("Broken RPCs", reasons.Select (x => x.Key + ": " + x.Value).ToList ());
+        }
+
+        /// <summary>
+        /// The category of game code that kRPC cannot use and that no RPC needs, as
+        /// <c>code: loss</c>, or null if there is none.
+        /// </summary>
+        internal static ProblemCategory GetUnusableCodeCategory (IEnumerable<KeyValuePair<string, string>> unusableCode)
+        {
+            var lines = unusableCode.Select (x => x.Key + ": " + x.Value).OrderBy (x => x, StringComparer.Ordinal).ToList ();
+            if (lines.Count == 0)
+                return null;
+            return new ProblemCategory ("Game code kRPC cannot use", lines);
         }
 
         /// <summary>

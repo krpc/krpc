@@ -40,7 +40,8 @@ Problems
 kRPC for KSA @VERSION@ is built and tested for KSA @KSA_VERSION@, and may run on other versions.
 On another version, the kRPC Problems window opens as the game starts. It lists the RPCs that use
 game code missing from the running game, or that rely on a patch to the game that failed, and
-any service that failed to load. An RPC that uses missing code throws an exception when called,
+any service that failed to load. It also lists other game code that the mod cannot use, such as a
+patch that failed, with what the mod loses without it. An RPC that uses missing code throws an exception when called,
 and one that relies on a failed patch may not take effect. Other RPCs may still behave
 differently, as the check finds only missing code.
 
