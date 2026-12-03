@@ -580,11 +580,12 @@ wait is executed in the next step.</p>
 <figure class="align-right" id="id2">
 <img alt="../_images/server-window-advanced.png" src="../_images/server-window-advanced.png" />
 <figcaption>
-<p><span class="caption-text">Server window showing the advanced settings.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+<p><span class="caption-text">The settings window.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>The advanced settings in the server window include a preset. Choosing a preset sets the
-<a class="reference internal" href="#server-performance-settings-list"><span class="std std-ref">settings</span></a> below, and editing a setting shows “Custom”.</p>
+<p>“Settings” in the server window opens the settings window, which includes a performance preset.
+Choosing a preset sets the <a class="reference internal" href="#server-performance-settings-list"><span class="std std-ref">settings</span></a> below. Choose
+“Custom” to edit them.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Preset</p></th>
@@ -593,17 +594,17 @@ wait is executed in the next step.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Game first</p></td>
-<td><p>Playing while a script watches: dashboards, telemetry, recording</p></td>
-<td><p>1 ms per frame, waits of up to 1 ms</p></td>
-</tr>
-<tr class="row-odd"><td><p>Balanced, the default</p></td>
+<tr class="row-even"><td><p>Balanced, the default</p></td>
 <td><p>Most scripts</p></td>
 <td><p>Adaptive rate control at 60 fps, up to 10 ms per frame, waits of up to 5 ms</p></td>
 </tr>
-<tr class="row-even"><td><p>Calls first</p></td>
+<tr class="row-odd"><td><p>Calls first</p></td>
 <td><p>Calls over the frame rate: data collection, training, batch jobs</p></td>
 <td><p>20 ms per frame, waits of up to 20 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>Game first</p></td>
+<td><p>Playing while a script watches: dashboards, telemetry, recording</p></td>
+<td><p>1 ms per frame, waits of up to 1 ms</p></td>
 </tr>
 </tbody>
 </table>
@@ -650,7 +651,7 @@ over the last few frames:</p>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Median turnaround: </span><span class="si">%.1f</span><span class="s2"> ms"</span> <span class="o">%</span> <span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">median_turnaround</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>“Show info” in the server window shows the same values. Its “Limited by” row names the cause
+<p>“Info” in the server window shows the same values. Its “Limited by” row names the cause
 of a low call rate:</p>
 <ul class="simple">
 <li><p><strong>Budget.</strong> The budget stops the server in most frames. Raise the max time per

@@ -320,8 +320,8 @@ Limits of a Hold
 ----------------
 
 * A hold ends by itself after the **tick hold timeout**, one second by default, and when the
-  client disconnects. The timeout is a server setting, in the advanced section of the server
-  window, as it bounds how long the server's owner has their game frozen.
+  client disconnects. The timeout is a server setting, in the settings window, as it bounds
+  how long the server's owner has their game frozen.
 * One client holds the tick at a time, and only a client making a call can hold it. A second
   client's attempt is refused, as is a hold attempted from a stream or an event.
 * Streams do not update while a tick is held, as the server sends stream updates once it has

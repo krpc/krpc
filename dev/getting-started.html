@@ -548,9 +548,10 @@ port 50000, and “WebSockets Server” on port 50001 for the JavaScript client.
 when the game loads, and the light next to each turns green:</p>
 <img alt="_images/server-window.png" src="_images/server-window.png" />
 </li>
-<li><p>Click a server’s name to show or hide its details: the protocol, the address and the
-connected clients. Its “Stop” and “Start” buttons stop and start it, and “Stop servers” and
-“Start servers” stop and start them all.</p></li>
+<li><p>Click a server’s name to show or hide its details and buttons. The details are the protocol,
+the address and the connected clients. “Stop” and “Start” stop and start the server, and “Stop
+all servers” and “Start all servers” stop and start them all. Drag a server’s name to move it
+up or down the list.</p></li>
 <li><p>The close button in the top right hides the window. The kRPC button in the toolbar shows and
 hides it again, and turns green while a server is running:</p>
 <img alt="_images/applauncher.png" src="_images/applauncher.png" />
@@ -574,9 +575,9 @@ Change it only if another program uses that port.</p></li>
 <li><p><strong>Origins</strong>: For WebSockets and HTTP, the web pages on other sites that may connect. See
 <a class="reference internal" href="communication-protocols/websockets.html#communication-protocol-websockets-origins"><span class="std std-ref">Web Pages</span></a> and <a class="reference internal" href="http.html"><span class="doc">the HTTP guide</span></a>.</p></li>
 </ol>
-<p>“Advanced settings” reveals these settings:</p>
+<p>“Settings” in the server window opens a window with these settings:</p>
 <ol class="arabic simple">
-<li><p><strong>Auto-start server</strong>: On by default. Starts the servers when you start a new game or load a
+<li><p><strong>Auto-start servers</strong>: On by default. Starts the servers when you start a new game or load a
 save.</p></li>
 <li><p><strong>Auto-accept new clients</strong>: On by default. When off, a pop-up asks whether to allow each new
 client. A client stops waiting after its handshake timeout, 5 seconds by default, so connect
@@ -587,10 +588,10 @@ its connection.</p></li>
 resumes.</p></li>
 <li><p><strong>Debug logging</strong>: Writes more detail to the game’s log file, <code class="docutils literal notranslate"><span class="pre">KSP.log</span></code>.</p></li>
 </ol>
-<p>The other advanced settings control the <a class="reference internal" href="user-guide/server-performance.html#server-performance-settings"><span class="std std-ref">performance of the server</span></a>.</p>
+<p>The other settings control the <a class="reference internal" href="user-guide/server-performance.html#server-performance-settings"><span class="std std-ref">performance of the server</span></a>.</p>
 <p>When a service fails to load, for example after another mod updates, or the game is not the
 version kRPC was built for, a window lists the problems.
-“Show problems” in the server window opens it again.</p>
+“Problems” in the server window opens it again.</p>
 </section>
 </section>
 <section id="the-python-client">

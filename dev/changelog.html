@@ -557,7 +557,7 @@
 <li><p>Show the error from starting a server under it, including on auto-start (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
 <li><p>Show the kRPC Problems window when the game is not KSP 1.12.5, the version kRPC is built and tested for</p></li>
 <li><p>Disable only the service that throws an unexpected exception as the services load, in place of disabling kRPC</p></li>
-<li><p>Remove the Problems window’s “Don’t show again” button when kRPC is disabled</p></li>
+<li><p>Remove the Problems window’s “Hide” button when kRPC is disabled</p></li>
 </ul>
 </li>
 <li><p>Writing services</p>
@@ -605,27 +605,66 @@
 <li><p>Keep a server’s saved settings when its edited settings fail to create a server, and show the error under it (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
 <li><p>Keep a <code class="docutils literal notranslate"><span class="pre">%</span></code> in a server setting as written, in place of reading <code class="docutils literal notranslate"><span class="pre">%2F</span></code> back as <code class="docutils literal notranslate"><span class="pre">/</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
 <li><p>Keep the info window and the client activity lights updating when the system clock goes back (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
+<li><p>Mod</p>
+<ul>
+<li><p>Fit the height of the kRPC windows to their content</p></li>
+<li><p>Wrap error text in the kRPC windows</p></li>
+<li><p>Show the prompts to accept or disconnect a client as kRPC windows, in front of the others</p></li>
+<li><p>Stop the game’s camera moving or zooming while the mouse is over a kRPC window</p></li>
+<li><p>Add a border to the kRPC windows</p></li>
+<li><p>Show the game’s pause menu, settings and dialogs in front of the kRPC windows</p></li>
+<li><p>Bring a kRPC window in front of the others when clicked</p></li>
+<li><p>Hide the kRPC windows with the rest of the game’s interface</p></li>
+<li><p>Stop the keys typed in a kRPC text field from controlling the vessel</p></li>
+</ul>
+</li>
 <li><p>Server window</p>
 <ul>
+<li><p>Open the window at the top left of the screen, below the game’s clock</p></li>
+<li><p>Reorder the servers by dragging their header rows</p></li>
+<li><p>Show the start, edit and remove buttons of a server only while it is expanded</p></li>
+<li><p>Rename “Start server” and “Stop server” to “Start all servers” and “Stop all servers”, and disable the button while there are no servers</p></li>
+<li><p>Move the “Start all servers” button beside “Add server”, below the servers</p></li>
+<li><p>Indent the details and buttons of an expanded server</p></li>
+<li><p>Move the advanced settings to their own window, which the “Settings” button opens</p></li>
+<li><p>Replace the “Show info” and “Show problems” toggles with “Info” and “Problems” buttons, which show or hide their windows</p></li>
+<li><p>Edit a server’s name in its edit form</p></li>
+<li><p>Replace the button that disconnects a client with a cross, as on the window’s close button</p></li>
+<li><p>Size the fields of the edit form and the settings to their widest drop-down or number field</p></li>
 <li><p>Add a “Cancel” button to the edit form</p></li>
 <li><p>Type a manual address in its own row</p></li>
 <li><p>Open a new server’s edit form when you add it, and remove the server if you cancel the form</p></li>
 <li><p>Expand a server’s row when you edit it</p></li>
 <li><p>Clear a server’s errors when you edit it</p></li>
-<li><p>Keep the open edits, the errors and the advanced settings across scene changes</p></li>
+<li><p>Keep the open edits and the errors across scene changes</p></li>
 <li><p>Show the error of a setting that is not valid under its field as you type, and disable “Save” until it is fixed</p></li>
 <li><p>Accept only digits in a number setting</p></li>
-<li><p>Rename “Show advanced settings” to “Advanced settings”</p></li>
 <li><p>Rename “Pause the server when the game pauses” to “Pause the server with the game”</p></li>
 <li><p>Show a connection prompt that is still open again after a scene change</p></li>
 <li><p>Close the prompt to disconnect a client once the client leaves</p></li>
 <li><p>Show errors in red</p></li>
 </ul>
 </li>
+<li><p>Settings window</p>
+<ul>
+<li><p>Open to the right of the server window and the other open kRPC windows</p></li>
+<li><p>Toggle a setting with a click anywhere on its row</p></li>
+<li><p>Rename the “Auto-start server” setting to “Auto-start servers”, and “Preset” to “Performance preset”</p></li>
+<li><p>Edit the settings a performance preset sets only after choosing “Custom”</p></li>
+<li><p>List the performance presets as “Balanced”, “Calls first” and “Game first”</p></li>
+</ul>
+</li>
 <li><p>Info window</p>
 <ul>
+<li><p>Open to the right of the server window and the other open kRPC windows, at the width of the server window</p></li>
 <li><p>Fix a huge read or write rate after a server is removed</p></li>
 <li><p>Show “1 MB” in place of “1024 KB”</p></li>
+</ul>
+</li>
+<li><p>Problems window</p>
+<ul>
+<li><p>Open wider, at the height of the problems, with a list that scrolls once it fills half the screen</p></li>
+<li><p>Move the buttons to the right</p></li>
 </ul>
 </li>
 </ul>
@@ -643,6 +682,14 @@
 <li><p>Fix <code class="docutils literal notranslate"><span class="pre">Fairing.Jettisoned</span></code> reading true for a ProceduralFairings fairing with its decoupler option off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
 <li><p>Throw when setting a <code class="docutils literal notranslate"><span class="pre">PartField</span></code> in flight that the part menu changes only in the editor, such as a B9PartSwitch subtype (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
 <li><p>Make <code class="docutils literal notranslate"><span class="pre">Fairing.Jettison</span></code> throw for a ProceduralFairings fairing with its decoupler option off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1449">#1449</a>)</p></li>
+</ul>
+</li>
+<li><p>Auto-pilot</p>
+<ul>
+<li><p>Show the vessel’s name at the top of the auto-pilot info window, in place of its title</p></li>
+<li><p>Collapse the sections of the info window other than the target and the attitude error, at first</p></li>
+<li><p>Restyle the info window to match the server windows</p></li>
+<li><p>Show the game’s pause menu, settings and dialogs in front of the info window</p></li>
 </ul>
 </li>
 <li><p>Crew</p>

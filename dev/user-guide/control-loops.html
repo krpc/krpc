@@ -1131,8 +1131,8 @@ plotting, outside it.</p>
 <h2>Limits of a Hold<a class="headerlink" href="#limits-of-a-hold" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>A hold ends by itself after the <strong>tick hold timeout</strong>, one second by default, and when the
-client disconnects. The timeout is a server setting, in the advanced section of the server
-window, as it bounds how long the server’s owner has their game frozen.</p></li>
+client disconnects. The timeout is a server setting, in the settings window, as it bounds
+how long the server’s owner has their game frozen.</p></li>
 <li><p>One client holds the tick at a time, and only a client making a call can hold it. A second
 client’s attempt is refused, as is a hold attempted from a stream or an event.</p></li>
 <li><p>Streams do not update while a tick is held, as the server sends stream updates once it has
