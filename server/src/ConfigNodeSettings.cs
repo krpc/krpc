@@ -41,8 +41,10 @@ namespace KRPC
             { "hidden_problems", "hiddenServiceProblems" },
             { "main_window_visible", "mainWindowVisible" },
             { "info_window_visible", "infoWindowVisible" },
+            { "settings_window_visible", "settingsWindowVisible" },
             { "main_window_rect", "mainWindowPosition" },
             { "info_window_rect", "infoWindowPosition" },
+            { "settings_window_rect", "settingsWindowPosition" },
             { "expanded_servers", "expandedServers" },
         };
 

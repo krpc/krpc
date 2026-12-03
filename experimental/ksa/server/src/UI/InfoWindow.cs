@@ -14,7 +14,7 @@ namespace KRPC.KSA.UI
         readonly InfoModel model;
 
         public InfoWindow (InfoModel model, bool show, Tuple<float, float, float, float> rect)
-            : base (InfoModel.TitleText, "KRPC-INF", new float2 (340, 680), show, rect)
+            : base (InfoModel.TitleText, new float2 (DefaultWidth, 680), show, rect, FitHeight.Open)
         {
             this.model = model;
         }

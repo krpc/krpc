@@ -66,7 +66,7 @@ namespace KRPC.KSA
             menu.AddModMenuItem ("kRPC", () => (MainWindow ?? (ConsoleWindow)ProblemsWindow)?.SetShown (true));
 
             // Before the services load, as the problems window of a failed load needs it too
-            TryPatch ("ImGuiWindow.OnDrawUiConsole", "kRPC windows open at the game's size", () => ConsoleWindow.Patch (harmony));
+            TryPatch ("ImGuiWindow.OnDrawUiConsole", "kRPC windows open at the game's size, with a toolbar and footer", () => ConsoleWindow.Patch (harmony));
 
             GameMod mod;
             try {
@@ -139,6 +139,11 @@ namespace KRPC.KSA
         internal InfoWindow InfoWindow { get; private set; }
 
         /// <summary>
+        /// The server settings window, created on the first UI frame.
+        /// </summary>
+        internal SettingsWindow SettingsWindow { get; private set; }
+
+        /// <summary>
         /// The problems found as kRPC loaded.
         /// </summary>
         internal ProblemsModel Problems { get; private set; }
@@ -167,7 +172,10 @@ namespace KRPC.KSA
             var c = core.Configuration;
             if (MainWindow == null) {
                 InfoWindow = new InfoWindow (core.Info, c.InfoWindowVisible, c.InfoWindowPosition);
+                SettingsWindow = new SettingsWindow (core.ServerWindow, c.SettingsWindowVisible, c.SettingsWindowPosition);
                 MainWindow = new MainWindow (this, core, core.ServerWindow);
+                InfoWindow.Beside = new ConsoleWindow [] { MainWindow, SettingsWindow };
+                SettingsWindow.Beside = new ConsoleWindow [] { MainWindow, InfoWindow };
                 // Open while the settings file cannot be read, to ask the player what to do
                 if (core.Settings.ReadError != null)
                     MainWindow.SetShown (true);
@@ -175,11 +183,16 @@ namespace KRPC.KSA
             // Window rectangles are saved once a move or resize has finished
             var moving = ImGui.IsMouseDown (ImGuiMouseButton.Left);
             if (MainWindow.IsShown != c.MainWindowVisible || InfoWindow.IsShown != c.InfoWindowVisible ||
-                (!moving && (!MainWindow.Rect.Equals (c.MainWindowPosition) || !InfoWindow.Rect.Equals (c.InfoWindowPosition)))) {
+                SettingsWindow.IsShown != c.SettingsWindowVisible ||
+                (!moving && (!MainWindow.SavedRect.Equals (c.MainWindowPosition) ||
+                    !InfoWindow.SavedRect.Equals (c.InfoWindowPosition) ||
+                    !SettingsWindow.SavedRect.Equals (c.SettingsWindowPosition)))) {
                 c.MainWindowVisible = MainWindow.IsShown;
                 c.InfoWindowVisible = InfoWindow.IsShown;
-                c.MainWindowPosition = MainWindow.Rect;
-                c.InfoWindowPosition = InfoWindow.Rect;
+                c.SettingsWindowVisible = SettingsWindow.IsShown;
+                c.MainWindowPosition = MainWindow.SavedRect;
+                c.InfoWindowPosition = InfoWindow.SavedRect;
+                c.SettingsWindowPosition = SettingsWindow.SavedRect;
                 core.Settings.Save ();
             }
         }

@@ -30,6 +30,7 @@ namespace KRPC.Test.UI
         }
 
         string directory;
+        TestSettingsFormat format;
         Core core;
         ServerWindow window;
         TestView view;
@@ -40,7 +41,8 @@ namespace KRPC.Test.UI
             Configuration.ResetProtocols ();
             directory = Path.Combine (Path.GetTempPath (), Path.GetRandomFileName ());
             Directory.CreateDirectory (directory);
-            core = new Core (new SettingsStore (Path.Combine (directory, "settings.cfg"), new TestSettingsFormat ()));
+            format = new TestSettingsFormat ();
+            core = new Core (new SettingsStore (Path.Combine (directory, "settings.cfg"), format));
             core.Version = "1.2.3";
             view = new TestView ();
             core.Prompts.View = view;
@@ -86,7 +88,7 @@ namespace KRPC.Test.UI
         public void RowsFollowTheSettings ()
         {
             Assert.AreEqual (new [] { "TCP/IP Server", "WebSockets Server" }, window.Rows.Select (x => x.Name).ToArray ());
-            Assert.AreEqual ("Start servers", window.StartAllText);
+            Assert.AreEqual ("Start all servers", window.StartAllText);
             var row = window.Rows [0];
             Assert.AreEqual (ServerStatus.Stopped, row.Status);
             Assert.AreEqual (new [] { "Protocol", "Address", null }, row.Details.Select (x => x.Key).ToArray ());
@@ -128,6 +130,20 @@ namespace KRPC.Test.UI
             row.Cancel ();
             window.Update ();
             Assert.AreEqual (3, window.Rows.Count);
+        }
+
+        [Test]
+        public void MoveServerReordersAndSaves ()
+        {
+            window.AddServer ();
+            window.Rows [2].Edit.Name = "Third";
+            window.Rows [2].EditOrSave ();
+            window.MoveServer (2, 0);
+            Assert.AreEqual (new [] { "Third", "TCP/IP Server", "WebSockets Server" }, window.Rows.Select (x => x.Name).ToArray ());
+            window.MoveServer (0, 1);
+            Assert.AreEqual (new [] { "TCP/IP Server", "Third", "WebSockets Server" }, window.Rows.Select (x => x.Name).ToArray ());
+            Assert.AreEqual (new [] { "TCP/IP Server", "Third", "WebSockets Server" },
+                format.Saved.Tables ["servers"].Select (x => x.Values ["name"]).ToArray ());
         }
 
         [Test]
@@ -279,6 +295,8 @@ namespace KRPC.Test.UI
         {
             var adaptive = window.Settings.Rows.First (x => x.Id == "adaptive_rate_control");
             var target = window.Settings.Rows.First (x => x.Id == "target_frame_rate");
+            var preset = window.Settings.Rows.First (x => x.Id == "preset");
+            preset.Selected = preset.Options.Count - 1;
             adaptive.Value = false;
             Assert.IsFalse (target.Enabled);
             adaptive.Value = true;
@@ -296,6 +314,45 @@ namespace KRPC.Test.UI
             Assert.AreEqual (core.Configuration.MaxCallWait.ToString (System.Globalization.CultureInfo.InvariantCulture), maxCallWait.Text);
             maxCallWait.Text = "12345";
             Assert.AreEqual (preset.Options.Count - 1, preset.Selected);
+        }
+
+        [Test]
+        public void TheRateFieldsChangeOnlyWithTheCustomPreset ()
+        {
+            var preset = window.Settings.Rows.First (x => x.Id == "preset");
+            var maxCallWait = window.Settings.Rows.First (x => x.Id == "max_call_wait");
+            var custom = preset.Options.Count - 1;
+            Assert.AreNotEqual (custom, preset.Selected);
+            Assert.IsFalse (maxCallWait.Enabled);
+            preset.Selected = custom;
+            Assert.AreEqual (custom, preset.Selected);
+            Assert.IsTrue (maxCallWait.Enabled);
+            preset.Selected = 0;
+            Assert.AreEqual (0, preset.Selected);
+            Assert.IsFalse (maxCallWait.Enabled);
+        }
+
+        [Test]
+        public void APresetLeavesTheOtherFields ()
+        {
+            var preset = window.Settings.Rows.First (x => x.Id == "preset");
+            var tickHoldTimeout = window.Settings.Rows.First (x => x.Id == "tick_hold_timeout");
+            tickHoldTimeout.Text = string.Empty;
+            preset.Selected = 1;
+            Assert.AreEqual (string.Empty, tickHoldTimeout.Text);
+            Assert.IsNotNull (tickHoldTimeout.ErrorText);
+        }
+
+        [Test]
+        public void StartAllNeedsAServer ()
+        {
+            core.GameLoaded ();
+            Assert.IsTrue (window.StartAllEnabled);
+            while (window.Rows.Count > 0) {
+                window.Rows [0].Remove ();
+                window.Update ();
+            }
+            Assert.IsFalse (window.StartAllEnabled);
         }
 
         [Test]

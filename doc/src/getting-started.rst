@@ -29,8 +29,8 @@ Installation
    .. image:: /images/getting-started/server-window.png
 
 3. Click a server's name to show or hide its details: the protocol, the address and the
-   connected clients. Its "Stop" and "Start" buttons stop and start it, and "Stop servers" and
-   "Start servers" stop and start them all.
+   connected clients. Its "Stop" and "Start" buttons stop and start it, and "Stop all servers" and
+   "Start all servers" stop and start them all.
 
 4. The close button in the top right hides the window. The kRPC button in the toolbar shows and
    hides it again, and turns green while a server is running:
@@ -57,7 +57,7 @@ or "Cancel" to drop them:
 
 "Advanced settings" reveals these settings:
 
-1. **Auto-start server**: On by default. Starts the servers when you start a new game or load a
+1. **Auto-start servers**: On by default. Starts the servers when you start a new game or load a
    save.
 2. **Auto-accept new clients**: On by default. When off, a pop-up asks whether to allow each new
    client. A client stops waiting after its handshake timeout, 5 seconds by default, so connect
@@ -73,7 +73,7 @@ The other advanced settings control the :ref:`performance of the server
 
 When a service fails to load, for example after another mod updates, or the game is not the
 version kRPC was built for, a window lists the problems.
-"Show problems" in the server window opens it again.
+"Problems" in the server window opens it again.
 
 The Python Client
 -----------------

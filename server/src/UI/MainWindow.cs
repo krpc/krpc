@@ -196,9 +196,9 @@ namespace KRPC.UI
             GUILayoutExtensions.Separator (separatorStyle);
 
             DrawAdvancedSettings ();
-            InfoWindow.Visible = GUILayout.Toggle (InfoWindow.Visible, ServerWindow.ShowInfoText, toggleStyle);
+            InfoWindow.Visible = GUILayout.Toggle (InfoWindow.Visible, ServerWindow.InfoText, toggleStyle);
             if (ServicesChecker.Problems.Any)
-                ProblemsWindow.Visible = GUILayout.Toggle (ProblemsWindow.Visible, ProblemsModel.ShowText, toggleStyle);
+                ProblemsWindow.Visible = GUILayout.Toggle (ProblemsWindow.Visible, ProblemsModel.ToggleText, toggleStyle);
         }
 
         EditServer EditForm (ServerRow row)

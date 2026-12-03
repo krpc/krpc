@@ -162,11 +162,15 @@ namespace KRPC.Settings
             "main_window_visible", x => x.MainWindowVisible, (x, v) => x.MainWindowVisible = v);
         public static readonly StoredSetting<bool> InfoWindowVisible = Toggle (
             "info_window_visible", x => x.InfoWindowVisible, (x, v) => x.InfoWindowVisible = v);
+        public static readonly StoredSetting<bool> SettingsWindowVisible = Toggle (
+            "settings_window_visible", x => x.SettingsWindowVisible, (x, v) => x.SettingsWindowVisible = v);
         public static readonly StoredSetting<Tuple<float, float, float, float>> MainWindowPosition = Rect (
             "main_window_rect", x => x.MainWindowPosition, (x, v) => x.MainWindowPosition = v,
             "Window (x, y, width, height) in pixels, with a zero width for the default");
         public static readonly StoredSetting<Tuple<float, float, float, float>> InfoWindowPosition = Rect (
             "info_window_rect", x => x.InfoWindowPosition, (x, v) => x.InfoWindowPosition = v, null);
+        public static readonly StoredSetting<Tuple<float, float, float, float>> SettingsWindowPosition = Rect (
+            "settings_window_rect", x => x.SettingsWindowPosition, (x, v) => x.SettingsWindowPosition = v, null);
 
         /// <summary>
         /// Every setting, in order. The servers and the expanded servers follow them.
@@ -175,7 +179,7 @@ namespace KRPC.Settings
             AutoStartServers, AutoAcceptConnections, ConfirmRemoveClient, PauseServerWithGame,
             AdaptiveRateControl, TargetFrameRate, MaxTimePerFrame, MaxCallWait, TickHoldTimeout,
             VerboseErrors, DebugLogging, HiddenProblems, MainWindowVisible, InfoWindowVisible,
-            MainWindowPosition, InfoWindowPosition
+            SettingsWindowVisible, MainWindowPosition, InfoWindowPosition, SettingsWindowPosition
         };
 
         static StoredSetting<bool> Toggle (string key, Func<Configuration, bool> get, Action<Configuration, bool> set,

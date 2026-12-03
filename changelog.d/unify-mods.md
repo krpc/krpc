@@ -5,7 +5,7 @@
     tested for
   - Disable only the service that throws an unexpected exception as the services load, in place
     of disabling kRPC
-  - Remove the Problems window's "Don't show again" button when kRPC is disabled
+  - Remove the Problems window's "Hide" button when kRPC is disabled
 
 - Servers and settings
   - **Breaking:** Replace the `logLevel` setting in `settings.cfg` with `debugLogging`, which the
@@ -44,7 +44,7 @@
 - Mod
   - Replace the game version pop-up with the kRPC Problems window, which also lists services that
     failed to load, and shows again when the problems change
-  - Add "Show problems" to the server window
+  - Add "Problems" to the server window
   - Show the Problems window when kRPC cannot load its services, in place of failing to start
   - Disable only the service that throws an unexpected exception as the services load, in place
     of disabling kRPC
@@ -55,7 +55,6 @@
 - Server window
   - Show the version of kRPC in the window title
   - Label a server's address
-  - Move "Show info" out of "Advanced settings"
   - Open a new server's edit form when you add it, and remove the server if you cancel the form
   - Show the unit of a number setting after its field
   - Show the error of a setting that is not valid under its field as you type, and disable "Save"

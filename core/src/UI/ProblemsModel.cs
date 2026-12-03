@@ -23,7 +23,7 @@ namespace KRPC.UI
         /// <summary>
         /// The label of the button that hides these problems until they change.
         /// </summary>
-        public const string HideText = "Don't show again (until problems change)";
+        public const string HideText = "Hide (until problems change)";
 
         /// <summary>
         /// The label of the button that closes the window.
@@ -35,9 +35,9 @@ namespace KRPC.UI
         public const string CloseText = "Close";
 
         /// <summary>
-        /// The label of the main window's toggle that shows the window.
+        /// The text of the server window's control that shows or hides the window.
         /// </summary>
-        public const string ShowText = "Show problems";
+        public const string ToggleText = "Problems";
 
         readonly Configuration config;
         readonly Action save;

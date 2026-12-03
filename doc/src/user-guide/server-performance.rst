@@ -38,8 +38,8 @@ Choosing a Preset
 
    Server window showing the advanced settings.
 
-The advanced settings in the server window include a preset. Choosing a preset sets the
-:ref:`settings <server-performance-settings-list>` below, and editing a setting shows "Custom".
+The advanced settings in the server window include a performance preset. Choosing a preset sets the
+:ref:`settings <server-performance-settings-list>` below. Choose "Custom" to edit them.
 
 .. list-table::
    :header-rows: 1
@@ -47,15 +47,15 @@ The advanced settings in the server window include a preset. Choosing a preset s
    * - Preset
      - For
      - Settings
-   * - Game first
-     - Playing while a script watches: dashboards, telemetry, recording
-     - 1 ms per frame, waits of up to 1 ms
    * - Balanced, the default
      - Most scripts
      - Adaptive rate control at 60 fps, up to 10 ms per frame, waits of up to 5 ms
    * - Calls first
      - Calls over the frame rate: data collection, training, batch jobs
      - 20 ms per frame, waits of up to 20 ms
+   * - Game first
+     - Playing while a script watches: dashboards, telemetry, recording
+     - 1 ms per frame, waits of up to 1 ms
 
 Calls first gives a busy program up to 20 ms of every frame, whatever the game's frame rate. A
 light game limited to 60 fps then runs at about 45 fps, and a heavy one at about 25 fps. An idle
@@ -107,7 +107,7 @@ over the last few frames:
    :end-before: [/docs]
    :dedent:
 
-"Show info" in the server window shows the same values. Its "Limited by" row names the cause
+"Info" in the server window shows the same values. Its "Limited by" row names the cause
 of a low call rate:
 
 * **Budget.** The budget stops the server in most frames. Raise the max time per
