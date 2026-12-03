@@ -4,15 +4,17 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Loader;
 using Brutal.ImGuiApi;
 using Brutal.Logging;
 using HarmonyLib;
 using KRPC.KSA.UI;
+using KRPC.Mods;
 using KRPC.Server;
+using KRPC.Settings;
 using KRPC.Service;
+using KRPC.UI;
 using KRPC.Utils;
 using KSA;
 using StarMap.API;
@@ -36,14 +38,9 @@ namespace KRPC.KSA
         readonly string modDirectory;
         readonly IModMenuService menu;
         Core core;
-        ConfigurationFile config;
-        ConnectionPrompt connectionPrompt;
         // Whether the server was updated before the solver step of the current frame
         bool updatedThisFrame;
         double unpausedSpeed = 1.0;
-        // The RPCs broken by the running game, when it is not the version the mod was built against
-        IList<string> breakages;
-        bool showCompatibilityWarning;
 
         /// <summary>
         /// Construct the addon. StarMap creates one instance, and passes its mod menu.
@@ -65,21 +62,45 @@ namespace KRPC.KSA
             ResolveSerialPortsNative ();
             LoadServiceAssemblies ();
 
-            core = Core.Instance;
-            // Before anything that can throw, as the frame hooks update it once core is set
-            connectionPrompt = new ConnectionPrompt (OpenConnectionPrompt, CloseConnectionPrompt, () => config.Save ());
-            core.Version = typeof (Addon).Assembly.InformationalVersion ();
-            Configuration.RegisterProtocols ();
-            config = new ConfigurationFile ();
-            config.Load ();
-            core.LoadServers ();
-            core.OnClientRequestingConnection += connectionPrompt.OnClientRequestingConnection;
+            // The kRPC item in StarMap's Mods menu, kept for the life of the game
+            menu.AddModMenuItem ("kRPC", () => (MainWindow ?? (ConsoleWindow)ProblemsWindow)?.SetShown (true));
+
+            // Before the services load, as the problems window of a failed load needs it too
+            TryPatch ("ImGuiWindow.OnDrawUiConsole", "kRPC windows open at the game's size", () => ConsoleWindow.Patch (harmony));
+
+            GameMod mod;
+            try {
+                mod = GameMod.Start (new GameModInfo {
+                    Game = "KSA",
+                    RunningVersion = GameCompatibility.Running.ToString (),
+                    BuiltForVersion = GameCompatibility.BuiltFor.ToString (),
+                    Assemblies = new AppDomainAssemblies (),
+                    SettingsPath = TomlSettings.Path,
+                    SettingsFormat = new TomlSettings (),
+                    LogPath = LogDirectory,
+                    Version = typeof (Addon).Assembly.InformationalVersion (),
+                    Patch = Patch,
+                    FailedPatches = GameCompatibility.PatchBreakages
+                });
+            } catch (Exception exn) {
+                Logger.WriteLine ("kRPC is disabled, as it failed to start: " + exn, Logger.Severity.Error);
+                return;
+            }
+            Problems = mod.Problems;
+            if (mod.Core == null)
+                return;
+            core = mod.Core;
+            core.Prompts.View = new PromptPopup.View ();
 
             CallContext.GameScene = GameScene.None;
             CallContext.IsPaused = Universe.IsPaused;
             CallContext.Pause = Pause;
             CallContext.Unpause = Unpause;
+        }
 
+        // The patches the services need. A hook does nothing until the core is set
+        void Patch ()
+        {
             // The server runs on the main thread between the frame's vehicle solver results
             // being applied and the next solver step being queued. Vehicle state is settled
             // there, and control inputs written there feed the next step
@@ -100,65 +121,11 @@ namespace KRPC.KSA
                 "KSA.Drawing.AddLine", "KSA.Drawing.AddDirection", "KSA.Drawing.AddPolyline", "KSA.Drawing.AddCircle",
                 "KSA.Drawing.AddArc", "KSA.Drawing.AddBox", "KSA.Drawing.AddSphere"
             }, () => harmony.Patch (Required (typeof (Program), "OnPreRender"), prefix: Hook (nameof (BeforePreRender))));
-
-            // The kRPC item in StarMap's Mods menu, kept for the life of the game
-            menu.AddModMenuItem ("kRPC", () => MainWindow?.SetShown (true));
-
-            TryPatch ("ImGuiWindow.OnDrawUiConsole", "kRPC windows open at the game's size", () => ConsoleWindow.Patch (harmony));
-
-            AutoStartServers ();
-            CheckGameVersion ();
         }
 
-        void AutoStartServers ()
-        {
-            // A settings file that cannot be read gives no servers
-            if (config.Configuration.AutoStartServers && core.Servers.Count > 0) {
-                Logger.WriteLine ("Auto-starting server");
-                StartAllServers ();
-            }
-        }
-
-        /// <summary>
-        /// Add the servers, as at startup, once the player's answer to a settings file that
-        /// cannot be read loads the settings.
-        /// </summary>
-        internal void OnSettingsLoaded ()
-        {
-            core.LoadServers ();
-            AutoStartServers ();
-        }
-
-        /// <summary>
-        /// Find the RPCs broken by the running game, when it is not the version the mod was
-        /// built against.
-        /// </summary>
-        void CheckGameVersion ()
-        {
-            var running = GameCompatibility.Running;
-            var mismatch = running != GameCompatibility.BuiltFor;
-            IList<string> missing = new List<string> ();
-            if (mismatch) {
-                Logger.WriteLine ("Built for KSA " + GameCompatibility.BuiltFor + ", running on KSA " + running, Logger.Severity.Warning);
-                try {
-                    missing = GameCompatibility.FindBreakages ();
-                    Logger.WriteLine (missing.Count + " RPCs use game members missing from KSA " + running, Logger.Severity.Warning);
-                } catch (Exception e) {
-                    Logger.WriteLine ("Failed to check the RPCs against the game: " + e, Logger.Severity.Error);
-                }
-            }
-            breakages = missing.Union (GameCompatibility.PatchBreakages).OrderBy (x => x, StringComparer.Ordinal).ToList ();
-            showCompatibilityWarning = (mismatch || breakages.Count > 0) && config.IgnoredGameVersion != running.ToString ();
-        }
-
-        // In a method of its own, so that a popup broken by the running game fails only here
-        [MethodImpl (MethodImplOptions.NoInlining)]
-        void ShowCompatibilityPopup ()
-        {
-            new CompatibilityPopup (core.Version, breakages, () => {
-                config.IgnoredGameVersion = GameCompatibility.Running.ToString ();
-                config.Save ();
-            });
+        // The folder of the game's log files
+        static string LogDirectory {
+            get { return Path.Combine (global::KSA.Constants.DocumentsFolderPath, "logs"); }
         }
 
         /// <summary>
@@ -167,25 +134,20 @@ namespace KRPC.KSA
         MainWindow MainWindow { get; set; }
 
         /// <summary>
-        /// Errors from the last start of each server or save of its settings, by server id.
-        /// </summary>
-        internal Dictionary<Guid, List<string>> Errors { get; } = new Dictionary<Guid, List<string>> ();
-
-        /// <summary>
-        /// The errors of a server, added to <see cref="Errors"/> when it has none.
-        /// </summary>
-        internal List<string> ServerErrors (Guid id)
-        {
-            return Errors.GetOrAdd (id, _ => new List<string> ());
-        }
-
-
-        /// <summary>
         /// The server statistics window, created on the first UI frame.
         /// </summary>
         internal InfoWindow InfoWindow { get; private set; }
 
-        PromptPopup connectingPrompt;
+        /// <summary>
+        /// The problems found as kRPC loaded.
+        /// </summary>
+        internal ProblemsModel Problems { get; private set; }
+
+        /// <summary>
+        /// The problems window, created on the first UI frame. Shown then if there are problems
+        /// the player has not hidden.
+        /// </summary>
+        internal ProblemsWindow ProblemsWindow { get; private set; }
 
         /// <summary>
         /// Create the windows, which need the game's UI to be up, and save their visibility,
@@ -195,24 +157,20 @@ namespace KRPC.KSA
         [StarMapBeforeGui]
         public void OnBeforeGui (double dt)
         {
+            if (Problems == null)
+                return;
+            ProblemsWindow ??= new ProblemsWindow (Problems);
             if (core == null)
                 return;
             Utils.Drawables.DrawOverlay ();
             Utils.Windows.Draw ();
-            var c = config.Configuration;
+            var c = core.Configuration;
             if (MainWindow == null) {
-                InfoWindow = new InfoWindow (core, c.InfoWindowVisible, c.InfoWindowPosition);
-                MainWindow = new MainWindow (this, core, config);
+                InfoWindow = new InfoWindow (core.Info, c.InfoWindowVisible, c.InfoWindowPosition);
+                MainWindow = new MainWindow (this, core, core.ServerWindow);
                 // Open while the settings file cannot be read, to ask the player what to do
-                if (config.SettingsFile.ReadError != null)
+                if (core.Settings.ReadError != null)
                     MainWindow.SetShown (true);
-                if (showCompatibilityWarning) {
-                    try {
-                        ShowCompatibilityPopup ();
-                    } catch (Exception e) {
-                        Logger.WriteLine ("Failed to show the game version warning: " + e, Logger.Severity.Error);
-                    }
-                }
             }
             // Window rectangles are saved once a move or resize has finished
             var moving = ImGui.IsMouseDown (ImGuiMouseButton.Left);
@@ -222,61 +180,8 @@ namespace KRPC.KSA
                 c.InfoWindowVisible = InfoWindow.IsShown;
                 c.MainWindowPosition = MainWindow.Rect;
                 c.InfoWindowPosition = InfoWindow.Rect;
-                config.Save ();
+                core.Settings.Save ();
             }
-        }
-
-        /// <summary>
-        /// Start a server, reporting a failure in the kRPC window.
-        /// </summary>
-        internal void StartServer (Server.Server server)
-        {
-            var exn = core.Start (server);
-            if (exn != null)
-                ShowStartError (server, exn);
-        }
-
-        void ShowStartError (Server.Server server, ServerException exn)
-        {
-            ServerErrors (server.Id).Add (exn.Message);
-        }
-
-        /// <summary>
-        /// Start every server that is not running.
-        /// </summary>
-        internal void StartAllServers ()
-        {
-            Errors.Clear ();
-            foreach (var failure in core.StartAll ())
-                ShowStartError (failure.Key, failure.Value);
-        }
-
-        /// <summary>
-        /// Stop every server.
-        /// </summary>
-        internal void StopAllServers ()
-        {
-            Errors.Clear ();
-            core.StopAll ();
-        }
-
-        /// <summary>
-        /// Ask the player to confirm disconnecting a client.
-        /// </summary>
-        internal void ConfirmDisconnect (IClient client)
-        {
-            var name = client.Name;
-            new PromptPopup (
-                "Are you sure you want to disconnect " + (name.Length == 0 ? "the client" : "'" + name + "'") + "?",
-                new [] {
-                    new KeyValuePair<string, Action> ("Yes", client.Close),
-                    new KeyValuePair<string, Action> ("Yes (don't ask again)", () => {
-                        config.Configuration.ConfirmRemoveClient = false;
-                        config.Save ();
-                        client.Close ();
-                    }),
-                    new KeyValuePair<string, Action> ("No", () => { })
-                });
         }
 
         /// <summary>
@@ -291,13 +196,13 @@ namespace KRPC.KSA
             // The frame's length runs from the end of the previous frame, as the server updates
             // at the solver step or here
             if (core != null) {
+                // A game is loaded while the game has a system
+                core.SetInGame (Universe.CurrentSystem != null);
                 core.EndFrame ();
-                connectionPrompt.Update ();
             }
             // Every frame, so that a disconnected client's objects go while the game is
             // paused or no server runs
             ClientOwnedState.Sweep ();
-            Utils.AfterFrame.RunAll ();
         }
 
         /// <summary>
@@ -308,9 +213,7 @@ namespace KRPC.KSA
         {
             harmony.UnpatchAll (harmony.Id);
             if (core != null) {
-                core.StopAll ();
-                // The stop disconnects a client waiting for the player's answer
-                connectionPrompt.Update ();
+                core.Dispose ();
             }
         }
 
@@ -329,7 +232,7 @@ namespace KRPC.KSA
 
         /// <summary>
         /// Apply a game patch that RPCs need. A patch that does not fit the running game reports
-        /// the RPCs broken, in the game version pop-up.
+        /// the RPCs broken, in the kRPC Problems window.
         /// </summary>
         /// <remarks>
         /// The patch is applied in a method of its own, the delegate, so that a game member
@@ -398,6 +301,7 @@ namespace KRPC.KSA
         static void AfterSaveLoaded ()
         {
             GameState.Changed ();
+            instance.core?.GameLoaded ();
         }
 
         static void BeforePreRender ()
@@ -415,7 +319,7 @@ namespace KRPC.KSA
         {
             if (core == null || !core.AnyRunning)
                 return;
-            if (config.Configuration.PauseServerWithGame && Universe.IsPaused ())
+            if (core.Configuration.PauseServerWithGame && Universe.IsPaused ())
                 return;
             // Flight covers a loaded system with no vehicle under control, e.g. after the
             // controlled vehicle is destroyed
@@ -427,24 +331,6 @@ namespace KRPC.KSA
                 // An exception escaping the patch would take the game's frame down with it
                 Logger.WriteLine ("Server update failed: " + e, Logger.Severity.Error);
             }
-        }
-
-        void OpenConnectionPrompt (IClient client)
-        {
-            var name = client.Name;
-            connectingPrompt = new PromptPopup (
-                (name.Length == 0 ? "A client" : "'" + name + "'") + " is attempting to connect from " + client.Address,
-                new [] {
-                    new KeyValuePair<string, Action> ("Allow", connectionPrompt.Allow),
-                    new KeyValuePair<string, Action> ("Allow (don't ask again)", connectionPrompt.AllowAlways),
-                    new KeyValuePair<string, Action> ("Deny", connectionPrompt.Deny)
-                });
-        }
-
-        void CloseConnectionPrompt ()
-        {
-            connectingPrompt.Active = false;
-            connectingPrompt = null;
         }
 
         void Pause ()

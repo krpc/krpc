@@ -10,7 +10,17 @@ namespace KRPC.Server
     /// </summary>
     public sealed class ServerEdit
     {
+        /// <summary>The label of the name field.</summary>
+        public const string NameLabel = "Name";
+        /// <summary>The longest name of a server.</summary>
+        public const int NameMaxLength = 30;
+        /// <summary>The label of the protocol list.</summary>
+        public const string ProtocolLabel = "Protocol";
+        /// <summary>The label of the field for an address entered by hand.</summary>
+        public const string ManualAddressLabel = "Manual address";
+
         readonly IDictionary<string, string> settings;
+        string name;
         // The keys of the address settings entered by hand
         readonly HashSet<string> manualAddresses = new HashSet<string> ();
 
@@ -32,14 +42,26 @@ namespace KRPC.Server
         public Guid Id { get; private set; }
 
         /// <summary>
-        /// The name of the server.
+        /// The name of the server, at most <see cref="NameMaxLength"/> characters.
         /// </summary>
-        public string Name { get; set; }
+        public string Name {
+            get { return name; }
+            set { name = Text.Truncate (value, NameMaxLength); }
+        }
 
         /// <summary>
         /// The protocol of the server.
         /// </summary>
         public ProtocolDescriptor Protocol { get; set; }
+
+        /// <summary>
+        /// The index of the protocol in <see cref="Configuration.ProtocolNames"/>. Setting it
+        /// selects a protocol.
+        /// </summary>
+        public int SelectedProtocol {
+            get { return Configuration.Protocols.IndexOf (Protocol); }
+            set { Protocol = Configuration.Protocols [value]; }
+        }
 
         /// <summary>
         /// The entries of the address combo boxes.
@@ -55,11 +77,63 @@ namespace KRPC.Server
         }
 
         /// <summary>
-        /// Set the value of a setting.
+        /// Set the value of a setting, at most its <see cref="Setting.MaxLength"/>
+        /// characters.
         /// </summary>
         public void SetValue (Setting setting, string value)
         {
-            settings [setting.Key] = value;
+            // Drawn each frame, so an unchanged value returns before any allocation
+            if (value == Value (setting))
+                return;
+            settings [setting.Key] = Text.Truncate (value, setting.MaxLength);
+        }
+
+        /// <summary>
+        /// Why the value of a setting is not valid, or null when it is.
+        /// </summary>
+        public string ErrorText (Setting setting)
+        {
+            return setting.IsValid (Value (setting)) ? null : setting.ErrorText;
+        }
+
+        /// <summary>
+        /// Whether the value of every setting is valid.
+        /// </summary>
+        public bool Valid {
+            get {
+                var all = Protocol.Settings;
+                for (var i = 0; i < all.Count; i++) {
+                    if (!all [i].IsValid (Value (all [i])))
+                        return false;
+                }
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// The index of the selected entry in a choice setting's <see cref="Setting.Options"/>,
+        /// the first if the value is none of them.
+        /// </summary>
+        public int SelectedOption (Setting setting)
+        {
+            return Math.Max (0, setting.Options.IndexOf (Value (setting)));
+        }
+
+        /// <summary>
+        /// Select an entry in a choice setting's <see cref="Setting.Options"/>.
+        /// </summary>
+        public void SelectOption (Setting setting, int index)
+        {
+            SetValue (setting, setting.Options [index]);
+        }
+
+        /// <summary>
+        /// Whether an address setting is entered by hand, in the field labeled
+        /// <see cref="ManualAddressLabel"/>.
+        /// </summary>
+        public bool IsManual (Setting setting)
+        {
+            return SelectedAddress (setting) == AddressChoices.Manual;
         }
 
         /// <summary>
@@ -91,11 +165,9 @@ namespace KRPC.Server
         /// <summary>
         /// The edited server, or <c>null</c> if a setting is not valid.
         /// </summary>
-        /// <param name="errors">The error text of each setting that is not valid.</param>
-        public Configuration.Server Save (out IList<string> errors)
+        public Configuration.Server Save ()
         {
-            errors = Protocol.Errors (settings);
-            if (errors.Count > 0)
+            if (!Valid)
                 return null;
             return new Configuration.Server {
                 Id = Id,

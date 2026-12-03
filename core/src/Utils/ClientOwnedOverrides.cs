@@ -21,29 +21,34 @@ namespace KRPC.Utils
     /// <summary>
     /// A set of overrides of one kind, keyed by the in-game object being overridden. An
     /// override is installed on enable, and released on disable, when its client
-    /// disconnects, or when its object is destroyed. Delegates install and release it.
+    /// disconnects, or when its object is destroyed. Delegates install and release it, and
+    /// tell whether the game has destroyed its object.
     /// </summary>
     public sealed class ClientOwnedOverrides<TKey, TEntry> : IClientOwnedCollection
-        where TKey : UnityEngine.Object
+        where TKey : class
         where TEntry : ClientOwnedEntry
     {
-        readonly IDictionary<TKey, TEntry> entries = new Dictionary<TKey, TEntry> ();
+        readonly Dictionary<TKey, TEntry> entries = new Dictionary<TKey, TEntry> ();
+        // The keys a sweep releases, kept to sweep every frame without allocating
+        readonly List<TKey> finished = new List<TKey> ();
         // A detach while an earlier detach is still waiting to be released must hold both
         // entries, even for the same key, so these are a list and not a dictionary
         readonly List<KeyValuePair<TKey, TEntry>> detached =
             new List<KeyValuePair<TKey, TEntry>> ();
         readonly Func<TKey, TEntry> install;
         readonly Action<TKey, TEntry> release;
+        readonly Func<TKey, bool> destroyed;
 
         /// <summary>
         /// Create a set of overrides, registered with <see cref="ClientOwnedState" />. The
         /// release delegate restores the state the install delegate saved, and must handle
         /// a destroyed key.
         /// </summary>
-        public ClientOwnedOverrides (Func<TKey, TEntry> install, Action<TKey, TEntry> release)
+        public ClientOwnedOverrides (Func<TKey, TEntry> install, Action<TKey, TEntry> release, Func<TKey, bool> destroyed)
         {
             this.install = install;
             this.release = release;
+            this.destroyed = destroyed;
             ClientOwnedState.Register (this);
         }
 
@@ -105,7 +110,7 @@ namespace KRPC.Utils
         /// </summary>
         public void Sweep ()
         {
-            Drop (key => Destroyed (key) || ClientConnections.Disconnected (entries [key].Owner));
+            Drop (true);
         }
 
         /// <summary>
@@ -115,16 +120,27 @@ namespace KRPC.Utils
         /// </summary>
         public void RemoveDestroyed ()
         {
-            Drop (Destroyed);
+            Drop (false);
         }
 
-        void Drop (Func<TKey, bool> finished)
+        // Release the overrides whose object is destroyed, and when disconnected is set,
+        // those whose client has disconnected
+        void Drop (bool disconnected)
         {
-            foreach (var key in entries.Keys.ToList ()) {
-                if (!finished (key))
-                    continue;
-                release (key, entries [key]);
-                entries.Remove (key);
+            if (entries.Count == 0)
+                return;
+            try {
+                foreach (var entry in entries) {
+                    if (destroyed (entry.Key) || (disconnected && ClientConnections.Disconnected (entry.Value.Owner)))
+                        finished.Add (entry.Key);
+                }
+                for (var i = 0; i < finished.Count; i++) {
+                    var key = finished [i];
+                    release (key, entries [key]);
+                    entries.Remove (key);
+                }
+            } finally {
+                finished.Clear ();
             }
         }
 
@@ -157,11 +173,6 @@ namespace KRPC.Utils
             detached.Clear ();
             foreach (var entry in released)
                 release (entry.Key, entry.Value);
-        }
-
-        static bool Destroyed (UnityEngine.Object obj)
-        {
-            return obj == null;
         }
     }
 }

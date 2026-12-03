@@ -300,15 +300,23 @@ namespace KRPC.SpaceCenter
         // on every tick
         static HashSet<AttitudeController> failedControllers = new HashSet<AttitudeController> ();
 
+        // The core the addon subscribed to, which outlives its disposal as the game quits.
+        // Null when kRPC is disabled
+        static Core core;
+
         /// <summary>
         /// Wake the addon
         /// </summary>
         public void Awake ()
         {
             Clear ();
+            // kRPC has started by now, as the main menu, which comes before any flight, starts it
+            core = Core.Instance;
+            if (core == null)
+                return;
             GameEvents.onVesselDestroy.Add (OnVesselDestroy);
-            Core.Instance.OnBeforeCalls += RunBeforeCalls;
-            Core.Instance.OnAfterCalls += RunAfterCalls;
+            core.OnBeforeCalls += RunBeforeCalls;
+            core.OnAfterCalls += RunAfterCalls;
         }
 
         /// <summary>
@@ -316,9 +324,11 @@ namespace KRPC.SpaceCenter
         /// </summary>
         public void OnDestroy ()
         {
-            Core.Instance.OnBeforeCalls -= RunBeforeCalls;
-            Core.Instance.OnAfterCalls -= RunAfterCalls;
-            GameEvents.onVesselDestroy.Remove (OnVesselDestroy);
+            if (core != null) {
+                core.OnBeforeCalls -= RunBeforeCalls;
+                core.OnAfterCalls -= RunAfterCalls;
+                GameEvents.onVesselDestroy.Remove (OnVesselDestroy);
+            }
             Clear ();
         }
 
@@ -533,7 +543,7 @@ namespace KRPC.SpaceCenter
             // produced. With no server running nothing else drives it, so it runs here
             var attitudeController = FindAttitudeController (vessel.id);
             if (attitudeController != null) {
-                if (!Core.Instance.AnyRunning)
+                if (!core.AnyRunning)
                     attitudeController.Step ();
                 if (attitudeController.OutputValid)
                     inputs.Add (attitudeController.Output);

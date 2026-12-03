@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using KRPC.UI;
 using KRPC.Utils;
 
 namespace KRPC.Server
@@ -12,33 +14,40 @@ namespace KRPC.Server
     /// is answered. The player answers the stored request, and the answer is passed on at that
     /// client's next event. Other clients wait until the prompt closes.
     /// </remarks>
-    public sealed class ConnectionPrompt
+    sealed class ConnectionPrompt
     {
-        readonly Action<IClient> open;
-        readonly Action close;
+        readonly Configuration configuration;
+        readonly Prompts prompts;
         readonly Action save;
         ClientRequestingConnectionEventArgs stored;
+        Prompt prompt;
 
         /// <summary>
-        /// Create a prompt that opens and closes the game's prompt window, and saves the
-        /// configuration once the player turns on auto-accept.
+        /// Create a prompt that opens in the given prompts, and saves the configuration once
+        /// the player turns on auto-accept.
         /// </summary>
-        public ConnectionPrompt (Action<IClient> open, Action close, Action save)
+        internal ConnectionPrompt (Configuration configuration, Prompts prompts, Action save)
         {
-            this.open = open;
-            this.close = close;
+            this.configuration = configuration;
+            this.prompts = prompts;
             this.save = save;
         }
 
         /// <summary>
         /// Handle the core's requesting connection event.
         /// </summary>
-        public void OnClientRequestingConnection (object sender, ClientRequestingConnectionEventArgs args)
+        internal void OnClientRequestingConnection (object sender, ClientRequestingConnectionEventArgs args)
         {
             if (stored == null) {
                 Logger.WriteLine ("Asking the player to allow the connection from client " + args.Client.Label () + " ('" + args.Client.Name + "')");
                 stored = args;
-                open (args.Client);
+                prompt = prompts.Open (args.Client,
+                    args.Client.NameOr ("A client", true) + " is attempting to connect from " + args.Client.Address,
+                    new [] {
+                        new KeyValuePair<string, Action> ("Allow", Allow),
+                        new KeyValuePair<string, Action> ("Allow (don't ask again)", AllowAlways),
+                        new KeyValuePair<string, Action> ("Deny", Deny)
+                    });
                 return;
             }
             if (stored.Client != args.Client)
@@ -56,7 +65,7 @@ namespace KRPC.Server
         /// <summary>
         /// Allow the client.
         /// </summary>
-        public void Allow ()
+        internal void Allow ()
         {
             stored.Request.Allow ();
         }
@@ -64,7 +73,7 @@ namespace KRPC.Server
         /// <summary>
         /// Deny the client.
         /// </summary>
-        public void Deny ()
+        internal void Deny ()
         {
             stored.Request.Deny ();
         }
@@ -72,9 +81,9 @@ namespace KRPC.Server
         /// <summary>
         /// Allow the client, and turn on auto-accept for later clients.
         /// </summary>
-        public void AllowAlways ()
+        internal void AllowAlways ()
         {
-            Configuration.Instance.AutoAcceptConnections = true;
+            configuration.AutoAcceptConnections = true;
             save ();
             stored.Request.Allow ();
             // The core allows the client with no further event
@@ -82,21 +91,24 @@ namespace KRPC.Server
         }
 
         /// <summary>
-        /// Close the prompt once its client has disconnected. Called once per frame.
+        /// Drop the stored request once its client has disconnected, as a closed connection
+        /// raises no further request events. Called once per frame, after the prompts close
+        /// those of clients that left.
         /// </summary>
-        public void Update ()
+        internal void Update ()
         {
-            // A closed connection raises no further request events
             if (stored != null && !stored.Client.Connected) {
                 Logger.WriteLine ("Client " + stored.Client.Label () + " disconnected before the player allowed or denied it");
                 Close ();
             }
         }
 
+        // Drop the stored request, and close the prompt
         void Close ()
         {
             stored = null;
-            close ();
+            prompts.Close (prompt);
+            prompt = null;
         }
     }
 }

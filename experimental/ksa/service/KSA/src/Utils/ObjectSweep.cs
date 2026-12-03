@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using KRPC.Service;
-using KRPC.Utils;
 using KSA;
 
 namespace KRPC.KSA.Utils
@@ -23,7 +22,7 @@ namespace KRPC.KSA.Utils
             if (signature == lastSignature && !GameState.SweepPending)
                 return;
             lastSignature = signature;
-            Sweep ();
+            GameState.Sweep ();
         }
 
         /// <summary>
@@ -38,14 +37,7 @@ namespace KRPC.KSA.Utils
         internal static void Flush ()
         {
             if (GameState.SweepPending)
-                Sweep ();
-        }
-
-        static void Sweep ()
-        {
-            GameState.Sweep ();
-            // Then the client-owned entries for objects the game destroyed
-            ClientOwnedState.RemoveDestroyed ();
+                GameState.Sweep ();
         }
 
         // Changes when a vehicle is added or removed, a save replaces the vehicles, or a

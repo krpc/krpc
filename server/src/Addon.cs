@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using KRPC.Server;
 using KRPC.UI;
 using KRPC.Utils;
@@ -21,7 +20,9 @@ namespace KRPC
     {
         // The game creates the addon again on every scene change, so the state kept across
         // scenes is static
-        static Core core;
+        static Core core {
+            get { return ServicesChecker.Core; }
+        }
         static Texture textureOnline;
         static Texture textureOffline;
 
@@ -29,20 +30,10 @@ namespace KRPC
         MainWindow mainWindow;
         InfoWindow infoWindow;
         ProblemsWindow problemsWindow;
-        ClientConnectingDialog clientConnectingDialog;
-        ClientDisconnectDialog clientDisconnectDialog;
+        PromptDialogs promptDialogs;
 
         static void Init ()
         {
-            if (core == null) {
-                core = Core.Instance;
-                core.Version = typeof (Addon).Assembly.InformationalVersion ();
-                // The first use of the instance loads the settings file. A file that cannot be
-                // read gives no servers until the player answers in the server window
-                if (ConfigurationFile.Instance.SettingsFile.ReadError == null)
-                    core.LoadServers ();
-            }
-
             Service.CallContext.IsPaused = () => IsPaused;
             Service.CallContext.Pause = () => PauseMenu.Display ();
             Service.CallContext.Unpause = () => PauseMenu.Close ();
@@ -54,7 +45,7 @@ namespace KRPC
         /// </summary>
         public void Awake ()
         {
-            if (!ServicesChecker.OK)
+            if (core == null)
                 return;
 
             Init ();
@@ -66,49 +57,23 @@ namespace KRPC
 
             InitUI ();
 
-            // After the UI exists to show their errors
-            AutoStartServers ();
-        }
-
-        /// <summary>
-        /// Start the servers, if the settings ask for it.
-        /// </summary>
-        void AutoStartServers ()
-        {
-            if (ConfigurationFile.Instance.Configuration.AutoStartServers && core.Servers.Any (server => !server.Running)) {
-                Utils.Logger.WriteLine ("Auto-starting server");
-                foreach (var failure in core.StartAll ())
-                    ShowStartError (failure.Key, failure.Value);
-            }
-        }
-
-        /// <summary>
-        /// Start a server, showing a failure under the server in the main window.
-        /// </summary>
-        void StartServer (Server.Server server)
-        {
-            var exn = core.Start (server);
-            if (exn != null)
-                ShowStartError (server, exn);
-        }
-
-        void ShowStartError (Server.Server server, ServerException exn)
-        {
-            mainWindow.Errors [server.Id] = new [] { exn.Message };
+            core.SetInGame (true);
         }
 
         void InitUI ()
         {
-            var settings = ConfigurationFile.Instance.Configuration;
+            var settings = core.Configuration;
 
             // Layout extensions
             GUILayoutExtensions.Init (gameObject);
 
-            // Disconnect client dialog
-            clientDisconnectDialog = gameObject.AddComponent<ClientDisconnectDialog> ();
+            // The prompts, which show again in each scene until answered
+            promptDialogs = gameObject.AddComponent<PromptDialogs> ();
+            core.Prompts.View = promptDialogs;
 
             // Info window
             infoWindow = gameObject.AddComponent<InfoWindow> ();
+            infoWindow.Model = core.Info;
             infoWindow.Closable = true;
             infoWindow.Visible = settings.InfoWindowVisible;
             infoWindow.Position = settings.InfoWindowPosition.ToRect ();
@@ -121,14 +86,11 @@ namespace KRPC
             // Main window
             mainWindow = gameObject.AddComponent<MainWindow> ();
             // Open while the settings file cannot be read, to ask the player what to do
-            mainWindow.Visible = settings.MainWindowVisible || ConfigurationFile.Instance.SettingsFile.ReadError != null;
+            mainWindow.Visible = settings.MainWindowVisible || core.Settings.ReadError != null;
             mainWindow.Position = settings.MainWindowPosition.ToRect ();
-            mainWindow.ClientDisconnectDialog = clientDisconnectDialog;
+            mainWindow.Model = core.ServerWindow;
             mainWindow.InfoWindow = infoWindow;
             mainWindow.ProblemsWindow = problemsWindow;
-
-            // New connection dialog
-            clientConnectingDialog = gameObject.AddComponent<ClientConnectingDialog> ();
 
             InitEvents ();
 
@@ -149,7 +111,7 @@ namespace KRPC
         /// </summary>
         static void PersistWindow (Window window, Action<bool> setVisible, Action<Tuple<float,float,float,float>> setPosition)
         {
-            var config = ConfigurationFile.Instance;
+            var config = core.Settings;
             window.OnHide += (s, e) => {
                 setVisible (false);
                 config.Save ();
@@ -165,22 +127,13 @@ namespace KRPC
         void InitEvents ()
         {
             // Main window events
-            mainWindow.OnStartServerPressed += (s, e) => StartServer (e.Server);
-            mainWindow.OnStopServerPressed += (s, e) => e.Server.Stop ();
-            mainWindow.OnSettingsLoaded += (s, e) => {
-                core.LoadServers ();
-                AutoStartServers ();
-            };
-            var settings = ConfigurationFile.Instance.Configuration;
+            var settings = core.Configuration;
             PersistWindow (mainWindow,
                 visible => settings.MainWindowVisible = visible,
                 position => settings.MainWindowPosition = position);
             PersistWindow (infoWindow,
                 visible => settings.InfoWindowVisible = visible,
                 position => settings.InfoWindowPosition = position);
-
-            // Server events
-            core.OnClientRequestingConnection += clientConnectingDialog.Prompt.OnClientRequestingConnection;
 
             // KSP events
             IsPaused = false;
@@ -232,6 +185,7 @@ namespace KRPC
             // Fired when a game is loaded, quickloaded or reverted, which replaces every
             // game object the service objects stand for
             GameStateChanged();
+            core.GameLoaded ();
         }
 
         /// <summary>
@@ -240,7 +194,7 @@ namespace KRPC
         static void GameStateChanged ()
         {
             Service.GameState.Changed ();
-            lastCount = -1;
+            settle.Reset ();
         }
 
         void OnGameSceneLoadRequested(GameScenes scene)
@@ -346,12 +300,13 @@ namespace KRPC
                 unsubscribe ();
             unsubscribers.Clear ();
 
-            if (!ServicesChecker.OK)
+            if (core == null)
                 return;
 
             core.OnServerStarted -= OnServerStartedOrStopped;
             core.OnServerStopped -= OnServerStartedOrStopped;
-            core.OnClientRequestingConnection -= clientConnectingDialog.Prompt.OnClientRequestingConnection;
+            if (ReferenceEquals (core.Prompts.View, promptDialogs))
+                core.Prompts.View = null;
 
             // Destroy the UI
             if (applauncherButton != null)
@@ -359,7 +314,7 @@ namespace KRPC
             GameEvents.onGUIApplicationLauncherReady.Remove (OnGUIApplicationLauncherReady);
             GameEvents.onGUIApplicationLauncherDestroyed.Remove (OnGUIApplicationLauncherDestroyed);
             Destroy (mainWindow);
-            Destroy (clientConnectingDialog);
+            Destroy (promptDialogs);
             GUILayoutExtensions.Destroy ();
         }
 
@@ -368,9 +323,9 @@ namespace KRPC
         /// </summary>
         public void OnApplicationQuit ()
         {
-            if (!ServicesChecker.OK)
+            if (core == null)
                 return;
-            core.StopAll ();
+            core.Dispose ();
         }
 
         /// <summary>
@@ -381,58 +336,24 @@ namespace KRPC
             GUILayoutExtensions.OnGUI ();
         }
 
-        // The count the game had on the previous update of the pending sweep: the number of
-        // vessels, or in an editor the number of parts in the vessel it has open. -1 means
-        // nothing counted yet
-        static int lastCount = -1;
-
-        // The time, and the number of updates, the count has held its value for
-        static readonly System.Diagnostics.Stopwatch countHeld = new System.Diagnostics.Stopwatch ();
-        static int countHeldUpdates;
-
-        // How long a count of zero holds before it settles, in time and in updates. A load
-        // has not been seen to list zero vessels before its first one, so this is a margin.
-        // The update count keeps a single long frame from settling it
-        const long ZeroCountSettleMilliseconds = 1000;
-        const int ZeroCountSettleUpdates = 10;
+        // Tells when the vessel count, or in an editor the part count, has settled
+        static readonly SettleDetector settle = new SettleDetector ();
 
         /// <summary>
         /// Sweep the object store, once the game has finished building the state it loaded.
         /// </summary>
         /// <remarks>
-        /// The game adds a scene's vessels over several frames, with no event at the end. An
-        /// editor rebuilds its vessel a part at a time in the same way. So the sweep waits
-        /// for the vessel count, or in an editor the part count, to hold. A count of zero
-        /// holds for longer, as a save can have no vessels. The count restarts whenever no
-        /// sweep is due, as an old count can match a new one by chance.
+        /// The sweep waits for the vessel count, or in an editor the part count, to settle.
+        /// The count restarts whenever no sweep is due.
         /// </remarks>
         static void SweepObjectStore ()
         {
             if (HighLogic.CurrentGame == null || sceneLoadRequested) {
-                lastCount = -1;
+                settle.Reset ();
                 return;
             }
-            var count = HighLogic.LoadedSceneIsEditor ? EditorPartCount : VesselCount;
-            if (count < 0) {
-                lastCount = -1;
-                return;
-            }
-            if (count != lastCount) {
-                countHeld.Restart ();
-                countHeldUpdates = 0;
-            }
-            countHeldUpdates++;
-            var settled = count == lastCount &&
-                (count > 0 ||
-                 (countHeld.ElapsedMilliseconds >= ZeroCountSettleMilliseconds &&
-                  countHeldUpdates >= ZeroCountSettleUpdates));
-            lastCount = count;
-            if (settled) {
+            if (settle.Update (HighLogic.LoadedSceneIsEditor ? EditorPartCount : VesselCount))
                 Service.GameState.Sweep ();
-                // After the store's sweep, so that objects are classified in a settled state.
-                // A dropped object requests one further sweep, which finds nothing
-                ClientOwnedState.RemoveDestroyed ();
-            }
         }
 
         // The number of vessels the game lists, or -1 if it is not listing them yet.
@@ -454,12 +375,12 @@ namespace KRPC
         /// </summary>
         public void FixedUpdate ()
         {
-            if (!ServicesChecker.OK)
+            if (core == null)
                 return;
             if (Service.GameState.SweepPending)
                 SweepObjectStore ();
             else
-                lastCount = -1;
+                settle.Reset ();
             if (core.AnyRunning)
                 core.Update ();
         }
@@ -470,8 +391,8 @@ namespace KRPC
         internal static bool IsPaused { get; private set; }
 
         /// <summary>
-        /// End the server's frame, run a queued scene load, and update the server while the
-        /// game is paused.
+        /// End the server's frame, which runs a queued scene load, and update the server while
+        /// the game is paused.
         /// </summary>
         public void Update()
         {
@@ -480,8 +401,7 @@ namespace KRPC
             // budget's averages absorb
             if (core != null)
                 core.EndFrame (Time.unscaledDeltaTime);
-            GameSceneSwitcher.Update ();
-            if (IsPaused && !ConfigurationFile.Instance.Configuration.PauseServerWithGame)
+            if (IsPaused && !core.Configuration.PauseServerWithGame)
                 FixedUpdate();
         }
     }

@@ -231,7 +231,7 @@ namespace KRPC.Grpc
         /// The address the server listens on.
         /// </summary>
         public string Address {
-            get { return address + ":" + port; }
+            get { return new IPEndPoint (address, port).ToString (); }
         }
 
         /// <summary>

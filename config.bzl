@@ -27,8 +27,8 @@ core_version = "1.0.0"
 # Whether this is a dev build (tools/build/release/release.bzl)
 dev = not release
 
-ksp_version_max = "1.12.5.3190"
-ksp_version_min = "1.12.5.3190"
+# The KSP version kRPC is built and tested for, the only one it supports
+ksp_version = "1.12.5.3190"
 
 # The version people read, and the NuGet, npm, Maven and Arduino version: x.y.z, or x.y.z-dev for a
 # dev build. A format with no pre-releases, such as an assembly version, takes x.y.z
@@ -44,8 +44,7 @@ def avc_version(version):
     fields = zip(["MAJOR", "MINOR", "PATCH"], version.split("."))
     return ", ".join(['"%s": %s' % field for field in fields])
 
-ksp_avc_version_max = avc_version(ksp_version_max)
-ksp_avc_version_min = avc_version(ksp_version_min)
+ksp_avc_version = avc_version(ksp_version)
 
 def _version_file_impl(ctx):
     ctx.actions.run_shell(

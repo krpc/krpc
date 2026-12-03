@@ -124,8 +124,7 @@ namespace KRPC.KSA.Services
             if (!children.Remove (widget))
                 return;
             widget.Removed ();
-            // Calls through the removed widgets then raise an object destroyed exception
-            GameState.Sweep ();
+            GameState.SweepObjects ();
         }
 
         internal override void Removed ()

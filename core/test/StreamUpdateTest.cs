@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using KRPC.Server;
 using KRPC.Service;
 using KRPC.Service.Messages;
+using KRPC.Settings;
 using KRPC.Test.Service;
 using KRPC.Utils;
 using Moq;
@@ -69,19 +70,16 @@ namespace KRPC.Test
         }
 
         Core core;
-        uint maxCallWait;
-        PinnedUpdateTime updateTime;
         ScriptedClient client;
         List<List<SentResult>> updates;
 
         [SetUp]
         public void SetUp ()
         {
-            core = Core.Instance;
+            core = new Core (new SettingsStore (new Configuration ()));
             CallContext.GameScene = GameScene.Flight;
-            maxCallWait = Configuration.Instance.MaxCallWait;
-            Configuration.Instance.MaxCallWait = 0;
-            updateTime = new PinnedUpdateTime ();
+            core.Configuration.MaxCallWait = 0;
+            PinnedUpdateTime.Pin (core.Configuration);
             client = new ScriptedClient (0, 0);
             updates = new List<List<SentResult>> ();
             client.StreamUpdateWritten = value => {
@@ -103,8 +101,6 @@ namespace KRPC.Test
         public void TearDown ()
         {
             core.ClientDisconnected (client);
-            Configuration.Instance.MaxCallWait = maxCallWait;
-            updateTime.Restore ();
         }
 
         ulong Add (global::KRPC.Service.Stream stream)

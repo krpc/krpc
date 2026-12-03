@@ -11,6 +11,7 @@ using KRPC.Server;
 using KRPC.Server.ProtocolBuffers;
 using KRPC.Server.TCP;
 using KRPC.Service;
+using KRPC.Settings;
 using KRPC.Test.Server;
 using KRPC.Test.Service;
 using Moq;
@@ -31,7 +32,6 @@ namespace KRPC.Test
         KRPC.Server.Server server;
         TcpClient socket;
         NetworkStream stream;
-        PinnedUpdateTime updateTime;
         readonly MemoryStream received = new MemoryStream ();
 
         static void Approve (object sender, ClientRequestingConnectionEventArgs args)
@@ -42,9 +42,9 @@ namespace KRPC.Test
         [SetUp]
         public void SetUp ()
         {
-            core = Core.Instance;
+            core = new Core (new SettingsStore (new Configuration ()));
             CallContext.GameScene = GameScene.Flight;
-            updateTime = new PinnedUpdateTime ();
+            PinnedUpdateTime.Pin (core.Configuration);
             var tcpServer = new TCPServer (IPAddress.Loopback, 0);
             server = new KRPC.Server.Server (
                 Guid.NewGuid (), KRPC.Server.TCP.Protocol.ProtocolId, "Pipelining",
@@ -67,7 +67,6 @@ namespace KRPC.Test
             server.Stop ();
             core.Remove (server.Id);
             core.OnClientRequestingConnection -= Approve;
-            updateTime.Restore ();
             TestService.Service = null;
         }
 

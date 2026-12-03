@@ -13,9 +13,9 @@ namespace KRPC
 {
     /// <summary>
     /// The kRPC core, which executes the calls the servers receive and updates the streams.
-    /// A singleton, obtained from <see cref="Instance"/>.
+    /// A game creates one each time it starts the mod, and disposes it when it unloads.
     /// </summary>
-    public sealed partial class Core
+    public sealed partial class Core : IDisposable
     {
         /// <summary>
         /// The servers.
@@ -55,19 +55,31 @@ namespace KRPC
         public string Version { get; set; }
 
         /// <summary>
-        /// Get the core instance
+        /// The current core, the one created last, or null if there is none.
         /// </summary>
         public static Core Instance {
-            get {
-                if (instance == null)
-                    instance = new Core ();
-                return instance;
-            }
+            get { return instance; }
         }
 
-        Core ()
+        /// <summary>
+        /// The prompts open for the player, which the game shows.
+        /// </summary>
+        public UI.Prompts Prompts { get; private set; }
+
+        /// <summary>
+        /// The settings.
+        /// </summary>
+        public Configuration Configuration { get; private set; }
+
+        /// <summary>
+        /// Stop the servers, close the prompts, and stop being the current core.
+        /// </summary>
+        public void Dispose ()
         {
-            Service.Services.Init();
+            StopAll ();
+            Prompts.CloseAll ();
+            if (instance == this)
+                instance = null;
         }
 
         /// <summary>
@@ -101,8 +113,14 @@ namespace KRPC
         /// </summary>
         public event EventHandler OnAfterCalls;
 
+        /// <summary>
+        /// A count that changes whenever a client connects or disconnects.
+        /// </summary>
+        public int ClientsVersion { get; private set; }
+
         internal void ClientConnected (IClient<IMessageStream> client)
         {
+            ClientsVersion++;
             var state = new ClientState (client);
             clients [client.Guid] = state;
             clientOrder.Add (state);
@@ -111,6 +129,7 @@ namespace KRPC
 
         internal void ClientDisconnected (IClient<IMessageStream> client)
         {
+            ClientsVersion++;
             ClientState state;
             if (clients.TryGetValue (client.Guid, out state)) {
                 foreach (var id in state.Streams.Keys.ToArray ())
@@ -168,28 +187,44 @@ namespace KRPC
         /// </summary>
         public void Remove (Guid id)
         {
-            for (var i = 0; i < Servers.Count; i++) {
-                var server = Servers [i];
-                if (server.Id == id) {
-                    if (server.Running)
-                        server.Stop ();
-                    servers.RemoveAt (i);
-                    Logger.WriteLine ("Removed server '" + server.Name + "'");
-                    return;
-                }
-            }
-            throw new KeyNotFoundException (id.ToString ());
+            var i = IndexOf (id);
+            if (i < 0)
+                throw new KeyNotFoundException (id.ToString ());
+            var server = servers [i];
+            if (server.Running)
+                server.Stop ();
+            servers.RemoveAt (i);
+            Errors.Clear (id);
+            Logger.WriteLine ("Removed server '" + server.Name + "'");
         }
 
         /// <summary>
-        /// Replace the servers with those of <see cref="Configuration.Instance" />, after
-        /// its settings are loaded. Stops the running servers.
+        /// The server with the given id, or null if there is none.
+        /// </summary>
+        internal Server.Server GetServer (Guid id)
+        {
+            var i = IndexOf (id);
+            return i < 0 ? null : servers [i];
+        }
+
+        int IndexOf (Guid id)
+        {
+            for (var i = 0; i < servers.Count; i++) {
+                if (servers [i].Id == id)
+                    return i;
+            }
+            return -1;
+        }
+
+        /// <summary>
+        /// Replace the servers with those of <see cref="Configuration" />, after its settings
+        /// are loaded. Stops the running servers.
         /// </summary>
         public void LoadServers ()
         {
             foreach (var server in Servers.ToList ())
                 Remove (server.Id);
-            foreach (var server in Configuration.Instance.CreateServers ())
+            foreach (var server in Configuration.CreateServers ())
                 Add (server);
         }
 
@@ -198,25 +233,22 @@ namespace KRPC
         /// </summary>
         public void Replace (Server.Server newServer)
         {
-            for (var i = 0; i < Servers.Count; i++) {
-                var server = Servers [i];
-                if (server.Id == newServer.Id) {
-                    if (server.Running)
-                        server.Stop ();
-                    servers [i] = newServer;
-                    Configure (newServer);
-                    Logger.WriteLine ("Updated server '" + server.Name + "' to '" + newServer.Name + "'");
-                    return;
-                }
-            }
-            throw new KeyNotFoundException (newServer.Id.ToString ());
+            var i = IndexOf (newServer.Id);
+            if (i < 0)
+                throw new KeyNotFoundException (newServer.Id.ToString ());
+            var server = servers [i];
+            if (server.Running)
+                server.Stop ();
+            servers [i] = newServer;
+            Configure (newServer);
+            Logger.WriteLine ("Updated server '" + server.Name + "' to '" + newServer.Name + "'");
         }
 
         /// <summary>
         /// The settings a server runs with, its own and those every server shares, for a log
         /// line.
         /// </summary>
-        internal static string SettingsText (Server.Server server)
+        internal string SettingsText (Server.Server server)
         {
             var text = new StringBuilder ();
             text.Append ("protocol = ").Append (server.Protocol);
@@ -224,7 +256,7 @@ namespace KRPC
             var settings = server.InnerServer as ISettingsText;
             if (settings != null)
                 settings.AppendSettings (text);
-            Configuration.Instance.AppendSettings (text);
+            Configuration.AppendSettings (text);
             return text.ToString ();
         }
 
@@ -259,7 +291,7 @@ namespace KRPC
         /// </summary>
         void RequestingConnection (IClient client, ClientConnectionRequest request)
         {
-            if (Configuration.Instance.AutoAcceptConnections) {
+            if (Configuration.AutoAcceptConnections) {
                 if (Logger.ShouldLog (Logger.Severity.Debug))
                     Logger.WriteLine ("Auto-accepting the connection from client " + client.Label () + " ('" + client.Name + "')", Logger.Severity.Debug);
                 request.Allow ();
@@ -269,36 +301,49 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Start a server, logging a failure. Returns the exception the server failed with, or
-        /// null if it started.
+        /// The errors of the last start or stop of each server, or of the last save of its
+        /// settings, for the server window.
         /// </summary>
-        public ServerException Start (Server.Server server)
+        public ServerErrors Errors { get; } = new ServerErrors ();
+
+        /// <summary>
+        /// Start a server, logging a failure, which replaces the server's errors. Returns
+        /// whether it started.
+        /// </summary>
+        public bool Start (Server.Server server)
         {
+            Errors.Clear (server.Id);
             try {
                 server.Start ();
-                return null;
+                return true;
             } catch (ServerException exn) {
                 Logger.WriteLine ("Failed to start server '" + server.Name + "': " + exn.Message, Logger.Severity.Error);
-                return exn;
+                Errors.Set (server.Id, new [] { exn.Message });
+                return false;
             }
         }
 
         /// <summary>
-        /// Start every server that is not running, logging each failure. A server that fails
-        /// to start leaves the others to start. Returns each server that failed, with its
-        /// exception.
+        /// Stop a server, which clears its errors.
         /// </summary>
-        public IList<KeyValuePair<Server.Server, ServerException>> StartAll ()
+        public void Stop (Server.Server server)
         {
-            var failures = new List<KeyValuePair<Server.Server, ServerException>> ();
+            Errors.Clear (server.Id);
+            server.Stop ();
+        }
+
+        /// <summary>
+        /// Start every server that is not running, logging each failure. A server that fails
+        /// to start leaves the others to start. Returns whether they all started.
+        /// </summary>
+        public bool StartAll ()
+        {
+            var started = true;
             foreach (var server in Servers) {
-                if (server.Running)
-                    continue;
-                var exn = Start (server);
-                if (exn != null)
-                    failures.Add (new KeyValuePair<Server.Server, ServerException> (server, exn));
+                if (!server.Running && !Start (server))
+                    started = false;
             }
-            return failures;
+            return started;
         }
 
         /// <summary>
@@ -308,7 +353,7 @@ namespace KRPC
         {
             foreach (var server in Servers) {
                 if (server.Running)
-                    server.Stop ();
+                    Stop (server);
             }
         }
 

@@ -25,6 +25,7 @@
     </Compile>
     <Compile Include="CallWaitUpdateTest.cs" />
     <Compile Include="ConfigurationTest.cs" />
+    <Compile Include="CoreGameTest.cs" />
     <Compile Include="CoreTest.cs" />
     <Compile Include="Mods\MemberBinderTest.cs" />
     <Compile Include="Mods\ModAPITest.cs" />
@@ -124,15 +125,23 @@
     <Compile Include="Service\TestTopLevelClass.cs" />
     <Compile Include="Service\TypeSpecTest.cs" />
     <Compile Include="Service\TypeUtilsTest.cs" />
+    <Compile Include="Settings\SettingsStoreTest.cs" />
+    <Compile Include="Settings\TestSettingsFormat.cs" />
     <Compile Include="TestingTools.cs" />
+    <Compile Include="UI\InfoModelTest.cs" />
+    <Compile Include="UI\ProblemsModelTest.cs" />
+    <Compile Include="UI\ServerWindowTest.cs" />
     <Compile Include="Utils\AccessorTest.cs" />
     <Compile Include="Utils\ClientOwnedObjectsTest.cs" />
+    <Compile Include="Utils\ClientOwnedOverridesTest.cs" />
+    <Compile Include="Utils\DeferredActionsTest.cs" />
     <Compile Include="Utils\DictionaryExtensionsTest.cs" />
     <Compile Include="Utils\EquatableTest.cs" />
     <Compile Include="Utils\HashTest.cs" />
     <Compile Include="Utils\NamingTest.cs" />
     <Compile Include="Utils\ReflectionTest.cs" />
     <Compile Include="Utils\SettingsFileTest.cs" />
+    <Compile Include="Utils\SettleDetectorTest.cs" />
     <Compile Include="Utils\TextTest.cs" />
   </ItemGroup>
   <ItemGroup>

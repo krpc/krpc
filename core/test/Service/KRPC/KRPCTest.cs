@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using KRPC.Server.ProtocolBuffers;
 using KRPC.Service;
+using KRPC.Settings;
 using NUnit.Framework;
 using KRPCGameScene = KRPC.Service.KRPC.GameScene;
 
@@ -11,6 +12,12 @@ namespace KRPC.Test.Service.KRPC
     [TestFixture]
     public class KRPCTest
     {
+        [SetUp]
+        public void SetUp ()
+        {
+            new Core (new SettingsStore (new Configuration ()));
+        }
+
         [Test]
         public void GetVersion ()
         {
@@ -21,25 +28,18 @@ namespace KRPC.Test.Service.KRPC
             Core.Instance.Version = "1.2.3";
             status = global::KRPC.Service.KRPC.KRPC.GetStatus ();
             Assert.AreEqual ("1.2.3", status.Version);
-
-            Core.Instance.Version = null;
         }
 
         [Test]
         public void GetStatusSettings ()
         {
-            var config = Configuration.Instance;
-            var maxCallWait = config.MaxCallWait;
-            try {
-                config.MaxCallWait = 1234;
-                var settings = global::KRPC.Service.KRPC.KRPC.GetStatus ().Settings;
-                Assert.AreEqual (1234, settings.MaxCallWait);
-                Assert.AreEqual (config.MaxTimePerFrame, settings.MaxTimePerFrame);
-                Assert.AreEqual (config.TargetFrameRate, settings.TargetFrameRate);
-                Assert.AreEqual (config.TickHoldTimeout, settings.TickHoldTimeout);
-            } finally {
-                config.MaxCallWait = maxCallWait;
-            }
+            var config = Core.Instance.Configuration;
+            config.MaxCallWait = 1234;
+            var settings = global::KRPC.Service.KRPC.KRPC.GetStatus ().Settings;
+            Assert.AreEqual (1234, settings.MaxCallWait);
+            Assert.AreEqual (config.MaxTimePerFrame, settings.MaxTimePerFrame);
+            Assert.AreEqual (config.TargetFrameRate, settings.TargetFrameRate);
+            Assert.AreEqual (config.TickHoldTimeout, settings.TickHoldTimeout);
         }
 
         [Test]

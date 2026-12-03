@@ -1,4 +1,4 @@
-load("//:config.bzl", "author", "ksp_version_max", "versions")
+load("//:config.bzl", "author", "ksp_version", "versions")
 load("//tools/build:assembly_info.bzl", "csharp_assembly_info")
 load("//tools/build:csharp.bzl", "csharp_library")
 load("//tools/build:image.bzl", "png_images")
@@ -21,7 +21,7 @@ csharp_assembly_info(
     name = "AssemblyInfo",
     cls_compliant = False,
     copyright = author,
-    custom = {"AssemblyKSPVersion": '"%s"' % ksp_version_max},
+    custom = {"AssemblyKSPVersion": '"%s"' % ksp_version},
     description = "RPC server for Kerbal Space Program",
     title = "KRPC",
     version = versions["ksp"],

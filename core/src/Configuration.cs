@@ -13,26 +13,17 @@ namespace KRPC
     /// </summary>
     public sealed class Configuration
     {
-        static Configuration instance;
-
         /// <summary>
-        /// Returns the static configuration instance
+        /// The default settings.
         /// </summary>
-        public static Configuration Instance {
-            get {
-                if (instance == null)
-                    instance = new Configuration ();
-                return instance;
-            }
-        }
-
-        internal Configuration ()
+        public Configuration ()
         {
             MainWindowVisible = true;
             MainWindowPosition = new Tuple<float,float,float,float> (0, 0, 0, 0);
             InfoWindowVisible = false;
             InfoWindowPosition = new Tuple<float,float,float,float> (0, 0, 0, 0);
             ExpandedServers = new HashSet<Guid> ();
+            HiddenProblems = string.Empty;
             AutoStartServers = true;
             AutoAcceptConnections = true;
             ConfirmRemoveClient = true;
@@ -47,13 +38,14 @@ namespace KRPC
 
         static readonly List<ProtocolDescriptor> protocols = new List<ProtocolDescriptor> ();
         static readonly IList<ProtocolDescriptor> readOnlyProtocols = protocols.AsReadOnly ();
+        static readonly List<string> protocolNames = new List<string> ();
+        static readonly IList<string> readOnlyProtocolNames = protocolNames.AsReadOnly ();
         static bool protocolsComplete;
 
         /// <summary>
         /// Add a protocol the game's servers can use, or replace the protocol with its id.
-        /// A game registers its protocols before it loads its settings, as a protocol gives
-        /// the default settings of its servers. Throws an exception after
-        /// <see cref="RegisterProtocols"/>.
+        /// A protocol is registered before the settings load, as it gives the default settings
+        /// of its servers. Throws an exception after <see cref="RegisterProtocols"/>.
         /// </summary>
         public static void RegisterProtocol (ProtocolDescriptor protocol)
         {
@@ -62,10 +54,13 @@ namespace KRPC
                     "The protocol " + protocol.Id + " was registered after the settings loaded. " +
                     "Mark the protocol with KRPCProtocol, so the game registers it in time");
             var index = protocols.FindIndex (x => x.Id == protocol.Id);
-            if (index >= 0)
+            if (index >= 0) {
                 protocols [index] = protocol;
-            else
+                protocolNames [index] = protocol.DisplayName;
+            } else {
                 protocols.Add (protocol);
+                protocolNames.Add (protocol.DisplayName);
+            }
         }
 
         static void RegisterBuiltInProtocols ()
@@ -79,11 +74,11 @@ namespace KRPC
 
         /// <summary>
         /// Register the protocols built into kRPC, then those that mods mark with
-        /// <see cref="KRPCProtocolAttribute"/>, and end registration. A game calls it just
-        /// before it loads its settings. A protocol that cannot be created is left out, and
+        /// <see cref="KRPCProtocolAttribute"/>, and end registration. <see cref="GameMod.Start"/>
+        /// calls it just before it loads the settings. A protocol that cannot be created is left out, and
         /// the problem is logged. Does nothing once registration has ended.
         /// </summary>
-        public static void RegisterProtocols ()
+        internal static void RegisterProtocols ()
         {
             if (protocolsComplete)
                 return;
@@ -112,6 +107,7 @@ namespace KRPC
         internal static void ResetProtocols ()
         {
             protocols.Clear ();
+            protocolNames.Clear ();
             protocolsComplete = false;
             RegisterBuiltInProtocols ();
         }
@@ -132,6 +128,14 @@ namespace KRPC
                 if (protocol.Id == id)
                     return protocol;
             return null;
+        }
+
+        /// <summary>
+        /// The display names of the registered protocols, in the order of
+        /// <see cref="Protocols"/>.
+        /// </summary>
+        public static IList<string> ProtocolNames {
+            get { return readOnlyProtocolNames; }
         }
 
         /// <summary>
@@ -160,12 +164,19 @@ namespace KRPC
             public IDictionary<string, string> Settings { get; set; }
 
             /// <summary>
+            /// The keys of the settings the settings file holds as numbers, so a server whose
+            /// protocol is not available is saved as it was read.
+            /// </summary>
+            internal ISet<string> NumberSettings { get; private set; }
+
+            /// <summary>
             /// Construct a server with a new id and no protocol or settings
             /// </summary>
             public Server ()
             {
                 Id = Guid.NewGuid ();
                 Settings = new Dictionary<string, string> ();
+                NumberSettings = new HashSet<string> ();
             }
 
             /// <summary>
@@ -331,6 +342,12 @@ namespace KRPC
         public Tuple<float,float,float,float> InfoWindowPosition { get; set; }
 
         /// <summary>
+        /// The digest of the problems the player chose not to be shown again, or an empty
+        /// string
+        /// </summary>
+        public string HiddenProblems { get; set; }
+
+        /// <summary>
         /// The identifiers of the servers expanded in the main server window
         /// </summary>
         public ISet<Guid> ExpandedServers { get; private set; }
@@ -480,9 +497,11 @@ namespace KRPC
         /// </summary>
         public Preset CurrentPreset {
             get {
-                foreach (var preset in Presets)
-                    if (preset.Matches (this))
-                        return preset;
+                // Read each frame by the server window, so a loop by index
+                for (var i = 0; i < Presets.Count; i++) {
+                    if (Presets [i].Matches (this))
+                        return Presets [i];
+                }
                 return null;
             }
         }
@@ -522,7 +541,7 @@ namespace KRPC
         /// </summary>
         internal void AppendSettings (StringBuilder text)
         {
-            text.Append (", logLevel = ").Append (Logger.Level);
+            text.Append (", debugLogging = ").Append (DebugLogging);
             text.Append (", autoStartServers = ").Append (AutoStartServers);
             text.Append (", autoAcceptConnections = ").Append (AutoAcceptConnections);
             text.Append (", pauseServerWithGame = ").Append (PauseServerWithGame);

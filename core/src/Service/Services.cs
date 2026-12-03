@@ -499,9 +499,8 @@ namespace KRPC.Service
         internal Error HandleException(System.Exception exn)
         {
             var message = exn.Message;
-            var verboseErrors = Configuration.Instance.VerboseErrors;
             // An exception that was never thrown has no stack trace
-            var stackTrace = verboseErrors ? exn.StackTrace ?? string.Empty : string.Empty;
+            var stackTrace = CallContext.VerboseErrors ? exn.StackTrace ?? string.Empty : string.Empty;
             var type = GetMappedExceptionType(exn.GetType());
             Error error;
             ServiceSignature service;

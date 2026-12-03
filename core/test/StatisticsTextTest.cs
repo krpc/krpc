@@ -37,11 +37,19 @@ namespace KRPC.Test
         [TestCase (0ul, "0 B")]
         [TestCase (1023ul, "1023 B")]
         [TestCase (1536ul, "1.5 KB")]
+        [TestCase (1048575ul, "1 MB")]
         [TestCase (3145728ul, "3 MB")]
         [TestCase (5500000000ul, "5.1 GB")]
         public void BytesToString (ulong bytes, string text)
         {
             Assert.AreEqual (text, StatisticsText.BytesToString (bytes));
+        }
+
+        [Test]
+        public void Rates ()
+        {
+            Assert.AreEqual ("3/s (1,234)", StatisticsText.CountRate (2.6, 1234));
+            Assert.AreEqual ("1.5 KB/s (3 MB)", StatisticsText.BytesRate (1536.7, 3145728));
         }
     }
 }

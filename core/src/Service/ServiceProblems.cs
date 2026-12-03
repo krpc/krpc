@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -16,30 +17,119 @@ namespace KRPC.Service
     {
         static readonly List<ProblemCategory> added = new List<ProblemCategory> ();
         static IList<ProblemCategory> categories;
-        static string digest;
+        static bool loaded;
 
         /// <summary>
-        /// Scan the services, if they have not been scanned, and log their problems. Returns
-        /// false if kRPC cannot run, such as when the KRPC service is not available.
+        /// Bind the mod integrations, then scan the services and log their problems, once.
+        /// Returns false if kRPC cannot run, as when the KRPC service is not available. A
+        /// problem in any other service leaves out only the members it affects.
         /// </summary>
-        public static bool Load ()
+        internal static bool Load (IModAssemblies assemblies)
         {
-            if (failure != null)
-                return false;
-            try {
-                Services.Init ();
-                return true;
-            } catch (Exception exn) {
-                failure = exn;
-                Logger.WriteLine ("kRPC is disabled, as its services failed to load: " + exn, Logger.Severity.Error);
-                return false;
+            if (!loaded) {
+                loaded = true;
+                try {
+                    ModAPI.LoadAll (assemblies);
+                    Services.Init ();
+                } catch (Exception exn) {
+                    failure = exn;
+                    categories = null;
+                    Logger.WriteLine ("kRPC is disabled, as its services failed to load: " + exn, Logger.Severity.Error);
+                }
             }
+            return failure == null;
         }
 
         /// <summary>
         /// Why kRPC cannot run, or null if it can.
         /// </summary>
         static Exception failure;
+
+        // Whether kRPC failed to start after its services loaded
+        static bool startFailed;
+
+        /// <summary>
+        /// Whether kRPC cannot run, as its services failed to load or it failed to start.
+        /// </summary>
+        public static bool Disabled {
+            get { return failure != null || startFailed; }
+        }
+
+        /// <summary>
+        /// Record that kRPC failed to start after its services loaded, which disables it.
+        /// </summary>
+        internal static void StartFailed (Exception exn)
+        {
+            startFailed = true;
+            Logger.WriteLine ("kRPC is disabled, as it failed to start: " + exn, Logger.Severity.Error);
+            Add (new ProblemCategory ("kRPC is disabled, as it failed to start", new [] { exn.Message }));
+        }
+
+        /// <summary>
+        /// Check the services against the running game, after <see cref="Load"/>, and add
+        /// the problems found: a game version other than the one kRPC was built for, and the
+        /// RPCs that use a member missing from the game or a mod. The game passes the RPCs that
+        /// need a game patch that failed to apply, each with the patch.
+        /// </summary>
+        /// <remarks>
+        /// The check for missing members is best effort, so a game version other than the one
+        /// kRPC was built and tested for is a problem even when it finds none.
+        /// </remarks>
+        internal static void CheckGame (string game, string running, string builtFor, IEnumerable<KeyValuePair<string, string>> failedPatches)
+        {
+            var version = GetVersionCategory (game, running, builtFor);
+            if (version != null)
+                AddAndLog (version, Logger.Severity.Warning);
+            var missing = new List<KeyValuePair<string, string>> ();
+            if (failure == null) {
+                try {
+                    var timer = Stopwatch.StartNew ();
+                    missing.AddRange (BrokenProcedures.Find ());
+                    Logger.WriteLine ("Checked the RPCs for missing members in " + timer.ElapsedMilliseconds + " ms", Logger.Severity.Debug);
+                } catch (Exception exn) {
+                    Logger.WriteLine ("Failed to check the RPCs for missing members: " + exn, Logger.Severity.Error);
+                }
+            }
+            var broken = GetBrokenCategory (missing, failedPatches);
+            if (broken != null)
+                AddAndLog (broken, Logger.Severity.Error);
+        }
+
+        static void AddAndLog (ProblemCategory category, Logger.Severity severity)
+        {
+            Logger.WriteLine (category.Title + ":\n  " + string.Join ("\n  ", category.Lines.ToArray ()), severity);
+            Add (category);
+        }
+
+        /// <summary>
+        /// The category for a game version other than the one kRPC was built for, or null if
+        /// it is that version, or either version is not known.
+        /// </summary>
+        internal static ProblemCategory GetVersionCategory (string game, string running, string builtFor)
+        {
+            if (running == null || builtFor == null || running == builtFor)
+                return null;
+            return new ProblemCategory ("Untested game version", new [] { "kRPC was built for " + game + " " + builtFor + ", and this is " + game + " " + running });
+        }
+
+        /// <summary>
+        /// The category of broken RPCs, each once, sorted, as <c>RPC: reason</c>, or null if
+        /// there are none. <paramref name="missing"/> gives each RPC with the member it is
+        /// missing, and <paramref name="failedPatches"/> with the game patch it needs.
+        /// </summary>
+        internal static ProblemCategory GetBrokenCategory (
+            IEnumerable<KeyValuePair<string, string>> missing, IEnumerable<KeyValuePair<string, string>> failedPatches)
+        {
+            var reasons = new SortedDictionary<string, string> (StringComparer.Ordinal);
+            var broken = missing.Concat (failedPatches.Select (x => new KeyValuePair<string, string> (x.Key, "needs the patch of " + x.Value)));
+            foreach (var rpc in broken) {
+                if (!reasons.ContainsKey (rpc.Key))
+                    reasons [rpc.Key] = rpc.Value;
+            }
+            if (reasons.Count == 0)
+                return null;
+            return new ProblemCategory ("Broken RPCs", reasons.Select (x => x.Key + ": " + x.Value).ToList ());
+        }
 
         /// <summary>
         /// The errors in the services. Each left out the members it names, and the members that
@@ -65,21 +155,18 @@ namespace KRPC.Service
             internal set {
                 mods = value;
                 categories = null;
-                digest = null;
             }
         }
 
         static IList<ModAPI> mods = new List<ModAPI> ().AsReadOnly ();
 
         /// <summary>
-        /// Add a category of problems a server found itself, such as the RPCs a game update
-        /// broke. It is listed after the others.
+        /// Add a category of problems a server found itself. It is listed after the others.
         /// </summary>
-        public static void Add (ProblemCategory category)
+        internal static void Add (ProblemCategory category)
         {
             added.Add (category);
             categories = null;
-            digest = null;
         }
 
         /// <summary>
@@ -93,18 +180,6 @@ namespace KRPC.Service
                 if (categories == null)
                     categories = GetCategories (failure, Errors, Warnings, Mods.Where (x => !x.IsAvailable).Select (x => x.Name + ": " + x.Reason), added);
                 return categories;
-            }
-        }
-
-        /// <summary>
-        /// A SHA-256 digest of the problems, which changes when they do, or null if there are
-        /// none. A server stores it to stop showing problems the player has seen.
-        /// </summary>
-        public static string Digest {
-            get {
-                if (digest == null)
-                    digest = GetDigest (Categories);
-                return digest;
             }
         }
 
@@ -129,6 +204,10 @@ namespace KRPC.Service
             return result.AsReadOnly ();
         }
 
+        /// <summary>
+        /// A SHA-256 digest of the problems, which changes when they do, or null if there are
+        /// none. The player hides problems by their digest.
+        /// </summary>
         internal static string GetDigest (IList<ProblemCategory> categories)
         {
             if (categories.Count == 0)
@@ -148,7 +227,7 @@ namespace KRPC.Service
         /// Create a category with a title, such as "Disabled members of RemoteTech", and a line
         /// for each problem.
         /// </summary>
-        public ProblemCategory (string title, IList<string> lines)
+        internal ProblemCategory (string title, IList<string> lines)
         {
             Title = title;
             Lines = lines;

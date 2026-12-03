@@ -1,13 +1,12 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
+using KRPC.UI;
 using KSA;
 
 namespace KRPC.KSA.UI
 {
     /// <summary>
-    /// A modal question with a row of answers, drawn by the game with its other popups.
-    /// Answering closes it.
+    /// A prompt, drawn by the game as a modal popup with its other popups. Answering closes it.
     /// </summary>
     sealed class PromptPopup : Popup
     {
@@ -17,14 +16,11 @@ namespace KRPC.KSA.UI
         /// <summary>
         /// Open the popup. The first answer is the primary one.
         /// </summary>
-        public PromptPopup (string text, IList<KeyValuePair<string, Action>> answers)
+        PromptPopup (Prompt prompt)
         {
-            message = text;
-            buttons = answers.Select ((answer, i) => CreateButton<PromptPopup> (
-                answer.Key, popup => {
-                    popup.Active = false;
-                    answer.Value ();
-                }, i == 0 ? PopupButtonKind.Primary : PopupButtonKind.Neutral)).ToArray ();
+            message = prompt.Message;
+            buttons = prompt.Answers.Select ((answer, i) => CreateButton<PromptPopup> (
+                answer.Label, _ => answer.Choose (), i == 0 ? PopupButtonKind.Primary : PopupButtonKind.Neutral)).ToArray ();
         }
 
         protected override void OnDrawUi ()
@@ -37,6 +33,28 @@ namespace KRPC.KSA.UI
             EndConsoleBody ();
             DrawConsoleButtonRow (this, buttons);
             EndConsoleModal ();
+        }
+
+        /// <summary>
+        /// Shows each open prompt as a popup.
+        /// </summary>
+        internal sealed class View : IPromptView
+        {
+            readonly Dictionary<Prompt, PromptPopup> popups = new Dictionary<Prompt, PromptPopup> ();
+
+            public void Open (Prompt prompt)
+            {
+                popups [prompt] = new PromptPopup (prompt);
+            }
+
+            public void Close (Prompt prompt)
+            {
+                PromptPopup popup;
+                if (popups.TryGetValue (prompt, out popup)) {
+                    popup.Active = false;
+                    popups.Remove (prompt);
+                }
+            }
         }
     }
 }

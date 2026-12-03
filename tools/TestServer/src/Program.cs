@@ -8,6 +8,7 @@ using KRPC;
 using KRPC.Server;
 using KRPC.Server.TCP;
 using KRPC.Service;
+using KRPC.Settings;
 using KRPC.Tools;
 using KRPC.Utils;
 using SerialPorts = System.IO.Ports;
@@ -166,7 +167,9 @@ namespace TestServer
             Logger.WriteLine (
                 "Loaded " + typeof (KRPC.Benchmarks.Benchmark).Assembly.GetName ().Name);
 
-            var core = Core.Instance;
+            // Before the servers, so the first call does not wait for the scan
+            Services.Init ();
+            var core = new Core (new SettingsStore (new Configuration ()));
             var presetName = result.GetValue (presetOption);
             if (presetName != null) {
                 var preset = Configuration.Presets.FirstOrDefault (
@@ -175,13 +178,13 @@ namespace TestServer
                     Logger.WriteLine ("Preset '" + presetName + "' not known", Logger.Severity.Error);
                     return 0;
                 }
-                preset.Apply (Configuration.Instance);
+                preset.Apply (core.Configuration);
             }
             // Adaptive rate control keys off how long a frame took against a target frame
             // rate. Unpaced there is no such rate, so all it does is wander the budget around,
             // which is run to run variation in a measurement for nothing.
             if (!framePacing)
-                Configuration.Instance.AdaptiveRateControl = false;
+                core.Configuration.AdaptiveRateControl = false;
             core.Version = Assembly.GetEntryAssembly ().InformationalVersion ();
             CallContext.GameScene = GameScene.SpaceCenter;
 
@@ -244,7 +247,7 @@ namespace TestServer
             }
 
             Logger.WriteLine ("Starting server...");
-            if (core.StartAll ().Count > 0)
+            if (!core.StartAll ())
                 return 1;
             Logger.WriteLine ("type = " + type);
             Logger.WriteLine ("frame pacing = " + loop.Description);

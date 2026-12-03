@@ -1,27 +1,22 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using KRPC.Server;
 using UnityEngine;
 
 namespace KRPC.UI
 {
+    /// <summary>
+    /// The drawing of a server's edit form, from its model in core.
+    /// </summary>
     sealed class EditServer
     {
         readonly MainWindow window;
-        readonly ServerEdit edit;
 
-        const int nameMaxLength = 30;
         const float labelWidth = 90f;
-        const string protocolLabelText = "Protocol:";
-        static readonly IList<ProtocolDescriptor> protocols = Configuration.Protocols;
-        static readonly string[] protocolNames = protocols.Select (x => x.DisplayName).ToArray ();
 
-        // Unique identifiers for the combo boxes, so that they do not collide with
-        // the combo boxes of other servers being edited at the same time. These must
-        // be stable across frames, so they cannot be constructed inline in Draw ().
+        // Identifiers for the combo boxes, so that they do not collide with the combo boxes of
+        // other servers being edited at the same time
         readonly object protocolComboId = new object ();
-        readonly Dictionary<string, object> comboIds = new Dictionary<string, object> ();
+        readonly ComboIds comboIds = new ComboIds ();
 
         // How far each text field has been scrolled sideways, by setting key. The field is a
         // window onto its value that follows the caret
@@ -29,15 +24,20 @@ namespace KRPC.UI
         // The names of the text fields, by setting key
         readonly Dictionary<string, string> controlNames = new Dictionary<string, string> ();
 
-        public EditServer (MainWindow mainWindow, Configuration.Server server)
+        public EditServer (MainWindow mainWindow, ServerEdit edit)
         {
             window = mainWindow;
-            edit = new ServerEdit (server);
+            Edit = edit;
         }
+
+        /// <summary>
+        /// The model of the form.
+        /// </summary>
+        public ServerEdit Edit { get; private set; }
 
         public void DrawName ()
         {
-            edit.Name = GUILayout.TextField (edit.Name, nameMaxLength, window.stretchyTextFieldStyle);
+            Edit.Name = GUILayout.TextField (Edit.Name, ServerEdit.NameMaxLength, window.stretchyTextFieldStyle);
         }
 
         // A fixed-width field label, so every field in the form starts at the same
@@ -47,79 +47,72 @@ namespace KRPC.UI
             GUILayout.Label (text, window.labelStyle, GUILayout.Width (labelWidth * GameSettings.UI_SCALE));
         }
 
-        object ComboId (string key)
-        {
-            object comboId;
-            if (!comboIds.TryGetValue (key, out comboId))
-                comboIds [key] = comboId = new object ();
-            return comboId;
-        }
-
         string ControlName (string key)
         {
             string controlName;
             if (!controlNames.TryGetValue (key, out controlName))
-                controlNames [key] = controlName = key + " " + edit.Id;
+                controlNames [key] = controlName = key + " " + Edit.Id;
             return controlName;
         }
 
         public void Draw ()
         {
             GUILayout.BeginHorizontal ();
-            DrawFieldLabel (protocolLabelText);
-            edit.Protocol = protocols [GUILayoutExtensions.ComboBox (protocolComboId, protocols.IndexOf (edit.Protocol), protocolNames, window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle)];
+            DrawFieldLabel (ServerEdit.ProtocolLabel);
+            Edit.SelectedProtocol = GUILayoutExtensions.ComboBox (protocolComboId, Edit.SelectedProtocol, Configuration.ProtocolNames,
+                window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle);
             GUILayout.EndHorizontal ();
 
-            foreach (var setting in edit.Protocol.Settings) {
+            var settings = Edit.Protocol.Settings;
+            for (var i = 0; i < settings.Count; i++) {
+                var setting = settings [i];
                 GUILayout.BeginHorizontal ();
-                DrawFieldLabel (setting.Label + ":");
-                edit.SetValue (setting, DrawSetting (setting, edit.Value (setting)));
+                DrawFieldLabel (setting.Label);
+                DrawSetting (setting);
                 GUILayout.EndHorizontal ();
+                if (setting.Kind == SettingKind.Address && Edit.IsManual (setting)) {
+                    GUILayout.BeginHorizontal ();
+                    DrawFieldLabel (ServerEdit.ManualAddressLabel);
+                    DrawTextField (setting);
+                    GUILayout.EndHorizontal ();
+                }
+                var error = Edit.ErrorText (setting);
+                if (error != null)
+                    window.DrawError (error);
             }
         }
 
-        string DrawSetting (Setting setting, string value)
+        void DrawSetting (Setting setting)
         {
-            var valid = setting.IsValid (value);
             switch (setting.Kind) {
             case SettingKind.Address:
-                return DrawAddress (setting, value, valid);
-            case SettingKind.Integer:
-                return GUILayoutExtensions.FilterDigits (GUILayoutExtensions.ValidatedTextField (
-                    value, setting.MaxLength, window.stretchyTextFieldStyle, valid, window.errorColor));
+                Edit.SelectAddress (setting, GUILayoutExtensions.ComboBox (
+                    comboIds [setting.Key], Edit.SelectedAddress (setting), Edit.AddressChoices.Names,
+                    window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle));
+                break;
             case SettingKind.Choice:
-                return setting.Options [GUILayoutExtensions.ComboBox (
-                    ComboId (setting.Key), Math.Max (0, setting.Options.IndexOf (value)), setting.OptionNames,
-                    window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle)];
+                Edit.SelectOption (setting, GUILayoutExtensions.ComboBox (
+                    comboIds [setting.Key], Edit.SelectedOption (setting), setting.OptionNames,
+                    window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle));
+                break;
             default:
-                float scroll;
-                scrolls.TryGetValue (setting.Key, out scroll);
-                value = GUILayoutExtensions.ValidatedScrollingTextField (
-                    ControlName (setting.Key), value, ref scroll, setting.MaxLength,
-                    window.stretchyTextFieldStyle, valid, window.errorColor);
-                scrolls [setting.Key] = scroll;
-                return value;
+                DrawTextField (setting);
+                break;
             }
         }
 
-        string DrawAddress (Setting setting, string address, bool valid)
+        void DrawTextField (Setting setting)
         {
-            var selected = GUILayoutExtensions.ComboBox (ComboId (setting.Key), edit.SelectedAddress (setting), edit.AddressChoices.Names, window.buttonStyle, window.comboOptionsStyle, window.comboOptionStyle);
-            if (!edit.SelectAddress (setting, selected))
-                return edit.Value (setting);
-            return GUILayoutExtensions.FilterDigitsAndPeriods (GUILayoutExtensions.ValidatedTextField (
-                address, setting.MaxLength, window.stretchyTextFieldStyle, valid, window.errorColor));
-        }
-
-        public Configuration.Server Save ()
-        {
-            IList<string> errors;
-            var server = edit.Save (out errors);
-            if (server == null)
-                window.Errors [edit.Id] = errors;
-            else
-                window.Errors.Remove (edit.Id);
-            return server;
+            var value = Edit.Value (setting);
+            float scroll;
+            scrolls.TryGetValue (setting.Key, out scroll);
+            value = GUILayoutExtensions.ValidatedScrollingTextField (
+                ControlName (setting.Key), value, ref scroll, setting.MaxLength,
+                window.stretchyTextFieldStyle, Edit.ErrorText (setting) == null, window.errorColor);
+            scrolls [setting.Key] = scroll;
+            if (setting.Kind == SettingKind.Integer)
+                value = Utils.Text.Digits (value);
+            Edit.SetValue (setting, value);
         }
     }
 }

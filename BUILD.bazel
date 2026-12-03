@@ -1,5 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
-load("//:config.bzl", "avc_version", "ksp_avc_version_max", "ksp_avc_version_min", "readable_version", "version_file", "versions")
+load("//:config.bzl", "avc_version", "ksp_avc_version", "readable_version", "version_file", "versions")
 load("//service:build.bzl", "service_targets", "service_zip_path_map")
 load("//tools/build:pkg.bzl", "pkg_zip")
 load("//tools/build:python.bzl", "py_pyright_test", "py_ruff_test")
@@ -85,7 +85,7 @@ version_file(
     visibility = ["//server:__pkg__"],
 )
 
-ksp_avc_version = """{
+ksp_avc_file = """{
   "NAME": "kRPC",
   "URL": "http://ksp-avc.cybutek.net/version.php?id=254",
   "DOWNLOAD": "https://spacedock.info/mod/69/kRPC",
@@ -95,15 +95,15 @@ ksp_avc_version = """{
   "KSP_VERSION_MIN": { %s }
 }""" % (
     avc_version(version),
-    ksp_avc_version_max,
-    ksp_avc_version_max,
-    ksp_avc_version_min,
+    ksp_avc_version,
+    ksp_avc_version,
+    ksp_avc_version,
 )
 
 genrule(
     name = "ksp-avc-version",
     outs = ["kRPC.version"],
-    cmd = 'echo \'%s\' > "$@"' % ksp_avc_version,
+    cmd = 'echo \'%s\' > "$@"' % ksp_avc_file,
 )
 
 pkg_zip(

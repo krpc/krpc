@@ -36,7 +36,7 @@ namespace KRPC.Service.KRPC
         public static ServerStatus GetStatus ()
         {
             var core = Core.Instance;
-            var config = Configuration.Instance;
+            var config = core.Configuration;
             var client = CallContext.Client as Server.Message.Client;
             return new ServerStatus {
                 Version = core.Version ?? "unknown",

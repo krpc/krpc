@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.Text;
 using Brutal.ImGuiApi;
 using Brutal.Numerics;
 using HarmonyLib;
@@ -24,6 +25,22 @@ namespace KRPC.KSA.UI
         static Func<float2> windowPos;
         static Func<float2> windowSize;
         readonly Tuple<float, float, float, float> savedRect;
+
+        // The buffer of a text field, and the text it was last set to. ImGui edits the buffer
+        // in place, so one lasts as long as its field
+        sealed class TextField
+        {
+            public ImInputString Buffer;
+            public string Text;
+        }
+
+        // The text fields, by ImGui id
+        static readonly Dictionary<uint, TextField> textFields = new Dictionary<uint, TextField> ();
+
+        /// <summary>
+        /// The color of an error, shared with KSP.
+        /// </summary>
+        protected static readonly float4 ErrorColor = new float4 (KRPC.UI.ErrorColor.Red, KRPC.UI.ErrorColor.Green, KRPC.UI.ErrorColor.Blue, 1f);
 
         /// <summary>
         /// Create the window. A saved rectangle is <c>(x, y, width, height)</c> in pixels, with
@@ -133,32 +150,65 @@ namespace KRPC.KSA.UI
 
         /// <summary>
         /// Draw a labeled text field that takes every edit, and marks a value that cannot be
-        /// saved. <c>ConsoleWidgets.TextLine</c> takes an edit only when Enter is pressed.
+        /// saved. A number field sits at the right of the row, with its unit after it.
+        /// <c>ConsoleWidgets.TextLine</c> takes an edit only when Enter is pressed. Returns
+        /// whether the text changed.
         /// </summary>
-        internal static bool DrawTextRow (string label, string id, ref string text, bool invalid, bool number)
+        internal static bool DrawTextRow (string label, string id, ref string text, bool invalid, int maxLength,
+            bool number = false, string unit = null)
         {
             ConsoleWidgets.BeginRow (label);
             if (invalid)
-                ImGui.PushStyleColor (ImGuiCol.Text, ConsoleStyle.Pending);
+                ImGui.PushStyleColor (ImGuiCol.Text, ErrorColor);
             ConsoleStyle.PushValueFont ();
             if (number) {
                 // Wide enough for a time in microseconds, at the right of the row
                 var width = ImGui.CalcTextSize ("00000000").X + 2 * ConsoleStyle.ScaledFramePaddingPx.X;
-                ImGui.SetCursorPosX (ImGui.GetCursorPosX () + Math.Max (0, ImGui.GetContentRegionAvail ().X - width));
+                var unitWidth = unit == null ? 0 : ImGui.CalcTextSize (unit).X + ImGui.GetStyle ().ItemSpacing.X;
+                ImGui.SetCursorPosX (ImGui.GetCursorPosX () + Math.Max (0, ImGui.GetContentRegionAvail ().X - width - unitWidth));
                 ImGui.SetNextItemWidth (width);
             } else {
                 ImGui.SetNextItemWidth (-1);
             }
-            // ImGui holds the text being edited, and copies it into the buffer on each edit
-            var buffer = new ImInputString (256, text);
-            var changed = ImGui.InputText ("##" + id, buffer);
-            if (changed)
-                text = buffer.ToString ();
+            // ImGui holds the text being edited, so the field itself refuses a character past
+            // the length or a letter in a number. The buffer's length is in UTF-8 bytes, and
+            // grows to fit a longer stored text. A number field also takes '.', '+' and '-',
+            // which make the value invalid
+            text = text ?? string.Empty;
+            ImGui.PushID (id);
+            var capacity = Math.Max (maxLength, Encoding.UTF8.GetByteCount (text)) + 1;
+            var field = GetTextField (ImGui.GetID ("##value").Value, capacity, text);
+            var changed = ImGui.InputText ("##value", field.Buffer,
+                number ? ImGuiInputTextFlags.CharsDecimal : ImGuiInputTextFlags.None);
+            ImGui.PopID ();
+            if (changed) {
+                text = field.Buffer.ToString ();
+                field.Text = text;
+            }
             ConsoleStyle.PopFont ();
             if (invalid)
                 ImGui.PopStyleColor ();
+            if (unit != null) {
+                ImGui.SameLine ();
+                ImGui.Text (unit);
+            }
             ConsoleWidgets.EndRow ();
             return changed;
+        }
+
+        // The field with the given id, holding the text. Its buffer is set only when the text
+        // differs from the field's, such as after the model filters an edit
+        static TextField GetTextField (uint id, int capacity, string text)
+        {
+            TextField field;
+            if (!textFields.TryGetValue (id, out field) || field.Buffer.Capacity < capacity) {
+                field = new TextField { Buffer = new ImInputString (capacity, text), Text = text };
+                textFields [id] = field;
+            } else if (!string.Equals (field.Text, text, StringComparison.Ordinal)) {
+                field.Buffer.SetValue (text.AsSpan ());
+                field.Text = text;
+            }
+            return field;
         }
 
         static float2 ComputeSafeWindowSize (ImGuiWindow window)

@@ -59,7 +59,8 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Remove objects the game no longer has from the object store.
+        /// Remove objects the game no longer has from the object store, then the client-owned
+        /// entries for objects the game has destroyed.
         /// </summary>
         /// <remarks>
         /// Call it once the game has built the new state, which marks the state settled.
@@ -72,6 +73,19 @@ namespace KRPC.Service
             if (!Settled)
                 Loads++;
             Settled = true;
+            SweepObjects ();
+            // After the store's sweep, so that objects are classified in a settled state. A
+            // dropped entry requests one further sweep, which finds nothing
+            ClientOwnedState.RemoveDestroyed ();
+        }
+
+        /// <summary>
+        /// Remove objects the game no longer has from the object store, and leave the
+        /// client-owned entries to the next <see cref="Sweep" />. For an RPC that removes
+        /// objects, so that a call through one of them raises an object destroyed exception.
+        /// </summary>
+        public static void SweepObjects ()
+        {
             var removed = ObjectStore.Instance.Sweep ();
             if (removed > 0)
                 Logger.WriteLine ("Removed " + removed + " destroyed object(s) from the object store", Logger.Severity.Debug);

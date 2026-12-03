@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using KRPC.Server;
 using KRPC.Service;
+using KRPC.Settings;
 using NUnit.Framework;
 
 namespace KRPC.Test
@@ -12,21 +13,16 @@ namespace KRPC.Test
     public class UpdateFailureTest
     {
         Core core;
-        uint maxCallWait;
-        uint tickHoldTimeout;
-        PinnedUpdateTime updateTime;
         readonly List<ScriptedClient> clients = new List<ScriptedClient> ();
 
         [SetUp]
         public void SetUp ()
         {
-            core = Core.Instance;
+            core = new Core (new SettingsStore (new Configuration ()));
             CallContext.GameScene = GameScene.Flight;
-            var config = Configuration.Instance;
-            maxCallWait = config.MaxCallWait;
-            tickHoldTimeout = config.TickHoldTimeout;
+            var config = core.Configuration;
             config.MaxCallWait = 0;
-            updateTime = new PinnedUpdateTime ();
+            PinnedUpdateTime.Pin (core.Configuration);
         }
 
         [TearDown]
@@ -35,10 +31,6 @@ namespace KRPC.Test
             foreach (var client in clients)
                 core.ClientDisconnected (client);
             clients.Clear ();
-            var config = Configuration.Instance;
-            config.MaxCallWait = maxCallWait;
-            config.TickHoldTimeout = tickHoldTimeout;
-            updateTime.Restore ();
         }
 
         ScriptedClient Connect (ScriptedClient client)
@@ -71,7 +63,7 @@ namespace KRPC.Test
         [Test]
         public void ACallThatYieldedBeforeAFailedResponseRunsInTheNextUpdate ()
         {
-            Configuration.Instance.TickHoldTimeout = 1000;
+            core.Configuration.TickHoldTimeout = 1000;
             // The second hold follows a release in the same tick, so it yields to the next.
             // The failing call is ready with it, on the update's second pass
             var yielding = Connect (ScriptedClient.Batched (

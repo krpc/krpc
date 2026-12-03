@@ -1,11 +1,28 @@
 #pragma warning disable 1591
 
 using System.Collections.Generic;
-using System.Text;
 using UnityEngine;
 
 namespace KRPC.UI
 {
+    /// <summary>
+    /// Identifiers for combo boxes, one per key. A combo box's identifier must last across
+    /// frames, so it cannot be made in the drawing code.
+    /// </summary>
+    sealed class ComboIds
+    {
+        readonly Dictionary<string, object> ids = new Dictionary<string, object> ();
+
+        public object this [string key] {
+            get {
+                object id;
+                if (!ids.TryGetValue (key, out id))
+                    ids [key] = id = new object ();
+                return id;
+            }
+        }
+    }
+
     public static class GUILayoutExtensions
     {
         internal static void Init (GameObject gameObject)
@@ -119,38 +136,6 @@ namespace KRPC.UI
             if (offset < caret - visible + caretRoom)
                 return caret - visible + caretRoom;
             return offset;
-        }
-
-        /// <summary>
-        /// Strip any character that is not a digit.
-        /// </summary>
-        internal static string FilterDigits (string value)
-        {
-            return Filter (value, false);
-        }
-
-        /// <summary>
-        /// Strip any character that is not a digit or a period.
-        /// </summary>
-        internal static string FilterDigitsAndPeriods (string value)
-        {
-            return Filter (value, true);
-        }
-
-        // Copies the value only when it has a character to strip
-        static string Filter (string value, bool allowPeriod)
-        {
-            StringBuilder result = null;
-            for (var i = 0; i < value.Length; i++) {
-                var c = value [i];
-                if ((c >= '0' && c <= '9') || (allowPeriod && c == '.')) {
-                    if (result != null)
-                        result.Append (c);
-                } else if (result == null) {
-                    result = new StringBuilder (value, 0, i, value.Length);
-                }
-            }
-            return result == null ? value : result.ToString ();
         }
 
         internal static void Destroy ()

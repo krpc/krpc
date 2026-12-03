@@ -18,6 +18,15 @@ namespace KRPC
         Stopwatch updateTimer = Stopwatch.StartNew ();
 
         /// <summary>
+        /// The increase of a count, or zero when it went down, as when a server is removed or
+        /// the statistics are cleared during an update.
+        /// </summary>
+        internal static ulong Increase (ulong start, ulong end)
+        {
+            return end >= start ? end - start : 0;
+        }
+
+        /// <summary>
         /// Update the server
         /// </summary>
         public void Update ()
@@ -41,10 +50,10 @@ namespace KRPC
             var timeElapsed = updateTimer.ElapsedSeconds ();
             updateTimer.Restart ();
 
-            rpcRate.Update ((float)((RPCsExecuted - startRPCsExecuted) / timeElapsed));
-            streamEvaluationRate.Update ((float)((StreamEvaluations - startStreamEvaluations) / timeElapsed));
-            bytesReadRate.Update ((float)((BytesRead - startBytesRead) / timeElapsed));
-            bytesWrittenRate.Update ((float)((BytesWritten - startBytesWritten) / timeElapsed));
+            rpcRate.Update ((float)(Increase (startRPCsExecuted, RPCsExecuted) / timeElapsed));
+            streamEvaluationRate.Update ((float)(Increase (startStreamEvaluations, StreamEvaluations) / timeElapsed));
+            bytesReadRate.Update ((float)(Increase (startBytesRead, BytesRead) / timeElapsed));
+            bytesWrittenRate.Update ((float)(Increase (startBytesWritten, BytesWritten) / timeElapsed));
 
             frameSpent += Stopwatch.GetTimestamp () - updateStart;
             if (heldTick)
@@ -75,8 +84,7 @@ namespace KRPC
         /// </summary>
         public void EndFrame ()
         {
-            hostEndsFrames = true;
-            FrameEnded (0);
+            HostEndedFrame (0);
         }
 
         /// <summary>
@@ -89,13 +97,22 @@ namespace KRPC
         /// </remarks>
         public void EndFrame (double period)
         {
+            HostEndedFrame ((long)(period * Stopwatch.Frequency));
+        }
+
+        // The deferred actions run here, and not when an update ends the frame, as an update
+        // runs in the game's physics step
+        void HostEndedFrame (long period)
+        {
             hostEndsFrames = true;
-            FrameEnded ((long)(period * Stopwatch.Frequency));
+            FrameEnded (period);
+            DeferredActions.RunAll ();
         }
 
         void FrameEnded (long period)
         {
             ClientConnections.EndFrame ();
+            UpdatePrompts ();
             long now = Stopwatch.GetTimestamp ();
             if (period <= 0 && frameStart != 0)
                 period = now - frameStart;
@@ -123,7 +140,7 @@ namespace KRPC
         /// </summary>
         void ConfigureBudget ()
         {
-            var config = Configuration.Instance;
+            var config = Configuration;
             frameBudget.Configure (config.AdaptiveRateControl, config.TargetFrameRate, config.MaxTimePerFrame);
         }
 
@@ -164,7 +181,7 @@ namespace KRPC
             rpcPollTimer.Reset ();
             rpcExecTimer.Reset ();
             heldTick = false;
-            long maxCallWaitTicks = StopwatchExtensions.MicrosecondsToTicks (Configuration.Instance.MaxCallWait);
+            long maxCallWaitTicks = StopwatchExtensions.MicrosecondsToTicks (Configuration.MaxCallWait);
             ulong rpcsExecuted = 0;
 
             // Calls left for later by an update that threw
@@ -371,13 +388,13 @@ namespace KRPC
         /// Execute the continuation and send a response to the client,
         /// or throw a YieldException if the continuation is not complete.
         /// </summary>
-        static void ExecuteContinuation (RequestContinuation continuation)
+        void ExecuteContinuation (RequestContinuation continuation)
         {
             var client = continuation.Client;
 
             Response response;
             try {
-                CallContext.Set (client);
+                CallContext.Set (client, Configuration.VerboseErrors);
                 response = continuation.Run ();
             } catch (YieldException) {
                 throw;

@@ -45,7 +45,7 @@ namespace KRPC
                 throw new YieldException<Action> (() => HoldTick (caller));
             tickHoldClient = client;
             tickHoldDeadline = Stopwatch.GetTimestamp () +
-                StopwatchExtensions.MicrosecondsToTicks (Configuration.Instance.TickHoldTimeout);
+                StopwatchExtensions.MicrosecondsToTicks (Configuration.TickHoldTimeout);
             if (Logger.ShouldLog (Logger.Severity.Debug))
                 Logger.WriteLine ("Client " + client.Label () + " is holding the tick", Logger.Severity.Debug);
         }

@@ -4,6 +4,7 @@ using System.Diagnostics;
 using KRPC.Server;
 using KRPC.Service;
 using KRPC.Service.Messages;
+using KRPC.Settings;
 using NUnit.Framework;
 
 namespace KRPC.Test
@@ -12,26 +13,21 @@ namespace KRPC.Test
     public class TickHoldTest
     {
         Core core;
-        uint maxCallWait;
-        uint tickHoldTimeout;
-        PinnedUpdateTime updateTime;
         readonly List<ScriptedClient> clients = new List<ScriptedClient> ();
 
         [SetUp]
         public void SetUp ()
         {
-            core = Core.Instance;
+            core = new Core (new SettingsStore (new Configuration ()));
             // Procedures are gated on the game scene, so the calls these tests script only
             // run in one. Set here, as another fixture may have left a different scene
             CallContext.GameScene = GameScene.Flight;
-            var config = Configuration.Instance;
-            maxCallWait = config.MaxCallWait;
-            tickHoldTimeout = config.TickHoldTimeout;
+            var config = core.Configuration;
             // With no call wait the server polls each client once per pass, so a
             // client that is not ready costs it one poll. The number of updates a script
             // takes is then decided by the script and not by a clock
             config.MaxCallWait = 0;
-            updateTime = new PinnedUpdateTime ();
+            PinnedUpdateTime.Pin (core.Configuration);
         }
 
         [TearDown]
@@ -40,10 +36,6 @@ namespace KRPC.Test
             foreach (var client in clients)
                 core.ClientDisconnected (client);
             clients.Clear ();
-            var config = Configuration.Instance;
-            config.MaxCallWait = maxCallWait;
-            config.TickHoldTimeout = tickHoldTimeout;
-            updateTime.Restore ();
         }
 
         ScriptedClient Connect (int pollsBeforeReady, params string[] procedures)
@@ -104,7 +96,7 @@ namespace KRPC.Test
         [Test]
         public void AHoldRunsOutOfTime ()
         {
-            Configuration.Instance.TickHoldTimeout = 20000;
+            core.Configuration.TickHoldTimeout = 20000;
             // Nothing follows the hold, so the update has nothing to wait for but the timeout.
             var client = Connect (1, "HoldTick");
             core.Update ();
@@ -120,7 +112,7 @@ namespace KRPC.Test
         [Test]
         public void ADisconnectedClientDoesNotKeepHoldingTheTick ()
         {
-            Configuration.Instance.TickHoldTimeout = 10000000;
+            core.Configuration.TickHoldTimeout = 10000000;
             // The client stops answering, and then goes away, while the tick is held.
             var client = Connect (1, 50, "HoldTick");
             core.Update ();

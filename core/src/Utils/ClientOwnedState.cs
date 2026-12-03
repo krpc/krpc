@@ -62,7 +62,7 @@ namespace KRPC.Utils
         /// Drop from every collection the entries for something the game has destroyed,
         /// after the object store's sweep.
         /// </summary>
-        public static void RemoveDestroyed ()
+        internal static void RemoveDestroyed ()
         {
             foreach (var collection in collections)
                 Guarded (

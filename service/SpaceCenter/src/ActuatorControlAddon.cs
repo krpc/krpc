@@ -125,12 +125,12 @@ namespace KRPC.SpaceCenter
         }
 
         static readonly ClientOwnedOverrides<ModuleGimbal, GimbalEntry> gimbals =
-            new ClientOwnedOverrides<ModuleGimbal, GimbalEntry> (InstallGimbal, ReleaseGimbal);
+            new ClientOwnedOverrides<ModuleGimbal, GimbalEntry> (InstallGimbal, ReleaseGimbal, Destroyed);
         static readonly ClientOwnedOverrides<ModuleRCS, RCSEntry> rcs =
-            new ClientOwnedOverrides<ModuleRCS, RCSEntry> (InstallRCS, ReleaseRCS);
+            new ClientOwnedOverrides<ModuleRCS, RCSEntry> (InstallRCS, ReleaseRCS, Destroyed);
         static readonly ClientOwnedOverrides<ModuleControlSurface, ControlSurfaceEntry> controlSurfaces =
             new ClientOwnedOverrides<ModuleControlSurface, ControlSurfaceEntry> (
-                InstallControlSurface, RestoreControlSurface);
+                InstallControlSurface, RestoreControlSurface, Destroyed);
 
         static readonly IClientOwnedCollection[] collections = { gimbals, rcs, controlSurfaces };
 

@@ -37,7 +37,7 @@ namespace KRPC
                     var clientStreams = state.Streams.Values;
                     if (clientStreams.Count == 0)
                         continue;
-                    CallContext.Set (client);
+                    CallContext.Set (client, Configuration.VerboseErrors);
                     bool changed = false;
                     foreach (var stream in clientStreams) {
                         // An exception fails only this stream

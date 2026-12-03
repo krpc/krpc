@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.ExceptionServices;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 
@@ -96,19 +97,20 @@ namespace KRPC.Service.Scanner
             var declaredTwice = new HashSet<string> ();
             var serviceTypes = Reflection.GetTypesWith<KRPCServiceAttribute> ().ToList ();
             foreach (var serviceType in serviceTypes) {
+                ServiceSignature service = null;
                 try {
                     ValidationUtils.ValidateKRPCService (serviceType);
                     if (!CheckServiceNotDeclared (signatures, serviceType, errors)) {
                         declaredTwice.Add (AttributeUtils.GetServiceName (serviceType));
                         continue;
                     }
-                    var service = new ServiceSignature (serviceType, AttributeUtils.GetServiceId (serviceType));
+                    service = new ServiceSignature (serviceType, AttributeUtils.GetServiceId (serviceType));
                     signatures [service.Name] = service;
                     // Add procedures
                     foreach (var method in Reflection.GetMethodsWith<KRPCProcedureAttribute> (serviceType)) {
                         try {
                             service.AddProcedure (method);
-                        } catch (Exception exn) when (IsScanError (exn)) {
+                        } catch (Exception exn) {
                             HandleError (errors, service.Name, exn);
                         }
                     }
@@ -116,7 +118,7 @@ namespace KRPC.Service.Scanner
                     foreach (var property in Reflection.GetPropertiesWith<KRPCPropertyAttribute> (serviceType)) {
                         try {
                             service.AddProperty (property);
-                        } catch (Exception exn) when (IsScanError (exn)) {
+                        } catch (Exception exn) {
                             HandleError (errors, service.Name, exn);
                         }
                     }
@@ -125,7 +127,11 @@ namespace KRPC.Service.Scanner
                     if (invalidMethod != null)
                         HandleError (errors, service.Name, "Service contains a class method " + invalidMethod.Name);
                     CheckForPropertyMethod (errors, service.Name, null, serviceType);
-                } catch (Exception exn) when (IsScanError (exn)) {
+                } catch (Exception exn) {
+                    // After an unexpected exception, the members scanned before it go with the
+                    // service
+                    if (service != null && !IsScanError (exn))
+                        signatures.Remove (service.Name);
                     HandleError (errors, AttributeUtils.GetServiceName (serviceType), exn);
                 }
             }
@@ -150,7 +156,7 @@ namespace KRPC.Service.Scanner
                         continue;
                     }
                     add (service, type);
-                } catch (Exception exn) when (IsScanError (exn)) {
+                } catch (Exception exn) {
                     HandleError (errors, ErrorService (type, Reflection.GetAttribute<T> (type).Service), exn);
                 }
             }
@@ -163,14 +169,14 @@ namespace KRPC.Service.Scanner
             foreach (var method in Reflection.GetMethodsWith<KRPCMethodAttribute> (classType)) {
                 try {
                     service.AddClassMethod (classType, method);
-                } catch (Exception exn) when (IsScanError (exn)) {
+                } catch (Exception exn) {
                     HandleError (errors, service.Name, className, exn);
                 }
             }
             foreach (var property in Reflection.GetPropertiesWith<KRPCPropertyAttribute> (classType)) {
                 try {
                     service.AddClassProperty (classType, property);
-                } catch (Exception exn) when (IsScanError (exn)) {
+                } catch (Exception exn) {
                     HandleError (errors, service.Name, className, exn);
                 }
             }
@@ -495,16 +501,16 @@ namespace KRPC.Service.Scanner
                         service.AddClassExtensionProperty (classType, method);
                     else
                         service.AddClassExtensionMethod (classType, method);
-                } catch (Exception exn) when (IsScanError (exn)) {
+                } catch (Exception exn) {
                     HandleError (errors, serviceName, cls, exn);
                 }
-            } catch (Exception exn) when (IsScanError (exn)) {
+            } catch (Exception exn) {
                 HandleError (errors, null, exn);
             }
         }
 
-        // An error in one member: a broken rule, or a type or assembly its signature or
-        // attributes name that fails to load
+        // An expected error in one member: a broken rule, or a type or assembly its signature
+        // or attributes name that fails to load. Its message describes it
         static bool IsScanError (Exception exn)
         {
             return exn is ServiceException || exn is TypeLoadException || exn is FileNotFoundException ||
@@ -548,9 +554,18 @@ namespace KRPC.Service.Scanner
             HandleError (errors, service, null, exn);
         }
 
+        // Any other exception, such as a bug in a service's code, disables only the member or
+        // service it came from. Its stack goes to the log, or escapes a strict scan
         static void HandleError (IList<ScanError> errors, string service, string className, Exception exn)
         {
-            HandleError (errors, service, className, exn.Message);
+            if (IsScanError (exn)) {
+                HandleError (errors, service, className, exn.Message);
+                return;
+            }
+            if (errors == null)
+                ExceptionDispatchInfo.Capture (exn).Throw ();
+            Logger.WriteLine ("Unexpected exception in the scan of " + (service ?? "the services") + ": " + exn, Logger.Severity.Error);
+            HandleError (errors, service, className, exn.GetType () + ": " + exn.Message);
         }
 
         /// <summary>

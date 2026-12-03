@@ -162,7 +162,7 @@ namespace KRPC.Mods
         /// <summary>
         /// Create and bind each integration, from the assemblies that reference kRPC's core.
         /// </summary>
-        public static void LoadAll (IModAssemblies assemblies)
+        internal static void LoadAll (IModAssemblies assemblies)
         {
             LoadAll (assemblies, Reflection.GetSubclasses<ModAPI> ());
         }
