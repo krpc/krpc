@@ -318,15 +318,26 @@ namespace KRPC.KSA
             return result;
         }
 
+        // The hooks below run inside game methods, so each catches its exceptions. An
+        // exception escaping a hook would fail the game's method
+
         static void AfterSaveLoaded ()
         {
-            GameState.Changed ();
-            instance.core?.GameLoaded ();
+            try {
+                GameState.Changed ();
+                instance.core?.GameLoaded ();
+            } catch (Exception e) {
+                Logger.WriteLine ("Save load hook failed: " + e, Logger.Severity.Error);
+            }
         }
 
         static void BeforePreRender ()
         {
-            Utils.Drawables.DrawGizmos ();
+            try {
+                Utils.Drawables.DrawGizmos ();
+            } catch (Exception e) {
+                Logger.WriteLine ("Drawing failed: " + e, Logger.Severity.Error);
+            }
         }
 
         static void BeforeVehicleSolvers ()
@@ -339,16 +350,15 @@ namespace KRPC.KSA
         {
             if (core == null || !core.AnyRunning)
                 return;
-            if (core.Configuration.PauseServerWithGame && Universe.IsPaused ())
-                return;
-            // Flight covers a loaded system with no vehicle under control, e.g. after the
-            // controlled vehicle is destroyed
-            CallContext.GameScene = Universe.CurrentSystem != null ? GameScene.Flight : GameScene.None;
             try {
+                if (core.Configuration.PauseServerWithGame && Universe.IsPaused ())
+                    return;
+                // Flight covers a loaded system with no vehicle under control, e.g. after the
+                // controlled vehicle is destroyed
+                CallContext.GameScene = Universe.CurrentSystem != null ? GameScene.Flight : GameScene.None;
                 Utils.ObjectSweep.Update ();
                 core.Update ();
             } catch (Exception e) {
-                // An exception escaping the patch would take the game's frame down with it
                 Logger.WriteLine ("Server update failed: " + e, Logger.Severity.Error);
             }
         }
