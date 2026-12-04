@@ -922,7 +922,7 @@ namespace KRPC.SpaceCenter.Services
                                 if (part == null)
                                     part = new Parts.Part (kspPart);
                                 if (module == null)
-                                    module = new Parts.Module (part, partModule);
+                                    module = Parts.Module.Create (part, partModule);
                                 result.Add (new Parts.ActionGroupAction (part, module, action.guiName, action.name));
                             }
                         }
@@ -936,7 +936,7 @@ namespace KRPC.SpaceCenter.Services
         {
             foreach (PartModule partModule in kspPart.Modules)
                 if (partModule.Actions.Any (a => ReferenceEquals (a, action)))
-                    return new Parts.Module (part, partModule);
+                    return Parts.Module.Create (part, partModule);
             return null;
         }
 

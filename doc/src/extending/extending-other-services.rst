@@ -56,10 +56,10 @@ in the class. A setter's value is an ordinary parameter, so mark it nullable wit
 Exposing a Part Module as a Class
 ---------------------------------
 
-A mod that adds a ``PartModule`` to a part can expose it as a class of its own, in place of the
-string-keyed ``SpaceCenter.Module`` API. Declare a :cs:attr:`KRPCClass` wrapping the module, and
-add a nullable extension property on ``SpaceCenter.Part`` that returns it. The wrapper names the
-module with a ``KRPC.SpaceCenter.ModuleRef``, as ``SpaceCenter.Module`` does:
+A mod that adds a ``PartModule`` to a part can expose it as a class of its own, with typed members
+alongside the string-keyed fields of ``SpaceCenter.Module``. Declare a :cs:attr:`KRPCClass`
+deriving from ``KRPC.SpaceCenter.Services.Parts.Module<T>``, where ``T`` is the type of the part
+module. An extension property on ``SpaceCenter.Part`` can return it:
 
 .. literalinclude:: /scripts/extending/extending-other-services/PartModuleClass.lib.cs
    :language: csharp
@@ -67,20 +67,30 @@ module with a ``KRPC.SpaceCenter.ModuleRef``, as ``SpaceCenter.Module`` does:
    :end-before: [/docs]
    :dedent:
 
-The server keeps the object in a store keyed on the object itself, so the rules the ``SpaceCenter``
-classes follow apply here too. A ``ModuleRef`` names one of a part's modules by its class and its
-position among the part's modules of that class, which outlives any one of them. The wrapper holds
-the part and the reference, and finds the module again on each access.
+Clients reach the module as ``part.failure_module.failed``. ``SpaceCenter.Part.Modules`` also
+returns it as a ``FailureModule``, for a module of type ``T`` or of a type derived from it.
 
-``Equals`` and ``GetHashCode`` read that identity alone, never a resolved game object, and build the
-hash with ``KRPC.Utils.Hash``. The extension property builds a wrapper on each call, so value
-identity is what keeps the store to one entry for the module.
+Clients see ``SpaceCenter.Module`` as the base class, so the class inherits members such as
+``Name`` and ``FieldList``, and passes where a ``Module`` is expected. Its own members reach the
+game through ``InternalModule``, typed as ``T``.
 
-``ModuleRef.Get`` raises ``KRPC.Service.KRPC.ObjectDestroyedException`` once the part no longer has
-the module. ``ModuleRef.StateOn`` gives the module the state of its part, which is what lets the
-store drop the object once the game destroys the part.
+The constructor takes the part and a ``KRPC.SpaceCenter.ModuleRef``, which names one of a part's
+modules by its class and its position among the part's modules of that class. ``Module`` holds the
+two, and finds the module again on each access. It compares objects by the part and the reference,
+so the extension property can build an object on each call.
 
-The reference records where it last found the module, so the field holding one is declared without
-``readonly``. A ``readonly`` field is copied on each access, and the record is written to the copy.
+A class for the modules of a mod it does not reference derives from
+``KRPC.SpaceCenter.Services.Parts.NamedModule<TNames>``. ``TNames`` lists the names of the module
+types, as a part's ``.cfg`` file names them:
 
-Clients reach the module as ``part.failure_module.failed``.
+.. literalinclude:: /scripts/extending/extending-other-services/PartModuleClass.lib.cs
+   :language: csharp
+   :start-after: [docs-named]
+   :end-before: [/docs-named]
+   :dedent:
+
+A ``Module<T>`` class takes precedence over a ``NamedModule<TNames>`` class for the same module
+type. Two classes of one kind for the same module type are an error, as is a class whose
+constructor does not take the part and a reference. The server reports these errors with those of
+its scan of the services. A module type with two classes takes the class of its nearest base type,
+or is a plain ``Module``.

@@ -21,17 +21,33 @@ namespace KRPC.SpaceCenter.Services.Parts
     {
         ModuleRef reference;
 
-        internal Module (Part part, PartModule partModule)
+        /// <summary>
+        /// The object for a module of the part, of the class derived from
+        /// <see cref="Module{TPartModule}"/> or <see cref="NamedModule{TNames}"/> that stands for
+        /// the module's type, or a plain module if no class does.
+        /// </summary>
+        internal static Module Create (Part part, PartModule partModule)
+        {
+            var reference = ModuleRef.ForModule (partModule);
+            var constructor = ModuleClasses.For (partModule.GetType ());
+            return constructor != null ? constructor (part, reference) : new Module (part, reference);
+        }
+
+        /// <summary>
+        /// Create a module for one of the part's modules. A class for a type of part module
+        /// derives from <see cref="Module{TPartModule}"/> or <see cref="NamedModule{TNames}"/>.
+        /// </summary>
+        protected Module (Part part, ModuleRef reference)
         {
             Part = part;
-            reference = ModuleRef.ForModule (partModule);
+            this.reference = reference;
         }
 
         /// <summary>
         /// The underlying KSP part module. Used by <see cref="PartField"/>, <see cref="PartEvent"/>
         /// and <see cref="PartAction"/> to read and write against the host module.
         /// </summary>
-        internal PartModule InternalModule {
+        protected internal PartModule InternalModule {
             get { return reference.Get (Part.InternalPart); }
         }
 

@@ -13,7 +13,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     {
         internal RoboticAxis (Expansions.Serenity.ControlledAxis axis) : this ()
         {
-            Module = new Module (new Part (axis.Part), axis.Module);
+            Module = Module.Create (new Part (axis.Part), axis.Module);
             FieldName = axis.AxisField.name;
         }
 

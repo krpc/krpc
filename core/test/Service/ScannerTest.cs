@@ -1505,5 +1505,69 @@ namespace KRPC.Test.Service
             Assert.AreEqual (2, foundProcedures);
             Assert.AreEqual (2, service.Procedures.Count);
         }
+
+        static List<string> ClassCheckErrors (TestClassCheck.Mode mode)
+        {
+            TestClassCheck.Current = mode;
+            try {
+                var errors = new List<ScanError> ();
+                ScannerType.GetServices (errors, new List<string> ());
+                return errors.Select (x => x.ToString ()).ToList ();
+            } finally {
+                TestClassCheck.Current = TestClassCheck.Mode.Off;
+            }
+        }
+
+        [Test]
+        public void ClassCheckErrors ()
+        {
+            CollectionAssert.AreEqual (
+                new [] { "Class TestService.TestClass: The check failed" },
+                ClassCheckErrors (TestClassCheck.Mode.Report));
+        }
+
+        [Test]
+        public void ClassCheckErrorInUnknownClass ()
+        {
+            CollectionAssert.AreEqual (
+                new [] { "Class System.String: The check failed" },
+                ClassCheckErrors (TestClassCheck.Mode.ReportUnknown));
+        }
+
+        [Test]
+        public void ClassCheckErrorInNoClass ()
+        {
+            CollectionAssert.AreEqual (
+                new [] { "Class check KRPC.Test.Service.TestClassCheck: The check failed" },
+                ClassCheckErrors (TestClassCheck.Mode.ReportNoClass));
+        }
+
+        [Test]
+        public void ClassCheckThrows ()
+        {
+            CollectionAssert.AreEqual (
+                new [] { "Class check KRPC.Test.Service.TestClassCheck failed: The check threw" },
+                ClassCheckErrors (TestClassCheck.Mode.Throw));
+        }
+    }
+
+    // Reports an error, or throws, as the mode says
+    public sealed class TestClassCheck : global::KRPC.Service.ClassCheck
+    {
+        public enum Mode { Off, Report, ReportUnknown, ReportNoClass, Throw }
+
+        public static Mode Current;
+
+        public override IEnumerable<KeyValuePair<Type, string>> Check (IList<Type> classes)
+        {
+            if (Current == Mode.Throw)
+                throw new InvalidOperationException ("The check threw");
+            if (Current == Mode.Report && classes.Contains (typeof (TestService.TestClass)))
+                yield return new KeyValuePair<Type, string> (typeof (TestService.TestClass), "The check failed");
+            if (Current == Mode.ReportNoClass)
+                yield return new KeyValuePair<Type, string> (null, "The check failed");
+            if (Current == Mode.ReportUnknown)
+                yield return new KeyValuePair<Type, string> (typeof (string), "The check failed");
+        }
     }
 }
