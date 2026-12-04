@@ -86,29 +86,29 @@ Server
 * Keep the info window and the client activity lights updating when the system clock goes back (:issue:`1451`)
 * Mod
 
-  * Fit the height of the kRPC windows to their content
-  * Wrap error text in the kRPC windows
-  * Show the prompts to accept or disconnect a client as kRPC windows, in front of the others
-  * Stop the game's camera moving or zooming while the mouse is over a kRPC window
-  * Add a border to the kRPC windows
-  * Show the game's pause menu, settings and dialogs in front of the kRPC windows
-  * Bring a kRPC window in front of the others when clicked
-  * Hide the kRPC windows with the rest of the game's interface
-  * Stop the keys typed in a kRPC text field from controlling the vessel
+  * Fit the height of the kRPC windows to their content (:issue:`1456`)
+  * Wrap error text in the kRPC windows (:issue:`1456`)
+  * Show the prompts to accept or disconnect a client as kRPC windows, in front of the others (:issue:`1456`)
+  * Stop the game's camera moving or zooming while the mouse is over a kRPC window (:issue:`1456`)
+  * Add a border to the kRPC windows (:issue:`1456`)
+  * Show the game's pause menu, settings and dialogs in front of the kRPC windows (:issue:`1456`)
+  * Bring a kRPC window in front of the others when clicked (:issue:`1456`)
+  * Hide the kRPC windows with the rest of the game's interface (:issue:`1456`)
+  * Stop the keys typed in a kRPC text field from controlling the vessel (:issue:`1456`)
 
 * Server window
 
-  * Open the window at the top left of the screen, below the game's clock
-  * Reorder the servers by dragging their header rows
-  * Show the start, edit and remove buttons of a server only while it is expanded
-  * Rename "Start server" and "Stop server" to "Start all servers" and "Stop all servers", and disable the button while there are no servers
-  * Move the "Start all servers" button beside "Add server", below the servers
-  * Indent the details and buttons of an expanded server
-  * Move the advanced settings to their own window, which the "Settings" button opens
-  * Replace the "Show info" and "Show problems" toggles with "Info" and "Problems" buttons, which show or hide their windows
-  * Edit a server's name in its edit form
-  * Replace the button that disconnects a client with a cross, as on the window's close button
-  * Size the fields of the edit form and the settings to their widest drop-down or number field
+  * Open the window at the top left of the screen, below the game's clock (:issue:`1456`)
+  * Reorder the servers by dragging their header rows (:issue:`1456`)
+  * Show the start, edit and remove buttons of a server only while it is expanded (:issue:`1456`)
+  * Rename "Start server" and "Stop server" to "Start all servers" and "Stop all servers", and disable the button while there are no servers (:issue:`1456`)
+  * Move the "Start all servers" button beside "Add server", below the servers (:issue:`1456`)
+  * Indent the details and buttons of an expanded server (:issue:`1456`)
+  * Move the advanced settings to their own window, which the "Settings" button opens (:issue:`1456`)
+  * Replace the "Show info" and "Show problems" toggles with "Info" and "Problems" buttons, which show or hide their windows (:issue:`1456`)
+  * Edit a server's name in its edit form (:issue:`1456`)
+  * Replace the button that disconnects a client with a cross, as on the window's close button (:issue:`1456`)
+  * Size the fields of the edit form and the settings to their widest drop-down or number field (:issue:`1456`)
   * Add a "Cancel" button to the edit form
   * Type a manual address in its own row
   * Open a new server's edit form when you add it, and remove the server if you cancel the form
@@ -124,22 +124,22 @@ Server
 
 * Settings window
 
-  * Open to the right of the server window and the other open kRPC windows
-  * Toggle a setting with a click anywhere on its row
-  * Rename the "Auto-start server" setting to "Auto-start servers", and "Preset" to "Performance preset"
-  * Edit the settings a performance preset sets only after choosing "Custom"
-  * List the performance presets as "Balanced", "Calls first" and "Game first"
+  * Open to the right of the server window and the other open kRPC windows (:issue:`1456`)
+  * Toggle a setting with a click anywhere on its row (:issue:`1456`)
+  * Rename the "Auto-start server" setting to "Auto-start servers", and "Preset" to "Performance preset" (:issue:`1456`)
+  * Edit the settings a performance preset sets only after choosing "Custom" (:issue:`1456`)
+  * List the performance presets as "Balanced", "Calls first" and "Game first" (:issue:`1456`)
 
 * Info window
 
-  * Open to the right of the server window and the other open kRPC windows, at the width of the server window
+  * Open to the right of the server window and the other open kRPC windows, at the width of the server window (:issue:`1456`)
   * Fix a huge read or write rate after a server is removed
   * Show "1 MB" in place of "1024 KB"
 
 * Problems window
 
-  * Open wider, at the height of the problems, with a list that scrolls once it fills half the screen
-  * Move the buttons to the right
+  * Open wider, at the height of the problems, with a list that scrolls once it fills half the screen (:issue:`1456`)
+  * Move the buttons to the right (:issue:`1456`)
 
 
 
@@ -159,10 +159,10 @@ SpaceCenter service
 
 * Auto-pilot
 
-  * Show the vessel's name at the top of the auto-pilot info window, in place of its title
-  * Collapse the sections of the info window other than the target and the attitude error, at first
-  * Restyle the info window to match the server windows
-  * Show the game's pause menu, settings and dialogs in front of the info window
+  * Show the vessel's name at the top of the auto-pilot info window, in place of its title (:issue:`1456`)
+  * Collapse the sections of the info window other than the target and the attitude error, at first (:issue:`1456`)
+  * Restyle the info window to match the server windows (:issue:`1456`)
+  * Show the game's pause menu, settings and dialogs in front of the info window (:issue:`1456`)
 
 * Crew
 
