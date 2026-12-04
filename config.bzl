@@ -8,15 +8,15 @@ author = "djungelorm"
 # The version of each release train, keyed by its tag prefix, as in python-v1.0.0: the release it
 # works towards. KSA releases on its own tooling. A vx.y.z release takes every other train.
 versions = {
-    "ksp": "1.0.0",
-    "python": "1.0.0",
-    "csharp": "1.0.0",
-    "java": "1.0.0",
-    "cpp": "1.0.0",
-    "cnano": "1.0.0",
-    "lua": "1.0.0",
-    "js": "1.0.0",
-    "krpctools": "1.0.0",
+    "ksp": "0.9.0",
+    "python": "0.9.0",
+    "csharp": "0.9.0",
+    "java": "0.9.0",
+    "cpp": "0.9.0",
+    "cnano": "0.9.0",
+    "lua": "0.9.0",
+    "js": "0.9.0",
+    "krpctools": "0.9.0",
     "ksa": "0.4.0",
 }
 
