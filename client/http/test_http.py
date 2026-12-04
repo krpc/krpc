@@ -348,13 +348,16 @@ class TestValues(TestCase):
 
 class TestObjects(TestCase):
     def create(self, value: str) -> int:
-        return self.client.post(SERVICE + "/create-test-object", value=value)
+        return self.client.post(SERVICE + "/create-test-object", value=value)["id"]
 
     def test_method(self) -> None:
-        obj = self.create("jeb")
-        self.assertIsInstance(obj, int)
+        obj = self.client.post(SERVICE + "/create-test-object", value="jeb")
+        self.assertEqual({"id", "class"}, set(obj))
+        self.assertIsInstance(obj["id"], int)
+        self.assertEqual("TestService.TestClass", obj["class"])
         self.assertEqual(
-            "value=jeb", self.client.post("%s/test-class/%d/get-value" % (SERVICE, obj))
+            "value=jeb",
+            self.client.post("%s/test-class/%d/get-value" % (SERVICE, obj["id"])),
         )
 
     def test_property(self) -> None:
@@ -363,11 +366,22 @@ class TestObjects(TestCase):
         self.assertEqual(42, self.client.get(path))
 
     def test_object_argument(self) -> None:
-        obj = self.create("bob")
+        # An argument is the object a result gives, or its id alone
+        obj = self.client.post(SERVICE + "/create-test-object", value="bob")
         self.assertEqual(
             obj, self.client.post(SERVICE + "/echo-test-object", value=obj)
         )
+        self.assertEqual(
+            obj, self.client.post(SERVICE + "/echo-test-object", value=obj["id"])
+        )
         self.assertIsNone(self.client.post(SERVICE + "/echo-test-object", value=None))
+
+    def test_malformed_object_argument(self) -> None:
+        obj = self.client.post(SERVICE + "/create-test-object", value="bob")
+        for value in ({"id": obj["id"], "foo": 2}, {"class": "TestService.TestClass"}):
+            self.assert_error(
+                400, "POST", SERVICE + "/echo-test-object", {"value": value}
+            )
 
     def test_object_persists_between_requests(self) -> None:
         obj = self.create("val")
@@ -385,6 +399,33 @@ class TestObjects(TestCase):
 
     def test_invalid_object_id(self) -> None:
         self.assert_error(404, "POST", SERVICE + "/test-class/abc/get-value")
+
+    def test_inherited_member(self) -> None:
+        created = self.client.post(SERVICE + "/create-circle", name="round", radius=2)
+        circle = created["id"]
+        # The path of the class and the path of its base class reach the same member
+        self.assertEqual(
+            "round", self.client.get("%s/circle/%d/name" % (SERVICE, circle))
+        )
+        self.client.put("%s/shape/%d/name" % (SERVICE, circle), "ring")
+        self.assertEqual(
+            "ring", self.client.get("%s/circle/%d/name" % (SERVICE, circle))
+        )
+        self.assertEqual(
+            "circle ring", self.client.post("%s/shape/%d/describe" % (SERVICE, circle))
+        )
+
+    def test_derived_object_argument(self) -> None:
+        circle = self.client.post(SERVICE + "/create-circle", name="round", radius=2)
+        self.assertEqual(
+            "circle round", self.client.post(SERVICE + "/describe-shape", shape=circle)
+        )
+
+    def test_object_of_its_own_class(self) -> None:
+        # A result names the object's own class, which a base class result does too
+        circle = self.client.post(SERVICE + "/create-circle", name="round", radius=2)
+        shape = self.client.post(SERVICE + "/echo-shape", shape=circle)
+        self.assertEqual({"id": circle["id"], "class": "TestService.Circle"}, shape)
 
 
 class TestSession(TestCase):
@@ -415,7 +456,7 @@ class TestErrors(TestCase):
         obj = self.client.post(SERVICE + "/create-test-object", value="jeb")
         self.client.post(SERVICE + "/remove-test-object", value=obj)
         error = self.assert_error(
-            404, "POST", "%s/test-class/%d/get-value" % (SERVICE, obj)
+            404, "POST", "%s/test-class/%d/get-value" % (SERVICE, obj["id"])
         )
         self.assertEqual("ObjectDestroyedException", error.name)
 

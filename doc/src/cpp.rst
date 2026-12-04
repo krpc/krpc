@@ -669,17 +669,30 @@ Client API Reference
 
 .. class:: template <typename T> RemoteObject
 
-   The base class of remote objects. Two objects compare equal with ``==`` when they identify
-   the same thing in the game. ``<`` and the other comparisons order objects by their
-   identifiers, and ``<<`` writes an object's class name and identifier to a stream. A
-   default-constructed object identifies nothing. A call through it, or with it as an argument,
-   throws ``std::invalid_argument``.
+   The base class of remote objects, with ``T`` the root class of the object's class hierarchy.
+   Two objects compare equal with ``==`` when they identify the same thing in the game, and
+   comparing objects of two hierarchies does not compile. ``<`` and the other comparisons order
+   objects by their identifiers, and ``<<`` writes the name of an object's own class and its
+   identifier to a stream. A default-constructed object identifies nothing. A call through it, or
+   with it as an argument, throws ``std::invalid_argument``.
 
 .. function:: template <typename T> uint64_t get_object_id(const RemoteObject<T>& object)
 
    The identifier of a remote object on the server, e.g. to pass to
    :func:`~krpc::services::KRPC::Expression::constant_object`. Throws ``std::invalid_argument`` for
    a default-constructed object.
+
+.. function:: template <typename U, typename V> bool is_a(const V& object)
+
+   Whether an object is an object of the class ``U``, or of a class derived from it. An object
+   returned as its base class keeps its own class, which this tests. Gives false for a
+   default-constructed object.
+
+.. function:: template <typename U, typename V> U cast(const V& object)
+
+   The object as an object of the class ``U``, such as a ``Circle`` returned as a ``Shape``.
+   Throws ``std::bad_cast`` if :func:`is_a` gives false. A default-constructed object casts to a
+   default-constructed ``U``.
 
 .. class:: template <typename T> Stream
 

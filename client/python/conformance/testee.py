@@ -52,6 +52,7 @@ PROFILES = [
     "events",
     "functions",
     "connections",
+    "inheritance",
     "concurrency",
     "callbacks",
     "conditions",
@@ -835,6 +836,10 @@ class Testee:
         elif isinstance(value, RemoteObject):
             result.object.handle = self._add_handle(self._objects, value)
             result.object.id = krpc.get_object_id(value)
+            # The class the client gave the object
+            cls: Any = type(value)
+            result.object.service = cls._service_name
+            result.object.name = cls._class_name
         elif isinstance(value, enum.Enum):
             result.enum.name = type(value).__name__
             result.enum.value = value.value

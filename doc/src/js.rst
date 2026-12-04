@@ -402,6 +402,17 @@ The following compile to the server's operations:
 * Property reads and assignments, and calls of methods and static methods, with arguments by
   name as a last object, as in the client's own API. Destructuring reads properties too.
 * Arithmetic, comparisons, ``!``, ``&&``, ``||``, ``??``, ``?.``, ``?:`` and template literals.
+* An object passes where its base class is expected. Where a class derived from its class is
+  expected, it is a :class:`CompilationError`, as in TypeScript. ``obj instanceof cls`` tests an
+  object's class on the server, and narrows ``obj`` to ``cls`` where the test is true: in the
+  branch of an ``if`` or ``while``, ``?:``, and the right operand of ``&&``. ``!`` and ``||``
+  narrow where the test is false. A name the branch or a local function assigns is not narrowed,
+  and an early ``return`` does not narrow the code after it.
+* ``t.nullable(s.Circle).cast(shape)`` casts explicitly, with the ``types`` value captured as
+  ``t``. The cast fails when the function runs if the object is not of that class.
+* ``instanceof`` of a captured object is tested on the server too. A captured object of an
+  unrelated class gives ``false``. Any other value of an unrelated class is a
+  :class:`CompilationError`.
 * The bitwise operators, on numbers and on the values of a :ref:`flags enumeration
   <js-client-flags>`, which also have ``union``, ``intersection``, ``difference`` and
   ``contains``.
@@ -925,7 +936,9 @@ Client API Reference
 
    .. method:: cast(value)
 
-      Returns the value. In a compiled function, gives the value this type.
+      Returns the value. In a compiled function, gives the value this type. A cast of an object to
+      a class derived from its class fails when the function runs if the object is not of that
+      class.
 
 Service API Reference
 ---------------------

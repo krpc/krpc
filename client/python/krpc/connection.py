@@ -20,7 +20,6 @@ from krpc.declarations import (
     type_name as declared_type_name,
 )
 from krpc.decoder import Decoder
-from krpc.definitions import register_all
 from krpc.encoder import Encoder
 from krpc.error import ConnectionError, EncodingError, ServerError, StreamError
 from krpc.event import Event
@@ -30,12 +29,7 @@ from krpc.functioncompiler import (
     compile_function_with_type,
 )
 from krpc.internalprocedures import InternalProcedures
-from krpc.service import (
-    create_service,
-    deprecation_warning,
-    inherit_deprecation,
-    service_definitions,
-)
+from krpc.service import deprecation_warning, load_services
 from krpc.session import DEFAULT_STALL_TIMEOUT, Session
 from krpc.stream import Stream
 from krpc.streammanager import StreamManager
@@ -183,30 +177,15 @@ class Connection:
                 self._invoke("KRPC", "GetServices", [], [], self._types.services_type),
             )
         ).services
-        # Register the types of every service before creating any of them: a service's
-        # procedures are built from types that any service may define, and a default value
-        # cannot be decoded before the definition of the enumeration it belongs to has been
-        # registered
-        definitions = []
-        lookup = connection_lookup(type(self))
-        for service_info in services:
-            inherit_deprecation(service_info)
-            definitions.extend(service_definitions(service_info, lookup))
         try:
-            register_all(self._types, definitions)
-        except RuntimeError as exn:
+            created = load_services(self, list(services), connection_lookup(type(self)))
+        except (RuntimeError, ValueError) as exn:
             raise ConnectionError(
                 "The server's service definitions are malformed: %s" % exn
             ) from exn
         self._deprecated_services: dict[str, tuple[str, object]] = {}
-        for service_info in services:
+        for service_info, service in created:
             name = service_attribute(service_info.name)
-            try:
-                service = create_service(self, service_info)
-            except (RuntimeError, ValueError) as exn:
-                raise ConnectionError(
-                    "The server's service definitions are malformed: %s" % exn
-                ) from exn
             message = deprecation_warning(
                 service_info, service_info.name, service_info.name
             )

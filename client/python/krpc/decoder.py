@@ -104,6 +104,27 @@ _MALFORMED = (
 )
 
 
+def _decode_object(
+    connection: Connection | None, data: bytes, declared: type
+) -> object:
+    """An object from an Object message. The object is of its own class when the message
+    names one the connection knows, and of the declared class otherwise."""
+    try:
+        message = KRPC.Object.FromString(data)
+    except google.protobuf.message.DecodeError as exn:
+        raise EncodingError("An object is malformed: %s" % exn) from exn
+    python_type = declared
+    if message.service_id and connection is not None:
+        own = connection._types.class_by_id(message.service_id, message.class_id)
+        if own is not None:
+            if not issubclass(own.python_type, declared):
+                raise EncodingError(
+                    "An object of %s is not an object of %s" % (own, declared.__name__)
+                )
+            python_type = own.python_type
+    return python_type(connection, message.id)
+
+
 class Decoder:
     """Routines for decoding messages and values from
     the protocol buffer serialization format"""
@@ -139,9 +160,7 @@ class Decoder:
             value = cls._decode_value(data, cls._types.sint32_type)
             return _enum_value(typ.python_type, cast(int, value))
         if isinstance(typ, ClassType):
-            object_id_typ = cls._types.uint64_type
-            object_id = cls._decode_value(data, object_id_typ)
-            return typ.python_type(connection, object_id)
+            return _decode_object(connection, data, typ.python_type)
         if isinstance(typ, StreamType):
             return cls._decode_value(data, cls._types.uint64_type)
         if isinstance(typ, EventType):
@@ -257,9 +276,8 @@ class Decoder:
                 raise EncodingError("Invalid type")
             return decode
         if isinstance(typ, ClassType):
-            decode_id = _VALUE_DECODERS[cls._types.uint64_type.code]
             python_type = typ.python_type
-            return lambda data: python_type(connection, decode_id(data))
+            return lambda data: _decode_object(connection, data, python_type)
         if isinstance(typ, EnumerationType):
             decode_value = _VALUE_DECODERS[cls._types.sint32_type.code]
             enum_type = typ.python_type

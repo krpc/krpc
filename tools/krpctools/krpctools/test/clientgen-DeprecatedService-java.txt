@@ -16,6 +16,17 @@ public class DeprecatedService extends krpc.client.RemoteService {
     }
 
     /**
+     * The classes of the service, by the ids the server names the class of an object with.
+     */
+    public static final class Classes implements krpc.client.ClassIndex {
+        @java.lang.Override
+        public void addClasses(java.util.Map<java.lang.Long, java.lang.String> classes) {
+            classes.put(krpc.client.ClassIndex.key(1973646969L, 1551149589L), "krpc.client.services.DeprecatedService$ReasonedClass");
+            classes.put(krpc.client.ClassIndex.key(1973646969L, 2466249606L), "krpc.client.services.DeprecatedService$ServiceClass");
+        }
+    }
+
+    /**
      * An exception.
      *
      * @deprecated Use TestService instead.
@@ -246,10 +257,10 @@ public class DeprecatedService extends krpc.client.RemoteService {
         /**
          * The static methods of {@link ReasonedClass}, bound to a connection.
          */
-        public static final class Bound {
+        public static class Bound {
             private final krpc.client.Connection connection;
 
-            private Bound(krpc.client.Connection connection) {
+            protected Bound(krpc.client.Connection connection) {
                 this.connection = connection;
             }
 
@@ -327,10 +338,10 @@ public class DeprecatedService extends krpc.client.RemoteService {
         /**
          * The static methods of {@link ServiceClass}, bound to a connection.
          */
-        public static final class Bound {
+        public static class Bound {
             private final krpc.client.Connection connection;
 
-            private Bound(krpc.client.Connection connection) {
+            protected Bound(krpc.client.Connection connection) {
                 this.connection = connection;
             }
 

@@ -25,6 +25,10 @@ namespace KRPC.Service
         internal IList<ScanError> Errors { get; private set; }
         internal IList<string> Warnings { get; private set; }
 
+        // The class of each KRPCClass type, and the cache of the class of each type of object
+        readonly IDictionary<Type, ClassSignature> classes;
+        readonly IDictionary<Type, ClassSignature> objectClasses = new Dictionary<Type, ClassSignature> ();
+
         static Services instance;
 
         public static void Init()
@@ -69,6 +73,24 @@ namespace KRPC.Service
                 proceduresById [service.Name] = procedures;
             }
             mappedExceptionTypes = Scanner.Scanner.GetMappedExceptionTypes (Signatures.Values);
+            classes = Scanner.Scanner.ClassesByType (Signatures);
+        }
+
+        /// <summary>
+        /// The class of an object of the given type: the class of the type, or of its nearest
+        /// base type that is a class of a service. Null if it has none.
+        /// </summary>
+        internal ClassSignature GetObjectClass (Type type)
+        {
+            lock (objectClasses) {
+                ClassSignature result;
+                if (objectClasses.TryGetValue (type, out result))
+                    return result;
+                for (var current = type; current != null && result == null; current = current.BaseType)
+                    classes.TryGetValue (current, out result);
+                objectClasses [type] = result;
+                return result;
+            }
         }
 
         public ServiceSignature GetServiceSignature (ProcedureCall call)
@@ -202,10 +224,19 @@ namespace KRPC.Service
             return result;
         }
 
-        // Runs before the game scene check, as a missing mod is the more useful error
-        static void CheckRequiredMod (ProcedureSignature procedure)
+        // The object a class member is called on. An extension member takes it as its first
+        // argument
+        static object ObjectOf (ProcedureSignature procedure, object instance, object[] arguments)
         {
-            var mods = procedure.RequiredMods;
+            if (procedure.Handler.HasInstance)
+                return instance;
+            return procedure.Handler.IsExtension ? arguments [0] : null;
+        }
+
+        // Runs before the game scene check, as a missing mod is the more useful error
+        static void CheckRequiredMod (Availability availability)
+        {
+            var mods = availability.RequiredMods;
             if (mods != null)
                 mods.Check ();
         }
@@ -217,11 +248,29 @@ namespace KRPC.Service
         /// </summary>
         public static void CheckExpressionAvailable (ProcedureSignature procedure)
         {
-            CheckRequiredMod (procedure);
-            if ((CallContext.GameScene & procedure.GameScene) == 0)
+            CheckExpressionAvailable (procedure.Availability);
+        }
+
+        static void CheckExpressionAvailable (Availability availability)
+        {
+            CheckRequiredMod (availability);
+            if ((CallContext.GameScene & availability.GameScene) == 0)
                 throw new RPCException (
                     "Procedure not available in game scene '" + GameSceneUtils.Name (CallContext.GameScene) + "'",
                     ErrorCategory.FailedPrecondition);
+        }
+
+        /// <summary>
+        /// Checks that a procedure is available when called on the given instance, in the game
+        /// scenes and with the required mods of the instance's own class. Called from a compiled
+        /// server side function in place of CheckExpressionAvailable for a member of a base
+        /// class whose derived classes differ in either.
+        /// </summary>
+        public static void CheckExpressionInstanceAvailable (ProcedureSignature procedure, object instance)
+        {
+            if (procedure == null)
+                throw new ArgumentNullException (nameof (procedure));
+            CheckExpressionAvailable (procedure.AvailabilityFor (instance));
         }
 
         /// <summary>
@@ -286,8 +335,9 @@ namespace KRPC.Service
             object returnValue;
             try {
                 SetArguments (procedure, call.Arguments);
-                CheckRequiredMod (procedure);
-                if ((CallContext.GameScene & procedure.GameScene) == 0)
+                var available = procedure.AvailabilityFor (ObjectOf (procedure, instanceBuffer, argumentBuffer));
+                CheckRequiredMod (available);
+                if ((CallContext.GameScene & available.GameScene) == 0)
                     throw new KRPC.UnsupportedSceneException ("Procedure not available in game scene '" + GameSceneUtils.Name (CallContext.GameScene) + "'");
                 returnValue = procedure.Handler.Invoke (instanceBuffer, argumentBuffer);
             } catch (YieldException) {

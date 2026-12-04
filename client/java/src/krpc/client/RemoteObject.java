@@ -45,7 +45,7 @@ public abstract class RemoteObject implements Serializable, Comparable<RemoteObj
     if (obj == null) {
       return false;
     }
-    if (getClass() != obj.getClass()) {
+    if (!(obj instanceof RemoteObject)) {
       return false;
     }
     final RemoteObject other = (RemoteObject) obj;

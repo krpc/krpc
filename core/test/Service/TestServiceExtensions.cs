@@ -83,5 +83,11 @@ namespace KRPC.Test.Service
         {
             return obj == null ? string.Empty : "alpha";
         }
+
+        [KRPCMethod]
+        public static string ExtensionMethodOnABaseClass (this TestBaseClass3 obj)
+        {
+            return "beta";
+        }
     }
 }

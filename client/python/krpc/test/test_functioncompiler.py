@@ -9,6 +9,7 @@ from collections.abc import Callable
 from typing import Any, cast
 
 from krpc.error import CompilationError
+from krpc.services.testservice import Circle, Shape
 from krpc.test.servertestcase import ServerTestCase
 
 # A global that a function also assigns as a local
@@ -5123,6 +5124,228 @@ class TestFunctionCompiler(ServerTestCase, unittest.TestCase):
         self.assertEqual(-2, self.conn.run(lookup))
         with self.assertRaisesRegex(KeyError, "not in the dictionary"):
             self.evaluate(lambda: {"a": obj.int_property}["z"])
+
+    def test_derived_object_as_its_base(self) -> None:
+        service = self.conn.test_service
+        circle = service.create_circle("round", 2)
+        self.assertEqual(
+            "circle round", self.conn.run(lambda: service.describe_shape(circle))
+        )
+        self.assertEqual("round", self.conn.run(lambda: circle.name))
+        # An object returned as its base class equals the object
+        self.assertTrue(self.conn.run(lambda: service.echo_shape(circle) == circle))
+
+    def test_isinstance(self) -> None:
+        service = self.conn.test_service
+        circle_class = service.Circle
+        square_class = self.conn.conformance_service.Square
+        circle = service.create_circle("round", 2)
+        square = square_class.create("box", 1)
+        self.assertTrue(
+            self.conn.run(lambda: isinstance(service.echo_shape(circle), circle_class))
+        )
+        self.assertFalse(
+            self.conn.run(lambda: isinstance(service.echo_shape(square), circle_class))
+        )
+        self.assertTrue(
+            self.conn.run(
+                lambda: isinstance(
+                    service.echo_shape(square), (circle_class, square_class)
+                )
+            )
+        )
+        # A captured object of another class is never an object of the class
+        self.assertFalse(self.conn.run(lambda: isinstance(circle, service.TestClass)))
+        # None is not an object of any class
+        nothing = None
+        self.assertFalse(self.conn.run(lambda: isinstance(None, circle_class)))
+        self.assertFalse(self.conn.run(lambda: isinstance(nothing, circle_class)))
+        with self.assertRaisesRegex(CompilationError, "is never an object of class"):
+            self.conn.compile(
+                lambda: isinstance(service.echo_shape(circle), service.TestClass)
+            )
+
+    def test_cast_to_derived_class(self) -> None:
+        service = self.conn.test_service
+        circle = service.create_circle("round", 2)
+        square = self.conn.conformance_service.Square.create("box", 1)
+        self.assertEqual(
+            2,
+            self.conn.run(lambda: cast(Circle, service.echo_shape(circle)).radius),
+        )
+        with self.assertRaisesRegex(Exception, "TestService.Circle"):
+            self.conn.run(lambda: cast(Circle, service.echo_shape(square)).radius)
+
+    def test_isinstance_narrows(self) -> None:
+        service = self.conn.test_service
+        circle = service.echo_shape(service.create_circle("round", 2))
+        square = service.echo_shape(
+            self.conn.conformance_service.Square.create("box", 1)
+        )
+        shape = circle
+
+        def radius() -> float:
+            if isinstance(shape, Circle):
+                return shape.radius
+            return 0.0
+
+        self.assertEqual(2, self.conn.run(radius))
+        self.assertEqual(
+            2, self.conn.run(lambda: shape.radius if isinstance(shape, Circle) else 0.0)
+        )
+        self.assertTrue(
+            self.conn.run(lambda: isinstance(shape, Circle) and shape.radius > 1)
+        )
+        self.assertTrue(
+            self.conn.run(lambda: not isinstance(shape, Circle) or shape.radius > 1)
+        )
+        shape = square
+        self.assertEqual(0, self.conn.run(radius))
+
+    def test_isinstance_narrows_a_while_body_and_an_else_branch(self) -> None:
+        service = self.conn.test_service
+        circle = service.echo_shape(service.create_circle("round", 2))
+        square = service.echo_shape(
+            self.conn.conformance_service.Square.create("box", 1)
+        )
+        shape = circle
+
+        def loop() -> float:
+            total = 0.0
+            while isinstance(shape, Circle) and total < 1:
+                total = total + shape.radius
+            return total
+
+        def negated() -> float:
+            if not isinstance(shape, Circle):
+                return 0.0
+            else:
+                return shape.radius
+
+        self.assertEqual(2, self.conn.run(loop))
+        self.assertEqual(2, self.conn.run(negated))
+        shape = square
+        self.assertEqual(0, self.conn.run(loop))
+        self.assertEqual(0, self.conn.run(negated))
+
+    def test_isinstance_of_a_base_keeps_the_derived_class(self) -> None:
+        service = self.conn.test_service
+        shape = service.echo_shape(service.create_circle("round", 2))
+
+        def radius() -> float:
+            if isinstance(shape, Circle):
+                if isinstance(shape, Shape):
+                    return shape.radius
+            return 0.0
+
+        self.assertEqual(2, self.conn.run(radius))
+        self.assertTrue(
+            self.conn.run(
+                lambda: (
+                    isinstance(shape, Circle)
+                    and isinstance(shape, Shape)
+                    and shape.radius > 1
+                )
+            )
+        )
+
+    def test_isinstance_narrows_a_function_compiled_at_its_call(self) -> None:
+        service = self.conn.test_service
+        shape = service.echo_shape(service.create_circle("round", 2))
+
+        def radius() -> float:
+            if isinstance(shape, Circle):
+
+                def scaled() -> float:
+                    # Pyright narrows no name a nested function reads
+                    return shape.radius * k  # pyright: ignore[reportAttributeAccessIssue]
+
+                k = 2.0
+                return scaled()
+            return 0.0
+
+        self.assertEqual(4, self.conn.run(radius))
+
+    def test_extension_member_of_a_base_class(self) -> None:
+        service = self.conn.test_service
+        shape = service.echo_shape(service.create_circle("round", 2))
+
+        def shout() -> str:
+            if isinstance(shape, Circle):
+                return shape.shout()  # pyright: ignore[reportAttributeAccessIssue]
+            return ""
+
+        self.assertEqual("ROUND", self.conn.run(shout))
+
+    def test_isinstance_does_not_narrow_a_reassigned_name(self) -> None:
+        service = self.conn.test_service
+        circle = service.create_circle("round", 2)
+
+        def reassigned() -> float:
+            value = service.echo_shape(circle)
+            if isinstance(value, Circle):
+                value = service.echo_shape(circle)
+                return value.radius  # pyright: ignore[reportAttributeAccessIssue]
+            return 0.0
+
+        with self.assertRaisesRegex(
+            CompilationError, "'radius' is not a remote member"
+        ):
+            self.conn.compile(reassigned)
+
+    def test_isinstance_does_not_narrow_a_name_the_test_assigns(self) -> None:
+        service = self.conn.test_service
+        circle = service.create_circle("round", 2)
+
+        def walrus() -> float:
+            value = service.echo_shape(circle)
+            if (
+                isinstance(value, Circle)
+                and (value := service.echo_shape(circle)) == circle
+            ):
+                return value.radius  # pyright: ignore[reportAttributeAccessIssue]
+            return 0.0
+
+        with self.assertRaisesRegex(
+            CompilationError, "'radius' is not a remote member"
+        ):
+            self.conn.compile(walrus)
+
+    def test_isinstance_does_not_narrow_a_match_capture(self) -> None:
+        service = self.conn.test_service
+        circle = service.create_circle("round", 2)
+
+        def captured() -> float:
+            value = service.echo_shape(circle)
+            if isinstance(value, Circle):
+                match service.echo_shape(circle):
+                    case value:
+                        return value.radius  # pyright: ignore[reportAttributeAccessIssue]
+            return 0.0
+
+        with self.assertRaisesRegex(
+            CompilationError, "'radius' is not a remote member"
+        ):
+            self.conn.compile(captured)
+
+    def test_isinstance_does_not_narrow_a_local_function(self) -> None:
+        service = self.conn.test_service
+        circle = service.create_circle("round", 2)
+
+        def called() -> float:
+            value = service.echo_shape(circle)
+
+            def radius() -> float:
+                return value.radius  # pyright: ignore[reportAttributeAccessIssue]
+
+            if isinstance(value, Circle):
+                return radius()
+            return 0.0
+
+        with self.assertRaisesRegex(
+            CompilationError, "'radius' is not a remote member"
+        ):
+            self.conn.compile(called)
 
 
 if __name__ == "__main__":

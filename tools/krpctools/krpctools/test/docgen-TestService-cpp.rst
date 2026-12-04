@@ -149,6 +149,17 @@
 
    
 
+   .. function:: Circle create_circle(std::string name, double radius)
+
+      A new circle.
+
+      :Parameters:
+
+
+
+
+   
+
    .. function:: DeprecatedClass create_deprecated_class()
 
       .. warning:: Deprecated. Use :func:`create_test_object` instead.
@@ -172,6 +183,16 @@
    .. function:: TestClass create_test_object(std::string value)
 
 
+
+      :Parameters:
+
+
+
+   
+
+   .. function:: Triangle create_triangle(std::string name)
+
+      A new triangle.
 
       :Parameters:
 
@@ -217,6 +238,16 @@
       .. warning:: Deprecated. Use :struct:`TestStruct` instead.
 
       Procedure returning a deprecated struct documentation string.
+
+
+   
+
+   .. function:: std::string describe_shape(Shape shape)
+
+      The description of a shape.
+
+      :Parameters:
+
 
 
    
@@ -459,6 +490,26 @@
    .. function:: std::optional<uint64_t> echo_nullable_ulong(std::optional<uint64_t> value)
 
 
+
+      :Parameters:
+
+
+
+   
+
+   .. function:: Shape echo_shape(Shape shape)
+
+      Returns the shape it is given, as a shape.
+
+      :Parameters:
+
+
+
+   
+
+   .. function:: std::vector<Shape> echo_shapes(std::vector<Shape> shapes)
+
+      Returns the shapes it is given, as shapes.
 
       :Parameters:
 
@@ -1272,6 +1323,53 @@
 
 
 
+.. class:: Circle
+
+   A class derived from :class:`Shape`.
+
+   | Base class: :class:`Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Shape`: :func:`area_stream <Shape::area_stream>`, :func:`describe <Shape::describe>`, :func:`name <Shape::name>`, :func:`set_name <Shape::set_name>`
+
+   .. function:: double area()
+
+      The area of the circle, whose C++ stream helper is named apart from the method of
+      the base class.
+
+
+   
+
+   .. function:: std::string describe_stream()
+
+      The description of the circle, named as the C++ stream helper of the method of
+      the base class, which is named apart from it.
+
+
+   
+
+   .. function:: double radius()
+   .. function:: void set_radius(double value)
+
+      The radius of the circle.
+
+   
+
+   .. function:: static Circle unit(krpc::Connection& connection, std::string name)
+
+      A new circle with a radius of one.
+
+      :Parameters:
+
+       * **name** -- The name of the circle.
+
+   
+
+
+
 .. class:: ClassBase
 
    A class named ClassBase.
@@ -1661,6 +1759,45 @@
 
 
 
+.. class:: Shape
+
+   A base class, for the inheritance requirements.
+
+   | Derived classes: :class:`Circle`, :class:`Triangle`
+
+   .. function:: double area_stream()
+
+      A method named after the C++ stream helper of :func:`Circle::area`.
+
+
+   
+
+   .. function:: std::string describe()
+
+      A description of the shape.
+
+
+   
+
+   .. function:: static std::string kind_of(krpc::Connection& connection, Shape shape)
+
+      The kind of a shape.
+
+      :Parameters:
+
+       * **shape** -- The shape.
+
+   
+
+   .. function:: std::string name()
+   .. function:: void set_name(std::string value)
+
+      The name of the shape.
+
+   
+
+
+
 .. class:: Stream
 
    A class named Stream.
@@ -1794,6 +1931,20 @@
 .. class:: TestServiceConnection
 
    A class named after the connection type of the generated Python module.
+
+
+
+.. class:: Triangle
+
+   A second class derived from :class:`Shape`.
+
+   | Base class: :class:`Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Shape`: :func:`area_stream <Shape::area_stream>`, :func:`describe <Shape::describe>`, :func:`name <Shape::name>`, :func:`set_name <Shape::set_name>`
 
 
 

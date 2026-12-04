@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KRPC.Mods;
+using KRPC.Utils;
 
 namespace KRPC.Mods
 {
@@ -9,7 +10,7 @@ namespace KRPC.Mods
     /// The mod integrations a procedure requires: a list of alternatives, any one of which will
     /// do, each a list of integrations that must all be available.
     /// </summary>
-    public sealed class ModRequirement
+    public sealed class ModRequirement : Equatable<ModRequirement>
     {
         internal ModRequirement (IList<IList<ModAPI>> alternatives)
         {
@@ -21,6 +22,28 @@ namespace KRPC.Mods
         /// available.
         /// </summary>
         internal IList<IList<ModAPI>> Alternatives { get; private set; }
+
+        /// <summary>
+        /// Whether the requirements list the same alternatives, in the same order.
+        /// </summary>
+        public override bool Equals (ModRequirement other)
+        {
+            return !ReferenceEquals (other, null) &&
+                Alternatives.Count == other.Alternatives.Count &&
+                Alternatives.Zip (other.Alternatives, (x, y) => x.SequenceEqual (y)).All (x => x);
+        }
+
+        /// <summary>
+        /// Hash code for the requirement.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            var hash = Hash.Of (Alternatives.Count);
+            foreach (var alternative in Alternatives)
+                foreach (var mod in alternative)
+                    hash = hash.And (mod);
+            return hash;
+        }
 
         /// <summary>
         /// Throws an exception if no alternative has all of its integrations available and

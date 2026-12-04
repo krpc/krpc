@@ -2,6 +2,7 @@
 // for the warnings the build records. See tools/build/deprecation_signals.py.
 // clang-format off
 #include <krpc.hpp>
+#include "services/conformance_service.hpp"
 #include "services/deprecated_service.hpp"
 #include "services/test_service.hpp"
 
@@ -44,7 +45,8 @@ void uses(Connection& connection,                                               
           TestService::PartlyDeprecatedStruct& partly_deprecated_struct,    // setup
           TestService::TestStruct& test_struct,                             // setup
           DeprecatedService::ServiceStruct& service_struct,                 // setup
-          TestService::DeprecatedClass& deprecated_class) {                 // setup
+          TestService::DeprecatedClass& deprecated_class,                   // setup
+          krpc::services::ConformanceService::Rectangle& rectangle) {       // setup
   test_service.deprecated_procedure(1);                                     // use: TestService.DeprecatedProcedure
   test_service.deprecated_property();                                       // use: TestService.DeprecatedProperty
   (void)sizeof(TestService::DeprecatedClass);                               // use: TestService.DeprecatedClass
@@ -52,6 +54,7 @@ void uses(Connection& connection,                                               
   deprecated_class.inherited_method();                                      // use: TestService.DeprecatedClass.InheritedMethod
   inherited_static_method<TestService::DeprecatedClass>(connection);            // setup
   deprecated_class.inherited_property();                                    // use: TestService.DeprecatedClass.InheritedProperty
+  rectangle.name();                                                         // use: ConformanceService.Rectangle.Name
   (void)sizeof(TestService::DeprecatedEnum);                                // use: TestService.DeprecatedEnum
   deprecated_enum_value<TestService::DeprecatedEnum>();                     // setup
   (void)PartlyDeprecatedEnum::value_a;                                      // use: TestService.PartlyDeprecatedEnum.ValueA

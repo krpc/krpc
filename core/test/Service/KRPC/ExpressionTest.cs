@@ -150,6 +150,83 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
+        public void CallBaseClassMemberGameSceneOfTheInstance ()
+        {
+            global::KRPC.Service.CallContext.GameScene = global::KRPC.Service.GameScene.EditorVAB;
+            var call = new ProcedureCall ("TestService3Name", "TestBaseClass3_VirtualMethod");
+            call.Arguments.Add (new Argument (0, new TestDerivedClass3 ()));
+            Assert.AreEqual ("base", Eval<string> (Expression.Call (call)));
+            call = new ProcedureCall ("TestService3Name", "TestBaseClass3_VirtualMethod");
+            call.Arguments.Add (new Argument (0, new TestFlightDerivedClass3 ()));
+            var expr = Expression.Call (call);
+            Assert.Throws<global::KRPC.Service.RPCException> (() => Eval<string> (expr));
+        }
+
+        static Type ClassType3 (string name)
+        {
+            return Type.ClassType ("TestService3Name", name);
+        }
+
+        [Test]
+        public void IsInstance ()
+        {
+            var obj = Expression.ConstantObject (AddInstance (new TestDerivedClass3 ()));
+            var asBase = Expression.Cast (obj, ClassType3 ("TestBaseClass3"));
+            Assert.IsTrue (Eval<bool> (Expression.IsInstance (asBase, ClassType3 ("TestDerivedClass3"))));
+            Assert.IsTrue (Eval<bool> (Expression.IsInstance (asBase, ClassType3 ("TestBaseClass3"))));
+            Assert.IsTrue (Eval<bool> (Expression.IsInstance (obj, ClassType3 ("TestBaseClass3"))));
+            Assert.IsFalse (Eval<bool> (Expression.IsInstance (asBase, ClassType3 ("TestFlightDerivedClass3"))));
+            var none = Expression.ConstantNull (ClassType3 ("TestBaseClass3"));
+            Assert.IsFalse (Eval<bool> (Expression.IsInstance (none, ClassType3 ("TestBaseClass3"))));
+        }
+
+        [Test]
+        public void IsInstanceOfAnUnrelatedClass ()
+        {
+            var obj = Expression.ConstantObject (AddInstance (new TestDerivedClass3 ()));
+            Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
+                () => Expression.IsInstance (obj, ClassType3 ("TestClass3")));
+            Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
+                () => Expression.IsInstance (Expression.ConstantInt (1), ClassType3 ("TestClass3")));
+        }
+
+        [Test]
+        public void CastToAnUnrelatedClass ()
+        {
+            var obj = Expression.ConstantObject (AddInstance (new TestDerivedClass3 ()));
+            var error = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
+                () => Expression.Cast (obj, ClassType3 ("TestClass3")));
+            StringAssert.Contains ("is never an object of class", error.Message);
+        }
+
+        [Test]
+        public void CastToADerivedClass ()
+        {
+            var instance = new TestDerivedClass3 ();
+            var asBase = Expression.Cast (
+                Expression.ConstantObject (AddInstance (instance)), ClassType3 ("TestBaseClass3"));
+            Assert.AreSame (
+                instance, Eval<TestDerivedClass3> (Expression.Cast (asBase, ClassType3 ("TestDerivedClass3"))));
+            var other = Expression.Cast (asBase, ClassType3 ("TestFlightDerivedClass3"));
+            var error = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
+                () => Eval<TestFlightDerivedClass3> (other));
+            StringAssert.Contains ("TestService3Name.TestFlightDerivedClass3", error.Message);
+        }
+
+        [Test]
+        public void CallBaseClassExtensionMemberGameSceneOfTheInstance ()
+        {
+            global::KRPC.Service.CallContext.GameScene = global::KRPC.Service.GameScene.EditorVAB;
+            var call = new ProcedureCall ("TestService3Name", "TestBaseClass3_ExtensionMethodOnABaseClass");
+            call.Arguments.Add (new Argument (0, new TestDerivedClass3 ()));
+            Assert.DoesNotThrow (() => Eval<string> (Expression.Call (call)));
+            call = new ProcedureCall ("TestService3Name", "TestBaseClass3_ExtensionMethodOnABaseClass");
+            call.Arguments.Add (new Argument (0, new TestFlightDerivedClass3 ()));
+            var expr = Expression.Call (call);
+            Assert.Throws<global::KRPC.Service.RPCException> (() => Eval<string> (expr));
+        }
+
+        [Test]
         public void CallNullReturnAllowed ()
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");

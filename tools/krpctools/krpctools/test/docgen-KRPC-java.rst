@@ -320,7 +320,10 @@
 
       .. note::
 
-         A tuple or collection is cast element by element.
+         A tuple or collection is cast element by element, and each object in it to its own
+         class or a base class. A single object cast to a class derived from its class throws
+         an exception when the function runs, unless it is an object of that class or of a class
+         derived from it.
 
    .. method:: static Expression clear(Connection connection, Expression collection)
 
@@ -846,6 +849,19 @@
       :param java.util.Map<String,Expression> args: The arguments to call the function with.
       :returns: A function call.
    
+
+   .. method:: static Expression isInstance(Connection connection, Expression value, Type type)
+
+      Whether a value is an object of a class, or of a class derived from it.
+
+      :param Expression value: The value.
+      :param Type type: The class.
+   
+
+      .. note::
+
+         A null value is not. Throws an exception if the value is not an object, or if no object
+         of its class can be an object of the given class.
 
    .. method:: static Expression isNull(Connection connection, Expression value)
 

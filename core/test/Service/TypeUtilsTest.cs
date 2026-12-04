@@ -5,6 +5,7 @@ using System.Reflection;
 using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Service.Messages;
+using KRPC.Service.Scanner;
 using NUnit.Framework;
 using System.Text.Json;
 
@@ -364,6 +365,41 @@ namespace KRPC.Test.Service
             StringAssert.Contains (message, exn.Message);
         }
 
+        [TestCase (typeof(TestBaseClass3), null)]
+        [TestCase (typeof(TestDerivedClass3), typeof(TestBaseClass3))]
+        [TestCase (typeof(TestUnexposedDerivedClass3), typeof(TestFlightDerivedClass3))]
+        [TestCase (typeof(TestGenericDerivedClass3), null)]
+        public void GetClassBase (Type cls, Type baseType)
+        {
+            Assert.AreEqual (baseType, TypeUtils.GetClassBase (cls));
+        }
+
+        [TestCase (typeof(TestDerivedClass3))]
+        [TestCase (typeof(TestGenericDerivedClass3))]
+        public void ValidateKRPCClassInheritedMembers (Type cls)
+        {
+            Assert.DoesNotThrow (() => ValidationUtils.ValidateKRPCClassInheritedMembers (cls));
+        }
+
+        [TestCase (typeof(HidesABaseMethod), "KRPC.Test.Service.HidesABaseMethod.BaseMethod hides a member of the base class KRPC.Test.Service.TestBaseClass3; rename it")]
+        [TestCase (typeof(HidesABaseProperty), "KRPC.Test.Service.HidesABaseProperty.BaseProperty hides a member")]
+        [TestCase (typeof(HidesABasePropertyWithAMethod), "KRPC.Test.Service.HidesABasePropertyWithAMethod.BaseProperty hides a member")]
+        [TestCase (typeof(HidesAVirtualMethod), "KRPC.Test.Service.HidesAVirtualMethod.VirtualMethod hides a member")]
+        [TestCase (typeof(OverridesAMethod), "KRPC.Test.Service.OverridesAMethod.VirtualMethod overrides a member of the base class KRPC.Test.Service.TestBaseClass3; an exposed member cannot be overridden")]
+        [TestCase (typeof(OverridesAMethodWithoutTheAttribute), "OverridesAMethodWithoutTheAttribute.VirtualMethod overrides a member")]
+        [TestCase (typeof(OverridesAProperty), "OverridesAProperty.VirtualProperty overrides a member")]
+        [TestCase (typeof(OverridesAPropertyWithoutTheAttribute), "OverridesAPropertyWithoutTheAttribute.VirtualProperty overrides a member")]
+        [TestCase (typeof(HidesABasePropertyWithoutTheAttribute), "HidesABasePropertyWithoutTheAttribute.BaseProperty hides a member")]
+        [TestCase (typeof(DerivesFromAClassThatOverridesAMethod), "OverridesAMethodInAnIntermediateClass.VirtualMethod overrides a member of the base class KRPC.Test.Service.TestBaseClass3")]
+        [TestCase (typeof(OverridesAMethodOfTheBaseOfItsBase), "OverridesAMethodOfTheBaseOfItsBase.VirtualMethod overrides a member of the base class KRPC.Test.Service.TestDerivedClass3")]
+        [TestCase (typeof(SharesTheNameOfABaseStaticMethod), "KRPC.Test.Service.SharesTheNameOfABaseStaticMethod.BaseStaticMethod shares its name with a static method of the base class KRPC.Test.Service.TestBaseClass3; rename it")]
+        [TestCase (typeof(SharesTheNameOfABaseStaticMethodInAnIntermediateClass), "SharesTheNameOfABaseStaticMethod.BaseStaticMethod shares its name")]
+        public void ValidateKRPCClassInheritedMembersHidden (Type cls, string message)
+        {
+            var exn = Assert.Throws<ServiceException> (() => ValidationUtils.ValidateKRPCClassInheritedMembers (cls));
+            StringAssert.Contains (message, exn.Message);
+        }
+
         [TestCase (typeof(TestService), GameScene.Flight)]
         [TestCase (typeof(TestService2), GameScene.All)]
         [TestCase (typeof(TestService3), GameScene.Editor)]
@@ -402,16 +438,22 @@ namespace KRPC.Test.Service
         [TestCase (typeof(TestService3), typeof(TestClass3), GameScene.Editor)]
         public void GetClassGameScene (Type service, Type cls, GameScene gameScene)
         {
-            var serviceGameScene = AttributeUtils.GetServiceGameScene (service);
-            Assert.AreEqual (gameScene, AttributeUtils.GetClassGameScene (cls, serviceGameScene));
+            Assert.AreEqual (gameScene, ClassGameScene (service, cls));
+        }
+
+        static GameScene ClassGameScene (Type service, Type cls)
+        {
+            var signatures = new Dictionary<string, ServiceSignature> ();
+            var signature = new ServiceSignature (service, 0);
+            signatures [signature.Name] = signature;
+            return global::KRPC.Service.Scanner.Scanner.ResolveClassGameScene (signatures, cls);
         }
 
         [TestCase (typeof(TestService), typeof(TestService.TestClass), "MethodAvailableInInheritedGameScene", GameScene.Flight | GameScene.SpaceCenter)]
         [TestCase (typeof(TestService), typeof(TestService.TestClass), "MethodAvailableInSpecifiedGameScene", GameScene.EditorVAB)]
         public void GetClassMethodGameScene (Type service, Type cls, string name, GameScene gameScene)
         {
-            var serviceGameScene = AttributeUtils.GetServiceGameScene (service);
-            var classGameScene = AttributeUtils.GetClassGameScene (cls, serviceGameScene);
+            var classGameScene = ClassGameScene (service, cls);
             var method = cls.GetMethod(name);
             Assert.AreEqual (gameScene, AttributeUtils.GetMethodGameScene (method, classGameScene));
         }
@@ -420,8 +462,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(TestService), typeof(TestService.TestClass), "ClassPropertyAvailableInSpecifiedGameScene", GameScene.EditorVAB)]
         public void GetClassPropertyGameScene (Type service, Type cls, string name, GameScene gameScene)
         {
-            var serviceGameScene = AttributeUtils.GetServiceGameScene (service);
-            var classGameScene = AttributeUtils.GetClassGameScene (cls, serviceGameScene);
+            var classGameScene = ClassGameScene (service, cls);
             var property = cls.GetProperty(name);
             Assert.AreEqual (gameScene, AttributeUtils.GetPropertyGameScene (property, classGameScene));
         }

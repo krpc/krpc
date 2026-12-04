@@ -175,6 +175,7 @@ conformance_test(
         "skipped-arguments",
         "functions",
         "connections",
+        "inheritance",
         "ordering",
     ],
     protocols = [

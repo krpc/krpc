@@ -411,10 +411,19 @@ final class Values {
     if (value == null) {
       return Value.newBuilder().setNull(true).build();
     }
+    // The class the client gave the object, named as the server names it
+    Class<?> cls = value.getClass();
     return Value.newBuilder()
         .setObject(krpc.conformance.Testee.Object.newBuilder()
                        .setHandle(addHandle(value))
-                       .setId(RemoteObject.getObjectId(value)))
+                       .setId(RemoteObject.getObjectId(value))
+                       .setService(serverName(cls.getEnclosingClass().getSimpleName()))
+                       .setName(serverName(cls.getSimpleName())))
         .build();
+  }
+
+  // A generated name takes a trailing underscore where it is a name the generated code uses
+  private static String serverName(String name) {
+    return name.endsWith("_") ? name.substring(0, name.length() - 1) : name;
   }
 }

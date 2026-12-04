@@ -18,8 +18,8 @@ import {
 } from "./errors.js";
 import { Functions } from "./functions.js";
 import { accessorName, camelCase, memberName, serviceName, typeName } from "./naming.js";
-import { ObjectCache, RemoteObject, RemoteService } from "./objects.js";
-import { name as nameValue, registered } from "./registry.js";
+import { deriveClass, ObjectCache, RemoteObject, RemoteService } from "./objects.js";
+import { namedOf, name as nameValue, registered } from "./registry.js";
 import {
   type Argument,
   ArgumentSchema,
@@ -237,78 +237,7 @@ export async function connect(options: ConnectOptions = {}): Promise<Connection>
   const session = await Session.open(url, options.name ?? "", timeout);
   try {
     const result = await session.call("KRPC", "GetServices", []);
-    const services = fromBinary(ServicesSchema, result.value).services;
-    for (const service of services) {
-      inheritDeprecation(service);
-    }
-    const deprecations = new Deprecations();
-    const warn = (message: string) => deprecations.warn(message);
-    const connection = new Connection(session);
-    const objects = new ObjectCache();
-    const classes = new Map<string, new (id: bigint) => RemoteObject>();
-    const factory: ObjectFactory = {
-      object(service, className, id) {
-        const cls = classes.get(`${service}.${className}`);
-        if (cls === undefined) {
-          throw new EncodingError(`No class ${service}.${className}`);
-        }
-        return new cls(id);
-      },
-    };
-    const types = new Types(services, warn);
-    const streams = new StreamManager(session, factory);
-    const context: Context = {
-      session,
-      streams,
-      functions: new Functions(
-        (procedure, args) => callKRPC(context, procedure, args),
-        types,
-        streams,
-        factory,
-        services,
-        warn,
-      ),
-      types,
-      services,
-      warn,
-      object: factory.object,
-    };
-    contexts.set(connection, context);
-    for (const service of services) {
-      for (const x of service.classes) {
-        classes.set(`${service.name}.${x.name}`, remoteClass(objects, service.name, x.name));
-      }
-    }
-    addClassMembers(context, classes);
-    const exceptions = new Map<string, new (error: ServerErrorDetails) => Error>();
-    for (const service of services) {
-      for (const x of service.exceptions) {
-        const native = nativeError(x.mappedType);
-        const declared = registered(service.name, x.name);
-        let cls =
-          declared?.kind === "exception" && declared.native === native ? declared.cls : null;
-        if (cls === null) {
-          cls = exceptionClass(x.name, native);
-          nameValue(cls, { kind: "exception", service: service.name, name: x.name });
-        }
-        exceptions.set(`${service.name}.${x.name}`, cls);
-      }
-    }
-    session.errorFactory = (error) => {
-      if (isStreamRemoved(error.service, error.exception)) {
-        return new StreamError(error.description);
-      }
-      const cls = exceptions.get(`${error.service}.${error.exception}`);
-      return cls === undefined ? new ServerError(error) : new cls(error);
-    };
-    for (const service of services) {
-      const members = serviceMembers(context, service, classes, exceptions);
-      if (members !== null) {
-        const message = deprecationMessage(service, service.name, service.name);
-        expose(context, connection, serviceName(service.name), members, message);
-      }
-    }
-    return connection;
+    return buildConnection(session, fromBinary(ServicesSchema, result.value).services);
   } catch (error) {
     await session.close();
     if (error instanceof MalformedDefinitionsError) {
@@ -319,6 +248,107 @@ export async function connect(options: ConnectOptions = {}): Promise<Connection>
     }
     throw error;
   }
+}
+
+/** A key for a class by its service id and class id, each 32 bits. */
+function classKey(serviceId: number, classId: number): number {
+  return serviceId * 2 ** 32 + classId;
+}
+
+/** A connection over a session, with the services of the given definitions. Throws
+ * MalformedDefinitionsError for definitions the client cannot build its services from. Not
+ * part of the public API. */
+export function buildConnection(session: Session, services: Service[]): Connection {
+  for (const service of services) {
+    inheritDeprecation(service);
+  }
+  const deprecations = new Deprecations();
+  const warn = (message: string) => deprecations.warn(message);
+  const connection = new Connection(session);
+  const objects = new ObjectCache();
+  const classes = new Map<string, new (id: bigint) => RemoteObject>();
+  // The classes by the service id and class id the server sends with an object
+  const classesById = new Map<number, new (id: bigint) => RemoteObject>();
+  const factory: ObjectFactory = {
+    object(service, className, id, serviceId = 0, classId = 0) {
+      const own = serviceId === 0 ? undefined : classesById.get(classKey(serviceId, classId));
+      const declared = classes.get(`${service}.${className}`);
+      if (declared === undefined) {
+        throw new EncodingError(`No class ${service}.${className}`);
+      }
+      // A class unrelated to the declared one is an error
+      if (own !== undefined && own !== declared && !(own.prototype instanceof declared)) {
+        const named = namedOf(own);
+        const ownName = named?.kind === "class" ? `${named.service}.${named.name}` : own.name;
+        throw new EncodingError(
+          `An object of ${ownName} is not an object of ${service}.${className}`,
+        );
+      }
+      return new (own ?? declared)(id);
+    },
+  };
+  const types = new Types(services, warn);
+  const streams = new StreamManager(session, factory);
+  const context: Context = {
+    session,
+    streams,
+    functions: new Functions(
+      (procedure, args) => callKRPC(context, procedure, args),
+      types,
+      streams,
+      factory,
+      services,
+      warn,
+    ),
+    types,
+    services,
+    warn,
+    object: factory.object,
+  };
+  contexts.set(connection, context);
+  for (const service of services) {
+    for (const x of service.classes) {
+      const cls = remoteClass(objects, service.name, x.name);
+      classes.set(`${service.name}.${x.name}`, cls);
+      classesById.set(classKey(service.id, x.id), cls);
+    }
+  }
+  for (const name of types.derivedClasses()) {
+    const cls = classes.get(name);
+    const baseClass = classes.get(types.base(name) ?? "");
+    if (cls !== undefined && baseClass !== undefined) {
+      deriveClass(cls, baseClass);
+    }
+  }
+  addClassMembers(context, classes);
+  const exceptions = new Map<string, new (error: ServerErrorDetails) => Error>();
+  for (const service of services) {
+    for (const x of service.exceptions) {
+      const native = nativeError(x.mappedType);
+      const declared = registered(service.name, x.name);
+      let cls = declared?.kind === "exception" && declared.native === native ? declared.cls : null;
+      if (cls === null) {
+        cls = exceptionClass(x.name, native);
+        nameValue(cls, { kind: "exception", service: service.name, name: x.name });
+      }
+      exceptions.set(`${service.name}.${x.name}`, cls);
+    }
+  }
+  session.errorFactory = (error) => {
+    if (isStreamRemoved(error.service, error.exception)) {
+      return new StreamError(error.description);
+    }
+    const cls = exceptions.get(`${error.service}.${error.exception}`);
+    return cls === undefined ? new ServerError(error) : new cls(error);
+  };
+  for (const service of services) {
+    const members = serviceMembers(context, service, classes, exceptions);
+    if (members !== null) {
+      const message = deprecationMessage(service, service.name, service.name);
+      expose(context, connection, serviceName(service.name), members, message);
+    }
+  }
+  return connection;
 }
 
 /** The class for a class of a service. Constructing it with an id gives the connection's
@@ -338,6 +368,23 @@ function remoteClass(
   Object.defineProperty(cls, "name", { value: className });
   nameValue(cls, { kind: "class", service, name: className });
   return cls;
+}
+
+/** Whether a base of a class declares an instance member, named as in the procedure names after
+ * the class name, such as get_Name. */
+function isInherited(
+  procedures: ReadonlyMap<string, ReadonlySet<string>>,
+  types: Types,
+  className: string,
+  member: string,
+): boolean {
+  for (const base of types.ancestors(className)) {
+    const [service = "", name = ""] = base.split(".");
+    if (procedures.get(service)?.has(`${name}_${member}`)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /** A procedure, with the types its arguments and result are encoded as. */
@@ -385,6 +432,9 @@ function callKRPC(context: Context, name: string, args: readonly unknown[]): Pro
   }
   return invoke(context, sig, args);
 }
+
+/** The function each deprecated instance member wraps with its warning. */
+const unwrapped = new WeakMap<object, unknown>();
 
 /** The procedure each member function calls, for getCallTemplate, with the deprecation message
  * a use of the member warns with. */
@@ -598,11 +648,23 @@ function nameArguments(
 }
 
 /** Adds the methods, static methods and properties of each class, from the procedures of every
- * service. A member of a class can belong to another service. */
+ * service. A member of a class can belong to another service. An instance member a base class
+ * declares is left to the base class, which calls it through its own procedure. A deprecated
+ * class wraps each member it inherits, so that a use of it warns. */
 function addClassMembers(
   context: Context,
   classes: Map<string, new (id: bigint) => RemoteObject>,
 ): void {
+  const procedures = new Map(
+    context.services.map((x) => [x.name, new Set(x.procedures.map((p) => p.name))]),
+  );
+  const deprecatedClasses = new Set(
+    context.services.flatMap((x) =>
+      x.classes.filter((c) => c.deprecated).map((c) => `${x.name}.${c.name}`),
+    ),
+  );
+  // The members deprecated classes inherit, wrapped once every class has its own members
+  const inherited: { cls: new (id: bigint) => RemoteObject; key: string; message: string }[] = [];
   for (const service of context.services) {
     for (const procedure of service.procedures) {
       const name = procedure.name;
@@ -659,15 +721,59 @@ function addClassMembers(
         service.name,
         `${instance.service}.${typeName(instance.name)}.${key}`,
       );
-      define(
-        cls.prototype,
-        key,
-        procedureMember(context, sig, message, function (this: RemoteObject, ...args: unknown[]) {
+      if (
+        isInherited(
+          procedures,
+          context.types,
+          `${service.name}.${className}`,
+          name.slice(className.length + 1),
+        )
+      ) {
+        if (message !== undefined && deprecatedClasses.has(`${service.name}.${className}`)) {
+          inherited.push({ cls, key, message });
+        }
+        continue;
+      }
+      const call = function (this: RemoteObject, ...args: unknown[]) {
+        return invoke(context, sig, [this, ...args], 1);
+      };
+      let fn = call;
+      if (message !== undefined) {
+        fn = function (this: RemoteObject, ...args: unknown[]) {
           warnOf(context, message);
-          return invoke(context, sig, [this, ...args], 1);
-        }),
-      );
+          return call.apply(this, args);
+        };
+        unwrapped.set(fn, call);
+      }
+      define(cls.prototype, key, procedureMember(context, sig, message, fn));
     }
+  }
+  for (const { cls, key, message } of inherited) {
+    const parent = Object.getPrototypeOf(cls.prototype) as object;
+    const member: unknown = Reflect.get(parent, key);
+    const procedure = typeof member === "function" ? memberProcedures.get(member) : undefined;
+    if (procedure === undefined) {
+      continue;
+    }
+    // A member of a deprecated base warns once, as a member of this class
+    const base = (unwrapped.get(member as object) ?? member) as (
+      this: RemoteObject,
+      ...args: unknown[]
+    ) => unknown;
+    const wrapper = function (this: RemoteObject, ...args: unknown[]) {
+      warnOf(context, message);
+      return base.apply(this, args);
+    };
+    memberProcedures.set(wrapper, { ...procedure, message });
+    unwrapped.set(wrapper, base);
+    // The wrapper for the deprecated class itself. A class below it that is not deprecated reads
+    // the member the deprecated class inherits
+    Object.defineProperty(cls.prototype, key, {
+      get(this: { constructor?: unknown }) {
+        return this.constructor === cls ? wrapper : Reflect.get(parent, key, this);
+      },
+      enumerable: true,
+    });
   }
 }
 

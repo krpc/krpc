@@ -85,10 +85,9 @@ namespace KRPC.Service.Scanner
         GameScene gameScene;
 
         /// <summary>
-        /// The mod integrations the service requires, to be inherited by its procedures and
-        /// classes, or null.
+        /// The mod integrations the service's attributes require, or null if none.
         /// </summary>
-        ModRequirement requiredMod;
+        internal ModRequirement DeclaredRequiredMods { get; private set; }
 
         /// <summary>
         /// The type declaring each extension member added to this service, by procedure
@@ -115,7 +114,7 @@ namespace KRPC.Service.Scanner
             UnderlyingType = type;
             Documentation = DocumentationUtils.ResolveCrefs (type.GetDocumentation ());
             gameScene = AttributeUtils.GetServiceGameScene (type);
-            requiredMod = AttributeUtils.GetRequiredMod (type, null);
+            DeclaredRequiredMods = AttributeUtils.GetRequiredMod (type, null);
             string deprecatedReason;
             Deprecated = AttributeUtils.GetDeprecated (type, out deprecatedReason);
             DeprecatedReason = deprecatedReason;
@@ -189,7 +188,7 @@ namespace KRPC.Service.Scanner
                 AttributeUtils.GetProcedureGameScene(method, gameScene),
                 deprecated, deprecatedReason,
                 AttributeUtils.GetProcedureInternal (method),
-                AttributeUtils.GetRequiredMod (method, requiredMod)));
+                AttributeUtils.GetRequiredMod (method, DeclaredRequiredMods)));
         }
 
         /// <summary>
@@ -248,14 +247,16 @@ namespace KRPC.Service.Scanner
         {
             if (property.Name == "Available" && !Reflection.GetAttributes<RequiresModAttribute> (property).Any ())
                 return null;
-            return AttributeUtils.GetPropertyRequiredMod (property, requiredMod);
+            return AttributeUtils.GetPropertyRequiredMod (property, DeclaredRequiredMods);
         }
 
         /// <summary>
-        /// Add a class to the service for the given class type annotated with the KRPCClass attribute.
-        /// Returns the name of the class.
+        /// Add a class to the service for the given class type annotated with the KRPCClass
+        /// attribute, with the game scenes and required mods its members take when they set
+        /// none of their own, which the scanner resolves through the class hierarchy. Returns
+        /// the name of the class.
         /// </summary>
-        internal string AddClass (Type classType)
+        internal string AddClass (Type classType, GameScene classGameScene, ModRequirement classRequiredMods)
         {
             // The name is taken before the checks, so a copy that fails them still leaves out
             // the other copies
@@ -265,7 +266,8 @@ namespace KRPC.Service.Scanner
                 throw new ServiceException ("Class " + Name + "." + name + " is declared more than once, so each copy is unavailable");
             }
             ValidationUtils.ValidateKRPCProcedureIds (classType);
-            Classes [name] = new ClassSignature (Name, classType, gameScene, requiredMod);
+            ValidationUtils.ValidateKRPCClassInheritedMembers (classType);
+            Classes [name] = new ClassSignature (Name, Id, classType, classGameScene, classRequiredMods);
             return name;
         }
 
@@ -382,18 +384,18 @@ namespace KRPC.Service.Scanner
         /// Add an extension method to the given class in the given service for the given
         /// method annotated with the KRPCMethod attribute.
         /// </summary>
-        internal void AddClassExtensionMethod (Type classType, MethodInfo method)
+        internal string AddClassExtensionMethod (Type classType, MethodInfo method)
         {
             ValidationUtils.ValidateKRPCExtensionMethod (method);
             CheckClassExists (classType.Name);
-            AddExtensionProcedure (ProcedureKind.Method, classType, method.Name, AttributeUtils.GetMethodId (method), method);
+            return AddExtensionProcedure (ProcedureKind.Method, classType, method.Name, AttributeUtils.GetMethodId (method), method);
         }
 
         /// <summary>
         /// Add one accessor of an extension property to the given class in the given service
         /// for the given method annotated with the KRPCProperty attribute.
         /// </summary>
-        internal void AddClassExtensionProperty (Type classType, MethodInfo method)
+        internal string AddClassExtensionProperty (Type classType, MethodInfo method)
         {
             ValidationUtils.ValidateKRPCExtensionProperty (method);
             var cls = classType.Name;
@@ -402,7 +404,7 @@ namespace KRPC.Service.Scanner
             var property = TypeUtils.GetExtensionPropertyName (method);
             var kind = isSetter ? ProcedureKind.Setter : ProcedureKind.Getter;
             CheckOtherAccessor (ProcedureSignature.EncodeName (OtherAccessor (kind), cls, property), method);
-            AddExtensionProcedure (kind, classType, property, AttributeUtils.GetPropertyId (method, isSetter), method);
+            return AddExtensionProcedure (kind, classType, property, AttributeUtils.GetPropertyId (method, isSetter), method);
         }
 
         void CheckClassExists (string cls)
@@ -432,19 +434,27 @@ namespace KRPC.Service.Scanner
         /// </summary>
         ServiceException Clash (string procedureName, MethodInfo method)
         {
-            if (extensionMembers.ContainsKey (procedureName)) {
-                duplicateProcedures.Add (procedureName);
-                // An accessor takes the other accessor of its property with it
-                var procedure = Procedures [procedureName];
-                if (procedure.IsProperty)
-                    duplicateProcedures.Add (ProcedureSignature.EncodeName (
-                        OtherAccessor (procedure.Kind), procedure.ClassName, procedure.MemberName));
-            }
+            if (extensionMembers.ContainsKey (procedureName))
+                LeaveOutExtensionMember (procedureName);
             Type owner;
             var declaredBy = extensionMembers.TryGetValue (procedureName, out owner) ? owner.ToString () : "the class itself";
             return new ServiceException (
                 "Extension member " + method.DeclaringType + "." + method.Name + " clashes with " +
                 Name + "." + procedureName + ", which is declared by " + declaredBy);
+        }
+
+        /// <summary>
+        /// Leave out an extension member that clashes with one scanned after it, when
+        /// <see cref="RemoveDuplicates"/> runs.
+        /// </summary>
+        internal void LeaveOutExtensionMember (string procedureName)
+        {
+            duplicateProcedures.Add (procedureName);
+            // An accessor takes the other accessor of its property with it
+            var procedure = Procedures [procedureName];
+            if (procedure.IsProperty)
+                duplicateProcedures.Add (ProcedureSignature.EncodeName (
+                    OtherAccessor (procedure.Kind), procedure.ClassName, procedure.MemberName));
         }
 
         // The getter of a setter, and the setter of a getter
@@ -461,30 +471,39 @@ namespace KRPC.Service.Scanner
         }
 
         /// <summary>
-        /// Add an extension member to the given class. It requires the mod integrations of the
-        /// member, then of the class that declares it, then of the class it extends.
+        /// The game scenes and mod integrations of an extension member called on an object of
+        /// the given class: from the member, then the class that declares it, then the class.
         /// </summary>
-        void AddExtensionProcedure (ProcedureKind kind, Type classType, string member, uint id, MethodInfo method)
+        internal static Availability ExtensionAvailability (ProcedureKind kind, MethodInfo method, ClassSignature cls)
+        {
+            var gameScene = kind == ProcedureKind.Method
+                ? AttributeUtils.GetMethodGameScene (method, cls.GameScene)
+                : AttributeUtils.GetPropertyGameScene (method, cls.GameScene);
+            var requiredMods = AttributeUtils.GetRequiredMod (
+                method, AttributeUtils.GetRequiredMod (method.DeclaringType, cls.RequiredMods));
+            return new Availability (gameScene, requiredMods);
+        }
+
+        /// <summary>
+        /// Add an extension member to the given class. Returns the name of its procedure.
+        /// </summary>
+        string AddExtensionProcedure (ProcedureKind kind, Type classType, string member, uint id, MethodInfo method)
         {
             var cls = classType.Name;
-            var classSignature = Classes [cls];
             string deprecatedReason;
             var deprecated = AttributeUtils.GetDeprecated (method, out deprecatedReason);
             var documentation = method.GetDocumentation ();
             var handler = new ProcedureHandler (method, AttributeUtils.GetNullable (method), AttributeUtils.GetNullablePaths (method), isExtension: true);
-            var procedureGameScene = kind == ProcedureKind.Method
-                ? AttributeUtils.GetMethodGameScene (method, classSignature.GameScene)
-                : AttributeUtils.GetPropertyGameScene (method, classSignature.GameScene);
-            var procedureRequiredMod = AttributeUtils.GetRequiredMod (
-                method, AttributeUtils.GetRequiredMod (method.DeclaringType, classSignature.RequiredMods));
+            var availability = ExtensionAvailability (kind, method, Classes [cls]);
             var procedureName = ProcedureSignature.EncodeName (kind, cls, member);
             if (Procedures.ContainsKey (procedureName))
                 throw Clash (procedureName, method);
             AddProcedure (new ProcedureSignature (
                 Name, kind, cls, member, id, documentation, handler,
-                procedureGameScene, deprecated, deprecatedReason,
-                requiredMod: procedureRequiredMod));
+                availability.GameScene, deprecated, deprecatedReason,
+                requiredMod: availability.RequiredMods));
             extensionMembers [procedureName] = method.DeclaringType;
+            return procedureName;
         }
 
         // Sorted by name, as neither a Dictionary nor the reflection that fills it has a specified order

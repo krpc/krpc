@@ -9,8 +9,11 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.ServiceConfigurationError;
+import java.util.ServiceLoader;
 import java.util.Set;
 import krpc.schema.KRPC;
 import org.javatuples.Decade;
@@ -28,9 +31,9 @@ import org.javatuples.Unit;
 /** Decodes values from kRPC procedure results. */
 public class Decoder {
 
-  // The class a class with static methods nests, which a class of the same name cannot hold. A
-  // type of this name takes a trailing underscore in the generated code
-  private static final Set<String> GENERATED_TYPE_NAMES = Set.of("Bound");
+  // The classes the generated code nests: Bound in a class with static methods, and Classes in a
+  // service. A type of one of these names takes a trailing underscore in the generated code
+  private static final Set<String> GENERATED_TYPE_NAMES = Set.of("Bound", "Classes");
 
   /** The name of the generated class of a class, enumeration or structure the server names. */
   static String generatedClassName(KRPC.Type type) {
@@ -188,12 +191,66 @@ public class Decoder {
     return stream.readByteArray();
   }
 
+  // The class names of the generated code the program holds, found on first use
+  static final class Classes {
+    // Through the class loader that loaded the client, as Class.forName finds the declared
+    // class
+    static final Map<Long, String> BY_KEY = load(Decoder.class.getClassLoader());
+
+    // An index that fails to load is skipped, so its objects keep their declared class
+    static Map<Long, String> load(ClassLoader loader) {
+      Map<Long, String> result = new HashMap<Long, String>();
+      Iterator<ClassIndex> indexes = ServiceLoader.load(ClassIndex.class, loader).iterator();
+      // Bounds the errors in case the iterator never moves past a broken entry
+      int errors = 0;
+      while (errors < 100) {
+        try {
+          if (!indexes.hasNext()) {
+            break;
+          }
+          indexes.next().addClasses(result);
+        } catch (ServiceConfigurationError | LinkageError exn) {
+          errors++;
+        }
+      }
+      return result;
+    }
+  }
+
+  /** The class with the given ids, or null if no generated code the program holds has it. */
+  private static Class<?> ownClass(int serviceId, int classId) {
+    String name =
+        Classes.BY_KEY.get(
+            ClassIndex.key(Integer.toUnsignedLong(serviceId), Integer.toUnsignedLong(classId)));
+    if (name == null) {
+      return null;
+    }
+    // A class that fails to load is skipped, as its index would be
+    try {
+      return Class.forName(name);
+    } catch (ClassNotFoundException | LinkageError exn) {
+      return null;
+    }
+  }
+
   @SuppressWarnings("unchecked")
   static <T> T decodeObject(ByteString data, KRPC.Type type, Connection connection)
       throws IOException {
     try {
-      long id = decodeUint64(data);
+      KRPC.Object message = KRPC.Object.parseFrom(data);
       Class<?> classType = Class.forName(generatedClassName(type));
+      if (message.getServiceId() != 0) {
+        Class<?> own = ownClass(message.getServiceId(), message.getClassId());
+        if (own != null) {
+          // An object of a class unrelated to the declared one is an error
+          if (!classType.isAssignableFrom(own)) {
+            throw new EncodingException(
+                "An object of " + own.getName() + " is not an object of " + classType.getName());
+          }
+          classType = own;
+        }
+      }
+      long id = message.getId();
       Constructor<?> ctor = classType.getConstructor(Connection.class, long.class);
       return (T) ctor.newInstance(connection, id);
     } catch (ClassNotFoundException exn) {

@@ -787,9 +787,7 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static System.Type GetClassType (object instance)
         {
-            var type = instance.GetType ();
-            while (type != null && !TypeUtils.IsAClassType (type))
-                type = type.BaseType;
+            var type = TypeUtils.GetNearestClassType (instance.GetType ());
             if (type == null)
                 throw new ArgumentException (
                     instance.GetType () + " is not an instance of a class defined by a service");
@@ -862,14 +860,34 @@ namespace KRPC.Service.KRPC
             // arguments stay unboxed and the JIT can inline the method. The game
             // scene and null return value checks match those made for ordinary RPCs
             var procedureExpr = LinqExpression.Constant (procedure);
-            var availableCheck = LinqExpression.Call (
-                typeof (Services).GetMethod (nameof (Services.CheckExpressionAvailable)),
-                procedureExpr);
+            LinqExpression availableCheck;
+            var variables = new List<ParameterExpression> ();
+            var instanceAssign = new List<LinqExpression> ();
+            if (procedure.SubclassAvailability != null) {
+                // The game scenes and required mods depend on the object's class, so we evaluate
+                // the object once. An extension member takes its object as the first argument
+                var source = hasInstance ? instanceExpr : arguments [0];
+                var instance = LinqExpression.Variable (source.Type, "instance");
+                variables.Add (instance);
+                instanceAssign.Add (LinqExpression.Assign (instance, source));
+                if (hasInstance)
+                    instanceExpr = instance;
+                else
+                    arguments [0] = instance;
+                availableCheck = LinqExpression.Call (
+                    typeof (Services).GetMethod (nameof (Services.CheckExpressionInstanceAvailable)),
+                    procedureExpr, LinqExpression.Convert (instance, typeof (object)));
+            } else {
+                availableCheck = LinqExpression.Call (
+                    typeof (Services).GetMethod (nameof (Services.CheckExpressionAvailable)),
+                    procedureExpr);
+            }
 
             var callExpr = LinqExpression.Call (instanceExpr, procedure.Handler.Method, arguments);
 
             if (!procedure.HasReturnType)
-                return new Expression (LinqExpression.Block (typeof (void), availableCheck, callExpr));
+                return new Expression (LinqExpression.Block (
+                    typeof (void), variables, instanceAssign.Concat (new [] { availableCheck, callExpr })));
 
             // The declared type of a nullable value-type return is Nullable<T>, which keeps a
             // null representable
@@ -877,20 +895,23 @@ namespace KRPC.Service.KRPC
             var returnSpec = TypeSpec.Create (callExpr.Type, procedure.ReturnSpec);
             if (returnType.IsValueType || procedure.ReturnSpec.Nullable)
                 return new Expression (LinqExpression.Block (
-                    availableCheck, CopyOfResult (callExpr, procedure.ReturnSpec)), returnSpec);
+                    variables, instanceAssign.Concat (new [] {
+                        availableCheck, CopyOfResult (callExpr, procedure.ReturnSpec) })), returnSpec);
 
             // The return type is a reference type that must not be null; check the
             // value on every evaluation
             var returnValue = LinqExpression.Variable (returnType, "returnValue");
+            variables.Add (returnValue);
             var returnValueCheck = LinqExpression.Call (
                 typeof (Services).GetMethod (nameof (Services.CheckExpressionReturnValue)),
                 procedureExpr, returnValue);
             return new Expression (LinqExpression.Block (
-                new [] { returnValue },
-                availableCheck,
-                LinqExpression.Assign (returnValue, callExpr),
-                returnValueCheck,
-                CopyOfResult (returnValue, procedure.ReturnSpec)), returnSpec);
+                variables,
+                instanceAssign.Concat (new [] {
+                    availableCheck,
+                    LinqExpression.Assign (returnValue, callExpr),
+                    returnValueCheck,
+                    CopyOfResult (returnValue, procedure.ReturnSpec) })), returnSpec);
         }
 
         /// <summary>
@@ -1911,7 +1932,10 @@ namespace KRPC.Service.KRPC
         /// A value cast to the given type.
         /// </summary>
         /// <remarks>
-        /// A tuple or collection is cast element by element.
+        /// A tuple or collection is cast element by element, and each object in it to its own
+        /// class or a base class. A single object cast to a class derived from its class throws
+        /// an exception when the function runs, unless it is an object of that class or of a class
+        /// derived from it.
         /// </remarks>
         /// <param name="arg">The value to cast.</param>
         /// <param name="type">Type to cast the argument to.</param>
@@ -1930,6 +1954,11 @@ namespace KRPC.Service.KRPC
                     throw new InvalidOperationException (
                         "Cannot cast a value of type " + arg.Type + " to " + target +
                         NestedNullabilityHint (arg.Type, target));
+            } else if (TypeUtils.IsAClassType (arg.Type) && TypeUtils.IsAClassType (target) &&
+                       !target.IsAssignableFrom (arg.Type)) {
+                if (!arg.Type.IsAssignableFrom (target))
+                    throw NeverAnObjectOf (arg.Type, target);
+                converted = Downcast (arg, target);
             } else {
                 LinqExpression value = arg;
                 if (target.IsValueType && NullableValueType (target) == null)
@@ -1939,6 +1968,67 @@ namespace KRPC.Service.KRPC
             return new Expression (
                 CheckNulls (converted, SpecAs (arg, converted.Type), type.Spec, "The value cast to " + target),
                 type.Spec);
+        }
+
+        /// <summary>
+        /// Whether a value is an object of a class, or of a class derived from it.
+        /// </summary>
+        /// <remarks>
+        /// A null value is not. Throws an exception if the value is not an object, or if no object
+        /// of its class can be an object of the given class.
+        /// </remarks>
+        /// <param name="value">The value.</param>
+        /// <param name="type">The class.</param>
+        [KRPCMethod]
+        public static Expression IsInstance (Expression value, Type type)
+        {
+            if (ReferenceEquals (value, null))
+                throw new ArgumentNullException (nameof (value));
+            if (ReferenceEquals (type, null))
+                throw new ArgumentNullException (nameof (type));
+            var target = type.InternalType;
+            if (!TypeUtils.IsAClassType (target))
+                throw new InvalidOperationException ("IsInstance tests for a class, not " + target);
+            if (!TypeUtils.IsAClassType (value.Type))
+                throw new InvalidOperationException ("A value of type " + value.Type + " is not an object");
+            if (!target.IsAssignableFrom (value.Type) && !value.Type.IsAssignableFrom (target))
+                throw NeverAnObjectOf (value.Type, target);
+            return new Expression (LinqExpression.TypeIs (value, target));
+        }
+
+        static InvalidOperationException NeverAnObjectOf (System.Type type, System.Type target)
+        {
+            return new InvalidOperationException (
+                "An object of class " + ClassName (type) + " is never an object of class " + ClassName (target));
+        }
+
+        /// <summary>
+        /// The service and name of a class, such as SpaceCenter.Vessel.
+        /// </summary>
+        static string ClassName (System.Type type)
+        {
+            return AttributeUtils.GetClassServiceName (type) + "." + type.Name;
+        }
+
+        /// <summary>
+        /// An object cast to a class derived from its class. An object of another class throws
+        /// an exception when the function runs, and a null is left to the null check.
+        /// </summary>
+        static LinqExpression Downcast (LinqExpression value, System.Type target)
+        {
+            var variable = LinqExpression.Variable (value.Type);
+            var error = LinqExpression.New (
+                typeof (InvalidOperationException).GetConstructor (new [] { typeof (string) }),
+                LinqExpression.Constant ("The object is not an object of class " + ClassName (target)));
+            return LinqExpression.Block (
+                new [] { variable },
+                LinqExpression.Assign (variable, value),
+                LinqExpression.Condition (
+                    LinqExpression.OrElse (
+                        LinqExpression.ReferenceEqual (variable, LinqExpression.Constant (null, value.Type)),
+                        LinqExpression.TypeIs (variable, target)),
+                    LinqExpression.Convert (variable, target),
+                    LinqExpression.Throw (error, target)));
         }
 
         /// <summary>

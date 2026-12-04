@@ -42,6 +42,8 @@ class TestService : public ::krpc::RemoteService {
   // Class forward declarations
   class Bound_;
   class ByteString;
+  class Shape;
+  class Circle;
   class ClassBase;
   class Client;
   class ClientService;
@@ -70,6 +72,7 @@ class TestService : public ::krpc::RemoteService {
   class String;
   class TestClass;
   class TestServiceConnection;
+  class Triangle;
   class Tuple;
   class TypeSpecs;
   class UInt64;
@@ -285,6 +288,11 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::services::TestService::TestStruct counter_struct(::std::string id);
 
   /**
+   * A new circle.
+   */
+  ::krpc::services::TestService::Circle create_circle(::std::string name, double radius);
+
+  /**
    * Create an instance of a deprecated class documentation string.
    *
    * \deprecated Use create_test_object instead.
@@ -300,6 +308,11 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::services::TestService::Object create_object(::std::string name);
 
   ::krpc::services::TestService::TestClass create_test_object(::std::string value);
+
+  /**
+   * A new triangle.
+   */
+  ::krpc::services::TestService::Triangle create_triangle(::std::string name);
 
   /**
    * Deprecated procedure documentation string.
@@ -322,6 +335,11 @@ class TestService : public ::krpc::RemoteService {
    */
   [[deprecated("Use TestStruct instead.")]]
   ::krpc::services::TestService::DeprecatedStruct deprecated_struct_procedure();
+
+  /**
+   * The description of a shape.
+   */
+  ::std::string describe_shape(::krpc::services::TestService::Shape shape);
 
   ::std::map<::std::int32_t, bool> dictionary_default(::std::map<::std::int32_t, bool> x);
 
@@ -381,6 +399,16 @@ class TestService : public ::krpc::RemoteService {
   ::std::optional<::std::uint32_t> echo_nullable_uint(::std::optional<::std::uint32_t> value);
 
   ::std::optional<::std::uint64_t> echo_nullable_ulong(::std::optional<::std::uint64_t> value);
+
+  /**
+   * Returns the shape it is given, as a shape.
+   */
+  ::krpc::services::TestService::Shape echo_shape(::krpc::services::TestService::Shape shape);
+
+  /**
+   * Returns the shapes it is given, as shapes.
+   */
+  ::std::vector<::krpc::services::TestService::Shape> echo_shapes(::std::vector<::krpc::services::TestService::Shape> shapes);
 
   ::std::set<::std::string> echo_string_set(::std::set<::std::string> h);
 
@@ -674,17 +702,23 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Stream<::krpc::services::TestService::TestStruct> counter_struct_stream(::std::string id);
 
+  ::krpc::Stream<::krpc::services::TestService::Circle> create_circle_stream(::std::string name, double radius);
+
   [[deprecated("Use create_test_object instead.")]] ::krpc::Stream<::krpc::services::TestService::DeprecatedClass> create_deprecated_class_stream();
 
   ::krpc::Stream<::krpc::services::TestService::Object> create_object_stream(::std::string name);
 
   ::krpc::Stream<::krpc::services::TestService::TestClass> create_test_object_stream(::std::string value);
 
+  ::krpc::Stream<::krpc::services::TestService::Triangle> create_triangle_stream(::std::string name);
+
   [[deprecated("Use float_to_string instead.")]] ::krpc::Stream<::std::string> deprecated_procedure_stream(float value);
 
   [[deprecated]] ::krpc::Stream<::std::string> deprecated_procedure_no_message_stream(float value);
 
   [[deprecated("Use TestStruct instead.")]] ::krpc::Stream<::krpc::services::TestService::DeprecatedStruct> deprecated_struct_procedure_stream();
+
+  ::krpc::Stream<::std::string> describe_shape_stream(::krpc::services::TestService::Shape shape);
 
   ::krpc::Stream<::std::map<::std::int32_t, bool>> dictionary_default_stream(::std::map<::std::int32_t, bool> x);
 
@@ -733,6 +767,10 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::Stream<::std::optional<::std::uint32_t>> echo_nullable_uint_stream(::std::optional<::std::uint32_t> value);
 
   ::krpc::Stream<::std::optional<::std::uint64_t>> echo_nullable_ulong_stream(::std::optional<::std::uint64_t> value);
+
+  ::krpc::Stream<::krpc::services::TestService::Shape> echo_shape_stream(::krpc::services::TestService::Shape shape);
+
+  ::krpc::Stream<::std::vector<::krpc::services::TestService::Shape>> echo_shapes_stream(::std::vector<::krpc::services::TestService::Shape> shapes);
 
   ::krpc::Stream<::std::set<::std::string>> echo_string_set_stream(::std::set<::std::string> h);
 
@@ -924,17 +962,23 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::schema::ProcedureCall counter_struct_call(::std::string id);
 
+  ::krpc::schema::ProcedureCall create_circle_call(::std::string name, double radius);
+
   [[deprecated("Use create_test_object instead.")]] ::krpc::schema::ProcedureCall create_deprecated_class_call();
 
   ::krpc::schema::ProcedureCall create_object_call(::std::string name);
 
   ::krpc::schema::ProcedureCall create_test_object_call(::std::string value);
 
+  ::krpc::schema::ProcedureCall create_triangle_call(::std::string name);
+
   [[deprecated("Use float_to_string instead.")]] ::krpc::schema::ProcedureCall deprecated_procedure_call(float value);
 
   [[deprecated]] ::krpc::schema::ProcedureCall deprecated_procedure_no_message_call(float value);
 
   [[deprecated("Use TestStruct instead.")]] ::krpc::schema::ProcedureCall deprecated_struct_procedure_call();
+
+  ::krpc::schema::ProcedureCall describe_shape_call(::krpc::services::TestService::Shape shape);
 
   ::krpc::schema::ProcedureCall dictionary_default_call(::std::map<::std::int32_t, bool> x);
 
@@ -983,6 +1027,10 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::schema::ProcedureCall echo_nullable_uint_call(::std::optional<::std::uint32_t> value);
 
   ::krpc::schema::ProcedureCall echo_nullable_ulong_call(::std::optional<::std::uint64_t> value);
+
+  ::krpc::schema::ProcedureCall echo_shape_call(::krpc::services::TestService::Shape shape);
+
+  ::krpc::schema::ProcedureCall echo_shapes_call(::std::vector<::krpc::services::TestService::Shape> shapes);
 
   ::krpc::schema::ProcedureCall echo_string_set_call(::std::set<::std::string> h);
 
@@ -1186,17 +1234,23 @@ class TestService : public ::krpc::RemoteService {
 
   static ::krpc::schema::ProcedureCall counter_struct_call_template();
 
+  static ::krpc::schema::ProcedureCall create_circle_call_template();
+
   [[deprecated("Use create_test_object instead.")]] static ::krpc::schema::ProcedureCall create_deprecated_class_call_template();
 
   static ::krpc::schema::ProcedureCall create_object_call_template();
 
   static ::krpc::schema::ProcedureCall create_test_object_call_template();
 
+  static ::krpc::schema::ProcedureCall create_triangle_call_template();
+
   [[deprecated("Use float_to_string instead.")]] static ::krpc::schema::ProcedureCall deprecated_procedure_call_template();
 
   [[deprecated]] static ::krpc::schema::ProcedureCall deprecated_procedure_no_message_call_template();
 
   [[deprecated("Use TestStruct instead.")]] static ::krpc::schema::ProcedureCall deprecated_struct_procedure_call_template();
+
+  static ::krpc::schema::ProcedureCall describe_shape_call_template();
 
   static ::krpc::schema::ProcedureCall dictionary_default_call_template();
 
@@ -1245,6 +1299,10 @@ class TestService : public ::krpc::RemoteService {
   static ::krpc::schema::ProcedureCall echo_nullable_uint_call_template();
 
   static ::krpc::schema::ProcedureCall echo_nullable_ulong_call_template();
+
+  static ::krpc::schema::ProcedureCall echo_shape_call_template();
+
+  static ::krpc::schema::ProcedureCall echo_shapes_call_template();
 
   static ::krpc::schema::ProcedureCall echo_string_set_call_template();
 
@@ -1427,6 +1485,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Bound_();
     Bound_(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2949213392u;
 
     /**
      * A static method, which gives the class its nested class of static methods.
@@ -1470,6 +1531,193 @@ class TestService : public ::krpc::RemoteService {
    public:
     ByteString();
     ByteString(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2372919582u;
+  };
+
+  /**
+   * A base class, for the inheritance requirements.
+   */
+  class Shape : public ::krpc::RemoteObject<Shape> {
+   public:
+    Shape();
+    Shape(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1888675040u;
+
+    /**
+     * A method named after the C++ stream helper of krpc::services::TestService::Circle::area().
+     */
+    double area_stream();
+
+    /**
+     * A description of the shape.
+     */
+    ::std::string describe();
+
+    /**
+     * The kind of a shape.
+     * @param connection A connection object.
+     * @param shape The shape.
+     */
+    static ::std::string kind_of(::krpc::Connection& connection, ::krpc::services::TestService::Shape shape);
+
+    /**
+     * The name of the shape.
+     */
+    ::std::string name();
+
+    /**
+     * The name of the shape.
+     */
+    void set_name(::std::string value);
+
+    ::krpc::Stream<double> area_stream_stream();
+
+    ::krpc::Stream<::std::string> describe__stream();
+
+    static ::krpc::Stream<::std::string> kind_of_stream(::krpc::Connection& connection, ::krpc::services::TestService::Shape shape);
+
+    ::krpc::Stream<::std::string> name_stream();
+
+    ::krpc::schema::ProcedureCall area_stream_call();
+
+    ::krpc::schema::ProcedureCall describe_call();
+
+    static ::krpc::schema::ProcedureCall kind_of_call(::krpc::Connection& connection, ::krpc::services::TestService::Shape shape);
+
+    ::krpc::schema::ProcedureCall name_call();
+
+    ::krpc::schema::ProcedureCall set_name_call(::std::string value);
+
+    static ::krpc::schema::ProcedureCall area_stream_call_template();
+
+    static ::krpc::schema::ProcedureCall describe_call_template();
+
+    static ::krpc::schema::ProcedureCall kind_of_call_template();
+
+    static ::krpc::schema::ProcedureCall name_call_template();
+
+    static ::krpc::schema::ProcedureCall set_name_call_template();
+
+    /**
+     * The static methods of TestService::Shape, bound to a connection.
+     */
+    class Bound {
+     public:
+      explicit Bound(const ::krpc::Connection& connection);
+
+      /**
+       * The kind of a shape.
+       * @param shape The shape.
+       */
+      ::std::string kind_of(::krpc::services::TestService::Shape shape) const;
+
+     private:
+      mutable ::krpc::Connection _connection;
+    };
+
+    /**
+     * Binds the static methods of TestService::Shape to a connection.
+     * @param connection The connection the methods are called on.
+     * @return The bound methods.
+     */
+    static Bound bind(const ::krpc::Connection& connection);
+  };
+
+  /**
+   * A class derived from krpc::services::TestService::Shape.
+   */
+  class Circle : public krpc::services::TestService::Shape {
+   public:
+    Circle();
+    Circle(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 3459988921u;
+
+    /**
+     * The area of the circle, whose C++ stream helper is named apart from the method of
+     * the base class.
+     */
+    double area();
+
+    /**
+     * The description of the circle, named as the C++ stream helper of the method of
+     * the base class, which is named apart from it.
+     */
+    ::std::string describe_stream();
+
+    /**
+     * A new circle with a radius of one.
+     * @param connection A connection object.
+     * @param name The name of the circle.
+     */
+    static ::krpc::services::TestService::Circle unit(::krpc::Connection& connection, ::std::string name);
+
+    /**
+     * The radius of the circle.
+     */
+    double radius();
+
+    /**
+     * The radius of the circle.
+     */
+    void set_radius(double value);
+
+    ::krpc::Stream<double> area__stream();
+
+    ::krpc::Stream<::std::string> describe_stream_stream();
+
+    static ::krpc::Stream<::krpc::services::TestService::Circle> unit_stream(::krpc::Connection& connection, ::std::string name);
+
+    ::krpc::Stream<double> radius_stream();
+
+    ::krpc::schema::ProcedureCall area_call();
+
+    ::krpc::schema::ProcedureCall describe_stream_call();
+
+    static ::krpc::schema::ProcedureCall unit_call(::krpc::Connection& connection, ::std::string name);
+
+    ::krpc::schema::ProcedureCall radius_call();
+
+    ::krpc::schema::ProcedureCall set_radius_call(double value);
+
+    static ::krpc::schema::ProcedureCall area_call_template();
+
+    static ::krpc::schema::ProcedureCall describe_stream_call_template();
+
+    static ::krpc::schema::ProcedureCall unit_call_template();
+
+    static ::krpc::schema::ProcedureCall radius_call_template();
+
+    static ::krpc::schema::ProcedureCall set_radius_call_template();
+
+    /**
+     * The static methods of TestService::Circle, bound to a connection.
+     */
+    class Bound {
+     public:
+      explicit Bound(const ::krpc::Connection& connection);
+
+      /**
+       * A new circle with a radius of one.
+       * @param name The name of the circle.
+       */
+      ::krpc::services::TestService::Circle unit(::std::string name) const;
+
+     private:
+      mutable ::krpc::Connection _connection;
+    };
+
+    /**
+     * Binds the static methods of TestService::Circle to a connection.
+     * @param connection The connection the methods are called on.
+     * @return The bound methods.
+     */
+    static Bound bind(const ::krpc::Connection& connection);
   };
 
   /**
@@ -1479,6 +1727,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     ClassBase();
     ClassBase(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2776890368u;
   };
 
   /**
@@ -1488,6 +1739,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Client();
     Client(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 167671564u;
   };
 
   /**
@@ -1497,6 +1751,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     ClientService();
     ClientService(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2655248022u;
   };
 
   /**
@@ -1506,6 +1763,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Connection();
     Connection(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 3896547939u;
   };
 
   /**
@@ -1517,6 +1777,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     DeprecatedClass();
     DeprecatedClass(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 3568109615u;
 
     /**
      * Deprecated method documentation string.
@@ -1620,6 +1883,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     DocEnum();
     DocEnum(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 603411414u;
   };
 
   /**
@@ -1629,6 +1895,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Encoder();
     Encoder(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2447872822u;
   };
 
   /**
@@ -1638,6 +1907,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Event();
     Event(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2840141646u;
   };
 
   /**
@@ -1647,6 +1919,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Exception();
     Exception(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1379794612u;
   };
 
   /**
@@ -1656,6 +1931,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     ExtensionMethods();
     ExtensionMethods(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 605203109u;
   };
 
   /**
@@ -1665,6 +1943,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     IConnection();
     IConnection(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 4163684883u;
   };
 
   /**
@@ -1674,6 +1955,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     IEquatable();
     IEquatable(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2374556513u;
   };
 
   /**
@@ -1683,6 +1967,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     List();
     List(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1412374639u;
   };
 
   /**
@@ -1692,6 +1979,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     NamedTuple();
     NamedTuple(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1250749133u;
   };
 
   /**
@@ -1701,6 +1991,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Names();
     Names(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1855894211u;
 
     /**
      * A method named after the class that holds the bound static methods of a class.
@@ -2044,6 +2337,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     None();
     None(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1501271004u;
   };
 
   /**
@@ -2053,6 +2349,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Object();
     Object(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2279253602u;
 
     /**
      * The name of the object.
@@ -2073,6 +2372,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Optional();
     Optional(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 863092313u;
   };
 
   /**
@@ -2082,6 +2384,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Override();
     Override(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1594866755u;
   };
 
   /**
@@ -2091,6 +2396,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     RPCException();
     RPCException(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2519724906u;
   };
 
   /**
@@ -2100,6 +2408,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     RemoteObject();
     RemoteObject(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2137501331u;
   };
 
   /**
@@ -2109,6 +2420,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Serializable();
     Serializable(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1563656598u;
   };
 
   /**
@@ -2118,6 +2432,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Server();
     Server(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 685701038u;
   };
 
   /**
@@ -2127,6 +2444,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Service();
     Service(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 236550102u;
   };
 
   /**
@@ -2136,6 +2456,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Stream();
     Stream(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1899031582u;
   };
 
   /**
@@ -2145,6 +2468,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     String();
     String(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 237236146u;
   };
 
   /**
@@ -2154,6 +2480,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     TestClass();
     TestClass(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 3511177853u;
 
     ::std::optional<::krpc::services::TestService::TestClass> echo_nullable_object(::std::optional<::krpc::services::TestService::TestClass> value);
 
@@ -2322,6 +2651,21 @@ class TestService : public ::krpc::RemoteService {
    public:
     TestServiceConnection();
     TestServiceConnection(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 665525020u;
+  };
+
+  /**
+   * A second class derived from krpc::services::TestService::Shape.
+   */
+  class Triangle : public krpc::services::TestService::Shape {
+   public:
+    Triangle();
+    Triangle(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2435196320u;
   };
 
   /**
@@ -2331,6 +2675,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     Tuple();
     Tuple(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 2028877553u;
   };
 
   /**
@@ -2340,6 +2687,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     TypeSpecs();
     TypeSpecs(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 3545358241u;
   };
 
   /**
@@ -2349,6 +2699,9 @@ class TestService : public ::krpc::RemoteService {
    public:
     UInt64();
     UInt64(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 857051661u;
+    static constexpr ::std::uint32_t _krpc_class_id = 827421619u;
   };
 
   /**
@@ -3280,6 +3633,17 @@ inline ::krpc::services::TestService::TestStruct TestService::counter_struct(::s
   return _result;
 }
 
+inline ::krpc::services::TestService::Circle TestService::create_circle(::std::string name, double radius) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  _args.push_back(::krpc::encoder::encode_arg(radius));
+  auto _data = this->_connection.invoke("TestService", "CreateCircle", _args, ::krpc::Connection::Returns::value);
+  ::krpc::services::TestService::Circle _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
 inline ::krpc::services::TestService::DeprecatedClass TestService::create_deprecated_class() {
   auto _data = this->_connection.invoke("TestService", "CreateDeprecatedClass", {}, ::krpc::Connection::Returns::value);
   ::krpc::services::TestService::DeprecatedClass _result{};
@@ -3307,6 +3671,16 @@ inline ::krpc::services::TestService::TestClass TestService::create_test_object(
   return _result;
 }
 
+inline ::krpc::services::TestService::Triangle TestService::create_triangle(::std::string name) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  auto _data = this->_connection.invoke("TestService", "CreateTriangle", _args, ::krpc::Connection::Returns::value);
+  ::krpc::services::TestService::Triangle _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
 inline ::std::string TestService::deprecated_procedure(float value) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -3330,6 +3704,16 @@ inline ::std::string TestService::deprecated_procedure_no_message(float value) {
 inline ::krpc::services::TestService::DeprecatedStruct TestService::deprecated_struct_procedure() {
   auto _data = this->_connection.invoke("TestService", "DeprecatedStructProcedure", {}, ::krpc::Connection::Returns::value);
   ::krpc::services::TestService::DeprecatedStruct _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::describe_shape(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  auto _data = this->_connection.invoke("TestService", "DescribeShape", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
   ::krpc::decoder::decode_result(_result, _data, &this->_connection);
   return _result;
 }
@@ -3574,6 +3958,26 @@ inline ::std::optional<::std::uint64_t> TestService::echo_nullable_ulong(::std::
   _args.push_back(::krpc::encoder::encode_arg(value));
   auto _data = this->_connection.invoke("TestService", "EchoNullableULong", _args, ::krpc::Connection::Returns::value);
   ::std::optional<::std::uint64_t> _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::krpc::services::TestService::Shape TestService::echo_shape(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  auto _data = this->_connection.invoke("TestService", "EchoShape", _args, ::krpc::Connection::Returns::value);
+  ::krpc::services::TestService::Shape _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::vector<::krpc::services::TestService::Shape> TestService::echo_shapes(::std::vector<::krpc::services::TestService::Shape> shapes) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shapes));
+  auto _data = this->_connection.invoke("TestService", "EchoShapes", _args, ::krpc::Connection::Returns::value);
+  ::std::vector<::krpc::services::TestService::Shape> _result{};
   ::krpc::decoder::decode_result(_result, _data, &this->_connection);
   return _result;
 }
@@ -4473,6 +4877,14 @@ inline ::krpc::Stream<::krpc::services::TestService::TestStruct> TestService::co
   return ::krpc::Stream<::krpc::services::TestService::TestStruct>(this->_connection, this->_connection.build_call("TestService", "CounterStruct", _args));
 }
 
+inline ::krpc::Stream<::krpc::services::TestService::Circle> TestService::create_circle_stream(::std::string name, double radius) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  _args.push_back(::krpc::encoder::encode_arg(radius));
+  return ::krpc::Stream<::krpc::services::TestService::Circle>(this->_connection, this->_connection.build_call("TestService", "CreateCircle", _args));
+}
+
 inline ::krpc::Stream<::krpc::services::TestService::DeprecatedClass> TestService::create_deprecated_class_stream() {
   return ::krpc::Stream<::krpc::services::TestService::DeprecatedClass>(this->_connection, this->_connection.build_call("TestService", "CreateDeprecatedClass"));
 }
@@ -4491,6 +4903,13 @@ inline ::krpc::Stream<::krpc::services::TestService::TestClass> TestService::cre
   return ::krpc::Stream<::krpc::services::TestService::TestClass>(this->_connection, this->_connection.build_call("TestService", "CreateTestObject", _args));
 }
 
+inline ::krpc::Stream<::krpc::services::TestService::Triangle> TestService::create_triangle_stream(::std::string name) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  return ::krpc::Stream<::krpc::services::TestService::Triangle>(this->_connection, this->_connection.build_call("TestService", "CreateTriangle", _args));
+}
+
 inline ::krpc::Stream<::std::string> TestService::deprecated_procedure_stream(float value) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -4507,6 +4926,13 @@ inline ::krpc::Stream<::std::string> TestService::deprecated_procedure_no_messag
 
 inline ::krpc::Stream<::krpc::services::TestService::DeprecatedStruct> TestService::deprecated_struct_procedure_stream() {
   return ::krpc::Stream<::krpc::services::TestService::DeprecatedStruct>(this->_connection, this->_connection.build_call("TestService", "DeprecatedStructProcedure"));
+}
+
+inline ::krpc::Stream<::std::string> TestService::describe_shape_stream(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "DescribeShape", _args));
 }
 
 inline ::krpc::Stream<::std::map<::std::int32_t, bool>> TestService::dictionary_default_stream(::std::map<::std::int32_t, bool> x = ::std::map<::std::int32_t, bool>{{1, false}, {2, true}}) {
@@ -4679,6 +5105,20 @@ inline ::krpc::Stream<::std::optional<::std::uint64_t>> TestService::echo_nullab
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(value));
   return ::krpc::Stream<::std::optional<::std::uint64_t>>(this->_connection, this->_connection.build_call("TestService", "EchoNullableULong", _args));
+}
+
+inline ::krpc::Stream<::krpc::services::TestService::Shape> TestService::echo_shape_stream(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return ::krpc::Stream<::krpc::services::TestService::Shape>(this->_connection, this->_connection.build_call("TestService", "EchoShape", _args));
+}
+
+inline ::krpc::Stream<::std::vector<::krpc::services::TestService::Shape>> TestService::echo_shapes_stream(::std::vector<::krpc::services::TestService::Shape> shapes) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shapes));
+  return ::krpc::Stream<::std::vector<::krpc::services::TestService::Shape>>(this->_connection, this->_connection.build_call("TestService", "EchoShapes", _args));
 }
 
 inline ::krpc::Stream<::std::set<::std::string>> TestService::echo_string_set_stream(::std::set<::std::string> h) {
@@ -5300,6 +5740,14 @@ inline ::krpc::schema::ProcedureCall TestService::counter_struct_call(::std::str
   return this->_connection.build_call("TestService", "CounterStruct", _args);
 }
 
+inline ::krpc::schema::ProcedureCall TestService::create_circle_call(::std::string name, double radius) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  _args.push_back(::krpc::encoder::encode_arg(radius));
+  return this->_connection.build_call("TestService", "CreateCircle", _args);
+}
+
 inline ::krpc::schema::ProcedureCall TestService::create_deprecated_class_call() {
   return this->_connection.build_call("TestService", "CreateDeprecatedClass");
 }
@@ -5318,6 +5766,13 @@ inline ::krpc::schema::ProcedureCall TestService::create_test_object_call(::std:
   return this->_connection.build_call("TestService", "CreateTestObject", _args);
 }
 
+inline ::krpc::schema::ProcedureCall TestService::create_triangle_call(::std::string name) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  return this->_connection.build_call("TestService", "CreateTriangle", _args);
+}
+
 inline ::krpc::schema::ProcedureCall TestService::deprecated_procedure_call(float value) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -5334,6 +5789,13 @@ inline ::krpc::schema::ProcedureCall TestService::deprecated_procedure_no_messag
 
 inline ::krpc::schema::ProcedureCall TestService::deprecated_struct_procedure_call() {
   return this->_connection.build_call("TestService", "DeprecatedStructProcedure");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::describe_shape_call(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return this->_connection.build_call("TestService", "DescribeShape", _args);
 }
 
 inline ::krpc::schema::ProcedureCall TestService::dictionary_default_call(::std::map<::std::int32_t, bool> x = ::std::map<::std::int32_t, bool>{{1, false}, {2, true}}) {
@@ -5506,6 +5968,20 @@ inline ::krpc::schema::ProcedureCall TestService::echo_nullable_ulong_call(::std
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(value));
   return this->_connection.build_call("TestService", "EchoNullableULong", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::echo_shape_call(::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return this->_connection.build_call("TestService", "EchoShape", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::echo_shapes_call(::std::vector<::krpc::services::TestService::Shape> shapes) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shapes));
+  return this->_connection.build_call("TestService", "EchoShapes", _args);
 }
 
 inline ::krpc::schema::ProcedureCall TestService::echo_string_set_call(::std::set<::std::string> h) {
@@ -6132,6 +6608,10 @@ inline ::krpc::schema::ProcedureCall TestService::counter_struct_call_template()
   return ::krpc::Connection::build_call("TestService", "CounterStruct");
 }
 
+inline ::krpc::schema::ProcedureCall TestService::create_circle_call_template() {
+  return ::krpc::Connection::build_call("TestService", "CreateCircle");
+}
+
 inline ::krpc::schema::ProcedureCall TestService::create_deprecated_class_call_template() {
   return ::krpc::Connection::build_call("TestService", "CreateDeprecatedClass");
 }
@@ -6144,6 +6624,10 @@ inline ::krpc::schema::ProcedureCall TestService::create_test_object_call_templa
   return ::krpc::Connection::build_call("TestService", "CreateTestObject");
 }
 
+inline ::krpc::schema::ProcedureCall TestService::create_triangle_call_template() {
+  return ::krpc::Connection::build_call("TestService", "CreateTriangle");
+}
+
 inline ::krpc::schema::ProcedureCall TestService::deprecated_procedure_call_template() {
   return ::krpc::Connection::build_call("TestService", "DeprecatedProcedure");
 }
@@ -6154,6 +6638,10 @@ inline ::krpc::schema::ProcedureCall TestService::deprecated_procedure_no_messag
 
 inline ::krpc::schema::ProcedureCall TestService::deprecated_struct_procedure_call_template() {
   return ::krpc::Connection::build_call("TestService", "DeprecatedStructProcedure");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::describe_shape_call_template() {
+  return ::krpc::Connection::build_call("TestService", "DescribeShape");
 }
 
 inline ::krpc::schema::ProcedureCall TestService::dictionary_default_call_template() {
@@ -6250,6 +6738,14 @@ inline ::krpc::schema::ProcedureCall TestService::echo_nullable_uint_call_templa
 
 inline ::krpc::schema::ProcedureCall TestService::echo_nullable_ulong_call_template() {
   return ::krpc::Connection::build_call("TestService", "EchoNullableULong");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::echo_shape_call_template() {
+  return ::krpc::Connection::build_call("TestService", "EchoShape");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::echo_shapes_call_template() {
+  return ::krpc::Connection::build_call("TestService", "EchoShapes");
 }
 
 inline ::krpc::schema::ProcedureCall TestService::echo_string_set_call_template() {
@@ -6600,11 +7096,23 @@ inline ::krpc::schema::ProcedureCall TestService::string_property_private_set_ca
   return ::krpc::Connection::build_call("TestService", "get_StringPropertyPrivateSet");
 }
 
-inline TestService::Bound_::Bound_():
-  ::krpc::RemoteObject<Bound_>("TestService::Bound") {}
+inline TestService::Bound_::Bound_() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Bound_::Bound_(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Bound_>(connection, "TestService::Bound", id) {}
+  ::krpc::RemoteObject<Bound_>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Bound_::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Bound", 0u, 0u});
 
 inline ::std::int32_t TestService::Bound_::make(::krpc::Connection& _connection) {
   auto _data = _connection.invoke("TestService", "Bound_static_Make", {}, ::krpc::Connection::Returns::value);
@@ -6636,41 +7144,435 @@ inline TestService::Bound_::Bound TestService::Bound_::bind(const ::krpc::Connec
   return Bound(connection);
 }
 
-inline TestService::ByteString::ByteString():
-  ::krpc::RemoteObject<ByteString>("TestService::ByteString") {}
+inline TestService::ByteString::ByteString() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::ByteString::ByteString(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<ByteString>(connection, "TestService::ByteString", id) {}
+  ::krpc::RemoteObject<ByteString>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::ClassBase::ClassBase():
-  ::krpc::RemoteObject<ClassBase>("TestService::ClassBase") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::ByteString::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "ByteString", 0u, 0u});
+
+inline TestService::Shape::Shape() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+inline TestService::Shape::Shape(const ::krpc::Connection& connection, ::std::uint64_t id):
+  ::krpc::RemoteObject<Shape>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Shape::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Shape", 0u, 0u});
+
+inline double TestService::Shape::area_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Shape_AreaStream", _args, ::krpc::Connection::Returns::value);
+  double _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::Shape::describe() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Shape_Describe", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::Shape::name() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Shape_get_Name", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline void TestService::Shape::set_name(::std::string value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  this->_connection.invoke("TestService", "Shape_set_Name", _args, ::krpc::Connection::Returns::value);
+}
+
+inline ::std::string TestService::Shape::kind_of(::krpc::Connection& _connection, ::krpc::services::TestService::Shape shape) {
+    ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  auto _data = _connection.invoke("TestService", "Shape_static_KindOf", _args, ::krpc::Connection::Returns::value);
+    ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &_connection);
+  return _result;
+}
+
+inline ::krpc::Stream<double> TestService::Shape::area_stream_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<double>(this->_connection, this->_connection.build_call("TestService", "Shape_AreaStream", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Shape::describe__stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "Shape_Describe", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Shape::name_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "Shape_get_Name", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Shape::kind_of_stream(::krpc::Connection& _connection, ::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return ::krpc::Stream<::std::string>(_connection, _connection.build_call("TestService", "Shape_static_KindOf", _args));
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::area_stream_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Shape_AreaStream", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::describe_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Shape_Describe", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::name_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Shape_get_Name", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::set_name_call(::std::string value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return this->_connection.build_call("TestService", "Shape_set_Name", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::kind_of_call(::krpc::Connection& _connection, ::krpc::services::TestService::Shape shape) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(shape));
+  return _connection.build_call("TestService", "Shape_static_KindOf", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::area_stream_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Shape_AreaStream");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::describe_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Shape_Describe");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::kind_of_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Shape_static_KindOf");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::name_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Shape_get_Name");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Shape::set_name_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Shape_set_Name");
+}
+
+inline TestService::Shape::Bound::Bound(const ::krpc::Connection& connection):
+  _connection(connection) {}
+
+inline ::std::string TestService::Shape::Bound::kind_of(::krpc::services::TestService::Shape shape) const {
+  return TestService::Shape::kind_of(_connection, shape);
+}
+
+inline TestService::Shape::Bound TestService::Shape::bind(const ::krpc::Connection& connection) {
+  return Bound(connection);
+}
+
+inline TestService::Circle::Circle() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+inline TestService::Circle::Circle(const ::krpc::Connection& connection, ::std::uint64_t id):
+  krpc::services::TestService::Shape(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Circle::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Circle", krpc::services::TestService::Shape::_krpc_service_id, krpc::services::TestService::Shape::_krpc_class_id});
+
+inline double TestService::Circle::area() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Circle_Area", _args, ::krpc::Connection::Returns::value);
+  double _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::std::string TestService::Circle::describe_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Circle_DescribeStream", _args, ::krpc::Connection::Returns::value);
+  ::std::string _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline double TestService::Circle::radius() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  auto _data = this->_connection.invoke("TestService", "Circle_get_Radius", _args, ::krpc::Connection::Returns::value);
+  double _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline void TestService::Circle::set_radius(double value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  this->_connection.invoke("TestService", "Circle_set_Radius", _args, ::krpc::Connection::Returns::value);
+}
+
+inline ::krpc::services::TestService::Circle TestService::Circle::unit(::krpc::Connection& _connection, ::std::string name) {
+    ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  auto _data = _connection.invoke("TestService", "Circle_static_Unit", _args, ::krpc::Connection::Returns::value);
+    ::krpc::services::TestService::Circle _result{};
+  ::krpc::decoder::decode_result(_result, _data, &_connection);
+  return _result;
+}
+
+inline ::krpc::Stream<double> TestService::Circle::area__stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<double>(this->_connection, this->_connection.build_call("TestService", "Circle_Area", _args));
+}
+
+inline ::krpc::Stream<::std::string> TestService::Circle::describe_stream_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("TestService", "Circle_DescribeStream", _args));
+}
+
+inline ::krpc::Stream<double> TestService::Circle::radius_stream() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return ::krpc::Stream<double>(this->_connection, this->_connection.build_call("TestService", "Circle_get_Radius", _args));
+}
+
+inline ::krpc::Stream<::krpc::services::TestService::Circle> TestService::Circle::unit_stream(::krpc::Connection& _connection, ::std::string name) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  return ::krpc::Stream<::krpc::services::TestService::Circle>(_connection, _connection.build_call("TestService", "Circle_static_Unit", _args));
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::area_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Circle_Area", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::describe_stream_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Circle_DescribeStream", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::radius_call() {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  return this->_connection.build_call("TestService", "Circle_get_Radius", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::set_radius_call(double value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(*this));
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return this->_connection.build_call("TestService", "Circle_set_Radius", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::unit_call(::krpc::Connection& _connection, ::std::string name) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(name));
+  return _connection.build_call("TestService", "Circle_static_Unit", _args);
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::area_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_Area");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::describe_stream_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_DescribeStream");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::unit_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_static_Unit");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::radius_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_get_Radius");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::Circle::set_radius_call_template() {
+  return ::krpc::Connection::build_call("TestService", "Circle_set_Radius");
+}
+
+inline TestService::Circle::Bound::Bound(const ::krpc::Connection& connection):
+  _connection(connection) {}
+
+inline ::krpc::services::TestService::Circle TestService::Circle::Bound::unit(::std::string name) const {
+  return TestService::Circle::unit(_connection, name);
+}
+
+inline TestService::Circle::Bound TestService::Circle::bind(const ::krpc::Connection& connection) {
+  return Bound(connection);
+}
+
+inline TestService::ClassBase::ClassBase() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::ClassBase::ClassBase(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<ClassBase>(connection, "TestService::ClassBase", id) {}
+  ::krpc::RemoteObject<ClassBase>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Client::Client():
-  ::krpc::RemoteObject<Client>("TestService::Client") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::ClassBase::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "ClassBase", 0u, 0u});
+
+inline TestService::Client::Client() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Client::Client(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Client>(connection, "TestService::Client", id) {}
+  ::krpc::RemoteObject<Client>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::ClientService::ClientService():
-  ::krpc::RemoteObject<ClientService>("TestService::ClientService") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Client::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Client", 0u, 0u});
+
+inline TestService::ClientService::ClientService() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::ClientService::ClientService(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<ClientService>(connection, "TestService::ClientService", id) {}
+  ::krpc::RemoteObject<ClientService>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Connection::Connection():
-  ::krpc::RemoteObject<Connection>("TestService::Connection") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::ClientService::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "ClientService", 0u, 0u});
+
+inline TestService::Connection::Connection() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Connection::Connection(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Connection>(connection, "TestService::Connection", id) {}
+  ::krpc::RemoteObject<Connection>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::DeprecatedClass::DeprecatedClass():
-  ::krpc::RemoteObject<DeprecatedClass>("TestService::DeprecatedClass") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Connection::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Connection", 0u, 0u});
+
+inline TestService::DeprecatedClass::DeprecatedClass() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::DeprecatedClass::DeprecatedClass(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<DeprecatedClass>(connection, "TestService::DeprecatedClass", id) {}
+  ::krpc::RemoteObject<DeprecatedClass>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::DeprecatedClass::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "DeprecatedClass", 0u, 0u});
 
 inline ::std::string TestService::DeprecatedClass::deprecated_method() {
   ::std::vector<::krpc::encoder::Value> _args;
@@ -6806,65 +7708,185 @@ inline TestService::DeprecatedClass::Bound TestService::DeprecatedClass::bind(co
   return Bound(connection);
 }
 
-inline TestService::DocEnum::DocEnum():
-  ::krpc::RemoteObject<DocEnum>("TestService::DocEnum") {}
+inline TestService::DocEnum::DocEnum() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::DocEnum::DocEnum(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<DocEnum>(connection, "TestService::DocEnum", id) {}
+  ::krpc::RemoteObject<DocEnum>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Encoder::Encoder():
-  ::krpc::RemoteObject<Encoder>("TestService::Encoder") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::DocEnum::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "DocEnum", 0u, 0u});
+
+inline TestService::Encoder::Encoder() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Encoder::Encoder(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Encoder>(connection, "TestService::Encoder", id) {}
+  ::krpc::RemoteObject<Encoder>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Event::Event():
-  ::krpc::RemoteObject<Event>("TestService::Event") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Encoder::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Encoder", 0u, 0u});
+
+inline TestService::Event::Event() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Event::Event(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Event>(connection, "TestService::Event", id) {}
+  ::krpc::RemoteObject<Event>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Exception::Exception():
-  ::krpc::RemoteObject<Exception>("TestService::Exception") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Event::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Event", 0u, 0u});
+
+inline TestService::Exception::Exception() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Exception::Exception(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Exception>(connection, "TestService::Exception", id) {}
+  ::krpc::RemoteObject<Exception>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::ExtensionMethods::ExtensionMethods():
-  ::krpc::RemoteObject<ExtensionMethods>("TestService::ExtensionMethods") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Exception::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Exception", 0u, 0u});
+
+inline TestService::ExtensionMethods::ExtensionMethods() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::ExtensionMethods::ExtensionMethods(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<ExtensionMethods>(connection, "TestService::ExtensionMethods", id) {}
+  ::krpc::RemoteObject<ExtensionMethods>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::IConnection::IConnection():
-  ::krpc::RemoteObject<IConnection>("TestService::IConnection") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::ExtensionMethods::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "ExtensionMethods", 0u, 0u});
+
+inline TestService::IConnection::IConnection() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::IConnection::IConnection(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<IConnection>(connection, "TestService::IConnection", id) {}
+  ::krpc::RemoteObject<IConnection>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::IEquatable::IEquatable():
-  ::krpc::RemoteObject<IEquatable>("TestService::IEquatable") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::IConnection::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "IConnection", 0u, 0u});
+
+inline TestService::IEquatable::IEquatable() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::IEquatable::IEquatable(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<IEquatable>(connection, "TestService::IEquatable", id) {}
+  ::krpc::RemoteObject<IEquatable>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::List::List():
-  ::krpc::RemoteObject<List>("TestService::List") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::IEquatable::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "IEquatable", 0u, 0u});
+
+inline TestService::List::List() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::List::List(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<List>(connection, "TestService::List", id) {}
+  ::krpc::RemoteObject<List>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::NamedTuple::NamedTuple():
-  ::krpc::RemoteObject<NamedTuple>("TestService::NamedTuple") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::List::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "List", 0u, 0u});
+
+inline TestService::NamedTuple::NamedTuple() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::NamedTuple::NamedTuple(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<NamedTuple>(connection, "TestService::NamedTuple", id) {}
+  ::krpc::RemoteObject<NamedTuple>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Names::Names():
-  ::krpc::RemoteObject<Names>("TestService::Names") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::NamedTuple::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "NamedTuple", 0u, 0u});
+
+inline TestService::Names::Names() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Names::Names(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Names>(connection, "TestService::Names", id) {}
+  ::krpc::RemoteObject<Names>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Names::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Names", 0u, 0u});
 
 inline ::std::int32_t TestService::Names::bound() {
   ::std::vector<::krpc::encoder::Value> _args;
@@ -7661,17 +8683,41 @@ inline TestService::Names::Bound TestService::Names::bind(const ::krpc::Connecti
   return Bound(connection);
 }
 
-inline TestService::None::None():
-  ::krpc::RemoteObject<None>("TestService::None") {}
+inline TestService::None::None() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::None::None(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<None>(connection, "TestService::None", id) {}
+  ::krpc::RemoteObject<None>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Object::Object():
-  ::krpc::RemoteObject<Object>("TestService::Object") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::None::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "None", 0u, 0u});
+
+inline TestService::Object::Object() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Object::Object(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Object>(connection, "TestService::Object", id) {}
+  ::krpc::RemoteObject<Object>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Object::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Object", 0u, 0u});
 
 inline ::std::string TestService::Object::name() {
   ::std::vector<::krpc::encoder::Value> _args;
@@ -7701,65 +8747,185 @@ inline ::krpc::schema::ProcedureCall TestService::Object::name_call_template() {
   return ::krpc::Connection::build_call("TestService", "Object_get_Name");
 }
 
-inline TestService::Optional::Optional():
-  ::krpc::RemoteObject<Optional>("TestService::Optional") {}
+inline TestService::Optional::Optional() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Optional::Optional(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Optional>(connection, "TestService::Optional", id) {}
+  ::krpc::RemoteObject<Optional>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Override::Override():
-  ::krpc::RemoteObject<Override>("TestService::Override") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Optional::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Optional", 0u, 0u});
+
+inline TestService::Override::Override() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Override::Override(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Override>(connection, "TestService::Override", id) {}
+  ::krpc::RemoteObject<Override>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::RPCException::RPCException():
-  ::krpc::RemoteObject<RPCException>("TestService::RPCException") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Override::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Override", 0u, 0u});
+
+inline TestService::RPCException::RPCException() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::RPCException::RPCException(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<RPCException>(connection, "TestService::RPCException", id) {}
+  ::krpc::RemoteObject<RPCException>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::RemoteObject::RemoteObject():
-  ::krpc::RemoteObject<RemoteObject>("TestService::RemoteObject") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::RPCException::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "RPCException", 0u, 0u});
+
+inline TestService::RemoteObject::RemoteObject() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::RemoteObject::RemoteObject(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<RemoteObject>(connection, "TestService::RemoteObject", id) {}
+  ::krpc::RemoteObject<RemoteObject>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Serializable::Serializable():
-  ::krpc::RemoteObject<Serializable>("TestService::Serializable") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::RemoteObject::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "RemoteObject", 0u, 0u});
+
+inline TestService::Serializable::Serializable() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Serializable::Serializable(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Serializable>(connection, "TestService::Serializable", id) {}
+  ::krpc::RemoteObject<Serializable>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Server::Server():
-  ::krpc::RemoteObject<Server>("TestService::Server") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Serializable::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Serializable", 0u, 0u});
+
+inline TestService::Server::Server() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Server::Server(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Server>(connection, "TestService::Server", id) {}
+  ::krpc::RemoteObject<Server>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Service::Service():
-  ::krpc::RemoteObject<Service>("TestService::Service") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Server::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Server", 0u, 0u});
+
+inline TestService::Service::Service() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Service::Service(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Service>(connection, "TestService::Service", id) {}
+  ::krpc::RemoteObject<Service>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Stream::Stream():
-  ::krpc::RemoteObject<Stream>("TestService::Stream") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Service::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Service", 0u, 0u});
+
+inline TestService::Stream::Stream() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Stream::Stream(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Stream>(connection, "TestService::Stream", id) {}
+  ::krpc::RemoteObject<Stream>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::String::String():
-  ::krpc::RemoteObject<String>("TestService::String") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Stream::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Stream", 0u, 0u});
+
+inline TestService::String::String() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::String::String(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<String>(connection, "TestService::String", id) {}
+  ::krpc::RemoteObject<String>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::TestClass::TestClass():
-  ::krpc::RemoteObject<TestClass>("TestService::TestClass") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::String::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "String", 0u, 0u});
+
+inline TestService::TestClass::TestClass() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::TestClass::TestClass(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<TestClass>(connection, "TestService::TestClass", id) {}
+  ::krpc::RemoteObject<TestClass>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::TestClass::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "TestClass", 0u, 0u});
 
 inline ::std::optional<::krpc::services::TestService::TestClass> TestService::TestClass::echo_nullable_object(::std::optional<::krpc::services::TestService::TestClass> value) {
   ::std::vector<::krpc::encoder::Value> _args;
@@ -8181,29 +9347,95 @@ inline TestService::TestClass::Bound TestService::TestClass::bind(const ::krpc::
   return Bound(connection);
 }
 
-inline TestService::TestServiceConnection::TestServiceConnection():
-  ::krpc::RemoteObject<TestServiceConnection>("TestService::TestServiceConnection") {}
+inline TestService::TestServiceConnection::TestServiceConnection() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::TestServiceConnection::TestServiceConnection(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<TestServiceConnection>(connection, "TestService::TestServiceConnection", id) {}
+  ::krpc::RemoteObject<TestServiceConnection>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::Tuple::Tuple():
-  ::krpc::RemoteObject<Tuple>("TestService::Tuple") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::TestServiceConnection::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "TestServiceConnection", 0u, 0u});
+
+inline TestService::Triangle::Triangle() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+inline TestService::Triangle::Triangle(const ::krpc::Connection& connection, ::std::uint64_t id):
+  krpc::services::TestService::Shape(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Triangle::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Triangle", krpc::services::TestService::Shape::_krpc_service_id, krpc::services::TestService::Shape::_krpc_class_id});
+
+inline TestService::Tuple::Tuple() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::Tuple::Tuple(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Tuple>(connection, "TestService::Tuple", id) {}
+  ::krpc::RemoteObject<Tuple>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::TypeSpecs::TypeSpecs():
-  ::krpc::RemoteObject<TypeSpecs>("TestService::TypeSpecs") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::Tuple::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "Tuple", 0u, 0u});
+
+inline TestService::TypeSpecs::TypeSpecs() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::TypeSpecs::TypeSpecs(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<TypeSpecs>(connection, "TestService::TypeSpecs", id) {}
+  ::krpc::RemoteObject<TypeSpecs>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
-inline TestService::UInt64::UInt64():
-  ::krpc::RemoteObject<UInt64>("TestService::UInt64") {}
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::TypeSpecs::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "TypeSpecs", 0u, 0u});
+
+inline TestService::UInt64::UInt64() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline TestService::UInt64::UInt64(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<UInt64>(connection, "TestService::UInt64", id) {}
+  ::krpc::RemoteObject<UInt64>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool TestService::UInt64::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"TestService", "UInt64", 0u, 0u});
 }  // namespace services
 
 }  // namespace krpc

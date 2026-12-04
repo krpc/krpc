@@ -325,6 +325,8 @@ const MESSAGES: ReadonlyMap<TypeCode, DescMessage> = new Map<TypeCode, DescMessa
 /** The types the services of a server define, and the types built from them. */
 export class Types {
   readonly #classes = new Set<string>();
+  // The base of each class, by qualified name. A base that no service defines is left out
+  readonly #bases = new Map<string, string>();
   readonly #enumerations = new Map<string, Enumeration>();
   readonly #structs = new Map<string, Struct | null>();
   readonly #structDefinitions = new Map<string, Service["structs"][number]>();
@@ -355,6 +357,44 @@ export class Types {
         this.#structDefinitions.set(key, x);
       }
     }
+    for (const service of services) {
+      for (const x of service.classes) {
+        if (this.#classes.has(x.base)) {
+          this.#bases.set(`${service.name}.${x.name}`, x.base);
+        }
+      }
+    }
+    for (const name of this.#bases.keys()) {
+      const seen = new Set([name]);
+      for (let x = this.#bases.get(name); x !== undefined; x = this.#bases.get(x)) {
+        if (seen.has(x)) {
+          throw new MalformedDefinitionsError(`Class ${name} derives from itself`);
+        }
+        seen.add(x);
+      }
+    }
+  }
+
+  /** The base of a class, given by its qualified name, or undefined for none. */
+  base(name: string): string | undefined {
+    return this.#bases.get(name);
+  }
+
+  /** The bases of a class, given by its qualified name, nearest first. */
+  *ancestors(name: string): Generator<string> {
+    for (let x = this.#bases.get(name); x !== undefined; x = this.#bases.get(x)) {
+      yield x;
+    }
+  }
+
+  /** The classes the services define that have a base, by qualified name. */
+  derivedClasses(): IterableIterator<string> {
+    return this.#bases.keys();
+  }
+
+  /** Whether a class is a class, given by its qualified name, or derives from it. */
+  derives(name: string, base: string): boolean {
+    return name === base || [...this.ancestors(name)].includes(base);
   }
 
   /** The type for a protobuf type. Throws an UnknownTypeError for a type the client cannot

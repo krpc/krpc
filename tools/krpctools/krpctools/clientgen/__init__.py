@@ -20,7 +20,7 @@ from .dispatch import (
     JavaDispatchGenerator,
 )
 from .docparser import DocumentationMarkupWarning
-from .java import JavaGenerator
+from .java import JAVA_CLASS_INDEX, JavaGenerator, java_class_index
 from .js import JsGenerator
 from .python import PythonGenerator
 
@@ -78,7 +78,11 @@ def _includes(arguments):
 def main():
     prog = "krpc-clientgen"
     # The dispatch generators are for the conformance testees in the kRPC repository
-    languages = ", ".join(sorted(x for x in GENERATORS if not x.endswith("-dispatch")))
+    languages = ", ".join(
+        sorted(
+            [x for x in GENERATORS if not x.endswith("-dispatch")] + [JAVA_CLASS_INDEX]
+        )
+    )
     parser = argparse.ArgumentParser(
         prog=prog, description="Generate client source code for kRPC services."
     )
@@ -91,7 +95,11 @@ def main():
     parser.add_argument(
         "language", help="Language to generate (%s) or path to generator" % languages
     )
-    parser.add_argument("service", help="Name of service to generate")
+    parser.add_argument(
+        "service",
+        help="Name of service to generate. For %s, the services a jar holds, "
+        "separated by commas" % JAVA_CLASS_INDEX,
+    )
     parser.add_argument(
         "input",
         nargs="+",
@@ -187,8 +195,18 @@ def main():
         # Check loaded definitions
         if not defs.keys():
             raise RuntimeError("No services found in input.")
-        if args.service not in defs.keys():
-            raise RuntimeError("Service '%s' not found in input." % args.service)
+        # The class index lists several services, separated by commas
+        services = (
+            args.service.split(",")
+            if args.language == JAVA_CLASS_INDEX
+            else [args.service]
+        )
+        for service in services:
+            if service not in defs.keys():
+                raise RuntimeError("Service '%s' not found in input." % service)
+        if args.language == JAVA_CLASS_INDEX:
+            _write_output(java_class_index(services), args.output)
+            return 0
 
         # Get generator and template
         if args.language in GENERATORS:
@@ -208,16 +226,22 @@ def main():
         g = generator(macro_template, args.service, Definitions(defs), includes)
         if args.client_module:
             g.client_module = args.client_module
-        if args.output:
-            g.generate_file(args.output)
-        else:
-            print(g.generate())
+        _write_output(g.generate(), args.output, end="\n")
 
     except RuntimeError as ex:
         sys.stderr.write("Error: %s\n" % str(ex))
         return 1
 
     return 0
+
+
+def _write_output(text, output, end=""):
+    """Write the generated text to the output file, or to stdout followed by end"""
+    if output:
+        with builtins.open(output, "w", encoding="utf-8") as fp:
+            fp.write(text)
+    else:
+        sys.stdout.write(text + end)
 
 
 def load_generator(path):

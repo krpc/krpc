@@ -9,12 +9,13 @@ export {
   type ServerErrorDetails,
   StreamError,
 } from "./errors.js";
-export { getObjectId, RemoteObject, RemoteService } from "./objects.js";
+export { type DerivedObject, getObjectId, RemoteObject, RemoteService } from "./objects.js";
 export type * as schema from "./schema/krpc_pb.js";
 export type {
   ArgumentOf,
   ArgumentsOf,
   ClientTypes,
+  DerivedServerObject,
   OnClient,
   OnServer,
   ServerFunction,

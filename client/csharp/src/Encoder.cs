@@ -139,7 +139,7 @@ namespace KRPC.Client
             case TypeKind.Bytes:
                 return value => EncodeBytes ((byte[])value);
             case TypeKind.Class:
-                return value => Varint (RemoteObject.GetObjectId ((RemoteObject)value));
+                return value => ObjectMessage (RemoteObject.GetObjectId ((RemoteObject)value));
             case TypeKind.Struct:
             case TypeKind.Tuple:
                 return value => EncodeTuple (value, info, spec);
@@ -207,6 +207,13 @@ namespace KRPC.Client
         {
             var buffer = new byte [VarintSize];
             return ByteString.CopyFrom (buffer, 0, WriteVarint (value, buffer, 0));
+        }
+
+        // An object as an Object message. A client sends the id alone, as the server knows the
+        // class of each object it holds
+        static ByteString ObjectMessage (ulong id)
+        {
+            return new Schema.KRPC.Object { Id = id }.ToByteString ();
         }
 
         static int WriteVarint (ulong value, byte[] buffer, int offset)

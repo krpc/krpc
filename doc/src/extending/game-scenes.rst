@@ -11,7 +11,7 @@ controlled by the following enumeration:
 
    .. cs:enumerator:: Inherit
 
-      Inherit the game scene from the containing service or class. This is the default.
+      Inherit the game scene from the class hierarchy and the services. This is the default.
 
    .. cs:enumerator:: All
 
@@ -62,22 +62,21 @@ controlled by the following enumeration:
       The administration facility, open within the space center scene.
 
 The special enumeration value :cs:value:`KRPC.Service.GameScene.Inherit` can be used to inherit
-the game scene setting from the containing service or class. Game scene inheritance works as
-follows:
+the game scene setting. Game scene inheritance works as follows:
 
-* A service set to :cs:value:`KRPC.Service.GameScene.Inherit` will be available in all game
-  scenes. This is equivalent to setting it to :cs:value:`KRPC.Service.GameScene.All`.
+* The procedures of a service set to :cs:value:`KRPC.Service.GameScene.Inherit` will be available
+  in all game scenes. This is the default. Its classes take their game scenes from the classes and
+  services further up the hierarchy, so they can differ from those of a service set to
+  :cs:value:`KRPC.Service.GameScene.All`.
 
 * A service procedure or property set to :cs:value:`KRPC.Service.GameScene.Inherit` will be
   available in the same game scenes as the containing service.
 
-* A class set to :cs:value:`KRPC.Service.GameScene.Inherit` will be available in the same game
-  scenes as the containing service.
-
 * A class method or property set to :cs:value:`KRPC.Service.GameScene.Inherit` will be available
-  in the same game scenes as the containing class. If the containing class is set to
-  :cs:value:`KRPC.Service.GameScene.Inherit` the class method or property will be available in
-  the same game scenes as the containing service.
+  in the game scenes of the class of the object it is called on. A class set to
+  :cs:value:`KRPC.Service.GameScene.Inherit` takes them from its base classes and services.
+
+:ref:`service-api-availability` gives the full order, which the required mods share.
 
 **Examples**
 

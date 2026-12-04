@@ -28,7 +28,7 @@ typedef struct {
 /* The most room the size a message is prefixed with can need in front of it */
 #define KRPC_SIZE_PREFIX_MAX 5
 
-#define KRPC_PROTOCOL_VERSION 2
+#define KRPC_PROTOCOL_VERSION 3
 
 /* Session state is held in file statics, as a connection handle carries no state of its own.
    krpc_connect resets it, so the client supports one open connection at a time. */

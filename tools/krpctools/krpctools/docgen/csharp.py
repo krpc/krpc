@@ -173,22 +173,19 @@ class CsharpDomain(Domain[CsharpLanguage]):
             )
         return self.language.parse_default_value(value, typ)
 
+    def role(self, obj):
+        """The role of a cross-reference to a member or type"""
+        if isinstance(obj, (Property, ClassProperty, StructField)):
+            return "prop"
+        if isinstance(obj, EnumerationValue):
+            return "value"
+        if isinstance(obj, (Procedure, ClassMethod, ClassStaticMethod)):
+            return "meth"
+        if isinstance(obj, (Class, Enumeration, Struct, ExceptionNode)):
+            return "type"
+        raise RuntimeError(str(obj))
+
     def see(self, obj):
-        # A service is documented as a class in its own namespace
-        if isinstance(obj, Service):
-            return ":type:`%s <%s.%s>`" % (obj.name, obj.name, obj.name)
-        if isinstance(obj, (Property, ClassProperty)):
-            prefix = "prop"
-        elif isinstance(obj, EnumerationValue):
-            prefix = "value"
-        elif isinstance(obj, StructField):
-            prefix = "prop"
-        elif isinstance(obj, (Procedure, ClassMethod, ClassStaticMethod)):
-            prefix = "meth"
-        elif isinstance(obj, (Class, Enumeration, Struct, ExceptionNode)):
-            prefix = "type"
-        else:
-            raise RuntimeError(str(obj))
         if isinstance(obj, (Procedure, Property)):
             # Service members are documented on the service class, so their
             # reference target is Service.Service.Member. Sphinx resolves it
@@ -197,12 +194,16 @@ class CsharpDomain(Domain[CsharpLanguage]):
             # other services' pages resolve too.
             service = obj.fullname.split(".")[0]
             return ":%s:`%s <%s.%s>`" % (
-                prefix,
+                self.role(obj),
                 self.ref(obj),
                 service,
                 self.ref(obj),
             )
-        return ":%s:`%s`" % (prefix, self.ref(obj))
+        return super().see(obj)
+
+    def see_service(self, service):
+        # A service is documented as a class in its own namespace
+        return ":type:`%s <%s.%s>`" % (service.name, service.name, service.name)
 
     def member_name(self, obj):
         """The name of a member in the generated code, escaped as a keyword or a member of the

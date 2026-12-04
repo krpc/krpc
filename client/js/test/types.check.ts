@@ -75,7 +75,22 @@ export async function check(
     },
     { obj },
   );
+
+  // An object of a class derived from a base class passes as its base, and not the reverse
+  const circle = await s.createCircle("round", 1);
+  const shape: TestService.Shape = circle;
+  await s.describeShape(circle);
+  // @ts-expect-error a shape is not a circle
+  const notCircle: TestService.Circle = shape;
+  // @ts-expect-error a circle is not a test object
+  const notObject: TestService.TestClass = circle;
+  // A circle has the members of its base class, in the client and in a compiled function
+  const name: string = await circle.getName();
+  const radius: number = await conn.run(({ circle }) => circle.radius + circle.name.length, {
+    circle,
+  });
   // A class named as an export of the package, such as Connection, is the service's own
   const named: TestService.Connection = {} as OnClient<TestService.Server.Connection>;
   void [doubled, echoed, text, value, above, values, counts, empty, objects, named];
+  void [shape, notCircle, notObject, name, radius];
 }

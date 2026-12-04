@@ -341,7 +341,8 @@ namespace KRPC.Client.Services.{{ service_name }}
 {% endif %}
 {% if cls.deprecated %}    [global::System.Obsolete{% if cls.deprecated_reason %} ("{{ cls.deprecated_reason | string_literal }}"){% endif %}]
 {% endif %}
-    public class {{ class_name }} : global::KRPC.Client.RemoteObject
+    [global::KRPC.Client.Attributes.KRPCClass ("{{ service_name }}", "{{ cls.remote_name }}", {{ service_id }}u, {{ cls.id }}u)]
+    public class {{ class_name }} : {{ cls.base_spec }}
     {
         /// <summary>
         /// Construct an instance of this remote object. Should not be called directly. This interface is intended for internal decoding.
@@ -390,7 +391,7 @@ namespace KRPC.Client.Services.{{ service_name }}
         /// </summary>
         /// <param name="connection">The connection the methods are called on.</param>
         /// <returns>The bound methods.</returns>
-        public static Bound Bind (global::KRPC.Client.IConnection connection)
+        public static {{ 'new ' if cls.hides_bind else '' }}Bound Bind (global::KRPC.Client.IConnection connection)
         {
             if (connection == null)
                 throw new global::System.ArgumentNullException (nameof (connection));
@@ -400,7 +401,7 @@ namespace KRPC.Client.Services.{{ service_name }}
         /// <summary>
         /// The static methods of <see cref="{{ class_name }}" />, bound to a connection.
         /// </summary>
-        public sealed class Bound
+        public {{ 'new ' if cls.hides_bind else '' }}sealed class Bound
         {
             readonly global::KRPC.Client.IConnection connection;
 

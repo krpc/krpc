@@ -457,7 +457,7 @@ def test_handshake_status(client, server):
     expected = KRPC.Tuple.FromString(raw.call(server, "KRPC", "GetStatus").value)
     size, start = _DecodeVarint(expected.items[0], 0)
     assert status.fields[0] == expected.items[0][start : start + size].decode("utf-8")
-    assert status.fields[1] == 2
+    assert status.fields[1] == PROTOCOL_VERSION
 
 
 def test_handshake_version(client, scripted_server):
@@ -472,13 +472,13 @@ def test_handshake_version(client, scripted_server):
     client.connect(scripted.endpoint())
     client.close()
     scripted.join()
-    assert requests[0].protocol_version == 2
+    assert requests[0].protocol_version == PROTOCOL_VERSION
 
 
-@pytest.mark.parametrize("version", [0, 3])
+@pytest.mark.parametrize("version", [0, 2, 4])
 def test_handshake_wrong_version(client, scripted_server, version):
     """A ``connection_response`` with the status ``OK`` and a ``protocol_version`` other
-    than 2 raises the connection error."""
+    than 3 raises the connection error."""
 
     answered = threading.Event()
 

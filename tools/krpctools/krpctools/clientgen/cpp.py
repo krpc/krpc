@@ -52,6 +52,11 @@ class CppGenerator(Generator[CppLanguage]):
         return name + "::" + member + "()"
 
     def parse_context(self, context):
+        # Derive each class from its base, defined before it, leaving each inherited member
+        # to the base class
+        self.derive_class_bases(context, self.language.qualified_class, None)
+        context["classes"] = self.ordered_classes(context["classes"], self.service_name)
+
         for info in context["procedures"].values():
             info["return_set_client"] = self.parse_set_client(info["procedure"])
 
@@ -158,20 +163,20 @@ class CppGenerator(Generator[CppLanguage]):
         self.escape_type_names(context)
         return context
 
-    @staticmethod
-    def name_helpers(context):
-        """Name the helpers beside each member, apart from the other members of its scope"""
-        scopes = [[context["procedures"], context["properties"]]]
-        for class_info in context["classes"].values():
+    def name_helpers(self, context):
+        """Name the helpers beside each member, apart from the other members of its scope, as
+        helper_scope gives it for a class"""
+        kinds = ("methods", "static_methods", "properties")
+        scopes = [([context["procedures"], context["properties"]], set())]
+        for class_name, class_info in context["classes"].items():
             scopes.append(
-                [
-                    class_info["methods"],
-                    class_info["static_methods"],
-                    class_info["properties"],
-                ]
+                (
+                    [class_info[kind] for kind in kinds],
+                    self.helper_scope(self._service, class_name),
+                )
             )
-        for scope in scopes:
-            members = set(name for kind in scope for name in kind)
+        for scope, others in scopes:
+            members = set(name for kind in scope for name in kind) | others
             for kind in scope:
                 for name, info in kind.items():
                     info["helpers"] = helper_names(name, members)

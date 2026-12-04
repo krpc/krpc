@@ -26,7 +26,6 @@ from .nodes import (
     ExceptionNode,
     Procedure,
     Property,
-    Service,
     Struct,
     StructField,
 )
@@ -199,26 +198,20 @@ class CnanoDomain(Domain[CnanoLanguage]):
             ref += "_t"
         return ref
 
-    def see(self, obj):
+    def role(self, obj):
+        """The role of a cross-reference to a member or type"""
+        if isinstance(
+            obj, (Property, ClassProperty, Procedure, ClassMethod, ClassStaticMethod)
+        ):
+            return "func"
+        if isinstance(obj, (Class, Enumeration, Struct)):
+            return "type"
+        if isinstance(obj, (EnumerationValue, ExceptionNode)):
+            return "macro"
+        if isinstance(obj, StructField):
+            return "member"
+        raise RuntimeError(str(obj))
+
+    def see_service(self, service):
         # A service has no C type, and its page no target to link to
-        if isinstance(obj, Service):
-            return obj.name
-        if isinstance(obj, (Property, ClassProperty)):
-            prefix = "func"
-        elif isinstance(obj, (Procedure, ClassMethod, ClassStaticMethod)):
-            prefix = "func"
-        elif isinstance(obj, Class):
-            prefix = "type"
-        elif isinstance(obj, Enumeration):
-            prefix = "type"
-        elif isinstance(obj, Struct):
-            prefix = "type"
-        elif isinstance(obj, EnumerationValue):
-            prefix = "macro"
-        elif isinstance(obj, StructField):
-            prefix = "member"
-        elif isinstance(obj, ExceptionNode):
-            prefix = "macro"
-        else:
-            raise RuntimeError(str(obj))
-        return ":%s:`%s`" % (prefix, self.ref(obj))
+        return service.name

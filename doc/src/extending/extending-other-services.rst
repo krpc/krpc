@@ -40,17 +40,18 @@ An extension member must satisfy the following criteria:
   with a fixed set of fields, and cannot be extended.
 
 * The name of the member must be a valid :ref:`kRPC identifier <service-api-identifiers>`, and must
-  not clash with a member the class already has, or with another extension member. The getter and
-  the setter of an extension property must be declared in the same class. A member that clashes is
-  left out, as :ref:`service-api-errors` describes.
+  not clash with a member the class already has, or with another extension member. This includes
+  the members of the class's base classes and derived classes. The getter and the setter of an
+  extension property must be declared in the same class. A member that clashes is left out, as
+  :ref:`service-api-errors` describes.
 
 * The parameter types and return type must be :ref:`types that kRPC can serialize
   <service-api-serializable-types>`, and may name types from any service.
 
 Deprecation and the ``Nullable`` parameter of the attribute work as they do for a member declared
 in the class. A setter's value is an ordinary parameter, so mark it nullable with
-:cs:attr:`KRPCNullable`. The ``GameScene`` parameter defaults to the game scenes of the class
-being extended.
+:cs:attr:`KRPCNullable`. The game scenes and required mods of an extension member are found as
+:ref:`service-api-availability` describes.
 
 Exposing a Part Module as a Class
 ---------------------------------

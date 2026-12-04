@@ -13,6 +13,15 @@ public class ServiceA extends krpc.client.RemoteService {
         super(connection);
     }
 
+    /**
+     * The classes of the service, by the ids the server names the class of an object with.
+     */
+    public static final class Classes implements krpc.client.ClassIndex {
+        @java.lang.Override
+        public void addClasses(java.util.Map<java.lang.Long, java.lang.String> classes) {
+        }
+    }
+
     private void addExceptionTypes(krpc.client.Connection connection) {
     }
 

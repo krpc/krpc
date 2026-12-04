@@ -1,11 +1,13 @@
 import unittest
+import warnings
 from typing import Any, NamedTuple
+from unittest import mock
 
 import krpc.schema.KRPC_pb2 as KRPC
+from krpc.connection import Connection
 from krpc.declarations import Lookup, connection_lookup, register, registered
-from krpc.definitions import register_all
 from krpc.error import ServerError
-from krpc.service import create_service, service_definitions
+from krpc.service import load_services
 from krpc.types import RemoteEnum, Types
 
 
@@ -17,6 +19,12 @@ class FakeConnection:
 
     def __init__(self) -> None:
         self._types = Types()
+
+    def _invoke(self, *args: object) -> object:
+        raise NotImplementedError
+
+    def _build_call(self, *args: object) -> object:
+        raise NotImplementedError
 
 
 # The classes of a generated module for the service Generated
@@ -66,22 +74,137 @@ def generated_service(
     return service
 
 
+def add_class(service: KRPC.Service, name: str, base: str = "") -> None:
+    """Add a class with a Name property and a Describe method to a service"""
+    cls = service.classes.add()
+    cls.name = name
+    cls.base = base
+    this = KRPC.Type(code=KRPC.Type.CLASS, service=service.name, name=name)
+    getter = service.procedures.add()
+    getter.name = name + "_get_Name"
+    getter.parameters.add(name="this", type=this)
+    getter.return_type.code = KRPC.Type.STRING
+    method = service.procedures.add()
+    method.name = name + "_Describe"
+    method.parameters.add(name="this", type=this)
+    method.return_type.code = KRPC.Type.STRING
+
+
 def create_services(
     services: list[KRPC.Service], lookup: Lookup = registered
 ) -> FakeConnection:
     connection = FakeConnection()
-    definitions = [
-        definition
-        for service in services
-        for definition in service_definitions(service, lookup)
-    ]
-    register_all(connection._types, definitions)
-    for service in services:
-        setattr(connection, service.name, create_service(connection, service))  # pyright: ignore[reportArgumentType]
+    for service, created in load_services(connection, services, lookup):  # pyright: ignore[reportArgumentType]
+        setattr(connection, service.name, created)
     return connection
 
 
 class TestServiceDefinitions(unittest.TestCase):
+    def test_derived_class(self) -> None:
+        # The derived class is listed first, and its base is in another service
+        derived = KRPC.Service(name="ServiceA")
+        add_class(derived, "Circle", "ServiceB.Shape")
+        base = KRPC.Service(name="ServiceB")
+        add_class(base, "Shape")
+        connection = create_services([derived, base])
+        circle = connection._types.class_type("ServiceA", "Circle").python_type
+        shape = connection._types.class_type("ServiceB", "Shape").python_type
+        self.assertTrue(issubclass(circle, shape))
+        # The inherited members are those of the base class
+        self.assertNotIn("name", vars(circle))
+        self.assertNotIn("describe", vars(circle))
+        self.assertIs(shape.name, circle.name)
+        self.assertIs(shape.describe, circle.describe)
+
+    def test_member_a_deprecated_class_inherits(self) -> None:
+        # Shape <- Circle (deprecated) <- Ring, with Ring not deprecated, and
+        # Circle <- Oval (deprecated) <- Ellipse, with Ellipse not deprecated
+        service = KRPC.Service(name="ServiceA")
+        add_class(service, "Shape")
+        add_class(service, "Circle", "ServiceA.Shape")
+        add_class(service, "Ring", "ServiceA.Circle")
+        add_class(service, "Oval", "ServiceA.Circle")
+        add_class(service, "Ellipse", "ServiceA.Oval")
+        service.classes[1].deprecated = True
+        service.classes[1].deprecated_reason = "Use Shape"
+        service.classes[3].deprecated = True
+        service.classes[3].deprecated_reason = "Use Ellipse"
+        for index, cls in enumerate(service.classes):
+            cls.id = index + 1
+        with mock.patch.object(FakeConnection, "_invoke", return_value="value"):
+            connection = create_services([service])
+
+        def warnings_of(name: str) -> list[str]:
+            python_type = connection._types.class_type("ServiceA", name).python_type
+            obj = python_type(connection, 1)
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                obj.describe()
+                _ = obj.name
+            # A call template names the member through the class, which warns alike
+            with warnings.catch_warnings(record=True) as templates:
+                warnings.simplefilter("always")
+                Connection.get_call_template(python_type.describe)
+                Connection.get_call_template(getattr, python_type, "name")
+            self.assertEqual(
+                [str(x.message) for x in caught], [str(x.message) for x in templates]
+            )
+            return [str(x.message) for x in caught]
+
+        self.assertEqual(
+            [
+                "ServiceA.Circle.describe is deprecated: Use Shape",
+                "ServiceA.Circle.name is deprecated: Use Shape",
+            ],
+            warnings_of("Circle"),
+        )
+        self.assertEqual([], warnings_of("Ring"))
+        self.assertEqual([], warnings_of("Shape"))
+        self.assertEqual(
+            [
+                "ServiceA.Oval.describe is deprecated: Use Ellipse",
+                "ServiceA.Oval.name is deprecated: Use Ellipse",
+            ],
+            warnings_of("Oval"),
+        )
+        self.assertEqual([], warnings_of("Ellipse"))
+
+    def test_call_of_a_deprecated_member_a_deprecated_class_inherits(self) -> None:
+        # Shape <- Circle (deprecated), with Shape's Describe deprecated too
+        service = KRPC.Service(name="ServiceA")
+        add_class(service, "Shape")
+        add_class(service, "Circle", "ServiceA.Shape")
+        service.classes[1].deprecated = True
+        service.classes[1].deprecated_reason = "Use Shape"
+        describe = next(x for x in service.procedures if x.name == "Shape_Describe")
+        describe.deprecated = True
+        describe.deprecated_reason = "Use Name"
+        for index, cls in enumerate(service.classes):
+            cls.id = index + 1
+        with (
+            mock.patch.object(FakeConnection, "_invoke", return_value="value"),
+            mock.patch.object(FakeConnection, "_build_call", return_value="call"),
+        ):
+            connection = create_services([service])
+            circle = connection._types.class_type("ServiceA", "Circle").python_type
+            self.assertEqual("describe", circle.describe.__name__)
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                call = Connection.get_call(circle(connection, 1).describe)
+        self.assertEqual("call", call)
+        self.assertEqual(
+            ["ServiceA.Circle.describe is deprecated: Use Shape"],
+            [str(x.message) for x in caught],
+        )
+
+    def test_unknown_base_class(self) -> None:
+        service = KRPC.Service(name="ServiceA")
+        add_class(service, "Circle", "MissingService.Shape")
+        connection = create_services([service])
+        circle = connection._types.class_type("ServiceA", "Circle").python_type
+        self.assertIn("name", vars(circle))
+        self.assertIn("describe", vars(circle))
+
     def test_matching_definitions_use_the_generated_classes(self) -> None:
         connection = create_services(
             [generated_service({"Slow": 0, "Fast": 1}, ["Value"])]

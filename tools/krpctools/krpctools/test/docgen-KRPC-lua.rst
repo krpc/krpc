@@ -323,7 +323,10 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
       .. note::
 
-         A tuple or collection is cast element by element.
+         A tuple or collection is cast element by element, and each object in it to its own
+         class or a base class. A single object cast to a class derived from its class throws
+         an exception when the function runs, unless it is an object of that class or of a class
+         derived from it.
 
    .. staticmethod:: clear(collection: KRPC.Expression): KRPC.Expression
 
@@ -796,6 +799,18 @@ Main kRPC service, used by clients to interact with basic server functionality.
       :param function: The function to call.
       :param args: The arguments to call the function with.
       :returns: A function call.
+
+   .. staticmethod:: is_instance(value: KRPC.Expression, type: KRPC.Type): KRPC.Expression
+
+      Whether a value is an object of a class, or of a class derived from it.
+
+      :param value: The value.
+      :param type: The class.
+
+      .. note::
+
+         A null value is not. Throws an exception if the value is not an object, or if no object
+         of its class can be an object of the given class.
 
    .. staticmethod:: is_null(value: KRPC.Expression): KRPC.Expression
 

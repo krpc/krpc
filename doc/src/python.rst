@@ -463,6 +463,19 @@ Operators
   and the ordering comparisons take numbers only.
 * ``==``, ``!=`` and ``in`` take values of the same kind. Numbers of different types widen to a
   common type.
+* An object passes where its base class is expected. ``isinstance(obj, cls)`` tests an object's
+  class on the server, and ``cls`` can be a tuple of classes.
+* ``isinstance`` with a single class narrows ``obj`` to that class where the test is true, as a
+  type checker does: in the branch of an ``if``, ``elif`` or ``while``, a conditional
+  expression, and the later operands of ``and``. ``not`` and ``or`` narrow where the test is
+  false. A tuple of classes tests the class without narrowing.
+* A name the test or the branch assigns is not narrowed, and an early ``return`` or ``assert``
+  does not narrow the code after it.
+* ``typing.cast(Circle, shape)`` casts explicitly, and fails when the function runs if the object
+  is not of that class.
+* ``isinstance`` of a captured object is tested on the server too. A captured object of an
+  unrelated class gives ``False``. Any other value of an unrelated class raises
+  :class:`krpc.error.CompilationError`.
 
 A function combines and tests the values of a :ref:`flags enumeration <python-client-flags>`
 with ``|``, ``&``, ``^``, ``~`` and ``in``:
@@ -499,10 +512,10 @@ Builtin Functions and Methods
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 * The builtin functions ``len``, ``sum``, ``any``, ``all``, ``reversed``, ``abs``, ``round``,
-  ``int``, ``float``, ``str``, ``range``, ``enumerate`` and ``zip`` of two collections compile
-  to server side operations. ``sorted``, ``min`` and ``max`` take an optional ``key`` lambda.
-  ``min`` and ``max`` take a collection or several values, which are numbers unless a ``key`` is
-  given. ``sorted`` also orders strings and tuples.
+  ``int``, ``float``, ``str``, ``range``, ``enumerate``, ``isinstance`` and ``zip`` of two
+  collections compile to server side operations. ``sorted``, ``min`` and ``max`` take an
+  optional ``key`` lambda. ``min`` and ``max`` take a collection or several values, which are
+  numbers unless a ``key`` is given. ``sorted`` also orders strings and tuples.
 * The string methods ``upper``, ``lower``, ``strip``, ``lstrip``, ``rstrip``, ``replace``,
   ``split``, ``find``, ``startswith``, ``endswith`` and ``join`` compile to server side
   operations. ``strip``, ``lstrip`` and ``rstrip`` take no argument, and ``split`` takes a

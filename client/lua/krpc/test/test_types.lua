@@ -1,6 +1,7 @@
 local luaunit = require 'luaunit'
 local class = require 'pl.class'
 local Types = require 'krpc.types'
+local Service = require 'krpc.service'
 
 local TestTypes = class()
 
@@ -66,6 +67,67 @@ function TestTypes:test_none()
   luaunit.assertTrue(Types.none ~= 'foo')
   luaunit.assertTrue(Types.none ~= {'foo'})
   luaunit.assertTrue(Types.none ~= class()())
+end
+
+function TestTypes:test_class_that_derives_from_itself()
+  local services = {
+    { name = 'ServiceA', procedures = {}, classes = {
+      { name = 'Shape', base = 'ServiceA.Circle' },
+      { name = 'Circle', base = 'ServiceA.Shape' },
+    } },
+  }
+  local ok, err = pcall(Service.class_hierarchy, services)
+  luaunit.assertFalse(ok)
+  luaunit.assertStrContains(err, 'derives from itself')
+end
+
+-- Shape <- Circle (deprecated) <- Ring, with Ring not deprecated, and Circle <- Oval
+-- (deprecated) <- Ellipse, with Ellipse not deprecated
+local function deprecated_hierarchy()
+  local classes, procedures = {}, {}
+  local function add(id, name, base, reason)
+    classes[#classes + 1] = {
+      id = id, name = name, base = base, deprecated = reason ~= nil, deprecated_reason = reason
+    }
+    procedures[#procedures + 1] = {
+      name = name .. '_Describe',
+      parameters = {{
+        name = 'this', type = {code = Types.CLASS, service = 'ServiceA', name = name, types = {}}
+      }},
+      return_type = {code = Types.STRING, service = '', name = '', types = {}},
+    }
+  end
+  add(1, 'Shape', '')
+  add(2, 'Circle', 'ServiceA.Shape', 'Use Shape')
+  add(3, 'Ring', 'ServiceA.Circle')
+  add(4, 'Oval', 'ServiceA.Circle', 'Use Ellipse')
+  add(5, 'Ellipse', 'ServiceA.Oval')
+  local svc = {
+    id = 1, name = 'ServiceA', classes = classes, procedures = procedures,
+    enumerations = {}, structs = {}, exceptions = {},
+  }
+  local connection = {_types = Types(), _procedure_parameters = {}}
+  connection._invoke = function() return 'value' end
+  Service.create_services(connection, {svc})
+  return connection._types
+end
+
+function TestTypes:test_member_a_deprecated_class_inherits()
+  local warn = Types.warn
+  -- Each class gets a connection of its own, as a message warns once per connection
+  local function warnings_of(name)
+    local types = deprecated_hierarchy()
+    local caught = {}
+    Types.warn = function(message) caught[#caught + 1] = message end
+    types:class_type('ServiceA', name).lua_type(1):describe()
+    Types.warn = warn
+    return caught
+  end
+  luaunit.assertEquals(warnings_of('Circle'), {'ServiceA.Circle.describe is deprecated: Use Shape'})
+  luaunit.assertEquals(warnings_of('Ring'), {})
+  luaunit.assertEquals(warnings_of('Shape'), {})
+  luaunit.assertEquals(warnings_of('Oval'), {'ServiceA.Oval.describe is deprecated: Use Ellipse'})
+  luaunit.assertEquals(warnings_of('Ellipse'), {})
 end
 
 return TestTypes

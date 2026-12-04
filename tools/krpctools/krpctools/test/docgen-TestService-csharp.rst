@@ -144,6 +144,17 @@
 
       :Game Scenes: All
 
+   .. function:: Circle CreateCircle(string name, double radius)
+
+      A new circle.
+
+      :parameters:
+
+
+
+
+      :Game Scenes: All
+
    .. function:: DeprecatedClass CreateDeprecatedClass()
 
       .. warning:: Deprecated. Use :meth:`TestService.CreateTestObject <TestService.TestService.CreateTestObject>` instead.
@@ -167,6 +178,16 @@
    .. function:: TestClass CreateTestObject(string value)
 
 
+
+      :parameters:
+
+
+
+      :Game Scenes: All
+
+   .. function:: Triangle CreateTriangle(string name)
+
+      A new triangle.
 
       :parameters:
 
@@ -211,6 +232,16 @@
       .. warning:: Deprecated. Use :type:`TestStruct` instead.
 
       Procedure returning a deprecated struct documentation string.
+
+
+      :Game Scenes: All
+
+   .. function:: string DescribeShape(Shape shape)
+
+      The description of a shape.
+
+      :parameters:
+
 
 
       :Game Scenes: All
@@ -453,6 +484,26 @@
    .. function:: ulong? EchoNullableULong(ulong? value)
 
 
+
+      :parameters:
+
+
+
+      :Game Scenes: All
+
+   .. function:: Shape EchoShape(Shape shape)
+
+      Returns the shape it is given, as a shape.
+
+      :parameters:
+
+
+
+      :Game Scenes: All
+
+   .. function:: System.Collections.Generic.IList<Shape> EchoShapes(System.Collections.Generic.IList<Shape> shapes)
+
+      Returns the shapes it is given, as shapes.
 
       :parameters:
 
@@ -1263,6 +1314,52 @@
 
 
 
+.. class:: Circle
+
+   A class derived from :type:`Shape`.
+
+   | Base class: :type:`Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Shape`: :meth:`AreaStream <Shape.AreaStream>`, :meth:`Describe <Shape.Describe>`, :prop:`Name <Shape.Name>`
+
+   .. function:: double Area()
+
+      The area of the circle, whose C++ stream helper is named apart from the method of
+      the base class.
+
+
+      :Game Scenes: All
+
+   .. function:: string DescribeStream()
+
+      The description of the circle, named as the C++ stream helper of the method of
+      the base class, which is named apart from it.
+
+
+      :Game Scenes: All
+
+   .. property:: double Radius { get; set; }
+
+      The radius of the circle.
+
+      :Game Scenes: All
+
+   .. function:: static Circle Unit(IConnection connection, string name)
+
+      A new circle with a radius of one.
+
+      :parameters:
+
+       * **name** -- The name of the circle.
+
+      :Game Scenes: All
+
+
+
 .. class:: ClassBase
 
    A class named ClassBase.
@@ -1648,6 +1745,44 @@
 
 
 
+.. class:: Shape
+
+   A base class, for the inheritance requirements.
+
+   | Derived classes: :type:`Circle`, :type:`Triangle`
+
+   .. function:: double AreaStream()
+
+      A method named after the C++ stream helper of :meth:`Circle.Area`.
+
+
+      :Game Scenes: All
+
+   .. function:: string Describe()
+
+      A description of the shape.
+
+
+      :Game Scenes: All
+
+   .. function:: static string KindOf(IConnection connection, Shape shape)
+
+      The kind of a shape.
+
+      :parameters:
+
+       * **shape** -- The shape.
+
+      :Game Scenes: All
+
+   .. property:: string Name { get; set; }
+
+      The name of the shape.
+
+      :Game Scenes: All
+
+
+
 .. class:: Stream
 
    A class named Stream.
@@ -1779,6 +1914,20 @@
 .. class:: TestServiceConnection
 
    A class named after the connection type of the generated Python module.
+
+
+
+.. class:: Triangle
+
+   A second class derived from :type:`Shape`.
+
+   | Base class: :type:`Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Shape`: :meth:`AreaStream <Shape.AreaStream>`, :meth:`Describe <Shape.Describe>`, :prop:`Name <Shape.Name>`
 
 
 

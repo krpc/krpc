@@ -33,6 +33,8 @@ from .nodes import (
 
 
 class JavaDomain(Domain[JavaLanguage]):
+    separate_accessors = True
+
     name = "java"
     prettyname = "Java"
     sphinxname = "java"
@@ -184,9 +186,8 @@ class JavaDomain(Domain[JavaLanguage]):
             name = ".".join(name)
         return self.shorten_ref(name)
 
-    def see(self, obj):
-        if isinstance(obj, Service):
-            return ":type:`%s`" % obj.name
+    def role(self, obj):
+        """The role of a cross-reference to a member or type"""
         if any(
             isinstance(obj, cls)
             for cls in (
@@ -198,13 +199,14 @@ class JavaDomain(Domain[JavaLanguage]):
                 StructField,
             )
         ):
-            prefix = "meth"
-        elif isinstance(obj, EnumerationValue):
-            prefix = "field"
-        elif any(
+            return "meth"
+        if isinstance(obj, EnumerationValue):
+            return "field"
+        if any(
             isinstance(obj, cls) for cls in (Class, Enumeration, Struct, ExceptionNode)
         ):
-            prefix = "type"
-        else:
-            raise RuntimeError(str(obj))
-        return ":%s:`%s`" % (prefix, self.ref(obj))
+            return "type"
+        raise RuntimeError(str(obj))
+
+    def see_service(self, service):
+        return ":type:`%s`" % service.name

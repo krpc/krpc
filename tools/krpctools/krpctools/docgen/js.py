@@ -33,6 +33,8 @@ from .nodes import (
 
 
 class JsDomain(Domain[JsLanguage]):
+    separate_accessors = True
+
     name = "js"
     prettyname = "JavaScript"
     sphinxname = "js"
@@ -156,20 +158,20 @@ class JsDomain(Domain[JsLanguage]):
             name[-1] = member_name(name[-1], isinstance(obj, ClassStaticMethod))
         return ".".join(name)
 
-    def see(self, obj):
-        if isinstance(obj, Service):
-            return ":mod:`%s`" % obj.name
+    def role(self, obj):
+        """The role of a cross-reference to a member or type"""
         if isinstance(obj, (Procedure, Property)):
-            prefix = "func"
-        elif isinstance(obj, (ClassMethod, ClassStaticMethod, ClassProperty)):
-            prefix = "meth"
-        elif isinstance(obj, (EnumerationValue, StructField)):
-            prefix = "attr"
-        elif isinstance(obj, (Class, Enumeration, Struct, ExceptionNode)):
-            prefix = "class"
-        else:
-            raise RuntimeError(str(obj))
-        return ":%s:`%s`" % (prefix, self.ref(obj))
+            return "func"
+        if isinstance(obj, (ClassMethod, ClassStaticMethod, ClassProperty)):
+            return "meth"
+        if isinstance(obj, (EnumerationValue, StructField)):
+            return "attr"
+        if isinstance(obj, (Class, Enumeration, Struct, ExceptionNode)):
+            return "class"
+        raise RuntimeError(str(obj))
+
+    def see_service(self, service):
+        return ":mod:`%s`" % service.name
 
     @staticmethod
     def paramref(name):

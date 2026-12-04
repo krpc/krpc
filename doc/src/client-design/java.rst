@@ -21,8 +21,9 @@ jar includes the stubs of the shipped services.
 * The stubs name every library and ``java.lang`` type in full. A keyword, a literal such as
   ``null``, a method of ``java.lang.Object`` such as ``hashCode`` and a package name such as
   ``java`` take a trailing ``_``, and so does a getter named as such a method, as in
-  ``getClass_``. A type named ``Bound``, the class a class with static methods nests, is
-  ``Bound_``, which ``Decoder`` maps back to the server's name.
+  ``getClass_``. A type named ``Bound`` or ``Classes``, the classes the generated code nests in
+  a class and in a service, takes a trailing ``_``, which ``Decoder`` maps back to the server's
+  name.
 * ``addStream`` and ``getCall`` find a method by name and the run-time classes of its arguments.
   ``@RPCInfo`` names the ``_Types`` class holding its descriptors. ``T`` is unchecked, so a wrong
   ``T`` throws ``ClassCastException`` at the assignment.
@@ -32,6 +33,24 @@ jar includes the stubs of the shipped services.
   constructor does this for ``KRPC`` only.
 * A stream registers before its first update. The return type in ``_Types`` shows that a call adds
   one, or one ``GetServices`` call if the stubs are not loaded.
+
+Class Hierarchies
+-----------------
+
+A generated class extends its base class.
+
+* A static ``bind`` that hides another must return a subtype of that one's return type. ``Bound``
+  then extends the ``Bound`` of the nearest base with static methods, so it holds the static
+  methods of the bases too.
+* ``Bound`` is never ``final``, as a class of another service, generated later, can derive from
+  its class.
+* ``RemoteObject.equals`` compares ids, so an object equals itself returned as its base class.
+* Each generated service nests ``Classes``, a ``ClassIndex`` holding the names of its classes by
+  their service and class ids. The decoder loads a class when an object of it arrives. clientgen's ``java-class-index`` writes the
+  ``META-INF/services/krpc.client.ClassIndex`` of a jar, which lists the tables of its services.
+  ``Decoder`` loads every table with ``ServiceLoader`` on first use, through the class loader of
+  the client, so an object is of its own class when any jar that loader sees has the class. A
+  table that fails to load is skipped.
 
 Ownership
 ---------

@@ -5,7 +5,7 @@ load("//tools/build:client_test.bzl", "client_test")
 load("//tools/build:conformance.bzl", "conformance_test")
 load("//tools/build:java.bzl", "java_checkstyle_test", "javadoc_test")
 load("//tools/build:pkg.bzl", "pkg_zip")
-load("//tools/krpctools:clientgen.bzl", "clientgen_dispatch", "clientgen_services")
+load("//tools/krpctools:clientgen.bzl", "clientgen_dispatch", "clientgen_java_class_index", "clientgen_services")
 
 exports_files([
     "CHANGELOG.md",
@@ -75,8 +75,30 @@ java_export(
         "@maven//:org_javatuples_javatuples",
     ],
     deps = [
+        ":class-index",
         "@maven//:com_google_protobuf_protobuf_java",
         "@maven//:org_javatuples_javatuples",
+    ],
+)
+
+# The class tables of the services each jar holds, for java.util.ServiceLoader
+clientgen_java_class_index(
+    name = "class-index",
+    services = services,
+)
+
+clientgen_java_class_index(
+    name = "test-class-index",
+    services = [":services-testservice"],
+)
+
+clientgen_java_class_index(
+    name = "conformance-class-index",
+    testonly = True,
+    services = [
+        ":services-conformanceservice",
+        ":services-deprecatedservice",
+        ":services-testservice",
     ],
 )
 
@@ -98,6 +120,7 @@ java_library(
     javacopts = copts,
     deps = [
         ":krpc",
+        ":test-class-index",
         "@maven//:com_google_protobuf_protobuf_java",
         "@maven//:junit_junit",
         "@maven//:org_hamcrest_hamcrest",
@@ -171,6 +194,7 @@ java_binary(
     javacopts = copts,
     main_class = "krpc.client.conformance.Main",
     deps = [
+        ":conformance-class-index",
         ":krpc",
         "@maven//:com_google_code_gson_gson",
         "@maven//:com_google_protobuf_protobuf_java",
@@ -191,6 +215,7 @@ conformance_test(
         "events",
         "functions",
         "connections",
+        "inheritance",
         "bound-classes",
         "concurrency",
         "callbacks",

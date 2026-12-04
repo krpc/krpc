@@ -139,6 +139,7 @@ test_srcs = [
     "test/test_connection.cpp",
     "test/test_event.cpp",
     "test/test_function_stream.cpp",
+    "test/test_remote_object.cpp",
     "test/test_stream.cpp",
     ":services-testservice",
     "test/server_test.hpp",
@@ -181,6 +182,7 @@ cc_library(
     name = "conformance-stub-headers",
     testonly = True,
     hdrs = [
+        "conformance/services/conformance_service.hpp",
         "conformance/services/deprecated_service.hpp",
         ":services-testservice",
     ],
@@ -245,6 +247,7 @@ conformance_test(
         "functions",
         "function-types",
         "connections",
+        "inheritance",
         "bound-classes",
         "concurrency",
         "callbacks",

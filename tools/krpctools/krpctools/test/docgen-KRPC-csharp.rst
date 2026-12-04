@@ -381,7 +381,10 @@
 
       .. note::
 
-         A tuple or collection is cast element by element.
+         A tuple or collection is cast element by element, and each object in it to its own
+         class or a base class. A single object cast to a class derived from its class throws
+         an exception when the function runs, unless it is an object of that class or of a class
+         derived from it.
 
    .. function:: static Expression Clear(IConnection connection, Expression collection)
 
@@ -1078,6 +1081,23 @@
 
       :returns: A function call.
       :Game Scenes: All
+
+   .. function:: static Expression IsInstance(IConnection connection, Expression value, Type type)
+
+      Whether a value is an object of a class, or of a class derived from it.
+
+      :parameters:
+
+       * **value** -- The value.
+       * **type** -- The class.
+
+      :Game Scenes: All
+
+
+      .. note::
+
+         A null value is not. Throws an exception if the value is not an object, or if no object
+         of its class can be an object of the given class.
 
    .. function:: static Expression IsNull(IConnection connection, Expression value)
 

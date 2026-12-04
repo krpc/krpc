@@ -34,6 +34,7 @@
     <Compile Include="Scheduling\CallWaitTest.cs" />
     <Compile Include="Scheduling\FrameBudgetTest.cs" />
     <Compile Include="ScriptedClient.cs" />
+    <Compile Include="Service\AvailabilityTest.cs" />
     <Compile Include="Service\FunctionStreamTest.cs" />
     <Compile Include="Service\KRPC\ExpressionTest.Collections.cs" />
     <Compile Include="Service\KRPC\ExpressionTest.cs" />
@@ -102,6 +103,7 @@
     <Compile Include="Service\GameStateTest.cs" />
     <Compile Include="Service\ITestService.cs" />
     <Compile Include="Service\InvalidExtensions.cs" />
+    <Compile Include="Service\InvalidInheritance.cs" />
     <Compile Include="Service\InvalidProcedureIds.cs" />
     <Compile Include="Service\KRPC\KRPCTest.cs" />
     <Compile Include="Service\MessageAssert.cs" />
@@ -121,6 +123,7 @@
     <Compile Include="Service\TestService3.cs" />
     <Compile Include="Service\TestServiceDeprecated.cs" />
     <Compile Include="Service\TestServiceExtensions.cs" />
+    <Compile Include="Service\TestServiceAvailability.cs" />
     <Compile Include="Service\TestServiceMod.cs" />
     <Compile Include="Service\TestTopLevelClass.cs" />
     <Compile Include="Service\TypeSpecTest.cs" />

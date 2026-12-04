@@ -6,7 +6,7 @@ Attributes
 The following `C# attributes <https://msdn.microsoft.com/en-us/library/aa287992.aspx>`_ can be used
 to add functionality to the kRPC server.
 
-.. cs:attribute:: KRPCService (string Name, uint Id = 0, KRPC.Service.GameScene GameScene = KRPC.Service.GameScene.All)
+.. cs:attribute:: KRPCService (string Name, uint Id = 0, KRPC.Service.GameScene GameScene = KRPC.Service.GameScene.Inherit)
 
    :parameters:
 
@@ -18,9 +18,9 @@ to add functionality to the kRPC server.
       the service name. Identifiers 1 to 255 are reserved for the services that ship with kRPC.
       Set it only to resolve a clash with another service.
 
-    * **GameScene** -- The game scenes in which the services procedures are available. Defaults to
-      all game scenes. If this is set to :cs:value:`KRPC.Service.GameScene.Inherit` the service
-      will be available in all game scenes.
+    * **GameScene** -- The game scenes in which the services procedures are available. Unset, the
+      service's procedures are available in all game scenes, and its classes take their game
+      scenes from further up the class hierarchy. See :ref:`service-api-availability`.
 
    This `attribute <https://msdn.microsoft.com/en-us/library/aa287992.aspx>`_ is applied to a static
    class, to indicate that all methods, properties and classes declared within it are part of the
@@ -41,9 +41,9 @@ to add functionality to the kRPC server.
      attribute. Nesting of services is not permitted.
 
    Services are configured to be available in specific :ref:`game scenes <service-api-game-scenes>`
-   via the ``GameScene`` parameter. If the ``GameScene`` parameter is not specified, the service is
-   available in any scene. If a procedure is called when the service is not available, it will throw
-   an exception.
+   via the ``GameScene`` parameter. If the ``GameScene`` parameter is not specified, the service's
+   procedures are available in any scene. If a procedure is called when the service is not
+   available, it will throw an exception.
 
    **Examples**
 
@@ -132,7 +132,8 @@ to add functionality to the kRPC server.
       added to the service that contains its definition.
 
     * **GameScene** -- The game scenes in which the class' methods and properties are
-      available. Defaults to inherit this setting from the service the class is defined in.
+      available. Defaults to inherit this setting through the class hierarchy, as
+      :ref:`service-api-availability` describes.
 
     * **Id** -- Optional integer identifier for the class. If omitted or set to 0, an identifier
       is generated from a hash of the class name. The classes, enumerations, structures and
@@ -155,8 +156,8 @@ to add functionality to the kRPC server.
 
    A class' methods and properties can be configured to be available in specific :ref:`game scenes
    <service-api-game-scenes>` via the ``GameScene`` parameter on the class. If the ``GameScene``
-   parameter is not specified, the class' methods and properties are available in the same game
-   scenes as the service the class is defined in. Individual class methods and properties can
+   parameter is not specified, the class takes the game scenes of its base classes and services,
+   as :ref:`service-api-availability` describes. Individual class methods and properties can
    override this setting.
 
    The class to which this attribute is applied must satisfy the following criteria:
@@ -167,6 +168,8 @@ to add functionality to the kRPC server.
 
    * The class must either be declared inside a class that is a :cs:attr:`KRPCService`, or have
      its ``Service`` parameter set to the name of the service it is part of.
+
+   * The class must not be generic.
 
    **Examples**
 
@@ -186,6 +189,33 @@ to add functionality to the kRPC server.
         :end-before: [/docs]
         :dedent:
 
+   .. _service-api-inheritance:
+
+   **Inheritance**
+
+   A :cs:attr:`KRPCClass` derived from another :cs:attr:`KRPCClass` is a subclass of it in the
+   clients. Here ``Flag`` derives from ``Marker``:
+
+   .. literalinclude:: /scripts/extending/attributes/Inheritance.lib.cs
+      :language: csharp
+      :start-after: [docs]
+      :end-before: [/docs]
+      :dedent:
+
+   The base of a class is its nearest base class that is a :cs:attr:`KRPCClass`, and may belong to
+   another service. That service cannot derive classes from the class's own service, as each
+   client builds a base's service first. ``Marker_get_Label`` accepts a ``Flag``. A member of a base class called on a
+   ``Flag`` takes the game scenes and mods of ``Flag``, as :ref:`service-api-availability`
+   describes.
+
+   Each class also has a procedure for every member it inherits, such as ``Flag_get_Label``. A base
+   class that is not a :cs:attr:`KRPCClass` adds its members to each derived class this way only.
+
+   A derived class cannot override or hide a member of its base class, as clients call that member
+   through the base class. ``Describe`` varies by class through ``Kind``, which is not exposed. A
+   static method cannot share its name with a static method of a base class. An extension member
+   of a base class cannot share its name with a member of a derived class.
+
 .. cs:attribute:: KRPCMethod (bool Nullable = false, KRPC.Service.GameScene GameScene = KRPC.Service.GameScene.Inherit, uint Id = 0)
 
    :parameters:
@@ -193,7 +223,7 @@ to add functionality to the kRPC server.
     * **Nullable** -- Whether the return value of the procedure can be null. Defaults to false.
 
     * **GameScene** -- The game scenes in which the method is available. Defaults to inherit this
-      setting from the class the method is defined in.
+      setting from the class of the object it is called on. See :ref:`service-api-availability`.
 
     * **Id** -- Optional integer identifier for the method, as for :cs:attr:`KRPCProcedure`. On a
       method that a subclass inherits, it applies only to the class that declares the method. See
@@ -241,8 +271,9 @@ to add functionality to the kRPC server.
       and the setter's argument nullable, and on a field of a :cs:attr:`KRPCStruct` it makes
       the field nullable. Defaults to false.
 
-    * **GameScene** -- The game scenes in which the property is available. Defaults to inherit this
-      setting from the class the property is defined in.
+    * **GameScene** -- The game scenes in which the property is available. Defaults to inherit
+      this setting from the class of the object it is called on. See
+      :ref:`service-api-availability`.
 
     * **GetterId**, **SetterId** -- Optional integer identifiers for the getter and the setter,
       as for :cs:attr:`KRPCProcedure`, and applying only to the class that declares the property.
@@ -594,6 +625,58 @@ to add functionality to the kRPC server.
       :start-after: [docs]
       :end-before: [/docs]
       :dedent:
+
+.. _service-api-availability:
+
+Game Scenes and Required Mods
+-----------------------------
+
+A member's :ref:`game scenes <service-api-game-scenes>` and :cs:attr:`RequiresMod` mods come from
+the nearest attribute that sets them. Here ``Beacon`` is available in flight, and ``Buoy`` and
+``Stake`` derive from it:
+
+.. literalinclude:: /scripts/extending/attributes/Availability.lib.cs
+   :language: csharp
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+``Label`` is available in flight, and ``Describe`` in every scene, which it sets itself. ``Buoy``
+sets nothing, so its members take ``Beacon``'s scenes: ``Depth``, and ``Label`` on a ``Buoy``, are
+available in flight. ``Stake`` belongs to ``Survey``, which sets the editor, so ``Label`` on a
+``Stake`` is available in the editor.
+
+The server finds the setting by walking outward from the member, and stops at the first attribute
+that sets it:
+
+#. The member's own attribute.
+
+#. For an :ref:`extension member <service-api-extension-members>`, the static class that declares
+   it.
+
+#. The class of the object the member is called on, then each of its base classes, while they
+   belong to the same service. A base class that is not a :cs:attr:`KRPCClass` counts too.
+
+#. That service.
+
+#. If the base classes continue into another service, its classes and then that service, and so
+   on up.
+
+#. With no attribute found, every game scene and no mods.
+
+The class of the object is the nearest :cs:attr:`KRPCClass` of the object's type, which the clients
+see. A member called on a ``Stake`` starts at ``Stake``, whichever class declares it, and the
+procedure ``Beacon_get_Label`` and the copy ``Stake_get_Label`` agree. A static method or a
+service procedure starts at the class or service that declares it.
+
+Game scenes and mods take the same walk, separately. A class that sets one takes the other from
+further out. A class that sets mods replaces those of its base classes. List the base classes'
+mods as well where its members need them.
+
+A :cs:attr:`RequiresMod` that the walk never reads is an error, which the server reports when it
+loads the service. On a class it takes effect only on a service, a :cs:attr:`KRPCClass`, a base
+class of one, or a static class of extension members. On a method or property it takes effect only
+on a member with :cs:attr:`KRPCProcedure`, :cs:attr:`KRPCMethod` or :cs:attr:`KRPCProperty`.
 
 .. _service-api-nullable-positions:
 

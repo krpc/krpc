@@ -150,9 +150,17 @@ namespace KRPC.Server.HTTP
 
         static List<KeyValuePair<string, object>> ObjectSchema (string documentation)
         {
-            var schema = Uint64Schema ();
+            var id = Uint64Schema ();
+            var schema = Json.Object ("oneOf", new List<object> {
+                Json.Object (
+                    "type", "object",
+                    "properties", Json.Object ("id", id, "class", Json.Object ("type", "string")),
+                    "required", new List<object> { "id" }),
+                id
+            });
             var summary = Text (documentation, "summary");
-            return Describe (schema, (summary + " Passed as the object's identifier.").Trim ());
+            return Describe (schema, (summary + " A result gives the object's identifier and the name of its own class. " +
+                "An argument passes that object, or the identifier alone.").Trim ());
         }
 
         static List<KeyValuePair<string, object>> EnumerationSchema (Schema.KRPC.Enumeration enumeration)

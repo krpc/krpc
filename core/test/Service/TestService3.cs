@@ -31,13 +31,46 @@ namespace KRPC.Test.Service
         {
         }
 
+        [KRPCMethod]
+        public static void BaseStaticMethod ()
+        {
+        }
+
         [KRPCProperty (GetterId = 11)]
         public int BaseProperty { get; set; }
+
+        [KRPCMethod]
+        public virtual string VirtualMethod ()
+        {
+            return "base";
+        }
+
+        [KRPCProperty]
+        public virtual int VirtualProperty { get; set; }
     }
 
     [KRPCClass (Service = "TestService3Name")]
     [KRPCProcedureId (nameof (TestBaseClass3.BaseProperty), SetterId = 12)]
     public class TestDerivedClass3 : TestBaseClass3
+    {
+    }
+
+    [KRPCClass (Service = "TestService3Name", GameScene = GameScene.Flight)]
+    public class TestFlightDerivedClass3 : TestBaseClass3
+    {
+    }
+
+    public class TestUnexposedDerivedClass3 : TestFlightDerivedClass3
+    {
+    }
+
+    [KRPCClass (Service = "TestService3Name")]
+    public abstract class TestEmptyBaseClass3
+    {
+    }
+
+    [KRPCClass (Service = "TestService3Name")]
+    public class TestDerivedFromEmptyClass3 : TestEmptyBaseClass3
     {
     }
 

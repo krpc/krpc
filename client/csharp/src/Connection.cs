@@ -19,7 +19,7 @@ namespace KRPC.Client
     /// </summary>
     public class Connection : IConnection, IDisposable
     {
-        const uint PROTOCOL_VERSION = 2;
+        const uint PROTOCOL_VERSION = 3;
 
         // The wait for the server to accept a connection when none is given
         static readonly TimeSpan DefaultHandshakeTimeout = TimeSpan.FromSeconds (5);

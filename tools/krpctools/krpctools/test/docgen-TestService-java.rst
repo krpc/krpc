@@ -110,6 +110,14 @@
       :param String id:
    
 
+   .. method:: Circle createCircle(String name, double radius)
+
+      A new circle.
+
+      :param String name:
+      :param double radius:
+   
+
    .. method:: DeprecatedClass createDeprecatedClass()
 
       .. warning:: Deprecated. Use :meth:`TestService.createTestObject(String)` instead.
@@ -131,6 +139,13 @@
 
 
       :param String value:
+   
+
+   .. method:: Triangle createTriangle(String name)
+
+      A new triangle.
+
+      :param String name:
    
 
    .. method:: String deprecatedProcedure(float value)
@@ -167,6 +182,13 @@
 
       Procedure returning a deprecated struct documentation string.
 
+   
+
+   .. method:: String describeShape(Shape shape)
+
+      The description of a shape.
+
+      :param Shape shape:
    
 
    .. method:: java.util.Map<Integer,Boolean> dictionaryDefault(java.util.Map<Integer,Boolean> x)
@@ -340,6 +362,20 @@
 
 
       :param Long value:
+   
+
+   .. method:: Shape echoShape(Shape shape)
+
+      Returns the shape it is given, as a shape.
+
+      :param Shape shape:
+   
+
+   .. method:: java.util.List<Shape> echoShapes(java.util.List<Shape> shapes)
+
+      Returns the shapes it is given, as shapes.
+
+      :param java.util.List<Shape> shapes:
    
 
    .. method:: java.util.Set<String> echoStringSet(java.util.Set<String> h)
@@ -951,6 +987,49 @@
 
 
 
+.. type:: public class Circle
+
+   A class derived from :type:`Shape`.
+
+   | Base class: :type:`Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Shape`: :meth:`areaStream <Shape.areaStream()>`, :meth:`describe <Shape.describe()>`, :meth:`getName <Shape.getName()>`, :meth:`setName <Shape.setName(String)>`
+
+   .. method:: double area()
+
+      The area of the circle, whose C++ stream helper is named apart from the method of
+      the base class.
+
+   
+
+   .. method:: String describeStream()
+
+      The description of the circle, named as the C++ stream helper of the method of
+      the base class, which is named apart from it.
+
+   
+
+   .. method:: double getRadius()
+
+   .. method:: void setRadius(double value)
+
+      The radius of the circle.
+
+   
+
+   .. method:: static Circle unit(Connection connection, String name)
+
+      A new circle with a radius of one.
+
+      :param String name: The name of the circle.
+   
+
+
+
 .. type:: public class ClassBase
 
    A class named ClassBase.
@@ -1312,6 +1391,41 @@
 
 
 
+.. type:: public class Shape
+
+   A base class, for the inheritance requirements.
+
+   | Derived classes: :type:`Circle`, :type:`Triangle`
+
+   .. method:: double areaStream()
+
+      A method named after the C++ stream helper of :meth:`Circle.area()`.
+
+   
+
+   .. method:: String describe()
+
+      A description of the shape.
+
+   
+
+   .. method:: static String kindOf(Connection connection, Shape shape)
+
+      The kind of a shape.
+
+      :param Shape shape: The shape.
+   
+
+   .. method:: String getName()
+
+   .. method:: void setName(String value)
+
+      The name of the shape.
+
+   
+
+
+
 .. type:: public class Stream
 
    A class named Stream.
@@ -1426,6 +1540,20 @@
 .. type:: public class TestServiceConnection
 
    A class named after the connection type of the generated Python module.
+
+
+
+.. type:: public class Triangle
+
+   A second class derived from :type:`Shape`.
+
+   | Base class: :type:`Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Shape`: :meth:`areaStream <Shape.areaStream()>`, :meth:`describe <Shape.describe()>`, :meth:`getName <Shape.getName()>`, :meth:`setName <Shape.setName(String)>`
 
 
 

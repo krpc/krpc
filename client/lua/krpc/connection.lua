@@ -5,8 +5,6 @@ local encoder = require 'krpc.encoder'
 local decoder = require 'krpc.decoder'
 local Service = require 'krpc.service'
 local to_snake_case = Service.to_snake_case
-local create_service = Service.create_service
-local register_definitions = Service.register_definitions
 
 local protobuf = require 'krpc.protobuf'
 local Transport = require 'krpc.transport'
@@ -49,21 +47,15 @@ function Connection:_init(transport)
 
   -- The exceptions the services define, by qualified name
   self._exceptions = {}
-  -- Register the types of every service before creating any of them, as a service's procedures
-  -- are built from types that any service may define
   for _, service in ipairs(services) do
-    Service.inherit_deprecation(service)
-    register_definitions(self._types, service)
     for _, exception in ipairs(service.exceptions) do
       self._exceptions[service.name .. '.' .. exception.name] = true
     end
   end
-
-  -- Set up services
   self._deprecated_services = {}
-  for _, service in ipairs(services) do
+  for i, svc in ipairs(Service.create_services(self, services)) do
+    local service = services[i]
     local name = Connection._service_field(service.name)
-    local svc = create_service(self, service)
     if service.deprecated then
       self._deprecated_services[name] = {
         value = svc,

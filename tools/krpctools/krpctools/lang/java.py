@@ -16,9 +16,9 @@ from krpc.utils import lower_camel_case, upper_snake_case
 
 from .language import Language
 
-# The class a class with static methods nests, which a class of the same name cannot hold. A type
-# of this name takes a trailing underscore
-GENERATED_TYPE_NAMES = frozenset(["Bound"])
+# The classes the generated code nests: Bound in a class with static methods, and Classes in a
+# service. A type of one of these names takes a trailing underscore
+GENERATED_TYPE_NAMES = frozenset(["Bound", "Classes"])
 
 
 def type_name(name):
@@ -208,6 +208,11 @@ class JavaLanguage(Language):
     def parse_enum_value_name(self, name):
         return self.parse_const_name(name)
 
+    @staticmethod
+    def qualified_class(service, name):
+        """The fully qualified name of a class, enumeration or structure of a service"""
+        return "krpc.client.services.%s.%s" % (service, type_name(name))
+
     def parse_type(self, typ):
         return self._parse_type(typ)
 
@@ -236,9 +241,8 @@ class JavaLanguage(Language):
         if isinstance(typ, MessageType):
             return "krpc.schema.KRPC.%s" % typ.python_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
-            return "krpc.client.services.%s.%s" % (
-                typ.protobuf_type.service,
-                type_name(typ.protobuf_type.name),
+            return self.qualified_class(
+                typ.protobuf_type.service, typ.protobuf_type.name
             )
         if isinstance(typ, TupleType):
             name = self.get_tuple_class_name(typ.value_types)

@@ -22,6 +22,9 @@ trailing ``_``. An enumeration value macro names its service first, so a service
 prefix of the library's macros, such as ``Error``, takes the ``_`` there, as in
 ``KRPC_ERROR__<ENUM>_<VALUE>``.
 
+A class keeps a function for each member it inherits, as :ref:`client-design-class-hierarchies`
+describes.
+
 ``KRPC_DEPRECATED`` goes before a declaration, the one position GCC, Clang and MSVC share. An
 enumeration value takes ``KRPC_DEPRECATED_VALUE`` after its name, as the attribute has no other
 position there. MSVC has no such attribute in C, so the macro is empty for it.
@@ -36,8 +39,9 @@ as no public procedure uses that type.
 
 * **A run passes encoded bytes.** C has no generics, so ``krpc_run_function`` takes no type. The
   program encodes the arguments and decodes the value at the types it knows.
-* **A null value has no bytes.** Decoding it fails at most types. It succeeds at a list or a tuple,
-  which leaves the list empty and the tuple's items unset, so the program checks ``isNull`` there.
+* **A null value has no bytes.** Decoding it fails at most types. It succeeds at a list, a tuple or
+  an object, which leaves the list empty, the tuple's items unset and the object ``KRPC_NULL``, so
+  the program checks ``isNull`` there.
 * **A call message copies its arguments.** A stub's ``krpc_call_t`` borrows its arguments for
   the call. A ``krpc_schema_ProcedureCall`` outlives the ``_call`` function that fills it in, so
   each argument is encoded onto the heap, tag and length included. Encoding the message then writes
@@ -111,8 +115,9 @@ a server error and a return value that fails to decode, as those responses have 
 A result the client has no memory for is skipped to the end of its message, so the session survives
 that too. A request that fails to encode ends the session only once part of it has been written.
 
-A null result returns no error code, as null is a valid value and the code would trip
-``KRPC_CHECK``.
+A null result at a nullable type returns no error code, as null is a valid value and the code
+would trip ``KRPC_CHECK``. At any other type it returns ``KRPC_ERROR_ENCODING``, as an empty
+``Object`` would decode as ``KRPC_NULL``.
 
 ``KRPC_CHECK`` and ``KRPC_ALLOC_BLOCK_SIZE`` are read when the program compiles the stubs.
 ``KRPC_BUFFER_SIZE``, the detail level and ``KRPC_CUSTOM_MEMORY_ALLOC`` are read when the library

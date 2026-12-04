@@ -5,8 +5,10 @@ from __future__ import annotations
 
 from typing import Protocol
 
+import krpc.schema.KRPC_pb2 as KRPC
+
 # The protocol version the driver speaks
-PROTOCOL_VERSION = 2
+PROTOCOL_VERSION = 3
 
 # The client identifier a scripted server gives, which any 16 bytes are
 CLIENT_IDENTIFIER = b"\x01" * 16
@@ -25,6 +27,12 @@ def encode_size(size: int) -> bytes:
 def encode_sint32(value: int) -> bytes:
     """A sint32 as the kRPC encoder writes it: a zigzag varint."""
     return encode_size(((value << 1) ^ (value >> 31)) & 0xFFFFFFFF)
+
+
+def encode_object(object_id: int, service_id: int = 0, class_id: int = 0) -> bytes:
+    """An object as an Object message, with the ids of its own class."""
+    message = KRPC.Object(id=object_id, service_id=service_id, class_id=class_id)
+    return message.SerializeToString()
 
 
 def frame(data: bytes) -> bytes:

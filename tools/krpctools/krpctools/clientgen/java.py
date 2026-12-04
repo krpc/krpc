@@ -19,7 +19,7 @@ from krpc.types import (
 )
 from krpc.utils import lower_camel_case
 
-from ..lang.java import JavaLanguage, type_name
+from ..lang.java import GENERATED_TYPE_NAMES, JavaLanguage, type_name
 from ..utils import as_type, is_nullable
 from . import crefs
 from .docparser import DocParser
@@ -35,8 +35,31 @@ def _accessor_name(accessor):
     return Attributes.get_property_name(name)
 
 
+# The language name of the ServiceLoader file that lists the class tables of a jar's services
+JAVA_CLASS_INDEX = "java-class-index"
+
+
+def java_class_index(services):
+    """The META-INF/services/krpc.client.ClassIndex file of a jar holding the generated code
+    of the given services. It names the Classes table each service nests, which the client
+    loads with ServiceLoader."""
+    return "".join(
+        "krpc.client.services.%s$Classes\n" % service for service in services
+    )
+
+
 class JavaGenerator(Generator[JavaLanguage]):
     language = JavaLanguage(qualified=True)
+
+    def generate(self):
+        # The class of a service nests Classes, and Java forbids a nested class named as its
+        # enclosing class
+        if self._service in GENERATED_TYPE_NAMES:
+            raise RuntimeError(
+                "A Java service cannot be named %s, which its generated code nests"
+                % self._service
+            )
+        return super().generate()
 
     @staticmethod
     def parse_plain_cref_member(name):
@@ -147,7 +170,24 @@ class JavaGenerator(Generator[JavaLanguage]):
                     "get", field["remote_name"]
                 )
 
+    def add_class_bases(self, context):
+        """Derive each class from its base, leaving each inherited member to the base class.
+        The Bound of a class derives from the Bound of its nearest base with one, as its bind
+        hides that base's bind."""
+        self.derive_class_bases(
+            context, self.language.qualified_class, "krpc.client.RemoteObject"
+        )
+        for class_name, cls in context["classes"].items():
+            static_base = self.static_base(class_name)
+            cls["bound_base"] = (
+                None
+                if static_base is None
+                else self.language.qualified_class(*static_base) + ".Bound"
+            )
+
     def parse_context(self, context):
+        self.add_class_bases(context)
+
         # Expand service properties into get and set methods
         properties = collections.OrderedDict()
         for info in context["properties"].values():

@@ -12,7 +12,6 @@ from .nodes import (
     ExceptionNode,
     Procedure,
     Property,
-    Service,
     Struct,
     StructField,
 )
@@ -74,20 +73,20 @@ class LuaDomain(Domain[LuaLanguage]):
     def shorten_ref(self, name, obj=None):
         return name
 
-    def see(self, obj):
-        if isinstance(obj, Service):
-            return ":mod:`%s`" % obj.name
+    def role(self, obj):
+        """The role of a cross-reference to a member or type"""
         if isinstance(obj, (Property, ClassProperty, StructField)):
-            prefix = "attr"
-        elif isinstance(obj, EnumerationValue):
-            prefix = "data"
-        elif isinstance(obj, (Procedure, ClassMethod, ClassStaticMethod)):
-            prefix = "meth"
-        elif isinstance(obj, (Class, Enumeration, Struct, ExceptionNode)):
-            prefix = "class"
-        else:
-            raise RuntimeError(str(obj))
-        return ":%s:`%s`" % (prefix, self.ref(obj))
+            return "attr"
+        if isinstance(obj, EnumerationValue):
+            return "data"
+        if isinstance(obj, (Procedure, ClassMethod, ClassStaticMethod)):
+            return "meth"
+        if isinstance(obj, (Class, Enumeration, Struct, ExceptionNode)):
+            return "class"
+        raise RuntimeError(str(obj))
+
+    def see_service(self, service):
+        return ":mod:`%s`" % service.name
 
     def method_name(self, name):
         return self.language.parse_name(name)

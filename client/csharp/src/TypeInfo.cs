@@ -2,8 +2,10 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Threading;
 using Google.Protobuf;
 using KRPC.Client.Attributes;
 
@@ -57,8 +59,125 @@ namespace KRPC.Client
             return cache.GetOrAdd (type, new TypeInfo (type));
         }
 
+        // The classes of each pair of a service id and a class id, found among the loaded
+        // assemblies that can hold generated code. A lookup reads the current table without a
+        // lock. After an assembly loads, or on a miss, the lookup scans the assemblies loaded
+        // since the last scan into a new table, which adds any new copy of a class. A miss
+        // records the pair with no classes, which holds until another assembly loads.
+        sealed class ClassTable
+        {
+            public readonly Dictionary<ulong, Type[]> Classes;
+            public readonly int Loads;
+
+            public ClassTable (Dictionary<ulong, Type[]> classes, int loads)
+            {
+                Classes = classes;
+                Loads = loads;
+            }
+        }
+
+        static volatile ClassTable classTable = new ClassTable (new Dictionary<ulong, Type[]> (), -1);
+        static readonly HashSet<Assembly> scanned = new HashSet<Assembly> ();
+        static readonly object scanLock = new object ();
+        static readonly Type[] noClasses = new Type[0];
+        static int loads;
+
+        static TypeInfo ()
+        {
+            AppDomain.CurrentDomain.AssemblyLoad += (sender, args) => Interlocked.Increment (ref loads);
+        }
+
+        /// <summary>
+        /// The classes with the given service id and class id, one for each loaded copy of the
+        /// generated code, or an empty list if no loaded assembly defines one.
+        /// </summary>
+        public static IList<Type> ForClass (uint serviceId, uint classId)
+        {
+            var key = ClassKey (serviceId, classId);
+            var table = classTable;
+            Type[] result;
+            if (table.Loads == Volatile.Read (ref loads) && table.Classes.TryGetValue (key, out result))
+                return result;
+            lock (scanLock) {
+                table = classTable;
+                var current = Volatile.Read (ref loads);
+                if (table.Loads != current) {
+                    // Read before the scan, so an assembly loaded during it triggers another
+                    table = new ClassTable (ScanNewAssemblies (table.Classes, AppDomain.CurrentDomain.GetAssemblies ()), current);
+                }
+                if (!table.Classes.TryGetValue (key, out result)) {
+                    result = noClasses;
+                    table = new ClassTable (new Dictionary<ulong, Type[]> (table.Classes) { { key, noClasses } }, table.Loads);
+                }
+                classTable = table;
+            }
+            return result;
+        }
+
+        static ulong ClassKey (uint serviceId, uint classId)
+        {
+            return (ulong)serviceId << 32 | classId;
+        }
+
+        static Dictionary<ulong, Type[]> ScanNewAssemblies (
+            Dictionary<ulong, Type[]> previous, Assembly[] assemblies)
+        {
+            // The misses are dropped, as a new assembly can hold their classes
+            var result = previous.Where (x => x.Value.Length > 0).ToDictionary (x => x.Key, x => x.Value);
+            var client = typeof(KRPCClassAttribute).Assembly;
+            var clientName = client.GetName ().Name;
+            foreach (var assembly in assemblies) {
+                if (!scanned.Add (assembly))
+                    continue;
+                if (assembly != client && !References (assembly, clientName))
+                    continue;
+                Type[] types;
+                try {
+                    types = assembly.GetTypes ();
+                } catch (ReflectionTypeLoadException exn) {
+                    types = exn.Types;
+                }
+                foreach (var type in types) {
+                    if (type == null)
+                        continue;
+                    KRPCClassAttribute attribute;
+                    try {
+                        attribute = (KRPCClassAttribute)Attribute.GetCustomAttribute (type, typeof(KRPCClassAttribute), false);
+                    } catch (Exception exn) when (exn is TypeLoadException || exn is System.IO.FileNotFoundException ||
+                                                  exn is System.IO.FileLoadException) {
+                        continue;
+                    }
+                    if (attribute == null)
+                        continue;
+                    var key = ClassKey (attribute.ServiceId, attribute.ClassId);
+                    Type[] existing;
+                    result [key] = result.TryGetValue (key, out existing) ?
+                        existing.Concat (new [] { type }).ToArray () : new [] { type };
+                }
+            }
+            return result;
+        }
+
+        static bool References (Assembly assembly, string name)
+        {
+            try {
+                foreach (var reference in assembly.GetReferencedAssemblies ())
+                    if (reference.Name == name)
+                        return true;
+            } catch (NotSupportedException) {
+                // A dynamic assembly
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// The type the info describes.
+        /// </summary>
+        public Type Type { get; private set; }
+
         TypeInfo (Type type)
         {
+            Type = type;
             if (type.Equals (typeof(byte[]))) {
                 Kind = TypeKind.Bytes;
             } else if (type.IsSubclassOf (typeof(RemoteObject))) {

@@ -133,3 +133,8 @@ html[data-theme="light"] .coverage-partial {
     margin: 1rem auto 0;
     background-color: transparent !important;
 }
+
+/* Space between a class's inherited members and the members it declares. */
+.inherited-members {
+  margin-bottom: 1.5rem;
+}

@@ -59,11 +59,11 @@ namespace KRPC.Test.Server.Delimited
         public void HandshakeResponseCarriesTheProtocolVersion ()
         {
             var harness = Harness ();
-            harness.Send (MessageHarness.ConnectionRequest (2));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current));
             harness.Server.Update ();
             var response = harness.ReceiveOne ().ConnectionResponse;
             Assert.AreEqual (Status.Ok, response.Status);
-            Assert.AreEqual (2u, response.ProtocolVersion);
+            Assert.AreEqual (KRPC.Server.ProtocolVersion.Current, response.ProtocolVersion);
             Assert.AreEqual (16, response.ClientIdentifier.Length);
         }
 
@@ -71,7 +71,7 @@ namespace KRPC.Test.Server.Delimited
         public void HandshakeInParts ()
         {
             var harness = Harness ();
-            var bytes = MessageHarness.ConnectionRequest (2).ToByteArray ();
+            var bytes = MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current).ToByteArray ();
             var framed = new byte [bytes.Length + 1];
             framed [0] = (byte)bytes.Length;
             Array.Copy (bytes, 0, framed, 1, bytes.Length);
@@ -91,7 +91,7 @@ namespace KRPC.Test.Server.Delimited
             harness.Send (MessageHarness.ConnectionRequest (1));
             harness.Server.Update ();
             CheckRefused (harness, Status.WrongProtocolVersion,
-                "Protocol version 1 is not supported. The server supports protocol version 2.");
+                "Protocol version 1 is not supported. The server supports protocol version 3.");
         }
 
         [Test]
@@ -101,7 +101,7 @@ namespace KRPC.Test.Server.Delimited
             harness.Send (MessageHarness.ConnectionRequest (0));
             harness.Server.Update ();
             CheckRefused (harness, Status.WrongProtocolVersion,
-                "The client sent no protocol version. The server supports protocol version 2.");
+                "The client sent no protocol version. The server supports protocol version 3.");
         }
 
         [Test]
@@ -205,7 +205,7 @@ namespace KRPC.Test.Server.Delimited
         {
             var harness = Harness ();
             harness.Approve = e => e.Request.Deny ();
-            harness.Send (MessageHarness.ConnectionRequest (2));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current));
             harness.Server.Update ();
             CheckRefused (harness, Status.Denied);
         }
@@ -219,7 +219,7 @@ namespace KRPC.Test.Server.Delimited
                 if (allow)
                     e.Request.Allow ();
             };
-            harness.Send (MessageHarness.ConnectionRequest (2));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current));
             harness.Server.Update ();
             harness.Server.Update ();
             Assert.AreEqual (0, harness.Receive ().Count);
@@ -236,7 +236,7 @@ namespace KRPC.Test.Server.Delimited
             var harness = Harness ();
             var requests = new List<ClientRequestingConnectionEventArgs<IMessageStream>> ();
             harness.Approve = requests.Add;
-            harness.Send (MessageHarness.ConnectionRequest (2));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current));
             harness.Server.Update ();
             Assert.AreEqual (1, requests.Count);
             var client = requests [0].Client;
@@ -254,7 +254,7 @@ namespace KRPC.Test.Server.Delimited
             var harness = Harness ();
             var requests = new List<ClientRequestingConnectionEventArgs<IMessageStream>> ();
             harness.Approve = requests.Add;
-            harness.Send (MessageHarness.ConnectionRequest (2));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current));
             harness.Server.Update ();
             var client = requests [0].Client;
             harness.Send (MessageHarness.Disconnect (Reason.Closed));
@@ -632,7 +632,7 @@ namespace KRPC.Test.Server.Delimited
         {
             var harness = Harness ();
             var client = harness.Handshake ();
-            harness.Send (MessageHarness.ConnectionRequest (2, "Gamma"));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current, "Gamma"));
             Assert.IsFalse (client.Stream.DataAvailable);
             Assert.IsFalse (client.Connected);
             harness.Server.Update ();
@@ -657,7 +657,7 @@ namespace KRPC.Test.Server.Delimited
             var harness = Harness ();
             harness.Handshake ();
             harness.Approve = e => e.Request.Deny ();
-            harness.Send (MessageHarness.ConnectionRequest (2));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current));
             Assert.IsFalse (harness.Server.Clients.First ().Stream.DataAvailable);
             harness.Server.Update ();
             Assert.AreEqual (Status.Denied, harness.ReceiveOne ().ConnectionResponse.Status);
@@ -688,7 +688,7 @@ namespace KRPC.Test.Server.Delimited
             harness.Server.OnClientConnected += (s, e) => events.Add ("connected " + e.Client.Name);
             harness.Server.OnClientDisconnected += (s, e) => events.Add ("disconnected " + e.Client.Name);
             var client = harness.Handshake ("Alpha");
-            harness.Send (MessageHarness.ConnectionRequest (2, "Gamma"));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current, "Gamma"));
             Assert.IsFalse (client.Stream.DataAvailable);
             harness.Server.Update ();
             CollectionAssert.AreEqual (new [] { "connected Alpha", "disconnected Alpha", "connected Gamma" }, events);
@@ -770,7 +770,7 @@ namespace KRPC.Test.Server.Delimited
         {
             var harness = Harness ();
             harness.Approve = e => { };
-            harness.Send (MessageHarness.ConnectionRequest (2));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current));
             harness.Server.Update ();
             Assert.AreEqual (0, harness.Receive ().Count);
             harness.Server.Stop ();

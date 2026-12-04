@@ -11,6 +11,11 @@ def _without_id(info):
 
 
 class Appendable:
+    # The base class that declares a class member, and its member there, set by
+    # link_class_bases for a member a class inherits
+    inherited_from = None
+    inherited_member = None
+
     def __init__(self):
         self._appended = []
 
@@ -132,12 +137,14 @@ class Class(Appendable):
         types,
         deprecated=False,
         deprecated_reason="",
+        base="",
     ):
         super().__init__()
         self.types = types
         self.service_name = service_name
         self.name = name
         self.fullname = service_name + "." + name
+        self.base = base
         self.documentation = documentation
         self.deprecated = deprecated
         self.deprecated_reason = deprecated_reason
@@ -174,6 +181,64 @@ class Class(Appendable):
         self.members = OrderedDict(
             (member.name, member) for member in sorted(members, key=sort)
         )
+        # Set by link_class_bases
+        self.own_members = self.members
+        self.inherited = []
+        self.derived_classes = []
+        self.inherited_members = []
+        self.base_class = None
+
+
+def link_class_bases(services):
+    """Split each class's members into those it declares and those it inherits. A base the
+    services do not hold ends the chain."""
+
+    def ancestors(cls):
+        start = cls
+        seen = set()
+        while cls.base:
+            if cls.base in seen:
+                raise RuntimeError(
+                    "The base classes of %s.%s form a cycle"
+                    % (start.service_name, start.name)
+                )
+            seen.add(cls.base)
+            service, _, name = cls.base.partition(".")
+            if service not in services or name not in services[service].classes:
+                return
+            cls = services[service].classes[name]
+            yield cls
+
+    def instance_members(cls, own=False):
+        members = cls.own_members if own else cls.members
+        return [m for m in members.values() if m.member_type != "class_static_method"]
+
+    classes = [cls for service in services.values() for cls in service.classes.values()]
+    bases = {id(cls): list(ancestors(cls)) for cls in classes}
+    for cls in classes:
+        names = {m.name for base in bases[id(cls)] for m in instance_members(base)}
+        cls.inherited_members = [m for m in instance_members(cls) if m.name in names]
+        inherited = set(map(id, cls.inherited_members))
+        cls.own_members = OrderedDict(
+            (name, m) for name, m in cls.members.items() if id(m) not in inherited
+        )
+    for cls in classes:
+        cls.base_class = next(iter(bases[id(cls)]), None)
+        for member in cls.inherited_members:
+            member.inherited_from = next(
+                base for base in bases[id(cls)] if member.name in base.own_members
+            )
+            member.inherited_member = member.inherited_from.own_members[member.name]
+        if cls.base_class is not None:
+            cls.base_class.derived_classes.append(cls)
+        # A base with no instance members of its own has nothing to list
+        cls.inherited = [
+            (base, members)
+            for base in bases[id(cls)]
+            if (members := instance_members(base, own=True))
+        ]
+    for cls in classes:
+        cls.derived_classes.sort(key=lambda x: (x.service_name, x.name))
 
 
 _NO_DEFAULT_VALUE = object()

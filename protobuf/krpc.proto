@@ -163,6 +163,7 @@ message Parameter {
 message Class {
   string name = 1;
   uint32 id = 5;
+  string base = 6;
   string documentation = 2;
   bool deprecated = 3;
   string deprecated_reason = 4;
@@ -276,4 +277,13 @@ message Dictionary {
 message DictionaryEntry {
   bytes key = 1;
   bytes value = 2;
+}
+
+// A value of a class. The server sets the service and class ids when the object's own class
+// differs from the class the value is declared as, and leaves them 0 otherwise. A client sends
+// the id alone.
+message Object {
+  uint64 id = 1;
+  uint32 service_id = 2;
+  uint32 class_id = 3;
 }

@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from ..definitions import Definitions
 from ..docgen import process_file
 from ..docgen.domain import Domain
-from ..docgen.nodes import Service
+from ..docgen.nodes import Service, link_class_bases
 from .clientgentest import documented_enumeration
 from .golden import check_golden
 
@@ -67,6 +67,7 @@ class DocGenTestCase(_Base):
             )
             for name, info in definitions.services.items()
         }
+        link_class_bases(services)
 
         rst_content = [
             ".. default-domain:: {{ domain.sphinxname }}",

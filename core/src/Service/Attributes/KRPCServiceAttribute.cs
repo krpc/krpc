@@ -19,7 +19,8 @@ namespace KRPC.Service.Attributes
         public uint Id { get; set; }
 
         /// <summary>
-        /// Game scene(s) in which the service is available.
+        /// Game scene(s) in which the service is available. Unset, it takes those of a service
+        /// whose class a class of this service derives from, and otherwise every scene.
         /// </summary>
         public GameScene GameScene { get; set; }
 
@@ -28,7 +29,7 @@ namespace KRPC.Service.Attributes
         /// </summary>
         public KRPCServiceAttribute ()
         {
-            GameScene = GameScene.All;
+            GameScene = GameScene.Inherit;
         }
     }
 }

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
+using KRPC.Mods;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 
@@ -52,7 +53,7 @@ namespace KRPC.Service.Scanner
             // Scan for classes, enumerations, structures and exceptions. Every structure found is
             // validated, including its fields, whether or not any procedure refers to it
             AddTypes<KRPCClassAttribute> (signatures, errors, "Class", ValidationUtils.ValidateKRPCClass,
-                                          (service, classType) => AddClass (service, classType, errors));
+                                          (service, classType) => AddClass (signatures, service, classType, errors));
             AddTypes<KRPCEnumAttribute> (signatures, errors, "Enumeration", ValidationUtils.ValidateKRPCEnum,
                                          (service, enumType) => service.AddEnum (enumType));
             AddTypes<KRPCStructAttribute> (signatures, errors, "Struct", ValidationUtils.ValidateKRPCStruct,
@@ -63,10 +64,12 @@ namespace KRPC.Service.Scanner
             // Extension members are methods in public static classes that add a member to
             // another service's class. They are scanned last, once every class is registered
             var unreachable = new HashSet<Type> ();
+            var extensions = new List<AddedExtension> ();
             foreach (var method in Reflection.GetStaticClassMethodsWith<KRPCMethodAttribute> ())
-                AddExtensionMember (signatures, errors, warnings, unreachable, method, false);
+                AddExtensionMember (signatures, errors, warnings, unreachable, extensions, method, false);
             foreach (var method in Reflection.GetStaticClassMethodsWith<KRPCPropertyAttribute> ())
-                AddExtensionMember (signatures, errors, warnings, unreachable, method, true);
+                AddExtensionMember (signatures, errors, warnings, unreachable, extensions, method, true);
+            LeaveOutRelatedClassClashes (signatures, extensions, errors);
 
             // Each check leaves out the members it reports. It runs over the members that the
             // checks before it kept, in a fixed order
@@ -81,7 +84,13 @@ namespace KRPC.Service.Scanner
                 CheckProcedureIds (service, errors);
                 CheckMemberNames (service, errors);
             }
+            RemoveClassesWithMissingBases (signatures, errors);
+            RemoveClassesInServiceCycles (signatures, errors);
             RemoveUnavailableMembers (signatures, errors);
+            CheckRequiresModHasEffect (errors);
+
+            var classes = ClassesByType (signatures);
+            SetSubclassAvailability (signatures, classes);
 
             if (!signatures.ContainsKey ("KRPC"))
                 throw new ServiceException ("KRPC service could not be found");
@@ -163,9 +172,11 @@ namespace KRPC.Service.Scanner
         }
 
         // Add a class and its members to the service
-        static void AddClass (ServiceSignature service, Type classType, IList<ScanError> errors)
+        static void AddClass (IDictionary<string, ServiceSignature> signatures, ServiceSignature service, Type classType,
+                              IList<ScanError> errors)
         {
-            var className = service.AddClass (classType);
+            var className = service.AddClass (
+                classType, ResolveClassGameScene (signatures, classType), ResolveClassRequiredMods (signatures, classType));
             foreach (var method in Reflection.GetMethodsWith<KRPCMethodAttribute> (classType)) {
                 try {
                     service.AddClassMethod (classType, method);
@@ -205,6 +216,257 @@ namespace KRPC.Service.Scanner
             }
             foreach (var name in removed)
                 services.Remove (name);
+        }
+
+        /// <summary>
+        /// Leave out each class whose base class is not in a service, as its scan failed or a
+        /// check left it out. Leaving out a class can leave out the classes derived from it, so
+        /// we repeat until nothing is left out.
+        /// </summary>
+        internal static void RemoveClassesWithMissingBases (IDictionary<string, ServiceSignature> services, IList<ScanError> errors)
+        {
+            bool removed;
+            do {
+                var classes = ClassesByType (services);
+                removed = false;
+                foreach (var service in services.Values.OrderBy (x => x.Name, StringComparer.Ordinal)) {
+                    foreach (var cls in service.Classes.Values.OrderBy (x => x.Name, StringComparer.Ordinal).ToList ()) {
+                        if (cls.BaseType == null || classes.ContainsKey (cls.BaseType))
+                            continue;
+                        service.Classes.Remove (cls.Name);
+                        HandleError (errors, service.Name,
+                            "Class " + cls.FullyQualifiedName + " is unavailable, as its base class " + cls.BaseType + " is unavailable");
+                        removed = true;
+                    }
+                }
+            } while (removed);
+        }
+
+        /// <summary>
+        /// Leave out each class whose base is in another service that derives classes from the
+        /// class's own service, directly or through other services. A client's code for a service
+        /// needs the code for the services of its bases first, so the services cannot form a
+        /// cycle. Then leave out the classes derived from those.
+        /// </summary>
+        internal static void RemoveClassesInServiceCycles (IDictionary<string, ServiceSignature> services, IList<ScanError> errors)
+        {
+            var classes = ClassesByType (services);
+            // Each class whose base is in another service, and the services each service
+            // derives classes from
+            var crossService = classes.Values.Where (
+                x => x.BaseType != null && classes [x.BaseType].ServiceName != x.ServiceName).ToList ();
+            var bases = new Dictionary<string, HashSet<string>> ();
+            foreach (var cls in crossService) {
+                if (!bases.ContainsKey (cls.ServiceName))
+                    bases [cls.ServiceName] = new HashSet<string> ();
+                bases [cls.ServiceName].Add (classes [cls.BaseType].ServiceName);
+            }
+            var cyclic = crossService.Where (
+                x => Reaches (bases, classes [x.BaseType].ServiceName, x.ServiceName)).ToList ();
+            if (cyclic.Count == 0)
+                return;
+            foreach (var cls in cyclic.OrderBy (x => x.FullyQualifiedName, StringComparer.Ordinal)) {
+                var baseClass = classes [cls.BaseType];
+                services [cls.ServiceName].Classes.Remove (cls.Name);
+                HandleError (errors, cls.ServiceName,
+                    "Class " + cls.FullyQualifiedName + " is unavailable, as its base class " + baseClass.FullyQualifiedName +
+                    " is in a service that derives classes from service " + cls.ServiceName);
+            }
+            RemoveClassesWithMissingBases (services, errors);
+        }
+
+        // Whether a service derives classes from another, directly or through other services
+        static bool Reaches (IDictionary<string, HashSet<string>> bases, string from, string to)
+        {
+            var visited = new HashSet<string> ();
+            var pending = new Stack<string> ();
+            pending.Push (from);
+            while (pending.Count > 0) {
+                var service = pending.Pop ();
+                if (service == to)
+                    return true;
+                if (!visited.Add (service) || !bases.ContainsKey (service))
+                    continue;
+                foreach (var next in bases [service])
+                    pending.Push (next);
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Report each RequiresMod attribute in a public type that no availability check reads:
+        /// on a class that is not a service, a KRPCClass, a base class of one or a class of
+        /// extension members, and on a method or property that is not an RPC.
+        /// </summary>
+        static void CheckRequiresModHasEffect (IList<ScanError> errors)
+        {
+            var bases = BasesOfClasses ();
+            foreach (var type in Reflection.GetTypesWith<RequiresModAttribute> ()) {
+                if (type.IsPublicType () && !RequiresModHasEffect (type, bases))
+                    HandleError (errors, null, "RequiresMod on " + type + " has no effect, as it is not a service, " +
+                                 "a KRPCClass, a base class of a KRPCClass, or a class of extension members");
+            }
+            foreach (var member in Reflection.GetMembersWith<RequiresModAttribute> ()) {
+                if (member.DeclaringType.IsPublicType () && !RequiresModHasEffect (member))
+                    HandleError (errors, null, "RequiresMod on " + member.DeclaringType + "." + member.Name +
+                                 " has no effect, as it is not a KRPCProcedure, a KRPCMethod or a KRPCProperty");
+            }
+        }
+
+        /// <summary>
+        /// Every base type of a KRPCClass, exposed or not.
+        /// </summary>
+        internal static ISet<Type> BasesOfClasses ()
+        {
+            var bases = new HashSet<Type> ();
+            foreach (var classType in Reflection.GetTypesWith<KRPCClassAttribute> ()) {
+                for (var type = classType.BaseType; type != null; type = type.BaseType)
+                    bases.Add (type);
+            }
+            return bases;
+        }
+
+        /// <summary>
+        /// Whether an availability check reads a RequiresMod on the given type.
+        /// </summary>
+        internal static bool RequiresModHasEffect (Type type, ISet<Type> bases)
+        {
+            return Reflection.HasAttribute<KRPCServiceAttribute> (type) || TypeUtils.IsAClassType (type) ||
+                bases.Contains (type) || DeclaresExtensionMembers (type);
+        }
+
+        /// <summary>
+        /// Whether an availability check reads a RequiresMod on the given method or property.
+        /// An accessor of a KRPCProperty counts, as the property's check reads it.
+        /// </summary>
+        internal static bool RequiresModHasEffect (MemberInfo member)
+        {
+            var method = member as MethodInfo;
+            return (method != null && IsKRPCPropertyAccessor (method)) ||
+                Reflection.HasAttribute<KRPCProcedureAttribute> (member) || Reflection.HasAttribute<KRPCMethodAttribute> (member) ||
+                Reflection.HasAttribute<KRPCPropertyAttribute> (member);
+        }
+
+        static bool IsKRPCPropertyAccessor (MethodInfo method)
+        {
+            var property = Reflection.GetAccessorProperty (method);
+            return property != null && Reflection.HasAttribute<KRPCPropertyAttribute> (property);
+        }
+
+        static bool DeclaresExtensionMembers (Type type)
+        {
+            return type.IsStatic () && (Reflection.GetMethodsWith<KRPCMethodAttribute> (type).Any () ||
+                                        Reflection.GetMethodsWith<KRPCPropertyAttribute> (type).Any ());
+        }
+
+        /// <summary>
+        /// The game scenes the members of a class take when they set none of their own: those
+        /// of the class, then of each base class in its service, then of the service, and so on
+        /// up through the services of further base classes. All scenes if none sets any.
+        /// </summary>
+        internal static GameScene ResolveClassGameScene (IDictionary<string, ServiceSignature> signatures, Type classType)
+        {
+            var gameScene = ResolveThroughHierarchy (
+                signatures, classType,
+                type => TypeUtils.IsAClassType (type) ? Reflection.GetAttribute<KRPCClassAttribute> (type).GameScene : GameScene.Inherit,
+                service => service.UnderlyingType == null ? GameScene.Inherit :
+                    Reflection.GetAttribute<KRPCServiceAttribute> (service.UnderlyingType).GameScene,
+                x => x != GameScene.Inherit, GameScene.Inherit);
+            return gameScene != GameScene.Inherit ? gameScene : GameScene.All;
+        }
+
+        /// <summary>
+        /// The mod integrations the members of a class require when they set none of their
+        /// own, found as for <see cref="ResolveClassGameScene"/>. Unexposed base classes count
+        /// too. Null if none sets any.
+        /// </summary>
+        internal static ModRequirement ResolveClassRequiredMods (IDictionary<string, ServiceSignature> signatures, Type classType)
+        {
+            return ResolveThroughHierarchy (
+                signatures, classType, type => AttributeUtils.GetRequiredMod (type, null),
+                service => service.DeclaredRequiredMods, x => x != null, null);
+        }
+
+        /// <summary>
+        /// The first setting found walking from a class through its base classes. A base class
+        /// of another service is reached only after the service of the classes before it. The
+        /// last service walked comes last.
+        /// </summary>
+        static T ResolveThroughHierarchy<T> (IDictionary<string, ServiceSignature> signatures, Type classType,
+                                             Func<Type, T> ofType, Func<ServiceSignature, T> ofService,
+                                             Func<T, bool> isSet, T unset)
+        {
+            Func<string, T> ofServiceNamed = name => {
+                ServiceSignature signature;
+                return signatures.TryGetValue (name, out signature) ? ofService (signature) : unset;
+            };
+            var service = AttributeUtils.GetClassServiceName (classType);
+            for (var type = classType; type != null; type = type.BaseType) {
+                if (TypeUtils.IsAClassType (type)) {
+                    var typeService = AttributeUtils.GetClassServiceName (type);
+                    if (typeService != service) {
+                        var serviceValue = ofServiceNamed (service);
+                        if (isSet (serviceValue))
+                            return serviceValue;
+                        service = typeService;
+                    }
+                }
+                var value = ofType (type);
+                if (isSet (value))
+                    return value;
+            }
+            return ofServiceNamed (service);
+        }
+
+        /// <summary>
+        /// Give each instance member of a base class the game scenes and required mods it takes
+        /// in each derived class, when they differ from its own. A call through the base class
+        /// then checks those of the object's own class. A member of a class takes those of its
+        /// copy in the derived class, and an extension member those it resolves to there.
+        /// </summary>
+        static void SetSubclassAvailability (IDictionary<string, ServiceSignature> signatures, IDictionary<Type, ClassSignature> classes)
+        {
+            foreach (var cls in classes.Values) {
+                var derived = classes.Values.Where (
+                    x => x != cls && cls.UnderlyingType.IsAssignableFrom (x.UnderlyingType)).ToList ();
+                if (derived.Count == 0)
+                    continue;
+                var service = signatures [cls.ServiceName];
+                foreach (var procedure in service.Procedures.Values) {
+                    var memberName = InstanceMemberName (cls, procedure);
+                    var method = procedure.Handler.Method;
+                    var isExtension = memberName == null && procedure.Handler.IsExtension &&
+                        TypeUtils.GetExtensionTargetClass (method) == cls.UnderlyingType;
+                    if (memberName == null && !isExtension)
+                        continue;
+                    var subclasses = new Dictionary<Type, Availability> ();
+                    if (memberName != null) {
+                        foreach (var derivedCls in derived) {
+                            ProcedureSignature copy;
+                            if (signatures [derivedCls.ServiceName].Procedures.TryGetValue (
+                                    ProcedureSignature.EncodeName (procedure.Kind, derivedCls.Name, procedure.MemberName), out copy) &&
+                                InstanceMemberName (derivedCls, copy) == memberName)
+                                subclasses [derivedCls.UnderlyingType] = copy.Availability;
+                        }
+                    } else {
+                        foreach (var derivedCls in derived)
+                            subclasses [derivedCls.UnderlyingType] = ServiceSignature.ExtensionAvailability (procedure.Kind, method, derivedCls);
+                    }
+                    if (subclasses.Values.Any (x => x.GameScene != procedure.GameScene || x.RequiredMods != procedure.RequiredMods))
+                        procedure.SubclassAvailability = subclasses;
+                }
+            }
+        }
+
+        /// <summary>
+        /// The name of the method that an instance member procedure of the given class calls,
+        /// or null if the procedure is not one.
+        /// </summary>
+        static string InstanceMemberName (ClassSignature cls, ProcedureSignature procedure)
+        {
+            if (!procedure.Handler.HasInstance || procedure.ClassName != cls.Name)
+                return null;
+            return procedure.Handler.Method.Name;
         }
 
         /// <summary>
@@ -473,7 +735,8 @@ namespace KRPC.Service.Scanner
         }
 
         static void AddExtensionMember (IDictionary<string, ServiceSignature> signatures, IList<ScanError> errors,
-                                        IList<string> warnings, ISet<Type> unreachable, MethodInfo method, bool isProperty)
+                                        IList<string> warnings, ISet<Type> unreachable, IList<AddedExtension> added,
+                                        MethodInfo method, bool isProperty)
         {
             var declaringType = method.DeclaringType;
             // Members declared in a service are handled when scanning the service itself
@@ -481,7 +744,7 @@ namespace KRPC.Service.Scanner
                 return;
             // A class that is not public is out of reach of the assembly the server runs from,
             // so its members are named in a warning
-            if (!(declaringType.IsPublic || declaringType.IsNestedPublic)) {
+            if (!declaringType.IsPublicType ()) {
                 if (unreachable.Add (declaringType))
                     HandleWarning (errors, warnings, "Ignoring the extension members of " + declaringType + ", as the class is not public");
                 return;
@@ -497,16 +760,116 @@ namespace KRPC.Service.Scanner
                 }
                 var cls = classType.Name;
                 try {
-                    if (isProperty)
-                        service.AddClassExtensionProperty (classType, method);
-                    else
+                    var procedureName = isProperty ?
+                        service.AddClassExtensionProperty (classType, method) :
                         service.AddClassExtensionMethod (classType, method);
+                    added.Add (new AddedExtension (service, method, procedureName, isProperty));
                 } catch (Exception exn) {
                     HandleError (errors, serviceName, cls, exn);
                 }
             } catch (Exception exn) {
                 HandleError (errors, null, exn);
             }
+        }
+
+        /// <summary>
+        /// The procedure an extension member adds to the class it extends, and the member's name.
+        /// </summary>
+        internal sealed class AddedExtension
+        {
+            public AddedExtension (ServiceSignature service, MethodInfo method, string procedureName, bool isProperty)
+            {
+                Service = service;
+                ClassType = TypeUtils.GetExtensionTargetClass (method);
+                Method = method;
+                ProcedureName = procedureName;
+                Name = isProperty ? TypeUtils.GetExtensionPropertyName (method) : method.Name;
+            }
+
+            public ServiceSignature Service { get; private set; }
+            public Type ClassType { get; private set; }
+            public MethodInfo Method { get; private set; }
+            public string ProcedureName { get; private set; }
+            public string Name { get; private set; }
+        }
+
+        /// <summary>
+        /// Leave out each extension member that shares its name with a member of a class
+        /// derived from the class it extends, or of a base of that class. Runs once every
+        /// extension member is added, so the result is independent of the order of the scan.
+        /// </summary>
+        internal static void LeaveOutRelatedClassClashes (IDictionary<string, ServiceSignature> signatures,
+                                                          IEnumerable<AddedExtension> extensions, IList<ScanError> errors)
+        {
+            foreach (var extension in extensions) {
+                try {
+                    CheckNotInRelatedClasses (signatures, extension.ClassType, extension.Method, extension.Name);
+                } catch (ServiceException exn) {
+                    extension.Service.LeaveOutExtensionMember (extension.ProcedureName);
+                    HandleError (errors, extension.Service.Name, extension.ClassType.Name, exn);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Check that an extension member does not share its name with a member of a class
+        /// derived from the class it extends, or of a base of that class. Clients match an
+        /// inherited member by name. A class keeps its own member. Extension members that clash
+        /// are all left out, as none takes precedence.
+        /// </summary>
+        internal static void CheckNotInRelatedClasses (IDictionary<string, ServiceSignature> signatures, Type classType,
+                                              MethodInfo method, string name)
+        {
+            // Every clashing extension member is left out before the error, whichever it finds first
+            ServiceException error = null;
+            Action<ServiceSignature, string, string> visit = (service, cls, description) => {
+                var member = FindMember (service, cls, name);
+                if (member == null)
+                    return;
+                error = error ?? RelatedClassClash (method, description, name);
+                if (service.IsExtensionMember (member))
+                    service.LeaveOutExtensionMember (member);
+            };
+            foreach (var service in signatures.Values) {
+                foreach (var derived in service.Classes.Values.Where (x => x.UnderlyingType.IsSubclassOf (classType)))
+                    visit (service, derived.Name, derived.FullyQualifiedName + ", which derives from " + classType.Name);
+            }
+            for (var baseType = classType.BaseType; baseType != null; baseType = baseType.BaseType) {
+                ServiceSignature service;
+                if (TypeUtils.IsAClassType (baseType) &&
+                    signatures.TryGetValue (AttributeUtils.GetClassServiceName (baseType), out service))
+                    visit (service, baseType.Name, service.Name + "." + baseType.Name + ", a base of " + classType.Name);
+            }
+            if (error != null)
+                throw error;
+        }
+
+        /// <summary>
+        /// The classes of the services, by the type each wraps.
+        /// </summary>
+        internal static IDictionary<Type, ClassSignature> ClassesByType (IDictionary<string, ServiceSignature> signatures)
+        {
+            return signatures.Values.SelectMany (x => x.Classes.Values).ToDictionary (x => x.UnderlyingType);
+        }
+
+        static ServiceException RelatedClassClash (MethodInfo method, string cls, string name)
+        {
+            return new ServiceException (
+                "Extension member " + method.DeclaringType + "." + method.Name + " is unavailable, as " +
+                cls + ", has a member named " + name);
+        }
+
+        static readonly ProcedureKind[] memberKinds = { ProcedureKind.Method, ProcedureKind.Getter, ProcedureKind.Setter };
+
+        // The procedure of a class's member of the given name, or null
+        static string FindMember (ServiceSignature service, string cls, string name)
+        {
+            foreach (var kind in memberKinds) {
+                var procedure = ProcedureSignature.EncodeName (kind, cls, name);
+                if (service.Procedures.ContainsKey (procedure))
+                    return procedure;
+            }
+            return null;
         }
 
         // An expected error in one member: a broken rule, or a type or assembly its signature

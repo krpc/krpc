@@ -24,6 +24,60 @@ namespace KRPC.Service
         }
 
         /// <summary>
+        /// Check that no public instance member of the given class, or of a class between it
+        /// and its base KRPCClass, shares its name with an instance member exposed by that
+        /// base, whether it overrides or hides the member. Clients call an inherited member
+        /// through the base class, and match members by name. Also check that no static method
+        /// it exposes shares its name with one exposed by a base class.
+        /// </summary>
+        public static void ValidateKRPCClassInheritedMembers (Type cls)
+        {
+            var baseType = TypeUtils.GetClassBase (cls);
+            if (baseType == null)
+                return;
+            var inherited = new HashSet<string> ();
+            foreach (var method in Reflection.GetMethodsWith<KRPCMethodAttribute> (baseType)) {
+                if (!method.IsStatic)
+                    inherited.Add (method.Name);
+            }
+            foreach (var property in Reflection.GetPropertiesWith<KRPCPropertyAttribute> (baseType))
+                inherited.Add (property.Name);
+            var inheritedStatic = new HashSet<string> (
+                baseType.GetMethods (BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy)
+                .Where (Reflection.HasAttribute<KRPCMethodAttribute>).Select (x => x.Name));
+            const BindingFlags flags =
+                BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
+            for (var type = cls; type != baseType; type = type.BaseType) {
+                foreach (var method in type.GetMethods (flags)) {
+                    // A static method sharing its name with one of a base class hides it, which
+                    // the C# and Java clients cannot generate for every signature
+                    if (method.IsStatic) {
+                        if (Reflection.HasAttribute<KRPCMethodAttribute> (method) && inheritedStatic.Contains (method.Name))
+                            throw new ServiceException (
+                                type + "." + method.Name + " shares its name with a static method of the base class " +
+                                baseType + "; rename it");
+                        continue;
+                    }
+                    var name = MemberName (method);
+                    if (!inherited.Contains (name))
+                        continue;
+                    var overrides = method.GetBaseDefinition ().DeclaringType != type;
+                    throw new ServiceException (
+                        type + "." + name + (overrides ? " overrides" : " hides") +
+                        " a member of the base class " + baseType +
+                        (overrides ? "; an exposed member cannot be overridden" : "; rename it"));
+                }
+            }
+        }
+
+        // The name of a method, or of the property an accessor belongs to
+        static string MemberName (MethodInfo method)
+        {
+            var property = Reflection.GetAccessorProperty (method);
+            return property != null ? property.Name : method.Name;
+        }
+
+        /// <summary>
         /// Check that each KRPCProcedureId on the given class names a member the class inherits,
         /// once, and sets ids only for the procedures that member has. A base class that is not
         /// a KRPCClass cannot carry the attribute.
@@ -123,7 +177,7 @@ namespace KRPC.Service
                 throw new ArgumentException (type + " does not have KRPCService attribute");
             var attribute = Reflection.GetAttribute<KRPCServiceAttribute> (type);
             ValidateIdentifier (attribute.Name ?? type.Name);
-            if (!((type.IsPublic || type.IsNestedPublic) && type.IsStatic ()))
+            if (!(type.IsPublicType () && type.IsStatic ()))
                 throw new ServiceException ("KRPCService " + type + " is not public static");
             // Check it's not nested inside another KRPCService
             var declaringType = type.DeclaringType;
@@ -192,14 +246,17 @@ namespace KRPC.Service
         /// 4. Must be declared inside a kRPC service if it doesn't have the service explicitly set
         /// 5. Must not be declared inside a kRPC service if it does have the service explicitly set
         /// 6. The kRPC service it is declared inside must be valid
+        /// 7. Must not be generic
         /// </summary>
         public static void ValidateKRPCClass (Type type)
         {
             if (!Reflection.HasAttribute<KRPCClassAttribute> (type))
                 throw new ArgumentException (type + " does not have KRPCClass attribute");
             var attribute = Reflection.GetAttribute<KRPCClassAttribute> (type);
+            if (type.IsGenericType)
+                throw new ServiceException ("KRPCClass " + type + " is generic");
             ValidateIdentifier (type.Name);
-            if (!((type.IsPublic || type.IsNestedPublic) && !type.IsStatic ()))
+            if (!(type.IsPublicType () && !type.IsStatic ()))
                 throw new ServiceException ("KRPCClass " + type + " is not public non-static");
             ValidateTypePlacement (type, attribute, "KRPCClass");
             ValidateDeclaringService (type);
@@ -223,7 +280,7 @@ namespace KRPC.Service
                 throw new ArgumentException (type + " does not have KRPCEnum attribute");
             var attribute = Reflection.GetAttribute<KRPCEnumAttribute> (type);
             ValidateIdentifier (type.Name);
-            if (!(type.IsPublic || type.IsNestedPublic))
+            if (!type.IsPublicType ())
                 throw new ServiceException ("KRPCEnum " + type + " is not public");
             if (Enum.GetUnderlyingType (type) != typeof(int))
                 throw new ServiceException ("KRPCEnum " + type + " has underlying type " + Enum.GetUnderlyingType (type) + "; but only int is supported");
@@ -272,7 +329,7 @@ namespace KRPC.Service
             var attribute = Reflection.GetAttribute<KRPCStructAttribute> (type);
             // Note: AttributeUsage already restricts KRPCStruct to value types
             ValidateIdentifier (type.Name);
-            if (!(type.IsPublic || type.IsNestedPublic))
+            if (!type.IsPublicType ())
                 throw new ServiceException ("KRPCStruct " + type + " is not public");
             if (type.IsGenericType)
                 throw new ServiceException ("KRPCStruct " + type + " is generic");
@@ -467,7 +524,7 @@ namespace KRPC.Service
                 throw new ArgumentException (type + " does not have KRPCException attribute");
             var attribute = Reflection.GetAttribute<KRPCExceptionAttribute> (type);
             ValidateIdentifier (type.Name);
-            if (!((type.IsPublic || type.IsNestedPublic) && !type.IsStatic ()))
+            if (!(type.IsPublicType () && !type.IsStatic ()))
                 throw new ServiceException ("KRPCException " + type + " is not public non-static");
             ValidateTypePlacement (type, attribute, "KRPCException");
             ValidateDeclaringService (type);

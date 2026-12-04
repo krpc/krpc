@@ -1871,5 +1871,71 @@ namespace KRPC.Client.Test
             Connection.Run (count, "TestLambdaWithParametersAndNoValue");
             Assert.AreEqual (before + 3, testService.Counter ("TestLambdaWithParametersAndNoValue"));
         }
+
+        [Test]
+        public void TestDerivedObjectAsItsBase ()
+        {
+            var testService = Connection.TestService ();
+            var circle = testService.CreateCircle ("round", 2);
+            Assert.AreEqual ("circle round", Evaluate (() => testService.DescribeShape (circle)));
+            Assert.AreEqual ("round", Evaluate (() => circle.Name));
+            Assert.IsTrue (Evaluate (() => testService.EchoShape (circle) == circle));
+        }
+
+        // A circle, the circle returned as a shape, and a triangle returned as a shape
+        (Service, Circle, Shape, Shape) Shapes ()
+        {
+            var testService = Connection.TestService ();
+            var circle = testService.CreateCircle ("round", 2);
+            return (testService, circle, testService.EchoShape (circle),
+                    testService.EchoShape (testService.CreateTriangle ("pointy")));
+        }
+
+        [Test]
+        public void TestIsAClass ()
+        {
+            var (testService, circle, shape, triangle) = Shapes ();
+            Assert.IsTrue (Evaluate (() => testService.EchoShape (circle) is Circle));
+            // The server tests a captured object too
+            Assert.IsTrue (Evaluate (() => shape is Circle));
+            // A captured object of another derived class is never a circle
+            Assert.IsFalse (Evaluate (() => triangle is Circle));
+        }
+
+        [Test]
+        public void TestIsAnUnrelatedClass ()
+        {
+            var testService = Connection.TestService ();
+            var obj = testService.CreateTestObject ("jeb");
+#pragma warning disable 184
+            var error = Assert.Throws<CompilationException> (() => Evaluate (() => obj is Circle));
+#pragma warning restore 184
+            StringAssert.Contains ("is never an object of", error.Message);
+        }
+
+        [Test]
+        public void TestAsAClass ()
+        {
+            var (testService, circle, shape, triangle) = Shapes ();
+            Assert.AreEqual (2, Evaluate (() => (shape as Circle).Radius));
+            Assert.IsTrue (Evaluate (() => (testService.EchoShape (circle) as Circle) != null));
+            Assert.IsTrue (Evaluate (() => (triangle as Circle) == null));
+            Assert.AreEqual ("round", Evaluate (() => (circle as Shape).Name));
+        }
+
+        [Test]
+        public void TestCastToADerivedClass ()
+        {
+            var (testService, circle, shape, triangle) = Shapes ();
+            Assert.AreEqual (2, Evaluate (() => ((Circle)testService.EchoShape (circle)).Radius));
+            Assert.AreEqual (2, Evaluate (() => ((Circle)shape).Radius));
+            var error = Assert.Throws<System.InvalidOperationException> (
+                () => Evaluate (() => ((Circle)triangle).Radius));
+            StringAssert.Contains ("TestService.Circle", error.Message);
+            Shape nothing = null;
+            Assert.IsTrue (Evaluate (() => (Circle)nothing == null));
+            Assert.IsFalse (Evaluate (() => nothing is Circle));
+            Assert.IsTrue (Evaluate (() => (nothing as Circle) == null));
+        }
     }
 }

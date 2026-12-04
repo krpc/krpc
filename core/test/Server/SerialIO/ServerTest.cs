@@ -51,7 +51,7 @@ namespace KRPC.Test.Server.SerialIO
                 server.Start ();
                 var byteClient = new ByteClient (port);
                 byteServer.Raise (m => m.OnClientConnected += null, new ClientConnectedEventArgs<IByteStream> (byteClient));
-                testPort.QueueRead (Delimited (MessageHarness.ConnectionRequest (2)));
+                testPort.QueueRead (Delimited (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current)));
                 WaitFor (() => {
                     server.Update ();
                     return server.Clients.Any ();
@@ -152,7 +152,7 @@ namespace KRPC.Test.Server.SerialIO
         {
             var harness = Harness ();
             var client = harness.Handshake ();
-            harness.Send (MessageHarness.ConnectionRequest (2));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current));
             Assert.IsFalse (client.Stream.DataAvailable);
             harness.Server.Update ();
             CollectionAssert.AreEqual (new [] { client }, harness.Disconnected);
@@ -164,8 +164,8 @@ namespace KRPC.Test.Server.SerialIO
         public void QueuedConnectionRequestsEachStartASession ()
         {
             var harness = Harness ();
-            harness.Send (MessageHarness.ConnectionRequest (2));
-            harness.Send (MessageHarness.ConnectionRequest (2));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current));
             harness.Server.Update ();
             Assert.AreEqual (Status.Ok, harness.ReceiveOne ().ConnectionResponse.Status);
             var client = harness.Connected [0];
@@ -209,7 +209,7 @@ namespace KRPC.Test.Server.SerialIO
             var harness = Harness ();
             var client = harness.Handshake ();
             harness.SendBytes (new byte[] { 0x04, 0xff, 0xff, 0xff, 0xff });
-            harness.Send (MessageHarness.ConnectionRequest (2));
+            harness.Send (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current));
             Assert.IsFalse (client.Stream.DataAvailable);
             var disconnect = harness.ReceiveOne ();
             Assert.AreEqual (ContentCase.Disconnect, disconnect.ContentCase);

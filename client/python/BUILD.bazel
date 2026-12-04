@@ -234,6 +234,7 @@ conformance_test(
         "events",
         "functions",
         "connections",
+        "inheritance",
         "concurrency",
         "callbacks",
         "conditions",

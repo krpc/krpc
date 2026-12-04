@@ -37,7 +37,7 @@ DEFAULT_PORT = 50000
 # connection is made
 DEFAULT_PATH = ""
 DEFAULT_HANDSHAKE_TIMEOUT = 5.0
-PROTOCOL_VERSION = 2
+PROTOCOL_VERSION = 3
 
 
 def _default_path() -> str:

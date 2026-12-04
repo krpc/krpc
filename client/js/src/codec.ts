@@ -1,8 +1,14 @@
-import { fromBinary, isMessage, type Message, toBinary } from "@bufbuild/protobuf";
+import { create, fromBinary, isMessage, type Message, toBinary } from "@bufbuild/protobuf";
 import { BinaryReader, BinaryWriter, WireType } from "@bufbuild/protobuf/wire";
 import { EncodingError } from "./errors.js";
 import { RemoteObject } from "./objects.js";
-import { DictionarySchema, ListSchema, SetSchema, TupleSchema } from "./schema/krpc_pb.js";
+import {
+  DictionarySchema,
+  ListSchema,
+  ObjectSchema,
+  SetSchema,
+  TupleSchema,
+} from "./schema/krpc_pb.js";
 import {
   type Enumeration,
   RemoteEnum,
@@ -14,7 +20,15 @@ import {
 
 /** Makes the objects a decoded value holds, for a connection. */
 export interface ObjectFactory {
-  object(service: string, className: string, id: bigint): RemoteObject;
+  /** The object with the given id. It is of the class with the given service and class ids,
+   * when the connection knows one, and of the named class otherwise. */
+  object(
+    service: string,
+    className: string,
+    id: bigint,
+    serviceId?: number,
+    classId?: number,
+  ): RemoteObject;
 }
 
 const RANGES = {
@@ -97,7 +111,9 @@ function write(writer: BinaryWriter, type: Type, value: unknown): void {
       if (!RemoteObject.isInstance(value, type.service, type.name)) {
         throw new TypeError(`${describe(value)} is not a ${type.service}.${type.name}`);
       }
-      writer.uint64(RemoteObject.idOf(value));
+      // An Object message. A client sends the id alone, as the server's object store holds the
+      // class of each object
+      writer.raw(toBinary(ObjectSchema, create(ObjectSchema, { id: RemoteObject.idOf(value) })));
       return;
     case "enumeration":
       writer.sint32(enumNumber(type.enumeration, value));
@@ -220,6 +236,8 @@ function read(type: Type, data: Uint8Array, objects: ObjectFactory): unknown {
       return readScalar(data, (reader) => reader.bytes());
     case "message":
       return fromBinary(type.schema, data);
+    case "class":
+      return readObject(type.service, type.name, data, objects);
     case "list":
       return items(ListSchema, data).map((x) => readItem(type.item, x, objects));
     case "set":
@@ -249,12 +267,24 @@ function read(type: Type, data: Uint8Array, objects: ObjectFactory): unknown {
       return result;
     }
     default:
-      return readScalar(data, (reader) => readValue(reader, type, objects));
+      return readScalar(data, (reader) => readValue(reader, type));
   }
 }
 
-/** Reads a value of a scalar, class or enumeration type, which is the whole of the data. */
-function readValue(reader: BinaryReader, type: Type, objects: ObjectFactory): unknown {
+/** Reads an object from an Object message: its id, and the ids of its own class when the server
+ * sends them. */
+function readObject(
+  service: string,
+  className: string,
+  data: Uint8Array,
+  objects: ObjectFactory,
+): RemoteObject {
+  const { id, serviceId, classId } = fromBinary(ObjectSchema, data);
+  return objects.object(service, className, id, serviceId, classId);
+}
+
+/** Reads a value of a scalar or enumeration type, which is the whole of the data. */
+function readValue(reader: BinaryReader, type: Type): unknown {
   switch (type.kind) {
     case "double":
       return reader.double();
@@ -270,8 +300,6 @@ function readValue(reader: BinaryReader, type: Type, objects: ObjectFactory): un
       return BigInt(reader.uint64());
     case "bool":
       return reader.bool();
-    case "class":
-      return objects.object(type.service, type.name, BigInt(reader.uint64()));
     case "enumeration":
       return type.enumeration.fromNumber(reader.sint32());
     default:

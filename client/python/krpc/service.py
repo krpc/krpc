@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import functools
+import inspect
 import keyword
 import warnings
 from collections import defaultdict
@@ -23,6 +24,7 @@ from krpc.definitions import (
     STRUCT,
     Definition,
     decode_default_value,
+    register_all,
 )
 from krpc.docmath import to_text
 from krpc.types import (
@@ -342,22 +344,75 @@ def deprecation_warning(member: Any, service_name: str, qualified_name: str) -> 
     return deprecation_message(qualified_name, reason)
 
 
+def _is_instance_member(name: str) -> bool:
+    """Whether a procedure is a method or a property accessor of a class"""
+    return Attributes.is_a_class_method(
+        name
+    ) or Attributes.is_a_class_property_accessor(name)
+
+
+class ClassHierarchy:
+    """The base of each class, across every service, and the instance members each class
+    declares. A base that names a class no service defines is left out, so that the class
+    keeps every member and derives from no other class."""
+
+    def __init__(self, services: Iterable[KRPC.Service]) -> None:
+        services = list(services)
+        classes = {
+            (service.name, cls.name) for service in services for cls in service.classes
+        }
+        self._bases: dict[tuple[str, str], tuple[str, str]] = {}
+        self._members: defaultdict[tuple[str, str], set[str]] = defaultdict(set)
+        for service in services:
+            for cls in service.classes:
+                base_service, _, base_name = cls.base.partition(".")
+                if (base_service, base_name) in classes:
+                    self._bases[(service.name, cls.name)] = (base_service, base_name)
+            for procedure in service.procedures:
+                if _is_instance_member(procedure.name):
+                    key = (service.name, Attributes.get_class_name(procedure.name))
+                    self._members[key].add(
+                        Attributes.get_class_member_name(procedure.name)
+                    )
+
+    def base(self, service: str, name: str) -> tuple[str, str] | None:
+        """The service and name of the base of a class, or None if it has none"""
+        return self._bases.get((service, name))
+
+    def is_inherited(self, service: str, class_name: str, member_name: str) -> bool:
+        """Whether a base of a class declares the given instance member"""
+        base = self.base(service, class_name)
+        while base is not None:
+            if member_name in self._members[base]:
+                return True
+            base = self._bases.get(base)
+        return False
+
+
 def service_definitions(
-    service: KRPC.Service, lookup: Lookup = registered
+    service: KRPC.Service,
+    hierarchy: ClassHierarchy,
+    lookup: Lookup = registered,
 ) -> Iterator[Definition]:
     """The types a service defines, as records that can be registered in a type registry. An
     enumeration, structure or exception uses the generated class the lookup finds for it, when
-    the server's definition matches.
+    the server's definition matches. A class derives from its base in the hierarchy.
 
     A service's procedures are built from types that this or any other service defines, so
     every service's definitions are registered before any service is created."""
     name = service.name
 
-    def register_class(cls: KRPC.Class) -> Callable[[Types], None]:
+    def register_class(
+        cls: KRPC.Class, base: tuple[str, str] | None
+    ) -> Callable[[Types], None]:
         doc = _documentation(cls, name)
 
         def register(types: Types) -> None:
-            types.class_type(name, cls.name, doc)
+            base_type = None
+            if base is not None:
+                base_type = types.class_type(*base).python_type
+            typ = types.class_type(name, cls.name, doc, base_type)
+            types.register_class_id(service.id, cls.id, typ)
 
         return register
 
@@ -448,8 +503,15 @@ def service_definitions(
 
         return register
 
+    # A class is registered after its base, which it derives from
     for cls in service.classes:
-        yield Definition(CLASS, name, cls.name, [], register_class(cls))
+        base = hierarchy.base(name, cls.name)
+        references = []
+        if base is not None:
+            references.append(
+                KRPC.Type(code=KRPC.Type.CLASS, service=base[0], name=base[1])
+            )
+        yield Definition(CLASS, name, cls.name, references, register_class(cls, base))
     for enumeration in service.enumerations:
         yield Definition(
             ENUMERATION, name, enumeration.name, [], register_enumeration(enumeration)
@@ -485,7 +547,142 @@ def _skipping_unknown_types(
         warnings.warn("Skipping %s: %s" % (what, exn), stacklevel=2)
 
 
-def create_service(connection: Connection, service: KRPC.Service) -> object:
+def _undecorated(member: Any) -> Any:
+    """A member without the deprecation wrappers around it, a property with its accessors
+    unwrapped"""
+
+    def unwrap(func: Callable | None) -> Callable | None:
+        if func is None:
+            return None
+        return inspect.unwrap(func, stop=lambda f: not hasattr(f, "_deprecation"))
+
+    if isinstance(member, _InheritedDeprecated):
+        return member.original
+    if isinstance(member, property):
+        return property(unwrap(member.fget), unwrap(member.fset), doc=member.__doc__)
+    return unwrap(member)
+
+
+class _InheritedDeprecated:
+    """An instance member a deprecated class inherits. On the deprecated class it is the
+    member wrapped to warn, as a member of that class. On a class below it, it is the member
+    the deprecated class inherits."""
+
+    def __init__(self, cls: type, inherited: Any, wrapped: Any, original: Any) -> None:
+        self._cls = cls
+        self._inherited = inherited
+        self._wrapped = wrapped
+        # The member with no deprecation wrapper, which a class below wraps in its own
+        self.original = original
+
+    def _member(self, owner: type | None) -> Any:
+        return self._wrapped if owner is self._cls else self._inherited
+
+    def __get__(self, obj: object, owner: type | None = None) -> Any:
+        owner = type(obj) if obj is not None else owner
+        return self._member(owner).__get__(obj, owner)
+
+
+class _InheritedDeprecatedProperty(_InheritedDeprecated):
+    """A property a deprecated class inherits"""
+
+    def __set__(self, obj: object, value: object) -> None:
+        self._member(type(obj)).__set__(obj, value)
+
+
+def _wrap_inherited_deprecated(
+    func: Callable,
+    member: Callable,
+    qualified_name: str,
+    reason: str,
+    service_name: str,
+) -> Callable:
+    """Wrap a member a deprecated class inherits, keeping the member's name and
+    documentation, which the call it wraps lacks"""
+    wrapper = _wrap_deprecated(func, qualified_name, reason, service_name)
+    wrapper.__name__ = member.__name__
+    wrapper.__doc__ = member.__doc__
+    return wrapper
+
+
+def deprecate_inherited_members(types: Types, services: Iterable[KRPC.Service]) -> None:
+    """Make each instance member that a deprecated class inherits warn when used through that
+    class. Runs once every service has its members, as a base class can be in another
+    service."""
+    for service in services:
+        deprecated = {x.name for x in service.classes if x.deprecated}
+        for procedure in service.procedures:
+            if not _is_instance_member(procedure.name):
+                continue
+            class_name = Attributes.get_class_name(procedure.name)
+            if class_name not in deprecated:
+                continue
+            python_type = types.class_type(service.name, class_name).python_type
+            name = _member_name(Attributes.get_class_member_name(procedure.name))
+            # The getter and setter of a property are wrapped together
+            if name in python_type.__dict__:
+                continue
+            owner = next(
+                (x for x in python_type.__mro__[1:] if name in x.__dict__), None
+            )
+            if owner is None:
+                continue
+            inherited = owner.__dict__[name]
+            original = _undecorated(inherited)
+            wrap = functools.partial(
+                _wrap_inherited_deprecated,
+                qualified_name="%s.%s.%s"
+                % (service.name, type_name(service.name, class_name), name),
+                reason=procedure.deprecated_reason,
+                service_name=service.name,
+            )
+            if isinstance(original, property):
+                wrapped = property(
+                    original.fget and wrap(original.fget, original.fget),
+                    original.fset and wrap(original.fset, original.fset),
+                    doc=original.__doc__,
+                )
+                member: _InheritedDeprecated = _InheritedDeprecatedProperty(
+                    python_type, inherited, wrapped, original
+                )
+            else:
+                named = (
+                    inherited._wrapped
+                    if isinstance(inherited, _InheritedDeprecated)
+                    else inherited
+                )
+                wrapped = wrap(original, named)
+                member = _InheritedDeprecated(python_type, inherited, wrapped, original)
+            setattr(python_type, name, member)
+
+
+def load_services(
+    connection: Connection, services: list[KRPC.Service], lookup: Lookup
+) -> list[tuple[KRPC.Service, object]]:
+    """Create the services of a connection, each with the server's definition of it.
+
+    The types of every service are registered before any service is created: a service's
+    procedures are built from types that any service may define, and a default value cannot be
+    decoded before the definition of the enumeration it belongs to has been registered."""
+    hierarchy = ClassHierarchy(services)
+    definitions = []
+    for service in services:
+        inherit_deprecation(service)
+        definitions.extend(service_definitions(service, hierarchy, lookup))
+    register_all(connection._types, definitions)
+    created = [
+        (service, create_service(connection, service, hierarchy))
+        for service in services
+    ]
+    deprecate_inherited_members(connection._types, services)
+    return created
+
+
+def create_service(
+    connection: Connection,
+    service: KRPC.Service,
+    hierarchy: ClassHierarchy,
+) -> object:
     """Create a new service type"""
     doc = _parse_documentation(service.documentation)
     if service.deprecated:
@@ -552,20 +749,29 @@ def create_service(connection: Connection, service: KRPC.Service) -> object:
             procedures[1],
         )
 
-    _add_class_members(cls, service)
+    _add_class_members(cls, service, hierarchy)
 
     return cls()  # pyright: ignore[reportCallIssue]
 
 
-def _add_class_members(cls: RemoteService, service: KRPC.Service) -> None:
-    """Attach the members that a service declares for its classes to the class types."""
+def _add_class_members(
+    cls: RemoteService,
+    service: KRPC.Service,
+    hierarchy: ClassHierarchy,
+) -> None:
+    """Attach the members that a service declares for its classes to the class types. An
+    instance member that a base class declares is left to the base class, so that a call goes
+    through the base class's procedure."""
 
     def attach(
         class_name: str,
         member_name: str,
         add: Callable[..., None],
         *args: object,
+        instance: bool = True,
     ) -> None:
+        if instance and hierarchy.is_inherited(service.name, class_name, member_name):
+            return
         _skipping_unknown_types(
             "%s.%s.%s" % (service.name, class_name, member_name),
             add,
@@ -592,6 +798,7 @@ def _add_class_members(cls: RemoteService, service: KRPC.Service) -> None:
                 Attributes.get_class_member_name(procedure.name),
                 cls._add_service_class_static_method,
                 procedure,
+                instance=False,
             )
 
     # Add class properties

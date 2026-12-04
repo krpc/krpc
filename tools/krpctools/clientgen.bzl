@@ -2,6 +2,7 @@
 
 load("@bazel_skylib//rules:expand_template.bzl", "expand_template")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
+load("@rules_java//java:defs.bzl", "java_library")
 load(":services.bzl", "CONFORMANCE_SERVICES", "SERVICES")
 
 ClientgenInfo = provider(
@@ -35,10 +36,13 @@ def _impl(ctx):
                     ["--output=%s" % output.path] + includes,
     )
 
-    # The include path is relative to the include directory the output is in
+    # The include path is relative to the include directory the output is in: include/, or
+    # test/ or conformance/ for a test service
     include = ctx.attr.out.name
     if "include/" in include:
         include = include.rpartition("include/")[2]
+    elif include.startswith(("test/", "conformance/")):
+        include = include.partition("/")[2]
     if language == "js":
         # A JavaScript module imports one beside it by the path of its compiled output
         include = "./%s.js" % include.rpartition("/")[2].removesuffix(".ts")
@@ -63,6 +67,55 @@ clientgen = rule(
         ),
     },
 )
+
+def _java_class_index_impl(ctx):
+    infos = [x[ClientgenInfo] for x in ctx.attr.services]
+    defs = depset(transitive = [x.defs for x in infos])
+    output = ctx.actions.declare_file(ctx.attr.name + "/META-INF/services/krpc.client.ClassIndex")
+    ctx.actions.run(
+        inputs = defs,
+        outputs = [output],
+        progress_message = "Generating the Java class index of %s" % ctx.label,
+        executable = ctx.executable._clientgen,
+        arguments = ["java-class-index", ",".join([x.service for x in infos])] +
+                    [f.path for f in defs.to_list()] + ["--output=%s" % output.path],
+    )
+    return [DefaultInfo(files = depset([output]))]
+
+_java_class_index = rule(
+    implementation = _java_class_index_impl,
+    attrs = {
+        # The generated Java code of the services a jar holds
+        "services": attr.label_list(providers = [ClientgenInfo]),
+        "_clientgen": attr.label(
+            default = Label("//tools/krpctools:clientgen"),
+            executable = True,
+            cfg = "exec",
+        ),
+    },
+)
+
+def clientgen_java_class_index(name, services, **kwargs):
+    """A library holding the ServiceLoader file of the Java class tables of the given services.
+
+    A jar of generated Java services holds the file once, as it lists every service in the jar.
+
+    Args:
+        name: the name of the library.
+        services: the clientgen_java targets of the services.
+        **kwargs: passed to the library.
+    """
+    _java_class_index(
+        name = name + "-file",
+        services = services,
+        testonly = kwargs.get("testonly", False),
+    )
+    java_library(
+        name = name,
+        resources = [":" + name + "-file"],
+        resource_strip_prefix = native.package_name() + "/" + name + "-file",
+        **kwargs
+    )
 
 _UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 _LOWER = "abcdefghijklmnopqrstuvwxyz"

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using Google.Protobuf;
 
 namespace KRPC.Client
@@ -167,7 +168,7 @@ namespace KRPC.Client
                 return (value, client) => {
                     if (client == null)
                         throw new ArgumentException ("Client not passed when decoding remote object");
-                    return info.NewObject (client, ReadVarint (value));
+                    return DecodeObject (value, info, client);
                 };
             case TypeKind.Struct:
             case TypeKind.Tuple:
@@ -244,6 +245,31 @@ namespace KRPC.Client
             foreach (var entry in encodedDictionary.Entries)
                 dictionary [decodeKey (entry.Key, client)] = decodeValue (entry.Value, client);
             return dictionary;
+        }
+
+        // An object from an Object message. The object is of its own class when the message
+        // names a class this program has. A class that does not derive from the declared class
+        // is an error, as a server never sends one
+        static RemoteObject DecodeObject (ByteString data, TypeInfo declared, IConnection client)
+        {
+            var message = Schema.KRPC.Object.Parser.ParseFrom (data);
+            var info = declared;
+            if (message.ServiceId != 0) {
+                var own = TypeInfo.ForClass (message.ServiceId, message.ClassId);
+                if (own.Count > 0) {
+                    info = null;
+                    foreach (var type in own) {
+                        if (declared.Type.IsAssignableFrom (type)) {
+                            info = TypeInfo.For (type);
+                            break;
+                        }
+                    }
+                    if (info == null)
+                        throw new ArgumentException (
+                            "An object of " + own [0] + " is not an object of " + declared.Type);
+                }
+            }
+            return info.NewObject (client, message.Id);
         }
 
         static ulong ReadVarint (ByteString data)

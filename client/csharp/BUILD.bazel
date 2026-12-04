@@ -149,7 +149,8 @@ test_deps = [
 ]
 
 # The tests that need no server: call templates, type specs, structure ordering, the members a
-# service accessor is escaped against and the endpoint a unix domain socket is named by.
+# service accessor is escaped against, the endpoint a unix domain socket is named by and the
+# lookup of a class by its ids.
 csharp_nunit_test(
     name = "unit",
     size = "small",
@@ -158,6 +159,7 @@ csharp_nunit_test(
         "test/ConnectionNamesTest.cs",
         "test/EncoderTest.cs",
         "test/StructTest.cs",
+        "test/TypeInfoTest.cs",
         "test/UnixEndPointTest.cs",
         ":TestAssemblyInfo",
         ":services-testservice",
@@ -250,6 +252,7 @@ conformance_test(
         "functions",
         "function-types",
         "connections",
+        "inheritance",
         "bound-classes",
         "concurrency",
         "callbacks",

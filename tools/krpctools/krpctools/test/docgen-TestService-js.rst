@@ -185,6 +185,20 @@ Service documentation string.
 
 
 
+.. function:: createCircle(name, radius)
+
+   A new circle.
+
+   :param name:
+   :type name: ``string``
+   :param radius:
+   :type radius: ``number``
+   :rtype: :class:`TestService.Circle`
+   
+
+
+
+
 .. function:: createDeprecatedClass()
 
    .. warning:: Deprecated. Use :func:`TestService.createTestObject` instead.
@@ -217,6 +231,18 @@ Service documentation string.
    :param value:
    :type value: ``string``
    :rtype: :class:`TestService.TestClass`
+   
+
+
+
+
+.. function:: createTriangle(name)
+
+   A new triangle.
+
+   :param name:
+   :type name: ``string``
+   :rtype: :class:`TestService.Triangle`
    
 
 
@@ -271,6 +297,18 @@ Service documentation string.
    Procedure returning a deprecated struct documentation string.
 
    :rtype: :class:`TestService.DeprecatedStruct`
+   
+
+
+
+
+.. function:: describeShape(shape)
+
+   The description of a shape.
+
+   :param shape:
+   :type shape: :class:`TestService.Shape`
+   :rtype: ``string``
    
 
 
@@ -568,6 +606,30 @@ Service documentation string.
    :param value:
    :type value: ``number`` or ``bigint`` or ``null``
    :rtype: ``bigint`` or ``null``
+   
+
+
+
+
+.. function:: echoShape(shape)
+
+   Returns the shape it is given, as a shape.
+
+   :param shape:
+   :type shape: :class:`TestService.Shape`
+   :rtype: :class:`TestService.Shape`
+   
+
+
+
+
+.. function:: echoShapes(shapes)
+
+   Returns the shapes it is given, as shapes.
+
+   :param shapes:
+   :type shapes: ``Array`` of :class:`TestService.Shape`
+   :rtype: ``Array`` of :class:`TestService.Shape`
    
 
 
@@ -1580,6 +1642,54 @@ Service documentation string.
 
 
 
+.. class:: Circle
+
+   A class derived from :class:`TestService.Shape`.
+
+   | Base class: :class:`TestService.Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`TestService.Shape`: :meth:`areaStream <TestService.Shape.areaStream>`, :meth:`describe <TestService.Shape.describe>`, :meth:`getName <TestService.Shape.getName>`, :meth:`setName <TestService.Shape.setName>`
+
+   .. method:: area()
+
+      The area of the circle, whose C++ stream helper is named apart from the method of
+      the base class.
+
+      :rtype: ``number``
+   
+
+   .. method:: describeStream()
+
+      The description of the circle, named as the C++ stream helper of the method of
+      the base class, which is named apart from it.
+
+      :rtype: ``string``
+   
+
+   .. method:: getRadius()
+               setRadius(value)
+
+      The radius of the circle.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. function:: unit(name)
+
+      A new circle with a radius of one.
+
+      :param name: The name of the circle.
+      :type name: ``string``
+      :rtype: :class:`TestService.Circle`
+   
+
+
+
 .. class:: ClassBase
 
    A class named ClassBase.
@@ -2003,6 +2113,46 @@ Service documentation string.
 
 
 
+.. class:: Shape
+
+   A base class, for the inheritance requirements.
+
+   | Derived classes: :class:`TestService.Circle`, :class:`TestService.Triangle`
+
+   .. method:: areaStream()
+
+      A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
+
+      :rtype: ``number``
+   
+
+   .. method:: describe()
+
+      A description of the shape.
+
+      :rtype: ``string``
+   
+
+   .. function:: kindOf(shape)
+
+      The kind of a shape.
+
+      :param shape: The shape.
+      :type shape: :class:`TestService.Shape`
+      :rtype: ``string``
+   
+
+   .. method:: getName()
+               setName(value)
+
+      The name of the shape.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+
+
 .. class:: Stream
 
    A class named Stream.
@@ -2144,6 +2294,20 @@ Service documentation string.
 .. class:: TestServiceConnection
 
    A class named after the connection type of the generated Python module.
+
+
+
+.. class:: Triangle
+
+   A second class derived from :class:`TestService.Shape`.
+
+   | Base class: :class:`TestService.Shape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`TestService.Shape`: :meth:`areaStream <TestService.Shape.areaStream>`, :meth:`describe <TestService.Shape.describe>`, :meth:`getName <TestService.Shape.getName>`, :meth:`setName <TestService.Shape.setName>`
 
 
 

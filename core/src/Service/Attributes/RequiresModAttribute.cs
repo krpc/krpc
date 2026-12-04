@@ -6,8 +6,8 @@ namespace KRPC.Service.Attributes
     /// <summary>
     /// The mod integrations a service, class or member needs, which must all be available. With
     /// several attributes, any one of them will do. A call fails while none is met. The nearest
-    /// attributes apply: a member inherits them from its class, and a class from its service. A
-    /// static property of a service named <c>Available</c> is exempt.
+    /// attributes apply: those of the member, then of the object's class and its base classes, then
+    /// of the services. A static property of a service named <c>Available</c> is exempt.
     /// </summary>
     [AttributeUsage (AttributeTargets.Class | AttributeTargets.Method | AttributeTargets.Property,
                      AllowMultiple = true)]

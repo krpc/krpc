@@ -139,25 +139,21 @@ class PythonDomain(Domain[PythonLanguage]):
             name = ".".join(name)
         return self.shorten_ref(name)
 
-    def see(self, obj):
-        if isinstance(obj, Service):
-            return ":mod:`%s`" % obj.name
-        if any(
-            isinstance(obj, cls)
-            for cls in (Property, ClassProperty, EnumerationValue, StructField)
-        ):
-            prefix = "attr"
-        elif any(
-            isinstance(obj, cls) for cls in (Procedure, ClassMethod, ClassStaticMethod)
-        ):
-            prefix = "meth"
-        elif any(
-            isinstance(obj, cls) for cls in (Class, Enumeration, Struct, ExceptionNode)
-        ):
-            prefix = "class"
-        else:
-            raise RuntimeError(str(obj))
-        return ":%s:`%s`" % (prefix, self.ref(obj))
+    def role(self, obj):
+        """The role of a cross-reference to a member or type"""
+        if isinstance(obj, (Property, ClassProperty, EnumerationValue, StructField)):
+            return "attr"
+        if isinstance(obj, (Procedure, ClassMethod, ClassStaticMethod)):
+            return "meth"
+        if isinstance(obj, (Class, Enumeration, Struct, ExceptionNode)):
+            return "class"
+        raise RuntimeError(str(obj))
+
+    def see_service(self, service):
+        return ":mod:`%s`" % service.name
+
+    def see_short(self, obj):
+        return ":%s:`~%s`" % (self.role(obj), self.ref(obj))
 
     @staticmethod
     def paramref(name):

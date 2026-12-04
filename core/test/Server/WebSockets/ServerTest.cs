@@ -797,7 +797,7 @@ namespace KRPC.Test.Server.WebSockets
         public void UpgradeAndFirstFrameInOneRead ()
         {
             var harness = Harness ();
-            var frame = Frame.Binary (Google.Protobuf.MessageExtensions.ToByteArray (MessageHarness.ConnectionRequest (2)), new byte[] { 1, 2, 3, 4 });
+            var frame = Frame.Binary (Google.Protobuf.MessageExtensions.ToByteArray (MessageHarness.ConnectionRequest (KRPC.Server.ProtocolVersion.Current)), new byte[] { 1, 2, 3, 4 });
             harness.SendBytes (Encoding.ASCII.GetBytes (validRequest).Concat (frame.ToBytes ()).ToArray ());
             harness.Server.Update ();
             harness.Server.Update ();

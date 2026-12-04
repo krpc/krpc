@@ -319,7 +319,7 @@ export class StatementCompiler {
     params.forEach((param, i) => {
       values.set(
         param.type === "Identifier" ? param.name : `parameter${i}`,
-        b.toNode(args[i], types[i], at[i], `for parameter ${i + 1} of ${fn.name}`),
+        b.toNodeAs(args[i], types[i], at[i], `for parameter ${i + 1} of ${fn.name}`),
       );
     });
     return b.node("Invoke", [lambda, values], lambda.type);
@@ -355,6 +355,11 @@ export class StatementCompiler {
       }
       return hinted;
     }
+    // Objects of a class and of its base class make the parameter the base class
+    const base = b.commonClass(hinted, type);
+    if (base !== null) {
+      return sameType(base, hinted) ? hinted : b.hint(key, base);
+    }
     throw b.error(
       at,
       `${fn.name} is called with a ${typeName(type)} here, and a ${typeName(hinted)} in another call, which have no common type`,
@@ -369,7 +374,7 @@ export class StatementCompiler {
     if (fn.built === null) {
       fn.building = true;
       try {
-        const lambda = this.lambda(fn.syntax, types, fn.frames);
+        const lambda = this.#x.unnarrowed(() => this.lambda(fn.syntax, types, fn.frames));
         fn.built = { lambda, result: lambda.type, reads: this.#lastReads };
       } finally {
         fn.building = false;
@@ -1036,13 +1041,18 @@ export class StatementCompiler {
       }
       return b.node("Return", [b.constant(null, type, statement.argument)], null);
     }
+    // An object of a base class of the type returned so far makes the function return the base
+    const widest = hinted ?? context.result;
+    if (widest !== undefined && value instanceof Node && value.type !== null) {
+      const base = b.commonClass(widest, value.type);
+      if (base !== null && !sameType(base, widest, true)) {
+        b.hint(context.key, withNullable(base, widest.nullable));
+      }
+    }
     if (hinted !== undefined) {
       context.result = hinted;
-      return b.node(
-        "Return",
-        [b.toNode(value, hinted, statement.argument, "for the returned value")],
-        null,
-      );
+      const returned = b.toNodeAs(value, hinted, statement.argument, "for the returned value");
+      return b.node("Return", [returned], null);
     }
     const node = b.toNode(
       value,
@@ -1051,7 +1061,10 @@ export class StatementCompiler {
       "for the returned value",
     );
     const type = node.type as Type;
-    const joined = context.result === undefined ? type : joinTypes(context.result, type);
+    const joined =
+      context.result === undefined
+        ? type
+        : (joinTypes(context.result, type) ?? b.commonClass(context.result, type));
     if (joined === null) {
       throw b.error(
         statement,
@@ -1062,7 +1075,7 @@ export class StatementCompiler {
       b.hint(context.key, withNullable(joined, true));
     }
     context.result = joined;
-    return b.node("Return", [node], null);
+    return b.node("Return", [b.upcast(node, joined)], null);
   }
 
   /** The condition of a statement, which can be a constant. */
@@ -1077,15 +1090,20 @@ export class StatementCompiler {
       const taken = condition.value ? statement.consequent : statement.alternate;
       return taken ? [this.#statements([taken])] : [];
     }
+    const [whenTrue, whenFalse] = this.#x.narrowingsOf(statement.test);
     const before = copy(this.#flow);
-    const consequent = this.#statements([statement.consequent]);
+    const consequent = this.#x.narrowed(whenTrue, [statement.consequent], () =>
+      this.#statements([statement.consequent]),
+    );
     const afterConsequent = this.#flow;
     this.#flow = copy(before);
     if (!statement.alternate) {
       this.#flow = merge(afterConsequent, this.#flow);
       return [b.node("IfThen", [condition, consequent], null)];
     }
-    const alternate = this.#statements([statement.alternate]);
+    const alternate = this.#x.narrowed(whenFalse, [statement.alternate], () =>
+      this.#statements([statement.alternate as Statement]),
+    );
     this.#flow = merge(afterConsequent, this.#flow);
     return [b.node("IfThenElse", [condition, consequent, alternate], null)];
   }
@@ -1121,14 +1139,17 @@ export class StatementCompiler {
   #while(statement: WhileStatement): Node {
     const b = this.#b;
     const condition = this.#condition(statement.test);
-    const before = copy(this.#flow);
-    const [body, jump] = this.#jumping("loop", () => this.#statements([statement.body]));
-    const forever = condition instanceof ClientValue && condition.value === true;
-    this.#flow = merge(forever ? null : before, ...jump.breaks);
+    // A body that never runs is not compiled, as an if statement leaves out a branch
     if (condition instanceof ClientValue && !condition.value) {
-      this.#flow = before;
       return this.#noop();
     }
+    const before = copy(this.#flow);
+    const [whenTrue] = this.#x.narrowingsOf(statement.test);
+    const [body, jump] = this.#jumping("loop", () =>
+      this.#x.narrowed(whenTrue, [statement.body], () => this.#statements([statement.body])),
+    );
+    const forever = condition instanceof ClientValue && condition.value === true;
+    this.#flow = merge(forever ? null : before, ...jump.breaks);
     return b.node("While", [b.toNode(condition, BOOL, statement.test), body], null);
   }
 

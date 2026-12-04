@@ -14,6 +14,11 @@ namespace KRPC.Service.Scanner
         public string Name { get; private set; }
 
         /// <summary>
+        /// Name of the service the type is in.
+        /// </summary>
+        public string ServiceName { get; private set; }
+
+        /// <summary>
         /// Name of the type including the service it is in, e.g. ServiceName.TypeName.
         /// </summary>
         public string FullyQualifiedName { get; private set; }
@@ -49,6 +54,7 @@ namespace KRPC.Service.Scanner
             Deprecated = AttributeUtils.GetDeprecated (type, out deprecatedReason);
             DeprecatedReason = deprecatedReason;
             Name = type.Name;
+            ServiceName = serviceName;
             FullyQualifiedName = serviceName + "." + Name;
             Id = AttributeUtils.GetTypeId (type);
             UnderlyingType = type;
@@ -63,8 +69,16 @@ namespace KRPC.Service.Scanner
         {
             var result = new OrderedDictionary ();
             result ["id"] = Id;
+            SerializeAfterId (result);
             result ["documentation"] = Documentation;
             return result;
+        }
+
+        /// <summary>
+        /// Add the values a kind of type has between its id and its documentation.
+        /// </summary>
+        internal virtual void SerializeAfterId (OrderedDictionary result)
+        {
         }
     }
 }

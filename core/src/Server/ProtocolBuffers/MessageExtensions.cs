@@ -142,6 +142,7 @@ namespace KRPC.Server.ProtocolBuffers
             var result = new Schema.KRPC.Class ();
             result.Name = cls.Name;
             result.Id = cls.Id;
+            result.Base = cls.Base;
             result.Documentation = cls.Documentation;
             result.Deprecated = cls.Deprecated;
             result.DeprecatedReason = cls.DeprecatedReason;

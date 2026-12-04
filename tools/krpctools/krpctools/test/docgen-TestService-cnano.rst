@@ -185,6 +185,20 @@ Service documentation string.
 
 
 
+.. function:: krpc_error_t krpc_TestService_CreateCircle(krpc_connection_t connection, krpc_TestService_Circle_t * returnValue, const char * name, double radius)
+
+   A new circle.
+
+   :Parameters:
+
+
+
+
+   
+
+
+
+
 .. function:: krpc_error_t krpc_TestService_CreateDeprecatedClass(krpc_connection_t connection, krpc_TestService_DeprecatedClass_t * returnValue)
 
    .. warning:: Deprecated. Use :func:`krpc_TestService_CreateTestObject` instead.
@@ -214,6 +228,19 @@ Service documentation string.
 .. function:: krpc_error_t krpc_TestService_CreateTestObject(krpc_connection_t connection, krpc_TestService_TestClass_t * returnValue, const char * value)
 
 
+
+   :Parameters:
+
+
+
+   
+
+
+
+
+.. function:: krpc_error_t krpc_TestService_CreateTriangle(krpc_connection_t connection, krpc_TestService_Triangle_t * returnValue, const char * name)
+
+   A new triangle.
 
    :Parameters:
 
@@ -271,6 +298,19 @@ Service documentation string.
    .. warning:: Deprecated. Use :type:`krpc_TestService_TestStruct_t` instead.
 
    Procedure returning a deprecated struct documentation string.
+
+
+   
+
+
+
+
+.. function:: krpc_error_t krpc_TestService_DescribeShape(krpc_connection_t connection, char * * returnValue, krpc_TestService_Shape_t shape)
+
+   The description of a shape.
+
+   :Parameters:
+
 
 
    
@@ -585,6 +625,32 @@ Service documentation string.
 .. function:: krpc_error_t krpc_TestService_EchoNullableULong(krpc_connection_t connection, uint64_t * returnValue, bool * returnValueIsNull, const uint64_t * value)
 
 
+
+   :Parameters:
+
+
+
+   
+
+
+
+
+.. function:: krpc_error_t krpc_TestService_EchoShape(krpc_connection_t connection, krpc_TestService_Shape_t * returnValue, krpc_TestService_Shape_t shape)
+
+   Returns the shape it is given, as a shape.
+
+   :Parameters:
+
+
+
+   
+
+
+
+
+.. function:: krpc_error_t krpc_TestService_EchoShapes(krpc_connection_t connection, krpc_list_object_t * returnValue, const krpc_list_object_t * shapes)
+
+   Returns the shapes it is given, as shapes.
 
    :Parameters:
 
@@ -1651,6 +1717,78 @@ Service documentation string.
 
 
 
+.. type:: krpc_TestService_Circle_t
+
+   A class derived from :type:`krpc_TestService_Shape_t`.
+
+   | Base class: :type:`krpc_TestService_Shape_t`
+
+   .. macro:: KRPC_CLASS_TESTSERVICE_CIRCLE
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_TestService_Circle_Area(krpc_connection_t connection, double * returnValue, krpc_TestService_Circle_t instance)
+
+      The area of the circle, whose C++ stream helper is named apart from the method of
+      the base class.
+
+
+   
+
+   .. function:: krpc_error_t krpc_TestService_Circle_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Circle_t instance)
+
+      A method named after the C++ stream helper of :func:`krpc_TestService_Circle_Area`.
+
+      Inherited from :func:`krpc_TestService_Shape_AreaStream`.
+
+
+   
+
+   .. function:: krpc_error_t krpc_TestService_Circle_Describe(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance)
+
+      A description of the shape.
+
+      Inherited from :func:`krpc_TestService_Shape_Describe`.
+
+
+   
+
+   .. function:: krpc_error_t krpc_TestService_Circle_DescribeStream(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance)
+
+      The description of the circle, named as the C++ stream helper of the method of
+      the base class, which is named apart from it.
+
+
+   
+
+   .. function:: krpc_error_t krpc_TestService_Circle_Name(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance)
+   .. function:: krpc_error_t krpc_TestService_Circle_set_Name(krpc_connection_t connection, krpc_TestService_Circle_t instance, const char * value)
+
+      The name of the shape.
+
+      Inherited from :func:`krpc_TestService_Shape_Name`.
+
+   
+
+   .. function:: krpc_error_t krpc_TestService_Circle_Radius(krpc_connection_t connection, double * returnValue, krpc_TestService_Circle_t instance)
+   .. function:: krpc_error_t krpc_TestService_Circle_set_Radius(krpc_connection_t connection, krpc_TestService_Circle_t instance, double value)
+
+      The radius of the circle.
+
+   
+
+   .. function:: krpc_error_t krpc_TestService_Circle_Unit(krpc_connection_t connection, krpc_TestService_Circle_t * returnValue, const char * name)
+
+      A new circle with a radius of one.
+
+      :Parameters:
+
+       * **name** -- The name of the circle.
+
+   
+
+
+
 .. type:: krpc_TestService_ClassBase_t
 
    A class named ClassBase.
@@ -2136,6 +2274,49 @@ Service documentation string.
 
 
 
+.. type:: krpc_TestService_Shape_t
+
+   A base class, for the inheritance requirements.
+
+   | Derived classes: :type:`krpc_TestService_Circle_t`, :type:`krpc_TestService_Triangle_t`
+
+   .. macro:: KRPC_CLASS_TESTSERVICE_SHAPE
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_TestService_Shape_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Shape_t instance)
+
+      A method named after the C++ stream helper of :func:`krpc_TestService_Circle_Area`.
+
+
+   
+
+   .. function:: krpc_error_t krpc_TestService_Shape_Describe(krpc_connection_t connection, char * * returnValue, krpc_TestService_Shape_t instance)
+
+      A description of the shape.
+
+
+   
+
+   .. function:: krpc_error_t krpc_TestService_Shape_KindOf(krpc_connection_t connection, char * * returnValue, krpc_TestService_Shape_t shape)
+
+      The kind of a shape.
+
+      :Parameters:
+
+       * **shape** -- The shape.
+
+   
+
+   .. function:: krpc_error_t krpc_TestService_Shape_Name(krpc_connection_t connection, char * * returnValue, krpc_TestService_Shape_t instance)
+   .. function:: krpc_error_t krpc_TestService_Shape_set_Name(krpc_connection_t connection, krpc_TestService_Shape_t instance, const char * value)
+
+      The name of the shape.
+
+   
+
+
+
 .. type:: krpc_TestService_Stream_t
 
    A class named Stream.
@@ -2285,6 +2466,45 @@ Service documentation string.
    .. macro:: KRPC_CLASS_TESTSERVICE_TESTSERVICECONNECTION
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+
+
+.. type:: krpc_TestService_Triangle_t
+
+   A second class derived from :type:`krpc_TestService_Shape_t`.
+
+   | Base class: :type:`krpc_TestService_Shape_t`
+
+   .. macro:: KRPC_CLASS_TESTSERVICE_TRIANGLE
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_TestService_Triangle_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Triangle_t instance)
+
+      A method named after the C++ stream helper of :func:`krpc_TestService_Circle_Area`.
+
+      Inherited from :func:`krpc_TestService_Shape_AreaStream`.
+
+
+   
+
+   .. function:: krpc_error_t krpc_TestService_Triangle_Describe(krpc_connection_t connection, char * * returnValue, krpc_TestService_Triangle_t instance)
+
+      A description of the shape.
+
+      Inherited from :func:`krpc_TestService_Shape_Describe`.
+
+
+   
+
+   .. function:: krpc_error_t krpc_TestService_Triangle_Name(krpc_connection_t connection, char * * returnValue, krpc_TestService_Triangle_t instance)
+   .. function:: krpc_error_t krpc_TestService_Triangle_set_Name(krpc_connection_t connection, krpc_TestService_Triangle_t instance, const char * value)
+
+      The name of the shape.
+
+      Inherited from :func:`krpc_TestService_Shape_Name`.
+
+   
 
 
 

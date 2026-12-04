@@ -124,7 +124,7 @@ function buildOnce(
       `${what} cannot take parameters. Compile it with compile, and pass its parameter types`,
     );
   }
-  const expressions = new ExpressionCompiler(builder, scope);
+  const expressions = new ExpressionCompiler(builder, scope, node.body);
   const statements = new StatementCompiler(builder, scope, expressions, node.body);
   const collections = new CollectionCompiler(builder, expressions, statements);
   expressions.statements = statements;

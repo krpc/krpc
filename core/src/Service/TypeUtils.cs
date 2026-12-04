@@ -219,6 +219,24 @@ namespace KRPC.Service
         }
 
         /// <summary>
+        /// The nearest base class of the given class that is a KRPCClass, or null for none.
+        /// </summary>
+        public static Type GetClassBase (Type cls)
+        {
+            return cls.BaseType == null ? null : GetNearestClassType (cls.BaseType);
+        }
+
+        /// <summary>
+        /// The given type, or its nearest base class, that is a KRPCClass, or null for none.
+        /// </summary>
+        public static Type GetNearestClassType (Type type)
+        {
+            while (type != null && !IsAClassType (type))
+                type = type.BaseType;
+            return type;
+        }
+
+        /// <summary>
         /// Get the kRPC class that the given extension member adds a member to, which is the
         /// type of its instance parameter.
         /// </summary>

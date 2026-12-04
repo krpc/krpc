@@ -4,6 +4,7 @@ using System.Linq;
 using KRPC.Service.Scanner;
 using KRPC.Utils;
 using NUnit.Framework;
+using ScannerType = KRPC.Service.Scanner.Scanner;
 
 namespace KRPC.Test.Service
 {
@@ -21,9 +22,10 @@ namespace KRPC.Test.Service
         [Test]
         public void Services ()
         {
-            Assert.AreEqual (7, services.Count);
+            Assert.AreEqual (10, services.Count);
             CollectionAssert.AreEquivalent (
-                new [] { "KRPC", "StdLib", "TestService", "TestService2", "TestService3Name", "TestServiceDeprecated", "TestServiceMod" },
+                new [] { "KRPC", "StdLib", "TestService", "TestService2", "TestService3Name", "TestServiceAvailability",
+                    "TestServiceAvailabilityEditor", "TestServiceAvailabilityUnset", "TestServiceDeprecated", "TestServiceMod" },
                 services.Keys.ToList ());
         }
 
@@ -53,11 +55,219 @@ namespace KRPC.Test.Service
         public void TestService3Name ()
         {
             var service = services ["TestService3Name"];
-            Assert.AreEqual (10, service.Procedures.Count);
-            Assert.AreEqual (5, service.Classes.Count);
+            Assert.AreEqual (24, service.Procedures.Count);
+            Assert.AreEqual (8, service.Classes.Count);
             Assert.AreEqual (1, service.Enumerations.Count);
             Assert.AreEqual (string.Empty, service.Documentation);
             MessageAssert.IsNotDeprecated (service);
+        }
+
+        [TestCase ("TestClass3", "")]
+        [TestCase ("TestBaseClass3", "")]
+        [TestCase ("TestDerivedClass3", "TestService3Name.TestBaseClass3")]
+        [TestCase ("TestFlightDerivedClass3", "TestService3Name.TestBaseClass3")]
+        [TestCase ("TestGenericDerivedClass3", "")]
+        [TestCase ("TestEmptyBaseClass3", "")]
+        [TestCase ("TestDerivedFromEmptyClass3", "TestService3Name.TestEmptyBaseClass3")]
+        public void ClassBase (string name, string baseName)
+        {
+            Assert.AreEqual (baseName, services ["TestService3Name"].Classes [name].Base);
+        }
+
+        [Test]
+        public void ClassBaseSerialized ()
+        {
+            var definition = global::KRPC.Service.Services.Instance.Signatures ["TestService3Name"].Serialize ();
+            var classes = (System.Collections.IDictionary)definition ["classes"];
+            var derived = (System.Collections.Specialized.OrderedDictionary)classes ["TestDerivedClass3"];
+            CollectionAssert.AreEqual (new [] { "id", "base", "documentation" }, derived.Keys);
+            Assert.AreEqual ("TestService3Name.TestBaseClass3", derived ["base"]);
+            var baseClass = (System.Collections.Specialized.OrderedDictionary)classes ["TestBaseClass3"];
+            CollectionAssert.AreEqual (new [] { "id", "documentation" }, baseClass.Keys);
+        }
+
+        [Test]
+        public void SubclassAvailability ()
+        {
+            var signatures = global::KRPC.Service.Services.Instance.Signatures;
+            var service = signatures ["TestService3Name"];
+            var subclasses = service.Procedures ["TestBaseClass3_BaseMethod"].SubclassAvailability;
+            Assert.AreEqual (global::KRPC.Service.GameScene.Editor, subclasses [typeof(TestDerivedClass3)].GameScene);
+            Assert.AreEqual (global::KRPC.Service.GameScene.Flight, subclasses [typeof(TestFlightDerivedClass3)].GameScene);
+            Assert.AreSame (
+                signatures ["TestServiceMod"].Procedures ["TestModDerivedClass_BaseMethod"].Availability,
+                subclasses [typeof(TestModDerivedClass)]);
+            Assert.IsNotNull (subclasses [typeof(TestModDerivedClass)].RequiredMods);
+            Assert.AreEqual (3, subclasses.Count);
+            Assert.IsNull (service.Procedures ["TestDerivedClass3_BaseMethod"].SubclassAvailability);
+            Assert.IsNull (service.Procedures ["TestDerivedClass3_VirtualMethod"].SubclassAvailability);
+        }
+
+        [Test]
+        public void ExtensionMemberSharesANameWithADerivedClassMember ()
+        {
+            var signatures = global::KRPC.Service.Services.Instance.Signatures;
+            var method = typeof(InvalidExtensions).GetMethod ("OwnMethod");
+            var exn = Assert.Throws<global::KRPC.Service.ServiceException> (
+                () => global::KRPC.Service.Scanner.Scanner.CheckNotInRelatedClasses (signatures, typeof(TestBaseClass3), method, "OwnMethod"));
+            Assert.AreEqual (
+                "Extension member KRPC.Test.Service.InvalidExtensions.OwnMethod is unavailable, as " +
+                "TestServiceMod.TestModDerivedClass, which derives from TestBaseClass3, has a member named OwnMethod",
+                exn.Message);
+            Assert.DoesNotThrow (
+                () => global::KRPC.Service.Scanner.Scanner.CheckNotInRelatedClasses (signatures, typeof(TestBaseClass3), method, "OtherMethod"));
+        }
+
+        [Test]
+        public void ExtensionMemberSharesANameWithAnExtensionMemberOfABaseClass ()
+        {
+            // Both extension members are left out, whichever is scanned first
+            var signatures = global::KRPC.Service.Scanner.Scanner.GetServices (new List<ScanError> (), new List<string> ());
+            var method = typeof(InvalidExtensions).GetMethod ("OwnMethod");
+            var exn = Assert.Throws<global::KRPC.Service.ServiceException> (
+                () => global::KRPC.Service.Scanner.Scanner.CheckNotInRelatedClasses (
+                    signatures, typeof(TestDerivedClass3), method, "ExtensionMethodOnABaseClass"));
+            Assert.AreEqual (
+                "Extension member KRPC.Test.Service.InvalidExtensions.OwnMethod is unavailable, as " +
+                "TestService3Name.TestBaseClass3, a base of TestDerivedClass3, has a member named ExtensionMethodOnABaseClass",
+                exn.Message);
+            var service = signatures ["TestService3Name"];
+            service.RemoveDuplicates ();
+            Assert.IsFalse (service.Procedures.ContainsKey ("TestBaseClass3_ExtensionMethodOnABaseClass"));
+        }
+
+        [Test]
+        public void ExtensionMemberSharesANameWithExtensionMembersOfDerivedClasses ()
+        {
+            // Every clashing extension member of a derived class is left out
+            var signatures = global::KRPC.Service.Scanner.Scanner.GetServices (new List<ScanError> (), new List<string> ());
+            var method = typeof(InvalidExtensions).GetMethod ("OwnMethod");
+            Assert.Throws<global::KRPC.Service.ServiceException> (
+                () => global::KRPC.Service.Scanner.Scanner.CheckNotInRelatedClasses (
+                    signatures, typeof(AvailabilityBase), method, "SiblingExtension"));
+            var derived = signatures ["TestServiceAvailability"];
+            var unset = signatures ["TestServiceAvailabilityUnset"];
+            Assert.IsTrue (derived.Procedures.ContainsKey ("AvailabilityDerived_SiblingExtension"));
+            Assert.IsTrue (unset.Procedures.ContainsKey ("AvailabilityUnsetDerived_SiblingExtension"));
+            derived.RemoveDuplicates ();
+            unset.RemoveDuplicates ();
+            Assert.IsFalse (derived.Procedures.ContainsKey ("AvailabilityDerived_SiblingExtension"));
+            Assert.IsFalse (unset.Procedures.ContainsKey ("AvailabilityUnsetDerived_SiblingExtension"));
+        }
+
+        [TestCase (false)]
+        [TestCase (true)]
+        public void ExtensionMembersOfABaseAndTwoDerivedClassesShareAName (bool reversed)
+        {
+            // Every one of them is left out, in either order
+            var signatures = global::KRPC.Service.Scanner.Scanner.GetServices (new List<ScanError> (), new List<string> ());
+            var service = signatures ["TestServiceAvailability"];
+            var unset = signatures ["TestServiceAvailabilityUnset"];
+            var onBase = typeof(InvalidExtensions).GetMethod ("SiblingExtension");
+            var extensions = new List<ScannerType.AddedExtension> {
+                Added (service, typeof(AvailabilityDerived)),
+                new ScannerType.AddedExtension (
+                    service, onBase, service.AddClassExtensionMethod (typeof(AvailabilityBase), onBase), false),
+                Added (unset, typeof(AvailabilityUnsetDerived))
+            };
+            if (reversed)
+                extensions.Reverse ();
+            var errors = new List<ScanError> ();
+            ScannerType.LeaveOutRelatedClassClashes (signatures, extensions, errors);
+            Assert.AreEqual (3, errors.Count);
+            service.RemoveDuplicates ();
+            unset.RemoveDuplicates ();
+            Assert.IsFalse (service.Procedures.ContainsKey ("AvailabilityBase_SiblingExtension"));
+            Assert.IsFalse (service.Procedures.ContainsKey ("AvailabilityDerived_SiblingExtension"));
+            Assert.IsFalse (unset.Procedures.ContainsKey ("AvailabilityUnsetDerived_SiblingExtension"));
+        }
+
+        // The extension member SiblingExtension of a class, as the scan records it
+        static ScannerType.AddedExtension Added (global::KRPC.Service.Scanner.ServiceSignature service, Type classType)
+        {
+            var method = typeof(AvailabilityExtensions).GetMethod ("SiblingExtension", new [] { classType });
+            return new ScannerType.AddedExtension (
+                service, method, classType.Name + "_SiblingExtension", false);
+        }
+
+        [Test]
+        public void ClassWhoseBaseIsLeftOut ()
+        {
+            // Each class derived from the base is left out, in any service, with its members
+            var signatures = ScannerType.GetServices (new List<ScanError> (), new List<string> ());
+            signatures ["TestService3Name"].Classes.Remove ("TestBaseClass3");
+            var errors = new List<ScanError> ();
+            ScannerType.RemoveClassesWithMissingBases (signatures, errors);
+            ScannerType.RemoveUnavailableMembers (signatures, errors);
+            foreach (var name in new [] { "TestDerivedClass3", "TestFlightDerivedClass3" })
+                Assert.IsFalse (signatures ["TestService3Name"].Classes.ContainsKey (name));
+            Assert.IsFalse (signatures ["TestServiceMod"].Classes.ContainsKey ("TestModDerivedClass"));
+            Assert.IsFalse (signatures ["TestService3Name"].Procedures.Keys.Any (x => x.StartsWith ("TestDerivedClass3_", StringComparison.Ordinal)));
+            Assert.IsFalse (signatures ["TestServiceMod"].Procedures.Keys.Any (x => x.StartsWith ("TestModDerivedClass_", StringComparison.Ordinal)));
+            Assert.IsTrue (signatures ["TestService3Name"].Classes.ContainsKey ("TestClass3"));
+            CollectionAssert.Contains (errors.Select (x => x.ToString ()),
+                "In service TestService3Name: Class TestService3Name.TestDerivedClass3 is unavailable, " +
+                "as its base class KRPC.Test.Service.TestBaseClass3 is unavailable");
+        }
+
+        [Test]
+        public void ClassesInAServiceCycle ()
+        {
+            // Each service holds the base of a class of the other, so both derived classes are
+            // left out, and the bases are kept
+            var first = new global::KRPC.Service.Scanner.ServiceSignature ("First", 1);
+            first.AddTestClass (typeof(TestBaseClass3));
+            first.AddTestClass (typeof(TestDerivedFromEmptyClass3));
+            var second = new global::KRPC.Service.Scanner.ServiceSignature ("Second", 2);
+            second.AddTestClass (typeof(TestEmptyBaseClass3));
+            second.AddTestClass (typeof(TestDerivedClass3));
+            var signatures = new Dictionary<string, global::KRPC.Service.Scanner.ServiceSignature> {
+                { "First", first }, { "Second", second }
+            };
+            var errors = new List<ScanError> ();
+            ScannerType.RemoveClassesInServiceCycles (signatures, errors);
+            CollectionAssert.AreEquivalent (new [] { "TestBaseClass3" }, first.Classes.Keys);
+            CollectionAssert.AreEquivalent (new [] { "TestEmptyBaseClass3" }, second.Classes.Keys);
+            CollectionAssert.AreEqual (new [] {
+                "In service First: Class First.TestDerivedFromEmptyClass3 is unavailable, " +
+                "as its base class Second.TestEmptyBaseClass3 is in a service that derives classes from service First",
+                "In service Second: Class Second.TestDerivedClass3 is unavailable, " +
+                "as its base class First.TestBaseClass3 is in a service that derives classes from service Second"
+            }, errors.Select (x => x.ToString ()));
+        }
+
+        [Test]
+        public void ServicesWithoutACycle ()
+        {
+            var signatures = ScannerType.GetServices (new List<ScanError> (), new List<string> ());
+            var errors = new List<ScanError> ();
+            ScannerType.RemoveClassesInServiceCycles (signatures, errors);
+            CollectionAssert.IsEmpty (errors);
+            Assert.IsTrue (signatures ["TestServiceMod"].Classes.ContainsKey ("TestModDerivedClass"));
+        }
+
+        [Test]
+        public void ExtensionMemberSharesANameWithABaseClassMember ()
+        {
+            var signatures = global::KRPC.Service.Services.Instance.Signatures;
+            var method = typeof(InvalidExtensions).GetMethod ("OwnMethod");
+            var exn = Assert.Throws<global::KRPC.Service.ServiceException> (
+                () => global::KRPC.Service.Scanner.Scanner.CheckNotInRelatedClasses (signatures, typeof(TestDerivedClass3), method, "BaseMethod"));
+            Assert.AreEqual (
+                "Extension member KRPC.Test.Service.InvalidExtensions.OwnMethod is unavailable, as " +
+                "TestService3Name.TestBaseClass3, a base of TestDerivedClass3, has a member named BaseMethod",
+                exn.Message);
+        }
+
+        [Test]
+        public void ExtensionMemberOfABaseClass ()
+        {
+            // Clients find an extension member of a base class through the base class alone
+            var service = global::KRPC.Service.Services.Instance.Signatures ["TestService3Name"];
+            Assert.IsTrue (service.Procedures.ContainsKey ("TestBaseClass3_ExtensionMethodOnABaseClass"));
+            Assert.IsFalse (service.Procedures.Keys.Any (
+                x => x.EndsWith ("_ExtensionMethodOnABaseClass", StringComparison.Ordinal) &&
+                x != "TestBaseClass3_ExtensionMethodOnABaseClass"));
         }
 
         [Test]
@@ -150,7 +360,7 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            service.AddClass (classType);
+            service.AddTestClass (classType);
             service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("FirstMethodSharingAnId"));
             service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("SecondMethodSharingAnId"));
             service.AddProcedure (typeof(TestService).GetMethod ("ProcedureNoArgsNoReturn"));
@@ -215,7 +425,7 @@ namespace KRPC.Test.Service
         public void TypeNamesShared ()
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature ("TestTypes", 1);
-            service.AddClass (typeof(TestClass3));
+            service.AddTestClass (typeof(TestClass3));
             service.AddEnum (typeof(TESTCLASS3));
             var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckTypes (service, errors);
@@ -224,7 +434,7 @@ namespace KRPC.Test.Service
             CollectionAssert.IsEmpty (service.Classes);
             CollectionAssert.IsEmpty (service.Enumerations);
             service = new global::KRPC.Service.Scanner.ServiceSignature ("TestTypes", 1);
-            service.AddClass (typeof(TestClass3));
+            service.AddTestClass (typeof(TestClass3));
             service.AddEnum (typeof(TESTCLASS3));
             Assert.Throws<global::KRPC.Service.ServiceException> (
                 () => global::KRPC.Service.Scanner.Scanner.CheckTypes (service, null));
@@ -234,7 +444,7 @@ namespace KRPC.Test.Service
         public void TypeIdsShared ()
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature ("TestTypes", 1);
-            service.AddClass (typeof(TestClassSharingAnId3));
+            service.AddTestClass (typeof(TestClassSharingAnId3));
             service.AddEnum (typeof(TestEnumWithAnId3));
             var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckTypes (service, errors);
@@ -327,7 +537,7 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            service.AddClass (classType);
+            service.AddTestClass (classType);
             service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("MethodWithParametersSharingAName"));
             var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckMemberNames (service, errors);
@@ -344,7 +554,7 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            service.AddClass (classType);
+            service.AddTestClass (classType);
             service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
             Assert.Throws<global::KRPC.Service.ServiceException> (
                 () => service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("FloatToString")));
@@ -358,7 +568,7 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            service.AddClass (classType);
+            service.AddTestClass (classType);
             service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
             service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("FLOATTOSTRING"));
             var errors = new List<ScanError> ();
@@ -373,7 +583,7 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            service.AddClass (classType);
+            service.AddTestClass (classType);
             service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("ExtensionDeclaredTwice"));
             var exn = Assert.Throws<global::KRPC.Service.ServiceException> (
                 () => service.AddClassExtensionMethod (classType, typeof(ClashingExtensions).GetMethod ("ExtensionDeclaredTwice")));
@@ -389,7 +599,7 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            service.AddClass (classType);
+            service.AddTestClass (classType);
             var getter = typeof(InvalidExtensions).GetMethod ("GetSplitProperty");
             var accessors = new [] {
                 typeof(ClashingExtensions).GetMethod ("GetSplitProperty"),
@@ -412,7 +622,7 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            service.AddClass (classType);
+            service.AddTestClass (classType);
             service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
             // Another member of the class itself, whose name differs only in case
             var original = service.Procedures ["TestClass_FloatToString"];
@@ -451,8 +661,8 @@ namespace KRPC.Test.Service
         public void TypeDeclaredTwice ()
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature ("TestService3Name", 1);
-            service.AddClass (typeof(TestClass3));
-            var exn = Assert.Throws<global::KRPC.Service.ServiceException> (() => service.AddClass (typeof(TestClass3)));
+            service.AddTestClass (typeof(TestClass3));
+            var exn = Assert.Throws<global::KRPC.Service.ServiceException> (() => service.AddTestClass (typeof(TestClass3)));
             Assert.AreEqual ("Class TestService3Name.TestClass3 is declared more than once, so each copy is unavailable", exn.Message);
             service.AddEnum (typeof(TestEnumWithAnId3));
             service.RemoveDuplicates ();
@@ -471,7 +681,7 @@ namespace KRPC.Test.Service
             // The copy that fails its checks throws, and so does the second copy
             foreach (var type in types) {
                 try {
-                    service.AddClass (type);
+                    service.AddTestClass (type);
                 } catch (global::KRPC.Service.ServiceException) {
                 }
             }
@@ -510,7 +720,7 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            var cls = service.AddClass (classType);
+            var cls = service.AddTestClass (classType);
             service.AddClassMethod (classType, classType.GetMethod ("FloatToString"));
             service.AddClassMethod (classType, classType.GetMethod ("StaticMethod"));
             service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("ExtensionDeclaredTwice"));
@@ -529,7 +739,7 @@ namespace KRPC.Test.Service
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature (typeof(TestService), 1);
             var classType = typeof(TestService.TestClass);
-            service.AddClass (classType);
+            service.AddTestClass (classType);
             var exn = Assert.Throws<global::KRPC.Service.ServiceException> (
                 () => service.AddClassExtensionMethod (classType, typeof(InvalidExtensions).GetMethod ("MethodWithAnInvalidParameterName")));
             StringAssert.Contains ("some_value is not a valid kRPC name", exn.Message);
@@ -592,7 +802,7 @@ namespace KRPC.Test.Service
         public void TypeNamedAsItsService ()
         {
             var service = new global::KRPC.Service.Scanner.ServiceSignature ("TESTCLASS3", 1);
-            service.AddClass (typeof(TestClass3));
+            service.AddTestClass (typeof(TestClass3));
             var errors = new List<ScanError> ();
             global::KRPC.Service.Scanner.Scanner.CheckTypes (service, errors);
             Assert.AreEqual (1, errors.Count);

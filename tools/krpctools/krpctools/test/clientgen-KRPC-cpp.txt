@@ -476,6 +476,9 @@ class KRPC : public ::krpc::RemoteService {
    public:
     Expression();
     Expression(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 1u;
+    static constexpr ::std::uint32_t _krpc_class_id = 3155522758u;
 
     /**
      * Numerical addition.
@@ -632,7 +635,10 @@ class KRPC : public ::krpc::RemoteService {
     /**
      * A value cast to the given type.
      *
-     * A tuple or collection is cast element by element.
+     * A tuple or collection is cast element by element, and each object in it to its own
+     * class or a base class. A single object cast to a class derived from its class throws
+     * an exception when the function runs, unless it is an object of that class or of a class
+     * derived from it.
      * @param connection A connection object.
      * @param arg The value to cast.
      * @param type Type to cast the argument to.
@@ -1111,6 +1117,17 @@ class KRPC : public ::krpc::RemoteService {
      * @param args The arguments to call the function with.
      */
     static ::krpc::services::KRPC::Expression invoke(::krpc::Connection& connection, ::krpc::services::KRPC::Expression function, ::std::map<::std::string, ::krpc::services::KRPC::Expression> args);
+
+    /**
+     * Whether a value is an object of a class, or of a class derived from it.
+     *
+     * A null value is not. Throws an exception if the value is not an object, or if no object
+     * of its class can be an object of the given class.
+     * @param connection A connection object.
+     * @param value The value.
+     * @param type The class.
+     */
+    static ::krpc::services::KRPC::Expression is_instance(::krpc::Connection& connection, ::krpc::services::KRPC::Expression value, ::krpc::services::KRPC::Type type);
 
     /**
      * Whether a value is null. Throws an exception if the type of the value cannot be null.
@@ -1915,6 +1932,8 @@ class KRPC : public ::krpc::RemoteService {
 
     static ::krpc::Stream<::krpc::services::KRPC::Expression> invoke_stream(::krpc::Connection& connection, ::krpc::services::KRPC::Expression function, ::std::map<::std::string, ::krpc::services::KRPC::Expression> args);
 
+    static ::krpc::Stream<::krpc::services::KRPC::Expression> is_instance_stream(::krpc::Connection& connection, ::krpc::services::KRPC::Expression value, ::krpc::services::KRPC::Type type);
+
     static ::krpc::Stream<::krpc::services::KRPC::Expression> is_null_stream(::krpc::Connection& connection, ::krpc::services::KRPC::Expression value);
 
     static ::krpc::Stream<::krpc::services::KRPC::Expression> lambda_stream(::krpc::Connection& connection, ::std::vector<::krpc::services::KRPC::Expression> parameters, ::krpc::services::KRPC::Expression body);
@@ -2183,6 +2202,8 @@ class KRPC : public ::krpc::RemoteService {
 
     static ::krpc::schema::ProcedureCall invoke_call(::krpc::Connection& connection, ::krpc::services::KRPC::Expression function, ::std::map<::std::string, ::krpc::services::KRPC::Expression> args);
 
+    static ::krpc::schema::ProcedureCall is_instance_call(::krpc::Connection& connection, ::krpc::services::KRPC::Expression value, ::krpc::services::KRPC::Type type);
+
     static ::krpc::schema::ProcedureCall is_null_call(::krpc::Connection& connection, ::krpc::services::KRPC::Expression value);
 
     static ::krpc::schema::ProcedureCall lambda_call(::krpc::Connection& connection, ::std::vector<::krpc::services::KRPC::Expression> parameters, ::krpc::services::KRPC::Expression body);
@@ -2450,6 +2471,8 @@ class KRPC : public ::krpc::RemoteService {
     static ::krpc::schema::ProcedureCall intersect_call_template();
 
     static ::krpc::schema::ProcedureCall invoke_call_template();
+
+    static ::krpc::schema::ProcedureCall is_instance_call_template();
 
     static ::krpc::schema::ProcedureCall is_null_call_template();
 
@@ -2733,7 +2756,10 @@ class KRPC : public ::krpc::RemoteService {
       /**
        * A value cast to the given type.
        *
-       * A tuple or collection is cast element by element.
+       * A tuple or collection is cast element by element, and each object in it to its own
+       * class or a base class. A single object cast to a class derived from its class throws
+       * an exception when the function runs, unless it is an object of that class or of a class
+       * derived from it.
        * @param arg The value to cast.
        * @param type Type to cast the argument to.
        */
@@ -3161,6 +3187,16 @@ class KRPC : public ::krpc::RemoteService {
        * @param args The arguments to call the function with.
        */
       ::krpc::services::KRPC::Expression invoke(::krpc::services::KRPC::Expression function, ::std::map<::std::string, ::krpc::services::KRPC::Expression> args) const;
+
+      /**
+       * Whether a value is an object of a class, or of a class derived from it.
+       *
+       * A null value is not. Throws an exception if the value is not an object, or if no object
+       * of its class can be an object of the given class.
+       * @param value The value.
+       * @param type The class.
+       */
+      ::krpc::services::KRPC::Expression is_instance(::krpc::services::KRPC::Expression value, ::krpc::services::KRPC::Type type) const;
 
       /**
        * Whether a value is null. Throws an exception if the type of the value cannot be null.
@@ -3762,6 +3798,9 @@ class KRPC : public ::krpc::RemoteService {
    public:
     Type();
     Type(const ::krpc::Connection& connection, ::std::uint64_t id);
+    static const bool _registered;
+    static constexpr ::std::uint32_t _krpc_service_id = 1u;
+    static constexpr ::std::uint32_t _krpc_class_id = 1893707194u;
 
     /**
      * A boolean type.
@@ -5118,11 +5157,23 @@ inline ::krpc::schema::ProcedureCall KRPC::set_paused_call_template() {
   return ::krpc::Connection::build_call("KRPC", "set_Paused");
 }
 
-inline KRPC::Expression::Expression():
-  ::krpc::RemoteObject<Expression>("KRPC::Expression") {}
+inline KRPC::Expression::Expression() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline KRPC::Expression::Expression(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Expression>(connection, "KRPC::Expression", id) {}
+  ::krpc::RemoteObject<Expression>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool KRPC::Expression::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"KRPC", "Expression", 0u, 0u});
 
 inline bool KRPC::Expression::has_return_type() {
   ::std::vector<::krpc::encoder::Value> _args;
@@ -5859,6 +5910,17 @@ inline ::krpc::services::KRPC::Expression KRPC::Expression::invoke(::krpc::Conne
   _args.push_back(::krpc::encoder::encode_arg(function));
   _args.push_back(::krpc::encoder::encode_arg(args));
   auto _data = _connection.invoke("KRPC", "Expression_static_Invoke", _args, ::krpc::Connection::Returns::value);
+    ::krpc::services::KRPC::Expression _result{};
+  ::krpc::decoder::decode_result(_result, _data, &_connection);
+  return _result;
+}
+
+inline ::krpc::services::KRPC::Expression KRPC::Expression::is_instance(::krpc::Connection& _connection, ::krpc::services::KRPC::Expression value, ::krpc::services::KRPC::Type type) {
+    ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  _args.push_back(::krpc::encoder::encode_arg(type));
+  auto _data = _connection.invoke("KRPC", "Expression_static_IsInstance", _args, ::krpc::Connection::Returns::value);
     ::krpc::services::KRPC::Expression _result{};
   ::krpc::decoder::decode_result(_result, _data, &_connection);
   return _result;
@@ -7091,6 +7153,14 @@ inline ::krpc::Stream<::krpc::services::KRPC::Expression> KRPC::Expression::invo
   return ::krpc::Stream<::krpc::services::KRPC::Expression>(_connection, _connection.build_call("KRPC", "Expression_static_Invoke", _args));
 }
 
+inline ::krpc::Stream<::krpc::services::KRPC::Expression> KRPC::Expression::is_instance_stream(::krpc::Connection& _connection, ::krpc::services::KRPC::Expression value, ::krpc::services::KRPC::Type type) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  _args.push_back(::krpc::encoder::encode_arg(type));
+  return ::krpc::Stream<::krpc::services::KRPC::Expression>(_connection, _connection.build_call("KRPC", "Expression_static_IsInstance", _args));
+}
+
 inline ::krpc::Stream<::krpc::services::KRPC::Expression> KRPC::Expression::is_null_stream(::krpc::Connection& _connection, ::krpc::services::KRPC::Expression value) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -8126,6 +8196,14 @@ inline ::krpc::schema::ProcedureCall KRPC::Expression::invoke_call(::krpc::Conne
   return _connection.build_call("KRPC", "Expression_static_Invoke", _args);
 }
 
+inline ::krpc::schema::ProcedureCall KRPC::Expression::is_instance_call(::krpc::Connection& _connection, ::krpc::services::KRPC::Expression value, ::krpc::services::KRPC::Type type) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  _args.push_back(::krpc::encoder::encode_arg(type));
+  return _connection.build_call("KRPC", "Expression_static_IsInstance", _args);
+}
+
 inline ::krpc::schema::ProcedureCall KRPC::Expression::is_null_call(::krpc::Connection& _connection, ::krpc::services::KRPC::Expression value) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -8899,6 +8977,10 @@ inline ::krpc::schema::ProcedureCall KRPC::Expression::invoke_call_template() {
   return ::krpc::Connection::build_call("KRPC", "Expression_static_Invoke");
 }
 
+inline ::krpc::schema::ProcedureCall KRPC::Expression::is_instance_call_template() {
+  return ::krpc::Connection::build_call("KRPC", "Expression_static_IsInstance");
+}
+
 inline ::krpc::schema::ProcedureCall KRPC::Expression::is_null_call_template() {
   return ::krpc::Connection::build_call("KRPC", "Expression_static_IsNull");
 }
@@ -9438,6 +9520,10 @@ inline ::krpc::services::KRPC::Expression KRPC::Expression::Bound::invoke(::krpc
   return KRPC::Expression::invoke(_connection, function, args);
 }
 
+inline ::krpc::services::KRPC::Expression KRPC::Expression::Bound::is_instance(::krpc::services::KRPC::Expression value, ::krpc::services::KRPC::Type type) const {
+  return KRPC::Expression::is_instance(_connection, value, type);
+}
+
 inline ::krpc::services::KRPC::Expression KRPC::Expression::Bound::is_null(::krpc::services::KRPC::Expression value) const {
   return KRPC::Expression::is_null(_connection, value);
 }
@@ -9698,11 +9784,23 @@ inline KRPC::Expression::Bound KRPC::Expression::bind(const ::krpc::Connection& 
   return Bound(connection);
 }
 
-inline KRPC::Type::Type():
-  ::krpc::RemoteObject<Type>("KRPC::Type") {}
+inline KRPC::Type::Type() {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
 
 inline KRPC::Type::Type(const ::krpc::Connection& connection, ::std::uint64_t id):
-  ::krpc::RemoteObject<Type>(connection, "KRPC::Type", id) {}
+  ::krpc::RemoteObject<Type>(connection, id) {
+  this->_service_id = _krpc_service_id;
+  this->_class_id = _krpc_class_id;
+  static_cast<void>(_registered);
+}
+
+// Registers the class, so an object the server names with its ids is an object of it. The
+// constructors read the flag, so its initialization cannot be deferred past them
+inline const bool KRPC::Type::_registered = ::krpc::detail::register_class(
+  _krpc_service_id, _krpc_class_id, {"KRPC", "Type", 0u, 0u});
 
 inline ::krpc::services::KRPC::TypeCode KRPC::Type::code() {
   ::std::vector<::krpc::encoder::Value> _args;

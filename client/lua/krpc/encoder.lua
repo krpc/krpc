@@ -85,7 +85,9 @@ local _value_encoders = {
   [Types.STRING] = function(x) return _encode_varint(x:len()) .. x end,
   [Types.BYTES] = function(x) return _encode_varint(x:len()) .. x end,
   [Types.ENUMERATION] = function(x) return _pack('j', x.value) end,
-  [Types.CLASS] = function(x) return _encode_varint(x._object_id) end,
+  -- An object as an Object message. A client sends the id alone, as the server's object store
+  -- holds the class of each object
+  [Types.CLASS] = function(x) return protobuf.encode('Object', { id = x._object_id }) end,
 }
 
 -- The tags the messages written here are written with, each a field's number and wire type in

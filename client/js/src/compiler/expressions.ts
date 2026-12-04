@@ -30,6 +30,7 @@ import { Caught, NO_CAPTURES, type Scope, Variable } from "./scope.js";
 import { LocalFunction, type StatementCompiler } from "./statements.js";
 import {
   BOOL,
+  classType,
   DOUBLE,
   isBigint,
   isNumber,
@@ -145,12 +146,19 @@ export class ExpressionCompiler {
   readonly #b: Builder;
   readonly #scope: Scope;
   #guards: Guard[] | null = null;
+  // The classes instanceof tests narrow names to, innermost last, each with the binding it narrows
+  readonly #narrowings: Map<string, { readonly type: Type; readonly binding: unknown }>[] = [];
+  // The narrowings of each test, as each operand of a chain of && or || is a test of its own
+  readonly #testNarrowings = new WeakMap<Expression, [Map<string, Type>, Map<string, Type>]>();
+  // The names a local function assigns, which a call can change in any region
+  readonly #closureAssigned = new Set<string>();
   statements!: StatementCompiler;
   collections!: CollectionCompiler;
 
-  constructor(builder: Builder, scope: Scope) {
+  constructor(builder: Builder, scope: Scope, body: SyntaxNode) {
     this.#b = builder;
     this.#scope = scope;
+    closureAssignedNames(body, this.#closureAssigned);
   }
 
   expression(node: Expression | SpreadElement | Super | PrivateIdentifier): Value {
@@ -215,16 +223,161 @@ export class ExpressionCompiler {
         `${name} is not a capture, a parameter or a variable. Capture it, as in ({ ${name} }) => ... with { ${name} }`,
       );
     }
-    if (binding instanceof Variable) {
-      return this.statements.readVariable(binding, node);
-    }
     if (binding instanceof Caught) {
       throw b.error(node, `${name} is the caught error, whose message is ${name}.message`);
     }
     if (binding instanceof LocalFunction) {
       return new ClientValue(binding);
     }
-    return binding as Value;
+    const value =
+      binding instanceof Variable
+        ? this.statements.readVariable(binding, node)
+        : (binding as Value);
+    const narrowing = this.#narrowingOf(name);
+    return narrowing !== undefined && narrowing.binding === binding
+      ? this.#narrowedRead(value, narrowing.type, node)
+      : value;
+  }
+
+  /** A read of an object that an instanceof test has shown to be of a class derived from its
+   * class, cast to that class. */
+  #narrowedRead(value: Value, type: Type, node: SyntaxNode): Value {
+    const b = this.#b;
+    const object = this.objectNode(value, node);
+    if (
+      object.type?.kind !== "class" ||
+      !b.derives(type, object.type) ||
+      b.derives(object.type, type)
+    ) {
+      return value;
+    }
+    return b.cast(object, withNullable(type, false));
+  }
+
+  /** An object as a node of the class the client knows it as. The server types a captured
+   * object by its own class, which can be a class derived from that one. */
+  objectNode(value: Value, node: SyntaxNode): Node {
+    const b = this.#b;
+    const object = b.toNode(value, undefined, node);
+    return value instanceof ClientValue && object.type?.kind === "class"
+      ? b.cast(object, object.type)
+      : object;
+  }
+
+  /** The classes a test narrows names to where it is true, and where it is false: instanceof of
+   * a name and a class, and `!`, `&&` and `||` of such tests. */
+  narrowingsOf(test: Expression): [Map<string, Type>, Map<string, Type>] {
+    let narrowings = this.#testNarrowings.get(test);
+    if (narrowings === undefined) {
+      narrowings = this.#findNarrowings(test);
+      this.#testNarrowings.set(test, narrowings);
+    }
+    return narrowings;
+  }
+
+  #findNarrowings(test: Expression): [Map<string, Type>, Map<string, Type>] {
+    const none: [Map<string, Type>, Map<string, Type>] = [new Map(), new Map()];
+    if (test.type === "UnaryExpression" && test.operator === "!") {
+      const [whenTrue, whenFalse] = this.narrowingsOf(test.argument);
+      return [whenFalse, whenTrue];
+    }
+    if (test.type === "LogicalExpression" && test.operator !== "??") {
+      const [leftTrue, leftFalse] = this.narrowingsOf(test.left);
+      const [rightTrue, rightFalse] = this.narrowingsOf(test.right);
+      return test.operator === "&&"
+        ? [this.#merged(leftTrue, rightTrue), new Map()]
+        : [new Map(), this.#merged(leftFalse, rightFalse)];
+    }
+    if (
+      test.type !== "BinaryExpression" ||
+      test.operator !== "instanceof" ||
+      test.left.type !== "Identifier"
+    ) {
+      return none;
+    }
+    let named: ReturnType<Builder["namedOf"]>;
+    try {
+      named = this.#b.namedOf(this.expression(test.right));
+    } catch {
+      return none;
+    }
+    if (named?.kind !== "class") {
+      return none;
+    }
+    const type = classType(this.#b.env.types, named.service, named.name);
+    return [new Map([[test.left.name, type]]), new Map()];
+  }
+
+  /** Two sets of narrowings, keeping the more derived class of a name both narrow. */
+  #merged(first: ReadonlyMap<string, Type>, second: ReadonlyMap<string, Type>): Map<string, Type> {
+    const result = new Map(first);
+    for (const [name, type] of second) {
+      const other = result.get(name);
+      if (other === undefined || !this.#b.derives(other, type)) {
+        result.set(name, type);
+      }
+    }
+    return result;
+  }
+
+  /** Compiles regions of the source with names narrowed to classes. A name a region or a local
+   * function assigns is not narrowed, as the value it holds can then be of any class. */
+  narrowed<T>(
+    names: ReadonlyMap<string, Type>,
+    regions: readonly (SyntaxNode | null | undefined)[],
+    body: () => T,
+  ): T {
+    // A region that narrows nothing skips the walk of its source
+    if (names.size === 0) {
+      return body();
+    }
+    const assigned = new Set<string>();
+    for (const region of regions) {
+      if (region) {
+        assignedNames(region, assigned);
+      }
+    }
+    const narrowing = new Map<string, { readonly type: Type; readonly binding: unknown }>();
+    for (const [name, type] of names) {
+      if (!assigned.has(name) && !this.#closureAssigned.has(name)) {
+        const binding = this.#scope.lookup(name);
+        // A test of a base class inside a test of a derived class keeps the derived one
+        const outer = this.#narrowingOf(name);
+        const kept =
+          outer !== undefined && outer.binding === binding && this.#b.derives(outer.type, type)
+            ? outer.type
+            : type;
+        narrowing.set(name, { type: kept, binding });
+      }
+    }
+    this.#narrowings.push(narrowing);
+    try {
+      return body();
+    } finally {
+      this.#narrowings.pop();
+    }
+  }
+
+  /** The narrowing of the innermost region that narrows a name. */
+  #narrowingOf(name: string): { readonly type: Type; readonly binding: unknown } | undefined {
+    for (let i = this.#narrowings.length - 1; i >= 0; i--) {
+      const narrowing = this.#narrowings[i]?.get(name);
+      if (narrowing !== undefined) {
+        return narrowing;
+      }
+    }
+    return undefined;
+  }
+
+  /** Compiles with no names narrowed, as for the body of a local function, which compiles once
+   * for every call. */
+  unnarrowed<T>(body: () => T): T {
+    const saved = this.#narrowings.splice(0);
+    try {
+      return body();
+    } finally {
+      this.#narrowings.splice(0, this.#narrowings.length, ...saved);
+    }
   }
 
   /** The variable or state variable an expression names, when it has no type yet. */
@@ -855,7 +1008,7 @@ export class ExpressionCompiler {
       if (isNullish(x.value) && !type.nullable) {
         throw b.error(x.at, `A ${typeName(type)} cannot be null. Cast to types.nullable(T)`);
       }
-      return b.toNode(x.value, type, x.at, "for cast");
+      return b.toNode(x.value, type, x.at, "for cast", true);
     }
     const fn = Reflect.get(value, key);
     if (typeof fn !== "function" || !args.every((x) => x.value instanceof ClientValue)) {
@@ -1196,12 +1349,43 @@ export class ExpressionCompiler {
   }
 
   #binary(node: BinaryExpression): Value {
-    if (node.operator === "in" || node.operator === "instanceof") {
+    if (node.operator === "instanceof") {
+      return this.#instanceOf(node);
+    }
+    if (node.operator === "in") {
       throw this.#b.error(node, `${node.operator} is not supported in a compiled function`);
     }
     const left = this.expression(node.left);
     const right = this.expression(node.right);
     return this.binaryValues(node.operator, left, right, node, [node.left, node.right]);
+  }
+
+  /** `value instanceof cls`, of an object and a class of a service, which the server tests on
+   * the object's class. */
+  #instanceOf(node: BinaryExpression): Value {
+    const b = this.#b;
+    const named = b.namedOf(this.expression(node.right));
+    if (named?.kind !== "class") {
+      throw b.error(node.right, "instanceof takes a class of a service");
+    }
+    const left = this.expression(node.left);
+    const value = this.objectNode(left, node.left);
+    const type = value.type;
+    if (type?.kind !== "class") {
+      throw b.error(node.left, "instanceof tests an object of a class");
+    }
+    const target = classType(b.env.types, named.service, named.name);
+    if (!b.derives(type, target) && !b.derives(target, type)) {
+      // A captured object of another class is never an object of the class
+      if (left instanceof ClientValue) {
+        return new ClientValue(false);
+      }
+      throw b.error(
+        node,
+        `An object of class ${typeName(type)} is never an object of class ${typeName(target)}`,
+      );
+    }
+    return b.node("IsInstance", [value, new TypeArgument(target)], BOOL);
   }
 
   /** The value of a binary operator, such as `+`, on two values. */
@@ -1485,7 +1669,11 @@ export class ExpressionCompiler {
     if (left.type === null) {
       throw b.error(node.left, "The expression has no value");
     }
-    const right = this.expression(node.right);
+    const [leftTrue, leftFalse] =
+      operator === "??" ? [new Map(), new Map()] : this.narrowingsOf(node.left);
+    const right = this.narrowed(operator === "&&" ? leftTrue : leftFalse, [node.right], () =>
+      this.expression(node.right),
+    );
     const at: [SyntaxNode, SyntaxNode] = [node.left, node.right];
     if (operator === "??") {
       const type = left.type;
@@ -1532,8 +1720,13 @@ export class ExpressionCompiler {
     if (test instanceof ClientValue) {
       return this.expression(test.value ? node.consequent : node.alternate);
     }
-    const consequent = this.operand(node.consequent);
-    const alternate = this.operand(node.alternate);
+    const [whenTrue, whenFalse] = this.narrowingsOf(node.test);
+    const consequent = this.narrowed(whenTrue, [node.consequent], () =>
+      this.operand(node.consequent),
+    );
+    const alternate = this.narrowed(whenFalse, [node.alternate], () =>
+      this.operand(node.alternate),
+    );
     const tc = b.typeOf(consequent);
     const ta = b.typeOf(alternate);
     if (tc === null && ta === null) {
@@ -1565,4 +1758,77 @@ function isClientCollection(value: unknown): boolean {
 
 function isPrimitive(value: unknown): boolean {
   return value === null || (typeof value !== "object" && typeof value !== "function");
+}
+
+/** Calls visit on each syntax node in a tree, outermost first. A node for which visit returns
+ * false keeps its children unvisited. */
+function forEachNode(
+  node: unknown,
+  visit: (syntax: { type?: string } & Record<string, unknown>) => boolean,
+): void {
+  if (node === null || typeof node !== "object") {
+    return;
+  }
+  if (Array.isArray(node)) {
+    for (const x of node) {
+      forEachNode(x, visit);
+    }
+    return;
+  }
+  const syntax = node as { type?: string } & Record<string, unknown>;
+  if (!visit(syntax)) {
+    return;
+  }
+  for (const [key, value] of Object.entries(syntax)) {
+    if (key !== "loc" && key !== "range") {
+      forEachNode(value, visit);
+    }
+  }
+}
+
+/** Adds the names a region of the source assigns to, by assignment, update, declaration or a
+ * loop's target. */
+function assignedNames(node: unknown, names: Set<string>): void {
+  forEachNode(node, (syntax) => {
+    const target =
+      syntax.type === "AssignmentExpression"
+        ? syntax.left
+        : syntax.type === "UpdateExpression"
+          ? syntax.argument
+          : syntax.type === "VariableDeclarator"
+            ? syntax.id
+            : syntax.type === "ForOfStatement" || syntax.type === "ForInStatement"
+              ? syntax.left
+              : undefined;
+    if (target !== undefined) {
+      patternNames(target, names);
+    }
+    return true;
+  });
+}
+
+/** Adds the names the local functions in a region of the source assign to. */
+function closureAssignedNames(node: unknown, names: Set<string>): void {
+  forEachNode(node, (syntax) => {
+    if (
+      syntax.type === "FunctionDeclaration" ||
+      syntax.type === "FunctionExpression" ||
+      syntax.type === "ArrowFunctionExpression"
+    ) {
+      assignedNames(syntax.body, names);
+      return false;
+    }
+    return true;
+  });
+}
+
+/** Adds the names a pattern binds or assigns. */
+function patternNames(pattern: unknown, names: Set<string>): void {
+  forEachNode(pattern, (syntax) => {
+    if (syntax.type === "Identifier" && typeof syntax.name === "string") {
+      names.add(syntax.name);
+      return false;
+    }
+    return syntax.type !== "MemberExpression";
+  });
 }

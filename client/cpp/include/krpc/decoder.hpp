@@ -10,6 +10,7 @@
 #include <utility>
 #include <vector>
 
+#include "krpc/class_registry.hpp"
 #include "krpc/connection.hpp"
 #include "krpc/error.hpp"
 #include "krpc/krpc.pb.hpp"
@@ -75,13 +76,22 @@ void decode_result(T& value, const schema::ProcedureResult& result, Connection* 
     does not hold a complete prefix yet, leaving size and prefix_length untouched. */
 bool decode_size_prefix(const char* data, size_t length, uint32_t* size, size_t* prefix_length);
 
+// An object is an Object message. The object keeps the ids of its own class when the message
+// names a class the program has, and those of the declared class otherwise
 template <typename T>
 inline void decode(RemoteObject<T>& object, const std::string& data, Connection* connection) {
-  uint64_t id;
-  decode(id, data, connection);
+  schema::Object message;
+  if (!message.ParseFromString(data)) throw EncodingError("Failed to decode object");
   object._connection = connection != nullptr ? *connection : Connection();
-  object._id = id;
+  object._id = message.id();
   object._default = false;
+  if (message.service_id() == 0) return;
+  auto derived = detail::derives(message.service_id(), message.class_id(), object._service_id,
+                                 object._class_id);
+  if (!derived.has_value()) return;
+  if (!*derived) throw EncodingError("An object is not of the class it is declared as");
+  object._service_id = message.service_id();
+  object._class_id = message.class_id();
 }
 
 template <typename... Ts>

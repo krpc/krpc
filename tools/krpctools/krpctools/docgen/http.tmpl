@@ -35,8 +35,12 @@
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) }}
 
 {% endif %}
-A ``{{ x.name }}`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+{% if x.base_class or x.derived_classes %}{{ domain.hierarchy(x) }}
+
+{% endif %}
+A ``{{ x.name }}`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 {% for member in x.members.values() %}
 {% if member.member_type == 'class_method' %}
@@ -120,7 +124,9 @@ an object takes it as ``(id)``.
 {% endif %}
 {{ gendoc(x.documentation) | indent }}
 
-{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+{% if x.inherited_from %}   Inherited from {{ domain.see(x.inherited_from) }}.
+
+{% endif %}{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
 {% endif %}
 {% endmacro %}

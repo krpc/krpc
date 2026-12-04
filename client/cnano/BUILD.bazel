@@ -273,6 +273,7 @@ cc_library(
     name = "conformance-stub-headers",
     testonly = True,
     hdrs = [
+        "conformance/services/conformance_service.h",
         "conformance/services/deprecated_service.h",
         ":services-testservice",
     ],

@@ -16,6 +16,16 @@ namespace TestServer
             return obj.GetValue () + x;
         }
 
+        /// <summary>
+        /// The name of a shape in upper case, as a member of a base class added from outside
+        /// its service.
+        /// </summary>
+        [KRPCMethod]
+        public static string Shout (this TestService.Shape shape)
+        {
+            return shape.Name.ToUpperInvariant ();
+        }
+
         [KRPCMethod]
         public static TestService2.TestClass2 ExtensionMethodReturningClassFromOtherService (
             this TestService.TestClass obj)

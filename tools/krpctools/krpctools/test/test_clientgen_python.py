@@ -6,7 +6,7 @@ import unittest
 import krpc.ksp
 import krpc.services
 from krpctools.clientgen.python import SHIPPED_MODULES, PythonGenerator
-from krpctools.test.clientgentest import ClientGenTestCase
+from krpctools.test.clientgentest import ClientGenTestCase, class_hierarchy
 
 
 class TestClientGenPython(ClientGenTestCase, unittest.TestCase):
@@ -122,6 +122,62 @@ class TestClientGenPython(ClientGenTestCase, unittest.TestCase):
         module = types.ModuleType("testservice")
         exec(compile(source, "testservice", "exec"), module.__dict__)
         self.assertTrue(hasattr(module, "TestService"))
+
+    def test_derived_classes(self):
+        # A class follows its base, and leaves the members it inherits to the base
+        content = self.generate("ServiceA", class_hierarchy())
+        compile(content, "ServiceA.py", "exec")
+        self.assertLess(
+            content.index("class Shape(_DeclaredObject, metaclass=_DeclaredClass):"),
+            content.index("class Circle(Shape):"),
+        )
+        circle = class_body(content, "Circle")
+        self.assertIn("def radius(self)", circle)
+        self.assertNotIn("def name(self)", circle)
+        self.assertNotIn("def describe(self)", circle)
+
+    def test_base_in_another_service(self):
+        content = self.generate("ServiceB", class_hierarchy())
+        compile(content, "ServiceB.py", "exec")
+        self.assertIn("import krpc.services.servicea as _service_servicea", content)
+        self.assertIn("class Ring(_service_servicea.Circle):", content)
+        ring = class_body(content, "Ring")
+        self.assertIn("def width(self)", ring)
+        self.assertNotIn("def name(self)", ring)
+        self.assertNotIn("def radius(self)", ring)
+
+    def test_unknown_base(self):
+        defs = class_hierarchy()
+        service = defs["ServiceA"]
+        del service["classes"]["Shape"]
+        service["procedures"] = {
+            name: info
+            for name, info in service["procedures"].items()
+            if not name.startswith("Shape_")
+        }
+        with self.assertRaisesRegex(RuntimeError, "ServiceA do not hold"):
+            self.generate("ServiceA", defs)
+
+    def test_class_without_members(self):
+        defs = class_hierarchy()
+        procedures = defs["ServiceB"]["procedures"]
+        defs["ServiceB"]["procedures"] = {
+            name: info for name, info in procedures.items() if "Width" not in name
+        }
+        content = self.generate("ServiceB", defs)
+        compile(content, "ServiceB.py", "exec")
+        self.assertNotIn("def ", class_body(content, "Ring"))
+
+
+def class_body(content, name):
+    """The lines of a class in a generated module, up to the next top-level line"""
+    lines = content.split("\n")
+    start = next(i for i, x in enumerate(lines) if x.startswith("class %s(" % name))
+    end = next(
+        (i for i, x in enumerate(lines[start + 1 :], start + 1) if x and x[0] != " "),
+        len(lines),
+    )
+    return "\n".join(lines[start:end])
 
 
 if __name__ == "__main__":

@@ -181,6 +181,19 @@ Service documentation string.
 
 
 
+.. http:post:: /test-service/create-circle
+
+   A new circle.
+
+
+   :reqjson string name:
+   :reqjson double radius:
+   :resjson TestService.Circle value:
+
+
+
+
+
 .. http:post:: /test-service/create-deprecated-class
 
    .. warning:: Deprecated. Use :http:post:`/test-service/create-test-object` instead.
@@ -213,6 +226,18 @@ Service documentation string.
 
    :reqjson string value:
    :resjson TestService.TestClass value:
+
+
+
+
+
+.. http:post:: /test-service/create-triangle
+
+   A new triangle.
+
+
+   :reqjson string name:
+   :resjson TestService.Triangle value:
 
 
 
@@ -275,6 +300,18 @@ Service documentation string.
 
 
    :resjson TestService.DeprecatedStruct value:
+
+
+
+
+
+.. http:post:: /test-service/describe-shape
+
+   The description of a shape.
+
+
+   :reqjson TestService.Shape shape:
+   :resjson string value:
 
 
 
@@ -558,6 +595,30 @@ Service documentation string.
 
    :reqjson uint64? value:
    :resjson uint64? value:
+
+
+
+
+
+.. http:post:: /test-service/echo-shape
+
+   Returns the shape it is given, as a shape.
+
+
+   :reqjson TestService.Shape shape:
+   :resjson TestService.Shape value:
+
+
+
+
+
+.. http:post:: /test-service/echo-shapes
+
+   Returns the shapes it is given, as shapes.
+
+
+   :reqjson list<TestService.Shape> shapes:
+   :resjson list<TestService.Shape> value:
 
 
 
@@ -1553,8 +1614,9 @@ Service documentation string.
 
 A class named after the class a class with static methods nests.
 
-A ``Bound`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Bound`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /test-service/bound/make
@@ -1575,8 +1637,139 @@ an object takes it as ``(id)``.
 
 A class named ByteString.
 
-A ``ByteString`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ByteString`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+
+.. _http-TestService.Circle:
+
+.. rubric:: Circle
+
+A class derived from :ref:`Shape <http-TestService.Shape>`.
+
+| Base class: :ref:`Shape <http-TestService.Shape>`
+
+A ``Circle`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:post:: /test-service/circle/(id)/area
+
+   The area of the circle, whose C++ stream helper is named apart from the method of
+   the base class.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson double value:
+
+
+
+
+
+.. http:post:: /test-service/circle/(id)/area-stream
+
+   A method named after the C++ stream helper of :http:post:`/test-service/circle/(id)/area`.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson double value:
+
+
+
+
+
+.. http:post:: /test-service/circle/(id)/describe
+
+   A description of the shape.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson string value:
+
+
+
+
+
+.. http:post:: /test-service/circle/(id)/describe-stream
+
+   The description of the circle, named as the C++ stream helper of the method of
+   the base class, which is named apart from it.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson string value:
+
+
+
+
+
+.. http:get:: /test-service/circle/(id)/name
+
+   The name of the shape.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson string value:
+
+.. http:put:: /test-service/circle/(id)/name
+
+   The name of the shape.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :reqjson string value: The new value.
+
+
+
+
+.. http:get:: /test-service/circle/(id)/radius
+
+   The radius of the circle.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :resjson double value:
+
+.. http:put:: /test-service/circle/(id)/radius
+
+   The radius of the circle.
+
+
+   :param id: The identifier of the :ref:`Circle <http-TestService.Circle>` object.
+
+   :reqjson double value: The new value.
+
+
+
+
+.. http:post:: /test-service/circle/unit
+
+   A new circle with a radius of one.
+
+
+   :reqjson string name: The name of the circle.
+   :resjson TestService.Circle value:
+
+
+
 
 
 
@@ -1586,8 +1779,9 @@ an object takes it as ``(id)``.
 
 A class named ClassBase.
 
-A ``ClassBase`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ClassBase`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1597,8 +1791,9 @@ an object takes it as ``(id)``.
 
 A class named Client.
 
-A ``Client`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Client`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1608,8 +1803,9 @@ an object takes it as ``(id)``.
 
 A class named after the alias of the service in the generated JavaScript.
 
-A ``ClientService`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ClientService`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1619,8 +1815,9 @@ an object takes it as ``(id)``.
 
 A class named Connection.
 
-A ``Connection`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Connection`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1632,8 +1829,9 @@ an object takes it as ``(id)``.
 
 Deprecated class documentation string.
 
-A ``DeprecatedClass`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``DeprecatedClass`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /test-service/deprecated-class/(id)/deprecated-method
@@ -1703,8 +1901,9 @@ an object takes it as ``(id)``.
 
 A class named DocEnum.
 
-A ``DocEnum`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``DocEnum`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1714,8 +1913,9 @@ an object takes it as ``(id)``.
 
 A class named Encoder.
 
-A ``Encoder`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Encoder`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1725,8 +1925,9 @@ an object takes it as ``(id)``.
 
 A class named Event.
 
-A ``Event`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Event`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1736,8 +1937,9 @@ an object takes it as ``(id)``.
 
 A class named Exception.
 
-A ``Exception`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Exception`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1747,8 +1949,9 @@ an object takes it as ``(id)``.
 
 A class named after the class that reaches a service in the generated C# code.
 
-A ``ExtensionMethods`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ExtensionMethods`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1758,8 +1961,9 @@ an object takes it as ``(id)``.
 
 A class named IConnection.
 
-A ``IConnection`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``IConnection`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1769,8 +1973,9 @@ an object takes it as ``(id)``.
 
 A class named IEquatable.
 
-A ``IEquatable`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``IEquatable`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1780,8 +1985,9 @@ an object takes it as ``(id)``.
 
 A class named List.
 
-A ``List`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``List`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1791,8 +1997,9 @@ an object takes it as ``(id)``.
 
 A class named NamedTuple.
 
-A ``NamedTuple`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``NamedTuple`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -1802,8 +2009,9 @@ an object takes it as ``(id)``.
 
 A class whose members are named after names in the generated code.
 
-A ``Names`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Names`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /test-service/names/bind
@@ -2160,8 +2368,9 @@ an object takes it as ``(id)``.
 
 A class named after a keyword of Python.
 
-A ``None`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``None`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2171,8 +2380,9 @@ an object takes it as ``(id)``.
 
 A class named Object.
 
-A ``Object`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Object`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /test-service/object/(id)/name
@@ -2194,8 +2404,9 @@ an object takes it as ``(id)``.
 
 A class named Optional.
 
-A ``Optional`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Optional`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2205,8 +2416,9 @@ an object takes it as ``(id)``.
 
 A class named Override.
 
-A ``Override`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Override`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2216,8 +2428,9 @@ an object takes it as ``(id)``.
 
 A class named RPCException.
 
-A ``RPCException`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RPCException`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2227,8 +2440,9 @@ an object takes it as ``(id)``.
 
 A class named RemoteObject.
 
-A ``RemoteObject`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RemoteObject`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2238,8 +2452,9 @@ an object takes it as ``(id)``.
 
 A class named Serializable.
 
-A ``Serializable`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Serializable`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2249,8 +2464,9 @@ an object takes it as ``(id)``.
 
 A class named after the namespace of server forms in the generated JavaScript.
 
-A ``Server`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Server`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2260,8 +2476,82 @@ an object takes it as ``(id)``.
 
 A class named after the class a generated module or namespace declares for its service.
 
-A ``Service`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Service`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+
+.. _http-TestService.Shape:
+
+.. rubric:: Shape
+
+A base class, for the inheritance requirements.
+
+| Derived classes: :ref:`Circle <http-TestService.Circle>`, :ref:`Triangle <http-TestService.Triangle>`
+
+A ``Shape`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:post:: /test-service/shape/(id)/area-stream
+
+   A method named after the C++ stream helper of :http:post:`/test-service/circle/(id)/area`.
+
+
+   :param id: The identifier of the :ref:`Shape <http-TestService.Shape>` object.
+
+   :resjson double value:
+
+
+
+
+
+.. http:post:: /test-service/shape/(id)/describe
+
+   A description of the shape.
+
+
+   :param id: The identifier of the :ref:`Shape <http-TestService.Shape>` object.
+
+   :resjson string value:
+
+
+
+
+
+.. http:post:: /test-service/shape/kind-of
+
+   The kind of a shape.
+
+
+   :reqjson TestService.Shape shape: The shape.
+   :resjson string value:
+
+
+
+
+
+.. http:get:: /test-service/shape/(id)/name
+
+   The name of the shape.
+
+
+   :param id: The identifier of the :ref:`Shape <http-TestService.Shape>` object.
+
+   :resjson string value:
+
+.. http:put:: /test-service/shape/(id)/name
+
+   The name of the shape.
+
+
+   :param id: The identifier of the :ref:`Shape <http-TestService.Shape>` object.
+
+   :reqjson string value: The new value.
+
+
 
 
 
@@ -2271,8 +2561,9 @@ an object takes it as ``(id)``.
 
 A class named Stream.
 
-A ``Stream`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Stream`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2282,8 +2573,9 @@ an object takes it as ``(id)``.
 
 A class named String.
 
-A ``String`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``String`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2293,8 +2585,9 @@ an object takes it as ``(id)``.
 
 Class documentation string.
 
-A ``TestClass`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``TestClass`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /test-service/test-class/(id)/echo-nullable-object
@@ -2482,8 +2775,78 @@ an object takes it as ``(id)``.
 
 A class named after the connection type of the generated Python module.
 
-A ``TestServiceConnection`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``TestServiceConnection`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+
+.. _http-TestService.Triangle:
+
+.. rubric:: Triangle
+
+A second class derived from :ref:`Shape <http-TestService.Shape>`.
+
+| Base class: :ref:`Shape <http-TestService.Shape>`
+
+A ``Triangle`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:post:: /test-service/triangle/(id)/area-stream
+
+   A method named after the C++ stream helper of :http:post:`/test-service/circle/(id)/area`.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
+
+   :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.
+
+   :resjson double value:
+
+
+
+
+
+.. http:post:: /test-service/triangle/(id)/describe
+
+   A description of the shape.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
+
+   :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.
+
+   :resjson string value:
+
+
+
+
+
+.. http:get:: /test-service/triangle/(id)/name
+
+   The name of the shape.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
+
+   :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.
+
+   :resjson string value:
+
+.. http:put:: /test-service/triangle/(id)/name
+
+   The name of the shape.
+
+   Inherited from :ref:`Shape <http-TestService.Shape>`.
+
+
+   :param id: The identifier of the :ref:`Triangle <http-TestService.Triangle>` object.
+
+   :reqjson string value: The new value.
+
+
 
 
 
@@ -2493,8 +2856,9 @@ an object takes it as ``(id)``.
 
 A class named Tuple.
 
-A ``Tuple`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Tuple`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2504,8 +2868,9 @@ an object takes it as ``(id)``.
 
 A class named TypeSpecs.
 
-A ``TypeSpecs`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``TypeSpecs`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 
@@ -2515,8 +2880,9 @@ an object takes it as ``(id)``.
 
 A class named UInt64.
 
-A ``UInt64`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``UInt64`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 

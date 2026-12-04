@@ -69,6 +69,32 @@ export class MemberIndex {
         }
       }
     }
+    this.#inherit(types);
+  }
+
+  /** Give each class the instance members of its bases that it has no procedure for, which are
+   * the extension members of a base class. */
+  #inherit(types: Types): void {
+    for (const name of types.derivedClasses()) {
+      let members = this.#classes.get(name);
+      if (members === undefined) {
+        members = emptyMembers();
+        this.#classes.set(name, members);
+      }
+      for (const base of types.ancestors(name)) {
+        const inherited = this.#classes.get(base);
+        if (inherited === undefined) {
+          continue;
+        }
+        for (const kind of ["methods", "getters", "setters"] as const) {
+          for (const [key, member] of inherited[kind]) {
+            if (!members[kind].has(key)) {
+              members[kind].set(key, member);
+            }
+          }
+        }
+      }
+    }
   }
 
   /** The members of a class, by service and name. */

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { DynamicConnection } from "../dist/connection.js";
 import { CompilationError } from "../dist/errors.js";
+import { RemoteObject } from "../dist/objects.js";
 import { TestEnum, TestFlags } from "../dist/services/TestService.js";
 import { type TypeLike, types as t } from "../dist/typevalues.js";
 import { compile, connectToServer, onBothSides, run, tree } from "./harness.js";
@@ -656,5 +657,265 @@ describe("trees", () => {
     ];
     const fn = (_: object, x: number) => (x ? `${x}!` : "none");
     assert.equal(await tree(conn, fn, {}, [t.int32]), expected.join("\n"));
+  });
+});
+
+describe("inheritance", () => {
+  async function shapes() {
+    const s = conn.testService;
+    const circle = await s.createCircle("round", 2);
+    const square = await conn.conformanceService.Square.create("box", 1);
+    return { s, circle, square };
+  }
+
+  it("passes an object as its base class", async () => {
+    const { s, circle } = await shapes();
+    assert.equal(
+      await run(conn, ({ s, circle }) => s.describeShape(circle), { s, circle }),
+      "circle round",
+    );
+    assert.equal(await run(conn, ({ circle }) => circle.name, { circle }), "round");
+    assert.equal(
+      await run(conn, ({ s, circle }) => s.echoShape(circle) === circle, { s, circle }),
+      true,
+    );
+  });
+
+  it("tests an object's class with instanceof", async () => {
+    const { s, circle, square } = await shapes();
+    assert.equal(
+      await run(conn, ({ s, circle }) => s.echoShape(circle) instanceof s.Circle, { s, circle }),
+      true,
+    );
+    assert.equal(
+      await run(conn, ({ s, square }) => s.echoShape(square) instanceof s.Circle, { s, square }),
+      false,
+    );
+    // A captured object of another class is never an object of the class
+    assert.equal(
+      await run(conn, ({ s, circle }) => circle instanceof s.TestClass, { s, circle }),
+      false,
+    );
+    await rejects(
+      ({ s, circle }) => s.echoShape(circle) instanceof s.TestClass,
+      { s, circle },
+      /is never an object of class TestService.TestClass/,
+    );
+  });
+
+  it("casts an object to a class derived from its class", async () => {
+    const { s, circle, square } = await shapes();
+    const radius = ({ s, t, shape }: any) => t.nullable(s.Circle).cast(s.echoShape(shape)).radius;
+    assert.equal(await run(conn, radius, { s, t, shape: circle }), 2);
+    await assert.rejects(run(conn, radius, { s, t, shape: square }), /TestService.Circle/);
+  });
+
+  it("rejects an object of a base class where a derived class is expected", async () => {
+    const { s, circle } = await shapes();
+    await rejects(
+      ({ s, circle }: any) => {
+        let c = circle;
+        c = s.echoShape(circle);
+        return c.radius;
+      },
+      { s, circle },
+      /Cannot use a TestService.Shape as a TestService.Circle.*instanceof/,
+    );
+  });
+
+  it("narrows a name an instanceof test shows to be of a derived class", async () => {
+    const { s, circle, square } = await shapes();
+    const radius = ({ s, shape }: any) => {
+      if (shape instanceof s.Circle) {
+        return shape.radius;
+      }
+      return 0;
+    };
+    const circleShape = await s.echoShape(circle);
+    const squareShape = await s.echoShape(square);
+    assert.equal(await run(conn, radius, { s, shape: circleShape }), 2);
+    assert.equal(await run(conn, radius, { s, shape: squareShape }), 0);
+    // A value computed on the server, whose class the client knows as Shape
+    const computed = ({ s, circle }: any) => {
+      const shape = s.echoShape(circle);
+      if (shape instanceof s.Circle) {
+        return shape.radius;
+      }
+      return 0;
+    };
+    assert.equal(await run(conn, computed, { s, circle }), 2);
+    assert.equal(
+      await run(conn, ({ s, shape }: any) => (shape instanceof s.Circle ? shape.radius : 0), {
+        s,
+        shape: circleShape,
+      }),
+      2,
+    );
+    assert.equal(
+      await run(conn, ({ s, shape }: any) => shape instanceof s.Circle && shape.radius > 1, {
+        s,
+        shape: circleShape,
+      }),
+      true,
+    );
+    assert.equal(
+      await run(conn, ({ s, shape }: any) => !(shape instanceof s.Circle) || shape.radius > 1, {
+        s,
+        shape: squareShape,
+      }),
+      true,
+    );
+  });
+
+  it("narrows in a while body and in the else branch of a negated test", async () => {
+    const { s, circle, square } = await shapes();
+    const circleShape = await s.echoShape(circle);
+    const squareShape = await s.echoShape(square);
+    const loop = ({ s, shape }: any) => {
+      let total = 0;
+      while (shape instanceof s.Circle && total < 1) {
+        total = total + shape.radius;
+      }
+      return total;
+    };
+    assert.equal(await run(conn, loop, { s, shape: circleShape }), 2);
+    assert.equal(await run(conn, loop, { s, shape: squareShape }), 0);
+    const negated = ({ s, shape }: any) => {
+      if (!(shape instanceof s.Circle)) {
+        return 0;
+      } else {
+        return shape.radius;
+      }
+    };
+    assert.equal(await run(conn, negated, { s, shape: circleShape }), 2);
+    assert.equal(await run(conn, negated, { s, shape: squareShape }), 0);
+  });
+
+  it("calls an extension member of a base class on a derived class", async () => {
+    const { s, circle } = await shapes();
+    const shape = await s.echoShape(circle);
+    const shout = ({ s, shape }: any) => (shape instanceof s.Circle ? shape.shout() : "");
+    assert.equal(await run(conn, shout, { s, shape }), "ROUND");
+  });
+
+  it("keeps a derived class through a test of a base class", async () => {
+    const { s, circle } = await shapes();
+    const shape = await s.echoShape(circle);
+    const nested = ({ s, shape }: any) => {
+      if (shape instanceof s.Circle) {
+        if (shape instanceof s.Shape) {
+          return shape.radius;
+        }
+      }
+      return 0;
+    };
+    assert.equal(await run(conn, nested, { s, shape }), 2);
+    assert.equal(
+      await run(
+        conn,
+        ({ s, shape }: any) =>
+          shape instanceof s.Circle && shape instanceof s.Shape && shape.radius > 1,
+        { s, shape },
+      ),
+      true,
+    );
+  });
+
+  it("returns objects of a class and its base class as the base class", async () => {
+    const { s, circle } = await shapes();
+    const derivedFirst = ({ s, circle }: any) => {
+      const shape = s.echoShape(circle);
+      if (shape instanceof s.Circle) {
+        return shape;
+      }
+      return s.echoShape(circle);
+    };
+    const baseFirst = ({ s, circle }: any) => {
+      if (circle.name === "square") {
+        return s.echoShape(circle);
+      }
+      return circle;
+    };
+    for (const fn of [derivedFirst, baseFirst]) {
+      const result = await run(conn, fn, { s, circle });
+      assert.ok(result instanceof s.Circle);
+      assert.ok(RemoteObject.sameObject(result as RemoteObject, circle));
+    }
+  });
+
+  it("passes objects of a class and its base class to a local function", async () => {
+    const { s, circle } = await shapes();
+    for (const swapped of [false, true]) {
+      const fn = ({ s, circle, swapped }: any) => {
+        const name = (shape: any) => shape.name;
+        return swapped
+          ? name(s.echoShape(circle)) + name(circle)
+          : name(circle) + name(s.echoShape(circle));
+      };
+      assert.equal(await run(conn, fn, { s, circle, swapped }), "roundround");
+    }
+  });
+
+  it("makes a collection of objects of a class and its base class", async () => {
+    const { s, circle } = await shapes();
+    assert.equal(
+      await run(conn, ({ s, circle }) => [circle, s.echoShape(circle)].length, { s, circle }),
+      2,
+    );
+    assert.equal(
+      await run(conn, ({ s, circle }) => [s.echoShape(circle), circle][1].name, { s, circle }),
+      "round",
+    );
+  });
+
+  it("does not narrow a name the branch assigns", async () => {
+    const { s, circle } = await shapes();
+    await rejects(
+      ({ s, circle }: any) => {
+        let shape = s.echoShape(circle);
+        if (shape instanceof s.Circle) {
+          shape = s.echoShape(circle);
+          return shape.radius;
+        }
+        return 0;
+      },
+      { s, circle },
+      /radius/,
+    );
+  });
+
+  it("does not narrow a name a local function assigns", async () => {
+    const { s, circle, square } = await shapes();
+    await rejects(
+      ({ s, circle, square }: any) => {
+        let shape = s.echoShape(circle);
+        const swap = () => {
+          shape = s.echoShape(square);
+        };
+        if (shape instanceof s.Circle) {
+          swap();
+          return shape.radius;
+        }
+        return 0;
+      },
+      { s, circle, square },
+      /radius/,
+    );
+  });
+
+  it("does not narrow the body of a local function at its call", async () => {
+    const { s, circle } = await shapes();
+    await rejects(
+      ({ s, circle }: any) => {
+        const shape = s.echoShape(circle);
+        const radius = () => shape.radius;
+        if (shape instanceof s.Circle) {
+          return radius();
+        }
+        return 0;
+      },
+      { s, circle },
+      /radius/,
+    );
   });
 });
