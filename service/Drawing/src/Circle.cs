@@ -11,7 +11,7 @@ namespace KRPC.Drawing
     /// A circle. Created using <see cref="Drawing.AddCircle" />.
     /// </summary>
     [KRPCClass (Service = "Drawing")]
-    public class Circle : FramedPath<Circle>
+    public class Circle : FramedPath
     {
         Vector3d center;
         Vector3d normal;

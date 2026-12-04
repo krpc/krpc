@@ -9,7 +9,7 @@ namespace KRPC.UI
     /// Added to a <see cref="Canvas" /> or a <see cref="Panel" />.
     /// </summary>
     [KRPCClass (Service = "UI")]
-    public class Slider : Control
+    public class Slider : InputControl
     {
         /// <summary>
         /// How wide the handle is drawn, in pixels.
@@ -142,16 +142,5 @@ namespace KRPC.UI
                 settingRange = false;
             }
         }
-
-        /// <summary>
-        /// Whether the slider has been changed.
-        /// </summary>
-        /// <remarks>
-        /// This property is set to true when the user moves the slider, and not when a
-        /// client sets its value.
-        /// A client script should reset the property to false in order to detect subsequent changes.
-        /// </remarks>
-        [KRPCProperty]
-        public bool Changed { get; set; }
     }
 }

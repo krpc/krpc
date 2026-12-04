@@ -7,9 +7,10 @@ using UnityEngine;
 namespace KRPC.Drawing
 {
     /// <summary>
-    /// Abstract base class for objects drawn as a sphere, at a position in a reference frame.
+    /// The base class of points and spheres, drawn at a position in a reference frame.
     /// </summary>
-    public abstract class SphereShape<T> : Drawable<T>
+    [KRPCClass (Service = "Drawing")]
+    public abstract class SphereShape : Drawable
     {
         static Mesh sphereMesh;
 
@@ -88,16 +89,13 @@ namespace KRPC.Drawing
         }
 
         /// <summary>
-        /// Reference frame for the positions of the object.
+        /// The reference frame for the positions of the object.
         /// </summary>
         [KRPCProperty]
         public ReferenceFrame ReferenceFrame { get; set; }
 
-        /// <summary>
-        /// The color of the object.
-        /// </summary>
-        [KRPCProperty]
-        public ColorRGB Color {
+        /// <inheritdoc />
+        protected override ColorRGB DrawnColor {
             get { return color; }
             set {
                 CheckExists ();

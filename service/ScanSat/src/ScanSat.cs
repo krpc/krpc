@@ -284,7 +284,7 @@ namespace KRPC.ScanSat
         /// Throws an exception if the part has no SCANsat scanner.
         /// </summary>
         /// <param name="part">The part.</param>
-        [KRPCProcedure (GameScene = GameScene.Flight)]
+        [KRPCProcedure]
         public static Scanner Scanner (SpaceCenter.Services.Parts.Part part)
         {
             return new Scanner (part);

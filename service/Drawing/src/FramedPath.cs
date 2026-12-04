@@ -4,9 +4,11 @@ using KRPC.SpaceCenter.Services;
 namespace KRPC.Drawing
 {
     /// <summary>
-    /// Abstract base class for paths whose points are positions in a reference frame.
+    /// The base class of arcs, circles, lines, polygons and polylines, whose points are positions
+    /// in a reference frame.
     /// </summary>
-    public abstract class FramedPath<T> : Path<T>
+    [KRPCClass (Service = "Drawing")]
+    public abstract class FramedPath : Path
     {
         /// <summary>
         /// Whether the path can be drawn.
@@ -16,7 +18,7 @@ namespace KRPC.Drawing
         }
 
         /// <summary>
-        /// Reference frame for the positions of the object.
+        /// The reference frame for the positions of the object.
         /// </summary>
         [KRPCProperty]
         public ReferenceFrame ReferenceFrame { get; set; }

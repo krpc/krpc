@@ -25,16 +25,16 @@ class TestPartsRadiator(TestCase):
         self.assertFalse(self.radiator.deployed)
         self.assertEqual(self.state.retracted, self.radiator.state)
         self.radiator.deployed = True
-        while not self.radiator.deployed:
+        while self.radiator.state == self.state.retracted:
             self.wait()
-        self.assertTrue(self.radiator.deployed)
+        self.assertFalse(self.radiator.deployed)
         self.assertEqual(self.state.deploying, self.radiator.state)
         while self.radiator.state == self.state.deploying:
             self.wait()
         self.assertTrue(self.radiator.deployed)
         self.assertEqual(self.state.deployed, self.radiator.state)
         self.radiator.deployed = False
-        while self.radiator.deployed:
+        while self.radiator.state == self.state.deployed:
             self.wait()
         self.assertFalse(self.radiator.deployed)
         self.assertEqual(self.state.retracting, self.radiator.state)

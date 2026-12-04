@@ -4,8 +4,9 @@ using UnityEngine;
 namespace KRPC.UI
 {
     /// <summary>
-    /// Abstract base class for user interface objects that other objects can be added to.
+    /// The base class of canvases and panels, which other objects can be added to.
     /// </summary>
+    [KRPCClass (Service = "UI")]
     public abstract class Container : Object
     {
         /// <summary>
@@ -31,7 +32,7 @@ namespace KRPC.UI
         }
 
         /// <summary>
-        /// Create a panel within this object.
+        /// Add a panel to this object.
         /// </summary>
         /// <param name="visible">Whether the new panel is visible.</param>
         [KRPCMethod]

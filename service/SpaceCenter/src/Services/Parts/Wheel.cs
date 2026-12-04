@@ -3,8 +3,6 @@ using System.Linq;
 using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.SpaceCenter.ExtensionMethods;
-using KRPC.Utils;
-using Tuple3 = System.Tuple<double, double, double>;
 
 namespace KRPC.SpaceCenter.Services.Parts
 {
@@ -14,15 +12,11 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// Can be used to control the motors, steering and deployment of wheels, among other things.
     /// </summary>
     [KRPCClass(Service = "SpaceCenter")]
-    public class Wheel : Equatable<Wheel>, IGameObjectState
+    public class Wheel : Undercarriage
     {
-        ModuleRef wheelRef;
         ModuleRef brakesRef;
-        ModuleRef damageRef;
-        ModuleRef deploymentRef;
         ModuleRef motorRef;
         ModuleRef steeringRef;
-        ModuleRef suspensionRef;
 
         internal static bool Is(Part part)
         {
@@ -31,36 +25,18 @@ namespace KRPC.SpaceCenter.Services.Parts
                    internalPart.Module<ModuleWheelBase>().wheelType != WheelType.LEG;
         }
 
-        internal Wheel(Part part)
+        internal Wheel(Part part) : base (part)
         {
             if (!Is(part))
                 throw new ArgumentException("Part is not a wheel");
-            Part = part;
             var internalPart = part.InternalPart;
-            wheelRef = ModuleRef.ForType<ModuleWheelBase> (internalPart);
             brakesRef = ModuleRef.ForType<ModuleWheels.ModuleWheelBrakes> (internalPart);
-            damageRef = ModuleRef.ForType<ModuleWheels.ModuleWheelDamage> (internalPart);
-            deploymentRef = ModuleRef.ForType<ModuleWheels.ModuleWheelDeployment> (internalPart);
             motorRef = ModuleRef.ForType<ModuleWheels.ModuleWheelMotor> (internalPart);
             steeringRef = ModuleRef.ForType<ModuleWheels.ModuleWheelSteering> (internalPart);
-            suspensionRef = ModuleRef.ForType<ModuleWheels.ModuleWheelSuspension> (internalPart);
-
-        }
-
-        ModuleWheelBase InternalWheel {
-            get { return (ModuleWheelBase)wheelRef.Get (Part.InternalPart); }
         }
 
         ModuleWheels.ModuleWheelBrakes InternalBrakes {
             get { return (ModuleWheels.ModuleWheelBrakes)brakesRef.Find (Part.InternalPart); }
-        }
-
-        ModuleWheels.ModuleWheelDamage InternalDamage {
-            get { return (ModuleWheels.ModuleWheelDamage)damageRef.Find (Part.InternalPart); }
-        }
-
-        ModuleWheels.ModuleWheelDeployment InternalDeployment {
-            get { return (ModuleWheels.ModuleWheelDeployment)deploymentRef.Find (Part.InternalPart); }
         }
 
         ModuleWheels.ModuleWheelMotor InternalMotor {
@@ -71,44 +47,10 @@ namespace KRPC.SpaceCenter.Services.Parts
             get { return (ModuleWheels.ModuleWheelSteering)steeringRef.Find (Part.InternalPart); }
         }
 
-        ModuleWheels.ModuleWheelSuspension InternalSuspension {
-            get { return (ModuleWheels.ModuleWheelSuspension)suspensionRef.Find (Part.InternalPart); }
-        }
-
-        /// <summary>
-        /// The state of the part carrying the wheel, or destroyed once that part loses the
-        /// module.
-        /// </summary>
-        public GameObjectState GameObjectState {
-            get { return wheelRef.StateOn (Part); }
-        }
-
-        /// <summary>
-        /// Returns true if the objects are equal.
-        /// </summary>
-        public override bool Equals(Wheel other)
-        {
-            return !ReferenceEquals(other, null) && Part == other.Part && wheelRef == other.wheelRef;
-        }
-
-        /// <summary>
-        /// Hash code for the object.
-        /// </summary>
-        public override int GetHashCode()
-        {
-            return Hash.Of (Part).And (wheelRef);
-        }
-
         void CheckBrakes()
         {
             if (InternalBrakes == null)
                 throw new InvalidOperationException("Wheel does not have brakes");
-        }
-
-        void CheckDeployment()
-        {
-            if (InternalDeployment == null)
-                throw new InvalidOperationException("Wheel is not deployable");
         }
 
         void CheckMotor()
@@ -123,46 +65,12 @@ namespace KRPC.SpaceCenter.Services.Parts
                 throw new InvalidOperationException("Wheel is not steerable");
         }
 
-        void CheckSuspension()
-        {
-            if (InternalSuspension == null)
-                throw new InvalidOperationException("Wheel does not have suspension");
-        }
-
-        void CheckDamage()
-        {
-            if (InternalDamage == null)
-                throw new InvalidOperationException("Wheel is not breakable");
-        }
-
-        /// <summary>
-        /// The part object for this wheel.
-        /// </summary>
-        [KRPCProperty]
-        public Part Part { get; private set; }
-
-        /// <summary>
-        /// The current state of the wheel.
-        /// </summary>
-        [KRPCProperty]
-        public DeployableState State {
-            get { return InternalDeployment.ToDeployableState (InternalDamage); }
-        }
-
         /// <summary>
         /// Radius of the wheel, in meters.
         /// </summary>
         [KRPCProperty]
         public float Radius {
             get { return InternalWheel.radius; }
-        }
-
-        /// <summary>
-        /// Whether the wheel is touching the ground.
-        /// </summary>
-        [KRPCProperty]
-        public bool Grounded {
-            get { return InternalWheel.isGrounded; }
         }
 
         /// <summary>
@@ -205,26 +113,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         public float ManualFrictionControl {
             get { return InternalWheel.frictionMultiplier; }
             set { InternalWheel.frictionMultiplier = value.Clamp(0, 5); }
-        }
-
-        /// <summary>
-        /// Whether the wheel is deployable.
-        /// </summary>
-        [KRPCProperty]
-        public bool Deployable {
-            get { return InternalDeployment != null; }
-        }
-
-        /// <summary>
-        /// Whether the wheel is deployed.
-        /// </summary>
-        [KRPCProperty]
-        public bool Deployed {
-            get { return State == DeployableState.Deployed; }
-            set {
-                CheckDeployment();
-                InternalDeployment.ActionToggle(new KSPActionParam(0, value ? KSPActionType.Activate : KSPActionType.Deactivate));
-            }
         }
 
         /// <summary>
@@ -430,107 +318,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         }
 
         /// <summary>
-        /// Whether the wheel has suspension.
-        /// </summary>
-        [KRPCProperty]
-        public bool HasSuspension {
-            get { return InternalSuspension != null; }
-        }
-
-        /// <summary>
-        /// Suspension spring strength, as set in the editor.
-        /// </summary>
-        [KRPCProperty]
-        public float SuspensionSpringStrength {
-            get {
-                CheckSuspension();
-                return InternalSuspension.springTweakable;
-            }
-        }
-
-        /// <summary>
-        /// Suspension damper strength, as set in the editor.
-        /// </summary>
-        [KRPCProperty]
-        public float SuspensionDamperStrength {
-            get {
-                CheckSuspension();
-                return InternalSuspension.damperTweakable;
-            }
-        }
-
-        /// <summary>
-        /// The spring constant of the suspension, in <unit>kN/m</unit>, or <c>null</c> while
-        /// the wheel is not grounded.
-        /// Throws an exception if the wheel has no suspension.
-        /// </summary>
-        /// <remarks>
-        /// The game updates it while the wheel is grounded, from
-        /// <see cref="SuspensionSpringStrength"/>, the vessel's mass, the wheel's compression and
-        /// the local gravity.
-        /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight)]
-        public float? SuspensionSpring {
-            get {
-                CheckSuspension();
-                return WheelPhysics.Spring (InternalWheel);
-            }
-        }
-
-        /// <summary>
-        /// The damping constant of the suspension, in <unit>kN.s/m</unit>, or <c>null</c>
-        /// while the wheel is not grounded.
-        /// Throws an exception if the wheel has no suspension.
-        /// </summary>
-        /// <remarks>
-        /// The game updates it while the wheel is grounded, from
-        /// <see cref="SuspensionDamperStrength"/> and <see cref="SuspensionSpring"/>.
-        /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight)]
-        public float? SuspensionDamper {
-            get {
-                CheckSuspension();
-                return WheelPhysics.Damper (InternalWheel);
-            }
-        }
-
-        /// <summary>
-        /// The travel of the suspension, in meters.
-        /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight)]
-        public float SuspensionTravel {
-            get { return WheelPhysics.Collider (InternalWheel).suspensionDistance; }
-        }
-
-        /// <summary>
-        /// The force pressing the wheel into the ground, in <unit>kN</unit>.
-        /// </summary>
-        /// <remarks>
-        /// The game raises the load of a grounded wheel to at least 0.5 kN, or 10 kN for a wheel
-        /// with the old friction model. <see cref="ImpactTolerance"/> applies to the rise in
-        /// this value.
-        /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight)]
-        public float Load {
-            get { return WheelPhysics.Load (InternalWheel); }
-        }
-
-        /// <summary>
-        /// The position of the bottom of the wheel, in the given reference frame. While the
-        /// wheel is grounded, this is where it touches the ground.
-        /// </summary>
-        /// <returns>The position as a vector.</returns>
-        /// <param name="referenceFrame">The reference frame that the returned
-        /// position vector is in.</param>
-        [KRPCMethod (GameScene = GameScene.Flight)]
-        public Tuple3 ContactPosition (ReferenceFrame referenceFrame)
-        {
-            if (ReferenceEquals (referenceFrame, null))
-                throw new ArgumentNullException (nameof (referenceFrame));
-            return referenceFrame.PositionFromWorldSpace (WheelPhysics.ContactPosition (InternalWheel)).ToTuple ();
-        }
-
-        /// <summary>
         /// Whether the wheel is broken.
         /// </summary>
         [KRPCProperty]
@@ -552,8 +339,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         [KRPCProperty]
         public float Stress {
             get {
-                CheckDamage();
-                return InternalDamage.totalStress;
+                return CheckedDamage.totalStress;
             }
         }
 
@@ -563,38 +349,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         [KRPCProperty]
         public float StressTolerance {
             get {
-                CheckDamage();
-                return InternalDamage.stressTolerance;
-            }
-        }
-
-        /// <summary>
-        /// The rise in <see cref="Load"/> over one physics tick that breaks the wheel, in
-        /// <unit>kN</unit>.
-        /// Throws an exception if the wheel is not breakable.
-        /// </summary>
-        /// <remarks>
-        /// The game scales the rise by the local gravity divided by standard gravity before
-        /// comparing it with this tolerance.
-        /// </remarks>
-        [KRPCProperty]
-        public float ImpactTolerance {
-            get {
-                CheckDamage();
-                return InternalDamage.impactTolerance;
-            }
-        }
-
-        /// <summary>
-        /// The multiple of <see cref="ImpactTolerance"/> that destroys the wheel, in place of
-        /// breaking it.
-        /// Throws an exception if the wheel is not breakable.
-        /// </summary>
-        [KRPCProperty]
-        public float ExplodeMultiplier {
-            get {
-                CheckDamage();
-                return InternalDamage.explodeMultiplier;
+                return CheckedDamage.stressTolerance;
             }
         }
 
@@ -604,8 +359,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         [KRPCProperty]
         public float StressPercentage {
             get {
-                CheckDamage();
-                return InternalDamage.stressPercent;
+                return CheckedDamage.stressPercent;
             }
         }
 
@@ -615,8 +369,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         [KRPCProperty]
         public float Deflection {
             get {
-                CheckDamage();
-                return InternalDamage.currentDeflection;
+                return CheckedDamage.currentDeflection;
             }
         }
 
@@ -626,8 +379,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         [KRPCProperty]
         public float Slip {
             get {
-                CheckDamage();
-                return InternalDamage.currentSlip;
+                return CheckedDamage.currentSlip;
             }
         }
     }

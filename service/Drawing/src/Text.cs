@@ -16,7 +16,7 @@ namespace KRPC.Drawing
     /// Text. Created using <see cref="Drawing.AddText" />.
     /// </summary>
     [KRPCClass (Service = "Drawing")]
-    public class Text : Drawable<Text>
+    public class Text : Drawable
     {
         readonly MeshRenderer renderer;
         readonly TextMesh mesh;
@@ -199,11 +199,8 @@ namespace KRPC.Drawing
             set { Mesh.anchor = value.FromTextAnchor (); }
         }
 
-        /// <summary>
-        /// Set the color
-        /// </summary>
-        [KRPCProperty]
-        public ColorRGB Color {
+        /// <inheritdoc />
+        protected override ColorRGB DrawnColor {
             get { return Mesh.color.ToColorRGB (); }
             set { Mesh.color = value.ToColor (); }
         }

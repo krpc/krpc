@@ -10,7 +10,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// A radiator. Obtained by calling <see cref="Part.Radiator"/>.
     /// </summary>
     [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
-    public class Radiator : Equatable<Radiator>, IGameObjectState
+    public class Radiator : DeployablePart, IGameObjectState
     {
         ModuleRef activeRadiatorRef;
         ModuleRef deployableRadiatorRef;
@@ -23,9 +23,8 @@ namespace KRPC.SpaceCenter.Services.Parts
             internalPart.HasModule<ModuleDeployableRadiator> ();
         }
 
-        internal Radiator (Part part)
+        internal Radiator (Part part) : base (part)
         {
-            Part = part;
             var internalPart = part.InternalPart;
             activeRadiatorRef = ModuleRef.ForType<ModuleActiveRadiator> (internalPart);
             deployableRadiatorRef = ModuleRef.ForType<ModuleDeployableRadiator> (internalPart);
@@ -54,13 +53,14 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Returns true if the objects are equal.
         /// </summary>
-        public override bool Equals (Radiator other)
+        public override bool Equals (DeployablePart other)
         {
+            var radiator = other as Radiator;
             return
-            !ReferenceEquals (other, null) &&
-            Part == other.Part &&
-            activeRadiatorRef == other.activeRadiatorRef &&
-            deployableRadiatorRef == other.deployableRadiatorRef;
+            !ReferenceEquals (radiator, null) &&
+            Part == radiator.Part &&
+            activeRadiatorRef == radiator.activeRadiatorRef &&
+            deployableRadiatorRef == radiator.deployableRadiatorRef;
         }
 
         /// <summary>
@@ -71,55 +71,27 @@ namespace KRPC.SpaceCenter.Services.Parts
             return Hash.Of (Part).And (activeRadiatorRef).And (deployableRadiatorRef);
         }
 
-        /// <summary>
-        /// The part object for this radiator.
-        /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
-        public Part Part { get; private set; }
-
-        /// <summary>
-        /// Whether the radiator is deployable.
-        /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
-        public bool Deployable {
+        /// <inheritdoc />
+        protected override bool CanDeploy {
             get { return InternalDeployableRadiator != null; }
         }
 
-        /// <summary>
-        /// For a deployable radiator, <c>true</c> if the radiator is extended.
-        /// If the radiator is not deployable, this is always <c>true</c>.
-        /// </summary>
-        [KRPCProperty]
-        public bool Deployed {
+        /// <inheritdoc />
+        protected override DeployableState DeploymentState {
             get {
-                return
-                !Deployable ||
-                InternalDeployableRadiator.deployState == ModuleDeployablePart.DeployState.EXTENDED ||
-                InternalDeployableRadiator.deployState == ModuleDeployablePart.DeployState.EXTENDING;
-            }
-            set {
-                if (!Deployable)
-                    throw new InvalidOperationException ("Radiator is not deployable");
-                if (value)
-                    InternalDeployableRadiator.Extend ();
-                else
-                    InternalDeployableRadiator.Retract ();
-            }
-        }
-
-        /// <summary>
-        /// The current state of the radiator.
-        /// </summary>
-        /// <remarks>
-        /// A fixed radiator is always <see cref="DeployableState.Deployed" />.
-        /// </remarks>
-        [KRPCProperty]
-        public DeployableState State {
-            get {
-                if (!Deployable)
+                if (!CanDeploy)
                     return DeployableState.Deployed;
                 return InternalDeployableRadiator.deployState.ToDeployableState ();
             }
+        }
+
+        /// <inheritdoc />
+        protected override void Deploy (bool value)
+        {
+            if (value)
+                InternalDeployableRadiator.Extend ();
+            else
+                InternalDeployableRadiator.Retract ();
         }
     }
 }

@@ -277,7 +277,7 @@ namespace KRPC.SpaceCenter.Services
         /// Returns whether all landing legs on the vessel are deployed,
         /// and sets the deployment state of all landing legs.
         /// Does not include wheels (for example landing gear).
-        /// See <see cref="Parts.Leg.Deployed"/>.
+        /// See <see cref="Parts.DeployablePart.Deployed"/>.
         /// </summary>
         [KRPCProperty]
         public bool Legs {
@@ -289,7 +289,7 @@ namespace KRPC.SpaceCenter.Services
         /// Returns whether all wheels on the vessel are deployed,
         /// and sets the deployment state of all wheels.
         /// Does not include landing legs.
-        /// See <see cref="Parts.Wheel.Deployed"/>.
+        /// See <see cref="Parts.DeployablePart.Deployed"/>.
         /// </summary>
         [KRPCProperty]
         public bool Wheels {
@@ -339,7 +339,7 @@ namespace KRPC.SpaceCenter.Services
         /// <summary>
         /// Returns whether all antennas on the vessel are deployed,
         /// and sets the deployment state of all antennas.
-        /// See <see cref="Parts.Antenna.Deployed"/>.
+        /// See <see cref="Parts.DeployablePart.Deployed"/>.
         /// </summary>
         [KRPCProperty]
         public bool Antennas {
@@ -399,7 +399,7 @@ namespace KRPC.SpaceCenter.Services
         /// <summary>
         /// Returns whether all radiators on the vessel are deployed,
         /// and sets the deployment state of all radiators.
-        /// See <see cref="Parts.Radiator.Deployed"/>.
+        /// See <see cref="Parts.DeployablePart.Deployed"/>.
         /// </summary>
         [KRPCProperty]
         public bool Radiators {
@@ -442,7 +442,7 @@ namespace KRPC.SpaceCenter.Services
         /// <summary>
         /// Returns whether all solar panels on the vessel are deployed,
         /// and sets the deployment state of all solar panels.
-        /// See <see cref="Parts.SolarPanel.Deployed"/>.
+        /// See <see cref="Parts.DeployablePart.Deployed"/>.
         /// </summary>
         [KRPCProperty]
         public bool SolarPanels {

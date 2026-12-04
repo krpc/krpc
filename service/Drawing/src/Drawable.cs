@@ -1,5 +1,6 @@
 using System;
 using KRPC.Service.Attributes;
+using KRPC.Service.StdLib;
 using KRPC.SpaceCenter.Services;
 using KRPC.Utils;
 using UnityEngine;
@@ -8,9 +9,10 @@ using ObjectDestroyedException = KRPC.Service.KRPC.ObjectDestroyedException;
 namespace KRPC.Drawing
 {
     /// <summary>
-    /// Abstract base class for objects that can be drawn.
+    /// The base class of boxes, markers, paths, points, spheres and text.
     /// </summary>
-    public abstract class Drawable<T> : IDrawable
+    [KRPCClass (Service = "Drawing")]
+    public abstract class Drawable : IDrawable
     {
         readonly Renderer renderer;
         // Whether the drawable has been taken out of the scene. The game tears a game object
@@ -23,10 +25,18 @@ namespace KRPC.Drawing
         /// </summary>
         protected Drawable (Type rendererType)
         {
-            GameObject = new GameObject ("KRPC.Drawing." + typeof(T).Name);
+            GameObject = new GameObject ("KRPC.Drawing." + GetType ().Name);
             renderer = (Renderer)GameObject.AddComponent (rendererType);
             Material = "Legacy Shaders/Particles/Additive";
             Addon.AddObject (this);
+        }
+
+        /// <summary>
+        /// Create a drawable with no renderer. The derived class sets its game object and
+        /// registers it with the draw addon.
+        /// </summary>
+        protected Drawable ()
+        {
         }
 
         /// <summary>
@@ -40,14 +50,15 @@ namespace KRPC.Drawing
         public virtual void Destroy ()
         {
             removed = true;
-            UnityEngine.Object.Destroy (renderer);
+            if (renderer != null)
+                UnityEngine.Object.Destroy (renderer);
             UnityEngine.Object.Destroy (GameObject);
         }
 
         /// <summary>
         /// The game object for the drawable.
         /// </summary>
-        public GameObject GameObject { get; private set; }
+        public GameObject GameObject { get; protected set; }
 
         /// <summary>
         /// The state of the drawable, which is the game object it was made with. Removing
@@ -70,6 +81,9 @@ namespace KRPC.Drawing
         protected Renderer Renderer {
             get {
                 CheckExists ();
+                if (renderer == null)
+                    throw new InvalidOperationException (
+                        "The drawing object has no material, as the game draws it with its own.");
                 return renderer;
             }
         }
@@ -119,8 +133,27 @@ namespace KRPC.Drawing
         public bool Visible { get; set; }
 
         /// <summary>
-        /// Material used to render the object.
+        /// The color the derived class draws the object with.
+        /// </summary>
+        protected abstract ColorRGB DrawnColor { get; set; }
+
+        /// <summary>
+        /// The color of the object.
+        /// </summary>
+        /// <remarks>
+        /// For a path drawn with more than one color, this is the color at its start.
+        /// </remarks>
+        [KRPCProperty]
+        public ColorRGB Color {
+            get { return DrawnColor; }
+            set { DrawnColor = value; }
+        }
+
+        /// <summary>
+        /// The material used to render the object.
         /// Creates the material from a shader with the given name.
+        /// Throws an exception if the object is a marker, which the game draws with its own
+        /// material.
         /// </summary>
         [KRPCProperty]
         public string Material {

@@ -12,7 +12,7 @@ namespace KRPC.Drawing
     /// <see cref="Drawing.AddPolyline" />.
     /// </summary>
     [KRPCClass (Service = "Drawing")]
-    public class Polyline : FramedPath<Polyline>
+    public class Polyline : FramedPath
     {
         IList<Vector3d> vertices;
 

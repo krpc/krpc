@@ -18,7 +18,7 @@ namespace KRPC.DockingCamera
 
         // The camera modules, in order of preference for a part with both. MM_KSPCamera.cfg adds
         // DockingCameraModule to each docking port.
-        static readonly string[] moduleNames = { "PartCameraModule", "DockingCameraModule" };
+        internal static readonly string[] ModuleNames = { "PartCameraModule", "DockingCameraModule" };
         // The _camera field of each module, a subclass of BaseCamera
         static readonly Dictionary<string, Func<PartModule, object>> cameras =
             new Dictionary<string, Func<PartModule, object>>();
@@ -28,7 +28,7 @@ namespace KRPC.DockingCamera
         protected override void Bind(ModBinder mod)
         {
             cameras.Clear();
-            foreach (var name in moduleNames)
+            foreach (var name in ModuleNames)
                 cameras[name] = mod.Type("OLDD_camera.Modules." + name).Getter<PartModule, object>("_camera");
             allCameras = mod.Type("OLDD_camera.Camera.BaseCamera").Getter<object, List<UnityEngine.Camera>>("AllCameras");
         }
@@ -36,7 +36,7 @@ namespace KRPC.DockingCamera
         // The camera module on a part, or null if it has none
         public static PartModule GetModule(global::Part part)
         {
-            var name = moduleNames.FirstOrDefault(n => part.Modules.Contains(n));
+            var name = ModuleNames.FirstOrDefault(n => part.Modules.Contains(n));
             return name == null ? null : part.Modules[name];
         }
 

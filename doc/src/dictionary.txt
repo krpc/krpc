@@ -12,6 +12,7 @@ antiparallel
 apsis
 coplanar
 differentially
+dropdowns
 ephemeron
 Equirectangular
 Ferram
@@ -47,6 +48,7 @@ NUnit
 NaN
 Olex
 PID
+polylines
 Redux
 RemoteTech
 Rescaled
@@ -102,6 +104,7 @@ dll
 docstring
 doesn
 draggable
+drawable
 dropdown
 endian
 enum

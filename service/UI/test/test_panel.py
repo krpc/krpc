@@ -16,6 +16,7 @@ class TestPanel(TestCase):
 
     def test_panel(self):
         panel = self.canvas.add_panel()
+        self.assertIsInstance(panel, self.conn.ui.Container)
         self.assertIsNotNone(panel.rect_transform)
         self.assertTrue(panel.visible)
         self.assertEqual(self.panel_style.window, panel.style)

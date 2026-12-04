@@ -14,7 +14,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// An antenna. Obtained by calling <see cref="Part.Antenna"/>.
     /// </summary>
     [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
-    public class Antenna : Equatable<Antenna>, IGameObjectState
+    public class Antenna : DeployablePart, IGameObjectState
     {
         ModuleRef transmitterRef;
         ModuleRef deploymentRef;
@@ -24,11 +24,10 @@ namespace KRPC.SpaceCenter.Services.Parts
             return part.InternalPart.HasModule<ModuleDataTransmitter> ();
         }
 
-        internal Antenna (Part part)
+        internal Antenna (Part part) : base (part)
         {
             if (!Is (part))
                 throw new ArgumentException ("Part is not an antenna");
-            Part = part;
             var internalPart = part.InternalPart;
             transmitterRef = ModuleRef.ForType<ModuleDataTransmitter> (internalPart);
             deploymentRef = ModuleRef.ForType<ModuleDeployableAntenna> (internalPart);
@@ -37,11 +36,10 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Construct from one of the part's transmitter modules, for a part with several.
         /// </summary>
-        internal Antenna (Part part, ModuleDataTransmitter transmitter)
+        internal Antenna (Part part, ModuleDataTransmitter transmitter) : base (part)
         {
             if (ReferenceEquals (transmitter, null))
                 throw new ArgumentNullException (nameof (transmitter));
-            Part = part;
             transmitterRef = ModuleRef.ForModule (transmitter);
             deploymentRef = ModuleRef.ForType<ModuleDeployableAntenna> (part.InternalPart);
         }
@@ -65,9 +63,10 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Returns true if the objects are equal.
         /// </summary>
-        public override bool Equals (Antenna other)
+        public override bool Equals (DeployablePart other)
         {
-            return !ReferenceEquals (other, null) && Part == other.Part && transmitterRef == other.transmitterRef;
+            var antenna = other as Antenna;
+            return !ReferenceEquals (antenna, null) && Part == antenna.Part && transmitterRef == antenna.transmitterRef;
         }
 
         /// <summary>
@@ -78,17 +77,13 @@ namespace KRPC.SpaceCenter.Services.Parts
             return Hash.Of (Part).And (transmitterRef);
         }
 
-        /// <summary>
-        /// The part object for this antenna.
-        /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
-        public Part Part { get; private set; }
+        /// <inheritdoc />
+        protected override bool CanDeploy {
+            get { return InternalDeployment != null; }
+        }
 
-        /// <summary>
-        /// The current state of the antenna.
-        /// </summary>
-        [KRPCProperty]
-        public DeployableState State {
+        /// <inheritdoc />
+        protected override DeployableState DeploymentState {
             get {
                 if (InternalDeployment == null)
                     return DeployableState.Deployed;
@@ -96,32 +91,13 @@ namespace KRPC.SpaceCenter.Services.Parts
             }
         }
 
-        /// <summary>
-        /// Whether the antenna is deployable.
-        /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
-        public bool Deployable {
-            get { return InternalDeployment != null; }
-        }
-
-        /// <summary>
-        /// Whether the antenna is deployed.
-        /// </summary>
-        /// <remarks>
-        /// Fixed antennas are always deployed.
-        /// Throws <see cref="InvalidOperationException"/> if set on a fixed antenna.
-        /// </remarks>
-        [KRPCProperty]
-        public bool Deployed {
-            get { return State == DeployableState.Deployed; }
-            set {
-                if (InternalDeployment == null)
-                    throw new InvalidOperationException ("Antenna is not deployable");
-                if (value)
-                    InternalDeployment.Extend ();
-                else
-                    InternalDeployment.Retract ();
-            }
+        /// <inheritdoc />
+        protected override void Deploy (bool value)
+        {
+            if (value)
+                InternalDeployment.Extend ();
+            else
+                InternalDeployment.Retract ();
         }
 
         /// <summary>

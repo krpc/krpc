@@ -197,6 +197,28 @@ A vessel far from the active vessel is *unloaded*, and the game keeps no parts f
 itself reads normally, but a call on one of its parts raises an error naming
 :class:`KRPC.ObjectNotLoadedException`. The part works again once the vessel comes back into range.
 
+A class can derive from a base class. ``SolarPanel`` and ``Antenna`` derive from
+``DeployablePart``, the base of the part modules that deploy, so a list can hold both:
+
+.. code-block:: lua
+
+   local deployables = {}
+   for _, panel in ipairs(vessel.parts.solar_panels) do
+     table.insert(deployables, panel)
+   end
+   for _, antenna in ipairs(vessel.parts.antennas) do
+     table.insert(deployables, antenna)
+   end
+   for _, deployable in ipairs(deployables) do
+     print(deployable.deployed)  -- Declared by DeployablePart
+     if conn.space_center.SolarPanel:class_of(deployable) then
+       print(deployable.energy_flow)
+     end
+   end
+
+An object has the members of the bases of its class, and can be passed where a base class is
+expected. An object held as its base class keeps its own class.
+
 .. seealso:: :doc:`/user-guide/object-lifetime` describes how each kind of object behaves in more
              detail.
 

@@ -165,6 +165,20 @@ itself reads normally, but a call on one of its parts raises
 ``conn.krpc.ObjectNotLoadedException``. The part works again once the vessel comes back into
 range.
 
+A class can derive from a base class. ``SolarPanel`` and ``Antenna`` derive from
+``DeployablePart``, the base of the part modules that deploy, so a list can hold both:
+
+.. code-block:: python
+
+   parts = vessel.parts
+   for deployable in [*parts.solar_panels, *parts.antennas]:
+       print(deployable.deployed)  # Declared by DeployablePart
+       if isinstance(deployable, conn.space_center.SolarPanel):
+           print(deployable.energy_flow)
+
+An object has the members of the bases of its class, and can be passed where a base class is
+expected. An object held as its base class keeps its own class.
+
 .. seealso:: :doc:`/user-guide/object-lifetime` describes how each kind of object behaves in more
              detail.
 

@@ -9,7 +9,7 @@ namespace KRPC.Drawing
     /// The path of an orbit. Created using <see cref="Drawing.AddOrbit" />.
     /// </summary>
     [KRPCClass (Service = "Drawing")]
-    public class OrbitPath : Path<OrbitPath>
+    public class OrbitPath : Path
     {
         // The number of points in a full turn of the orbit
         const int pointsPerTurn = 256;

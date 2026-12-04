@@ -10,7 +10,7 @@ namespace KRPC.Drawing
     /// A line. Created using <see cref="Drawing.AddLine" />.
     /// </summary>
     [KRPCClass (Service = "Drawing")]
-    public class Line : FramedPath<Line>
+    public class Line : FramedPath
     {
         Vector3d start;
         Vector3d end;

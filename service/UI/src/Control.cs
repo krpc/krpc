@@ -6,8 +6,9 @@ using UnityEngine;
 namespace KRPC.UI
 {
     /// <summary>
-    /// Abstract base class for user interface objects that the user can interact with.
+    /// The base class of buttons, input fields, dropdowns, sliders and toggles.
     /// </summary>
+    [KRPCClass (Service = "UI")]
     public abstract class Control : Object
     {
         /// <summary>

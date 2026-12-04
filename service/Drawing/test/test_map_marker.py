@@ -25,6 +25,29 @@ class TestMapMarker(TestCase):
         marker.remove()
         self.assertRaises(self.destroyed, marker.remove)
 
+    def test_base_classes(self):
+        marker = self.drawing.add_map_marker((0, 0, 0), self.ref, visible=False)
+        self.assertIsInstance(marker, self.drawing.Marker)
+        self.assertIsInstance(marker, self.drawing.Drawable)
+        self.assertNotIsInstance(marker, self.drawing.Path)
+        marker.remove()
+
+    def test_base_class_members(self):
+        # Members of the base classes, called through the base classes
+        marker = self.drawing.add_map_marker((0, 0, 0), self.ref, visible=False)
+        self.drawing.Drawable.color.__set__(marker, ColorRGB(0, 1, 0))
+        self.assertEqual((0, 1, 0), marker.color)
+        self.drawing.Drawable.remove(marker)
+        self.assertRaises(self.destroyed, marker.remove)
+
+    def test_material(self):
+        # The game draws a marker with its own material
+        marker = self.drawing.add_map_marker((0, 0, 0), self.ref, visible=False)
+        error = self.conn.krpc.InvalidOperationException
+        self.assertRaises(error, getattr, marker, "material")
+        self.assertRaises(error, setattr, marker, "material", "GUI/Text Shader")
+        marker.remove()
+
     def test_properties(self):
         marker = self.drawing.add_map_marker(
             (0, 0, 0), self.ref, self.icons.apoapsis, "Apoapsis", False

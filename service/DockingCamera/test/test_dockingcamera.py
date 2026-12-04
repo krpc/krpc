@@ -55,6 +55,20 @@ class TestDockingCamera(TestCase):
                 self.assertEqual(part, camera.part)
                 self.assertEqual(camera, self.dc.camera(part))
 
+    def test_module(self):
+        # A camera is the part's camera module, which part.modules returns
+        # as a camera
+        space_center = self.connect().space_center
+        for part, _ in self.cameras:
+            with self.subTest(part=part.name):
+                camera = self.dc.camera(part)
+                module = next(m for m in part.modules if m.name == camera.name)
+                self.assertIsInstance(camera, space_center.Module)
+                self.assertIsInstance(module, self.dc.Camera)
+                self.assertEqual(camera, module)
+                self.assertEqual(part, space_center.Module.part.__get__(camera))
+                self.assertEqual(part, module.part)
+
     def test_not_a_camera(self):
         with self.assertRaises(ValueError):
             self.dc.camera(self.parts.root)

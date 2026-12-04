@@ -11,7 +11,7 @@ namespace KRPC.Drawing
     /// <see cref="Drawing.AddPoint" />.
     /// </summary>
     [KRPCClass (Service = "Drawing")]
-    public class Point : SphereShape<Point>
+    public class Point : SphereShape
     {
         float size = 8f;
 

@@ -200,6 +200,18 @@ itself reads normally, but a call on one of its parts throws
 :type:`~krpc.client.services.KRPC.ObjectNotLoadedException`. The part works again once the vessel
 comes back into range.
 
+A class can derive from a base class. ``SolarPanel`` and ``Antenna`` derive from
+``DeployablePart``, the base of the part modules that deploy, so a list can hold both:
+
+.. literalinclude:: /scripts/java/ClassHierarchy.java
+   :language: java
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+An object has the members of the bases of its class, and can be passed where a base class is
+expected. An object held as its base class keeps its own class.
+
 .. seealso:: :doc:`/user-guide/object-lifetime` describes how each kind of object behaves in more
              detail.
 

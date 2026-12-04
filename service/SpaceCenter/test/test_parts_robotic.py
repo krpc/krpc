@@ -25,6 +25,33 @@ class TestPartsRobotic(TestCase):
     def test_expansions(self):
         self.assertIn("Serenity", self.connect().space_center.expansions)
 
+    def test_base_classes(self):
+        space_center = self.connect().space_center
+        servos = (
+            self.parts.robotic_hinges
+            + self.parts.robotic_pistons
+            + self.parts.robotic_rotations
+        )
+        for servo in servos:
+            self.assertIsInstance(servo, space_center.RoboticPositionServo)
+            self.assertIsInstance(servo, space_center.RoboticServo)
+        for rotor in self.parts.robotic_rotors:
+            self.assertIsInstance(rotor, space_center.RoboticServo)
+            self.assertNotIsInstance(rotor, space_center.RoboticPositionServo)
+
+    def test_base_class_members(self):
+        # Members of the base classes, called through the base classes
+        space_center = self.connect().space_center
+        rotor = self.parts.robotic_rotors[0]
+        self.assertEqual(rotor.part, space_center.RoboticServo.part.__get__(rotor))
+        space_center.RoboticServo.locked.__set__(rotor, True)
+        self.assertTrue(rotor.locked)
+        space_center.RoboticServo.locked.__set__(rotor, False)
+        self.assertFalse(rotor.locked)
+        hinge = self.parts.robotic_hinges[0]
+        space_center.RoboticPositionServo.rate.__set__(hinge, 15)
+        self.assertAlmostEqual(15, hinge.rate, places=3)
+
     def test_hinge(self):
         hinges = self.parts.robotic_hinges
         self.assertGreater(len(hinges), 0)

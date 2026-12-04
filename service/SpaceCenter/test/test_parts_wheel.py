@@ -250,7 +250,7 @@ class TestPartsWheelGrounded(TestCase):
         for wheel in self.wheels:
             self.assertEqual(wheel in self.standing, wheel.grounded)
         for leg in self.vessel.parts.legs:
-            self.assertFalse(leg.is_grounded)
+            self.assertFalse(leg.grounded)
 
     def test_load(self):
         # The wheels carry the weight, and a downward force at the center of

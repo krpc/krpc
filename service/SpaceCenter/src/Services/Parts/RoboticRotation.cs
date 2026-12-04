@@ -3,7 +3,6 @@ using Expansions.Serenity;
 using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.SpaceCenter.ExtensionMethods;
-using KRPC.Utils;
 using UnityEngine;
 
 namespace KRPC.SpaceCenter.Services.Parts
@@ -12,57 +11,23 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// A robotic rotation servo. Obtained by calling <see cref="Part.RoboticRotation"/>.
     /// </summary>
     [KRPCClass(Service = "SpaceCenter", GameScene = GameScene.Flight)]
-    public class RoboticRotation : Equatable<RoboticRotation>, IGameObjectState
+    public class RoboticRotation : RoboticPositionServo
     {
-        ModuleRef servoRef;
-
         internal static bool Is(Part part)
         {
             return part.InternalPart.HasModule<ModuleRoboticRotationServo>();
         }
 
-        internal RoboticRotation(Part part)
+        internal RoboticRotation (Part part)
+            : base (part, ModuleRef.ForType<ModuleRoboticRotationServo> (part.InternalPart))
         {
             if (!Is(part))
                 throw new ArgumentException("Part is not a robotic rotation servo");
-            Part = part;
-            var internalPart = part.InternalPart;
-            servoRef = ModuleRef.ForType<ModuleRoboticRotationServo> (internalPart);
         }
 
         ModuleRoboticRotationServo InternalServo {
-            get { return (ModuleRoboticRotationServo)servoRef.Get (Part.InternalPart); }
+            get { return (ModuleRoboticRotationServo)InternalModule; }
         }
-
-        /// <summary>
-        /// The state of the part carrying the rotation servo, or destroyed once that part
-        /// loses the module.
-        /// </summary>
-        public GameObjectState GameObjectState {
-            get { return servoRef.StateOn (Part); }
-        }
-
-        /// <summary>
-        /// Returns true if the objects are equal.
-        /// </summary>
-        public override bool Equals(RoboticRotation other)
-        {
-            return !ReferenceEquals(other, null) && Part == other.Part && servoRef == other.servoRef;
-        }
-
-        /// <summary>
-        /// Hash code for the object.
-        /// </summary>
-        public override int GetHashCode()
-        {
-            return Hash.Of (Part).And (servoRef);
-        }
-
-        /// <summary>
-        /// The part object for this robotic rotation servo.
-        /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
-        public Part Part { get; private set; }
 
         /// <summary>
         /// Target angle.
@@ -118,75 +83,20 @@ namespace KRPC.SpaceCenter.Services.Parts
             set { InternalServo.allowFullRotation = value; }
         }
 
-        /// <summary>
-        /// Target movement rate in <unit>\degree/s</unit>.
-        /// </summary>
-        [KRPCProperty]
-        public float Rate
-        {
+        /// <inheritdoc />
+        protected override float TraverseVelocity {
             get { return InternalServo.traverseVelocity; }
             set { InternalServo.traverseVelocity = value; }
         }
 
-        /// <summary>
-        /// Damping percentage.
-        /// </summary>
-        [KRPCProperty]
-        public float Damping
-        {
+        /// <inheritdoc />
+        protected override float DampingPercentage {
             get { return InternalServo.hingeDamping; }
             set { InternalServo.hingeDamping = value; }
         }
 
-        /// <summary>
-        /// Lock Movement
-        /// </summary>
-        [KRPCProperty]
-        public bool Locked
-        {
-            get { return InternalServo.servoIsLocked; }
-            set
-            {
-                if (value == true)
-                    InternalServo.EngageServoLock();
-                else
-                    InternalServo.DisengageServoLock();
-            }
-        }
-
-        /// <summary>
-        /// Whether the motor is engaged.
-        /// </summary>
-        [KRPCProperty]
-        public bool MotorEngaged
-        {
-            get { return InternalServo.servoMotorIsEngaged; }
-            set
-            {
-                if (value == true)
-                    InternalServo.EngageMotor();
-                else
-                    InternalServo.DisengageMotor();
-            }
-        }
-
-        /// <summary>
-        /// Whether the servo is currently moving.
-        /// </summary>
-        [KRPCProperty]
-        public bool IsMoving
-        {
-            get
-            {
-                return InternalServo.IsMoving ();
-            }
-        }
-
-        /// <summary>
-        /// Move rotation servo to its built position.
-        /// </summary>
-        [KRPCMethod]
-        public void MoveHome()
+        /// <inheritdoc />
+        protected override void SetTargetHome ()
         {
             InternalServo.targetAngle = InternalServo.launchPosition;
         }

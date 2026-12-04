@@ -7,7 +7,7 @@ namespace KRPC.MechJeb
     /// <summary>
     /// A wrapper of a MechJeb computer module.
     /// </summary>
-    public abstract class ComputerModule
+    public abstract class ModuleWrapper
     {
         static Func<object, bool> enabled;
         static Func<object, object> users;
@@ -29,7 +29,7 @@ namespace KRPC.MechJeb
         /// <summary>
         /// Create a wrapper of the module with the given type name, such as <c>MechJebModuleSmartASS</c>.
         /// </summary>
-        internal ComputerModule (string name)
+        internal ModuleWrapper (string name)
         {
             moduleName = name;
         }
@@ -63,11 +63,12 @@ namespace KRPC.MechJeb
     }
 
     /// <summary>
-    /// A wrapper of a MechJeb computer module that can be enabled through the service.
+    /// The base class of the MechJeb modules that a client can enable and disable.
     /// </summary>
-    public abstract class KRPCComputerModule : ComputerModule
+    [KRPCClass (Service = "MechJeb")]
+    public abstract class ComputerModule : ModuleWrapper
     {
-        internal KRPCComputerModule (string name) : base (name)
+        internal ComputerModule (string name) : base (name)
         {
         }
 
@@ -93,7 +94,7 @@ namespace KRPC.MechJeb
     /// <summary>
     /// A wrapper of a MechJeb autopilot module.
     /// </summary>
-    public abstract class AutopilotModule : KRPCComputerModule
+    public abstract class AutopilotModule : ComputerModule
     {
         static Func<object, string> status;
 
@@ -119,7 +120,7 @@ namespace KRPC.MechJeb
     /// <summary>
     /// A wrapper of a MechJeb window.
     /// </summary>
-    public abstract class DisplayModule : ComputerModule
+    public abstract class DisplayModule : ModuleWrapper
     {
         internal DisplayModule (string name) : base (name)
         {

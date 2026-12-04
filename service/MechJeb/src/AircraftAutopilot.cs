@@ -7,7 +7,7 @@ namespace KRPC.MechJeb
     /// The Aircraft Autopilot window, which holds a heading, altitude, vertical speed, roll and speed.
     /// </summary>
     [KRPCClass (Service = "MechJeb")]
-    public sealed class AircraftAutopilot : KRPCComputerModule
+    public sealed class AircraftAutopilot : ComputerModule
     {
         static Field<object, bool> headingHoldEnabled;
         static Field<object, bool> altitudeHoldEnabled;

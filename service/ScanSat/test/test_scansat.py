@@ -19,6 +19,14 @@ ALTITUDE = 100000
 HIGH_ALTITUDE = 700000
 
 
+def scan_types(scansat, names):
+    """The combination of the scan types named, separated by |."""
+    result = scansat.ScanType.none
+    for name in names.split("|"):
+        result |= getattr(scansat.ScanType, name)
+    return result
+
+
 class TestScanSat(TestCase):
     mods = ["SCANsat"]
 
@@ -57,13 +65,6 @@ class TestScanSat(TestCase):
                 return longitude
         self.fail("No position on the equator is covered")
 
-    def scan_types(self, names):
-        """The combination of the scan types named, separated by |."""
-        result = self.scansat.ScanType.none
-        for name in names.split("|"):
-            result |= getattr(self.scansat.ScanType, name)
-        return result
-
     def test_unscanned_body(self):
         ScanType = self.scansat.ScanType
         for scan_type in [*ScanType, ScanType.altimetry, ScanType.all]:
@@ -97,12 +98,23 @@ class TestScanSat(TestCase):
             types, minimum, best, maximum = SCANNERS[scanner.part.name]
             with self.subTest(part=scanner.part.name):
                 self.assertEqual(scanner, self.scanner(scanner.part.name))
-                self.assertEqual(self.scan_types(types), scanner.scan_types)
+                self.assertEqual(scan_types(self.scansat, types), scanner.scan_types)
                 self.assertEqual(minimum, scanner.min_altitude)
                 self.assertEqual(best, scanner.best_altitude)
                 self.assertEqual(maximum, scanner.max_altitude)
                 self.assertGreater(scanner.field_of_view, 0)
                 self.assertIsInstance(scanner.requires_light, bool)
+
+    def test_module(self):
+        # A scanner is the part's scanner module, which part.modules returns
+        # as a scanner
+        for scanner in self.scansat.scanners(self.vessel):
+            with self.subTest(part=scanner.part.name):
+                module = next(m for m in scanner.part.modules if m.name == scanner.name)
+                self.assertIsInstance(scanner, self.sc.Module)
+                self.assertIsInstance(module, self.scansat.Scanner)
+                self.assertEqual(scanner, module)
+                self.assertEqual(scanner.part, self.sc.Module.part.__get__(scanner))
 
     def test_not_a_scanner(self):
         with self.assertRaises(ValueError):
@@ -368,6 +380,54 @@ class TestScanSatLanded(TestCase):
         self.assertEqual("KSC", anomaly.name)
         self.assertAlmostEqual(flight.latitude, anomaly.latitude, delta=0.1)
         self.assertAlmostEqual(flight.longitude, anomaly.longitude, delta=0.1)
+
+
+class TestScanSatEditor(TestCase):
+    mods = ["SCANsat"]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.new_save()
+        cls.enter_editor("VAB", craft="ScanSat")
+        conn = cls.connect()
+        cls.scansat = conn.scan_sat
+        cls.sc = conn.space_center
+        cls.unsupported = conn.krpc.UnsupportedSceneException
+        cls.parts = cls.sc.editor.vessel.parts
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.leave_editor()
+
+    def test_module(self):
+        # part.modules returns a scanner module as a scanner, with the members
+        # of Module available in the editor
+        for name in SCANNERS:
+            with self.subTest(part=name):
+                part = self.parts.with_name(name)[0]
+                scanner = self.scansat.scanner(part)
+                module = next(m for m in part.modules if m.name == scanner.name)
+                self.assertIsInstance(module, self.scansat.Scanner)
+                self.assertEqual(scanner, module)
+                self.assertGreater(len(module.field_list), 0)
+
+    def test_scanner(self):
+        for name, (types, minimum, best, maximum) in SCANNERS.items():
+            with self.subTest(part=name):
+                scanner = self.scansat.scanner(self.parts.with_name(name)[0])
+                self.assertEqual(scan_types(self.scansat, types), scanner.scan_types)
+                self.assertEqual(minimum, scanner.min_altitude)
+                self.assertEqual(best, scanner.best_altitude)
+                self.assertEqual(maximum, scanner.max_altitude)
+                self.assertGreater(scanner.field_of_view, 0)
+                self.assertIsInstance(scanner.requires_light, bool)
+
+    def test_flight_only(self):
+        scanner = self.scansat.scanner(self.parts.with_name("SurveyScanner")[0])
+        with self.assertRaises(self.unsupported):
+            _ = scanner.active
+        with self.assertRaises(self.unsupported):
+            _ = scanner.state
 
 
 class TestScanSatNotInstalled(TestCase):

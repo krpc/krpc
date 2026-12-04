@@ -24,6 +24,8 @@ class TestOrbitPath(TestCase):
         orbit = self.space_center.active_vessel.orbit
         path = self.drawing.add_orbit(orbit)
         self.assertEqual(orbit, path.orbit)
+        self.assertIsInstance(path, self.drawing.Path)
+        self.assertNotIsInstance(path, self.drawing.FramedPath)
         self.assertTrue(path.visible)
         self.assertTrue(path.whole_orbit)
         self.assertEqual((1, 1, 1), path.color)

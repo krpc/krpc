@@ -13,7 +13,7 @@ namespace KRPC.UI
     /// group can be checked at a time.
     /// </remarks>
     [KRPCClass (Service = "UI")]
-    public class Toggle : Control
+    public class Toggle : InputControl
     {
         /// <summary>
         /// The size of the box that is drawn to the left of the label.
@@ -136,16 +136,5 @@ namespace KRPC.UI
                 Checked = wasChecked;
             }
         }
-
-        /// <summary>
-        /// Whether the toggle has been changed.
-        /// </summary>
-        /// <remarks>
-        /// This property is set to true when the user changes the toggle, and not when a
-        /// client checks or unchecks it.
-        /// A client script should reset the property to false in order to detect subsequent changes.
-        /// </remarks>
-        [KRPCProperty]
-        public bool Changed { get; set; }
     }
 }

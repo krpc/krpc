@@ -33,7 +33,7 @@ class TestPartsSolarPanel(TestCase):
         panel.deployed = True
         self.wait()
 
-        self.assertTrue(panel.deployed)
+        self.assertFalse(panel.deployed)
         self.assertEqual(self.state.deploying, panel.state)
         self.assertEqual(0, panel.energy_flow)
         self.assertEqual(0, panel.sun_exposure)

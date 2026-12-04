@@ -32,6 +32,35 @@ class TestLine(TestCase):
         line.remove()
         self.assertRaises(self.destroyed, line.remove)
 
+    def test_base_classes(self):
+        line = self.add_line()
+        self.assertIsInstance(line, self.drawing.FramedPath)
+        self.assertIsInstance(line, self.drawing.Path)
+        self.assertIsInstance(line, self.drawing.Drawable)
+        line.remove()
+
+    def test_base_class_members(self):
+        # A member of a base class, called through the base class on a line
+        line = self.add_line()
+        self.drawing.Drawable.visible.__set__(line, True)
+        self.assertTrue(line.visible)
+        self.drawing.Drawable.color.__set__(line, ColorRGB(1, 0, 0))
+        self.assertEqual((1, 0, 0), line.color)
+        self.drawing.Drawable.remove(line)
+        self.assertRaises(self.destroyed, line.remove)
+
+    def test_classes_of_other_drawables(self):
+        point = self.drawing.add_point((0, 0, 0), self.ref, False)
+        sphere = self.drawing.add_sphere((0, 0, 0), 1, self.ref, False)
+        box = self.drawing.add_box((0, 0, 0), (1, 1, 1), self.ref, visible=False)
+        text = self.drawing.add_text("Jeb", self.ref, (0, 0, 0), (0, 0, 0, 1), False)
+        for shape in (point, sphere):
+            self.assertIsInstance(shape, self.drawing.SphereShape)
+        for drawable in (point, sphere, box, text):
+            self.assertIsInstance(drawable, self.drawing.Drawable)
+            self.assertNotIsInstance(drawable, self.drawing.Path)
+            drawable.remove()
+
     def test_reading_a_removed_line_raises(self):
         line = self.add_line()
         line.remove()

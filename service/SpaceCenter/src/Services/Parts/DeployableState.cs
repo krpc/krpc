@@ -5,10 +5,8 @@ namespace KRPC.SpaceCenter.Services.Parts
 {
     /// <summary>
     /// The state of a deployable part.
-    /// <see cref="Antenna.State"/>, <see cref="CargoBay.State"/>,
-    /// <see cref="Leg.State"/>, <see cref="Radiator.State"/>,
-    /// <see cref="ResourceHarvester.State"/>, <see cref="SolarPanel.State"/>,
-    /// <see cref="Wheel.State"/>
+    /// <see cref="DeployablePart.State"/>, <see cref="CargoBay.State"/>,
+    /// <see cref="ResourceHarvester.State"/>
     /// </summary>
     [Serializable]
     [KRPCEnum (Service = "SpaceCenter")]

@@ -62,11 +62,10 @@ class TestPartsSolarPanelNearFutureSolar(TestCase):
             panel.deployed = True
         self.wait()
         for panel in panels:
-            self.assertTrue(panel.deployed)
+            self.assertFalse(panel.deployed)
             self.assertEqual(self.state.deploying, panel.state)
         self.assert_not_generating(panels)
-        # A deploying panel counts as deployed, and so do the fixed panels
-        self.assertTrue(self.control.solar_panels)
+        self.assertFalse(self.control.solar_panels)
 
         for panel in panels:
             self.wait_while(

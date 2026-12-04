@@ -14,7 +14,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// Includes the curved solar panels of Near Future Solar.
     /// </remarks>
     [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
-    public class SolarPanel : Equatable<SolarPanel>, IGameObjectState
+    public class SolarPanel : DeployablePart, IGameObjectState
     {
         ModuleRef panelRef;
         // The Near Future Solar accessors, or null for a stock panel
@@ -27,9 +27,8 @@ namespace KRPC.SpaceCenter.Services.Parts
                 CurvedSolarPanel.Find (internalPart) != null;
         }
 
-        internal SolarPanel (Part part)
+        internal SolarPanel (Part part) : base (part)
         {
-            Part = part;
             var internalPart = part.InternalPart;
             if (internalPart.HasModule<ModuleDeployableSolarPanel> ()) {
                 panelRef = ModuleRef.ForType<ModuleDeployableSolarPanel> (internalPart);
@@ -76,9 +75,10 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Returns true if the objects are equal.
         /// </summary>
-        public override bool Equals (SolarPanel other)
+        public override bool Equals (DeployablePart other)
         {
-            return !ReferenceEquals (other, null) && Part == other.Part && panelRef == other.panelRef;
+            var panel = other as SolarPanel;
+            return !ReferenceEquals (panel, null) && Part == panel.Part && panelRef == panel.panelRef;
         }
 
         /// <summary>
@@ -89,17 +89,8 @@ namespace KRPC.SpaceCenter.Services.Parts
             return Hash.Of (Part).And (panelRef);
         }
 
-        /// <summary>
-        /// The part object for this solar panel.
-        /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
-        public Part Part { get; private set; }
-
-        /// <summary>
-        /// Whether the solar panel is deployable.
-        /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
-        public bool Deployable {
+        /// <inheritdoc />
+        protected override bool CanDeploy {
             get {
                 if (curved != null)
                     return curved.Deployable (InternalModule);
@@ -110,35 +101,20 @@ namespace KRPC.SpaceCenter.Services.Parts
             }
         }
 
-        /// <summary>
-        /// Whether the solar panel is extended.
-        /// </summary>
-        [KRPCProperty]
-        public bool Deployed {
-            get {
-                var state = DeployState;
-                return
-                    state == ModuleDeployablePart.DeployState.EXTENDED ||
-                    state == ModuleDeployablePart.DeployState.EXTENDING;
-            }
-            set {
-                if (!Deployable)
-                    throw new InvalidOperationException ("Solar panel is not deployable");
-                if (curved != null)
-                    (value ? curved.Deploy : curved.Retract) (InternalModule);
-                else if (value)
-                    InternalPanel.Extend ();
-                else
-                    InternalPanel.Retract ();
-            }
+        /// <inheritdoc />
+        protected override DeployableState DeploymentState {
+            get { return DeployState.ToDeployableState (); }
         }
 
-        /// <summary>
-        /// The current state of the solar panel.
-        /// </summary>
-        [KRPCProperty]
-        public DeployableState State {
-            get { return DeployState.ToDeployableState (); }
+        /// <inheritdoc />
+        protected override void Deploy (bool value)
+        {
+            if (curved != null)
+                (value ? curved.Deploy : curved.Retract) (InternalModule);
+            else if (value)
+                InternalPanel.Extend ();
+            else
+                InternalPanel.Retract ();
         }
 
         /// <summary>
