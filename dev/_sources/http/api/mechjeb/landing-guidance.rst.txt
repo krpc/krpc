@@ -12,8 +12,9 @@ LandingGuidance
 
 The Landing Guidance window, which lands at a target or wherever the vessel comes down.
 
-A ``LandingGuidance`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``LandingGuidance`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/landing-guidance/(id)/enabled

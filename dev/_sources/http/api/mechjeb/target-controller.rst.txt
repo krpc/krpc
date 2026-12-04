@@ -18,8 +18,9 @@ The target controller, which holds MechJeb's target.
    physics.
 
 
-A ``TargetController`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``TargetController`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/target-controller/(id)/can-align

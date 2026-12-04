@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -1011,6 +1011,49 @@ or a Java <code class="docutils literal notranslate"><span class="pre">addStream
 for the calls that build large expression trees. It has no <code class="docutils literal notranslate"><span class="pre">_stream</span></code>, <code class="docutils literal notranslate"><span class="pre">_call</span></code> or
 <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> forms, which stay on the static method.</p>
 </section>
+<section id="class-hierarchies">
+<span id="client-design-class-hierarchies"></span><h2>Class Hierarchies<a class="headerlink" href="#class-hierarchies" title="Link to this heading">#</a></h2>
+<p>A class names its base class in the <code class="docutils literal notranslate"><span class="pre">base</span></code> field of its definition. The base can belong to
+another service. Each class also has a procedure for every instance member it inherits, such as
+<code class="docutils literal notranslate"><span class="pre">Circle_get_Name</span></code> for the <code class="docutils literal notranslate"><span class="pre">Name</span></code> property <code class="docutils literal notranslate"><span class="pre">Circle</span></code> inherits from <code class="docutils literal notranslate"><span class="pre">Shape</span></code>. An extension
+member of a base, added from outside the base’s service, has a procedure of the base alone.</p>
+<ul class="simple">
+<li><p>Python, C#, C++, Java, Lua and JavaScript derive each class from its base. A class leaves out
+the members its bases declare, so an inherited member calls the procedure of the class that
+declares it. A member matches by name, as a service cannot override or hide a member of a base.</p></li>
+<li><p>C-nano has no classes, so it keeps a function for every procedure. A function of a base class
+takes an object of a derived class, as an object is its id. The HTTP gateway does the same with
+its paths. Their API pages list every function or path, and mark each one a class has for an
+inherited member, so the pages show the hierarchy.</p></li>
+<li><p>Python, Lua and JavaScript ignore a base that no service defines, and the class keeps every
+member. <code class="docutils literal notranslate"><span class="pre">clientgen</span></code> reports such a base as an error, as the stubs would give its objects the
+wrong class.</p></li>
+<li><p>A static method belongs to the class that declares it, and calls that class’s procedure. Its
+name differs from those of the static methods of the bases, which the scanner checks.</p></li>
+<li><p>A member a deprecated class inherits warns as a member of that class. Python, Lua and
+JavaScript wrap it in the derived class. In C#, C++ and Java the member is the base’s, so only
+a use of the class’s name warns. C-nano warns from the function the class has for it.</p></li>
+<li><p>An object returned as its base class equals the object returned as its own class.</p></li>
+<li><p>An object returned as its base class is an object of its own class, as
+<a class="reference internal" href="communication-protocols/messages.html#communication-protocol-proxy-objects"><span class="std std-ref">Proxy Objects</span></a> describes. A client finds the class by its ids: Python,
+Lua and JavaScript in the service definitions, C# in the attributes of its generated classes,
+Java through a <code class="docutils literal notranslate"><span class="pre">ServiceLoader</span></code> index, and C++ in a registry its generated headers fill.
+C-nano has no classes, and reads the ids without using them. A class that does not derive from
+the declared class is an error, as it shows a fault in the server or the client.</p></li>
+<li><p>A client skips a field of the <code class="docutils literal notranslate"><span class="pre">Object</span></code> message it does not know, so a later server can add
+one.</p></li>
+<li><p>A server side function in Python, C# or JavaScript casts a captured object to the class the
+client holds it as. The server types a <code class="docutils literal notranslate"><span class="pre">ConstantObject</span></code> by the object’s own class, which can
+differ. A test of an unrelated class is then false, as it is on the client.</p></li>
+<li><p>A C++ object is a value of its declared class, and keeps the ids of its own class.
+<code class="docutils literal notranslate"><span class="pre">krpc::is_a</span></code> tests them, and <code class="docutils literal notranslate"><span class="pre">krpc::cast</span></code> converts the object to a derived class.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Bound</span></code> holds the static methods of its class. In C# and C++ it hides the base’s <code class="docutils literal notranslate"><span class="pre">Bound</span></code>, as
+a static method belongs to the class that declares it. In Java it extends the <code class="docutils literal notranslate"><span class="pre">Bound</span></code> of the
+nearest base that has one, as the <a class="reference internal" href="client-design/java.html"><span class="doc">Java page</span></a> describes.</p></li>
+</ul>
+<p>The procedures for inherited members keep a client that does not read <code class="docutils literal notranslate"><span class="pre">base</span></code> working. They also
+keep a base added to a service later from breaking the stubs generated before it.</p>
+</section>
 <section id="errors">
 <h2>Errors<a class="headerlink" href="#errors" title="Link to this heading">#</a></h2>
 <p>The <a class="reference internal" href="client-spec/errors.html"><span class="doc">specification</span></a> gives the kinds of error and the situations that
@@ -1083,11 +1126,11 @@ failed.</p></li>
 </tr>
 <tr class="row-odd"><td><p>C#</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[Obsolete]</span></code></p></td>
-<td></td>
+<td><p>A member a deprecated class inherits, which only the class’s name signals</p></td>
 </tr>
 <tr class="row-even"><td><p>C++</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[[deprecated]]</span></code></p></td>
-<td></td>
+<td><p>A member a deprecated class inherits, which only the class’s name signals</p></td>
 </tr>
 <tr class="row-odd"><td><p>C-nano</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">KRPC_DEPRECATED</span></code></p></td>
@@ -1095,7 +1138,8 @@ failed.</p></li>
 </tr>
 <tr class="row-even"><td><p>Java</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&#64;Deprecated</span></code>, which holds no reason</p></td>
-<td><p>Streams and calls, which name their method in a string</p></td>
+<td><p>Streams and calls, which name their method in a string, and a member a deprecated class
+inherits</p></td>
 </tr>
 <tr class="row-odd"><td><p>Lua</p></td>
 <td><p>A warning on standard error, once per member on a connection</p></td>
@@ -1114,9 +1158,9 @@ JavaScript warn when the client builds the call or its call template. In C++ and
 <code class="docutils literal notranslate"><span class="pre">_stream</span></code>, <code class="docutils literal notranslate"><span class="pre">_call</span></code> and <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> functions carry the attribute. In C#, the lambda that
 names the procedure warns.</p>
 <p>A member of a deprecated service, class, enumeration or structure is deprecated. A member with no
-reason of its own takes the reason of its nearest deprecated container. <code class="docutils literal notranslate"><span class="pre">clientgen</span></code> and the
-Python, Lua and JavaScript clients apply this to their copy of the definitions when they read
-them. The protocol and <code class="docutils literal notranslate"><span class="pre">docgen</span></code> keep the attributes as declared, so the API reference has one
+reason of its own takes the reason of its nearest deprecated container. A member a deprecated class
+inherits warns as <a class="reference internal" href="#client-design-class-hierarchies"><span class="std std-ref">Class Hierarchies</span></a> describes. <code class="docutils literal notranslate"><span class="pre">clientgen</span></code> and the Python,
+Lua and JavaScript clients apply this to their copy of the definitions when they read them. The protocol and <code class="docutils literal notranslate"><span class="pre">docgen</span></code> keep the attributes as declared, so the API reference has one
 notice per page.</p>
 <p>A deprecated service is marked too: the C# extension method and service class, and the C++, Java
 and Python service class. The Python and Lua clients keep it out of the client’s attributes, so
@@ -1380,6 +1424,7 @@ waiting for that condition.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stream-and-call-forms">Stream and Call Forms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#call-templates">Call Templates</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static-methods">Static Methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-hierarchies">Class Hierarchies</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors">Errors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deprecation">Deprecation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#single-threaded-clients">Single-Threaded Clients</a></li>

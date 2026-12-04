@@ -13,8 +13,9 @@ RoverAutopilot
 The Rover Autopilot window, which drives a rover at a heading and speed, or along its
 waypoints.
 
-A ``RoverAutopilot`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RoverAutopilot`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/rover-autopilot/(id)/control-heading
@@ -385,8 +386,9 @@ A waypoint of the :ref:`RoverAutopilot <http-MechJeb.RoverAutopilot>`, as the Wa
    :http:post:`/mech-jeb/rover-autopilot/(id)/clear-waypoints` and :http:post:`/mech-jeb/rover-autopilot/(id)/drive-to-target`.
 
 
-A ``RoverWaypoint`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RoverWaypoint`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/rover-waypoint/(id)/latitude

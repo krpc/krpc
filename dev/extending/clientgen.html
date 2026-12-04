@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -620,8 +620,9 @@ installed using pip:</p>
 
 <span class="go">positional arguments:</span>
 <span class="go">  language              Language to generate (cnano, cpp, csharp, java,</span>
-<span class="go">                        js, python) or path to generator</span>
-<span class="go">  service               Name of service to generate</span>
+<span class="go">                        java-class-index, js, python) or path to generator</span>
+<span class="go">  service               Name of service to generate. For java-class-index,</span>
+<span class="go">                        the services a jar holds, separated by commas</span>
 <span class="go">  input                 Path to service definition JSON file(s) or</span>
 <span class="go">                        assembly DLL(s). JSON files can give the</span>
 <span class="go">                        definitions of the services whose types a DLL's</span>
@@ -664,8 +665,10 @@ flag).</p>
 another service’s class is generated alongside that service’s assembly; see
 <a class="reference internal" href="extending-other-services.html#service-api-extension-members"><span class="std std-ref">Extending Other Services</span></a>.</p>
 </div>
-<p>A service that uses a structure from another service also needs the definitions of that service.
-Pass its JSON file from <code class="docutils literal notranslate"><span class="pre">GameData/kRPC</span></code> as another input, e.g. <code class="docutils literal notranslate"><span class="pre">KRPC.StdLib.json</span></code>.</p>
+<p>A service that uses a structure from another service, or whose class derives, directly or
+through its bases, from a class of another service, also needs the definitions of that service. Pass its JSON file from
+<code class="docutils literal notranslate"><span class="pre">GameData/kRPC</span></code> as another input, e.g. <code class="docutils literal notranslate"><span class="pre">KRPC.StdLib.json</span></code>. A class whose base class is missing
+from the definitions is an error.</p>
 <p>Generating client code from an assembly DLL needs the
 <a class="reference external" href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 runtime</a>, on Linux or Windows. It also
 needs the assemblies the service references, such as the game’s. Pass each directory that holds
@@ -680,8 +683,8 @@ the same way:</p>
 </div>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
-<p>The following demonstrates how to generate code for the C++, Python, C# and JavaScript clients to
-interact with the LaunchControl service, given in an example previously.</p>
+<p>The following demonstrates how to generate code for the C++, Python, C#, Java and JavaScript
+clients to interact with the LaunchControl service, given in an example previously.</p>
 <p>krpc-clientgen expects to be passed the directory of the game’s managed assemblies, the name of
 the language to generate, the name of the service (from the <a class="reference internal" href="attributes.html#attribute-KRPCService" title="attribute: KRPCService"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCService</span></code></a> attribute), a
 path to the assembly containing the service and the path to write the generated code to.</p>
@@ -700,6 +703,19 @@ client, pass <code class="docutils literal notranslate"><span class="pre">--incl
 <p><code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">--reference-dir=/path/to/ksp/KSP_Data/Managed</span> <span class="pre">-o</span> <span class="pre">LaunchControl.cs</span> <span class="pre">csharp</span> <span class="pre">LaunchControl</span> <span class="pre">LaunchControl.dll</span></code></p>
 <p>To then use the LaunchControl service from a C# client, you need to reference the <cite>KRPC.Client.dll</cite>
 and include <cite>LaunchControl.cs</cite> in your project.</p>
+<p>For Java, run the following:</p>
+<p><code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">--reference-dir=/path/to/ksp/KSP_Data/Managed</span> <span class="pre">--output-defs=LaunchControl.json</span> <span class="pre">-o</span> <span class="pre">LaunchControl.java</span> <span class="pre">java</span> <span class="pre">LaunchControl</span> <span class="pre">LaunchControl.dll</span></code></p>
+<p>Compile <cite>LaunchControl.java</cite> against <cite>krpc-java.jar</cite>. The jar that holds the compiled service also
+needs the file <code class="docutils literal notranslate"><span class="pre">META-INF/services/krpc.client.ClassIndex</span></code>. The client finds the service’s
+classes through it, to decode an object as its own class. Generate it for every service in the
+jar, from the definitions <code class="docutils literal notranslate"><span class="pre">--output-defs</span></code> wrote:</p>
+<p><code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">-o</span> <span class="pre">krpc.client.ClassIndex</span> <span class="pre">java-class-index</span> <span class="pre">LaunchControl</span> <span class="pre">LaunchControl.json</span></code></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A single jar of a program and its dependencies has one <code class="docutils literal notranslate"><span class="pre">krpc.client.ClassIndex</span></code> file, so
+merge the files of each jar into it, e.g. with the shade plugin’s
+<code class="docutils literal notranslate"><span class="pre">ServicesResourceTransformer</span></code> or Gradle Shadow’s <code class="docutils literal notranslate"><span class="pre">mergeServiceFiles()</span></code>.</p>
+</div>
 <p>For JavaScript, run the following:</p>
 <p><code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">--reference-dir=/path/to/ksp/KSP_Data/Managed</span> <span class="pre">-o</span> <span class="pre">LaunchControl.ts</span> <span class="pre">js</span> <span class="pre">LaunchControl</span> <span class="pre">LaunchControl.dll</span></code></p>
 <p>The JavaScript client builds the service when it connects. <cite>LaunchControl.ts</cite> declares its

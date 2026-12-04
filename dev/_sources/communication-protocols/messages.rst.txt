@@ -43,7 +43,7 @@ The two messages are:
    :start-at: message ConnectionRequest {
    :end-before: // Messages for calling remote procedures
 
-Set ``protocol_version`` to 2. The ``client_name`` field can be set to the name of the client to
+Set ``protocol_version`` to 3. The ``client_name`` field can be set to the name of the client to
 display on the in-game UI. The ``connection_response`` holds one of the following statuses:
 
 .. list-table::
@@ -274,8 +274,7 @@ An argument or a return value is encoded according to its
    * - ``ENUMERATION``
      - The value, encoded as a ``SINT32``.
    * - ``CLASS``
-     - The object's identifier, encoded as a ``UINT64``. See
-       :ref:`communication-protocol-proxy-objects`.
+     - An ``Object`` message. See :ref:`communication-protocol-proxy-objects`.
    * - ``STREAM``, ``EVENT``
      - The stream's identifier, encoded as a ``UINT64``. See :ref:`communication-protocol-streams`.
    * - ``STRUCT``
@@ -638,6 +637,9 @@ The fields are:
 
 * ``id`` - The identifier of the class.
 
+* ``base`` - The name of the base class, qualified by its service, such as ``EVA.Marker``. Empty for
+  a class with no base.
+
 * ``documentation`` - Documentation for the class.
 
 * ``deprecated`` - Whether the class is deprecated.
@@ -778,6 +780,12 @@ property, and what class (if any) it belongs to is determined by its name:
 Only letters and numbers are permitted in class, method and property names. Underscores can
 therefore be used to split the name into its constituent parts.
 
+A class also has a method, getter and setter procedure for each one it inherits from its base
+class. For example, a ``Flag`` derived from ``Marker`` has both ``Marker_get_Label`` and
+``Flag_get_Label``. A client that models the base class calls ``Marker_get_Label`` on a ``Flag``,
+and leaves ``Flag_get_Label`` out of its ``Flag`` class. Static class methods are not inherited.
+An extension member, which a mod adds to a base class, has a procedure of the base class alone.
+
 .. _communication-protocol-type:
 
 Type
@@ -847,6 +855,19 @@ client. This allows the client to create a *proxy* object for the actual object,
 properties make remote procedure calls to the server. Object identifiers have type ``uint64``.
 
 When a procedure returns a proxy object or takes one as a parameter, the type code is ``CLASS``.
+The value is an ``Object`` message:
+
+.. literalinclude:: /communication-protocols/krpc.proto
+   :language: protobuf
+   :start-at: message Object {
+   :end-at: }
+
+``id`` is the object's identifier. A procedure may return an object of a class derived from the
+class it declares. The server then sets ``service_id`` and ``class_id`` to the ids of the
+object's own class, the nearest class a service exposes. A client builds the object as an object
+of that class, if it knows the class, and of the declared class otherwise. A known class that does
+not derive from the declared class is an encoding error. A client sends the identifier alone,
+and the server ignores the class ids an argument carries.
 
 The ``is_null`` field of the ``ProcedureResult`` or ``Argument`` message signals a null object
 reference, as it does a null value of any other type. The object identifier is never used to

@@ -14,8 +14,9 @@ These objects are used to interact with vessels in KSP. This includes getting
 orbital and flight data, manipulating control inputs and managing resources.
 Created using :http:get:`/space-center/active-vessel` or :http:get:`/space-center/vessels`.
 
-A ``Vessel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Vessel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/vessel/(id)/name
@@ -1524,8 +1525,9 @@ Passed and returned as the name of one of its values:
 A Kerbal in the crew roster. Can be obtained using :http:get:`/space-center/vessel/(id)/crew`,
 :http:get:`/space-center/kerbals` or :http:post:`/space-center/get-kerbal`.
 
-A ``CrewMember`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``CrewMember`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/crew-member/(id)/name

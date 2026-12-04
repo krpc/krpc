@@ -12,8 +12,9 @@ OrbitPath
 
 The path of an orbit. Created using :http:post:`/drawing/add-orbit`.
 
-A ``OrbitPath`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OrbitPath`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /drawing/orbit-path/(id)/orbit

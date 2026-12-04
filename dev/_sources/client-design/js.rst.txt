@@ -39,6 +39,11 @@ server it connects to.
 * ``RemoteObject``, ``RemoteEnum`` and ``RemoteStruct`` take the type's name as a type parameter. A
   property keyed by a symbol that exists in types only holds it, so two classes with the same
   members do not mix.
+* A connection builds each class as a subclass of ``RemoteObject``, then links the prototype of
+  each class to that of its base. The constructors keep calling ``RemoteObject``.
+* The brand of a class maps its own name to ``boolean`` and each base's name to ``true``, so it is
+  a subtype of each base's brand. ``DerivedObject`` and ``DerivedServerObject`` declare a derived
+  class, and ``ClassName`` reads the name back for ``OnServer``.
 * A procedure with default arguments has two overloads: the positional one, and the required
   arguments followed by an options object.
 
@@ -54,6 +59,8 @@ program compares:
 * ``ObjectCache`` holds one object per id per connection, as a ``WeakRef``. A
   ``FinalizationRegistry`` removes the entry of a collected object. An object then works as a
   ``Map`` key or a ``Set`` element.
+* A result of a base class gives the cached object of a derived class. A result of a derived class
+  moves the cached object of its base class to the derived class, with ``Object.setPrototypeOf``.
 * An ``Enumeration`` holds one ``RemoteEnum`` per number. A flags enumeration also holds each
   combination it has made, so combinations compare with ``===`` too.
 * A structure value is a new object for each result. ``equals`` compares structures field by field.
@@ -324,6 +331,15 @@ its source with ``Function.prototype.toString`` and parses it with acorn.
   goes unnoticed.
 * **State is a property of a captured object** that the function assigns or changes, in place
   of Python's ``nonlocal``, as JavaScript has no access to a closure.
+* **An** ``instanceof`` **test narrows in branches**, conditional expressions and the operands of
+  ``&&`` and ``||``, the regions TypeScript narrows in most often. A narrowed read is a checked
+  ``Cast``. The compiler finds the regions without following the flow of values. So a name the
+  region or a local function assigns is not narrowed, and neither is an early exit.
+* **A downcast is explicit**, as in TypeScript, through a narrowing test or a cast. The compiler
+  reads JavaScript, which TypeScript emits with each ``as`` erased, so a downcast that TypeScript
+  checks with ``as`` takes a ``cast`` too.
+* **A local function compiles once**, at its first call, so the narrowing at that call does not
+  apply to its body.
 
 Transports
 ----------

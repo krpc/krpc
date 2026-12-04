@@ -119,6 +119,9 @@ A client implements the ``core`` profile, and any of the others:
    * - ``bound-classes``
      - Calling a class's static methods through the class bound to a connection, in a language
        where a class is a type
+   * - ``inheritance``
+     - Deriving each class from its base class, so an inherited member calls the procedure of the
+       class that declares it
    * - ``concurrency``
      - Concurrent calls, waits, callbacks and closes, on threads or async tasks
    * - ``ordering``

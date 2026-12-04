@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -1737,8 +1737,9 @@ executes them.</p>
 <p class="admonition-title">Note</p>
 <p>MechJeb shares the operations, and most of their settings, between vessels.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">ManeuverPlanner</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">ManeuverPlanner</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-maneuver-planner-(id)-operation-advanced-transfer">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/maneuver-planner/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/operation-advanced-transfer</span></span><a class="headerlink" href="#get--mech-jeb-maneuver-planner-(id)-operation-advanced-transfer" title="Link to this definition">#</a></dt>
@@ -2285,8 +2286,9 @@ there is none.</p>
 <h2>TimeSelector<a class="headerlink" href="#timeselector" title="Link to this heading">#</a></h2>
 <p class="rubric" id="http-mechjeb-timeselector">TimeSelector</p>
 <p>The time of a maneuver.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">TimeSelector</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">TimeSelector</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-time-selector-(id)-circularize-altitude">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/time-selector/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/circularize-altitude</span></span><a class="headerlink" href="#get--mech-jeb-time-selector-(id)-circularize-altitude" title="Link to this definition">#</a></dt>
@@ -2460,8 +2462,9 @@ delta-v before <a class="reference internal" href="#get--mech-jeb-operation-adva
 <code class="docutils literal notranslate"><span class="pre">MakeNodes</span></code> starts the search, and throws an <a class="reference internal" href="#http-mechjeb-operationexception"><span class="std std-ref">OperationException</span></a>
 until it finishes. See <a class="reference internal" href="#get--mech-jeb-operation-advanced-transfer-(id)-searching" title="GET /mech-jeb/operation-advanced-transfer/(id)/searching"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/mech-jeb/operation-advanced-transfer/(id)/searching</span></code></a>.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationAdvancedTransfer</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationAdvancedTransfer</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-advanced-transfer-(id)-max-arrival-time">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-advanced-transfer/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/max-arrival-time</span></span><a class="headerlink" href="#get--mech-jeb-operation-advanced-transfer-(id)-max-arrival-time" title="Link to this definition">#</a></dt>
@@ -2653,8 +2656,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationApoapsis<a class="headerlink" href="#operationapoapsis" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationapoapsis">OperationApoapsis</p>
 <p>Change the apoapsis.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationApoapsis</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationApoapsis</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-apoapsis-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-apoapsis/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-apoapsis-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -2760,8 +2764,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <p class="admonition-title">Note</p>
 <p>To raise the periapsis to the apoapsis, set the time to <code class="docutils literal notranslate"><span class="pre">&quot;apoapsis&quot;</span></code>, and to lower the apoapsis to the periapsis, set it to <code class="docutils literal notranslate"><span class="pre">&quot;periapsis&quot;</span></code>. These are the cheapest.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationCircularize</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationCircularize</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-circularize-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-circularize/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-circularize-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -2827,8 +2832,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationCourseCorrection<a class="headerlink" href="#operationcoursecorrection" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationcoursecorrection">OperationCourseCorrection</p>
 <p>Fine tune the closest approach to the target.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationCourseCorrection</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationCourseCorrection</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-course-correction-(id)-final-periapsis-altitude">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-course-correction/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/final-periapsis-altitude</span></span><a class="headerlink" href="#get--mech-jeb-operation-course-correction-(id)-final-periapsis-altitude" title="Link to this definition">#</a></dt>
@@ -2948,8 +2954,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationEccentricity<a class="headerlink" href="#operationeccentricity" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationeccentricity">OperationEccentricity</p>
 <p>Change the eccentricity.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationEccentricity</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationEccentricity</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-eccentricity-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-eccentricity/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-eccentricity-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -3051,8 +3058,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationEllipticize<a class="headerlink" href="#operationellipticize" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationellipticize">OperationEllipticize</p>
 <p>Change both the periapsis and the apoapsis.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationEllipticize</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationEllipticize</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-ellipticize-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-ellipticize/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-ellipticize-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -3190,8 +3198,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationInclination<a class="headerlink" href="#operationinclination" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationinclination">OperationInclination</p>
 <p>Change the inclination.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationInclination</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationInclination</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-inclination-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-inclination/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-inclination-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -3293,8 +3302,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationInterplanetaryTransfer<a class="headerlink" href="#operationinterplanetarytransfer" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationinterplanetarytransfer">OperationInterplanetaryTransfer</p>
 <p>Transfer to another planet.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationInterplanetaryTransfer</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationInterplanetaryTransfer</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-interplanetary-transfer-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-interplanetary-transfer/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-interplanetary-transfer-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -3378,8 +3388,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationKillRelVel<a class="headerlink" href="#operationkillrelvel" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationkillrelvel">OperationKillRelVel</p>
 <p>Match velocities with the target.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationKillRelVel</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationKillRelVel</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-kill-rel-vel-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-kill-rel-vel/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-kill-rel-vel-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -3445,8 +3456,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationLambert<a class="headerlink" href="#operationlambert" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationlambert">OperationLambert</p>
 <p>Intercept the target at a chosen time.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationLambert</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationLambert</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-lambert-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-lambert/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-lambert-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -3548,8 +3560,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationLan<a class="headerlink" href="#operationlan" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationlan">OperationLan</p>
 <p>Change the longitude of the ascending node.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationLan</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationLan</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-lan-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-lan/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-lan-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -3661,8 +3674,9 @@ the position target. Setting it also moves the position target.</p>
 <h3>OperationLongitude<a class="headerlink" href="#operationlongitude" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationlongitude">OperationLongitude</p>
 <p>Change the surface longitude of the apsis.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationLongitude</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationLongitude</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-longitude-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-longitude/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-longitude-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -3774,8 +3788,9 @@ the position target. Setting it also moves the position target.</p>
 <h3>OperationMoonReturn<a class="headerlink" href="#operationmoonreturn" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationmoonreturn">OperationMoonReturn</p>
 <p>Return from a moon to the body it orbits.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationMoonReturn</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationMoonReturn</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-moon-return-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-moon-return/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-moon-return-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -3859,8 +3874,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationPeriapsis<a class="headerlink" href="#operationperiapsis" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationperiapsis">OperationPeriapsis</p>
 <p>Change the periapsis.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationPeriapsis</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationPeriapsis</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-periapsis-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-periapsis/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-periapsis-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -3962,8 +3978,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationPlane<a class="headerlink" href="#operationplane" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationplane">OperationPlane</p>
 <p>Match planes with the target.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationPlane</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationPlane</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-plane-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-plane/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-plane-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -4035,8 +4052,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 denominator to their number. A numerator one less than the denominator is the cheapest,
 though not the fastest. The two numbers must have no common factor.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationResonantOrbit</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationResonantOrbit</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-resonant-orbit-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-resonant-orbit/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-resonant-orbit-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -4174,8 +4192,9 @@ left in <code class="docutils literal notranslate"><span class="pre">ErrorMessag
 <h3>OperationSemiMajor<a class="headerlink" href="#operationsemimajor" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-mechjeb-operationsemimajor">OperationSemiMajor</p>
 <p>Change the semi-major axis.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationSemiMajor</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationSemiMajor</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-semi-major-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-semi-major/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-semi-major-(id)-error-message" title="Link to this definition">#</a></dt>
@@ -4283,8 +4302,9 @@ suits a rendezvous with a vessel or a transfer to a moon.</p>
 <p>Despite the name, the transfer is often uni-impulsive. It happens at the selected time,
 or at the optimum time.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">OperationTransfer</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">OperationTransfer</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-operation-transfer-(id)-error-message">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/operation-transfer/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/error-message</span></span><a class="headerlink" href="#get--mech-jeb-operation-transfer-(id)-error-message" title="Link to this definition">#</a></dt>

@@ -18,8 +18,9 @@ The Ascent Guidance window, which flies the vessel to orbit.
    for how to set up this autopilot.
 
 
-A ``AscentGuidance`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``AscentGuidance`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/ascent-guidance/(id)/enabled
@@ -532,8 +533,9 @@ AscentSettings
 
 The Ascent Settings window, which holds the settings shared by the ascent paths.
 
-A ``AscentSettings`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``AscentSettings`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/ascent-settings/(id)/force-roll
@@ -967,8 +969,9 @@ PVGSettings
 
 The PVG Settings window, which holds the settings of the Primer Vector Guidance ascent path.
 
-A ``PVGSettings`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``PVGSettings`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/pvg-settings/(id)/dynamic-pressure-trigger
@@ -1534,8 +1537,9 @@ ClassicPath
 
 The Ascent Path Editor window, which holds the settings of the classic ascent path.
 
-A ``ClassicPath`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ClassicPath`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/classic-path/(id)/auto-path

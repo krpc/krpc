@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -610,8 +610,16 @@ fails with a “procedure not found” error.</p>
 cannot serialize</p></td>
 <td><p>That member</p></td>
 </tr>
-<tr class="row-odd"><td><p>A class, enumeration, structure or exception that is not valid</p></td>
+<tr class="row-odd"><td><p>A class, enumeration, structure or exception that is not valid, such as a generic class, or
+a class with a member that overrides or hides a member of its base class</p></td>
 <td><p>That type, and each member or structure that uses it</p></td>
+</tr>
+<tr class="row-even"><td><p>A class whose base class is left out</p></td>
+<td><p>The class, the classes derived from it, and each member or structure that uses them</p></td>
+</tr>
+<tr class="row-odd"><td><p>A class whose base class is in another service that derives classes from the class’s
+service, directly or through other services</p></td>
+<td><p>The class, the classes derived from it, and each member or structure that uses them</p></td>
 </tr>
 <tr class="row-even"><td><p>An assembly with types that fail to load, such as from a missing dependency</p></td>
 <td><p>Its services</p></td>
@@ -628,6 +636,12 @@ cannot serialize</p></td>
 <tr class="row-even"><td><p>Two members of a scope that share a <a class="reference internal" href="types.html#service-api-identifiers"><span class="std std-ref">name</span></a></p></td>
 <td><p>Both members. An extension member that shares a name with a member of the class is left
 out, and the class keeps its own member</p></td>
+</tr>
+<tr class="row-odd"><td><p>An extension member that shares a name with a member of a base class or a derived class</p></td>
+<td><p>The extension member, and the other member too if it is an extension member</p></td>
+</tr>
+<tr class="row-even"><td><p>A <a class="reference internal" href="other-mods.html#attribute-RequiresMod" title="attribute: RequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">RequiresMod</span></code></a> that has no effect, as <a class="reference internal" href="attributes.html#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a> describes</p></td>
+<td><p>None</p></td>
 </tr>
 <tr class="row-odd"><td><p>Two parameters of a procedure, values of an enumeration or fields of a structure that share
 a name</p></td>

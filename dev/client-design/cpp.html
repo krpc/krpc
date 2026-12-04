@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -612,6 +612,29 @@ Renaming the member in place of the helper would rename a member such as <code c
 no clash. The cost is that adding a member <code class="docutils literal notranslate"><span class="pre">foo_stream</span></code> to a service renames the existing
 <code class="docutils literal notranslate"><span class="pre">foo_stream</span></code> helper of <code class="docutils literal notranslate"><span class="pre">foo</span></code>. Such a pair is rare, and the rename is confined to C++ helpers.</p>
 </section>
+<section id="class-hierarchies">
+<h2>Class Hierarchies<a class="headerlink" href="#class-hierarchies" title="Link to this heading">#</a></h2>
+<p>A generated class derives from its base class, so <code class="docutils literal notranslate"><span class="pre">RemoteObject&lt;T&gt;</span></code> takes the root class of a
+hierarchy as <code class="docutils literal notranslate"><span class="pre">T</span></code>.</p>
+<ul class="simple">
+<li><p>Equality, ordering and hashing then work within one hierarchy, and a comparison across two does
+not compile.</p></li>
+<li><p>A generated class sets the ids of its class in its constructor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_remote_object_v</span></code> tells a class of a service from a structure, as <code class="docutils literal notranslate"><span class="pre">std::is_base_of</span></code> names
+the root class.</p></li>
+<li><p>An object is a value of its declared class, so a decoded object keeps the ids of its own class
+in <code class="docutils literal notranslate"><span class="pre">_service_id</span></code> and <code class="docutils literal notranslate"><span class="pre">_class_id</span></code>. Each generated header registers its classes, with their
+bases, as the program starts. <code class="docutils literal notranslate"><span class="pre">krpc::is_a</span></code> walks up the bases from the object’s ids, and
+<code class="docutils literal notranslate"><span class="pre">krpc::cast</span></code> builds an object of the target class with the same id. <code class="docutils literal notranslate"><span class="pre">operator&lt;&lt;</span></code> prints the
+name of the object’s own class.</p></li>
+<li><p>Registration rests on the dynamic initialization of an inline variable, which the standard lets
+an implementation defer to its first use. A class’s constructors use it, so a class registers
+before its first object. GCC, Clang and MSVC register every class as the program starts.</p></li>
+<li><p>A helper beside a member is named apart from the members of the class’s bases and of the
+classes of its service derived from it. A class derived from it in another service can still
+hide a helper.</p></li>
+</ul>
+</section>
 <section id="ownership">
 <h2>Ownership<a class="headerlink" href="#ownership" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">krpc::Connection</span></code> is a handle to one shared state. Copies, services, objects, streams and events
@@ -810,6 +833,7 @@ declares it. <code class="docutils literal notranslate"><span class="pre">~</spa
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generated-stubs">Generated Stubs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-hierarchies">Class Hierarchies</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ownership">Ownership</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lifetime">Lifetime</a></li>

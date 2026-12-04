@@ -34,8 +34,9 @@ You can then run the script from the command line:
 
    positional arguments:
      language              Language to generate (cnano, cpp, csharp, java,
-                           js, python) or path to generator
-     service               Name of service to generate
+                           java-class-index, js, python) or path to generator
+     service               Name of service to generate. For java-class-index,
+                           the services a jar holds, separated by commas
      input                 Path to service definition JSON file(s) or
                            assembly DLL(s). JSON files can give the
                            definitions of the services whose types a DLL's
@@ -78,8 +79,10 @@ flag).
    another service's class is generated alongside that service's assembly; see
    :ref:`service-api-extension-members`.
 
-A service that uses a structure from another service also needs the definitions of that service.
-Pass its JSON file from ``GameData/kRPC`` as another input, e.g. ``KRPC.StdLib.json``.
+A service that uses a structure from another service, or whose class derives, directly or
+through its bases, from a class of another service, also needs the definitions of that service. Pass its JSON file from
+``GameData/kRPC`` as another input, e.g. ``KRPC.StdLib.json``. A class whose base class is missing
+from the definitions is an error.
 
 Generating client code from an assembly DLL needs the
 `.NET 10 runtime <https://dotnet.microsoft.com/download/dotnet/10.0>`_, on Linux or Windows. It also
@@ -99,8 +102,8 @@ the same way:
 Example
 -------
 
-The following demonstrates how to generate code for the C++, Python, C# and JavaScript clients to
-interact with the LaunchControl service, given in an example previously.
+The following demonstrates how to generate code for the C++, Python, C#, Java and JavaScript
+clients to interact with the LaunchControl service, given in an example previously.
 
 krpc-clientgen expects to be passed the directory of the game's managed assemblies, the name of
 the language to generate, the name of the service (from the :cs:attr:`KRPCService` attribute), a
@@ -129,6 +132,23 @@ For C#, run the following:
 
 To then use the LaunchControl service from a C# client, you need to reference the `KRPC.Client.dll`
 and include `LaunchControl.cs` in your project.
+
+For Java, run the following:
+
+``krpc-clientgen --reference-dir=/path/to/ksp/KSP_Data/Managed --output-defs=LaunchControl.json -o LaunchControl.java java LaunchControl LaunchControl.dll``
+
+Compile `LaunchControl.java` against `krpc-java.jar`. The jar that holds the compiled service also
+needs the file ``META-INF/services/krpc.client.ClassIndex``. The client finds the service's
+classes through it, to decode an object as its own class. Generate it for every service in the
+jar, from the definitions ``--output-defs`` wrote:
+
+``krpc-clientgen -o krpc.client.ClassIndex java-class-index LaunchControl LaunchControl.json``
+
+.. note::
+
+   A single jar of a program and its dependencies has one ``krpc.client.ClassIndex`` file, so
+   merge the files of each jar into it, e.g. with the shade plugin's
+   ``ServicesResourceTransformer`` or Gradle Shadow's ``mergeServiceFiles()``.
 
 For JavaScript, run the following:
 

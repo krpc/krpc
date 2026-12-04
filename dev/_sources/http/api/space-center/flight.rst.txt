@@ -20,8 +20,9 @@ Obtained by calling :http:post:`/space-center/vessel/(id)/flight`.
    To get orbital information, such as the apoapsis or inclination, see :ref:`Orbit <http-SpaceCenter.Orbit>`.
 
 
-A ``Flight`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Flight`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/flight/(id)/g-force

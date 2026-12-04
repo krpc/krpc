@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -681,6 +681,114 @@ error.</p>
 </dd>
 </dl>
 </section>
+<section id="inheritance">
+<h2>Inheritance<a class="headerlink" href="#inheritance" title="Link to this heading">#</a></h2>
+<p>A class names its base class in the <code class="docutils literal notranslate"><span class="pre">base</span></code> field of its definition. The class also has a procedure for every instance member it inherits, such as <code class="docutils literal notranslate"><span class="pre">Circle_get_Name</span></code> for the <code class="docutils literal notranslate"><span class="pre">Name</span></code> property <code class="docutils literal notranslate"><span class="pre">Circle</span></code> inherits from <code class="docutils literal notranslate"><span class="pre">Shape</span></code>. A member added to a base class from outside its service has a procedure of the base class alone.</p>
+<dl class="simple" id="spec-objects-inherited-member">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-inherited-member</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An instance member a class inherits is a member of the class. Calling it, or the
+procedure of the base class, on an instance acts on that instance.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-derived-class-argument">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-derived-class-argument</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An instance of a class is accepted where its base class is expected.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-equality-as-base-class">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-equality-as-base-class</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An object returned as its base class equals the object returned as its own class.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-object-of-its-own-class">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-object-of-its-own-class</span> <span class="pre">[inheritance]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An object returned as its base class is an object of its own class, such as a
+<code class="docutils literal notranslate"><span class="pre">Circle</span></code> that <code class="docutils literal notranslate"><span class="pre">EchoShape</span></code> returns as a <code class="docutils literal notranslate"><span class="pre">Shape</span></code>. The members of its own class can be
+called on it.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-streamed-object-of-its-own-class">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-streamed-object-of-its-own-class</span> <span class="pre">[inheritance,</span> <span class="pre">streams]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An object a stream returns as its base class is an object of its own class.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-object-of-the-declared-class">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-object-of-the-declared-class</span> <span class="pre">[inheritance]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An object with no class ids, or with the ids of a class no service defines, is an
+object of the class it is declared as.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-object-of-an-unrelated-class">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-object-of-an-unrelated-class</span> <span class="pre">[inheritance]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An object with the ids of a class that does not derive from the class it is declared
+as raises the encoding error, such as an unrelated class or a base of the declared class.
+A server sends no such object.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-object-with-an-unknown-field">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-object-with-an-unknown-field</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An <code class="docutils literal notranslate"><span class="pre">Object</span></code> message with a field the client does not know is decoded without the
+field, as a later server can add one. The field can have any wire type, and come before
+or after the id.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-object-argument-is-its-id">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-object-argument-is-its-id</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A client sends an object as its id alone, without the class ids the server sent
+with it.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-base-class-in-another-service">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-base-class-in-another-service</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A class derives from a class of another service. An instance of the class has the
+members of its base class, and is accepted where its base class is expected.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-member-of-a-base-of-a-base-class">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-member-of-a-base-of-a-base-class</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A class inherits the members of every class above it, such as the <code class="docutils literal notranslate"><span class="pre">Name</span></code> that
+<code class="docutils literal notranslate"><span class="pre">Pentagon</span></code> inherits from <code class="docutils literal notranslate"><span class="pre">Shape</span></code> through <code class="docutils literal notranslate"><span class="pre">Polygon</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-object-of-its-own-class-below-two-bases">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-object-of-its-own-class-below-two-bases</span> <span class="pre">[inheritance]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An object returned as a base of its base class is an object of its own class, such
+as a <code class="docutils literal notranslate"><span class="pre">Pentagon</span></code> that <code class="docutils literal notranslate"><span class="pre">EchoShape</span></code> returns as a <code class="docutils literal notranslate"><span class="pre">Shape</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-list-of-objects-of-several-classes">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-list-of-objects-of-several-classes</span> <span class="pre">[inheritance]</span> <span class="pre">[MUST]</span></code></dt><dd><p>Each object in a list holds its own class, such as a <code class="docutils literal notranslate"><span class="pre">Circle</span></code>, a <code class="docutils literal notranslate"><span class="pre">Triangle</span></code> and a
+<code class="docutils literal notranslate"><span class="pre">Pentagon</span></code> in a list of <code class="docutils literal notranslate"><span class="pre">Shape</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-derived-class-argument-from-another-connection">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-derived-class-argument-from-another-connection</span> <span class="pre">[connections]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An object of a derived class from another connection is accepted where its base class
+is expected.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-equality-as-base-class-across-connections">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-equality-as-base-class-across-connections</span> <span class="pre">[connections]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An object returned as its base class on another connection equals the object returned
+as its own class.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-inherited-member-procedure">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-inherited-member-procedure</span> <span class="pre">[inheritance]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A client calls an inherited member through the procedure of the class that declares
+it, such as <code class="docutils literal notranslate"><span class="pre">Shape_get_Name</span></code> for the <code class="docutils literal notranslate"><span class="pre">Name</span></code>
+of a <code class="docutils literal notranslate"><span class="pre">Circle</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-inherited-member-procedure-of-another-service">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-inherited-member-procedure-of-another-service</span> <span class="pre">[inheritance]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A client calls a member a class inherits from a class of another service through the
+procedure of the class that declares it, such as <code class="docutils literal notranslate"><span class="pre">TestService.Shape_get_Name</span></code> for
+the <code class="docutils literal notranslate"><span class="pre">Name</span></code> of a <code class="docutils literal notranslate"><span class="pre">ConformanceService.Square</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-inherited-member-procedure-below-two-bases">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-inherited-member-procedure-below-two-bases</span> <span class="pre">[inheritance]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A client calls a member a class inherits from a base of its base class through the
+procedure of the class that declares it, such as <code class="docutils literal notranslate"><span class="pre">Shape_get_Name</span></code> for the <code class="docutils literal notranslate"><span class="pre">Name</span></code>
+of a <code class="docutils literal notranslate"><span class="pre">Pentagon</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-extension-member-of-a-base-class">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-extension-member-of-a-base-class</span> <span class="pre">[inheritance]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A member added to a base class from outside its service is a member of each derived
+class. Calling it on an object of a derived class calls the procedure of the base
+class, as the derived class has none.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-objects-unknown-base-class">
+<dt><code class="docutils literal notranslate"><span class="pre">objects-unknown-base-class</span> <span class="pre">[dynamic]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A client connects to a server whose definitions name a base class that no service
+defines. Each member of the class can be called, through the procedures of the class.</p>
+</dd>
+</dl>
+</section>
 </section>
 
 
@@ -734,6 +842,7 @@ error.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#object-ids">Object Ids</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connections">Connections</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-connections">Closed Connections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inheritance">Inheritance</a></li>
 </ul>
   </nav></div>
 

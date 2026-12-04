@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -605,7 +605,7 @@ controlled by the following enumeration:</p>
 <dd><dl class="cs enumerator">
 <dt class="sig sig-object cs" id="enumerator-KRPC.Service.GameScene.Inherit">
 <span class="sig-name descname"><span class="pre">Inherit</span></span><a class="headerlink" href="#enumerator-KRPC.Service.GameScene.Inherit" title="Link to this definition">#</a></dt>
-<dd><p>Inherit the game scene from the containing service or class. This is the default.</p>
+<dd><p>Inherit the game scene from the class hierarchy and the services. This is the default.</p>
 </dd></dl>
 
 <dl class="cs enumerator">
@@ -683,20 +683,19 @@ controlled by the following enumeration:</p>
 </dd></dl>
 
 <p>The special enumeration value <a class="reference internal" href="#enumerator-KRPC.Service.GameScene.Inherit" title="enumerator: KRPC.Service.GameScene.Inherit"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.GameScene.Inherit</span></code></a> can be used to inherit
-the game scene setting from the containing service or class. Game scene inheritance works as
-follows:</p>
+the game scene setting. Game scene inheritance works as follows:</p>
 <ul class="simple">
-<li><p>A service set to <a class="reference internal" href="#enumerator-KRPC.Service.GameScene.Inherit" title="enumerator: KRPC.Service.GameScene.Inherit"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.GameScene.Inherit</span></code></a> will be available in all game
-scenes. This is equivalent to setting it to <a class="reference internal" href="#enumerator-KRPC.Service.GameScene.All" title="enumerator: KRPC.Service.GameScene.All"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.GameScene.All</span></code></a>.</p></li>
+<li><p>The procedures of a service set to <a class="reference internal" href="#enumerator-KRPC.Service.GameScene.Inherit" title="enumerator: KRPC.Service.GameScene.Inherit"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.GameScene.Inherit</span></code></a> will be available
+in all game scenes. This is the default. Its classes take their game scenes from the classes and
+services further up the hierarchy, so they can differ from those of a service set to
+<a class="reference internal" href="#enumerator-KRPC.Service.GameScene.All" title="enumerator: KRPC.Service.GameScene.All"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.GameScene.All</span></code></a>.</p></li>
 <li><p>A service procedure or property set to <a class="reference internal" href="#enumerator-KRPC.Service.GameScene.Inherit" title="enumerator: KRPC.Service.GameScene.Inherit"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.GameScene.Inherit</span></code></a> will be
 available in the same game scenes as the containing service.</p></li>
-<li><p>A class set to <a class="reference internal" href="#enumerator-KRPC.Service.GameScene.Inherit" title="enumerator: KRPC.Service.GameScene.Inherit"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.GameScene.Inherit</span></code></a> will be available in the same game
-scenes as the containing service.</p></li>
 <li><p>A class method or property set to <a class="reference internal" href="#enumerator-KRPC.Service.GameScene.Inherit" title="enumerator: KRPC.Service.GameScene.Inherit"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.GameScene.Inherit</span></code></a> will be available
-in the same game scenes as the containing class. If the containing class is set to
-<a class="reference internal" href="#enumerator-KRPC.Service.GameScene.Inherit" title="enumerator: KRPC.Service.GameScene.Inherit"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.GameScene.Inherit</span></code></a> the class method or property will be available in
-the same game scenes as the containing service.</p></li>
+in the game scenes of the class of the object it is called on. A class set to
+<a class="reference internal" href="#enumerator-KRPC.Service.GameScene.Inherit" title="enumerator: KRPC.Service.GameScene.Inherit"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.GameScene.Inherit</span></code></a> takes them from its base classes and services.</p></li>
 </ul>
+<p><a class="reference internal" href="attributes.html#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a> gives the full order, which the required mods share.</p>
 <p><strong>Examples</strong></p>
 <ul>
 <li><p>Declare a service whose procedures are available in the

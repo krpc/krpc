@@ -21,6 +21,29 @@ Renaming the member in place of the helper would rename a member such as ``add_s
 no clash. The cost is that adding a member ``foo_stream`` to a service renames the existing
 ``foo_stream`` helper of ``foo``. Such a pair is rare, and the rename is confined to C++ helpers.
 
+Class Hierarchies
+-----------------
+
+A generated class derives from its base class, so ``RemoteObject<T>`` takes the root class of a
+hierarchy as ``T``.
+
+* Equality, ordering and hashing then work within one hierarchy, and a comparison across two does
+  not compile.
+* A generated class sets the ids of its class in its constructor.
+* ``is_remote_object_v`` tells a class of a service from a structure, as ``std::is_base_of`` names
+  the root class.
+* An object is a value of its declared class, so a decoded object keeps the ids of its own class
+  in ``_service_id`` and ``_class_id``. Each generated header registers its classes, with their
+  bases, as the program starts. ``krpc::is_a`` walks up the bases from the object's ids, and
+  ``krpc::cast`` builds an object of the target class with the same id. ``operator<<`` prints the
+  name of the object's own class.
+* Registration rests on the dynamic initialization of an inline variable, which the standard lets
+  an implementation defer to its first use. A class's constructors use it, so a class registers
+  before its first object. GCC, Clang and MSVC register every class as the program starts.
+* A helper beside a member is named apart from the members of the class's bases and of the
+  classes of its service derived from it. A class derived from it in another service can still
+  hide a helper.
+
 Ownership
 ---------
 

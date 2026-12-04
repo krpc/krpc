@@ -14,8 +14,9 @@ A group of servos, obtained by calling :http:post:`/infernal-robotics/servo-grou
 or :http:post:`/infernal-robotics/servo-group-with-name`. Represents the "Servo Groups"
 in the InfernalRobotics UI.
 
-A ``ServoGroup`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ServoGroup`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /infernal-robotics/servo-group/(id)/name

@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -1738,8 +1738,9 @@
 <p>See the <a class="reference external" href="https://github.com/MuMech/MechJeb2/wiki/Ascent-Guidance">MechJeb wiki</a>
 for how to set up this autopilot.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">AscentGuidance</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">AscentGuidance</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-ascent-guidance-(id)-enabled">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/ascent-guidance/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/enabled</span></span><a class="headerlink" href="#get--mech-jeb-ascent-guidance-(id)-enabled" title="Link to this definition">#</a></dt>
@@ -2447,8 +2448,9 @@ is <code class="docutils literal notranslate"><span class="pre">&quot;unknown&qu
 <h2>AscentSettings<a class="headerlink" href="#ascentsettings" title="Link to this heading">#</a></h2>
 <p class="rubric" id="http-mechjeb-ascentsettings">AscentSettings</p>
 <p>The Ascent Settings window, which holds the settings shared by the ascent paths.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">AscentSettings</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">AscentSettings</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-ascent-settings-(id)-force-roll">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/ascent-settings/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/force-roll</span></span><a class="headerlink" href="#get--mech-jeb-ascent-settings-(id)-force-roll" title="Link to this definition">#</a></dt>
@@ -3108,8 +3110,9 @@ path.</p>
 <h2>PVGSettings<a class="headerlink" href="#pvgsettings" title="Link to this heading">#</a></h2>
 <p class="rubric" id="http-mechjeb-pvgsettings">PVGSettings</p>
 <p>The PVG Settings window, which holds the settings of the Primer Vector Guidance ascent path.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">PVGSettings</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">PVGSettings</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-pvg-settings-(id)-dynamic-pressure-trigger">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/pvg-settings/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/dynamic-pressure-trigger</span></span><a class="headerlink" href="#get--mech-jeb-pvg-settings-(id)-dynamic-pressure-trigger" title="Link to this definition">#</a></dt>
@@ -3997,8 +4000,9 @@ minute.</p>
 <h2>ClassicPath<a class="headerlink" href="#classicpath" title="Link to this heading">#</a></h2>
 <p class="rubric" id="http-mechjeb-classicpath">ClassicPath</p>
 <p>The Ascent Path Editor window, which holds the settings of the classic ascent path.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">ClassicPath</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">ClassicPath</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--mech-jeb-classic-path-(id)-auto-path">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/mech-jeb/classic-path/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/auto-path</span></span><a class="headerlink" href="#get--mech-jeb-classic-path-(id)-auto-path" title="Link to this definition">#</a></dt>

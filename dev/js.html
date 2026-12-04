@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -2280,6 +2280,17 @@ statements, collections and local functions, as in your program:</p>
 <li><p>Property reads and assignments, and calls of methods and static methods, with arguments by
 name as a last object, as in the client’s own API. Destructuring reads properties too.</p></li>
 <li><p>Arithmetic, comparisons, <code class="docutils literal notranslate"><span class="pre">!</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">||</span></code>, <code class="docutils literal notranslate"><span class="pre">??</span></code>, <code class="docutils literal notranslate"><span class="pre">?.</span></code>, <code class="docutils literal notranslate"><span class="pre">?:</span></code> and template literals.</p></li>
+<li><p>An object passes where its base class is expected. Where a class derived from its class is
+expected, it is a <a class="reference internal" href="#krpc-org-krpc.CompilationError" title="&#64;krpc-org/krpc.CompilationError"><code class="xref js js-class docutils literal notranslate"><span class="pre">CompilationError</span></code></a>, as in TypeScript. <code class="docutils literal notranslate"><span class="pre">obj</span> <span class="pre">instanceof</span> <span class="pre">cls</span></code> tests an
+object’s class on the server, and narrows <code class="docutils literal notranslate"><span class="pre">obj</span></code> to <code class="docutils literal notranslate"><span class="pre">cls</span></code> where the test is true: in the
+branch of an <code class="docutils literal notranslate"><span class="pre">if</span></code> or <code class="docutils literal notranslate"><span class="pre">while</span></code>, <code class="docutils literal notranslate"><span class="pre">?:</span></code>, and the right operand of <code class="docutils literal notranslate"><span class="pre">&amp;&amp;</span></code>. <code class="docutils literal notranslate"><span class="pre">!</span></code> and <code class="docutils literal notranslate"><span class="pre">||</span></code>
+narrow where the test is false. A name the branch or a local function assigns is not narrowed,
+and an early <code class="docutils literal notranslate"><span class="pre">return</span></code> does not narrow the code after it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">t.nullable(s.Circle).cast(shape)</span></code> casts explicitly, with the <code class="docutils literal notranslate"><span class="pre">types</span></code> value captured as
+<code class="docutils literal notranslate"><span class="pre">t</span></code>. The cast fails when the function runs if the object is not of that class.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">instanceof</span></code> of a captured object is tested on the server too. A captured object of an
+unrelated class gives <code class="docutils literal notranslate"><span class="pre">false</span></code>. Any other value of an unrelated class is a
+<a class="reference internal" href="#krpc-org-krpc.CompilationError" title="&#64;krpc-org/krpc.CompilationError"><code class="xref js js-class docutils literal notranslate"><span class="pre">CompilationError</span></code></a>.</p></li>
 <li><p>The bitwise operators, on numbers and on the values of a <a class="reference internal" href="#js-client-flags"><span class="std std-ref">flags enumeration</span></a>, which also have <code class="docutils literal notranslate"><span class="pre">union</span></code>, <code class="docutils literal notranslate"><span class="pre">intersection</span></code>, <code class="docutils literal notranslate"><span class="pre">difference</span></code> and
 <code class="docutils literal notranslate"><span class="pre">contains</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">const</span></code> and <code class="docutils literal notranslate"><span class="pre">let</span></code>, <code class="docutils literal notranslate"><span class="pre">if</span></code>, <code class="docutils literal notranslate"><span class="pre">switch</span></code>, <code class="docutils literal notranslate"><span class="pre">while</span></code>, <code class="docutils literal notranslate"><span class="pre">do</span></code>, <code class="docutils literal notranslate"><span class="pre">for</span></code>, <code class="docutils literal notranslate"><span class="pre">for...of</span></code>, <code class="docutils literal notranslate"><span class="pre">break</span></code>,
@@ -3006,7 +3017,9 @@ class, enumeration or structure names its own type. Each type value is a <a clas
 <dl class="js method">
 <dt class="sig sig-object js" id="krpc-org-krpc.TypeValue.cast">
 <span class="sig-prename descclassname"><span class="n"><span class="pre">TypeValue</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">cast</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc-org-krpc.TypeValue.cast" title="Link to this definition">#</a></dt>
-<dd><p>Returns the value. In a compiled function, gives the value this type.</p>
+<dd><p>Returns the value. In a compiled function, gives the value this type. A cast of an object to
+a class derived from its class fails when the function runs if the object is not of that
+class.</p>
 </dd></dl>
 
 </dd></dl>

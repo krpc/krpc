@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -2567,6 +2567,11 @@ server.</p></li>
 <ul class="simple">
 <li><p>Operators, conditional expressions, casts and indexing compile to the matching expression
 operators.</p></li>
+<li><p>An object passes where its base class is expected. <code class="docutils literal notranslate"><span class="pre">obj</span> <span class="pre">is</span> <span class="pre">Circle</span></code> tests an object’s class on
+the server, and <code class="docutils literal notranslate"><span class="pre">(Circle)shape</span></code> casts it to a class derived from its class, which fails when
+the function runs if the object is not of that class. <code class="docutils literal notranslate"><span class="pre">shape</span> <span class="pre">as</span> <span class="pre">Circle</span></code> gives <code class="docutils literal notranslate"><span class="pre">null</span></code> for an
+object of another class. The server tests a captured object too. <code class="docutils literal notranslate"><span class="pre">is</span></code> of a class unrelated to
+the object’s type throws a <code class="docutils literal notranslate"><span class="pre">CompilationException</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&amp;&amp;</span></code> and <code class="docutils literal notranslate"><span class="pre">||</span></code> short-circuit on the server. <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> and <code class="docutils literal notranslate"><span class="pre">|</span></code> evaluate both operands.</p></li>
 </ul>
 <p>A function combines and tests the values of a <a class="reference internal" href="#csharp-client-flags"><span class="std std-ref">flags enumeration</span></a>

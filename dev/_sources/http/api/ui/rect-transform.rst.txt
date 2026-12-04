@@ -13,8 +13,9 @@ Rect Transform
 A Unity engine Rect Transform for a UI object.
 See the `Unity manual <https://docs.unity3d.com/Manual/class-RectTransform.html>`_ for more details.
 
-A ``RectTransform`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RectTransform`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ui/rect-transform/(id)/position

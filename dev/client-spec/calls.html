@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -678,6 +678,11 @@ no read of its other fields.</p>
 </dl>
 <dl class="simple" id="spec-calls-deprecated-class-member">
 <dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-class-member</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A member of a deprecated class is deprecated, with no deprecation of its own.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-calls-deprecated-class-inherited-member">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-class-inherited-member</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A member that a deprecated class inherits from a base class that is not deprecated is
+deprecated, such as the <code class="docutils literal notranslate"><span class="pre">Name</span></code> of a <code class="docutils literal notranslate"><span class="pre">ConformanceService.Rectangle</span></code>.</p>
 </dd>
 </dl>
 <dl class="simple" id="spec-calls-deprecated-enum-member">

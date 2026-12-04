@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -612,8 +612,9 @@ wire type names a structure and omits its fields, so the generated class supplie
 <li><p>The stubs name every library and <code class="docutils literal notranslate"><span class="pre">java.lang</span></code> type in full. A keyword, a literal such as
 <code class="docutils literal notranslate"><span class="pre">null</span></code>, a method of <code class="docutils literal notranslate"><span class="pre">java.lang.Object</span></code> such as <code class="docutils literal notranslate"><span class="pre">hashCode</span></code> and a package name such as
 <code class="docutils literal notranslate"><span class="pre">java</span></code> take a trailing <code class="docutils literal notranslate"><span class="pre">_</span></code>, and so does a getter named as such a method, as in
-<code class="docutils literal notranslate"><span class="pre">getClass_</span></code>. A type named <code class="docutils literal notranslate"><span class="pre">Bound</span></code>, the class a class with static methods nests, is
-<code class="docutils literal notranslate"><span class="pre">Bound_</span></code>, which <code class="docutils literal notranslate"><span class="pre">Decoder</span></code> maps back to the server’s name.</p></li>
+<code class="docutils literal notranslate"><span class="pre">getClass_</span></code>. A type named <code class="docutils literal notranslate"><span class="pre">Bound</span></code> or <code class="docutils literal notranslate"><span class="pre">Classes</span></code>, the classes the generated code nests in
+a class and in a service, takes a trailing <code class="docutils literal notranslate"><span class="pre">_</span></code>, which <code class="docutils literal notranslate"><span class="pre">Decoder</span></code> maps back to the server’s
+name.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">addStream</span></code> and <code class="docutils literal notranslate"><span class="pre">getCall</span></code> find a method by name and the run-time classes of its arguments.
 <code class="docutils literal notranslate"><span class="pre">&#64;RPCInfo</span></code> names the <code class="docutils literal notranslate"><span class="pre">_Types</span></code> class holding its descriptors. <code class="docutils literal notranslate"><span class="pre">T</span></code> is unchecked, so a wrong
 <code class="docutils literal notranslate"><span class="pre">T</span></code> throws <code class="docutils literal notranslate"><span class="pre">ClassCastException</span></code> at the assignment.</p></li>
@@ -623,6 +624,24 @@ service passes the JVM’s 64 KB method limit.</p></li>
 constructor does this for <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> only.</p></li>
 <li><p>A stream registers before its first update. The return type in <code class="docutils literal notranslate"><span class="pre">_Types</span></code> shows that a call adds
 one, or one <code class="docutils literal notranslate"><span class="pre">GetServices</span></code> call if the stubs are not loaded.</p></li>
+</ul>
+</section>
+<section id="class-hierarchies">
+<h2>Class Hierarchies<a class="headerlink" href="#class-hierarchies" title="Link to this heading">#</a></h2>
+<p>A generated class extends its base class.</p>
+<ul class="simple">
+<li><p>A static <code class="docutils literal notranslate"><span class="pre">bind</span></code> that hides another must return a subtype of that one’s return type. <code class="docutils literal notranslate"><span class="pre">Bound</span></code>
+then extends the <code class="docutils literal notranslate"><span class="pre">Bound</span></code> of the nearest base with static methods, so it holds the static
+methods of the bases too.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Bound</span></code> is never <code class="docutils literal notranslate"><span class="pre">final</span></code>, as a class of another service, generated later, can derive from
+its class.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RemoteObject.equals</span></code> compares ids, so an object equals itself returned as its base class.</p></li>
+<li><p>Each generated service nests <code class="docutils literal notranslate"><span class="pre">Classes</span></code>, a <code class="docutils literal notranslate"><span class="pre">ClassIndex</span></code> holding the names of its classes by
+their service and class ids. The decoder loads a class when an object of it arrives. clientgen’s <code class="docutils literal notranslate"><span class="pre">java-class-index</span></code> writes the
+<code class="docutils literal notranslate"><span class="pre">META-INF/services/krpc.client.ClassIndex</span></code> of a jar, which lists the tables of its services.
+<code class="docutils literal notranslate"><span class="pre">Decoder</span></code> loads every table with <code class="docutils literal notranslate"><span class="pre">ServiceLoader</span></code> on first use, through the class loader of
+the client, so an object is of its own class when any jar that loader sees has the class. A
+table that fails to load is skipped.</p></li>
 </ul>
 </section>
 <section id="ownership">
@@ -799,6 +818,7 @@ class, as <code class="docutils literal notranslate"><span class="pre">java.util
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generics-and-generated-stubs">Generics and Generated Stubs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-hierarchies">Class Hierarchies</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ownership">Ownership</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lifetime">Lifetime</a></li>

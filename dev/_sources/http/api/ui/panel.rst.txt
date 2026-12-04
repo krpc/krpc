@@ -13,8 +13,9 @@ Panel
 A container for user interface elements.
 Added to a :ref:`Canvas <http-UI.Canvas>` or another panel.
 
-A ``Panel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Panel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ui/panel/(id)/rect-transform

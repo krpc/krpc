@@ -26,8 +26,9 @@ Parts
 Instances of this class are used to interact with the parts of a vessel.
 An instance can be obtained by calling :http:get:`/space-center/vessel/(id)/parts`.
 
-A ``Parts`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Parts`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/parts/(id)/all
@@ -515,8 +516,9 @@ Part
 Represents an individual part. Vessels are made up of multiple parts.
 Instances of this class can be obtained by several methods in :ref:`Parts <http-SpaceCenter.Parts>`.
 
-A ``Part`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Part`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/part/(id)/name
@@ -2298,8 +2300,9 @@ Passed and returned as the name of one of its values:
 
 Obtained by calling ``Debug.AddForce``.
 
-A ``Force`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Force`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/force/(id)/part
@@ -2411,8 +2414,9 @@ associated with it. Each one contains some of the functionality of the part.
 For example, an engine has a "ModuleEngines" part module that contains all the
 functionality of an engine.
 
-A ``Module`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Module`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/module/(id)/name
@@ -2509,8 +2513,9 @@ A field of a part module. Obtained by calling :http:get:`/space-center/module/(i
    Setting a field in flight throws an exception if the menu changes it only in the editor.
 
 
-A ``PartField`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``PartField`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/part-field/(id)/module
@@ -2795,8 +2800,9 @@ Passed and returned as the name of one of its values:
 An event of a part module. Events are the clickable buttons visible in the right-click menu
 of the part. Obtained by calling :http:get:`/space-center/module/(id)/event-list`.
 
-A ``PartEvent`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``PartEvent`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/part-event/(id)/module
@@ -2881,8 +2887,9 @@ an object takes it as ``(id)``.
 An action of a part module. These are the part actions that can be assigned to action groups
 in the in-game editor. Obtained by calling :http:get:`/space-center/module/(id)/action-list`.
 
-A ``PartAction`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``PartAction`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/part-action/(id)/module
@@ -2949,8 +2956,9 @@ name, a set of named values and a set of child nodes. This is used to access the
 static configuration of a part or part module, for example via
 :http:get:`/space-center/part/(id)/config` and :http:get:`/space-center/module/(id)/config`.
 
-A ``ConfigNode`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ConfigNode`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/config-node/(id)/name
@@ -3104,8 +3112,9 @@ Antenna
 
 An antenna. Obtained by calling :http:get:`/space-center/part/(id)/antenna`.
 
-A ``Antenna`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Antenna`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/antenna/(id)/part
@@ -3796,8 +3805,9 @@ Cargo Bay
 
 A cargo bay. Obtained by calling :http:get:`/space-center/part/(id)/cargo-bay`.
 
-A ``CargoBay`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``CargoBay`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/cargo-bay/(id)/part
@@ -3865,8 +3875,9 @@ Control Surface
 
 An aerodynamic control surface. Obtained by calling :http:get:`/space-center/part/(id)/control-surface`.
 
-A ``ControlSurface`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ControlSurface`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/control-surface/(id)/part
@@ -4197,8 +4208,9 @@ Decoupler
 
 A decoupler. Obtained by calling :http:get:`/space-center/part/(id)/decoupler`
 
-A ``Decoupler`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Decoupler`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/decoupler/(id)/part
@@ -4348,8 +4360,9 @@ Docking Port
 
 A docking port. Obtained by calling :http:get:`/space-center/part/(id)/docking-port`
 
-A ``DockingPort`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``DockingPort`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/docking-port/(id)/part
@@ -4676,8 +4689,9 @@ Obtained by calling :http:get:`/space-center/part/(id)/engine`.
    For RCS thrusters :http:get:`/space-center/part/(id)/rcs`.
 
 
-A ``Engine`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Engine`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/engine/(id)/part
@@ -5622,8 +5636,9 @@ an object takes it as ``(id)``.
 
 A propellant for an engine. Obtains by calling :http:get:`/space-center/engine/(id)/propellants`.
 
-A ``Propellant`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Propellant`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/propellant/(id)/name
@@ -5765,8 +5780,9 @@ Obtained by calling :http:get:`/space-center/part/(id)/experiment`.
    Includes the experiments of DMagic's DMModuleScienceAnimateGeneric.
 
 
-A ``Experiment`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Experiment`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/experiment/(id)/part
@@ -6040,8 +6056,9 @@ A fairing. Obtained by calling :http:get:`/space-center/part/(id)/fairing`.
    Includes the fairings of ProceduralFairings.
 
 
-A ``Fairing`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Fairing`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/fairing/(id)/part
@@ -6093,8 +6110,9 @@ Intake
 
 An air intake. Obtained by calling :http:get:`/space-center/part/(id)/intake`.
 
-A ``Intake`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Intake`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/intake/(id)/part
@@ -6177,8 +6195,9 @@ Leg
 
 A landing leg. Obtained by calling :http:get:`/space-center/part/(id)/leg`.
 
-A ``Leg`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Leg`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/leg/(id)/part
@@ -6411,8 +6430,9 @@ Launch Clamp
 
 A launch clamp. Obtained by calling :http:get:`/space-center/part/(id)/launch-clamp`.
 
-A ``LaunchClamp`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``LaunchClamp`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/launch-clamp/(id)/part
@@ -6450,8 +6470,9 @@ Light
 
 A light. Obtained by calling :http:get:`/space-center/part/(id)/light`.
 
-A ``Light`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Light`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/light/(id)/part
@@ -6578,8 +6599,9 @@ A parachute. Obtained by calling :http:get:`/space-center/part/(id)/parachute`.
    Includes the parachutes of RealChute.
 
 
-A ``Parachute`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Parachute`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/parachute/(id)/part
@@ -6799,8 +6821,9 @@ Radiator
 
 A radiator. Obtained by calling :http:get:`/space-center/part/(id)/radiator`.
 
-A ``Radiator`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Radiator`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/radiator/(id)/part
@@ -6877,8 +6900,9 @@ Resource Converter
 
 A resource converter. Obtained by calling :http:get:`/space-center/part/(id)/resource-converter`.
 
-A ``ResourceConverter`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ResourceConverter`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/resource-converter/(id)/part
@@ -7098,8 +7122,9 @@ Resource Harvester
 
 A resource harvester (drill). Obtained by calling :http:get:`/space-center/part/(id)/resource-harvester`.
 
-A ``ResourceHarvester`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ResourceHarvester`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/resource-harvester/(id)/part
@@ -7249,8 +7274,9 @@ Reaction Wheel
 
 A reaction wheel. Obtained by calling :http:get:`/space-center/part/(id)/reaction-wheel`.
 
-A ``ReactionWheel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ReactionWheel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/reaction-wheel/(id)/part
@@ -7361,8 +7387,9 @@ Resource Drain
 
 A resource drain. Obtained by calling :http:get:`/space-center/part/(id)/resource-drain`.
 
-A ``ResourceDrain`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ResourceDrain`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/resource-drain/(id)/part
@@ -7537,8 +7564,9 @@ Robotic Controller
 
 A robotic controller. Obtained by calling :http:get:`/space-center/part/(id)/robotic-controller`.
 
-A ``RoboticController`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RoboticController`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/robotic-controller/(id)/part
@@ -7763,8 +7791,9 @@ Robotic Hinge
 
 A robotic hinge. Obtained by calling :http:get:`/space-center/part/(id)/robotic-hinge`.
 
-A ``RoboticHinge`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RoboticHinge`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/robotic-hinge/(id)/part
@@ -7973,8 +8002,9 @@ Robotic Piston
 
 A robotic piston part. Obtained by calling :http:get:`/space-center/part/(id)/robotic-piston`.
 
-A ``RoboticPiston`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RoboticPiston`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/robotic-piston/(id)/part
@@ -8183,8 +8213,9 @@ Robotic Rotation
 
 A robotic rotation servo. Obtained by calling :http:get:`/space-center/part/(id)/robotic-rotation`.
 
-A ``RoboticRotation`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RoboticRotation`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/robotic-rotation/(id)/part
@@ -8416,8 +8447,9 @@ Robotic Rotor
 
 A robotic rotor. Obtained by calling :http:get:`/space-center/part/(id)/robotic-rotor`.
 
-A ``RoboticRotor`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RoboticRotor`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/robotic-rotor/(id)/part
@@ -8614,8 +8646,9 @@ RCS
 
 An RCS block or thruster. Obtained by calling :http:get:`/space-center/part/(id)/rcs`.
 
-A ``RCS`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RCS`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/rcs/(id)/part
@@ -9142,8 +9175,9 @@ Sensor
 
 A sensor, such as a thermometer. Obtained by calling :http:get:`/space-center/part/(id)/sensor`.
 
-A ``Sensor`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Sensor`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/sensor/(id)/part
@@ -9218,8 +9252,9 @@ A solar panel. Obtained by calling :http:get:`/space-center/part/(id)/solar-pane
    Includes the curved solar panels of Near Future Solar.
 
 
-A ``SolarPanel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``SolarPanel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/solar-panel/(id)/part
@@ -9324,8 +9359,9 @@ Can obtained by calling :http:get:`/space-center/engine/(id)/thrusters` or :http
    four thrusters.
 
 
-A ``Thruster`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Thruster`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/thruster/(id)/part
@@ -9491,8 +9527,9 @@ A wheel. Includes landing gear and rover wheels.
 Obtained by calling :http:get:`/space-center/part/(id)/wheel`.
 Can be used to control the motors, steering and deployment of wheels, among other things.
 
-A ``Wheel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Wheel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/wheel/(id)/part

@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -625,7 +625,7 @@ behavior of a client, such as how it handles a refused connection or a failed on
 server’s <code class="docutils literal notranslate"><span class="pre">connection_response</span></code>. The following Python code connects over TCP/IP:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Send a connection request</span>
 <span class="n">message</span> <span class="o">=</span> <span class="n">KRPC</span><span class="o">.</span><span class="n">Message</span><span class="p">()</span>
-<span class="n">message</span><span class="o">.</span><span class="n">connection_request</span><span class="o">.</span><span class="n">protocol_version</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">message</span><span class="o">.</span><span class="n">connection_request</span><span class="o">.</span><span class="n">protocol_version</span> <span class="o">=</span> <span class="mi">3</span>
 <span class="n">message</span><span class="o">.</span><span class="n">connection_request</span><span class="o">.</span><span class="n">client_name</span> <span class="o">=</span> <span class="s2">"Example"</span>
 <span class="n">send_message</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>
 
@@ -635,8 +635,8 @@ server’s <code class="docutils literal notranslate"><span class="pre">connecti
 <span class="c1"># Check the connection was successful</span>
 <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="n">KRPC</span><span class="o">.</span><span class="n">ConnectionResponse</span><span class="o">.</span><span class="n">OK</span><span class="p">:</span>
     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Connection failed: "</span> <span class="o">+</span> <span class="n">response</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
-<span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">protocol_version</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
-    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"The server does not support protocol version 2"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">protocol_version</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"The server does not support protocol version 3"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Connected to the server"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -663,7 +663,7 @@ server’s <code class="docutils literal notranslate"><span class="pre">connecti
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Set <code class="docutils literal notranslate"><span class="pre">protocol_version</span></code> to 2. The <code class="docutils literal notranslate"><span class="pre">client_name</span></code> field can be set to the name of the client to
+<p>Set <code class="docutils literal notranslate"><span class="pre">protocol_version</span></code> to 3. The <code class="docutils literal notranslate"><span class="pre">client_name</span></code> field can be set to the name of the client to
 display on the in-game UI. The <code class="docutils literal notranslate"><span class="pre">connection_response</span></code> holds one of the following statuses:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -953,8 +953,7 @@ the script, shown under <a class="reference internal" href="tcpip.html"><span cl
 <td><p>The value, encoded as a <code class="docutils literal notranslate"><span class="pre">SINT32</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CLASS</span></code></p></td>
-<td><p>The object’s identifier, encoded as a <code class="docutils literal notranslate"><span class="pre">UINT64</span></code>. See
-<a class="reference internal" href="#communication-protocol-proxy-objects"><span class="std std-ref">Proxy Objects</span></a>.</p></td>
+<td><p>An <code class="docutils literal notranslate"><span class="pre">Object</span></code> message. See <a class="reference internal" href="#communication-protocol-proxy-objects"><span class="std std-ref">Proxy Objects</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STREAM</span></code>, <code class="docutils literal notranslate"><span class="pre">EVENT</span></code></p></td>
 <td><p>The stream’s identifier, encoded as a <code class="docutils literal notranslate"><span class="pre">UINT64</span></code>. See <a class="reference internal" href="#communication-protocol-streams"><span class="std std-ref">Streams</span></a>.</p></td>
@@ -1268,6 +1267,7 @@ streams, events and server side functions. The services a client library exposes
 <div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">Class</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">uint32</span><span class="w"> </span><span class="na">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">documentation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">deprecated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">deprecated_reason</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
@@ -1278,6 +1278,8 @@ streams, events and server side functions. The services a client library exposes
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> - The name of the class.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> - The identifier of the class.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base</span></code> - The name of the base class, qualified by its service, such as <code class="docutils literal notranslate"><span class="pre">EVA.Marker</span></code>. Empty for
+a class with no base.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">documentation</span></code> - Documentation for the class.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">deprecated</span></code> - Whether the class is deprecated.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> - The reason for the deprecation.</p></li>
@@ -1418,6 +1420,11 @@ property, and what class (if any) it belongs to is determined by its name:</p>
 </ul>
 <p>Only letters and numbers are permitted in class, method and property names. Underscores can
 therefore be used to split the name into its constituent parts.</p>
+<p>A class also has a method, getter and setter procedure for each one it inherits from its base
+class. For example, a <code class="docutils literal notranslate"><span class="pre">Flag</span></code> derived from <code class="docutils literal notranslate"><span class="pre">Marker</span></code> has both <code class="docutils literal notranslate"><span class="pre">Marker_get_Label</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Flag_get_Label</span></code>. A client that models the base class calls <code class="docutils literal notranslate"><span class="pre">Marker_get_Label</span></code> on a <code class="docutils literal notranslate"><span class="pre">Flag</span></code>,
+and leaves <code class="docutils literal notranslate"><span class="pre">Flag_get_Label</span></code> out of its <code class="docutils literal notranslate"><span class="pre">Flag</span></code> class. Static class methods are not inherited.
+An extension member, which a mod adds to a base class, has a procedure of the base class alone.</p>
 </section>
 <section id="type">
 <span id="communication-protocol-type"></span><h2>Type<a class="headerlink" href="#type" title="Link to this heading">#</a></h2>
@@ -1518,7 +1525,21 @@ list means every scene:</p>
 <p>kRPC allows procedures to create objects on the server, and pass a unique identifier for them to the
 client. This allows the client to create a <em>proxy</em> object for the actual object, whose methods and
 properties make remote procedure calls to the server. Object identifiers have type <code class="docutils literal notranslate"><span class="pre">uint64</span></code>.</p>
-<p>When a procedure returns a proxy object or takes one as a parameter, the type code is <code class="docutils literal notranslate"><span class="pre">CLASS</span></code>.</p>
+<p>When a procedure returns a proxy object or takes one as a parameter, the type code is <code class="docutils literal notranslate"><span class="pre">CLASS</span></code>.
+The value is an <code class="docutils literal notranslate"><span class="pre">Object</span></code> message:</p>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">Object</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">uint64</span><span class="w"> </span><span class="na">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">uint32</span><span class="w"> </span><span class="na">service_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">uint32</span><span class="w"> </span><span class="na">class_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">id</span></code> is the object’s identifier. A procedure may return an object of a class derived from the
+class it declares. The server then sets <code class="docutils literal notranslate"><span class="pre">service_id</span></code> and <code class="docutils literal notranslate"><span class="pre">class_id</span></code> to the ids of the
+object’s own class, the nearest class a service exposes. A client builds the object as an object
+of that class, if it knows the class, and of the declared class otherwise. A known class that does
+not derive from the declared class is an encoding error. A client sends the identifier alone,
+and the server ignores the class ids an argument carries.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">is_null</span></code> field of the <code class="docutils literal notranslate"><span class="pre">ProcedureResult</span></code> or <code class="docutils literal notranslate"><span class="pre">Argument</span></code> message signals a null object
 reference, as it does a null value of any other type. The object identifier is never used to
 represent null on the wire.</p>

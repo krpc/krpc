@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -1783,8 +1783,9 @@ fuel lines, stage numbers and part modules.</p>
 <p class="rubric" id="http-spacecenter-parts">Parts</p>
 <p>Instances of this class are used to interact with the parts of a vessel.
 An instance can be obtained by calling <a class="reference internal" href="vessel.html#get--space-center-vessel-(id)-parts" title="GET /space-center/vessel/(id)/parts"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/vessel/(id)/parts</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Parts</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Parts</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-parts-(id)-all">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/parts/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/all</span></span><a class="headerlink" href="#get--space-center-parts-(id)-all" title="Link to this definition">#</a></dt>
@@ -2500,8 +2501,9 @@ RCS thrusters.</p>
 <p class="rubric" id="http-spacecenter-part">Part</p>
 <p>Represents an individual part. Vessels are made up of multiple parts.
 Instances of this class can be obtained by several methods in <a class="reference internal" href="#http-spacecenter-parts"><span class="std std-ref">Parts</span></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Part</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Part</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-part-(id)-name">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/part/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/name</span></span><a class="headerlink" href="#get--space-center-part-(id)-name" title="Link to this definition">#</a></dt>
@@ -5044,8 +5046,9 @@ if the part is not a RealFuels fuel tank (see <a class="reference internal" href
 </dl>
 <p class="rubric" id="http-spacecenter-force">Force</p>
 <p>Obtained by calling <code class="docutils literal notranslate"><span class="pre">Debug.AddForce</span></code>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Force</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Force</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-force-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/force/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-force-(id)-part" title="Link to this definition">#</a></dt>
@@ -5200,8 +5203,9 @@ stock KSP, and those added by mods.</p>
 associated with it. Each one contains some of the functionality of the part.
 For example, an engine has a “ModuleEngines” part module that contains all the
 functionality of an engine.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Module</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Module</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-module-(id)-name">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/module/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/name</span></span><a class="headerlink" href="#get--space-center-module-(id)-name" title="Link to this definition">#</a></dt>
@@ -5326,8 +5330,9 @@ to action groups in the in-game editor.</p>
 <p>Setting a field runs the callbacks that the right-click menu of the part runs.
 Setting a field in flight throws an exception if the menu changes it only in the editor.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">PartField</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">PartField</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-part-field-(id)-module">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/part-field/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/module</span></span><a class="headerlink" href="#get--space-center-part-field-(id)-module" title="Link to this definition">#</a></dt>
@@ -5694,8 +5699,9 @@ string using <a class="reference internal" href="#get--space-center-part-field-(
 <p class="rubric" id="http-spacecenter-partevent">PartEvent</p>
 <p>An event of a part module. Events are the clickable buttons visible in the right-click menu
 of the part. Obtained by calling <a class="reference internal" href="#get--space-center-module-(id)-event-list" title="GET /space-center/module/(id)/event-list"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/module/(id)/event-list</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">PartEvent</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">PartEvent</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-part-event-(id)-module">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/part-event/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/module</span></span><a class="headerlink" href="#get--space-center-part-event-(id)-module" title="Link to this definition">#</a></dt>
@@ -5804,8 +5810,9 @@ unlike <a class="reference internal" href="#get--space-center-part-event-(id)-gu
 <p class="rubric" id="http-spacecenter-partaction">PartAction</p>
 <p>An action of a part module. These are the part actions that can be assigned to action groups
 in the in-game editor. Obtained by calling <a class="reference internal" href="#get--space-center-module-(id)-action-list" title="GET /space-center/module/(id)/action-list"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/module/(id)/action-list</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">PartAction</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">PartAction</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-part-action-(id)-module">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/part-action/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/module</span></span><a class="headerlink" href="#get--space-center-part-action-(id)-module" title="Link to this definition">#</a></dt>
@@ -5888,8 +5895,9 @@ group. Set to <code class="docutils literal notranslate"><span class="pre">true<
 name, a set of named values and a set of child nodes. This is used to access the
 static configuration of a part or part module, for example via
 <a class="reference internal" href="#get--space-center-part-(id)-config" title="GET /space-center/part/(id)/config"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/config</span></code></a> and <a class="reference internal" href="#get--space-center-module-(id)-config" title="GET /space-center/module/(id)/config"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/module/(id)/config</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">ConfigNode</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">ConfigNode</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-config-node-(id)-name">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/config-node/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/name</span></span><a class="headerlink" href="#get--space-center-config-node-(id)-name" title="Link to this definition">#</a></dt>
@@ -6137,8 +6145,9 @@ This class covers stock and RealAntennas antennas.</p>
 </div>
 <p class="rubric" id="http-spacecenter-antenna">Antenna</p>
 <p>An antenna. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-antenna" title="GET /space-center/part/(id)/antenna"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/antenna</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Antenna</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Antenna</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-part" title="Link to this definition">#</a></dt>
@@ -7061,8 +7070,9 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <h3><a class="toc-backref" href="#id42" role="doc-backlink">Cargo Bay</a><a class="headerlink" href="#cargo-bay" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-cargobay">CargoBay</p>
 <p>A cargo bay. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-cargo-bay" title="GET /space-center/part/(id)/cargo-bay"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/cargo-bay</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">CargoBay</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">CargoBay</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-cargo-bay-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/cargo-bay/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-cargo-bay-(id)-part" title="Link to this definition">#</a></dt>
@@ -7148,8 +7158,9 @@ does not track damage for them.</p>
 <h3><a class="toc-backref" href="#id43" role="doc-backlink">Control Surface</a><a class="headerlink" href="#control-surface" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-controlsurface">ControlSurface</p>
 <p>An aerodynamic control surface. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-control-surface" title="GET /space-center/part/(id)/control-surface"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/control-surface</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">ControlSurface</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">ControlSurface</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-control-surface-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/control-surface/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-control-surface-(id)-part" title="Link to this definition">#</a></dt>
@@ -7655,8 +7666,9 @@ correspond to the coordinate axes of the <a class="reference internal" href="ves
 <h3><a class="toc-backref" href="#id44" role="doc-backlink">Decoupler</a><a class="headerlink" href="#decoupler" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-decoupler">Decoupler</p>
 <p>A decoupler. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-decoupler" title="GET /space-center/part/(id)/decoupler"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/decoupler</span></code></a></p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Decoupler</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Decoupler</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-decoupler-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/decoupler/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-decoupler-(id)-part" title="Link to this definition">#</a></dt>
@@ -7822,8 +7834,9 @@ this state, as the game does not track damage for them.</p>
 <h3><a class="toc-backref" href="#id46" role="doc-backlink">Docking Port</a><a class="headerlink" href="#docking-port" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-dockingport">DockingPort</p>
 <p>A docking port. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-docking-port" title="GET /space-center/part/(id)/docking-port"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/docking-port</span></code></a></p>
-<p>A <code class="docutils literal notranslate"><span class="pre">DockingPort</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">DockingPort</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-docking-port-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/docking-port/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-docking-port-(id)-part" title="Link to this definition">#</a></dt>
@@ -8256,8 +8269,9 @@ Obtained by calling <a class="reference internal" href="#get--space-center-part-
 <p class="admonition-title">Note</p>
 <p>For RCS thrusters <a class="reference internal" href="#get--space-center-part-(id)-rcs" title="GET /space-center/part/(id)/rcs"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/rcs</span></code></a>.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">Engine</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Engine</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-engine-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/engine/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-engine-(id)-part" title="Link to this definition">#</a></dt>
@@ -9630,8 +9644,9 @@ engine is not managed by RealFuels (see <a class="reference internal" href="#get
 
 <p class="rubric" id="http-spacecenter-propellant">Propellant</p>
 <p>A propellant for an engine. Obtains by calling <a class="reference internal" href="#get--space-center-engine-(id)-propellants" title="GET /space-center/engine/(id)/propellants"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/engine/(id)/propellants</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Propellant</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Propellant</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-propellant-(id)-name">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/propellant/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/name</span></span><a class="headerlink" href="#get--space-center-propellant-(id)-name" title="Link to this definition">#</a></dt>
@@ -9824,8 +9839,9 @@ given specific impulse.</p>
 <p class="admonition-title">Note</p>
 <p>Includes the experiments of DMagic’s DMModuleScienceAnimateGeneric.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">Experiment</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Experiment</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-experiment-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/experiment/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-experiment-(id)-part" title="Link to this definition">#</a></dt>
@@ -10128,8 +10144,9 @@ experiments.</p>
 <p class="admonition-title">Note</p>
 <p>Includes the fairings of ProceduralFairings.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">Fairing</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Fairing</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-fairing-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/fairing/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-fairing-(id)-part" title="Link to this definition">#</a></dt>
@@ -10186,8 +10203,9 @@ fairing with its “Fairing Decoupler” option off.</p>
 <h3><a class="toc-backref" href="#id50" role="doc-backlink">Intake</a><a class="headerlink" href="#intake" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-intake">Intake</p>
 <p>An air intake. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-intake" title="GET /space-center/part/(id)/intake"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/intake</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Intake</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Intake</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-intake-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/intake/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-intake-(id)-part" title="Link to this definition">#</a></dt>
@@ -10301,8 +10319,9 @@ an object takes it as <code class="docutils literal notranslate"><span class="pr
 <h3><a class="toc-backref" href="#id51" role="doc-backlink">Leg</a><a class="headerlink" href="#leg" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-leg">Leg</p>
 <p>A landing leg. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-leg" title="GET /space-center/part/(id)/leg"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/leg</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Leg</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Leg</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-leg-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/leg/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-leg-(id)-part" title="Link to this definition">#</a></dt>
@@ -10623,8 +10642,9 @@ Throws an exception if the leg is not breakable.</p>
 <h3><a class="toc-backref" href="#id52" role="doc-backlink">Launch Clamp</a><a class="headerlink" href="#launch-clamp" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-launchclamp">LaunchClamp</p>
 <p>A launch clamp. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-launch-clamp" title="GET /space-center/part/(id)/launch-clamp"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/launch-clamp</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">LaunchClamp</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">LaunchClamp</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-launch-clamp-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/launch-clamp/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-launch-clamp-(id)-part" title="Link to this definition">#</a></dt>
@@ -10661,8 +10681,9 @@ an object takes it as <code class="docutils literal notranslate"><span class="pr
 <h3><a class="toc-backref" href="#id53" role="doc-backlink">Light</a><a class="headerlink" href="#light" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-light">Light</p>
 <p>A light. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-light" title="GET /space-center/part/(id)/light"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/light</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Light</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Light</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-light-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/light/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-light-(id)-part" title="Link to this definition">#</a></dt>
@@ -10852,8 +10873,9 @@ an object takes it as <code class="docutils literal notranslate"><span class="pr
 <p class="admonition-title">Note</p>
 <p>Includes the parachutes of RealChute.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">Parachute</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Parachute</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-parachute-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/parachute/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-parachute-(id)-part" title="Link to this definition">#</a></dt>
@@ -11100,8 +11122,9 @@ atmosphere or the parachute has already been deployed or cut.</p>
 <h3><a class="toc-backref" href="#id55" role="doc-backlink">Radiator</a><a class="headerlink" href="#radiator" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-radiator">Radiator</p>
 <p>A radiator. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-radiator" title="GET /space-center/part/(id)/radiator"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/radiator</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Radiator</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Radiator</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-radiator-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/radiator/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-radiator-(id)-part" title="Link to this definition">#</a></dt>
@@ -11203,8 +11226,9 @@ If the radiator is not deployable, this is always <code class="docutils literal 
 <h3><a class="toc-backref" href="#id56" role="doc-backlink">Resource Converter</a><a class="headerlink" href="#resource-converter" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-resourceconverter">ResourceConverter</p>
 <p>A resource converter. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-resource-converter" title="GET /space-center/part/(id)/resource-converter"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/resource-converter</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">ResourceConverter</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">ResourceConverter</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-resource-converter-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/resource-converter/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-resource-converter-(id)-part" title="Link to this definition">#</a></dt>
@@ -11493,8 +11517,9 @@ In this case, check <a class="reference internal" href="#post--space-center-reso
 <h3><a class="toc-backref" href="#id57" role="doc-backlink">Resource Harvester</a><a class="headerlink" href="#resource-harvester" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-resourceharvester">ResourceHarvester</p>
 <p>A resource harvester (drill). Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-resource-harvester" title="GET /space-center/part/(id)/resource-harvester"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/resource-harvester</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">ResourceHarvester</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">ResourceHarvester</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-resource-harvester-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/resource-harvester/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-resource-harvester-(id)-part" title="Link to this definition">#</a></dt>
@@ -11702,8 +11727,9 @@ retracting.</p>
 <h3><a class="toc-backref" href="#id58" role="doc-backlink">Reaction Wheel</a><a class="headerlink" href="#reaction-wheel" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-reactionwheel">ReactionWheel</p>
 <p>A reaction wheel. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-reaction-wheel" title="GET /space-center/part/(id)/reaction-wheel"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/reaction-wheel</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">ReactionWheel</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">ReactionWheel</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-reaction-wheel-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/reaction-wheel/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-reaction-wheel-(id)-part" title="Link to this definition">#</a></dt>
@@ -11860,8 +11886,9 @@ A value between 0 and 1.</p>
 <h3><a class="toc-backref" href="#id59" role="doc-backlink">Resource Drain</a><a class="headerlink" href="#resource-drain" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-resourcedrain">ResourceDrain</p>
 <p>A resource drain. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-resource-drain" title="GET /space-center/part/(id)/resource-drain"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/resource-drain</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">ResourceDrain</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">ResourceDrain</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-resource-drain-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/resource-drain/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-resource-drain-(id)-part" title="Link to this definition">#</a></dt>
@@ -12089,8 +12116,9 @@ See <a class="reference internal" href="#get--space-center-resource-drain-(id)-d
 <h3><a class="toc-backref" href="#id60" role="doc-backlink">Robotic Controller</a><a class="headerlink" href="#robotic-controller" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-roboticcontroller">RoboticController</p>
 <p>A robotic controller. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-robotic-controller" title="GET /space-center/part/(id)/robotic-controller"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/robotic-controller</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">RoboticController</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">RoboticController</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-robotic-controller-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/robotic-controller/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-robotic-controller-(id)-part" title="Link to this definition">#</a></dt>
@@ -12394,8 +12422,9 @@ an object takes it as <code class="docutils literal notranslate"><span class="pr
 <h3><a class="toc-backref" href="#id61" role="doc-backlink">Robotic Hinge</a><a class="headerlink" href="#robotic-hinge" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-robotichinge">RoboticHinge</p>
 <p>A robotic hinge. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-robotic-hinge" title="GET /space-center/part/(id)/robotic-hinge"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/robotic-hinge</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">RoboticHinge</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">RoboticHinge</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-robotic-hinge-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/robotic-hinge/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-robotic-hinge-(id)-part" title="Link to this definition">#</a></dt>
@@ -12720,8 +12749,9 @@ an object takes it as <code class="docutils literal notranslate"><span class="pr
 <h3><a class="toc-backref" href="#id62" role="doc-backlink">Robotic Piston</a><a class="headerlink" href="#robotic-piston" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-roboticpiston">RoboticPiston</p>
 <p>A robotic piston part. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-robotic-piston" title="GET /space-center/part/(id)/robotic-piston"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/robotic-piston</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">RoboticPiston</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">RoboticPiston</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-robotic-piston-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/robotic-piston/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-robotic-piston-(id)-part" title="Link to this definition">#</a></dt>
@@ -13046,8 +13076,9 @@ an object takes it as <code class="docutils literal notranslate"><span class="pr
 <h3><a class="toc-backref" href="#id63" role="doc-backlink">Robotic Rotation</a><a class="headerlink" href="#robotic-rotation" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-roboticrotation">RoboticRotation</p>
 <p>A robotic rotation servo. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-robotic-rotation" title="GET /space-center/part/(id)/robotic-rotation"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/robotic-rotation</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">RoboticRotation</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">RoboticRotation</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-robotic-rotation-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/robotic-rotation/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-robotic-rotation-(id)-part" title="Link to this definition">#</a></dt>
@@ -13410,8 +13441,9 @@ ignoring the angle limits.</p>
 <h3><a class="toc-backref" href="#id64" role="doc-backlink">Robotic Rotor</a><a class="headerlink" href="#robotic-rotor" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-roboticrotor">RoboticRotor</p>
 <p>A robotic rotor. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-robotic-rotor" title="GET /space-center/part/(id)/robotic-rotor"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/robotic-rotor</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">RoboticRotor</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">RoboticRotor</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-robotic-rotor-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/robotic-rotor/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-robotic-rotor-(id)-part" title="Link to this definition">#</a></dt>
@@ -13723,8 +13755,9 @@ an object takes it as <code class="docutils literal notranslate"><span class="pr
 <h3><a class="toc-backref" href="#id65" role="doc-backlink">RCS</a><a class="headerlink" href="#rcs" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-rcs">RCS</p>
 <p>An RCS block or thruster. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-rcs" title="GET /space-center/part/(id)/rcs"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/rcs</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">RCS</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">RCS</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-rcs-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/rcs/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-rcs-(id)-part" title="Link to this definition">#</a></dt>
@@ -14513,8 +14546,9 @@ to the ratios at which they are consumed by the RCS.</p>
 <h3><a class="toc-backref" href="#id66" role="doc-backlink">Sensor</a><a class="headerlink" href="#sensor" title="Link to this heading">#</a></h3>
 <p class="rubric" id="http-spacecenter-sensor">Sensor</p>
 <p>A sensor, such as a thermometer. Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-sensor" title="GET /space-center/part/(id)/sensor"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/sensor</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Sensor</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Sensor</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-sensor-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/sensor/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-sensor-(id)-part" title="Link to this definition">#</a></dt>
@@ -14607,8 +14641,9 @@ to the underlying quantities, use
 <p class="admonition-title">Note</p>
 <p>Includes the curved solar panels of Near Future Solar.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">SolarPanel</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">SolarPanel</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-solar-panel-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/solar-panel/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-solar-panel-(id)-part" title="Link to this definition">#</a></dt>
@@ -14749,8 +14784,9 @@ Can obtained by calling <a class="reference internal" href="#get--space-center-e
 For example, the S3 KS-25x4 “Mammoth” has four rocket nozzels, and so consists of
 four thrusters.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">Thruster</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Thruster</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-thruster-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/thruster/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-thruster-(id)-part" title="Link to this definition">#</a></dt>
@@ -14984,8 +15020,9 @@ This is opposite to the direction in which the thruster expels propellant.</p>
 <p>A wheel. Includes landing gear and rover wheels.
 Obtained by calling <a class="reference internal" href="#get--space-center-part-(id)-wheel" title="GET /space-center/part/(id)/wheel"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/wheel</span></code></a>.
 Can be used to control the motors, steering and deployment of wheels, among other things.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Wheel</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Wheel</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-wheel-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/wheel/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--space-center-wheel-(id)-part" title="Link to this definition">#</a></dt>

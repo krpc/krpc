@@ -15,8 +15,9 @@ Editor
 Provides access to the vehicle assembly building and space plane hangar.
 Obtained by calling :http:get:`/space-center/editor`.
 
-A ``Editor`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Editor`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/editor/(id)/facility
@@ -251,8 +252,9 @@ Passed and returned as the name of one of its values:
 The vessel that is being constructed in the editor.
 Obtained by calling :http:get:`/space-center/editor/(id)/vessel`.
 
-A ``EditorVessel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``EditorVessel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/editor-vessel/(id)/name
@@ -699,8 +701,9 @@ Obtained by calling :http:post:`/space-center/editor-vessel/(id)/flight`.
    every edit.
 
 
-A ``SimulatedFlight`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``SimulatedFlight`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/simulated-flight/(id)/surface-reference-frame

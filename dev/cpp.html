@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=a5c4661c" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -2792,11 +2792,12 @@ returned.</p>
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4I0EN4krpc12RemoteObjectE">
 <span id="_CPPv3I0EN4krpc12RemoteObjectE"></span><span id="_CPPv2I0EN4krpc12RemoteObjectE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RemoteObject</span></span></span><a class="headerlink" href="#_CPPv4I0EN4krpc12RemoteObjectE" title="Link to this definition">#</a><br /></dt>
-<dd><p>The base class of remote objects. Two objects compare equal with <code class="docutils literal notranslate"><span class="pre">==</span></code> when they identify
-the same thing in the game. <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> and the other comparisons order objects by their
-identifiers, and <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> writes an object’s class name and identifier to a stream. A
-default-constructed object identifies nothing. A call through it, or with it as an argument,
-throws <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code>.</p>
+<dd><p>The base class of remote objects, with <code class="docutils literal notranslate"><span class="pre">T</span></code> the root class of the object’s class hierarchy.
+Two objects compare equal with <code class="docutils literal notranslate"><span class="pre">==</span></code> when they identify the same thing in the game, and
+comparing objects of two hierarchies does not compile. <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> and the other comparisons order
+objects by their identifiers, and <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> writes the name of an object’s own class and its
+identifier to a stream. A default-constructed object identifies nothing. A call through it, or
+with it as an argument, throws <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code>.</p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2805,6 +2806,22 @@ throws <code class="docutils literal notranslate"><span class="pre">std::invalid
 <dd><p>The identifier of a remote object on the server, e.g. to pass to
 <a class="reference internal" href="cpp/api/krpc/expressions.html#_CPPv4N4krpc8services4KRPC10Expression15constant_objectERN4krpc10ConnectionE8uint64_t" title="krpc::services::KRPC::Expression::constant_object"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">constant_object()</span></code></a>. Throws <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code> for
 a default-constructed object.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN4krpc4is_aEbRK1V">
+<span id="_CPPv3I00EN4krpc4is_aERK1V"></span><span id="_CPPv2I00EN4krpc4is_aERK1V"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">V</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_a</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN4krpc4is_aEbRK1V" title="krpc::is_a::V"><span class="n"><span class="pre">V</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">object</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I00EN4krpc4is_aEbRK1V" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether an object is an object of the class <code class="docutils literal notranslate"><span class="pre">U</span></code>, or of a class derived from it. An object
+returned as its base class keeps its own class, which this tests. Gives false for a
+default-constructed object.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN4krpc4castE1URK1V">
+<span id="_CPPv3I00EN4krpc4castERK1V"></span><span id="_CPPv2I00EN4krpc4castERK1V"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">V</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><a class="reference internal" href="#_CPPv4I00EN4krpc4castE1URK1V" title="krpc::cast::U"><span class="n"><span class="pre">U</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cast</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN4krpc4castE1URK1V" title="krpc::cast::V"><span class="n"><span class="pre">V</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">object</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I00EN4krpc4castE1URK1V" title="Link to this definition">#</a><br /></dt>
+<dd><p>The object as an object of the class <code class="docutils literal notranslate"><span class="pre">U</span></code>, such as a <code class="docutils literal notranslate"><span class="pre">Circle</span></code> returned as a <code class="docutils literal notranslate"><span class="pre">Shape</span></code>.
+Throws <code class="docutils literal notranslate"><span class="pre">std::bad_cast</span></code> if <a class="reference internal" href="#_CPPv4I00EN4krpc4is_aEbRK1V" title="krpc::is_a"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">is_a()</span></code></a> gives false. A default-constructed object casts to a
+default-constructed <code class="docutils literal notranslate"><span class="pre">U</span></code>.</p>
 </dd></dl>
 
 <dl class="cpp class">

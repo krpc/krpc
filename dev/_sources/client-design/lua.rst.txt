@@ -30,6 +30,9 @@ types of every service, then builds each service, as a procedure can name a type
   field ``close_``.
 * A member naming a type this client does not know is skipped, with a warning on standard error, so
   a newer server still connects.
+* Penlight copies the members of a base class into a class when it creates it. The classes exist
+  before their members, so once every service is built, ``derive_classes`` sets the ``_base`` of
+  each class and copies the instance members of its base.
 * A deprecated type or enumeration value is left out of its class table, and ``__index`` warns and
   returns it. The other members keep a plain table lookup. A structure field is an entry on the
   value, read with no hook, so it gives no warning.

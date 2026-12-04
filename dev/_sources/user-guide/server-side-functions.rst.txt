@@ -1069,6 +1069,11 @@ use them.
 
 Each operator has a factory method, such as :meth:`Expression.add`.
 
+An object passes where its base class is expected. :meth:`Expression.is_instance` tests whether an
+object is an object of a class, or of a class derived from it. :meth:`Expression.cast` casts an
+object to a class derived from its class, and fails when the function runs if the object is not
+an object of that class, or of a class derived from it.
+
 Function Streams
 ^^^^^^^^^^^^^^^^
 

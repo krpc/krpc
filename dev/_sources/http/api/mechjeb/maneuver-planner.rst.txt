@@ -18,8 +18,9 @@ executes them.
    MechJeb shares the operations, and most of their settings, between vessels.
 
 
-A ``ManeuverPlanner`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ManeuverPlanner`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/maneuver-planner/(id)/operation-advanced-transfer
@@ -405,8 +406,9 @@ TimeSelector
 
 The time of a maneuver.
 
-A ``TimeSelector`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``TimeSelector`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/time-selector/(id)/circularize-altitude
@@ -578,8 +580,9 @@ delta-v before :http:get:`/mech-jeb/operation-advanced-transfer/(id)/max-arrival
    until it finishes. See :http:get:`/mech-jeb/operation-advanced-transfer/(id)/searching`.
 
 
-A ``OperationAdvancedTransfer`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationAdvancedTransfer`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-advanced-transfer/(id)/max-arrival-time
@@ -711,8 +714,9 @@ OperationApoapsis
 
 Change the apoapsis.
 
-A ``OperationApoapsis`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationApoapsis`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-apoapsis/(id)/error-message
@@ -795,8 +799,9 @@ Circularize the orbit.
    To raise the periapsis to the apoapsis, set the time to ``"apoapsis"``, and to lower the apoapsis to the periapsis, set it to ``"periapsis"``. These are the cheapest.
 
 
-A ``OperationCircularize`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationCircularize`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-circularize/(id)/error-message
@@ -853,8 +858,9 @@ OperationCourseCorrection
 
 Fine tune the closest approach to the target.
 
-A ``OperationCourseCorrection`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationCourseCorrection`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-course-correction/(id)/final-periapsis-altitude
@@ -941,8 +947,9 @@ OperationEccentricity
 
 Change the eccentricity.
 
-A ``OperationEccentricity`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationEccentricity`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-eccentricity/(id)/error-message
@@ -1020,8 +1027,9 @@ OperationEllipticize
 
 Change both the periapsis and the apoapsis.
 
-A ``OperationEllipticize`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationEllipticize`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-ellipticize/(id)/error-message
@@ -1120,8 +1128,9 @@ OperationInclination
 
 Change the inclination.
 
-A ``OperationInclination`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationInclination`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-inclination/(id)/error-message
@@ -1199,8 +1208,9 @@ OperationInterplanetaryTransfer
 
 Transfer to another planet.
 
-A ``OperationInterplanetaryTransfer`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationInterplanetaryTransfer`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-interplanetary-transfer/(id)/error-message
@@ -1266,8 +1276,9 @@ OperationKillRelVel
 
 Match velocities with the target.
 
-A ``OperationKillRelVel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationKillRelVel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-kill-rel-vel/(id)/error-message
@@ -1324,8 +1335,9 @@ OperationLambert
 
 Intercept the target at a chosen time.
 
-A ``OperationLambert`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationLambert`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-lambert/(id)/error-message
@@ -1403,8 +1415,9 @@ OperationLan
 
 Change the longitude of the ascending node.
 
-A ``OperationLan`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationLan`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-lan/(id)/error-message
@@ -1492,8 +1505,9 @@ OperationLongitude
 
 Change the surface longitude of the apsis.
 
-A ``OperationLongitude`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationLongitude`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-longitude/(id)/error-message
@@ -1581,8 +1595,9 @@ OperationMoonReturn
 
 Return from a moon to the body it orbits.
 
-A ``OperationMoonReturn`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationMoonReturn`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-moon-return/(id)/error-message
@@ -1648,8 +1663,9 @@ OperationPeriapsis
 
 Change the periapsis.
 
-A ``OperationPeriapsis`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationPeriapsis`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-periapsis/(id)/error-message
@@ -1727,8 +1743,9 @@ OperationPlane
 
 Match planes with the target.
 
-A ``OperationPlane`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationPlane`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-plane/(id)/error-message
@@ -1792,8 +1809,9 @@ Change to a resonant orbit, to place satellites in a constellation.
    though not the fastest. The two numbers must have no common factor.
 
 
-A ``OperationResonantOrbit`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationResonantOrbit`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-resonant-orbit/(id)/error-message
@@ -1892,8 +1910,9 @@ OperationSemiMajor
 
 Change the semi-major axis.
 
-A ``OperationSemiMajor`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationSemiMajor`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-semi-major/(id)/error-message
@@ -1978,8 +1997,9 @@ suits a rendezvous with a vessel or a transfer to a moon.
    or at the optimum time.
 
 
-A ``OperationTransfer`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``OperationTransfer`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/operation-transfer/(id)/error-message

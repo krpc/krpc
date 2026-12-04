@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -600,7 +600,7 @@
 to add functionality to the kRPC server.</p>
 <dl class="cs attribute">
 <dt class="sig sig-object cs" id="attribute-KRPCService">
-<span class="sig-name descname"><span class="pre">KRPCService</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="n"><span class="pre">Name</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.UInt32" title="type: msdn ~&gt; System.UInt32"><span class="pre">uint</span></a><span class="w"> </span><span class="n"><span class="pre">Id</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span>, <a class="reference internal" href="game-scenes.html#enum-KRPC.Service.GameScene" title="enum: KRPC.Service.GameScene"><span class="pre">KRPC.Service.GameScene</span></a><span class="w"> </span><span class="n"><span class="pre">GameScene</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">KRPC.Service.GameScene.All</span></span><span class="sig-paren">)</span><a class="headerlink" href="#attribute-KRPCService" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">KRPCService</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="n"><span class="pre">Name</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.UInt32" title="type: msdn ~&gt; System.UInt32"><span class="pre">uint</span></a><span class="w"> </span><span class="n"><span class="pre">Id</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span>, <a class="reference internal" href="game-scenes.html#enum-KRPC.Service.GameScene" title="enum: KRPC.Service.GameScene"><span class="pre">KRPC.Service.GameScene</span></a><span class="w"> </span><span class="n"><span class="pre">GameScene</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">KRPC.Service.GameScene.Inherit</span></span><span class="sig-paren">)</span><a class="headerlink" href="#attribute-KRPCService" title="Link to this definition">#</a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -610,9 +610,9 @@ the class this attribute is applied to.</p></li>
 by id rather than by name. If omitted or set to 0, an identifier is generated from a hash of
 the service name. Identifiers 1 to 255 are reserved for the services that ship with kRPC.
 Set it only to resolve a clash with another service.</p></li>
-<li><p><strong>GameScene</strong> – The game scenes in which the services procedures are available. Defaults to
-all game scenes. If this is set to <a class="reference internal" href="game-scenes.html#enumerator-KRPC.Service.GameScene.Inherit" title="enumerator: KRPC.Service.GameScene.Inherit"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">KRPC.Service.GameScene.Inherit</span></code></a> the service
-will be available in all game scenes.</p></li>
+<li><p><strong>GameScene</strong> – The game scenes in which the services procedures are available. Unset, the
+service’s procedures are available in all game scenes, and its classes take their game
+scenes from further up the class hierarchy. See <a class="reference internal" href="#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a>.</p></li>
 </ul>
 </dd>
 </dl>
@@ -631,9 +631,9 @@ identifier</span></a>.</p></li>
 attribute. Nesting of services is not permitted.</p></li>
 </ul>
 <p>Services are configured to be available in specific <a class="reference internal" href="game-scenes.html#service-api-game-scenes"><span class="std std-ref">game scenes</span></a>
-via the <code class="docutils literal notranslate"><span class="pre">GameScene</span></code> parameter. If the <code class="docutils literal notranslate"><span class="pre">GameScene</span></code> parameter is not specified, the service is
-available in any scene. If a procedure is called when the service is not available, it will throw
-an exception.</p>
+via the <code class="docutils literal notranslate"><span class="pre">GameScene</span></code> parameter. If the <code class="docutils literal notranslate"><span class="pre">GameScene</span></code> parameter is not specified, the service’s
+procedures are available in any scene. If a procedure is called when the service is not
+available, it will throw an exception.</p>
 <p><strong>Examples</strong></p>
 <ul>
 <li><p>Declare a service called <code class="docutils literal notranslate"><span class="pre">EVA</span></code>:</p>
@@ -724,7 +724,8 @@ and an optional description, and returns a <code class="docutils literal notrans
 <li><p><strong>Service</strong> – Optional name of the service to add this class to. If omitted, the class is
 added to the service that contains its definition.</p></li>
 <li><p><strong>GameScene</strong> – The game scenes in which the class’ methods and properties are
-available. Defaults to inherit this setting from the service the class is defined in.</p></li>
+available. Defaults to inherit this setting through the class hierarchy, as
+<a class="reference internal" href="#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a> describes.</p></li>
 <li><p><strong>Id</strong> – Optional integer identifier for the class. If omitted or set to 0, an identifier
 is generated from a hash of the class name. The classes, enumerations, structures and
 exceptions of a service share one set of identifiers. Set it only to resolve a clash with
@@ -744,8 +745,8 @@ a nested class inside a class with the <a class="reference internal" href="#attr
 parameter set to the name of the service that it is part of. That service must be declared by a
 <a class="reference internal" href="#attribute-KRPCService" title="attribute: KRPCService"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCService</span></code></a>.</p>
 <p>A class’ methods and properties can be configured to be available in specific <a class="reference internal" href="game-scenes.html#service-api-game-scenes"><span class="std std-ref">game scenes</span></a> via the <code class="docutils literal notranslate"><span class="pre">GameScene</span></code> parameter on the class. If the <code class="docutils literal notranslate"><span class="pre">GameScene</span></code>
-parameter is not specified, the class’ methods and properties are available in the same game
-scenes as the service the class is defined in. Individual class methods and properties can
+parameter is not specified, the class takes the game scenes of its base classes and services,
+as <a class="reference internal" href="#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a> describes. Individual class methods and properties can
 override this setting.</p>
 <p>The class to which this attribute is applied must satisfy the following criteria:</p>
 <ul class="simple">
@@ -753,6 +754,7 @@ override this setting.</p>
 <li><p>The name of the class must be a valid <a class="reference internal" href="types.html#service-api-identifiers"><span class="std std-ref">kRPC identifier</span></a>.</p></li>
 <li><p>The class must either be declared inside a class that is a <a class="reference internal" href="#attribute-KRPCService" title="attribute: KRPCService"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCService</span></code></a>, or have
 its <code class="docutils literal notranslate"><span class="pre">Service</span></code> parameter set to the name of the service it is part of.</p></li>
+<li><p>The class must not be generic.</p></li>
 </ul>
 <p><strong>Examples</strong></p>
 <ul>
@@ -776,6 +778,46 @@ its <code class="docutils literal notranslate"><span class="pre">Service</span><
 </div>
 </li>
 </ul>
+<p id="service-api-inheritance"><strong>Inheritance</strong></p>
+<p>A <a class="reference internal" href="#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a> derived from another <a class="reference internal" href="#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a> is a subclass of it in the
+clients. Here <code class="docutils literal notranslate"><span class="pre">Flag</span></code> derives from <code class="docutils literal notranslate"><span class="pre">Marker</span></code>:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[KRPCClass (Service = "EVA")]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Marker</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">[KRPCProperty]</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Label</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="na">[KRPCMethod]</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Describe</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Label</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">protected</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">get</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Marker"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="na">[KRPCClass (Service = "EVA")]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Flag</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Marker</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">[KRPCProperty]</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Planter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">protected</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">get</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Flag"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The base of a class is its nearest base class that is a <a class="reference internal" href="#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a>, and may belong to
+another service. That service cannot derive classes from the class’s own service, as each
+client builds a base’s service first. <code class="docutils literal notranslate"><span class="pre">Marker_get_Label</span></code> accepts a <code class="docutils literal notranslate"><span class="pre">Flag</span></code>. A member of a base class called on a
+<code class="docutils literal notranslate"><span class="pre">Flag</span></code> takes the game scenes and mods of <code class="docutils literal notranslate"><span class="pre">Flag</span></code>, as <a class="reference internal" href="#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a>
+describes.</p>
+<p>Each class also has a procedure for every member it inherits, such as <code class="docutils literal notranslate"><span class="pre">Flag_get_Label</span></code>. A base
+class that is not a <a class="reference internal" href="#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a> adds its members to each derived class this way only.</p>
+<p>A derived class cannot override or hide a member of its base class, as clients call that member
+through the base class. <code class="docutils literal notranslate"><span class="pre">Describe</span></code> varies by class through <code class="docutils literal notranslate"><span class="pre">Kind</span></code>, which is not exposed. A
+static method cannot share its name with a static method of a base class. An extension member
+of a base class cannot share its name with a member of a derived class.</p>
 </dd></dl>
 
 <dl class="cs attribute">
@@ -786,7 +828,7 @@ its <code class="docutils literal notranslate"><span class="pre">Service</span><
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>Nullable</strong> – Whether the return value of the procedure can be null. Defaults to false.</p></li>
 <li><p><strong>GameScene</strong> – The game scenes in which the method is available. Defaults to inherit this
-setting from the class the method is defined in.</p></li>
+setting from the class of the object it is called on. See <a class="reference internal" href="#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a>.</p></li>
 <li><p><strong>Id</strong> – Optional integer identifier for the method, as for <a class="reference internal" href="#attribute-KRPCProcedure" title="attribute: KRPCProcedure"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProcedure</span></code></a>. On a
 method that a subclass inherits, it applies only to the class that declares the method. See
 <a class="reference internal" href="#attribute-KRPCProcedureId" title="attribute: KRPCProcedureId"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProcedureId</span></code></a>.</p></li>
@@ -833,8 +875,9 @@ to true. A parameter that may be <code class="docutils literal notranslate"><spa
 <li><p><strong>Nullable</strong> – Whether the property can be null. This makes both the getter’s return value
 and the setter’s argument nullable, and on a field of a <a class="reference internal" href="#attribute-KRPCStruct" title="attribute: KRPCStruct"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCStruct</span></code></a> it makes
 the field nullable. Defaults to false.</p></li>
-<li><p><strong>GameScene</strong> – The game scenes in which the property is available. Defaults to inherit this
-setting from the class the property is defined in.</p></li>
+<li><p><strong>GameScene</strong> – The game scenes in which the property is available. Defaults to inherit
+this setting from the class of the object it is called on. See
+<a class="reference internal" href="#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a>.</p></li>
 <li><p><strong>GetterId</strong>, <strong>SetterId</strong> – Optional integer identifiers for the getter and the setter,
 as for <a class="reference internal" href="#attribute-KRPCProcedure" title="attribute: KRPCProcedure"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProcedure</span></code></a>, and applying only to the class that declares the property.
 Each can only be set if the property has that getter or setter. A field of a
@@ -1249,6 +1292,66 @@ is assigned a default value of <code class="docutils literal notranslate"><span 
 </div>
 </dd></dl>
 
+<section id="game-scenes-and-required-mods">
+<span id="service-api-availability"></span><h2>Game Scenes and Required Mods<a class="headerlink" href="#game-scenes-and-required-mods" title="Link to this heading">#</a></h2>
+<p>A member’s <a class="reference internal" href="game-scenes.html#service-api-game-scenes"><span class="std std-ref">game scenes</span></a> and <a class="reference internal" href="other-mods.html#attribute-RequiresMod" title="attribute: RequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">RequiresMod</span></code></a> mods come from
+the nearest attribute that sets them. Here <code class="docutils literal notranslate"><span class="pre">Beacon</span></code> is available in flight, and <code class="docutils literal notranslate"><span class="pre">Buoy</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Stake</span></code> derive from it:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[KRPCService (GameScene = GameScene.Editor)]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Survey</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+
+<span class="na">[KRPCClass (Service = "EVA", GameScene = GameScene.Flight)]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Beacon</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">[KRPCProperty]</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Label</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="na">[KRPCMethod (GameScene = GameScene.All)]</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Describe</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"Beacon "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Label</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="na">[KRPCClass (Service = "EVA")]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Buoy</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Beacon</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">[KRPCProperty]</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">Depth</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="na">[KRPCClass (Service = "Survey")]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Stake</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Beacon</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Label</span></code> is available in flight, and <code class="docutils literal notranslate"><span class="pre">Describe</span></code> in every scene, which it sets itself. <code class="docutils literal notranslate"><span class="pre">Buoy</span></code>
+sets nothing, so its members take <code class="docutils literal notranslate"><span class="pre">Beacon</span></code>’s scenes: <code class="docutils literal notranslate"><span class="pre">Depth</span></code>, and <code class="docutils literal notranslate"><span class="pre">Label</span></code> on a <code class="docutils literal notranslate"><span class="pre">Buoy</span></code>, are
+available in flight. <code class="docutils literal notranslate"><span class="pre">Stake</span></code> belongs to <code class="docutils literal notranslate"><span class="pre">Survey</span></code>, which sets the editor, so <code class="docutils literal notranslate"><span class="pre">Label</span></code> on a
+<code class="docutils literal notranslate"><span class="pre">Stake</span></code> is available in the editor.</p>
+<p>The server finds the setting by walking outward from the member, and stops at the first attribute
+that sets it:</p>
+<ol class="arabic simple">
+<li><p>The member’s own attribute.</p></li>
+<li><p>For an <a class="reference internal" href="extending-other-services.html#service-api-extension-members"><span class="std std-ref">extension member</span></a>, the static class that declares
+it.</p></li>
+<li><p>The class of the object the member is called on, then each of its base classes, while they
+belong to the same service. A base class that is not a <a class="reference internal" href="#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a> counts too.</p></li>
+<li><p>That service.</p></li>
+<li><p>If the base classes continue into another service, its classes and then that service, and so
+on up.</p></li>
+<li><p>With no attribute found, every game scene and no mods.</p></li>
+</ol>
+<p>The class of the object is the nearest <a class="reference internal" href="#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a> of the object’s type, which the clients
+see. A member called on a <code class="docutils literal notranslate"><span class="pre">Stake</span></code> starts at <code class="docutils literal notranslate"><span class="pre">Stake</span></code>, whichever class declares it, and the
+procedure <code class="docutils literal notranslate"><span class="pre">Beacon_get_Label</span></code> and the copy <code class="docutils literal notranslate"><span class="pre">Stake_get_Label</span></code> agree. A static method or a
+service procedure starts at the class or service that declares it.</p>
+<p>Game scenes and mods take the same walk, separately. A class that sets one takes the other from
+further out. A class that sets mods replaces those of its base classes. List the base classes’
+mods as well where its members need them.</p>
+<p>A <a class="reference internal" href="other-mods.html#attribute-RequiresMod" title="attribute: RequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">RequiresMod</span></code></a> that the walk never reads is an error, which the server reports when it
+loads the service. On a class it takes effect only on a service, a <a class="reference internal" href="#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a>, a base
+class of one, or a static class of extension members. On a method or property it takes effect only
+on a member with <a class="reference internal" href="#attribute-KRPCProcedure" title="attribute: KRPCProcedure"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProcedure</span></code></a>, <a class="reference internal" href="#attribute-KRPCMethod" title="attribute: KRPCMethod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCMethod</span></code></a> or <a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a>.</p>
+</section>
 <section id="nullable-positions">
 <span id="service-api-nullable-positions"></span><h2>Nullable Positions<a class="headerlink" href="#nullable-positions" title="Link to this heading">#</a></h2>
 <p>Giving <a class="reference internal" href="#attribute-KRPCNullable" title="attribute: KRPCNullable"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCNullable</span></code></a> a path marks a position nested inside a value, rather than the
@@ -1362,6 +1465,7 @@ hold a null only as <code class="docutils literal notranslate"><span class="pre"
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#game-scenes-and-required-mods">Game Scenes and Required Mods</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nullable-positions">Nullable Positions</a></li>
 </ul>
   </nav></div>

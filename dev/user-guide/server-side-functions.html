@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -2002,6 +2002,10 @@ as <code class="docutils literal notranslate"><span class="pre">&quot;SpaceCente
 ids <a class="reference internal" href="../python/api/krpc/krpc.html#KRPC.get_services" title="KRPC.get_services"><code class="xref py py-meth docutils literal notranslate"><span class="pre">KRPC.get_services()</span></code></a> reports, such as <a class="reference internal" href="../python/api/krpc/expressions.html#KRPC.Type.class_type_by_id" title="KRPC.Type.class_type_by_id"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Type.class_type_by_id()</span></code></a>. The C examples
 use them.</p>
 <p>Each operator has a factory method, such as <a class="reference internal" href="../python/api/krpc/expressions.html#KRPC.Expression.add" title="KRPC.Expression.add"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.add()</span></code></a>.</p>
+<p>An object passes where its base class is expected. <a class="reference internal" href="../python/api/krpc/expressions.html#KRPC.Expression.is_instance" title="KRPC.Expression.is_instance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.is_instance()</span></code></a> tests whether an
+object is an object of a class, or of a class derived from it. <a class="reference internal" href="../python/api/krpc/expressions.html#KRPC.Expression.cast" title="KRPC.Expression.cast"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.cast()</span></code></a> casts an
+object to a class derived from its class, and fails when the function runs if the object is not
+an object of that class, or of a class derived from it.</p>
 </section>
 <section id="function-streams">
 <h3>Function Streams<a class="headerlink" href="#function-streams" title="Link to this heading">#</a></h3>

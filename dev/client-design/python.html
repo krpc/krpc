@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -632,6 +632,8 @@ catches a server error.</p></li>
 <li><p>A built class does not derive from its declaration, which would show members a server lacks.
 <code class="docutils literal notranslate"><span class="pre">DeclaredClass</span></code>, the metaclass of a declaration, compares the service and class names for
 <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> and <code class="docutils literal notranslate"><span class="pre">issubclass</span></code>.</p></li>
+<li><p>A class, generated or built, derives from its base class. The client builds each base before
+the classes derived from it, whatever service holds it.</p></li>
 <li><p>Python has no declaration merging, so a module cannot add its service to <code class="docutils literal notranslate"><span class="pre">Connection</span></code>. It
 declares <code class="docutils literal notranslate"><span class="pre">&lt;Service&gt;Connection</span></code>, a subclass of <code class="docutils literal notranslate"><span class="pre">Connection</span></code> with the service as an attribute. A
 program combines them, and <code class="docutils literal notranslate"><span class="pre">connect[T]</span></code> builds the connection as <code class="docutils literal notranslate"><span class="pre">T</span></code>.
@@ -654,6 +656,15 @@ type checks with no connection type. It imports <code class="docutils literal no
 <code class="docutils literal notranslate"><span class="pre">inspect</span></code> and <code class="docutils literal notranslate"><span class="pre">ast</span></code>, into a <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code>.</p>
 <p>A function passed directly to <code class="docutils literal notranslate"><span class="pre">run</span></code> or <code class="docutils literal notranslate"><span class="pre">add_stream</span></code> compiles on every call, as a cached function
 would keep the values it first captured.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">isinstance</span></code> narrows a name in the regions a type checker narrows it in most often: branches,
+conditional expressions and the operands of <code class="docutils literal notranslate"><span class="pre">and</span></code> and <code class="docutils literal notranslate"><span class="pre">or</span></code>. A narrowed read is a checked
+<code class="docutils literal notranslate"><span class="pre">Cast</span></code>. The compiler finds the regions from the syntax tree without following the flow of
+values. So a name the test or the region assigns is not narrowed, and neither is an early exit.</p></li>
+<li><p>A local function compiles at its definition, or at its first call when it reads a variable
+assigned after it. Either way its body takes the narrowing around its definition, as the region
+cannot assign the name, and never the narrowing at a call.</p></li>
+</ul>
 </section>
 <section id="deprecated-members">
 <h2>Deprecated Members<a class="headerlink" href="#deprecated-members" title="Link to this heading">#</a></h2>
@@ -665,6 +676,9 @@ member or the <code class="docutils literal notranslate"><span class="pre">named
 so a value from the server gives no warning. A generated module sets these on its own classes.</p></li>
 <li><p>A deprecated class, enumeration, structure or exception is a descriptor on the service class, in
 place of the type.</p></li>
+<li><p>A member a deprecated class inherits is a descriptor on that class. Read through that class, it
+gives the member wrapped to warn. Read through a class below it, it gives the member the
+deprecated class inherits, so a call, a <code class="docutils literal notranslate"><span class="pre">get_call</span></code> and a call template warn alike.</p></li>
 </ul>
 <p>A read is the use that warns for a structure field, as the decoder and a program build a structure
 through one constructor.</p>

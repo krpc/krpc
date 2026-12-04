@@ -14,8 +14,9 @@ Arranges the elements of a panel automatically, so that they do not have to be
 positioned one by one. See :http:post:`/ui/panel/(id)/add-horizontal-layout`,
 :http:post:`/ui/panel/(id)/add-vertical-layout` and :http:post:`/ui/panel/(id)/add-grid-layout`.
 
-A ``Layout`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Layout`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ui/layout/(id)/spacing

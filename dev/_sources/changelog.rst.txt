@@ -45,6 +45,7 @@ Server
 
   * Add ``Category`` to ``KRPCException``, which sets the HTTP status code for the exception (:issue:`1429`)
   * :breaking:`Breaking` Move ``ModAPI``, ``ModBinder``, ``MemberBinder`` and the other mod integration types from the ``KRPC.Utils`` namespace to ``KRPC.Mods`` (:issue:`1439`)
+  * :breaking:`Breaking` Report an error for a ``RequiresMod`` that no availability check reads, such as one on a method without ``KRPCMethod`` (:issue:`1459`)
 
 * HTTP and WebSockets
 
@@ -58,6 +59,7 @@ Server
   * Answer a WebSockets close frame with a one-byte payload with status 1002 (:issue:`1440`)
   * Refuse a WebSockets text message at its first frame, with status 1003 (:issue:`1440`)
   * Read a large WebSockets frame that arrives in many pieces without re-reading it each time (:issue:`1440`)
+  * :breaking:`Breaking` Return an object from the HTTP gateway as ``{"id", "class"}``, so a program reads the object's id from ``id`` (:issue:`1459`)
 
 * Refuse a connection request over 64 KiB (:issue:`1441`)
 * Show "Any client" in the server window for a TCP/IP server on address 0.0.0.0 (:issue:`1441`)
@@ -141,6 +143,25 @@ Server
   * Open wider, at the height of the problems, with a list that scrolls once it fills half the screen (:issue:`1456`)
   * Move the buttons to the right (:issue:`1456`)
 
+* Class inheritance
+
+  * Report the base of a ``KRPCClass`` that derives from another ``KRPCClass``, in the new ``base`` field of the ``Class`` message (:issue:`1459`)
+  * Take the game scenes and required mods a class does not set from its base classes and services (:issue:`1459`)
+  * Report an error for a member that overrides, hides or shares its name with a member of its base class (:issue:`1459`)
+  * Report an error for a generic ``KRPCClass`` (:issue:`1459`)
+  * Report an error for an extension member that shares its name with a member of a base or derived class (:issue:`1459`)
+  * Report an error for a class whose base is in a service that derives classes from the class's own service (:issue:`1459`)
+
+* Server side functions
+
+  * Add ``Expression.IsInstance``, which tests whether an object is an object of a class (:issue:`1459`)
+  * Check an ``Expression.Cast`` of an object to a derived class when the function runs (:issue:`1459`)
+
+* Protocol
+
+  * :breaking:`Breaking` Move to protocol version 3, which a client of an earlier version fails to connect with (:issue:`1459`)
+  * Send each object as an ``Object`` message, which names the object's own class when it is not the declared class (:issue:`1459`)
+
 
 
 SpaceCenter service
@@ -186,6 +207,8 @@ C-nano client
 ^^^^^^^^^^^^^
 
 * Build the library optimized, as a Release build, when CMake is given no build type (:issue:`1442`)
+* :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+* :breaking:`Breaking` Regenerate the headers of other services, which send an object as an ``Object`` message (:issue:`1459`)
 
 
 C# client
@@ -193,6 +216,11 @@ C# client
 
 * Build the client with compiler optimizations, which released builds left off (:issue:`1442`)
 * Keep a stream's rate unchanged when setting it fails (:issue:`1447`)
+* Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+* :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+* Give an object returned as its base class its own class (:issue:`1459`)
+* Compile ``is`` and ``as`` of an object and a class in server side functions (:issue:`1459`)
+* Compile a cast of an object to a derived class in server side functions, which the server checks (:issue:`1459`)
 
 
 C++ client
@@ -201,6 +229,19 @@ C++ client
 * Fix the build with ``KRPC_FETCH_PROTOBUF`` failing with ``utf8_validity.h: No such file or directory`` when protobuf is not installed (:issue:`1396`)
 * Build the library optimized, as a Release build, when CMake is given no build type (:issue:`1442`)
 * Keep a stream's rate unchanged when setting it fails (:issue:`1447`)
+* Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+* :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+* Keep the own class of an object returned as its base class, which ``krpc::is_a`` tests and ``krpc::cast`` converts to (:issue:`1459`)
+
+
+Java client
+^^^^^^^^^^^
+
+* Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+* :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+* Give an object returned as its base class its own class (:issue:`1459`)
+* Compare an object of a class and an object of its base class with the same id as equal (:issue:`1459`)
+* Derive the ``Bound`` of a class from the ``Bound`` of its nearest base class with static methods (:issue:`1459`)
 
 
 JavaScript client
@@ -210,6 +251,11 @@ JavaScript client
 * Suffix a static method named ``name``, ``length`` or ``prototype`` with an underscore (:issue:`1413`)
 * Suffix a type named ``Service``, ``Server`` or ``ClientService`` with an underscore (:issue:`1413`)
 * Suffix a service named as a member of the connection, such as ``Close``, with an underscore, as ``conn.close_`` (:issue:`1413`)
+* Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+* :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+* Give an object returned as its base class its own class (:issue:`1459`)
+* Compile ``instanceof`` of an object and a class in server side functions, narrowing the object where the test is true (:issue:`1459`)
+* Compare objects of a class and its base class in server side functions (:issue:`1459`)
 
 
 Lua client
@@ -218,6 +264,9 @@ Lua client
 * Suffix a member named ``is_a`` or ``class_of`` with an underscore (:issue:`1413`)
 * Suffix a service named as a member of the connection, such as ``Close``, with an underscore, as ``conn.close_`` (:issue:`1413`)
 * Leave the client's tests out of the package (:issue:`1443`)
+* Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+* :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+* Give an object returned as its base class its own class (:issue:`1459`)
 
 
 Python client
@@ -229,6 +278,11 @@ Python client
 * Suffix a type named as a keyword, such as ``None``, or as the connection type of its module, such as ``SpaceCenterConnection``, with an underscore (:issue:`1413`)
 * Leave the client's tests out of the package (:issue:`1443`)
 * Keep a stream's rate unchanged when setting it fails (:issue:`1447`)
+* Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+* :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+* Give an object returned as its base class its own class (:issue:`1459`)
+* Compile ``isinstance`` of an object and a class in server side functions, narrowing the object where the test is true (:issue:`1459`)
+* Accept an object where its base class is expected in server side functions (:issue:`1459`)
 
 
 krpctools
@@ -256,6 +310,11 @@ krpctools
 
   * Add ``Enum.member`` to the testee protocol, which names an enumeration value by its member (:issue:`1450`)
 
+* List the members a class inherits in docgen, one line per base class with links to their entries on the base class (:issue:`1459`)
+* Report an error in clientgen for a class whose base class is missing from the definitions (:issue:`1459`)
+* Add ``java-class-index`` to clientgen, for the class index a jar of generated Java services needs (:issue:`1459`)
+* Mark inherited members on the C-nano and HTTP API pages (:issue:`1459`)
+* Name the base of each class on the API pages (:issue:`1459`)
 
 
 v0.8.0

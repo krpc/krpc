@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -7665,6 +7665,8 @@
 </li>
       <li><a href="js/api/krpc/expressions.html#KRPC.Expression.invoke">Expression.invoke() (Expression method)</a>
 </li>
+      <li><a href="js/api/krpc/expressions.html#KRPC.Expression.isInstance">Expression.isInstance() (Expression method)</a>
+</li>
       <li><a href="js/api/krpc/expressions.html#KRPC.Expression.isNull">Expression.isNull() (Expression method)</a>
 </li>
       <li><a href="js/api/krpc/expressions.html#KRPC.Expression.lambda">Expression.lambda() (Expression method)</a>
@@ -12574,12 +12576,12 @@
 </li>
       <li><a href="python/api/space-center/parts.html#SpaceCenter.Thruster.initial_thrust_position">initial_thrust_position() (Thruster method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="java/api/space-center/parts.html#krpc.client.services.SpaceCenter.Thruster.initialThrustDirection(ReferenceFrame)">initialThrustDirection(ReferenceFrame) (Java method)</a>
 </li>
       <li><a href="java/api/space-center/parts.html#krpc.client.services.SpaceCenter.Thruster.initialThrustPosition(ReferenceFrame)">initialThrustPosition(ReferenceFrame) (Java method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="lua/api/space-center/parts.html#lua-SpaceCenter.Experiment.inoperable">inoperable (attribute in SpaceCenter.Experiment)</a>
 
       <ul>
@@ -12864,6 +12866,10 @@
         <li><a href="python/api/space-center/comms.html#SpaceCenter.CommNode.is_home">(CommNode attribute)</a>
 </li>
       </ul></li>
+      <li><a href="lua/api/krpc/expressions.html#lua-KRPC.Expression.is_instance">is_instance (staticmethod in KRPC.Expression)</a>
+</li>
+      <li><a href="python/api/krpc/expressions.html#KRPC.Expression.is_instance">is_instance() (Expression static method)</a>
+</li>
       <li><a href="lua/api/infernal-robotics/servo.html#lua-InfernalRobotics.Servo.is_limited">is_limited (attribute in InfernalRobotics.Servo)</a>
 
       <ul>
@@ -12949,6 +12955,8 @@
       <li><a href="js/api/stdlib.html#StdLib.isFinite">isFinite() (built-in function)</a>
 </li>
       <li><a href="java/api/stdlib.html#krpc.client.services.StdLib.StdLib.isFinite(double)">isFinite(double) (Java method)</a>
+</li>
+      <li><a href="java/api/krpc/expressions.html#krpc.client.services.KRPC.Expression.isInstance(Connection, Expression, Type)">isInstance(Connection, Expression, Type) (Java method)</a>
 </li>
       <li><a href="js/api/stdlib.html#StdLib.isNan">isNan() (built-in function)</a>
 </li>
@@ -14294,6 +14302,8 @@
       <li><a href="csharp/api/krpc/expressions.html#function-KRPC.Client.Services.KRPC.Expression.Intersect">KRPC.Client.Services.KRPC.Expression.Intersect (C# function)</a>
 </li>
       <li><a href="csharp/api/krpc/expressions.html#function-KRPC.Client.Services.KRPC.Expression.Invoke">KRPC.Client.Services.KRPC.Expression.Invoke (C# function)</a>
+</li>
+      <li><a href="csharp/api/krpc/expressions.html#function-KRPC.Client.Services.KRPC.Expression.IsInstance">KRPC.Client.Services.KRPC.Expression.IsInstance (C# function)</a>
 </li>
       <li><a href="csharp/api/krpc/expressions.html#function-KRPC.Client.Services.KRPC.Expression.IsNull">KRPC.Client.Services.KRPC.Expression.IsNull (C# function)</a>
 </li>
@@ -20094,6 +20104,8 @@
 </li>
       <li><a href="cpp.html#_CPPv4I0EN4krpc10add_streamE6StreamI1TERKN8services4KRPC10ExpressionE">krpc::add_stream (C++ function)</a>
 </li>
+      <li><a href="cpp.html#_CPPv4I00EN4krpc4castE1URK1V">krpc::cast (C++ function)</a>
+</li>
       <li><a href="cpp.html#_CPPv4N4krpc7compileERKN8services4KRPC10ExpressionE">krpc::compile (C++ function)</a>
 </li>
       <li><a href="cpp.html#_CPPv4N4krpc9ConditionE">krpc::Condition (C++ class)</a>
@@ -20173,6 +20185,8 @@
       <li><a href="cpp.html#_CPPv4N4krpc4hashE">krpc::hash (C++ class)</a>
 </li>
       <li><a href="cpp.html#_CPPv4I0EN4krpc10hash_valueENSt6size_tERK1T">krpc::hash_value (C++ function)</a>
+</li>
+      <li><a href="cpp.html#_CPPv4I00EN4krpc4is_aEbRK1V">krpc::is_a (C++ function)</a>
 </li>
       <li><a href="cpp.html#_CPPv4N4krpc14RecursiveMutexE">krpc::RecursiveMutex (C++ class)</a>
 </li>
@@ -21589,6 +21603,8 @@
       <li><a href="cpp/api/krpc/expressions.html#_CPPv4N4krpc8services4KRPC10Expression9intersectERN4krpc10ConnectionE10Expression10Expression">krpc::services::KRPC::Expression::intersect (C++ function)</a>
 </li>
       <li><a href="cpp/api/krpc/expressions.html#_CPPv4N4krpc8services4KRPC10Expression6invokeERN4krpc10ConnectionE10ExpressionNSt3mapINSt6stringE10ExpressionEE">krpc::services::KRPC::Expression::invoke (C++ function)</a>
+</li>
+      <li><a href="cpp/api/krpc/expressions.html#_CPPv4N4krpc8services4KRPC10Expression11is_instanceERN4krpc10ConnectionE10Expression4Type">krpc::services::KRPC::Expression::is_instance (C++ function)</a>
 </li>
       <li><a href="cpp/api/krpc/expressions.html#_CPPv4N4krpc8services4KRPC10Expression7is_nullERN4krpc10ConnectionE10Expression">krpc::services::KRPC::Expression::is_null (C++ function)</a>
 </li>
@@ -25198,10 +25214,10 @@
 </li>
       <li><a href="cpp/api/space-center/parts.html#_CPPv4N4krpc8services11SpaceCenter6Engine6activeEv">krpc::services::SpaceCenter::Engine::active (C++ function)</a>
 </li>
-      <li><a href="cpp/api/space-center/parts.html#_CPPv4N4krpc8services11SpaceCenter6Engine16auto_mode_switchEv">krpc::services::SpaceCenter::Engine::auto_mode_switch (C++ function)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="cpp/api/space-center/parts.html#_CPPv4N4krpc8services11SpaceCenter6Engine16auto_mode_switchEv">krpc::services::SpaceCenter::Engine::auto_mode_switch (C++ function)</a>
+</li>
       <li><a href="cpp/api/space-center/parts.html#_CPPv4N4krpc8services11SpaceCenter6Engine16available_thrustEv">krpc::services::SpaceCenter::Engine::available_thrust (C++ function)</a>
 </li>
       <li><a href="cpp/api/space-center/parts.html#_CPPv4N4krpc8services11SpaceCenter6Engine19available_thrust_atEd">krpc::services::SpaceCenter::Engine::available_thrust_at (C++ function)</a>
@@ -30001,6 +30017,8 @@
       <li><a href="cnano/api/krpc/expressions.html#c.krpc_KRPC_Expression_t.krpc_KRPC_Expression_Intersect">krpc_KRPC_Expression_t.krpc_KRPC_Expression_Intersect (C function)</a>
 </li>
       <li><a href="cnano/api/krpc/expressions.html#c.krpc_KRPC_Expression_t.krpc_KRPC_Expression_Invoke">krpc_KRPC_Expression_t.krpc_KRPC_Expression_Invoke (C function)</a>
+</li>
+      <li><a href="cnano/api/krpc/expressions.html#c.krpc_KRPC_Expression_t.krpc_KRPC_Expression_IsInstance">krpc_KRPC_Expression_t.krpc_KRPC_Expression_IsInstance (C function)</a>
 </li>
       <li><a href="cnano/api/krpc/expressions.html#c.krpc_KRPC_Expression_t.krpc_KRPC_Expression_IsNull">krpc_KRPC_Expression_t.krpc_KRPC_Expression_IsNull (C function)</a>
 </li>

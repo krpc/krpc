@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -1730,13 +1730,13 @@
 <p>Each procedure has a URL, with arguments and results in JSON. You can call it from curl, a web
 page or any language that sends HTTP requests:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://127.0.0.1:50003/space-center/active-vessel
-<span class="c1"># {"value": 1}</span>
+<span class="c1"># {"value": {"id": 1, "class": "SpaceCenter.Vessel"}}</span>
 
 curl<span class="w"> </span>http://127.0.0.1:50003/space-center/vessel/1/name
 <span class="c1"># {"value": "Kerbal X"}</span>
 
 curl<span class="w"> </span>http://127.0.0.1:50003/space-center/vessel/1/control
-<span class="c1"># {"value": 2}</span>
+<span class="c1"># {"value": {"id": 2, "class": "SpaceCenter.Control"}}</span>
 
 curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://127.0.0.1:50003/space-center/control/2/throttle<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"value": 0.5}'</span>
@@ -1744,7 +1744,8 @@ curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span
 
 curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>http://127.0.0.1:50003/space-center/control/2/activate-next-stage
-<span class="c1"># {"value": [3, 4]}</span>
+<span class="c1"># {"value": [{"id": 3, "class": "SpaceCenter.Vessel"},</span>
+<span class="c1">#            {"id": 4, "class": "SpaceCenter.Vessel"}]}</span>
 </pre></div>
 </div>
 <p>Each request is one call. Streams, events and server side functions are not supported over HTTP.</p>
@@ -1910,7 +1911,10 @@ See <a class="reference internal" href="#allowed-origins">Allowed Origins</a>.</
 <td><p>The value’s name, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;stability_assist&quot;</span></code>. A flags enumeration is a list of names.</p></td>
 </tr>
 <tr class="row-even"><td><p>Class</p></td>
-<td><p>The object’s identifier, a number.</p></td>
+<td><p>In a result, an object holding the object’s identifier and the name of its own class, as
+in <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">5,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">&quot;SpaceCenter.Vessel&quot;}</span></code>. An argument is that object, or the
+identifier alone. An object of a derived class is accepted where its base class is
+expected, and a class has a path for each member it inherits.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Structure</p></td>
 <td><p>An object, with a field for each of the structure’s fields.</p></td>

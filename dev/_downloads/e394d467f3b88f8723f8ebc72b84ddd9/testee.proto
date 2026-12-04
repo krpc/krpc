@@ -670,6 +670,8 @@ message Object {
   uint64 handle = 1;
   // The server's id for the object, as the client reports it.
   uint64 id = 2;
+  // In a command with no handle, the class the testee makes the object with. In a reply, the
+  // class the client gave the object.
   string service = 3;
   string name = 4;
 }

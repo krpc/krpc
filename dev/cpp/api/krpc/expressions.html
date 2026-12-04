@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -2378,7 +2378,29 @@ for a 64-bit value.</p>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A tuple or collection is cast element by element.</p>
+<p>A tuple or collection is cast element by element, and each object in it to its own
+class or a base class. A single object cast to a class derived from its class throws
+an exception when the function runs, unless it is an object of that class or of a class
+derived from it.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10Expression11is_instanceERN4krpc10ConnectionE10Expression4Type">
+<span id="_CPPv3N4krpc8services4KRPC10Expression11is_instanceERN4krpc10ConnectionE10Expression4Type"></span><span id="_CPPv2N4krpc8services4KRPC10Expression11is_instanceERN4krpc10ConnectionE10Expression4Type"></span><span id="krpc::services::KRPC::Expression::is_instance__krpc::ConnectionR.Expression.Type"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC10ExpressionE" title="krpc::services::KRPC::Expression"><span class="n"><span class="pre">Expression</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_instance</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">krpc</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../cpp.html#_CPPv4N4krpc10ConnectionE" title="krpc::Connection"><span class="n"><span class="pre">Connection</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">connection</span></span>, <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC10ExpressionE" title="krpc::services::KRPC::Expression"><span class="n"><span class="pre">Expression</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC4TypeE" title="krpc::services::KRPC::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">type</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10Expression11is_instanceERN4krpc10ConnectionE10Expression4Type" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether a value is an object of a class, or of a class derived from it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> – The value.</p></li>
+<li><p><strong>type</strong> – The class.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A null value is not. Throws an exception if the value is not an object, or if no object
+of its class can be an object of the given class.</p>
 </div>
 </dd></dl>
 

@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -648,9 +648,10 @@ bytes.</p>
 <section id="objects">
 <h2>Objects<a class="headerlink" href="#objects" title="Link to this heading">#</a></h2>
 <dl class="simple" id="spec-codec-object">
-<dt><code class="docutils literal notranslate"><span class="pre">codec-object</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An object encodes as its id, as a <code class="docutils literal notranslate"><span class="pre">uint64</span></code>. Every id is an object, including 0, as a
-null is carried by the <code class="docutils literal notranslate"><span class="pre">is_null</span></code> flag or a presence bool. The vectors include an id past
-the range of a <code class="docutils literal notranslate"><span class="pre">uint32</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">codec-object</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>An object encodes as an <code class="docutils literal notranslate"><span class="pre">Object</span></code> message, which holds its id as a <code class="docutils literal notranslate"><span class="pre">uint64</span></code> field 1.
+Every id is an object, including 0, as a null is carried by the <code class="docutils literal notranslate"><span class="pre">is_null</span></code> flag or a
+presence bool. The id 0 encodes as the field, or as an empty message, which leaves it
+out as it holds the default. The vectors include an id past the range of a <code class="docutils literal notranslate"><span class="pre">uint32</span></code>.</p>
 </dd>
 </dl>
 </section>

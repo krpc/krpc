@@ -13,8 +13,9 @@ Communications
 Used to interact with CommNet for a given vessel.
 Obtained by calling :http:get:`/space-center/vessel/(id)/comms`.
 
-A ``Comms`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Comms`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/comms/(id)/can-communicate
@@ -100,8 +101,9 @@ an object takes it as ``(id)``.
 
 Represents a communication link between two nodes in the network.
 
-A ``CommLink`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``CommLink`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/comm-link/(id)/type

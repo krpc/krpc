@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=a5c4661c" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -742,7 +742,7 @@ an altitude of 10 km:</p>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">path</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"/space-center/</span><span class="si">{</span><span class="bp">cls</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">obj</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"/space-center/</span><span class="si">{</span><span class="bp">cls</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">obj</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
 
 
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">path</span><span class="p">(</span><span class="s2">"vessel"</span><span class="p">,</span> <span class="n">call</span><span class="p">(</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"/space-center/active-vessel"</span><span class="p">))</span>

@@ -13,8 +13,9 @@ Dropdown
 A control for choosing one of a list of options, which are shown when it is clicked.
 Added to a :ref:`Canvas <http-UI.Canvas>` or a :ref:`Panel <http-UI.Panel>`.
 
-A ``Dropdown`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Dropdown`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ui/dropdown/(id)/rect-transform

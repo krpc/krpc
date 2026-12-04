@@ -28,8 +28,9 @@ A close approach between an orbit and a target orbit. Obtained by calling
    the present separation, until the orbits bring another one within range.
 
 
-A ``ClosestApproach`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ClosestApproach`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/closest-approach/(id)/ut

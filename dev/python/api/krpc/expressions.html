@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -2489,7 +2489,32 @@ for a 64-bit value.</p>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A tuple or collection is cast element by element.</p>
+<p>A tuple or collection is cast element by element, and each object in it to its own
+class or a base class. A single object cast to a class derived from its class throws
+an exception when the function runs, unless it is an object of that class or of a class
+derived from it.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="KRPC.Expression.is_instance">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.Expression.is_instance" title="Link to this definition">#</a></dt>
+<dd><p>Whether a value is an object of a class, or of a class derived from it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><em>Expression</em></a>) – The value.</p></li>
+<li><p><strong>type</strong> (<a class="reference internal" href="#KRPC.Type" title="KRPC.Type"><em>Type</em></a>) – The class.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A null value is not. Throws an exception if the value is not an object, or if no object
+of its class can be an object of the given class.</p>
 </div>
 </dd></dl>
 

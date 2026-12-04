@@ -18,8 +18,9 @@ A patch of the trajectory, at its position in :http:post:`/trajectories/patches`
    the latest one. Throws an exception if the trajectory has fewer patches.
 
 
-A ``Patch`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Patch`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /trajectories/patch/(id)/position

@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -622,6 +622,9 @@ Penlight methods. A service named as a method of the connection, such as <code c
 field <code class="docutils literal notranslate"><span class="pre">close_</span></code>.</p></li>
 <li><p>A member naming a type this client does not know is skipped, with a warning on standard error, so
 a newer server still connects.</p></li>
+<li><p>Penlight copies the members of a base class into a class when it creates it. The classes exist
+before their members, so once every service is built, <code class="docutils literal notranslate"><span class="pre">derive_classes</span></code> sets the <code class="docutils literal notranslate"><span class="pre">_base</span></code> of
+each class and copies the instance members of its base.</p></li>
 <li><p>A deprecated type or enumeration value is left out of its class table, and <code class="docutils literal notranslate"><span class="pre">__index</span></code> warns and
 returns it. The other members keep a plain table lookup. A structure field is an entry on the
 value, read with no hook, so it gives no warning.</p></li>

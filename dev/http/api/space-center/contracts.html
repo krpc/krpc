@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -1733,8 +1733,9 @@
 <p class="rubric" id="http-spacecenter-contractmanager">ContractManager</p>
 <p>Contracts manager.
 Obtained by calling <a class="reference internal" href="space-center.html#get--space-center-contract-manager" title="GET /space-center/contract-manager"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/contract-manager</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">ContractManager</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">ContractManager</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-contract-manager-(id)-types">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/contract-manager/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/types</span></span><a class="headerlink" href="#get--space-center-contract-manager-(id)-types" title="Link to this definition">#</a></dt>
@@ -1845,8 +1846,9 @@ an object takes it as <code class="docutils literal notranslate"><span class="pr
 
 <p class="rubric" id="http-spacecenter-contract">Contract</p>
 <p>A contract. Can be accessed using <a class="reference internal" href="space-center.html#get--space-center-contract-manager" title="GET /space-center/contract-manager"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/contract-manager</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Contract</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Contract</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-contract-(id)-type">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/contract/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/type</span></span><a class="headerlink" href="#get--space-center-contract-(id)-type" title="Link to this definition">#</a></dt>
@@ -2367,8 +2369,9 @@ Zero if the contract has not finished or KSP did not record a finish time.</p>
 </dl>
 <p class="rubric" id="http-spacecenter-contractparameter">ContractParameter</p>
 <p>A contract parameter. See <a class="reference internal" href="#get--space-center-contract-(id)-parameters" title="GET /space-center/contract/(id)/parameters"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/contract/(id)/parameters</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">ContractParameter</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">ContractParameter</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-contract-parameter-(id)-title">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/contract-parameter/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/title</span></span><a class="headerlink" href="#get--space-center-contract-parameter-(id)-title" title="Link to this definition">#</a></dt>

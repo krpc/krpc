@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -617,6 +617,19 @@ which adds no public member to <code class="docutils literal notranslate"><span 
 in different orders.</p></li>
 </ul>
 </section>
+<section id="class-hierarchies">
+<h2>Class Hierarchies<a class="headerlink" href="#class-hierarchies" title="Link to this heading">#</a></h2>
+<p>A generated class derives from its base class. A class with static methods declares its <code class="docutils literal notranslate"><span class="pre">Bind</span></code>
+and <code class="docutils literal notranslate"><span class="pre">Bound</span></code> with <code class="docutils literal notranslate"><span class="pre">new</span></code> where a base has them too, as C# warns of a member that hides one
+unmarked.</p>
+<p>Each generated class carries <code class="docutils literal notranslate"><span class="pre">[KRPCClass]</span></code>, with its names and its service and class ids. The
+decoder finds the classes by the attribute, in the assemblies that reference <code class="docutils literal notranslate"><span class="pre">KRPC.Client</span></code>, so
+an object is of its own class. A lookup after an assembly loads, or for a pair of ids with no
+class, scans the assemblies loaded since the last scan, so generated code loaded later is found
+too. It records a pair still without a class, and scans again only once another assembly loads.
+With two copies of the generated code loaded, it takes the copy that derives from the declared
+class.</p>
+</section>
 <section id="streams-from-expressions">
 <h2>Streams from Expressions<a class="headerlink" href="#streams-from-expressions" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">AddStream</span></code> takes an expression tree, and reads the procedure from the stub’s <code class="docutils literal notranslate"><span class="pre">RPCAttribute</span></code>:</p>
@@ -802,6 +815,7 @@ bits too</p></td>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generated-stubs-and-target-framework">Generated Stubs and Target Framework</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-hierarchies">Class Hierarchies</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streams-from-expressions">Streams from Expressions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#call-templates">Call Templates</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ownership">Ownership</a><ul class="nav section-nav flex-column">

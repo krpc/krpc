@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -646,9 +646,9 @@ krpc-docgen<span class="w"> </span>python<span class="w"> </span>order.txt<span 
 </div>
 <p>Run <code class="docutils literal notranslate"><span class="pre">krpc-docgen</span></code> once for each language: <code class="docutils literal notranslate"><span class="pre">cnano</span></code>, <code class="docutils literal notranslate"><span class="pre">cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">csharp</span></code>, <code class="docutils literal notranslate"><span class="pre">http</span></code>, <code class="docutils literal notranslate"><span class="pre">java</span></code>,
 <code class="docutils literal notranslate"><span class="pre">js</span></code>, <code class="docutils literal notranslate"><span class="pre">lua</span></code> or <code class="docutils literal notranslate"><span class="pre">python</span></code>. <code class="docutils literal notranslate"><span class="pre">http</span></code> documents the path of each procedure on the
-<a class="reference internal" href="../http.html"><span class="doc">HTTP server</span></a>. Pass the definitions of every service the documentation links to, as
-well as the service’s own. <code class="docutils literal notranslate"><span class="pre">--documented</span></code> writes the full name of each member the pages
-document, to check that none is left out.</p>
+<a class="reference internal" href="../http.html"><span class="doc">HTTP server</span></a>. Pass the definitions of every service the documentation links to or
+takes a base class from, as well as the service’s own. <code class="docutils literal notranslate"><span class="pre">--documented</span></code> writes the full name of
+each member the pages document, to check that none is left out.</p>
 <p>The text of the pages is the service’s <a class="reference internal" href="documentation.html"><span class="doc">documentation</span></a>.
 <code class="docutils literal notranslate"><span class="pre">krpc-servicedefs</span></code> reads it from the XML documentation file beside the assembly. Build the
 assembly with <code class="docutils literal notranslate"><span class="pre">&lt;GenerateDocumentationFile&gt;true&lt;/GenerateDocumentationFile&gt;</span></code> to write that file.</p>

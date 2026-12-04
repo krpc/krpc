@@ -13,8 +13,9 @@ Utilities
 The Utilities window, which holds the autostaging and throttle settings, and deploys
 the solar panels and antennas.
 
-A ``Utilities`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Utilities`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/utilities/(id)/antennas
@@ -76,8 +77,9 @@ Autostaging
 
 The autostaging settings, which the Utilities and Ascent Settings windows show.
 
-A ``Autostaging`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Autostaging`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/autostaging/(id)/enabled
@@ -340,8 +342,9 @@ ThrustLimiter
 
 The throttle limiters, which the Utilities and Ascent Settings windows show.
 
-A ``ThrustLimiter`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ThrustLimiter`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /mech-jeb/thrust-limiter/(id)/differential-throttle
@@ -922,8 +925,9 @@ DeployableController
 
 The controller of one kind of deployable part, such as antennas or solar panels.
 
-A ``DeployableController`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``DeployableController`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /mech-jeb/deployable-controller/(id)/all-retracted

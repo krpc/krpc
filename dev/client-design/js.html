@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -631,6 +631,11 @@ augmentation. <code class="docutils literal notranslate"><span class="pre">Dynam
 <li><p><code class="docutils literal notranslate"><span class="pre">RemoteObject</span></code>, <code class="docutils literal notranslate"><span class="pre">RemoteEnum</span></code> and <code class="docutils literal notranslate"><span class="pre">RemoteStruct</span></code> take the type’s name as a type parameter. A
 property keyed by a symbol that exists in types only holds it, so two classes with the same
 members do not mix.</p></li>
+<li><p>A connection builds each class as a subclass of <code class="docutils literal notranslate"><span class="pre">RemoteObject</span></code>, then links the prototype of
+each class to that of its base. The constructors keep calling <code class="docutils literal notranslate"><span class="pre">RemoteObject</span></code>.</p></li>
+<li><p>The brand of a class maps its own name to <code class="docutils literal notranslate"><span class="pre">boolean</span></code> and each base’s name to <code class="docutils literal notranslate"><span class="pre">true</span></code>, so it is
+a subtype of each base’s brand. <code class="docutils literal notranslate"><span class="pre">DerivedObject</span></code> and <code class="docutils literal notranslate"><span class="pre">DerivedServerObject</span></code> declare a derived
+class, and <code class="docutils literal notranslate"><span class="pre">ClassName</span></code> reads the name back for <code class="docutils literal notranslate"><span class="pre">OnServer</span></code>.</p></li>
 <li><p>A procedure with default arguments has two overloads: the positional one, and the required
 arguments followed by an options object.</p></li>
 </ul>
@@ -645,6 +650,8 @@ program compares:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ObjectCache</span></code> holds one object per id per connection, as a <code class="docutils literal notranslate"><span class="pre">WeakRef</span></code>. A
 <code class="docutils literal notranslate"><span class="pre">FinalizationRegistry</span></code> removes the entry of a collected object. An object then works as a
 <code class="docutils literal notranslate"><span class="pre">Map</span></code> key or a <code class="docutils literal notranslate"><span class="pre">Set</span></code> element.</p></li>
+<li><p>A result of a base class gives the cached object of a derived class. A result of a derived class
+moves the cached object of its base class to the derived class, with <code class="docutils literal notranslate"><span class="pre">Object.setPrototypeOf</span></code>.</p></li>
 <li><p>An <code class="docutils literal notranslate"><span class="pre">Enumeration</span></code> holds one <code class="docutils literal notranslate"><span class="pre">RemoteEnum</span></code> per number. A flags enumeration also holds each
 combination it has made, so combinations compare with <code class="docutils literal notranslate"><span class="pre">===</span></code> too.</p></li>
 <li><p>A structure value is a new object for each result. <code class="docutils literal notranslate"><span class="pre">equals</span></code> compares structures field by field.</p></li>
@@ -896,6 +903,15 @@ ordered collections on the server.</p></li>
 goes unnoticed.</p></li>
 <li><p><strong>State is a property of a captured object</strong> that the function assigns or changes, in place
 of Python’s <code class="docutils literal notranslate"><span class="pre">nonlocal</span></code>, as JavaScript has no access to a closure.</p></li>
+<li><p><strong>An</strong> <code class="docutils literal notranslate"><span class="pre">instanceof</span></code> <strong>test narrows in branches</strong>, conditional expressions and the operands of
+<code class="docutils literal notranslate"><span class="pre">&amp;&amp;</span></code> and <code class="docutils literal notranslate"><span class="pre">||</span></code>, the regions TypeScript narrows in most often. A narrowed read is a checked
+<code class="docutils literal notranslate"><span class="pre">Cast</span></code>. The compiler finds the regions without following the flow of values. So a name the
+region or a local function assigns is not narrowed, and neither is an early exit.</p></li>
+<li><p><strong>A downcast is explicit</strong>, as in TypeScript, through a narrowing test or a cast. The compiler
+reads JavaScript, which TypeScript emits with each <code class="docutils literal notranslate"><span class="pre">as</span></code> erased, so a downcast that TypeScript
+checks with <code class="docutils literal notranslate"><span class="pre">as</span></code> takes a <code class="docutils literal notranslate"><span class="pre">cast</span></code> too.</p></li>
+<li><p><strong>A local function compiles once</strong>, at its first call, so the narrowing at that call does not
+apply to its body.</p></li>
 </ul>
 </section>
 </section>

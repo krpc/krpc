@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -640,15 +640,16 @@ and the server names it in a warning in the log.</p></li>
 <li><p>The type it extends must be a <a class="reference internal" href="attributes.html#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a>. A <a class="reference internal" href="attributes.html#attribute-KRPCStruct" title="attribute: KRPCStruct"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCStruct</span></code></a> is a value
 with a fixed set of fields, and cannot be extended.</p></li>
 <li><p>The name of the member must be a valid <a class="reference internal" href="types.html#service-api-identifiers"><span class="std std-ref">kRPC identifier</span></a>, and must
-not clash with a member the class already has, or with another extension member. The getter and
-the setter of an extension property must be declared in the same class. A member that clashes is
-left out, as <a class="reference internal" href="errors.html#service-api-errors"><span class="std std-ref">Errors and Warnings</span></a> describes.</p></li>
+not clash with a member the class already has, or with another extension member. This includes
+the members of the class’s base classes and derived classes. The getter and the setter of an
+extension property must be declared in the same class. A member that clashes is left out, as
+<a class="reference internal" href="errors.html#service-api-errors"><span class="std std-ref">Errors and Warnings</span></a> describes.</p></li>
 <li><p>The parameter types and return type must be <a class="reference internal" href="types.html#service-api-serializable-types"><span class="std std-ref">types that kRPC can serialize</span></a>, and may name types from any service.</p></li>
 </ul>
 <p>Deprecation and the <code class="docutils literal notranslate"><span class="pre">Nullable</span></code> parameter of the attribute work as they do for a member declared
 in the class. A setter’s value is an ordinary parameter, so mark it nullable with
-<a class="reference internal" href="attributes.html#attribute-KRPCNullable" title="attribute: KRPCNullable"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCNullable</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">GameScene</span></code> parameter defaults to the game scenes of the class
-being extended.</p>
+<a class="reference internal" href="attributes.html#attribute-KRPCNullable" title="attribute: KRPCNullable"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCNullable</span></code></a>. The game scenes and required mods of an extension member are found as
+<a class="reference internal" href="attributes.html#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a> describes.</p>
 <section id="exposing-a-part-module-as-a-class">
 <h2>Exposing a Part Module as a Class<a class="headerlink" href="#exposing-a-part-module-as-a-class" title="Link to this heading">#</a></h2>
 <p>A mod that adds a <code class="docutils literal notranslate"><span class="pre">PartModule</span></code> to a part can expose it as a class of its own, in place of the

@@ -486,6 +486,11 @@ Operators
 
 * Operators, conditional expressions, casts and indexing compile to the matching expression
   operators.
+* An object passes where its base class is expected. ``obj is Circle`` tests an object's class on
+  the server, and ``(Circle)shape`` casts it to a class derived from its class, which fails when
+  the function runs if the object is not of that class. ``shape as Circle`` gives ``null`` for an
+  object of another class. The server tests a captured object too. ``is`` of a class unrelated to
+  the object's type throws a ``CompilationException``.
 * ``&&`` and ``||`` short-circuit on the server. ``&`` and ``|`` evaluate both operands.
 
 A function combines and tests the values of a :ref:`flags enumeration <csharp-client-flags>`
