@@ -864,6 +864,11 @@ Part
 
    
 
+      .. note::
+
+         A module that a service exposes as a class of its own, such as ``ScanSat.Scanner``,
+         is returned as that class.
+
    .. function:: std::optional<Antenna> antenna()
 
       An :func:`Part::antenna` if the part is an antenna, otherwise ``NULL``.

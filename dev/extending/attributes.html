@@ -818,6 +818,9 @@ class that is not a <a class="reference internal" href="#attribute-KRPCClass" ti
 through the base class. <code class="docutils literal notranslate"><span class="pre">Describe</span></code> varies by class through <code class="docutils literal notranslate"><span class="pre">Kind</span></code>, which is not exposed. A
 static method cannot share its name with a static method of a base class. An extension member
 of a base class cannot share its name with a member of a derived class.</p>
+<p><code class="docutils literal notranslate"><span class="pre">KRPC.Utils.Equatable</span></code> objects are equal only when they have the same runtime class. An
+object of a derived class and one of its base class for the same game object are then separate
+objects in the clients.</p>
 </dd></dl>
 
 <dl class="cs attribute">

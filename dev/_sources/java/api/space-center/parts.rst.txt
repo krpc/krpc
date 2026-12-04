@@ -940,6 +940,11 @@ Part
 
    
 
+      .. note::
+
+         A module that a service exposes as a class of its own, such as ``ScanSat.Scanner``,
+         is returned as that class.
+
    .. method:: Antenna getAntenna()
 
 

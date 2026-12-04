@@ -818,6 +818,11 @@ Part
 
       :Attribute: Read-only, cannot be set
 
+      .. note::
+
+         A module that a service exposes as a class of its own, such as ``ScanSat.Scanner``,
+         is returned as that class.
+
    .. attribute:: antenna: SpaceCenter.Antenna | nil
 
       An :attr:`SpaceCenter.Part.antenna` if the part is an antenna, otherwise ``nil``.

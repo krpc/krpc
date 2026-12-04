@@ -1048,6 +1048,11 @@ Part
       :rtype: ``Array`` of :class:`SpaceCenter.Module`
    
 
+      .. note::
+
+         A module that a service exposes as a class of its own, such as ``ScanSat.Scanner``,
+         is returned as that class.
+
    .. method:: getAntenna()
 
       An :meth:`SpaceCenter.Part.getAntenna` if the part is an antenna, otherwise ``null``.

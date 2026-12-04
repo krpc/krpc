@@ -162,6 +162,7 @@ Server
   * :breaking:`Breaking` Move to protocol version 3, which a client of an earlier version fails to connect with (:issue:`1459`)
   * Send each object as an ``Object`` message, which names the object's own class when it is not the declared class (:issue:`1459`)
 
+* ``KRPC.Utils.Equatable`` objects of different runtime types are never equal (:issue:`1460`)
 
 
 SpaceCenter service
@@ -185,6 +186,7 @@ SpaceCenter service
   * Restyle the info window to match the server windows (:issue:`1456`)
   * Show the game's pause menu, settings and dialogs in front of the info window (:issue:`1456`)
 
+* Add the base classes ``Module<T>`` and ``NamedModule<TNames>`` for a mod's part module classes, which ``Part.modules`` returns (:issue:`1460`)
 * Crew
 
   * Make ``CrewMember.EVA`` throw at once with the reason when the game fails to spawn the kerbal

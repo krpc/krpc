@@ -1498,6 +1498,11 @@ object takes the identifier as ``(id)``.
 
    The modules for this part.
 
+   .. note::
+
+      A module that a service exposes as a class of its own, such as ``ScanSat.Scanner``,
+      is returned as that class.
+
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
