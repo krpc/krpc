@@ -17,6 +17,8 @@ Toggle
       :type:`krpc_UI_ToggleGroup_t` and they become radio buttons, as only one toggle in a
       group can be checked at a time.
 
+   | Base class: :type:`krpc_UI_InputControl_t`
+
    .. macro:: KRPC_CLASS_UI_TOGGLE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -25,11 +27,15 @@ Toggle
 
       The rect transform for the UI object.
 
+      Inherited from :func:`krpc_UI_Object_RectTransform`.
+
    
 
    .. function:: krpc_error_t krpc_UI_Toggle_LayoutElement(krpc_connection_t connection, krpc_UI_LayoutElement_t * returnValue, krpc_UI_Toggle_t instance)
 
       How much space the UI object asks a layout for.
+
+      Inherited from :func:`krpc_UI_Object_LayoutElement`.
 
    
 
@@ -42,6 +48,8 @@ Toggle
    .. function:: krpc_error_t krpc_UI_Toggle_set_Visible(krpc_connection_t connection, krpc_UI_Toggle_t instance, bool value)
 
       Whether the UI object is visible.
+
+      Inherited from :func:`krpc_UI_Object_Visible`.
 
    
 
@@ -86,20 +94,24 @@ Toggle
    .. function:: krpc_error_t krpc_UI_Toggle_Changed(krpc_connection_t connection, bool * returnValue, krpc_UI_Toggle_t instance)
    .. function:: krpc_error_t krpc_UI_Toggle_set_Changed(krpc_connection_t connection, krpc_UI_Toggle_t instance, bool value)
 
-      Whether the toggle has been changed.
+      Whether the user has changed the control's value.
+
+      Inherited from :func:`krpc_UI_InputControl_Changed`.
 
    
 
       .. note::
 
-         This property is set to true when the user changes the toggle, and not when a
-         client checks or unchecks it.
+         This property is set to true when the user changes the value, and not when a
+         client sets it.
          A client script should reset the property to false in order to detect subsequent changes.
 
    .. function:: krpc_error_t krpc_UI_Toggle_Interactable(krpc_connection_t connection, bool * returnValue, krpc_UI_Toggle_t instance)
    .. function:: krpc_error_t krpc_UI_Toggle_set_Interactable(krpc_connection_t connection, krpc_UI_Toggle_t instance, bool value)
 
       Whether the control responds to the user.
+
+      Inherited from :func:`krpc_UI_Control_Interactable`.
 
    
 
@@ -113,6 +125,8 @@ Toggle
 
       The color the control is tinted with. White, the default, leaves the control drawn
       as the skin has it.
+
+      Inherited from :func:`krpc_UI_Control_Color`.
 
    
 
@@ -131,8 +145,12 @@ Toggle
       A short piece of text shown beside the pointer while it rests on the
       control. Empty, the default, shows nothing.
 
+      Inherited from :func:`krpc_UI_Control_Tooltip`.
+
    
 
    .. function:: krpc_error_t krpc_UI_Toggle_Remove(krpc_connection_t connection, krpc_UI_Toggle_t instance)
 
       Remove the UI object.
+
+      Inherited from :func:`krpc_UI_Object_Remove`.

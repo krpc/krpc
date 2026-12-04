@@ -11,6 +11,15 @@ Point
    A point, drawn as a dot that keeps its size on screen. Created using
    :func:`add_point`.
 
+   | Base class: :class:`SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`SphereShape`: :func:`reference_frame <SphereShape::reference_frame>`, :func:`set_reference_frame <SphereShape::set_reference_frame>`
+      * From :class:`Drawable`: :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`material <Drawable::material>`, :func:`set_material <Drawable::set_material>`, :func:`remove <Drawable::remove>`
+
    .. function:: std::tuple<double, double, double> position()
    .. function:: void set_position(std::tuple<double, double, double> value)
 
@@ -18,45 +27,9 @@ Point
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
-   .. function:: SpaceCenter::ReferenceFrame reference_frame()
-   .. function:: void set_reference_frame(SpaceCenter::ReferenceFrame value)
-
-      Reference frame for the positions of the object.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the object is visible.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. function:: StdLib::ColorRGB color()
-   .. function:: void set_color(StdLib::ColorRGB value)
-
-      The color of the object.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
    .. function:: float size()
    .. function:: void set_size(float value)
 
       Diameter of the point, in pixels.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. function:: std::string material()
-   .. function:: void set_material(std::string value)
-
-      Material used to render the object.
-      Creates the material from a shader with the given name.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. function:: void remove()
-
-      Remove the object.
-
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

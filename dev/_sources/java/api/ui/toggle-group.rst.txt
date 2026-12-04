@@ -18,39 +18,13 @@ Toggle Group
       grouped independently of how they are laid out. A column of radio buttons in a grid
       of them is one group, even though each row is laid out separately.
 
-   .. method:: RectTransform getRectTransform()
+   | Base class: :type:`Object`
 
+   .. container:: inherited-members
 
-      The rect transform for the UI object.
+      .. rubric:: Inherited Members
 
-   
-
-   .. method:: LayoutElement getLayoutElement()
-
-
-      How much space the UI object asks a layout for.
-
-   
-
-      .. note::
-
-         Only has an effect when the object is in a panel that has a layout. A canvas is
-         not inside a layout and does not have one.
-
-   .. method:: boolean getVisible()
-
-   .. method:: void setVisible(boolean value)
-
-      Whether the UI object is visible.
-
-   
-
-      .. note::
-
-         This is the object's own setting, which is what it was last set to. An object is
-         only drawn when everything it is inside is visible as well, so an interface can
-         be built with its parts visible, inside a panel that is not, and shown all at
-         once by making that panel visible.
+      * From :type:`Object`: :meth:`getRectTransform <Object.getRectTransform()>`, :meth:`getLayoutElement <Object.getLayoutElement()>`, :meth:`getVisible <Object.getVisible()>`, :meth:`setVisible <Object.setVisible(boolean)>`, :meth:`remove <Object.remove()>`
 
    .. method:: Toggle getSelected()
 
@@ -73,7 +47,3 @@ Toggle Group
          check a different one. It does not stop a client setting
          :meth:`Toggle.getChecked()`, which is obeyed either way.
          A group starts out with no toggle checked either way.
-
-   .. method:: void remove()
-
-      Remove the UI object.

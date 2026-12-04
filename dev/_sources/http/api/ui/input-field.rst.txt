@@ -13,6 +13,8 @@ InputField
 An input field.
 Added to a :ref:`Canvas <http-UI.Canvas>` or a :ref:`Panel <http-UI.Panel>`.
 
+| Base class: :ref:`InputControl <http-UI.InputControl>`
+
 A ``InputField`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -21,6 +23,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /ui/input-field/(id)/rect-transform
 
    The rect transform for the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
 
    :param id: The identifier of the :ref:`InputField <http-UI.InputField>` object.
@@ -33,6 +37,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /ui/input-field/(id)/layout-element
 
    How much space the UI object asks a layout for.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
    .. note::
 
@@ -51,6 +57,8 @@ object takes the identifier as ``(id)``.
 
    Whether the UI object is visible.
 
+   Inherited from :ref:`Object <http-UI.Object>`.
+
    .. note::
 
       This is the object's own setting, which is what it was last set to. An object is
@@ -66,6 +74,8 @@ object takes the identifier as ``(id)``.
 .. http:put:: /ui/input-field/(id)/visible
 
    Whether the UI object is visible.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
    .. note::
 
@@ -226,12 +236,14 @@ object takes the identifier as ``(id)``.
 
 .. http:get:: /ui/input-field/(id)/changed
 
-   Whether the input field has been changed.
+   Whether the user has changed the control's value.
+
+   Inherited from :ref:`InputControl <http-UI.InputControl>`.
 
    .. note::
 
-      This property is set to true when the user modifies the value of the input field,
-      and not when a client sets it.
+      This property is set to true when the user changes the value, and not when a
+      client sets it.
       A client script should reset the property to false in order to detect subsequent changes.
 
 
@@ -241,12 +253,14 @@ object takes the identifier as ``(id)``.
 
 .. http:put:: /ui/input-field/(id)/changed
 
-   Whether the input field has been changed.
+   Whether the user has changed the control's value.
+
+   Inherited from :ref:`InputControl <http-UI.InputControl>`.
 
    .. note::
 
-      This property is set to true when the user modifies the value of the input field,
-      and not when a client sets it.
+      This property is set to true when the user changes the value, and not when a
+      client sets it.
       A client script should reset the property to false in order to detect subsequent changes.
 
 
@@ -261,6 +275,8 @@ object takes the identifier as ``(id)``.
 
    Whether the control responds to the user.
 
+   Inherited from :ref:`Control <http-UI.Control>`.
+
    .. note::
 
       A control that is not interactable is drawn grayed out and ignores the user,
@@ -274,6 +290,8 @@ object takes the identifier as ``(id)``.
 .. http:put:: /ui/input-field/(id)/interactable
 
    Whether the control responds to the user.
+
+   Inherited from :ref:`Control <http-UI.Control>`.
 
    .. note::
 
@@ -293,6 +311,8 @@ object takes the identifier as ``(id)``.
    The color the control is tinted with. White, the default, leaves the control drawn
    as the skin has it.
 
+   Inherited from :ref:`Control <http-UI.Control>`.
+
    .. note::
 
       The tint multiplies the sprite the control is drawn with, in every state, so
@@ -311,6 +331,8 @@ object takes the identifier as ``(id)``.
 
    The color the control is tinted with. White, the default, leaves the control drawn
    as the skin has it.
+
+   Inherited from :ref:`Control <http-UI.Control>`.
 
    .. note::
 
@@ -334,6 +356,8 @@ object takes the identifier as ``(id)``.
    A short piece of text shown beside the pointer while it rests on the
    control. Empty, the default, shows nothing.
 
+   Inherited from :ref:`Control <http-UI.Control>`.
+
 
    :param id: The identifier of the :ref:`InputField <http-UI.InputField>` object.
 
@@ -343,6 +367,8 @@ object takes the identifier as ``(id)``.
 
    A short piece of text shown beside the pointer while it rests on the
    control. Empty, the default, shows nothing.
+
+   Inherited from :ref:`Control <http-UI.Control>`.
 
 
    :param id: The identifier of the :ref:`InputField <http-UI.InputField>` object.
@@ -355,6 +381,8 @@ object takes the identifier as ``(id)``.
 .. http:post:: /ui/input-field/(id)/remove
 
    Remove the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
 
    :param id: The identifier of the :ref:`InputField <http-UI.InputField>` object.

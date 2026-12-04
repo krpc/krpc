@@ -10,12 +10,13 @@ RendezvousAutopilot
 
    The rendezvous autopilot, which brings the vessel close to the target vessel.
 
-   .. function:: bool enabled()
-   .. function:: void set_enabled(bool value)
+   | Base class: :class:`ComputerModule`
 
-      Whether the module is enabled.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`ComputerModule`: :func:`enabled <ComputerModule::enabled>`, :func:`set_enabled <ComputerModule::set_enabled>`
 
    .. function:: std::string status()
 

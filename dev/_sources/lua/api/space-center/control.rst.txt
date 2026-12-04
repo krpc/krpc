@@ -149,7 +149,7 @@ Control
       Returns whether all landing legs on the vessel are deployed,
       and sets the deployment state of all landing legs.
       Does not include wheels (for example landing gear).
-      See :attr:`SpaceCenter.Leg.deployed`.
+      See :attr:`SpaceCenter.DeployablePart.deployed`.
 
       :Attribute: Can be read or written
 
@@ -158,7 +158,7 @@ Control
       Returns whether all wheels on the vessel are deployed,
       and sets the deployment state of all wheels.
       Does not include landing legs.
-      See :attr:`SpaceCenter.Wheel.deployed`.
+      See :attr:`SpaceCenter.DeployablePart.deployed`.
 
       :Attribute: Can be read or written
 
@@ -183,7 +183,7 @@ Control
 
       Returns whether all antennas on the vessel are deployed,
       and sets the deployment state of all antennas.
-      See :attr:`SpaceCenter.Antenna.deployed`.
+      See :attr:`SpaceCenter.DeployablePart.deployed`.
 
       :Attribute: Can be read or written
 
@@ -216,7 +216,7 @@ Control
 
       Returns whether all radiators on the vessel are deployed,
       and sets the deployment state of all radiators.
-      See :attr:`SpaceCenter.Radiator.deployed`.
+      See :attr:`SpaceCenter.DeployablePart.deployed`.
 
       :Attribute: Can be read or written
 
@@ -240,7 +240,7 @@ Control
 
       Returns whether all solar panels on the vessel are deployed,
       and sets the deployment state of all solar panels.
-      See :attr:`SpaceCenter.SolarPanel.deployed`.
+      See :attr:`SpaceCenter.DeployablePart.deployed`.
 
       :Attribute: Can be read or written
 

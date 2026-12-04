@@ -195,8 +195,7 @@ This service provides the scan data, scanners and maps of
 
     * **part** -- The part.
 
-   :Game Scenes: Flight
-
+   
 
 
 

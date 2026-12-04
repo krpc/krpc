@@ -153,7 +153,7 @@ Control
       Returns whether all landing legs on the vessel are deployed,
       and sets the deployment state of all landing legs.
       Does not include wheels (for example landing gear).
-      See :prop:`Leg.Deployed`.
+      See :prop:`DeployablePart.Deployed`.
 
       :Game Scenes: Flight
 
@@ -162,7 +162,7 @@ Control
       Returns whether all wheels on the vessel are deployed,
       and sets the deployment state of all wheels.
       Does not include landing legs.
-      See :prop:`Wheel.Deployed`.
+      See :prop:`DeployablePart.Deployed`.
 
       :Game Scenes: Flight
 
@@ -188,7 +188,7 @@ Control
 
       Returns whether all antennas on the vessel are deployed,
       and sets the deployment state of all antennas.
-      See :prop:`Antenna.Deployed`.
+      See :prop:`DeployablePart.Deployed`.
 
       :Game Scenes: Flight
 
@@ -221,7 +221,7 @@ Control
 
       Returns whether all radiators on the vessel are deployed,
       and sets the deployment state of all radiators.
-      See :prop:`Radiator.Deployed`.
+      See :prop:`DeployablePart.Deployed`.
 
       :Game Scenes: Flight
 
@@ -245,7 +245,7 @@ Control
 
       Returns whether all solar panels on the vessel are deployed,
       and sets the deployment state of all solar panels.
-      See :prop:`SolarPanel.Deployed`.
+      See :prop:`DeployablePart.Deployed`.
 
       :Game Scenes: Flight
 

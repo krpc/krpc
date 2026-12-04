@@ -1,0 +1,32 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: Drawing
+   :no-index:
+
+FramedPath
+==========
+
+
+.. class:: FramedPath
+
+   The base class of arcs, circles, lines, polygons and polylines, whose points are positions
+   in a reference frame.
+
+   | Base class: :class:`Drawing.Path`
+   | Derived classes: :class:`Drawing.Arc`, :class:`Drawing.Circle`, :class:`Drawing.Line`, :class:`Drawing.Polygon`, :class:`Drawing.Polyline`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.Path`: :meth:`getColors <Drawing.Path.getColors>`, :meth:`setColors <Drawing.Path.setColors>`, :meth:`getThickness <Drawing.Path.getThickness>`, :meth:`setThickness <Drawing.Path.setThickness>`, :meth:`getStartArrow <Drawing.Path.getStartArrow>`, :meth:`setStartArrow <Drawing.Path.setStartArrow>`, :meth:`getEndArrow <Drawing.Path.getEndArrow>`, :meth:`setEndArrow <Drawing.Path.setEndArrow>`, :meth:`getArrowSize <Drawing.Path.getArrowSize>`, :meth:`setArrowSize <Drawing.Path.setArrowSize>`, :meth:`getDashed <Drawing.Path.getDashed>`, :meth:`setDashed <Drawing.Path.setDashed>`, :meth:`getLabel <Drawing.Path.getLabel>`, :meth:`setLabel <Drawing.Path.setLabel>`
+      * From :class:`Drawing.Drawable`: :meth:`getVisible <Drawing.Drawable.getVisible>`, :meth:`setVisible <Drawing.Drawable.setVisible>`, :meth:`getColor <Drawing.Drawable.getColor>`, :meth:`setColor <Drawing.Drawable.setColor>`, :meth:`getMaterial <Drawing.Drawable.getMaterial>`, :meth:`setMaterial <Drawing.Drawable.setMaterial>`, :meth:`remove <Drawing.Drawable.remove>`
+
+   .. method:: getReferenceFrame()
+               setReferenceFrame(value)
+
+      The reference frame for the positions of the object.
+
+      :Property: Can be read or written
+      :rtype: :class:`SpaceCenter.ReferenceFrame`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

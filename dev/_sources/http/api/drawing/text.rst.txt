@@ -12,6 +12,8 @@ Text
 
 Text. Created using :http:post:`/drawing/add-text`.
 
+| Base class: :ref:`Drawable <http-Drawing.Drawable>`
+
 A ``Text`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -105,6 +107,8 @@ object takes the identifier as ``(id)``.
 
    Whether the object is visible.
 
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Text <http-Drawing.Text>` object.
 
@@ -113,6 +117,8 @@ object takes the identifier as ``(id)``.
 .. http:put:: /drawing/text/(id)/visible
 
    Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Text <http-Drawing.Text>` object.
@@ -125,6 +131,8 @@ object takes the identifier as ``(id)``.
 .. http:post:: /drawing/text/(id)/remove
 
    Remove the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Text <http-Drawing.Text>` object.
@@ -252,7 +260,13 @@ object takes the identifier as ``(id)``.
 
 .. http:get:: /drawing/text/(id)/color
 
-   Set the color
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+   .. note::
+
+      For a path drawn with more than one color, this is the color at its start.
 
 
    :param id: The identifier of the :ref:`Text <http-Drawing.Text>` object.
@@ -261,7 +275,13 @@ object takes the identifier as ``(id)``.
 
 .. http:put:: /drawing/text/(id)/color
 
-   Set the color
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+   .. note::
+
+      For a path drawn with more than one color, this is the color at its start.
 
 
    :param id: The identifier of the :ref:`Text <http-Drawing.Text>` object.
@@ -273,8 +293,12 @@ object takes the identifier as ``(id)``.
 
 .. http:get:: /drawing/text/(id)/material
 
-   Material used to render the object.
+   The material used to render the object.
    Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Text <http-Drawing.Text>` object.
@@ -283,8 +307,12 @@ object takes the identifier as ``(id)``.
 
 .. http:put:: /drawing/text/(id)/material
 
-   Material used to render the object.
+   The material used to render the object.
    Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Text <http-Drawing.Text>` object.

@@ -341,7 +341,7 @@ object takes the identifier as ``(id)``.
    Returns whether all landing legs on the vessel are deployed,
    and sets the deployment state of all landing legs.
    Does not include wheels (for example landing gear).
-   See :http:get:`/space-center/leg/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -353,7 +353,7 @@ object takes the identifier as ``(id)``.
    Returns whether all landing legs on the vessel are deployed,
    and sets the deployment state of all landing legs.
    Does not include wheels (for example landing gear).
-   See :http:get:`/space-center/leg/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -368,7 +368,7 @@ object takes the identifier as ``(id)``.
    Returns whether all wheels on the vessel are deployed,
    and sets the deployment state of all wheels.
    Does not include landing legs.
-   See :http:get:`/space-center/wheel/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -380,7 +380,7 @@ object takes the identifier as ``(id)``.
    Returns whether all wheels on the vessel are deployed,
    and sets the deployment state of all wheels.
    Does not include landing legs.
-   See :http:get:`/space-center/wheel/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -446,7 +446,7 @@ object takes the identifier as ``(id)``.
 
    Returns whether all antennas on the vessel are deployed,
    and sets the deployment state of all antennas.
-   See :http:get:`/space-center/antenna/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -457,7 +457,7 @@ object takes the identifier as ``(id)``.
 
    Returns whether all antennas on the vessel are deployed,
    and sets the deployment state of all antennas.
-   See :http:get:`/space-center/antenna/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -548,7 +548,7 @@ object takes the identifier as ``(id)``.
 
    Returns whether all radiators on the vessel are deployed,
    and sets the deployment state of all radiators.
-   See :http:get:`/space-center/radiator/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -559,7 +559,7 @@ object takes the identifier as ``(id)``.
 
    Returns whether all radiators on the vessel are deployed,
    and sets the deployment state of all radiators.
-   See :http:get:`/space-center/radiator/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -623,7 +623,7 @@ object takes the identifier as ``(id)``.
 
    Returns whether all solar panels on the vessel are deployed,
    and sets the deployment state of all solar panels.
-   See :http:get:`/space-center/solar-panel/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -634,7 +634,7 @@ object takes the identifier as ``(id)``.
 
    Returns whether all solar panels on the vessel are deployed,
    and sets the deployment state of all solar panels.
-   See :http:get:`/space-center/solar-panel/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.

@@ -11,6 +11,8 @@ MapMarker
    A marker drawn in the map view, with one of the game's own map icons. Created using
    :func:`krpc_Drawing_AddMapMarker`.
 
+   | Base class: :type:`krpc_Drawing_Marker_t`
+
    .. macro:: KRPC_CLASS_DRAWING_MAPMARKER
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -25,14 +27,18 @@ MapMarker
    .. function:: krpc_error_t krpc_Drawing_MapMarker_ReferenceFrame(krpc_connection_t connection, krpc_SpaceCenter_ReferenceFrame_t * returnValue, krpc_Drawing_MapMarker_t instance)
    .. function:: krpc_error_t krpc_Drawing_MapMarker_set_ReferenceFrame(krpc_connection_t connection, krpc_Drawing_MapMarker_t instance, krpc_SpaceCenter_ReferenceFrame_t value)
 
-      Reference frame that the position of the marker is in.
+      The reference frame that the position or direction of the marker is in.
+
+      Inherited from :func:`krpc_Drawing_Marker_ReferenceFrame`.
 
       :Game Scenes: Flight, Tracking Station
 
    .. function:: krpc_error_t krpc_Drawing_MapMarker_Visible(krpc_connection_t connection, bool * returnValue, krpc_Drawing_MapMarker_t instance)
    .. function:: krpc_error_t krpc_Drawing_MapMarker_set_Visible(krpc_connection_t connection, krpc_Drawing_MapMarker_t instance, bool value)
 
-      Whether the marker is visible.
+      Whether the object is visible.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Visible`.
 
       :Game Scenes: Flight, Tracking Station
 
@@ -49,6 +55,8 @@ MapMarker
       The image that the marker is drawn with in place of its icon, or null to draw the
       icon.
 
+      Inherited from :func:`krpc_Drawing_Marker_Image`.
+
       :Game Scenes: Flight, Tracking Station
 
    .. function:: krpc_error_t krpc_Drawing_MapMarker_Caption(krpc_connection_t connection, char * * returnValue, krpc_Drawing_MapMarker_t instance)
@@ -61,13 +69,34 @@ MapMarker
    .. function:: krpc_error_t krpc_Drawing_MapMarker_Color(krpc_connection_t connection, krpc_StdLib_ColorRGB_t * returnValue, krpc_Drawing_MapMarker_t instance)
    .. function:: krpc_error_t krpc_Drawing_MapMarker_set_Color(krpc_connection_t connection, krpc_Drawing_MapMarker_t instance, const krpc_StdLib_ColorRGB_t * value)
 
-      The color of the marker.
+      The color of the object.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Color`.
+
+      :Game Scenes: Flight, Tracking Station
+
+
+      .. note::
+
+         For a path drawn with more than one color, this is the color at its start.
+
+   .. function:: krpc_error_t krpc_Drawing_MapMarker_Material(krpc_connection_t connection, char * * returnValue, krpc_Drawing_MapMarker_t instance)
+   .. function:: krpc_error_t krpc_Drawing_MapMarker_set_Material(krpc_connection_t connection, krpc_Drawing_MapMarker_t instance, const char * value)
+
+      The material used to render the object.
+      Creates the material from a shader with the given name.
+      Throws an exception if the object is a marker, which the game draws with its own
+      material.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Material`.
 
       :Game Scenes: Flight, Tracking Station
 
    .. function:: krpc_error_t krpc_Drawing_MapMarker_Remove(krpc_connection_t connection, krpc_Drawing_MapMarker_t instance)
 
-      Remove the marker.
+      Remove the object.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Remove`.
 
 
       :Game Scenes: Flight, Tracking Station

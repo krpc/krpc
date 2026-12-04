@@ -21,6 +21,8 @@ Added to a :ref:`Canvas <http-UI.Canvas>` or a :ref:`Panel <http-UI.Panel>`.
    of them is one group, even though each row is laid out separately.
 
 
+| Base class: :ref:`Object <http-UI.Object>`
+
 A ``ToggleGroup`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -29,6 +31,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /ui/toggle-group/(id)/rect-transform
 
    The rect transform for the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
 
    :param id: The identifier of the :ref:`ToggleGroup <http-UI.ToggleGroup>` object.
@@ -41,6 +45,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /ui/toggle-group/(id)/layout-element
 
    How much space the UI object asks a layout for.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
    .. note::
 
@@ -59,6 +65,8 @@ object takes the identifier as ``(id)``.
 
    Whether the UI object is visible.
 
+   Inherited from :ref:`Object <http-UI.Object>`.
+
    .. note::
 
       This is the object's own setting, which is what it was last set to. An object is
@@ -74,6 +82,8 @@ object takes the identifier as ``(id)``.
 .. http:put:: /ui/toggle-group/(id)/visible
 
    Whether the UI object is visible.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
    .. note::
 
@@ -140,6 +150,8 @@ object takes the identifier as ``(id)``.
 .. http:post:: /ui/toggle-group/(id)/remove
 
    Remove the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
 
    :param id: The identifier of the :ref:`ToggleGroup <http-UI.ToggleGroup>` object.

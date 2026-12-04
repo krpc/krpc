@@ -11,6 +11,8 @@ Slider
    A control for choosing a number by dragging a handle along a track.
    Added to a :type:`krpc_UI_Canvas_t` or a :type:`krpc_UI_Panel_t`.
 
+   | Base class: :type:`krpc_UI_InputControl_t`
+
    .. macro:: KRPC_CLASS_UI_SLIDER
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -19,11 +21,15 @@ Slider
 
       The rect transform for the UI object.
 
+      Inherited from :func:`krpc_UI_Object_RectTransform`.
+
    
 
    .. function:: krpc_error_t krpc_UI_Slider_LayoutElement(krpc_connection_t connection, krpc_UI_LayoutElement_t * returnValue, krpc_UI_Slider_t instance)
 
       How much space the UI object asks a layout for.
+
+      Inherited from :func:`krpc_UI_Object_LayoutElement`.
 
    
 
@@ -36,6 +42,8 @@ Slider
    .. function:: krpc_error_t krpc_UI_Slider_set_Visible(krpc_connection_t connection, krpc_UI_Slider_t instance, bool value)
 
       Whether the UI object is visible.
+
+      Inherited from :func:`krpc_UI_Object_Visible`.
 
    
 
@@ -73,20 +81,24 @@ Slider
    .. function:: krpc_error_t krpc_UI_Slider_Changed(krpc_connection_t connection, bool * returnValue, krpc_UI_Slider_t instance)
    .. function:: krpc_error_t krpc_UI_Slider_set_Changed(krpc_connection_t connection, krpc_UI_Slider_t instance, bool value)
 
-      Whether the slider has been changed.
+      Whether the user has changed the control's value.
+
+      Inherited from :func:`krpc_UI_InputControl_Changed`.
 
    
 
       .. note::
 
-         This property is set to true when the user moves the slider, and not when a
-         client sets its value.
+         This property is set to true when the user changes the value, and not when a
+         client sets it.
          A client script should reset the property to false in order to detect subsequent changes.
 
    .. function:: krpc_error_t krpc_UI_Slider_Interactable(krpc_connection_t connection, bool * returnValue, krpc_UI_Slider_t instance)
    .. function:: krpc_error_t krpc_UI_Slider_set_Interactable(krpc_connection_t connection, krpc_UI_Slider_t instance, bool value)
 
       Whether the control responds to the user.
+
+      Inherited from :func:`krpc_UI_Control_Interactable`.
 
    
 
@@ -100,6 +112,8 @@ Slider
 
       The color the control is tinted with. White, the default, leaves the control drawn
       as the skin has it.
+
+      Inherited from :func:`krpc_UI_Control_Color`.
 
    
 
@@ -118,8 +132,12 @@ Slider
       A short piece of text shown beside the pointer while it rests on the
       control. Empty, the default, shows nothing.
 
+      Inherited from :func:`krpc_UI_Control_Tooltip`.
+
    
 
    .. function:: krpc_error_t krpc_UI_Slider_Remove(krpc_connection_t connection, krpc_UI_Slider_t instance)
 
       Remove the UI object.
+
+      Inherited from :func:`krpc_UI_Object_Remove`.

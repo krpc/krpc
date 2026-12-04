@@ -1,0 +1,30 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: Drawing
+   :no-index:
+
+SphereShape
+===========
+
+
+.. class:: SphereShape
+
+   The base class of points and spheres, drawn at a position in a reference frame.
+
+   | Base class: :class:`Drawing.Drawable`
+   | Derived classes: :class:`Drawing.Point`, :class:`Drawing.Sphere`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.Drawable`: :meth:`getVisible <Drawing.Drawable.getVisible>`, :meth:`setVisible <Drawing.Drawable.setVisible>`, :meth:`getColor <Drawing.Drawable.getColor>`, :meth:`setColor <Drawing.Drawable.setColor>`, :meth:`getMaterial <Drawing.Drawable.getMaterial>`, :meth:`setMaterial <Drawing.Drawable.setMaterial>`, :meth:`remove <Drawing.Drawable.remove>`
+
+   .. method:: getReferenceFrame()
+               setReferenceFrame(value)
+
+      The reference frame for the positions of the object.
+
+      :Property: Can be read or written
+      :rtype: :class:`SpaceCenter.ReferenceFrame`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

@@ -1727,6 +1727,8 @@ Module
    For example, an engine has a "ModuleEngines" part module that contains all the
    functionality of an engine.
 
+   | Derived classes: :class:`DockingCamera.Camera`, :class:`RemoteTech.Antenna`, :class:`ScanSat.Scanner`
+
    .. method:: getName()
 
       Name of the PartModule. For example, "ModuleEngines".
@@ -2175,44 +2177,13 @@ Antenna
 
    An antenna. Obtained by calling :meth:`SpaceCenter.Part.getAntenna`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.DeployablePart`
 
-      The part object for this antenna.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. method:: getState()
-
-      The current state of the antenna.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.DeployableState`
-      :Game Scenes: Flight
-
-   .. method:: getDeployable()
-
-      Whether the antenna is deployable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getDeployed()
-               setDeployed(value)
-
-      Whether the antenna is deployed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed antennas are always deployed.
-         Throws :class:`KRPC.InvalidOperationException` if set on a fixed antenna.
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
 
    .. method:: getCanTransmit()
 
@@ -2941,6 +2912,61 @@ Decoupler
 
 
 
+Deployable Part
+^^^^^^^^^^^^^^^
+
+
+.. class:: DeployablePart
+
+   The base class of antennas, landing legs, radiators, solar panels and wheels.
+
+   | Derived classes: :class:`SpaceCenter.Antenna`, :class:`SpaceCenter.Radiator`, :class:`SpaceCenter.SolarPanel`, :class:`SpaceCenter.Undercarriage`
+
+   .. method:: getPart()
+
+      The part object for this deployable part.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.Part`
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. method:: getState()
+
+      The current state of the part.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.DeployableState`
+   
+
+      .. note::
+
+         A part that is not deployable is :attr:`SpaceCenter.DeployableState.deployed` unless it is
+         broken.
+
+   .. method:: getDeployable()
+
+      Whether the part is deployable.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. method:: getDeployed()
+               setDeployed(value)
+
+      Whether the part is fully deployed.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :class:`KRPC.InvalidOperationException` if set on a part that is not deployable.
+
+
+
 Deployable State
 ^^^^^^^^^^^^^^^^
 
@@ -2951,10 +2977,8 @@ resource harvesters, solar panels and wheels.
 .. class:: DeployableState
 
    The state of a deployable part.
-   :meth:`SpaceCenter.Antenna.getState`, :meth:`SpaceCenter.CargoBay.getState`,
-   :meth:`SpaceCenter.Leg.getState`, :meth:`SpaceCenter.Radiator.getState`,
-   :meth:`SpaceCenter.ResourceHarvester.getState`, :meth:`SpaceCenter.SolarPanel.getState`,
-   :meth:`SpaceCenter.Wheel.getState`
+   :meth:`SpaceCenter.DeployablePart.getState`, :meth:`SpaceCenter.CargoBay.getState`,
+   :meth:`SpaceCenter.ResourceHarvester.getState`
 
 
    .. attribute:: deployed
@@ -4217,160 +4241,24 @@ Leg
 
    A landing leg. Obtained by calling :meth:`SpaceCenter.Part.getLeg`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.Undercarriage`
 
-      The part object for this landing leg.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. method:: getState()
-
-      The current state of the landing leg.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.DeployableState`
-      :Game Scenes: Flight
-
-   .. method:: getDeployable()
-
-      Whether the leg is deployable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getDeployed()
-               setDeployed(value)
-
-      Whether the landing leg is deployed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed landing legs are always deployed.
-         Throws :class:`KRPC.InvalidOperationException` if set on a fixed landing leg.
+      * From :class:`SpaceCenter.Undercarriage`: :meth:`getGrounded <SpaceCenter.Undercarriage.getGrounded>`, :meth:`getHasSuspension <SpaceCenter.Undercarriage.getHasSuspension>`, :meth:`getSuspensionSpringStrength <SpaceCenter.Undercarriage.getSuspensionSpringStrength>`, :meth:`getSuspensionDamperStrength <SpaceCenter.Undercarriage.getSuspensionDamperStrength>`, :meth:`getSuspensionSpring <SpaceCenter.Undercarriage.getSuspensionSpring>`, :meth:`getSuspensionDamper <SpaceCenter.Undercarriage.getSuspensionDamper>`, :meth:`getSuspensionTravel <SpaceCenter.Undercarriage.getSuspensionTravel>`, :meth:`getLoad <SpaceCenter.Undercarriage.getLoad>`, :meth:`contactPosition <SpaceCenter.Undercarriage.contactPosition>`, :meth:`getImpactTolerance <SpaceCenter.Undercarriage.getImpactTolerance>`, :meth:`getExplodeMultiplier <SpaceCenter.Undercarriage.getExplodeMultiplier>`
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
 
    .. method:: getIsGrounded()
+
+      .. warning:: Deprecated. Use :meth:`SpaceCenter.Undercarriage.getGrounded` instead.
 
       Returns whether the leg is touching the ground.
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
       :Game Scenes: Flight
-
-   .. method:: getLoad()
-
-      The force pressing the leg's foot into the ground, in :math:`\mathrm{kN}`.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded leg to at least 10 kN.
-         :meth:`SpaceCenter.Leg.getImpactTolerance` applies to the rise in this value.
-
-   .. method:: contactPosition(referenceFrame)
-
-      The position of the bottom of the leg's foot, in the given reference frame. While
-      the leg is grounded, this is where it touches the ground.
-
-      :param referenceFrame: The reference frame that the returned position vector is in.
-      :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
-      :returns: The position as a vector.
-      :rtype: ``[number, number, number]``
-      :Game Scenes: Flight
-
-   .. method:: getSuspensionSpringStrength()
-
-      Suspension spring strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getSuspensionDamperStrength()
-
-      Suspension damper strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getSuspensionSpring()
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
-      the leg is not grounded.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number`` or ``null``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :meth:`SpaceCenter.Leg.getSuspensionSpringStrength`, the vessel's mass, the leg's compression and
-         the local gravity.
-
-   .. method:: getSuspensionDamper()
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
-      while the leg is not grounded.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number`` or ``null``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :meth:`SpaceCenter.Leg.getSuspensionDamperStrength` and :meth:`SpaceCenter.Leg.getSuspensionSpring`.
-
-   .. method:: getSuspensionTravel()
-
-      The travel of the suspension, in meters.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getImpactTolerance()
-
-      The rise in :meth:`SpaceCenter.Leg.getLoad` over one physics tick that breaks the leg, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the leg is not breakable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. method:: getExplodeMultiplier()
-
-      The multiple of :meth:`SpaceCenter.Leg.getImpactTolerance` that destroys the leg, in place of
-      breaking it.
-      Throws an exception if the leg is not breakable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
 
 
 
@@ -4625,44 +4513,13 @@ Radiator
 
    A radiator. Obtained by calling :meth:`SpaceCenter.Part.getRadiator`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.DeployablePart`
 
-      The part object for this radiator.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. method:: getDeployable()
-
-      Whether the radiator is deployable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getDeployed()
-               setDeployed(value)
-
-      For a deployable radiator, ``true`` if the radiator is extended.
-      If the radiator is not deployable, this is always ``true``.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getState()
-
-      The current state of the radiator.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.DeployableState`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         A fixed radiator is always :attr:`SpaceCenter.DeployableState.deployed`.
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
 
 
 
@@ -5246,13 +5103,14 @@ Robotic Hinge
 
    A robotic hinge. Obtained by calling :meth:`SpaceCenter.Part.getRoboticHinge`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.RoboticPositionServo`
 
-      The part object for this robotic hinge.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticPositionServo`: :meth:`getRate <SpaceCenter.RoboticPositionServo.getRate>`, :meth:`setRate <SpaceCenter.RoboticPositionServo.setRate>`, :meth:`getDamping <SpaceCenter.RoboticPositionServo.getDamping>`, :meth:`setDamping <SpaceCenter.RoboticPositionServo.setDamping>`, :meth:`moveHome <SpaceCenter.RoboticPositionServo.moveHome>`
+      * From :class:`SpaceCenter.RoboticServo`: :meth:`getPart <SpaceCenter.RoboticServo.getPart>`, :meth:`getLocked <SpaceCenter.RoboticServo.getLocked>`, :meth:`setLocked <SpaceCenter.RoboticServo.setLocked>`, :meth:`getMotorEngaged <SpaceCenter.RoboticServo.getMotorEngaged>`, :meth:`setMotorEngaged <SpaceCenter.RoboticServo.setMotorEngaged>`, :meth:`getIsMoving <SpaceCenter.RoboticServo.getIsMoving>`
 
    .. method:: getTargetAngle()
                setTargetAngle(value)
@@ -5289,56 +5147,6 @@ Robotic Hinge
       :rtype: ``number``
       :Game Scenes: Flight
 
-   .. method:: getRate()
-               setRate(value)
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Property: Can be read or written
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getDamping()
-               setDamping(value)
-
-      Damping percentage.
-
-      :Property: Can be read or written
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getLocked()
-               setLocked(value)
-
-      Lock movement.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getMotorEngaged()
-               setMotorEngaged(value)
-
-      Whether the motor is engaged.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getIsMoving()
-
-      Whether the servo is currently moving.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: moveHome()
-
-      Move hinge to its built position.
-
-      :Game Scenes: Flight
-
 
 
 Robotic Piston
@@ -5349,13 +5157,14 @@ Robotic Piston
 
    A robotic piston part. Obtained by calling :meth:`SpaceCenter.Part.getRoboticPiston`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.RoboticPositionServo`
 
-      The part object for this robotic piston.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticPositionServo`: :meth:`getRate <SpaceCenter.RoboticPositionServo.getRate>`, :meth:`setRate <SpaceCenter.RoboticPositionServo.setRate>`, :meth:`getDamping <SpaceCenter.RoboticPositionServo.getDamping>`, :meth:`setDamping <SpaceCenter.RoboticPositionServo.setDamping>`, :meth:`moveHome <SpaceCenter.RoboticPositionServo.moveHome>`
+      * From :class:`SpaceCenter.RoboticServo`: :meth:`getPart <SpaceCenter.RoboticServo.getPart>`, :meth:`getLocked <SpaceCenter.RoboticServo.getLocked>`, :meth:`setLocked <SpaceCenter.RoboticServo.setLocked>`, :meth:`getMotorEngaged <SpaceCenter.RoboticServo.getMotorEngaged>`, :meth:`setMotorEngaged <SpaceCenter.RoboticServo.setMotorEngaged>`, :meth:`getIsMoving <SpaceCenter.RoboticServo.getIsMoving>`
 
    .. method:: getTargetExtension()
                setTargetExtension(value)
@@ -5392,10 +5201,31 @@ Robotic Piston
       :rtype: ``number``
       :Game Scenes: Flight
 
+
+
+Robotic Position Servo
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. class:: RoboticPositionServo
+
+   The base class of robotic hinges, pistons and rotation servos, which move to a target
+   position.
+
+   | Base class: :class:`SpaceCenter.RoboticServo`
+   | Derived classes: :class:`SpaceCenter.RoboticHinge`, :class:`SpaceCenter.RoboticPiston`, :class:`SpaceCenter.RoboticRotation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticServo`: :meth:`getPart <SpaceCenter.RoboticServo.getPart>`, :meth:`getLocked <SpaceCenter.RoboticServo.getLocked>`, :meth:`setLocked <SpaceCenter.RoboticServo.setLocked>`, :meth:`getMotorEngaged <SpaceCenter.RoboticServo.getMotorEngaged>`, :meth:`setMotorEngaged <SpaceCenter.RoboticServo.setMotorEngaged>`, :meth:`getIsMoving <SpaceCenter.RoboticServo.getIsMoving>`
+
    .. method:: getRate()
                setRate(value)
 
-      Target movement rate in :math:`\mathrm{m/s}`.
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
 
       :Property: Can be read or written
       :rtype: ``number``
@@ -5404,41 +5234,15 @@ Robotic Piston
    .. method:: getDamping()
                setDamping(value)
 
-      Damping percentage.
+      The damping, as a percentage.
 
       :Property: Can be read or written
       :rtype: ``number``
       :Game Scenes: Flight
 
-   .. method:: getLocked()
-               setLocked(value)
-
-      Lock movement.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getMotorEngaged()
-               setMotorEngaged(value)
-
-      Whether the motor is engaged.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getIsMoving()
-
-      Whether the servo is currently moving.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
    .. method:: moveHome()
 
-      Move piston to its built position.
+      Move the servo to its built position.
 
       :Game Scenes: Flight
 
@@ -5452,13 +5256,14 @@ Robotic Rotation
 
    A robotic rotation servo. Obtained by calling :meth:`SpaceCenter.Part.getRoboticRotation`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.RoboticPositionServo`
 
-      The part object for this robotic rotation servo.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticPositionServo`: :meth:`getRate <SpaceCenter.RoboticPositionServo.getRate>`, :meth:`setRate <SpaceCenter.RoboticPositionServo.setRate>`, :meth:`getDamping <SpaceCenter.RoboticPositionServo.getDamping>`, :meth:`setDamping <SpaceCenter.RoboticPositionServo.setDamping>`, :meth:`moveHome <SpaceCenter.RoboticPositionServo.moveHome>`
+      * From :class:`SpaceCenter.RoboticServo`: :meth:`getPart <SpaceCenter.RoboticServo.getPart>`, :meth:`getLocked <SpaceCenter.RoboticServo.getLocked>`, :meth:`setLocked <SpaceCenter.RoboticServo.setLocked>`, :meth:`getMotorEngaged <SpaceCenter.RoboticServo.getMotorEngaged>`, :meth:`setMotorEngaged <SpaceCenter.RoboticServo.setMotorEngaged>`, :meth:`getIsMoving <SpaceCenter.RoboticServo.getIsMoving>`
 
    .. method:: getTargetAngle()
                setTargetAngle(value)
@@ -5505,56 +5310,6 @@ Robotic Rotation
       :rtype: ``boolean``
       :Game Scenes: Flight
 
-   .. method:: getRate()
-               setRate(value)
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Property: Can be read or written
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getDamping()
-               setDamping(value)
-
-      Damping percentage.
-
-      :Property: Can be read or written
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getLocked()
-               setLocked(value)
-
-      Lock Movement
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getMotorEngaged()
-               setMotorEngaged(value)
-
-      Whether the motor is engaged.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getIsMoving()
-
-      Whether the servo is currently moving.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: moveHome()
-
-      Move rotation servo to its built position.
-
-      :Game Scenes: Flight
-
 
 
 Robotic Rotor
@@ -5565,13 +5320,13 @@ Robotic Rotor
 
    A robotic rotor. Obtained by calling :meth:`SpaceCenter.Part.getRoboticRotor`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.RoboticServo`
 
-      The part object for this robotic rotor.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticServo`: :meth:`getPart <SpaceCenter.RoboticServo.getPart>`, :meth:`getLocked <SpaceCenter.RoboticServo.getLocked>`, :meth:`setLocked <SpaceCenter.RoboticServo.setLocked>`, :meth:`getMotorEngaged <SpaceCenter.RoboticServo.getMotorEngaged>`, :meth:`setMotorEngaged <SpaceCenter.RoboticServo.setMotorEngaged>`, :meth:`getIsMoving <SpaceCenter.RoboticServo.getIsMoving>`
 
    .. method:: getTargetRPM()
                setTargetRPM(value)
@@ -5626,10 +5381,30 @@ Robotic Rotor
       :rtype: ``number``
       :Game Scenes: Flight
 
+
+
+Robotic Servo
+^^^^^^^^^^^^^
+
+
+.. class:: RoboticServo
+
+   The base class of robotic hinges, pistons, rotation servos and rotors.
+
+   | Derived classes: :class:`SpaceCenter.RoboticPositionServo`, :class:`SpaceCenter.RoboticRotor`
+
+   .. method:: getPart()
+
+      The part object for this servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.Part`
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
    .. method:: getLocked()
                setLocked(value)
 
-      Lock movement.
+      Whether the servo is locked.
 
       :Property: Can be read or written
       :rtype: ``boolean``
@@ -5646,7 +5421,7 @@ Robotic Rotor
 
    .. method:: getIsMoving()
 
-      Whether the rotor is currently moving.
+      Whether the servo is currently moving.
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
@@ -6024,38 +5799,13 @@ Solar Panel
 
       Includes the curved solar panels of Near Future Solar.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.DeployablePart`
 
-      The part object for this solar panel.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. method:: getDeployable()
-
-      Whether the solar panel is deployable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getDeployed()
-               setDeployed(value)
-
-      Whether the solar panel is extended.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getState()
-
-      The current state of the solar panel.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.DeployableState`
-      :Game Scenes: Flight
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
 
    .. method:: getEnergyFlow()
 
@@ -6205,6 +5955,152 @@ Thruster
 
 
 
+Undercarriage
+^^^^^^^^^^^^^
+
+
+.. class:: Undercarriage
+
+   The base class of landing legs and wheels.
+
+   | Base class: :class:`SpaceCenter.DeployablePart`
+   | Derived classes: :class:`SpaceCenter.Leg`, :class:`SpaceCenter.Wheel`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
+
+   .. method:: getGrounded()
+
+      Whether the part is touching the ground.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: getHasSuspension()
+
+      Whether the part has suspension.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. method:: getSuspensionSpringStrength()
+
+      Suspension spring strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. method:: getSuspensionDamperStrength()
+
+      Suspension damper strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. method:: getSuspensionSpring()
+
+      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number`` or ``null``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :meth:`SpaceCenter.Undercarriage.getSuspensionSpringStrength`, the vessel's mass, the part's compression and
+         the local gravity.
+
+   .. method:: getSuspensionDamper()
+
+      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number`` or ``null``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :meth:`SpaceCenter.Undercarriage.getSuspensionDamperStrength` and :meth:`SpaceCenter.Undercarriage.getSuspensionSpring`.
+
+   .. method:: getSuspensionTravel()
+
+      The travel of the suspension, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight
+
+   .. method:: getLoad()
+
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :meth:`SpaceCenter.Undercarriage.getImpactTolerance` applies to the rise in this value.
+
+   .. method:: contactPosition(referenceFrame)
+
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      :param referenceFrame: The reference frame that the returned position vector is in.
+      :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
+      :returns: The position as a vector.
+      :rtype: ``[number, number, number]``
+      :Game Scenes: Flight
+
+   .. method:: getImpactTolerance()
+
+      The rise in :meth:`SpaceCenter.Undercarriage.getLoad` over one physics tick that breaks the part, in
+      :math:`\mathrm{kN}`.
+      Throws an exception if the part is not breakable.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         The game scales the rise by the local gravity divided by standard gravity before
+         comparing it with this tolerance.
+
+   .. method:: getExplodeMultiplier()
+
+      The multiple of :meth:`SpaceCenter.Undercarriage.getImpactTolerance` that destroys the part, in place of
+      breaking it.
+      Throws an exception if the part is not breakable.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+
 Wheel
 ^^^^^
 
@@ -6215,21 +6111,14 @@ Wheel
    Obtained by calling :meth:`SpaceCenter.Part.getWheel`.
    Can be used to control the motors, steering and deployment of wheels, among other things.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.Undercarriage`
 
-      The part object for this wheel.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-   
+      .. rubric:: Inherited Members
 
-   .. method:: getState()
-
-      The current state of the wheel.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.DeployableState`
-   
+      * From :class:`SpaceCenter.Undercarriage`: :meth:`getGrounded <SpaceCenter.Undercarriage.getGrounded>`, :meth:`getHasSuspension <SpaceCenter.Undercarriage.getHasSuspension>`, :meth:`getSuspensionSpringStrength <SpaceCenter.Undercarriage.getSuspensionSpringStrength>`, :meth:`getSuspensionDamperStrength <SpaceCenter.Undercarriage.getSuspensionDamperStrength>`, :meth:`getSuspensionSpring <SpaceCenter.Undercarriage.getSuspensionSpring>`, :meth:`getSuspensionDamper <SpaceCenter.Undercarriage.getSuspensionDamper>`, :meth:`getSuspensionTravel <SpaceCenter.Undercarriage.getSuspensionTravel>`, :meth:`getLoad <SpaceCenter.Undercarriage.getLoad>`, :meth:`contactPosition <SpaceCenter.Undercarriage.contactPosition>`, :meth:`getImpactTolerance <SpaceCenter.Undercarriage.getImpactTolerance>`, :meth:`getExplodeMultiplier <SpaceCenter.Undercarriage.getExplodeMultiplier>`
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
 
    .. method:: getRadius()
 
@@ -6237,14 +6126,6 @@ Wheel
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-   
-
-   .. method:: getGrounded()
-
-      Whether the wheel is touching the ground.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
    
 
    .. method:: getHasBrakes()
@@ -6281,23 +6162,6 @@ Wheel
 
       :Property: Can be read or written
       :rtype: ``number``
-   
-
-   .. method:: getDeployable()
-
-      Whether the wheel is deployable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-   
-
-   .. method:: getDeployed()
-               setDeployed(value)
-
-      Whether the wheel is deployed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
    
 
    .. method:: getPowered()
@@ -6430,97 +6294,6 @@ Wheel
       :rtype: ``number``
    
 
-   .. method:: getHasSuspension()
-
-      Whether the wheel has suspension.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-   
-
-   .. method:: getSuspensionSpringStrength()
-
-      Suspension spring strength, as set in the editor.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-   
-
-   .. method:: getSuspensionDamperStrength()
-
-      Suspension damper strength, as set in the editor.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-   
-
-   .. method:: getSuspensionSpring()
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
-      the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number`` or ``null``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :meth:`SpaceCenter.Wheel.getSuspensionSpringStrength`, the vessel's mass, the wheel's compression and
-         the local gravity.
-
-   .. method:: getSuspensionDamper()
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
-      while the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number`` or ``null``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :meth:`SpaceCenter.Wheel.getSuspensionDamperStrength` and :meth:`SpaceCenter.Wheel.getSuspensionSpring`.
-
-   .. method:: getSuspensionTravel()
-
-      The travel of the suspension, in meters.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getLoad()
-
-      The force pressing the wheel into the ground, in :math:`\mathrm{kN}`.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded wheel to at least 0.5 kN, or 10 kN for a wheel
-         with the old friction model. :meth:`SpaceCenter.Wheel.getImpactTolerance` applies to the rise in
-         this value.
-
-   .. method:: contactPosition(referenceFrame)
-
-      The position of the bottom of the wheel, in the given reference frame. While the
-      wheel is grounded, this is where it touches the ground.
-
-      :param referenceFrame: The reference frame that the returned position vector is in.
-      :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
-      :returns: The position as a vector.
-      :rtype: ``[number, number, number]``
-      :Game Scenes: Flight
-
    .. method:: getBroken()
 
       Whether the wheel is broken.
@@ -6548,31 +6321,6 @@ Wheel
    .. method:: getStressTolerance()
 
       Stress tolerance of the wheel.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-   
-
-   .. method:: getImpactTolerance()
-
-      The rise in :meth:`SpaceCenter.Wheel.getLoad` over one physics tick that breaks the wheel, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the wheel is not breakable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-   
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. method:: getExplodeMultiplier()
-
-      The multiple of :meth:`SpaceCenter.Wheel.getImpactTolerance` that destroys the wheel, in place of
-      breaking it.
-      Throws an exception if the wheel is not breakable.
 
       :Property: Read-only, cannot be set
       :rtype: ``number``

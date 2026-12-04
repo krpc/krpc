@@ -1,0 +1,21 @@
+.. default-domain:: java
+.. highlight:: java
+.. package:: krpc.client.services.MechJeb
+
+ComputerModule
+==============
+
+
+.. type:: public class ComputerModule
+
+   The base class of the MechJeb modules that a client can enable and disable.
+
+   | Derived classes: :type:`AircraftAutopilot`, :type:`AscentGuidance`, :type:`Autostaging`, :type:`DockingAutopilot`, :type:`LandingGuidance`, :type:`RendezvousAutopilot`
+
+   .. method:: boolean getEnabled()
+
+   .. method:: void setEnabled(boolean value)
+
+      Whether the module is enabled.
+
+      :Game Scenes: Flight

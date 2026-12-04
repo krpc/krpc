@@ -188,7 +188,7 @@ Control
       Returns whether all landing legs on the vessel are deployed,
       and sets the deployment state of all landing legs.
       Does not include wheels (for example landing gear).
-      See :meth:`SpaceCenter.Leg.getDeployed`.
+      See :meth:`SpaceCenter.DeployablePart.getDeployed`.
 
       :Property: Can be read or written
       :rtype: ``boolean``
@@ -200,7 +200,7 @@ Control
       Returns whether all wheels on the vessel are deployed,
       and sets the deployment state of all wheels.
       Does not include landing legs.
-      See :meth:`SpaceCenter.Wheel.getDeployed`.
+      See :meth:`SpaceCenter.DeployablePart.getDeployed`.
 
       :Property: Can be read or written
       :rtype: ``boolean``
@@ -235,7 +235,7 @@ Control
 
       Returns whether all antennas on the vessel are deployed,
       and sets the deployment state of all antennas.
-      See :meth:`SpaceCenter.Antenna.getDeployed`.
+      See :meth:`SpaceCenter.DeployablePart.getDeployed`.
 
       :Property: Can be read or written
       :rtype: ``boolean``
@@ -280,7 +280,7 @@ Control
 
       Returns whether all radiators on the vessel are deployed,
       and sets the deployment state of all radiators.
-      See :meth:`SpaceCenter.Radiator.getDeployed`.
+      See :meth:`SpaceCenter.DeployablePart.getDeployed`.
 
       :Property: Can be read or written
       :rtype: ``boolean``
@@ -313,7 +313,7 @@ Control
 
       Returns whether all solar panels on the vessel are deployed,
       and sets the deployment state of all solar panels.
-      See :meth:`SpaceCenter.SolarPanel.getDeployed`.
+      See :meth:`SpaceCenter.DeployablePart.getDeployed`.
 
       :Property: Can be read or written
       :rtype: ``boolean``

@@ -132,7 +132,7 @@ Service
       Throws an exception if the part has no SCANsat scanner.
 
       :param SpaceCenter.Part part: The part.
-      :Game Scenes: Flight
+   
 
    .. method:: java.util.List<Scanner> scanners(SpaceCenter.Vessel vessel)
 

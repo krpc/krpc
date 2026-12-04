@@ -1473,6 +1473,8 @@ Module
    For example, an engine has a "ModuleEngines" part module that contains all the
    functionality of an engine.
 
+   | Derived classes: :class:`DockingCamera::Camera`, :class:`RemoteTech::Antenna`, :class:`ScanSat::Scanner`
+
    .. function:: std::string name()
 
       Name of the PartModule. For example, "ModuleEngines".
@@ -1874,36 +1876,13 @@ Antenna
 
    An antenna. Obtained by calling :func:`Part::antenna`.
 
-   .. function:: Part part()
+   | Base class: :class:`DeployablePart`
 
-      The part object for this antenna.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. function:: DeployableState state()
-
-      The current state of the antenna.
-
-      :Game Scenes: Flight
-
-   .. function:: bool deployable()
-
-      Whether the antenna is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: bool deployed()
-   .. function:: void set_deployed(bool value)
-
-      Whether the antenna is deployed.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed antennas are always deployed.
-         Throws :class:`KRPC::InvalidOperationException` if set on a fixed antenna.
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
 
    .. function:: bool can_transmit()
 
@@ -2538,6 +2517,53 @@ Decoupler
 
 
 
+Deployable Part
+^^^^^^^^^^^^^^^
+
+
+.. class:: DeployablePart
+
+   The base class of antennas, landing legs, radiators, solar panels and wheels.
+
+   | Derived classes: :class:`Antenna`, :class:`Radiator`, :class:`SolarPanel`, :class:`Undercarriage`
+
+   .. function:: Part part()
+
+      The part object for this deployable part.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. function:: DeployableState state()
+
+      The current state of the part.
+
+   
+
+      .. note::
+
+         A part that is not deployable is :enumerator:`DeployableState::deployed` unless it is
+         broken.
+
+   .. function:: bool deployable()
+
+      Whether the part is deployable.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. function:: bool deployed()
+   .. function:: void set_deployed(bool value)
+
+      Whether the part is fully deployed.
+
+   
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :class:`KRPC::InvalidOperationException` if set on a part that is not deployable.
+
+
+
 Deployable State
 ^^^^^^^^^^^^^^^^
 
@@ -2549,10 +2575,8 @@ resource harvesters, solar panels and wheels.
 .. enum-struct:: DeployableState
 
    The state of a deployable part.
-   :func:`Antenna::state`, :func:`CargoBay::state`,
-   :func:`Leg::state`, :func:`Radiator::state`,
-   :func:`ResourceHarvester::state`, :func:`SolarPanel::state`,
-   :func:`Wheel::state`
+   :func:`DeployablePart::state`, :func:`CargoBay::state`,
+   :func:`ResourceHarvester::state`
 
 
    .. enumerator:: deployed
@@ -3635,135 +3659,22 @@ Leg
 
    A landing leg. Obtained by calling :func:`Part::leg`.
 
-   .. function:: Part part()
+   | Base class: :class:`Undercarriage`
 
-      The part object for this landing leg.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. function:: DeployableState state()
-
-      The current state of the landing leg.
-
-      :Game Scenes: Flight
-
-   .. function:: bool deployable()
-
-      Whether the leg is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: bool deployed()
-   .. function:: void set_deployed(bool value)
-
-      Whether the landing leg is deployed.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed landing legs are always deployed.
-         Throws :class:`KRPC::InvalidOperationException` if set on a fixed landing leg.
+      * From :class:`Undercarriage`: :func:`grounded <Undercarriage::grounded>`, :func:`has_suspension <Undercarriage::has_suspension>`, :func:`suspension_spring_strength <Undercarriage::suspension_spring_strength>`, :func:`suspension_damper_strength <Undercarriage::suspension_damper_strength>`, :func:`suspension_spring <Undercarriage::suspension_spring>`, :func:`suspension_damper <Undercarriage::suspension_damper>`, :func:`suspension_travel <Undercarriage::suspension_travel>`, :func:`load <Undercarriage::load>`, :func:`contact_position <Undercarriage::contact_position>`, :func:`impact_tolerance <Undercarriage::impact_tolerance>`, :func:`explode_multiplier <Undercarriage::explode_multiplier>`
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
 
    .. function:: bool is_grounded()
+
+      .. warning:: Deprecated. Use :func:`Undercarriage::grounded` instead.
 
       Returns whether the leg is touching the ground.
 
       :Game Scenes: Flight
-
-   .. function:: float load()
-
-      The force pressing the leg's foot into the ground, in :math:`\mathrm{kN}`.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded leg to at least 10 kN.
-         :func:`Leg::impact_tolerance` applies to the rise in this value.
-
-   .. function:: std::tuple<double, double, double> contact_position(ReferenceFrame reference_frame)
-
-      The position of the bottom of the leg's foot, in the given reference frame. While
-      the leg is grounded, this is where it touches the ground.
-
-      :Parameters:
-
-       * **reference_frame** -- The reference frame that the returned position vector is in.
-
-      :returns: The position as a vector.
-      :Game Scenes: Flight
-
-   .. function:: float suspension_spring_strength()
-
-      Suspension spring strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: float suspension_damper_strength()
-
-      Suspension damper strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: std::optional<float> suspension_spring()
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``NULL`` while
-      the leg is not grounded.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :func:`Leg::suspension_spring_strength`, the vessel's mass, the leg's compression and
-         the local gravity.
-
-   .. function:: std::optional<float> suspension_damper()
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``NULL``
-      while the leg is not grounded.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :func:`Leg::suspension_damper_strength` and :func:`Leg::suspension_spring`.
-
-   .. function:: float suspension_travel()
-
-      The travel of the suspension, in meters.
-
-      :Game Scenes: Flight
-
-   .. function:: float impact_tolerance()
-
-      The rise in :func:`Leg::load` over one physics tick that breaks the leg, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the leg is not breakable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. function:: float explode_multiplier()
-
-      The multiple of :func:`Leg::impact_tolerance` that destroys the leg, in place of
-      breaking it.
-      Throws an exception if the leg is not breakable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
 
 
 
@@ -3996,36 +3907,13 @@ Radiator
 
    A radiator. Obtained by calling :func:`Part::radiator`.
 
-   .. function:: Part part()
+   | Base class: :class:`DeployablePart`
 
-      The part object for this radiator.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. function:: bool deployable()
-
-      Whether the radiator is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: bool deployed()
-   .. function:: void set_deployed(bool value)
-
-      For a deployable radiator, ``true`` if the radiator is extended.
-      If the radiator is not deployable, this is always ``true``.
-
-      :Game Scenes: Flight
-
-   .. function:: DeployableState state()
-
-      The current state of the radiator.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         A fixed radiator is always :enumerator:`DeployableState::deployed`.
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
 
 
 
@@ -4561,11 +4449,14 @@ Robotic Hinge
 
    A robotic hinge. Obtained by calling :func:`Part::robotic_hinge`.
 
-   .. function:: Part part()
+   | Base class: :class:`RoboticPositionServo`
 
-      The part object for this robotic hinge.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticPositionServo`: :func:`rate <RoboticPositionServo::rate>`, :func:`set_rate <RoboticPositionServo::set_rate>`, :func:`damping <RoboticPositionServo::damping>`, :func:`set_damping <RoboticPositionServo::set_damping>`, :func:`move_home <RoboticPositionServo::move_home>`
+      * From :class:`RoboticServo`: :func:`part <RoboticServo::part>`, :func:`locked <RoboticServo::locked>`, :func:`set_locked <RoboticServo::set_locked>`, :func:`motor_engaged <RoboticServo::motor_engaged>`, :func:`set_motor_engaged <RoboticServo::set_motor_engaged>`, :func:`is_moving <RoboticServo::is_moving>`
 
    .. function:: float target_angle()
    .. function:: void set_target_angle(float value)
@@ -4594,47 +4485,6 @@ Robotic Hinge
 
       :Game Scenes: Flight
 
-   .. function:: float rate()
-   .. function:: void set_rate(float value)
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Game Scenes: Flight
-
-   .. function:: float damping()
-   .. function:: void set_damping(float value)
-
-      Damping percentage.
-
-      :Game Scenes: Flight
-
-   .. function:: bool locked()
-   .. function:: void set_locked(bool value)
-
-      Lock movement.
-
-      :Game Scenes: Flight
-
-   .. function:: bool motor_engaged()
-   .. function:: void set_motor_engaged(bool value)
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. function:: bool is_moving()
-
-      Whether the servo is currently moving.
-
-      :Game Scenes: Flight
-
-   .. function:: void move_home()
-
-      Move hinge to its built position.
-
-
-      :Game Scenes: Flight
-
 
 
 Robotic Piston
@@ -4645,11 +4495,14 @@ Robotic Piston
 
    A robotic piston part. Obtained by calling :func:`Part::robotic_piston`.
 
-   .. function:: Part part()
+   | Base class: :class:`RoboticPositionServo`
 
-      The part object for this robotic piston.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticPositionServo`: :func:`rate <RoboticPositionServo::rate>`, :func:`set_rate <RoboticPositionServo::set_rate>`, :func:`damping <RoboticPositionServo::damping>`, :func:`set_damping <RoboticPositionServo::set_damping>`, :func:`move_home <RoboticPositionServo::move_home>`
+      * From :class:`RoboticServo`: :func:`part <RoboticServo::part>`, :func:`locked <RoboticServo::locked>`, :func:`set_locked <RoboticServo::set_locked>`, :func:`motor_engaged <RoboticServo::motor_engaged>`, :func:`set_motor_engaged <RoboticServo::set_motor_engaged>`, :func:`is_moving <RoboticServo::is_moving>`
 
    .. function:: float target_extension()
    .. function:: void set_target_extension(float value)
@@ -4678,43 +4531,44 @@ Robotic Piston
 
       :Game Scenes: Flight
 
+
+
+Robotic Position Servo
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. class:: RoboticPositionServo
+
+   The base class of robotic hinges, pistons and rotation servos, which move to a target
+   position.
+
+   | Base class: :class:`RoboticServo`
+   | Derived classes: :class:`RoboticHinge`, :class:`RoboticPiston`, :class:`RoboticRotation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticServo`: :func:`part <RoboticServo::part>`, :func:`locked <RoboticServo::locked>`, :func:`set_locked <RoboticServo::set_locked>`, :func:`motor_engaged <RoboticServo::motor_engaged>`, :func:`set_motor_engaged <RoboticServo::set_motor_engaged>`, :func:`is_moving <RoboticServo::is_moving>`
+
    .. function:: float rate()
    .. function:: void set_rate(float value)
 
-      Target movement rate in :math:`\mathrm{m/s}`.
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
 
       :Game Scenes: Flight
 
    .. function:: float damping()
    .. function:: void set_damping(float value)
 
-      Damping percentage.
-
-      :Game Scenes: Flight
-
-   .. function:: bool locked()
-   .. function:: void set_locked(bool value)
-
-      Lock movement.
-
-      :Game Scenes: Flight
-
-   .. function:: bool motor_engaged()
-   .. function:: void set_motor_engaged(bool value)
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. function:: bool is_moving()
-
-      Whether the servo is currently moving.
+      The damping, as a percentage.
 
       :Game Scenes: Flight
 
    .. function:: void move_home()
 
-      Move piston to its built position.
+      Move the servo to its built position.
 
 
       :Game Scenes: Flight
@@ -4729,11 +4583,14 @@ Robotic Rotation
 
    A robotic rotation servo. Obtained by calling :func:`Part::robotic_rotation`.
 
-   .. function:: Part part()
+   | Base class: :class:`RoboticPositionServo`
 
-      The part object for this robotic rotation servo.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticPositionServo`: :func:`rate <RoboticPositionServo::rate>`, :func:`set_rate <RoboticPositionServo::set_rate>`, :func:`damping <RoboticPositionServo::damping>`, :func:`set_damping <RoboticPositionServo::set_damping>`, :func:`move_home <RoboticPositionServo::move_home>`
+      * From :class:`RoboticServo`: :func:`part <RoboticServo::part>`, :func:`locked <RoboticServo::locked>`, :func:`set_locked <RoboticServo::set_locked>`, :func:`motor_engaged <RoboticServo::motor_engaged>`, :func:`set_motor_engaged <RoboticServo::set_motor_engaged>`, :func:`is_moving <RoboticServo::is_moving>`
 
    .. function:: float target_angle()
    .. function:: void set_target_angle(float value)
@@ -4770,47 +4627,6 @@ Robotic Rotation
 
       :Game Scenes: Flight
 
-   .. function:: float rate()
-   .. function:: void set_rate(float value)
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Game Scenes: Flight
-
-   .. function:: float damping()
-   .. function:: void set_damping(float value)
-
-      Damping percentage.
-
-      :Game Scenes: Flight
-
-   .. function:: bool locked()
-   .. function:: void set_locked(bool value)
-
-      Lock Movement
-
-      :Game Scenes: Flight
-
-   .. function:: bool motor_engaged()
-   .. function:: void set_motor_engaged(bool value)
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. function:: bool is_moving()
-
-      Whether the servo is currently moving.
-
-      :Game Scenes: Flight
-
-   .. function:: void move_home()
-
-      Move rotation servo to its built position.
-
-
-      :Game Scenes: Flight
-
 
 
 Robotic Rotor
@@ -4821,11 +4637,13 @@ Robotic Rotor
 
    A robotic rotor. Obtained by calling :func:`Part::robotic_rotor`.
 
-   .. function:: Part part()
+   | Base class: :class:`RoboticServo`
 
-      The part object for this robotic rotor.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticServo`: :func:`part <RoboticServo::part>`, :func:`locked <RoboticServo::locked>`, :func:`set_locked <RoboticServo::set_locked>`, :func:`motor_engaged <RoboticServo::motor_engaged>`, :func:`set_motor_engaged <RoboticServo::set_motor_engaged>`, :func:`is_moving <RoboticServo::is_moving>`
 
    .. function:: float target_rpm()
    .. function:: void set_target_rpm(float value)
@@ -4868,10 +4686,28 @@ Robotic Rotor
 
       :Game Scenes: Flight
 
+
+
+Robotic Servo
+^^^^^^^^^^^^^
+
+
+.. class:: RoboticServo
+
+   The base class of robotic hinges, pistons, rotation servos and rotors.
+
+   | Derived classes: :class:`RoboticPositionServo`, :class:`RoboticRotor`
+
+   .. function:: Part part()
+
+      The part object for this servo.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
    .. function:: bool locked()
    .. function:: void set_locked(bool value)
 
-      Lock movement.
+      Whether the servo is locked.
 
       :Game Scenes: Flight
 
@@ -4884,7 +4720,7 @@ Robotic Rotor
 
    .. function:: bool is_moving()
 
-      Whether the rotor is currently moving.
+      Whether the servo is currently moving.
 
       :Game Scenes: Flight
 
@@ -5200,30 +5036,13 @@ Solar Panel
 
       Includes the curved solar panels of Near Future Solar.
 
-   .. function:: Part part()
+   | Base class: :class:`DeployablePart`
 
-      The part object for this solar panel.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. function:: bool deployable()
-
-      Whether the solar panel is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: bool deployed()
-   .. function:: void set_deployed(bool value)
-
-      Whether the solar panel is extended.
-
-      :Game Scenes: Flight
-
-   .. function:: DeployableState state()
-
-      The current state of the solar panel.
-
-      :Game Scenes: Flight
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
 
    .. function:: float energy_flow()
 
@@ -5364,6 +5183,133 @@ Thruster
 
 
 
+Undercarriage
+^^^^^^^^^^^^^
+
+
+.. class:: Undercarriage
+
+   The base class of landing legs and wheels.
+
+   | Base class: :class:`DeployablePart`
+   | Derived classes: :class:`Leg`, :class:`Wheel`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
+
+   .. function:: bool grounded()
+
+      Whether the part is touching the ground.
+
+   
+
+   .. function:: bool has_suspension()
+
+      Whether the part has suspension.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. function:: float suspension_spring_strength()
+
+      Suspension spring strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. function:: float suspension_damper_strength()
+
+      Suspension damper strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. function:: std::optional<float> suspension_spring()
+
+      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``NULL`` while
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :func:`Undercarriage::suspension_spring_strength`, the vessel's mass, the part's compression and
+         the local gravity.
+
+   .. function:: std::optional<float> suspension_damper()
+
+      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``NULL``
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :func:`Undercarriage::suspension_damper_strength` and :func:`Undercarriage::suspension_spring`.
+
+   .. function:: float suspension_travel()
+
+      The travel of the suspension, in meters.
+
+      :Game Scenes: Flight
+
+   .. function:: float load()
+
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :func:`Undercarriage::impact_tolerance` applies to the rise in this value.
+
+   .. function:: std::tuple<double, double, double> contact_position(ReferenceFrame reference_frame)
+
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      :Parameters:
+
+       * **reference_frame** -- The reference frame that the returned position vector is in.
+
+      :returns: The position as a vector.
+      :Game Scenes: Flight
+
+   .. function:: float impact_tolerance()
+
+      The rise in :func:`Undercarriage::load` over one physics tick that breaks the part, in
+      :math:`\mathrm{kN}`.
+      Throws an exception if the part is not breakable.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         The game scales the rise by the local gravity divided by standard gravity before
+         comparing it with this tolerance.
+
+   .. function:: float explode_multiplier()
+
+      The multiple of :func:`Undercarriage::impact_tolerance` that destroys the part, in place of
+      breaking it.
+      Throws an exception if the part is not breakable.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+
 Wheel
 ^^^^^
 
@@ -5374,27 +5320,18 @@ Wheel
    Obtained by calling :func:`Part::wheel`.
    Can be used to control the motors, steering and deployment of wheels, among other things.
 
-   .. function:: Part part()
+   | Base class: :class:`Undercarriage`
 
-      The part object for this wheel.
+   .. container:: inherited-members
 
-   
+      .. rubric:: Inherited Members
 
-   .. function:: DeployableState state()
-
-      The current state of the wheel.
-
-   
+      * From :class:`Undercarriage`: :func:`grounded <Undercarriage::grounded>`, :func:`has_suspension <Undercarriage::has_suspension>`, :func:`suspension_spring_strength <Undercarriage::suspension_spring_strength>`, :func:`suspension_damper_strength <Undercarriage::suspension_damper_strength>`, :func:`suspension_spring <Undercarriage::suspension_spring>`, :func:`suspension_damper <Undercarriage::suspension_damper>`, :func:`suspension_travel <Undercarriage::suspension_travel>`, :func:`load <Undercarriage::load>`, :func:`contact_position <Undercarriage::contact_position>`, :func:`impact_tolerance <Undercarriage::impact_tolerance>`, :func:`explode_multiplier <Undercarriage::explode_multiplier>`
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
 
    .. function:: float radius()
 
       Radius of the wheel, in meters.
-
-   
-
-   .. function:: bool grounded()
-
-      Whether the wheel is touching the ground.
 
    
 
@@ -5423,19 +5360,6 @@ Wheel
 
       Manual friction control value. Only has an effect if automatic friction control is disabled.
       A value between 0 and 5 inclusive.
-
-   
-
-   .. function:: bool deployable()
-
-      Whether the wheel is deployable.
-
-   
-
-   .. function:: bool deployed()
-   .. function:: void set_deployed(bool value)
-
-      Whether the wheel is deployed.
 
    
 
@@ -5541,84 +5465,6 @@ Wheel
 
    
 
-   .. function:: bool has_suspension()
-
-      Whether the wheel has suspension.
-
-   
-
-   .. function:: float suspension_spring_strength()
-
-      Suspension spring strength, as set in the editor.
-
-   
-
-   .. function:: float suspension_damper_strength()
-
-      Suspension damper strength, as set in the editor.
-
-   
-
-   .. function:: std::optional<float> suspension_spring()
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``NULL`` while
-      the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :func:`Wheel::suspension_spring_strength`, the vessel's mass, the wheel's compression and
-         the local gravity.
-
-   .. function:: std::optional<float> suspension_damper()
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``NULL``
-      while the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :func:`Wheel::suspension_damper_strength` and :func:`Wheel::suspension_spring`.
-
-   .. function:: float suspension_travel()
-
-      The travel of the suspension, in meters.
-
-      :Game Scenes: Flight
-
-   .. function:: float load()
-
-      The force pressing the wheel into the ground, in :math:`\mathrm{kN}`.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded wheel to at least 0.5 kN, or 10 kN for a wheel
-         with the old friction model. :func:`Wheel::impact_tolerance` applies to the rise in
-         this value.
-
-   .. function:: std::tuple<double, double, double> contact_position(ReferenceFrame reference_frame)
-
-      The position of the bottom of the wheel, in the given reference frame. While the
-      wheel is grounded, this is where it touches the ground.
-
-      :Parameters:
-
-       * **reference_frame** -- The reference frame that the returned position vector is in.
-
-      :returns: The position as a vector.
-      :Game Scenes: Flight
-
    .. function:: bool broken()
 
       Whether the wheel is broken.
@@ -5640,27 +5486,6 @@ Wheel
    .. function:: float stress_tolerance()
 
       Stress tolerance of the wheel.
-
-   
-
-   .. function:: float impact_tolerance()
-
-      The rise in :func:`Wheel::load` over one physics tick that breaks the wheel, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the wheel is not breakable.
-
-   
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. function:: float explode_multiplier()
-
-      The multiple of :func:`Wheel::impact_tolerance` that destroys the wheel, in place of
-      breaking it.
-      Throws an exception if the wheel is not breakable.
 
    
 

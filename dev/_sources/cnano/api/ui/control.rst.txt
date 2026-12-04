@@ -1,0 +1,98 @@
+.. default-domain:: c
+.. highlight:: c
+
+
+Control
+=======
+
+
+.. type:: krpc_UI_Control_t
+
+   The base class of buttons, input fields, dropdowns, sliders and toggles.
+
+   | Base class: :type:`krpc_UI_Object_t`
+   | Derived classes: :type:`krpc_UI_Button_t`, :type:`krpc_UI_InputControl_t`
+
+   .. macro:: KRPC_CLASS_UI_CONTROL
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_UI_Control_RectTransform(krpc_connection_t connection, krpc_UI_RectTransform_t * returnValue, krpc_UI_Control_t instance)
+
+      The rect transform for the UI object.
+
+      Inherited from :func:`krpc_UI_Object_RectTransform`.
+
+   
+
+   .. function:: krpc_error_t krpc_UI_Control_LayoutElement(krpc_connection_t connection, krpc_UI_LayoutElement_t * returnValue, krpc_UI_Control_t instance)
+
+      How much space the UI object asks a layout for.
+
+      Inherited from :func:`krpc_UI_Object_LayoutElement`.
+
+   
+
+      .. note::
+
+         Only has an effect when the object is in a panel that has a layout. A canvas is
+         not inside a layout and does not have one.
+
+   .. function:: krpc_error_t krpc_UI_Control_Visible(krpc_connection_t connection, bool * returnValue, krpc_UI_Control_t instance)
+   .. function:: krpc_error_t krpc_UI_Control_set_Visible(krpc_connection_t connection, krpc_UI_Control_t instance, bool value)
+
+      Whether the UI object is visible.
+
+      Inherited from :func:`krpc_UI_Object_Visible`.
+
+   
+
+      .. note::
+
+         This is the object's own setting, which is what it was last set to. An object is
+         only drawn when everything it is inside is visible as well, so an interface can
+         be built with its parts visible, inside a panel that is not, and shown all at
+         once by making that panel visible.
+
+   .. function:: krpc_error_t krpc_UI_Control_Interactable(krpc_connection_t connection, bool * returnValue, krpc_UI_Control_t instance)
+   .. function:: krpc_error_t krpc_UI_Control_set_Interactable(krpc_connection_t connection, krpc_UI_Control_t instance, bool value)
+
+      Whether the control responds to the user.
+
+   
+
+      .. note::
+
+         A control that is not interactable is drawn grayed out and ignores the user,
+         but is still visible. Set its visibility to false to hide it instead.
+
+   .. function:: krpc_error_t krpc_UI_Control_Color(krpc_connection_t connection, krpc_StdLib_ColorRGBA_t * returnValue, krpc_UI_Control_t instance)
+   .. function:: krpc_error_t krpc_UI_Control_set_Color(krpc_connection_t connection, krpc_UI_Control_t instance, const krpc_StdLib_ColorRGBA_t * value)
+
+      The color the control is tinted with. White, the default, leaves the control drawn
+      as the skin has it.
+
+   
+
+      .. note::
+
+         The tint multiplies the sprite the control is drawn with, in every state, so
+         a control can show a state of its own, an engaged autopilot for instance, by
+         color. It is applied to the part of the control that responds to the user:
+         the body of a button, dropdown or input field, the box of a toggle, and the
+         handle of a slider. A control's label is tinted through the color of its
+         text.
+
+   .. function:: krpc_error_t krpc_UI_Control_Tooltip(krpc_connection_t connection, char * * returnValue, krpc_UI_Control_t instance)
+   .. function:: krpc_error_t krpc_UI_Control_set_Tooltip(krpc_connection_t connection, krpc_UI_Control_t instance, const char * value)
+
+      A short piece of text shown beside the pointer while it rests on the
+      control. Empty, the default, shows nothing.
+
+   
+
+   .. function:: krpc_error_t krpc_UI_Control_Remove(krpc_connection_t connection, krpc_UI_Control_t instance)
+
+      Remove the UI object.
+
+      Inherited from :func:`krpc_UI_Object_Remove`.

@@ -10,6 +10,14 @@ Box
 
    The edges of a box. Created using :meth:`Drawing.AddBox <Drawing.Drawing.AddBox>`.
 
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :prop:`Material <Drawable.Material>`, :meth:`Remove <Drawable.Remove>`
+
    .. property:: System.Tuple<double,double,double> Center { get; set; }
 
       Position of the center of the box.
@@ -34,34 +42,8 @@ Box
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
-   .. property:: bool Visible { get; set; }
-
-      Whether the object is visible.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. property:: StdLib.ColorRGB Color { get; set; }
-
-      The color of the edges.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
    .. property:: float Thickness { get; set; }
 
       The thickness of the edges.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. property:: string Material { get; set; }
-
-      Material used to render the object.
-      Creates the material from a shader with the given name.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. function:: void Remove()
-
-      Remove the object.
-
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

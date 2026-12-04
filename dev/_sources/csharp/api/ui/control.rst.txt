@@ -1,0 +1,56 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.UI
+
+Control
+=======
+
+
+.. class:: Control
+
+   The base class of buttons, input fields, dropdowns, sliders and toggles.
+
+   | Base class: :type:`Object`
+   | Derived classes: :type:`Button`, :type:`InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Object`: :prop:`RectTransform <Object.RectTransform>`, :prop:`LayoutElement <Object.LayoutElement>`, :prop:`Visible <Object.Visible>`, :meth:`Remove <Object.Remove>`
+
+   .. property:: bool Interactable { get; set; }
+
+      Whether the control responds to the user.
+
+      :Game Scenes: All
+
+
+      .. note::
+
+         A control that is not interactable is drawn grayed out and ignores the user,
+         but is still visible. Set its visibility to false to hide it instead.
+
+   .. property:: StdLib.ColorRGBA Color { get; set; }
+
+      The color the control is tinted with. White, the default, leaves the control drawn
+      as the skin has it.
+
+      :Game Scenes: All
+
+
+      .. note::
+
+         The tint multiplies the sprite the control is drawn with, in every state, so
+         a control can show a state of its own, an engaged autopilot for instance, by
+         color. It is applied to the part of the control that responds to the user:
+         the body of a button, dropdown or input field, the box of a toggle, and the
+         handle of a slider. A control's label is tinted through the color of its
+         text.
+
+   .. property:: string Tooltip { get; set; }
+
+      A short piece of text shown beside the pointer while it rests on the
+      control. Empty, the default, shows nothing.
+
+      :Game Scenes: All

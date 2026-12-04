@@ -1,0 +1,26 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.Drawing
+
+SphereShape
+===========
+
+
+.. class:: SphereShape
+
+   The base class of points and spheres, drawn at a position in a reference frame.
+
+   | Base class: :type:`Drawable`
+   | Derived classes: :type:`Point`, :type:`Sphere`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :prop:`Material <Drawable.Material>`, :meth:`Remove <Drawable.Remove>`
+
+   .. property:: SpaceCenter.ReferenceFrame ReferenceFrame { get; set; }
+
+      The reference frame for the positions of the object.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

@@ -187,10 +187,32 @@ SpaceCenter service
   * Show the game's pause menu, settings and dialogs in front of the info window (:issue:`1456`)
 
 * Add the base classes ``Module<T>`` and ``NamedModule<TNames>`` for a mod's part module classes, which ``Part.modules`` returns (:issue:`1460`)
+* Add the base classes ``RoboticServo`` and ``RoboticPositionServo`` for the robotic hinges, pistons, rotation servos and rotors (:issue:`1461`)
+* Add the base class ``DeployablePart`` for antennas, landing legs, radiators, solar panels and wheels (:issue:`1461`)
+* :breaking:`Breaking` Report ``Radiator.Deployed``, ``SolarPanel.Deployed``, ``Control.Radiators`` and ``Control.SolarPanels`` as false until the parts are fully deployed (:issue:`1461`)
+* Add the base class ``Undercarriage`` for landing legs and wheels (:issue:`1461`)
+* Add ``Leg.Grounded`` and ``Leg.HasSuspension`` (:issue:`1461`)
+* :deprecated:`Deprecated` ``Leg.IsGrounded``, superseded by ``Leg.Grounded`` (:issue:`1461`)
 * Crew
 
   * Make ``CrewMember.EVA`` throw at once with the reason when the game fails to spawn the kerbal
 
+
+
+Drawing service
+^^^^^^^^^^^^^^^
+
+* Add the base classes ``Drawable``, ``Path``, ``FramedPath``, ``SphereShape`` and ``Marker`` (:issue:`1461`)
+* :breaking:`Breaking` Add a class named ``Path``, which C# code importing both ``System.IO`` and the service must qualify (:issue:`1461`)
+* Throw an exception when setting the color of a removed map marker, as for the other drawing objects (:issue:`1461`)
+
+
+User Interface service
+^^^^^^^^^^^^^^^^^^^^^^
+
+* Add the base classes ``Object``, ``Control`` and ``Container`` (:issue:`1461`)
+* :breaking:`Breaking` Add classes named ``Object`` and ``Container``, which C# or Java code importing the whole service must qualify where another ``Object`` or ``Container`` is in scope (:issue:`1461`)
+* Add the base class ``InputControl`` for dropdowns, input fields, sliders and toggles (:issue:`1461`)
 
 
 Debug service
@@ -199,10 +221,30 @@ Debug service
 * Fix ``SetCircularOrbit`` and ``SetOrbit`` never returning when called just after a launch (:issue:`1427`)
 
 
+DockingCamera service
+^^^^^^^^^^^^^^^^^^^^^
+
+* Derive ``Camera`` from ``SpaceCenter.Module``, and return a camera module from ``SpaceCenter.Part.modules`` as a ``Camera`` (:issue:`1461`)
+
+
 MechJeb service
 ^^^^^^^^^^^^^^^
 
 * :breaking:`Breaking` Remove ``MJServiceException``. An invalid mode now throws ``ArgumentException``, and a module or operation missing from the installed MechJeb throws the same error as any other missing member (:issue:`1435`)
+* Add the base class ``ComputerModule`` for the modules a client can enable and disable, and the base classes ``Operation`` and ``TimedOperation`` for the maneuver planner's operations (:issue:`1461`)
+
+
+RemoteTech service
+^^^^^^^^^^^^^^^^^^
+
+* Derive ``Antenna`` from ``SpaceCenter.Module``, and return an antenna module from ``SpaceCenter.Part.modules`` as an ``Antenna`` (:issue:`1461`)
+
+
+SCANsat service
+^^^^^^^^^^^^^^^
+
+* Derive ``Scanner`` from ``SpaceCenter.Module``, and return a scanner module from ``SpaceCenter.Part.modules`` as a ``Scanner`` (:issue:`1461`)
+* Make ``Scanner`` and ``ScanSat.Scanner`` available in the editor, except ``Scanner.Active`` and ``Scanner.State`` (:issue:`1461`)
 
 
 C-nano client

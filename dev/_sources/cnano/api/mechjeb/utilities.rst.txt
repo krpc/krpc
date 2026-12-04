@@ -49,6 +49,8 @@ Autostaging
 
    The autostaging settings, which the Utilities and Ascent Settings windows show.
 
+   | Base class: :type:`krpc_MechJeb_ComputerModule_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_AUTOSTAGING
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -57,6 +59,8 @@ Autostaging
    .. function:: krpc_error_t krpc_MechJeb_Autostaging_set_Enabled(krpc_connection_t connection, krpc_MechJeb_Autostaging_t instance, bool value)
 
       Whether the module is enabled.
+
+      Inherited from :func:`krpc_MechJeb_ComputerModule_Enabled`.
 
       :Game Scenes: Flight
 

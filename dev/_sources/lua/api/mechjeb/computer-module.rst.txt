@@ -1,0 +1,19 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: MechJeb
+
+ComputerModule
+==============
+
+
+.. class:: ComputerModule
+
+   The base class of the MechJeb modules that a client can enable and disable.
+
+   | Derived classes: :class:`MechJeb.AircraftAutopilot`, :class:`MechJeb.AscentGuidance`, :class:`MechJeb.Autostaging`, :class:`MechJeb.DockingAutopilot`, :class:`MechJeb.LandingGuidance`, :class:`MechJeb.RendezvousAutopilot`
+
+   .. attribute:: enabled: boolean
+
+      Whether the module is enabled.
+
+      :Attribute: Can be read or written

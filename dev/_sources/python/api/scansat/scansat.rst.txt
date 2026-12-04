@@ -183,8 +183,7 @@ This service provides the scan data, scanners and maps of
 
    :param SpaceCenter.Part part: The part.
    :rtype: :class:`Scanner`
-   :Game Scenes: Flight
-
+   
 
 
 

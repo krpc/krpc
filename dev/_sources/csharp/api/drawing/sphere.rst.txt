@@ -15,6 +15,15 @@ Sphere
       The sphere is drawn with an additive material, so a darker color draws it more
       transparent.
 
+   | Base class: :type:`SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`SphereShape`: :prop:`ReferenceFrame <SphereShape.ReferenceFrame>`
+      * From :type:`Drawable`: :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :prop:`Material <Drawable.Material>`, :meth:`Remove <Drawable.Remove>`
+
    .. property:: System.Tuple<double,double,double> Center { get; set; }
 
       Position of the center of the sphere.
@@ -24,37 +33,5 @@ Sphere
    .. property:: double Radius { get; set; }
 
       Radius of the sphere, in meters.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. property:: SpaceCenter.ReferenceFrame ReferenceFrame { get; set; }
-
-      Reference frame for the positions of the object.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. property:: bool Visible { get; set; }
-
-      Whether the object is visible.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. property:: StdLib.ColorRGB Color { get; set; }
-
-      The color of the object.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. property:: string Material { get; set; }
-
-      Material used to render the object.
-      Creates the material from a shader with the given name.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. function:: void Remove()
-
-      Remove the object.
-
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

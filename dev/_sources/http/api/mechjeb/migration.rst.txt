@@ -47,7 +47,7 @@ are given as in C#.
      - :http:get:`/mech-jeb/available` and :http:get:`/mech-jeb/ready`
      -
    * - ``AscentAutopilot.Enabled``
-     - :http:get:`/mech-jeb/ascent-guidance/(id)/enabled`
+     - :http:get:`/mech-jeb/computer-module/(id)/enabled`
      -
    * - ``AscentAutopilot.Status``
      - :http:get:`/mech-jeb/ascent-guidance/(id)/status`
@@ -224,8 +224,8 @@ are given as in C#.
      - :ref:`AircraftAutopilot <http-MechJeb.AircraftAutopilot>`
      - Members keep their names
    * - ``Operation.MakeNode``
-     - :http:post:`/mech-jeb/operation-apoapsis/(id)/make-nodes`
-     - On each operation. It returns every node
+     - :http:post:`/mech-jeb/operation/(id)/make-nodes`
+     - It returns every node
    * - ``OperationCourseCorrection.CourseCorrectFinalPeA``
      - :http:get:`/mech-jeb/operation-course-correction/(id)/final-periapsis-altitude`
      -

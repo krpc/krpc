@@ -1694,6 +1694,8 @@ Module
    For example, an engine has a "ModuleEngines" part module that contains all the
    functionality of an engine.
 
+   | Derived classes: :class:`DockingCamera.Camera`, :class:`RemoteTech.Antenna`, :class:`ScanSat.Scanner`
+
    .. attribute:: name
 
       Name of the PartModule. For example, "ModuleEngines".
@@ -2131,43 +2133,13 @@ Antenna
 
    An antenna. Obtained by calling :attr:`Part.antenna`.
 
-   .. attribute:: part
+   | Base class: :class:`DeployablePart`
 
-      The part object for this antenna.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. attribute:: state
-
-      The current state of the antenna.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`DeployableState`
-      :Game Scenes: Flight
-
-   .. attribute:: deployable
-
-      Whether the antenna is deployable.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. attribute:: deployed
-
-      Whether the antenna is deployed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed antennas are always deployed.
-         Throws :class:`KRPC.InvalidOperationException` if set on a fixed antenna.
+      * From :class:`DeployablePart`: :attr:`~DeployablePart.part`, :attr:`~DeployablePart.state`, :attr:`~DeployablePart.deployable`, :attr:`~DeployablePart.deployed`
 
    .. attribute:: can_transmit
 
@@ -2871,6 +2843,60 @@ Decoupler
 
 
 
+Deployable Part
+^^^^^^^^^^^^^^^
+
+
+.. class:: DeployablePart
+
+   The base class of antennas, landing legs, radiators, solar panels and wheels.
+
+   | Derived classes: :class:`Antenna`, :class:`Radiator`, :class:`SolarPanel`, :class:`Undercarriage`
+
+   .. attribute:: part
+
+      The part object for this deployable part.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`Part`
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. attribute:: state
+
+      The current state of the part.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`DeployableState`
+   
+
+      .. note::
+
+         A part that is not deployable is :attr:`DeployableState.deployed` unless it is
+         broken.
+
+   .. attribute:: deployable
+
+      Whether the part is deployable.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: bool
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. attribute:: deployed
+
+      Whether the part is fully deployed.
+
+      :Attribute: Can be read or written
+      :rtype: bool
+   
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :class:`KRPC.InvalidOperationException` if set on a part that is not deployable.
+
+
+
 Deployable State
 ^^^^^^^^^^^^^^^^
 
@@ -2881,10 +2907,8 @@ resource harvesters, solar panels and wheels.
 .. class:: DeployableState
 
    The state of a deployable part.
-   :attr:`Antenna.state`, :attr:`CargoBay.state`,
-   :attr:`Leg.state`, :attr:`Radiator.state`,
-   :attr:`ResourceHarvester.state`, :attr:`SolarPanel.state`,
-   :attr:`Wheel.state`
+   :attr:`DeployablePart.state`, :attr:`CargoBay.state`,
+   :attr:`ResourceHarvester.state`
 
 
    .. data:: deployed
@@ -4123,158 +4147,24 @@ Leg
 
    A landing leg. Obtained by calling :attr:`Part.leg`.
 
-   .. attribute:: part
+   | Base class: :class:`Undercarriage`
 
-      The part object for this landing leg.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. attribute:: state
-
-      The current state of the landing leg.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`DeployableState`
-      :Game Scenes: Flight
-
-   .. attribute:: deployable
-
-      Whether the leg is deployable.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. attribute:: deployed
-
-      Whether the landing leg is deployed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed landing legs are always deployed.
-         Throws :class:`KRPC.InvalidOperationException` if set on a fixed landing leg.
+      * From :class:`Undercarriage`: :attr:`~Undercarriage.grounded`, :attr:`~Undercarriage.has_suspension`, :attr:`~Undercarriage.suspension_spring_strength`, :attr:`~Undercarriage.suspension_damper_strength`, :attr:`~Undercarriage.suspension_spring`, :attr:`~Undercarriage.suspension_damper`, :attr:`~Undercarriage.suspension_travel`, :attr:`~Undercarriage.load`, :meth:`~Undercarriage.contact_position`, :attr:`~Undercarriage.impact_tolerance`, :attr:`~Undercarriage.explode_multiplier`
+      * From :class:`DeployablePart`: :attr:`~DeployablePart.part`, :attr:`~DeployablePart.state`, :attr:`~DeployablePart.deployable`, :attr:`~DeployablePart.deployed`
 
    .. attribute:: is_grounded
+
+      .. warning:: Deprecated. Use :attr:`Undercarriage.grounded` instead.
 
       Returns whether the leg is touching the ground.
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
       :Game Scenes: Flight
-
-   .. attribute:: load
-
-      The force pressing the leg's foot into the ground, in :math:`\mathrm{kN}`.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded leg to at least 10 kN.
-         :attr:`Leg.impact_tolerance` applies to the rise in this value.
-
-   .. method:: contact_position(reference_frame)
-
-      The position of the bottom of the leg's foot, in the given reference frame. While
-      the leg is grounded, this is where it touches the ground.
-
-      :param ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
-      :returns: The position as a vector.
-      :rtype: tuple(float, float, float)
-      :Game Scenes: Flight
-
-   .. attribute:: suspension_spring_strength
-
-      Suspension spring strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. attribute:: suspension_damper_strength
-
-      Suspension damper strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. attribute:: suspension_spring
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``None`` while
-      the leg is not grounded.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float or None
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :attr:`Leg.suspension_spring_strength`, the vessel's mass, the leg's compression and
-         the local gravity.
-
-   .. attribute:: suspension_damper
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``None``
-      while the leg is not grounded.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float or None
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :attr:`Leg.suspension_damper_strength` and :attr:`Leg.suspension_spring`.
-
-   .. attribute:: suspension_travel
-
-      The travel of the suspension, in meters.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: impact_tolerance
-
-      The rise in :attr:`Leg.load` over one physics tick that breaks the leg, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the leg is not breakable.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. attribute:: explode_multiplier
-
-      The multiple of :attr:`Leg.impact_tolerance` that destroys the leg, in place of
-      breaking it.
-      Throws an exception if the leg is not breakable.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
 
 
 
@@ -4523,43 +4413,13 @@ Radiator
 
    A radiator. Obtained by calling :attr:`Part.radiator`.
 
-   .. attribute:: part
+   | Base class: :class:`DeployablePart`
 
-      The part object for this radiator.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. attribute:: deployable
-
-      Whether the radiator is deployable.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. attribute:: deployed
-
-      For a deployable radiator, ``True`` if the radiator is extended.
-      If the radiator is not deployable, this is always ``True``.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight
-
-   .. attribute:: state
-
-      The current state of the radiator.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`DeployableState`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         A fixed radiator is always :attr:`DeployableState.deployed`.
+      * From :class:`DeployablePart`: :attr:`~DeployablePart.part`, :attr:`~DeployablePart.state`, :attr:`~DeployablePart.deployable`, :attr:`~DeployablePart.deployed`
 
 
 
@@ -5115,13 +4975,14 @@ Robotic Hinge
 
    A robotic hinge. Obtained by calling :attr:`Part.robotic_hinge`.
 
-   .. attribute:: part
+   | Base class: :class:`RoboticPositionServo`
 
-      The part object for this robotic hinge.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticPositionServo`: :attr:`~RoboticPositionServo.rate`, :attr:`~RoboticPositionServo.damping`, :meth:`~RoboticPositionServo.move_home`
+      * From :class:`RoboticServo`: :attr:`~RoboticServo.part`, :attr:`~RoboticServo.locked`, :attr:`~RoboticServo.motor_engaged`, :attr:`~RoboticServo.is_moving`
 
    .. attribute:: target_angle
 
@@ -5155,52 +5016,6 @@ Robotic Hinge
       :rtype: float
       :Game Scenes: Flight
 
-   .. attribute:: rate
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Attribute: Can be read or written
-      :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: damping
-
-      Damping percentage.
-
-      :Attribute: Can be read or written
-      :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: locked
-
-      Lock movement.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight
-
-   .. attribute:: motor_engaged
-
-      Whether the motor is engaged.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight
-
-   .. attribute:: is_moving
-
-      Whether the servo is currently moving.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: bool
-      :Game Scenes: Flight
-
-   .. method:: move_home()
-
-      Move hinge to its built position.
-
-      :Game Scenes: Flight
-
 
 
 Robotic Piston
@@ -5211,13 +5026,14 @@ Robotic Piston
 
    A robotic piston part. Obtained by calling :attr:`Part.robotic_piston`.
 
-   .. attribute:: part
+   | Base class: :class:`RoboticPositionServo`
 
-      The part object for this robotic piston.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticPositionServo`: :attr:`~RoboticPositionServo.rate`, :attr:`~RoboticPositionServo.damping`, :meth:`~RoboticPositionServo.move_home`
+      * From :class:`RoboticServo`: :attr:`~RoboticServo.part`, :attr:`~RoboticServo.locked`, :attr:`~RoboticServo.motor_engaged`, :attr:`~RoboticServo.is_moving`
 
    .. attribute:: target_extension
 
@@ -5251,9 +5067,30 @@ Robotic Piston
       :rtype: float
       :Game Scenes: Flight
 
+
+
+Robotic Position Servo
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. class:: RoboticPositionServo
+
+   The base class of robotic hinges, pistons and rotation servos, which move to a target
+   position.
+
+   | Base class: :class:`RoboticServo`
+   | Derived classes: :class:`RoboticHinge`, :class:`RoboticPiston`, :class:`RoboticRotation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticServo`: :attr:`~RoboticServo.part`, :attr:`~RoboticServo.locked`, :attr:`~RoboticServo.motor_engaged`, :attr:`~RoboticServo.is_moving`
+
    .. attribute:: rate
 
-      Target movement rate in :math:`\mathrm{m/s}`.
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
 
       :Attribute: Can be read or written
       :rtype: float
@@ -5261,39 +5098,15 @@ Robotic Piston
 
    .. attribute:: damping
 
-      Damping percentage.
+      The damping, as a percentage.
 
       :Attribute: Can be read or written
       :rtype: float
       :Game Scenes: Flight
 
-   .. attribute:: locked
-
-      Lock movement.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight
-
-   .. attribute:: motor_engaged
-
-      Whether the motor is engaged.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight
-
-   .. attribute:: is_moving
-
-      Whether the servo is currently moving.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: bool
-      :Game Scenes: Flight
-
    .. method:: move_home()
 
-      Move piston to its built position.
+      Move the servo to its built position.
 
       :Game Scenes: Flight
 
@@ -5307,13 +5120,14 @@ Robotic Rotation
 
    A robotic rotation servo. Obtained by calling :attr:`Part.robotic_rotation`.
 
-   .. attribute:: part
+   | Base class: :class:`RoboticPositionServo`
 
-      The part object for this robotic rotation servo.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticPositionServo`: :attr:`~RoboticPositionServo.rate`, :attr:`~RoboticPositionServo.damping`, :meth:`~RoboticPositionServo.move_home`
+      * From :class:`RoboticServo`: :attr:`~RoboticServo.part`, :attr:`~RoboticServo.locked`, :attr:`~RoboticServo.motor_engaged`, :attr:`~RoboticServo.is_moving`
 
    .. attribute:: target_angle
 
@@ -5356,52 +5170,6 @@ Robotic Rotation
       :rtype: bool
       :Game Scenes: Flight
 
-   .. attribute:: rate
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Attribute: Can be read or written
-      :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: damping
-
-      Damping percentage.
-
-      :Attribute: Can be read or written
-      :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: locked
-
-      Lock Movement
-
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight
-
-   .. attribute:: motor_engaged
-
-      Whether the motor is engaged.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight
-
-   .. attribute:: is_moving
-
-      Whether the servo is currently moving.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: bool
-      :Game Scenes: Flight
-
-   .. method:: move_home()
-
-      Move rotation servo to its built position.
-
-      :Game Scenes: Flight
-
 
 
 Robotic Rotor
@@ -5412,13 +5180,13 @@ Robotic Rotor
 
    A robotic rotor. Obtained by calling :attr:`Part.robotic_rotor`.
 
-   .. attribute:: part
+   | Base class: :class:`RoboticServo`
 
-      The part object for this robotic rotor.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticServo`: :attr:`~RoboticServo.part`, :attr:`~RoboticServo.locked`, :attr:`~RoboticServo.motor_engaged`, :attr:`~RoboticServo.is_moving`
 
    .. attribute:: target_rpm
 
@@ -5468,9 +5236,29 @@ Robotic Rotor
       :rtype: float
       :Game Scenes: Flight
 
+
+
+Robotic Servo
+^^^^^^^^^^^^^
+
+
+.. class:: RoboticServo
+
+   The base class of robotic hinges, pistons, rotation servos and rotors.
+
+   | Derived classes: :class:`RoboticPositionServo`, :class:`RoboticRotor`
+
+   .. attribute:: part
+
+      The part object for this servo.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`Part`
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
    .. attribute:: locked
 
-      Lock movement.
+      Whether the servo is locked.
 
       :Attribute: Can be read or written
       :rtype: bool
@@ -5486,7 +5274,7 @@ Robotic Rotor
 
    .. attribute:: is_moving
 
-      Whether the rotor is currently moving.
+      Whether the servo is currently moving.
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
@@ -5850,37 +5638,13 @@ Solar Panel
 
       Includes the curved solar panels of Near Future Solar.
 
-   .. attribute:: part
+   | Base class: :class:`DeployablePart`
 
-      The part object for this solar panel.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. attribute:: deployable
-
-      Whether the solar panel is deployable.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. attribute:: deployed
-
-      Whether the solar panel is extended.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight
-
-   .. attribute:: state
-
-      The current state of the solar panel.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`DeployableState`
-      :Game Scenes: Flight
+      * From :class:`DeployablePart`: :attr:`~DeployablePart.part`, :attr:`~DeployablePart.state`, :attr:`~DeployablePart.deployable`, :attr:`~DeployablePart.deployed`
 
    .. attribute:: energy_flow
 
@@ -6025,6 +5789,151 @@ Thruster
 
 
 
+Undercarriage
+^^^^^^^^^^^^^
+
+
+.. class:: Undercarriage
+
+   The base class of landing legs and wheels.
+
+   | Base class: :class:`DeployablePart`
+   | Derived classes: :class:`Leg`, :class:`Wheel`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`DeployablePart`: :attr:`~DeployablePart.part`, :attr:`~DeployablePart.state`, :attr:`~DeployablePart.deployable`, :attr:`~DeployablePart.deployed`
+
+   .. attribute:: grounded
+
+      Whether the part is touching the ground.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: bool
+   
+
+   .. attribute:: has_suspension
+
+      Whether the part has suspension.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: bool
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. attribute:: suspension_spring_strength
+
+      Suspension spring strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. attribute:: suspension_damper_strength
+
+      Suspension damper strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. attribute:: suspension_spring
+
+      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``None`` while
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float or None
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :attr:`Undercarriage.suspension_spring_strength`, the vessel's mass, the part's compression and
+         the local gravity.
+
+   .. attribute:: suspension_damper
+
+      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``None``
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float or None
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :attr:`Undercarriage.suspension_damper_strength` and :attr:`Undercarriage.suspension_spring`.
+
+   .. attribute:: suspension_travel
+
+      The travel of the suspension, in meters.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+      :Game Scenes: Flight
+
+   .. attribute:: load
+
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :attr:`Undercarriage.impact_tolerance` applies to the rise in this value.
+
+   .. method:: contact_position(reference_frame)
+
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      :param ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+      :rtype: tuple(float, float, float)
+      :Game Scenes: Flight
+
+   .. attribute:: impact_tolerance
+
+      The rise in :attr:`Undercarriage.load` over one physics tick that breaks the part, in
+      :math:`\mathrm{kN}`.
+      Throws an exception if the part is not breakable.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         The game scales the rise by the local gravity divided by standard gravity before
+         comparing it with this tolerance.
+
+   .. attribute:: explode_multiplier
+
+      The multiple of :attr:`Undercarriage.impact_tolerance` that destroys the part, in place of
+      breaking it.
+      Throws an exception if the part is not breakable.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+
 Wheel
 ^^^^^
 
@@ -6035,21 +5944,14 @@ Wheel
    Obtained by calling :attr:`Part.wheel`.
    Can be used to control the motors, steering and deployment of wheels, among other things.
 
-   .. attribute:: part
+   | Base class: :class:`Undercarriage`
 
-      The part object for this wheel.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`Part`
-   
+      .. rubric:: Inherited Members
 
-   .. attribute:: state
-
-      The current state of the wheel.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`DeployableState`
-   
+      * From :class:`Undercarriage`: :attr:`~Undercarriage.grounded`, :attr:`~Undercarriage.has_suspension`, :attr:`~Undercarriage.suspension_spring_strength`, :attr:`~Undercarriage.suspension_damper_strength`, :attr:`~Undercarriage.suspension_spring`, :attr:`~Undercarriage.suspension_damper`, :attr:`~Undercarriage.suspension_travel`, :attr:`~Undercarriage.load`, :meth:`~Undercarriage.contact_position`, :attr:`~Undercarriage.impact_tolerance`, :attr:`~Undercarriage.explode_multiplier`
+      * From :class:`DeployablePart`: :attr:`~DeployablePart.part`, :attr:`~DeployablePart.state`, :attr:`~DeployablePart.deployable`, :attr:`~DeployablePart.deployed`
 
    .. attribute:: radius
 
@@ -6057,14 +5959,6 @@ Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-   
-
-   .. attribute:: grounded
-
-      Whether the wheel is touching the ground.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: bool
    
 
    .. attribute:: has_brakes
@@ -6098,22 +5992,6 @@ Wheel
 
       :Attribute: Can be read or written
       :rtype: float
-   
-
-   .. attribute:: deployable
-
-      Whether the wheel is deployable.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: bool
-   
-
-   .. attribute:: deployed
-
-      Whether the wheel is deployed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
    
 
    .. attribute:: powered
@@ -6236,96 +6114,6 @@ Wheel
       :rtype: float
    
 
-   .. attribute:: has_suspension
-
-      Whether the wheel has suspension.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: bool
-   
-
-   .. attribute:: suspension_spring_strength
-
-      Suspension spring strength, as set in the editor.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-   
-
-   .. attribute:: suspension_damper_strength
-
-      Suspension damper strength, as set in the editor.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-   
-
-   .. attribute:: suspension_spring
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``None`` while
-      the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float or None
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :attr:`Wheel.suspension_spring_strength`, the vessel's mass, the wheel's compression and
-         the local gravity.
-
-   .. attribute:: suspension_damper
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``None``
-      while the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float or None
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :attr:`Wheel.suspension_damper_strength` and :attr:`Wheel.suspension_spring`.
-
-   .. attribute:: suspension_travel
-
-      The travel of the suspension, in meters.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: load
-
-      The force pressing the wheel into the ground, in :math:`\mathrm{kN}`.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded wheel to at least 0.5 kN, or 10 kN for a wheel
-         with the old friction model. :attr:`Wheel.impact_tolerance` applies to the rise in
-         this value.
-
-   .. method:: contact_position(reference_frame)
-
-      The position of the bottom of the wheel, in the given reference frame. While the
-      wheel is grounded, this is where it touches the ground.
-
-      :param ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
-      :returns: The position as a vector.
-      :rtype: tuple(float, float, float)
-      :Game Scenes: Flight
-
    .. attribute:: broken
 
       Whether the wheel is broken.
@@ -6353,31 +6141,6 @@ Wheel
    .. attribute:: stress_tolerance
 
       Stress tolerance of the wheel.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-   
-
-   .. attribute:: impact_tolerance
-
-      The rise in :attr:`Wheel.load` over one physics tick that breaks the wheel, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the wheel is not breakable.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-   
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. attribute:: explode_multiplier
-
-      The multiple of :attr:`Wheel.impact_tolerance` that destroys the wheel, in place of
-      breaking it.
-      Throws an exception if the wheel is not breakable.
 
       :Attribute: Read-only, cannot be set
       :rtype: float

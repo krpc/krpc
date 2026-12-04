@@ -18,6 +18,8 @@ Scroll View
       the content a layout and setting its size fitter to the preferred size is the
       simplest way to have it grow to hold what is put in it.
 
+   | Base class: :type:`krpc_UI_Object_t`
+
    .. macro:: KRPC_CLASS_UI_SCROLLVIEW
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -26,11 +28,15 @@ Scroll View
 
       The rect transform for the UI object.
 
+      Inherited from :func:`krpc_UI_Object_RectTransform`.
+
    
 
    .. function:: krpc_error_t krpc_UI_ScrollView_LayoutElement(krpc_connection_t connection, krpc_UI_LayoutElement_t * returnValue, krpc_UI_ScrollView_t instance)
 
       How much space the UI object asks a layout for.
+
+      Inherited from :func:`krpc_UI_Object_LayoutElement`.
 
    
 
@@ -43,6 +49,8 @@ Scroll View
    .. function:: krpc_error_t krpc_UI_ScrollView_set_Visible(krpc_connection_t connection, krpc_UI_ScrollView_t instance, bool value)
 
       Whether the UI object is visible.
+
+      Inherited from :func:`krpc_UI_Object_Visible`.
 
    
 
@@ -76,3 +84,5 @@ Scroll View
    .. function:: krpc_error_t krpc_UI_ScrollView_Remove(krpc_connection_t connection, krpc_UI_ScrollView_t instance)
 
       Remove the UI object.
+
+      Inherited from :func:`krpc_UI_Object_Remove`.

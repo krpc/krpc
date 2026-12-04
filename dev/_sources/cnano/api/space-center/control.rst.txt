@@ -167,7 +167,7 @@ Control
       Returns whether all landing legs on the vessel are deployed,
       and sets the deployment state of all landing legs.
       Does not include wheels (for example landing gear).
-      See :func:`krpc_SpaceCenter_Leg_Deployed`.
+      See :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
       :Game Scenes: Flight
 
@@ -177,7 +177,7 @@ Control
       Returns whether all wheels on the vessel are deployed,
       and sets the deployment state of all wheels.
       Does not include landing legs.
-      See :func:`krpc_SpaceCenter_Wheel_Deployed`.
+      See :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
       :Game Scenes: Flight
 
@@ -206,7 +206,7 @@ Control
 
       Returns whether all antennas on the vessel are deployed,
       and sets the deployment state of all antennas.
-      See :func:`krpc_SpaceCenter_Antenna_Deployed`.
+      See :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
       :Game Scenes: Flight
 
@@ -243,7 +243,7 @@ Control
 
       Returns whether all radiators on the vessel are deployed,
       and sets the deployment state of all radiators.
-      See :func:`krpc_SpaceCenter_Radiator_Deployed`.
+      See :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
       :Game Scenes: Flight
 
@@ -270,7 +270,7 @@ Control
 
       Returns whether all solar panels on the vessel are deployed,
       and sets the deployment state of all solar panels.
-      See :func:`krpc_SpaceCenter_SolarPanel_Deployed`.
+      See :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
       :Game Scenes: Flight
 

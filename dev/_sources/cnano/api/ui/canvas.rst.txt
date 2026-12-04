@@ -10,6 +10,8 @@ Canvas
 
    A canvas for user interface elements. See :func:`krpc_UI_StockCanvas` and :func:`krpc_UI_AddCanvas`.
 
+   | Base class: :type:`krpc_UI_Container_t`
+
    .. macro:: KRPC_CLASS_UI_CANVAS
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -18,11 +20,15 @@ Canvas
 
       The rect transform for the UI object.
 
+      Inherited from :func:`krpc_UI_Object_RectTransform`.
+
    
 
    .. function:: krpc_error_t krpc_UI_Canvas_LayoutElement(krpc_connection_t connection, krpc_UI_LayoutElement_t * returnValue, krpc_UI_Canvas_t instance)
 
       How much space the UI object asks a layout for.
+
+      Inherited from :func:`krpc_UI_Object_LayoutElement`.
 
    
 
@@ -36,6 +42,8 @@ Canvas
 
       Whether the UI object is visible.
 
+      Inherited from :func:`krpc_UI_Object_Visible`.
+
    
 
       .. note::
@@ -47,7 +55,9 @@ Canvas
 
    .. function:: krpc_error_t krpc_UI_Canvas_AddPanel(krpc_connection_t connection, krpc_UI_Panel_t * returnValue, krpc_UI_Canvas_t instance, bool visible)
 
-      Create a panel within this object.
+      Add a panel to this object.
+
+      Inherited from :func:`krpc_UI_Container_AddPanel`.
 
       :Parameters:
 
@@ -58,6 +68,8 @@ Canvas
    .. function:: krpc_error_t krpc_UI_Canvas_AddText(krpc_connection_t connection, krpc_UI_Text_t * returnValue, krpc_UI_Canvas_t instance, const char * content, bool visible)
 
       Add text to this object.
+
+      Inherited from :func:`krpc_UI_Container_AddText`.
 
       :Parameters:
 
@@ -70,6 +82,8 @@ Canvas
 
       Add an input field to this object.
 
+      Inherited from :func:`krpc_UI_Container_AddInputField`.
+
       :Parameters:
 
        * **visible** -- Whether the input field is visible.
@@ -79,6 +93,8 @@ Canvas
    .. function:: krpc_error_t krpc_UI_Canvas_AddButton(krpc_connection_t connection, krpc_UI_Button_t * returnValue, krpc_UI_Canvas_t instance, const char * content, bool visible)
 
       Add a button to this object.
+
+      Inherited from :func:`krpc_UI_Container_AddButton`.
 
       :Parameters:
 
@@ -91,6 +107,8 @@ Canvas
 
       Add a toggle to this object.
 
+      Inherited from :func:`krpc_UI_Container_AddToggle`.
+
       :Parameters:
 
        * **content** -- The label for the toggle.
@@ -101,6 +119,8 @@ Canvas
    .. function:: krpc_error_t krpc_UI_Canvas_AddToggleGroup(krpc_connection_t connection, krpc_UI_ToggleGroup_t * returnValue, krpc_UI_Canvas_t instance)
 
       Add a toggle group to this object, to make a set of toggles into radio buttons.
+
+      Inherited from :func:`krpc_UI_Container_AddToggleGroup`.
 
 
    
@@ -114,6 +134,8 @@ Canvas
 
       Add a slider to this object.
 
+      Inherited from :func:`krpc_UI_Container_AddSlider`.
+
       :Parameters:
 
        * **vertical** -- Whether the slider runs from bottom to top, rather than from left to right.
@@ -125,6 +147,8 @@ Canvas
 
       Add a dropdown to this object.
 
+      Inherited from :func:`krpc_UI_Container_AddDropdown`.
+
       :Parameters:
 
        * **visible** -- Whether the dropdown is visible.
@@ -134,6 +158,8 @@ Canvas
    .. function:: krpc_error_t krpc_UI_Canvas_AddImage(krpc_connection_t connection, krpc_UI_Image_t * returnValue, krpc_UI_Canvas_t instance, bool visible)
 
       Add an image to this object.
+
+      Inherited from :func:`krpc_UI_Container_AddImage`.
 
       :Parameters:
 
@@ -145,6 +171,8 @@ Canvas
 
       Add a scroll view to this object.
 
+      Inherited from :func:`krpc_UI_Container_AddScrollView`.
+
       :Parameters:
 
        * **visible** -- Whether the scroll view is visible.
@@ -154,3 +182,5 @@ Canvas
    .. function:: krpc_error_t krpc_UI_Canvas_Remove(krpc_connection_t connection, krpc_UI_Canvas_t instance)
 
       Remove the UI object.
+
+      Inherited from :func:`krpc_UI_Object_Remove`.

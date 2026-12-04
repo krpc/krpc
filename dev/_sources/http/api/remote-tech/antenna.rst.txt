@@ -12,19 +12,102 @@ Antenna
 
 A RemoteTech antenna. Obtained by calling :http:get:`/remote-tech/comms/(id)/antennas` or :http:post:`/remote-tech/antenna`.
 
+| Base class: :ref:`SpaceCenter.Module <http-SpaceCenter.Module>`
+
 A ``Antenna`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
 
 
+.. http:get:: /remote-tech/antenna/(id)/name
+
+   Name of the PartModule. For example, "ModuleEngines".
+
+   Inherited from :ref:`SpaceCenter.Module <http-SpaceCenter.Module>`.
+
+
+   :param id: The identifier of the :ref:`Antenna <http-RemoteTech.Antenna>` object.
+
+   :resjson string value:
+
+
+
+
 .. http:get:: /remote-tech/antenna/(id)/part
 
-   Get the part containing this antenna.
+   The part that contains this module.
+
+   Inherited from :ref:`SpaceCenter.Module <http-SpaceCenter.Module>`.
 
 
    :param id: The identifier of the :ref:`Antenna <http-RemoteTech.Antenna>` object.
 
    :resjson SpaceCenter.Part value:
+
+
+
+
+.. http:get:: /remote-tech/antenna/(id)/config
+
+   The static configuration of the module, as found in the part's
+   `cfg file <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation#MODULES>`_.
+   This provides access to data that is not exposed as a field, such as the
+   resources produced by a generator. Returns ``null`` if the module's
+   configuration node cannot be found.
+
+   Inherited from :ref:`SpaceCenter.Module <http-SpaceCenter.Module>`.
+
+
+   :param id: The identifier of the :ref:`Antenna <http-RemoteTech.Antenna>` object.
+
+   :resjson SpaceCenter.ConfigNode value:
+
+
+
+
+.. http:get:: /remote-tech/antenna/(id)/field-list
+
+   A list of all the fields of the module, including those not visible in the right-click
+   menu of the part. Filter by :http:get:`/space-center/part-field/(id)/visible` to get just the visible ones.
+
+   Inherited from :ref:`SpaceCenter.Module <http-SpaceCenter.Module>`.
+
+
+   :param id: The identifier of the :ref:`Antenna <http-RemoteTech.Antenna>` object.
+
+   :resjson list<SpaceCenter.PartField> value:
+
+
+
+
+.. http:get:: /remote-tech/antenna/(id)/event-list
+
+   A list of all the events of the module, including those not currently visible or active.
+   Events are the clickable buttons visible in the right-click menu of the part. Filter by
+   :http:get:`/space-center/part-event/(id)/visible` and :http:get:`/space-center/part-event/(id)/active` to get just the ones
+   shown in the menu.
+
+   Inherited from :ref:`SpaceCenter.Module <http-SpaceCenter.Module>`.
+
+
+   :param id: The identifier of the :ref:`Antenna <http-RemoteTech.Antenna>` object.
+
+   :resjson list<SpaceCenter.PartEvent> value:
+
+
+
+
+.. http:get:: /remote-tech/antenna/(id)/action-list
+
+   A list of all the actions of the module. These are the parts actions that can be assigned
+   to action groups in the in-game editor.
+
+   Inherited from :ref:`SpaceCenter.Module <http-SpaceCenter.Module>`.
+
+
+   :param id: The identifier of the :ref:`Antenna <http-RemoteTech.Antenna>` object.
+
+   :resjson list<SpaceCenter.PartAction> value:
 
 
 

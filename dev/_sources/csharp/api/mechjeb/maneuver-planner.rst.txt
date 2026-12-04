@@ -312,6 +312,64 @@ TimeSelector
 Operations
 ----------
 
+Operation
+^^^^^^^^^
+
+
+.. class:: Operation
+
+   The base class of the operations of the maneuver planner.
+
+   | Derived classes: :type:`OperationAdvancedTransfer`, :type:`OperationCourseCorrection`, :type:`OperationInterplanetaryTransfer`, :type:`OperationMoonReturn`, :type:`TimedOperation`
+
+   .. property:: string ErrorMessage { get; }
+
+      The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      :Game Scenes: Flight
+
+   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
+
+      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
+      if the operation cannot make them.
+
+
+      :returns: The maneuver nodes.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+         left in ``ErrorMessage``.
+
+
+
+TimedOperation
+^^^^^^^^^^^^^^
+
+
+.. class:: TimedOperation
+
+   The base class of the operations of the maneuver planner that happen at a selected time.
+
+   | Base class: :type:`Operation`
+   | Derived classes: :type:`OperationApoapsis`, :type:`OperationCircularize`, :type:`OperationEccentricity`, :type:`OperationEllipticize`, :type:`OperationInclination`, :type:`OperationKillRelVel`, :type:`OperationLambert`, :type:`OperationLan`, :type:`OperationLongitude`, :type:`OperationPeriapsis`, :type:`OperationPlane`, :type:`OperationResonantOrbit`, :type:`OperationSemiMajor`, :type:`OperationTransfer`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
+
+   .. property:: TimeSelector TimeSelector { get; }
+
+      The time of the maneuver.
+
+      :Game Scenes: Flight
+
+
+
 OperationAdvancedTransfer
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -326,6 +384,14 @@ OperationAdvancedTransfer
       MechJeb searches for the departure in the background. The first call to
       ``MakeNodes`` starts the search, and throws an :type:`OperationException`
       until it finishes. See :prop:`OperationAdvancedTransfer.Searching`.
+
+   | Base class: :type:`Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: double MaxArrivalTime { get; set; }
 
@@ -357,27 +423,6 @@ OperationAdvancedTransfer
 
       :Game Scenes: Flight
 
-   .. property:: string ErrorMessage { get; }
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
-
-      :Game Scenes: Flight
-
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
 
 
 OperationApoapsis
@@ -388,36 +433,18 @@ OperationApoapsis
 
    Change the apoapsis.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: double NewApoapsis { get; set; }
 
       The new apoapsis altitude, in meters.
-
-      :Game Scenes: Flight
-
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -435,32 +462,14 @@ OperationCircularize
 
       To raise the periapsis to the apoapsis, set the time to :value:`TimeReference.Apoapsis`, and to lower the apoapsis to the periapsis, set it to :value:`TimeReference.Periapsis`. These are the cheapest.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
 
 
@@ -472,15 +481,17 @@ OperationCourseCorrection
 
    Fine tune the closest approach to the target.
 
+   | Base class: :type:`Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
+
    .. property:: double FinalPeriapsisAltitude { get; set; }
 
       The periapsis altitude at a target body, in meters.
-
-      :Game Scenes: Flight
-
-   .. property:: string ErrorMessage { get; }
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
 
       :Game Scenes: Flight
 
@@ -489,21 +500,6 @@ OperationCourseCorrection
       The closest approach distance to a target vessel, in meters.
 
       :Game Scenes: Flight
-
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
 
 
 
@@ -515,36 +511,18 @@ OperationEccentricity
 
    Change the eccentricity.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: double NewEccentricity { get; set; }
 
       The new eccentricity.
-
-      :Game Scenes: Flight
-
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -558,26 +536,14 @@ OperationEllipticize
 
    Change both the periapsis and the apoapsis.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: double NewApoapsis { get; set; }
 
@@ -591,12 +557,6 @@ OperationEllipticize
 
       :Game Scenes: Flight
 
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationInclination
@@ -607,36 +567,18 @@ OperationInclination
 
    Change the inclination.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: double NewInclination { get; set; }
 
       The new inclination, in degrees.
-
-      :Game Scenes: Flight
-
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -650,26 +592,13 @@ OperationInterplanetaryTransfer
 
    Transfer to another planet.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`Operation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: bool WaitForPhaseAngle { get; set; }
 
@@ -687,32 +616,14 @@ OperationKillRelVel
 
    Match velocities with the target.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
 
 
@@ -724,36 +635,18 @@ OperationLambert
 
    Intercept the target at a chosen time.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: double InterceptInterval { get; set; }
 
       The time from the maneuver to the intercept, in seconds.
-
-      :Game Scenes: Flight
-
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -767,26 +660,14 @@ OperationLan
 
    Change the longitude of the ascending node.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: double NewLAN { get; set; }
 
@@ -800,12 +681,6 @@ OperationLan
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationLongitude
@@ -816,26 +691,14 @@ OperationLongitude
 
    Change the surface longitude of the apsis.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: double NewSurfaceLongitude { get; set; }
 
@@ -849,12 +712,6 @@ OperationLongitude
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationMoonReturn
@@ -865,26 +722,13 @@ OperationMoonReturn
 
    Return from a moon to the body it orbits.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`Operation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: double MoonReturnAltitude { get; set; }
 
@@ -902,36 +746,18 @@ OperationPeriapsis
 
    Change the periapsis.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: double NewPeriapsis { get; set; }
 
       The new periapsis altitude, in meters.
-
-      :Game Scenes: Flight
-
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -945,32 +771,14 @@ OperationPlane
 
    Match planes with the target.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
 
 
@@ -988,26 +796,14 @@ OperationResonantOrbit
       denominator to their number. A numerator one less than the denominator is the cheapest,
       though not the fastest. The two numbers must have no common factor.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: int ResonanceDenominator { get; set; }
 
@@ -1021,12 +817,6 @@ OperationResonantOrbit
 
       :Game Scenes: Flight
 
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationSemiMajor
@@ -1037,36 +827,18 @@ OperationSemiMajor
 
    Change the semi-major axis.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: double NewSemiMajorAxis { get; set; }
 
       The new semi-major axis, in meters.
-
-      :Game Scenes: Flight
-
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -1086,26 +858,14 @@ OperationTransfer
       Despite the name, the transfer is often uni-impulsive. It happens at the selected time,
       or at the optimum time.
 
-   .. property:: string ErrorMessage { get; }
+   | Base class: :type:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: System.Collections.Generic.IList<SpaceCenter.Node> MakeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :prop:`TimeSelector <TimedOperation.TimeSelector>`
+      * From :type:`Operation`: :prop:`ErrorMessage <Operation.ErrorMessage>`, :meth:`MakeNodes <Operation.MakeNodes>`
 
    .. property:: bool Capture { get; set; }
 
@@ -1145,11 +905,5 @@ OperationTransfer
    .. property:: bool Coplanar { get; set; }
 
       Whether the transfer stays in the vessel's orbital plane.
-
-      :Game Scenes: Flight
-
-   .. property:: TimeSelector TimeSelector { get; }
-
-      The time of the maneuver.
 
       :Game Scenes: Flight

@@ -10,11 +10,13 @@ Antenna
 
    A RemoteTech antenna. Obtained by calling :func:`Comms::antennas` or :func:`antenna`.
 
-   .. function:: SpaceCenter::Part part()
+   | Base class: :class:`SpaceCenter::Module`
 
-      Get the part containing this antenna.
+   .. container:: inherited-members
 
-   
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter::Module`: :func:`name <SpaceCenter::Module::name>`, :func:`part <SpaceCenter::Module::part>`, :func:`config <SpaceCenter::Module::config>`, :func:`field_list <SpaceCenter::Module::field_list>`, :func:`event_list <SpaceCenter::Module::event_list>`, :func:`action_list <SpaceCenter::Module::action_list>`
 
    .. function:: bool has_connection()
 

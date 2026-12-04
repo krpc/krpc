@@ -1360,6 +1360,8 @@ Module
    For example, an engine has a "ModuleEngines" part module that contains all the
    functionality of an engine.
 
+   | Derived classes: :class:`DockingCamera.Camera`, :class:`RemoteTech.Antenna`, :class:`ScanSat.Scanner`
+
    .. attribute:: name: string
 
       Name of the PartModule. For example, "ModuleEngines".
@@ -1726,34 +1728,13 @@ Antenna
 
    An antenna. Obtained by calling :attr:`SpaceCenter.Part.antenna`.
 
-   .. attribute:: part: SpaceCenter.Part
+   | Base class: :class:`SpaceCenter.DeployablePart`
 
-      The part object for this antenna.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. attribute:: state: SpaceCenter.DeployableState
-
-      The current state of the antenna.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: deployable: boolean
-
-      Whether the antenna is deployable.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: deployed: boolean
-
-      Whether the antenna is deployed.
-
-      :Attribute: Can be read or written
-
-      .. note::
-
-         Fixed antennas are always deployed.
-         Throws :class:`KRPC.InvalidOperationException` if set on a fixed antenna.
+      * From :class:`SpaceCenter.DeployablePart`: :attr:`part <SpaceCenter.DeployablePart.part>`, :attr:`state <SpaceCenter.DeployablePart.state>`, :attr:`deployable <SpaceCenter.DeployablePart.deployable>`, :attr:`deployed <SpaceCenter.DeployablePart.deployed>`
 
    .. attribute:: can_transmit: boolean
 
@@ -2318,6 +2299,52 @@ Decoupler
 
 
 
+Deployable Part
+^^^^^^^^^^^^^^^
+
+
+.. class:: DeployablePart
+
+   The base class of antennas, landing legs, radiators, solar panels and wheels.
+
+   | Derived classes: :class:`SpaceCenter.Antenna`, :class:`SpaceCenter.Radiator`, :class:`SpaceCenter.SolarPanel`, :class:`SpaceCenter.Undercarriage`
+
+   .. attribute:: part: SpaceCenter.Part
+
+      The part object for this deployable part.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: state: SpaceCenter.DeployableState
+
+      The current state of the part.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         A part that is not deployable is :data:`SpaceCenter.DeployableState.deployed` unless it is
+         broken.
+
+   .. attribute:: deployable: boolean
+
+      Whether the part is deployable.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: deployed: boolean
+
+      Whether the part is fully deployed.
+
+      :Attribute: Can be read or written
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :class:`KRPC.InvalidOperationException` if set on a part that is not deployable.
+
+
+
 Deployable State
 ^^^^^^^^^^^^^^^^
 
@@ -2328,10 +2355,8 @@ resource harvesters, solar panels and wheels.
 .. class:: DeployableState
 
    The state of a deployable part.
-   :attr:`SpaceCenter.Antenna.state`, :attr:`SpaceCenter.CargoBay.state`,
-   :attr:`SpaceCenter.Leg.state`, :attr:`SpaceCenter.Radiator.state`,
-   :attr:`SpaceCenter.ResourceHarvester.state`, :attr:`SpaceCenter.SolarPanel.state`,
-   :attr:`SpaceCenter.Wheel.state`
+   :attr:`SpaceCenter.DeployablePart.state`, :attr:`SpaceCenter.CargoBay.state`,
+   :attr:`SpaceCenter.ResourceHarvester.state`
 
 
    .. data:: deployed
@@ -3342,123 +3367,20 @@ Leg
 
    A landing leg. Obtained by calling :attr:`SpaceCenter.Part.leg`.
 
-   .. attribute:: part: SpaceCenter.Part
+   | Base class: :class:`SpaceCenter.Undercarriage`
 
-      The part object for this landing leg.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. attribute:: state: SpaceCenter.DeployableState
-
-      The current state of the landing leg.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: deployable: boolean
-
-      Whether the leg is deployable.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: deployed: boolean
-
-      Whether the landing leg is deployed.
-
-      :Attribute: Can be read or written
-
-      .. note::
-
-         Fixed landing legs are always deployed.
-         Throws :class:`KRPC.InvalidOperationException` if set on a fixed landing leg.
+      * From :class:`SpaceCenter.Undercarriage`: :attr:`grounded <SpaceCenter.Undercarriage.grounded>`, :attr:`has_suspension <SpaceCenter.Undercarriage.has_suspension>`, :attr:`suspension_spring_strength <SpaceCenter.Undercarriage.suspension_spring_strength>`, :attr:`suspension_damper_strength <SpaceCenter.Undercarriage.suspension_damper_strength>`, :attr:`suspension_spring <SpaceCenter.Undercarriage.suspension_spring>`, :attr:`suspension_damper <SpaceCenter.Undercarriage.suspension_damper>`, :attr:`suspension_travel <SpaceCenter.Undercarriage.suspension_travel>`, :attr:`load <SpaceCenter.Undercarriage.load>`, :meth:`contact_position <SpaceCenter.Undercarriage.contact_position>`, :attr:`impact_tolerance <SpaceCenter.Undercarriage.impact_tolerance>`, :attr:`explode_multiplier <SpaceCenter.Undercarriage.explode_multiplier>`
+      * From :class:`SpaceCenter.DeployablePart`: :attr:`part <SpaceCenter.DeployablePart.part>`, :attr:`state <SpaceCenter.DeployablePart.state>`, :attr:`deployable <SpaceCenter.DeployablePart.deployable>`, :attr:`deployed <SpaceCenter.DeployablePart.deployed>`
 
    .. attribute:: is_grounded: boolean
 
+      .. warning:: Deprecated. Use :attr:`SpaceCenter.Undercarriage.grounded` instead.
+
       Returns whether the leg is touching the ground.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: load: number
-
-      The force pressing the leg's foot into the ground, in :math:`\mathrm{kN}`.
-
-      :Attribute: Read-only, cannot be set
-
-      .. note::
-
-         The game raises the load of a grounded leg to at least 10 kN.
-         :attr:`SpaceCenter.Leg.impact_tolerance` applies to the rise in this value.
-
-   .. method:: contact_position(reference_frame: SpaceCenter.ReferenceFrame): Tuple
-
-      The position of the bottom of the leg's foot, in the given reference frame. While
-      the leg is grounded, this is where it touches the ground.
-
-      :param reference_frame: The reference frame that the returned position vector is in.
-      :returns: The position as a vector.
-
-   .. attribute:: suspension_spring_strength: number
-
-      Suspension spring strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: suspension_damper_strength: number
-
-      Suspension damper strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: suspension_spring: number | nil
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``nil`` while
-      the leg is not grounded.
-
-      :Attribute: Read-only, cannot be set
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :attr:`SpaceCenter.Leg.suspension_spring_strength`, the vessel's mass, the leg's compression and
-         the local gravity.
-
-   .. attribute:: suspension_damper: number | nil
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``nil``
-      while the leg is not grounded.
-
-      :Attribute: Read-only, cannot be set
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :attr:`SpaceCenter.Leg.suspension_damper_strength` and :attr:`SpaceCenter.Leg.suspension_spring`.
-
-   .. attribute:: suspension_travel: number
-
-      The travel of the suspension, in meters.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: impact_tolerance: number
-
-      The rise in :attr:`SpaceCenter.Leg.load` over one physics tick that breaks the leg, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the leg is not breakable.
-
-      :Attribute: Read-only, cannot be set
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. attribute:: explode_multiplier: number
-
-      The multiple of :attr:`SpaceCenter.Leg.impact_tolerance` that destroys the leg, in place of
-      breaking it.
-      Throws an exception if the leg is not breakable.
 
       :Attribute: Read-only, cannot be set
 
@@ -3673,34 +3595,13 @@ Radiator
 
    A radiator. Obtained by calling :attr:`SpaceCenter.Part.radiator`.
 
-   .. attribute:: part: SpaceCenter.Part
+   | Base class: :class:`SpaceCenter.DeployablePart`
 
-      The part object for this radiator.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. attribute:: deployable: boolean
-
-      Whether the radiator is deployable.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: deployed: boolean
-
-      For a deployable radiator, ``True`` if the radiator is extended.
-      If the radiator is not deployable, this is always ``True``.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: state: SpaceCenter.DeployableState
-
-      The current state of the radiator.
-
-      :Attribute: Read-only, cannot be set
-
-      .. note::
-
-         A fixed radiator is always :data:`SpaceCenter.DeployableState.deployed`.
+      * From :class:`SpaceCenter.DeployablePart`: :attr:`part <SpaceCenter.DeployablePart.part>`, :attr:`state <SpaceCenter.DeployablePart.state>`, :attr:`deployable <SpaceCenter.DeployablePart.deployable>`, :attr:`deployed <SpaceCenter.DeployablePart.deployed>`
 
 
 
@@ -4147,11 +4048,14 @@ Robotic Hinge
 
    A robotic hinge. Obtained by calling :attr:`SpaceCenter.Part.robotic_hinge`.
 
-   .. attribute:: part: SpaceCenter.Part
+   | Base class: :class:`SpaceCenter.RoboticPositionServo`
 
-      The part object for this robotic hinge.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticPositionServo`: :attr:`rate <SpaceCenter.RoboticPositionServo.rate>`, :attr:`damping <SpaceCenter.RoboticPositionServo.damping>`, :meth:`move_home <SpaceCenter.RoboticPositionServo.move_home>`
+      * From :class:`SpaceCenter.RoboticServo`: :attr:`part <SpaceCenter.RoboticServo.part>`, :attr:`locked <SpaceCenter.RoboticServo.locked>`, :attr:`motor_engaged <SpaceCenter.RoboticServo.motor_engaged>`, :attr:`is_moving <SpaceCenter.RoboticServo.is_moving>`
 
    .. attribute:: target_angle: number
 
@@ -4177,40 +4081,6 @@ Robotic Hinge
 
       :Attribute: Can be read or written
 
-   .. attribute:: rate: number
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: damping: number
-
-      Damping percentage.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: locked: boolean
-
-      Lock movement.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: motor_engaged: boolean
-
-      Whether the motor is engaged.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: is_moving: boolean
-
-      Whether the servo is currently moving.
-
-      :Attribute: Read-only, cannot be set
-
-   .. method:: move_home()
-
-      Move hinge to its built position.
-
 
 
 Robotic Piston
@@ -4221,11 +4091,14 @@ Robotic Piston
 
    A robotic piston part. Obtained by calling :attr:`SpaceCenter.Part.robotic_piston`.
 
-   .. attribute:: part: SpaceCenter.Part
+   | Base class: :class:`SpaceCenter.RoboticPositionServo`
 
-      The part object for this robotic piston.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticPositionServo`: :attr:`rate <SpaceCenter.RoboticPositionServo.rate>`, :attr:`damping <SpaceCenter.RoboticPositionServo.damping>`, :meth:`move_home <SpaceCenter.RoboticPositionServo.move_home>`
+      * From :class:`SpaceCenter.RoboticServo`: :attr:`part <SpaceCenter.RoboticServo.part>`, :attr:`locked <SpaceCenter.RoboticServo.locked>`, :attr:`motor_engaged <SpaceCenter.RoboticServo.motor_engaged>`, :attr:`is_moving <SpaceCenter.RoboticServo.is_moving>`
 
    .. attribute:: target_extension: number
 
@@ -4251,39 +4124,42 @@ Robotic Piston
 
       :Attribute: Can be read or written
 
+
+
+Robotic Position Servo
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. class:: RoboticPositionServo
+
+   The base class of robotic hinges, pistons and rotation servos, which move to a target
+   position.
+
+   | Base class: :class:`SpaceCenter.RoboticServo`
+   | Derived classes: :class:`SpaceCenter.RoboticHinge`, :class:`SpaceCenter.RoboticPiston`, :class:`SpaceCenter.RoboticRotation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticServo`: :attr:`part <SpaceCenter.RoboticServo.part>`, :attr:`locked <SpaceCenter.RoboticServo.locked>`, :attr:`motor_engaged <SpaceCenter.RoboticServo.motor_engaged>`, :attr:`is_moving <SpaceCenter.RoboticServo.is_moving>`
+
    .. attribute:: rate: number
 
-      Target movement rate in :math:`\mathrm{m/s}`.
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
 
       :Attribute: Can be read or written
 
    .. attribute:: damping: number
 
-      Damping percentage.
+      The damping, as a percentage.
 
       :Attribute: Can be read or written
-
-   .. attribute:: locked: boolean
-
-      Lock movement.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: motor_engaged: boolean
-
-      Whether the motor is engaged.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: is_moving: boolean
-
-      Whether the servo is currently moving.
-
-      :Attribute: Read-only, cannot be set
 
    .. method:: move_home()
 
-      Move piston to its built position.
+      Move the servo to its built position.
 
 
 
@@ -4295,11 +4171,14 @@ Robotic Rotation
 
    A robotic rotation servo. Obtained by calling :attr:`SpaceCenter.Part.robotic_rotation`.
 
-   .. attribute:: part: SpaceCenter.Part
+   | Base class: :class:`SpaceCenter.RoboticPositionServo`
 
-      The part object for this robotic rotation servo.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticPositionServo`: :attr:`rate <SpaceCenter.RoboticPositionServo.rate>`, :attr:`damping <SpaceCenter.RoboticPositionServo.damping>`, :meth:`move_home <SpaceCenter.RoboticPositionServo.move_home>`
+      * From :class:`SpaceCenter.RoboticServo`: :attr:`part <SpaceCenter.RoboticServo.part>`, :attr:`locked <SpaceCenter.RoboticServo.locked>`, :attr:`motor_engaged <SpaceCenter.RoboticServo.motor_engaged>`, :attr:`is_moving <SpaceCenter.RoboticServo.is_moving>`
 
    .. attribute:: target_angle: number
 
@@ -4332,40 +4211,6 @@ Robotic Rotation
 
       :Attribute: Can be read or written
 
-   .. attribute:: rate: number
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: damping: number
-
-      Damping percentage.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: locked: boolean
-
-      Lock Movement
-
-      :Attribute: Can be read or written
-
-   .. attribute:: motor_engaged: boolean
-
-      Whether the motor is engaged.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: is_moving: boolean
-
-      Whether the servo is currently moving.
-
-      :Attribute: Read-only, cannot be set
-
-   .. method:: move_home()
-
-      Move rotation servo to its built position.
-
 
 
 Robotic Rotor
@@ -4376,11 +4221,13 @@ Robotic Rotor
 
    A robotic rotor. Obtained by calling :attr:`SpaceCenter.Part.robotic_rotor`.
 
-   .. attribute:: part: SpaceCenter.Part
+   | Base class: :class:`SpaceCenter.RoboticServo`
 
-      The part object for this robotic rotor.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticServo`: :attr:`part <SpaceCenter.RoboticServo.part>`, :attr:`locked <SpaceCenter.RoboticServo.locked>`, :attr:`motor_engaged <SpaceCenter.RoboticServo.motor_engaged>`, :attr:`is_moving <SpaceCenter.RoboticServo.is_moving>`
 
    .. attribute:: target_rpm: number
 
@@ -4418,9 +4265,27 @@ Robotic Rotor
 
       :Attribute: Can be read or written
 
+
+
+Robotic Servo
+^^^^^^^^^^^^^
+
+
+.. class:: RoboticServo
+
+   The base class of robotic hinges, pistons, rotation servos and rotors.
+
+   | Derived classes: :class:`SpaceCenter.RoboticPositionServo`, :class:`SpaceCenter.RoboticRotor`
+
+   .. attribute:: part: SpaceCenter.Part
+
+      The part object for this servo.
+
+      :Attribute: Read-only, cannot be set
+
    .. attribute:: locked: boolean
 
-      Lock movement.
+      Whether the servo is locked.
 
       :Attribute: Can be read or written
 
@@ -4432,7 +4297,7 @@ Robotic Rotor
 
    .. attribute:: is_moving: boolean
 
-      Whether the rotor is currently moving.
+      Whether the servo is currently moving.
 
       :Attribute: Read-only, cannot be set
 
@@ -4726,29 +4591,13 @@ Solar Panel
 
       Includes the curved solar panels of Near Future Solar.
 
-   .. attribute:: part: SpaceCenter.Part
+   | Base class: :class:`SpaceCenter.DeployablePart`
 
-      The part object for this solar panel.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. attribute:: deployable: boolean
-
-      Whether the solar panel is deployable.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: deployed: boolean
-
-      Whether the solar panel is extended.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: state: SpaceCenter.DeployableState
-
-      The current state of the solar panel.
-
-      :Attribute: Read-only, cannot be set
+      * From :class:`SpaceCenter.DeployablePart`: :attr:`part <SpaceCenter.DeployablePart.part>`, :attr:`state <SpaceCenter.DeployablePart.state>`, :attr:`deployable <SpaceCenter.DeployablePart.deployable>`, :attr:`deployed <SpaceCenter.DeployablePart.deployed>`
 
    .. attribute:: energy_flow: number
 
@@ -4868,6 +4717,125 @@ Thruster
 
 
 
+Undercarriage
+^^^^^^^^^^^^^
+
+
+.. class:: Undercarriage
+
+   The base class of landing legs and wheels.
+
+   | Base class: :class:`SpaceCenter.DeployablePart`
+   | Derived classes: :class:`SpaceCenter.Leg`, :class:`SpaceCenter.Wheel`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.DeployablePart`: :attr:`part <SpaceCenter.DeployablePart.part>`, :attr:`state <SpaceCenter.DeployablePart.state>`, :attr:`deployable <SpaceCenter.DeployablePart.deployable>`, :attr:`deployed <SpaceCenter.DeployablePart.deployed>`
+
+   .. attribute:: grounded: boolean
+
+      Whether the part is touching the ground.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: has_suspension: boolean
+
+      Whether the part has suspension.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: suspension_spring_strength: number
+
+      Suspension spring strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: suspension_damper_strength: number
+
+      Suspension damper strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: suspension_spring: number | nil
+
+      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``nil`` while
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :attr:`SpaceCenter.Undercarriage.suspension_spring_strength`, the vessel's mass, the part's compression and
+         the local gravity.
+
+   .. attribute:: suspension_damper: number | nil
+
+      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``nil``
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :attr:`SpaceCenter.Undercarriage.suspension_damper_strength` and :attr:`SpaceCenter.Undercarriage.suspension_spring`.
+
+   .. attribute:: suspension_travel: number
+
+      The travel of the suspension, in meters.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: load: number
+
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :attr:`SpaceCenter.Undercarriage.impact_tolerance` applies to the rise in this value.
+
+   .. method:: contact_position(reference_frame: SpaceCenter.ReferenceFrame): Tuple
+
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+
+   .. attribute:: impact_tolerance: number
+
+      The rise in :attr:`SpaceCenter.Undercarriage.load` over one physics tick that breaks the part, in
+      :math:`\mathrm{kN}`.
+      Throws an exception if the part is not breakable.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         The game scales the rise by the local gravity divided by standard gravity before
+         comparing it with this tolerance.
+
+   .. attribute:: explode_multiplier: number
+
+      The multiple of :attr:`SpaceCenter.Undercarriage.impact_tolerance` that destroys the part, in place of
+      breaking it.
+      Throws an exception if the part is not breakable.
+
+      :Attribute: Read-only, cannot be set
+
+
+
 Wheel
 ^^^^^
 
@@ -4878,27 +4846,18 @@ Wheel
    Obtained by calling :attr:`SpaceCenter.Part.wheel`.
    Can be used to control the motors, steering and deployment of wheels, among other things.
 
-   .. attribute:: part: SpaceCenter.Part
+   | Base class: :class:`SpaceCenter.Undercarriage`
 
-      The part object for this wheel.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. attribute:: state: SpaceCenter.DeployableState
-
-      The current state of the wheel.
-
-      :Attribute: Read-only, cannot be set
+      * From :class:`SpaceCenter.Undercarriage`: :attr:`grounded <SpaceCenter.Undercarriage.grounded>`, :attr:`has_suspension <SpaceCenter.Undercarriage.has_suspension>`, :attr:`suspension_spring_strength <SpaceCenter.Undercarriage.suspension_spring_strength>`, :attr:`suspension_damper_strength <SpaceCenter.Undercarriage.suspension_damper_strength>`, :attr:`suspension_spring <SpaceCenter.Undercarriage.suspension_spring>`, :attr:`suspension_damper <SpaceCenter.Undercarriage.suspension_damper>`, :attr:`suspension_travel <SpaceCenter.Undercarriage.suspension_travel>`, :attr:`load <SpaceCenter.Undercarriage.load>`, :meth:`contact_position <SpaceCenter.Undercarriage.contact_position>`, :attr:`impact_tolerance <SpaceCenter.Undercarriage.impact_tolerance>`, :attr:`explode_multiplier <SpaceCenter.Undercarriage.explode_multiplier>`
+      * From :class:`SpaceCenter.DeployablePart`: :attr:`part <SpaceCenter.DeployablePart.part>`, :attr:`state <SpaceCenter.DeployablePart.state>`, :attr:`deployable <SpaceCenter.DeployablePart.deployable>`, :attr:`deployed <SpaceCenter.DeployablePart.deployed>`
 
    .. attribute:: radius: number
 
       Radius of the wheel, in meters.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: grounded: boolean
-
-      Whether the wheel is touching the ground.
 
       :Attribute: Read-only, cannot be set
 
@@ -4924,18 +4883,6 @@ Wheel
 
       Manual friction control value. Only has an effect if automatic friction control is disabled.
       A value between 0 and 5 inclusive.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: deployable: boolean
-
-      Whether the wheel is deployable.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: deployed: boolean
-
-      Whether the wheel is deployed.
 
       :Attribute: Can be read or written
 
@@ -5031,77 +4978,6 @@ Wheel
 
       :Attribute: Can be read or written
 
-   .. attribute:: has_suspension: boolean
-
-      Whether the wheel has suspension.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: suspension_spring_strength: number
-
-      Suspension spring strength, as set in the editor.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: suspension_damper_strength: number
-
-      Suspension damper strength, as set in the editor.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: suspension_spring: number | nil
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``nil`` while
-      the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Attribute: Read-only, cannot be set
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :attr:`SpaceCenter.Wheel.suspension_spring_strength`, the vessel's mass, the wheel's compression and
-         the local gravity.
-
-   .. attribute:: suspension_damper: number | nil
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``nil``
-      while the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Attribute: Read-only, cannot be set
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :attr:`SpaceCenter.Wheel.suspension_damper_strength` and :attr:`SpaceCenter.Wheel.suspension_spring`.
-
-   .. attribute:: suspension_travel: number
-
-      The travel of the suspension, in meters.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: load: number
-
-      The force pressing the wheel into the ground, in :math:`\mathrm{kN}`.
-
-      :Attribute: Read-only, cannot be set
-
-      .. note::
-
-         The game raises the load of a grounded wheel to at least 0.5 kN, or 10 kN for a wheel
-         with the old friction model. :attr:`SpaceCenter.Wheel.impact_tolerance` applies to the rise in
-         this value.
-
-   .. method:: contact_position(reference_frame: SpaceCenter.ReferenceFrame): Tuple
-
-      The position of the bottom of the wheel, in the given reference frame. While the
-      wheel is grounded, this is where it touches the ground.
-
-      :param reference_frame: The reference frame that the returned position vector is in.
-      :returns: The position as a vector.
-
    .. attribute:: broken: boolean
 
       Whether the wheel is broken.
@@ -5123,27 +4999,6 @@ Wheel
    .. attribute:: stress_tolerance: number
 
       Stress tolerance of the wheel.
-
-      :Attribute: Read-only, cannot be set
-
-   .. attribute:: impact_tolerance: number
-
-      The rise in :attr:`SpaceCenter.Wheel.load` over one physics tick that breaks the wheel, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the wheel is not breakable.
-
-      :Attribute: Read-only, cannot be set
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. attribute:: explode_multiplier: number
-
-      The multiple of :attr:`SpaceCenter.Wheel.impact_tolerance` that destroys the wheel, in place of
-      breaking it.
-      Throws an exception if the wheel is not breakable.
 
       :Attribute: Read-only, cannot be set
 

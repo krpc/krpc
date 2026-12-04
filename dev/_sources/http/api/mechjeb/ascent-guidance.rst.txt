@@ -18,6 +18,8 @@ The Ascent Guidance window, which flies the vessel to orbit.
    for how to set up this autopilot.
 
 
+| Base class: :ref:`ComputerModule <http-MechJeb.ComputerModule>`
+
 A ``AscentGuidance`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -27,6 +29,8 @@ object takes the identifier as ``(id)``.
 
    Whether the module is enabled.
 
+   Inherited from :ref:`ComputerModule <http-MechJeb.ComputerModule>`.
+
 
    :param id: The identifier of the :ref:`AscentGuidance <http-MechJeb.AscentGuidance>` object.
 
@@ -35,6 +39,8 @@ object takes the identifier as ``(id)``.
 .. http:put:: /mech-jeb/ascent-guidance/(id)/enabled
 
    Whether the module is enabled.
+
+   Inherited from :ref:`ComputerModule <http-MechJeb.ComputerModule>`.
 
 
    :param id: The identifier of the :ref:`AscentGuidance <http-MechJeb.AscentGuidance>` object.

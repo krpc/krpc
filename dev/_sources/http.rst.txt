@@ -88,6 +88,18 @@ depends on the kind of member:
 
 ``<id>`` is the object's identifier.
 
+A class can derive from a base class, as ``SpaceCenter.SolarPanel`` derives from
+``SpaceCenter.DeployablePart``, the base of the part modules that deploy. The class has a path
+for each member it inherits, and an object's identifier is also accepted where its base class is
+expected. These two requests do the same:
+
+.. code-block:: none
+
+   GET /space-center/solar-panel/<id>/deployed
+   GET /space-center/deployable-part/<id>/deployed
+
+The API reference marks each path a class has for an inherited member.
+
 A request with the wrong method for its path gets status 405, Method Not Allowed. The response's
 ``Allow`` header lists the methods the path takes. For example,
 ``POST /space-center/active-vessel`` gets ``Allow: GET, PUT``, as the path is a property. A

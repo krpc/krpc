@@ -11,6 +11,8 @@ Button
    A button that the user can click.
    Added to a :type:`krpc_UI_Canvas_t` or a :type:`krpc_UI_Panel_t`.
 
+   | Base class: :type:`krpc_UI_Control_t`
+
    .. macro:: KRPC_CLASS_UI_BUTTON
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -19,11 +21,15 @@ Button
 
       The rect transform for the UI object.
 
+      Inherited from :func:`krpc_UI_Object_RectTransform`.
+
    
 
    .. function:: krpc_error_t krpc_UI_Button_LayoutElement(krpc_connection_t connection, krpc_UI_LayoutElement_t * returnValue, krpc_UI_Button_t instance)
 
       How much space the UI object asks a layout for.
+
+      Inherited from :func:`krpc_UI_Object_LayoutElement`.
 
    
 
@@ -36,6 +42,8 @@ Button
    .. function:: krpc_error_t krpc_UI_Button_set_Visible(krpc_connection_t connection, krpc_UI_Button_t instance, bool value)
 
       Whether the UI object is visible.
+
+      Inherited from :func:`krpc_UI_Object_Visible`.
 
    
 
@@ -82,6 +90,8 @@ Button
 
       Whether the control responds to the user.
 
+      Inherited from :func:`krpc_UI_Control_Interactable`.
+
    
 
       .. note::
@@ -94,6 +104,8 @@ Button
 
       The color the control is tinted with. White, the default, leaves the control drawn
       as the skin has it.
+
+      Inherited from :func:`krpc_UI_Control_Color`.
 
    
 
@@ -112,8 +124,12 @@ Button
       A short piece of text shown beside the pointer while it rests on the
       control. Empty, the default, shows nothing.
 
+      Inherited from :func:`krpc_UI_Control_Tooltip`.
+
    
 
    .. function:: krpc_error_t krpc_UI_Button_Remove(krpc_connection_t connection, krpc_UI_Button_t instance)
 
       Remove the UI object.
+
+      Inherited from :func:`krpc_UI_Object_Remove`.

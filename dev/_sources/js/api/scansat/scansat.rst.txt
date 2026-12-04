@@ -213,8 +213,7 @@ This service provides the scan data, scanners and maps of
    :param part: The part.
    :type part: :class:`SpaceCenter.Part`
    :rtype: :class:`ScanSat.Scanner`
-   :Game Scenes: Flight
-
+   
 
 
 

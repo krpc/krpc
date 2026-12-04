@@ -15,6 +15,8 @@ AscentGuidance
       See the `MechJeb wiki <https://github.com/MuMech/MechJeb2/wiki/Ascent-Guidance>`_
       for how to set up this autopilot.
 
+   | Base class: :type:`krpc_MechJeb_ComputerModule_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_ASCENTGUIDANCE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -23,6 +25,8 @@ AscentGuidance
    .. function:: krpc_error_t krpc_MechJeb_AscentGuidance_set_Enabled(krpc_connection_t connection, krpc_MechJeb_AscentGuidance_t instance, bool value)
 
       Whether the module is enabled.
+
+      Inherited from :func:`krpc_MechJeb_ComputerModule_Enabled`.
 
       :Game Scenes: Flight
 

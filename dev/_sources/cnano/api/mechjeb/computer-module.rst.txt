@@ -1,0 +1,24 @@
+.. default-domain:: c
+.. highlight:: c
+
+
+ComputerModule
+==============
+
+
+.. type:: krpc_MechJeb_ComputerModule_t
+
+   The base class of the MechJeb modules that a client can enable and disable.
+
+   | Derived classes: :type:`krpc_MechJeb_AircraftAutopilot_t`, :type:`krpc_MechJeb_AscentGuidance_t`, :type:`krpc_MechJeb_Autostaging_t`, :type:`krpc_MechJeb_DockingAutopilot_t`, :type:`krpc_MechJeb_LandingGuidance_t`, :type:`krpc_MechJeb_RendezvousAutopilot_t`
+
+   .. macro:: KRPC_CLASS_MECHJEB_COMPUTERMODULE
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_MechJeb_ComputerModule_Enabled(krpc_connection_t connection, bool * returnValue, krpc_MechJeb_ComputerModule_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_ComputerModule_set_Enabled(krpc_connection_t connection, krpc_MechJeb_ComputerModule_t instance, bool value)
+
+      Whether the module is enabled.
+
+      :Game Scenes: Flight

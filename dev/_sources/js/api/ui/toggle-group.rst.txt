@@ -19,42 +19,13 @@ Toggle Group
       grouped independently of how they are laid out. A column of radio buttons in a grid
       of them is one group, even though each row is laid out separately.
 
-   .. method:: getRectTransform()
+   | Base class: :class:`UI.Object`
 
-      The rect transform for the UI object.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`UI.RectTransform`
-   
+      .. rubric:: Inherited Members
 
-   .. method:: getLayoutElement()
-
-      How much space the UI object asks a layout for.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`UI.LayoutElement`
-   
-
-      .. note::
-
-         Only has an effect when the object is in a panel that has a layout. A canvas is
-         not inside a layout and does not have one.
-
-   .. method:: getVisible()
-               setVisible(value)
-
-      Whether the UI object is visible.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-      .. note::
-
-         This is the object's own setting, which is what it was last set to. An object is
-         only drawn when everything it is inside is visible as well, so an interface can
-         be built with its parts visible, inside a panel that is not, and shown all at
-         once by making that panel visible.
+      * From :class:`UI.Object`: :meth:`getRectTransform <UI.Object.getRectTransform>`, :meth:`getLayoutElement <UI.Object.getLayoutElement>`, :meth:`getVisible <UI.Object.getVisible>`, :meth:`setVisible <UI.Object.setVisible>`, :meth:`remove <UI.Object.remove>`
 
    .. method:: getSelected()
 
@@ -79,7 +50,3 @@ Toggle Group
          check a different one. It does not stop a client setting
          :meth:`UI.Toggle.getChecked`, which is obeyed either way.
          A group starts out with no toggle checked either way.
-
-   .. method:: remove()
-
-      Remove the UI object.

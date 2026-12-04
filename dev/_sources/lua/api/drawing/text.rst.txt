@@ -10,6 +10,14 @@ Text
 
    Text. Created using :meth:`Drawing.add_text`.
 
+   | Base class: :class:`Drawing.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.Drawable`: :attr:`visible <Drawing.Drawable.visible>`, :attr:`color <Drawing.Drawable.color>`, :attr:`material <Drawing.Drawable.material>`, :meth:`remove <Drawing.Drawable.remove>`
+
    .. attribute:: position: Tuple
 
       Position of the text.
@@ -33,16 +41,6 @@ Text
       Reference frame for the positions of the object.
 
       :Attribute: Can be read or written
-
-   .. attribute:: visible: boolean
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-
-   .. method:: remove()
-
-      Remove the object.
 
    .. attribute:: content: string
 
@@ -75,19 +73,6 @@ Text
    .. attribute:: style: UI.FontStyle
 
       Font style.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: color: StdLib.ColorRGB
-
-      Set the color
-
-      :Attribute: Can be read or written
-
-   .. attribute:: material: string
-
-      Material used to render the object.
-      Creates the material from a shader with the given name.
 
       :Attribute: Can be read or written
 

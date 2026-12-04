@@ -1,0 +1,29 @@
+.. default-domain:: cpp
+.. highlight:: cpp
+.. namespace:: krpc::services::Drawing
+
+FramedPath
+==========
+
+
+.. class:: FramedPath
+
+   The base class of arcs, circles, lines, polygons and polylines, whose points are positions
+   in a reference frame.
+
+   | Base class: :class:`Path`
+   | Derived classes: :class:`Arc`, :class:`Circle`, :class:`Line`, :class:`Polygon`, :class:`Polyline`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Path`: :func:`colors <Path::colors>`, :func:`set_colors <Path::set_colors>`, :func:`thickness <Path::thickness>`, :func:`set_thickness <Path::set_thickness>`, :func:`start_arrow <Path::start_arrow>`, :func:`set_start_arrow <Path::set_start_arrow>`, :func:`end_arrow <Path::end_arrow>`, :func:`set_end_arrow <Path::set_end_arrow>`, :func:`arrow_size <Path::arrow_size>`, :func:`set_arrow_size <Path::set_arrow_size>`, :func:`dashed <Path::dashed>`, :func:`set_dashed <Path::set_dashed>`, :func:`label <Path::label>`, :func:`set_label <Path::set_label>`
+      * From :class:`Drawable`: :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`material <Drawable::material>`, :func:`set_material <Drawable::set_material>`, :func:`remove <Drawable::remove>`
+
+   .. function:: SpaceCenter::ReferenceFrame reference_frame()
+   .. function:: void set_reference_frame(SpaceCenter::ReferenceFrame value)
+
+      The reference frame for the positions of the object.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

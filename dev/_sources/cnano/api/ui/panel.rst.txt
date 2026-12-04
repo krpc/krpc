@@ -11,6 +11,8 @@ Panel
    A container for user interface elements.
    Added to a :type:`krpc_UI_Canvas_t` or another panel.
 
+   | Base class: :type:`krpc_UI_Container_t`
+
    .. macro:: KRPC_CLASS_UI_PANEL
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -19,11 +21,15 @@ Panel
 
       The rect transform for the UI object.
 
+      Inherited from :func:`krpc_UI_Object_RectTransform`.
+
    
 
    .. function:: krpc_error_t krpc_UI_Panel_LayoutElement(krpc_connection_t connection, krpc_UI_LayoutElement_t * returnValue, krpc_UI_Panel_t instance)
 
       How much space the UI object asks a layout for.
+
+      Inherited from :func:`krpc_UI_Object_LayoutElement`.
 
    
 
@@ -73,6 +79,8 @@ Panel
 
       Whether the UI object is visible.
 
+      Inherited from :func:`krpc_UI_Object_Visible`.
+
    
 
       .. note::
@@ -84,7 +92,9 @@ Panel
 
    .. function:: krpc_error_t krpc_UI_Panel_AddPanel(krpc_connection_t connection, krpc_UI_Panel_t * returnValue, krpc_UI_Panel_t instance, bool visible)
 
-      Create a panel within this object.
+      Add a panel to this object.
+
+      Inherited from :func:`krpc_UI_Container_AddPanel`.
 
       :Parameters:
 
@@ -95,6 +105,8 @@ Panel
    .. function:: krpc_error_t krpc_UI_Panel_AddText(krpc_connection_t connection, krpc_UI_Text_t * returnValue, krpc_UI_Panel_t instance, const char * content, bool visible)
 
       Add text to this object.
+
+      Inherited from :func:`krpc_UI_Container_AddText`.
 
       :Parameters:
 
@@ -107,6 +119,8 @@ Panel
 
       Add an input field to this object.
 
+      Inherited from :func:`krpc_UI_Container_AddInputField`.
+
       :Parameters:
 
        * **visible** -- Whether the input field is visible.
@@ -116,6 +130,8 @@ Panel
    .. function:: krpc_error_t krpc_UI_Panel_AddButton(krpc_connection_t connection, krpc_UI_Button_t * returnValue, krpc_UI_Panel_t instance, const char * content, bool visible)
 
       Add a button to this object.
+
+      Inherited from :func:`krpc_UI_Container_AddButton`.
 
       :Parameters:
 
@@ -128,6 +144,8 @@ Panel
 
       Add a toggle to this object.
 
+      Inherited from :func:`krpc_UI_Container_AddToggle`.
+
       :Parameters:
 
        * **content** -- The label for the toggle.
@@ -138,6 +156,8 @@ Panel
    .. function:: krpc_error_t krpc_UI_Panel_AddToggleGroup(krpc_connection_t connection, krpc_UI_ToggleGroup_t * returnValue, krpc_UI_Panel_t instance)
 
       Add a toggle group to this object, to make a set of toggles into radio buttons.
+
+      Inherited from :func:`krpc_UI_Container_AddToggleGroup`.
 
 
    
@@ -151,6 +171,8 @@ Panel
 
       Add a slider to this object.
 
+      Inherited from :func:`krpc_UI_Container_AddSlider`.
+
       :Parameters:
 
        * **vertical** -- Whether the slider runs from bottom to top, rather than from left to right.
@@ -162,6 +184,8 @@ Panel
 
       Add a dropdown to this object.
 
+      Inherited from :func:`krpc_UI_Container_AddDropdown`.
+
       :Parameters:
 
        * **visible** -- Whether the dropdown is visible.
@@ -172,6 +196,8 @@ Panel
 
       Add an image to this object.
 
+      Inherited from :func:`krpc_UI_Container_AddImage`.
+
       :Parameters:
 
        * **visible** -- Whether the image is visible.
@@ -181,6 +207,8 @@ Panel
    .. function:: krpc_error_t krpc_UI_Panel_AddScrollView(krpc_connection_t connection, krpc_UI_ScrollView_t * returnValue, krpc_UI_Panel_t instance, bool visible)
 
       Add a scroll view to this object.
+
+      Inherited from :func:`krpc_UI_Container_AddScrollView`.
 
       :Parameters:
 
@@ -249,6 +277,8 @@ Panel
    .. function:: krpc_error_t krpc_UI_Panel_Remove(krpc_connection_t connection, krpc_UI_Panel_t instance)
 
       Remove the UI object.
+
+      Inherited from :func:`krpc_UI_Object_Remove`.
 
 
    

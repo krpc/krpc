@@ -22,6 +22,7 @@ classes follow MechJeb's windows: a setting is found under the window that shows
    :maxdepth: 1
 
    mechjeb/mechjeb
+   mechjeb/computer-module
    mechjeb/ascent-guidance
    mechjeb/utilities
    mechjeb/maneuver-planner

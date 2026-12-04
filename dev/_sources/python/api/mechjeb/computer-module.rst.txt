@@ -1,0 +1,21 @@
+.. default-domain:: py
+.. highlight:: py
+.. currentmodule:: MechJeb
+
+ComputerModule
+==============
+
+
+.. class:: ComputerModule
+
+   The base class of the MechJeb modules that a client can enable and disable.
+
+   | Derived classes: :class:`AircraftAutopilot`, :class:`AscentGuidance`, :class:`Autostaging`, :class:`DockingAutopilot`, :class:`LandingGuidance`, :class:`RendezvousAutopilot`
+
+   .. attribute:: enabled
+
+      Whether the module is enabled.
+
+      :Attribute: Can be read or written
+      :rtype: bool
+      :Game Scenes: Flight

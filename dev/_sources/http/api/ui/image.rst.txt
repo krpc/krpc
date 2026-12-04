@@ -13,6 +13,8 @@ Image
 A picture, or a plain colored rectangle.
 Added to a :ref:`Canvas <http-UI.Canvas>` or a :ref:`Panel <http-UI.Panel>`.
 
+| Base class: :ref:`Object <http-UI.Object>`
+
 A ``Image`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -21,6 +23,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /ui/image/(id)/rect-transform
 
    The rect transform for the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
 
    :param id: The identifier of the :ref:`Image <http-UI.Image>` object.
@@ -33,6 +37,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /ui/image/(id)/layout-element
 
    How much space the UI object asks a layout for.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
    .. note::
 
@@ -51,6 +57,8 @@ object takes the identifier as ``(id)``.
 
    Whether the UI object is visible.
 
+   Inherited from :ref:`Object <http-UI.Object>`.
+
    .. note::
 
       This is the object's own setting, which is what it was last set to. An object is
@@ -66,6 +74,8 @@ object takes the identifier as ``(id)``.
 .. http:put:: /ui/image/(id)/visible
 
    Whether the UI object is visible.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
    .. note::
 
@@ -193,6 +203,8 @@ object takes the identifier as ``(id)``.
 .. http:post:: /ui/image/(id)/remove
 
    Remove the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
 
    :param id: The identifier of the :ref:`Image <http-UI.Image>` object.

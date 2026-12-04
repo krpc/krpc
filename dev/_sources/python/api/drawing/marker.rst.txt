@@ -1,0 +1,37 @@
+.. default-domain:: py
+.. highlight:: py
+.. currentmodule:: Drawing
+
+Marker
+======
+
+
+.. class:: Marker
+
+   The base class of map markers and navball markers.
+
+   | Base class: :class:`Drawable`
+   | Derived classes: :class:`MapMarker`, :class:`NavballMarker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :attr:`~Drawable.material`, :meth:`~Drawable.remove`
+
+   .. attribute:: reference_frame
+
+      The reference frame that the position or direction of the marker is in.
+
+      :Attribute: Can be read or written
+      :rtype: :class:`SpaceCenter.ReferenceFrame`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. attribute:: image
+
+      The image that the marker is drawn with in place of its icon, or null to draw the
+      icon.
+
+      :Attribute: Can be read or written
+      :rtype: :class:`Image` or None
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

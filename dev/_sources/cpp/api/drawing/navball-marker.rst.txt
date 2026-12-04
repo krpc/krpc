@@ -10,36 +10,23 @@ NavballMarker
 
    A marker drawn on the navball. Created using :func:`add_navball_marker`.
 
+   .. note::
+
+      A visible marker is still hidden while it is on the far side of the navball.
+
+   | Base class: :class:`Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Marker`: :func:`reference_frame <Marker::reference_frame>`, :func:`set_reference_frame <Marker::set_reference_frame>`, :func:`image <Marker::image>`, :func:`set_image <Marker::set_image>`
+      * From :class:`Drawable`: :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`material <Drawable::material>`, :func:`set_material <Drawable::set_material>`, :func:`remove <Drawable::remove>`
+
    .. function:: std::tuple<double, double, double> direction()
    .. function:: void set_direction(std::tuple<double, double, double> value)
 
       Direction that the marker is drawn at.
-
-      :Game Scenes: Flight
-
-   .. function:: SpaceCenter::ReferenceFrame reference_frame()
-   .. function:: void set_reference_frame(SpaceCenter::ReferenceFrame value)
-
-      Reference frame that the direction of the marker is in.
-
-      :Game Scenes: Flight
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the marker is visible.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         A visible marker is still hidden while it is on the far side of the navball.
-
-   .. function:: StdLib::ColorRGB color()
-   .. function:: void set_color(StdLib::ColorRGB value)
-
-      Set the color
 
       :Game Scenes: Flight
 
@@ -48,14 +35,6 @@ NavballMarker
 
       The icon that the marker is drawn with.
       See :func:`NavballMarker::available_icons` for the icons that can be used.
-
-      :Game Scenes: Flight
-
-   .. function:: std::optional<Image> image()
-   .. function:: void set_image(std::optional<Image> value)
-
-      The image that the marker is drawn with in place of its icon, or null to draw the
-      icon.
 
       :Game Scenes: Flight
 
@@ -70,12 +49,5 @@ NavballMarker
    .. function:: void set_size(float value)
 
       Size of the marker, relative to the size of the navball's own markers.
-
-      :Game Scenes: Flight
-
-   .. function:: void remove()
-
-      Remove the marker.
-
 
       :Game Scenes: Flight

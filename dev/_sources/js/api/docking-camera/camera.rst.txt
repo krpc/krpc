@@ -11,13 +11,13 @@ Camera
 
    A camera from Docking Camera (KURS), on an onboard camera part or a docking port.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.Module`
 
-      Get the part containing this camera.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-   
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.Module`: :meth:`getName <SpaceCenter.Module.getName>`, :meth:`getPart <SpaceCenter.Module.getPart>`, :meth:`getConfig <SpaceCenter.Module.getConfig>`, :meth:`getFieldList <SpaceCenter.Module.getFieldList>`, :meth:`getEventList <SpaceCenter.Module.getEventList>`, :meth:`getActionList <SpaceCenter.Module.getActionList>`
 
    .. method:: image([format[, quality]])
 

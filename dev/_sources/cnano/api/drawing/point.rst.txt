@@ -11,6 +11,8 @@ Point
    A point, drawn as a dot that keeps its size on screen. Created using
    :func:`krpc_Drawing_AddPoint`.
 
+   | Base class: :type:`krpc_Drawing_SphereShape_t`
+
    .. macro:: KRPC_CLASS_DRAWING_POINT
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -25,7 +27,9 @@ Point
    .. function:: krpc_error_t krpc_Drawing_Point_ReferenceFrame(krpc_connection_t connection, krpc_SpaceCenter_ReferenceFrame_t * returnValue, krpc_Drawing_Point_t instance)
    .. function:: krpc_error_t krpc_Drawing_Point_set_ReferenceFrame(krpc_connection_t connection, krpc_Drawing_Point_t instance, krpc_SpaceCenter_ReferenceFrame_t value)
 
-      Reference frame for the positions of the object.
+      The reference frame for the positions of the object.
+
+      Inherited from :func:`krpc_Drawing_SphereShape_ReferenceFrame`.
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
@@ -34,6 +38,8 @@ Point
 
       Whether the object is visible.
 
+      Inherited from :func:`krpc_Drawing_Drawable_Visible`.
+
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
    .. function:: krpc_error_t krpc_Drawing_Point_Color(krpc_connection_t connection, krpc_StdLib_ColorRGB_t * returnValue, krpc_Drawing_Point_t instance)
@@ -41,7 +47,14 @@ Point
 
       The color of the object.
 
+      Inherited from :func:`krpc_Drawing_Drawable_Color`.
+
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         For a path drawn with more than one color, this is the color at its start.
 
    .. function:: krpc_error_t krpc_Drawing_Point_Size(krpc_connection_t connection, float * returnValue, krpc_Drawing_Point_t instance)
    .. function:: krpc_error_t krpc_Drawing_Point_set_Size(krpc_connection_t connection, krpc_Drawing_Point_t instance, float value)
@@ -53,14 +66,20 @@ Point
    .. function:: krpc_error_t krpc_Drawing_Point_Material(krpc_connection_t connection, char * * returnValue, krpc_Drawing_Point_t instance)
    .. function:: krpc_error_t krpc_Drawing_Point_set_Material(krpc_connection_t connection, krpc_Drawing_Point_t instance, const char * value)
 
-      Material used to render the object.
+      The material used to render the object.
       Creates the material from a shader with the given name.
+      Throws an exception if the object is a marker, which the game draws with its own
+      material.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Material`.
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
    .. function:: krpc_error_t krpc_Drawing_Point_Remove(krpc_connection_t connection, krpc_Drawing_Point_t instance)
 
       Remove the object.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Remove`.
 
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

@@ -162,7 +162,7 @@ Service
 
        * **part** -- The part.
 
-      :Game Scenes: Flight
+   
 
    .. function:: std::vector<Scanner> scanners(SpaceCenter::Vessel vessel)
 

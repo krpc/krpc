@@ -10,6 +10,8 @@ Box
 
    The edges of a box. Created using :func:`krpc_Drawing_AddBox`.
 
+   | Base class: :type:`krpc_Drawing_Drawable_t`
+
    .. macro:: KRPC_CLASS_DRAWING_BOX
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -47,14 +49,23 @@ Box
 
       Whether the object is visible.
 
+      Inherited from :func:`krpc_Drawing_Drawable_Visible`.
+
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
    .. function:: krpc_error_t krpc_Drawing_Box_Color(krpc_connection_t connection, krpc_StdLib_ColorRGB_t * returnValue, krpc_Drawing_Box_t instance)
    .. function:: krpc_error_t krpc_Drawing_Box_set_Color(krpc_connection_t connection, krpc_Drawing_Box_t instance, const krpc_StdLib_ColorRGB_t * value)
 
-      The color of the edges.
+      The color of the object.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Color`.
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         For a path drawn with more than one color, this is the color at its start.
 
    .. function:: krpc_error_t krpc_Drawing_Box_Thickness(krpc_connection_t connection, float * returnValue, krpc_Drawing_Box_t instance)
    .. function:: krpc_error_t krpc_Drawing_Box_set_Thickness(krpc_connection_t connection, krpc_Drawing_Box_t instance, float value)
@@ -66,14 +77,20 @@ Box
    .. function:: krpc_error_t krpc_Drawing_Box_Material(krpc_connection_t connection, char * * returnValue, krpc_Drawing_Box_t instance)
    .. function:: krpc_error_t krpc_Drawing_Box_set_Material(krpc_connection_t connection, krpc_Drawing_Box_t instance, const char * value)
 
-      Material used to render the object.
+      The material used to render the object.
       Creates the material from a shader with the given name.
+      Throws an exception if the object is a marker, which the game draws with its own
+      material.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Material`.
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
    .. function:: krpc_error_t krpc_Drawing_Box_Remove(krpc_connection_t connection, krpc_Drawing_Box_t instance)
 
       Remove the object.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Remove`.
 
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

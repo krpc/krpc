@@ -13,6 +13,8 @@ Panel
 A container for user interface elements.
 Added to a :ref:`Canvas <http-UI.Canvas>` or another panel.
 
+| Base class: :ref:`Container <http-UI.Container>`
+
 A ``Panel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -21,6 +23,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /ui/panel/(id)/rect-transform
 
    The rect transform for the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
 
    :param id: The identifier of the :ref:`Panel <http-UI.Panel>` object.
@@ -33,6 +37,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /ui/panel/(id)/layout-element
 
    How much space the UI object asks a layout for.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
    .. note::
 
@@ -144,6 +150,8 @@ object takes the identifier as ``(id)``.
 
    Whether the UI object is visible.
 
+   Inherited from :ref:`Object <http-UI.Object>`.
+
    .. note::
 
       This is the object's own setting, which is what it was last set to. An object is
@@ -159,6 +167,8 @@ object takes the identifier as ``(id)``.
 .. http:put:: /ui/panel/(id)/visible
 
    Whether the UI object is visible.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
    .. note::
 
@@ -177,7 +187,9 @@ object takes the identifier as ``(id)``.
 
 .. http:post:: /ui/panel/(id)/add-panel
 
-   Create a panel within this object.
+   Add a panel to this object.
+
+   Inherited from :ref:`Container <http-UI.Container>`.
 
 
    :param id: The identifier of the :ref:`Panel <http-UI.Panel>` object.
@@ -192,6 +204,8 @@ object takes the identifier as ``(id)``.
 .. http:post:: /ui/panel/(id)/add-text
 
    Add text to this object.
+
+   Inherited from :ref:`Container <http-UI.Container>`.
 
 
    :param id: The identifier of the :ref:`Panel <http-UI.Panel>` object.
@@ -208,6 +222,8 @@ object takes the identifier as ``(id)``.
 
    Add an input field to this object.
 
+   Inherited from :ref:`Container <http-UI.Container>`.
+
 
    :param id: The identifier of the :ref:`Panel <http-UI.Panel>` object.
 
@@ -221,6 +237,8 @@ object takes the identifier as ``(id)``.
 .. http:post:: /ui/panel/(id)/add-button
 
    Add a button to this object.
+
+   Inherited from :ref:`Container <http-UI.Container>`.
 
 
    :param id: The identifier of the :ref:`Panel <http-UI.Panel>` object.
@@ -237,6 +255,8 @@ object takes the identifier as ``(id)``.
 
    Add a toggle to this object.
 
+   Inherited from :ref:`Container <http-UI.Container>`.
+
 
    :param id: The identifier of the :ref:`Panel <http-UI.Panel>` object.
 
@@ -251,6 +271,8 @@ object takes the identifier as ``(id)``.
 .. http:post:: /ui/panel/(id)/add-toggle-group
 
    Add a toggle group to this object, to make a set of toggles into radio buttons.
+
+   Inherited from :ref:`Container <http-UI.Container>`.
 
    .. note::
 
@@ -270,6 +292,8 @@ object takes the identifier as ``(id)``.
 
    Add a slider to this object.
 
+   Inherited from :ref:`Container <http-UI.Container>`.
+
 
    :param id: The identifier of the :ref:`Panel <http-UI.Panel>` object.
 
@@ -285,6 +309,8 @@ object takes the identifier as ``(id)``.
 
    Add a dropdown to this object.
 
+   Inherited from :ref:`Container <http-UI.Container>`.
+
 
    :param id: The identifier of the :ref:`Panel <http-UI.Panel>` object.
 
@@ -299,6 +325,8 @@ object takes the identifier as ``(id)``.
 
    Add an image to this object.
 
+   Inherited from :ref:`Container <http-UI.Container>`.
+
 
    :param id: The identifier of the :ref:`Panel <http-UI.Panel>` object.
 
@@ -312,6 +340,8 @@ object takes the identifier as ``(id)``.
 .. http:post:: /ui/panel/(id)/add-scroll-view
 
    Add a scroll view to this object.
+
+   Inherited from :ref:`Container <http-UI.Container>`.
 
 
    :param id: The identifier of the :ref:`Panel <http-UI.Panel>` object.
@@ -419,6 +449,8 @@ object takes the identifier as ``(id)``.
 .. http:post:: /ui/panel/(id)/remove
 
    Remove the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
 
    :param id: The identifier of the :ref:`Panel <http-UI.Panel>` object.

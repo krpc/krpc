@@ -157,7 +157,7 @@ Service
 
        * **part** -- The part.
 
-      :Game Scenes: Flight
+      :Game Scenes: All
 
    .. function:: System.Collections.Generic.IList<Scanner> Scanners(SpaceCenter.Vessel vessel)
 

@@ -12,6 +12,10 @@ messages, panels, buttons, text and input fields.
    :maxdepth: 1
 
    ui/ui
+   ui/object
+   ui/control
+   ui/input-control
+   ui/container
    ui/canvas
    ui/panel
    ui/text

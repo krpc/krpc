@@ -10,12 +10,13 @@ Antenna
 
    A RemoteTech antenna. Obtained by calling :meth:`Comms.getAntennas()` or :meth:`RemoteTech.antenna(SpaceCenter.Part)`.
 
-   .. method:: SpaceCenter.Part getPart()
+   | Base class: :type:`SpaceCenter.Module`
 
+   .. container:: inherited-members
 
-      Get the part containing this antenna.
+      .. rubric:: Inherited Members
 
-   
+      * From :type:`SpaceCenter.Module`: :meth:`getName <SpaceCenter.Module.getName()>`, :meth:`getPart <SpaceCenter.Module.getPart()>`, :meth:`getConfig <SpaceCenter.Module.getConfig()>`, :meth:`getFieldList <SpaceCenter.Module.getFieldList()>`, :meth:`getEventList <SpaceCenter.Module.getEventList()>`, :meth:`getActionList <SpaceCenter.Module.getActionList()>`
 
    .. method:: boolean getHasConnection()
 

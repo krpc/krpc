@@ -1,0 +1,20 @@
+.. default-domain:: cpp
+.. highlight:: cpp
+.. namespace:: krpc::services::MechJeb
+
+ComputerModule
+==============
+
+
+.. class:: ComputerModule
+
+   The base class of the MechJeb modules that a client can enable and disable.
+
+   | Derived classes: :class:`AircraftAutopilot`, :class:`AscentGuidance`, :class:`Autostaging`, :class:`DockingAutopilot`, :class:`LandingGuidance`, :class:`RendezvousAutopilot`
+
+   .. function:: bool enabled()
+   .. function:: void set_enabled(bool value)
+
+      Whether the module is enabled.
+
+      :Game Scenes: Flight

@@ -12,6 +12,8 @@ RendezvousAutopilot
 
 The rendezvous autopilot, which brings the vessel close to the target vessel.
 
+| Base class: :ref:`ComputerModule <http-MechJeb.ComputerModule>`
+
 A ``RendezvousAutopilot`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -21,6 +23,8 @@ object takes the identifier as ``(id)``.
 
    Whether the module is enabled.
 
+   Inherited from :ref:`ComputerModule <http-MechJeb.ComputerModule>`.
+
 
    :param id: The identifier of the :ref:`RendezvousAutopilot <http-MechJeb.RendezvousAutopilot>` object.
 
@@ -29,6 +33,8 @@ object takes the identifier as ``(id)``.
 .. http:put:: /mech-jeb/rendezvous-autopilot/(id)/enabled
 
    Whether the module is enabled.
+
+   Inherited from :ref:`ComputerModule <http-MechJeb.ComputerModule>`.
 
 
    :param id: The identifier of the :ref:`RendezvousAutopilot <http-MechJeb.RendezvousAutopilot>` object.

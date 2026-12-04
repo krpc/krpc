@@ -10,6 +10,8 @@ Polygon
 
    A polygon. Created using :func:`krpc_Drawing_AddPolygon`.
 
+   | Base class: :type:`krpc_Drawing_FramedPath_t`
+
    .. macro:: KRPC_CLASS_DRAWING_POLYGON
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -24,7 +26,9 @@ Polygon
    .. function:: krpc_error_t krpc_Drawing_Polygon_ReferenceFrame(krpc_connection_t connection, krpc_SpaceCenter_ReferenceFrame_t * returnValue, krpc_Drawing_Polygon_t instance)
    .. function:: krpc_error_t krpc_Drawing_Polygon_set_ReferenceFrame(krpc_connection_t connection, krpc_Drawing_Polygon_t instance, krpc_SpaceCenter_ReferenceFrame_t value)
 
-      Reference frame for the positions of the object.
+      The reference frame for the positions of the object.
+
+      Inherited from :func:`krpc_Drawing_FramedPath_ReferenceFrame`.
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
@@ -33,12 +37,16 @@ Polygon
 
       Whether the object is visible.
 
+      Inherited from :func:`krpc_Drawing_Drawable_Visible`.
+
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
    .. function:: krpc_error_t krpc_Drawing_Polygon_Color(krpc_connection_t connection, krpc_StdLib_ColorRGB_t * returnValue, krpc_Drawing_Polygon_t instance)
    .. function:: krpc_error_t krpc_Drawing_Polygon_set_Color(krpc_connection_t connection, krpc_Drawing_Polygon_t instance, const krpc_StdLib_ColorRGB_t * value)
 
-      The color of the path.
+      The color of the object.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Color`.
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
@@ -52,6 +60,8 @@ Polygon
 
       The colors of the path, blended evenly from its start to its end.
 
+      Inherited from :func:`krpc_Drawing_Path_Colors`.
+
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
 
@@ -64,12 +74,16 @@ Polygon
 
       The thickness of the path.
 
+      Inherited from :func:`krpc_Drawing_Path_Thickness`.
+
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
    .. function:: krpc_error_t krpc_Drawing_Polygon_StartArrow(krpc_connection_t connection, bool * returnValue, krpc_Drawing_Polygon_t instance)
    .. function:: krpc_error_t krpc_Drawing_Polygon_set_StartArrow(krpc_connection_t connection, krpc_Drawing_Polygon_t instance, bool value)
 
       Whether an arrow head is drawn at the start.
+
+      Inherited from :func:`krpc_Drawing_Path_StartArrow`.
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
@@ -78,12 +92,16 @@ Polygon
 
       Whether an arrow head is drawn at the end.
 
+      Inherited from :func:`krpc_Drawing_Path_EndArrow`.
+
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
    .. function:: krpc_error_t krpc_Drawing_Polygon_ArrowSize(krpc_connection_t connection, float * returnValue, krpc_Drawing_Polygon_t instance)
    .. function:: krpc_error_t krpc_Drawing_Polygon_set_ArrowSize(krpc_connection_t connection, krpc_Drawing_Polygon_t instance, float value)
 
       The size of the arrow heads, relative to the thickness.
+
+      Inherited from :func:`krpc_Drawing_Path_ArrowSize`.
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
@@ -92,26 +110,36 @@ Polygon
 
       Whether the path is drawn as a dashed line.
 
+      Inherited from :func:`krpc_Drawing_Path_Dashed`.
+
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
    .. function:: krpc_error_t krpc_Drawing_Polygon_Label(krpc_connection_t connection, char * * returnValue, krpc_Drawing_Polygon_t instance)
    .. function:: krpc_error_t krpc_Drawing_Polygon_set_Label(krpc_connection_t connection, krpc_Drawing_Polygon_t instance, const char * value)
 
-      Text drawn halfway along the path, facing the camera. Empty for no label.
+      The text drawn halfway along the path, facing the camera. Empty for no label.
+
+      Inherited from :func:`krpc_Drawing_Path_Label`.
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
    .. function:: krpc_error_t krpc_Drawing_Polygon_Material(krpc_connection_t connection, char * * returnValue, krpc_Drawing_Polygon_t instance)
    .. function:: krpc_error_t krpc_Drawing_Polygon_set_Material(krpc_connection_t connection, krpc_Drawing_Polygon_t instance, const char * value)
 
-      Material used to render the object.
+      The material used to render the object.
       Creates the material from a shader with the given name.
+      Throws an exception if the object is a marker, which the game draws with its own
+      material.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Material`.
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
    .. function:: krpc_error_t krpc_Drawing_Polygon_Remove(krpc_connection_t connection, krpc_Drawing_Polygon_t instance)
 
       Remove the object.
+
+      Inherited from :func:`krpc_Drawing_Drawable_Remove`.
 
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

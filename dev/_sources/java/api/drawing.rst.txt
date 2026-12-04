@@ -12,6 +12,11 @@ tracking station.
    :maxdepth: 1
 
    drawing/drawing
+   drawing/drawable
+   drawing/path
+   drawing/framed-path
+   drawing/sphere-shape
+   drawing/marker
    drawing/arc
    drawing/box
    drawing/circle

@@ -321,6 +321,64 @@ TimeSelector
 Operations
 ----------
 
+Operation
+^^^^^^^^^
+
+
+.. class:: Operation
+
+   The base class of the operations of the maneuver planner.
+
+   | Derived classes: :class:`OperationAdvancedTransfer`, :class:`OperationCourseCorrection`, :class:`OperationInterplanetaryTransfer`, :class:`OperationMoonReturn`, :class:`TimedOperation`
+
+   .. function:: std::string error_message()
+
+      The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      :Game Scenes: Flight
+
+   .. function:: std::vector<SpaceCenter::Node> make_nodes()
+
+      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
+      if the operation cannot make them.
+
+
+      :returns: The maneuver nodes.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+         left in ``ErrorMessage``.
+
+
+
+TimedOperation
+^^^^^^^^^^^^^^
+
+
+.. class:: TimedOperation
+
+   The base class of the operations of the maneuver planner that happen at a selected time.
+
+   | Base class: :class:`Operation`
+   | Derived classes: :class:`OperationApoapsis`, :class:`OperationCircularize`, :class:`OperationEccentricity`, :class:`OperationEllipticize`, :class:`OperationInclination`, :class:`OperationKillRelVel`, :class:`OperationLambert`, :class:`OperationLan`, :class:`OperationLongitude`, :class:`OperationPeriapsis`, :class:`OperationPlane`, :class:`OperationResonantOrbit`, :class:`OperationSemiMajor`, :class:`OperationTransfer`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
+
+   .. function:: TimeSelector time_selector()
+
+      The time of the maneuver.
+
+      :Game Scenes: Flight
+
+
+
 OperationAdvancedTransfer
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -335,6 +393,14 @@ OperationAdvancedTransfer
       MechJeb searches for the departure in the background. The first call to
       ``MakeNodes`` starts the search, and throws an :class:`OperationException`
       until it finishes. See :func:`OperationAdvancedTransfer::searching`.
+
+   | Base class: :class:`Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: double max_arrival_time()
    .. function:: void set_max_arrival_time(double value)
@@ -369,27 +435,6 @@ OperationAdvancedTransfer
 
       :Game Scenes: Flight
 
-   .. function:: std::string error_message()
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
-
-      :Game Scenes: Flight
-
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
 
 
 OperationApoapsis
@@ -400,37 +445,19 @@ OperationApoapsis
 
    Change the apoapsis.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: double new_apoapsis()
    .. function:: void set_new_apoapsis(double value)
 
       The new apoapsis altitude, in meters.
-
-      :Game Scenes: Flight
-
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -448,32 +475,14 @@ OperationCircularize
 
       To raise the periapsis to the apoapsis, set the time to :enumerator:`TimeReference::apoapsis`, and to lower the apoapsis to the periapsis, set it to :enumerator:`TimeReference::periapsis`. These are the cheapest.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
 
 
@@ -485,16 +494,18 @@ OperationCourseCorrection
 
    Fine tune the closest approach to the target.
 
+   | Base class: :class:`Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
+
    .. function:: double final_periapsis_altitude()
    .. function:: void set_final_periapsis_altitude(double value)
 
       The periapsis altitude at a target body, in meters.
-
-      :Game Scenes: Flight
-
-   .. function:: std::string error_message()
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
 
       :Game Scenes: Flight
 
@@ -504,21 +515,6 @@ OperationCourseCorrection
       The closest approach distance to a target vessel, in meters.
 
       :Game Scenes: Flight
-
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
 
 
 
@@ -530,37 +526,19 @@ OperationEccentricity
 
    Change the eccentricity.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: double new_eccentricity()
    .. function:: void set_new_eccentricity(double value)
 
       The new eccentricity.
-
-      :Game Scenes: Flight
-
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -574,26 +552,14 @@ OperationEllipticize
 
    Change both the periapsis and the apoapsis.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: double new_apoapsis()
    .. function:: void set_new_apoapsis(double value)
@@ -609,12 +575,6 @@ OperationEllipticize
 
       :Game Scenes: Flight
 
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationInclination
@@ -625,37 +585,19 @@ OperationInclination
 
    Change the inclination.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: double new_inclination()
    .. function:: void set_new_inclination(double value)
 
       The new inclination, in degrees.
-
-      :Game Scenes: Flight
-
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -669,26 +611,13 @@ OperationInterplanetaryTransfer
 
    Transfer to another planet.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`Operation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: bool wait_for_phase_angle()
    .. function:: void set_wait_for_phase_angle(bool value)
@@ -707,32 +636,14 @@ OperationKillRelVel
 
    Match velocities with the target.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
 
 
@@ -744,37 +655,19 @@ OperationLambert
 
    Intercept the target at a chosen time.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: double intercept_interval()
    .. function:: void set_intercept_interval(double value)
 
       The time from the maneuver to the intercept, in seconds.
-
-      :Game Scenes: Flight
-
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -788,26 +681,14 @@ OperationLan
 
    Change the longitude of the ascending node.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: double new_lan()
    .. function:: void set_new_lan(double value)
@@ -822,12 +703,6 @@ OperationLan
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationLongitude
@@ -838,26 +713,14 @@ OperationLongitude
 
    Change the surface longitude of the apsis.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: double new_surface_longitude()
    .. function:: void set_new_surface_longitude(double value)
@@ -872,12 +735,6 @@ OperationLongitude
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationMoonReturn
@@ -888,26 +745,13 @@ OperationMoonReturn
 
    Return from a moon to the body it orbits.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`Operation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: double moon_return_altitude()
    .. function:: void set_moon_return_altitude(double value)
@@ -926,37 +770,19 @@ OperationPeriapsis
 
    Change the periapsis.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: double new_periapsis()
    .. function:: void set_new_periapsis(double value)
 
       The new periapsis altitude, in meters.
-
-      :Game Scenes: Flight
-
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -970,32 +796,14 @@ OperationPlane
 
    Match planes with the target.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
 
 
@@ -1013,26 +821,14 @@ OperationResonantOrbit
       denominator to their number. A numerator one less than the denominator is the cheapest,
       though not the fastest. The two numbers must have no common factor.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: int32_t resonance_denominator()
    .. function:: void set_resonance_denominator(int32_t value)
@@ -1048,12 +844,6 @@ OperationResonantOrbit
 
       :Game Scenes: Flight
 
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationSemiMajor
@@ -1064,37 +854,19 @@ OperationSemiMajor
 
    Change the semi-major axis.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: double new_semi_major_axis()
    .. function:: void set_new_semi_major_axis(double value)
 
       The new semi-major axis, in meters.
-
-      :Game Scenes: Flight
-
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -1114,26 +886,14 @@ OperationTransfer
       Despite the name, the transfer is often uni-impulsive. It happens at the selected time,
       or at the optimum time.
 
-   .. function:: std::string error_message()
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. function:: std::vector<SpaceCenter::Node> make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :func:`time_selector <TimedOperation::time_selector>`
+      * From :class:`Operation`: :func:`error_message <Operation::error_message>`, :func:`make_nodes <Operation::make_nodes>`
 
    .. function:: bool capture()
    .. function:: void set_capture(bool value)
@@ -1178,11 +938,5 @@ OperationTransfer
    .. function:: void set_coplanar(bool value)
 
       Whether the transfer stays in the vessel's orbital plane.
-
-      :Game Scenes: Flight
-
-   .. function:: TimeSelector time_selector()
-
-      The time of the maneuver.
 
       :Game Scenes: Flight

@@ -10,13 +10,66 @@ Camera
 
    A camera from Docking Camera (KURS), on an onboard camera part or a docking port.
 
+   | Base class: :type:`krpc_SpaceCenter_Module_t`
+
    .. macro:: KRPC_CLASS_DOCKINGCAMERA_CAMERA
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
+   .. function:: krpc_error_t krpc_DockingCamera_Camera_Name(krpc_connection_t connection, char * * returnValue, krpc_DockingCamera_Camera_t instance)
+
+      Name of the PartModule. For example, "ModuleEngines".
+
+      Inherited from :func:`krpc_SpaceCenter_Module_Name`.
+
+   
+
    .. function:: krpc_error_t krpc_DockingCamera_Camera_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_DockingCamera_Camera_t instance)
 
-      Get the part containing this camera.
+      The part that contains this module.
+
+      Inherited from :func:`krpc_SpaceCenter_Module_Part`.
+
+   
+
+   .. function:: krpc_error_t krpc_DockingCamera_Camera_Config(krpc_connection_t connection, krpc_SpaceCenter_ConfigNode_t * returnValue, krpc_DockingCamera_Camera_t instance)
+
+      The static configuration of the module, as found in the part's
+      `cfg file <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation#MODULES>`_.
+      This provides access to data that is not exposed as a field, such as the
+      resources produced by a generator. Returns ``nullptr`` if the module's
+      configuration node cannot be found.
+
+      Inherited from :func:`krpc_SpaceCenter_Module_Config`.
+
+   
+
+   .. function:: krpc_error_t krpc_DockingCamera_Camera_FieldList(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_DockingCamera_Camera_t instance)
+
+      A list of all the fields of the module, including those not visible in the right-click
+      menu of the part. Filter by :func:`krpc_SpaceCenter_PartField_Visible` to get just the visible ones.
+
+      Inherited from :func:`krpc_SpaceCenter_Module_FieldList`.
+
+   
+
+   .. function:: krpc_error_t krpc_DockingCamera_Camera_EventList(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_DockingCamera_Camera_t instance)
+
+      A list of all the events of the module, including those not currently visible or active.
+      Events are the clickable buttons visible in the right-click menu of the part. Filter by
+      :func:`krpc_SpaceCenter_PartEvent_Visible` and :func:`krpc_SpaceCenter_PartEvent_Active` to get just the ones
+      shown in the menu.
+
+      Inherited from :func:`krpc_SpaceCenter_Module_EventList`.
+
+   
+
+   .. function:: krpc_error_t krpc_DockingCamera_Camera_ActionList(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_DockingCamera_Camera_t instance)
+
+      A list of all the actions of the module. These are the parts actions that can be assigned
+      to action groups in the in-game editor.
+
+      Inherited from :func:`krpc_SpaceCenter_Module_ActionList`.
 
    
 

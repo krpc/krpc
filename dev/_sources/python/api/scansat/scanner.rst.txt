@@ -11,13 +11,13 @@ Scanner
    A SCANsat scanner on a part. Obtained by calling :meth:`scanner` or
    :meth:`scanners`.
 
-   .. attribute:: part
+   | Base class: :class:`SpaceCenter.Module`
 
-      The part containing this scanner.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.Module`: :attr:`~SpaceCenter.Module.name`, :attr:`~SpaceCenter.Module.part`, :attr:`~SpaceCenter.Module.config`, :attr:`~SpaceCenter.Module.field_list`, :attr:`~SpaceCenter.Module.event_list`, :attr:`~SpaceCenter.Module.action_list`
 
    .. attribute:: scan_types
 
@@ -25,7 +25,7 @@ Scanner
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`ScanType`
-      :Game Scenes: Flight
+   
 
    .. attribute:: active
 
@@ -48,7 +48,7 @@ Scanner
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: min_altitude
 
@@ -56,7 +56,7 @@ Scanner
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: best_altitude
 
@@ -64,7 +64,7 @@ Scanner
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_altitude
 
@@ -72,7 +72,7 @@ Scanner
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: requires_light
 
@@ -81,7 +81,7 @@ Scanner
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: state
 

@@ -1,0 +1,53 @@
+.. default-domain:: c
+.. highlight:: c
+
+
+Drawable
+========
+
+
+.. type:: krpc_Drawing_Drawable_t
+
+   The base class of boxes, markers, paths, points, spheres and text.
+
+   | Derived classes: :type:`krpc_Drawing_Box_t`, :type:`krpc_Drawing_Marker_t`, :type:`krpc_Drawing_Path_t`, :type:`krpc_Drawing_SphereShape_t`, :type:`krpc_Drawing_Text_t`
+
+   .. macro:: KRPC_CLASS_DRAWING_DRAWABLE
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_Drawing_Drawable_Visible(krpc_connection_t connection, bool * returnValue, krpc_Drawing_Drawable_t instance)
+   .. function:: krpc_error_t krpc_Drawing_Drawable_set_Visible(krpc_connection_t connection, krpc_Drawing_Drawable_t instance, bool value)
+
+      Whether the object is visible.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. function:: krpc_error_t krpc_Drawing_Drawable_Color(krpc_connection_t connection, krpc_StdLib_ColorRGB_t * returnValue, krpc_Drawing_Drawable_t instance)
+   .. function:: krpc_error_t krpc_Drawing_Drawable_set_Color(krpc_connection_t connection, krpc_Drawing_Drawable_t instance, const krpc_StdLib_ColorRGB_t * value)
+
+      The color of the object.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         For a path drawn with more than one color, this is the color at its start.
+
+   .. function:: krpc_error_t krpc_Drawing_Drawable_Material(krpc_connection_t connection, char * * returnValue, krpc_Drawing_Drawable_t instance)
+   .. function:: krpc_error_t krpc_Drawing_Drawable_set_Material(krpc_connection_t connection, krpc_Drawing_Drawable_t instance, const char * value)
+
+      The material used to render the object.
+      Creates the material from a shader with the given name.
+      Throws an exception if the object is a marker, which the game draws with its own
+      material.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. function:: krpc_error_t krpc_Drawing_Drawable_Remove(krpc_connection_t connection, krpc_Drawing_Drawable_t instance)
+
+      Remove the object.
+
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

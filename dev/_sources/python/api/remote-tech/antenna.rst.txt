@@ -10,13 +10,13 @@ Antenna
 
    A RemoteTech antenna. Obtained by calling :attr:`Comms.antennas` or :meth:`antenna`.
 
-   .. attribute:: part
+   | Base class: :class:`SpaceCenter.Module`
 
-      Get the part containing this antenna.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-   
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.Module`: :attr:`~SpaceCenter.Module.name`, :attr:`~SpaceCenter.Module.part`, :attr:`~SpaceCenter.Module.config`, :attr:`~SpaceCenter.Module.field_list`, :attr:`~SpaceCenter.Module.event_list`, :attr:`~SpaceCenter.Module.action_list`
 
    .. attribute:: has_connection
 

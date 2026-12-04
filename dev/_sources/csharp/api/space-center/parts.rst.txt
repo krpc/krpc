@@ -1481,6 +1481,8 @@ Module
    For example, an engine has a "ModuleEngines" part module that contains all the
    functionality of an engine.
 
+   | Derived classes: :type:`DockingCamera.Camera`, :type:`RemoteTech.Antenna`, :type:`ScanSat.Scanner`
+
    .. property:: string Name { get; }
 
       Name of the PartModule. For example, "ModuleEngines".
@@ -1883,35 +1885,13 @@ Antenna
 
    An antenna. Obtained by calling :prop:`Part.Antenna`.
 
-   .. property:: Part Part { get; }
+   | Base class: :type:`DeployablePart`
 
-      The part object for this antenna.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. property:: DeployableState State { get; }
-
-      The current state of the antenna.
-
-      :Game Scenes: Flight
-
-   .. property:: bool Deployable { get; }
-
-      Whether the antenna is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. property:: bool Deployed { get; set; }
-
-      Whether the antenna is deployed.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed antennas are always deployed.
-         Throws :type:`KRPC.InvalidOperationException` if set on a fixed antenna.
+      * From :type:`DeployablePart`: :prop:`Part <DeployablePart.Part>`, :prop:`State <DeployablePart.State>`, :prop:`Deployable <DeployablePart.Deployable>`, :prop:`Deployed <DeployablePart.Deployed>`
 
    .. property:: bool CanTransmit { get; }
 
@@ -2529,6 +2509,54 @@ Decoupler
 
 
 
+Deployable Part
+^^^^^^^^^^^^^^^
+
+
+.. class:: DeployablePart
+
+   The base class of antennas, landing legs, radiators, solar panels and wheels.
+
+   | Derived classes: :type:`Antenna`, :type:`Radiator`, :type:`SolarPanel`, :type:`Undercarriage`
+
+   .. property:: Part Part { get; }
+
+      The part object for this deployable part.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. property:: DeployableState State { get; }
+
+      The current state of the part.
+
+      :Game Scenes: All
+
+
+      .. note::
+
+         A part that is not deployable is :value:`DeployableState.Deployed` unless it is
+         broken.
+
+   .. property:: bool Deployable { get; }
+
+      Whether the part is deployable.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. property:: bool Deployed { get; set; }
+
+      Whether the part is fully deployed.
+
+      :Game Scenes: All
+
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :type:`KRPC.InvalidOperationException` if set on a part that is not deployable.
+
+
+
 Deployable State
 ^^^^^^^^^^^^^^^^
 
@@ -2539,10 +2567,8 @@ resource harvesters, solar panels and wheels.
 .. enum:: DeployableState
 
    The state of a deployable part.
-   :prop:`Antenna.State`, :prop:`CargoBay.State`,
-   :prop:`Leg.State`, :prop:`Radiator.State`,
-   :prop:`ResourceHarvester.State`, :prop:`SolarPanel.State`,
-   :prop:`Wheel.State`
+   :prop:`DeployablePart.State`, :prop:`CargoBay.State`,
+   :prop:`ResourceHarvester.State`
 
 
    .. enumerator:: Deployed
@@ -3612,134 +3638,22 @@ Leg
 
    A landing leg. Obtained by calling :prop:`Part.Leg`.
 
-   .. property:: Part Part { get; }
+   | Base class: :type:`Undercarriage`
 
-      The part object for this landing leg.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. property:: DeployableState State { get; }
-
-      The current state of the landing leg.
-
-      :Game Scenes: Flight
-
-   .. property:: bool Deployable { get; }
-
-      Whether the leg is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. property:: bool Deployed { get; set; }
-
-      Whether the landing leg is deployed.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed landing legs are always deployed.
-         Throws :type:`KRPC.InvalidOperationException` if set on a fixed landing leg.
+      * From :type:`Undercarriage`: :prop:`Grounded <Undercarriage.Grounded>`, :prop:`HasSuspension <Undercarriage.HasSuspension>`, :prop:`SuspensionSpringStrength <Undercarriage.SuspensionSpringStrength>`, :prop:`SuspensionDamperStrength <Undercarriage.SuspensionDamperStrength>`, :prop:`SuspensionSpring <Undercarriage.SuspensionSpring>`, :prop:`SuspensionDamper <Undercarriage.SuspensionDamper>`, :prop:`SuspensionTravel <Undercarriage.SuspensionTravel>`, :prop:`Load <Undercarriage.Load>`, :meth:`ContactPosition <Undercarriage.ContactPosition>`, :prop:`ImpactTolerance <Undercarriage.ImpactTolerance>`, :prop:`ExplodeMultiplier <Undercarriage.ExplodeMultiplier>`
+      * From :type:`DeployablePart`: :prop:`Part <DeployablePart.Part>`, :prop:`State <DeployablePart.State>`, :prop:`Deployable <DeployablePart.Deployable>`, :prop:`Deployed <DeployablePart.Deployed>`
 
    .. property:: bool IsGrounded { get; }
+
+      .. warning:: Deprecated. Use :prop:`Undercarriage.Grounded` instead.
 
       Returns whether the leg is touching the ground.
 
       :Game Scenes: Flight
-
-   .. property:: float Load { get; }
-
-      The force pressing the leg's foot into the ground, in :math:`\mathrm{kN}`.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded leg to at least 10 kN.
-         :prop:`Leg.ImpactTolerance` applies to the rise in this value.
-
-   .. function:: System.Tuple<double,double,double> ContactPosition(ReferenceFrame referenceFrame)
-
-      The position of the bottom of the leg's foot, in the given reference frame. While
-      the leg is grounded, this is where it touches the ground.
-
-      :parameters:
-
-       * **referenceFrame** -- The reference frame that the returned position vector is in.
-
-      :returns: The position as a vector.
-      :Game Scenes: Flight
-
-   .. property:: float SuspensionSpringStrength { get; }
-
-      Suspension spring strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. property:: float SuspensionDamperStrength { get; }
-
-      Suspension damper strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. property:: float? SuspensionSpring { get; }
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
-      the leg is not grounded.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :prop:`Leg.SuspensionSpringStrength`, the vessel's mass, the leg's compression and
-         the local gravity.
-
-   .. property:: float? SuspensionDamper { get; }
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
-      while the leg is not grounded.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :prop:`Leg.SuspensionDamperStrength` and :prop:`Leg.SuspensionSpring`.
-
-   .. property:: float SuspensionTravel { get; }
-
-      The travel of the suspension, in meters.
-
-      :Game Scenes: Flight
-
-   .. property:: float ImpactTolerance { get; }
-
-      The rise in :prop:`Leg.Load` over one physics tick that breaks the leg, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the leg is not breakable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. property:: float ExplodeMultiplier { get; }
-
-      The multiple of :prop:`Leg.ImpactTolerance` that destroys the leg, in place of
-      breaking it.
-      Throws an exception if the leg is not breakable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
 
 
 
@@ -3964,35 +3878,13 @@ Radiator
 
    A radiator. Obtained by calling :prop:`Part.Radiator`.
 
-   .. property:: Part Part { get; }
+   | Base class: :type:`DeployablePart`
 
-      The part object for this radiator.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. property:: bool Deployable { get; }
-
-      Whether the radiator is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. property:: bool Deployed { get; set; }
-
-      For a deployable radiator, ``true`` if the radiator is extended.
-      If the radiator is not deployable, this is always ``true``.
-
-      :Game Scenes: Flight
-
-   .. property:: DeployableState State { get; }
-
-      The current state of the radiator.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         A fixed radiator is always :value:`DeployableState.Deployed`.
+      * From :type:`DeployablePart`: :prop:`Part <DeployablePart.Part>`, :prop:`State <DeployablePart.State>`, :prop:`Deployable <DeployablePart.Deployable>`, :prop:`Deployed <DeployablePart.Deployed>`
 
 
 
@@ -4523,11 +4415,14 @@ Robotic Hinge
 
    A robotic hinge. Obtained by calling :prop:`Part.RoboticHinge`.
 
-   .. property:: Part Part { get; }
+   | Base class: :type:`RoboticPositionServo`
 
-      The part object for this robotic hinge.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :type:`RoboticPositionServo`: :prop:`Rate <RoboticPositionServo.Rate>`, :prop:`Damping <RoboticPositionServo.Damping>`, :meth:`MoveHome <RoboticPositionServo.MoveHome>`
+      * From :type:`RoboticServo`: :prop:`Part <RoboticServo.Part>`, :prop:`Locked <RoboticServo.Locked>`, :prop:`MotorEngaged <RoboticServo.MotorEngaged>`, :prop:`IsMoving <RoboticServo.IsMoving>`
 
    .. property:: float TargetAngle { get; set; }
 
@@ -4553,43 +4448,6 @@ Robotic Hinge
 
       :Game Scenes: Flight
 
-   .. property:: float Rate { get; set; }
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Game Scenes: Flight
-
-   .. property:: float Damping { get; set; }
-
-      Damping percentage.
-
-      :Game Scenes: Flight
-
-   .. property:: bool Locked { get; set; }
-
-      Lock movement.
-
-      :Game Scenes: Flight
-
-   .. property:: bool MotorEngaged { get; set; }
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. property:: bool IsMoving { get; }
-
-      Whether the servo is currently moving.
-
-      :Game Scenes: Flight
-
-   .. function:: void MoveHome()
-
-      Move hinge to its built position.
-
-
-      :Game Scenes: Flight
-
 
 
 Robotic Piston
@@ -4600,11 +4458,14 @@ Robotic Piston
 
    A robotic piston part. Obtained by calling :prop:`Part.RoboticPiston`.
 
-   .. property:: Part Part { get; }
+   | Base class: :type:`RoboticPositionServo`
 
-      The part object for this robotic piston.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :type:`RoboticPositionServo`: :prop:`Rate <RoboticPositionServo.Rate>`, :prop:`Damping <RoboticPositionServo.Damping>`, :meth:`MoveHome <RoboticPositionServo.MoveHome>`
+      * From :type:`RoboticServo`: :prop:`Part <RoboticServo.Part>`, :prop:`Locked <RoboticServo.Locked>`, :prop:`MotorEngaged <RoboticServo.MotorEngaged>`, :prop:`IsMoving <RoboticServo.IsMoving>`
 
    .. property:: float TargetExtension { get; set; }
 
@@ -4630,39 +4491,42 @@ Robotic Piston
 
       :Game Scenes: Flight
 
+
+
+Robotic Position Servo
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. class:: RoboticPositionServo
+
+   The base class of robotic hinges, pistons and rotation servos, which move to a target
+   position.
+
+   | Base class: :type:`RoboticServo`
+   | Derived classes: :type:`RoboticHinge`, :type:`RoboticPiston`, :type:`RoboticRotation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`RoboticServo`: :prop:`Part <RoboticServo.Part>`, :prop:`Locked <RoboticServo.Locked>`, :prop:`MotorEngaged <RoboticServo.MotorEngaged>`, :prop:`IsMoving <RoboticServo.IsMoving>`
+
    .. property:: float Rate { get; set; }
 
-      Target movement rate in :math:`\mathrm{m/s}`.
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
 
       :Game Scenes: Flight
 
    .. property:: float Damping { get; set; }
 
-      Damping percentage.
-
-      :Game Scenes: Flight
-
-   .. property:: bool Locked { get; set; }
-
-      Lock movement.
-
-      :Game Scenes: Flight
-
-   .. property:: bool MotorEngaged { get; set; }
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. property:: bool IsMoving { get; }
-
-      Whether the servo is currently moving.
+      The damping, as a percentage.
 
       :Game Scenes: Flight
 
    .. function:: void MoveHome()
 
-      Move piston to its built position.
+      Move the servo to its built position.
 
 
       :Game Scenes: Flight
@@ -4677,11 +4541,14 @@ Robotic Rotation
 
    A robotic rotation servo. Obtained by calling :prop:`Part.RoboticRotation`.
 
-   .. property:: Part Part { get; }
+   | Base class: :type:`RoboticPositionServo`
 
-      The part object for this robotic rotation servo.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :type:`RoboticPositionServo`: :prop:`Rate <RoboticPositionServo.Rate>`, :prop:`Damping <RoboticPositionServo.Damping>`, :meth:`MoveHome <RoboticPositionServo.MoveHome>`
+      * From :type:`RoboticServo`: :prop:`Part <RoboticServo.Part>`, :prop:`Locked <RoboticServo.Locked>`, :prop:`MotorEngaged <RoboticServo.MotorEngaged>`, :prop:`IsMoving <RoboticServo.IsMoving>`
 
    .. property:: float TargetAngle { get; set; }
 
@@ -4714,43 +4581,6 @@ Robotic Rotation
 
       :Game Scenes: Flight
 
-   .. property:: float Rate { get; set; }
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Game Scenes: Flight
-
-   .. property:: float Damping { get; set; }
-
-      Damping percentage.
-
-      :Game Scenes: Flight
-
-   .. property:: bool Locked { get; set; }
-
-      Lock Movement
-
-      :Game Scenes: Flight
-
-   .. property:: bool MotorEngaged { get; set; }
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. property:: bool IsMoving { get; }
-
-      Whether the servo is currently moving.
-
-      :Game Scenes: Flight
-
-   .. function:: void MoveHome()
-
-      Move rotation servo to its built position.
-
-
-      :Game Scenes: Flight
-
 
 
 Robotic Rotor
@@ -4761,11 +4591,13 @@ Robotic Rotor
 
    A robotic rotor. Obtained by calling :prop:`Part.RoboticRotor`.
 
-   .. property:: Part Part { get; }
+   | Base class: :type:`RoboticServo`
 
-      The part object for this robotic rotor.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :type:`RoboticServo`: :prop:`Part <RoboticServo.Part>`, :prop:`Locked <RoboticServo.Locked>`, :prop:`MotorEngaged <RoboticServo.MotorEngaged>`, :prop:`IsMoving <RoboticServo.IsMoving>`
 
    .. property:: float TargetRPM { get; set; }
 
@@ -4803,9 +4635,27 @@ Robotic Rotor
 
       :Game Scenes: Flight
 
+
+
+Robotic Servo
+^^^^^^^^^^^^^
+
+
+.. class:: RoboticServo
+
+   The base class of robotic hinges, pistons, rotation servos and rotors.
+
+   | Derived classes: :type:`RoboticPositionServo`, :type:`RoboticRotor`
+
+   .. property:: Part Part { get; }
+
+      The part object for this servo.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
    .. property:: bool Locked { get; set; }
 
-      Lock movement.
+      Whether the servo is locked.
 
       :Game Scenes: Flight
 
@@ -4817,7 +4667,7 @@ Robotic Rotor
 
    .. property:: bool IsMoving { get; }
 
-      Whether the rotor is currently moving.
+      Whether the servo is currently moving.
 
       :Game Scenes: Flight
 
@@ -5121,29 +4971,13 @@ Solar Panel
 
       Includes the curved solar panels of Near Future Solar.
 
-   .. property:: Part Part { get; }
+   | Base class: :type:`DeployablePart`
 
-      The part object for this solar panel.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. property:: bool Deployable { get; }
-
-      Whether the solar panel is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. property:: bool Deployed { get; set; }
-
-      Whether the solar panel is extended.
-
-      :Game Scenes: Flight
-
-   .. property:: DeployableState State { get; }
-
-      The current state of the solar panel.
-
-      :Game Scenes: Flight
+      * From :type:`DeployablePart`: :prop:`Part <DeployablePart.Part>`, :prop:`State <DeployablePart.State>`, :prop:`Deployable <DeployablePart.Deployable>`, :prop:`Deployed <DeployablePart.Deployed>`
 
    .. property:: float EnergyFlow { get; }
 
@@ -5284,6 +5118,133 @@ Thruster
 
 
 
+Undercarriage
+^^^^^^^^^^^^^
+
+
+.. class:: Undercarriage
+
+   The base class of landing legs and wheels.
+
+   | Base class: :type:`DeployablePart`
+   | Derived classes: :type:`Leg`, :type:`Wheel`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`DeployablePart`: :prop:`Part <DeployablePart.Part>`, :prop:`State <DeployablePart.State>`, :prop:`Deployable <DeployablePart.Deployable>`, :prop:`Deployed <DeployablePart.Deployed>`
+
+   .. property:: bool Grounded { get; }
+
+      Whether the part is touching the ground.
+
+      :Game Scenes: All
+
+   .. property:: bool HasSuspension { get; }
+
+      Whether the part has suspension.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. property:: float SuspensionSpringStrength { get; }
+
+      Suspension spring strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. property:: float SuspensionDamperStrength { get; }
+
+      Suspension damper strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. property:: float? SuspensionSpring { get; }
+
+      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :prop:`Undercarriage.SuspensionSpringStrength`, the vessel's mass, the part's compression and
+         the local gravity.
+
+   .. property:: float? SuspensionDamper { get; }
+
+      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :prop:`Undercarriage.SuspensionDamperStrength` and :prop:`Undercarriage.SuspensionSpring`.
+
+   .. property:: float SuspensionTravel { get; }
+
+      The travel of the suspension, in meters.
+
+      :Game Scenes: Flight
+
+   .. property:: float Load { get; }
+
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :prop:`Undercarriage.ImpactTolerance` applies to the rise in this value.
+
+   .. function:: System.Tuple<double,double,double> ContactPosition(ReferenceFrame referenceFrame)
+
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      :parameters:
+
+       * **referenceFrame** -- The reference frame that the returned position vector is in.
+
+      :returns: The position as a vector.
+      :Game Scenes: Flight
+
+   .. property:: float ImpactTolerance { get; }
+
+      The rise in :prop:`Undercarriage.Load` over one physics tick that breaks the part, in
+      :math:`\mathrm{kN}`.
+      Throws an exception if the part is not breakable.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         The game scales the rise by the local gravity divided by standard gravity before
+         comparing it with this tolerance.
+
+   .. property:: float ExplodeMultiplier { get; }
+
+      The multiple of :prop:`Undercarriage.ImpactTolerance` that destroys the part, in place of
+      breaking it.
+      Throws an exception if the part is not breakable.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+
 Wheel
 ^^^^^
 
@@ -5294,27 +5255,18 @@ Wheel
    Obtained by calling :prop:`Part.Wheel`.
    Can be used to control the motors, steering and deployment of wheels, among other things.
 
-   .. property:: Part Part { get; }
+   | Base class: :type:`Undercarriage`
 
-      The part object for this wheel.
+   .. container:: inherited-members
 
-      :Game Scenes: All
+      .. rubric:: Inherited Members
 
-   .. property:: DeployableState State { get; }
-
-      The current state of the wheel.
-
-      :Game Scenes: All
+      * From :type:`Undercarriage`: :prop:`Grounded <Undercarriage.Grounded>`, :prop:`HasSuspension <Undercarriage.HasSuspension>`, :prop:`SuspensionSpringStrength <Undercarriage.SuspensionSpringStrength>`, :prop:`SuspensionDamperStrength <Undercarriage.SuspensionDamperStrength>`, :prop:`SuspensionSpring <Undercarriage.SuspensionSpring>`, :prop:`SuspensionDamper <Undercarriage.SuspensionDamper>`, :prop:`SuspensionTravel <Undercarriage.SuspensionTravel>`, :prop:`Load <Undercarriage.Load>`, :meth:`ContactPosition <Undercarriage.ContactPosition>`, :prop:`ImpactTolerance <Undercarriage.ImpactTolerance>`, :prop:`ExplodeMultiplier <Undercarriage.ExplodeMultiplier>`
+      * From :type:`DeployablePart`: :prop:`Part <DeployablePart.Part>`, :prop:`State <DeployablePart.State>`, :prop:`Deployable <DeployablePart.Deployable>`, :prop:`Deployed <DeployablePart.Deployed>`
 
    .. property:: float Radius { get; }
 
       Radius of the wheel, in meters.
-
-      :Game Scenes: All
-
-   .. property:: bool Grounded { get; }
-
-      Whether the wheel is touching the ground.
 
       :Game Scenes: All
 
@@ -5340,18 +5292,6 @@ Wheel
 
       Manual friction control value. Only has an effect if automatic friction control is disabled.
       A value between 0 and 5 inclusive.
-
-      :Game Scenes: All
-
-   .. property:: bool Deployable { get; }
-
-      Whether the wheel is deployable.
-
-      :Game Scenes: All
-
-   .. property:: bool Deployed { get; set; }
-
-      Whether the wheel is deployed.
 
       :Game Scenes: All
 
@@ -5447,84 +5387,6 @@ Wheel
 
       :Game Scenes: All
 
-   .. property:: bool HasSuspension { get; }
-
-      Whether the wheel has suspension.
-
-      :Game Scenes: All
-
-   .. property:: float SuspensionSpringStrength { get; }
-
-      Suspension spring strength, as set in the editor.
-
-      :Game Scenes: All
-
-   .. property:: float SuspensionDamperStrength { get; }
-
-      Suspension damper strength, as set in the editor.
-
-      :Game Scenes: All
-
-   .. property:: float? SuspensionSpring { get; }
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
-      the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :prop:`Wheel.SuspensionSpringStrength`, the vessel's mass, the wheel's compression and
-         the local gravity.
-
-   .. property:: float? SuspensionDamper { get; }
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
-      while the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :prop:`Wheel.SuspensionDamperStrength` and :prop:`Wheel.SuspensionSpring`.
-
-   .. property:: float SuspensionTravel { get; }
-
-      The travel of the suspension, in meters.
-
-      :Game Scenes: Flight
-
-   .. property:: float Load { get; }
-
-      The force pressing the wheel into the ground, in :math:`\mathrm{kN}`.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded wheel to at least 0.5 kN, or 10 kN for a wheel
-         with the old friction model. :prop:`Wheel.ImpactTolerance` applies to the rise in
-         this value.
-
-   .. function:: System.Tuple<double,double,double> ContactPosition(ReferenceFrame referenceFrame)
-
-      The position of the bottom of the wheel, in the given reference frame. While the
-      wheel is grounded, this is where it touches the ground.
-
-      :parameters:
-
-       * **referenceFrame** -- The reference frame that the returned position vector is in.
-
-      :returns: The position as a vector.
-      :Game Scenes: Flight
-
    .. property:: bool Broken { get; }
 
       Whether the wheel is broken.
@@ -5546,28 +5408,6 @@ Wheel
    .. property:: float StressTolerance { get; }
 
       Stress tolerance of the wheel.
-
-      :Game Scenes: All
-
-   .. property:: float ImpactTolerance { get; }
-
-      The rise in :prop:`Wheel.Load` over one physics tick that breaks the wheel, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the wheel is not breakable.
-
-      :Game Scenes: All
-
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. property:: float ExplodeMultiplier { get; }
-
-      The multiple of :prop:`Wheel.ImpactTolerance` that destroys the wheel, in place of
-      breaking it.
-      Throws an exception if the wheel is not breakable.
 
       :Game Scenes: All
 

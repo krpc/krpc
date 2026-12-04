@@ -47,7 +47,7 @@ are given as in C#.
      - :func:`krpc_MechJeb_Available` and :func:`krpc_MechJeb_Ready`
      -
    * - ``AscentAutopilot.Enabled``
-     - :func:`krpc_MechJeb_AscentGuidance_Enabled`
+     - :func:`krpc_MechJeb_ComputerModule_Enabled`
      -
    * - ``AscentAutopilot.Status``
      - :func:`krpc_MechJeb_AscentGuidance_Status`
@@ -224,8 +224,8 @@ are given as in C#.
      - :type:`krpc_MechJeb_AircraftAutopilot_t`
      - Members keep their names
    * - ``Operation.MakeNode``
-     - :func:`krpc_MechJeb_OperationApoapsis_MakeNodes`
-     - On each operation. It returns every node
+     - :func:`krpc_MechJeb_Operation_MakeNodes`
+     - It returns every node
    * - ``OperationCourseCorrection.CourseCorrectFinalPeA``
      - :func:`krpc_MechJeb_OperationCourseCorrection_FinalPeriapsisAltitude`
      -

@@ -1548,6 +1548,8 @@ Module
    For example, an engine has a "ModuleEngines" part module that contains all the
    functionality of an engine.
 
+   | Derived classes: :type:`DockingCamera.Camera`, :type:`RemoteTech.Antenna`, :type:`ScanSat.Scanner`
+
    .. method:: String getName()
 
 
@@ -1955,40 +1957,13 @@ Antenna
 
    An antenna. Obtained by calling :meth:`Part.getAntenna()`.
 
-   .. method:: Part getPart()
+   | Base class: :type:`DeployablePart`
 
+   .. container:: inherited-members
 
-      The part object for this antenna.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: DeployableState getState()
-
-
-      The current state of the antenna.
-
-      :Game Scenes: Flight
-
-   .. method:: boolean getDeployable()
-
-
-      Whether the antenna is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: boolean getDeployed()
-
-   .. method:: void setDeployed(boolean value)
-
-      Whether the antenna is deployed.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed antennas are always deployed.
-         Throws :type:`KRPC.InvalidOperationException` if set on a fixed antenna.
+      * From :type:`DeployablePart`: :meth:`getPart <DeployablePart.getPart()>`, :meth:`getState <DeployablePart.getState()>`, :meth:`getDeployable <DeployablePart.getDeployable()>`, :meth:`getDeployed <DeployablePart.getDeployed()>`, :meth:`setDeployed <DeployablePart.setDeployed(boolean)>`
 
    .. method:: boolean getCanTransmit()
 
@@ -2656,6 +2631,57 @@ Decoupler
 
 
 
+Deployable Part
+^^^^^^^^^^^^^^^
+
+
+.. type:: public class DeployablePart
+
+   The base class of antennas, landing legs, radiators, solar panels and wheels.
+
+   | Derived classes: :type:`Antenna`, :type:`Radiator`, :type:`SolarPanel`, :type:`Undercarriage`
+
+   .. method:: Part getPart()
+
+
+      The part object for this deployable part.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. method:: DeployableState getState()
+
+
+      The current state of the part.
+
+   
+
+      .. note::
+
+         A part that is not deployable is :field:`DeployableState.DEPLOYED` unless it is
+         broken.
+
+   .. method:: boolean getDeployable()
+
+
+      Whether the part is deployable.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. method:: boolean getDeployed()
+
+   .. method:: void setDeployed(boolean value)
+
+      Whether the part is fully deployed.
+
+   
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :type:`KRPC.InvalidOperationException` if set on a part that is not deployable.
+
+
+
 Deployable State
 ^^^^^^^^^^^^^^^^
 
@@ -2666,10 +2692,8 @@ resource harvesters, solar panels and wheels.
 .. type:: public enum DeployableState
 
    The state of a deployable part.
-   :meth:`Antenna.getState()`, :meth:`CargoBay.getState()`,
-   :meth:`Leg.getState()`, :meth:`Radiator.getState()`,
-   :meth:`ResourceHarvester.getState()`, :meth:`SolarPanel.getState()`,
-   :meth:`Wheel.getState()`
+   :meth:`DeployablePart.getState()`, :meth:`CargoBay.getState()`,
+   :meth:`ResourceHarvester.getState()`
 
 
    .. field:: public DeployableState DEPLOYED
@@ -3818,145 +3842,23 @@ Leg
 
    A landing leg. Obtained by calling :meth:`Part.getLeg()`.
 
-   .. method:: Part getPart()
+   | Base class: :type:`Undercarriage`
 
+   .. container:: inherited-members
 
-      The part object for this landing leg.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: DeployableState getState()
-
-
-      The current state of the landing leg.
-
-      :Game Scenes: Flight
-
-   .. method:: boolean getDeployable()
-
-
-      Whether the leg is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: boolean getDeployed()
-
-   .. method:: void setDeployed(boolean value)
-
-      Whether the landing leg is deployed.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed landing legs are always deployed.
-         Throws :type:`KRPC.InvalidOperationException` if set on a fixed landing leg.
+      * From :type:`Undercarriage`: :meth:`getGrounded <Undercarriage.getGrounded()>`, :meth:`getHasSuspension <Undercarriage.getHasSuspension()>`, :meth:`getSuspensionSpringStrength <Undercarriage.getSuspensionSpringStrength()>`, :meth:`getSuspensionDamperStrength <Undercarriage.getSuspensionDamperStrength()>`, :meth:`getSuspensionSpring <Undercarriage.getSuspensionSpring()>`, :meth:`getSuspensionDamper <Undercarriage.getSuspensionDamper()>`, :meth:`getSuspensionTravel <Undercarriage.getSuspensionTravel()>`, :meth:`getLoad <Undercarriage.getLoad()>`, :meth:`contactPosition <Undercarriage.contactPosition(ReferenceFrame)>`, :meth:`getImpactTolerance <Undercarriage.getImpactTolerance()>`, :meth:`getExplodeMultiplier <Undercarriage.getExplodeMultiplier()>`
+      * From :type:`DeployablePart`: :meth:`getPart <DeployablePart.getPart()>`, :meth:`getState <DeployablePart.getState()>`, :meth:`getDeployable <DeployablePart.getDeployable()>`, :meth:`getDeployed <DeployablePart.getDeployed()>`, :meth:`setDeployed <DeployablePart.setDeployed(boolean)>`
 
    .. method:: boolean getIsGrounded()
 
 
+      .. warning:: Deprecated. Use :meth:`Undercarriage.getGrounded()` instead.
+
       Returns whether the leg is touching the ground.
 
       :Game Scenes: Flight
-
-   .. method:: float getLoad()
-
-
-      The force pressing the leg's foot into the ground, in :math:`\mathrm{kN}`.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded leg to at least 10 kN.
-         :meth:`Leg.getImpactTolerance()` applies to the rise in this value.
-
-   .. method:: org.javatuples.Triplet<Double,Double,Double> contactPosition(ReferenceFrame referenceFrame)
-
-      The position of the bottom of the leg's foot, in the given reference frame. While
-      the leg is grounded, this is where it touches the ground.
-
-      :param ReferenceFrame referenceFrame: The reference frame that the returned position vector is in.
-      :returns: The position as a vector.
-      :Game Scenes: Flight
-
-   .. method:: float getSuspensionSpringStrength()
-
-
-      Suspension spring strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: float getSuspensionDamperStrength()
-
-
-      Suspension damper strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: Float getSuspensionSpring()
-
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
-      the leg is not grounded.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :meth:`Leg.getSuspensionSpringStrength()`, the vessel's mass, the leg's compression and
-         the local gravity.
-
-   .. method:: Float getSuspensionDamper()
-
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
-      while the leg is not grounded.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :meth:`Leg.getSuspensionDamperStrength()` and :meth:`Leg.getSuspensionSpring()`.
-
-   .. method:: float getSuspensionTravel()
-
-
-      The travel of the suspension, in meters.
-
-      :Game Scenes: Flight
-
-   .. method:: float getImpactTolerance()
-
-
-      The rise in :meth:`Leg.getLoad()` over one physics tick that breaks the leg, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the leg is not breakable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. method:: float getExplodeMultiplier()
-
-
-      The multiple of :meth:`Leg.getImpactTolerance()` that destroys the leg, in place of
-      breaking it.
-      Throws an exception if the leg is not breakable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
 
 
 
@@ -4197,40 +4099,13 @@ Radiator
 
    A radiator. Obtained by calling :meth:`Part.getRadiator()`.
 
-   .. method:: Part getPart()
+   | Base class: :type:`DeployablePart`
 
+   .. container:: inherited-members
 
-      The part object for this radiator.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: boolean getDeployable()
-
-
-      Whether the radiator is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: boolean getDeployed()
-
-   .. method:: void setDeployed(boolean value)
-
-      For a deployable radiator, ``true`` if the radiator is extended.
-      If the radiator is not deployable, this is always ``true``.
-
-      :Game Scenes: Flight
-
-   .. method:: DeployableState getState()
-
-
-      The current state of the radiator.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         A fixed radiator is always :field:`DeployableState.DEPLOYED`.
+      * From :type:`DeployablePart`: :meth:`getPart <DeployablePart.getPart()>`, :meth:`getState <DeployablePart.getState()>`, :meth:`getDeployable <DeployablePart.getDeployable()>`, :meth:`getDeployed <DeployablePart.getDeployed()>`, :meth:`setDeployed <DeployablePart.setDeployed(boolean)>`
 
 
 
@@ -4753,12 +4628,14 @@ Robotic Hinge
 
    A robotic hinge. Obtained by calling :meth:`Part.getRoboticHinge()`.
 
-   .. method:: Part getPart()
+   | Base class: :type:`RoboticPositionServo`
 
+   .. container:: inherited-members
 
-      The part object for this robotic hinge.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      * From :type:`RoboticPositionServo`: :meth:`getRate <RoboticPositionServo.getRate()>`, :meth:`setRate <RoboticPositionServo.setRate(float)>`, :meth:`getDamping <RoboticPositionServo.getDamping()>`, :meth:`setDamping <RoboticPositionServo.setDamping(float)>`, :meth:`moveHome <RoboticPositionServo.moveHome()>`
+      * From :type:`RoboticServo`: :meth:`getPart <RoboticServo.getPart()>`, :meth:`getLocked <RoboticServo.getLocked()>`, :meth:`setLocked <RoboticServo.setLocked(boolean)>`, :meth:`getMotorEngaged <RoboticServo.getMotorEngaged()>`, :meth:`setMotorEngaged <RoboticServo.setMotorEngaged(boolean)>`, :meth:`getIsMoving <RoboticServo.getIsMoving()>`
 
    .. method:: float getTargetAngle()
 
@@ -4791,51 +4668,6 @@ Robotic Hinge
 
       :Game Scenes: Flight
 
-   .. method:: float getRate()
-
-   .. method:: void setRate(float value)
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Game Scenes: Flight
-
-   .. method:: float getDamping()
-
-   .. method:: void setDamping(float value)
-
-      Damping percentage.
-
-      :Game Scenes: Flight
-
-   .. method:: boolean getLocked()
-
-   .. method:: void setLocked(boolean value)
-
-      Lock movement.
-
-      :Game Scenes: Flight
-
-   .. method:: boolean getMotorEngaged()
-
-   .. method:: void setMotorEngaged(boolean value)
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. method:: boolean getIsMoving()
-
-
-      Whether the servo is currently moving.
-
-      :Game Scenes: Flight
-
-   .. method:: void moveHome()
-
-      Move hinge to its built position.
-
-      :Game Scenes: Flight
-
 
 
 Robotic Piston
@@ -4846,12 +4678,14 @@ Robotic Piston
 
    A robotic piston part. Obtained by calling :meth:`Part.getRoboticPiston()`.
 
-   .. method:: Part getPart()
+   | Base class: :type:`RoboticPositionServo`
 
+   .. container:: inherited-members
 
-      The part object for this robotic piston.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      * From :type:`RoboticPositionServo`: :meth:`getRate <RoboticPositionServo.getRate()>`, :meth:`setRate <RoboticPositionServo.setRate(float)>`, :meth:`getDamping <RoboticPositionServo.getDamping()>`, :meth:`setDamping <RoboticPositionServo.setDamping(float)>`, :meth:`moveHome <RoboticPositionServo.moveHome()>`
+      * From :type:`RoboticServo`: :meth:`getPart <RoboticServo.getPart()>`, :meth:`getLocked <RoboticServo.getLocked()>`, :meth:`setLocked <RoboticServo.setLocked(boolean)>`, :meth:`getMotorEngaged <RoboticServo.getMotorEngaged()>`, :meth:`setMotorEngaged <RoboticServo.setMotorEngaged(boolean)>`, :meth:`getIsMoving <RoboticServo.getIsMoving()>`
 
    .. method:: float getTargetExtension()
 
@@ -4884,11 +4718,32 @@ Robotic Piston
 
       :Game Scenes: Flight
 
+
+
+Robotic Position Servo
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. type:: public class RoboticPositionServo
+
+   The base class of robotic hinges, pistons and rotation servos, which move to a target
+   position.
+
+   | Base class: :type:`RoboticServo`
+   | Derived classes: :type:`RoboticHinge`, :type:`RoboticPiston`, :type:`RoboticRotation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`RoboticServo`: :meth:`getPart <RoboticServo.getPart()>`, :meth:`getLocked <RoboticServo.getLocked()>`, :meth:`setLocked <RoboticServo.setLocked(boolean)>`, :meth:`getMotorEngaged <RoboticServo.getMotorEngaged()>`, :meth:`setMotorEngaged <RoboticServo.setMotorEngaged(boolean)>`, :meth:`getIsMoving <RoboticServo.getIsMoving()>`
+
    .. method:: float getRate()
 
    .. method:: void setRate(float value)
 
-      Target movement rate in :math:`\mathrm{m/s}`.
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
 
       :Game Scenes: Flight
 
@@ -4896,36 +4751,13 @@ Robotic Piston
 
    .. method:: void setDamping(float value)
 
-      Damping percentage.
-
-      :Game Scenes: Flight
-
-   .. method:: boolean getLocked()
-
-   .. method:: void setLocked(boolean value)
-
-      Lock movement.
-
-      :Game Scenes: Flight
-
-   .. method:: boolean getMotorEngaged()
-
-   .. method:: void setMotorEngaged(boolean value)
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. method:: boolean getIsMoving()
-
-
-      Whether the servo is currently moving.
+      The damping, as a percentage.
 
       :Game Scenes: Flight
 
    .. method:: void moveHome()
 
-      Move piston to its built position.
+      Move the servo to its built position.
 
       :Game Scenes: Flight
 
@@ -4939,12 +4771,14 @@ Robotic Rotation
 
    A robotic rotation servo. Obtained by calling :meth:`Part.getRoboticRotation()`.
 
-   .. method:: Part getPart()
+   | Base class: :type:`RoboticPositionServo`
 
+   .. container:: inherited-members
 
-      The part object for this robotic rotation servo.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      * From :type:`RoboticPositionServo`: :meth:`getRate <RoboticPositionServo.getRate()>`, :meth:`setRate <RoboticPositionServo.setRate(float)>`, :meth:`getDamping <RoboticPositionServo.getDamping()>`, :meth:`setDamping <RoboticPositionServo.setDamping(float)>`, :meth:`moveHome <RoboticPositionServo.moveHome()>`
+      * From :type:`RoboticServo`: :meth:`getPart <RoboticServo.getPart()>`, :meth:`getLocked <RoboticServo.getLocked()>`, :meth:`setLocked <RoboticServo.setLocked(boolean)>`, :meth:`getMotorEngaged <RoboticServo.getMotorEngaged()>`, :meth:`setMotorEngaged <RoboticServo.setMotorEngaged(boolean)>`, :meth:`getIsMoving <RoboticServo.getIsMoving()>`
 
    .. method:: float getTargetAngle()
 
@@ -4986,51 +4820,6 @@ Robotic Rotation
 
       :Game Scenes: Flight
 
-   .. method:: float getRate()
-
-   .. method:: void setRate(float value)
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Game Scenes: Flight
-
-   .. method:: float getDamping()
-
-   .. method:: void setDamping(float value)
-
-      Damping percentage.
-
-      :Game Scenes: Flight
-
-   .. method:: boolean getLocked()
-
-   .. method:: void setLocked(boolean value)
-
-      Lock Movement
-
-      :Game Scenes: Flight
-
-   .. method:: boolean getMotorEngaged()
-
-   .. method:: void setMotorEngaged(boolean value)
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. method:: boolean getIsMoving()
-
-
-      Whether the servo is currently moving.
-
-      :Game Scenes: Flight
-
-   .. method:: void moveHome()
-
-      Move rotation servo to its built position.
-
-      :Game Scenes: Flight
-
 
 
 Robotic Rotor
@@ -5041,12 +4830,13 @@ Robotic Rotor
 
    A robotic rotor. Obtained by calling :meth:`Part.getRoboticRotor()`.
 
-   .. method:: Part getPart()
+   | Base class: :type:`RoboticServo`
 
+   .. container:: inherited-members
 
-      The part object for this robotic rotor.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      * From :type:`RoboticServo`: :meth:`getPart <RoboticServo.getPart()>`, :meth:`getLocked <RoboticServo.getLocked()>`, :meth:`setLocked <RoboticServo.setLocked(boolean)>`, :meth:`getMotorEngaged <RoboticServo.getMotorEngaged()>`, :meth:`setMotorEngaged <RoboticServo.setMotorEngaged(boolean)>`, :meth:`getIsMoving <RoboticServo.getIsMoving()>`
 
    .. method:: float getTargetRPM()
 
@@ -5095,11 +4885,30 @@ Robotic Rotor
 
       :Game Scenes: Flight
 
+
+
+Robotic Servo
+^^^^^^^^^^^^^
+
+
+.. type:: public class RoboticServo
+
+   The base class of robotic hinges, pistons, rotation servos and rotors.
+
+   | Derived classes: :type:`RoboticPositionServo`, :type:`RoboticRotor`
+
+   .. method:: Part getPart()
+
+
+      The part object for this servo.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
    .. method:: boolean getLocked()
 
    .. method:: void setLocked(boolean value)
 
-      Lock movement.
+      Whether the servo is locked.
 
       :Game Scenes: Flight
 
@@ -5114,7 +4923,7 @@ Robotic Rotor
    .. method:: boolean getIsMoving()
 
 
-      Whether the rotor is currently moving.
+      Whether the servo is currently moving.
 
       :Game Scenes: Flight
 
@@ -5457,34 +5266,13 @@ Solar Panel
 
       Includes the curved solar panels of Near Future Solar.
 
-   .. method:: Part getPart()
+   | Base class: :type:`DeployablePart`
 
+   .. container:: inherited-members
 
-      The part object for this solar panel.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: boolean getDeployable()
-
-
-      Whether the solar panel is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: boolean getDeployed()
-
-   .. method:: void setDeployed(boolean value)
-
-      Whether the solar panel is extended.
-
-      :Game Scenes: Flight
-
-   .. method:: DeployableState getState()
-
-
-      The current state of the solar panel.
-
-      :Game Scenes: Flight
+      * From :type:`DeployablePart`: :meth:`getPart <DeployablePart.getPart()>`, :meth:`getState <DeployablePart.getState()>`, :meth:`getDeployable <DeployablePart.getDeployable()>`, :meth:`getDeployed <DeployablePart.getDeployed()>`, :meth:`setDeployed <DeployablePart.setDeployed(boolean)>`
 
    .. method:: float getEnergyFlow()
 
@@ -5617,6 +5405,140 @@ Thruster
 
 
 
+Undercarriage
+^^^^^^^^^^^^^
+
+
+.. type:: public class Undercarriage
+
+   The base class of landing legs and wheels.
+
+   | Base class: :type:`DeployablePart`
+   | Derived classes: :type:`Leg`, :type:`Wheel`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`DeployablePart`: :meth:`getPart <DeployablePart.getPart()>`, :meth:`getState <DeployablePart.getState()>`, :meth:`getDeployable <DeployablePart.getDeployable()>`, :meth:`getDeployed <DeployablePart.getDeployed()>`, :meth:`setDeployed <DeployablePart.setDeployed(boolean)>`
+
+   .. method:: boolean getGrounded()
+
+
+      Whether the part is touching the ground.
+
+   
+
+   .. method:: boolean getHasSuspension()
+
+
+      Whether the part has suspension.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. method:: float getSuspensionSpringStrength()
+
+
+      Suspension spring strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. method:: float getSuspensionDamperStrength()
+
+
+      Suspension damper strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. method:: Float getSuspensionSpring()
+
+
+      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :meth:`Undercarriage.getSuspensionSpringStrength()`, the vessel's mass, the part's compression and
+         the local gravity.
+
+   .. method:: Float getSuspensionDamper()
+
+
+      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :meth:`Undercarriage.getSuspensionDamperStrength()` and :meth:`Undercarriage.getSuspensionSpring()`.
+
+   .. method:: float getSuspensionTravel()
+
+
+      The travel of the suspension, in meters.
+
+      :Game Scenes: Flight
+
+   .. method:: float getLoad()
+
+
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :meth:`Undercarriage.getImpactTolerance()` applies to the rise in this value.
+
+   .. method:: org.javatuples.Triplet<Double,Double,Double> contactPosition(ReferenceFrame referenceFrame)
+
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      :param ReferenceFrame referenceFrame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+      :Game Scenes: Flight
+
+   .. method:: float getImpactTolerance()
+
+
+      The rise in :meth:`Undercarriage.getLoad()` over one physics tick that breaks the part, in
+      :math:`\mathrm{kN}`.
+      Throws an exception if the part is not breakable.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         The game scales the rise by the local gravity divided by standard gravity before
+         comparing it with this tolerance.
+
+   .. method:: float getExplodeMultiplier()
+
+
+      The multiple of :meth:`Undercarriage.getImpactTolerance()` that destroys the part, in place of
+      breaking it.
+      Throws an exception if the part is not breakable.
+
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+
 Wheel
 ^^^^^
 
@@ -5627,31 +5549,19 @@ Wheel
    Obtained by calling :meth:`Part.getWheel()`.
    Can be used to control the motors, steering and deployment of wheels, among other things.
 
-   .. method:: Part getPart()
+   | Base class: :type:`Undercarriage`
 
+   .. container:: inherited-members
 
-      The part object for this wheel.
+      .. rubric:: Inherited Members
 
-   
-
-   .. method:: DeployableState getState()
-
-
-      The current state of the wheel.
-
-   
+      * From :type:`Undercarriage`: :meth:`getGrounded <Undercarriage.getGrounded()>`, :meth:`getHasSuspension <Undercarriage.getHasSuspension()>`, :meth:`getSuspensionSpringStrength <Undercarriage.getSuspensionSpringStrength()>`, :meth:`getSuspensionDamperStrength <Undercarriage.getSuspensionDamperStrength()>`, :meth:`getSuspensionSpring <Undercarriage.getSuspensionSpring()>`, :meth:`getSuspensionDamper <Undercarriage.getSuspensionDamper()>`, :meth:`getSuspensionTravel <Undercarriage.getSuspensionTravel()>`, :meth:`getLoad <Undercarriage.getLoad()>`, :meth:`contactPosition <Undercarriage.contactPosition(ReferenceFrame)>`, :meth:`getImpactTolerance <Undercarriage.getImpactTolerance()>`, :meth:`getExplodeMultiplier <Undercarriage.getExplodeMultiplier()>`
+      * From :type:`DeployablePart`: :meth:`getPart <DeployablePart.getPart()>`, :meth:`getState <DeployablePart.getState()>`, :meth:`getDeployable <DeployablePart.getDeployable()>`, :meth:`getDeployed <DeployablePart.getDeployed()>`, :meth:`setDeployed <DeployablePart.setDeployed(boolean)>`
 
    .. method:: float getRadius()
 
 
       Radius of the wheel, in meters.
-
-   
-
-   .. method:: boolean getGrounded()
-
-
-      Whether the wheel is touching the ground.
 
    
 
@@ -5684,21 +5594,6 @@ Wheel
 
       Manual friction control value. Only has an effect if automatic friction control is disabled.
       A value between 0 and 5 inclusive.
-
-   
-
-   .. method:: boolean getDeployable()
-
-
-      Whether the wheel is deployable.
-
-   
-
-   .. method:: boolean getDeployed()
-
-   .. method:: void setDeployed(boolean value)
-
-      Whether the wheel is deployed.
 
    
 
@@ -5818,88 +5713,6 @@ Wheel
 
    
 
-   .. method:: boolean getHasSuspension()
-
-
-      Whether the wheel has suspension.
-
-   
-
-   .. method:: float getSuspensionSpringStrength()
-
-
-      Suspension spring strength, as set in the editor.
-
-   
-
-   .. method:: float getSuspensionDamperStrength()
-
-
-      Suspension damper strength, as set in the editor.
-
-   
-
-   .. method:: Float getSuspensionSpring()
-
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
-      the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :meth:`Wheel.getSuspensionSpringStrength()`, the vessel's mass, the wheel's compression and
-         the local gravity.
-
-   .. method:: Float getSuspensionDamper()
-
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
-      while the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :meth:`Wheel.getSuspensionDamperStrength()` and :meth:`Wheel.getSuspensionSpring()`.
-
-   .. method:: float getSuspensionTravel()
-
-
-      The travel of the suspension, in meters.
-
-      :Game Scenes: Flight
-
-   .. method:: float getLoad()
-
-
-      The force pressing the wheel into the ground, in :math:`\mathrm{kN}`.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded wheel to at least 0.5 kN, or 10 kN for a wheel
-         with the old friction model. :meth:`Wheel.getImpactTolerance()` applies to the rise in
-         this value.
-
-   .. method:: org.javatuples.Triplet<Double,Double,Double> contactPosition(ReferenceFrame referenceFrame)
-
-      The position of the bottom of the wheel, in the given reference frame. While the
-      wheel is grounded, this is where it touches the ground.
-
-      :param ReferenceFrame referenceFrame: The reference frame that the returned position vector is in.
-      :returns: The position as a vector.
-      :Game Scenes: Flight
-
    .. method:: boolean getBroken()
 
 
@@ -5925,29 +5738,6 @@ Wheel
 
 
       Stress tolerance of the wheel.
-
-   
-
-   .. method:: float getImpactTolerance()
-
-
-      The rise in :meth:`Wheel.getLoad()` over one physics tick that breaks the wheel, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the wheel is not breakable.
-
-   
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. method:: float getExplodeMultiplier()
-
-
-      The multiple of :meth:`Wheel.getImpactTolerance()` that destroys the wheel, in place of
-      breaking it.
-      Throws an exception if the wheel is not breakable.
 
    
 

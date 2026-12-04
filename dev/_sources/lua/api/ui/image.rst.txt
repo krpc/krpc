@@ -11,35 +11,13 @@ Image
    A picture, or a plain colored rectangle.
    Added to a :class:`UI.Canvas` or a :class:`UI.Panel`.
 
-   .. attribute:: rect_transform: UI.RectTransform
+   | Base class: :class:`UI.Object`
 
-      The rect transform for the UI object.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. attribute:: layout_element: UI.LayoutElement
-
-      How much space the UI object asks a layout for.
-
-      :Attribute: Read-only, cannot be set
-
-      .. note::
-
-         Only has an effect when the object is in a panel that has a layout. A canvas is
-         not inside a layout and does not have one.
-
-   .. attribute:: visible: boolean
-
-      Whether the UI object is visible.
-
-      :Attribute: Can be read or written
-
-      .. note::
-
-         This is the object's own setting, which is what it was last set to. An object is
-         only drawn when everything it is inside is visible as well, so an interface can
-         be built with its parts visible, inside a panel that is not, and shown all at
-         once by making that panel visible.
+      * From :class:`UI.Object`: :attr:`rect_transform <UI.Object.rect_transform>`, :attr:`layout_element <UI.Object.layout_element>`, :attr:`visible <UI.Object.visible>`, :meth:`remove <UI.Object.remove>`
 
    .. attribute:: content: string
 
@@ -96,7 +74,3 @@ Image
       picture is set.
 
       :Attribute: Can be read or written
-
-   .. method:: remove()
-
-      Remove the UI object.

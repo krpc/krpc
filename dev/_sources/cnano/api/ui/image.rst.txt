@@ -11,6 +11,8 @@ Image
    A picture, or a plain colored rectangle.
    Added to a :type:`krpc_UI_Canvas_t` or a :type:`krpc_UI_Panel_t`.
 
+   | Base class: :type:`krpc_UI_Object_t`
+
    .. macro:: KRPC_CLASS_UI_IMAGE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -19,11 +21,15 @@ Image
 
       The rect transform for the UI object.
 
+      Inherited from :func:`krpc_UI_Object_RectTransform`.
+
    
 
    .. function:: krpc_error_t krpc_UI_Image_LayoutElement(krpc_connection_t connection, krpc_UI_LayoutElement_t * returnValue, krpc_UI_Image_t instance)
 
       How much space the UI object asks a layout for.
+
+      Inherited from :func:`krpc_UI_Object_LayoutElement`.
 
    
 
@@ -36,6 +42,8 @@ Image
    .. function:: krpc_error_t krpc_UI_Image_set_Visible(krpc_connection_t connection, krpc_UI_Image_t instance, bool value)
 
       Whether the UI object is visible.
+
+      Inherited from :func:`krpc_UI_Object_Visible`.
 
    
 
@@ -115,3 +123,5 @@ Image
    .. function:: krpc_error_t krpc_UI_Image_Remove(krpc_connection_t connection, krpc_UI_Image_t instance)
 
       Remove the UI object.
+
+      Inherited from :func:`krpc_UI_Object_Remove`.

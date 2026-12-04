@@ -48,7 +48,7 @@ are given as in C#.
      - :func:`MechJeb.getAvailable` and :func:`MechJeb.getReady`
      -
    * - ``AscentAutopilot.Enabled``
-     - :meth:`MechJeb.AscentGuidance.getEnabled`
+     - :meth:`MechJeb.ComputerModule.getEnabled`
      -
    * - ``AscentAutopilot.Status``
      - :meth:`MechJeb.AscentGuidance.getStatus`
@@ -225,8 +225,8 @@ are given as in C#.
      - :class:`MechJeb.AircraftAutopilot`
      - Members keep their names
    * - ``Operation.MakeNode``
-     - :meth:`MechJeb.OperationApoapsis.makeNodes`
-     - On each operation. It returns every node
+     - :meth:`MechJeb.Operation.makeNodes`
+     - It returns every node
    * - ``OperationCourseCorrection.CourseCorrectFinalPeA``
      - :meth:`MechJeb.OperationCourseCorrection.getFinalPeriapsisAltitude`
      -

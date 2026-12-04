@@ -197,7 +197,7 @@ each maneuver with the Maneuver Planner, and has MechJeb execute it:
          :end-at: await printOrbit();
 
 Each operation of :class:`ManeuverPlanner` is an object with the settings of the planner's
-window. Its ``make_nodes`` method, such as :meth:`OperationPlane.make_nodes`, adds the
+window. Each one derives from :class:`Operation`, whose :meth:`Operation.make_nodes` adds the
 maneuver nodes, which the planner then executes:
 
 .. tabs::

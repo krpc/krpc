@@ -1,0 +1,33 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: Drawing
+
+Marker
+======
+
+
+.. class:: Marker
+
+   The base class of map markers and navball markers.
+
+   | Base class: :class:`Drawing.Drawable`
+   | Derived classes: :class:`Drawing.MapMarker`, :class:`Drawing.NavballMarker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.Drawable`: :attr:`visible <Drawing.Drawable.visible>`, :attr:`color <Drawing.Drawable.color>`, :attr:`material <Drawing.Drawable.material>`, :meth:`remove <Drawing.Drawable.remove>`
+
+   .. attribute:: reference_frame: SpaceCenter.ReferenceFrame
+
+      The reference frame that the position or direction of the marker is in.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: image: Drawing.Image | nil
+
+      The image that the marker is drawn with in place of its icon, or null to draw the
+      icon.
+
+      :Attribute: Can be read or written

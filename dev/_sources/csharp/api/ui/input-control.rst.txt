@@ -1,0 +1,35 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.UI
+
+Input Control
+=============
+
+
+.. class:: InputControl
+
+   The base class of dropdowns, input fields, sliders and toggles, which hold a value the
+   user can change.
+
+   | Base class: :type:`Control`
+   | Derived classes: :type:`Dropdown`, :type:`InputField`, :type:`Slider`, :type:`Toggle`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Control`: :prop:`Interactable <Control.Interactable>`, :prop:`Color <Control.Color>`, :prop:`Tooltip <Control.Tooltip>`
+      * From :type:`Object`: :prop:`RectTransform <Object.RectTransform>`, :prop:`LayoutElement <Object.LayoutElement>`, :prop:`Visible <Object.Visible>`, :meth:`Remove <Object.Remove>`
+
+   .. property:: bool Changed { get; set; }
+
+      Whether the user has changed the control's value.
+
+      :Game Scenes: All
+
+
+      .. note::
+
+         This property is set to true when the user changes the value, and not when a
+         client sets it.
+         A client script should reset the property to false in order to detect subsequent changes.

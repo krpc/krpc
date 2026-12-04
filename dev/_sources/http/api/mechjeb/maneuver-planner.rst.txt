@@ -562,6 +562,121 @@ Passed and returned as the name of one of its values:
 Operations
 ----------
 
+Operation
+^^^^^^^^^
+
+
+.. _http-MechJeb.Operation:
+
+.. rubric:: Operation
+
+The base class of the operations of the maneuver planner.
+
+| Derived classes: :ref:`OperationAdvancedTransfer <http-MechJeb.OperationAdvancedTransfer>`, :ref:`OperationCourseCorrection <http-MechJeb.OperationCourseCorrection>`, :ref:`OperationInterplanetaryTransfer <http-MechJeb.OperationInterplanetaryTransfer>`, :ref:`OperationMoonReturn <http-MechJeb.OperationMoonReturn>`, :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
+A ``Operation`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /mech-jeb/operation/(id)/error-message
+
+   The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+
+   :param id: The identifier of the :ref:`Operation <http-MechJeb.Operation>` object.
+
+   :resjson string value:
+
+
+
+
+.. http:post:: /mech-jeb/operation/(id)/make-nodes
+
+   Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
+   if the operation cannot make them.
+
+   .. note::
+
+      The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+      left in ``ErrorMessage``.
+
+
+   :param id: The identifier of the :ref:`Operation <http-MechJeb.Operation>` object.
+
+   :resjson list<SpaceCenter.Node> value: The maneuver nodes.
+
+
+
+
+
+
+TimedOperation
+^^^^^^^^^^^^^^
+
+
+.. _http-MechJeb.TimedOperation:
+
+.. rubric:: TimedOperation
+
+The base class of the operations of the maneuver planner that happen at a selected time.
+
+| Base class: :ref:`Operation <http-MechJeb.Operation>`
+| Derived classes: :ref:`OperationApoapsis <http-MechJeb.OperationApoapsis>`, :ref:`OperationCircularize <http-MechJeb.OperationCircularize>`, :ref:`OperationEccentricity <http-MechJeb.OperationEccentricity>`, :ref:`OperationEllipticize <http-MechJeb.OperationEllipticize>`, :ref:`OperationInclination <http-MechJeb.OperationInclination>`, :ref:`OperationKillRelVel <http-MechJeb.OperationKillRelVel>`, :ref:`OperationLambert <http-MechJeb.OperationLambert>`, :ref:`OperationLan <http-MechJeb.OperationLan>`, :ref:`OperationLongitude <http-MechJeb.OperationLongitude>`, :ref:`OperationPeriapsis <http-MechJeb.OperationPeriapsis>`, :ref:`OperationPlane <http-MechJeb.OperationPlane>`, :ref:`OperationResonantOrbit <http-MechJeb.OperationResonantOrbit>`, :ref:`OperationSemiMajor <http-MechJeb.OperationSemiMajor>`, :ref:`OperationTransfer <http-MechJeb.OperationTransfer>`
+
+A ``TimedOperation`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /mech-jeb/timed-operation/(id)/error-message
+
+   The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
+
+
+   :param id: The identifier of the :ref:`TimedOperation <http-MechJeb.TimedOperation>` object.
+
+   :resjson string value:
+
+
+
+
+.. http:post:: /mech-jeb/timed-operation/(id)/make-nodes
+
+   Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
+   if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
+
+   .. note::
+
+      The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+      left in ``ErrorMessage``.
+
+
+   :param id: The identifier of the :ref:`TimedOperation <http-MechJeb.TimedOperation>` object.
+
+   :resjson list<SpaceCenter.Node> value: The maneuver nodes.
+
+
+
+
+
+.. http:get:: /mech-jeb/timed-operation/(id)/time-selector
+
+   The time of the maneuver.
+
+
+   :param id: The identifier of the :ref:`TimedOperation <http-MechJeb.TimedOperation>` object.
+
+   :resjson MechJeb.TimeSelector value:
+
+
+
+
+
 OperationAdvancedTransfer
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -579,6 +694,8 @@ delta-v before :http:get:`/mech-jeb/operation-advanced-transfer/(id)/max-arrival
    ``MakeNodes`` starts the search, and throws an :ref:`OperationException <http-MechJeb.OperationException>`
    until it finishes. See :http:get:`/mech-jeb/operation-advanced-transfer/(id)/searching`.
 
+
+| Base class: :ref:`Operation <http-MechJeb.Operation>`
 
 A ``OperationAdvancedTransfer`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
@@ -676,6 +793,8 @@ object takes the identifier as ``(id)``.
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
 
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
+
 
    :param id: The identifier of the :ref:`OperationAdvancedTransfer <http-MechJeb.OperationAdvancedTransfer>` object.
 
@@ -688,6 +807,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -714,6 +835,8 @@ OperationApoapsis
 
 Change the apoapsis.
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationApoapsis`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -722,6 +845,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-apoapsis/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationApoapsis <http-MechJeb.OperationApoapsis>` object.
@@ -735,6 +860,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -775,6 +902,8 @@ object takes the identifier as ``(id)``.
 
    The time of the maneuver.
 
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
+
 
    :param id: The identifier of the :ref:`OperationApoapsis <http-MechJeb.OperationApoapsis>` object.
 
@@ -799,6 +928,8 @@ Circularize the orbit.
    To raise the periapsis to the apoapsis, set the time to ``"apoapsis"``, and to lower the apoapsis to the periapsis, set it to ``"periapsis"``. These are the cheapest.
 
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationCircularize`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -807,6 +938,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-circularize/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationCircularize <http-MechJeb.OperationCircularize>` object.
@@ -820,6 +953,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -839,6 +974,8 @@ object takes the identifier as ``(id)``.
 
    The time of the maneuver.
 
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
+
 
    :param id: The identifier of the :ref:`OperationCircularize <http-MechJeb.OperationCircularize>` object.
 
@@ -857,6 +994,8 @@ OperationCourseCorrection
 .. rubric:: OperationCourseCorrection
 
 Fine tune the closest approach to the target.
+
+| Base class: :ref:`Operation <http-MechJeb.Operation>`
 
 A ``OperationCourseCorrection`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
@@ -887,6 +1026,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-course-correction/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationCourseCorrection <http-MechJeb.OperationCourseCorrection>` object.
@@ -922,6 +1063,8 @@ object takes the identifier as ``(id)``.
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
 
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
+
    .. note::
 
       The nodes follow the vessel's last maneuver node, if it has one. A warning may be
@@ -947,6 +1090,8 @@ OperationEccentricity
 
 Change the eccentricity.
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationEccentricity`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -955,6 +1100,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-eccentricity/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationEccentricity <http-MechJeb.OperationEccentricity>` object.
@@ -968,6 +1115,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1008,6 +1157,8 @@ object takes the identifier as ``(id)``.
 
    The time of the maneuver.
 
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
+
 
    :param id: The identifier of the :ref:`OperationEccentricity <http-MechJeb.OperationEccentricity>` object.
 
@@ -1027,6 +1178,8 @@ OperationEllipticize
 
 Change both the periapsis and the apoapsis.
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationEllipticize`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1035,6 +1188,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-ellipticize/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationEllipticize <http-MechJeb.OperationEllipticize>` object.
@@ -1048,6 +1203,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1109,6 +1266,8 @@ object takes the identifier as ``(id)``.
 
    The time of the maneuver.
 
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
+
 
    :param id: The identifier of the :ref:`OperationEllipticize <http-MechJeb.OperationEllipticize>` object.
 
@@ -1128,6 +1287,8 @@ OperationInclination
 
 Change the inclination.
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationInclination`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1136,6 +1297,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-inclination/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationInclination <http-MechJeb.OperationInclination>` object.
@@ -1149,6 +1312,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1189,6 +1354,8 @@ object takes the identifier as ``(id)``.
 
    The time of the maneuver.
 
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
+
 
    :param id: The identifier of the :ref:`OperationInclination <http-MechJeb.OperationInclination>` object.
 
@@ -1208,6 +1375,8 @@ OperationInterplanetaryTransfer
 
 Transfer to another planet.
 
+| Base class: :ref:`Operation <http-MechJeb.Operation>`
+
 A ``OperationInterplanetaryTransfer`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1216,6 +1385,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-interplanetary-transfer/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationInterplanetaryTransfer <http-MechJeb.OperationInterplanetaryTransfer>` object.
@@ -1229,6 +1400,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1276,6 +1449,8 @@ OperationKillRelVel
 
 Match velocities with the target.
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationKillRelVel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1284,6 +1459,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-kill-rel-vel/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationKillRelVel <http-MechJeb.OperationKillRelVel>` object.
@@ -1297,6 +1474,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1315,6 +1494,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-kill-rel-vel/(id)/time-selector
 
    The time of the maneuver.
+
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
 
 
    :param id: The identifier of the :ref:`OperationKillRelVel <http-MechJeb.OperationKillRelVel>` object.
@@ -1335,6 +1516,8 @@ OperationLambert
 
 Intercept the target at a chosen time.
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationLambert`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1343,6 +1526,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-lambert/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationLambert <http-MechJeb.OperationLambert>` object.
@@ -1378,6 +1563,8 @@ object takes the identifier as ``(id)``.
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
 
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
+
    .. note::
 
       The nodes follow the vessel's last maneuver node, if it has one. A warning may be
@@ -1395,6 +1582,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-lambert/(id)/time-selector
 
    The time of the maneuver.
+
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
 
 
    :param id: The identifier of the :ref:`OperationLambert <http-MechJeb.OperationLambert>` object.
@@ -1415,6 +1604,8 @@ OperationLan
 
 Change the longitude of the ascending node.
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationLan`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1423,6 +1614,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-lan/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationLan <http-MechJeb.OperationLan>` object.
@@ -1436,6 +1629,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1486,6 +1681,8 @@ object takes the identifier as ``(id)``.
 
    The time of the maneuver.
 
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
+
 
    :param id: The identifier of the :ref:`OperationLan <http-MechJeb.OperationLan>` object.
 
@@ -1505,6 +1702,8 @@ OperationLongitude
 
 Change the surface longitude of the apsis.
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationLongitude`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1513,6 +1712,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-longitude/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationLongitude <http-MechJeb.OperationLongitude>` object.
@@ -1526,6 +1727,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1576,6 +1779,8 @@ object takes the identifier as ``(id)``.
 
    The time of the maneuver.
 
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
+
 
    :param id: The identifier of the :ref:`OperationLongitude <http-MechJeb.OperationLongitude>` object.
 
@@ -1595,6 +1800,8 @@ OperationMoonReturn
 
 Return from a moon to the body it orbits.
 
+| Base class: :ref:`Operation <http-MechJeb.Operation>`
+
 A ``OperationMoonReturn`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1603,6 +1810,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-moon-return/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationMoonReturn <http-MechJeb.OperationMoonReturn>` object.
@@ -1616,6 +1825,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1663,6 +1874,8 @@ OperationPeriapsis
 
 Change the periapsis.
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationPeriapsis`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1671,6 +1884,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-periapsis/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationPeriapsis <http-MechJeb.OperationPeriapsis>` object.
@@ -1684,6 +1899,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1724,6 +1941,8 @@ object takes the identifier as ``(id)``.
 
    The time of the maneuver.
 
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
+
 
    :param id: The identifier of the :ref:`OperationPeriapsis <http-MechJeb.OperationPeriapsis>` object.
 
@@ -1743,6 +1962,8 @@ OperationPlane
 
 Match planes with the target.
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationPlane`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1751,6 +1972,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-plane/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationPlane <http-MechJeb.OperationPlane>` object.
@@ -1764,6 +1987,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1782,6 +2007,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-plane/(id)/time-selector
 
    The time of the maneuver.
+
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
 
 
    :param id: The identifier of the :ref:`OperationPlane <http-MechJeb.OperationPlane>` object.
@@ -1809,6 +2036,8 @@ Change to a resonant orbit, to place satellites in a constellation.
    though not the fastest. The two numbers must have no common factor.
 
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationResonantOrbit`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1817,6 +2046,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-resonant-orbit/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationResonantOrbit <http-MechJeb.OperationResonantOrbit>` object.
@@ -1830,6 +2061,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1891,6 +2124,8 @@ object takes the identifier as ``(id)``.
 
    The time of the maneuver.
 
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
+
 
    :param id: The identifier of the :ref:`OperationResonantOrbit <http-MechJeb.OperationResonantOrbit>` object.
 
@@ -1910,6 +2145,8 @@ OperationSemiMajor
 
 Change the semi-major axis.
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationSemiMajor`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -1918,6 +2155,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-semi-major/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationSemiMajor <http-MechJeb.OperationSemiMajor>` object.
@@ -1931,6 +2170,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -1971,6 +2212,8 @@ object takes the identifier as ``(id)``.
 
    The time of the maneuver.
 
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
+
 
    :param id: The identifier of the :ref:`OperationSemiMajor <http-MechJeb.OperationSemiMajor>` object.
 
@@ -1997,6 +2240,8 @@ suits a rendezvous with a vessel or a transfer to a moon.
    or at the optimum time.
 
 
+| Base class: :ref:`TimedOperation <http-MechJeb.TimedOperation>`
+
 A ``OperationTransfer`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as ``(id)``.
@@ -2005,6 +2250,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-transfer/(id)/error-message
 
    The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
 
    :param id: The identifier of the :ref:`OperationTransfer <http-MechJeb.OperationTransfer>` object.
@@ -2018,6 +2265,8 @@ object takes the identifier as ``(id)``.
 
    Make the maneuver nodes of the operation. Throws an :ref:`OperationException <http-MechJeb.OperationException>`
    if the operation cannot make them.
+
+   Inherited from :ref:`Operation <http-MechJeb.Operation>`.
 
    .. note::
 
@@ -2159,6 +2408,8 @@ object takes the identifier as ``(id)``.
 .. http:get:: /mech-jeb/operation-transfer/(id)/time-selector
 
    The time of the maneuver.
+
+   Inherited from :ref:`TimedOperation <http-MechJeb.TimedOperation>`.
 
 
    :param id: The identifier of the :ref:`OperationTransfer <http-MechJeb.OperationTransfer>` object.
