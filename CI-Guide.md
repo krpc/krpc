@@ -166,7 +166,7 @@ that total, which is why `CPP_SHARDS` is small.
 
 ### Dev and Release Builds
 
-Every CI build is a dev build, versioned `1.0.0-dev`, or `1.0.0.dev0` for Python. The docs
+Every CI build is a dev build, versioned `0.9.0-dev`, or `0.9.0.dev0` for Python. The docs
 workflow's tag builds are the exception: they set `KRPC_RELEASE=1`, which the repository rule in
 `tools/build/release/release.bzl` reads, so the docs publish under the release's version. No
 version string changes from one commit to the next, so compiled outputs stay cached.

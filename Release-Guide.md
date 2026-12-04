@@ -27,8 +27,8 @@ it up. Publish a new key with `gpg --send-keys --keyserver keyserver.ubuntu.com 
 ## Release Branches
 
 A release is made from `main`, or from a maintenance branch under `release/`, such as
-`release/0.8`. A maintenance branch carries a series `main` can no longer release, such as the
-KSA mod for the 0.8 clients while `main` works towards 1.0.
+`release/0.8`. A maintenance branch carries a series `main` can no longer release, such as a
+game mod for older clients after `main` breaks them.
 
 * **A change for the series lands on the maintenance branch first.** Pull requests target it.
 * **The maintenance branch merges forward into `main`**, through a pull request soon after each
