@@ -1483,15 +1483,6 @@ namespace TestServer
         }
 
         /// <summary>
-        /// A procedure named after the C++ stream helper of Count.
-        /// </summary>
-        [KRPCProcedure]
-        public static int CountStream ()
-        {
-            return 0;
-        }
-
-        /// <summary>
         /// A procedure named after the C++ call helper of Count.
         /// </summary>
         [KRPCProcedure]
@@ -1516,10 +1507,10 @@ namespace TestServer
         public static int Level { get; set; }
 
         /// <summary>
-        /// A procedure named after the C++ stream helper of the getter of Level.
+        /// A procedure named after the C++ call helper of the getter of Level.
         /// </summary>
         [KRPCProcedure]
-        public static int LevelStream ()
+        public static int LevelCall ()
         {
             return 0;
         }
@@ -1652,10 +1643,10 @@ namespace TestServer
             }
 
             /// <summary>
-            /// A method named after the C++ stream helper of <see cref="Circle.Area"/>.
+            /// A method named after the C++ call helper of <see cref="Circle.Area"/>.
             /// </summary>
             [KRPCMethod]
-            public double AreaStream ()
+            public double AreaCall ()
             {
                 return 0;
             }
@@ -1717,11 +1708,11 @@ namespace TestServer
             }
 
             /// <summary>
-            /// The description of the circle, named as the C++ stream helper of the method of
+            /// The description of the circle, named as the C++ call helper of the method of
             /// the base class, which is named apart from it.
             /// </summary>
             [KRPCMethod]
-            public string DescribeStream ()
+            public string DescribeCall ()
             {
                 return Describe ();
             }

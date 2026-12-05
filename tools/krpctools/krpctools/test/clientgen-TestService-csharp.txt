@@ -323,16 +323,6 @@ namespace KRPC.Client.Services.TestService
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
         }
 
-        /// <summary>
-        /// A procedure named after the C++ stream helper of Count.
-        /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "CountStream", typeof(_TypeSpecs))]
-        public int CountStream ()
-        {
-            var _result = connection.Invoke ("TestService", "CountStream");
-            return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
-        }
-
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Counter", typeof(_TypeSpecs))]
         public int Counter (string id = "", int divisor = 1)
         {
@@ -1106,12 +1096,12 @@ namespace KRPC.Client.Services.TestService
         }
 
         /// <summary>
-        /// A procedure named after the C++ stream helper of the getter of Level.
+        /// A procedure named after the C++ call helper of the getter of Level.
         /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "LevelStream", typeof(_TypeSpecs))]
-        public int LevelStream ()
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "LevelCall", typeof(_TypeSpecs))]
+        public int LevelCall ()
         {
-            var _result = connection.Invoke ("TestService", "LevelStream");
+            var _result = connection.Invoke ("TestService", "LevelCall");
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
         }
 
@@ -3020,16 +3010,16 @@ namespace KRPC.Client.Services.TestService
         }
 
         /// <summary>
-        /// The description of the circle, named as the C++ stream helper of the method of
+        /// The description of the circle, named as the C++ call helper of the method of
         /// the base class, which is named apart from it.
         /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Circle_DescribeStream", typeof(_TypeSpecs))]
-        public string DescribeStream ()
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Circle_DescribeCall", typeof(_TypeSpecs))]
+        public string DescribeCall ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
                 global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec9)
             };
-            var _result = connection.Invoke ("TestService", "Circle_DescribeStream", _args);
+            var _result = connection.Invoke ("TestService", "Circle_DescribeCall", _args);
             return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
         }
 
@@ -3525,15 +3515,15 @@ namespace KRPC.Client.Services.TestService
         }
 
         /// <summary>
-        /// A method named after the C++ stream helper of the getter of Size.
+        /// A method named after the C++ call helper of the getter of Size.
         /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_SizeStream", typeof(_TypeSpecs))]
-        public int SizeStream ()
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_SizeCall", typeof(_TypeSpecs))]
+        public int SizeCall ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
                 global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
             };
-            var _result = connection.Invoke ("TestService", "Names_SizeStream", _args);
+            var _result = connection.Invoke ("TestService", "Names_SizeCall", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
         }
 
@@ -3591,19 +3581,6 @@ namespace KRPC.Client.Services.TestService
         }
 
         /// <summary>
-        /// A method named after the C++ stream helper of Total.
-        /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_TotalStream", typeof(_TypeSpecs))]
-        public int TotalStream ()
-        {
-            var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
-            };
-            var _result = connection.Invoke ("TestService", "Names_TotalStream", _args);
-            return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
-        }
-
-        /// <summary>
         /// A method declared after methods named after Python builtins, with defaults that
         /// name them.
         /// </summary>
@@ -3634,7 +3611,7 @@ namespace KRPC.Client.Services.TestService
         }
 
         /// <summary>
-        /// A static method whose C++ stream helper is named as the static method declared after it.
+        /// A static method whose C++ call helper is named as the static method declared after it.
         /// </summary>
         /// <param name="connection">A connection object.</param>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_static_Create", typeof(_TypeSpecs))]
@@ -3647,15 +3624,15 @@ namespace KRPC.Client.Services.TestService
         }
 
         /// <summary>
-        /// A static method named after the C++ stream helper of Create.
+        /// A static method named after the C++ call helper of Create.
         /// </summary>
         /// <param name="connection">A connection object.</param>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_static_CreateStream", typeof(_TypeSpecs))]
-        public static int CreateStream (global::KRPC.Client.IConnection connection)
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_static_CreateCall", typeof(_TypeSpecs))]
+        public static int CreateCall (global::KRPC.Client.IConnection connection)
         {
             if (connection == null)
                 throw new global::System.ArgumentNullException (nameof (connection));
-            var _result = connection.Invoke ("TestService", "Names_static_CreateStream");
+            var _result = connection.Invoke ("TestService", "Names_static_CreateCall");
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
         }
 
@@ -3754,7 +3731,7 @@ namespace KRPC.Client.Services.TestService
             }
 
             /// <summary>
-            /// A static method whose C++ stream helper is named as the static method declared after it.
+            /// A static method whose C++ call helper is named as the static method declared after it.
             /// </summary>
             [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_static_Create", typeof(_TypeSpecs))]
             public int Create ()
@@ -3763,12 +3740,12 @@ namespace KRPC.Client.Services.TestService
             }
 
             /// <summary>
-            /// A static method named after the C++ stream helper of Create.
+            /// A static method named after the C++ call helper of Create.
             /// </summary>
-            [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_static_CreateStream", typeof(_TypeSpecs))]
-            public int CreateStream ()
+            [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_static_CreateCall", typeof(_TypeSpecs))]
+            public int CreateCall ()
             {
-                return global::KRPC.Client.Services.TestService.Names.CreateStream (connection);
+                return global::KRPC.Client.Services.TestService.Names.CreateCall (connection);
             }
 
             /// <summary>
@@ -4021,15 +3998,15 @@ namespace KRPC.Client.Services.TestService
         }
 
         /// <summary>
-        /// A method named after the C++ stream helper of <see cref="global::KRPC.Client.Services.TestService.Circle.Area" />.
+        /// A method named after the C++ call helper of <see cref="global::KRPC.Client.Services.TestService.Circle.Area" />.
         /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Shape_AreaStream", typeof(_TypeSpecs))]
-        public double AreaStream ()
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Shape_AreaCall", typeof(_TypeSpecs))]
+        public double AreaCall ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
                 global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec12)
             };
-            var _result = connection.Invoke ("TestService", "Shape_AreaStream", _args);
+            var _result = connection.Invoke ("TestService", "Shape_AreaCall", _args);
             return (double)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec10, connection);
         }
 

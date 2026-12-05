@@ -71,7 +71,7 @@ class TestClientGenCpp(ClientGenTestCase, unittest.TestCase):
         self.assertNotIn("service_c", actual)
 
     def test_helper_apart_from_a_derived_class_member(self):
-        # Circle's AreaStream would hide the stream helper of Shape's Area named area_stream
+        # Circle's AreaCall would hide the call helper of Shape's Area named area_call
         def method(pid, cls, name):
             this = {"code": "CLASS", "service": "ServiceA", "name": cls}
             return {
@@ -86,7 +86,7 @@ class TestClientGenCpp(ClientGenTestCase, unittest.TestCase):
             "documentation": "",
             "procedures": {
                 "Shape_Area": method(1, "Shape", "Area"),
-                "Circle_AreaStream": method(2, "Circle", "AreaStream"),
+                "Circle_AreaCall": method(2, "Circle", "AreaCall"),
             },
             "classes": {
                 "Shape": {"id": 1, "documentation": ""},
@@ -97,8 +97,8 @@ class TestClientGenCpp(ClientGenTestCase, unittest.TestCase):
             "structs": {},
         }
         actual = self.generate("ServiceA", {"ServiceA": service})
-        self.assertIn("::krpc::Stream<double> area__stream();", actual)
-        self.assertNotIn("::krpc::Stream<double> area_stream();", actual)
+        self.assertIn("::krpc::Call<double> area__call();", actual)
+        self.assertNotIn("::krpc::Call<double> area_call();", actual)
 
     def test_service_whose_include_is_not_provided(self):
         with self.assertRaises(RuntimeError) as cm:

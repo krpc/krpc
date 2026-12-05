@@ -11,7 +11,7 @@ int main() {
   auto vessel = sc.active_vessel().value();
   auto flight = vessel.flight(vessel.orbit().body().reference_frame());
 
-  // Get the remote procedure calls as message objects,
+  // Get the remote procedure calls,
   // so they can be passed to the server
   auto mean_altitude_call = flight.mean_altitude_call();
   auto speed_call = flight.speed_call();

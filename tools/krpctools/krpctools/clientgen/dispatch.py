@@ -842,7 +842,7 @@ class CppDispatchGenerator(DispatchGenerator):
         return "a0.%s(a1)" % member
 
     def stream(self, kind, cls, name, parameters):
-        return self.call(kind, cls, name, parameters, "stream")
+        return self.procedure_call(kind, cls, name, parameters) + ".stream()"
 
     def procedure_call(self, kind, cls, name, parameters):
         return self.call(kind, cls, name, parameters, "call")

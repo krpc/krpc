@@ -16,11 +16,8 @@ _args.push_back(::krpc::encoder::encode_arg({{x.name}}));
 ::krpc::decoder::decode_result(_result, _data, &{% if is_static %}_connection{% else %}this->_connection{% endif %});
 return _result;
 {% endmacro %}
-{% macro stream(service, procedure, type, has_args, is_static=False) %}
-return ::krpc::Stream<{{ type }}>({% if is_static %}_connection{% else %}this->_connection{% endif %}, {% if is_static %}_connection.{% else %}this->_connection.{% endif %}build_call("{{service}}", "{{procedure}}"{% if has_args %}, _args{% endif %}));
-{% endmacro %}
 {% macro procedure_call(service, procedure, type, has_args, is_static=False) %}
-return {% if is_static %}_connection.{% else %}this->_connection.{% endif %}build_call("{{service}}", "{{procedure}}"{% if has_args %}, _args{% endif %});
+return ::krpc::Call<{{ type }}>({% if is_static %}_connection{% else %}this->_connection{% endif %}, ::krpc::Connection::build_call("{{service}}", "{{procedure}}"{% if has_args %}, _args{% endif %}));
 {% endmacro %}
 {% macro sig_parameters(parameters) %}
 {% for x in parameters %}{{x.type}} {{x.name}}{% if not loop.last %}, {% endif %}{% endfor %}
@@ -40,6 +37,7 @@ return {% if is_static %}_connection.{% else %}this->_connection.{% endif %}buil
 #include <tuple>
 #include <vector>
 
+#include <krpc/call.hpp>
 #include <krpc/decoder.hpp>
 #include <krpc/encoder.hpp>
 #include <krpc/error.hpp>
@@ -47,7 +45,6 @@ return {% if is_static %}_connection.{% else %}this->_connection.{% endif %}buil
 #include <krpc/hash.hpp>
 #include <krpc/remote_object.hpp>
 #include <krpc/remote_service.hpp>
-#include <krpc/stream.hpp>
 {% if includes %}
 
 {% for include in includes %}
@@ -55,7 +52,7 @@ return {% if is_static %}_connection.{% else %}this->_connection.{% endif %}buil
 {% endfor %}
 {% endif %}
 
-// Generated code uses the deprecated declarations it makes, such as a stream of a deprecated
+// Generated code uses the deprecated declarations it makes, such as a call of a deprecated
 // structure. A use in a program still warns.
 #if defined(__GNUC__)
 #pragma GCC diagnostic push
@@ -160,23 +157,9 @@ class {% if service_deprecated %}[[deprecated{% if service_deprecated_reason %}(
 {% endif %}
   {{ property.return_type }} {{ property_name }}({{ sig_parameters(property.parameters) }});
   {% endfor %}
-  {% for procedure_name,procedure in procedures.items() %}
+  {% for procedure_name,procedure in procedures.items()|list + properties.items()|list %}
 
-  {{ deprecated_attribute(procedure) }}::krpc::Stream<{{ procedure.return_type }}> {{ procedure.helpers.stream }}({{ sig_parameters(procedure.parameters) }});
-  {% endfor %}
-  {% for property_name,property in properties.items() %}
-  {% if property.return_type != 'void' %}
-
-  {{ deprecated_attribute(property) }}::krpc::Stream<{{ property.return_type }}> {{ property.helpers.stream }}({{ sig_parameters(property.parameters) }});
-  {% endif %}
-  {% endfor %}
-  {% for procedure_name,procedure in procedures.items() %}
-
-  {{ deprecated_attribute(procedure) }}::krpc::schema::ProcedureCall {{ procedure.helpers.call }}({{ sig_parameters(procedure.parameters) }});
-  {% endfor %}
-  {% for property_name,property in properties.items() %}
-
-  {{ deprecated_attribute(property) }}::krpc::schema::ProcedureCall {{ property.helpers.call }}({{ sig_parameters(property.parameters) }});
+  {{ deprecated_attribute(procedure) }}::krpc::Call<{{ procedure.return_type }}> {{ procedure.helpers.call }}({{ sig_parameters(procedure.parameters) }});
   {% endfor %}
   {% for procedure_name,procedure in procedures.items()|list + properties.items()|list %}
 
@@ -217,31 +200,13 @@ class {% if service_deprecated %}[[deprecated{% if service_deprecated_reason %}(
 {% endif %}
     {{ property.return_type }} {{ property_name }}({{ sig_parameters(property.parameters) }});
     {% endfor %}
-    {% for method_name,method in cls.methods.items() %}
+    {% for method_name,method in cls.methods.items()|list + cls.properties.items()|list %}
 
-    {{ deprecated_attribute(method) }}::krpc::Stream<{{ method.return_type }}> {{ method.helpers.stream }}({{ sig_parameters(method.parameters) }});
+    {{ deprecated_attribute(method) }}::krpc::Call<{{ method.return_type }}> {{ method.helpers.call }}({{ sig_parameters(method.parameters) }});
     {% endfor %}
     {% for method_name,method in cls.static_methods.items() %}
 
-    {{ deprecated_attribute(method) }}static ::krpc::Stream<{{ method.return_type }}> {{ method.helpers.stream }}({{ sig_parameters([{'type': '::krpc::Connection&', 'name': 'connection'}] + method.parameters) }});
-    {% endfor %}
-    {% for property_name,property in cls.properties.items() %}
-    {% if property.return_type != 'void' %}
-
-    {{ deprecated_attribute(property) }}::krpc::Stream<{{ property.return_type }}> {{ property.helpers.stream }}({{ sig_parameters(property.parameters) }});
-    {% endif %}
-    {% endfor %}
-    {% for method_name,method in cls.methods.items() %}
-
-    {{ deprecated_attribute(method) }}::krpc::schema::ProcedureCall {{ method.helpers.call }}({{ sig_parameters(method.parameters) }});
-    {% endfor %}
-    {% for method_name,method in cls.static_methods.items() %}
-
-    {{ deprecated_attribute(method) }}static ::krpc::schema::ProcedureCall {{ method.helpers.call }}({{ sig_parameters([{'type': '::krpc::Connection&', 'name': 'connection'}] + method.parameters) }});
-    {% endfor %}
-    {% for property_name,property in cls.properties.items() %}
-
-    {{ deprecated_attribute(property) }}::krpc::schema::ProcedureCall {{ property.helpers.call }}({{ sig_parameters(property.parameters) }});
+    {{ deprecated_attribute(method) }}static ::krpc::Call<{{ method.return_type }}> {{ method.helpers.call }}({{ sig_parameters([{'type': '::krpc::Connection&', 'name': 'connection'}] + method.parameters) }});
     {% endfor %}
     {% for method_name,method in cls.methods.items()|list + cls.static_methods.items()|list + cls.properties.items()|list %}
 
@@ -429,18 +394,8 @@ inline {{ procedure.return_type }} {{ service_name }}::{{ procedure_name }}({{ i
 }
 {% endfor %}
 {% for procedure_name,procedure in procedures.items()|list + properties.items()|list %}
-{% if procedure_name in procedures or procedure.return_type != 'void' %}
 
-inline ::krpc::Stream<{{ procedure.return_type }}> {{ service_name }}::{{ procedure.helpers.stream }}({{ impl_parameters(procedure.parameters) }}) {
-{% if procedure.parameters | length > 0 %}{{ args(procedure.parameters) | indent(width=2) }}
-{% endif %}
-{{ stream(service_name, procedure.remote_name, procedure.return_type, procedure.parameters | length > 0) | indent(width=2) }}
-}
-{% endif %}
-{% endfor %}
-{% for procedure_name,procedure in procedures.items()|list + properties.items()|list %}
-
-inline ::krpc::schema::ProcedureCall {{ service_name }}::{{ procedure.helpers.call }}({{ impl_parameters(procedure.parameters) }}) {
+inline ::krpc::Call<{{ procedure.return_type }}> {{ service_name }}::{{ procedure.helpers.call }}({{ impl_parameters(procedure.parameters) }}) {
 {% if procedure.parameters | length > 0 %}{{ args(procedure.parameters) | indent(width=2) }}
 {% endif %}
 {{ procedure_call(service_name, procedure.remote_name, procedure.return_type, procedure.parameters | length > 0) | indent(width=2) }}
@@ -491,32 +446,15 @@ inline {{ method.return_type }} {{ service_name }}::{{ class_name }}::{{ method_
 }
 {% endfor %}
 {% for method_name,method in cls.methods.items()|list + cls.properties.items()|list %}
-{% if method_name in cls.methods or method.return_type != 'void' %}
 
-inline ::krpc::Stream<{{ method.return_type }}> {{ service_name }}::{{ class_name }}::{{ method.helpers.stream }}({{ impl_parameters(method.parameters) }}) {
-{{ args([{'name': '*this'}] + method.parameters) | indent(width=2) }}
-{{ stream(service_name, method.remote_name, method.return_type, True) | indent(width=2) }}
-}
-{% endif %}
-{% endfor %}
-{% for method_name,method in cls.static_methods.items() %}
-
-inline ::krpc::Stream<{{ method.return_type }}> {{ service_name }}::{{ class_name }}::{{ method.helpers.stream }}({{ impl_parameters([{'type': '::krpc::Connection&', 'name': '_connection'}] + method.parameters) }}) {
-{% if method.parameters | length > 0 %}{{ args(method.parameters) | indent(width=2) }}
-{% endif %}
-{{ stream(service_name, method.remote_name, method.return_type, method.parameters | length > 0, True) | indent(width=2) }}
-}
-{% endfor %}
-{% for method_name,method in cls.methods.items()|list + cls.properties.items()|list %}
-
-inline ::krpc::schema::ProcedureCall {{ service_name }}::{{ class_name }}::{{ method.helpers.call }}({{ impl_parameters(method.parameters) }}) {
+inline ::krpc::Call<{{ method.return_type }}> {{ service_name }}::{{ class_name }}::{{ method.helpers.call }}({{ impl_parameters(method.parameters) }}) {
 {{ args([{'name': '*this'}] + method.parameters) | indent(width=2) }}
 {{ procedure_call(service_name, method.remote_name, method.return_type, True) | indent(width=2) }}
 }
 {% endfor %}
 {% for method_name,method in cls.static_methods.items() %}
 
-inline ::krpc::schema::ProcedureCall {{ service_name }}::{{ class_name }}::{{ method.helpers.call }}({{ impl_parameters([{'type': '::krpc::Connection&', 'name': '_connection'}] + method.parameters) }}) {
+inline ::krpc::Call<{{ method.return_type }}> {{ service_name }}::{{ class_name }}::{{ method.helpers.call }}({{ impl_parameters([{'type': '::krpc::Connection&', 'name': '_connection'}] + method.parameters) }}) {
 {% if method.parameters | length > 0 %}{{ args(method.parameters) | indent(width=2) }}
 {% endif %}
 {{ procedure_call(service_name, method.remote_name, method.return_type, method.parameters | length > 0, True) | indent(width=2) }}

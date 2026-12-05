@@ -148,16 +148,6 @@ Service documentation string.
 
 
 
-.. function:: countStream()
-
-   A procedure named after the C++ stream helper of Count.
-
-   :rtype: ``number``
-   
-
-
-
-
 .. function:: counter([id[, divisor]])
 
 
@@ -1019,9 +1009,9 @@ Service documentation string.
 
 
 
-.. function:: levelStream()
+.. function:: levelCall()
 
-   A procedure named after the C++ stream helper of the getter of Level.
+   A procedure named after the C++ call helper of the getter of Level.
 
    :rtype: ``number``
    
@@ -1652,7 +1642,7 @@ Service documentation string.
 
       .. rubric:: Inherited Members
 
-      * From :class:`TestService.Shape`: :meth:`areaStream <TestService.Shape.areaStream>`, :meth:`describe <TestService.Shape.describe>`, :meth:`getName <TestService.Shape.getName>`, :meth:`setName <TestService.Shape.setName>`
+      * From :class:`TestService.Shape`: :meth:`areaCall <TestService.Shape.areaCall>`, :meth:`describe <TestService.Shape.describe>`, :meth:`getName <TestService.Shape.getName>`, :meth:`setName <TestService.Shape.setName>`
 
    .. method:: area()
 
@@ -1662,9 +1652,9 @@ Service documentation string.
       :rtype: ``number``
    
 
-   .. method:: describeStream()
+   .. method:: describeCall()
 
-      The description of the circle, named as the C++ stream helper of the method of
+      The description of the circle, named as the C++ call helper of the method of
       the base class, which is named apart from it.
 
       :rtype: ``string``
@@ -1836,14 +1826,14 @@ Service documentation string.
 
    .. function:: create()
 
-      A static method whose C++ stream helper is named as the static method declared after it.
+      A static method whose C++ call helper is named as the static method declared after it.
 
       :rtype: ``number``
    
 
-   .. function:: createStream()
+   .. function:: createCall()
 
-      A static method named after the C++ stream helper of Create.
+      A static method named after the C++ call helper of Create.
 
       :rtype: ``number``
    
@@ -1977,9 +1967,9 @@ Service documentation string.
       :rtype: ``number``
    
 
-   .. method:: sizeStream()
+   .. method:: sizeCall()
 
-      A method named after the C++ stream helper of the getter of Size.
+      A method named after the C++ call helper of the getter of Size.
 
       :rtype: ``number``
    
@@ -2010,13 +2000,6 @@ Service documentation string.
    .. method:: totalCallTemplate()
 
       A method named after the C++ call template helper of Total.
-
-      :rtype: ``number``
-   
-
-   .. method:: totalStream()
-
-      A method named after the C++ stream helper of Total.
 
       :rtype: ``number``
    
@@ -2119,9 +2102,9 @@ Service documentation string.
 
    | Derived classes: :class:`TestService.Circle`, :class:`TestService.Triangle`
 
-   .. method:: areaStream()
+   .. method:: areaCall()
 
-      A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
+      A method named after the C++ call helper of :meth:`TestService.Circle.area`.
 
       :rtype: ``number``
    
@@ -2307,7 +2290,7 @@ Service documentation string.
 
       .. rubric:: Inherited Members
 
-      * From :class:`TestService.Shape`: :meth:`areaStream <TestService.Shape.areaStream>`, :meth:`describe <TestService.Shape.describe>`, :meth:`getName <TestService.Shape.getName>`, :meth:`setName <TestService.Shape.setName>`
+      * From :class:`TestService.Shape`: :meth:`areaCall <TestService.Shape.areaCall>`, :meth:`describe <TestService.Shape.describe>`, :meth:`getName <TestService.Shape.getName>`, :meth:`setName <TestService.Shape.setName>`
 
 
 

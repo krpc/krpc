@@ -22,8 +22,6 @@ export interface Service extends RemoteService<"TestService"> {
   countCall(): Promise<number>;
   /** A procedure named after the C++ call template helper of Count. */
   countCallTemplate(): Promise<number>;
-  /** A procedure named after the C++ stream helper of Count. */
-  countStream(): Promise<number>;
   counter(id?: string, divisor?: number): Promise<number>;
   counter(options: { id?: string; divisor?: number }): Promise<number>;
   /**
@@ -166,8 +164,8 @@ export interface Service extends RemoteService<"TestService"> {
    * @returns The strings joined.
    */
   joinWithAtSign(firstValue: string, from: string): Promise<string>;
-  /** A procedure named after the C++ stream helper of the getter of Level. */
-  levelStream(): Promise<number>;
+  /** A procedure named after the C++ call helper of the getter of Level. */
+  levelCall(): Promise<number>;
   listDefault(x?: readonly number[]): Promise<number[]>;
   listDefault(options: { x?: readonly number[] }): Promise<number[]>;
   nestedStructEcho(x: TestNestedStruct): Promise<TestNestedStruct>;
@@ -389,10 +387,10 @@ export interface Service extends RemoteService<"TestService"> {
      * to a connection.
      */
     bind(): Promise<number>;
-    /** A static method whose C++ stream helper is named as the static method declared after it. */
+    /** A static method whose C++ call helper is named as the static method declared after it. */
     create(): Promise<number>;
-    /** A static method named after the C++ stream helper of Create. */
-    createStream(): Promise<number>;
+    /** A static method named after the C++ call helper of Create. */
+    createCall(): Promise<number>;
     /**
      * A structure with the given value in its field named Bound.
      *
@@ -657,10 +655,10 @@ export interface Circle extends DerivedObject<Shape, "TestService.Circle"> {
    */
   area(): Promise<number>;
   /**
-   * The description of the circle, named as the C++ stream helper of the method of
+   * The description of the circle, named as the C++ call helper of the method of
    * the base class, which is named apart from it.
    */
-  describeStream(): Promise<string>;
+  describeCall(): Promise<string>;
   /** The radius of the circle. */
   getRadius(): Promise<number>;
   /** The radius of the circle. */
@@ -754,8 +752,8 @@ export interface Names extends _RemoteObject<"TestService.Names"> {
   krpc(): Promise<number>;
   /** A method named after the C++ call helper of the setter of Size. */
   setSizeCall(): Promise<number>;
-  /** A method named after the C++ stream helper of the getter of Size. */
-  sizeStream(): Promise<number>;
+  /** A method named after the C++ call helper of the getter of Size. */
+  sizeCall(): Promise<number>;
   /** A method named after a method of java.lang.Object. */
   toString_(value: number): Promise<string>;
   /** A method whose C++ helpers are named as the methods declared after it. */
@@ -764,8 +762,6 @@ export interface Names extends _RemoteObject<"TestService.Names"> {
   totalCall(): Promise<number>;
   /** A method named after the C++ call template helper of Total. */
   totalCallTemplate(): Promise<number>;
-  /** A method named after the C++ stream helper of Total. */
-  totalStream(): Promise<number>;
   /**
    * A method declared after methods named after Python builtins, with defaults that
    * name them.
@@ -818,8 +814,8 @@ export interface Service_ extends _RemoteObject<"TestService.Service"> {}
 
 /** A base class, for the inheritance requirements. */
 export interface Shape extends _RemoteObject<"TestService.Shape"> {
-  /** A method named after the C++ stream helper of {@link Circle.area}. */
-  areaStream(): Promise<number>;
+  /** A method named after the C++ call helper of {@link Circle.area}. */
+  areaCall(): Promise<number>;
   /** A description of the shape. */
   describe(): Promise<string>;
   /** The name of the shape. */
@@ -1034,8 +1030,6 @@ export declare namespace Server {
     countCall(): number;
     /** A procedure named after the C++ call template helper of Count. */
     countCallTemplate(): number;
-    /** A procedure named after the C++ stream helper of Count. */
-    countStream(): number;
     counter(id?: string, divisor?: number): number;
     counter(options: { id?: string; divisor?: number }): number;
     /**
@@ -1178,8 +1172,8 @@ export declare namespace Server {
      * @returns The strings joined.
      */
     joinWithAtSign(firstValue: string, from: string): string;
-    /** A procedure named after the C++ stream helper of the getter of Level. */
-    levelStream(): number;
+    /** A procedure named after the C++ call helper of the getter of Level. */
+    levelCall(): number;
     listDefault(x?: readonly number[]): number[];
     listDefault(options: { x?: readonly number[] }): number[];
     nestedStructEcho(x: TestNestedStruct): TestNestedStruct;
@@ -1370,10 +1364,10 @@ export declare namespace Server {
        * to a connection.
        */
       bind(): number;
-      /** A static method whose C++ stream helper is named as the static method declared after it. */
+      /** A static method whose C++ call helper is named as the static method declared after it. */
       create(): number;
-      /** A static method named after the C++ stream helper of Create. */
-      createStream(): number;
+      /** A static method named after the C++ call helper of Create. */
+      createCall(): number;
       /**
        * A structure with the given value in its field named Bound.
        *
@@ -1538,10 +1532,10 @@ export declare namespace Server {
      */
     area(): number;
     /**
-     * The description of the circle, named as the C++ stream helper of the method of
+     * The description of the circle, named as the C++ call helper of the method of
      * the base class, which is named apart from it.
      */
-    describeStream(): string;
+    describeCall(): string;
     /** The radius of the circle. */
     radius: number;
   }
@@ -1627,8 +1621,8 @@ export declare namespace Server {
     krpc(): number;
     /** A method named after the C++ call helper of the setter of Size. */
     setSizeCall(): number;
-    /** A method named after the C++ stream helper of the getter of Size. */
-    sizeStream(): number;
+    /** A method named after the C++ call helper of the getter of Size. */
+    sizeCall(): number;
     /** A method named after a method of java.lang.Object. */
     toString_(value: number): string;
     /** A method whose C++ helpers are named as the methods declared after it. */
@@ -1637,8 +1631,6 @@ export declare namespace Server {
     totalCall(): number;
     /** A method named after the C++ call template helper of Total. */
     totalCallTemplate(): number;
-    /** A method named after the C++ stream helper of Total. */
-    totalStream(): number;
     /**
      * A method declared after methods named after Python builtins, with defaults that
      * name them.
@@ -1685,8 +1677,8 @@ export declare namespace Server {
 
   /** A base class, for the inheritance requirements. */
   interface Shape extends ServerObject<"TestService.Shape"> {
-    /** A method named after the C++ stream helper of {@link Circle.area}. */
-    areaStream(): number;
+    /** A method named after the C++ call helper of {@link Circle.area}. */
+    areaCall(): number;
     /** A description of the shape. */
     describe(): string;
     /** The name of the shape. */

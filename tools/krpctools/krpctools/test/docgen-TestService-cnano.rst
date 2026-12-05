@@ -147,16 +147,6 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_CountStream(krpc_connection_t connection, int32_t * returnValue)
-
-   A procedure named after the C++ stream helper of Count.
-
-
-   
-
-
-
-
 .. function:: krpc_error_t krpc_TestService_Counter(krpc_connection_t connection, int32_t * returnValue, const char * id, int32_t divisor)
 
 
@@ -1063,9 +1053,9 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_LevelStream(krpc_connection_t connection, int32_t * returnValue)
+.. function:: krpc_error_t krpc_TestService_LevelCall(krpc_connection_t connection, int32_t * returnValue)
 
-   A procedure named after the C++ stream helper of the getter of Level.
+   A procedure named after the C++ call helper of the getter of Level.
 
 
    
@@ -1735,11 +1725,11 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Circle_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Circle_t instance)
+   .. function:: krpc_error_t krpc_TestService_Circle_AreaCall(krpc_connection_t connection, double * returnValue, krpc_TestService_Circle_t instance)
 
-      A method named after the C++ stream helper of :func:`krpc_TestService_Circle_Area`.
+      A method named after the C++ call helper of :func:`krpc_TestService_Circle_Area`.
 
-      Inherited from :func:`krpc_TestService_Shape_AreaStream`.
+      Inherited from :func:`krpc_TestService_Shape_AreaCall`.
 
 
    
@@ -1753,9 +1743,9 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Circle_DescribeStream(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance)
+   .. function:: krpc_error_t krpc_TestService_Circle_DescribeCall(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance)
 
-      The description of the circle, named as the C++ stream helper of the method of
+      The description of the circle, named as the C++ call helper of the method of
       the base class, which is named apart from it.
 
 
@@ -1993,14 +1983,14 @@ Service documentation string.
 
    .. function:: krpc_error_t krpc_TestService_Names_Create(krpc_connection_t connection, int32_t * returnValue)
 
-      A static method whose C++ stream helper is named as the static method declared after it.
+      A static method whose C++ call helper is named as the static method declared after it.
 
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Names_CreateStream(krpc_connection_t connection, int32_t * returnValue)
+   .. function:: krpc_error_t krpc_TestService_Names_CreateCall(krpc_connection_t connection, int32_t * returnValue)
 
-      A static method named after the C++ stream helper of Create.
+      A static method named after the C++ call helper of Create.
 
 
    
@@ -2105,9 +2095,9 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Names_SizeStream(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_Names_t instance)
+   .. function:: krpc_error_t krpc_TestService_Names_SizeCall(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_Names_t instance)
 
-      A method named after the C++ stream helper of the getter of Size.
+      A method named after the C++ call helper of the getter of Size.
 
 
    
@@ -2139,13 +2129,6 @@ Service documentation string.
    .. function:: krpc_error_t krpc_TestService_Names_TotalCallTemplate(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_Names_t instance)
 
       A method named after the C++ call template helper of Total.
-
-
-   
-
-   .. function:: krpc_error_t krpc_TestService_Names_TotalStream(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_Names_t instance)
-
-      A method named after the C++ stream helper of Total.
 
 
    
@@ -2284,9 +2267,9 @@ Service documentation string.
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_TestService_Shape_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Shape_t instance)
+   .. function:: krpc_error_t krpc_TestService_Shape_AreaCall(krpc_connection_t connection, double * returnValue, krpc_TestService_Shape_t instance)
 
-      A method named after the C++ stream helper of :func:`krpc_TestService_Circle_Area`.
+      A method named after the C++ call helper of :func:`krpc_TestService_Circle_Area`.
 
 
    
@@ -2479,11 +2462,11 @@ Service documentation string.
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_TestService_Triangle_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Triangle_t instance)
+   .. function:: krpc_error_t krpc_TestService_Triangle_AreaCall(krpc_connection_t connection, double * returnValue, krpc_TestService_Triangle_t instance)
 
-      A method named after the C++ stream helper of :func:`krpc_TestService_Circle_Area`.
+      A method named after the C++ call helper of :func:`krpc_TestService_Circle_Area`.
 
-      Inherited from :func:`krpc_TestService_Shape_AreaStream`.
+      Inherited from :func:`krpc_TestService_Shape_AreaCall`.
 
 
    

@@ -25,7 +25,7 @@ static_assert(std::is_copy_assignable_v<krpc::Stream<int>>);
 TEST_F(test_stream, test_a_default_constructed_stream_is_false_until_assigned) {
   krpc::Stream<int> s;
   ASSERT_FALSE(s);
-  s = test_service.counter_stream("test_stream.test_a_default_constructed_stream_is_false");
+  s = test_service.counter_call("test_stream.test_a_default_constructed_stream_is_false").stream();
   ASSERT_TRUE(s);
   s.remove();
 }
@@ -36,10 +36,10 @@ TEST_F(test_stream, test_a_copy_of_the_client_keeps_its_streams_once_the_origina
   auto copy = std::make_unique<krpc::Connection>(*connection);
   connection.reset();
   krpc::services::TestService service(*copy);
-  auto x = service.counter_stream("test_stream.test_a_copy_of_the_client_keeps_its_streams");
+  auto x = service.counter_call("test_stream.test_a_copy_of_the_client_keeps_its_streams").stream();
   auto value = x();
   ASSERT_TRUE(eventually([&x, value] { return x() > value; }));
-  auto s = service.throw_invalid_operation_exception_stream();
+  auto s = service.throw_invalid_operation_exception_call().stream();
   ASSERT_THROW(s(), krpc::services::KRPC::InvalidOperationException);
   x.remove();
 }
@@ -47,7 +47,7 @@ TEST_F(test_stream, test_a_copy_of_the_client_keeps_its_streams_once_the_origina
 // A lock taken through the condition lock is released by unlocking it, or by destroying the
 // stream object
 TEST_F(test_stream, test_the_condition_lock_is_released_by_unlocking_or_destroying_the_handle) {
-  auto x = test_service.counter_stream("test_stream.test_the_condition_lock_is_released");
+  auto x = test_service.counter_call("test_stream.test_the_condition_lock_is_released").stream();
   ASSERT_GT(x(), 0);
   x.get_condition_lock().lock();
   ASSERT_TRUE(x.wait(5));
@@ -102,7 +102,7 @@ TEST_F(test_stream, test_the_stream_manager_is_freed_after_a_close_under_the_upd
 }
 
 TEST_F(test_stream, test_destroy_a_stream_object_while_another_thread_holds_its_lock) {
-  auto x = test_service.int32_to_string_stream(57);
+  auto x = test_service.int32_to_string_call(57).stream();
   ASSERT_EQ("57", x());
   auto copy = std::make_unique<krpc::Stream<std::string>>(x);
   std::promise<void> locked;

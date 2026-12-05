@@ -11,6 +11,7 @@
 #include <tuple>
 #include <vector>
 
+#include <krpc/call.hpp>
 #include <krpc/decoder.hpp>
 #include <krpc/encoder.hpp>
 #include <krpc/error.hpp>
@@ -18,9 +19,8 @@
 #include <krpc/hash.hpp>
 #include <krpc/remote_object.hpp>
 #include <krpc/remote_service.hpp>
-#include <krpc/stream.hpp>
 
-// Generated code uses the deprecated declarations it makes, such as a stream of a deprecated
+// Generated code uses the deprecated declarations it makes, such as a call of a deprecated
 // structure. A use in a program still warns.
 #if defined(__GNUC__)
 #pragma GCC diagnostic push

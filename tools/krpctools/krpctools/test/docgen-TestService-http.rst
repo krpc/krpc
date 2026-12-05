@@ -144,17 +144,6 @@ Service documentation string.
 
 
 
-.. http:post:: /test-service/count-stream
-
-   A procedure named after the C++ stream helper of Count.
-
-
-   :resjson int32 value:
-
-
-
-
-
 .. http:post:: /test-service/counter
 
 
@@ -1003,9 +992,9 @@ Service documentation string.
 
 
 
-.. http:post:: /test-service/level-stream
+.. http:post:: /test-service/level-call
 
-   A procedure named after the C++ stream helper of the getter of Level.
+   A procedure named after the C++ call helper of the getter of Level.
 
 
    :resjson int32 value:
@@ -1670,9 +1659,9 @@ object takes the identifier as ``(id)``.
 
 
 
-.. http:post:: /test-service/circle/(id)/area-stream
+.. http:post:: /test-service/circle/(id)/area-call
 
-   A method named after the C++ stream helper of :http:post:`/test-service/circle/(id)/area`.
+   A method named after the C++ call helper of :http:post:`/test-service/circle/(id)/area`.
 
    Inherited from :ref:`Shape <http-TestService.Shape>`.
 
@@ -1700,9 +1689,9 @@ object takes the identifier as ``(id)``.
 
 
 
-.. http:post:: /test-service/circle/(id)/describe-stream
+.. http:post:: /test-service/circle/(id)/describe-call
 
-   The description of the circle, named as the C++ stream helper of the method of
+   The description of the circle, named as the C++ call helper of the method of
    the base class, which is named apart from it.
 
 
@@ -2054,7 +2043,7 @@ object takes the identifier as ``(id)``.
 
 .. http:post:: /test-service/names/create
 
-   A static method whose C++ stream helper is named as the static method declared after it.
+   A static method whose C++ call helper is named as the static method declared after it.
 
 
    :resjson int32 value:
@@ -2063,9 +2052,9 @@ object takes the identifier as ``(id)``.
 
 
 
-.. http:post:: /test-service/names/create-stream
+.. http:post:: /test-service/names/create-call
 
-   A static method named after the C++ stream helper of Create.
+   A static method named after the C++ call helper of Create.
 
 
    :resjson int32 value:
@@ -2234,9 +2223,9 @@ object takes the identifier as ``(id)``.
 
 
 
-.. http:post:: /test-service/names/(id)/size-stream
+.. http:post:: /test-service/names/(id)/size-call
 
-   A method named after the C++ stream helper of the getter of Size.
+   A method named after the C++ call helper of the getter of Size.
 
 
    :param id: The identifier of the :ref:`Names <http-TestService.Names>` object.
@@ -2290,19 +2279,6 @@ object takes the identifier as ``(id)``.
 .. http:post:: /test-service/names/(id)/total-call-template
 
    A method named after the C++ call template helper of Total.
-
-
-   :param id: The identifier of the :ref:`Names <http-TestService.Names>` object.
-
-   :resjson int32 value:
-
-
-
-
-
-.. http:post:: /test-service/names/(id)/total-stream
-
-   A method named after the C++ stream helper of Total.
 
 
    :param id: The identifier of the :ref:`Names <http-TestService.Names>` object.
@@ -2495,9 +2471,9 @@ of its own class. An argument is that object or the identifier alone. A path tha
 object takes the identifier as ``(id)``.
 
 
-.. http:post:: /test-service/shape/(id)/area-stream
+.. http:post:: /test-service/shape/(id)/area-call
 
-   A method named after the C++ stream helper of :http:post:`/test-service/circle/(id)/area`.
+   A method named after the C++ call helper of :http:post:`/test-service/circle/(id)/area`.
 
 
    :param id: The identifier of the :ref:`Shape <http-TestService.Shape>` object.
@@ -2794,9 +2770,9 @@ of its own class. An argument is that object or the identifier alone. A path tha
 object takes the identifier as ``(id)``.
 
 
-.. http:post:: /test-service/triangle/(id)/area-stream
+.. http:post:: /test-service/triangle/(id)/area-call
 
-   A method named after the C++ stream helper of :http:post:`/test-service/circle/(id)/area`.
+   A method named after the C++ call helper of :http:post:`/test-service/circle/(id)/area`.
 
    Inherited from :ref:`Shape <http-TestService.Shape>`.
 

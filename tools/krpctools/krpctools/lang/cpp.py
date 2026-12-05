@@ -34,13 +34,13 @@ def type_name(name):
     return name + "_" if name in GENERATED_TYPE_NAMES else name
 
 
-HELPER_SUFFIXES = ("stream", "call", "call_template")
+HELPER_SUFFIXES = ("call", "call_template")
 
 
 def helper_names(name, members):
     """The helpers the generated code declares beside a member, keyed by suffix. A helper named
-    as another member of its scope, such as foo_stream beside foo, takes a second underscore,
-    as in foo__stream"""
+    as another member of its scope, such as foo_call beside foo, takes a second underscore,
+    as in foo__call"""
     helpers = {}
     for suffix in HELPER_SUFFIXES:
         helper = "%s_%s" % (name, suffix)

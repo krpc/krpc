@@ -14,12 +14,19 @@ types of every service in full, so a class of the service cannot shadow them. A 
 methods has a static ``bind`` and a nested class ``Bound``, so a member named ``bind`` is
 ``bind_`` and a type named ``Bound`` is ``Bound_``.
 
-The ``_stream``, ``_call`` and ``_call_template`` functions of a member ``foo`` take ``__`` in
-place of ``_`` where the scope has a member of that name, as in ``foo__stream`` beside a method
-``foo_stream``. Server names hold only letters and digits, so no member name contains ``__``.
-Renaming the member in place of the helper would rename a member such as ``add_stream``, which has
-no clash. The cost is that adding a member ``foo_stream`` to a service renames the existing
-``foo_stream`` helper of ``foo``. Such a pair is rare, and the rename is confined to C++ helpers.
+Each member ``foo`` has two helpers, ``foo_call`` and the static ``foo_call_template``.
+``foo_call`` returns a ``Call<T>``, typed by the member's return type, so a stream is added with
+``foo_call().stream()`` and the program never writes ``T``. A ``_stream`` helper per member would
+double the functions in each header and in the API reference, for a shorthand of one call.
+``Call<T>`` converts to ``schema::ProcedureCall``, so it passes to ``Expression::call`` unchanged.
+It holds the connection strongly, as a service or object does.
+
+The helpers of a member ``foo`` take ``__`` in place of ``_`` where the scope has a member of
+that name, as in ``foo__call`` beside a method ``foo_call``. Server names hold only letters and
+digits, so no member name contains ``__``. Renaming the member in place of the helper would rename
+a member such as ``add_stream``, which has no clash. The cost is that adding a member ``foo_call``
+to a service renames the existing ``foo_call`` helper of ``foo``. Such a pair is rare, and the
+rename is confined to C++ helpers.
 
 Class Hierarchies
 -----------------
