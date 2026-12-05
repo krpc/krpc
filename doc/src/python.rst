@@ -211,16 +211,30 @@ The following does the same as above using a stream:
 
 .. literalinclude:: /scripts/python/Streaming2.py
 
-:meth:`~krpc.Connection.add_stream` creates the stream from the method and its arguments, and
-returns a :class:`krpc.stream.Stream`. Calling it returns the stream's latest value.
+:meth:`~krpc.Connection.add_stream` takes a lambda of the remote call, and returns a
+:class:`krpc.stream.Stream`. Calling it returns the stream's latest value.
 
-A property is streamed with ``getattr`` and the property's name:
+A property is streamed the same way, with a lambda that reads it:
 
 .. literalinclude:: /scripts/python/Streaming4.py
 
+The lambda is sent as the one remote call it makes, so it must make only one. Read an object into
+a variable first, as ``flight_info`` above: ``lambda: vessel.flight().mean_altitude`` makes two
+calls, and is compiled into a :ref:`server side function <python-client-compiling-functions>`
+that makes both on every update. The ``getattr`` form, ``conn.add_stream(getattr, flight_info,
+"mean_altitude")``, also streams a property.
+
 Each call to :meth:`~krpc.Connection.add_stream` creates another stream. A stream of a
-procedure with no return value, or of a property setter passed with ``setattr``, runs the call on
-each update for its effects. Its value is ``None``.
+procedure with no return value runs the call on each update for its effects. Its value is
+``None``. A property setter is streamed with a ``def`` whose body is one assignment to it,
+followed by the value:
+
+.. code-block:: python
+
+   def set_throttle(value):
+       control.throttle = value
+
+   conn.add_stream(set_throttle, 0.5)
 
 A stream runs until you remove it with :meth:`~krpc.stream.Stream.remove`, or the connection
 closes. It keeps running after your program drops its last reference to it, so remove a stream you
