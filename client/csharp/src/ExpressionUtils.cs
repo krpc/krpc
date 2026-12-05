@@ -120,16 +120,20 @@ namespace KRPC.Client
             return false;
         }
 
+        /// <summary>
+        /// The expression inside any conversions that wrap it.
+        /// </summary>
+        internal static Expression StripConversions (Expression expression)
+        {
+            while (expression.NodeType == ExpressionType.Convert ||
+                   expression.NodeType == ExpressionType.ConvertChecked)
+                expression = ((UnaryExpression)expression).Operand;
+            return expression;
+        }
+
         static bool TryConstantValue (Expression expression, out object value)
         {
-            while (true) {
-                var unary = expression as UnaryExpression;
-                if (unary == null || (unary.NodeType != ExpressionType.Convert &&
-                    unary.NodeType != ExpressionType.ConvertChecked))
-                    break;
-                expression = unary.Operand;
-            }
-            var constant = expression as ConstantExpression;
+            var constant = StripConversions (expression) as ConstantExpression;
             if (constant == null) {
                 value = null;
                 return false;

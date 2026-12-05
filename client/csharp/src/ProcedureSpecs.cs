@@ -39,8 +39,17 @@ namespace KRPC.Client
         /// </summary>
         public static TypeSpec ParameterSpec (RPCAttribute attribute, int position, Type type)
         {
-            var lookup = LookupFor (attribute.Types);
-            var specs = lookup == null ? null : lookup.ParameterSpecs (attribute.Procedure);
+            return ParameterSpec (attribute.Types, attribute.Procedure, position, type);
+        }
+
+        /// <summary>
+        /// The spec of the argument at the given position of a procedure, from the service's
+        /// spec class, or the spec the given type gives on its own.
+        /// </summary>
+        public static TypeSpec ParameterSpec (Type types, string procedure, int position, Type type)
+        {
+            var lookup = LookupFor (types);
+            var specs = lookup == null ? null : lookup.ParameterSpecs (procedure);
             if (specs != null && position < specs.Length)
                 return specs [position];
             return TypeSpec.For (type);

@@ -132,7 +132,7 @@ namespace KRPC.Client.Services.{{ service_name }}
         [global::KRPC.Client.Attributes.RPCAttribute ("{{ service_name }}", "{{ property.getter.remote_name }}", typeof(_TypeSpecs))]
         {% endif %}
         {% if property.setter %}
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("{{ service_name }}", "{{ property.setter.remote_name }}")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("{{ service_name }}", "{{ property.setter.remote_name }}", typeof(_TypeSpecs))]
         {% endif %}
         public {{ property.type }} {{ property_name }} {
         {% if property.getter %}
@@ -433,7 +433,7 @@ namespace KRPC.Client.Services.{{ service_name }}
         [global::KRPC.Client.Attributes.RPCAttribute ("{{ service_name }}", "{{ property.getter.remote_name }}", typeof(_TypeSpecs))]
         {% endif %}
         {% if property.setter %}
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("{{ service_name }}", "{{ property.setter.remote_name }}")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("{{ service_name }}", "{{ property.setter.remote_name }}", typeof(_TypeSpecs))]
         {% endif %}
         public {{ property.type }} {{ property_name }} {
         {% if property.getter %}

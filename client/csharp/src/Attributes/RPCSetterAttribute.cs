@@ -19,12 +19,28 @@ namespace KRPC.Client.Attributes
         public string Procedure { get; set; }
 
         /// <summary>
+        /// The generated class holding the type specs of the service's procedures, read for
+        /// the value of a setter call built from an expression.
+        /// </summary>
+        public Type Types { get; set; }
+
+        /// <summary>
         /// Construct a RPC setter attribute.
         /// </summary>
         public RPCSetterAttribute (string service, string procedure)
         {
             Service = service;
             Procedure = procedure;
+        }
+
+        /// <summary>
+        /// Construct a RPC setter attribute naming the class that holds the service's type specs.
+        /// </summary>
+        public RPCSetterAttribute (string service, string procedure, Type types)
+        {
+            Service = service;
+            Procedure = procedure;
+            Types = types;
         }
     }
 }

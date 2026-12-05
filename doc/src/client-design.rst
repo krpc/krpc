@@ -295,6 +295,10 @@ For the ``MeanAltitude`` property of a ``Flight`` object:
      - ``conn.addStream(() => flight.getMeanAltitude())``
      - ``conn.getCall(() => flight.getMeanAltitude())``
 
+A setter is called through its property in each client, except C#, whose expression trees cannot
+assign. C# names the property and the value with ``Connection.GetSetCall (() => control.Pitch,
+0.1f)``.
+
 In Python, C#, Java and JavaScript, the stream runs on the connection the method is called on,
 whichever connection the object came from. In C++, it runs on the object's client, or for a
 static method the client passed to it.

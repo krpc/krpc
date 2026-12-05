@@ -1564,7 +1564,7 @@ namespace KRPC.Client.Services.TestService
         /// </summary>
         [global::System.Obsolete ("Use StringProperty instead.")]
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "get_DeprecatedProperty", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_DeprecatedProperty")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_DeprecatedProperty", typeof(_TypeSpecs))]
         public string DeprecatedProperty {
             get {
                 var _result = connection.Invoke ("TestService", "get_DeprecatedProperty");
@@ -1582,7 +1582,7 @@ namespace KRPC.Client.Services.TestService
         /// A property whose C++ helpers are named as the procedures declared after it.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "get_Level", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_Level")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_Level", typeof(_TypeSpecs))]
         public int Level {
             get {
                 var _result = connection.Invoke ("TestService", "get_Level");
@@ -1597,7 +1597,7 @@ namespace KRPC.Client.Services.TestService
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "get_NullableObject", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_NullableObject")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_NullableObject", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestClass NullableObject {
             get {
                 var _result = connection.Invoke ("TestService", "get_NullableObject");
@@ -1618,7 +1618,7 @@ namespace KRPC.Client.Services.TestService
         /// </summary>
         /// <returns>The object, or <c>null</c>.</returns>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "get_ObjectProperty", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_ObjectProperty")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_ObjectProperty", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestClass ObjectProperty {
             get {
                 var _result = connection.Invoke ("TestService", "get_ObjectProperty");
@@ -1638,7 +1638,7 @@ namespace KRPC.Client.Services.TestService
         /// Property documentation string.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "get_StringProperty", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_StringProperty")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_StringProperty", typeof(_TypeSpecs))]
         public string StringProperty {
             get {
                 var _result = connection.Invoke ("TestService", "get_StringProperty");
@@ -1652,7 +1652,7 @@ namespace KRPC.Client.Services.TestService
             }
         }
 
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_StringPropertyPrivateGet")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_StringPropertyPrivateGet", typeof(_TypeSpecs))]
         public string StringPropertyPrivateGet {
             set {
                 var _args = new global::Google.Protobuf.ByteString[] {
@@ -3079,7 +3079,7 @@ namespace KRPC.Client.Services.TestService
         /// The radius of the circle.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Circle_get_Radius", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Circle_set_Radius")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Circle_set_Radius", typeof(_TypeSpecs))]
         public double Radius {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
@@ -3250,7 +3250,7 @@ namespace KRPC.Client.Services.TestService
         /// </summary>
         [global::System.Obsolete ("Use TestClass instead.")]
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "DeprecatedClass_get_InheritedProperty", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "DeprecatedClass_set_InheritedProperty")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "DeprecatedClass_set_InheritedProperty", typeof(_TypeSpecs))]
         public string InheritedProperty {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
@@ -3781,7 +3781,7 @@ namespace KRPC.Client.Services.TestService
         /// A property named after a Python builtin.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_get_Property", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Names_set_Property")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Names_set_Property", typeof(_TypeSpecs))]
         public int Property {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
@@ -3803,7 +3803,7 @@ namespace KRPC.Client.Services.TestService
         /// A property whose C++ helpers are named as the methods declared after it.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_get_Size", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Names_set_Size")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Names_set_Size", typeof(_TypeSpecs))]
         public int Size {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
@@ -3825,7 +3825,7 @@ namespace KRPC.Client.Services.TestService
         /// A property declared after the property named Property.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Names_get_Value", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Names_set_Value")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Names_set_Value", typeof(_TypeSpecs))]
         public int Value {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
@@ -4079,7 +4079,7 @@ namespace KRPC.Client.Services.TestService
         /// The name of the shape.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Shape_get_Name", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Shape_set_Name")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "Shape_set_Name", typeof(_TypeSpecs))]
         public string Name {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
@@ -4305,7 +4305,7 @@ namespace KRPC.Client.Services.TestService
         /// Property documentation string.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "TestClass_get_IntProperty", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "TestClass_set_IntProperty")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "TestClass_set_IntProperty", typeof(_TypeSpecs))]
         public int IntProperty {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
@@ -4328,7 +4328,7 @@ namespace KRPC.Client.Services.TestService
         /// </summary>
         /// <returns>The other object, or <c>null</c>.</returns>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "TestClass_get_ObjectProperty", typeof(_TypeSpecs))]
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "TestClass_set_ObjectProperty")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "TestClass_set_ObjectProperty", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestClass ObjectProperty {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
@@ -4348,7 +4348,7 @@ namespace KRPC.Client.Services.TestService
             }
         }
 
-        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "TestClass_set_StringPropertyPrivateGet")]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "TestClass_set_StringPropertyPrivateGet", typeof(_TypeSpecs))]
         public string StringPropertyPrivateGet {
             set {
                 var _args = new global::Google.Protobuf.ByteString[] {
