@@ -19,9 +19,9 @@ int main() {
   float target_altitude = 150000;
 
   // Set up streams for telemetry
-  auto ut = space_center.ut_stream();
-  auto altitude = vessel.flight().mean_altitude_stream();
-  auto apoapsis = vessel.orbit().apoapsis_altitude_stream();
+  auto ut = space_center.ut_call().stream();
+  auto altitude = vessel.flight().mean_altitude_call().stream();
+  auto apoapsis = vessel.orbit().apoapsis_altitude_call().stream();
   auto stage_5_resources = vessel.decouple_stage_at(5).resources(false);
   auto stage_3_resources = vessel.decouple_stage_at(3).resources(false);
 
@@ -145,8 +145,8 @@ int main() {
     event.release();
   }
   std::cout << "Executing burn" << std::endl;
-  auto remaining_burn = node.remaining_burn_vector_stream(frame);
-  auto remaining_delta_v = node.remaining_delta_v_stream();
+  auto remaining_burn = node.remaining_burn_vector_call(frame).stream();
+  auto remaining_delta_v = node.remaining_delta_v_call().stream();
   double lowest_delta_v = remaining_delta_v();
   while (remaining_delta_v() > 0.1) {
     // Steer along the remaining burn, which turns as the vessel moves

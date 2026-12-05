@@ -276,6 +276,10 @@ C++ client
 * Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
 * :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
 * Keep the own class of an object returned as its base class, which ``krpc::is_a`` tests and ``krpc::cast`` converts to (:issue:`1459`)
+* Streams and events
+
+  * :breaking:`Breaking` Replace the ``_stream`` function of each member with ``stream()`` on the ``krpc::Call<T>`` its ``_call`` function returns (:issue:`1464`)
+
 
 
 Java client

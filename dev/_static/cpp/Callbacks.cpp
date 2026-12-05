@@ -16,7 +16,7 @@ int main() {
   auto conn = krpc::connect();
   krpc::services::SpaceCenter sc(conn);
   auto control = sc.active_vessel().value().control();
-  auto abort = control.abort_stream();
+  auto abort = control.abort_call().stream();
 
   abort.add_callback(check_abort1);
   abort.add_callback(check_abort2);

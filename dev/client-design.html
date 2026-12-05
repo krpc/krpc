@@ -892,9 +892,9 @@ it gets a call as a value, such as to use in an expression. The clients do this 
 <code class="docutils literal notranslate"><span class="pre">get_call</span></code> or their equivalents. It takes any property or method, and works out the procedure
 at run time. Lua has only <code class="docutils literal notranslate"><span class="pre">get_call</span></code>, as it has no streams. JavaScript’s take a function
 returning the call, as C#’s lambda does.</p></li>
-<li><p>C++ and C-nano cannot look up a method at run time. Their generated stubs instead have extra
-functions for each procedure. C++ adds ones ending in <code class="docutils literal notranslate"><span class="pre">_stream</span></code> and <code class="docutils literal notranslate"><span class="pre">_call</span></code>. C-nano has no
-streams, so it adds only <code class="docutils literal notranslate"><span class="pre">_call</span></code>.</p></li>
+<li><p>C++ and C-nano cannot look up a method at run time. Their generated stubs instead have an extra
+function for each procedure, ending in <code class="docutils literal notranslate"><span class="pre">_call</span></code>. In C++ it returns a typed <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code>, whose
+<code class="docutils literal notranslate"><span class="pre">stream()</span></code> adds the stream. C-nano has no streams, so its <code class="docutils literal notranslate"><span class="pre">_call</span></code> builds the message alone.</p></li>
 </ul>
 <p>For the <code class="docutils literal notranslate"><span class="pre">MeanAltitude</span></code> property of a <code class="docutils literal notranslate"><span class="pre">Flight</span></code> object:</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -914,7 +914,7 @@ streams, so it adds only <code class="docutils literal notranslate"><span class=
 <td><p><code class="docutils literal notranslate"><span class="pre">Connection.GetCall</span> <span class="pre">(()</span> <span class="pre">=&gt;</span> <span class="pre">flight.MeanAltitude)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>C++</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">flight.mean_altitude_stream()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flight.mean_altitude_call().stream()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flight.mean_altitude_call()</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>C-nano</p></td>
@@ -1008,8 +1008,8 @@ object holding the connection, with each static method minus that parameter. It 
 of <code class="docutils literal notranslate"><span class="pre">conn.krpc.Expression</span></code> in Python, and shortens an expression tree that passes the connection
 at every node. The <code class="docutils literal notranslate"><span class="pre">Bound</span></code> methods carry the RPC attribute of the static method, so a C# lambda
 or a Java <code class="docutils literal notranslate"><span class="pre">addStream</span></code> takes them as it takes a service’s methods. A C++ <code class="docutils literal notranslate"><span class="pre">Bound</span></code> is a shorthand
-for the calls that build large expression trees. It has no <code class="docutils literal notranslate"><span class="pre">_stream</span></code>, <code class="docutils literal notranslate"><span class="pre">_call</span></code> or
-<code class="docutils literal notranslate"><span class="pre">_call_template</span></code> forms, which stay on the static method.</p>
+for the calls that build large expression trees. It has no <code class="docutils literal notranslate"><span class="pre">_call</span></code> or <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> forms,
+which stay on the static method.</p>
 </section>
 <section id="class-hierarchies">
 <span id="client-design-class-hierarchies"></span><h2>Class Hierarchies<a class="headerlink" href="#class-hierarchies" title="Link to this heading">#</a></h2>
@@ -1155,7 +1155,7 @@ and <code class="docutils literal notranslate"><span class="pre">&#64;deprecated
 </div>
 <p>A stream, and the call a server side function makes, use a procedure too. Python, Lua and
 JavaScript warn when the client builds the call or its call template. In C++ and C-nano, the
-<code class="docutils literal notranslate"><span class="pre">_stream</span></code>, <code class="docutils literal notranslate"><span class="pre">_call</span></code> and <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> functions carry the attribute. In C#, the lambda that
+<code class="docutils literal notranslate"><span class="pre">_call</span></code> and <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> functions carry the attribute. In C#, the lambda that
 names the procedure warns.</p>
 <p>A member of a deprecated service, class, enumeration or structure is deprecated. A member with no
 reason of its own takes the reason of its nearest deprecated container. A member a deprecated class

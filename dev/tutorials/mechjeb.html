@@ -995,7 +995,7 @@ Guidance, and prints each step of the autopilot as it climbs:</p>
 <span class="w">  </span><span class="n">settings</span><span class="p">.</span><span class="n">set_autowarp</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
 
 <span class="w">  </span><span class="c1">// Print each step of the autopilot</span>
-<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ascent</span><span class="p">.</span><span class="n">status_stream</span><span class="p">();</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ascent</span><span class="p">.</span><span class="n">status_call</span><span class="p">().</span><span class="n">stream</span><span class="p">();</span>
 <span class="w">  </span><span class="n">print_steps</span><span class="p">(</span><span class="n">status</span><span class="p">);</span>
 
 <span class="w">  </span><span class="n">ascent</span><span class="p">.</span><span class="n">set_enabled</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
@@ -2105,7 +2105,7 @@ autopilot’s steps as it descends:</p>
 <span class="w">  </span><span class="n">landing</span><span class="p">.</span><span class="n">set_autowarp</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
 
 <span class="w">  </span><span class="c1">// Print each step of the autopilot</span>
-<span class="w">  </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">landing</span><span class="p">.</span><span class="n">status_stream</span><span class="p">();</span>
+<span class="w">  </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">landing</span><span class="p">.</span><span class="n">status_call</span><span class="p">().</span><span class="n">stream</span><span class="p">();</span>
 <span class="w">  </span><span class="n">print_steps</span><span class="p">(</span><span class="n">status</span><span class="p">);</span>
 
 <span class="w">  </span><span class="n">landing</span><span class="p">.</span><span class="n">land_at_target</span><span class="p">();</span>

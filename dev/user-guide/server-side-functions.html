@@ -1774,7 +1774,7 @@ and a comparison:</p>
   <span class="n">krpc</span><span class="p">::</span><span class="n">services</span><span class="p">::</span><span class="n">SpaceCenter</span> <span class="n">sc</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
   <span class="n">auto</span> <span class="n">flight</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">active_vessel</span><span class="p">()</span><span class="o">.</span><span class="n">value</span><span class="p">()</span><span class="o">.</span><span class="n">flight</span><span class="p">();</span>
 
-  <span class="o">//</span> <span class="n">Get</span> <span class="n">the</span> <span class="n">remote</span> <span class="n">procedure</span> <span class="n">call</span> <span class="k">as</span> <span class="n">a</span> <span class="n">message</span> <span class="nb">object</span><span class="p">,</span>
+  <span class="o">//</span> <span class="n">Get</span> <span class="n">the</span> <span class="n">remote</span> <span class="n">procedure</span> <span class="n">call</span><span class="p">,</span>
   <span class="o">//</span> <span class="n">so</span> <span class="n">it</span> <span class="n">can</span> <span class="n">be</span> <span class="n">passed</span> <span class="n">to</span> <span class="n">the</span> <span class="n">server</span>
   <span class="n">auto</span> <span class="n">mean_altitude</span> <span class="o">=</span> <span class="n">flight</span><span class="o">.</span><span class="n">mean_altitude_call</span><span class="p">();</span>
 

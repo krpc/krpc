@@ -8,7 +8,7 @@ int main() {
   krpc::services::KRPC krpc(conn);
   krpc::services::SpaceCenter sc(conn);
   auto vessel = sc.active_vessel().value();
-  auto temperature = vessel.parts().root().temperature_stream();
+  auto temperature = vessel.parts().root().temperature_call().stream();
 
   try {
     temperature.acquire();

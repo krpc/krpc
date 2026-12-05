@@ -9,7 +9,7 @@ int main() {
   krpc::services::SpaceCenter sc(conn);
   auto vessel = sc.active_vessel().value();
   auto ref_frame = vessel.orbit().body().reference_frame();
-  auto pos_stream = vessel.position_stream(ref_frame);
+  auto pos_stream = vessel.position_call(ref_frame).stream();
   while (true) {
     auto pos = pos_stream();
     std::cout << std::fixed << std::setprecision(1);

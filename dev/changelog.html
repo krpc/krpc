@@ -808,6 +808,11 @@
 <li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Keep the own class of an object returned as its base class, which <code class="docutils literal notranslate"><span class="pre">krpc::is_a</span></code> tests and <code class="docutils literal notranslate"><span class="pre">krpc::cast</span></code> converts to (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Streams and events</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Replace the <code class="docutils literal notranslate"><span class="pre">_stream</span></code> function of each member with <code class="docutils literal notranslate"><span class="pre">stream()</span></code> on the <code class="docutils literal notranslate"><span class="pre">krpc::Call&lt;T&gt;</span></code> its <code class="docutils literal notranslate"><span class="pre">_call</span></code> function returns (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1464">#1464</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="java-client">

@@ -308,8 +308,8 @@ Calling Methods
 ---------------
 
 You call a method on an object of its class. A *static* method needs no object, and you call it on
-the class itself, passing the client as its first argument. Its ``_stream`` and ``_call`` forms
-take the client first too:
+the class itself, passing the client as its first argument. Its ``_call`` form takes the client
+first too:
 
 .. literalinclude:: /scripts/cpp/StaticMethods.cpp
 
@@ -334,19 +334,20 @@ The following does the same as above using a stream:
 
 .. literalinclude:: /scripts/cpp/Streaming2.cpp
 
-Each procedure has a function with ``_stream`` added to its name, such as ``position_stream``. It
-creates the stream from the procedure's arguments, and returns a :class:`~krpc::Stream`, whose
+Each procedure has a function with ``_call`` added to its name, such as ``position_call``. It
+takes the procedure's arguments and returns a :class:`~krpc::Call`. Its
+:func:`~krpc::Call::stream` creates the stream and returns a :class:`~krpc::Stream`, whose
 template argument is the procedure's return type. Calling the stream returns its latest value.
 
 .. note::
-   Where a class or service has a member named ``position_stream`` beside ``position``, the
-   function is ``position__stream``.
+   Where a class or service has a member named ``position_call`` beside ``position``, the
+   function is ``position__call``.
 
-A property is streamed the same way, with ``_stream`` added to the name of its getter:
+A property is streamed the same way, through the ``_call`` function of its getter:
 
 .. literalinclude:: /scripts/cpp/Streaming3.cpp
 
-Each call to a ``_stream`` function creates another stream. A procedure with no return value
+Each call to :func:`~krpc::Call::stream` creates another stream. A procedure with no return value
 streams as a ``Stream<void>``, which runs the call on each update for its effects. Calling it
 returns nothing, and its callbacks take no arguments.
 
@@ -435,13 +436,13 @@ altitude and speed together:
 
 .. literalinclude:: /scripts/cpp/RunFunction.cpp
 
-Each procedure has a function with ``_call`` added to its name, such as ``mean_altitude_call``. It
-returns the call as a message, for :func:`~krpc::services::KRPC::Expression::call` to embed in the
+A procedure's ``_call`` function, such as ``mean_altitude_call``, returns a :class:`~krpc::Call`.
+It converts to the message :func:`~krpc::services::KRPC::Expression::call` embeds in the
 function. A static function with ``_call_template`` added to the name, such as
 ``Engine::has_fuel_call_template()``, returns the call template. It names the procedure and
 carries no arguments, for :func:`~krpc::services::KRPC::Expression::call_with_arguments` to
 supply each one, as in :ref:`server-side-functions-collections`. Either function takes ``__``
-in place of ``_`` where a member already has its name, as ``_stream`` does.
+in place of ``_`` where a member already has its name.
 :ref:`server-side-functions-api` in the :ref:`server side functions guide
 <server-side-functions>` describes how to build functions.
 
@@ -708,9 +709,19 @@ Client API Reference
    Throws ``std::bad_cast`` if :func:`is_a` gives false. A default-constructed object casts to a
    default-constructed ``U``.
 
+.. class:: template <typename T> Call
+
+   A call of a remote procedure that returns a ``T``, with its arguments, returned by a
+   procedure's ``_call`` function. It converts to the ``krpc::schema::ProcedureCall`` message it
+   holds.
+
+   .. function:: Stream<T> stream() const
+
+      Create a stream of the call. See :ref:`cpp-client-streams`.
+
 .. class:: template <typename T> Stream
 
-   A stream, created by a procedure's ``_stream`` function. See :ref:`cpp-client-streams`. A
+   A stream, created by :func:`Call::stream`. See :ref:`cpp-client-streams`. A
    ``Stream<void>`` is a stream of a call or function with no value. It runs on each update for
    its effects, and the server sends one update, after the first run.
 
