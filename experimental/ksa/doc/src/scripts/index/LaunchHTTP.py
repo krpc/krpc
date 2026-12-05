@@ -18,7 +18,7 @@ def call(method, route, body=None):
 
 
 def path(class_name, obj):
-    return f"/ksa/{class_name}/{obj}"
+    return f"/ksa/{class_name}/{obj['id']}"
 
 
 vehicle = path(

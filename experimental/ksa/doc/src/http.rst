@@ -10,13 +10,13 @@ from curl, a web page or any language that sends HTTP requests:
 .. code-block:: bash
 
    curl http://127.0.0.1:50003/ksa/active-vehicle
-   # {"value": 1}
+   # {"value": {"id": 1, "class": "KSA.Vehicle"}}
 
    curl http://127.0.0.1:50003/ksa/vehicle/1/name
    # {"value": "Rocket"}
 
    curl http://127.0.0.1:50003/ksa/vehicle/1/control
-   # {"value": 2}
+   # {"value": {"id": 2, "class": "KSA.Control"}}
 
    curl -X PUT http://127.0.0.1:50003/ksa/control/2/throttle \
        -H 'Content-Type: application/json' -d '{"value": 0.5}'
@@ -172,7 +172,9 @@ Arguments and results are encoded as JSON values, based on the type in the proce
    * - Enumeration
      - The value's name, e.g. ``"attitude"``. A flags enumeration is a list of names.
    * - Class
-     - The object's identifier, a number.
+     - In a result, an object holding the object's identifier and the name of its own class, as
+       in ``{"id": 5, "class": "KSA.Vehicle"}``. An argument is that object, or the identifier
+       alone.
    * - Structure
      - An object, with a field for each of the structure's fields.
    * - Tuple, list, set
