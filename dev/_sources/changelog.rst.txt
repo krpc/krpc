@@ -353,6 +353,7 @@ krpctools
 * Testing
 
   * Add ``Enum.member`` to the testee protocol, which names an enumeration value by its member (:issue:`1450`)
+  * Launch the game before a test class whose ``setUpClass`` it inherits from a mixin (:issue:`1463`)
 
 * List the members a class inherits in docgen, one line per base class with links to their entries on the base class (:issue:`1459`)
 * Report an error in clientgen for a class whose base class is missing from the definitions (:issue:`1459`)
