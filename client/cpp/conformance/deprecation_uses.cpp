@@ -64,11 +64,11 @@ void uses(Connection& connection,                                               
   (void)partly_deprecated_struct.value;                                     // use: TestService.PartlyDeprecatedStruct.Value
   (void)partly_deprecated_struct.old_value;                                 // use: TestService.PartlyDeprecatedStruct.OldValue
   (void)sizeof(TestService::DeprecatedException);                           // use: TestService.DeprecatedException
-  test_service.deprecated_procedure_stream(1);                              // use: TestService.DeprecatedProcedure:stream
+  test_service.deprecated_procedure_call(1).stream();                       // use: TestService.DeprecatedProcedure:stream
   test_service.deprecated_procedure_call(1);                                // use: TestService.DeprecatedProcedure:call
-  test_service.deprecated_property_stream();                                // use: TestService.DeprecatedProperty:stream
+  test_service.deprecated_property_call().stream();                         // use: TestService.DeprecatedProperty:stream
   test_service.deprecated_property_call();                                  // use: TestService.DeprecatedProperty:call
-  deprecated_class.deprecated_method_stream();                              // use: TestService.DeprecatedClass.DeprecatedMethod:stream
+  deprecated_class.deprecated_method_call().stream();                       // use: TestService.DeprecatedClass.DeprecatedMethod:stream
   deprecated_class.deprecated_method_call();                                // use: TestService.DeprecatedClass.DeprecatedMethod:call
   test_service.deprecated_procedure_call_template();                        // use: TestService.DeprecatedProcedure:template
   test_service.deprecated_property_call_template();                         // use: TestService.DeprecatedProperty:template
@@ -86,7 +86,7 @@ void uses(Connection& connection,                                               
   (void)sizeof(DeprecatedService::ServiceException);                        // use: DeprecatedService.ServiceException
   (void)sizeof(TestService);                                                // use: TestService
   test_service.float_to_string(1);                                          // use: TestService.FloatToString
-  test_service.float_to_string_stream(1);                                   // use: TestService.FloatToString:stream
+  test_service.float_to_string_call(1).stream();                            // use: TestService.FloatToString:stream
   test_service.float_to_string_call(1);                                     // use: TestService.FloatToString:call
   test_service.float_to_string_call_template();                             // use: TestService.FloatToString:template
   test_service.string_property();                                           // use: TestService.StringProperty

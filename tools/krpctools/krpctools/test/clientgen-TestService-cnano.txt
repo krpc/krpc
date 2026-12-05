@@ -1307,24 +1307,6 @@ static inline krpc_error_t krpc_TestService_CountCallTemplate_call(krpc_schema_P
  */
 static inline krpc_error_t krpc_TestService_CountCallTemplate_call_template(krpc_schema_ProcedureCall * procedureCall);
 
-/**
- * A procedure named after the C++ stream helper of Count.
- */
-static inline krpc_error_t krpc_TestService_CountStream(krpc_connection_t connection, int32_t * returnValue);
-
-/**
- * Fills in the call krpc_TestService_CountStream() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
- * krpc_free_procedure_call().
- */
-static inline krpc_error_t krpc_TestService_CountStream_call(krpc_schema_ProcedureCall * procedureCall);
-
-/**
- * Fills in the call template of krpc_TestService_CountStream(), which names the procedure and carries no
- * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
- * krpc_free_procedure_call().
- */
-static inline krpc_error_t krpc_TestService_CountStream_call_template(krpc_schema_ProcedureCall * procedureCall);
-
 static inline krpc_error_t krpc_TestService_Counter(krpc_connection_t connection, int32_t * returnValue, const char * id, int32_t divisor);
 
 /**
@@ -2402,22 +2384,22 @@ static inline krpc_error_t krpc_TestService_JoinWithAtSign_call(krpc_schema_Proc
 static inline krpc_error_t krpc_TestService_JoinWithAtSign_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * A procedure named after the C++ stream helper of the getter of Level.
+ * A procedure named after the C++ call helper of the getter of Level.
  */
-static inline krpc_error_t krpc_TestService_LevelStream(krpc_connection_t connection, int32_t * returnValue);
+static inline krpc_error_t krpc_TestService_LevelCall(krpc_connection_t connection, int32_t * returnValue);
 
 /**
- * Fills in the call krpc_TestService_LevelStream() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * Fills in the call krpc_TestService_LevelCall() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_LevelStream_call(krpc_schema_ProcedureCall * procedureCall);
+static inline krpc_error_t krpc_TestService_LevelCall_call(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * Fills in the call template of krpc_TestService_LevelStream(), which names the procedure and carries no
+ * Fills in the call template of krpc_TestService_LevelCall(), which names the procedure and carries no
  * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_LevelStream_call_template(krpc_schema_ProcedureCall * procedureCall);
+static inline krpc_error_t krpc_TestService_LevelCall_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 static inline krpc_error_t krpc_TestService_ListDefault(krpc_connection_t connection, krpc_list_int32_t * returnValue, const krpc_list_int32_t * x);
 
@@ -3377,22 +3359,22 @@ static inline krpc_error_t krpc_TestService_Circle_Area_call(krpc_schema_Procedu
 static inline krpc_error_t krpc_TestService_Circle_Area_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * A method named after the C++ stream helper of krpc_TestService_Circle_Area().
+ * A method named after the C++ call helper of krpc_TestService_Circle_Area().
  */
-static inline krpc_error_t krpc_TestService_Circle_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Circle_t instance);
+static inline krpc_error_t krpc_TestService_Circle_AreaCall(krpc_connection_t connection, double * returnValue, krpc_TestService_Circle_t instance);
 
 /**
- * Fills in the call krpc_TestService_Circle_AreaStream() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * Fills in the call krpc_TestService_Circle_AreaCall() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Circle_AreaStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Circle_t instance);
+static inline krpc_error_t krpc_TestService_Circle_AreaCall_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Circle_t instance);
 
 /**
- * Fills in the call template of krpc_TestService_Circle_AreaStream(), which names the procedure and carries no
+ * Fills in the call template of krpc_TestService_Circle_AreaCall(), which names the procedure and carries no
  * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Circle_AreaStream_call_template(krpc_schema_ProcedureCall * procedureCall);
+static inline krpc_error_t krpc_TestService_Circle_AreaCall_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
  * A description of the shape.
@@ -3413,23 +3395,23 @@ static inline krpc_error_t krpc_TestService_Circle_Describe_call(krpc_schema_Pro
 static inline krpc_error_t krpc_TestService_Circle_Describe_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * The description of the circle, named as the C++ stream helper of the method of
+ * The description of the circle, named as the C++ call helper of the method of
  * the base class, which is named apart from it.
  */
-static inline krpc_error_t krpc_TestService_Circle_DescribeStream(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance);
+static inline krpc_error_t krpc_TestService_Circle_DescribeCall(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance);
 
 /**
- * Fills in the call krpc_TestService_Circle_DescribeStream() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * Fills in the call krpc_TestService_Circle_DescribeCall() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Circle_DescribeStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Circle_t instance);
+static inline krpc_error_t krpc_TestService_Circle_DescribeCall_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Circle_t instance);
 
 /**
- * Fills in the call template of krpc_TestService_Circle_DescribeStream(), which names the procedure and carries no
+ * Fills in the call template of krpc_TestService_Circle_DescribeCall(), which names the procedure and carries no
  * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Circle_DescribeStream_call_template(krpc_schema_ProcedureCall * procedureCall);
+static inline krpc_error_t krpc_TestService_Circle_DescribeCall_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
  * A new circle with a radius of one.
@@ -3756,22 +3738,22 @@ static inline krpc_error_t krpc_TestService_Names_SetSizeCall_call(krpc_schema_P
 static inline krpc_error_t krpc_TestService_Names_SetSizeCall_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * A method named after the C++ stream helper of the getter of Size.
+ * A method named after the C++ call helper of the getter of Size.
  */
-static inline krpc_error_t krpc_TestService_Names_SizeStream(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_Names_t instance);
+static inline krpc_error_t krpc_TestService_Names_SizeCall(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_Names_t instance);
 
 /**
- * Fills in the call krpc_TestService_Names_SizeStream() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * Fills in the call krpc_TestService_Names_SizeCall() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Names_SizeStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Names_t instance);
+static inline krpc_error_t krpc_TestService_Names_SizeCall_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Names_t instance);
 
 /**
- * Fills in the call template of krpc_TestService_Names_SizeStream(), which names the procedure and carries no
+ * Fills in the call template of krpc_TestService_Names_SizeCall(), which names the procedure and carries no
  * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Names_SizeStream_call_template(krpc_schema_ProcedureCall * procedureCall);
+static inline krpc_error_t krpc_TestService_Names_SizeCall_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
  * A method named after a method of java.lang.Object.
@@ -3846,24 +3828,6 @@ static inline krpc_error_t krpc_TestService_Names_TotalCallTemplate_call(krpc_sc
 static inline krpc_error_t krpc_TestService_Names_TotalCallTemplate_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * A method named after the C++ stream helper of Total.
- */
-static inline krpc_error_t krpc_TestService_Names_TotalStream(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_Names_t instance);
-
-/**
- * Fills in the call krpc_TestService_Names_TotalStream() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
- * krpc_free_procedure_call().
- */
-static inline krpc_error_t krpc_TestService_Names_TotalStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Names_t instance);
-
-/**
- * Fills in the call template of krpc_TestService_Names_TotalStream(), which names the procedure and carries no
- * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
- * krpc_free_procedure_call().
- */
-static inline krpc_error_t krpc_TestService_Names_TotalStream_call_template(krpc_schema_ProcedureCall * procedureCall);
-
-/**
  * A method declared after methods named after Python builtins, with defaults that
  * name them.
  */
@@ -3902,7 +3866,7 @@ static inline krpc_error_t krpc_TestService_Names_Bind_call(krpc_schema_Procedur
 static inline krpc_error_t krpc_TestService_Names_Bind_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * A static method whose C++ stream helper is named as the static method declared after it.
+ * A static method whose C++ call helper is named as the static method declared after it.
  */
 static inline krpc_error_t krpc_TestService_Names_Create(krpc_connection_t connection, int32_t * returnValue);
 
@@ -3920,22 +3884,22 @@ static inline krpc_error_t krpc_TestService_Names_Create_call(krpc_schema_Proced
 static inline krpc_error_t krpc_TestService_Names_Create_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * A static method named after the C++ stream helper of Create.
+ * A static method named after the C++ call helper of Create.
  */
-static inline krpc_error_t krpc_TestService_Names_CreateStream(krpc_connection_t connection, int32_t * returnValue);
+static inline krpc_error_t krpc_TestService_Names_CreateCall(krpc_connection_t connection, int32_t * returnValue);
 
 /**
- * Fills in the call krpc_TestService_Names_CreateStream() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * Fills in the call krpc_TestService_Names_CreateCall() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Names_CreateStream_call(krpc_schema_ProcedureCall * procedureCall);
+static inline krpc_error_t krpc_TestService_Names_CreateCall_call(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * Fills in the call template of krpc_TestService_Names_CreateStream(), which names the procedure and carries no
+ * Fills in the call template of krpc_TestService_Names_CreateCall(), which names the procedure and carries no
  * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Names_CreateStream_call_template(krpc_schema_ProcedureCall * procedureCall);
+static inline krpc_error_t krpc_TestService_Names_CreateCall_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
  * A structure with the given value in its field named Bound.
@@ -4121,22 +4085,22 @@ static inline krpc_error_t krpc_TestService_Object_Name_call(krpc_schema_Procedu
 static inline krpc_error_t krpc_TestService_Object_Name_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * A method named after the C++ stream helper of krpc_TestService_Circle_Area().
+ * A method named after the C++ call helper of krpc_TestService_Circle_Area().
  */
-static inline krpc_error_t krpc_TestService_Shape_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Shape_t instance);
+static inline krpc_error_t krpc_TestService_Shape_AreaCall(krpc_connection_t connection, double * returnValue, krpc_TestService_Shape_t instance);
 
 /**
- * Fills in the call krpc_TestService_Shape_AreaStream() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * Fills in the call krpc_TestService_Shape_AreaCall() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Shape_AreaStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Shape_t instance);
+static inline krpc_error_t krpc_TestService_Shape_AreaCall_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Shape_t instance);
 
 /**
- * Fills in the call template of krpc_TestService_Shape_AreaStream(), which names the procedure and carries no
+ * Fills in the call template of krpc_TestService_Shape_AreaCall(), which names the procedure and carries no
  * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Shape_AreaStream_call_template(krpc_schema_ProcedureCall * procedureCall);
+static inline krpc_error_t krpc_TestService_Shape_AreaCall_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
  * A description of the shape.
@@ -4449,22 +4413,22 @@ static inline krpc_error_t krpc_TestService_TestClass_StringPropertyPrivateSet_c
 static inline krpc_error_t krpc_TestService_TestClass_StringPropertyPrivateSet_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * A method named after the C++ stream helper of krpc_TestService_Circle_Area().
+ * A method named after the C++ call helper of krpc_TestService_Circle_Area().
  */
-static inline krpc_error_t krpc_TestService_Triangle_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Triangle_t instance);
+static inline krpc_error_t krpc_TestService_Triangle_AreaCall(krpc_connection_t connection, double * returnValue, krpc_TestService_Triangle_t instance);
 
 /**
- * Fills in the call krpc_TestService_Triangle_AreaStream() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * Fills in the call krpc_TestService_Triangle_AreaCall() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Triangle_AreaStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Triangle_t instance);
+static inline krpc_error_t krpc_TestService_Triangle_AreaCall_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Triangle_t instance);
 
 /**
- * Fills in the call template of krpc_TestService_Triangle_AreaStream(), which names the procedure and carries no
+ * Fills in the call template of krpc_TestService_Triangle_AreaCall(), which names the procedure and carries no
  * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_TestService_Triangle_AreaStream_call_template(krpc_schema_ProcedureCall * procedureCall);
+static inline krpc_error_t krpc_TestService_Triangle_AreaCall_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
  * A description of the shape.
@@ -8268,32 +8232,6 @@ static inline krpc_error_t krpc_TestService_CountCallTemplate_call_template(krpc
   return krpc_procedure_call(procedureCall, 857051661, 2196957130, 0);
 }
 
-static inline krpc_error_t krpc_TestService_CountStream(krpc_connection_t connection, int32_t * returnValue) {
-  krpc_call_t _call;
-  KRPC_CHECK(krpc_call(&_call, 857051661, 2655731596, 0, NULL));
-  krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
-  KRPC_CHECK(krpc_init_result(&_result));
-  KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
-  if (returnValue) {
-    if (_result.message.is_null)
-      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
-    pb_istream_t _stream;
-    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_int32(&_stream, returnValue));
-  }
-  KRPC_CHECK(krpc_free_result(&_result));
-  return KRPC_OK;
-}
-
-static inline krpc_error_t krpc_TestService_CountStream_call(krpc_schema_ProcedureCall * procedureCall) {
-  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 2655731596, 0));
-  return KRPC_OK;
-}
-
-static inline krpc_error_t krpc_TestService_CountStream_call_template(krpc_schema_ProcedureCall * procedureCall) {
-  return krpc_procedure_call(procedureCall, 857051661, 2655731596, 0);
-}
-
 static inline krpc_error_t krpc_TestService_Counter(krpc_connection_t connection, int32_t * returnValue, const char * id, int32_t divisor) {
   krpc_call_t _call;
   krpc_argument_t _arguments[2];
@@ -10437,9 +10375,9 @@ static inline krpc_error_t krpc_TestService_JoinWithAtSign_call_template(krpc_sc
   return krpc_procedure_call(procedureCall, 857051661, 2746975850, 0);
 }
 
-static inline krpc_error_t krpc_TestService_LevelStream(krpc_connection_t connection, int32_t * returnValue) {
+static inline krpc_error_t krpc_TestService_LevelCall(krpc_connection_t connection, int32_t * returnValue) {
   krpc_call_t _call;
-  KRPC_CHECK(krpc_call(&_call, 857051661, 3950953227, 0, NULL));
+  KRPC_CHECK(krpc_call(&_call, 857051661, 2257200760, 0, NULL));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
@@ -10454,13 +10392,13 @@ static inline krpc_error_t krpc_TestService_LevelStream(krpc_connection_t connec
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_LevelStream_call(krpc_schema_ProcedureCall * procedureCall) {
-  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 3950953227, 0));
+static inline krpc_error_t krpc_TestService_LevelCall_call(krpc_schema_ProcedureCall * procedureCall) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 2257200760, 0));
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_LevelStream_call_template(krpc_schema_ProcedureCall * procedureCall) {
-  return krpc_procedure_call(procedureCall, 857051661, 3950953227, 0);
+static inline krpc_error_t krpc_TestService_LevelCall_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 2257200760, 0);
 }
 
 static inline krpc_error_t krpc_TestService_ListDefault(krpc_connection_t connection, krpc_list_int32_t * returnValue, const krpc_list_int32_t * x) {
@@ -12114,10 +12052,10 @@ static inline krpc_error_t krpc_TestService_Circle_Area_call_template(krpc_schem
   return krpc_procedure_call(procedureCall, 857051661, 3290953572, 0);
 }
 
-static inline krpc_error_t krpc_TestService_Circle_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Circle_t instance) {
+static inline krpc_error_t krpc_TestService_Circle_AreaCall(krpc_connection_t connection, double * returnValue, krpc_TestService_Circle_t instance) {
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
-  KRPC_CHECK(krpc_call(&_call, 857051661, 1088486182, 1, _arguments));
+  KRPC_CHECK(krpc_call(&_call, 857051661, 1310706429, 1, _arguments));
   KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_object, &instance));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
@@ -12133,14 +12071,14 @@ static inline krpc_error_t krpc_TestService_Circle_AreaStream(krpc_connection_t 
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Circle_AreaStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Circle_t instance) {
-  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 1088486182, 1));
+static inline krpc_error_t krpc_TestService_Circle_AreaCall_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Circle_t instance) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 1310706429, 1));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_object, &instance));
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Circle_AreaStream_call_template(krpc_schema_ProcedureCall * procedureCall) {
-  return krpc_procedure_call(procedureCall, 857051661, 1088486182, 0);
+static inline krpc_error_t krpc_TestService_Circle_AreaCall_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 1310706429, 0);
 }
 
 static inline krpc_error_t krpc_TestService_Circle_Describe(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance) {
@@ -12172,10 +12110,10 @@ static inline krpc_error_t krpc_TestService_Circle_Describe_call_template(krpc_s
   return krpc_procedure_call(procedureCall, 857051661, 2018076801, 0);
 }
 
-static inline krpc_error_t krpc_TestService_Circle_DescribeStream(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance) {
+static inline krpc_error_t krpc_TestService_Circle_DescribeCall(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance) {
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
-  KRPC_CHECK(krpc_call(&_call, 857051661, 3069057055, 1, _arguments));
+  KRPC_CHECK(krpc_call(&_call, 857051661, 3214834833, 1, _arguments));
   KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_object, &instance));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
@@ -12191,14 +12129,14 @@ static inline krpc_error_t krpc_TestService_Circle_DescribeStream(krpc_connectio
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Circle_DescribeStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Circle_t instance) {
-  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 3069057055, 1));
+static inline krpc_error_t krpc_TestService_Circle_DescribeCall_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Circle_t instance) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 3214834833, 1));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_object, &instance));
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Circle_DescribeStream_call_template(krpc_schema_ProcedureCall * procedureCall) {
-  return krpc_procedure_call(procedureCall, 857051661, 3069057055, 0);
+static inline krpc_error_t krpc_TestService_Circle_DescribeCall_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 3214834833, 0);
 }
 
 static inline krpc_error_t krpc_TestService_Circle_Name(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance) {
@@ -12706,10 +12644,10 @@ static inline krpc_error_t krpc_TestService_Names_SetSizeCall_call_template(krpc
   return krpc_procedure_call(procedureCall, 857051661, 2064960337, 0);
 }
 
-static inline krpc_error_t krpc_TestService_Names_SizeStream(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_Names_t instance) {
+static inline krpc_error_t krpc_TestService_Names_SizeCall(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_Names_t instance) {
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
-  KRPC_CHECK(krpc_call(&_call, 857051661, 2615154396, 1, _arguments));
+  KRPC_CHECK(krpc_call(&_call, 857051661, 1223334822, 1, _arguments));
   KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_object, &instance));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
@@ -12725,14 +12663,14 @@ static inline krpc_error_t krpc_TestService_Names_SizeStream(krpc_connection_t c
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Names_SizeStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Names_t instance) {
-  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 2615154396, 1));
+static inline krpc_error_t krpc_TestService_Names_SizeCall_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Names_t instance) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 1223334822, 1));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_object, &instance));
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Names_SizeStream_call_template(krpc_schema_ProcedureCall * procedureCall) {
-  return krpc_procedure_call(procedureCall, 857051661, 2615154396, 0);
+static inline krpc_error_t krpc_TestService_Names_SizeCall_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 1223334822, 0);
 }
 
 static inline krpc_error_t krpc_TestService_Names_ToString(krpc_connection_t connection, char * * returnValue, krpc_TestService_Names_t instance, int32_t value) {
@@ -12851,35 +12789,6 @@ static inline krpc_error_t krpc_TestService_Names_TotalCallTemplate_call(krpc_sc
 
 static inline krpc_error_t krpc_TestService_Names_TotalCallTemplate_call_template(krpc_schema_ProcedureCall * procedureCall) {
   return krpc_procedure_call(procedureCall, 857051661, 838440381, 0);
-}
-
-static inline krpc_error_t krpc_TestService_Names_TotalStream(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_Names_t instance) {
-  krpc_call_t _call;
-  krpc_argument_t _arguments[1];
-  KRPC_CHECK(krpc_call(&_call, 857051661, 1207329415, 1, _arguments));
-  KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_object, &instance));
-  krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
-  KRPC_CHECK(krpc_init_result(&_result));
-  KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
-  if (returnValue) {
-    if (_result.message.is_null)
-      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
-    pb_istream_t _stream;
-    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_int32(&_stream, returnValue));
-  }
-  KRPC_CHECK(krpc_free_result(&_result));
-  return KRPC_OK;
-}
-
-static inline krpc_error_t krpc_TestService_Names_TotalStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Names_t instance) {
-  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 1207329415, 1));
-  KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_object, &instance));
-  return KRPC_OK;
-}
-
-static inline krpc_error_t krpc_TestService_Names_TotalStream_call_template(krpc_schema_ProcedureCall * procedureCall) {
-  return krpc_procedure_call(procedureCall, 857051661, 1207329415, 0);
 }
 
 static inline krpc_error_t krpc_TestService_Names_WithDefaults(krpc_connection_t connection, double * returnValue, krpc_TestService_Names_t instance, double x, int32_t y) {
@@ -13126,9 +13035,9 @@ static inline krpc_error_t krpc_TestService_Names_Create_call_template(krpc_sche
   return krpc_procedure_call(procedureCall, 857051661, 2844591624, 0);
 }
 
-static inline krpc_error_t krpc_TestService_Names_CreateStream(krpc_connection_t connection, int32_t * returnValue) {
+static inline krpc_error_t krpc_TestService_Names_CreateCall(krpc_connection_t connection, int32_t * returnValue) {
   krpc_call_t _call;
-  KRPC_CHECK(krpc_call(&_call, 857051661, 2970730856, 0, NULL));
+  KRPC_CHECK(krpc_call(&_call, 857051661, 712593839, 0, NULL));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
@@ -13143,13 +13052,13 @@ static inline krpc_error_t krpc_TestService_Names_CreateStream(krpc_connection_t
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Names_CreateStream_call(krpc_schema_ProcedureCall * procedureCall) {
-  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 2970730856, 0));
+static inline krpc_error_t krpc_TestService_Names_CreateCall_call(krpc_schema_ProcedureCall * procedureCall) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 712593839, 0));
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Names_CreateStream_call_template(krpc_schema_ProcedureCall * procedureCall) {
-  return krpc_procedure_call(procedureCall, 857051661, 2970730856, 0);
+static inline krpc_error_t krpc_TestService_Names_CreateCall_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 712593839, 0);
 }
 
 static inline krpc_error_t krpc_TestService_Names_MakeStruct(krpc_connection_t connection, krpc_TestService_NamesStruct_t * returnValue, int32_t bound) {
@@ -13293,10 +13202,10 @@ static inline krpc_error_t krpc_TestService_Object_Name_call_template(krpc_schem
   return krpc_procedure_call(procedureCall, 857051661, 2384062255, 0);
 }
 
-static inline krpc_error_t krpc_TestService_Shape_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Shape_t instance) {
+static inline krpc_error_t krpc_TestService_Shape_AreaCall(krpc_connection_t connection, double * returnValue, krpc_TestService_Shape_t instance) {
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
-  KRPC_CHECK(krpc_call(&_call, 857051661, 3541321537, 1, _arguments));
+  KRPC_CHECK(krpc_call(&_call, 857051661, 3254940012, 1, _arguments));
   KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_object, &instance));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
@@ -13312,14 +13221,14 @@ static inline krpc_error_t krpc_TestService_Shape_AreaStream(krpc_connection_t c
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Shape_AreaStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Shape_t instance) {
-  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 3541321537, 1));
+static inline krpc_error_t krpc_TestService_Shape_AreaCall_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Shape_t instance) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 3254940012, 1));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_object, &instance));
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Shape_AreaStream_call_template(krpc_schema_ProcedureCall * procedureCall) {
-  return krpc_procedure_call(procedureCall, 857051661, 3541321537, 0);
+static inline krpc_error_t krpc_TestService_Shape_AreaCall_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 3254940012, 0);
 }
 
 static inline krpc_error_t krpc_TestService_Shape_Describe(krpc_connection_t connection, char * * returnValue, krpc_TestService_Shape_t instance) {
@@ -13900,10 +13809,10 @@ static inline krpc_error_t krpc_TestService_TestClass_StaticOptionalArguments_ca
   return krpc_procedure_call(procedureCall, 857051661, 2484327794, 0);
 }
 
-static inline krpc_error_t krpc_TestService_Triangle_AreaStream(krpc_connection_t connection, double * returnValue, krpc_TestService_Triangle_t instance) {
+static inline krpc_error_t krpc_TestService_Triangle_AreaCall(krpc_connection_t connection, double * returnValue, krpc_TestService_Triangle_t instance) {
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
-  KRPC_CHECK(krpc_call(&_call, 857051661, 1502423990, 1, _arguments));
+  KRPC_CHECK(krpc_call(&_call, 857051661, 1893346836, 1, _arguments));
   KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_object, &instance));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
@@ -13919,14 +13828,14 @@ static inline krpc_error_t krpc_TestService_Triangle_AreaStream(krpc_connection_
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Triangle_AreaStream_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Triangle_t instance) {
-  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 1502423990, 1));
+static inline krpc_error_t krpc_TestService_Triangle_AreaCall_call(krpc_schema_ProcedureCall * procedureCall, krpc_TestService_Triangle_t instance) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 1893346836, 1));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_object, &instance));
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_TestService_Triangle_AreaStream_call_template(krpc_schema_ProcedureCall * procedureCall) {
-  return krpc_procedure_call(procedureCall, 857051661, 1502423990, 0);
+static inline krpc_error_t krpc_TestService_Triangle_AreaCall_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 1893346836, 0);
 }
 
 static inline krpc_error_t krpc_TestService_Triangle_Describe(krpc_connection_t connection, char * * returnValue, krpc_TestService_Triangle_t instance) {

@@ -133,16 +133,6 @@ Service documentation string.
 
 
 
-.. staticmethod:: count_stream()
-
-   A procedure named after the C++ stream helper of Count.
-
-   :rtype: int
-   
-
-
-
-
 .. staticmethod:: counter([id = ''], [divisor = 1])
 
 
@@ -923,9 +913,9 @@ Service documentation string.
 
 
 
-.. staticmethod:: level_stream()
+.. staticmethod:: level_call()
 
-   A procedure named after the C++ stream helper of the getter of Level.
+   A procedure named after the C++ call helper of the getter of Level.
 
    :rtype: int
    
@@ -1515,7 +1505,7 @@ Service documentation string.
 
       .. rubric:: Inherited Members
 
-      * From :class:`Shape`: :meth:`~Shape.area_stream`, :meth:`~Shape.describe`, :attr:`~Shape.name`
+      * From :class:`Shape`: :meth:`~Shape.area_call`, :meth:`~Shape.describe`, :attr:`~Shape.name`
 
    .. method:: area()
 
@@ -1525,9 +1515,9 @@ Service documentation string.
       :rtype: float
    
 
-   .. method:: describe_stream()
+   .. method:: describe_call()
 
-      The description of the circle, named as the C++ stream helper of the method of
+      The description of the circle, named as the C++ call helper of the method of
       the base class, which is named apart from it.
 
       :rtype: str
@@ -1696,14 +1686,14 @@ Service documentation string.
 
    .. staticmethod:: create()
 
-      A static method whose C++ stream helper is named as the static method declared after it.
+      A static method whose C++ call helper is named as the static method declared after it.
 
       :rtype: int
    
 
-   .. staticmethod:: create_stream()
+   .. staticmethod:: create_call()
 
-      A static method named after the C++ stream helper of Create.
+      A static method named after the C++ call helper of Create.
 
       :rtype: int
    
@@ -1804,9 +1794,9 @@ Service documentation string.
       :rtype: int
    
 
-   .. method:: size_stream()
+   .. method:: size_call()
 
-      A method named after the C++ stream helper of the getter of Size.
+      A method named after the C++ call helper of the getter of Size.
 
       :rtype: int
    
@@ -1836,13 +1826,6 @@ Service documentation string.
    .. method:: total_call_template()
 
       A method named after the C++ call template helper of Total.
-
-      :rtype: int
-   
-
-   .. method:: total_stream()
-
-      A method named after the C++ stream helper of Total.
 
       :rtype: int
    
@@ -1942,9 +1925,9 @@ Service documentation string.
 
    | Derived classes: :class:`Circle`, :class:`Triangle`
 
-   .. method:: area_stream()
+   .. method:: area_call()
 
-      A method named after the C++ stream helper of :meth:`Circle.area`.
+      A method named after the C++ call helper of :meth:`Circle.area`.
 
       :rtype: float
    
@@ -2112,7 +2095,7 @@ Service documentation string.
 
       .. rubric:: Inherited Members
 
-      * From :class:`Shape`: :meth:`~Shape.area_stream`, :meth:`~Shape.describe`, :attr:`~Shape.name`
+      * From :class:`Shape`: :meth:`~Shape.area_call`, :meth:`~Shape.describe`, :attr:`~Shape.name`
 
 
 

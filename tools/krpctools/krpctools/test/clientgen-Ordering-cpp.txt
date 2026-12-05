@@ -11,6 +11,7 @@
 #include <tuple>
 #include <vector>
 
+#include <krpc/call.hpp>
 #include <krpc/decoder.hpp>
 #include <krpc/encoder.hpp>
 #include <krpc/error.hpp>
@@ -18,11 +19,10 @@
 #include <krpc/hash.hpp>
 #include <krpc/remote_object.hpp>
 #include <krpc/remote_service.hpp>
-#include <krpc/stream.hpp>
 
 #include <ServiceB>
 
-// Generated code uses the deprecated declarations it makes, such as a stream of a deprecated
+// Generated code uses the deprecated declarations it makes, such as a call of a deprecated
 // structure. A use in a program still warns.
 #if defined(__GNUC__)
 #pragma GCC diagnostic push
@@ -49,13 +49,9 @@ class ServiceA : public ::krpc::RemoteService {
    */
   void frob_all(::std::vector<::krpc::services::ServiceB::Mode> modes);
 
-  ::krpc::Stream<void> frob_stream(::krpc::services::ServiceB::Mode mode);
+  ::krpc::Call<void> frob_call(::krpc::services::ServiceB::Mode mode);
 
-  ::krpc::Stream<void> frob_all_stream(::std::vector<::krpc::services::ServiceB::Mode> modes);
-
-  ::krpc::schema::ProcedureCall frob_call(::krpc::services::ServiceB::Mode mode);
-
-  ::krpc::schema::ProcedureCall frob_all_call(::std::vector<::krpc::services::ServiceB::Mode> modes);
+  ::krpc::Call<void> frob_all_call(::std::vector<::krpc::services::ServiceB::Mode> modes);
 
   static ::krpc::schema::ProcedureCall frob_call_template();
 
@@ -84,32 +80,18 @@ inline void ServiceA::frob_all(::std::vector<::krpc::services::ServiceB::Mode> m
   this->_connection.invoke("ServiceA", "FrobAll", _args, ::krpc::Connection::Returns::value);
 }
 
-inline ::krpc::Stream<void> ServiceA::frob_stream(::krpc::services::ServiceB::Mode mode = ::krpc::services::ServiceB::Mode::fast) {
+inline ::krpc::Call<void> ServiceA::frob_call(::krpc::services::ServiceB::Mode mode = ::krpc::services::ServiceB::Mode::fast) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(mode));
-  return ::krpc::Stream<void>(this->_connection, this->_connection.build_call("ServiceA", "Frob", _args));
+  return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("ServiceA", "Frob", _args));
 }
 
-inline ::krpc::Stream<void> ServiceA::frob_all_stream(::std::vector<::krpc::services::ServiceB::Mode> modes = ::std::vector<::krpc::services::ServiceB::Mode>{::krpc::services::ServiceB::Mode::fast}) {
+inline ::krpc::Call<void> ServiceA::frob_all_call(::std::vector<::krpc::services::ServiceB::Mode> modes = ::std::vector<::krpc::services::ServiceB::Mode>{::krpc::services::ServiceB::Mode::fast}) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(modes));
-  return ::krpc::Stream<void>(this->_connection, this->_connection.build_call("ServiceA", "FrobAll", _args));
-}
-
-inline ::krpc::schema::ProcedureCall ServiceA::frob_call(::krpc::services::ServiceB::Mode mode = ::krpc::services::ServiceB::Mode::fast) {
-  ::std::vector<::krpc::encoder::Value> _args;
-  _args.reserve(1);
-  _args.push_back(::krpc::encoder::encode_arg(mode));
-  return this->_connection.build_call("ServiceA", "Frob", _args);
-}
-
-inline ::krpc::schema::ProcedureCall ServiceA::frob_all_call(::std::vector<::krpc::services::ServiceB::Mode> modes = ::std::vector<::krpc::services::ServiceB::Mode>{::krpc::services::ServiceB::Mode::fast}) {
-  ::std::vector<::krpc::encoder::Value> _args;
-  _args.reserve(1);
-  _args.push_back(::krpc::encoder::encode_arg(modes));
-  return this->_connection.build_call("ServiceA", "FrobAll", _args);
+  return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("ServiceA", "FrobAll", _args));
 }
 
 inline ::krpc::schema::ProcedureCall ServiceA::frob_call_template() {

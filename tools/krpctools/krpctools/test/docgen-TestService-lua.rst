@@ -99,14 +99,6 @@ Service documentation string.
 
 
 
-.. staticmethod:: count_stream(): number
-
-   A procedure named after the C++ stream helper of Count.
-
-
-
-
-
 .. staticmethod:: counter(id?: string, divisor?: number): number
 
 
@@ -700,9 +692,9 @@ Service documentation string.
 
 
 
-.. staticmethod:: level_stream(): number
+.. staticmethod:: level_call(): number
 
-   A procedure named after the C++ stream helper of the getter of Level.
+   A procedure named after the C++ call helper of the getter of Level.
 
 
 
@@ -1164,16 +1156,16 @@ Service documentation string.
 
       .. rubric:: Inherited Members
 
-      * From :class:`TestService.Shape`: :meth:`area_stream <TestService.Shape.area_stream>`, :meth:`describe <TestService.Shape.describe>`, :attr:`name <TestService.Shape.name>`
+      * From :class:`TestService.Shape`: :meth:`area_call <TestService.Shape.area_call>`, :meth:`describe <TestService.Shape.describe>`, :attr:`name <TestService.Shape.name>`
 
    .. method:: area(): number
 
       The area of the circle, whose C++ stream helper is named apart from the method of
       the base class.
 
-   .. method:: describe_stream(): string
+   .. method:: describe_call(): string
 
-      The description of the circle, named as the C++ stream helper of the method of
+      The description of the circle, named as the C++ call helper of the method of
       the base class, which is named apart from it.
 
    .. attribute:: radius: number
@@ -1315,11 +1307,11 @@ Service documentation string.
 
    .. staticmethod:: create(): number
 
-      A static method whose C++ stream helper is named as the static method declared after it.
+      A static method whose C++ call helper is named as the static method declared after it.
 
-   .. staticmethod:: create_stream(): number
+   .. staticmethod:: create_call(): number
 
-      A static method named after the C++ stream helper of Create.
+      A static method named after the C++ call helper of Create.
 
    .. method:: float(): number
 
@@ -1363,9 +1355,9 @@ Service documentation string.
 
       :Attribute: Can be read or written
 
-   .. method:: size_stream(): number
+   .. method:: size_call(): number
 
-      A method named after the C++ stream helper of the getter of Size.
+      A method named after the C++ call helper of the getter of Size.
 
    .. method:: to_string(value: number): string
 
@@ -1382,10 +1374,6 @@ Service documentation string.
    .. method:: total_call_template(): number
 
       A method named after the C++ call template helper of Total.
-
-   .. method:: total_stream(): number
-
-      A method named after the C++ stream helper of Total.
 
    .. staticmethod:: uint_64t(): number
 
@@ -1473,9 +1461,9 @@ Service documentation string.
 
    | Derived classes: :class:`TestService.Circle`, :class:`TestService.Triangle`
 
-   .. method:: area_stream(): number
+   .. method:: area_call(): number
 
-      A method named after the C++ stream helper of :meth:`TestService.Circle.area`.
+      A method named after the C++ call helper of :meth:`TestService.Circle.area`.
 
    .. method:: describe(): string
 
@@ -1589,7 +1577,7 @@ Service documentation string.
 
       .. rubric:: Inherited Members
 
-      * From :class:`TestService.Shape`: :meth:`area_stream <TestService.Shape.area_stream>`, :meth:`describe <TestService.Shape.describe>`, :attr:`name <TestService.Shape.name>`
+      * From :class:`TestService.Shape`: :meth:`area_call <TestService.Shape.area_call>`, :meth:`describe <TestService.Shape.describe>`, :attr:`name <TestService.Shape.name>`
 
 
 

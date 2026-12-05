@@ -120,13 +120,6 @@
 
    
 
-   .. function:: int32_t count_stream()
-
-      A procedure named after the C++ stream helper of Count.
-
-
-   
-
    .. function:: int32_t counter(std::string id = "", int32_t divisor = 1)
 
 
@@ -829,9 +822,9 @@
 
    
 
-   .. function:: int32_t level_stream()
+   .. function:: int32_t level_call()
 
-      A procedure named after the C++ stream helper of the getter of Level.
+      A procedure named after the C++ call helper of the getter of Level.
 
 
    
@@ -1333,7 +1326,7 @@
 
       .. rubric:: Inherited Members
 
-      * From :class:`Shape`: :func:`area_stream <Shape::area_stream>`, :func:`describe <Shape::describe>`, :func:`name <Shape::name>`, :func:`set_name <Shape::set_name>`
+      * From :class:`Shape`: :func:`area_call <Shape::area_call>`, :func:`describe <Shape::describe>`, :func:`name <Shape::name>`, :func:`set_name <Shape::set_name>`
 
    .. function:: double area()
 
@@ -1343,9 +1336,9 @@
 
    
 
-   .. function:: std::string describe_stream()
+   .. function:: std::string describe_call()
 
-      The description of the circle, named as the C++ stream helper of the method of
+      The description of the circle, named as the C++ call helper of the method of
       the base class, which is named apart from it.
 
 
@@ -1514,14 +1507,14 @@
 
    .. function:: static int32_t create(krpc::Connection& connection)
 
-      A static method whose C++ stream helper is named as the static method declared after it.
+      A static method whose C++ call helper is named as the static method declared after it.
 
 
    
 
-   .. function:: static int32_t create_stream(krpc::Connection& connection)
+   .. function:: static int32_t create_call(krpc::Connection& connection)
 
-      A static method named after the C++ stream helper of Create.
+      A static method named after the C++ call helper of Create.
 
 
    
@@ -1626,9 +1619,9 @@
 
    
 
-   .. function:: int32_t size_stream()
+   .. function:: int32_t size_call()
 
-      A method named after the C++ stream helper of the getter of Size.
+      A method named after the C++ call helper of the getter of Size.
 
 
    
@@ -1660,13 +1653,6 @@
    .. function:: int32_t total_call_template()
 
       A method named after the C++ call template helper of Total.
-
-
-   
-
-   .. function:: int32_t total_stream()
-
-      A method named after the C++ stream helper of Total.
 
 
    
@@ -1765,9 +1751,9 @@
 
    | Derived classes: :class:`Circle`, :class:`Triangle`
 
-   .. function:: double area_stream()
+   .. function:: double area_call()
 
-      A method named after the C++ stream helper of :func:`Circle::area`.
+      A method named after the C++ call helper of :func:`Circle::area`.
 
 
    
@@ -1944,7 +1930,7 @@
 
       .. rubric:: Inherited Members
 
-      * From :class:`Shape`: :func:`area_stream <Shape::area_stream>`, :func:`describe <Shape::describe>`, :func:`name <Shape::name>`, :func:`set_name <Shape::set_name>`
+      * From :class:`Shape`: :func:`area_call <Shape::area_call>`, :func:`describe <Shape::describe>`, :func:`name <Shape::name>`, :func:`set_name <Shape::set_name>`
 
 
 

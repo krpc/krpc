@@ -261,9 +261,9 @@ it gets a call as a value, such as to use in an expression. The clients do this 
   ``get_call`` or their equivalents. It takes any property or method, and works out the procedure
   at run time. Lua has only ``get_call``, as it has no streams. JavaScript's take a function
   returning the call, as C#'s lambda does.
-* C++ and C-nano cannot look up a method at run time. Their generated stubs instead have extra
-  functions for each procedure. C++ adds ones ending in ``_stream`` and ``_call``. C-nano has no
-  streams, so it adds only ``_call``.
+* C++ and C-nano cannot look up a method at run time. Their generated stubs instead have an extra
+  function for each procedure, ending in ``_call``. In C++ it returns a typed ``Call<T>``, whose
+  ``stream()`` adds the stream. C-nano has no streams, so its ``_call`` builds the message alone.
 
 For the ``MeanAltitude`` property of a ``Flight`` object:
 
@@ -280,7 +280,7 @@ For the ``MeanAltitude`` property of a ``Flight`` object:
      - ``connection.AddStream (() => flight.MeanAltitude)``
      - ``Connection.GetCall (() => flight.MeanAltitude)``
    * - C++
-     - ``flight.mean_altitude_stream()``
+     - ``flight.mean_altitude_call().stream()``
      - ``flight.mean_altitude_call()``
    * - C-nano
      - None
@@ -362,8 +362,8 @@ object holding the connection, with each static method minus that parameter. It 
 of ``conn.krpc.Expression`` in Python, and shortens an expression tree that passes the connection
 at every node. The ``Bound`` methods carry the RPC attribute of the static method, so a C# lambda
 or a Java ``addStream`` takes them as it takes a service's methods. A C++ ``Bound`` is a shorthand
-for the calls that build large expression trees. It has no ``_stream``, ``_call`` or
-``_call_template`` forms, which stay on the static method.
+for the calls that build large expression trees. It has no ``_call`` or ``_call_template`` forms,
+which stay on the static method.
 
 .. _client-design-class-hierarchies:
 
@@ -494,7 +494,7 @@ Each client signals the use of a deprecated member with the language's own mecha
 
 A stream, and the call a server side function makes, use a procedure too. Python, Lua and
 JavaScript warn when the client builds the call or its call template. In C++ and C-nano, the
-``_stream``, ``_call`` and ``_call_template`` functions carry the attribute. In C#, the lambda that
+``_call`` and ``_call_template`` functions carry the attribute. In C#, the lambda that
 names the procedure warns.
 
 A member of a deprecated service, class, enumeration or structure is deprecated. A member with no

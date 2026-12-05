@@ -67,7 +67,7 @@ TEST_F(test_connection, test_an_object_from_a_stream_outliving_its_connection_ke
   {
     auto connection = connect_client();
     krpc::services::TestService service(*connection);
-    auto stream = service.create_test_object_stream("jeb");
+    auto stream = service.create_test_object_call("jeb").stream();
     object = stream();
   }
   ASSERT_EQ("value=jeb", object->get_value());
@@ -105,7 +105,7 @@ TEST_F(test_connection, test_the_last_release_closes_the_connection) {
   auto released = track(*connection);
   krpc::services::TestService service(*connection);
   auto object = service.create_test_object("jeb");
-  auto stream = service.create_test_object_stream("jeb");
+  auto stream = service.create_test_object_call("jeb").stream();
   stream();
   connection.reset();
   ASSERT_FALSE(released.expired());
@@ -135,7 +135,7 @@ TEST_F(test_connection, test_a_stream_callback_holding_an_object_does_not_keep_t
   krpc::services::TestService service(*connection);
   auto object = service.create_test_object("jeb");
   {
-    auto stream = service.counter_stream("test_connection.stream_callback_object");
+    auto stream = service.counter_call("test_connection.stream_callback_object").stream();
     stream.add_callback([object](int) { (void)object; });
     stream();
   }
@@ -171,7 +171,7 @@ TEST_F(test_connection,
   {
     krpc::services::TestService service(*connection);
     auto stream = std::make_shared<krpc::Stream<int>>(
-        service.counter_stream("test_connection.callback_holds_stream"));
+        service.counter_call("test_connection.callback_holds_stream").stream());
     stream->add_callback([stream](int) { (void)stream; });
     (*stream)();
   }
@@ -188,8 +188,10 @@ TEST_F(test_connection, test_a_slow_callback_does_not_keep_the_connection) {
   auto connection = connect_client();
   auto released = track(*connection);
   auto calls = std::make_shared<std::atomic<int>>(0);
-  auto stream = std::make_unique<krpc::Stream<int>>(
-      krpc::services::TestService(*connection).counter_stream("test_connection.slow_callback"));
+  auto stream =
+      std::make_unique<krpc::Stream<int>>(krpc::services::TestService(*connection)
+                                              .counter_call("test_connection.slow_callback")
+                                              .stream());
   stream->add_callback([calls](int) {
     (*calls)++;
     std::this_thread::sleep_for(std::chrono::milliseconds(50));
@@ -211,8 +213,10 @@ TEST_F(test_connection, test_a_callback_that_removes_its_stream_does_not_keep_th
   std::promise<void> ran;
   std::atomic_flag once = ATOMIC_FLAG_INIT;
   {
-    auto stream = std::make_shared<krpc::Stream<int>>(
-        krpc::services::TestService(*connection).counter_stream("test_connection.removes_itself"));
+    auto stream =
+        std::make_shared<krpc::Stream<int>>(krpc::services::TestService(*connection)
+                                                .counter_call("test_connection.removes_itself")
+                                                .stream());
     stream->add_callback([stream, &ran, &once](int) {
       stream->remove();
       if (!once.test_and_set()) ran.set_value();
@@ -229,7 +233,7 @@ TEST_F(test_connection, test_a_callback_of_a_stream_the_server_ends_does_not_kee
   std::promise<void> ended;
   {
     auto stream = std::make_shared<krpc::Stream<int>>(
-        krpc::services::TestService(*connection).throw_invalid_operation_exception_stream());
+        krpc::services::TestService(*connection).throw_invalid_operation_exception_call().stream());
     stream->add_callback([stream](int) {});
     stream->add_end_callback([&ended](const std::exception_ptr&) { ended.set_value(); });
   }
@@ -249,7 +253,7 @@ TEST_F(test_connection, test_a_callback_does_not_keep_a_failed_connection) {
     auto object = service.create_test_object("jeb");
     connection->add_stream_update_callback([object] { (void)object; });
     auto stream = std::make_shared<krpc::Stream<int>>(
-        service.counter_stream("test_connection.failed_connection"));
+        service.counter_call("test_connection.failed_connection").stream());
     stream->add_callback([stream](int) { (void)stream; });
     stream->add_end_callback([&ended](const std::exception_ptr&) { ended.set_value(); });
   }
@@ -265,8 +269,8 @@ TEST_F(test_connection, test_a_callback_added_after_close_does_not_keep_the_conn
   auto released = track(*connection);
   krpc::services::TestService service(*connection);
   auto object = service.create_test_object("jeb");
-  auto stream =
-      std::make_shared<krpc::Stream<int>>(service.counter_stream("test_connection.after_close"));
+  auto stream = std::make_shared<krpc::Stream<int>>(
+      service.counter_call("test_connection.after_close").stream());
   connection->close();
   connection->add_stream_update_callback([object] { (void)object; });
   stream->add_callback([stream](int) { (void)stream; });
@@ -284,7 +288,7 @@ TEST_F(test_connection, test_the_last_release_on_the_dispatcher_thread) {
   auto object =
       std::make_shared<krpc::services::TestService::TestClass>(service.create_test_object("jeb"));
   auto stream = std::make_shared<krpc::Stream<int>>(
-      service.counter_stream("test_connection.release_on_dispatcher"));
+      service.counter_call("test_connection.release_on_dispatcher").stream());
   std::promise<void> ran;
   std::atomic_flag once = ATOMIC_FLAG_INIT;
   auto holder = std::make_shared<std::shared_ptr<krpc::Stream<int>>>(stream);
@@ -309,7 +313,7 @@ TEST_F(test_connection, test_the_last_release_races_with_updates) {
     auto connection = connect_client();
     auto released = track(*connection);
     krpc::services::TestService service(*connection);
-    auto stream = service.counter_stream("test_connection.release_race");
+    auto stream = service.counter_call("test_connection.release_race").stream();
     stream.add_callback([](int) {});
     stream();
     service = krpc::services::TestService(*connect_client());

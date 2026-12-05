@@ -11,6 +11,7 @@
 #include <tuple>
 #include <vector>
 
+#include <krpc/call.hpp>
 #include <krpc/decoder.hpp>
 #include <krpc/encoder.hpp>
 #include <krpc/error.hpp>
@@ -18,9 +19,8 @@
 #include <krpc/hash.hpp>
 #include <krpc/remote_object.hpp>
 #include <krpc/remote_service.hpp>
-#include <krpc/stream.hpp>
 
-// Generated code uses the deprecated declarations it makes, such as a stream of a deprecated
+// Generated code uses the deprecated declarations it makes, such as a call of a deprecated
 // structure. A use in a program still warns.
 #if defined(__GNUC__)
 #pragma GCC diagnostic push
@@ -100,19 +100,13 @@ class [[deprecated("Use TestService instead.")]] DeprecatedService : public ::kr
   [[deprecated("Use TestService instead.")]]
   void set_property(::std::string value);
 
-  [[deprecated("Use TestService instead.")]] ::krpc::Stream<::std::string> procedure_stream();
+  [[deprecated("Use TestService instead.")]] ::krpc::Call<::std::string> procedure_call();
 
-  [[deprecated("Use TestService instead.")]] ::krpc::Stream<::krpc::services::DeprecatedService::ServiceStruct> struct_procedure_stream();
+  [[deprecated("Use TestService instead.")]] ::krpc::Call<::krpc::services::DeprecatedService::ServiceStruct> struct_procedure_call();
 
-  [[deprecated("Use TestService instead.")]] ::krpc::Stream<::std::string> property_stream();
+  [[deprecated("Use TestService instead.")]] ::krpc::Call<::std::string> property_call();
 
-  [[deprecated("Use TestService instead.")]] ::krpc::schema::ProcedureCall procedure_call();
-
-  [[deprecated("Use TestService instead.")]] ::krpc::schema::ProcedureCall struct_procedure_call();
-
-  [[deprecated("Use TestService instead.")]] ::krpc::schema::ProcedureCall property_call();
-
-  [[deprecated("Use TestService instead.")]] ::krpc::schema::ProcedureCall set_property_call(::std::string value);
+  [[deprecated("Use TestService instead.")]] ::krpc::Call<void> set_property_call(::std::string value);
 
   [[deprecated("Use TestService instead.")]] static ::krpc::schema::ProcedureCall procedure_call_template();
 
@@ -143,9 +137,7 @@ class [[deprecated("Use TestService instead.")]] DeprecatedService : public ::kr
     [[deprecated("Use \"TestService.TestClass\" instead.")]]
     static ::std::string static_method(::krpc::Connection& connection);
 
-    [[deprecated("Use \"TestService.TestClass\" instead.")]] static ::krpc::Stream<::std::string> static_method_stream(::krpc::Connection& connection);
-
-    [[deprecated("Use \"TestService.TestClass\" instead.")]] static ::krpc::schema::ProcedureCall static_method_call(::krpc::Connection& connection);
+    [[deprecated("Use \"TestService.TestClass\" instead.")]] static ::krpc::Call<::std::string> static_method_call(::krpc::Connection& connection);
 
     [[deprecated("Use \"TestService.TestClass\" instead.")]] static ::krpc::schema::ProcedureCall static_method_call_template();
 
@@ -205,13 +197,9 @@ class [[deprecated("Use TestService instead.")]] DeprecatedService : public ::kr
     [[deprecated("Use TestService instead.")]]
     static ::std::string static_method(::krpc::Connection& connection);
 
-    [[deprecated("Use TestService instead.")]] ::krpc::Stream<::std::string> method_stream();
+    [[deprecated("Use TestService instead.")]] ::krpc::Call<::std::string> method_call();
 
-    [[deprecated("Use TestService instead.")]] static ::krpc::Stream<::std::string> static_method_stream(::krpc::Connection& connection);
-
-    [[deprecated("Use TestService instead.")]] ::krpc::schema::ProcedureCall method_call();
-
-    [[deprecated("Use TestService instead.")]] static ::krpc::schema::ProcedureCall static_method_call(::krpc::Connection& connection);
+    [[deprecated("Use TestService instead.")]] static ::krpc::Call<::std::string> static_method_call(::krpc::Connection& connection);
 
     [[deprecated("Use TestService instead.")]] static ::krpc::schema::ProcedureCall method_call_template();
 
@@ -385,35 +373,23 @@ inline void DeprecatedService::set_property(::std::string value) {
   this->_connection.invoke("DeprecatedService", "set_Property", _args, ::krpc::Connection::Returns::value);
 }
 
-inline ::krpc::Stream<::std::string> DeprecatedService::procedure_stream() {
-  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("DeprecatedService", "Procedure"));
+inline ::krpc::Call<::std::string> DeprecatedService::procedure_call() {
+  return ::krpc::Call<::std::string>(this->_connection, ::krpc::Connection::build_call("DeprecatedService", "Procedure"));
 }
 
-inline ::krpc::Stream<::krpc::services::DeprecatedService::ServiceStruct> DeprecatedService::struct_procedure_stream() {
-  return ::krpc::Stream<::krpc::services::DeprecatedService::ServiceStruct>(this->_connection, this->_connection.build_call("DeprecatedService", "StructProcedure"));
+inline ::krpc::Call<::krpc::services::DeprecatedService::ServiceStruct> DeprecatedService::struct_procedure_call() {
+  return ::krpc::Call<::krpc::services::DeprecatedService::ServiceStruct>(this->_connection, ::krpc::Connection::build_call("DeprecatedService", "StructProcedure"));
 }
 
-inline ::krpc::Stream<::std::string> DeprecatedService::property_stream() {
-  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("DeprecatedService", "get_Property"));
+inline ::krpc::Call<::std::string> DeprecatedService::property_call() {
+  return ::krpc::Call<::std::string>(this->_connection, ::krpc::Connection::build_call("DeprecatedService", "get_Property"));
 }
 
-inline ::krpc::schema::ProcedureCall DeprecatedService::procedure_call() {
-  return this->_connection.build_call("DeprecatedService", "Procedure");
-}
-
-inline ::krpc::schema::ProcedureCall DeprecatedService::struct_procedure_call() {
-  return this->_connection.build_call("DeprecatedService", "StructProcedure");
-}
-
-inline ::krpc::schema::ProcedureCall DeprecatedService::property_call() {
-  return this->_connection.build_call("DeprecatedService", "get_Property");
-}
-
-inline ::krpc::schema::ProcedureCall DeprecatedService::set_property_call(::std::string value) {
+inline ::krpc::Call<void> DeprecatedService::set_property_call(::std::string value) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(value));
-  return this->_connection.build_call("DeprecatedService", "set_Property", _args);
+  return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("DeprecatedService", "set_Property", _args));
 }
 
 inline ::krpc::schema::ProcedureCall DeprecatedService::procedure_call_template() {
@@ -457,12 +433,8 @@ inline ::std::string DeprecatedService::ReasonedClass::static_method(::krpc::Con
   return _result;
 }
 
-inline ::krpc::Stream<::std::string> DeprecatedService::ReasonedClass::static_method_stream(::krpc::Connection& _connection) {
-  return ::krpc::Stream<::std::string>(_connection, _connection.build_call("DeprecatedService", "ReasonedClass_static_StaticMethod"));
-}
-
-inline ::krpc::schema::ProcedureCall DeprecatedService::ReasonedClass::static_method_call(::krpc::Connection& _connection) {
-  return _connection.build_call("DeprecatedService", "ReasonedClass_static_StaticMethod");
+inline ::krpc::Call<::std::string> DeprecatedService::ReasonedClass::static_method_call(::krpc::Connection& _connection) {
+  return ::krpc::Call<::std::string>(_connection, ::krpc::Connection::build_call("DeprecatedService", "ReasonedClass_static_StaticMethod"));
 }
 
 inline ::krpc::schema::ProcedureCall DeprecatedService::ReasonedClass::static_method_call_template() {
@@ -515,26 +487,15 @@ inline ::std::string DeprecatedService::ServiceClass::static_method(::krpc::Conn
   return _result;
 }
 
-inline ::krpc::Stream<::std::string> DeprecatedService::ServiceClass::method_stream() {
+inline ::krpc::Call<::std::string> DeprecatedService::ServiceClass::method_call() {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(*this));
-  return ::krpc::Stream<::std::string>(this->_connection, this->_connection.build_call("DeprecatedService", "ServiceClass_Method", _args));
+  return ::krpc::Call<::std::string>(this->_connection, ::krpc::Connection::build_call("DeprecatedService", "ServiceClass_Method", _args));
 }
 
-inline ::krpc::Stream<::std::string> DeprecatedService::ServiceClass::static_method_stream(::krpc::Connection& _connection) {
-  return ::krpc::Stream<::std::string>(_connection, _connection.build_call("DeprecatedService", "ServiceClass_static_StaticMethod"));
-}
-
-inline ::krpc::schema::ProcedureCall DeprecatedService::ServiceClass::method_call() {
-  ::std::vector<::krpc::encoder::Value> _args;
-  _args.reserve(1);
-  _args.push_back(::krpc::encoder::encode_arg(*this));
-  return this->_connection.build_call("DeprecatedService", "ServiceClass_Method", _args);
-}
-
-inline ::krpc::schema::ProcedureCall DeprecatedService::ServiceClass::static_method_call(::krpc::Connection& _connection) {
-  return _connection.build_call("DeprecatedService", "ServiceClass_static_StaticMethod");
+inline ::krpc::Call<::std::string> DeprecatedService::ServiceClass::static_method_call(::krpc::Connection& _connection) {
+  return ::krpc::Call<::std::string>(_connection, ::krpc::Connection::build_call("DeprecatedService", "ServiceClass_static_StaticMethod"));
 }
 
 inline ::krpc::schema::ProcedureCall DeprecatedService::ServiceClass::method_call_template() {

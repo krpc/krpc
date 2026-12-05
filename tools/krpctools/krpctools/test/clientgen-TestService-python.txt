@@ -288,9 +288,9 @@ class Shape(_DeclaredObject, metaclass=_DeclaredClass):
     def name(self, value: _builtins.str) -> None:
         raise _declaration("TestService", "Shape")
 
-    def area_stream(self) -> _builtins.float:
+    def area_call(self) -> _builtins.float:
         """
-        A method named after the C++ stream helper of :meth:`krpc.services.testservice.Circle.area`.
+        A method named after the C++ call helper of :meth:`krpc.services.testservice.Circle.area`.
         """
         raise _declaration("TestService", "Shape")
 
@@ -336,9 +336,9 @@ class Circle(Shape):
         """
         raise _declaration("TestService", "Circle")
 
-    def describe_stream(self) -> _builtins.str:
+    def describe_call(self) -> _builtins.str:
         """
-        The description of the circle, named as the C++ stream helper of the method of
+        The description of the circle, named as the C++ call helper of the method of
         the base class, which is named apart from it.
         """
         raise _declaration("TestService", "Circle")
@@ -608,9 +608,9 @@ class Names(_DeclaredObject, metaclass=_DeclaredClass):
         """
         raise _declaration("TestService", "Names")
 
-    def size_stream(self) -> _builtins.int:
+    def size_call(self) -> _builtins.int:
         """
-        A method named after the C++ stream helper of the getter of Size.
+        A method named after the C++ call helper of the getter of Size.
         """
         raise _declaration("TestService", "Names")
 
@@ -638,12 +638,6 @@ class Names(_DeclaredObject, metaclass=_DeclaredClass):
         """
         raise _declaration("TestService", "Names")
 
-    def total_stream(self) -> _builtins.int:
-        """
-        A method named after the C++ stream helper of Total.
-        """
-        raise _declaration("TestService", "Names")
-
     def with_defaults(self, x: _builtins.float = _builtins.float("nan"), y: _builtins.int = _limits.SINT32_MAX) -> _builtins.float:
         """
         A method declared after methods named after Python builtins, with defaults that
@@ -662,14 +656,14 @@ class Names(_DeclaredObject, metaclass=_DeclaredClass):
     @_builtins.staticmethod
     def create() -> _builtins.int:
         """
-        A static method whose C++ stream helper is named as the static method declared after it.
+        A static method whose C++ call helper is named as the static method declared after it.
         """
         raise _declaration("TestService", "Names")
 
     @_builtins.staticmethod
-    def create_stream() -> _builtins.int:
+    def create_call() -> _builtins.int:
         """
-        A static method named after the C++ stream helper of Create.
+        A static method named after the C++ call helper of Create.
         """
         raise _declaration("TestService", "Names")
 
@@ -1164,12 +1158,6 @@ class TestService(metaclass=_DeclaredClass):
         """
         raise _declaration("TestService", None)
 
-    def count_stream(self) -> _builtins.int:
-        """
-        A procedure named after the C++ stream helper of Count.
-        """
-        raise _declaration("TestService", None)
-
     def counter(self, id: _builtins.str = '', divisor: _builtins.int = 1) -> _builtins.int:
         raise _declaration("TestService", None)
 
@@ -1457,9 +1445,9 @@ class TestService(metaclass=_DeclaredClass):
         """
         raise _declaration("TestService", None)
 
-    def level_stream(self) -> _builtins.int:
+    def level_call(self) -> _builtins.int:
         """
-        A procedure named after the C++ stream helper of the getter of Level.
+        A procedure named after the C++ call helper of the getter of Level.
         """
         raise _declaration("TestService", None)
 

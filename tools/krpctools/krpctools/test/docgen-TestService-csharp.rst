@@ -115,13 +115,6 @@
 
       :Game Scenes: All
 
-   .. function:: int CountStream()
-
-      A procedure named after the C++ stream helper of Count.
-
-
-      :Game Scenes: All
-
    .. function:: int Counter(string id = "", int divisor = 1)
 
 
@@ -822,9 +815,9 @@
 
       :Game Scenes: All
 
-   .. function:: int LevelStream()
+   .. function:: int LevelCall()
 
-      A procedure named after the C++ stream helper of the getter of Level.
+      A procedure named after the C++ call helper of the getter of Level.
 
 
       :Game Scenes: All
@@ -1324,7 +1317,7 @@
 
       .. rubric:: Inherited Members
 
-      * From :type:`Shape`: :meth:`AreaStream <Shape.AreaStream>`, :meth:`Describe <Shape.Describe>`, :prop:`Name <Shape.Name>`
+      * From :type:`Shape`: :meth:`AreaCall <Shape.AreaCall>`, :meth:`Describe <Shape.Describe>`, :prop:`Name <Shape.Name>`
 
    .. function:: double Area()
 
@@ -1334,9 +1327,9 @@
 
       :Game Scenes: All
 
-   .. function:: string DescribeStream()
+   .. function:: string DescribeCall()
 
-      The description of the circle, named as the C++ stream helper of the method of
+      The description of the circle, named as the C++ call helper of the method of
       the base class, which is named apart from it.
 
 
@@ -1503,14 +1496,14 @@
 
    .. function:: static int Create(IConnection connection)
 
-      A static method whose C++ stream helper is named as the static method declared after it.
+      A static method whose C++ call helper is named as the static method declared after it.
 
 
       :Game Scenes: All
 
-   .. function:: static int CreateStream(IConnection connection)
+   .. function:: static int CreateCall(IConnection connection)
 
-      A static method named after the C++ stream helper of Create.
+      A static method named after the C++ call helper of Create.
 
 
       :Game Scenes: All
@@ -1613,9 +1606,9 @@
 
       :Game Scenes: All
 
-   .. function:: int SizeStream()
+   .. function:: int SizeCall()
 
-      A method named after the C++ stream helper of the getter of Size.
+      A method named after the C++ call helper of the getter of Size.
 
 
       :Game Scenes: All
@@ -1647,13 +1640,6 @@
    .. function:: int TotalCallTemplate()
 
       A method named after the C++ call template helper of Total.
-
-
-      :Game Scenes: All
-
-   .. function:: int TotalStream()
-
-      A method named after the C++ stream helper of Total.
 
 
       :Game Scenes: All
@@ -1751,9 +1737,9 @@
 
    | Derived classes: :type:`Circle`, :type:`Triangle`
 
-   .. function:: double AreaStream()
+   .. function:: double AreaCall()
 
-      A method named after the C++ stream helper of :meth:`Circle.Area`.
+      A method named after the C++ call helper of :meth:`Circle.Area`.
 
 
       :Game Scenes: All
@@ -1927,7 +1913,7 @@
 
       .. rubric:: Inherited Members
 
-      * From :type:`Shape`: :meth:`AreaStream <Shape.AreaStream>`, :meth:`Describe <Shape.Describe>`, :prop:`Name <Shape.Name>`
+      * From :type:`Shape`: :meth:`AreaCall <Shape.AreaCall>`, :meth:`Describe <Shape.Describe>`, :prop:`Name <Shape.Name>`
 
 
 

@@ -88,12 +88,6 @@
 
    
 
-   .. method:: int countStream()
-
-      A procedure named after the C++ stream helper of Count.
-
-   
-
    .. method:: int counter(String id, int divisor)
 
 
@@ -604,9 +598,9 @@
 
    
 
-   .. method:: int levelStream()
+   .. method:: int levelCall()
 
-      A procedure named after the C++ stream helper of the getter of Level.
+      A procedure named after the C++ call helper of the getter of Level.
 
    
 
@@ -997,7 +991,7 @@
 
       .. rubric:: Inherited Members
 
-      * From :type:`Shape`: :meth:`areaStream <Shape.areaStream()>`, :meth:`describe <Shape.describe()>`, :meth:`getName <Shape.getName()>`, :meth:`setName <Shape.setName(String)>`
+      * From :type:`Shape`: :meth:`areaCall <Shape.areaCall()>`, :meth:`describe <Shape.describe()>`, :meth:`getName <Shape.getName()>`, :meth:`setName <Shape.setName(String)>`
 
    .. method:: double area()
 
@@ -1006,9 +1000,9 @@
 
    
 
-   .. method:: String describeStream()
+   .. method:: String describeCall()
 
-      The description of the circle, named as the C++ stream helper of the method of
+      The description of the circle, named as the C++ call helper of the method of
       the base class, which is named apart from it.
 
    
@@ -1169,13 +1163,13 @@
 
    .. method:: static int create(Connection connection)
 
-      A static method whose C++ stream helper is named as the static method declared after it.
+      A static method whose C++ call helper is named as the static method declared after it.
 
    
 
-   .. method:: static int createStream(Connection connection)
+   .. method:: static int createCall(Connection connection)
 
-      A static method named after the C++ stream helper of Create.
+      A static method named after the C++ call helper of Create.
 
    
 
@@ -1268,9 +1262,9 @@
 
    
 
-   .. method:: int sizeStream()
+   .. method:: int sizeCall()
 
-      A method named after the C++ stream helper of the getter of Size.
+      A method named after the C++ call helper of the getter of Size.
 
    
 
@@ -1296,12 +1290,6 @@
    .. method:: int totalCallTemplate()
 
       A method named after the C++ call template helper of Total.
-
-   
-
-   .. method:: int totalStream()
-
-      A method named after the C++ stream helper of Total.
 
    
 
@@ -1397,9 +1385,9 @@
 
    | Derived classes: :type:`Circle`, :type:`Triangle`
 
-   .. method:: double areaStream()
+   .. method:: double areaCall()
 
-      A method named after the C++ stream helper of :meth:`Circle.area()`.
+      A method named after the C++ call helper of :meth:`Circle.area()`.
 
    
 
@@ -1553,7 +1541,7 @@
 
       .. rubric:: Inherited Members
 
-      * From :type:`Shape`: :meth:`areaStream <Shape.areaStream()>`, :meth:`describe <Shape.describe()>`, :meth:`getName <Shape.getName()>`, :meth:`setName <Shape.setName(String)>`
+      * From :type:`Shape`: :meth:`areaCall <Shape.areaCall()>`, :meth:`describe <Shape.describe()>`, :meth:`getName <Shape.getName()>`, :meth:`setName <Shape.setName(String)>`
 
 
 

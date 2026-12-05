@@ -120,7 +120,7 @@ class TestClientGenDispatch(unittest.TestCase):
         )
         self.assertIn(
             "return result_stream(::krpc::services::TestService(connection)"
-            ".counter_stream(a0, a1),",
+            ".counter_call(a0, a1).stream(),",
             content,
         )
         self.assertIn(
@@ -185,7 +185,7 @@ class TestClientGenDispatch(unittest.TestCase):
         self.assertIn("Values::resultEvent", content)
         content = generate("cpp", CppDispatchGenerator, "TestService")
         self.assertIn("EventHandle::result(", content)
-        self.assertNotIn("on_timer_stream(", content)
+        self.assertNotIn("on_timer_call(", content)
         content = generate("cnano", CnanoDispatchGenerator, "TestService")
         self.assertNotIn('"OnTimer"', content)
 

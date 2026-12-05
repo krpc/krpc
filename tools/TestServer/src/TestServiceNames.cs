@@ -377,15 +377,6 @@ namespace TestServer.Names
         }
 
         /// <summary>
-        /// A method named after the C++ stream helper of Total.
-        /// </summary>
-        [KRPCMethod]
-        public int TotalStream ()
-        {
-            return 0;
-        }
-
-        /// <summary>
         /// A method named after the C++ call helper of Total.
         /// </summary>
         [KRPCMethod]
@@ -404,7 +395,7 @@ namespace TestServer.Names
         }
 
         /// <summary>
-        /// A static method whose C++ stream helper is named as the static method declared after it.
+        /// A static method whose C++ call helper is named as the static method declared after it.
         /// </summary>
         [KRPCMethod]
         public static int Create ()
@@ -413,10 +404,10 @@ namespace TestServer.Names
         }
 
         /// <summary>
-        /// A static method named after the C++ stream helper of Create.
+        /// A static method named after the C++ call helper of Create.
         /// </summary>
         [KRPCMethod]
-        public static int CreateStream ()
+        public static int CreateCall ()
         {
             return 0;
         }
@@ -428,10 +419,10 @@ namespace TestServer.Names
         public int Size { get; set; }
 
         /// <summary>
-        /// A method named after the C++ stream helper of the getter of Size.
+        /// A method named after the C++ call helper of the getter of Size.
         /// </summary>
         [KRPCMethod]
-        public int SizeStream ()
+        public int SizeCall ()
         {
             return 0;
         }
