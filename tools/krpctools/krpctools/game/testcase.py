@@ -29,14 +29,14 @@ class TestCase(AssertionsMixin):
 
     def __init_subclass__(cls, **kwargs):
         # Ensure the game before a subclass's setUpClass, which most tests override without
-        # calling super()
+        # calling super(). A setUpClass inherited from a mixin, which is no TestCase, is
+        # wrapped in the first TestCase that inherits it.
         super().__init_subclass__(**kwargs)
         if not cls.game_required:
             return
-        setup = cls.__dict__.get("setUpClass")
-        if setup is None or getattr(setup.__func__, "_ensures_game", False):
+        raw = cls.setUpClass.__func__
+        if getattr(raw, "_ensures_game", False):
             return
-        raw = setup.__func__
 
         @classmethod
         def setUpClass(cls, _raw=raw):
@@ -64,6 +64,8 @@ class TestCase(AssertionsMixin):
     def setUpClass(cls):
         if cls.game_required:
             cls.ensure_game()
+
+    setUpClass.__func__._ensures_game = True  # pyright: ignore[reportFunctionMemberAccess]
 
     @classmethod
     def wait(cls, timeout=0.1):

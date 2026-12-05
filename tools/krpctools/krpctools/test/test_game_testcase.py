@@ -75,5 +75,56 @@ class TestTestCase(TestCase):
             )
 
 
+class TestEnsureGame(unittest.TestCase):
+    def setUp(self):
+        self.calls = []
+        calls = self.calls
+
+        class Recorder(TestCase):
+            @classmethod
+            def ensure_game(cls):
+                calls.append("ensure")
+
+        self.recorder = Recorder
+
+    def test_inherited_base_setup(self):
+        class Test(self.recorder):
+            pass
+
+        Test.setUpClass()
+        self.assertEqual(["ensure"], self.calls)
+
+    def test_own_setup(self):
+        calls = self.calls
+
+        class Test(self.recorder):
+            @classmethod
+            def setUpClass(cls):
+                calls.append("setup")
+
+        Test.setUpClass()
+        self.assertEqual(["ensure", "setup"], self.calls)
+
+    def test_setup_inherited_from_a_mixin(self):
+        calls = self.calls
+
+        class Mixin:
+            @classmethod
+            def setUpClass(cls):
+                calls.append("setup")
+
+        class Test(Mixin, self.recorder):
+            pass
+
+        class Subclass(Test):
+            pass
+
+        Test.setUpClass()
+        self.assertEqual(["ensure", "setup"], self.calls)
+        self.calls.clear()
+        Subclass.setUpClass()
+        self.assertEqual(["ensure", "setup"], self.calls)
+
+
 if __name__ == "__main__":
     unittest.main()

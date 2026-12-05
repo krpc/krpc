@@ -14,8 +14,6 @@ class PartsTagTest(Mixin):
 
     @classmethod
     def setUpClass(cls):
-        # Inherited by the test classes, so not wrapped by TestCase to ensure the game
-        cls.ensure_game()
         cls.parts = cls.launch(cls.craft).parts
         cls.pod = cls.parts.root
 
