@@ -895,18 +895,22 @@ Client API Reference
 
       Creates a stream for the remote procedure *func* called with arguments *args* and *kwargs*,
       and returns a :class:`krpc.stream.Stream`. Each call creates a new stream. Stream a property
-      by passing ``getattr`` as *func*, then the object and the property's name. Stream a
-      property setter by passing ``setattr``, then the object, the property's name and the value.
+      with a lambda that reads it, such as ``lambda: flight.mean_altitude``. Stream a property
+      setter with a ``def`` whose body is one assignment to the property, then the value if the
+      ``def`` takes it as its parameter. A lambda of one method call, whose arguments are names,
+      constants and values the client holds, such as an enumeration value, streams that call too. ``getattr`` and ``setattr`` also name a property,
+      followed by the object, the property's name and, for ``setattr``, the value.
 
       *func* can also be a server side function, which the stream evaluates on each update. It
-      is a ``KRPC.Expression`` object, or a Python function or lambda that is compiled with
-      :meth:`compile` on every call. A server side function takes no arguments.
+      is a ``KRPC.Expression`` object, or any other Python function or lambda, which is compiled
+      with :meth:`compile` on every call. A server side function takes no arguments.
 
       A call or function with no value runs on each update for its effects, and the stream's
       value is ``None``.
 
       Raises ``ValueError`` for arguments passed with a server side function, and for a compiled
-      function with parameters. Raises ``TypeError`` for any other value.
+      function with parameters. Raises ``TypeError`` for arguments a call does not take, and for
+      any other value.
 
    .. method:: stream(func, *args, **kwargs)
 
@@ -966,8 +970,11 @@ Client API Reference
 
       Converts a call to the remote procedure *func* with arguments *args* and *kwargs* into a
       ``KRPC.ProcedureCall`` message, for use in a server side function built with the
-      expression API. See :ref:`server-side-functions-api`. Pass ``getattr`` or ``setattr`` as
-      *func* for a property, as with :meth:`add_stream`.
+      expression API. See :ref:`server-side-functions-api`. Takes the forms of
+      :meth:`add_stream` that are one call: a lambda of one remote call, a ``def`` of one
+      assignment to a property then its value, or ``getattr`` or ``setattr``. Raises
+      ``ValueError`` for a function that is not one call, and ``TypeError`` for arguments the
+      call does not take.
 
    .. method:: get_call_template(func, *args)
 

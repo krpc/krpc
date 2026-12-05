@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any, TypeGuard, TypeVar, cast
 import krpc.schema.KRPC_pb2 as KRPC
 import krpc.stream
 from krpc import limits
+from krpc.callforms import call_form
 from krpc.declarations import (
     DeclaredClass,
     connection_lookup,
@@ -223,14 +224,20 @@ class Connection:
         self, func: Callable[..., object] | Expression, *args: object, **kwargs: object
     ) -> Stream:
         """Add a stream to the server. Given a remote procedure and its arguments,
-        the stream repeats that call. Given a server side function, a
-        KRPC.Expression object, the stream evaluates it on each update. The
-        function may also be a Python function or lambda taking no arguments,
-        compiled with compile on every call. A call or function with no value
-        runs on each update for its effects, and the stream's value is None.
-        Raises ValueError for arguments to a function, and for a compiled
-        function that takes parameters. Raises StreamError for a procedure that
-        returns an event. Raises TypeError for any other value."""
+        the stream repeats that call. A lambda of one remote call, such as
+        lambda: flight.mean_altitude, and a def whose body is one assignment to a
+        property, given the value, are that call too. Given a server side
+        function, a KRPC.Expression object, the stream evaluates it on each
+        update. The function may also be any other Python function or lambda
+        taking no arguments, compiled with compile on every call. A call or
+        function with no value runs on each update for its effects, and the
+        stream's value is None. Raises ValueError for arguments to a function
+        that is not one call, and for a compiled function that takes parameters.
+        Raises StreamError for a procedure that returns an event. Raises
+        TypeError for arguments a call does not take, and for any other value."""
+        form = call_form(func, args, kwargs)
+        if form is not None:
+            func, args, kwargs = form
         if self._is_remote_procedure(func):
             return_type = self._get_return_type(func, *args, **kwargs)
             if isinstance(return_type, EventType):
@@ -241,7 +248,11 @@ class Connection:
             return krpc.stream.Stream.from_call(self, return_type, call)
         self._check_function(func, "a remote procedure, ")
         if args or kwargs:
-            raise ValueError("A server side function is streamed without arguments")
+            raise ValueError(
+                "A server side function is streamed without arguments. Only a def "
+                "whose body is one assignment to a property of a captured object "
+                "takes a value"
+            )
         # Checked before the return type is looked up, which can make remote calls
         if not callable(func):
             self._check_no_parameters(func)
@@ -496,9 +507,21 @@ class Connection:
         *args: object,
         **kwargs: object,
     ) -> KRPC.ProcedureCall:
-        """Convert a remote procedure call to a KRPC.ProcedureCall message. Pass
-        getattr or setattr as the procedure for a property, then the object, the
-        property's name and, for setattr, the value."""
+        """Convert a remote procedure call to a KRPC.ProcedureCall message. Takes a
+        lambda of one remote call, such as lambda: flight.mean_altitude, or a def
+        whose body is one assignment to a property, then the value. Also takes a
+        remote procedure and its arguments, or getattr or setattr then the
+        object, the property's name and, for setattr, the value. Raises
+        ValueError for a function that is not one call, and TypeError for
+        arguments the call does not take."""
+        if not Connection._is_remote_procedure(func):
+            form = call_form(func, args, kwargs)
+            if form is None:
+                raise ValueError(
+                    "get_call takes a lambda of one remote call, a def whose body "
+                    "is one assignment to a property, or a remote procedure"
+                )
+            func, args, kwargs = form
         if func == getattr:
             name = cast(str, args[1])
             builder = getattr(args[0], "_build_call__" + name)

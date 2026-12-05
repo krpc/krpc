@@ -41,6 +41,7 @@ from krpc.expressionutils import (
     build_ptype,
     common_numeric_code,
     common_ptype,
+    is_service_object,
     join_ptype,
     plain_ptype,
     promote,
@@ -456,6 +457,139 @@ def _assigned_names(*nodes: ast.AST) -> set[str]:
     return names
 
 
+# The value free_name_value gives a name that is not captured, global or builtin
+UNRESOLVED = object()
+
+
+def free_name_value(func: Callable[..., object], name: str) -> object:
+    """The value of a name a function reads but does not assign: a captured
+    variable, a global or a builtin, or UNRESOLVED. Raises ValueError for a
+    captured variable not yet assigned."""
+    freevars = func.__code__.co_freevars
+    if name in freevars and func.__closure__ is not None:
+        return func.__closure__[freevars.index(name)].cell_contents
+    if name in func.__globals__:
+        return func.__globals__[name]
+    # The builtins of a module other than __main__ are a dictionary
+    builtins: object = func.__globals__.get("__builtins__", {})
+    if not isinstance(builtins, dict):
+        builtins = vars(builtins)
+    return cast(dict[str, object], builtins).get(name, UNRESOLVED)
+
+
+def parse_function(func: Callable[..., object]) -> ast.Lambda | ast.FunctionDef:
+    """The syntax tree of a lambda or a def, from its source. Raises CompilationError
+    for any other callable, and for a function whose source cannot be read."""
+    if not inspect.isfunction(func):
+        raise CompilationError(
+            "Cannot compile %s; only a lambda or a def can be compiled"
+            % type(func).__name__
+        )
+    if func.__name__ == "<lambda>":
+        return _parse_lambda(func)
+    try:
+        lines, first_line = inspect.getsourcelines(func)
+    except (OSError, TypeError) as exc:
+        raise CompilationError(
+            "Cannot get the source code of the function to compile"
+        ) from exc
+    try:
+        tree = ast.parse(textwrap.dedent("".join(lines)))
+    except SyntaxError as exc:
+        raise CompilationError(
+            "Cannot parse the source code of the function to compile"
+        ) from exc
+    # Line numbers in errors count from the start of the file
+    ast.increment_lineno(tree, max(first_line, 1) - 1)
+    functions = [
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.FunctionDef) and n.name == func.__name__
+    ]
+    if len(functions) != 1:
+        raise CompilationError(
+            "Cannot identify the definition of the function to compile"
+        )
+    return functions[0]
+
+
+def _parse_lambda(func: Callable[..., object]) -> ast.Lambda:
+    """The lambda node of the function to compile. A lambda can sit anywhere
+    in a statement spanning several lines, so we parse the whole source
+    file. The lambda is the one at the source positions its code object
+    records."""
+    code = func.__code__
+    try:
+        lines, _ = inspect.findsource(code)
+        tree = ast.parse("".join(lines))
+    except (OSError, TypeError) as exc:
+        raise CompilationError(
+            "Cannot get the source code of the function to compile"
+        ) from exc
+    except SyntaxError as exc:
+        raise CompilationError(
+            "Cannot parse the source code of the function to compile"
+        ) from exc
+    arity = code.co_argcount
+    candidates = [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Lambda)
+        and node.lineno == code.co_firstlineno
+        and len(node.args.args) + len(node.args.posonlyargs) == arity
+    ]
+    start, end = _code_span(code)
+    if end is not None:
+        # The body ends where the last of its instructions ends. A lambda
+        # nested at the end of another ends there too, so the start of the
+        # body decides between them
+        candidates = [
+            node
+            for node in candidates
+            if (node.body.end_lineno, node.body.end_col_offset) == end
+        ]
+        if len(candidates) > 1:
+            candidates = [
+                node
+                for node in candidates
+                if (node.body.lineno, node.body.col_offset) == start
+            ]
+    if len(candidates) != 1:
+        raise CompilationError(
+            "Cannot identify the source code of the lambda to compile"
+        )
+    return candidates[0]
+
+
+def _code_span(
+    code: CodeType,
+) -> tuple[tuple[int, int] | None, tuple[int, int] | None]:
+    """The source positions at which the instructions of a code object start
+    and end, as (line, column) pairs. None when the interpreter does not
+    record columns."""
+    # co_positions is new in Python 3.11
+    positions = cast(
+        "Callable[[], Iterable[tuple[int | None, int | None, int | None, int | None]]] | None",
+        getattr(code, "co_positions", None),
+    )
+    if positions is None:
+        return None, None
+    # An instruction of no width, such as the one starting the function,
+    # marks no source
+    spans = [
+        ((line, column), (end_line, end_column))
+        for line, end_line, column, end_column in positions()
+        if line is not None
+        and end_line is not None
+        and column is not None
+        and end_column is not None
+        and (line, column) != (end_line, end_column)
+    ]
+    if not spans:
+        return None, None
+    return min(span[0] for span in spans), max(span[1] for span in spans)
+
+
 class _Compiler:
     def __init__(
         self,
@@ -533,7 +667,7 @@ class _Compiler:
     def _compile_function(
         self, streamed: bool
     ) -> tuple[Expression, KRPC.Type | None, Parameters]:
-        node = self._parse()
+        node = parse_function(self._func)
         self._node = node
         nested = local_function_nonlocal(node)
         if nested is not None:
@@ -640,116 +774,6 @@ class _Compiler:
                 % (node.arg, _type_name(ptype)),
             )
 
-    def _parse(self) -> ast.Lambda | ast.FunctionDef:
-        func = self._func
-        if not inspect.isfunction(func):
-            raise CompilationError(
-                "Cannot compile %s; only a lambda or a def can be compiled"
-                % type(func).__name__
-            )
-        if func.__name__ == "<lambda>":
-            return self._parse_lambda()
-        try:
-            lines, first_line = inspect.getsourcelines(func)
-        except (OSError, TypeError) as exc:
-            raise CompilationError(
-                "Cannot get the source code of the function to compile"
-            ) from exc
-        try:
-            tree = ast.parse(textwrap.dedent("".join(lines)))
-        except SyntaxError as exc:
-            raise CompilationError(
-                "Cannot parse the source code of the function to compile"
-            ) from exc
-        # Line numbers in errors count from the start of the file
-        ast.increment_lineno(tree, max(first_line, 1) - 1)
-        functions = [
-            n
-            for n in ast.walk(tree)
-            if isinstance(n, ast.FunctionDef) and n.name == func.__name__
-        ]
-        if len(functions) != 1:
-            raise CompilationError(
-                "Cannot identify the definition of the function to compile"
-            )
-        return functions[0]
-
-    def _parse_lambda(self) -> ast.Lambda:
-        """The lambda node of the function to compile. A lambda can sit anywhere
-        in a statement spanning several lines, so we parse the whole source
-        file. The lambda is the one at the source positions its code object
-        records."""
-        code = self._func.__code__
-        try:
-            lines, _ = inspect.findsource(code)
-            tree = ast.parse("".join(lines))
-        except (OSError, TypeError) as exc:
-            raise CompilationError(
-                "Cannot get the source code of the function to compile"
-            ) from exc
-        except SyntaxError as exc:
-            raise CompilationError(
-                "Cannot parse the source code of the function to compile"
-            ) from exc
-        arity = code.co_argcount
-        candidates = [
-            node
-            for node in ast.walk(tree)
-            if isinstance(node, ast.Lambda)
-            and node.lineno == code.co_firstlineno
-            and len(node.args.args) + len(node.args.posonlyargs) == arity
-        ]
-        start, end = self._code_span(code)
-        if end is not None:
-            # The body ends where the last of its instructions ends. A lambda
-            # nested at the end of another ends there too, so the start of the
-            # body decides between them
-            candidates = [
-                node
-                for node in candidates
-                if (node.body.end_lineno, node.body.end_col_offset) == end
-            ]
-            if len(candidates) > 1:
-                candidates = [
-                    node
-                    for node in candidates
-                    if (node.body.lineno, node.body.col_offset) == start
-                ]
-        if len(candidates) != 1:
-            raise CompilationError(
-                "Cannot identify the source code of the lambda to compile"
-            )
-        return candidates[0]
-
-    @staticmethod
-    def _code_span(
-        code: CodeType,
-    ) -> tuple[tuple[int, int] | None, tuple[int, int] | None]:
-        """The source positions at which the instructions of a code object start
-        and end, as (line, column) pairs. None when the interpreter does not
-        record columns."""
-        # co_positions is new in Python 3.11
-        positions = cast(
-            "Callable[[], Iterable[tuple[int | None, int | None, int | None, int | None]]] | None",
-            getattr(code, "co_positions", None),
-        )
-        if positions is None:
-            return None, None
-        # An instruction of no width, such as the one starting the function,
-        # marks no source
-        spans = [
-            ((line, column), (end_line, end_column))
-            for line, end_line, column, end_column in positions()
-            if line is not None
-            and end_line is not None
-            and column is not None
-            and end_column is not None
-            and (line, column) != (end_line, end_column)
-        ]
-        if not spans:
-            return None, None
-        return min(span[0] for span in spans), max(span[1] for span in spans)
-
     # Name resolution
 
     def _lookup(self, name: str, node: ast.AST | None = None) -> _Result:
@@ -768,28 +792,17 @@ class _Compiler:
             raise self._error(
                 node, "the local variable '%s' is read before it is assigned" % name
             )
-        func = self._func
-        freevars = func.__code__.co_freevars
-        if name in freevars and func.__closure__ is not None:
-            try:
-                value: object = func.__closure__[freevars.index(name)].cell_contents
-            except ValueError as exc:
-                raise self._error(
-                    node,
-                    "the captured variable '%s' is not assigned when the function "
-                    "is compiled" % name,
-                ) from exc
-            return _Result(value=value, is_value=True)
-        if name in func.__globals__:
-            return _Result(value=func.__globals__[name], is_value=True)
-        # The builtins of a module other than __main__ are a dictionary
-        builtins: object = func.__globals__.get("__builtins__", {})
-        if not isinstance(builtins, dict):
-            builtins = vars(builtins)
-        builtins = cast(dict[str, object], builtins)
-        if name in builtins:
-            return _Result(value=builtins[name], is_value=True)
-        raise self._error(node, "cannot resolve the name '%s'" % name)
+        try:
+            value = free_name_value(self._func, name)
+        except ValueError as exc:
+            raise self._error(
+                node,
+                "the captured variable '%s' is not assigned when the function "
+                "is compiled" % name,
+            ) from exc
+        if value is UNRESOLVED:
+            raise self._error(node, "cannot resolve the name '%s'" % name)
+        return _Result(value=value, is_value=True)
 
     # Compilation of AST nodes
 
@@ -965,12 +978,12 @@ class _Compiler:
         base = self._compile(node.value)
         if base.is_value:
             value = base.value
-            if isinstance(value, RemoteObject) or self._is_service_object(value):
+            if isinstance(value, RemoteObject) or is_service_object(value):
                 if not hasattr(value, "_build_call__" + node.attr):
                     member = getattr(value, node.attr, None)
                     # The class, enumeration and structure types a service defines
                     # are attributes of it alongside its remote members
-                    if self._is_service_object(value) and isinstance(member, type):
+                    if is_service_object(value) and isinstance(member, type):
                         return _Result(value=member, is_value=True)
                     raise self._error(
                         node,
@@ -1076,7 +1089,7 @@ class _Compiler:
                 return self._compile_client_call(node, attribute, arguments)
             if base.is_value and (
                 isinstance(base.value, RemoteObject)
-                or self._is_service_object(base.value)
+                or is_service_object(base.value)
                 or self._is_remote_class(base.value)
             ):
                 return self._compile_remote_call(node, func.attr, base)
@@ -1347,7 +1360,7 @@ class _Compiler:
             return None
         if (
             isinstance(owner, RemoteObject)
-            or self._is_service_object(owner)
+            or is_service_object(owner)
             or self._is_remote_class(owner)
         ):
             return owner, name
@@ -1662,7 +1675,7 @@ class _Compiler:
                 node, protobuf_type.service, protobuf_type.name, member, "static"
             )
             instance_args: list[_Result | None] = []
-        elif base.is_value and self._is_service_object(base.value):
+        elif base.is_value and is_service_object(base.value):
             service, procedure = self._member(
                 node, self._service_name(base.value), None, member, "method"
             )
@@ -5004,17 +5017,6 @@ class _Compiler:
 
     def _is_remote_class(self, value: object) -> bool:
         return is_class_type(value)
-
-    @staticmethod
-    def _is_service_object(value: object) -> bool:
-        """Whether the value is a service object, or a service class (remote
-        members of dynamically created services are bound to the class)."""
-        if isinstance(value, RemoteObject):
-            return False
-        if isinstance(value, type) and issubclass(value, RemoteObject):
-            return False
-        cls = value if isinstance(value, type) else type(value)
-        return any(name.startswith("_build_call__") for name in dir(cls))
 
     @staticmethod
     def _service_name(value: object) -> str:

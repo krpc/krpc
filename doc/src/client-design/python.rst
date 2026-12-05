@@ -56,6 +56,30 @@ Each client has its own classes, in its ``Types``, so a static method is a closu
   type checks with no connection type. It imports ``krpc.ksp`` on the first connect, which keeps
   ``import krpc`` free of generated modules.
 
+Call Forms
+----------
+
+``add_stream`` and ``get_call`` take a lambda or a ``def`` that is one remote procedure call, and
+send it as that call, with nothing compiled. ``krpc/callforms.py`` recognizes three shapes:
+
+* ``lambda: flight.mean_altitude``, a property read from a captured name. The name can be followed
+  by attributes the client holds, such as a service of a captured connection.
+* ``lambda: vessel.position(frame)``, a method call whose arguments are names, constants and
+  attributes the client holds, such as an enumeration value.
+* A ``def`` whose body is one assignment to a property, which is the setter. Its one parameter, if
+  it has one, is the value, passed after the ``def``.
+
+The ``getattr`` form was the only way to name a property, and reads oddly. A lambda compiled into
+a server side function cost a round trip per node and an interpreter on each update, and shared no
+stream with an identical call. Recognizing the lambda gives it the cost of the ``getattr`` form.
+Captured names are read once, when the call is built, as a compiled function reads them.
+
+Any other function stays a compiled function. ``lambda: vessel.flight().mean_altitude`` makes two
+calls, so it keeps running ``flight()`` on each update. Remote properties and methods are
+descriptors, and the recognizer reads only attributes that are not, so recognizing a function
+never makes a remote procedure call. The
+recognized shape is cached per code object, as finding it parses the function's source file.
+
 Server Side Functions
 ---------------------
 
