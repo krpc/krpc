@@ -4908,23 +4908,12 @@ class _Compiler:
             raise self._error(node, "isinstance tests an object of a class")
         expr = self._expr
         variable = expr.variable("value", self._remote_type(node, value.ptype))
-        test: Expression | None = None
-        for target in targets:
-            ptype = self._class_ptype(cast(type, target))
-            related = self._derives(value.ptype, ptype) or self._derives(
-                ptype, value.ptype
-            )
-            # A captured object of another class is never an object of the class
-            if not related and compiled.is_value:
-                continue
-            if not related:
-                raise self._error(
-                    node,
-                    "an object of class %s is never an object of class %s"
-                    % (_type_name(value.ptype), _type_name(ptype)),
-                )
-            instance = expr.is_instance(variable, self._remote_type(node, ptype))
-            test = instance if test is None else expr.conditional_or(test, instance)
+        test = self._instance_test(
+            node,
+            _Result(expression=variable, ptype=value.ptype),
+            [cast(type, target) for target in targets],
+            compiled.is_value,
+        )
         if test is None:
             return _Result(value=False, is_value=True)
         return _Result(
@@ -4933,6 +4922,38 @@ class _Compiler:
             ),
             ptype=build_ptype(KRPC.Type.BOOL),
         )
+
+    def _instance_test(
+        self,
+        node: ast.AST,
+        variable: _Result,
+        classes: list[type],
+        captured: bool,
+    ) -> Expression | None:
+        """The test that a variable holds an object of one of the classes, or
+        None when it never can. The variable is of a class, and holds a
+        captured object when captured is set."""
+        expr = self._expr
+        ptype = variable.ptype
+        assert ptype is not None
+        test: Expression | None = None
+        for cls in classes:
+            target = self._class_ptype(cls)
+            related = self._derives(ptype, target) or self._derives(target, ptype)
+            # A captured object of another class is never an object of the class
+            if not related and captured:
+                continue
+            if not related:
+                raise self._error(
+                    node,
+                    "an object of class %s is never an object of class %s"
+                    % (_type_name(ptype), _type_name(target)),
+                )
+            instance = expr.is_instance(
+                variable.expression, self._remote_type(node, target)
+            )
+            test = instance if test is None else expr.conditional_or(test, instance)
+        return test
 
     def _derives(self, source: KRPC.Type, target: KRPC.Type) -> bool:
         """Whether the class of one class type is the class of another, or

@@ -499,6 +499,10 @@ Operators
   false. A tuple of classes tests the class without narrowing.
 * A name the test or the branch assigns is not narrowed, and an early ``return`` or ``assert``
   does not narrow the code after it.
+* A class pattern in a ``match`` tests the class as ``isinstance`` does. It narrows a subject
+  that is a name in the case's guard and body, and ``case Circle() as c`` binds ``c`` as a
+  ``Circle``. An or-pattern, such as ``case Circle() | Square():``, tests the classes without
+  narrowing.
 * ``typing.cast(Circle, shape)`` casts explicitly, and fails when the function runs if the object
   is not of that class.
 * ``isinstance`` of a captured object is tested on the server too. A captured object of an
@@ -577,7 +581,9 @@ A function body can contain:
 * Local function definitions with annotated parameter types, and lambdas without parameters
   assigned to names. Calls to them run on the server.
 * ``raise``, and ``try`` with ``except`` and ``finally`` clauses.
-* ``match``, with literal, value, capture, wildcard, ``|`` and ``as`` patterns, and guards.
+* ``match``, with literal, value, capture, wildcard, class, ``|`` and ``as`` patterns, and
+  guards. A class pattern names a class of a service and takes no sub-patterns, as in
+  ``case Circle():``.
 
 A function that returns a value must end with a ``return`` or ``raise`` statement, an ``if``,
 ``match`` or ``try`` that returns or raises on every path, or a ``while True`` loop with no
