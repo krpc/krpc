@@ -5,6 +5,10 @@ import subprocess
 import sys
 import time
 
+# The maintainer, whom the scripts mention or assign so their reports reach them by email
+MAINTAINER = "djungelorm"
+# The author of what the scripts post with the workflow token
+BOT = "github-actions[bot]"
 # The waits before each retry of a failed GitHub API call, in seconds
 RETRY_DELAYS = (10, 30)
 # The time limit on one call, in seconds

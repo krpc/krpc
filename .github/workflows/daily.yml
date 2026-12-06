@@ -1,7 +1,8 @@
 name: daily
 
 # Runs ci with its daily jobs. tools/ci/daily_due.py decides whether a scheduled
-# run calls ci.
+# run calls ci, and tools/ci/daily_issue.py tracks a failing run on main in an
+# issue.
 on:
   schedule:
     # 04:37 UTC, off peak and away from the start of the hour, which is busiest
@@ -38,3 +39,26 @@ jobs:
     uses: ./.github/workflows/ci.yml
     with:
       daily: true
+
+  report:
+    needs: ci
+    if: ${{ !cancelled() && needs.ci.result != 'skipped' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools/ci
+          persist-credentials: false
+      - name: report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.ci.result }}
+        run: >-
+          python3 tools/ci/daily_issue.py --repo "$GITHUB_REPOSITORY"
+          --run "$GITHUB_RUN_ID" --sha "$GITHUB_SHA" --result "$RESULT"
