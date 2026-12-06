@@ -797,6 +797,13 @@
 <li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Compile <code class="docutils literal notranslate"><span class="pre">is</span></code> and <code class="docutils literal notranslate"><span class="pre">as</span></code> of an object and a class in server side functions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Compile a cast of an object to a derived class in server side functions, which the server checks (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Streams and events</p>
+<ul>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Connection.GetSetCall</span></code>, the call of a property setter, such as <code class="docutils literal notranslate"><span class="pre">GetSetCall</span> <span class="pre">(()</span> <span class="pre">=&gt;</span> <span class="pre">control.Pitch,</span> <span class="pre">0.1f)</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
+<li><p>Name a property with <code class="docutils literal notranslate"><span class="pre">nameof</span></code> in <code class="docutils literal notranslate"><span class="pre">AddStream</span></code>, <code class="docutils literal notranslate"><span class="pre">AddEvent</span></code>, <code class="docutils literal notranslate"><span class="pre">GetCall</span></code> and <code class="docutils literal notranslate"><span class="pre">GetSetCall</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
+<li><p>Take a lambda reading the property in <code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="id1">
@@ -864,6 +871,13 @@
 <li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Compile <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> of an object and a class in server side functions, narrowing the object where the test is true (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Accept an object where its base class is expected in server side functions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Streams and events</p>
+<ul>
+<li><p>Stream a property or method through a lambda of the one call, such as <code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">flight.mean_altitude</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
+<li><p>Stream or get the call of a property setter through a <code class="docutils literal notranslate"><span class="pre">def</span></code> whose body is one assignment to the property, passing the value after it (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
+<li><p>Take a lambda of one call in <code class="docutils literal notranslate"><span class="pre">get_call</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="krpctools">

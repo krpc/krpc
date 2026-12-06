@@ -265,6 +265,12 @@ C# client
 * Give an object returned as its base class its own class (:issue:`1459`)
 * Compile ``is`` and ``as`` of an object and a class in server side functions (:issue:`1459`)
 * Compile a cast of an object to a derived class in server side functions, which the server checks (:issue:`1459`)
+* Streams and events
+
+  * Add ``Connection.GetSetCall``, the call of a property setter, such as ``GetSetCall (() => control.Pitch, 0.1f)`` (:issue:`1465`)
+  * Name a property with ``nameof`` in ``AddStream``, ``AddEvent``, ``GetCall`` and ``GetSetCall`` (:issue:`1465`)
+  * Take a lambda reading the property in ``GetSetCallTemplate`` (:issue:`1465`)
+
 
 
 C++ client
@@ -331,6 +337,12 @@ Python client
 * Give an object returned as its base class its own class (:issue:`1459`)
 * Compile ``isinstance`` of an object and a class in server side functions, narrowing the object where the test is true (:issue:`1459`)
 * Accept an object where its base class is expected in server side functions (:issue:`1459`)
+* Streams and events
+
+  * Stream a property or method through a lambda of the one call, such as ``lambda: flight.mean_altitude`` (:issue:`1465`)
+  * Stream or get the call of a property setter through a ``def`` whose body is one assignment to the property, passing the value after it (:issue:`1465`)
+  * Take a lambda of one call in ``get_call`` (:issue:`1465`)
+
 
 
 krpctools

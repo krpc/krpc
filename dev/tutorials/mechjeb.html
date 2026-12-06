@@ -597,7 +597,7 @@ poll. Each waits for an autopilot in a loop that prints its steps, and the C pro
             <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">step</span><span class="p">)</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">step</span><span class="p">)</span>
 
-    <span class="n">status</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">autopilot</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">)</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">autopilot</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
     <span class="n">status</span><span class="o">.</span><span class="n">add_callback</span><span class="p">(</span><span class="n">print_step</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">status</span>
 

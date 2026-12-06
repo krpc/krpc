@@ -596,8 +596,8 @@ is shown while the mouse rests on the button.</p>
 <span class="n">text</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="mi">18</span>
 
 <span class="c1"># Set up streams to monitor the button and the slider</span>
-<span class="n">button_clicked</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">button</span><span class="p">,</span> <span class="s2">"clicked"</span><span class="p">)</span>
-<span class="n">slider_changed</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">slider</span><span class="p">,</span> <span class="s2">"changed"</span><span class="p">)</span>
+<span class="n">button_clicked</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">button</span><span class="o">.</span><span class="n">clicked</span><span class="p">)</span>
+<span class="n">slider_changed</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">slider</span><span class="o">.</span><span class="n">changed</span><span class="p">)</span>
 
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
 <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>

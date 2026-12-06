@@ -259,8 +259,8 @@ it gets a call as a value, such as to use in an expression. The clients do this 
 
 * Python, C#, Java and JavaScript have one method for each purpose, ``add_stream`` and
   ``get_call`` or their equivalents. It takes any property or method, and works out the procedure
-  at run time. Lua has only ``get_call``, as it has no streams. JavaScript's take a function
-  returning the call, as C#'s lambda does.
+  at run time. Lua has only ``get_call``, as it has no streams. Python's, C#'s and JavaScript's take
+  a lambda of the call.
 * C++ and C-nano cannot look up a method at run time. Their generated stubs instead have an extra
   function for each procedure, ending in ``_call``. In C++ it returns a typed ``Call<T>``, whose
   ``stream()`` adds the stream. C-nano has no streams, so its ``_call`` builds the message alone.
@@ -274,8 +274,8 @@ For the ``MeanAltitude`` property of a ``Flight`` object:
      - Stream
      - Procedure call
    * - Python
-     - ``conn.add_stream(getattr, flight, "mean_altitude")``
-     - ``conn.get_call(getattr, flight, "mean_altitude")``
+     - ``conn.add_stream(lambda: flight.mean_altitude)``
+     - ``conn.get_call(lambda: flight.mean_altitude)``
    * - C#
      - ``connection.AddStream (() => flight.MeanAltitude)``
      - ``Connection.GetCall (() => flight.MeanAltitude)``
@@ -294,6 +294,10 @@ For the ``MeanAltitude`` property of a ``Flight`` object:
    * - JavaScript
      - ``conn.addStream(() => flight.getMeanAltitude())``
      - ``conn.getCall(() => flight.getMeanAltitude())``
+
+A setter is called through its property in each client, except C#, whose expression trees cannot
+assign. C# names the property and the value with ``Connection.GetSetCall (() => control.Pitch,
+0.1f)``.
 
 In Python, C#, Java and JavaScript, the stream runs on the connection the method is called on,
 whichever connection the object came from. In C++, it runs on the object's client, or for a

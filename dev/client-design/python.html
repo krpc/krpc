@@ -649,6 +649,28 @@ type checks with no connection type. It imports <code class="docutils literal no
 <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">krpc</span></code> free of generated modules.</p></li>
 </ul>
 </section>
+<section id="call-forms">
+<h2>Call Forms<a class="headerlink" href="#call-forms" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">add_stream</span></code> and <code class="docutils literal notranslate"><span class="pre">get_call</span></code> take a lambda or a <code class="docutils literal notranslate"><span class="pre">def</span></code> that is one remote procedure call, and
+send it as that call, with nothing compiled. <code class="docutils literal notranslate"><span class="pre">krpc/callforms.py</span></code> recognizes three shapes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">flight.mean_altitude</span></code>, a property read from a captured name. The name can be followed
+by attributes the client holds, such as a service of a captured connection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">vessel.position(frame)</span></code>, a method call whose arguments are names, constants and
+attributes the client holds, such as an enumeration value.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">def</span></code> whose body is one assignment to a property, which is the setter. Its one parameter, if
+it has one, is the value, passed after the <code class="docutils literal notranslate"><span class="pre">def</span></code>.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">getattr</span></code> form was the only way to name a property, and reads oddly. A lambda compiled into
+a server side function cost a round trip per node and an interpreter on each update, and shared no
+stream with an identical call. Recognizing the lambda gives it the cost of the <code class="docutils literal notranslate"><span class="pre">getattr</span></code> form.
+Captured names are read once, when the call is built, as a compiled function reads them.</p>
+<p>Any other function stays a compiled function. <code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">vessel.flight().mean_altitude</span></code> makes two
+calls, so it keeps running <code class="docutils literal notranslate"><span class="pre">flight()</span></code> on each update. Remote properties and methods are
+descriptors, and the recognizer reads only attributes that are not, so recognizing a function
+never makes a remote procedure call. The
+recognized shape is cached per code object, as finding it parses the function’s source file.</p>
+</section>
 <section id="server-side-functions">
 <h2>Server Side Functions<a class="headerlink" href="#server-side-functions" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">compile</span></code>, <code class="docutils literal notranslate"><span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">add_stream</span></code> and <code class="docutils literal notranslate"><span class="pre">add_event</span></code> take a Python function.
@@ -849,6 +871,7 @@ connection, as in <code class="docutils literal notranslate"><span class="pre">c
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#services-and-declarations">Services and Declarations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#call-forms">Call Forms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-side-functions">Server Side Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deprecated-members">Deprecated Members</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ownership">Ownership</a><ul class="nav section-nav flex-column">

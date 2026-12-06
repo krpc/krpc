@@ -225,7 +225,8 @@ The following does the same as above using a stream:
 the call, and returns a :type:`~KRPC.Client.Stream`. Calling :meth:`~KRPC.Client.Stream.Get`
 returns the stream's latest value.
 
-A property is streamed with a lambda that reads it, such as ``() => flight.MeanAltitude``.
+A property is streamed with a lambda that reads it, such as ``() => flight.MeanAltitude``. It can
+also be named, as ``connection.AddStream<double> (flight, nameof (Flight.MeanAltitude))``.
 
 A lambda that makes one call with fixed arguments streams that call. The object the call is made
 on is evaluated once, when the stream is created. Any other lambda is compiled into a
@@ -729,6 +730,12 @@ Client API Reference
       :type:`~KRPC.Client.CompilationException` if the lambda cannot be compiled, or makes
       no remote procedure call.
 
+   .. function:: Stream<TResult> AddStream<TResult>(object instance, string property)
+
+      Creates a stream of a property of an object or service, named as
+      ``nameof (Flight.MeanAltitude)``. Throws an :type:`System.ArgumentException` if the object
+      has no such property, or ``TResult`` cannot hold its value.
+
    .. function:: Stream<TResult> AddStream<TResult>(LambdaExpression expression)
 
       Creates a stream as the overload above does, for a lambda of any delegate type. Throws
@@ -788,6 +795,12 @@ Client API Reference
       call. Throws :type:`~KRPC.Client.CompilationException` if the lambda cannot be
       compiled, or makes no remote procedure call.
 
+   .. function:: Event AddEvent(object instance, string property)
+
+      Creates an event from a boolean property of an object or service, named as
+      ``nameof (Control.Abort)``. Throws an :type:`System.ArgumentException` if the object has no
+      such property, or the property is not a boolean.
+
    .. function:: Event AddEvent(KRPC.Client.Services.KRPC.Expression function)
 
       Creates an event from a server side function that takes no arguments and evaluates to a
@@ -832,6 +845,26 @@ Client API Reference
 
       Converts a lambda expression of any delegate type, as the overload above does.
 
+   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetCall(object instance, string property)
+
+      Converts a read of a property of an object or service, named as
+      ``nameof (Flight.MeanAltitude)``. Throws an :type:`System.ArgumentException` if the object
+      has no such property.
+
+   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetSetCall<TValue>(Expression<Func<TValue>> property, TValue value)
+
+      Converts a call of a property's setter, named by a lambda that reads the property, such as
+      ``() => control.Pitch``, into a ``KRPC.Schema.KRPC.ProcedureCall`` message that sets it to the
+      value. The object is evaluated, and the property is not read. Throws an
+      :type:`System.ArgumentException` if the lambda does more than read a property, or the
+      property has no setter that is a remote procedure.
+
+   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetSetCall<TValue>(object instance, string property, TValue value)
+
+      Converts a call of the setter of a property of an object or service, named as
+      ``nameof (Control.Pitch)``, as the overload above does. Throws an
+      :type:`System.ArgumentException` if the value is not of the property's type.
+
    .. function:: static KRPC.Schema.KRPC.ProcedureCall GetCallTemplate<T, TResult>(Expression<Func<T, TResult>> expression)
 
       The call template of a member of a class, a ``KRPC.Schema.KRPC.ProcedureCall`` message that
@@ -863,6 +896,16 @@ Client API Reference
       named as ``nameof (Engine.Throttle)``. Throws an :type:`System.ArgumentException` if the
       property has no setter that is a remote procedure.
       :ref:`server-side-functions-collections` uses a call template.
+
+   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetSetCallTemplate<T, TValue>(Expression<Func<T, TValue>> property)
+
+      The call template of a property's setter on a class, named by a lambda that reads it from
+      its parameter, such as ``(Engine e) => e.Throttle``. The lambda is not evaluated.
+
+   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetSetCallTemplate<TValue>(Expression<Func<TValue>> property)
+
+      The call template of a property's setter on a service, named by a lambda that reads it, such
+      as ``() => connection.SpaceCenter ().TargetVessel``.
 
 .. class:: RemoteObject
 

@@ -4,7 +4,8 @@ import krpc
 
 conn = krpc.connect()
 vessel = conn.space_center.active_vessel
-temperature = conn.add_stream(getattr, vessel.parts.root, "temperature")
+root = vessel.parts.root
+temperature = conn.add_stream(lambda: root.temperature)
 
 
 def print_temperature(value):

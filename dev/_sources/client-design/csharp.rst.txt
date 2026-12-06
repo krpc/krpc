@@ -68,9 +68,16 @@ must be read or called on the lambda's parameter. A member of a service and a st
 lambda with no parameter, such as ``() => connection.SpaceCenter ().UT``, and a member of an object
 is an error there.
 
-A setter is named by its property, as ``GetSetCallTemplate<Engine> (nameof (Engine.Throttle))``.
-An expression tree cannot assign, and cannot read a property with no getter, such as
-``Part.Glow``. The stub's property carries the setter's procedure in an ``RPCSetterAttribute``.
+An expression tree cannot assign, so a setter is named by a read of its property, as
+``GetSetCallTemplate ((Engine x) => x.Throttle)``. ``GetSetCall (() => engine.Throttle, 0.5f)``
+takes the value as a second argument, and is named apart from ``GetCall``, which would otherwise
+differ only by the value. The stub's property carries the setter's procedure in an
+``RPCSetterAttribute``, with the service's ``_TypeSpecs`` class for the value's spec.
+
+A lambda cannot read a property with no getter, such as ``Part.Glow``. Each lambda form has a
+``nameof`` twin, checked at run time only: ``GetSetCallTemplate<Part> (nameof (Part.Glow))``,
+``GetSetCall (part, nameof (Part.Glow), true)``, and ``AddStream<double> (flight, nameof
+(Flight.MeanAltitude))``, ``AddEvent`` and ``GetCall`` for a getter.
 
 Ownership
 ---------

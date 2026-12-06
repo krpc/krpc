@@ -2061,27 +2061,39 @@ The server runs the call repeatedly, and sends your program the result each time
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
 <span class="n">refframe</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">orbit</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">reference_frame</span>
-<span class="n">position</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="n">vessel</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">refframe</span><span class="p">)</span>
+<span class="n">position</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">vessel</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">refframe</span><span class="p">))</span>
 <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">position</span><span class="p">())</span>
 </pre></div>
 </div>
-<p><a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> creates the stream from the method and its arguments, and
-returns a <a class="reference internal" href="#krpc.stream.Stream" title="krpc.stream.Stream"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.stream.Stream</span></code></a>. Calling it returns the stream’s latest value.</p>
-<p>A property is streamed with <code class="docutils literal notranslate"><span class="pre">getattr</span></code> and the property’s name:</p>
+<p><a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> takes a lambda of the remote call, and returns a
+<a class="reference internal" href="#krpc.stream.Stream" title="krpc.stream.Stream"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.stream.Stream</span></code></a>. Calling it returns the stream’s latest value.</p>
+<p>A property is streamed the same way, with a lambda that reads it:</p>
 <div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc</span>
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
 <span class="n">flight_info</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">flight</span><span class="p">()</span>
-<span class="n">altitude</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">flight_info</span><span class="p">,</span> <span class="s2">"mean_altitude"</span><span class="p">)</span>
+<span class="n">altitude</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">flight_info</span><span class="o">.</span><span class="n">mean_altitude</span><span class="p">)</span>
 <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">altitude</span><span class="p">())</span>
 </pre></div>
 </div>
+<p>The lambda is sent as the one remote call it makes, so it must make only one. Read an object into
+a variable first, as <code class="docutils literal notranslate"><span class="pre">flight_info</span></code> above: <code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">vessel.flight().mean_altitude</span></code> makes two
+calls, and is compiled into a <a class="reference internal" href="#python-client-compiling-functions"><span class="std std-ref">server side function</span></a>
+that makes both on every update. The <code class="docutils literal notranslate"><span class="pre">getattr</span></code> form, <code class="docutils literal notranslate"><span class="pre">conn.add_stream(getattr,</span> <span class="pre">flight_info,</span>
+<span class="pre">&quot;mean_altitude&quot;)</span></code>, also streams a property.</p>
 <p>Each call to <a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> creates another stream. A stream of a
-procedure with no return value, or of a property setter passed with <code class="docutils literal notranslate"><span class="pre">setattr</span></code>, runs the call on
-each update for its effects. Its value is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+procedure with no return value runs the call on each update for its effects. Its value is
+<code class="docutils literal notranslate"><span class="pre">None</span></code>. A property setter is streamed with a <code class="docutils literal notranslate"><span class="pre">def</span></code> whose body is one assignment to it,
+followed by the value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">set_throttle</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">throttle</span> <span class="o">=</span> <span class="n">value</span>
+
+<span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="n">set_throttle</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
 <p>A stream runs until you remove it with <a class="reference internal" href="#krpc.stream.Stream.remove" title="krpc.stream.Stream.remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove()</span></code></a>, or the connection
 closes. It keeps running after your program drops its last reference to it, so remove a stream you
 no longer need. A <code class="docutils literal notranslate"><span class="pre">with</span></code> statement removes a stream at the end of the block:</p>
@@ -2090,7 +2102,7 @@ no longer need. A <code class="docutils literal notranslate"><span class="pre">w
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
 <span class="n">refframe</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">orbit</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">reference_frame</span>
-<span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="n">vessel</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">refframe</span><span class="p">)</span> <span class="k">as</span> <span class="n">position</span><span class="p">:</span>
+<span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">vessel</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">refframe</span><span class="p">))</span> <span class="k">as</span> <span class="n">position</span><span class="p">:</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">position</span><span class="p">())</span>
 </pre></div>
@@ -2102,7 +2114,7 @@ no longer need. A <code class="docutils literal notranslate"><span class="pre">w
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
 <span class="n">flight_info</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">flight</span><span class="p">()</span>
-<span class="n">altitude</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">flight_info</span><span class="p">,</span> <span class="s2">"mean_altitude"</span><span class="p">)</span>
+<span class="n">altitude</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">flight_info</span><span class="o">.</span><span class="n">mean_altitude</span><span class="p">)</span>
 <span class="c1"># Update the stream at most 10 times a second</span>
 <span class="n">altitude</span><span class="o">.</span><span class="n">rate</span> <span class="o">=</span> <span class="mi">10</span>
 </pre></div>
@@ -2116,7 +2128,8 @@ the abort button to be pressed:</p>
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
-<span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">vessel</span><span class="o">.</span><span class="n">control</span><span class="p">,</span> <span class="s2">"abort"</span><span class="p">)</span> <span class="k">as</span> <span class="n">abort</span><span class="p">:</span>
+<span class="n">control</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">control</span>
+<span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">control</span><span class="o">.</span><span class="n">abort</span><span class="p">)</span> <span class="k">as</span> <span class="n">abort</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">abort</span><span class="o">.</span><span class="n">condition</span><span class="p">:</span>
         <span class="k">while</span> <span class="ow">not</span> <span class="n">abort</span><span class="p">():</span>
             <span class="n">abort</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
@@ -2139,7 +2152,8 @@ two callbacks to a stream of the abort button:</p>
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
-<span class="n">abort</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">vessel</span><span class="o">.</span><span class="n">control</span><span class="p">,</span> <span class="s2">"abort"</span><span class="p">)</span>
+<span class="n">control</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">control</span>
+<span class="n">abort</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">control</span><span class="o">.</span><span class="n">abort</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">check_abort1</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
@@ -2177,7 +2191,8 @@ that ended it. The following streams the temperature of a part until the part is
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
-<span class="n">temperature</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">vessel</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">root</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">)</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">root</span>
+<span class="n">temperature</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">root</span><span class="o">.</span><span class="n">temperature</span><span class="p">)</span>
 
 <span class="k">try</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">temperature</span><span class="o">.</span><span class="n">condition</span><span class="p">:</span>
@@ -2211,7 +2226,8 @@ prints the exception when the stream ends:</p>
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
-<span class="n">temperature</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">vessel</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">root</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">)</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">root</span>
+<span class="n">temperature</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">root</span><span class="o">.</span><span class="n">temperature</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">print_temperature</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
@@ -2327,9 +2343,7 @@ the block:</p>
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">flight</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span><span class="o">.</span><span class="n">flight</span><span class="p">()</span>
 <span class="n">expr</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">krpc</span><span class="o">.</span><span class="n">Expression</span><span class="o">.</span><span class="n">greater_than</span><span class="p">(</span>
-    <span class="n">conn</span><span class="o">.</span><span class="n">krpc</span><span class="o">.</span><span class="n">Expression</span><span class="o">.</span><span class="n">call</span><span class="p">(</span>
-        <span class="n">conn</span><span class="o">.</span><span class="n">get_call</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">flight</span><span class="p">,</span> <span class="s2">"mean_altitude"</span><span class="p">)</span>
-    <span class="p">),</span>
+    <span class="n">conn</span><span class="o">.</span><span class="n">krpc</span><span class="o">.</span><span class="n">Expression</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">conn</span><span class="o">.</span><span class="n">get_call</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">flight</span><span class="o">.</span><span class="n">mean_altitude</span><span class="p">)),</span>
     <span class="n">conn</span><span class="o">.</span><span class="n">krpc</span><span class="o">.</span><span class="n">Expression</span><span class="o">.</span><span class="n">constant_double</span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span>
 <span class="p">)</span>
 <span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_event</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span> <span class="k">as</span> <span class="n">event</span><span class="p">:</span>
@@ -2987,15 +3001,19 @@ to call those. Each of the server’s other services is an attribute too, such a
 <span class="sig-name descname"><span class="pre">add_stream</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.add_stream" title="Link to this definition">#</a></dt>
 <dd><p>Creates a stream for the remote procedure <em>func</em> called with arguments <em>args</em> and <em>kwargs</em>,
 and returns a <a class="reference internal" href="#krpc.stream.Stream" title="krpc.stream.Stream"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.stream.Stream</span></code></a>. Each call creates a new stream. Stream a property
-by passing <code class="docutils literal notranslate"><span class="pre">getattr</span></code> as <em>func</em>, then the object and the property’s name. Stream a
-property setter by passing <code class="docutils literal notranslate"><span class="pre">setattr</span></code>, then the object, the property’s name and the value.</p>
+with a lambda that reads it, such as <code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">flight.mean_altitude</span></code>. Stream a property
+setter with a <code class="docutils literal notranslate"><span class="pre">def</span></code> whose body is one assignment to the property, then the value if the
+<code class="docutils literal notranslate"><span class="pre">def</span></code> takes it as its parameter. A lambda of one method call, whose arguments are names,
+constants and values the client holds, such as an enumeration value, streams that call too. <code class="docutils literal notranslate"><span class="pre">getattr</span></code> and <code class="docutils literal notranslate"><span class="pre">setattr</span></code> also name a property,
+followed by the object, the property’s name and, for <code class="docutils literal notranslate"><span class="pre">setattr</span></code>, the value.</p>
 <p><em>func</em> can also be a server side function, which the stream evaluates on each update. It
-is a <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code> object, or a Python function or lambda that is compiled with
-<a class="reference internal" href="#krpc.Connection.compile" title="krpc.Connection.compile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compile()</span></code></a> on every call. A server side function takes no arguments.</p>
+is a <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code> object, or any other Python function or lambda, which is compiled
+with <a class="reference internal" href="#krpc.Connection.compile" title="krpc.Connection.compile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compile()</span></code></a> on every call. A server side function takes no arguments.</p>
 <p>A call or function with no value runs on each update for its effects, and the stream’s
 value is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 <p>Raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for arguments passed with a server side function, and for a compiled
-function with parameters. Raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for any other value.</p>
+function with parameters. Raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for arguments a call does not take, and for
+any other value.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -3071,8 +3089,11 @@ returns it.</p>
 <span class="sig-name descname"><span class="pre">get_call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.get_call" title="Link to this definition">#</a></dt>
 <dd><p>Converts a call to the remote procedure <em>func</em> with arguments <em>args</em> and <em>kwargs</em> into a
 <code class="docutils literal notranslate"><span class="pre">KRPC.ProcedureCall</span></code> message, for use in a server side function built with the
-expression API. See <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-api"><span class="std std-ref">The Expression API</span></a>. Pass <code class="docutils literal notranslate"><span class="pre">getattr</span></code> or <code class="docutils literal notranslate"><span class="pre">setattr</span></code> as
-<em>func</em> for a property, as with <a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a>.</p>
+expression API. See <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-api"><span class="std std-ref">The Expression API</span></a>. Takes the forms of
+<a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> that are one call: a lambda of one remote call, a <code class="docutils literal notranslate"><span class="pre">def</span></code> of one
+assignment to a property then its value, or <code class="docutils literal notranslate"><span class="pre">getattr</span></code> or <code class="docutils literal notranslate"><span class="pre">setattr</span></code>. Raises
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a function that is not one call, and <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for arguments the
+call does not take.</p>
 </dd></dl>
 
 <dl class="py method">
