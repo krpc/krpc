@@ -91,7 +91,9 @@ A function passed directly to ``run`` or ``add_stream`` compiles on every call, 
 would keep the values it first captured.
 
 * ``isinstance`` narrows a name in the regions a type checker narrows it in most often: branches,
-  conditional expressions and the operands of ``and`` and ``or``. A narrowed read is a checked
+  conditional expressions and the operands of ``and`` and ``or``. A class pattern narrows the
+  subject in its case. It takes no sub-patterns, as a service class has no ``__match_args__``
+  and a keyword pattern would read a property in each case it tests. A narrowed read is a checked
   ``Cast``. The compiler finds the regions from the syntax tree without following the flow of
   values. So a name the test or the region assigns is not narrowed, and neither is an early exit.
 * A local function compiles at its definition, or at its first call when it reads a variable

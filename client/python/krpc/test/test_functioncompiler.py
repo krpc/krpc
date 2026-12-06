@@ -879,12 +879,6 @@ class TestFunctionCompiler(ServerTestCase, unittest.TestCase):
                     return 1
             return 0
 
-        def class_pattern(x: int) -> int:
-            match x:
-                case int():
-                    return 1
-            return 0
-
         def or_binds(x: int) -> int:
             match x:
                 case (1 as y) | (2 as y):
@@ -926,7 +920,6 @@ class TestFunctionCompiler(ServerTestCase, unittest.TestCase):
             (mismatch, "cannot compare a value of type int with a value of type str"),
             (sequence, "sequence patterns are not supported"),
             (mapping, "mapping patterns are not supported"),
-            (class_pattern, "class patterns are not supported"),
             (or_binds, "an alternative of an or-pattern cannot bind a name"),
             (or_matches_every_value, "or-pattern cannot match every value"),
             (bool_with_int, "cannot compare a value of type bool"),
@@ -5292,6 +5285,136 @@ class TestFunctionCompiler(ServerTestCase, unittest.TestCase):
             CompilationError, "'radius' is not a remote member"
         ):
             self.conn.compile(reassigned)
+
+    def test_match_class_pattern(self) -> None:
+        service = self.conn.test_service
+        square_class = self.conn.conformance_service.Square
+        circle = service.echo_shape(service.create_circle("round", 2))
+        square = service.echo_shape(square_class.create("box", 1))
+        shape = circle
+
+        def classify() -> float:
+            match shape:
+                case Circle():
+                    return shape.radius
+                case Shape():
+                    return -1.0
+            return 0.0
+
+        def bound() -> float:
+            match service.echo_shape(shape):
+                case Circle() as c if c.radius > 1:
+                    return c.radius
+                case Circle() | square_class():
+                    return -1.0
+                case _:
+                    return 0.0
+
+        def one_name() -> str:
+            match service.echo_shape(shape):
+                case Circle() as s:
+                    return s.name + str(s.radius)
+                case square_class() as s:
+                    return s.name
+            return ""
+
+        present = True
+
+        def nullable() -> int:
+            subject: Shape | None = None
+            if present:
+                subject = service.echo_shape(shape)
+            match subject:
+                case None | Circle():
+                    return 1
+                case _:
+                    return 0
+
+        self.assertEqual(2, self.conn.run(classify))
+        self.assertEqual(2, self.conn.run(bound))
+        self.assertEqual("round2", self.conn.run(one_name))
+        self.assertEqual(1, self.conn.run(nullable))
+        shape = square
+        self.assertEqual(-1, self.conn.run(classify))
+        self.assertEqual(-1, self.conn.run(bound))
+        self.assertEqual("box", self.conn.run(one_name))
+        self.assertEqual(0, self.conn.run(nullable))
+        present = False
+        self.assertEqual(1, self.conn.run(nullable))
+
+    def test_match_class_pattern_does_not_narrow_a_reassigned_name(self) -> None:
+        service = self.conn.test_service
+        circle = service.create_circle("round", 2)
+
+        def reassigned() -> float:
+            value = service.echo_shape(circle)
+            match value:
+                case Circle():
+                    value = service.echo_shape(circle)
+                    return value.radius  # pyright: ignore[reportAttributeAccessIssue]
+            return 0.0
+
+        with self.assertRaisesRegex(
+            CompilationError, "'radius' is not a remote member"
+        ):
+            self.conn.compile(reassigned)
+
+    def test_match_class_pattern_of_another_class(self) -> None:
+        service = self.conn.test_service
+        circle = service.echo_shape(service.create_circle("round", 2))
+
+        def captured() -> int:
+            match circle:
+                case service.TestClass():
+                    return 1
+                case _:
+                    return 0
+
+        def unrelated() -> int:
+            match service.echo_shape(circle):
+                case service.TestClass():
+                    return 1
+            return 0
+
+        def only_another_class() -> int:
+            match circle:
+                case service.TestClass():
+                    return 1
+            return 0
+
+        self.assertEqual(0, self.conn.run(captured))
+        self.assertEqual(0, self.conn.run(only_another_class))
+        with self.assertRaisesRegex(CompilationError, "is never an object of class"):
+            self.conn.compile(unrelated)
+
+    def test_match_class_pattern_errors(self) -> None:
+        circle = self.conn.test_service.create_circle("round", 2)
+
+        def builtin(x: int) -> int:
+            match x:
+                case int():
+                    return 1
+            return 0
+
+        def sub_patterns() -> float:
+            match circle:
+                case Circle(radius=r):
+                    return r
+            return 0.0
+
+        def not_an_object(x: int) -> int:
+            match x:
+                case Circle():
+                    return 1
+            return 0
+
+        for function, message in [
+            (builtin, "a class pattern takes a class of a service"),
+            (sub_patterns, "class patterns with sub-patterns are not supported"),
+            (not_an_object, "a class pattern needs a match subject that is an object"),
+        ]:
+            with self.assertRaisesRegex(CompilationError, message):
+                self.conn.compile(function)
 
     def test_isinstance_does_not_narrow_a_name_the_test_assigns(self) -> None:
         service = self.conn.test_service

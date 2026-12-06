@@ -14,6 +14,7 @@ import functools
 from collections.abc import Callable, Iterable
 from typing import (
     TYPE_CHECKING,
+    NamedTuple,
     NoReturn,
     cast,
 )
@@ -159,6 +160,19 @@ def _assigned(assignments: Iterable[Expression | None]) -> list[Expression]:
     is not known yet. The function fails to compile when its type stays
     unknown."""
     return [assignment for assignment in assignments if assignment is not None]
+
+
+class _Pattern(NamedTuple):
+    """What a match pattern tests and binds. The subject matches when it equals
+    a test value or is an object of one of the classes."""
+
+    # The test values, or None when the pattern matches every value
+    tests: list[Expression] | None
+    classes: list[type]
+    # The names the pattern binds to the subject
+    names: list[str]
+    # The class the pattern shows the subject to be an object of
+    narrowing: KRPC.Type | None
 
 
 def _hidden(name: str) -> str:
@@ -1562,7 +1576,8 @@ class _StatementCompiler:
         compiler = self._compiler
         expr = compiler._expr
         try:
-            subject = compiler._to_expression(compiler._compile(statement.subject))
+            compiled_subject = compiler._compile(statement.subject)
+            subject = compiler._to_expression(compiled_subject)
         except UntypedRead:
             self._bind_captures(statement, _Result(value=None, is_value=True))
             raise
@@ -1572,9 +1587,11 @@ class _StatementCompiler:
             )
         compiled: list[Expression] = []
         value = subject.expression
-        # Held for the bindings and guarded cases
+        # Held for the bindings, guarded cases and class patterns
         if any(
-            case.guard is not None or pattern_names(case.pattern)
+            case.guard is not None
+            or pattern_names(case.pattern)
+            or any(isinstance(node, ast.MatchClass) for node in ast.walk(case.pattern))
             for case in statement.cases
         ):
             value = self._hidden_variable(statement, "match", subject.ptype)
@@ -1586,7 +1603,11 @@ class _StatementCompiler:
         cases: list[tuple[list[Expression] | None, Expression | None, Expression]] = []
         try:
             for case in statement.cases:
-                cases.append(self._compile_case(case, subject, held))
+                compiled_case = self._compile_case(
+                    statement, case, subject, held, compiled_subject.is_value
+                )
+                if compiled_case is not None:
+                    cases.append(compiled_case)
         except UntypedRead:
             self._bind_captures(statement, held)
             raise
@@ -1608,31 +1629,66 @@ class _StatementCompiler:
             else:
                 rest = expr.if_then_else(guard, body, rest)
         rest = self._match_run(value, run, rest)
-        assert rest is not None
-        return compiled + [rest]
+        # Every case can be one that never matches
+        return compiled if rest is None else compiled + [rest]
 
     def _compile_case(
-        self, case: ast.match_case, subject: _Result, held: _Result
-    ) -> tuple[list[Expression] | None, Expression | None, Expression]:
+        self,
+        statement: ast.Match,
+        case: ast.match_case,
+        subject: _Result,
+        held: _Result,
+        captured: bool,
+    ) -> tuple[list[Expression] | None, Expression | None, Expression] | None:
         """The test values of a case, or None when it matches every value, its
         guard and its body. The names the pattern binds are assigned in the
-        guard when it has one, and in the body otherwise."""
+        guard when it has one, and in the body otherwise. A class pattern makes
+        the case a guarded one, whose guard tests the class first. None for a
+        case that never matches, which is not compiled."""
         compiler = self._compiler
         expr = compiler._expr
-        tests, names = self._pattern_tests(case.pattern, subject)
+        pattern = self._pattern_tests(case.pattern, subject)
+        tests = pattern.tests
+        condition = None
+        if pattern.classes:
+            assert tests is not None
+            instance = compiler._instance_test(
+                case.pattern, held, pattern.classes, captured
+            )
+            conditions = [expr.equal(held.expression, test) for test in tests]
+            if instance is not None:
+                conditions.append(instance)
+            if not conditions:
+                return None
+            condition = functools.reduce(expr.conditional_or, conditions)
+            tests = None
+        # The bound names take the subject's class, and are narrowed in the case.
+        # One name can then bind the subject in cases of different classes.
+        narrowing: dict[str, KRPC.Type] = {}
+        if pattern.narrowing is not None:
+            narrowed = list(pattern.names)
+            if isinstance(statement.subject, ast.Name):
+                narrowed.append(statement.subject.id)
+            narrowing = dict.fromkeys(narrowed, pattern.narrowing)
         bindings = _assigned(
-            self._assign_variable(case.pattern, name, held) for name in names
+            self._assign_variable(case.pattern, name, held) for name in pattern.names
         )
+        regions = [case.guard, *case.body] if case.guard is not None else case.body
         guard = None
-        if case.guard is not None:
-            # Python binds the names before it evaluates the guard
-            guard = compiler._to_expression(
-                compiler._compile_condition(case.guard)
-            ).expression
-            if bindings:
-                guard = expr.block(bindings + [guard])
-            bindings = []
-        body = self._statement_block(case.body)
+        with compiler._narrowed(narrowing, *regions):
+            if case.guard is not None:
+                # Python binds the names before it evaluates the guard
+                guard = compiler._to_expression(
+                    compiler._compile_condition(case.guard)
+                ).expression
+                if bindings:
+                    guard = expr.block(bindings + [guard])
+                bindings = []
+            body = self._statement_block(case.body)
+        if condition is not None:
+            guard = (
+                condition if guard is None else expr.conditional_and(condition, guard)
+            )
         if bindings:
             body = expr.block(bindings + [body])
         return tests, guard, body
@@ -1662,11 +1718,8 @@ class _StatementCompiler:
             value, [tests for tests, _ in run], [body for _, body in run]
         )
 
-    def _pattern_tests(
-        self, pattern: ast.pattern, subject: _Result
-    ) -> tuple[list[Expression] | None, list[str]]:
-        """The test values of a pattern, or None when it matches every value,
-        and the names it binds to the subject."""
+    def _pattern_tests(self, pattern: ast.pattern, subject: _Result) -> _Pattern:
+        """What a pattern tests, and the names it binds to the subject."""
         compiler = self._compiler
         ptype = subject.ptype
         assert ptype is not None
@@ -1674,53 +1727,75 @@ class _StatementCompiler:
             value = compiler._compile(pattern.value)
             _, value = compiler._operand_expressions(pattern, subject, value)
             compiler._check_comparable(pattern, ptype, value.ptype)
-            return [value.expression], []
+            return _Pattern([value.expression], [], [], None)
         if isinstance(pattern, ast.MatchSingleton):
             if pattern.value is None:
                 if not ptype.nullable:
                     raise compiler._error(
                         pattern, "case None needs a match subject that can be None"
                     )
-                return [compiler._null(pattern, ptype).expression], []
+                return _Pattern(
+                    [compiler._null(pattern, ptype).expression], [], [], None
+                )
             if ptype.code != KRPC.Type.BOOL:
                 raise compiler._error(
                     pattern, "case %s needs a bool match subject" % pattern.value
                 )
-            return [compiler._expr.constant_bool(pattern.value)], []
+            return _Pattern([compiler._expr.constant_bool(pattern.value)], [], [], None)
+        if isinstance(pattern, ast.MatchClass):
+            return self._class_pattern(pattern, ptype)
         if isinstance(pattern, ast.MatchOr):
             tests: list[Expression] = []
+            classes: list[type] = []
             for alternative in pattern.patterns:
-                alternative_tests, names = self._pattern_tests(alternative, subject)
-                if names:
+                matched = self._pattern_tests(alternative, subject)
+                if matched.names:
                     raise compiler._error(
                         alternative,
                         "an alternative of an or-pattern cannot bind a name",
                     )
-                if alternative_tests is None:
+                if matched.tests is None:
                     raise compiler._error(
                         alternative,
                         "an alternative of an or-pattern cannot match every value; "
                         "use case _",
                     )
-                tests += alternative_tests
-            return tests, []
+                tests += matched.tests
+                classes += matched.classes
+            return _Pattern(tests, classes, [], None)
         if isinstance(pattern, ast.MatchAs):
-            tests_or_none: list[Expression] | None = None
-            names: list[str] = []
+            matched = _Pattern(None, [], [], None)
             if pattern.pattern is not None:
-                tests_or_none, names = self._pattern_tests(pattern.pattern, subject)
+                matched = self._pattern_tests(pattern.pattern, subject)
             if pattern.name is not None:
-                names = names + [pattern.name]
-            return tests_or_none, names
+                matched = matched._replace(names=matched.names + [pattern.name])
+            return matched
         kinds = {
             ast.MatchSequence: "sequence",
             ast.MatchMapping: "mapping",
-            ast.MatchClass: "class",
         }
         raise compiler._error(
             pattern,
             "%s patterns are not supported" % kinds.get(type(pattern), "these"),
         )
+
+    def _class_pattern(self, pattern: ast.MatchClass, ptype: KRPC.Type) -> _Pattern:
+        """A class pattern with no sub-patterns, which tests the class of an
+        object on the server and narrows the subject to it."""
+        compiler = self._compiler
+        cls = compiler._compile(pattern.cls)
+        if not (cls.is_value and compiler._is_remote_class(cls.value)):
+            raise compiler._error(pattern, "a class pattern takes a class of a service")
+        if pattern.patterns or pattern.kwd_patterns:
+            raise compiler._error(
+                pattern, "class patterns with sub-patterns are not supported"
+            )
+        if ptype.code != KRPC.Type.CLASS:
+            raise compiler._error(
+                pattern, "a class pattern needs a match subject that is an object"
+            )
+        python_type = cast(type, cls.value)
+        return _Pattern([], [python_type], [], compiler._class_ptype(python_type))
 
     def _compile_delete(self, statement: ast.Delete) -> list[Expression]:
         """Compile a del statement, which removes an element of a list by position
