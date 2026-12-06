@@ -33,10 +33,8 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from gh_cli import gh, gh_create, gh_lines
+from gh_cli import BOT, MAINTAINER, gh, gh_create, gh_lines
 
-MAINTAINER = "djungelorm"
-BOT = "github-actions[bot]"
 ARTIFACT_PREFIX = "flaky-tests-"
 
 # The branch of a merge queue run, such as gh-readonly-queue/main/pr-1252-d344631c

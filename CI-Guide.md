@@ -10,7 +10,7 @@ configs of `.bazelrc`.
 | --- | --- | --- |
 | `ci` | pull request to `main` or `release/**`, merge queue, manual, `daily` | Builds and tests everything |
 | `post-merge` | push to `main` or `release/**` | Keeps the caches, and attaches the merge queue run's artifacts |
-| `daily` | 04:37 UTC each day, manual | Runs `ci` on `main` with the daily jobs |
+| `daily` | 04:37 UTC each day, manual | Runs `ci` on `main` with the daily jobs, and tracks a failure in an issue |
 | `prune-caches` | push to `main`, manual | Deletes the caches no later run can restore |
 | `flaky-tests` | completion of a `ci` run | Comments on the pull request when a test passed only on a retry |
 | `changelog-hints` | pull request (`pull_request_target`) | Comments on the pull request about its changelog fragment |
@@ -123,8 +123,13 @@ caches inside the 7-day expiry (see [Caches](#caches)), with a day to spare for 
 scheduled run.
 
 A manual run of `daily` always calls `ci`. A manual run of `ci` on a branch also runs the daily
-jobs, which tests a change to them before it merges. GitHub emails a failed scheduled run to the
-last person to change its schedule.
+jobs, which tests a change to them before it merges.
+
+A daily run on `main` that calls `ci` reports its result in an issue (`tools/ci/daily_issue.py`).
+A failed run opens an issue assigned to the maintainer, or comments on the open one, with a link
+to each job that did not pass. The first run that passes closes the issue. GitHub emails the
+assignee each time. GitHub's own email for a failed scheduled run goes to the last person to
+change the schedule, which is the merge queue's bot.
 
 ### Linux
 
@@ -151,8 +156,9 @@ causes in fastbuild. In that mode the C# assemblies are not optimized.
 
 ### Limits
 
-The workflow token is read-only, except in `prune-caches`, which deletes caches. It is a
-workflow of its own, as a workflow that `daily` calls cannot be granted more than `daily` has.
+The workflow token is read-only, except in `prune-caches`, which deletes caches, and in the
+`report` job of `daily`, which writes issues. `prune-caches` is a workflow of its own, as a
+workflow that `daily` calls cannot be granted more than `daily` has.
 
 A new push to a pull request cancels the run it superseded. The concurrency group is the pull
 request's head ref. Merge queue runs, pushes and manual runs have none, and take the run id, so
@@ -368,6 +374,8 @@ cancel each other, as a release moves a tag and `main` together and both push to
   Test them after merge.
 - `post-merge` and `prune-caches` also run only after merge.
   `prune-caches` can be run by hand.
+- The `report` job of `daily` runs only on `main`. Test it after merge with a manual run of
+  `daily`.
 - A Windows job, or one whose checks can wait a day, takes the condition of the other daily jobs.
 - `flaky-tests` reports the flakes of a pull request or merge queue run. A daily run's flakes are
   in the job summaries only.

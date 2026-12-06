@@ -20,11 +20,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "release"))
 
 import changelog  # noqa: E402
-from gh_cli import gh, gh_create, gh_lines  # noqa: E402
+from gh_cli import BOT, gh, gh_create, gh_lines  # noqa: E402
 
 MARKER = "<!-- changelog-hints -->"
 CHECKED_LABEL = "changelog-checked"
-BOT = "github-actions[bot]"
 
 _HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 

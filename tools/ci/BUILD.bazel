@@ -35,6 +35,19 @@ py_test(
 )
 
 py_test(
+    name = "daily-issue-test",
+    size = "small",
+    srcs = [
+        "daily_due.py",
+        "daily_issue.py",
+        "daily_issue_test.py",
+    ],
+    imports = ["."],
+    main = "daily_issue_test.py",
+    deps = [":gh_cli"],
+)
+
+py_test(
     name = "flaky-tests-test",
     size = "small",
     srcs = [
@@ -72,6 +85,7 @@ test_suite(
     tests = [
         ":changelog-hints-test",
         ":daily-due-test",
+        ":daily-issue-test",
         ":flaky-tests-test",
         ":gh-cli-test",
         ":prune-caches-test",
