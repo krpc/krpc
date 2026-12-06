@@ -680,7 +680,9 @@ recognized shape is cached per code object, as finding it parses the function’
 would keep the values it first captured.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">isinstance</span></code> narrows a name in the regions a type checker narrows it in most often: branches,
-conditional expressions and the operands of <code class="docutils literal notranslate"><span class="pre">and</span></code> and <code class="docutils literal notranslate"><span class="pre">or</span></code>. A narrowed read is a checked
+conditional expressions and the operands of <code class="docutils literal notranslate"><span class="pre">and</span></code> and <code class="docutils literal notranslate"><span class="pre">or</span></code>. A class pattern narrows the
+subject in its case. It takes no sub-patterns, as a service class has no <code class="docutils literal notranslate"><span class="pre">__match_args__</span></code>
+and a keyword pattern would read a property in each case it tests. A narrowed read is a checked
 <code class="docutils literal notranslate"><span class="pre">Cast</span></code>. The compiler finds the regions from the syntax tree without following the flow of
 values. So a name the test or the region assigns is not narrowed, and neither is an early exit.</p></li>
 <li><p>A local function compiles at its definition, or at its first call when it reads a variable

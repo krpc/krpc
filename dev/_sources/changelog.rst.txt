@@ -343,6 +343,7 @@ Python client
   * Stream or get the call of a property setter through a ``def`` whose body is one assignment to the property, passing the value after it (:issue:`1465`)
   * Take a lambda of one call in ``get_call`` (:issue:`1465`)
 
+* Compile class patterns in a ``match`` in server side functions, such as ``case Circle():``, narrowing the subject in the case (:issue:`1466`)
 
 
 krpctools

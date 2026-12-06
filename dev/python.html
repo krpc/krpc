@@ -2512,6 +2512,10 @@ expression, and the later operands of <code class="docutils literal notranslate"
 false. A tuple of classes tests the class without narrowing.</p></li>
 <li><p>A name the test or the branch assigns is not narrowed, and an early <code class="docutils literal notranslate"><span class="pre">return</span></code> or <code class="docutils literal notranslate"><span class="pre">assert</span></code>
 does not narrow the code after it.</p></li>
+<li><p>A class pattern in a <code class="docutils literal notranslate"><span class="pre">match</span></code> tests the class as <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> does. It narrows a subject
+that is a name in the case’s guard and body, and <code class="docutils literal notranslate"><span class="pre">case</span> <span class="pre">Circle()</span> <span class="pre">as</span> <span class="pre">c</span></code> binds <code class="docutils literal notranslate"><span class="pre">c</span></code> as a
+<code class="docutils literal notranslate"><span class="pre">Circle</span></code>. An or-pattern, such as <code class="docutils literal notranslate"><span class="pre">case</span> <span class="pre">Circle()</span> <span class="pre">|</span> <span class="pre">Square():</span></code>, tests the classes without
+narrowing.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">typing.cast(Circle,</span> <span class="pre">shape)</span></code> casts explicitly, and fails when the function runs if the object
 is not of that class.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">isinstance</span></code> of a captured object is tested on the server too. A captured object of an
@@ -2616,7 +2620,9 @@ set, and <code class="docutils literal notranslate"><span class="pre">clear</spa
 <li><p>Local function definitions with annotated parameter types, and lambdas without parameters
 assigned to names. Calls to them run on the server.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">raise</span></code>, and <code class="docutils literal notranslate"><span class="pre">try</span></code> with <code class="docutils literal notranslate"><span class="pre">except</span></code> and <code class="docutils literal notranslate"><span class="pre">finally</span></code> clauses.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">match</span></code>, with literal, value, capture, wildcard, <code class="docutils literal notranslate"><span class="pre">|</span></code> and <code class="docutils literal notranslate"><span class="pre">as</span></code> patterns, and guards.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">match</span></code>, with literal, value, capture, wildcard, class, <code class="docutils literal notranslate"><span class="pre">|</span></code> and <code class="docutils literal notranslate"><span class="pre">as</span></code> patterns, and
+guards. A class pattern names a class of a service and takes no sub-patterns, as in
+<code class="docutils literal notranslate"><span class="pre">case</span> <span class="pre">Circle():</span></code>.</p></li>
 </ul>
 <p>A function that returns a value must end with a <code class="docutils literal notranslate"><span class="pre">return</span></code> or <code class="docutils literal notranslate"><span class="pre">raise</span></code> statement, an <code class="docutils literal notranslate"><span class="pre">if</span></code>,
 <code class="docutils literal notranslate"><span class="pre">match</span></code> or <code class="docutils literal notranslate"><span class="pre">try</span></code> that returns or raises on every path, or a <code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">True</span></code> loop with no
