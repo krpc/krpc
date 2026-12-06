@@ -28,7 +28,7 @@ def print_steps(autopilot):
             steps.append(step)
             print(step)
 
-    status = conn.add_stream(getattr, autopilot, "status")
+    status = conn.add_stream(lambda: autopilot.status)
     status.add_callback(print_step)
     return status
 

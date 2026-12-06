@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 import krpc.schema.KRPC_pb2 as KRPC
 from krpc.attributes import Attributes
 from krpc.service import _member_name
-from krpc.types import clear_type_ids
+from krpc.types import RemoteObject, clear_type_ids
 
 if TYPE_CHECKING:
     from krpc.connection import Connection
@@ -327,3 +327,14 @@ def plain_ptype(ptype: KRPC.Type) -> KRPC.Type:
 
     clear(result)
     return result
+
+
+def is_service_object(value: object) -> bool:
+    """Whether the value is a service object, or a service class (remote
+    members of dynamically created services are bound to the class)."""
+    if isinstance(value, RemoteObject):
+        return False
+    if isinstance(value, type) and issubclass(value, RemoteObject):
+        return False
+    cls = value if isinstance(value, type) else type(value)
+    return any(name.startswith("_build_call__") for name in dir(cls))

@@ -175,6 +175,7 @@ csharp_nunit_test(
     name = "test-KRPC.Client",
     size = "small",
     srcs = [
+        "test/CallFormsTest.cs",
         "test/ExpressionTreeTest.cs",
         "test/FunctionCompilerTest.cs",
         "test/FunctionStreamTest.cs",

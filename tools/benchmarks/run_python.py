@@ -77,6 +77,7 @@ def measure(server):
         ) as (conn, pacing):
             testserver.warm_up(conn)
             results += measure_calls(conn, transport)
+            results += measure_stream_forms(conn, transport)
             environment.setdefault("server", conn.krpc.get_status().version)
             # The server settings are the same whichever transport it serves, so the first one
             # measured records them for the run.
@@ -103,6 +104,29 @@ def measure_calls(conn, transport):
             block,
             "round trip, list of %d values" % LIST_VALUES,
             lambda: service.increment_list(values),
+        ),
+    ]
+
+
+def measure_stream_forms(conn, transport):
+    """Time to add a stream of a property and remove it, through the getattr form and
+    through a lambda of the one call, which is sent as the same procedure call."""
+    service = conn.test_service
+    block = "adding a stream over %s" % testserver.LABELS[transport]
+
+    def add_and_remove(*args):
+        conn.add_stream(*args).remove()
+
+    return [
+        round_trip(
+            block,
+            "getattr form",
+            lambda: add_and_remove(getattr, service, "string_property"),
+        ),
+        round_trip(
+            block,
+            "lambda",
+            lambda: add_and_remove(lambda: service.string_property),
         ),
     ]
 

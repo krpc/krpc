@@ -16,7 +16,8 @@ out_of_fuel = expression.lambda_(
 )
 
 # Whether any engine satisfies it
-engines = conn.get_call(getattr, vessel.parts, "engines")
+parts = vessel.parts
+engines = conn.get_call(lambda: parts.engines)
 expr = expression.any(expression.call(engines), out_of_fuel)
 
 event = conn.add_event(expr)

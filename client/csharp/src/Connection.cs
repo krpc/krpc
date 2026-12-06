@@ -326,6 +326,27 @@ namespace KRPC.Client
         }
 
         /// <summary>
+        /// Create a stream of a property of an object or service, named as
+        /// <c>nameof (Flight.MeanAltitude)</c>.
+        /// </summary>
+        /// <remarks>
+        /// Throws an exception if the object has no such property, or if the type parameter
+        /// cannot hold its value.
+        /// </remarks>
+        public Stream<TResult> AddStream<TResult> (object instance, string property)
+        {
+            CheckDisposed ();
+            PropertyInfo info;
+            RPCAttribute attribute;
+            var call = GetCall (instance, property, out info, out attribute);
+            if (!typeof (TResult).IsAssignableFrom (info.PropertyType))
+                throw new ArgumentException (
+                    "The property " + property + " is a " + info.PropertyType +
+                    ", which is not a " + typeof (TResult));
+            return new Stream<TResult> (this, call, ProcedureSpecs.ReturnSpec (attribute, info.PropertyType));
+        }
+
+        /// <summary>
         /// Create a stream from a lambda expression with no value, which runs on each update
         /// for its effects.
         /// </summary>
@@ -513,6 +534,24 @@ namespace KRPC.Client
             CheckDisposed ();
             var compiled = FunctionCompiler.Compile (this, expression, expressionRemoteTypes, true);
             return InternalProcedures.AddEvent (this, compiled);
+        }
+
+        /// <summary>
+        /// Create an event from a boolean property of an object or service, named as
+        /// <c>nameof (Control.Abort)</c>.
+        /// </summary>
+        /// <remarks>
+        /// Throws an exception if the object has no such property, or if it is not a boolean.
+        /// </remarks>
+        public Event AddEvent (object instance, string property)
+        {
+            CheckDisposed ();
+            PropertyInfo info;
+            RPCAttribute attribute;
+            var call = GetCall (instance, property, out info, out attribute);
+            if (info.PropertyType != typeof(bool))
+                throw new ArgumentException ("The property " + property + " is not a boolean.");
+            return AddEvent (Services.KRPC.Expression.Call (this, call));
         }
 
         /// <summary>
@@ -926,6 +965,132 @@ namespace KRPC.Client
         }
 
         /// <summary>
+        /// Return the procedure call message for a read of a property of an object or service,
+        /// named as <c>nameof (Flight.MeanAltitude)</c>.
+        /// </summary>
+        /// <remarks>
+        /// Throws an exception if the object has no such property.
+        /// </remarks>
+        public static ProcedureCall GetCall (object instance, string property)
+        {
+            PropertyInfo info;
+            RPCAttribute attribute;
+            return GetCall (instance, property, out info, out attribute);
+        }
+
+        /// <summary>
+        /// Return the procedure call message for a call of the setter of a property, named by a
+        /// lambda that reads it, such as <c>() =&gt; control.Pitch</c>, with the value to set.
+        /// The object is evaluated, and the property is not read.
+        /// </summary>
+        /// <remarks>
+        /// Throws an exception if the property has no setter backed by a RPC, or if the value is
+        /// not of the property's type.
+        /// </remarks>
+        public static ProcedureCall GetSetCall<TValue> (Expression<Func<TValue>> property, TValue value)
+        {
+            if (ReferenceEquals (property, null))
+                throw new ArgumentNullException (nameof (property));
+            var body = ExpressionUtils.StripConversions (property.Body);
+            var access = body as MemberExpression;
+            var info = access == null ? null : access.Member as PropertyInfo;
+            if (info == null)
+                throw new ArgumentException (
+                    "Invalid expression. Must read a property, such as () => control.Pitch.");
+            // A value of another type, such as 0.1 for a float, converts the read to its type
+            if (body != property.Body)
+                throw new ArgumentException (
+                    "The value is a " + typeof(TValue) + ", and the property " + info.Name +
+                    " is a " + info.PropertyType + ".");
+            return GetSetCall (
+                info, SetterAttribute (info, info.DeclaringType, info.Name),
+                GetInstanceValue (access.Expression), value);
+        }
+
+        /// <summary>
+        /// Return the procedure call message for a call of the setter of a property of an object
+        /// or service, named as <c>nameof (Control.Pitch)</c>, with the value to set.
+        /// </summary>
+        /// <remarks>
+        /// Throws an exception if the property has no setter backed by a RPC, or if the value is
+        /// not of the property's type.
+        /// </remarks>
+        public static ProcedureCall GetSetCall<TValue> (object instance, string property, TValue value)
+        {
+            if (ReferenceEquals (instance, null))
+                throw new ArgumentNullException (nameof (instance));
+            var type = instance.GetType ();
+            var info = NamedProperty (type, property);
+            return GetSetCall (info, SetterAttribute (info, type, property), instance, value);
+        }
+
+        static ProcedureCall GetSetCall (
+            PropertyInfo info, RPCSetterAttribute attribute, object instance, object value)
+        {
+            if (value != null && !info.PropertyType.IsInstanceOfType (value))
+                throw new ArgumentException (
+                    "The value is a " + value.GetType () + ", and the property " + info.Name +
+                    " is a " + info.PropertyType + ".");
+            var arguments = PropertyArguments (attribute.Types, attribute.Procedure, info, instance);
+            arguments.Add (Encoder.Encode (value, ProcedureSpecs.ParameterSpec (
+                attribute.Types, attribute.Procedure, arguments.Count, info.PropertyType)));
+            return GetCall (attribute.Service, attribute.Procedure, arguments);
+        }
+
+        /// <summary>
+        /// The call of the getter of a property of an object or service, named as
+        /// <c>nameof (Flight.MeanAltitude)</c>.
+        /// </summary>
+        static ProcedureCall GetCall (
+            object instance, string property, out PropertyInfo info, out RPCAttribute attribute)
+        {
+            if (ReferenceEquals (instance, null))
+                throw new ArgumentNullException (nameof (instance));
+            info = NamedProperty (instance.GetType (), property);
+            if (info == null)
+                throw new ArgumentException (instance.GetType () + " has no property " + property + ".");
+            if (!info.CanRead)
+                throw new ArgumentException ("The property " + property + " has no getter.");
+            attribute = GetRPCAttribute (info, "Property accessed");
+            return GetCall (attribute.Service, attribute.Procedure,
+                PropertyArguments (attribute.Types, attribute.Procedure, info, instance));
+        }
+
+        /// <summary>
+        /// The public property of a type named as <c>nameof (Control.Pitch)</c>, or null.
+        /// </summary>
+        static PropertyInfo NamedProperty (System.Type type, string property)
+        {
+            if (ReferenceEquals (property, null))
+                throw new ArgumentNullException (nameof (property));
+            return type.GetProperty (property, BindingFlags.Public | BindingFlags.Instance);
+        }
+
+        /// <summary>
+        /// The arguments of a call of a property's getter or setter before the value: the object,
+        /// for a property of a class.
+        /// </summary>
+        static List<ByteString> PropertyArguments (
+            System.Type types, string procedure, PropertyInfo info, object instance)
+        {
+            var arguments = new List<ByteString> ();
+            if (typeof(RemoteObject).IsAssignableFrom (info.DeclaringType))
+                arguments.Add (Encoder.Encode (
+                    instance, ProcedureSpecs.ParameterSpec (types, procedure, 0, info.DeclaringType)));
+            return arguments;
+        }
+
+        static RPCSetterAttribute SetterAttribute (PropertyInfo info, System.Type owner, string property)
+        {
+            var attributes = info == null
+                ? new object [0] : info.GetCustomAttributes (typeof(RPCSetterAttribute), false);
+            if (attributes.Length != 1)
+                throw new ArgumentException (
+                    owner + " has no property " + property + " with a setter backed by a RPC.");
+            return (RPCSetterAttribute)attributes [0];
+        }
+
+        /// <summary>
         /// Return the call template of a member of a class, a procedure call message that names
         /// the procedure and carries no arguments, for <c>Expression.CallWithArguments</c> to
         /// supply each one. The lambda reads a property or calls a method of its parameter, such as
@@ -971,25 +1136,56 @@ namespace KRPC.Client
         /// </summary>
         public static ProcedureCall GetSetCallTemplate<T> (string property)
         {
-            if (ReferenceEquals (property, null))
-                throw new ArgumentNullException (nameof (property));
-            var info = typeof(T).GetProperty (property, BindingFlags.Public | BindingFlags.Instance);
-            var attributes = info == null
-                ? new object [0] : info.GetCustomAttributes (typeof(RPCSetterAttribute), false);
-            if (attributes.Length != 1)
+            var attribute = SetterAttribute (NamedProperty (typeof(T), property), typeof(T), property);
+            return GetCall (attribute.Service, attribute.Procedure);
+        }
+
+        /// <summary>
+        /// Return the call template of the setter of a property of a class, named by a lambda
+        /// that reads it from its parameter, such as <c>(Control c) =&gt; c.Pitch</c>.
+        /// See <see cref="GetCallTemplate{T, TResult}(Expression{Func{T, TResult}})"/>.
+        /// </summary>
+        public static ProcedureCall GetSetCallTemplate<T, TValue> (Expression<Func<T, TValue>> property)
+        {
+            return GetSetCallTemplate ((LambdaExpression)property);
+        }
+
+        /// <summary>
+        /// Return the call template of the setter of a property of a service, named by a lambda
+        /// that reads it. See <see cref="GetSetCallTemplate{T, TValue}(Expression{Func{T, TValue}})"/>.
+        /// </summary>
+        public static ProcedureCall GetSetCallTemplate<TValue> (Expression<Func<TValue>> property)
+        {
+            return GetSetCallTemplate ((LambdaExpression)property);
+        }
+
+        static ProcedureCall GetSetCallTemplate (LambdaExpression expression)
+        {
+            var info = TemplateMember (expression) as PropertyInfo;
+            if (info == null)
                 throw new ArgumentException (
-                    typeof(T) + " has no property " + property + " with a setter backed by a RPC.");
-            var attribute = (RPCSetterAttribute)attributes [0];
+                    "Invalid expression. Must read a property, such as (Control c) => c.Pitch.");
+            var attribute = SetterAttribute (info, info.DeclaringType, info.Name);
             return GetCall (attribute.Service, attribute.Procedure);
         }
 
         static ProcedureCall GetCallTemplate (LambdaExpression expression)
         {
+            var member = TemplateMember (expression);
+            var attribute = GetRPCAttribute (
+                member, member is MethodInfo ? "Method called" : "Property accessed");
+            return GetCall (attribute.Service, attribute.Procedure);
+        }
+
+        /// <summary>
+        /// The member a call template names: the one the lambda reads or calls on its parameter,
+        /// or on a service when it has none.
+        /// </summary>
+        static MemberInfo TemplateMember (LambdaExpression expression)
+        {
             if (ReferenceEquals (expression, null))
                 throw new ArgumentNullException (nameof (expression));
-            var body = expression.Body;
-            while (body.NodeType == ExpressionType.Convert || body.NodeType == ExpressionType.ConvertChecked)
-                body = ((UnaryExpression)body).Operand;
+            var body = ExpressionUtils.StripConversions (expression.Body);
             var methodCall = body as MethodCallExpression;
             var access = body as MemberExpression;
             if (methodCall == null && access == null)
@@ -1004,8 +1200,7 @@ namespace KRPC.Client
             if (expression.Parameters.Count == 0 && instance != null && typeof(RemoteObject).IsAssignableFrom (instance.Type))
                 throw new ArgumentException (
                     "Invalid expression. A member of a class takes the lambda form (Engine x) => x.Member.");
-            var attribute = GetRPCAttribute (member, methodCall != null ? "Method called" : "Property accessed");
-            return GetCall (attribute.Service, attribute.Procedure);
+            return member;
         }
 
         static ProcedureCall GetCall (LambdaExpression expression, out Expression rpc)
@@ -1142,33 +1337,29 @@ namespace KRPC.Client
 
         internal static ProcedureCall GetCall (MemberExpression expression)
         {
-            var member = expression.Member;
-            var attribute = GetRPCAttribute (member, "Property accessed");
-
-            // Construct the encoded arguments
-            var arguments = new List<ByteString> ();
-
-            // Evaluate the instance on which the method is called
-            // Note: ensures, for example, that the service constructor extension method is called
-            //       such that custom exception types are registered
-            // Note: in the case of class methods, is used to get the id of the object
-            //       with which to make the call
-            var instanceValue = GetInstanceValue (expression.Expression);
-
-            // If it's a class property, pass the class instance as an argument
-            if (ExpressionUtils.IsAClassProperty (expression)) {
-                var instanceType = member.DeclaringType;
-                arguments.Add (Encoder.Encode (
-                    instanceValue,
-                    ProcedureSpecs.ParameterSpec (attribute, arguments.Count, instanceType)));
-            }
-
-            return GetCall (attribute.Service, attribute.Procedure, arguments);
+            var attribute = GetRPCAttribute (expression.Member, "Property accessed");
+            var info = expression.Member as PropertyInfo;
+            if (info == null)
+                throw new ArgumentException ("Invalid expression. Must read a property.");
+            // Evaluate the instance, for the id of an object, or for a service, so that its
+            // constructor extension method registers its exception types
+            var instance = GetInstanceValue (expression.Expression);
+            return GetCall (attribute.Service, attribute.Procedure,
+                PropertyArguments (attribute.Types, attribute.Procedure, info, instance));
         }
 
         static object GetInstanceValue (Expression instance) {
             if (instance == null)
                 return null;
+            // A constant, or a captured variable, is read without compiling a delegate
+            var constant = instance as ConstantExpression;
+            if (constant != null)
+                return constant.Value;
+            var captured = instance as MemberExpression;
+            var field = captured == null ? null : captured.Member as FieldInfo;
+            var closure = captured == null ? null : captured.Expression as ConstantExpression;
+            if (field != null && closure != null)
+                return field.GetValue (closure.Value);
             var instanceExpr = Expression.Lambda<Func<object>> (
                 Expression.Convert (instance, typeof(object)));
             return instanceExpr.Compile () ();

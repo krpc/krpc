@@ -39,8 +39,8 @@ text.color = conn.std_lib.ColorRGBA(1, 1, 1, 1)
 text.size = 18
 
 # Set up streams to monitor the button and the slider
-button_clicked = conn.add_stream(getattr, button, "clicked")
-slider_changed = conn.add_stream(getattr, slider, "changed")
+button_clicked = conn.add_stream(lambda: button.clicked)
+slider_changed = conn.add_stream(lambda: slider.changed)
 
 vessel = conn.space_center.active_vessel
 while True:

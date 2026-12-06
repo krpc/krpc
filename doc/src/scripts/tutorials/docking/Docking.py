@@ -27,8 +27,8 @@ approach.color = conn.std_lib.ColorRGB(1, 1, 0)
 
 # Approach the target port along its axis
 print("Approaching")
-position = conn.add_stream(port.position, frame)
-velocity = conn.add_stream(vessel.velocity, frame)
+position = conn.add_stream(lambda: port.position(frame))
+velocity = conn.add_stream(lambda: vessel.velocity(frame))
 states = space_center.DockingPortState
 while port.state not in (states.docking, states.docked):
     x, y, z = position()

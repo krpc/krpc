@@ -29,6 +29,7 @@ from krpc.expressionutils import (
     build_ptype,
     common_ptype,
     is_no_more_nullable,
+    is_service_object,
     join_ptype,
     plain_ptype,
     same_shape,
@@ -1263,7 +1264,7 @@ class _StatementCompiler:
                 "setter",
             )
             args: list[_Result | None] = [base, value]
-        elif base.is_value and self._compiler._is_service_object(base.value):
+        elif base.is_value and is_service_object(base.value):
             service, procedure = self._compiler._member(
                 node,
                 self._compiler._service_name(base.value),

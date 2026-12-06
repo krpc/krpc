@@ -25,6 +25,8 @@ namespace KRPC.Client.Test
                 Connection.GetSetCallTemplate<TestClass> (nameof (TestClass.IntProperty)));
             AssertTemplate ("TestClass_set_StringPropertyPrivateGet",
                 Connection.GetSetCallTemplate<TestClass> (nameof (TestClass.StringPropertyPrivateGet)));
+            AssertTemplate ("TestClass_set_IntProperty",
+                Connection.GetSetCallTemplate ((TestClass x) => x.IntProperty));
         }
 
         [Test]
@@ -37,6 +39,8 @@ namespace KRPC.Client.Test
                 Connection.GetCallTemplate (() => connection.TestService ().StringProperty));
             AssertTemplate ("set_StringProperty",
                 Connection.GetSetCallTemplate<Service> (nameof (Service.StringProperty)));
+            AssertTemplate ("set_StringProperty",
+                Connection.GetSetCallTemplate (() => connection.TestService ().StringProperty));
             AssertTemplate ("TestClass_static_StaticMethod",
                 Connection.GetCallTemplate (() => TestClass.StaticMethod (connection, default, default)));
         }
@@ -60,6 +64,10 @@ namespace KRPC.Client.Test
                 () => Connection.GetCallTemplate ((TestClass x) => x.ToString ()));
             Assert.Throws<ArgumentException> (
                 () => Connection.GetSetCallTemplate<TestClass> (nameof (TestClass.StringPropertyPrivateSet)));
+            Assert.Throws<ArgumentException> (
+                () => Connection.GetSetCallTemplate ((TestClass x) => x.StringPropertyPrivateSet));
+            Assert.Throws<ArgumentException> (
+                () => Connection.GetSetCallTemplate ((TestClass x) => x.FloatToString (default)));
         }
     }
 }
