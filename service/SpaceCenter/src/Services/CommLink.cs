@@ -186,9 +186,6 @@ namespace KRPC.SpaceCenter.Services
         /// <summary>
         /// The data rate from <see cref="Start"/> to <see cref="End"/>, in bits per second.
         /// </summary>
-        /// <remarks>
-        /// Requires RealAntennas.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (RealAntennasAPI))]
         public double ForwardDataRate {
@@ -198,9 +195,6 @@ namespace KRPC.SpaceCenter.Services
         /// <summary>
         /// The data rate from <see cref="End"/> to <see cref="Start"/>, in bits per second.
         /// </summary>
-        /// <remarks>
-        /// Requires RealAntennas.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (RealAntennasAPI))]
         public double ReverseDataRate {
@@ -211,9 +205,6 @@ namespace KRPC.SpaceCenter.Services
         /// The antenna at <see cref="Start"/> that transmits over the link, or <c>null</c> if
         /// <see cref="Start"/> is a ground station or an unloaded vessel.
         /// </summary>
-        /// <remarks>
-        /// Requires RealAntennas.
-        /// </remarks>
         [KRPCProperty (Nullable = true)]
         [RequiresMod (typeof (RealAntennasAPI))]
         public Parts.Antenna StartAntenna {
@@ -224,9 +215,6 @@ namespace KRPC.SpaceCenter.Services
         /// The antenna at <see cref="End"/> that receives over the link, or <c>null</c> if
         /// <see cref="End"/> is a ground station or an unloaded vessel.
         /// </summary>
-        /// <remarks>
-        /// Requires RealAntennas.
-        /// </remarks>
         [KRPCProperty (Nullable = true)]
         [RequiresMod (typeof (RealAntennasAPI))]
         public Parts.Antenna EndAntenna {

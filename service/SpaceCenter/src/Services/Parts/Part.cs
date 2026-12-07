@@ -134,7 +134,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// in-game user interface. Throws an exception if no name tag part module is installed.
         /// </summary>
         /// <remarks>
-        /// Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+        /// KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
         /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (KSPCommunityPartModules))]
@@ -1476,9 +1476,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// draw from (see <see cref="Engine.PressureFed"/>). Throws an exception if the part is
         /// not a RealFuels fuel tank (see <see cref="HasRealFuelsTank"/>).
         /// </summary>
-        /// <remarks>
-        /// Requires RealFuels.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (RealFuels))]
         public bool HighlyPressurized {
@@ -1494,9 +1491,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// temperature RealFuels holds down instead, and in the editor. Throws an exception
         /// if the part is not a RealFuels fuel tank (see <see cref="HasRealFuelsTank"/>).
         /// </summary>
-        /// <remarks>
-        /// Requires RealFuels.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (RealFuels))]
         public double BoiloffRate {

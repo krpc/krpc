@@ -30,6 +30,29 @@ class Appendable:
         return "\n\n".join(self._appended)
 
 
+def _service_required_mods(procedures):
+    """The mods every procedure of a service requires, the Available property aside, or None"""
+    requirements = [
+        info.get("required_mods")
+        for pname, info in procedures.items()
+        if pname != "get_Available"
+    ]
+    if (
+        requirements
+        and requirements[0]
+        and all(x == requirements[0] for x in requirements)
+    ):
+        return requirements[0]
+    return None
+
+
+def _required_mods(requirement):
+    """The text of a mod requirement, each mod a substitution that links it"""
+    return " or ".join(
+        " and ".join("|mod %s|" % mod for mod in mods) for mods in requirement
+    )
+
+
 class Service(Appendable):
     def __init__(  # noqa: PLR0913
         self,
@@ -58,8 +81,15 @@ class Service(Appendable):
         cprocedures = defaultdict(dict)
         properties = defaultdict(dict)
 
+        # A mod service's page describes its mod, so its members leave the mod out
+        service_mods = _service_required_mods(procedures)
         for pname, info in procedures.items():
             del info["id"]
+
+            if "required_mods" in info:
+                requirement = info.pop("required_mods")
+                if requirement != service_mods:
+                    info["required_mods"] = _required_mods(requirement)
 
             if "game_scenes" in info:
                 info["game_scenes"] = ", ".join(
@@ -285,7 +315,7 @@ def _property_multi_tick(getter, setter):
 class Procedure(Appendable):
     member_type = "procedure"
 
-    def __init__(
+    def __init__(  # noqa: PLR0913
         self,
         service_name,
         name,
@@ -297,6 +327,7 @@ class Procedure(Appendable):
         deprecated=False,
         deprecated_reason="",
         multi_tick=False,
+        required_mods=None,
     ):
         super().__init__()
         self.types = types
@@ -318,6 +349,7 @@ class Procedure(Appendable):
         ]
         self.game_scenes = game_scenes
         self.is_multi_tick = multi_tick
+        self.required_mods = required_mods
         self.multi_tick = MULTI_TICK if multi_tick else None
         self.documentation = documentation
         self.deprecated = deprecated
@@ -336,6 +368,7 @@ class Property(Appendable):
         if getter is not None:
             self.type = getter.return_type
             self.game_scenes = getter.game_scenes
+            self.required_mods = getter.required_mods
             self.documentation = getter.documentation
             self.deprecated = getter.deprecated
             self.deprecated_reason = getter.deprecated_reason
@@ -343,6 +376,7 @@ class Property(Appendable):
             assert setter is not None
             self.type = setter.parameters[0].type
             self.game_scenes = setter.game_scenes
+            self.required_mods = setter.required_mods
             self.documentation = setter.documentation
             self.deprecated = setter.deprecated
             self.deprecated_reason = setter.deprecated_reason
@@ -368,6 +402,7 @@ class ClassMethod(Appendable):
         deprecated=False,
         deprecated_reason="",
         multi_tick=False,
+        required_mods=None,
     ):
         super().__init__()
         self.types = types
@@ -391,6 +426,7 @@ class ClassMethod(Appendable):
         ]
         self.game_scenes = game_scenes
         self.is_multi_tick = multi_tick
+        self.required_mods = required_mods
         self.multi_tick = MULTI_TICK if multi_tick else None
         self.documentation = documentation
         self.deprecated = deprecated
@@ -414,6 +450,7 @@ class ClassStaticMethod(Appendable):
         deprecated=False,
         deprecated_reason="",
         multi_tick=False,
+        required_mods=None,
     ):
         super().__init__()
         self.types = types
@@ -437,6 +474,7 @@ class ClassStaticMethod(Appendable):
         ]
         self.game_scenes = game_scenes
         self.is_multi_tick = multi_tick
+        self.required_mods = required_mods
         self.multi_tick = MULTI_TICK if multi_tick else None
         self.documentation = documentation
         self.deprecated = deprecated
@@ -454,6 +492,7 @@ class ClassProperty(Appendable):
         if getter is not None:
             self.type = getter.return_type
             self.game_scenes = getter.game_scenes
+            self.required_mods = getter.required_mods
             self.documentation = getter.documentation
             self.deprecated = getter.deprecated
             self.deprecated_reason = getter.deprecated_reason
@@ -461,6 +500,7 @@ class ClassProperty(Appendable):
             assert setter is not None
             self.type = setter.parameters[1].type
             self.game_scenes = setter.game_scenes
+            self.required_mods = setter.required_mods
             self.documentation = setter.documentation
             self.deprecated = setter.deprecated
             self.deprecated_reason = setter.deprecated_reason

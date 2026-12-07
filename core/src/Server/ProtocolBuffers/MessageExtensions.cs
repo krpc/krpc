@@ -102,6 +102,13 @@ namespace KRPC.Server.ProtocolBuffers
             result.DeprecatedReason = procedure.DeprecatedReason;
             result.Internal = procedure.Internal;
             result.MultiTick = procedure.IsOperation;
+            if (procedure.RequiredMods != null) {
+                foreach (var mods in procedure.RequiredMods.Names ()) {
+                    var requirement = new Schema.KRPC.ModRequirement ();
+                    requirement.Mods.Add (mods);
+                    result.RequiredMods.Add (requirement);
+                }
+            }
             return result;
         }
 

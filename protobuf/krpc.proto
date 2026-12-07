@@ -138,6 +138,7 @@ message Procedure {
   string deprecated_reason = 8;
   bool internal = 10;
   bool multi_tick = 11;
+  repeated ModRequirement required_mods = 12;
 
   enum GameScene {
     SPACE_CENTER = 0;
@@ -151,6 +152,10 @@ message Procedure {
     RESEARCH_AND_DEVELOPMENT = 8;
     ADMINISTRATION = 9;
   };
+}
+
+message ModRequirement {
+  repeated string mods = 1;
 }
 
 message Parameter {

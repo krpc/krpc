@@ -133,6 +133,17 @@ class DocGenTestCase(_Base):
     def test_ordering(self):
         self.run_test("ServiceA", "Ordering")
 
+    def test_required_mods(self):
+        self.run_test("ModsService", "RequiredMods")
+
+    def test_mods_the_whole_service_requires(self):
+        # A mod service's page describes its mod, so its members leave the mod out
+        defs = self.load("RequiredMods")
+        for name, info in defs["ModsService"]["procedures"].items():
+            if name != "get_Available":
+                info["required_mods"] = [["ModA"]]
+        self.assertNotIn("|mod ModA|", self.generate("ModsService", defs))
+
     def test_service_that_is_not_defined(self):
         defs = self.load("Ordering")
         del defs["ServiceB"]

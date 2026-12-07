@@ -844,9 +844,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// unlimited number of times. Throws an exception if the engine is not managed by
         /// RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        /// <remarks>
-        /// Requires RealFuels.
-        /// </remarks>
         [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
         [RequiresMod (typeof (ExternalAPI.RealFuels))]
         public int Ignitions {
@@ -859,9 +856,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// light if they are not available. Throws an exception if the engine is not managed by
         /// RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        /// <remarks>
-        /// Requires RealFuels.
-        /// </remarks>
         [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
         [RequiresMod (typeof (ExternalAPI.RealFuels))]
         public IDictionary<string, double> IgnitionResources {
@@ -873,9 +867,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// before the engine will run reliably. Throws an exception if the engine is not
         /// managed by RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        /// <remarks>
-        /// Requires RealFuels.
-        /// </remarks>
         [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
         [RequiresMod (typeof (ExternalAPI.RealFuels))]
         public bool HasUllage {
@@ -888,9 +879,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// coasting and rotation unsettle it. Throws an exception if the engine is not managed
         /// by RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        /// <remarks>
-        /// Requires RealFuels.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (ExternalAPI.RealFuels))]
         public double PropellantStability {
@@ -904,9 +892,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// engine runs. Throws an exception if the engine is not managed by RealFuels
         /// (see <see cref="HasRealFuels"/>).
         /// </summary>
-        /// <remarks>
-        /// Requires RealFuels.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (ExternalAPI.RealFuels))]
         public double PropellantReliability {
@@ -918,9 +903,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// draw from a highly pressurized tank. Throws an exception if the engine is not
         /// managed by RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        /// <remarks>
-        /// Requires RealFuels.
-        /// </remarks>
         [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
         [RequiresMod (typeof (ExternalAPI.RealFuels))]
         public bool PressureFed {
@@ -932,9 +914,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <c>true</c> for an engine that is not pressure fed. Throws an exception if the
         /// engine is not managed by RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        /// <remarks>
-        /// Requires RealFuels.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (ExternalAPI.RealFuels))]
         public bool HasFeedPressure {

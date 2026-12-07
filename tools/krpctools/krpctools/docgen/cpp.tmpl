@@ -60,6 +60,9 @@
 {% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
 {% endif %}
@@ -87,6 +90,9 @@
 {% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
 {% endif %}
@@ -110,6 +116,9 @@
 {% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
 {% endif %}
@@ -133,6 +142,9 @@
 {% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
 {% endif %}
