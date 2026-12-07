@@ -34,3 +34,4 @@ export {
   type ValuesOf,
 } from "./typevalues.js";
 export { equals } from "./values.js";
+export { waitTicks, waitUntil } from "./waits.js";

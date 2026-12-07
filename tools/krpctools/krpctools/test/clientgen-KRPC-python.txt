@@ -2098,6 +2098,34 @@ class Expression(_DeclaredObject, metaclass=_DeclaredClass):
         raise _declaration("KRPC", "Expression")
 
     @_builtins.staticmethod
+    def wait_ticks(ticks: Expression) -> Expression:
+        """
+        A statement that waits for the given number of ticks.
+
+        A paused update does not count. Throws an exception if the number of ticks is
+        negative.
+
+        :param ticks: The number of ticks, an integer.
+        """
+        raise _declaration("KRPC", "Expression")
+
+    @_builtins.staticmethod
+    def wait_until(condition: Expression, timeout_ticks: Expression) -> Expression:
+        """
+        A statement that waits until a condition holds.
+
+        The timeout is evaluated once, when the wait starts. Throws an exception if the
+        condition has not held within the timeout.
+
+        :param condition: The boolean condition, evaluated at once and then in each
+                          update. It cannot itself wait.
+
+        :param timeout_ticks: The number of ticks to wait before failing, an integer,
+                              or 0 for no timeout.
+        """
+        raise _declaration("KRPC", "Expression")
+
+    @_builtins.staticmethod
     def where(arg: Expression, func: Expression) -> Expression:
         """
         The values of a collection for which a predicate function returns true.

@@ -1383,6 +1383,38 @@ namespace KRPC.Client.Test
         }
 
         [Test]
+        public void TestWaitTicks ()
+        {
+            Connection.Run (() => Function.WaitTicks (2));
+        }
+
+        [Test]
+        public void TestWaitUntil ()
+        {
+            var testService = Connection.TestService ();
+            Connection.Run (() => Function.WaitUntil (
+                () => testService.Counter ("Compiler.WaitUntil", 1) >= 3));
+            Assert.AreEqual (4, testService.Counter ("Compiler.WaitUntil", 1));
+        }
+
+        [Test]
+        public void TestWaitUntilTimesOut ()
+        {
+            var obj = Connection.TestService ().CreateTestObject ("WaitUntilTimesOut");
+            obj.IntProperty = 1;
+            // The timeout is computed on the server
+            var exn = Assert.Throws<TimeoutException> (
+                () => Connection.Run (() => Function.WaitUntil (() => false, obj.IntProperty + 1)));
+            StringAssert.Contains ("Timed out after 2 ticks", exn.Message);
+        }
+
+        [Test]
+        public void TestWaitOutsideAFunction ()
+        {
+            Assert.Throws<InvalidOperationException> (() => Function.WaitTicks (1));
+        }
+
+        [Test]
         public void TestCallingAnOperation ()
         {
             var testService = Connection.TestService ();

@@ -356,17 +356,76 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
-        public void AFunctionThatWaitsCannotBeStreamed ()
+        public void WaitTicks ()
+        {
+            var function = Expression.Block (new List<Expression> {
+                Expression.WaitTicks (Expression.ConstantInt (2)), Expression.ConstantInt (1) });
+            Assert.AreEqual (1, Decode (RunFunctionOver (3, function), typeof (int)));
+            function = Expression.Block (new List<Expression> {
+                Expression.WaitTicks (Expression.ConstantInt (0)), Expression.ConstantInt (1) });
+            Assert.AreEqual (1, Decode (RunFunctionOver (1, function), typeof (int)));
+        }
+
+        [Test]
+        public void WaitTicksIsGivenAnInteger ()
+        {
+            var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
+                () => Expression.WaitTicks (Expression.ConstantDouble (1)));
+            Assert.AreEqual (
+                "Expected an integer for the number of ticks; use a cast to convert a value to one", exn.Message);
+            var operation = global::KRPC.Service.KRPC.KRPC.RunFunction (
+                Expression.WaitTicks (Expression.ConstantInt (-1)));
+            Assert.Throws<global::KRPC.Service.KRPC.ArgumentOutOfRangeException> (() => operation.Run ());
+        }
+
+        [Test]
+        public void WaitUntil ()
+        {
+            var obj = new TestService.TestClass ("waits");
+            var value = Expression.Call (BuildProcedureCall ("TestClass_get_IntProperty", new Argument (0, obj)));
+            var function = Expression.Block (new List<Expression> {
+                Expression.WaitUntil (
+                    Expression.GreaterThan (value, Expression.ConstantInt (0)), Expression.ConstantInt (0)),
+                value });
+            var operation = global::KRPC.Service.KRPC.KRPC.RunFunction (function);
+            Assert.IsFalse (operation.Run ());
+            Assert.IsFalse (operation.Run ());
+            obj.IntProperty = 3;
+            Assert.IsTrue (operation.Run ());
+            Assert.AreEqual (3, Decode ((byte[])operation.Value, typeof (int)));
+        }
+
+        [Test]
+        public void WaitUntilTimesOut ()
+        {
+            // The timeout is evaluated on the server
+            var function = Expression.WaitUntil (Expression.ConstantBool (false),
+                Expression.Add (Expression.ConstantInt (1), Expression.ConstantInt (1)));
+            var operation = global::KRPC.Service.KRPC.KRPC.RunFunction (function);
+            Assert.IsFalse (operation.Run ());
+            Assert.IsFalse (operation.Run ());
+            var exn = Assert.Throws<global::KRPC.Service.KRPC.TimeoutException> (() => operation.Run ());
+            Assert.AreEqual ("Timed out after 2 ticks waiting for the condition", exn.Message);
+        }
+
+        [Test]
+        public void WaitUntilIsGivenATimeoutOfZeroOrMore ()
+        {
+            Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
+                () => Expression.WaitUntil (Expression.ConstantBool (false), Expression.ConstantDouble (1)));
+            var operation = global::KRPC.Service.KRPC.KRPC.RunFunction (
+                Expression.WaitUntil (Expression.ConstantBool (false), Expression.ConstantInt (-1)));
+            Assert.Throws<global::KRPC.Service.KRPC.ArgumentOutOfRangeException> (() => operation.Run ());
+        }
+
+        [Test]
+        public void AWaitUntilConditionCannotWait ()
         {
             MockOperations ();
             var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => global::KRPC.Service.KRPC.KRPC.AddFunctionStream (Blocking (1)));
-            Assert.AreEqual ("A function that waits for an operation cannot be streamed", exn.Message);
-            exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => global::KRPC.Service.KRPC.KRPC.AddEvent (
-                    Expression.Equal (Blocking (1), Expression.ConstantInt (1))));
-            Assert.AreEqual (
-                "A function that waits for an operation cannot be checked for an event", exn.Message);
+                () => Expression.WaitUntil (
+                    Expression.Equal (Blocking (1), Expression.ConstantInt (1)), Expression.ConstantInt (0)));
+            Assert.AreEqual ("The condition of WaitUntil cannot wait for an operation", exn.Message);
         }
 
         [Test]

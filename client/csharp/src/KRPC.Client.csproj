@@ -38,6 +38,7 @@
     <Compile Include="Event.cs" />
     <Compile Include="ExpressionUtils.cs" />
     <Compile Include="CompilationException.cs" />
+    <Compile Include="Function.cs" />
     <Compile Include="FunctionCompiler.cs" />
     <Compile Include="IConnection.cs" />
     <Compile Include="InternalProcedures.cs" />

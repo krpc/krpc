@@ -11,6 +11,7 @@ namespace KRPC.Service
         // the event in place of ending it
         readonly bool canBeHeld;
         bool shouldRemove;
+        readonly FunctionCondition condition;
         System.Exception pendingError;
 
         public EventStream (Func<bool> eventContinuation, bool canBeHeld = true)
@@ -19,6 +20,24 @@ namespace KRPC.Service
             this.canBeHeld = canBeHeld;
             // The first update sends whether the event has fired
             SetValue (false);
+        }
+
+        /// <summary>
+        /// An event over a server side function, which ends on an object that is not loaded.
+        /// </summary>
+        public EventStream (FunctionCondition condition) : this (condition.Check, false)
+        {
+            this.condition = condition;
+        }
+
+        protected override bool Running {
+            get { return condition != null && condition.Running; }
+        }
+
+        public override void Removed ()
+        {
+            if (condition != null)
+                condition.Dispose ();
         }
 
         public override void UpdateInternal() {

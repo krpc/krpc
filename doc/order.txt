@@ -116,6 +116,8 @@ KRPC.Expression.Break
 KRPC.Expression.Continue
 KRPC.Expression.Return
 KRPC.Expression.ReturnNothing
+KRPC.Expression.WaitTicks
+KRPC.Expression.WaitUntil
 KRPC.Expression.Throw
 KRPC.Expression.ThrowById
 KRPC.Expression.TryCatch

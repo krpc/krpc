@@ -2019,6 +2019,39 @@
       :returns: A local variable.
       :Game Scenes: All
 
+   .. function:: static Expression WaitTicks(IConnection connection, Expression ticks)
+
+      A statement that waits for the given number of ticks.
+
+      :parameters:
+
+       * **ticks** -- The number of ticks, an integer.
+
+      :Game Scenes: All
+
+
+      .. note::
+
+         A paused update does not count. Throws an exception if the number of ticks is
+         negative.
+
+   .. function:: static Expression WaitUntil(IConnection connection, Expression condition, Expression timeoutTicks)
+
+      A statement that waits until a condition holds.
+
+      :parameters:
+
+       * **condition** -- The boolean condition, evaluated at once and then in each update. It cannot itself wait.
+       * **timeoutTicks** -- The number of ticks to wait before failing, an integer, or 0 for no timeout.
+
+      :Game Scenes: All
+
+
+      .. note::
+
+         The timeout is evaluated once, when the wait starts. Throws an exception if the
+         condition has not held within the timeout.
+
    .. function:: static Expression Where(IConnection connection, Expression arg, Expression func)
 
       The values of a collection for which a predicate function returns true.

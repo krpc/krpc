@@ -1738,6 +1738,33 @@ Main kRPC service, used by clients to interact with basic server functionality.
       :rtype: :class:`Expression`
    
 
+   .. staticmethod:: wait_ticks(ticks)
+
+      A statement that waits for the given number of ticks.
+
+      :param Expression ticks: The number of ticks, an integer.
+      :rtype: :class:`Expression`
+   
+
+      .. note::
+
+         A paused update does not count. Throws an exception if the number of ticks is
+         negative.
+
+   .. staticmethod:: wait_until(condition, timeout_ticks)
+
+      A statement that waits until a condition holds.
+
+      :param Expression condition: The boolean condition, evaluated at once and then in each update. It cannot itself wait.
+      :param Expression timeout_ticks: The number of ticks to wait before failing, an integer, or 0 for no timeout.
+      :rtype: :class:`Expression`
+   
+
+      .. note::
+
+         The timeout is evaluated once, when the wait starts. Throws an exception if the
+         condition has not held within the timeout.
+
    .. staticmethod:: where(arg, func)
 
       The values of a collection for which a predicate function returns true.

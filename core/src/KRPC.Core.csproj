@@ -189,6 +189,8 @@
     <Compile Include="Service\ErrorCategory.cs" />
     <Compile Include="Service\Event.cs" />
     <Compile Include="Service\EventStream.cs" />
+    <Compile Include="Service\FunctionCondition.cs" />
+    <Compile Include="Service\FunctionRun.cs" />
     <Compile Include="Service\FunctionStream.cs" />
     <Compile Include="Service\GameScene.cs" />
     <Compile Include="Service\GameState.cs" />

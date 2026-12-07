@@ -416,11 +416,6 @@ once, with every step in the same physics tick:
    An event or stream runs its function on every stream update, effects included. See
    :ref:`server-side-functions-control-loops`.
 
-.. note::
-
-   An event or stream cannot call a procedure that runs over several ticks, such as
-   ``SpaceCenter.WarpTo``. Building the event or stream fails.
-
 .. _server-side-functions-arguments:
 
 Function Arguments
@@ -796,14 +791,14 @@ The handler gives ``False``, so the event does not fire while the vessel loads.
 
 **Procedures that run over several ticks.** Some procedures resume on a later tick, such as
 ``SpaceCenter.WarpTo``, ``SpaceCenter.LaunchVessel`` and the delta-v of a stage. A run of a
-function waits for each one it calls, and ends on a later tick. A function cannot wait inside a
-nested function, such as one passed to a collection operation, or inside a ``try`` statement. An
-event or stream that calls one of these procedures fails when it is built.
+function waits for each one it calls, and ends on a later tick. An event or stream runs the
+function again once a run ends, and keeps its last value during a run. A function cannot wait
+inside a nested function, such as one passed to a collection operation, or inside a ``try``
+statement.
 
 .. note::
 
-   A future release is planned to support these procedures in events, streams and ``try``
-   statements.
+   A future release is planned to support waits in ``try`` statements.
 
 **Loops run to completion.** A ``while`` loop runs to its end within a single tick, before the
 game continues. A loop that never ends freezes the game for good. The only way out is to force

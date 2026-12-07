@@ -309,33 +309,21 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static Messages.Event AddEvent(Expression function)
         {
-            return Event.AddStream (new EventStream (EventCondition (function), false));
+            return Event.AddStream (new EventStream (EventCondition (function)));
         }
 
         /// <summary>
         /// The condition an event created by <see cref="AddEvent"/> checks on each update.
-        /// It holds on the update where the function becomes true.
         /// </summary>
-        internal static Func<bool> EventCondition (Expression function)
+        internal static FunctionCondition EventCondition (Expression function)
         {
             function.CheckNoParameters ();
             var type = function.HasReturnType ? function.FunctionSpec.Type : typeof (void);
             if (type != typeof (bool))
                 throw new ArgumentException ("The function must evaluate to a boolean value");
             function.Check ();
-            function.CheckNoWaits ("checked for an event");
             function.Compile ();
-            var wasTrue = false;
-            return () => {
-                var value = function.Evaluate ();
-                if (ReferenceEquals (value, null))
-                    throw new NullReferenceException (
-                        "The function evaluated to null, which an event does not allow");
-                var isTrue = (bool)value;
-                var becameTrue = isTrue && !wasTrue;
-                wasTrue = isTrue;
-                return becameTrue;
-            };
+            return new FunctionCondition (function);
         }
 
         /// <summary>

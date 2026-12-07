@@ -102,5 +102,5 @@ A stream of an operation that acts on the game, such as ``SpaceCenter.WarpTo``, 
 after each run.
 
 A :ref:`server side function <server-side-functions>` that calls an operation waits for it, and
-its run ends on a later tick. A function stream or event that calls one is refused when it is
-built.
+its run ends on a later tick. A function stream or event runs the function as a stream runs an
+operation.

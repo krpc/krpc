@@ -1403,6 +1403,28 @@ export interface Service extends RemoteService<"KRPC"> {
      */
     variable(name: string, type: Type): Promise<Expression>;
     /**
+     * A statement that waits for the given number of ticks.
+     *
+     * A paused update does not count. Throws an exception if the number of ticks is
+     * negative.
+     *
+     * @param ticks - The number of ticks, an integer.
+     */
+    waitTicks(ticks: Expression): Promise<Expression>;
+    /**
+     * A statement that waits until a condition holds.
+     *
+     * The timeout is evaluated once, when the wait starts. Throws an exception if the
+     * condition has not held within the timeout.
+     *
+     * @param condition - The boolean condition, evaluated at once and then in each
+     * update. It cannot itself wait.
+     *
+     * @param timeoutTicks - The number of ticks to wait before failing, an integer,
+     * or 0 for no timeout.
+     */
+    waitUntil(condition: Expression, timeoutTicks: Expression): Promise<Expression>;
+    /**
      * The values of a collection for which a predicate function returns true.
      *
      * The result is lazily evaluated. {@link Service.Expression.toList} makes it concrete.
@@ -3380,6 +3402,28 @@ export declare namespace Server {
        * @param type - The type of the variable.
        */
       variable(name: string, type: Type): Expression;
+      /**
+       * A statement that waits for the given number of ticks.
+       *
+       * A paused update does not count. Throws an exception if the number of ticks is
+       * negative.
+       *
+       * @param ticks - The number of ticks, an integer.
+       */
+      waitTicks(ticks: Expression): Expression;
+      /**
+       * A statement that waits until a condition holds.
+       *
+       * The timeout is evaluated once, when the wait starts. Throws an exception if the
+       * condition has not held within the timeout.
+       *
+       * @param condition - The boolean condition, evaluated at once and then in each
+       * update. It cannot itself wait.
+       *
+       * @param timeoutTicks - The number of ticks to wait before failing, an integer,
+       * or 0 for no timeout.
+       */
+      waitUntil(condition: Expression, timeoutTicks: Expression): Expression;
       /**
        * The values of a collection for which a predicate function returns true.
        *

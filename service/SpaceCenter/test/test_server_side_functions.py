@@ -1,5 +1,6 @@
 import unittest
 
+import krpc
 import krpc.error
 from krpctools.game.geometry import norm
 from krpctools.game.ksp import TestCase
@@ -213,6 +214,46 @@ class TestServerSideFunctions(TestCase):
 
         self.assertAlmostEqual(target, self.conn.run(warp_then_read_the_time), delta=2)
         self.assertEqual(sc.WarpMode.none, sc.warp_mode)
+
+    def test_a_function_waits_until_a_condition_holds(self):
+        sc = self.sc
+
+        def wait_one_second() -> float:
+            target = sc.ut + 1
+            krpc.wait_until(lambda: sc.ut > target, timeout_ticks=500)
+            return sc.ut - target
+
+        self.assertAlmostEqual(0, self.conn.run(wait_one_second), delta=0.2)
+
+    def test_a_function_stream_waits_for_the_game(self):
+        sc = self.sc
+
+        def one_second_later() -> float:
+            start = sc.ut
+            krpc.wait_until(lambda: sc.ut > start + 1)
+            return sc.ut - start
+
+        with self.conn.add_stream(one_second_later) as stream:
+            for _ in range(3):
+                self.assertAlmostEqual(1, stream(), delta=0.2)
+                self.wait(1)
+
+    def test_an_event_waits_for_the_game(self):
+        sc = self.sc
+        target = sc.ut + 2
+
+        def later_than_target() -> bool:
+            krpc.wait_ticks(10)
+            return sc.ut > target
+
+        event = self.conn.add_event(later_than_target)
+        try:
+            with event.condition:
+                event.wait(timeout=30)
+                self.assertTrue(event.stream())
+            self.assertGreater(sc.ut, target)
+        finally:
+            event.remove()
 
 
 if __name__ == "__main__":

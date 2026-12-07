@@ -3708,6 +3708,46 @@ public class KRPC extends krpc.client.RemoteService {
         }
 
         /**
+         * A statement that waits for the given number of ticks.
+         *
+         * A paused update does not count. Throws an exception if the number of ticks is
+         * negative.
+         * @param ticks The number of ticks, an integer.
+         */
+        @java.lang.SuppressWarnings({ "unchecked" })
+        @krpc.client.RPCInfo(service = "KRPC", procedure = "Expression_static_WaitTicks", types = _Types.class)
+        public static krpc.client.services.KRPC.Expression waitTicks(krpc.client.Connection connection, krpc.client.services.KRPC.Expression ticks)
+        {
+            com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
+                krpc.client.Encoder.encode(ticks, krpc.client.Types.createClass("KRPC", "Expression"))
+            };
+            krpc.schema.KRPC.ProcedureResult _data = connection.invoke("KRPC", "Expression_static_WaitTicks", _args);
+            return (krpc.client.services.KRPC.Expression) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createClass("KRPC", "Expression"), connection);
+        }
+
+        /**
+         * A statement that waits until a condition holds.
+         *
+         * The timeout is evaluated once, when the wait starts. Throws an exception if the
+         * condition has not held within the timeout.
+         * @param condition The boolean condition, evaluated at once and then in each
+         * update. It cannot itself wait.
+         * @param timeoutTicks The number of ticks to wait before failing, an integer,
+         * or 0 for no timeout.
+         */
+        @java.lang.SuppressWarnings({ "unchecked" })
+        @krpc.client.RPCInfo(service = "KRPC", procedure = "Expression_static_WaitUntil", types = _Types.class)
+        public static krpc.client.services.KRPC.Expression waitUntil(krpc.client.Connection connection, krpc.client.services.KRPC.Expression condition, krpc.client.services.KRPC.Expression timeoutTicks)
+        {
+            com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
+                krpc.client.Encoder.encode(condition, krpc.client.Types.createClass("KRPC", "Expression")),
+                krpc.client.Encoder.encode(timeoutTicks, krpc.client.Types.createClass("KRPC", "Expression"))
+            };
+            krpc.schema.KRPC.ProcedureResult _data = connection.invoke("KRPC", "Expression_static_WaitUntil", _args);
+            return (krpc.client.services.KRPC.Expression) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createClass("KRPC", "Expression"), connection);
+        }
+
+        /**
          * The values of a collection for which a predicate function returns true.
          *
          * The result is lazily evaluated. {@link KRPC.Expression#toList} makes it concrete.
@@ -5441,6 +5481,35 @@ public class KRPC extends krpc.client.RemoteService {
             }
 
             /**
+             * A statement that waits for the given number of ticks.
+             *
+             * A paused update does not count. Throws an exception if the number of ticks is
+             * negative.
+             * @param ticks The number of ticks, an integer.
+             */
+            @krpc.client.RPCInfo(service = "KRPC", procedure = "Expression_static_WaitTicks", types = _Types.class)
+            public krpc.client.services.KRPC.Expression waitTicks(krpc.client.services.KRPC.Expression ticks)
+            {
+                return krpc.client.services.KRPC.Expression.waitTicks(connection, ticks);
+            }
+
+            /**
+             * A statement that waits until a condition holds.
+             *
+             * The timeout is evaluated once, when the wait starts. Throws an exception if the
+             * condition has not held within the timeout.
+             * @param condition The boolean condition, evaluated at once and then in each
+             * update. It cannot itself wait.
+             * @param timeoutTicks The number of ticks to wait before failing, an integer,
+             * or 0 for no timeout.
+             */
+            @krpc.client.RPCInfo(service = "KRPC", procedure = "Expression_static_WaitUntil", types = _Types.class)
+            public krpc.client.services.KRPC.Expression waitUntil(krpc.client.services.KRPC.Expression condition, krpc.client.services.KRPC.Expression timeoutTicks)
+            {
+                return krpc.client.services.KRPC.Expression.waitUntil(connection, condition, timeoutTicks);
+            }
+
+            /**
              * The values of a collection for which a predicate function returns true.
              *
              * The result is lazily evaluated. {@link KRPC.Expression#toList} makes it concrete.
@@ -6388,19 +6457,23 @@ public class KRPC extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("Expression_static_Union", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Expression") });
             RETURN_TYPES.put("Expression_static_Variable", krpc.client.Types.createClass("KRPC", "Expression"));
             PARAMETER_TYPES.put("Expression_static_Variable", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), krpc.client.Types.createClass("KRPC", "Type") });
+            RETURN_TYPES.put("Expression_static_WaitTicks", krpc.client.Types.createClass("KRPC", "Expression"));
+            PARAMETER_TYPES.put("Expression_static_WaitTicks", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression") });
+            RETURN_TYPES.put("Expression_static_WaitUntil", krpc.client.Types.createClass("KRPC", "Expression"));
+            PARAMETER_TYPES.put("Expression_static_WaitUntil", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Expression") });
             RETURN_TYPES.put("Expression_static_Where", krpc.client.Types.createClass("KRPC", "Expression"));
             PARAMETER_TYPES.put("Expression_static_Where", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Expression") });
             RETURN_TYPES.put("Expression_static_While", krpc.client.Types.createClass("KRPC", "Expression"));
             PARAMETER_TYPES.put("Expression_static_While", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Expression") });
             RETURN_TYPES.put("Expression_static_Zip", krpc.client.Types.createClass("KRPC", "Expression"));
             PARAMETER_TYPES.put("Expression_static_Zip", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Expression"), krpc.client.Types.createClass("KRPC", "Expression") });
+        }
+
+        private static void initTypes3() {
             RETURN_TYPES.put("Type_get_Code", krpc.client.Types.createEnumeration("KRPC", "TypeCode"));
             PARAMETER_TYPES.put("Type_get_Code", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Type") });
             RETURN_TYPES.put("Type_get_Name", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("Type_get_Name", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Type") });
-        }
-
-        private static void initTypes3() {
             RETURN_TYPES.put("Type_get_Nullable", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL));
             PARAMETER_TYPES.put("Type_get_Nullable", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Type") });
             RETURN_TYPES.put("Type_get_Service", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));

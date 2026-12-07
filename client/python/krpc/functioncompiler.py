@@ -73,6 +73,7 @@ from krpc.types import (
     TypeBase,
     remote_class_names,
 )
+from krpc.waits import wait_ticks, wait_until
 
 if TYPE_CHECKING:
     from krpc.connection import Connection
@@ -1050,6 +1051,9 @@ class _Compiler:
             )
         if self._is_typing_cast(func):
             return self._compile_typing_cast(node)
+        wait = self._wait_marker(func)
+        if wait is not None:
+            return self._compile_wait(node, wait)
         # Calls of supported builtin functions, and of captured bound methods
         # of remote objects and services
         if isinstance(func, ast.Name):
@@ -1233,6 +1237,61 @@ class _Compiler:
         if member == "vector_distance":
             return self._compile_math_dist(node, arguments)
         return self._stdlib_call(node, member, arguments)
+
+    def _callee_value(self, func: ast.expr) -> object | None:
+        """The client value a call is of, by name or as an attribute of a module,
+        otherwise None."""
+        if isinstance(func, ast.Name):
+            target = self._lookup(func.id, func)
+            return target.value if target.is_value else None
+        if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
+            base = self._lookup(func.value.id, func.value)
+            return getattr(base.value, func.attr, None) if base.is_value else None
+        return None
+
+    def _wait_marker(self, func: ast.expr) -> object | None:
+        """krpc.wait_ticks or krpc.wait_until when a call is of one, otherwise None."""
+        value = self._callee_value(func)
+        return value if value is wait_ticks or value is wait_until else None
+
+    def _compile_wait(self, node: ast.Call, func: object) -> _Result:
+        """Compile krpc.wait_ticks or krpc.wait_until to a wait the server makes,
+        a statement with no value."""
+        if func is wait_ticks:
+            if node.keywords or len(node.args) != 1:
+                raise self._error(node, "krpc.wait_ticks takes one argument, the ticks")
+            ticks = self._to_expression(self._compile(node.args[0])).expression
+            return _Result(expression=self._expr.wait_ticks(ticks))
+        arguments = list(node.args)
+        for keyword in node.keywords:
+            if keyword.arg != "timeout_ticks" or len(arguments) != 1:
+                raise self._error(
+                    node, "krpc.wait_until takes a condition and timeout_ticks"
+                )
+            arguments.append(keyword.value)
+        if len(arguments) not in (1, 2):
+            raise self._error(
+                node, "krpc.wait_until takes a condition and timeout_ticks"
+            )
+        condition = arguments[0]
+        if not isinstance(condition, ast.Lambda) or (
+            condition.args.posonlyargs
+            or condition.args.args
+            or condition.args.vararg
+            or condition.args.kwonlyargs
+            or condition.args.kwarg
+        ):
+            raise self._error(
+                node,
+                "the condition of krpc.wait_until must be a lambda with no parameters",
+            )
+        timeout = (
+            self._to_expression(self._compile(arguments[1])).expression
+            if len(arguments) == 2
+            else self._expr.constant_int(0)
+        )
+        test = self._to_expression(self._compile_condition(condition.body))
+        return _Result(expression=self._expr.wait_until(test.expression, timeout))
 
     def _compile_math_dist(self, node: ast.Call, arguments: list[_Result]) -> _Result:
         """Compile math.dist of two points given as tuples, of any number of
@@ -3426,13 +3485,7 @@ class _Compiler:
     # Builtin functions
 
     def _is_typing_cast(self, func: ast.expr) -> bool:
-        if isinstance(func, ast.Name):
-            target = self._lookup(func.id, func)
-            return target.is_value and target.value is cast
-        if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
-            base = self._lookup(func.value.id, func.value)
-            return base.is_value and getattr(base.value, func.attr, None) is cast
-        return False
+        return self._callee_value(func) is cast
 
     def _compile_typing_cast(self, node: ast.Call) -> _Result:
         """typing.cast(T, value), which gives a value the type T. A None takes

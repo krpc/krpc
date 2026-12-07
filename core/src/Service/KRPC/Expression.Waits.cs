@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using KRPC.Service.Attributes;
 using KRPC.Utils;
 using LinqExpression = System.Linq.Expressions.Expression;
 
@@ -52,6 +53,65 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
+        /// A statement that waits for the given number of ticks.
+        /// </summary>
+        /// <remarks>
+        /// A paused update does not count. Throws an exception if the number of ticks is
+        /// negative.
+        /// </remarks>
+        /// <param name="ticks">The number of ticks, an integer.</param>
+        [KRPCMethod]
+        public static Expression WaitTicks (Expression ticks)
+        {
+            var count = UnwrapNullable (ticks, "The number of ticks");
+            CheckIsAnInt (count, "the number of ticks");
+            return new Expression (new WaitExpression (
+                LinqExpression.Call (TicksOperationMethod, count), "WaitTicks"));
+        }
+
+        /// <summary>
+        /// A statement that waits until a condition holds.
+        /// </summary>
+        /// <remarks>
+        /// The timeout is evaluated once, when the wait starts. Throws an exception if the
+        /// condition has not held within the timeout.
+        /// </remarks>
+        /// <param name="condition">The boolean condition, evaluated at once and then in each
+        /// update. It cannot itself wait.</param>
+        /// <param name="timeoutTicks">The number of ticks to wait before failing, an integer,
+        /// or 0 for no timeout.</param>
+        [KRPCMethod]
+        public static Expression WaitUntil (Expression condition, Expression timeoutTicks)
+        {
+            if (condition.Waits)
+                throw new InvalidOperationException (
+                    "The condition of WaitUntil cannot wait for an operation");
+            var timeout = UnwrapNullable (timeoutTicks, "The timeout");
+            CheckIsAnInt (timeout, "the timeout");
+            var test = LinqExpression.Lambda<Func<bool>> (BooleanCondition (condition));
+            return new Expression (new WaitExpression (
+                LinqExpression.Call (UntilOperationMethod, test, timeout), "WaitUntil"));
+        }
+
+        static Operation TicksOperation (int ticks)
+        {
+            if (ticks < 0)
+                throw new ArgumentOutOfRangeException ("The number of ticks to wait cannot be negative");
+            return Operation.Of (Step.Ticks (ticks));
+        }
+
+        static Operation UntilOperation (Func<bool> condition, int timeoutTicks)
+        {
+            if (timeoutTicks < 0)
+                throw new ArgumentOutOfRangeException ("The timeout cannot be negative");
+            return Operation.Of (timeoutTicks == 0 ? Step.Until (condition) : Step.Until (
+                condition, timeoutTicks, "Timed out after " + timeoutTicks + " ticks waiting for the condition"));
+        }
+
+        static readonly MethodInfo TicksOperationMethod = Helper (nameof (TicksOperation));
+        static readonly MethodInfo UntilOperationMethod = Helper (nameof (UntilOperation));
+
+        /// <summary>
         /// Whether the function waits for an operation, and so runs over several updates.
         /// </summary>
         internal bool Waits {
@@ -63,17 +123,6 @@ namespace KRPC.Service.KRPC
         }
 
         bool? waits;
-
-        /// <summary>
-        /// Throws an exception if the function waits, for a use that evaluates it within one
-        /// update.
-        /// </summary>
-        internal void CheckNoWaits (string use)
-        {
-            if (Waits)
-                throw new InvalidOperationException (
-                    "A function that waits for an operation cannot be " + use);
-        }
 
         /// <summary>
         /// Finds a wait, including inside nested functions.
