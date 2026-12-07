@@ -748,6 +748,12 @@
    
       :Multi-Tick: Setting it may take more than one game update to complete.
 
+   .. method:: void someGameScenesProcedure()
+
+      A procedure available in some game scenes.
+
+      :Game Scenes: Space Center, Flight
+
    .. method:: int sparseEnumToInt(SparseEnum x)
 
 

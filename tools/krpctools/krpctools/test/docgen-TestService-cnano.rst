@@ -1303,6 +1303,17 @@ Service documentation string.
 
 
 
+.. function:: krpc_error_t krpc_TestService_SomeGameScenesProcedure(krpc_connection_t connection)
+
+   A procedure available in some game scenes.
+
+
+   :Game Scenes: Space Center, Flight
+
+
+
+
+
 .. function:: krpc_error_t krpc_TestService_SparseEnumToInt(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_SparseEnum_t x)
 
 

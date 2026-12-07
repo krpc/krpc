@@ -18,7 +18,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IDictionary<string,TestClass> AddToObjectDictionary(System.Collections.Generic.IDictionary<string,TestClass> d, string key)
 
@@ -29,7 +29,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<TestClass> AddToObjectList(System.Collections.Generic.IList<TestClass> l, string value)
 
@@ -40,7 +40,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.ISet<TestClass> AddToObjectSet(System.Collections.Generic.ISet<TestClass> h, string value)
 
@@ -51,7 +51,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int BlockingProcedure(int n, int sum = 0)
 
@@ -62,8 +62,7 @@
 
 
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. function:: string BoolToString(bool value)
@@ -74,7 +73,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: byte[] BytesDefault(byte[] x = null)
 
@@ -84,7 +83,7 @@
 
        * **x** -- If null, defaults to ``new byte[] { 0xca, 0xfe }``.
 
-      :Game Scenes: All
+   
 
    .. function:: string BytesToHexString(byte[] value)
 
@@ -94,28 +93,28 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int Count()
 
       A procedure whose C++ helpers are named as the procedures declared after it.
 
 
-      :Game Scenes: All
+   
 
    .. function:: int CountCall()
 
       A procedure named after the C++ call helper of Count.
 
 
-      :Game Scenes: All
+   
 
    .. function:: int CountCallTemplate()
 
       A procedure named after the C++ call template helper of Count.
 
 
-      :Game Scenes: All
+   
 
    .. function:: int Counter(string id = "", int divisor = 1)
 
@@ -126,7 +125,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestStruct CounterStruct(string id = "")
 
@@ -137,7 +136,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: Circle CreateCircle(string name, double radius)
 
@@ -148,7 +147,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: DeprecatedClass CreateDeprecatedClass()
 
@@ -157,7 +156,7 @@
       Create an instance of a deprecated class documentation string.
 
 
-      :Game Scenes: All
+   
 
    .. function:: Object CreateObject(string name)
 
@@ -168,7 +167,7 @@
        * **name** -- The name of the object.
 
       :returns: The object.
-      :Game Scenes: All
+   
 
    .. function:: TestClass CreateTestObject(string value)
 
@@ -178,7 +177,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: Triangle CreateTriangle(string name)
 
@@ -188,7 +187,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string DeprecatedProcedure(float value)
 
@@ -200,7 +199,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string DeprecatedProcedureNoMessage(float value)
 
@@ -212,7 +211,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. property:: string DeprecatedProperty { get; set; }
 
@@ -220,7 +219,7 @@
 
       Deprecated property documentation string.
 
-      :Game Scenes: All
+   
 
    .. function:: DeprecatedStruct DeprecatedStructProcedure()
 
@@ -229,7 +228,7 @@
       Procedure returning a deprecated struct documentation string.
 
 
-      :Game Scenes: All
+   
 
    .. function:: string DescribeShape(Shape shape)
 
@@ -239,7 +238,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IDictionary<int,bool> DictionaryDefault(System.Collections.Generic.IDictionary<int,bool> x = null)
 
@@ -249,7 +248,7 @@
 
        * **x** -- If null, defaults to ``new System.Collections.Generic.Dictionary<int,bool> { { 1, false }, { 2, true } }``.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<double> DoubleSpecialDefaults(double nan = double.NaN, double infinity = double.PositiveInfinity, double negativeInfinity = double.NegativeInfinity, double maximum = double.MaxValue, double lowest = double.MinValue)
 
@@ -263,7 +262,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string DoubleToString(double value)
 
@@ -273,7 +272,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string DumpExpressionTree(KRPC.Expression expression)
 
@@ -283,7 +282,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IDictionary<string,TestClass> EchoDictionaryOfNullableObjects(System.Collections.Generic.IDictionary<string,TestClass> d)
 
@@ -293,7 +292,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<int?> EchoListOfNullableInts(System.Collections.Generic.IList<int?> l)
 
@@ -303,7 +302,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<TestClass> EchoListOfNullableObjects(System.Collections.Generic.IList<TestClass> l)
 
@@ -313,7 +312,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<System.Collections.Generic.IList<TestClass>> EchoNestedListOfNullableObjects(System.Collections.Generic.IList<System.Collections.Generic.IList<TestClass>> l)
 
@@ -323,7 +322,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestNestedNullableStruct EchoNestedNullableStruct(TestNestedNullableStruct value)
 
@@ -333,7 +332,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: bool? EchoNullableBool(bool? value)
 
@@ -343,7 +342,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: byte[] EchoNullableBytes(byte[] value)
 
@@ -353,7 +352,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IDictionary<string,int> EchoNullableDictionary(System.Collections.Generic.IDictionary<string,int> d)
 
@@ -363,7 +362,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: double? EchoNullableDouble(double? value)
 
@@ -373,7 +372,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestEnum? EchoNullableEnum(TestEnum? x)
 
@@ -383,7 +382,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestFlags? EchoNullableFlags(TestFlags? x)
 
@@ -393,7 +392,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: float? EchoNullableFloat(float? value)
 
@@ -403,7 +402,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int? EchoNullableInt(int? value)
 
@@ -414,7 +413,7 @@
        * **value** -- The value, or ``null``.
 
       :returns: The value.
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<int> EchoNullableList(System.Collections.Generic.IList<int> l)
 
@@ -424,7 +423,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: long? EchoNullableLong(long? value)
 
@@ -434,7 +433,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.ISet<int> EchoNullableSet(System.Collections.Generic.ISet<int> h)
 
@@ -444,7 +443,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string EchoNullableString(string value)
 
@@ -454,7 +453,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<int,long> EchoNullableTuple(System.Tuple<int,long> t)
 
@@ -464,7 +463,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: uint? EchoNullableUInt(uint? value)
 
@@ -474,7 +473,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: ulong? EchoNullableULong(ulong? value)
 
@@ -484,7 +483,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: Shape EchoShape(Shape shape)
 
@@ -494,7 +493,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<Shape> EchoShapes(System.Collections.Generic.IList<Shape> shapes)
 
@@ -504,7 +503,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.ISet<string> EchoStringSet(System.Collections.Generic.ISet<string> h)
 
@@ -514,7 +513,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestClass EchoTestObject(TestClass value)
 
@@ -524,7 +523,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<int,TestClass> EchoTupleWithANullableObject(System.Tuple<int,TestClass> t)
 
@@ -534,7 +533,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<string> EmptyListDefault(System.Collections.Generic.IList<string> x = null)
 
@@ -544,7 +543,7 @@
 
        * **x** -- If null, defaults to ``new System.Collections.Generic.List<string> { }``.
 
-      :Game Scenes: All
+   
 
    .. function:: TestEnum EnumDefault(TestEnum x = TestEnum.ValueC)
 
@@ -554,7 +553,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestEnum EnumEcho(TestEnum x)
 
@@ -564,7 +563,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<TestEnum> EnumListDefault(System.Collections.Generic.IList<TestEnum> x = null)
 
@@ -574,7 +573,7 @@
 
        * **x** -- If null, defaults to ``new System.Collections.Generic.List<TestEnum> { TestEnum.ValueB, TestEnum.ValueC }``.
 
-      :Game Scenes: All
+   
 
    .. function:: string EnumToString(TestEnum x)
 
@@ -584,7 +583,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestFlags FlagsDefault(TestFlags x = TestFlags.ValueA | TestFlags.ValueC)
 
@@ -594,7 +593,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestFlags FlagsEcho(TestFlags x)
 
@@ -604,7 +603,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<TestFlags> FlagsListEcho(System.Collections.Generic.IList<TestFlags> x)
 
@@ -614,7 +613,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestFlagsStruct FlagsStructEcho(TestFlagsStruct x)
 
@@ -624,7 +623,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int FlagsToInt(TestFlags x)
 
@@ -634,7 +633,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<float> FloatSpecialDefaults(float nan = float.NaN, float infinity = float.PositiveInfinity, float negativeInfinity = float.NegativeInfinity, float maximum = float.MaxValue, float lowest = float.MinValue, float fraction = 0.1f, float whole = 10.0f)
 
@@ -651,7 +650,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string FloatToString(float value)
 
@@ -661,7 +660,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: byte[] HexStringToBytes(string value)
 
@@ -671,7 +670,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IDictionary<string,int> IncrementDictionary(System.Collections.Generic.IDictionary<string,int> d)
 
@@ -681,7 +680,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<int> IncrementList(System.Collections.Generic.IList<int> l)
 
@@ -691,7 +690,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<TestStruct> IncrementListOfStructs(System.Collections.Generic.IList<TestStruct> l)
 
@@ -701,7 +700,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IDictionary<string,System.Collections.Generic.IList<int>> IncrementNestedCollection(System.Collections.Generic.IDictionary<string,System.Collections.Generic.IList<int>> d)
 
@@ -711,7 +710,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.ISet<int> IncrementSet(System.Collections.Generic.ISet<int> h)
 
@@ -721,7 +720,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<int,long> IncrementTuple(System.Tuple<int,long> t)
 
@@ -731,7 +730,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<int> Int32SpecialDefaults(int maximum = int.MaxValue, int minimum = int.MinValue)
 
@@ -742,7 +741,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string Int32ToString(int value)
 
@@ -752,7 +751,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<long> Int64SpecialDefaults(long maximum = long.MaxValue, long minimum = long.MinValue)
 
@@ -763,7 +762,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string Int64ToString(long value)
 
@@ -773,7 +772,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestFlags IntToFlags(int x)
 
@@ -783,7 +782,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: SparseEnum IntToSparseEnum(int x)
 
@@ -793,7 +792,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string JoinWithAtSign(string firstValue, string from)
 
@@ -809,20 +808,20 @@
        * **from** -- The string after the at sign.
 
       :returns: The strings joined.
-      :Game Scenes: All
+   
 
    .. property:: int Level { get; set; }
 
       A property whose C++ helpers are named as the procedures declared after it.
 
-      :Game Scenes: All
+   
 
    .. function:: int LevelCall()
 
       A procedure named after the C++ call helper of the getter of Level.
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<int> ListDefault(System.Collections.Generic.IList<int> x = null)
 
@@ -832,7 +831,7 @@
 
        * **x** -- If null, defaults to ``new System.Collections.Generic.List<int> { 1, 2, 3 }``.
 
-      :Game Scenes: All
+   
 
    .. function:: TestNestedStruct NestedStructEcho(TestNestedStruct x)
 
@@ -842,7 +841,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestClass NotNullableObject(TestClass value)
 
@@ -852,7 +851,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string NullDefault(TestClass obj = null)
 
@@ -862,13 +861,13 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. property:: TestClass NullableObject { get; set; }
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestNullableStruct NullableStructEcho(TestNullableStruct x)
 
@@ -878,14 +877,14 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. property:: TestClass ObjectProperty { get; set; }
 
       A property holding an object.
 
       :returns: The object, or ``null``.
-      :Game Scenes: All
+   
 
    .. function:: KRPC.Client.Event OnTimer(uint milliseconds, uint repeats = 1)
 
@@ -896,7 +895,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string OptionalArguments(string x, string y = "foo", string z = "bar", TestClass obj = null)
 
@@ -909,14 +908,14 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: PartlyDeprecatedStruct PartlyDeprecatedStructProcedure()
 
       Procedure returning a partly deprecated struct documentation string.
 
 
-      :Game Scenes: All
+   
 
    .. function:: KRPC.Client.Event RemoveEventAfter(uint milliseconds)
 
@@ -926,7 +925,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: void RemoveTestObject(TestClass value)
 
@@ -936,28 +935,28 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: void ResetCustomExceptionLater()
 
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: void ResetInvalidOperationExceptionLater()
 
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestClass ReturnNullWhenNotAllowed()
 
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int ScalarDefault(int x = 42)
 
@@ -967,14 +966,14 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int Service_()
 
       A procedure named Service, as the C# client names the class of a service.
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.ISet<int> SetDefault(System.Collections.Generic.ISet<int> x = null)
 
@@ -984,22 +983,28 @@
 
        * **x** -- If null, defaults to ``new System.Collections.Generic.HashSet<int> { 1, 2, 3 }``.
 
-      :Game Scenes: All
+   
 
    .. function:: int SetLevelCall()
 
       A procedure named after the C++ call helper of the setter of Level.
 
 
-      :Game Scenes: All
+   
 
    .. property:: int SetterOperationProperty { get; set; }
 
       A property whose setter is an operation.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: Setting it may take more than one game update to complete.
+
+   .. function:: void SomeGameScenesProcedure()
+
+      A procedure available in some game scenes.
+
+
+      :Game Scenes: Space Center, Flight
 
    .. function:: int SparseEnumToInt(SparseEnum x)
 
@@ -1009,7 +1014,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string StringDefault(string x = "foo")
 
@@ -1019,25 +1024,25 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. property:: string StringProperty { get; set; }
 
       Property documentation string.
 
-      :Game Scenes: All
+   
 
    .. property:: string StringPropertyPrivateGet { set; }
 
 
 
-      :Game Scenes: All
+   
 
    .. property:: string StringPropertyPrivateSet { get; }
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: bool StringToBool(string value)
 
@@ -1047,7 +1052,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: double StringToDouble(string value)
 
@@ -1057,7 +1062,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestEnum StringToEnum(string value)
 
@@ -1067,7 +1072,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: float StringToFloat(string value)
 
@@ -1077,7 +1082,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int StringToInt32(string value)
 
@@ -1087,7 +1092,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: long StringToInt64(string value)
 
@@ -1097,7 +1102,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: uint StringToUInt32(string value)
 
@@ -1107,7 +1112,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: ulong StringToUInt64(string value)
 
@@ -1117,7 +1122,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestStruct StructDefault(TestStruct? x = null)
 
@@ -1127,7 +1132,7 @@
 
        * **x** -- If null, defaults to ``new TestStruct(42, "alpha", TestEnum.ValueB, new System.Collections.Generic.List<int> { 1, 2, 3 })``.
 
-      :Game Scenes: All
+   
 
    .. function:: TestStruct StructEcho(TestStruct x)
 
@@ -1137,7 +1142,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: TestStruct? StructEchoNullable(TestStruct? x)
 
@@ -1147,7 +1152,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<TestClass,TestClass> SwapObjectTuple(System.Tuple<TestClass,TestClass> t)
 
@@ -1157,14 +1162,14 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int ThrowArgumentException()
 
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int ThrowArgumentNullException(string foo)
 
@@ -1174,7 +1179,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int ThrowArgumentOutOfRangeException(int foo)
 
@@ -1184,15 +1189,14 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int ThrowCustomException()
 
       Throws a :type:`CustomException`.
 
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1212,8 +1216,7 @@
 
 
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. function:: int ThrowCustomExceptionLater()
@@ -1221,21 +1224,21 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int ThrowInvalidOperationException()
 
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int ThrowInvalidOperationExceptionLater()
 
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int ThrowMappedException(string name)
 
@@ -1246,7 +1249,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<int,bool> TupleDefault(System.Tuple<int,bool> x = null)
 
@@ -1256,7 +1259,7 @@
 
        * **x** -- If null, defaults to ``new System.Tuple<int,bool>(1, false)``.
 
-      :Game Scenes: All
+   
 
    .. function:: string UInt32ToString(uint value)
 
@@ -1266,7 +1269,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string UInt64ToString(ulong value)
 
@@ -1276,7 +1279,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<uint> Uint32SpecialDefaults(uint maximum = uint.MaxValue)
 
@@ -1286,7 +1289,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<ulong> Uint64SpecialDefaults(ulong maximum = ulong.MaxValue)
 
@@ -1296,7 +1299,7 @@
 
 
 
-      :Game Scenes: All
+   
 
 
 
@@ -1309,7 +1312,7 @@
       A static method, which gives the class its nested class of static methods.
 
 
-      :Game Scenes: All
+   
 
 
 
@@ -1337,7 +1340,7 @@
       the base class.
 
 
-      :Game Scenes: All
+   
 
    .. function:: string DescribeCall()
 
@@ -1345,13 +1348,13 @@
       the base class, which is named apart from it.
 
 
-      :Game Scenes: All
+   
 
    .. property:: double Radius { get; set; }
 
       The radius of the circle.
 
-      :Game Scenes: All
+   
 
    .. function:: static Circle Unit(IConnection connection, string name)
 
@@ -1361,7 +1364,7 @@
 
        * **name** -- The name of the circle.
 
-      :Game Scenes: All
+   
 
 
 
@@ -1402,27 +1405,27 @@
       Deprecated method documentation string.
 
 
-      :Game Scenes: All
+   
 
    .. function:: string InheritedMethod()
 
       Method with no deprecation of its own documentation string.
 
 
-      :Game Scenes: All
+   
 
    .. property:: string InheritedProperty { get; set; }
 
       Property with no deprecation of its own documentation string.
 
-      :Game Scenes: All
+   
 
    .. function:: static string InheritedStaticMethod(IConnection connection)
 
       Static method with no deprecation of its own documentation string.
 
 
-      :Game Scenes: All
+   
 
 
 
@@ -1490,49 +1493,49 @@
       to a connection.
 
 
-      :Game Scenes: All
+   
 
    .. function:: int Bound_()
 
       A method named after the class that holds the bound static methods of a class.
 
 
-      :Game Scenes: All
+   
 
    .. function:: int ClassOf()
 
       A method named after a method of a Penlight class.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static int Create(IConnection connection)
 
       A static method whose C++ call helper is named as the static method declared after it.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static int CreateCall(IConnection connection)
 
       A static method named after the C++ call helper of Create.
 
 
-      :Game Scenes: All
+   
 
    .. function:: int Float()
 
       A method named after a Python builtin.
 
 
-      :Game Scenes: All
+   
 
    .. function:: int HashCode()
 
       A method named after a method of java.lang.Object.
 
 
-      :Game Scenes: All
+   
 
    .. function:: int InstanceParameters(int client, int connection, int instance, int returnValue, int returnValueIsNull, int NULL, int krpc, int java, int com, int org, int nameof, int self, int cls, int invoke, int procedureCall)
 
@@ -1556,14 +1559,14 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int Krpc()
 
       A method named after the Python client package.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static NamesStruct MakeStruct(IConnection connection, int bound)
 
@@ -1573,7 +1576,7 @@
 
        * **bound** -- The value.
 
-      :Game Scenes: All
+   
 
    .. function:: static int Parameters(IConnection connection, int client, int connection, int instance, int returnValue, int returnValueIsNull, int NULL, int krpc, int java, int com, int org, int nameof, int self, int cls, int invoke, int procedureCall)
 
@@ -1597,33 +1600,33 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. property:: int Property { get; set; }
 
       A property named after a Python builtin.
 
-      :Game Scenes: All
+   
 
    .. function:: int SetSizeCall()
 
       A method named after the C++ call helper of the setter of Size.
 
 
-      :Game Scenes: All
+   
 
    .. property:: int Size { get; set; }
 
       A property whose C++ helpers are named as the methods declared after it.
 
-      :Game Scenes: All
+   
 
    .. function:: int SizeCall()
 
       A method named after the C++ call helper of the getter of Size.
 
 
-      :Game Scenes: All
+   
 
    .. function:: string ToString_(int value)
 
@@ -1633,41 +1636,41 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: int Total()
 
       A method whose C++ helpers are named as the methods declared after it.
 
 
-      :Game Scenes: All
+   
 
    .. function:: int TotalCall()
 
       A method named after the C++ call helper of Total.
 
 
-      :Game Scenes: All
+   
 
    .. function:: int TotalCallTemplate()
 
       A method named after the C++ call template helper of Total.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static int Uint64T(IConnection connection)
 
       A method named after a C++ integer type.
 
 
-      :Game Scenes: All
+   
 
    .. property:: int Value { get; set; }
 
       A property declared after the property named Property.
 
-      :Game Scenes: All
+   
 
    .. function:: double WithDefaults(double x = double.NaN, int y = int.MaxValue)
 
@@ -1679,7 +1682,7 @@
 
 
 
-      :Game Scenes: All
+   
 
 
 
@@ -1697,7 +1700,7 @@
 
       The name of the object.
 
-      :Game Scenes: All
+   
 
 
 
@@ -1754,14 +1757,14 @@
       A method named after the C++ call helper of :meth:`Circle.Area`.
 
 
-      :Game Scenes: All
+   
 
    .. function:: string Describe()
 
       A description of the shape.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static string KindOf(IConnection connection, Shape shape)
 
@@ -1771,13 +1774,13 @@
 
        * **shape** -- The shape.
 
-      :Game Scenes: All
+   
 
    .. property:: string Name { get; set; }
 
       The name of the shape.
 
-      :Game Scenes: All
+   
 
 
 
@@ -1805,7 +1808,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string FloatToString(float x)
 
@@ -1815,27 +1818,27 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string GetValue()
 
       Method documentation string.
 
 
-      :Game Scenes: All
+   
 
    .. property:: int IntProperty { get; set; }
 
       Property documentation string.
 
-      :Game Scenes: All
+   
 
    .. property:: TestClass ObjectProperty { get; set; }
 
       A property of the object, holding another object.
 
       :returns: The other object, or ``null``.
-      :Game Scenes: All
+   
 
    .. function:: string ObjectToString(TestClass other)
 
@@ -1845,7 +1848,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: string OptionalArguments(string x, string y = "foo", string z = "bar", TestClass obj = null)
 
@@ -1858,7 +1861,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: static string StaticMethod(IConnection connection, string a = "", string b = "")
 
@@ -1870,7 +1873,7 @@
        * **b** -- The second string.
 
       :returns: The strings joined.
-      :Game Scenes: All
+   
 
    .. function:: static TestClass StaticNullableObject(IConnection connection, TestClass value)
 
@@ -1880,7 +1883,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: static string StaticOptionalArguments(IConnection connection, string x, string y = "foo", string z = "bar", TestClass obj = null)
 
@@ -1893,19 +1896,19 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. property:: string StringPropertyPrivateGet { set; }
 
 
 
-      :Game Scenes: All
+   
 
    .. property:: string StringPropertyPrivateSet { get; }
 
 
 
-      :Game Scenes: All
+   
 
 
 

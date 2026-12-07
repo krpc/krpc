@@ -16,7 +16,7 @@
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: void FrobAll(System.Collections.Generic.IList<ServiceB.Mode> modes = null)
 
@@ -25,5 +25,3 @@
       :parameters:
 
        * **modes** -- If null, defaults to ``new System.Collections.Generic.List<ServiceB.Mode> { ServiceB.Mode.Fast }``.
-
-      :Game Scenes: All

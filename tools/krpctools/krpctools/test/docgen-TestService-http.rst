@@ -1236,6 +1236,16 @@ Service documentation string.
 
 
 
+.. http:post:: /test-service/some-game-scenes-procedure
+
+   A procedure available in some game scenes.
+
+
+
+
+
+
+
 .. http:post:: /test-service/sparse-enum-to-int
 
 
