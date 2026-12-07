@@ -3,51 +3,103 @@
 Multi-Tick RPCs
 ===============
 
-By default kRPC executes each RPC call within a single physics tick. Some operations need to wait
-for the game to process one or more physics updates before their result is available — for example,
-staging only takes effect after the game runs its next ``FixedUpdate``. For these cases a procedure can
-yield, by throwing a ``KRPC.Service.YieldException`` to hand a *continuation* back to
-kRPC. kRPC suspends the call, allows the next physics tick to run, then invokes the continuation.
-The continuation can itself throw another ``YieldException`` to yield again, forming a chain. The
-client blocks throughout and receives the final return value (or exception) once the chain
-completes.
+A procedure that waits for the game returns an *operation*: an iterator of steps that the server
+runs over several ticks. A tick is a server update in which the game is not paused. The client's
+call returns once the operation ends. Here ``Decouple`` fires a decoupler, waits for the new vessel,
+then returns it:
 
-.. cs:class:: KRPC.Service.YieldException<T>
-
-   Thrown by a procedure or method to suspend execution until the next physics tick. ``T`` must be
-   a delegate type. kRPC invokes the delegate on the following ``FixedUpdate`` and uses its return
-   value as the result of the RPC call. If the delegate itself throws a ``YieldException``, kRPC
-   will yield again.
-
-   The return type of the delegate must match the return type of the RPC procedure or method:
-
-   * ``Action`` for a ``void`` procedure.
-   * ``Func<T>`` for a procedure that returns type ``T``.
-
-Examples
---------
-
-**Simple retry** — re-invoke the same method on each tick until a condition is met:
-
-.. literalinclude:: /scripts/extending/multi-tick/YieldRetry.lib.cs
+.. literalinclude:: /scripts/extending/multi-tick/Decouple.lib.cs
    :language: csharp
    :start-after: [docs]
    :end-before: [/docs]
    :dedent:
 
-Each physics tick kRPC calls ``Wait`` again. As long as the condition is not met, the method
-yields again by passing itself as the next continuation. Once the condition is satisfied the method
-returns normally and the client receives its response.
+The method body runs in the call. The server then takes the iterator's steps, up to the first one
+that waits, in the same tick. Each step says when the iterator resumes.
 
-**Two-phase with closure** — trigger an action, then poll a helper until the result is available:
+Steps
+-----
 
-.. literalinclude:: /scripts/extending/multi-tick/YieldDecouple.lib.cs
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Step
+     - Resumes
+   * - ``Step.Next``
+     - In the next server update, paused or not.
+   * - ``Step.Ticks (ticks)``
+     - After the given number of ticks. A paused update does not count.
+   * - ``Step.Until (condition)``
+     - Once the condition holds. The condition is checked at once, then in each update.
+   * - ``Step.Until (condition, timeoutTicks, message)``
+     - As above. The call fails with a ``TimeoutException`` and the message once the condition
+       has not held for the given number of ticks.
+   * - ``Step.Update``
+     - In the game's frame update, where loading a scene or spawning a kerbal works. Both
+       misbehave in the physics update where RPCs run.
+   * - ``Step.Return (value)``
+     - Never. The operation ends with the value.
+
+An operation with no value is an ``Operation``, built with ``Operation.Of``. An operation that
+returns a ``T`` is an ``Operation<T>``, built with ``Operation.Of<T>``, and its last step is a
+``Step.Return``. The procedure's return type is then ``T``, so clients see the same signature as
+for a procedure that returns at once.
+
+An exception thrown by the iterator fails the call with that exception.
+
+Cleanup
+-------
+
+The server disposes the iterator when the operation ends, fails, or is dropped as its client
+disconnects. Disposing it runs its pending ``finally`` blocks, so a ``finally`` releases what the
+operation holds:
+
+.. literalinclude:: /scripts/extending/multi-tick/Cleanup.lib.cs
    :language: csharp
    :start-after: [docs]
    :end-before: [/docs]
    :dedent:
 
-``Decouple`` fires the decoupler and immediately calls ``PostDecouple``. ``PostDecouple`` yields
-for at least 10 ticks (to let the game settle the new vessel list) and until the ``Decoupled`` flag
-becomes true. The closure captures ``preVesselIds`` and increments ``wait`` on each tick so the
-helper has the right context every time it runs.
+Property Setters
+----------------
+
+A setter that waits for the game is a method marked ``KRPCPropertySetter``. It takes the property's
+value and returns an operation, and the property declares only a getter:
+
+.. literalinclude:: /scripts/extending/multi-tick/Setter.lib.cs
+   :language: csharp
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+Clients set the property as they set any other. ``nameof`` names the property, so the compiler
+checks the name.
+
+Property Getters
+----------------
+
+A getter that waits for the game returns an ``Operation<T>``. Clients see a property of type
+``T``:
+
+.. literalinclude:: /scripts/extending/multi-tick/Getter.lib.cs
+   :language: csharp
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+A property whose getter is an operation has no set accessor. Its setter is a method marked
+``KRPCPropertySetter`` that takes a ``T``.
+
+Streams and Functions
+---------------------
+
+A stream runs an operation, and starts it again once it ends. During a run the stream keeps its
+last value, and the run advances in every update, whatever the stream's rate. Removing the stream
+disposes the run. A run that fails ends the stream with its error.
+
+A stream of an operation that acts on the game, such as ``SpaceCenter.WarpTo``, repeats the action
+after each run.
+
+A :ref:`server side function <server-side-functions>` runs within a tick, so a function that calls
+an operation is refused when it is built.

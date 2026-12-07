@@ -21,8 +21,9 @@ and the assembly declaring the service being extended; see :ref:`service-api-cli
 
 C# has no extension properties, so a property is a pair of extension methods named ``GetX`` and
 ``SetX``, each carrying :cs:attr:`KRPCProperty`. The getter takes only the instance and returns
-a value. The setter takes the instance and the value to set, and returns nothing. Either one on its
-own gives a read-only or a write-only property.
+a value. The setter takes the instance and the value to set. It returns nothing, or an operation for
+a setter that takes several ticks (see :ref:`service-api-multi-tick`). Either one on its own gives a
+read-only or a write-only property.
 
 .. literalinclude:: /scripts/extending/extending-other-services/ExtensionProperty.lib.cs
    :language: csharp

@@ -276,7 +276,6 @@
     <Compile Include="Service\TypeSpec.cs" />
     <Compile Include="Service\TypeUtils.cs" />
     <Compile Include="Service\ValidationUtils.cs" />
-    <Compile Include="Service\YieldException.cs" />
     <Compile Include="Settings\ISettingsFormat.cs" />
     <Compile Include="Settings\ISettingsReader.cs" />
     <Compile Include="Settings\ISettingsWriter.cs" />

@@ -118,6 +118,7 @@ focussed
 framerate
 fuelled
 getter
+getters
 gimbal
 gimbaled
 gimballed

@@ -341,6 +341,24 @@ to add functionality to the kRPC server.
         :end-before: [/docs]
         :dedent:
 
+.. cs:attribute:: KRPCPropertySetter (string Property)
+
+   :parameters:
+
+    * **Property** -- The name of the property. Pass it with ``nameof`` so the compiler checks it.
+
+   This `attribute <https://msdn.microsoft.com/en-us/library/aa287992.aspx>`_ is applied to a
+   method that sets a :cs:attr:`KRPCProperty` over several ticks. The method must satisfy the
+   following criteria:
+
+   * Must be ``public``, and ``static`` if and only if the property is.
+
+   * Must take one parameter, of the property's type, and return an ``Operation``.
+
+   * Must be declared in the same class as the property, which has no setter of its own.
+
+   See :ref:`service-api-multi-tick` for an example.
+
 .. cs:attribute:: KRPCProcedureId (string Member, uint Id = 0, uint GetterId = 0, uint SetterId = 0)
 
    :parameters:
