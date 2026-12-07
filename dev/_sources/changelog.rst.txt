@@ -46,6 +46,10 @@ Server
   * Add ``Category`` to ``KRPCException``, which sets the HTTP status code for the exception (:issue:`1429`)
   * :breaking:`Breaking` Move ``ModAPI``, ``ModBinder``, ``MemberBinder`` and the other mod integration types from the ``KRPC.Utils`` namespace to ``KRPC.Mods`` (:issue:`1439`)
   * :breaking:`Breaking` Report an error for a ``RequiresMod`` that no availability check reads, such as one on a method without ``KRPCMethod`` (:issue:`1459`)
+  * :breaking:`Breaking` Write a procedure that takes several ticks as an ``Operation``, an iterator of steps the server runs, in place of throwing ``YieldException`` (:issue:`1468`)
+  * Write a property getter that takes several ticks as an ``Operation<T>`` (:issue:`1468`)
+  * Add ``KRPCPropertySetter``, for a property setter that takes several ticks (:issue:`1468`)
+  * Run the ``finally`` blocks of an operation when its client disconnects (:issue:`1468`)
 
 * HTTP and WebSockets
 
@@ -156,6 +160,7 @@ Server
 
   * Add ``Expression.IsInstance``, which tests whether an object is an object of a class (:issue:`1459`)
   * Check an ``Expression.Cast`` of an object to a derived class when the function runs (:issue:`1459`)
+  * :breaking:`Breaking` Refuse a function that calls a procedure that takes several ticks, such as setting ``SpaceCenter.Camera.Mode`` or reading ``SpaceCenter.Stage.DeltaV``, when the function is built (:issue:`1468`)
 
 * Protocol
 
@@ -163,6 +168,10 @@ Server
   * Send each object as an ``Object`` message, which names the object's own class when it is not the declared class (:issue:`1459`)
 
 * ``KRPC.Utils.Equatable`` objects of different runtime types are never equal (:issue:`1460`)
+* Streams and events
+
+  * Advance a stream of a call that takes several ticks in every update, whatever the stream's rate (:issue:`1468`)
+
 
 
 SpaceCenter service
@@ -193,6 +202,8 @@ SpaceCenter service
 * Add the base class ``Undercarriage`` for landing legs and wheels (:issue:`1461`)
 * Add ``Leg.Grounded`` and ``Leg.HasSuspension`` (:issue:`1461`)
 * :deprecated:`Deprecated` ``Leg.IsGrounded``, superseded by ``Leg.Grounded`` (:issue:`1461`)
+* Stop the time warp of ``WarpTo`` when its client disconnects (:issue:`1468`)
+* :breaking:`Breaking` Fail with a timeout error when a kerbal does not board, leave the vessel or let go of a ladder in time, or the camera does not switch to IVA (:issue:`1468`)
 * Crew
 
   * Make ``CrewMember.EVA`` throw at once with the reason when the game fails to spawn the kerbal
@@ -227,11 +238,23 @@ DockingCamera service
 * Derive ``Camera`` from ``SpaceCenter.Module``, and return a camera module from ``SpaceCenter.Part.modules`` as a ``Camera`` (:issue:`1461`)
 
 
+Kerbal Engineer Redux service
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* :breaking:`Breaking` Fail with a timeout error when Kerbal Engineer Redux does not simulate the vessel in time (:issue:`1468`)
+
+
 MechJeb service
 ^^^^^^^^^^^^^^^
 
 * :breaking:`Breaking` Remove ``MJServiceException``. An invalid mode now throws ``ArgumentException``, and a module or operation missing from the installed MechJeb throws the same error as any other missing member (:issue:`1435`)
 * Add the base class ``ComputerModule`` for the modules a client can enable and disable, and the base classes ``Operation`` and ``TimedOperation`` for the maneuver planner's operations (:issue:`1461`)
+
+
+Raster Prop Monitor service
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Release the button of ``PressButton`` and ``PressPageButton`` when the client disconnects during the call (:issue:`1468`)
 
 
 RemoteTech service
@@ -245,6 +268,7 @@ SCANsat service
 
 * Derive ``Scanner`` from ``SpaceCenter.Module``, and return a scanner module from ``SpaceCenter.Part.modules`` as a ``Scanner`` (:issue:`1461`)
 * Make ``Scanner`` and ``ScanSat.Scanner`` available in the editor, except ``Scanner.Active`` and ``Scanner.State`` (:issue:`1461`)
+* Free the map of ``Map`` when its client disconnects during the call (:issue:`1468`)
 
 
 C-nano client

@@ -23,8 +23,9 @@ Each stream is separate. Streaming the same call twice runs it twice, and two cl
 a stream.
 
 The first value of a new stream arrives in the tick the stream is created, just after the response
-that creates it. A call that takes several ticks to finish, such as ``SpaceCenter.WarpTo``, gives
-its stream no value until it finishes.
+that creates it. A call that takes several ticks to finish, such as the delta-v of a stage just
+after staging, gives its stream a value once it finishes. The stream then makes the call again. A
+stream of a call that acts on the game, such as ``SpaceCenter.WarpTo``, repeats the action.
 
 Limiting the Rate
 -----------------

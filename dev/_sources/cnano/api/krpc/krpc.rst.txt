@@ -508,7 +508,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
    .. member:: uint32_t deferred_calls
 
       The number of calls left for the next update, because the update ran out of time
-      or the call yielded.
+      or the call takes several ticks.
 
       .. macro:: KRPC_FIELD_KRPC_SERVERSTATISTICS_DEFERREDCALLS
 

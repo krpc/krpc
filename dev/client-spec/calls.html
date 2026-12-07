@@ -861,10 +861,10 @@ position and the procedure. The other calls in the request run, and their result
 in order.</p>
 </dd>
 </dl>
-<dl class="simple" id="spec-calls-error-after-a-yield-fails-its-call">
-<dt><code class="docutils literal notranslate"><span class="pre">calls-error-after-a-yield-fails-its-call</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A call that yields on the server and then throws fails with the exception, in the
-<code class="docutils literal notranslate"><span class="pre">error</span></code> field of its result, as a call that throws without yielding does. The other
-calls in the request run, and their results stay in order.</p>
+<dl class="simple" id="spec-calls-error-after-a-wait-fails-its-call">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-error-after-a-wait-fails-its-call</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A call that runs over several updates on the server and then throws fails with the
+exception, in the <code class="docutils literal notranslate"><span class="pre">error</span></code> field of its result, as a call that throws at once does. The
+other calls in the request run, and their results stay in order.</p>
 </dd>
 </dl>
 <dl class="simple" id="spec-calls-unique-ids">

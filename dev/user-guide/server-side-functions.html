@@ -978,8 +978,8 @@ once, with every step in the same physics tick:</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A procedure that runs over several ticks, such as <code class="docutils literal notranslate"><span class="pre">SpaceCenter.WarpTo</span></code>, is an error in a
-function. See <a class="reference internal" href="#server-side-functions-errors"><span class="std std-ref">Errors, Edge Cases and Performance</span></a>.</p>
+<p>A function cannot call a procedure that runs over several ticks, such as
+<code class="docutils literal notranslate"><span class="pre">SpaceCenter.WarpTo</span></code>. Building the function fails.</p>
 </div>
 </section>
 <section id="function-arguments">
@@ -1224,8 +1224,6 @@ holding the message. In JavaScript, the handler reads it as <code class="docutil
 <li><p><strong>A handler also catches exceptions from the calls in the function.</strong> A handler for an
 exception catches it whether the function raises it, or a remote procedure the function calls
 does.</p></li>
-<li><p><strong>A procedure that pauses execution passes through every handler</strong>, including a catch-all.
-It is reported as an error.</p></li>
 <li><p><strong>Some errors are caught only by a catch-all handler</strong>, as they have no exception class to name.
 These are a call to a procedure that is unavailable in the current game scene, and a procedure
 that returns null when its return type does not allow it. Uncaught, each reaches your program
@@ -1610,10 +1608,9 @@ way through a load. To keep one running, catch the exception in the function:</p
 </div>
 </div></div>
 <p>The handler gives <code class="docutils literal notranslate"><span class="pre">False</span></code>, so the event does not fire while the vessel loads.</p>
-<p><strong>Procedures that pause.</strong> Some procedures pause execution and resume on a later tick, such as
-<code class="docutils literal notranslate"><span class="pre">SpaceCenter.WarpTo</span></code> and <code class="docutils literal notranslate"><span class="pre">SpaceCenter.LaunchVessel</span></code>. Calling one is an error in any function.
-The procedure keeps its effects up to the pause, so a <code class="docutils literal notranslate"><span class="pre">WarpTo</span></code> called this way leaves the game
-warping.</p>
+<p><strong>Procedures that run over several ticks.</strong> Some procedures resume on a later tick, such as
+<code class="docutils literal notranslate"><span class="pre">SpaceCenter.WarpTo</span></code>, <code class="docutils literal notranslate"><span class="pre">SpaceCenter.LaunchVessel</span></code> and the delta-v of a stage. A function that
+calls one fails when it is built, before any of it runs.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>A future release is planned to support these procedures in server side functions.</p>

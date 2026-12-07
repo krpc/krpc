@@ -569,8 +569,9 @@ When no value changed, the server sends nothing.</p>
 <p>Each stream is separate. Streaming the same call twice runs it twice, and two clients never share
 a stream.</p>
 <p>The first value of a new stream arrives in the tick the stream is created, just after the response
-that creates it. A call that takes several ticks to finish, such as <code class="docutils literal notranslate"><span class="pre">SpaceCenter.WarpTo</span></code>, gives
-its stream no value until it finishes.</p>
+that creates it. A call that takes several ticks to finish, such as the delta-v of a stage just
+after staging, gives its stream a value once it finishes. The stream then makes the call again. A
+stream of a call that acts on the game, such as <code class="docutils literal notranslate"><span class="pre">SpaceCenter.WarpTo</span></code>, repeats the action.</p>
 </section>
 <section id="limiting-the-rate">
 <h2>Limiting the Rate<a class="headerlink" href="#limiting-the-rate" title="Link to this heading">#</a></h2>

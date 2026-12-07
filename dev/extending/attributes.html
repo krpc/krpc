@@ -954,6 +954,27 @@ is not nullable fails with an error. See <a class="reference internal" href="typ
 </dd></dl>
 
 <dl class="cs attribute">
+<dt class="sig sig-object cs" id="attribute-KRPCPropertySetter">
+<span class="sig-name descname"><span class="pre">KRPCPropertySetter</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="n"><span class="pre">Property</span></span><span class="sig-paren">)</span><a class="headerlink" href="#attribute-KRPCPropertySetter" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Property</strong> – The name of the property. Pass it with <code class="docutils literal notranslate"><span class="pre">nameof</span></code> so the compiler checks it.</p></li>
+</ul>
+</dd>
+</dl>
+<p>This <a class="reference external" href="https://msdn.microsoft.com/en-us/library/aa287992.aspx">attribute</a> is applied to a
+method that sets a <a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a> over several ticks. The method must satisfy the
+following criteria:</p>
+<ul class="simple">
+<li><p>Must be <code class="docutils literal notranslate"><span class="pre">public</span></code>, and <code class="docutils literal notranslate"><span class="pre">static</span></code> if and only if the property is.</p></li>
+<li><p>Must take one parameter, of the property’s type, and return an <code class="docutils literal notranslate"><span class="pre">Operation</span></code>.</p></li>
+<li><p>Must be declared in the same class as the property, which has no setter of its own.</p></li>
+</ul>
+<p>See <a class="reference internal" href="multi-tick.html#service-api-multi-tick"><span class="std std-ref">Multi-Tick RPCs</span></a> for an example.</p>
+</dd></dl>
+
+<dl class="cs attribute">
 <dt class="sig sig-object cs" id="attribute-KRPCProcedureId">
 <span class="sig-name descname"><span class="pre">KRPCProcedureId</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="n"><span class="pre">Member</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.UInt32" title="type: msdn ~&gt; System.UInt32"><span class="pre">uint</span></a><span class="w"> </span><span class="n"><span class="pre">Id</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.UInt32" title="type: msdn ~&gt; System.UInt32"><span class="pre">uint</span></a><span class="w"> </span><span class="n"><span class="pre">GetterId</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.UInt32" title="type: msdn ~&gt; System.UInt32"><span class="pre">uint</span></a><span class="w"> </span><span class="n"><span class="pre">SetterId</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#attribute-KRPCProcedureId" title="Link to this definition">#</a></dt>
 <dd><dl class="field-list simple">
