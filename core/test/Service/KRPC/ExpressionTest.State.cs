@@ -8,7 +8,7 @@ namespace KRPC.Test.Service.KRPC
     {
         static T Run<T> (Expression function)
         {
-            var bytes = global::KRPC.Service.KRPC.KRPC.RunFunction (function);
+            var bytes = RunFunction (function);
             return (T)global::KRPC.Server.ProtocolBuffers.Encoder.Decode (
                 Google.Protobuf.ByteString.CopyFrom (bytes),
                 global::KRPC.Service.TypeSpec.Create (typeof (T)));

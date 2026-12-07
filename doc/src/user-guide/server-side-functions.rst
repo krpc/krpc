@@ -15,7 +15,7 @@ uses:
   reads every value in the same physics tick, so the values are consistent. It sends the result
   to your program when the result changes.
 * **Run-once functions** run a sequence of calls and computation in a single physics tick, from
-  a single RPC. They can set properties and trigger actions. The same calls made from your
+  a single RPC, unless they call a procedure that runs over several ticks. They can set properties and trigger actions. The same calls made from your
   program take a round trip each, and the game advances between them.
 
 This guide is in two parts. :ref:`Using Server Side Functions <server-side-functions-compiled>`
@@ -418,8 +418,8 @@ once, with every step in the same physics tick:
 
 .. note::
 
-   A function cannot call a procedure that runs over several ticks, such as
-   ``SpaceCenter.WarpTo``. Building the function fails.
+   An event or stream cannot call a procedure that runs over several ticks, such as
+   ``SpaceCenter.WarpTo``. Building the event or stream fails.
 
 .. _server-side-functions-arguments:
 
@@ -795,12 +795,15 @@ way through a load. To keep one running, catch the exception in the function:
 The handler gives ``False``, so the event does not fire while the vessel loads.
 
 **Procedures that run over several ticks.** Some procedures resume on a later tick, such as
-``SpaceCenter.WarpTo``, ``SpaceCenter.LaunchVessel`` and the delta-v of a stage. A function that
-calls one fails when it is built, before any of it runs.
+``SpaceCenter.WarpTo``, ``SpaceCenter.LaunchVessel`` and the delta-v of a stage. A run of a
+function waits for each one it calls, and ends on a later tick. A function cannot wait inside a
+nested function, such as one passed to a collection operation, or inside a ``try`` statement. An
+event or stream that calls one of these procedures fails when it is built.
 
 .. note::
 
-   A future release is planned to support these procedures in server side functions.
+   A future release is planned to support these procedures in events, streams and ``try``
+   statements.
 
 **Loops run to completion.** A ``while`` loop runs to its end within a single tick, before the
 game continues. A loop that never ends freezes the game for good. The only way out is to force
@@ -881,16 +884,17 @@ You use a tree in one of three ways:
   each stream update, and triggers the event when it returns true.
 * A stream, from a function whose value can be sent to a client, such as a number, a string, a
   collection or an object. The value is recomputed on each stream update.
-* A run, which evaluates a function once, within a single physics tick, and returns its value.
-  Useful for a function with side effects.
+* A run, which evaluates a function once and returns its value. Useful for a function with side
+  effects.
 
 Two rules hold for every server side function:
 
 * **Embedded remote procedure calls are re-invoked on every evaluation.** Constants, and the
   values your program supplies when building the function, are fixed when the function is
   created.
-* **The whole function is evaluated within a single physics tick.** A function that reads the
-  fuel level of every engine reads them all in the same tick.
+* **The whole function is evaluated within a single physics tick**, up to the first call it
+  waits for. A function that reads the fuel level of every engine reads them all in the same
+  tick.
 
 Expression Objects
 ^^^^^^^^^^^^^^^^^^

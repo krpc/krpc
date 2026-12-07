@@ -958,7 +958,7 @@ Client API Reference
 
    .. method:: run(function, *args, **kwargs)
 
-      Runs a function on the server, within a single physics tick, and returns the value it
+      Runs a function on the server, in one physics tick until it waits, and returns the value it
       produces. The value is ``None`` when the function has no result or its result is null.
       The function is a ``KRPC.Expression`` object, or a Python function or lambda, which is
       compiled with :meth:`compile` on every call. The arguments are passed to the function's

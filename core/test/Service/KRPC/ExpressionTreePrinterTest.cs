@@ -29,6 +29,21 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
+        public void Wait ()
+        {
+            Check (
+                "Block<System.Int32>\n" +
+                "  Call<System.Void> static KRPC.Service.Services.CheckExpressionAvailable\n" +
+                "    Constant<KRPC.Service.Scanner.ProcedureSignature> TestService.BlockingProcedureReturns\n" +
+                "  Extension<System.Int32> wait\n" +
+                "    Call<KRPC.Service.Operation<System.Int32>> static " +
+                "KRPC.Test.Service.TestService.BlockingProcedureReturns\n" +
+                "      Constant<System.Int32> 1\n" +
+                "      Constant<System.Int32> 0\n",
+                Expression.Call (BuildProcedureCall ("BlockingProcedureReturns", new Argument (0, 1))));
+        }
+
+        [Test]
         public void NumericPromotion ()
         {
             Check (

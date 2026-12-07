@@ -240,10 +240,10 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// Run a server side function once, within a single physics tick, and return
-        /// the value it produces.
+        /// Run a server side function once, and return the value it produces.
         /// </summary>
         /// <remarks>
+        /// A function runs in one game update. A function that waits spans several updates.
         /// Client libraries call this procedure to implement server side functions. Use the
         /// server side functions of your client library instead. Calling this directly while
         /// using a client library has undefined behavior.
@@ -253,18 +253,34 @@ namespace KRPC.Service.KRPC
         /// <param name="function">The function to run.</param>
         /// <param name="arguments">The encoded arguments, one per parameter.</param>
         [KRPCProcedure (Nullable = true, Internal = true)]
-        public static byte[] RunFunction (
+        public static Operation<byte[]> RunFunction (
             Expression function,
             [KRPCDefaultValue (typeof (NoArguments))]
             [KRPCNullable (Position.Element)] IList<byte[]> arguments = null)
         {
             function.Check ();
-            // Check the value can be sent and the arguments decode before evaluating, so
+            // Check the value can be sent and the arguments decode before running, so
             // a call that fails has no effects
             if (function.HasReturnType)
                 function.CheckValidReturnType ();
             var values = function.DecodeArguments (arguments);
-            var value = function.Evaluate (values);
+            // A function that waits where it cannot fails here, before its operation starts
+            function.Compile ();
+            if (!function.Waits)
+                return Operation.Return (EncodeResult (function, function.Evaluate (values)));
+            return Operation.Of<byte[]> (RunFunctionSteps (function, values));
+        }
+
+        static IEnumerable<Step> RunFunctionSteps (Expression function, object[] values)
+        {
+            object value = null;
+            foreach (var step in function.Run (values, x => value = x))
+                yield return step;
+            yield return Step.Return (EncodeResult (function, value));
+        }
+
+        static byte[] EncodeResult (Expression function, object value)
+        {
             if (!function.HasReturnType)
                 return new byte [0];
             // A null is sent in the result's is_null flag
@@ -297,8 +313,8 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// The condition an event created by <see cref="AddEvent"/> checks on each update. It
-        /// holds on the update where the function becomes true.
+        /// The condition an event created by <see cref="AddEvent"/> checks on each update.
+        /// It holds on the update where the function becomes true.
         /// </summary>
         internal static Func<bool> EventCondition (Expression function)
         {
@@ -307,6 +323,7 @@ namespace KRPC.Service.KRPC
             if (type != typeof (bool))
                 throw new ArgumentException ("The function must evaluate to a boolean value");
             function.Check ();
+            function.CheckNoWaits ("checked for an event");
             function.Compile ();
             var wasTrue = false;
             return () => {

@@ -24,9 +24,9 @@ class TestServerSideFunctions(TestCase):
     """Server side functions against a live game, where the calls a function embeds
     reach the real SpaceCenter service. The unit tests in core/test cover the expression
     algebra against mock procedures. These tests cover a function reading the vessel and
-    its parts, changing them, and calling an operation, which is refused. They also
-    cover state kept across stream updates, a handler catching a service exception, and
-    the unnamed error of a procedure unavailable in the game scene.
+    its parts, changing them, and waiting for an operation. They also cover state kept
+    across stream updates, a handler catching a service exception, and the unnamed error
+    of a procedure unavailable in the game scene.
     """
 
     @classmethod
@@ -203,13 +203,15 @@ class TestServerSideFunctions(TestCase):
 
         self.assertEqual(-1.0, self.conn.run(caught_by_a_catch_all))
 
-    def test_an_operation_is_refused(self):
+    def test_a_function_waits_for_an_operation(self):
         sc = self.sc
         target = sc.ut + 60
-        with self.assertRaises(RuntimeError) as caught:
-            self.conn.run(lambda: sc.warp_to(target))
-        self.assertIn("is an operation", str(caught.exception))
-        # The function is refused when it is built, so the warp never starts
+
+        def warp_then_read_the_time() -> float:
+            sc.warp_to(target)
+            return sc.ut
+
+        self.assertAlmostEqual(target, self.conn.run(warp_then_read_the_time), delta=2)
         self.assertEqual(sc.WarpMode.none, sc.warp_mode)
 
 

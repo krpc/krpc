@@ -272,7 +272,7 @@ namespace KRPC.Test.Service.KRPC
                 Expression.Skip (list, Expression.ConstantInt (1))
             });
             Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (expr));
+                () => RunFunction (expr));
             Assert.AreEqual (1, obj.IntProperty);
         }
 
@@ -293,7 +293,7 @@ namespace KRPC.Test.Service.KRPC
             }) {
                 var expr = StatementWithMarker (marker);
                 Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                    () => global::KRPC.Service.KRPC.KRPC.RunFunction (expr));
+                    () => RunFunction (expr));
                 Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
                     () => global::KRPC.Service.KRPC.KRPC.CompileFunction (expr));
             }
@@ -329,7 +329,7 @@ namespace KRPC.Test.Service.KRPC
                         })),
                     i
                 });
-            Assert.DoesNotThrow (() => global::KRPC.Service.KRPC.KRPC.RunFunction (loop));
+            Assert.DoesNotThrow (() => RunFunction (loop));
         }
 
         [Test]

@@ -808,7 +808,7 @@ Client API Reference
 
 .. function:: template <typename T = void, typename... Args> T run(const services::KRPC::Expression& function, const Args&... args)
 
-   Runs a server side function within a single physics tick, and returns its value. With the
+   Runs a server side function in one physics tick until it waits, and returns its value. With the
    ``void`` template type, the function is run for its effects. The arguments are passed to the
    function's parameters, with ``std::nullopt`` or ``nullptr`` for a null.
 

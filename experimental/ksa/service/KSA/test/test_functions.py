@@ -33,6 +33,16 @@ class TestFunctions(ksatest.TestCase):
             self.assertTrue(event.wait(timeout=10))
         self.assertGreater(ksa.ut, start + 0.5)
 
+    def test_run_waits_for_an_operation(self):
+        ksa = self.ksa
+        target = ksa.ut + 60
+
+        def warp() -> float:
+            ksa.warp_to(target)
+            return ksa.ut
+
+        self.assertAlmostEqual(target, self.conn.run(warp), delta=1)
+
     def test_vehicle_equality(self):
         ksa = self.ksa
         vehicle = self.find_vehicle("Gemini7")

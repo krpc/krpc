@@ -269,13 +269,13 @@ namespace KRPC.Test.Service.KRPC
                 new List<IList<Expression>> { TestValues (1) },
                 new List<Expression> { Expression.Break () }));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (inMatch));
+                () => RunFunction (inMatch));
             Assert.AreEqual ("A break statement must be inside a loop or a switch", exn.Message);
             var inSwitch = StatementWithMarker (Expression.Switch (
                 Expression.ConstantInt (1),
                 new List<IList<Expression>> { TestValues (1) },
                 new List<Expression> { Expression.Break () }));
-            Assert.DoesNotThrow (() => global::KRPC.Service.KRPC.KRPC.RunFunction (inSwitch));
+            Assert.DoesNotThrow (() => RunFunction (inSwitch));
         }
 
         [Test]

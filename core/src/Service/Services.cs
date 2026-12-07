@@ -343,11 +343,8 @@ namespace KRPC.Service
                 if ((CallContext.GameScene & available.GameScene) == 0)
                     throw new KRPC.UnsupportedSceneException ("Procedure not available in game scene '" + GameSceneUtils.Name (CallContext.GameScene) + "'");
                 returnValue = procedure.Handler.Invoke (instanceBuffer, argumentBuffer);
-                if (procedure.IsOperation) {
-                    if (returnValue == null)
-                        throw new RPCException (procedure.FullyQualifiedName + " returned a null operation");
-                    return (Operation)returnValue;
-                }
+                if (procedure.IsOperation)
+                    return Operation.CheckStarted ((Operation)returnValue, procedure.FullyQualifiedName);
             } catch (System.Exception e) {
                 result.Reset ();
                 result.Error = HandleException (e);
@@ -367,10 +364,7 @@ namespace KRPC.Service
             try {
                 if (!operation.Run ())
                     return false;
-                if (procedure.HasReturnType && !operation.HasValue)
-                    throw new RPCException (procedure.FullyQualifiedName + " completed without returning a value");
-                if (!procedure.HasReturnType && operation.HasValue)
-                    throw new RPCException (procedure.FullyQualifiedName + " returned a value, but has no return type");
+                operation.CheckReturned (procedure.FullyQualifiedName, procedure.HasReturnType);
             } catch (System.Exception e) {
                 operation.Dispose ();
                 result.Reset ();

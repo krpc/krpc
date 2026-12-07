@@ -1385,11 +1385,8 @@ namespace KRPC.Client.Test
         [Test]
         public void TestCallingAnOperation ()
         {
-            // The server refuses the function when it is built
             var testService = Connection.TestService ();
-            var exn = Assert.Throws<CompilationException> (
-                () => Connection.Run (() => testService.BlockingProcedure (3, 0)));
-            StringAssert.Contains ("is an operation", exn.Message);
+            Assert.AreEqual (6, Connection.Run (() => testService.BlockingProcedure (3, 0)));
         }
 
         [Test]

@@ -21,6 +21,7 @@ namespace KRPC.Service
                 function.CheckValidReturnType ();
             spec = function.FunctionSpec;
             function.Check ();
+            function.CheckNoWaits ("streamed");
             function.Compile ();
             this.function = function;
         }

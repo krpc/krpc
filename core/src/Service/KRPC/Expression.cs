@@ -208,16 +208,18 @@ namespace KRPC.Service.KRPC
         /// </summary>
         internal void Compile ()
         {
-            if (compiled != null)
+            if (compiled != null || start != null)
                 return;
+            if (Waits) {
+                CompileWaits ();
+                return;
+            }
             // A function with parameters takes its arguments from an array
             var arguments = LinqExpression.Parameter (typeof (object[]), "arguments");
             LinqExpression value = internalExpression;
             var lambda = internalExpression as LambdaExpression;
             if (lambda != null)
-                value = LinqExpression.Invoke (lambda, lambda.Parameters.Select (
-                    (x, i) => LinqExpression.Convert (
-                        LinqExpression.ArrayIndex (arguments, LinqExpression.Constant (i)), x.Type)));
+                value = LinqExpression.Invoke (lambda, ArgumentReads (arguments));
             LinqExpression body;
             if (value.Type == typeof (void))
                 body = LinqExpression.Block (value, LinqExpression.Constant (null));
@@ -234,10 +236,22 @@ namespace KRPC.Service.KRPC
         internal object Evaluate (object[] arguments = null)
         {
             Compile ();
-            var value = compiled (arguments ?? NoArguments);
+            return CheckResult (compiled (arguments ?? NoArguments));
+        }
+
+        // The value of the function. Throws an exception for a null where it cannot be null
+        object CheckResult (object value)
+        {
             if (ReferenceEquals (value, null) && HasReturnType && !FunctionSpec.Nullable)
                 throw new NullReferenceException (NullResultMessage);
             return value;
+        }
+
+        // The arguments of the function's parameters, read from an array of arguments
+        IEnumerable<LinqExpression> ArgumentReads (ParameterExpression arguments)
+        {
+            return Parameters.Select ((x, i) => (LinqExpression)LinqExpression.Convert (
+                LinqExpression.ArrayIndex (arguments, LinqExpression.Constant (i)), x.Type));
         }
 
         static readonly object[] NoArguments = new object [0];
@@ -869,7 +883,10 @@ namespace KRPC.Service.KRPC
                     procedureExpr);
             }
 
-            var callExpr = LinqExpression.Call (instanceExpr, procedure.Handler.Method, arguments);
+            LinqExpression callExpr = LinqExpression.Call (instanceExpr, procedure.Handler.Method, arguments);
+            // A call to an operation waits for it, and its value is the operation's
+            if (procedure.IsOperation)
+                callExpr = new WaitExpression (callExpr, procedure.FullyQualifiedName);
 
             if (!procedure.HasReturnType)
                 return new Expression (LinqExpression.Block (
@@ -924,11 +941,6 @@ namespace KRPC.Service.KRPC
                 throw new InvalidOperationException (
                     "A function cannot call " + procedure.FullyQualifiedName +
                     ", as it returns a protocol buffer message of type " + procedure.ReturnSpec.Type.Name);
-            // A function is evaluated within a single tick
-            if (procedure.IsOperation)
-                throw new InvalidOperationException (
-                    "A function cannot call " + procedure.FullyQualifiedName +
-                    ", as it is an operation, which runs over several ticks");
             return procedure;
         }
 

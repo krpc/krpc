@@ -594,11 +594,11 @@ Client API Reference
 
    .. method:: <T> T run(KRPC.Expression function, Object... args)
 
-      Runs a server side function within a single physics tick, and returns its value. The value is
-      ``null`` for a function with no value, and for a null value. The arguments are passed to the
-      function's parameters, with a number widened as Java widens it. An ``int`` or a ``long``
-      passes to an unsigned parameter of its width bit for bit, as the client holds unsigned values
-      in signed types.
+      Runs a server side function in one physics tick until it waits, and returns its value. The
+      value is ``null`` for a function with no value, and for a null value. The arguments are passed
+      to the function's parameters, with a number widened as Java widens it. An ``int`` or a
+      ``long`` passes to an unsigned parameter of its width bit for bit, as the client holds
+      unsigned values in signed types.
 
       Throws an :type:`~java.lang.IllegalArgumentException` if the number of arguments differs from
       the number of parameters, or if a parameter cannot take its argument.

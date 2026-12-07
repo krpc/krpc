@@ -8,10 +8,16 @@ namespace KRPC.Test.Service.KRPC
 {
     public partial class ExpressionTest
     {
+        // Runs a function that completes in the call, and returns its encoded value
+        static byte[] RunFunction (Expression function, IList<byte[]> arguments = null)
+        {
+            return RunFunctionOver (1, function, arguments);
+        }
+
         [Test]
         public void RunFunctionValue ()
         {
-            var bytes = global::KRPC.Service.KRPC.KRPC.RunFunction (
+            var bytes = RunFunction (
                 Expression.Multiply (Expression.ConstantInt (6), Expression.ConstantInt (7)));
             var value = global::KRPC.Server.ProtocolBuffers.Encoder.Decode (
                 Google.Protobuf.ByteString.CopyFrom (bytes),
@@ -25,18 +31,18 @@ namespace KRPC.Test.Service.KRPC
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("run");
             var expr = Expression.Call (BuildProcedureCall (
                 "TestClass_get_ObjectProperty", new Argument (0, obj)));
-            Assert.IsNull (global::KRPC.Service.KRPC.KRPC.RunFunction (expr));
+            Assert.IsNull (RunFunction (expr));
             // The same function is not null once the property holds a value
             obj.ObjectProperty = new global::KRPC.Test.Service.TestService.TestClass ("other");
-            Assert.IsNotNull (global::KRPC.Service.KRPC.KRPC.RunFunction (expr));
+            Assert.IsNotNull (RunFunction (expr));
         }
 
         [Test]
         public void RunFunctionNullConstant ()
         {
-            Assert.IsNull (global::KRPC.Service.KRPC.KRPC.RunFunction (
+            Assert.IsNull (RunFunction (
                 Expression.ConstantNull (Type.String ())));
-            Assert.IsNull (global::KRPC.Service.KRPC.KRPC.RunFunction (
+            Assert.IsNull (RunFunction (
                 Expression.ConstantNull (Type.Int ())));
         }
 
@@ -45,7 +51,7 @@ namespace KRPC.Test.Service.KRPC
         {
             Expression nullString = System.Linq.Expressions.Expression.Constant (null, typeof (string));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (nullString));
+                () => RunFunction (nullString));
             StringAssert.Contains ("evaluated to null", exn.Message);
         }
 
@@ -61,7 +67,7 @@ namespace KRPC.Test.Service.KRPC
             var expr = Expression.Call (BuildProcedureCall (
                 "EchoListOfNullableObjects",
                 new Argument (0, new List<global::KRPC.Test.Service.TestService.TestClass> ())));
-            var bytes = global::KRPC.Service.KRPC.KRPC.RunFunction (expr);
+            var bytes = RunFunction (expr);
             var value = global::KRPC.Server.ProtocolBuffers.Encoder.Decode (
                 Google.Protobuf.ByteString.CopyFrom (bytes), expr.ReturnType.Spec);
             CollectionAssert.AreEqual (
@@ -82,24 +88,11 @@ namespace KRPC.Test.Service.KRPC
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("run");
             obj.IntProperty = 1;
-            var bytes = global::KRPC.Service.KRPC.KRPC.RunFunction (
+            var bytes = RunFunction (
                 Expression.Call (BuildProcedureCall (
                     "TestClass_set_IntProperty", new Argument (0, obj), new Argument (1, 5))));
             Assert.AreEqual (0, bytes.Length);
             Assert.AreEqual (5, obj.IntProperty);
-        }
-
-        [TestCase ("BlockingProcedureReturns")]
-        [TestCase ("get_OperationProperty")]
-        public void AFunctionCannotCallAnOperation (string procedure)
-        {
-            var call = procedure == "BlockingProcedureReturns" ?
-                BuildProcedureCall (procedure, new Argument (0, 1)) : BuildProcedureCall (procedure);
-            var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => Expression.Call (call));
-            Assert.AreEqual (
-                "A function cannot call TestService." + procedure + ", " +
-                "as it is an operation, which runs over several ticks", exn.Message);
         }
 
         [Test]
@@ -107,7 +100,7 @@ namespace KRPC.Test.Service.KRPC
         {
             var expr = ChainWithTooManyNodes ();
             var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (expr));
+                () => RunFunction (expr));
             StringAssert.Contains ("more than 1000000 nodes", exn.Message);
             exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
                 () => global::KRPC.Service.KRPC.KRPC.AddFunctionStream (expr));
@@ -120,7 +113,7 @@ namespace KRPC.Test.Service.KRPC
             var expr = Expression.Multiply (Expression.ConstantInt (6), Expression.ConstantInt (7));
             global::KRPC.Service.KRPC.KRPC.CompileFunction (expr);
             global::KRPC.Service.KRPC.KRPC.CompileFunction (expr);
-            var bytes = global::KRPC.Service.KRPC.KRPC.RunFunction (expr);
+            var bytes = RunFunction (expr);
             var value = global::KRPC.Server.ProtocolBuffers.Encoder.Decode (
                 Google.Protobuf.ByteString.CopyFrom (bytes),
                 global::KRPC.Service.TypeSpec.Create (typeof (int)));
@@ -159,10 +152,10 @@ namespace KRPC.Test.Service.KRPC
         public void RunFunctionWithArguments ()
         {
             var function = Multiplier ();
-            Assert.AreEqual (42, Decode (global::KRPC.Service.KRPC.KRPC.RunFunction (
+            Assert.AreEqual (42, Decode (RunFunction (
                 function, new List<byte[]> { Encode (6, typeof (int)), Encode (7, typeof (int)) }),
                 typeof (int)));
-            Assert.AreEqual (-10, Decode (global::KRPC.Service.KRPC.KRPC.RunFunction (
+            Assert.AreEqual (-10, Decode (RunFunction (
                 function, new List<byte[]> { Encode (5, typeof (int)), Encode (-2, typeof (int)) }),
                 typeof (int)));
         }
@@ -176,7 +169,7 @@ namespace KRPC.Test.Service.KRPC
             var function = Expression.Lambda (new List<Expression> { param },
                 Expression.CallWithArguments (BuildProcedureCall ("TestClass_get_IntProperty"),
                     new Dictionary<int, Expression> { { 0, param } }));
-            var bytes = global::KRPC.Service.KRPC.KRPC.RunFunction (function, new List<byte[]> {
+            var bytes = RunFunction (function, new List<byte[]> {
                 Encode (obj, typeof (global::KRPC.Test.Service.TestService.TestClass)) });
             Assert.AreEqual (3, Decode (bytes, typeof (int)));
         }
@@ -186,9 +179,9 @@ namespace KRPC.Test.Service.KRPC
         {
             var param = Expression.Parameter ("s", Type.NullableType (Type.String ()));
             var function = Expression.Lambda (new List<Expression> { param }, Expression.IsNull (param));
-            Assert.AreEqual (true, Decode (global::KRPC.Service.KRPC.KRPC.RunFunction (
+            Assert.AreEqual (true, Decode (RunFunction (
                 function, new List<byte[]> { null }), typeof (bool)));
-            Assert.AreEqual (false, Decode (global::KRPC.Service.KRPC.KRPC.RunFunction (
+            Assert.AreEqual (false, Decode (RunFunction (
                 function, new List<byte[]> { Encode ("foo", typeof (string)) }), typeof (bool)));
         }
 
@@ -198,7 +191,7 @@ namespace KRPC.Test.Service.KRPC
             var param = Expression.Parameter ("s", Type.String ());
             var function = Expression.Lambda (new List<Expression> { param }, param);
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (function, new List<byte[]> { null }));
+                () => RunFunction (function, new List<byte[]> { null }));
             StringAssert.Contains ("parameter s is null", exn.Message);
         }
 
@@ -206,18 +199,18 @@ namespace KRPC.Test.Service.KRPC
         public void RunFunctionWithTheWrongNumberOfArguments ()
         {
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (
+                () => RunFunction (
                     Multiplier (), new List<byte[]> { Encode (6, typeof (int)) }));
             StringAssert.Contains ("takes 2 arguments, got 1", exn.Message);
             exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (Multiplier ()));
+                () => RunFunction (Multiplier ()));
             StringAssert.Contains ("takes 2 arguments, got 0", exn.Message);
             exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (
+                () => RunFunction (
                     Expression.ConstantInt (1), new List<byte[]> { Encode (6, typeof (int)) }));
             StringAssert.Contains ("takes 0 arguments, got 1", exn.Message);
             exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (Expression.Lambda (
+                () => RunFunction (Expression.Lambda (
                     new List<Expression> { Expression.Parameter ("x", Type.Int ()) }, Expression.ConstantInt (1))));
             StringAssert.Contains ("takes 1 argument, got 0", exn.Message);
         }
@@ -228,7 +221,7 @@ namespace KRPC.Test.Service.KRPC
             var param = Expression.Parameter ("x", Type.Double ());
             var function = Expression.Lambda (new List<Expression> { param }, param);
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (
+                () => RunFunction (
                     function, new List<byte[]> { new byte [] { 1 } }));
             StringAssert.Contains ("parameter x is not a value of type", exn.Message);
         }
@@ -241,7 +234,7 @@ namespace KRPC.Test.Service.KRPC
             // A value followed by a byte it does not use, and a value out of range
             foreach (var argument in new [] { new byte [] { 2, 0 }, new byte [] { 0x80, 0x80, 0x80, 0x80, 0x10 } }) {
                 var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
-                    () => global::KRPC.Service.KRPC.KRPC.RunFunction (function, new List<byte[]> { argument }));
+                    () => RunFunction (function, new List<byte[]> { argument }));
                 StringAssert.Contains ("parameter x is not a value of type", exn.Message);
             }
         }
@@ -252,7 +245,7 @@ namespace KRPC.Test.Service.KRPC
             var param = Expression.Parameter ("p", Type.ClassType ("TestService", "TestClass"));
             var function = Expression.Lambda (new List<Expression> { param }, param);
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (
+                () => RunFunction (
                     function, new List<byte[]> { Encode (Type.Double (), typeof (Type)) }));
             StringAssert.Contains ("parameter p is not a value of type", exn.Message);
         }
@@ -264,7 +257,7 @@ namespace KRPC.Test.Service.KRPC
                 new List<Expression> { Expression.Return (Expression.ConstantInt (42)) }));
             Assert.IsTrue (function.HasReturnType);
             Assert.AreEqual (Type.Int (), function.ReturnType);
-            Assert.AreEqual (42, Decode (global::KRPC.Service.KRPC.KRPC.RunFunction (function), typeof (int)));
+            Assert.AreEqual (42, Decode (RunFunction (function), typeof (int)));
         }
 
         [Test]

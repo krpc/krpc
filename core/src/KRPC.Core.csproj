@@ -206,6 +206,7 @@
     <Compile Include="Service\KRPC\Expression.Strings.cs" />
     <Compile Include="Service\KRPC\Expression.Types.cs" />
     <Compile Include="Service\KRPC\Expression.Values.cs" />
+    <Compile Include="Service\KRPC\Expression.Waits.cs" />
     <Compile Include="Service\KRPC\ExpressionTreePrinter.cs" />
     <Compile Include="Service\KRPC\GameScene.cs" />
     <Compile Include="Service\KRPC\IndexOutOfRangeException.cs" />

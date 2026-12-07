@@ -101,5 +101,6 @@ disposes the run. A run that fails ends the stream with its error.
 A stream of an operation that acts on the game, such as ``SpaceCenter.WarpTo``, repeats the action
 after each run.
 
-A :ref:`server side function <server-side-functions>` runs within a tick, so a function that calls
-an operation is refused when it is built.
+A :ref:`server side function <server-side-functions>` that calls an operation waits for it, and
+its run ends on a later tick. A function stream or event that calls one is refused when it is
+built.

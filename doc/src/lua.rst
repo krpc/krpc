@@ -409,7 +409,7 @@ Client API Reference
 
    .. method:: run(func: KRPC.Expression, ...): any
 
-      Runs a server side function within a single physics tick, and returns its value. The
+      Runs a server side function in one physics tick until it waits, and returns its value. The
       arguments are passed to the function's parameters, with ``nil`` or :data:`Types.none
       <krpc.Types.none>` for a null. Returns ``nil`` for a function with no value, and for a null
       value.

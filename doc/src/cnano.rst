@@ -783,7 +783,7 @@ Client API Reference
 
 .. function:: krpc_error_t krpc_run_function(krpc_connection_t connection, krpc_bytes_t * result, bool * isNull, krpc_KRPC_Expression_t function, const krpc_list_nullable_bytes_t * arguments)
 
-   Runs a server side function within a single physics tick. Declared in
+   Runs a server side function in one physics tick until it waits. Declared in
    ``krpc_cnano/functions.h``.
 
    :param connection: The connection.

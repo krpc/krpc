@@ -28,9 +28,9 @@ static inline krpc_error_t krpc_compile_function(krpc_connection_t connection,
 }
 
 /**
- * Run a server side function within a single physics tick. Each argument is encoded at the type
- * of its parameter with the krpc_encode_ functions, and the value is decoded at the function's
- * type with the krpc_decode_ functions.
+ * Run a server side function in one game update. A function that waits spans several updates.
+ * Each argument is encoded at the type of its parameter with the krpc_encode_ functions, and the
+ * value is decoded at the function's type with the krpc_decode_ functions.
  * @param connection A connection object.
  * @param result The encoded value of the function. No bytes for a function with no value. Pass
  * it empty, as a null value or a shorter value leaves bytes it already holds in place.

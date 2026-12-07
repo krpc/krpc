@@ -763,19 +763,19 @@ Client API Reference
 
    .. function:: TResult Run<TResult>(Expression<Func<TResult>> expression)
 
-      Runs a lambda expression on the server, within a single physics tick, and returns its
+      Runs a lambda expression on the server, in one physics tick until it waits, and returns its
       value. The lambda is compiled into a server side function on every call. Throws
       :type:`~KRPC.Client.CompilationException` if the lambda cannot be compiled.
 
    .. function:: void Run(Expression<Action> expression)
 
-      Runs a lambda expression with no value on the server, within a single physics tick. Throws
-      :type:`~KRPC.Client.CompilationException` if the lambda cannot be compiled, or makes
+      Runs a lambda expression with no value on the server, in one physics tick until it waits.
+      Throws :type:`~KRPC.Client.CompilationException` if the lambda cannot be compiled, or makes
       no remote procedure call.
 
    .. function:: TResult Run<TResult>(KRPC.Client.Services.KRPC.Expression function, params object[] args)
 
-      Runs a server side function within a single physics tick, and returns its value. The
+      Runs a server side function in one physics tick until it waits, and returns its value. The
       arguments are passed to the function's parameters. A null value needs a reference type or a
       nullable value type as ``TResult``.
 
@@ -785,8 +785,8 @@ Client API Reference
 
    .. function:: void Run(KRPC.Client.Services.KRPC.Expression function, params object[] args)
 
-      Runs a server side function with no value within a single physics tick. The arguments are
-      passed to the function's parameters, as for the overload above.
+      Runs a server side function with no value in one physics tick until it waits. The arguments
+      are passed to the function's parameters, as for the overload above.
 
    .. function:: Event AddEvent(Expression<Func<bool>> expression)
 

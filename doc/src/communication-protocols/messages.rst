@@ -451,8 +451,8 @@ function ends the event's stream with that error.
 RunFunction
 ^^^^^^^^^^^
 
-The ``RunFunction`` procedure evaluates a server side function once, within a single physics tick.
-Its first argument is the function, built using the ``KRPC.Expression`` class.
+The ``RunFunction`` procedure evaluates a server side function once, in one physics tick until it
+waits. Its first argument is the function, built using the ``KRPC.Expression`` class.
 
 The second argument is a list of the function's arguments, one per parameter of a function built
 with ``Expression.Lambda``. Each is :ref:`encoded <communication-protocol-protobuf-encoding>`

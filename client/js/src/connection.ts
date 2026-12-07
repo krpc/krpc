@@ -158,9 +158,10 @@ export class Connection {
     return contextOf(this).functions.compile(fn, captures, parameters);
   }
 
-  /** Runs a server side function within a single physics tick, and resolves with its value. The
-   * arguments are passed to the function's parameters, in order. Resolves with undefined for a
-   * function with no value. The type of the value of a KRPC.Expression is not checked. */
+  /** Runs a server side function in one game update, and resolves with its value. A function that
+   * waits spans several updates. The arguments are passed to the function's parameters, in order.
+   * Resolves with undefined for a function with no value. The type of the value of a
+   * KRPC.Expression is not checked. */
   run<R = unknown, P extends unknown[] = unknown[]>(
     fn: ServerFunction<P, R>,
     ...args: NoInfer<ArgumentsOf<P>>

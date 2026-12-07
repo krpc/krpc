@@ -542,6 +542,16 @@ def test_run_a_call(connected):
 
 
 @profile("functions")
+def test_run_a_function_that_waits(connected):
+    """A function that calls an operation waits for it to complete, over as many updates
+    as the operation takes. The run returns once the function ends."""
+    function = connected.call_function(
+        "ConformanceService", "ValueAfter", values.sint32(3)
+    )
+    assert connected.run_function(function, "sint32") == 3
+
+
+@profile("functions")
 @pytest.mark.parametrize(
     "case", ["procedure", "property", "method", "class-property", "static-method"]
 )

@@ -703,7 +703,7 @@ Client API Reference
 
    .. method:: run(fn, ...args)
 
-      Runs a server side function once, within a single physics tick.
+      Runs a server side function once, in one physics tick until it waits.
 
       :param fn: A ``KRPC.Expression``, or a function to compile with no parameters.
       :param args: The arguments, one for each of the function's parameters, in order. For a

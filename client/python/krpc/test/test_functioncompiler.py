@@ -615,23 +615,22 @@ class TestFunctionCompiler(ServerTestCase, unittest.TestCase):
 
     def test_event_calling_an_operation(self) -> None:
         blocking = self.conn.test_service.blocking_procedure
-        with self.assertRaisesRegex(RuntimeError, "is an operation"):
+        with self.assertRaisesRegex(RuntimeError, "waits for an operation"):
             self.conn.add_event(lambda: blocking(2) > 0)
 
     def test_stream_calling_an_operation(self) -> None:
         blocking = self.conn.test_service.blocking_procedure
-        with self.assertRaisesRegex(RuntimeError, "is an operation"):
+        with self.assertRaisesRegex(RuntimeError, "waits for an operation"):
             self.conn.add_stream(lambda: blocking(2) + 1)
 
     def test_run_function_calling_an_operation(self) -> None:
-        def go() -> None:
-            self.conn.test_service.blocking_procedure(3)
+        def go() -> int:
+            total = self.conn.test_service.blocking_procedure(3)
             self.conn.test_service.string_property = "carried on"
+            return total
 
-        # The server refuses the function as KRPC.InvalidOperationException,
-        # which the client raises as a RuntimeError
-        with self.assertRaisesRegex(RuntimeError, "is an operation"):
-            self.conn.run(go)
+        self.assertEqual(6, self.conn.run(go))
+        self.assertEqual("carried on", self.conn.test_service.string_property)
 
     def test_statement_loops(self) -> None:
         objs = self._make_objects("stmt")

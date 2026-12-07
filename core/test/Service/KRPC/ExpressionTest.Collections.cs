@@ -706,7 +706,7 @@ namespace KRPC.Test.Service.KRPC
             var value = Expression.Parameter ("x", Type.Int ());
             var func = Expression.Lambda (new List<Expression> { value }, Expression.ConstantBool (true));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (Expression.Where (source, func)));
+                () => RunFunction (Expression.Where (source, func)));
             StringAssert.Contains ("cannot be sent to a client", exn.Message);
             Assert.AreEqual (0, calls);
         }

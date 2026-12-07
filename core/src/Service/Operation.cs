@@ -83,6 +83,28 @@ namespace KRPC.Service
         internal bool HasValue { get; private set; }
 
         /// <summary>
+        /// The operation the named procedure returned. Throws an exception if it is null.
+        /// </summary>
+        internal static Operation CheckStarted (Operation operation, string procedure)
+        {
+            if (operation == null)
+                throw new RPCException (procedure + " returned a null operation");
+            return operation;
+        }
+
+        /// <summary>
+        /// Throws an exception if the completed operation of the named procedure returned a
+        /// value where it has no return type, or none where it has one.
+        /// </summary>
+        internal void CheckReturned (string procedure, bool hasReturnType)
+        {
+            if (hasReturnType && !HasValue)
+                throw new RPCException (procedure + " completed without returning a value");
+            if (!hasReturnType && HasValue)
+                throw new RPCException (procedure + " returned a value, but has no return type");
+        }
+
+        /// <summary>
         /// Count a tick toward a limit. A paused update does not count. Returns whether the
         /// limit is reached.
         /// </summary>
