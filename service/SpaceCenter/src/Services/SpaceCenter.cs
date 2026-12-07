@@ -100,56 +100,53 @@ namespace KRPC.SpaceCenter.Services
 		}
 		return new Vessel (FlightGlobals.ActiveVessel);
 	    }
-            set {
-                if (ReferenceEquals (value, null))
-                    throw new ArgumentNullException ("ActiveVessel");
-                if (HighLogic.LoadedSceneIsFlight) {
-                    FlightGlobals.ForceSetActiveVessel(value.InternalVessel);
-                    throw new YieldException<Action> (() => WaitForVesselSwitch(0));
-                }
-                int vesselIndex = HighLogic.CurrentGame.flightState.protoVessels.FindIndex((ProtoVessel pv) => pv.vesselID == value.InternalVessel.id);
-                if (vesselIndex == -1)
-                    throw new InvalidOperationException("No vessel found");
-                LoadFlight (() => {
-                    // Entering flight resumes from the in-memory game, which loads the
-                    // scenario modules a second time. KSP's contract loader strips the
-                    // type key out of each contract node as it reads it, so a second
-                    // pass drops every contract in the game. Rebuild the scenario nodes
-                    // from the live modules first, as saving does
-                    HighLogic.CurrentGame.scenarios = ScenarioRunner.GetUpdatedProtoModules();
-                    FlightDriver.StartAndFocusVessel(HighLogic.CurrentGame, vesselIndex);
-                });
+        }
+
+        /// <summary>
+        /// Sets <see cref="ActiveVessel"/>.
+        /// </summary>
+        [KRPCPropertySetter (nameof (ActiveVessel))]
+        public static Operation SetActiveVessel (Vessel vessel)
+        {
+            if (ReferenceEquals (vessel, null))
+                throw new ArgumentNullException (nameof (ActiveVessel));
+            if (HighLogic.LoadedSceneIsFlight) {
+                FlightGlobals.ForceSetActiveVessel(vessel.InternalVessel);
+                return Operation.Of (WaitForVesselSwitch ());
             }
+            int vesselIndex = HighLogic.CurrentGame.flightState.protoVessels.FindIndex((ProtoVessel pv) => pv.vesselID == vessel.InternalVessel.id);
+            if (vesselIndex == -1)
+                throw new InvalidOperationException("No vessel found");
+            return Operation.Of (LoadFlight (() => {
+                // Entering flight resumes from the in-memory game, which loads the
+                // scenario modules a second time. KSP's contract loader strips the
+                // type key out of each contract node as it reads it, so a second
+                // pass drops every contract in the game. Rebuild the scenario nodes
+                // from the live modules first, as saving does
+                HighLogic.CurrentGame.scenarios = ScenarioRunner.GetUpdatedProtoModules();
+                FlightDriver.StartAndFocusVessel(HighLogic.CurrentGame, vesselIndex);
+            }));
         }
 
         /// <summary>
         /// Loads a flight scene from the next Update, and waits for its active vessel.
         /// </summary>
-        static void LoadFlight (Action load)
+        static IEnumerable<Step> LoadFlight (Action load)
         {
             var previous = FlightGlobals.ActiveVessel;
             GameSceneSwitcher.QueueLoad (load);
-            throw new YieldException<Action> (() => WaitForLoad (previous));
-        }
-
-        // The vessel active before the load stays in FlightGlobals until the new scene
-        // replaces it
-        static void WaitForLoad (global::Vessel previous)
-        {
-            if (ReferenceEquals (FlightGlobals.ActiveVessel, previous))
-                throw new YieldException<Action> (() => WaitForLoad (previous));
-            WaitForVesselSwitch (0);
+            // The vessel active before the load stays in FlightGlobals until the new scene
+            // replaces it
+            yield return Step.Until (() => !ReferenceEquals (FlightGlobals.ActiveVessel, previous));
+            yield return WaitForVesselSwitch ();
         }
 
         /// <summary>
-        /// Wait until 10 frames after the active vessel is unpacked.
+        /// Wait until the active vessel has been unpacked for 25 updates in a row.
         /// </summary>
-        static void WaitForVesselSwitch (int tick)
+        static Step WaitForVesselSwitch ()
         {
-            if (FlightGlobals.ActiveVessel == null || FlightGlobals.ActiveVessel.packed)
-                throw new YieldException<Action> (() => WaitForVesselSwitch(0));
-            if (tick < 25)
-                throw new YieldException<Action> (() => WaitForVesselSwitch(tick + 1));
+            return Step.Until (FlightGlobalsExtensions.ActiveVesselUnpackedFor (25));
         }
 
         /// <summary>
@@ -434,14 +431,14 @@ namespace KRPC.SpaceCenter.Services
         /// Throws an exception if any of the games pre-flight checks fail.
         /// </remarks>
         [KRPCProcedure]
-        public static void LaunchVessel (
+        public static Operation LaunchVessel (
             string craftDirectory, string name, string launchSite, IList<string> crew = null,
             bool recover = true, string flagUrl = "")
         {
             CloseDialogs();
             var config = new LaunchConfig(craftDirectory, name, launchSite, recover, crew, flagUrl);
             config.RunPreFlightChecks();
-            throw new YieldException<Action> (() => WaitForVesselPreFlightChecks(config));
+            return Operation.Of (Launch (config));
         }
 
         /// <summary>
@@ -486,17 +483,16 @@ namespace KRPC.SpaceCenter.Services
         }
 
         /// <summary>
-        /// Wait until pre-flight checks for new vessel are complete.
+        /// Wait until the pre-flight checks for the new vessel are complete, then launch it.
         /// </summary>
-        /// <param name="config">Config.</param>
-        static void WaitForVesselPreFlightChecks(LaunchConfig config)
+        static IEnumerable<Step> Launch (LaunchConfig config)
         {
+            yield return Step.Until (() => config.error != null || config.preFlightChecksComplete);
             if (config.error != null)
-                throw new InvalidOperationException(config.error);
-            if (!config.preFlightChecksComplete)
-                throw new YieldException<Action>(() => WaitForVesselPreFlightChecks(config));
-            ClearLaunchSite(config);
-            LoadFlight(() => StartLaunch(config));
+                throw new InvalidOperationException (config.error);
+            ClearLaunchSite (config);
+            foreach (var step in LoadFlight (() => StartLaunch (config)))
+                yield return step;
         }
 
         static void ClearLaunchSite(LaunchConfig config)
@@ -528,9 +524,9 @@ namespace KRPC.SpaceCenter.Services
         /// Throws an exception if any of the games pre-flight checks fail.
         /// </remarks>
         [KRPCProcedure]
-        public static void LaunchVesselFromVAB (string name, bool recover = true)
+        public static Operation LaunchVesselFromVAB (string name, bool recover = true)
         {
-            LaunchVessel ("VAB", name, "LaunchPad", recover: recover);
+            return LaunchVessel ("VAB", name, "LaunchPad", recover: recover);
         }
 
         /// <summary>
@@ -545,9 +541,9 @@ namespace KRPC.SpaceCenter.Services
         /// Throws an exception if any of the games pre-flight checks fail.
         /// </remarks>
         [KRPCProcedure]
-        public static void LaunchVesselFromSPH (string name, bool recover = true)
+        public static Operation LaunchVesselFromSPH (string name, bool recover = true)
         {
-            LaunchVessel ("SPH", name, "Runway", recover: recover);
+            return LaunchVessel ("SPH", name, "Runway", recover: recover);
         }
 
         /// <summary>
@@ -569,7 +565,7 @@ namespace KRPC.SpaceCenter.Services
         /// </summary>
         /// <param name="name">Name of the save.</param>
         [KRPCProcedure]
-        public static void Load (string name)
+        public static Operation Load (string name)
         {
             CloseDialogs ();
             var game = GamePersistence.LoadGame (name, HighLogic.SaveFolder, true, false);
@@ -578,7 +574,7 @@ namespace KRPC.SpaceCenter.Services
             // Add the scenario modules of installed mods that the save lacks, as the
             // game's own load dialogs do
             GamePersistence.UpdateScenarioModules (game);
-            LoadFlight (() => FlightDriver.StartAndFocusVessel (game, game.flightState.activeVesselIdx));
+            return Operation.Of (LoadFlight (() => FlightDriver.StartAndFocusVessel (game, game.flightState.activeVesselIdx)));
         }
 
         /// <summary>
@@ -600,9 +596,9 @@ namespace KRPC.SpaceCenter.Services
         /// This is the same as calling <see cref="Load"/> with the name "quicksave".
         /// </remarks>
         [KRPCProcedure]
-        public static void Quickload ()
+        public static Operation Quickload ()
         {
-            Load ("quicksave");
+            return Load ("quicksave");
         }
 
         /// <summary>
@@ -635,13 +631,12 @@ namespace KRPC.SpaceCenter.Services
         /// Revert the current flight to launch.
         /// </summary>
         [KRPCProcedure]
-        public static void RevertToLaunch()
+        public static Operation RevertToLaunch()
         {
-            if (FlightDriver.CanRevert)
-            {
-                CloseDialogs();
-                LoadFlight(FlightDriver.RevertToLaunch);
-            }
+            if (!FlightDriver.CanRevert)
+                return Operation.Of ();
+            CloseDialogs();
+            return Operation.Of (LoadFlight (FlightDriver.RevertToLaunch));
         }
 
         private static void CloseDialogs()
@@ -917,29 +912,36 @@ namespace KRPC.SpaceCenter.Services
         /// </param>
         /// <param name="maxPhysicsRate">The maximum warp rate in physical time warp.</param>
         [KRPCProcedure (GameScene = WarpScenes)]
-        public static void WarpTo (double ut, float maxRailsRate = 100000, float maxPhysicsRate = 2)
+        public static Operation WarpTo (double ut, float maxRailsRate = 100000, float maxPhysicsRate = 2)
         {
-            ContinueWarpTo (ut, maxRailsRate, maxPhysicsRate, CallContext.GameScene & WarpScenes);
+            return Operation.Of (Warp (ut, maxRailsRate, maxPhysicsRate, CallContext.GameScene & WarpScenes));
         }
 
         // The warp rate control is adapted from MechJeb2 (GPLv3, https://github.com/MuMech/MechJeb2),
         // MechJebModuleWarpController.cs
-        static void ContinueWarpTo (double ut, float maxRailsRate, float maxPhysicsRate, GameScene scene)
+        static IEnumerable<Step> Warp (double ut, float maxRailsRate, float maxPhysicsRate, GameScene scene)
         {
-            // The server checks the game scene of the first call only
-            if ((CallContext.GameScene & WarpScenes) != scene)
-                throw new InvalidOperationException ("The game scene changed during the time warp");
-            float rate = Mathf.Clamp ((float)(ut - Planetarium.GetUniversalTime ()), 1f, maxRailsRate);
+            try {
+                while (true) {
+                    // The server checks the game scene of the first call only
+                    if ((CallContext.GameScene & WarpScenes) != scene)
+                        throw new InvalidOperationException ("The game scene changed during the time warp");
+                    float rate = Mathf.Clamp ((float)(ut - Planetarium.GetUniversalTime ()), 1f, maxRailsRate);
 
-            if (CanRailsWarpAt ())
-                RailsWarpAtRate (rate);
-            else
-                PhysicsWarpAtRate (Mathf.Min (rate, Math.Min (maxRailsRate, maxPhysicsRate)));
+                    if (CanRailsWarpAt ())
+                        RailsWarpAtRate (rate);
+                    else
+                        PhysicsWarpAtRate (Mathf.Min (rate, Math.Min (maxRailsRate, maxPhysicsRate)));
 
-            if (Planetarium.GetUniversalTime () < ut)
-                throw new YieldException<Action> (() => ContinueWarpTo (ut, maxRailsRate, maxPhysicsRate, scene));
-            if (TimeWarp.CurrentRateIndex > 0)
-                SetWarpFactor (TimeWarp.Modes.HIGH, 0);
+                    if (Planetarium.GetUniversalTime () >= ut)
+                        break;
+                    yield return Step.Next;
+                }
+            } finally {
+                // Stop the warp once it is done, and when the client disconnects during it
+                if ((CallContext.GameScene & WarpScenes) == scene && TimeWarp.CurrentRateIndex > 0)
+                    SetWarpFactor (TimeWarp.Modes.HIGH, 0);
+            }
         }
 
         static void SetWarpMode (TimeWarp.Modes mode)

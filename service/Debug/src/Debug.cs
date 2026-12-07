@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using KRPC.Service;
 using KRPC.Service.Attributes;
@@ -33,15 +34,12 @@ namespace KRPC.Debug
         /// <param name="body">Body to orbit.</param>
         /// <param name="altitude">Altitude of the orbit, in meters above sea level.</param>
         [KRPCProcedure (GameScene = GameScene.Flight)]
-        public static void SetCircularOrbit (SpaceCenter.Services.CelestialBody body, double altitude)
+        public static Operation SetCircularOrbit (SpaceCenter.Services.CelestialBody body, double altitude)
         {
             if (body == null)
                 throw new ArgumentNullException (nameof (body));
-            WhenReady (() => {
-                SetShipOrbit (
-                    body.InternalBody, body.InternalBody.Radius + altitude, 0, 0, 0, 0, 0);
-                throw new YieldException<Action> (() => WaitForTeleport (0));
-            });
+            return Operation.Of (TeleportWhenReady (() => SetShipOrbit (
+                body.InternalBody, body.InternalBody.Radius + altitude, 0, 0, 0, 0, 0)));
         }
 
         /// <summary>
@@ -61,24 +59,21 @@ namespace KRPC.Debug
         /// <param name="meanAnomalyAtEpoch">Mean anomaly at epoch, in radians.</param>
         /// <param name="epoch">Universal time of the epoch, in seconds.</param>
         [KRPCProcedure (GameScene = GameScene.Flight)]
-        public static void SetOrbit (
+        public static Operation SetOrbit (
             SpaceCenter.Services.CelestialBody body, double semiMajorAxis, double eccentricity,
             double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis,
             double meanAnomalyAtEpoch, double epoch)
         {
             if (body == null)
                 throw new ArgumentNullException (nameof (body));
-            WhenReady (() => {
-                SetShipOrbit (
-                    body.InternalBody, SignedSemiMajorAxis (semiMajorAxis, eccentricity),
-                    eccentricity,
-                    GeometryExtensions.ToDegrees (inclination),
-                    GeometryExtensions.ToDegrees (longitudeOfAscendingNode),
-                    GeometryExtensions.ToDegrees (argumentOfPeriapsis),
-                    MeanAnomalyNow (
-                        body.InternalBody, semiMajorAxis, eccentricity, meanAnomalyAtEpoch, epoch));
-                throw new YieldException<Action> (() => WaitForTeleport (0));
-            });
+            return Operation.Of (TeleportWhenReady (() => SetShipOrbit (
+                body.InternalBody, SignedSemiMajorAxis (semiMajorAxis, eccentricity),
+                eccentricity,
+                GeometryExtensions.ToDegrees (inclination),
+                GeometryExtensions.ToDegrees (longitudeOfAscendingNode),
+                GeometryExtensions.ToDegrees (argumentOfPeriapsis),
+                MeanAnomalyNow (
+                    body.InternalBody, semiMajorAxis, eccentricity, meanAnomalyAtEpoch, epoch))));
         }
 
         /// <summary>
@@ -91,7 +86,7 @@ namespace KRPC.Debug
         /// <param name="altitude">Height above the terrain to settle at, in meters.
         /// Defaults to 0, resting on the surface.</param>
         [KRPCProcedure (GameScene = GameScene.Flight)]
-        public static void SetLanded (
+        public static Operation SetLanded (
             SpaceCenter.Services.CelestialBody body, double latitude, double longitude,
             double altitude = 0)
         {
@@ -110,7 +105,7 @@ namespace KRPC.Debug
             // these before physics has confirmed ground contact.
             internalVessel.Landed = true;
             internalVessel.situation = global::Vessel.Situations.LANDED;
-            throw new YieldException<Action> (() => WaitForLanded (0));
+            return Operation.Of (WaitForLanded ());
         }
 
         /// <summary>
@@ -137,7 +132,7 @@ namespace KRPC.Debug
         /// a positive value gives a nose-up attitude relative to the flight path, so the
         /// flight-path angle is <paramref name="pitch"/> minus this.</param>
         [KRPCProcedure (GameScene = GameScene.Flight)]
-        public static void SetFlight (
+        public static Operation SetFlight (
             SpaceCenter.Services.CelestialBody body, double latitude, double longitude,
             double altitude, double speed, double heading, double pitch = 0, double roll = 0,
             double angleOfAttack = 0)
@@ -164,7 +159,7 @@ namespace KRPC.Debug
             SetStateVectors (celestialBody, positionFromBody, worldVelocity);
             internalVessel.SetRotation ((Quaternion)worldRotation);
 
-            throw new YieldException<Action> (() => WaitForTeleport (0, () => ApplyFlight (
+            return Operation.Of (WaitForTeleport (() => ApplyFlight (
                 internalVessel, celestialBody, latitude, longitude, altitude, speed, heading,
                 pitch, roll, angleOfAttack)));
         }
@@ -182,7 +177,7 @@ namespace KRPC.Debug
         /// <param name="referenceFrame">Reference frame the position is in. Defaults to the
         /// reference frame of the body being orbited.</param>
         [KRPCProcedure (GameScene = GameScene.Flight)]
-        public static void SetPosition (
+        public static Operation SetPosition (
             Tuple3 position, SpaceCenter.Services.ReferenceFrame referenceFrame = null)
         {
             if (position == null)
@@ -195,7 +190,7 @@ namespace KRPC.Debug
             SetStateVectors (
                 celestialBody, worldPosition - celestialBody.position,
                 internalVessel.orbit.GetVel ());
-            throw new YieldException<Action> (() => WaitForTeleport (0));
+            return Operation.Of (WaitForTeleport ());
         }
 
         /// <summary>
@@ -213,7 +208,7 @@ namespace KRPC.Debug
         /// reference frame of the body being orbited, which rotates with it, so a zero velocity
         /// leaves the vessel at rest relative to the ground.</param>
         [KRPCProcedure (GameScene = GameScene.Flight)]
-        public static void SetVelocity (
+        public static Operation SetVelocity (
             Tuple3 velocity, SpaceCenter.Services.ReferenceFrame referenceFrame = null)
         {
             if (velocity == null)
@@ -226,7 +221,7 @@ namespace KRPC.Debug
                 worldCoM, new Vector3d (velocity.Item1, velocity.Item2, velocity.Item3));
             SetStateVectors (
                 celestialBody, worldCoM - celestialBody.position, worldVelocity);
-            throw new YieldException<Action> (() => WaitForTeleport (0));
+            return Operation.Of (WaitForTeleport ());
         }
 
         /// <summary>
@@ -797,17 +792,16 @@ namespace KRPC.Debug
         // longer easing onto the surface after a launch. The ease-in can outlast the ticks
         // LaunchVessel waits for. A teleport during the ease-in leaves the vessel flagged as
         // landed in orbit, on rails for good.
-        static void WhenReady (Action teleport, float? started = null)
+        static IEnumerable<Step> TeleportWhenReady (Action teleport)
         {
-            var since = started ?? Time.time;
-            var active = FlightGlobals.ActiveVessel;
-            if (!FlightGlobals.ready || active == null || active.packed || active.easingInToSurface) {
-                // A vessel on rails in time warp is never ready
-                throw Retry (
-                    since, "The vessel was not ready to move within a minute of the call",
-                    () => WhenReady (teleport, since));
-            }
+            // A vessel on rails in time warp is never ready
+            yield return WaitFor (() => {
+                var active = FlightGlobals.ActiveVessel;
+                return FlightGlobals.ready && active != null && !active.packed && !active.easingInToSurface;
+            }, "The vessel was not ready to move within a minute of the call");
             teleport ();
+            foreach (var step in WaitForTeleport ())
+                yield return step;
         }
 
         // A teleported vessel is packed (on rails) until the game settles the scene around its new
@@ -815,53 +809,62 @@ namespace KRPC.Debug
         // start, so that the RPC returns with the vessel in its new state. The settled action
         // runs once the physics has started, and the RPC returns a tick later, once the game has
         // updated the vessel's position and velocity from it.
-        static void WaitForTeleport (int tick, Action settled = null, float? started = null)
+        static IEnumerable<Step> WaitForTeleport (Action settled = null)
         {
-            var since = started ?? Time.time;
-            var active = FlightGlobals.ActiveVessel;
-            if (active == null || active.packed) {
-                // A vessel that stays packed would hold the call open for good
-                throw Retry (
-                    since, "The vessel did not come off rails within a minute of the move",
-                    () => WaitForTeleport (0, settled, since));
+            yield return Step.Next;
+            yield return WaitForUnpacked ();
+            if (settled == null)
+                yield break;
+            settled ();
+            yield return Step.Next;
+            if (!SpaceCenter.FlightGlobalsExtensions.ActiveVesselUnpacked) {
+                yield return Step.Next;
+                yield return WaitForUnpacked ();
             }
-            if (tick < 10)
-                throw new YieldException<Action> (
-                    () => WaitForTeleport (tick + 1, settled, since));
-            if (settled != null) {
-                settled ();
-                throw new YieldException<Action> (() => WaitForTeleport (tick, null, since));
-            }
+        }
+
+        // A step that waits until the active vessel has been unpacked for more than 10 ticks in
+        // a row. A vessel that stays packed would hold the call open for good, so it times out
+        static Step WaitForUnpacked ()
+        {
+            return WaitFor (SpaceCenter.FlightGlobalsExtensions.ActiveVesselUnpackedFor (10),
+                            "The vessel did not come off rails within a minute of the move");
         }
 
         // How long a teleport may wait for the vessel before the call fails, in seconds of
         // Unity's game time, which stops while the game is paused
         const float TeleportTimeout = 60;
 
-        // The exception that runs the wait again next tick, or fails the call with the message
-        // once the wait has taken too long
-        static Exception Retry (float started, string message, Action wait)
+        // A step that waits until the condition holds, and fails the call with the message once
+        // it has waited longer than the teleport timeout
+        static Step WaitFor (Func<bool> condition, string message)
         {
-            if (Time.time - started > TeleportTimeout)
-                return new InvalidOperationException (message);
-            return new YieldException<Action> (wait);
+            var started = Time.time;
+            return Step.Until (() => {
+                if (condition ())
+                    return true;
+                if (Time.time - started > TeleportTimeout)
+                    throw new InvalidOperationException (message);
+                return false;
+            });
         }
 
         // The vessel is placed with its lowest point just clear of the terrain, then falls the last
-        // fraction of a meter. Damp its motion each tick so it settles quickly
-        static void WaitForLanded (int tick)
+        // fraction of a meter. Damp its motion each tick so it settles quickly. Give up if the
+        // vessel never settles
+        static IEnumerable<Step> WaitForLanded ()
         {
-            var active = FlightGlobals.ActiveVessel;
-            // While packed (on rails) the vessel cannot make ground contact, so just wait.
-            if (active != null && !active.packed) {
-                if (active.LandedOrSplashed)
-                    return;
-                // The damping is from HyperEdit (GPLv3, https://github.com/Ezriilc/HyperEdit), Lander.cs
-                active.ChangeWorldVelocity ((active.srf_velocity + active.upAxis) * -0.5);
+            for (var tick = 0; tick <= 1000; tick++) {
+                yield return Step.Next;
+                var active = FlightGlobals.ActiveVessel;
+                // While packed (on rails) the vessel cannot make ground contact, so just wait.
+                if (active != null && !active.packed) {
+                    if (active.LandedOrSplashed)
+                        yield break;
+                    // The damping is from HyperEdit (GPLv3, https://github.com/Ezriilc/HyperEdit), Lander.cs
+                    active.ChangeWorldVelocity ((active.srf_velocity + active.upAxis) * -0.5);
+                }
             }
-            // Give up if the vessel never settles
-            if (tick < 1000)
-                throw new YieldException<Action> (() => WaitForLanded (tick + 1));
         }
     }
 }

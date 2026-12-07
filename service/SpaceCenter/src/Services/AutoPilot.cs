@@ -536,7 +536,7 @@ namespace KRPC.SpaceCenter.Services
         /// </summary>
         /// <param name="timeout">Maximum time to wait in seconds. If not specified, waits indefinitely.</param>
         [KRPCMethod]
-        public void Wait (double timeout = -1)
+        public Operation Wait (double timeout = -1)
         {
             // Waiting takes more than one tick and the caller is blocked in this call for all of
             // them, so it cannot run the loop itself and the vessel would never converge.
@@ -545,21 +545,24 @@ namespace KRPC.SpaceCenter.Services
                     "The auto-pilot only flies the vessel on the ticks it is updated on, " +
                     "so it cannot be waited on");
             var deadline = timeout >= 0 ? DateTime.UtcNow + TimeSpan.FromSeconds (timeout) : DateTime.MaxValue;
-            WaitWithDeadline (deadline);
-        }
-
-        void WaitWithDeadline (DateTime deadline)
-        {
-            // The angular velocity relative to the target, so a vessel turning with a moving target
-            // has stopped, or the vessel's own before the controller has run
-            var relative = Controller.RelativeAngularVelocity;
-            var angularVelocity = relative.HasValue
-                ? relative.Value.magnitude : InternalVessel.WorldAngularVelocity ().magnitude;
-            if (Error > Controller.StoppingAngleThreshold ||
-                angularVelocity > Controller.StoppingVelocityThreshold) {
+            return Operation.Of (Step.Until (() => {
+                if (Converged)
+                    return true;
                 if (DateTime.UtcNow > deadline)
                     throw new TimeoutException ("AutoPilot timed out waiting to reach target direction");
-                throw new YieldException<Action> (() => WaitWithDeadline (deadline));
+                return false;
+            }));
+        }
+
+        bool Converged {
+            get {
+                // The angular velocity relative to the target, so a vessel turning with a moving target
+                // has stopped, or the vessel's own before the controller has run
+                var relative = Controller.RelativeAngularVelocity;
+                var angularVelocity = relative.HasValue
+                    ? relative.Value.magnitude : InternalVessel.WorldAngularVelocity ().magnitude;
+                return Error <= Controller.StoppingAngleThreshold &&
+                    angularVelocity <= Controller.StoppingVelocityThreshold;
             }
         }
 

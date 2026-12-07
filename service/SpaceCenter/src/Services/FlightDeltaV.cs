@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using KRPC.Service;
 using KRPC.SpaceCenter.ExtensionMethods;
@@ -135,59 +136,64 @@ namespace KRPC.SpaceCenter.Services
         }
 
         /// <summary>
-        /// Read a figure off the simulation, asking the game for a run when it holds no
-        /// figures and yielding until it has finished. Callers pass no tick; the
-        /// continuations count it up.
+        /// Read a figure off the simulation. When the game holds no figures, ask it for a
+        /// run, and wait until it has some.
         /// </summary>
         /// <remarks>
         /// A read reports the figures the game holds, rather than waiting out a run it has
         /// under way. Staging marks the figures out of date, and a read that waited would
         /// come back to a stage the game has since dropped.
         /// </remarks>
-        internal static T Read<T> (Guid id, Func<VesselDeltaV, T> figure, int tick = 0)
+        internal static Operation<T> Read<T> (Guid id, Func<VesselDeltaV, T> figure)
         {
-            var vessel = FlightGlobalsExtensions.GetVesselById (id);
-            if (HasFigures (vessel))
-                return figure (vessel.VesselDeltaV);
-            if (tick > WaitTicks)
-                throw TimedOut ();
-            Request (vessel, tick);
-            throw new YieldException<Func<T>> (() => Read (id, figure, tick + 1));
+            return Operation.Of<T> (ReadSteps (id, figure));
+        }
+
+        static IEnumerable<Step> ReadSteps<T> (Guid id, Func<VesselDeltaV, T> figure)
+        {
+            yield return WaitFor (id, HasFigures);
+            yield return Step.Return (figure (FlightGlobalsExtensions.GetVesselById (id).VesselDeltaV));
         }
 
         /// <summary>
-        /// Yield until the figures are current.
+        /// Wait until the figures are current.
         /// </summary>
-        internal static void Wait (Guid id, int tick = 0)
+        internal static Step Wait (Guid id)
         {
-            var vessel = FlightGlobalsExtensions.GetVesselById (id);
-            if (Ready (vessel))
-                return;
-            if (tick > WaitTicks)
-                throw TimedOut ();
-            Request (vessel, tick);
-            throw new YieldException<Action> (() => Wait (id, tick + 1));
+            return WaitFor (id, Ready);
+        }
+
+        /// <summary>
+        /// Wait until the condition holds for the vessel, asking for runs while it does not.
+        /// </summary>
+        static Step WaitFor (Guid id, Func<global::Vessel, bool> condition)
+        {
+            var since = Time.fixedTime;
+            return Step.Until (() => {
+                var vessel = FlightGlobalsExtensions.GetVesselById (id);
+                if (condition (vessel))
+                    return true;
+                Request (vessel, since);
+                return false;
+            }, WaitTicks, TimedOutMessage);
         }
 
         /// <summary>
         /// Ask for a run on a tick spent waiting for one, once the grace period the game
-        /// has to run it itself is up. The game drops a run that found nothing to work
+        /// has to run it itself is up, counted from the fixed time the wait began. The game drops a run that found nothing to work
         /// from and never repeats it, so a wait that only sat out the first run would wait
         /// out the whole budget. Asking only while the game is idle leaves a run it has
         /// started to finish.
         /// </summary>
-        static void Request (global::Vessel vessel, int tick)
+        static void Request (global::Vessel vessel, double since)
         {
             var simulation = RequireSimulation (vessel);
-            if (tick < GraceTicks || !Settled (vessel) || simulation.SimulationRunning)
+            if (Time.fixedTime - since < GraceTicks * Time.fixedDeltaTime ||
+                !Settled (vessel) || simulation.SimulationRunning)
                 return;
             Recalculate (vessel.id);
         }
 
-        static TimeoutException TimedOut ()
-        {
-            return new TimeoutException (
-                "Timed out waiting for the game to calculate delta-v for this vessel.");
-        }
+        const string TimedOutMessage = "Timed out waiting for the game to calculate delta-v for this vessel.";
     }
 }

@@ -12,17 +12,17 @@ namespace KRPC.SpaceCenter.Services.Parts
     static class PartSeparation
     {
         /// <summary>
-        /// Number of frames to wait after triggering a separation before reading the resulting
-        /// vessel. KSP does not finalise the split on the frame the event fires: for a few frames
+        /// Number of ticks to wait after triggering a separation before reading the resulting
+        /// vessel. KSP does not finalise the split on the tick the event fires: for a few ticks
         /// afterwards the new vessel may not yet be present in <c>FlightGlobals.Vessels</c>, and KSP
-        /// can briefly change which vessel it treats as active. Ten frames is a conservative margin
+        /// can briefly change which vessel it treats as active. Ten ticks is a conservative margin
         /// for that to settle.
         /// </summary>
-        const int SettleFrames = 10;
+        const int SettleTicks = 10;
 
         /// <summary>
-        /// Yields until the separation has completed (<paramref name="separated"/> returns true) and
-        /// the settle margin has elapsed, then returns the vessel that <c>FlightGlobals.Vessels</c>
+        /// Wait until the separation has completed (<paramref name="separated"/> returns true) and
+        /// the settle margin has elapsed, then return the vessel that <c>FlightGlobals.Vessels</c>
         /// gained relative to <paramref name="preVesselIds"/>, the snapshot of vessel ids taken
         /// before the separation was triggered.
         ///
@@ -33,22 +33,23 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// on. It is looked up once the wait is over, and by identifier, so that it resolves to
         /// the right object however the separation rearranged the parts in the meantime.
         /// </summary>
-        internal static Vessel NewVessel (Part part, IList<Guid> preVesselIds, Func<bool> separated, int wait = 0)
+        internal static IEnumerable<Step> NewVessel (Part part, IList<Guid> preVesselIds, Func<bool> separated)
         {
-            if (wait < SettleFrames || !separated ())
-                throw new YieldException<Func<Vessel>> (
-                    () => NewVessel (part, preVesselIds, separated, wait + 1));
+            yield return Step.Ticks (SettleTicks);
+            yield return Step.Until (separated);
             var newVessels = FlightGlobals.Vessels
                 .Where (vessel => !preVesselIds.Contains (vessel.id)).ToList ();
-            if (newVessels.Count == 1)
-                return new Vessel (newVessels [0].id);
+            if (newVessels.Count == 1) {
+                yield return Step.Return (new Vessel (newVessels [0].id));
+                yield break;
+            }
             var partVessel = part.InternalPart.vessel;
             var separatedVessels = newVessels.Where (vessel => vessel != partVessel).ToList ();
             if (separatedVessels.Count != 1)
                 throw new InvalidOperationException (
                     "The separation produced " + newVessels.Count + " new vessels, and which of " +
                     "them was separated is ambiguous");
-            return new Vessel (separatedVessels [0].id);
+            yield return Step.Return (new Vessel (separatedVessels [0].id));
         }
     }
 }

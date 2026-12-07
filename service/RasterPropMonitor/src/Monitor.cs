@@ -241,23 +241,25 @@ namespace KRPC.RasterPropMonitor
         /// </summary>
         /// <param name="id">The button's index in <see cref="Buttons"/>.</param>
         [KRPCMethod]
-        public void PressButton (int id)
+        public Operation PressButton (int id)
         {
             var monitor = StartedMonitor;
             var buttons = ButtonNames (monitor);
             if (id < 0 || id >= buttons.Count || buttons [id].Length == 0)
                 throw new ArgumentException ("The monitor has no button " + id, nameof (id));
             MonitorAPI.GlobalButtonClick (monitor, id);
-            int frame = Time.frameCount;
-            throw new YieldException<Action> (() => ReleaseButton (id, frame));
+            return Operation.Of (ReleaseButton (id, Time.frameCount));
         }
 
-        void ReleaseButton (int id, int frame)
+        IEnumerable<Step> ReleaseButton (int id, int frame)
         {
-            // The server can update more than once in a frame
-            if (Time.frameCount == frame)
-                throw new YieldException<Action> (() => ReleaseButton (id, frame));
-            MonitorAPI.GlobalButtonRelease (StartedMonitor, id);
+            // The finally also releases the button when the client disconnects
+            try {
+                // The server can update more than once in a frame
+                yield return Step.Until (() => Time.frameCount != frame);
+            } finally {
+                MonitorAPI.GlobalButtonRelease (StartedMonitor, id);
+            }
         }
 
         ButtonCaptures Captures {
@@ -280,22 +282,23 @@ namespace KRPC.RasterPropMonitor
         /// </summary>
         /// <param name="name">The name of the button, from <see cref="PageButtons"/>.</param>
         [KRPCMethod]
-        public void PressPageButton (string name)
+        public Operation PressPageButton (string name)
         {
             var button = Captures.PageButton (StartedMonitor, name);
             if (button == null)
                 throw new ArgumentException ("The monitor has no page button named " + name, nameof (name));
             ButtonAPI.MouseDown (button);
-            int frame = Time.frameCount;
-            throw new YieldException<Action> (() => ReleasePageButton (button, frame));
+            return Operation.Of (ReleasePageButton (button, Time.frameCount));
         }
 
-        static void ReleasePageButton (Component button, int frame)
+        static IEnumerable<Step> ReleasePageButton (Component button, int frame)
         {
-            if (Time.frameCount == frame)
-                throw new YieldException<Action> (() => ReleasePageButton (button, frame));
-            if (button != null)
-                ButtonAPI.MouseUp (button);
+            try {
+                yield return Step.Until (() => Time.frameCount != frame);
+            } finally {
+                if (button != null)
+                    ButtonAPI.MouseUp (button);
+            }
         }
 
         /// <summary>

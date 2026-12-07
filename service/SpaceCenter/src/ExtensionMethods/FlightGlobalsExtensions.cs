@@ -9,6 +9,29 @@ namespace KRPC.SpaceCenter
     static class FlightGlobalsExtensions
     {
         /// <summary>
+        /// Whether there is an active vessel, and it is off rails.
+        /// </summary>
+        public static bool ActiveVesselUnpacked {
+            get {
+                var active = FlightGlobals.ActiveVessel;
+                return active != null && !active.packed;
+            }
+        }
+
+        /// <summary>
+        /// A condition that holds once the active vessel has been unpacked for more than the
+        /// given number of updates in a row. Each check of the condition counts one update.
+        /// </summary>
+        public static Func<bool> ActiveVesselUnpackedFor (int updates)
+        {
+            var unpacked = 0;
+            return () => {
+                unpacked = ActiveVesselUnpacked ? unpacked + 1 : 0;
+                return unpacked > updates;
+            };
+        }
+
+        /// <summary>
         /// Whether the game currently knows which vessels exist. It does not while it is
         /// between game states, when nothing can be concluded from a vessel being absent.
         /// </summary>

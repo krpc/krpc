@@ -39,16 +39,30 @@ namespace KRPC.KerbalEngineerRedux
                 throw new ArgumentException ("The vessel is not the active vessel", nameof (vessel));
         }
 
-        // Reads the latest simulation, or yields to the next tick until there is one. We hold the
-        // lock KER's worker takes to publish a result, so the results stay in place for the read.
-        static T ReadSimulation<T> (Func<T> retry, Func<Array, T> read)
+        // Ticks a call waits for a simulation. The mod gives up on its own after five seconds
+        const int SimulationTicks = 1000;
+
+        // Reads the latest simulation, or reads again in each tick until there is one
+        static Operation<T> ReadSimulation<T> (Func<Array, T> read)
         {
-            lock (API.Simulation.Lock) {
-                var stages = API.SimulationStages ();
-                if (stages == null)
-                    throw new YieldException<Func<T>> (retry);
-                return read (stages);
-            }
+            return Operation.Of<T> (ReadSimulationSteps (read));
+        }
+
+        static IEnumerable<Step> ReadSimulationSteps<T> (Func<Array, T> read)
+        {
+            var value = default (T);
+            yield return Step.Until (() => {
+                // We hold the lock KER's worker takes to publish a result, so the results stay
+                // in place for the read
+                lock (API.Simulation.Lock) {
+                    var stages = API.SimulationStages ();
+                    if (stages == null)
+                        return false;
+                    value = read (stages);
+                    return true;
+                }
+            }, SimulationTicks, "Kerbal Engineer Redux did not simulate the vessel");
+            yield return Step.Return (value);
         }
 
         /// <summary>
@@ -65,11 +79,11 @@ namespace KRPC.KerbalEngineerRedux
         /// </summary>
         /// <param name="vessel">The active vessel.</param>
         [KRPCProcedure (Nullable = true, GameScene = GameScene.Flight)]
-        public static Impact? Impact (SpaceCenter.Services.Vessel vessel)
+        public static Operation<Impact?> Impact (SpaceCenter.Services.Vessel vessel)
         {
             CheckActiveVessel (vessel);
             // The impact processor reads the last stage of the simulation
-            return ReadSimulation (() => Impact (vessel), stages => {
+            return ReadSimulation (stages => {
                 API.UpdateImpact ();
                 if (!ImpactAPI.ShowDetails ())
                     return (Impact?)null;
@@ -92,10 +106,10 @@ namespace KRPC.KerbalEngineerRedux
         /// </summary>
         /// <param name="vessel">The active vessel.</param>
         [KRPCProcedure (Nullable = true, GameScene = GameScene.Flight)]
-        public static SuicideBurn? SuicideBurn (SpaceCenter.Services.Vessel vessel)
+        public static Operation<SuicideBurn?> SuicideBurn (SpaceCenter.Services.Vessel vessel)
         {
             CheckActiveVessel (vessel);
-            return ReadSimulation (() => SuicideBurn (vessel), stages => {
+            return ReadSimulation (stages => {
                 API.UpdateImpact ();
                 var deltaV = ImpactAPI.SuicideDeltaV ();
                 // The processor leaves the burn at zero when there is no impact or too little thrust
@@ -123,10 +137,10 @@ namespace KRPC.KerbalEngineerRedux
         /// </remarks>
         /// <param name="vessel">The active vessel.</param>
         [KRPCProcedure (GameScene = GameScene.Flight)]
-        public static IList<Stage> Stages (SpaceCenter.Services.Vessel vessel)
+        public static Operation<IList<Stage>> Stages (SpaceCenter.Services.Vessel vessel)
         {
             CheckActiveVessel (vessel);
-            return ReadSimulation (() => Stages (vessel), stages => (IList<Stage>)stages.Cast<object> ().Select (ToStage).ToList ());
+            return ReadSimulation (stages => (IList<Stage>)stages.Cast<object> ().Select (ToStage).ToList ());
         }
 
         /// <summary>
@@ -202,10 +216,10 @@ namespace KRPC.KerbalEngineerRedux
         /// <param name="vessel">The active vessel.</param>
         /// <param name="deltaV">The delta-v, in <unit>m/s</unit>.</param>
         [KRPCProcedure (Nullable = true, GameScene = GameScene.Flight)]
-        public static BurnTime? BurnTime (SpaceCenter.Services.Vessel vessel, double deltaV)
+        public static Operation<BurnTime?> BurnTime (SpaceCenter.Services.Vessel vessel, double deltaV)
         {
             CheckActiveVessel (vessel);
-            return ReadSimulation (() => BurnTime (vessel, deltaV), stages => {
+            return ReadSimulation (stages => {
                 double duration = 0;
                 double halfDuration = 0;
                 if (!API.Simulation.BurnTime (deltaV, ref duration, ref halfDuration))

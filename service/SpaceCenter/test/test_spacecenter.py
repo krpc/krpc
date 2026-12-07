@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import threading
 import unittest
 from typing import TYPE_CHECKING
 
@@ -574,6 +575,32 @@ class TestWarpInOrbit(WarpTestBase, TestCase):
         # The periapsis is above the atmosphere, so the altitude limits do not apply
         cls.maximum_rails_warp_factor = 7
         cls.landed = False
+
+    def test_a_warp_stops_when_its_client_disconnects(self):
+        conn = self.connect(use_cached=False)
+        target = self.sc.ut + 24 * 60 * 60
+        thread = threading.Thread(target=self.warp_until_closed, args=(conn, target))
+        thread.start()
+        try:
+            self.wait_until(lambda: self.sc.warp_rate > 1, message="the warp to start")
+        finally:
+            conn.close()
+            thread.join(timeout=10)
+        self.wait_for_warp_rate(1)
+        self.assertLess(self.sc.ut, target)
+
+    @staticmethod
+    def warp_until_closed(conn, target):
+        try:
+            conn.space_center.warp_to(target)
+        except Exception:  # The connection closes during the call
+            pass
+
+    def test_a_stream_of_warp_to_is_refused(self):
+        with self.assertRaises(RuntimeError) as caught:
+            self.connect().add_stream(self.sc.warp_to, self.sc.ut + 60)
+        self.assertIn("is an operation", str(caught.exception))
+        self.assertEqual(1, self.sc.warp_rate)
 
 
 class TestWarpInOrbitThroughAtmosphere(RailsWarpTestBase, TestCase):
