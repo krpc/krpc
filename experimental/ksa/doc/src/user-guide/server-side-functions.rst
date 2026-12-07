@@ -1,8 +1,9 @@
 Server Side Functions
 =====================
 
-A server side function is code that runs inside the game, on the server. The Python client
-compiles a lambda or function into one. It has three main uses:
+A server side function is code that runs inside the game, on the server, in one frame. A function
+that waits spans several frames. The Python client compiles a lambda or function into one. It has
+three main uses:
 
 * **Custom events** wait for a condition to become true. The server checks the condition on
   every update, and sends your script a message when it fires. Polling from your script adds a
@@ -10,7 +11,8 @@ compiles a lambda or function into one. It has three main uses:
 * **Function streams** stream the result of a computation over several values. The server reads
   every value in the same frame, so the values are consistent.
 * **Run-once functions** run a sequence of calls in a single frame, from a single call. The same
-  calls made from your script take a round trip each, and the game advances between them.
+  calls made from your script take a round trip each, and the game advances
+  between them.
 
 This event fires when the vehicle's apoapsis passes 100 km:
 
@@ -88,9 +90,9 @@ the fraction of the vehicle's propellant that is left:
 Run-Once Functions
 ------------------
 
-A function can also change the game, by setting properties and calling methods. ``conn.run``
-runs it once, with every step in the same frame. This points a vehicle on the launch pad
-straight up and lights its engines:
+A function can also change the game, by setting properties and calling methods. ``conn.run`` runs it
+once, in one frame. A function that waits spans several frames. This points a vehicle on the launch
+pad straight up and lights its engines:
 
 .. literalinclude:: /scripts/user-guide/server-side-functions/RunOnce.py
    :language: python
@@ -106,9 +108,8 @@ straight up and lights its engines:
 Procedures That Wait
 --------------------
 
-A function runs within a single frame, so it cannot call a procedure that waits for a later
-frame. The call raises an error, and the effects the procedure made before it waited still
-happen. Procedures that wait include:
+A function can call a procedure that waits for a later frame. The function waits for it, and
+carries on in the frame the procedure completes. Procedures that wait include:
 
 * ``KSA.WarpTo``, ``KSA.LaunchVehicle`` and ``KSA.Load``.
 * ``Vehicle.Destroy`` and ``Vehicle.Recover``.
@@ -117,7 +118,10 @@ happen. Procedures that wait include:
 * Some part module setters and actions, such as ``Engine.Active``, ``Decoupler.Decouple`` and
   ``Parachute.Deploy``.
 
-Call these from your script, between functions.
+A function can also wait with ``krpc.wait_until`` and ``krpc.wait_ticks``, where a tick is one
+frame. An event or stream runs its function again once a run ends. The `kRPC guide to waiting
+<https://krpc.github.io/krpc/@KRPC_VERSION@/user-guide/server-side-functions.html#server-side-functions-waits>`_
+covers waits in full.
 
 More
 ----

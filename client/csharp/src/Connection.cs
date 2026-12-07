@@ -569,9 +569,10 @@ namespace KRPC.Client
         /// Run a server side function, and return its value.
         /// </summary>
         /// <remarks>
-        /// The function runs within a single physics tick, with the arguments passed to its
-        /// parameters. Throws an exception if the function has no value, if the type parameter
-        /// cannot hold its value, or if a parameter cannot take its argument.
+        /// The function runs in one game update, with the arguments passed to its parameters. A
+        /// function that waits spans several updates. Throws an exception if the function has no
+        /// value, if the type parameter cannot hold its value, or if a parameter cannot take its
+        /// argument.
         /// </remarks>
         public TResult Run<TResult> (Services.KRPC.Expression function, params object[] args)
         {
@@ -603,8 +604,8 @@ namespace KRPC.Client
         /// Run a lambda on the server, and return its value.
         /// </summary>
         /// <remarks>
-        /// The lambda runs within a single physics tick. It is translated as
-        /// <see cref="Compile{TResult}(Expression{Func{TResult}})"/> translates it.
+        /// The lambda runs in one game update. A lambda that waits spans several updates. It is
+        /// translated as <see cref="Compile{TResult}(Expression{Func{TResult}})"/> translates it.
         /// </remarks>
         public TResult Run<TResult> (Expression<Func<TResult>> expression)
         {
@@ -620,8 +621,8 @@ namespace KRPC.Client
         /// Run a lambda with no value on the server.
         /// </summary>
         /// <remarks>
-        /// The lambda runs within a single physics tick. It is translated as
-        /// <see cref="Compile(Expression{Action})"/> translates it.
+        /// The lambda runs in one game update. A lambda that waits spans several updates. It is
+        /// translated as <see cref="Compile(Expression{Action})"/> translates it.
         /// </remarks>
         public void Run (Expression<Action> expression)
         {
@@ -634,8 +635,9 @@ namespace KRPC.Client
         /// Run a server side function with no value.
         /// </summary>
         /// <remarks>
-        /// The function runs within a single physics tick, with the arguments passed to its
-        /// parameters. Throws an exception if a parameter cannot take its argument.
+        /// The function runs in one game update, with the arguments passed to its parameters. A
+        /// function that waits spans several updates. Throws an exception if a parameter cannot
+        /// take its argument.
         /// </remarks>
         public void Run (Services.KRPC.Expression function, params object[] args)
         {

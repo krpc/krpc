@@ -9,10 +9,6 @@
 - Streams and events
   - Advance a stream of a call that takes several ticks in every update, whatever the stream's
     rate (#1468)
-- Server side functions
-  - **Breaking:** Refuse a function that calls a procedure that takes several ticks, such as
-    setting `SpaceCenter.Camera.Mode` or reading `SpaceCenter.Stage.DeltaV`, when the function
-    is built (#1468)
 
 ## service/SpaceCenter
 
@@ -36,10 +32,6 @@
 
 ## experimental/ksa
 
-- Mod
-  - **Breaking:** Refuse a function that calls a procedure that takes several ticks, such as
-    setting `KSA.Engine.Active` or `KFS.Computer.ReadGlobal`, when the function is built
-    (#1468)
 - Game
   - **Breaking:** Fail with a timeout error when a kitten does not go on EVA or board in
     time (#1468)

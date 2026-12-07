@@ -1452,6 +1452,29 @@ Main kRPC service, used by clients to interact with basic server functionality.
       :param type: The type of the variable.
       :returns: A local variable.
 
+   .. staticmethod:: wait_ticks(ticks: KRPC.Expression): KRPC.Expression
+
+      A statement that waits for the given number of ticks.
+
+      :param ticks: The number of ticks, an integer.
+
+      .. note::
+
+         A paused update does not count. Throws an exception if the number of ticks is
+         negative.
+
+   .. staticmethod:: wait_until(condition: KRPC.Expression, timeout_ticks: KRPC.Expression): KRPC.Expression
+
+      A statement that waits until a condition holds.
+
+      :param condition: The boolean condition, evaluated at once and then in each update. It cannot itself wait.
+      :param timeout_ticks: The number of ticks to wait before failing, an integer, or 0 for no timeout.
+
+      .. note::
+
+         The timeout is evaluated once, when the wait starts. Throws an exception if the
+         condition has not held within the timeout.
+
    .. staticmethod:: where(arg: KRPC.Expression, func: KRPC.Expression): KRPC.Expression
 
       The values of a collection for which a predicate function returns true.

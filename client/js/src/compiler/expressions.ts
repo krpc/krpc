@@ -21,6 +21,7 @@ import { namedOf } from "../registry.js";
 import type { Type } from "../types.js";
 import { RemoteFlags, RemoteStruct } from "../types.js";
 import { TypeValue, types } from "../typevalues.js";
+import { waitTicks, waitUntil } from "../waits.js";
 import { type Argument, type Builder, describe, isNullish } from "./builder.js";
 import { builtinFunction, builtinMethod, concat } from "./builtins.js";
 import { CollectionCompiler } from "./collections.js";
@@ -870,6 +871,9 @@ export class ExpressionCompiler {
         node,
       );
     }
+    if (fn instanceof ClientValue && (fn.value === waitTicks || fn.value === waitUntil)) {
+      return this.#wait(fn.value, node);
+    }
     if (fn instanceof ClientValue) {
       const result = builtinFunction(b, fn.value, this.#arguments(node.arguments), node);
       if (result !== null) {
@@ -881,6 +885,43 @@ export class ExpressionCompiler {
       );
     }
     throw b.error(callee, `A ${typeName(fn.type)} cannot be called`);
+  }
+
+  /** A call of waitTicks or waitUntil, compiled to a wait the server makes. */
+  #wait(fn: unknown, node: CallExpression): Value {
+    const b = this.#b;
+    const args = node.arguments;
+    if (args.some((x) => x.type === "SpreadElement")) {
+      throw b.error(node, "Spread is not supported in a compiled function");
+    }
+    if (fn === waitTicks) {
+      if (args.length !== 1) {
+        throw b.error(node, "waitTicks takes one argument, the ticks");
+      }
+      const ticks = args[0] as Expression;
+      return b.node("WaitTicks", [b.toNode(this.operand(ticks), SINT32, ticks)], null);
+    }
+    if (args.length < 1 || args.length > 2) {
+      throw b.error(node, "waitUntil takes a condition and a timeout in ticks");
+    }
+    const condition = args[0];
+    if (
+      condition.type !== "ArrowFunctionExpression" ||
+      condition.params.length > 0 ||
+      condition.body.type === "BlockStatement"
+    ) {
+      throw b.error(
+        condition,
+        "The condition of waitUntil is an arrow function with no parameters that returns a value",
+      );
+    }
+    const timeout = args.length === 2 ? this.operand(args[1] as Expression) : new ClientValue(0);
+    const test = b.truth(this.expression(condition.body as Expression), condition.body);
+    return b.node(
+      "WaitUntil",
+      [b.toNode(test, BOOL, condition.body), b.toNode(timeout, SINT32, args[1] ?? node)],
+      null,
+    );
   }
 
   #arguments(args: readonly (Expression | SpreadElement)[]): Argument[] {

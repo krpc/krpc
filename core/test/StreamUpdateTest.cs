@@ -415,7 +415,7 @@ namespace KRPC.Test
         [Test]
         public void AnEventEndedWithoutAFiringSendsStreamRemoved ()
         {
-            var evnt = new EventStream (null);
+            var evnt = new EventStream ((Func<bool>)null);
             var id = Add (evnt);
             evnt.Remove ();
             var update = Update ();
@@ -427,7 +427,7 @@ namespace KRPC.Test
         [Test]
         public void AnEventThatFiresAndEndsSendsTheFiringFirst ()
         {
-            var evnt = new EventStream (null);
+            var evnt = new EventStream ((Func<bool>)null);
             var id = Add (evnt);
             evnt.Trigger ();
             evnt.Remove ();
@@ -456,7 +456,7 @@ namespace KRPC.Test
         [Test]
         public void AnEventSendsThatItHasNotFiredOnItsFirstUpdate ()
         {
-            var id = Add (new EventStream (null));
+            var id = Add (new EventStream ((Func<bool>)null));
             Assert.AreEqual (false, ResultFor (Update (), id).Value);
             Assert.AreEqual (0, Update ().Count);
         }
@@ -603,17 +603,121 @@ namespace KRPC.Test
         [Test]
         public void AFailedRunEndsTheStream ()
         {
+            AssertAFailedRunEnds (call => new ProcedureCallStream (call));
+        }
+
+        [Test]
+        public void AFailedRunEndsTheFunctionStream ()
+        {
+            AssertAFailedRunEnds (call => new FunctionStream (global::KRPC.Service.KRPC.Expression.Call (call)));
+        }
+
+        // A stream over a call of OperationProperty, whose run times out, ends with the timeout
+        void AssertAFailedRunEnds (Func<ProcedureCall, global::KRPC.Service.Stream> stream)
+        {
             var mock = new Mock<ITestService> (MockBehavior.Strict);
             mock.Setup (x => x.OperationProperty)
                 .Returns (() => Operation.Of<string> (new [] { Step.Until (() => false, 2, "timed out") }));
             TestService.Service = mock.Object;
-            var id = Add (new ProcedureCallStream (new ProcedureCall ("TestService", "get_OperationProperty")));
+            var id = Add (stream (new ProcedureCall ("TestService", "get_OperationProperty")));
             Assert.AreEqual (0, Update ().Count);
             Assert.AreEqual (0, Update ().Count);
             var result = ResultFor (Update (), id);
             Assert.AreEqual ("TimeoutException", result.ErrorName);
             Assert.AreEqual ("timed out", result.Error);
             Assert.AreEqual (new List<ulong> { id }, client.RemovedStreams);
+        }
+
+        // A function that reads OperationProperty, whose runs wait until ready, return the
+        // value, and count their cleanups
+        global::KRPC.Service.KRPC.Expression OperationFunction (Func<bool> ready, Func<string> value)
+        {
+            var mock = new Mock<ITestService> (MockBehavior.Strict);
+            mock.Setup (x => x.OperationProperty)
+                .Returns (() => Operation.Of<string> (OperationSteps (ready, value)));
+            TestService.Service = mock.Object;
+            return global::KRPC.Service.KRPC.Expression.Call (
+                new ProcedureCall ("TestService", "get_OperationProperty"));
+        }
+
+        [Test]
+        public void AFunctionStreamHoldsItsValueDuringARun ()
+        {
+            var ready = false;
+            var value = "foo";
+            var id = Add (new FunctionStream (OperationFunction (() => ready, () => value)));
+            for (var i = 0; i < 4; i++)
+                Assert.AreEqual (0, Update ().Count);
+            ready = true;
+            Assert.AreEqual ("foo", ResultFor (Update (), id).Value);
+            ready = false;
+            value = "bar";
+            for (var i = 0; i < 4; i++)
+                Assert.AreEqual (0, Update ().Count);
+            ready = true;
+            Assert.AreEqual ("bar", ResultFor (Update (), id).Value);
+            Assert.IsEmpty (client.RemovedStreams);
+        }
+
+        [Test]
+        public void AFunctionRunAdvancesInEachUpdateOfARateLimitedStream ()
+        {
+            var checks = 0;
+            // The clock stands still, so the rate allows only the first run to start
+            var stream = new FunctionStream (OperationFunction (() => ++checks >= 3, () => "foo"));
+            stream.Now = () => 0;
+            var id = Add (stream);
+            core.SetStreamRate (client, id, 1);
+            Assert.AreEqual (0, Update ().Count);
+            Assert.AreEqual (0, Update ().Count);
+            Assert.AreEqual ("foo", ResultFor (Update (), id).Value);
+            Assert.AreEqual (0, Update ().Count);
+            Assert.AreEqual (3, checks);
+        }
+
+        [Test]
+        public void RemovingAFunctionStreamCleansUpItsRun ()
+        {
+            cleanups = 0;
+            var id = Add (new FunctionStream (OperationFunction (() => false, () => "foo")));
+            Assert.AreEqual (0, Update ().Count);
+            Assert.AreEqual (0, cleanups);
+            core.RemoveStream (client, id);
+            Update ();
+            Assert.AreEqual (new List<ulong> { id }, client.RemovedStreams);
+            Assert.AreEqual (1, cleanups);
+        }
+
+        [Test]
+        public void AFunctionEventFiresWhenARunEndsTrue ()
+        {
+            cleanups = 0;
+            var ready = false;
+            var value = "on";
+            var condition = global::KRPC.Service.KRPC.Expression.Equal (
+                OperationFunction (() => ready, () => value),
+                global::KRPC.Service.KRPC.Expression.ConstantString ("on"));
+            var id = Add (new EventStream (global::KRPC.Service.KRPC.KRPC.EventCondition (condition)));
+            // The first update sends that the event has not fired
+            Assert.AreEqual (false, ResultFor (Update (), id).Value);
+            for (var i = 0; i < 3; i++)
+                Assert.AreEqual (0, Update ().Count);
+            ready = true;
+            Assert.AreEqual (true, ResultFor (Update (), id).Value);
+            // A run that ends true again does not fire again
+            Update ();
+            Update ();
+            value = "off";
+            Assert.AreEqual (0, Update ().Count);
+            value = "on";
+            Assert.AreEqual (true, ResultFor (Update (), id).Value);
+            // Removing the event cleans up the run under way
+            ready = false;
+            Update ();
+            var before = cleanups;
+            core.RemoveStream (client, id);
+            Update ();
+            Assert.AreEqual (before + 1, cleanups);
         }
 
         [Test]

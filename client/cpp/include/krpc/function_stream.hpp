@@ -433,13 +433,13 @@ inline Event add_event(const services::KRPC::Expression& function) {
 }
 
 /**
- * Run a server side function within a single physics tick, and return its value, or run it
- * for its effects when the template type is void. The arguments are passed to the function's
- * parameters, with std::nullopt or nullptr for a null. Throws std::invalid_argument if the
- * template type does not describe the function's value, the number of arguments differs from the
- * number of parameters, or an argument does not match its parameter, and EncodingError for a
- * null value unless the template type is a std::optional. The server checks the class of an object
- * argument, and a null for a parameter that is not nullable, and throws
+ * Run a server side function in one game update, and return its value, or run it for its effects
+ * when the template type is void. A function that waits spans several updates. The arguments are
+ * passed to the function's parameters, with std::nullopt or nullptr for a null. Throws
+ * std::invalid_argument if the template type does not describe the function's value, the number of
+ * arguments differs from the number of parameters, or an argument does not match its parameter, and
+ * EncodingError for a null value unless the template type is a std::optional. The server checks the
+ * class of an object argument, and a null for a parameter that is not nullable, and throws
  * services::KRPC::ArgumentException for a mismatch.
  */
 template <typename T = void, typename... Args>

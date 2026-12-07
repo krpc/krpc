@@ -454,6 +454,9 @@ The following compile to the server's operations:
   ``replaceAll`` is a constant with no ``$`` pattern.
 * The ``Math`` functions with a ``StdLib`` procedure, ``Number.isNaN`` and ``Number.isFinite``.
 * ``console.log``, which writes a line to the game's log with :meth:`StdLib.print`.
+* ``waitTicks`` and ``waitUntil`` :ref:`wait on the server <server-side-functions-waits>`.
+  Capture them from the client's module. The condition of ``waitUntil`` is an arrow function, and
+  its optional second argument a timeout in ticks.
 * ``throw new Error(message)``, ``TypeError``, ``RangeError`` and a service's exception class,
   and ``try``, ``catch`` and ``finally``.
 
@@ -535,10 +538,11 @@ namespace. The same checks apply to JavaScript with ``// @ts-check``.
 Running a Function
 ^^^^^^^^^^^^^^^^^^
 
-:meth:`Connection.run` compiles a function with no parameters and runs it once. The server runs
-the whole function within one physics tick, so every value it reads comes from the same moment in
-the game. In the first example, the altitude and the speed are consistent with each other, which
-two separate calls cannot guarantee.
+:meth:`Connection.run` compiles a function with no parameters and runs it once. The server runs the
+function in one game update, so every value it reads comes from the same moment in the game. A
+function that :ref:`waits <server-side-functions-waits>` spans several updates. In the first
+example, the altitude and the speed are consistent with each other, which two separate calls cannot
+guarantee.
 
 A function takes arguments through the parameters after its captures. :meth:`Connection.compile`
 compiles it once, with a type for each of those parameters, and :meth:`Connection.run` passes the
@@ -703,7 +707,8 @@ Client API Reference
 
    .. method:: run(fn, ...args)
 
-      Runs a server side function once, within a single physics tick.
+      Runs a server side function once, in one game update. A function that waits spans several
+      updates.
 
       :param fn: A ``KRPC.Expression``, or a function to compile with no parameters.
       :param args: The arguments, one for each of the function's parameters, in order. For a

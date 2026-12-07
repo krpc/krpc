@@ -76,7 +76,8 @@ namespace KRPC.Client
 
             protected override Expression VisitMethodCall (MethodCallExpression node)
             {
-                if (GetRPCAttribute (node.Method) != null || IsWriteLine (node.Method))
+                if (GetRPCAttribute (node.Method) != null || IsWriteLine (node.Method) ||
+                    IsWait (node.Method))
                     Found = true;
                 return base.VisitMethodCall (node);
             }
@@ -665,6 +666,8 @@ namespace KRPC.Client
             var attribute = GetRPCAttribute (method);
             if (attribute != null)
                 return CompileRPC (node, attribute);
+            if (IsWait (method))
+                return CompileWait (node);
             if (method.DeclaringType == typeof(Enumerable))
                 return CompileEnumerableCall (node);
             if (method.DeclaringType == typeof(Tuple) && method.Name == "Create")
@@ -1028,6 +1031,30 @@ namespace KRPC.Client
         static bool IsWriteLine (MethodInfo method)
         {
             return method.DeclaringType == typeof(Console) && method.Name == "WriteLine";
+        }
+
+        // Function.WaitTicks and Function.WaitUntil
+        static bool IsWait (MethodInfo method)
+        {
+            return method.DeclaringType == typeof(Function);
+        }
+
+        /// <summary>
+        /// Compile Function.WaitTicks or Function.WaitUntil to a wait the server makes.
+        /// </summary>
+        Result CompileWait (MethodCallExpression node)
+        {
+            var arguments = node.Arguments;
+            if (node.Method.Name == nameof (Function.WaitTicks))
+                return Result.FromExpression (ServerExpression.WaitTicks (
+                    connection, ToExpression (CompileNode (arguments [0]), typeof(int))));
+            var condition = arguments [0] as LambdaExpression;
+            if (condition == null)
+                throw Error (node, "the condition of Function.WaitUntil must be a lambda");
+            var timeout = arguments.Count > 1 ? CompileNode (arguments [1]) : Result.FromValue (0);
+            return Result.FromExpression (ServerExpression.WaitUntil (
+                connection, ToExpression (CompileNode (condition.Body), typeof(bool)),
+                ToExpression (timeout, typeof(int))));
         }
 
         /// <summary>

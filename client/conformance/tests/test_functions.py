@@ -417,6 +417,17 @@ def test_stream_without_a_value(connected, control, request):
     assert "Failed by the test" in raised(stream.get).message
 
 
+@profile("functions", "streams")
+def test_stream_of_a_function_that_waits(connected):
+    """A stream of a function that calls an operation delivers the function's value once
+    each run of the function ends."""
+    function = connected.call_function(
+        "ConformanceService", "ValueAfter", values.sint32(3)
+    )
+    stream = connected.add_function_stream(function, "sint32")
+    assert stream.get() == 3
+
+
 section("Events")
 
 
@@ -457,6 +468,18 @@ def test_add_event(connected, functions, control, request):
     value = functions.value(name(request))
     event = connected.add_function_event(functions.expression("Equal", value, one))
     control.conformance_service.set_value(name(request), 1)
+    assert event.wait(REPLY_TIMEOUT)
+
+
+@profile("events", "functions")
+def test_event_of_a_function_that_waits(connected, functions):
+    """An event over a function that calls an operation fires once a run of the function
+    ends true."""
+    after = connected.call_function(
+        "ConformanceService", "ValueAfter", values.sint32(2)
+    )
+    two = functions.expression("ConstantInt", values.sint32(2))
+    event = connected.add_function_event(functions.expression("Equal", after, two))
     assert event.wait(REPLY_TIMEOUT)
 
 
@@ -539,6 +562,16 @@ def test_run_a_call(connected):
         "TestService", "Int32ToString", values.sint32(42)
     )
     assert connected.run_function(function, "string") == "42"
+
+
+@profile("functions")
+def test_run_a_function_that_waits(connected):
+    """A function that calls an operation waits for it to complete, over as many updates
+    as the operation takes. The run returns once the function ends."""
+    function = connected.call_function(
+        "ConformanceService", "ValueAfter", values.sint32(3)
+    )
+    assert connected.run_function(function, "sint32") == 3
 
 
 @profile("functions")

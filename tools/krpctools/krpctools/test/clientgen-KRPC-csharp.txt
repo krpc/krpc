@@ -4011,6 +4011,52 @@ namespace KRPC.Client.Services.KRPC
         }
 
         /// <summary>
+        /// A statement that waits for the given number of ticks.
+        /// </summary>
+        /// <remarks>
+        /// A paused update does not count. Throws an exception if the number of ticks is
+        /// negative.
+        /// </remarks>
+        /// <param name="ticks">The number of ticks, an integer.</param>
+        /// <param name="connection">A connection object.</param>
+        [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "Expression_static_WaitTicks", typeof(_TypeSpecs))]
+        public static global::KRPC.Client.Services.KRPC.Expression WaitTicks (global::KRPC.Client.IConnection connection, global::KRPC.Client.Services.KRPC.Expression ticks)
+        {
+            if (connection == null)
+                throw new global::System.ArgumentNullException (nameof (connection));
+            var _args = new global::Google.Protobuf.ByteString[] {
+                global::KRPC.Client.Encoder.Encode (ticks, _TypeSpecs.Spec0)
+            };
+            var _result = connection.Invoke ("KRPC", "Expression_static_WaitTicks", _args);
+            return (global::KRPC.Client.Services.KRPC.Expression)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec0, connection);
+        }
+
+        /// <summary>
+        /// A statement that waits until a condition holds.
+        /// </summary>
+        /// <remarks>
+        /// The timeout is evaluated once, when the wait starts. Throws an exception if the
+        /// condition has not held within the timeout.
+        /// </remarks>
+        /// <param name="condition">The boolean condition, evaluated at once and then in each
+        /// update. It cannot itself wait.</param>
+        /// <param name="timeoutTicks">The number of ticks to wait before failing, an integer,
+        /// or 0 for no timeout.</param>
+        /// <param name="connection">A connection object.</param>
+        [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "Expression_static_WaitUntil", typeof(_TypeSpecs))]
+        public static global::KRPC.Client.Services.KRPC.Expression WaitUntil (global::KRPC.Client.IConnection connection, global::KRPC.Client.Services.KRPC.Expression condition, global::KRPC.Client.Services.KRPC.Expression timeoutTicks)
+        {
+            if (connection == null)
+                throw new global::System.ArgumentNullException (nameof (connection));
+            var _args = new global::Google.Protobuf.ByteString[] {
+                global::KRPC.Client.Encoder.Encode (condition, _TypeSpecs.Spec0),
+                global::KRPC.Client.Encoder.Encode (timeoutTicks, _TypeSpecs.Spec0)
+            };
+            var _result = connection.Invoke ("KRPC", "Expression_static_WaitUntil", _args);
+            return (global::KRPC.Client.Services.KRPC.Expression)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec0, connection);
+        }
+
+        /// <summary>
         /// The values of a collection for which a predicate function returns true.
         /// </summary>
         /// <remarks>
@@ -5819,6 +5865,37 @@ namespace KRPC.Client.Services.KRPC
             public global::KRPC.Client.Services.KRPC.Expression Variable (string name, global::KRPC.Client.Services.KRPC.Type type)
             {
                 return global::KRPC.Client.Services.KRPC.Expression.Variable (connection, name, type);
+            }
+
+            /// <summary>
+            /// A statement that waits for the given number of ticks.
+            /// </summary>
+            /// <remarks>
+            /// A paused update does not count. Throws an exception if the number of ticks is
+            /// negative.
+            /// </remarks>
+            /// <param name="ticks">The number of ticks, an integer.</param>
+            [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "Expression_static_WaitTicks", typeof(_TypeSpecs))]
+            public global::KRPC.Client.Services.KRPC.Expression WaitTicks (global::KRPC.Client.Services.KRPC.Expression ticks)
+            {
+                return global::KRPC.Client.Services.KRPC.Expression.WaitTicks (connection, ticks);
+            }
+
+            /// <summary>
+            /// A statement that waits until a condition holds.
+            /// </summary>
+            /// <remarks>
+            /// The timeout is evaluated once, when the wait starts. Throws an exception if the
+            /// condition has not held within the timeout.
+            /// </remarks>
+            /// <param name="condition">The boolean condition, evaluated at once and then in each
+            /// update. It cannot itself wait.</param>
+            /// <param name="timeoutTicks">The number of ticks to wait before failing, an integer,
+            /// or 0 for no timeout.</param>
+            [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "Expression_static_WaitUntil", typeof(_TypeSpecs))]
+            public global::KRPC.Client.Services.KRPC.Expression WaitUntil (global::KRPC.Client.Services.KRPC.Expression condition, global::KRPC.Client.Services.KRPC.Expression timeoutTicks)
+            {
+                return global::KRPC.Client.Services.KRPC.Expression.WaitUntil (connection, condition, timeoutTicks);
             }
 
             /// <summary>

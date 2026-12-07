@@ -6,6 +6,7 @@ import { CompilationError } from "../dist/errors.js";
 import { RemoteObject } from "../dist/objects.js";
 import { TestEnum, TestFlags } from "../dist/services/TestService.js";
 import { type TypeLike, types as t } from "../dist/typevalues.js";
+import { waitTicks, waitUntil } from "../dist/waits.js";
 import { compile, connectToServer, onBothSides, run, tree } from "./harness.js";
 
 let conn: DynamicConnection;
@@ -521,6 +522,58 @@ describe("Math", () => {
       await run(conn, ({ obj }) => console.log("value", obj.intProperty, true), { obj }),
       undefined,
     );
+  });
+});
+
+describe("waits", () => {
+  it("waits for ticks", async () => {
+    assert.equal(
+      await run(
+        conn,
+        ({ waitTicks }) => {
+          waitTicks(2);
+          return 1;
+        },
+        { waitTicks },
+      ),
+      1,
+    );
+  });
+
+  it("waits until a condition holds", async () => {
+    const s = conn.testService;
+    const id = "Compiler.waitUntil";
+    await run(conn, ({ s, waitUntil, id }) => waitUntil(() => s.counter(id) >= 3), {
+      s,
+      waitUntil,
+      id,
+    });
+    assert.equal(await s.counter(id), 4);
+  });
+
+  it("times out after a timeout computed on the server", async () => {
+    const obj = await conn.testService.createTestObject("waitUntilTimeout");
+    await obj.setIntProperty(1);
+    await assert.rejects(
+      run(conn, ({ obj, waitUntil }) => waitUntil(() => false, obj.intProperty + 1), {
+        obj,
+        waitUntil,
+      }),
+      /Timed out after 2 ticks/,
+    );
+  });
+
+  it("takes an arrow function as the condition", async () => {
+    const condition = () => true;
+    await rejects(
+      ({ waitUntil, condition }) => waitUntil(condition),
+      { waitUntil, condition },
+      /arrow function/,
+    );
+  });
+
+  it("throws outside a server side function", () => {
+    assert.throws(() => waitTicks(1), /server side function/);
   });
 });
 

@@ -1983,6 +1983,37 @@ Main kRPC service, used by clients to interact with basic server functionality.
       :returns: A local variable.
    
 
+   .. function:: krpc_error_t krpc_KRPC_Expression_WaitTicks(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t ticks)
+
+      A statement that waits for the given number of ticks.
+
+      :Parameters:
+
+       * **ticks** -- The number of ticks, an integer.
+
+   
+
+      .. note::
+
+         A paused update does not count. Throws an exception if the number of ticks is
+         negative.
+
+   .. function:: krpc_error_t krpc_KRPC_Expression_WaitUntil(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t condition, krpc_KRPC_Expression_t timeoutTicks)
+
+      A statement that waits until a condition holds.
+
+      :Parameters:
+
+       * **condition** -- The boolean condition, evaluated at once and then in each update. It cannot itself wait.
+       * **timeoutTicks** -- The number of ticks to wait before failing, an integer, or 0 for no timeout.
+
+   
+
+      .. note::
+
+         The timeout is evaluated once, when the wait starts. Throws an exception if the
+         condition has not held within the timeout.
+
    .. function:: krpc_error_t krpc_KRPC_Expression_Where(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t arg, krpc_KRPC_Expression_t func)
 
       The values of a collection for which a predicate function returns true.

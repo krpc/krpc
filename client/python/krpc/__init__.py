@@ -27,6 +27,8 @@ from krpc.transport import (
 )
 from krpc.types import RemoteObject
 from krpc.version import __version__
+from krpc.waits import wait_ticks as wait_ticks
+from krpc.waits import wait_until as wait_until
 
 if TYPE_CHECKING:
     from krpc.ksp import KSPConnection

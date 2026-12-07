@@ -195,6 +195,12 @@ namespace KRPC.Service.KRPC
                     Line (expression, string.Empty);
                     return;
                 }
+                var wait = expression as Expression.WaitExpression;
+                if (wait != null) {
+                    Line (expression, "wait");
+                    PrintNode (wait.Operation, depth + 1);
+                    return;
+                }
                 throw Unsupported ("a " + expression.NodeType + " node");
             }
 

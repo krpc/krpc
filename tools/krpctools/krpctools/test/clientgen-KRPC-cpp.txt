@@ -1718,6 +1718,29 @@ class KRPC : public ::krpc::RemoteService {
     static ::krpc::services::KRPC::Expression variable(::krpc::Connection& connection, ::std::string name, ::krpc::services::KRPC::Type type);
 
     /**
+     * A statement that waits for the given number of ticks.
+     *
+     * A paused update does not count. Throws an exception if the number of ticks is
+     * negative.
+     * @param connection A connection object.
+     * @param ticks The number of ticks, an integer.
+     */
+    static ::krpc::services::KRPC::Expression wait_ticks(::krpc::Connection& connection, ::krpc::services::KRPC::Expression ticks);
+
+    /**
+     * A statement that waits until a condition holds.
+     *
+     * The timeout is evaluated once, when the wait starts. Throws an exception if the
+     * condition has not held within the timeout.
+     * @param connection A connection object.
+     * @param condition The boolean condition, evaluated at once and then in each
+     * update. It cannot itself wait.
+     * @param timeout_ticks The number of ticks to wait before failing, an integer,
+     * or 0 for no timeout.
+     */
+    static ::krpc::services::KRPC::Expression wait_until(::krpc::Connection& connection, ::krpc::services::KRPC::Expression condition, ::krpc::services::KRPC::Expression timeout_ticks);
+
+    /**
      * The values of a collection for which a predicate function returns true.
      *
      * The result is lazily evaluated. krpc::services::KRPC::Expression::to_list() makes it concrete.
@@ -2040,6 +2063,10 @@ class KRPC : public ::krpc::RemoteService {
 
     static ::krpc::Call<::krpc::services::KRPC::Expression> variable_call(::krpc::Connection& connection, ::std::string name, ::krpc::services::KRPC::Type type);
 
+    static ::krpc::Call<::krpc::services::KRPC::Expression> wait_ticks_call(::krpc::Connection& connection, ::krpc::services::KRPC::Expression ticks);
+
+    static ::krpc::Call<::krpc::services::KRPC::Expression> wait_until_call(::krpc::Connection& connection, ::krpc::services::KRPC::Expression condition, ::krpc::services::KRPC::Expression timeout_ticks);
+
     static ::krpc::Call<::krpc::services::KRPC::Expression> where_call(::krpc::Connection& connection, ::krpc::services::KRPC::Expression arg, ::krpc::services::KRPC::Expression func);
 
     static ::krpc::Call<::krpc::services::KRPC::Expression> while__call(::krpc::Connection& connection, ::krpc::services::KRPC::Expression condition, ::krpc::services::KRPC::Expression body);
@@ -2303,6 +2330,10 @@ class KRPC : public ::krpc::RemoteService {
     static ::krpc::schema::ProcedureCall union__call_template();
 
     static ::krpc::schema::ProcedureCall variable_call_template();
+
+    static ::krpc::schema::ProcedureCall wait_ticks_call_template();
+
+    static ::krpc::schema::ProcedureCall wait_until_call_template();
 
     static ::krpc::schema::ProcedureCall where_call_template();
 
@@ -3455,6 +3486,27 @@ class KRPC : public ::krpc::RemoteService {
        * @param type The type of the variable.
        */
       ::krpc::services::KRPC::Expression variable(::std::string name, ::krpc::services::KRPC::Type type) const;
+
+      /**
+       * A statement that waits for the given number of ticks.
+       *
+       * A paused update does not count. Throws an exception if the number of ticks is
+       * negative.
+       * @param ticks The number of ticks, an integer.
+       */
+      ::krpc::services::KRPC::Expression wait_ticks(::krpc::services::KRPC::Expression ticks) const;
+
+      /**
+       * A statement that waits until a condition holds.
+       *
+       * The timeout is evaluated once, when the wait starts. Throws an exception if the
+       * condition has not held within the timeout.
+       * @param condition The boolean condition, evaluated at once and then in each
+       * update. It cannot itself wait.
+       * @param timeout_ticks The number of ticks to wait before failing, an integer,
+       * or 0 for no timeout.
+       */
+      ::krpc::services::KRPC::Expression wait_until(::krpc::services::KRPC::Expression condition, ::krpc::services::KRPC::Expression timeout_ticks) const;
 
       /**
        * The values of a collection for which a predicate function returns true.
@@ -6203,6 +6255,27 @@ inline ::krpc::services::KRPC::Expression KRPC::Expression::variable(::krpc::Con
   return _result;
 }
 
+inline ::krpc::services::KRPC::Expression KRPC::Expression::wait_ticks(::krpc::Connection& _connection, ::krpc::services::KRPC::Expression ticks) {
+    ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(ticks));
+  auto _data = _connection.invoke("KRPC", "Expression_static_WaitTicks", _args, ::krpc::Connection::Returns::value);
+    ::krpc::services::KRPC::Expression _result{};
+  ::krpc::decoder::decode_result(_result, _data, &_connection);
+  return _result;
+}
+
+inline ::krpc::services::KRPC::Expression KRPC::Expression::wait_until(::krpc::Connection& _connection, ::krpc::services::KRPC::Expression condition, ::krpc::services::KRPC::Expression timeout_ticks) {
+    ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(condition));
+  _args.push_back(::krpc::encoder::encode_arg(timeout_ticks));
+  auto _data = _connection.invoke("KRPC", "Expression_static_WaitUntil", _args, ::krpc::Connection::Returns::value);
+    ::krpc::services::KRPC::Expression _result{};
+  ::krpc::decoder::decode_result(_result, _data, &_connection);
+  return _result;
+}
+
 inline ::krpc::services::KRPC::Expression KRPC::Expression::where(::krpc::Connection& _connection, ::krpc::services::KRPC::Expression arg, ::krpc::services::KRPC::Expression func) {
     ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(2);
@@ -7255,6 +7328,21 @@ inline ::krpc::Call<::krpc::services::KRPC::Expression> KRPC::Expression::variab
   return ::krpc::Call<::krpc::services::KRPC::Expression>(_connection, ::krpc::Connection::build_call("KRPC", "Expression_static_Variable", _args));
 }
 
+inline ::krpc::Call<::krpc::services::KRPC::Expression> KRPC::Expression::wait_ticks_call(::krpc::Connection& _connection, ::krpc::services::KRPC::Expression ticks) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(ticks));
+  return ::krpc::Call<::krpc::services::KRPC::Expression>(_connection, ::krpc::Connection::build_call("KRPC", "Expression_static_WaitTicks", _args));
+}
+
+inline ::krpc::Call<::krpc::services::KRPC::Expression> KRPC::Expression::wait_until_call(::krpc::Connection& _connection, ::krpc::services::KRPC::Expression condition, ::krpc::services::KRPC::Expression timeout_ticks) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(2);
+  _args.push_back(::krpc::encoder::encode_arg(condition));
+  _args.push_back(::krpc::encoder::encode_arg(timeout_ticks));
+  return ::krpc::Call<::krpc::services::KRPC::Expression>(_connection, ::krpc::Connection::build_call("KRPC", "Expression_static_WaitUntil", _args));
+}
+
 inline ::krpc::Call<::krpc::services::KRPC::Expression> KRPC::Expression::where_call(::krpc::Connection& _connection, ::krpc::services::KRPC::Expression arg, ::krpc::services::KRPC::Expression func) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(2);
@@ -7794,6 +7882,14 @@ inline ::krpc::schema::ProcedureCall KRPC::Expression::union__call_template() {
 
 inline ::krpc::schema::ProcedureCall KRPC::Expression::variable_call_template() {
   return ::krpc::Connection::build_call("KRPC", "Expression_static_Variable");
+}
+
+inline ::krpc::schema::ProcedureCall KRPC::Expression::wait_ticks_call_template() {
+  return ::krpc::Connection::build_call("KRPC", "Expression_static_WaitTicks");
+}
+
+inline ::krpc::schema::ProcedureCall KRPC::Expression::wait_until_call_template() {
+  return ::krpc::Connection::build_call("KRPC", "Expression_static_WaitUntil");
 }
 
 inline ::krpc::schema::ProcedureCall KRPC::Expression::where_call_template() {
@@ -8337,6 +8433,14 @@ inline ::krpc::services::KRPC::Expression KRPC::Expression::Bound::union_(::krpc
 
 inline ::krpc::services::KRPC::Expression KRPC::Expression::Bound::variable(::std::string name, ::krpc::services::KRPC::Type type) const {
   return KRPC::Expression::variable(_connection, name, type);
+}
+
+inline ::krpc::services::KRPC::Expression KRPC::Expression::Bound::wait_ticks(::krpc::services::KRPC::Expression ticks) const {
+  return KRPC::Expression::wait_ticks(_connection, ticks);
+}
+
+inline ::krpc::services::KRPC::Expression KRPC::Expression::Bound::wait_until(::krpc::services::KRPC::Expression condition, ::krpc::services::KRPC::Expression timeout_ticks) const {
+  return KRPC::Expression::wait_until(_connection, condition, timeout_ticks);
 }
 
 inline ::krpc::services::KRPC::Expression KRPC::Expression::Bound::where(::krpc::services::KRPC::Expression arg, ::krpc::services::KRPC::Expression func) const {

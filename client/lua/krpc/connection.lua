@@ -397,9 +397,9 @@ function Connection:compile(func)
   return func
 end
 
---- Run a server side function, a KRPC.Expression object, within a single physics tick, and
---- return its value. The arguments are passed to the function's parameters, in order. The
---- value is nil when the function has no value or its value is null.
+--- Run a server side function, a KRPC.Expression object, in one game update, and return its value.
+--- A function that waits spans several updates. The arguments are passed to the function's
+--- parameters, in order. The value is nil when the function has no value or its value is null.
 function Connection:run(func, ...)
   self:_check_function(func)
   -- A function from another connection reads its types through this one

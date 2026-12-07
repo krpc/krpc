@@ -8,6 +8,7 @@ import unittest
 from collections.abc import Callable
 from typing import Any, cast
 
+import krpc
 from krpc.error import CompilationError
 from krpc.services.testservice import Circle, Shape
 from krpc.test.servertestcase import ServerTestCase
@@ -613,25 +614,74 @@ class TestFunctionCompiler(ServerTestCase, unittest.TestCase):
             event.wait(5)
             self.assertTrue(event.stream())
 
-    def test_event_calling_an_operation(self) -> None:
-        blocking = self.conn.test_service.blocking_procedure
-        with self.assertRaisesRegex(RuntimeError, "is an operation"):
-            self.conn.add_event(lambda: blocking(2) > 0)
-
-    def test_stream_calling_an_operation(self) -> None:
-        blocking = self.conn.test_service.blocking_procedure
-        with self.assertRaisesRegex(RuntimeError, "is an operation"):
-            self.conn.add_stream(lambda: blocking(2) + 1)
-
     def test_run_function_calling_an_operation(self) -> None:
-        def go() -> None:
-            self.conn.test_service.blocking_procedure(3)
+        def go() -> int:
+            total = self.conn.test_service.blocking_procedure(3)
             self.conn.test_service.string_property = "carried on"
+            return total
 
-        # The server refuses the function as KRPC.InvalidOperationException,
-        # which the client raises as a RuntimeError
-        with self.assertRaisesRegex(RuntimeError, "is an operation"):
+        self.assertEqual(6, self.conn.run(go))
+        self.assertEqual("carried on", self.conn.test_service.string_property)
+
+    def test_wait_ticks(self) -> None:
+        def go() -> int:
+            krpc.wait_ticks(2)
+            return 1
+
+        self.assertEqual(1, self.conn.run(go))
+
+    def test_wait_until(self) -> None:
+        counter = self.conn.test_service.counter
+
+        def go() -> int:
+            krpc.wait_until(lambda: counter("Compiler.wait_until") >= 3)
+            return counter("Compiler.wait_until")
+
+        self.assertEqual(4, self.conn.run(go))
+
+    def test_wait_until_timeout(self) -> None:
+        obj = self.conn.test_service.create_test_object("wait_until_timeout")
+        obj.int_property = 1
+
+        def go() -> None:
+            # The timeout is computed on the server
+            krpc.wait_until(lambda: False, timeout_ticks=obj.int_property + 1)
+
+        with self.assertRaisesRegex(
+            self.conn.krpc.TimeoutException, "Timed out after 2 ticks"
+        ):
             self.conn.run(go)
+
+    def test_wait_inside_try(self) -> None:
+        counter = self.conn.test_service.counter
+
+        def go() -> str:
+            message = ""
+            try:
+                krpc.wait_until(lambda: False, timeout_ticks=2)
+            except Exception as error:
+                krpc.wait_ticks(1)
+                message = "caught " + error  # pyright: ignore[reportOperatorIssue]
+            finally:
+                counter("Compiler.wait_inside_try")
+            return message
+
+        self.assertTrue(self.conn.run(go).startswith("caught Timed out after 2 ticks"))
+        self.assertEqual(2, counter("Compiler.wait_inside_try"))
+
+    def test_wait_until_takes_a_lambda(self) -> None:
+        def condition() -> bool:
+            return True
+
+        def go() -> None:
+            krpc.wait_until(condition)
+
+        with self.assertRaisesRegex(CompilationError, "must be a lambda"):
+            self.conn.compile(go)
+
+    def test_a_wait_outside_a_function_raises(self) -> None:
+        with self.assertRaisesRegex(RuntimeError, "server side function"):
+            krpc.wait_ticks(1)
 
     def test_statement_loops(self) -> None:
         objs = self._make_objects("stmt")

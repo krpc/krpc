@@ -1,5 +1,7 @@
 import ksatest
 
+import krpc
+
 
 class TestFunctions(ksatest.TestCase):
     """Server side functions over the KSA service."""
@@ -32,6 +34,36 @@ class TestFunctions(ksatest.TestCase):
         with event.condition:
             self.assertTrue(event.wait(timeout=10))
         self.assertGreater(ksa.ut, start + 0.5)
+
+    def test_run_waits_for_an_operation(self):
+        ksa = self.ksa
+        target = ksa.ut + 60
+
+        def warp() -> float:
+            ksa.warp_to(target)
+            return ksa.ut
+
+        self.assertAlmostEqual(target, self.conn.run(warp), delta=1)
+
+    def test_run_waits_for_ticks(self):
+        ksa = self.ksa
+
+        def elapsed() -> float:
+            start = ksa.ut
+            krpc.wait_ticks(30)
+            return ksa.ut - start
+
+        self.assertGreater(self.conn.run(elapsed), 0)
+
+    def test_run_waits_until_a_condition(self):
+        ksa = self.ksa
+        start = ksa.ut
+
+        def later() -> float:
+            krpc.wait_until(lambda: ksa.ut > start + 0.5, timeout_ticks=600)
+            return ksa.ut
+
+        self.assertGreater(self.conn.run(later), start + 0.5)
 
     def test_vehicle_equality(self):
         ksa = self.ksa

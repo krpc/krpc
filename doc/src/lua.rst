@@ -253,10 +253,10 @@ arguments, for :meth:`~KRPC.Expression.call_with_arguments` to supply each argum
 Running a Function
 ^^^^^^^^^^^^^^^^^^
 
-:meth:`~krpc.Connection.run` runs a function once, and returns its value. The server runs the whole
-function within one physics tick, so every value it reads comes from the same moment in the game.
-In the example, the altitude and the speed are consistent with each other, which two separate calls
-cannot guarantee.
+:meth:`~krpc.Connection.run` runs a function once, and returns its value. The server runs the
+function in one game update, so every value it reads comes from the same moment in the game. A
+function that :ref:`waits <server-side-functions-waits>` spans several updates. In the example, the
+altitude and the speed are consistent with each other, which two separate calls cannot guarantee.
 
 A function takes arguments through its parameters. The following compiles a function ahead of its
 first run, then passes it an argument:
@@ -409,8 +409,9 @@ Client API Reference
 
    .. method:: run(func: KRPC.Expression, ...): any
 
-      Runs a server side function within a single physics tick, and returns its value. The
-      arguments are passed to the function's parameters, with ``nil`` or :data:`Types.none
+      Runs a server side function in one game update, and returns its value. A function that waits
+      spans several updates. The arguments are passed to the function's parameters, with ``nil`` or
+      :data:`Types.none
       <krpc.Types.none>` for a null. Returns ``nil`` for a function with no value, and for a null
       value.
 

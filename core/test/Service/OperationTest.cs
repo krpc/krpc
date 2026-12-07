@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using KRPC.Server;
 using KRPC.Service;
 using KRPC.Service.Messages;
 using KRPC.Utils;
@@ -356,6 +357,29 @@ namespace KRPC.Test.Service
             Assert.IsNotNull (result);
             Assert.IsFalse (result.HasError);
             Assert.AreEqual ("foo", result.Value);
+        }
+
+        [Test]
+        public void ADisposedOperationCleansUpInTheContextOfItsCall ()
+        {
+            var client = new Mock<IClient> ().Object;
+            IClient cleanedUpBy = null;
+            var operation = Operation.Of (NextWithCleanUp (() => cleanedUpBy = CallContext.Client));
+            CallContext.Set (client);
+            Assert.IsFalse (operation.Run ());
+            CallContext.Clear ();
+            operation.Dispose ();
+            Assert.AreSame (client, cleanedUpBy);
+            Assert.IsNull (CallContext.Client);
+        }
+
+        static IEnumerable<Step> NextWithCleanUp (Action cleanUp)
+        {
+            try {
+                yield return Step.Next;
+            } finally {
+                cleanUp ();
+            }
         }
     }
 }

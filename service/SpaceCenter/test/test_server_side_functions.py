@@ -1,5 +1,6 @@
 import unittest
 
+import krpc
 import krpc.error
 from krpctools.game.geometry import norm
 from krpctools.game.ksp import TestCase
@@ -24,9 +25,9 @@ class TestServerSideFunctions(TestCase):
     """Server side functions against a live game, where the calls a function embeds
     reach the real SpaceCenter service. The unit tests in core/test cover the expression
     algebra against mock procedures. These tests cover a function reading the vessel and
-    its parts, changing them, and calling an operation, which is refused. They also
-    cover state kept across stream updates, a handler catching a service exception, and
-    the unnamed error of a procedure unavailable in the game scene.
+    its parts, changing them, and waiting for an operation. They also cover state kept
+    across stream updates, a handler catching a service exception, and the unnamed error
+    of a procedure unavailable in the game scene.
     """
 
     @classmethod
@@ -203,14 +204,77 @@ class TestServerSideFunctions(TestCase):
 
         self.assertEqual(-1.0, self.conn.run(caught_by_a_catch_all))
 
-    def test_an_operation_is_refused(self):
+    def test_a_function_waits_for_an_operation(self):
         sc = self.sc
         target = sc.ut + 60
-        with self.assertRaises(RuntimeError) as caught:
-            self.conn.run(lambda: sc.warp_to(target))
-        self.assertIn("is an operation", str(caught.exception))
-        # The function is refused when it is built, so the warp never starts
+
+        def warp_then_read_the_time() -> float:
+            sc.warp_to(target)
+            return sc.ut
+
+        self.assertAlmostEqual(target, self.conn.run(warp_then_read_the_time), delta=2)
         self.assertEqual(sc.WarpMode.none, sc.warp_mode)
+
+    def test_a_function_waits_until_a_condition_holds(self):
+        sc = self.sc
+
+        def wait_one_second() -> float:
+            target = sc.ut + 1
+            krpc.wait_until(lambda: sc.ut > target, timeout_ticks=500)
+            return sc.ut - target
+
+        self.assertAlmostEqual(0, self.conn.run(wait_one_second), delta=0.2)
+
+    def test_a_function_waits_inside_a_try_statement(self):
+        sc = self.sc
+        target = sc.ut + 30
+
+        def warp_then_time_out() -> str:
+            message: str = ""
+            try:
+                sc.warp_to(target)
+                krpc.wait_until(lambda: False, timeout_ticks=5)
+            except Exception as error:
+                krpc.wait_ticks(1)
+                message = error  # pyright: ignore[reportAssignmentType]
+            finally:
+                message = message + " at " + str(round(sc.ut - target))
+            return message
+
+        self.assertEqual(
+            "Timed out after 5 ticks waiting for the condition at 0",
+            self.conn.run(warp_then_time_out),
+        )
+
+    def test_a_function_stream_waits_for_the_game(self):
+        sc = self.sc
+
+        def one_second_later() -> float:
+            start = sc.ut
+            krpc.wait_until(lambda: sc.ut > start + 1)
+            return sc.ut - start
+
+        with self.conn.add_stream(one_second_later) as stream:
+            for _ in range(3):
+                self.assertAlmostEqual(1, stream(), delta=0.2)
+                self.wait(1)
+
+    def test_an_event_waits_for_the_game(self):
+        sc = self.sc
+        target = sc.ut + 2
+
+        def later_than_target() -> bool:
+            krpc.wait_ticks(10)
+            return sc.ut > target
+
+        event = self.conn.add_event(later_than_target)
+        try:
+            with event.condition:
+                event.wait(timeout=30)
+                self.assertTrue(event.stream())
+            self.assertGreater(sc.ut, target)
+        finally:
+            event.remove()
 
 
 if __name__ == "__main__":
@@ -259,7 +323,8 @@ class TestServerSideFunctionsOverUnloadedObjects(TestCase):
         pod = self.sc.active_vessel
         part = pod.parts.root
         ended = []
-        with self.conn.add_stream(lambda: part.temperature) as stream:
+        # More than one call, as a stream of one call holds on an object that is not loaded
+        with self.conn.add_stream(lambda: part.temperature + 0.0) as stream:
             stream.add_end_callback(ended.append)
             self.assertGreater(stream(), 0)
             self.unload(pod)

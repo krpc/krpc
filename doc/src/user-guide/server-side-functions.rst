@@ -5,18 +5,19 @@
 Server Side Functions
 =====================
 
-A server side function is code that runs inside the game, on the server. It has three main
+A server side function is code that runs inside the game, on the server, in one game update. A
+function that :ref:`waits <server-side-functions-waits>` spans several updates. It has three main
 uses:
 
 * **Custom events** wait for a condition to become true. The server checks the condition every
   physics tick, and sends your program a message when it fires. Polling from your program adds
   a round trip to every check, and can miss a condition that holds for only a few ticks.
 * **Function streams** stream the result of a computation over several RPC values. The server
-  reads every value in the same physics tick, so the values are consistent. It sends the result
+  reads every value in the same game update, so the values are consistent. It sends the result
   to your program when the result changes.
-* **Run-once functions** run a sequence of calls and computation in a single physics tick, from
-  a single RPC. They can set properties and trigger actions. The same calls made from your
-  program take a round trip each, and the game advances between them.
+* **Run-once functions** run a sequence of calls and computation from a single RPC, in one game
+  update. They can set properties and trigger actions. The same calls made from your program take
+  a round trip each, and the game advances between them.
 
 This guide is in two parts. :ref:`Using Server Side Functions <server-side-functions-compiled>`
 covers functions written in your own language and compiled by the client, and is all most users
@@ -385,7 +386,8 @@ Side Effects and Run-Once Functions
 
 A compiled function can also change the game. It can assign to the properties of remote objects and
 services, and call methods for their effects. Pass such a function to ``Run``, which evaluates it
-once, with every step in the same physics tick:
+once, in one game update. A function that :ref:`waits <server-side-functions-waits>` spans
+several updates:
 
 .. tabs::
 
@@ -415,11 +417,6 @@ once, with every step in the same physics tick:
 
    An event or stream runs its function on every stream update, effects included. See
    :ref:`server-side-functions-control-loops`.
-
-.. note::
-
-   A function cannot call a procedure that runs over several ticks, such as
-   ``SpaceCenter.WarpTo``. Building the function fails.
 
 .. _server-side-functions-arguments:
 
@@ -542,6 +539,61 @@ throttles back as the vertical speed nears 100 m/s:
 The stream's value is the client's null value. The server sends it once, after the first run, so
 a callback is called once. An error from the function ends the stream and stops the loop. Set the
 stream's rate to run the function less often.
+
+.. _server-side-functions-waits:
+
+Waiting on the Server
+^^^^^^^^^^^^^^^^^^^^^
+
+A function can wait for the game, and carry on in a later physics tick. This one waits for the
+vessel to climb past 1000 m, then for one more second of game time:
+
+.. tabs::
+
+   .. group-tab:: Python
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitForAltitude.py
+         :language: python
+         :start-after: [docs]
+         :end-before: [/docs]
+
+   .. group-tab:: C#
+
+      A C# lambda is a single expression, so this one only waits for the altitude, with a
+      timeout:
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitForAltitude.cs
+         :language: csharp
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: JavaScript
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitForAltitude.js
+         :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+
+A wait until a condition checks the condition at once, so a condition that already holds
+carries on in the same tick. An optional second argument is a timeout in ticks, after which the
+function fails. A timeout of 0 waits for as long as it takes. A wait for a number of ticks
+counts physics ticks, 50 per second of game time outside time warp.
+
+The other clients build the waits with the :ref:`expression API <server-side-functions-api>`,
+through :meth:`Expression.wait_until` and :meth:`Expression.wait_ticks`.
+
+Some procedures also run over several ticks, such as ``SpaceCenter.WarpTo``,
+``SpaceCenter.LaunchVessel`` and the delta-v of a stage. A function waits for each one it calls.
+Its locals keep their values across a wait, so a value read before the wait can be stale after
+it.
+
+An event or stream runs its function again once a run ends, and keeps its last value during a
+run.
+
+A function cannot wait inside a nested function passed as a value, such as one given to a
+collection operation or a comprehension. It also cannot wait inside a ``finally`` block, or in
+the initial value of a state variable.
 
 .. _server-side-functions-exceptions:
 
@@ -794,18 +846,14 @@ way through a load. To keep one running, catch the exception in the function:
 
 The handler gives ``False``, so the event does not fire while the vessel loads.
 
-**Procedures that run over several ticks.** Some procedures resume on a later tick, such as
-``SpaceCenter.WarpTo``, ``SpaceCenter.LaunchVessel`` and the delta-v of a stage. A function that
-calls one fails when it is built, before any of it runs.
+**Loops run to completion.** A ``while`` loop that does not wait runs to its end within a single
+tick, before the game continues. A loop that never ends freezes the game for good. The only way
+out is to force quit the game, which loses any progress since the last save. No compiler check
+can catch such a loop, so bound every loop by a value that is certain to change.
 
-.. note::
-
-   A future release is planned to support these procedures in server side functions.
-
-**Loops run to completion.** A ``while`` loop runs to its end within a single tick, before the
-game continues. A loop that never ends freezes the game for good. The only way out is to force
-quit the game, which loses any progress since the last save. No compiler check can catch such a
-loop, so bound every loop by a value that is certain to change.
+A loop that :ref:`waits <server-side-functions-waits>` lets the game continue at each wait. Give a
+loop that polls with a wait until a condition a one tick wait in each pass as well, as the
+condition can hold at once.
 
 .. note::
 
@@ -881,16 +929,17 @@ You use a tree in one of three ways:
   each stream update, and triggers the event when it returns true.
 * A stream, from a function whose value can be sent to a client, such as a number, a string, a
   collection or an object. The value is recomputed on each stream update.
-* A run, which evaluates a function once, within a single physics tick, and returns its value.
-  Useful for a function with side effects.
+* A run, which evaluates a function once and returns its value. Useful for a function with side
+  effects.
 
 Two rules hold for every server side function:
 
 * **Embedded remote procedure calls are re-invoked on every evaluation.** Constants, and the
   values your program supplies when building the function, are fixed when the function is
   created.
-* **The whole function is evaluated within a single physics tick.** A function that reads the
-  fuel level of every engine reads them all in the same tick.
+* **A function is evaluated in one game update.** A function that reads the fuel level of every
+  engine reads them all in the same update. A function that
+  :ref:`waits <server-side-functions-waits>` spans several updates.
 
 Expression Objects
 ^^^^^^^^^^^^^^^^^^
@@ -1307,7 +1356,64 @@ statements and declares local variables, and its value is the value of its last 
 
 The other statements, such as assignments, if statements, loops and early returns, each have a
 factory method. A call to a procedure without a return value is a statement, run for its
-effects.
+effects. :meth:`Expression.wait_ticks` and :meth:`Expression.wait_until` are statements that
+:ref:`wait on the server <server-side-functions-waits>`. This function waits until the vessel
+climbs past 1000 m, then reads its altitude:
+
+.. tabs::
+
+   .. group-tab:: Python
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitStatement.py
+         :language: python
+         :start-after: [docs]
+         :end-before: [/docs]
+
+   .. group-tab:: C#
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitStatement.cs
+         :language: csharp
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: C++
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitStatement.cpp
+         :language: cpp
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: C
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitStatement.c
+         :language: c
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Java
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitStatement.java
+         :language: java
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Lua
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitStatement.lua
+         :language: lua
+         :start-after: [docs]
+         :end-before: [/docs]
+
+   .. group-tab:: JavaScript
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitStatement.js
+         :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
 
 Match and Switch Statements
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^

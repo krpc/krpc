@@ -189,6 +189,8 @@
     <Compile Include="Service\ErrorCategory.cs" />
     <Compile Include="Service\Event.cs" />
     <Compile Include="Service\EventStream.cs" />
+    <Compile Include="Service\FunctionCondition.cs" />
+    <Compile Include="Service\FunctionRun.cs" />
     <Compile Include="Service\FunctionStream.cs" />
     <Compile Include="Service\GameScene.cs" />
     <Compile Include="Service\GameState.cs" />
@@ -206,6 +208,7 @@
     <Compile Include="Service\KRPC\Expression.Strings.cs" />
     <Compile Include="Service\KRPC\Expression.Types.cs" />
     <Compile Include="Service\KRPC\Expression.Values.cs" />
+    <Compile Include="Service\KRPC\Expression.Waits.cs" />
     <Compile Include="Service\KRPC\ExpressionTreePrinter.cs" />
     <Compile Include="Service\KRPC\GameScene.cs" />
     <Compile Include="Service\KRPC\IndexOutOfRangeException.cs" />

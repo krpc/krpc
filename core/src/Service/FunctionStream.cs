@@ -8,7 +8,7 @@ namespace KRPC.Service
     /// </summary>
     sealed class FunctionStream : Stream
     {
-        readonly global::KRPC.Service.KRPC.Expression function;
+        readonly FunctionRun run;
         readonly TypeSpec spec;
         readonly bool hasValue;
 
@@ -22,7 +22,7 @@ namespace KRPC.Service
             spec = function.FunctionSpec;
             function.Check ();
             function.Compile ();
-            this.function = function;
+            run = new FunctionRun (function);
         }
 
         public override void UpdateInternal ()
@@ -30,7 +30,9 @@ namespace KRPC.Service
             var result = StreamResult.Result;
             object value;
             try {
-                value = function.Evaluate ();
+                // A run that waits leaves the result unchanged until it ends
+                if (!run.Advance (out value))
+                    return;
             } catch (System.Exception e) {
                 SetError (e);
                 return;
@@ -55,6 +57,15 @@ namespace KRPC.Service
             result.Value = value;
             result.EncodedValue = encoded;
             Changed = true;
+        }
+
+        protected override bool Running {
+            get { return run.Running; }
+        }
+
+        public override void Removed ()
+        {
+            run.Dispose ();
         }
     }
 }

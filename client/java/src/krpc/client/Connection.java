@@ -823,7 +823,8 @@ public class Connection implements AutoCloseable {
   }
 
   /**
-   * Run a server side function within a single physics tick, and return its value.
+   * Run a server side function in one game update, and return its value. A function that
+   * waits spans several updates.
    * The value is decoded at the type the server reports for the function, and is
    * null for a function with no value. The arguments are passed to the function's
    * parameters, and are encoded at the types the server reports for them, with a number

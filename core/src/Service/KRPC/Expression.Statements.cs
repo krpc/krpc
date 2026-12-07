@@ -108,6 +108,9 @@ namespace KRPC.Service.KRPC
                     "The initial value of a state variable cannot be a lazily evaluated " +
                     "collection. Use ToList or ToSet to convert it.");
             initialValue.Check ();
+            if (initialValue.Waits)
+                throw new InvalidOperationException (
+                    "A function that waits for an operation cannot be the initial value of a state variable");
             var box = (IStateBox)Activator.CreateInstance (
                 typeof (StateBox<>).MakeGenericType (initialValue.Type),
                 name, initialValue.Evaluate ());

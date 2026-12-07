@@ -236,11 +236,12 @@ read what the loop did. See :ref:`when the control loop runs <autopilot-update-m
 Server Side Functions
 ---------------------
 
-A :ref:`server side function <server-side-functions>` runs on the server, within a single
-tick. One function reads the state, computes the control and writes it, all in that tick.
-Python and JavaScript compile the function from code. A C# lambda cannot assign to a property,
-so C# compiles the computation and builds the assignment with the :ref:`expression API
-<server-side-functions-api>`. The other clients build the whole function with it:
+A :ref:`server side function <server-side-functions>` runs on the server, in one game update. One
+function reads the state, computes the control and writes it, all in that update. A function that
+:ref:`waits <server-side-functions-waits>` spans several updates. Python and JavaScript compile the
+function from code. A C# lambda cannot assign to a property, so C# compiles the computation and
+builds the assignment with the :ref:`expression API <server-side-functions-api>`. The other clients
+build the whole function with it:
 
 .. tabs::
 

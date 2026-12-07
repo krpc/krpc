@@ -382,14 +382,15 @@ class Connection:
         *args: object,
         **kwargs: object,
     ) -> Any:
-        """Run a function on the server, within a single physics tick, and
-        return the value it produces. The value is None when the function has
-        no result or its result is null. The function may be given as a
-        KRPC.Expression object, or as a Python function or lambda, which is
-        compiled using compile on every call. The arguments are passed to the
-        function's parameters. A function built with the expression API takes
-        positional arguments only. Raises TypeError for a value that is not a
-        function, and for an argument its parameter cannot take."""
+        """Run a function on the server, in one game update, and return the
+        value it produces. A function that waits spans several updates. The
+        value is None when the function has no result or its result is null.
+        The function may be given as a KRPC.Expression object, or as a Python
+        function or lambda, which is compiled using compile on every call. The
+        arguments are passed to the function's parameters. A function built
+        with the expression API takes positional arguments only. Raises
+        TypeError for a value that is not a function, and for an argument its
+        parameter cannot take."""
         self._check_function(function)
         function, return_type, parameters = self._function_and_type(function)
         if parameters is not None:

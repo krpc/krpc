@@ -328,15 +328,16 @@ Running a Function
 ^^^^^^^^^^^^^^^^^^
 
 :meth:`~krpc.Connection.run` runs a function once, and returns its value. The server runs the
-whole function within one physics tick, so every value it reads comes from the same moment in the
-game. In the example, the altitude and the speed are consistent with each other, which two
-separate calls cannot guarantee.
+function in one game update, so every value it reads comes from the same moment in the game. A
+function that :ref:`waits <server-side-functions-waits>` spans several updates. In the example, the
+altitude and the speed are consistent with each other, which two separate calls cannot guarantee.
 
 Streaming a Function
 ^^^^^^^^^^^^^^^^^^^^
 
-Pass a function to :meth:`~krpc.Connection.add_stream` to stream its value. The server
-evaluates the function on each update, within one physics tick. The following streams the
+Pass a function to :meth:`~krpc.Connection.add_stream` to stream its value. The server evaluates the
+function once per game update. A function that :ref:`waits <server-side-functions-waits>` spans
+several updates, and the stream keeps its last value during a run. The following streams the
 vessel's altitude in kilometers:
 
 .. literalinclude:: /scripts/python/CompiledFunctionStream.py
@@ -556,6 +557,9 @@ Builtin Functions and Methods
 * ``print`` writes a line to the game's log with :meth:`StdLib.print`. An argument computed on the
   server is a string, a number or a bool. A constant argument is formatted on the client, as
   ``str()`` formats it. ``sep`` is a constant.
+* ``krpc.wait_ticks`` and ``krpc.wait_until`` :ref:`wait on the server
+  <server-side-functions-waits>`. The condition of ``wait_until`` is a lambda, and its optional
+  ``timeout_ticks`` a timeout in ticks.
 
 Statements
 ^^^^^^^^^^
@@ -958,11 +962,12 @@ Client API Reference
 
    .. method:: run(function, *args, **kwargs)
 
-      Runs a function on the server, within a single physics tick, and returns the value it
-      produces. The value is ``None`` when the function has no result or its result is null.
-      The function is a ``KRPC.Expression`` object, or a Python function or lambda, which is
-      compiled with :meth:`compile` on every call. The arguments are passed to the function's
-      parameters. A function built with the expression API takes positional arguments only.
+      Runs a function on the server, in one game update, and returns the value it produces. A
+      function that waits spans several updates. The value is ``None`` when the function has no
+      result or its result is null. The function is a ``KRPC.Expression`` object, or a Python
+      function or lambda, which is compiled with :meth:`compile` on every call. The arguments are
+      passed to the function's parameters. A function built with the expression API takes positional
+      arguments only.
 
       Raises ``TypeError`` for a value that is not a function, and for an argument its parameter
       cannot take, naming the argument's position.

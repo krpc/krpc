@@ -1644,7 +1644,7 @@ namespace KRPC.Test.Service.KRPC
                 new List<Expression> { x }, Expression.GreaterThan (x, Expression.ConstantInt (0)));
             var condition = global::KRPC.Service.KRPC.KRPC.EventCondition (Expression.Invoke (
                 function, new Dictionary<string, Expression> { { "x", Expression.ConstantInt (1) } }));
-            Assert.IsTrue (condition ());
+            Assert.IsTrue (condition.Check ());
         }
 
         [Test]

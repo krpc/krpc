@@ -83,6 +83,28 @@ namespace KRPC.Service
         internal bool HasValue { get; private set; }
 
         /// <summary>
+        /// The operation the named procedure returned. Throws an exception if it is null.
+        /// </summary>
+        internal static Operation CheckStarted (Operation operation, string procedure)
+        {
+            if (operation == null)
+                throw new RPCException (procedure + " returned a null operation");
+            return operation;
+        }
+
+        /// <summary>
+        /// Throws an exception if the completed operation of the named procedure returned a
+        /// value where it has no return type, or none where it has one.
+        /// </summary>
+        internal void CheckReturned (string procedure, bool hasReturnType)
+        {
+            if (hasReturnType && !HasValue)
+                throw new RPCException (procedure + " completed without returning a value");
+            if (!hasReturnType && HasValue)
+                throw new RPCException (procedure + " returned a value, but has no return type");
+        }
+
+        /// <summary>
         /// Count a tick toward a limit. A paused update does not count. Returns whether the
         /// limit is reached.
         /// </summary>
@@ -215,18 +237,23 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Dispose the steps, running their pending <c>finally</c> blocks. A failure there is
-        /// logged, as no call is left to report it to.
+        /// Dispose the steps, running their pending <c>finally</c> blocks in the context of
+        /// the call. A failure there is logged, as no call is left to report it to.
         /// </summary>
         public void Dispose ()
         {
             if (disposed)
                 return;
             disposed = true;
+            var outerClient = CallContext.Client;
+            var outerVerboseErrors = CallContext.VerboseErrors;
+            CallContext.Set (client, verboseErrors);
             try {
                 steps.Dispose ();
             } catch (Exception e) {
                 Logger.WriteLine ("Failed to clean up an operation: " + e, Logger.Severity.Error);
+            } finally {
+                CallContext.Set (outerClient, outerVerboseErrors);
             }
         }
     }
