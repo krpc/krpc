@@ -259,7 +259,8 @@ class TestServerSideFunctionsOverUnloadedObjects(TestCase):
         pod = self.sc.active_vessel
         part = pod.parts.root
         ended = []
-        with self.conn.add_stream(lambda: part.temperature) as stream:
+        # More than one call, as a stream of one call holds on an object that is not loaded
+        with self.conn.add_stream(lambda: part.temperature + 0.0) as stream:
             stream.add_end_callback(ended.append)
             self.assertGreater(stream(), 0)
             self.unload(pod)
