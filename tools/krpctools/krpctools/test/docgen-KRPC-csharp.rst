@@ -79,6 +79,7 @@
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -104,6 +105,7 @@
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

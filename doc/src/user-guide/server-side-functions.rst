@@ -584,7 +584,8 @@ The other clients build the waits with the :ref:`expression API <server-side-fun
 through :meth:`Expression.wait_until` and :meth:`Expression.wait_ticks`.
 
 Some procedures also run over several ticks, such as ``SpaceCenter.WarpTo``,
-``SpaceCenter.LaunchVessel`` and the delta-v of a stage. A function waits for each one it calls.
+``SpaceCenter.LaunchVessel`` and the delta-v of a stage. The API reference marks each one as
+Multi-Tick. A function waits for each one it calls.
 Its locals keep their values across a wait, so a value read before the wait can be stale after
 it.
 

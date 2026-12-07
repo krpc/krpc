@@ -64,6 +64,8 @@
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: string BoolToString(bool value)
 
 
@@ -991,6 +993,14 @@
 
       :Game Scenes: All
 
+   .. property:: int SetterOperationProperty { get; set; }
+
+      A property whose setter is an operation.
+
+      :Game Scenes: All
+
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
    .. function:: int SparseEnumToInt(SparseEnum x)
 
 
@@ -1203,6 +1213,8 @@
 
 
       :Game Scenes: All
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: int ThrowCustomExceptionLater()
 

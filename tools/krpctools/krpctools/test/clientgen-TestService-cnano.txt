@@ -3256,6 +3256,42 @@ static inline krpc_error_t krpc_TestService_set_ObjectProperty_call(krpc_schema_
 static inline krpc_error_t krpc_TestService_set_ObjectProperty_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
+ * A property whose setter is an operation.
+ */
+static inline krpc_error_t krpc_TestService_SetterOperationProperty(krpc_connection_t connection, int32_t * returnValue);
+
+/**
+ * Fills in the call krpc_TestService_SetterOperationProperty() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_SetterOperationProperty_call(krpc_schema_ProcedureCall * procedureCall);
+
+/**
+ * Fills in the call template of krpc_TestService_SetterOperationProperty(), which names the procedure and carries no
+ * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_SetterOperationProperty_call_template(krpc_schema_ProcedureCall * procedureCall);
+
+/**
+ * A property whose setter is an operation.
+ */
+static inline krpc_error_t krpc_TestService_set_SetterOperationProperty(krpc_connection_t connection, int32_t value);
+
+/**
+ * Fills in the call krpc_TestService_set_SetterOperationProperty() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_set_SetterOperationProperty_call(krpc_schema_ProcedureCall * procedureCall, int32_t value);
+
+/**
+ * Fills in the call template of krpc_TestService_set_SetterOperationProperty(), which names the procedure and carries no
+ * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_set_SetterOperationProperty_call_template(krpc_schema_ProcedureCall * procedureCall);
+
+/**
  * Property documentation string.
  */
 static inline krpc_error_t krpc_TestService_StringProperty(krpc_connection_t connection, char * * returnValue);
@@ -11899,6 +11935,54 @@ static inline krpc_error_t krpc_TestService_set_ObjectProperty_call(krpc_schema_
 
 static inline krpc_error_t krpc_TestService_set_ObjectProperty_call_template(krpc_schema_ProcedureCall * procedureCall) {
   return krpc_procedure_call(procedureCall, 857051661, 3544227012, 0);
+}
+
+static inline krpc_error_t krpc_TestService_SetterOperationProperty(krpc_connection_t connection, int32_t * returnValue) {
+  krpc_call_t _call;
+  KRPC_CHECK(krpc_call(&_call, 857051661, 3205949415, 0, NULL));
+  krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
+  KRPC_CHECK(krpc_init_result(&_result));
+  KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  if (returnValue) {
+    if (_result.message.is_null)
+      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
+    pb_istream_t _stream;
+    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
+    KRPC_CHECK(krpc_decode_int32(&_stream, returnValue));
+  }
+  KRPC_CHECK(krpc_free_result(&_result));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_SetterOperationProperty_call(krpc_schema_ProcedureCall * procedureCall) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 3205949415, 0));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_SetterOperationProperty_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 3205949415, 0);
+}
+
+static inline krpc_error_t krpc_TestService_set_SetterOperationProperty(krpc_connection_t connection, int32_t value) {
+  krpc_call_t _call;
+  krpc_argument_t _arguments[1];
+  KRPC_CHECK(krpc_call(&_call, 857051661, 2136484189, 1, _arguments));
+  KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_int32, &value));
+  krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
+  KRPC_CHECK(krpc_init_result(&_result));
+  KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  KRPC_CHECK(krpc_free_result(&_result));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_set_SetterOperationProperty_call(krpc_schema_ProcedureCall * procedureCall, int32_t value) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 2136484189, 1));
+  KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_int32, &value));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_set_SetterOperationProperty_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 2136484189, 0);
 }
 
 static inline krpc_error_t krpc_TestService_StringProperty(krpc_connection_t connection, char * * returnValue) {

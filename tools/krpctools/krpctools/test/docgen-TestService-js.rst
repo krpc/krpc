@@ -78,6 +78,7 @@ Service documentation string.
    :type sum: ``number``
    :rtype: ``number``
    
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1241,6 +1242,19 @@ Service documentation string.
 
 
 
+.. function:: getSetterOperationProperty()
+              setSetterOperationProperty(value)
+
+   A property whose setter is an operation.
+
+   :Property: Can be read or written
+   :rtype: ``number``
+   
+   :Multi-Tick: Setting it may take more than one game update to complete.
+
+
+
+
 .. function:: sparseEnumToInt(x)
 
 
@@ -1505,6 +1519,7 @@ Service documentation string.
    :type yields: ``number``
    :rtype: ``number``
    
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

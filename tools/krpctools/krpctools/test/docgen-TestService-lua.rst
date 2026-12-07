@@ -47,6 +47,8 @@ Service documentation string.
 
    :param sum: Defaults to ``0``.
 
+   :Multi-Tick: May take more than one game update to complete.
+
 
 
 
@@ -862,6 +864,17 @@ Service documentation string.
 
 
 
+.. attribute:: setter_operation_property: number
+
+   A property whose setter is an operation.
+
+   :Attribute: Can be read or written
+
+   :Multi-Tick: Setting it may take more than one game update to complete.
+
+
+
+
 .. staticmethod:: sparse_enum_to_int(x: TestService.SparseEnum): number
 
 
@@ -1049,6 +1062,8 @@ Service documentation string.
 
    Throws a :class:`TestService.CustomException` after waiting the given number of updates.
 
+
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

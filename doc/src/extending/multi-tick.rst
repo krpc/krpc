@@ -17,6 +17,10 @@ then returns it:
 The method body runs in the call. The server then takes the iterator's steps, up to the first one
 that waits, in the same tick. Each step says when the iterator resumes.
 
+The service definitions mark the procedure ``multi_tick``, and the API reference shows it as
+Multi-Tick. An operation can complete in the update it starts in, so the mark means the call may
+take more than one update.
+
 Steps
 -----
 

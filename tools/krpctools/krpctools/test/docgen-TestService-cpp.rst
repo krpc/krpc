@@ -68,6 +68,7 @@
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: std::string bool_to_string(bool value)
 
@@ -1000,6 +1001,14 @@
 
    
 
+   .. function:: int32_t setter_operation_property()
+   .. function:: void set_setter_operation_property(int32_t value)
+
+      A property whose setter is an operation.
+
+   
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
    .. function:: int32_t sparse_enum_to_int(SparseEnum x)
 
 
@@ -1212,6 +1221,7 @@
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: int32_t throw_custom_exception_later()
 

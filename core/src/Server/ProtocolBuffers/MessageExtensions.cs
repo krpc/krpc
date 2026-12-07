@@ -101,6 +101,7 @@ namespace KRPC.Server.ProtocolBuffers
             result.Deprecated = procedure.Deprecated;
             result.DeprecatedReason = procedure.DeprecatedReason;
             result.Internal = procedure.Internal;
+            result.MultiTick = procedure.IsOperation;
             return result;
         }
 

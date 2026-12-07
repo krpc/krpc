@@ -76,6 +76,7 @@
       advances, so a read, compute and write all happen in the state of one tick.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -99,6 +100,7 @@
       is currently being held.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

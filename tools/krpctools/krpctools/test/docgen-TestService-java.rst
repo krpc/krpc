@@ -48,6 +48,7 @@
       :param int n:
       :param int sum:
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: String boolToString(boolean value)
 
@@ -738,6 +739,15 @@
 
    
 
+   .. method:: int getSetterOperationProperty()
+
+   .. method:: void setSetterOperationProperty(int value)
+
+      A property whose setter is an operation.
+
+   
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
    .. method:: int sparseEnumToInt(SparseEnum x)
 
 
@@ -899,6 +909,7 @@
 
       :param int yields:
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: int throwCustomExceptionLater()
 

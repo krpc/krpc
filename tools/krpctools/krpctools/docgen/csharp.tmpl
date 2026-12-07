@@ -56,6 +56,9 @@
 {% endif %}
 {% if x.game_scenes != None %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 {% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
@@ -77,6 +80,9 @@
 {% endif %}
 {% if x.game_scenes != None %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 {% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
@@ -99,6 +105,9 @@
 {% endif %}
 {% if x.game_scenes != None %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 {% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
@@ -121,6 +130,9 @@
 {% endif %}
 {% if x.game_scenes != None %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 {% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}

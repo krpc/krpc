@@ -1094,6 +1094,17 @@ class TestService(metaclass=_DeclaredClass):
         raise _declaration("TestService", None)
 
     @_builtins.property
+    def setter_operation_property(self) -> _builtins.int:
+        """
+        A property whose setter is an operation.
+        """
+        raise _declaration("TestService", None)
+
+    @setter_operation_property.setter
+    def setter_operation_property(self, value: _builtins.int) -> None:
+        raise _declaration("TestService", None)
+
+    @_builtins.property
     def string_property(self) -> _builtins.str:
         """
         Property documentation string.

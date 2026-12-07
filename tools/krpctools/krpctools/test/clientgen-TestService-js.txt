@@ -269,6 +269,10 @@ export interface Service extends RemoteService<"TestService"> {
   getObjectProperty(): Promise<TestClass | null>;
   /** A property holding an object. */
   setObjectProperty(value: TestClass | null): Promise<void>;
+  /** A property whose setter is an operation. */
+  getSetterOperationProperty(): Promise<number>;
+  /** A property whose setter is an operation. */
+  setSetterOperationProperty(value: number): Promise<void>;
   /** Property documentation string. */
   getStringProperty(): Promise<string>;
   /** Property documentation string. */
@@ -1266,6 +1270,8 @@ export declare namespace Server {
      * @returns The object, or `null`.
      */
     objectProperty: TestClass | null;
+    /** A property whose setter is an operation. */
+    setterOperationProperty: number;
     /** Property documentation string. */
     stringProperty: string;
     set stringPropertyPrivateGet(value: string);

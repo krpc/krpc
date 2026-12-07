@@ -656,6 +656,16 @@ class TestService : public ::krpc::RemoteService {
   void set_object_property(::std::optional<::krpc::services::TestService::TestClass> value);
 
   /**
+   * A property whose setter is an operation.
+   */
+  ::std::int32_t setter_operation_property();
+
+  /**
+   * A property whose setter is an operation.
+   */
+  void set_setter_operation_property(::std::int32_t value);
+
+  /**
    * Property documentation string.
    */
   ::std::string string_property();
@@ -931,6 +941,10 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Call<void> set_object_property_call(::std::optional<::krpc::services::TestService::TestClass> value);
 
+  ::krpc::Call<::std::int32_t> setter_operation_property_call();
+
+  ::krpc::Call<void> set_setter_operation_property_call(::std::int32_t value);
+
   ::krpc::Call<::std::string> string_property_call();
 
   ::krpc::Call<void> set_string_property_call(::std::string value);
@@ -1200,6 +1214,10 @@ class TestService : public ::krpc::RemoteService {
   static ::krpc::schema::ProcedureCall object_property_call_template();
 
   static ::krpc::schema::ProcedureCall set_object_property_call_template();
+
+  static ::krpc::schema::ProcedureCall setter_operation_property_call_template();
+
+  static ::krpc::schema::ProcedureCall set_setter_operation_property_call_template();
 
   static ::krpc::schema::ProcedureCall string_property_call_template();
 
@@ -4375,6 +4393,20 @@ inline void TestService::set_object_property(::std::optional<::krpc::services::T
   this->_connection.invoke("TestService", "set_ObjectProperty", _args, ::krpc::Connection::Returns::value);
 }
 
+inline ::std::int32_t TestService::setter_operation_property() {
+  auto _data = this->_connection.invoke("TestService", "get_SetterOperationProperty", {}, ::krpc::Connection::Returns::value);
+  ::std::int32_t _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline void TestService::set_setter_operation_property(::std::int32_t value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  this->_connection.invoke("TestService", "set_SetterOperationProperty", _args, ::krpc::Connection::Returns::value);
+}
+
 inline ::std::string TestService::string_property() {
   auto _data = this->_connection.invoke("TestService", "get_StringProperty", {}, ::krpc::Connection::Returns::value);
   ::std::string _result{};
@@ -5282,6 +5314,17 @@ inline ::krpc::Call<void> TestService::set_object_property_call(::std::optional<
   return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("TestService", "set_ObjectProperty", _args));
 }
 
+inline ::krpc::Call<::std::int32_t> TestService::setter_operation_property_call() {
+  return ::krpc::Call<::std::int32_t>(this->_connection, ::krpc::Connection::build_call("TestService", "get_SetterOperationProperty"));
+}
+
+inline ::krpc::Call<void> TestService::set_setter_operation_property_call(::std::int32_t value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("TestService", "set_SetterOperationProperty", _args));
+}
+
 inline ::krpc::Call<::std::string> TestService::string_property_call() {
   return ::krpc::Call<::std::string>(this->_connection, ::krpc::Connection::build_call("TestService", "get_StringProperty"));
 }
@@ -5826,6 +5869,14 @@ inline ::krpc::schema::ProcedureCall TestService::object_property_call_template(
 
 inline ::krpc::schema::ProcedureCall TestService::set_object_property_call_template() {
   return ::krpc::Connection::build_call("TestService", "set_ObjectProperty");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::setter_operation_property_call_template() {
+  return ::krpc::Connection::build_call("TestService", "get_SetterOperationProperty");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::set_setter_operation_property_call_template() {
+  return ::krpc::Connection::build_call("TestService", "set_SetterOperationProperty");
 }
 
 inline ::krpc::schema::ProcedureCall TestService::string_property_call_template() {

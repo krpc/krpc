@@ -233,6 +233,8 @@ namespace KRPC.Service.Scanner
             ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
             if (Internal)
                 result ["internal"] = true;
+            if (IsOperation)
+                result ["multi_tick"] = true;
             return result;
         }
     }
