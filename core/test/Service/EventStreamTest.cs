@@ -221,25 +221,5 @@ namespace KRPC.Test.Service
                 "The function evaluated to null, which an event does not allow",
                 stream.Result.Error.Description);
         }
-
-        [Test]
-        public void YieldingProcedureIsReported ()
-        {
-            var mock = new Mock<ITestService> (MockBehavior.Strict);
-            mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
-                .Returns ((int n, int sum) => {
-                    throw new YieldException<Func<int>> (() => 0);
-                });
-            TestService.Service = mock.Object;
-            var call = new ProcedureCall ("TestService", "BlockingProcedureReturns");
-            call.Arguments.Add (new Argument (0, 1));
-            var stream = new EventStream (global::KRPC.Service.KRPC.KRPC.EventCondition (
-                Expression.Equal (Expression.Call (call), Expression.ConstantInt (0))));
-            stream.UpdateInternal ();
-            Assert.IsTrue (stream.Changed);
-            Assert.IsTrue (stream.Result.HasError);
-            StringAssert.Contains ("paused execution", stream.Result.Error.Description);
-            Assert.IsNotNull (stream.Result.Error.StackTrace);
-        }
     }
 }

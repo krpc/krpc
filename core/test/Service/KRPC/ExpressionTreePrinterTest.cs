@@ -498,13 +498,10 @@ namespace KRPC.Test.Service.KRPC
         [Test]
         public void CatchAll ()
         {
-            // A pause is rethrown
             Check (
                 "Try<System.Void>\n" +
                 "  Block<System.Void>\n" +
                 "    Constant<System.Boolean> true\n" +
-                "  Catch<KRPC.Service.YieldException> yielded#0\n" +
-                "    Throw<System.Void>\n" +
                 "  Catch<System.Exception>\n" +
                 "    Block<System.Void>\n" +
                 "      Constant<System.Boolean> false\n",

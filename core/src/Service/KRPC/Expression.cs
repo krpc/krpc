@@ -152,15 +152,6 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// Reported when a procedure called by a function pauses execution to
-        /// resume on a later tick.
-        /// </summary>
-        const string YieldedMessage =
-            "A procedure called by the function paused execution, to resume on a " +
-            "later tick. A function is evaluated within a single tick, so a " +
-            "procedure that does this cannot be called from one.";
-
-        /// <summary>
         /// Reported when a function evaluates to null where its result cannot be null.
         /// </summary>
         internal const string NullResultMessage =
@@ -237,18 +228,13 @@ namespace KRPC.Service.KRPC
 
         /// <summary>
         /// Evaluate the expression with the given arguments, giving null for an expression
-        /// with no value. Throws an exception if a procedure it calls pauses execution, or if
-        /// it evaluates to null where its result cannot be null.
+        /// with no value. Throws an exception if it evaluates to null where its result cannot
+        /// be null.
         /// </summary>
         internal object Evaluate (object[] arguments = null)
         {
             Compile ();
-            object value;
-            try {
-                value = compiled (arguments ?? NoArguments);
-            } catch (YieldException) {
-                throw new InvalidOperationException (YieldedMessage);
-            }
+            var value = compiled (arguments ?? NoArguments);
             if (ReferenceEquals (value, null) && HasReturnType && !FunctionSpec.Nullable)
                 throw new NullReferenceException (NullResultMessage);
             return value;
@@ -938,6 +924,11 @@ namespace KRPC.Service.KRPC
                 throw new InvalidOperationException (
                     "A function cannot call " + procedure.FullyQualifiedName +
                     ", as it returns a protocol buffer message of type " + procedure.ReturnSpec.Type.Name);
+            // A function is evaluated within a single tick
+            if (procedure.IsOperation)
+                throw new InvalidOperationException (
+                    "A function cannot call " + procedure.FullyQualifiedName +
+                    ", as it is an operation, which runs over several ticks");
             return procedure;
         }
 

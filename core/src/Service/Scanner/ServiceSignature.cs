@@ -198,7 +198,7 @@ namespace KRPC.Service.Scanner
         {
             ValidationUtils.ValidateKRPCProperty (property);
             var getter = property.GetGetMethod ();
-            var setter = property.GetSetMethod ();
+            var setter = ValidationUtils.GetPropertySetter (property);
             var nullable = AttributeUtils.GetNullable (property);
             var nullablePaths = AttributeUtils.GetNullablePaths (property).ToList ();
             if (getter != null)
@@ -235,7 +235,7 @@ namespace KRPC.Service.Scanner
                 method, isSetter ? false : nullable,
                 isSetter ? new List<IList<Position>> () : nullablePaths, instanceType);
             if (isSetter)
-                handler.SetValueParameterNullability (nullable, nullablePaths);
+                handler.SetValueParameter (nullable, nullablePaths);
             return handler;
         }
 
@@ -355,7 +355,7 @@ namespace KRPC.Service.Scanner
             var cls = classType.Name;
             CheckClassExists (cls);
             var getter = property.GetGetMethod ();
-            var setter = property.GetSetMethod ();
+            var setter = ValidationUtils.GetPropertySetter (property);
             var nullable = AttributeUtils.GetNullable (property);
             var nullablePaths = AttributeUtils.GetNullablePaths (property).ToList ();
             if (getter != null)

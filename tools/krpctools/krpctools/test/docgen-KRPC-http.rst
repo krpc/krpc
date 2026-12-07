@@ -450,7 +450,7 @@ Passed and returned as an object with these fields:
 
 ``deferred_calls`` (uint32)
    The number of calls left for the next update, because the update ran out of time
-   or the call yielded.
+   or the call takes several ticks.
 
 
 ``streams`` (uint32)

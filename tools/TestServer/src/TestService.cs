@@ -755,11 +755,18 @@ namespace TestServer
         }
 
         [KRPCProcedure]
-        public static int BlockingProcedure (int n, int sum = 0)
+        public static Operation<int> BlockingProcedure (int n, int sum = 0)
         {
-            if (n == 0)
-                return sum;
-            throw new YieldException<Func<int>> (() => BlockingProcedure(n - 1, sum + n));
+            return Operation.Of<int> (Sum (n, sum));
+        }
+
+        static IEnumerable<Step> Sum (int n, int sum)
+        {
+            for (; n > 0; n--) {
+                sum += n;
+                yield return Step.Next;
+            }
+            yield return Step.Return (sum);
         }
 
         [KRPCProcedure]
@@ -1099,14 +1106,19 @@ namespace TestServer
         }
 
         /// <summary>
-        /// Throws a <see cref="CustomException"/> after yielding the given number of times.
+        /// Throws a <see cref="CustomException"/> after waiting the given number of updates.
         /// </summary>
         [KRPCProcedure]
-        public static int ThrowCustomExceptionAfterYielding (int yields)
+        public static Operation<int> ThrowCustomExceptionAfterYielding (int yields)
         {
-            if (yields == 0)
-                throw new CustomException ("A custom kRPC exception");
-            throw new YieldException<Func<int>> (() => ThrowCustomExceptionAfterYielding (yields - 1));
+            return Operation.Of<int> (ThrowAfter (yields));
+        }
+
+        static IEnumerable<Step> ThrowAfter (int updates)
+        {
+            for (; updates > 0; updates--)
+                yield return Step.Next;
+            throw new CustomException ("A custom kRPC exception");
         }
 
         static int customExceptionCount;

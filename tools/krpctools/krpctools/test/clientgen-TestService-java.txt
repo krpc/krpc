@@ -1385,7 +1385,7 @@ public class TestService extends krpc.client.RemoteService {
     }
 
     /**
-     * Throws a {@link TestService.CustomException} after yielding the given number of times.
+     * Throws a {@link TestService.CustomException} after waiting the given number of updates.
      */
     @java.lang.SuppressWarnings({ "unchecked" })
     @krpc.client.RPCInfo(service = "TestService", procedure = "ThrowCustomExceptionAfterYielding", types = _Types.class)

@@ -140,6 +140,7 @@ namespace KRPC
             }
             if (HoldsTick (client))
                 ReleaseTickHold ();
+            DisposeRequests (client);
             OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs (client));
         }
 

@@ -188,26 +188,6 @@ namespace KRPC.Test.Service
         }
 
         [Test]
-        public void YieldingProcedureIsReported ()
-        {
-            var mock = new Mock<ITestService> (MockBehavior.Strict);
-            mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
-                .Returns ((int n, int sum) => {
-                    throw new YieldException<Func<int>> (() => 0);
-                });
-            TestService.Service = mock.Object;
-            var expr = Expression.Call (BuildProcedureCall (
-                "BlockingProcedureReturns", new Argument (0, 1)));
-            var stream = new FunctionStream (expr);
-            stream.UpdateInternal ();
-            Assert.IsTrue (stream.Changed);
-            Assert.IsFalse (stream.Result.HasValue);
-            Assert.IsTrue (stream.Result.HasError);
-            StringAssert.Contains ("paused execution", stream.Result.Error.Description);
-            Assert.IsNotNull (stream.Result.Error.StackTrace);
-        }
-
-        [Test]
         public void LazyCollectionRejected ()
         {
             var list = Expression.CreateList (new List<Expression> {

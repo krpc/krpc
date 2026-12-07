@@ -194,26 +194,6 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
-        public void TryCatchAllDoesNotCatchAYield ()
-        {
-            // A procedure that pauses execution unwinds by throwing YieldException,
-            // which the catch-all lets through
-            var mock = new Mock<global::KRPC.Test.Service.ITestService> (MockBehavior.Strict);
-            mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
-                .Returns ((int n, int sum) => {
-                    throw new global::KRPC.Service.YieldException<System.Func<int>> (() => 0);
-                });
-            global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var expr = Expression.TryCatchAll (
-                Expression.Call (BuildProcedureCall (
-                    "BlockingProcedureReturns", new Argument (0, 1))),
-                null, Expression.ConstantString ("caught"));
-            var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => expr.Evaluate ());
-            StringAssert.Contains ("paused execution", exn.Message);
-        }
-
-        [Test]
         public void TryFinallyRunsTheFinalizer ()
         {
             var ran = Expression.Variable ("ran", Type.Bool ());

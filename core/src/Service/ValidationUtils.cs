@@ -135,6 +135,71 @@ namespace KRPC.Service
         }
 
         /// <summary>
+        /// The members a type declares, of any access, static or not.
+        /// </summary>
+        internal const BindingFlags DeclaredMembers = BindingFlags.Public | BindingFlags.NonPublic |
+            BindingFlags.Static | BindingFlags.Instance | BindingFlags.DeclaredOnly;
+
+        static readonly IDictionary<Type, ILookup<string, MethodInfo>> propertySetters =
+            new Dictionary<Type, ILookup<string, MethodInfo>> ();
+
+        /// <summary>
+        /// The methods of a type marked KRPCPropertySetter, by the name of their property.
+        /// </summary>
+        static ILookup<string, MethodInfo> PropertySetters (Type type)
+        {
+            return propertySetters.GetOrAdd (type, t => t.GetMethods (DeclaredMembers)
+                .Where (x => x.IsDefined (typeof(KRPCPropertySetterAttribute), false))
+                .ToLookup (x => Reflection.GetAttribute<KRPCPropertySetterAttribute> (x).Property));
+        }
+
+        /// <summary>
+        /// The type of a kRPC property's value: the property's type, or T for a property whose
+        /// getter is an operation of type <c>Operation&lt;T&gt;</c>.
+        /// </summary>
+        static Type PropertyValueType (PropertyInfo property)
+        {
+            var type = property.PropertyType;
+            return type.IsGenericType && type.GetGenericTypeDefinition () == typeof(Operation<>) ?
+                type.GetGenericArguments () [0] : type;
+        }
+
+        /// <summary>
+        /// The setter of a kRPC property: its set accessor, or the method marked
+        /// KRPCPropertySetter with its name, or null if it has neither. Throws if it has both,
+        /// or more than one such method, or the method does not take the property's value and
+        /// return an operation, or a property whose getter is an operation has a set accessor.
+        /// </summary>
+        public static MethodInfo GetPropertySetter (PropertyInfo property)
+        {
+            var accessor = property.GetSetMethod ();
+            var methods = PropertySetters (property.DeclaringType) [property.Name].ToList ();
+            var context = "KRPCProperty " + property.DeclaringType + "." + property.Name;
+            var valueType = PropertyValueType (property);
+            if (accessor != null && valueType != property.PropertyType)
+                throw new ServiceException (
+                    context + " has a getter that is an operation, and a set accessor; " +
+                    "its setter must be a KRPCPropertySetter");
+            if (methods.Count == 0)
+                return accessor;
+            if (methods.Count > 1)
+                throw new ServiceException (context + " has more than one KRPCPropertySetter");
+            if (accessor != null)
+                throw new ServiceException (context + " has a setter and a KRPCPropertySetter");
+            var method = methods [0];
+            var parameters = method.GetParameters ();
+            var isStatic = property.IsStatic ();
+            if (!method.IsPublic || method.IsStatic != isStatic || parameters.Length != 1 ||
+                parameters [0].ParameterType != valueType || method.ReturnType != typeof(Operation) ||
+                Reflection.HasAttribute<KRPCProcedureAttribute> (method) || Reflection.HasAttribute<KRPCMethodAttribute> (method))
+                throw new ServiceException (
+                    "KRPCPropertySetter " + method + " of " + context + " is not a setter; it must be public" +
+                    (isStatic ? " static" : " non-static") + ", take a " + valueType +
+                    ", return an Operation, and be no KRPCProcedure or KRPCMethod");
+            return method;
+        }
+
+        /// <summary>
         /// Check that ids are set only for the accessors a property has.
         /// </summary>
         static void ValidateAccessorIds (string context, uint getterId, uint setterId, bool hasGetter, bool hasSetter)
@@ -235,7 +300,7 @@ namespace KRPC.Service
             var declaringType = property.DeclaringType;
             if (declaringType == null || !Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
                 throw new ServiceException ("KRPCProperty " + property + " is not declared inside a KRPCService");
-            ValidatePropertyIds (property, property.GetGetMethod () != null, property.GetSetMethod () != null);
+            ValidatePropertyIds (property, property.GetGetMethod () != null, GetPropertySetter (property) != null);
         }
 
         /// <summary>
@@ -449,7 +514,7 @@ namespace KRPC.Service
             var declaringType = property.DeclaringType;
             if (declaringType == null || !declaringType.IsAssignableFrom (cls))
                 throw new ServiceException ("KRPCProperty " + property + " is not declared inside a KRPCClass");
-            ValidatePropertyIds (property, property.GetGetMethod () != null, property.GetSetMethod () != null);
+            ValidatePropertyIds (property, property.GetGetMethod () != null, GetPropertySetter (property) != null);
         }
 
         /// <summary>
@@ -490,7 +555,8 @@ namespace KRPC.Service
         /// 2. Must be named GetX or SetX, where X is a valid identifier
         /// 3. Must be a public static extension method of a kRPC class
         /// 4. A getter must take only the instance and return a value
-        /// 5. A setter must take the instance and the value to set, and return nothing
+        /// 5. A setter must take the instance and the value to set, and return nothing or an
+        ///    operation
         /// </summary>
         public static void ValidateKRPCExtensionProperty (MethodInfo method)
         {
@@ -502,8 +568,8 @@ namespace KRPC.Service
             ValidateIdentifier (TypeUtils.GetExtensionPropertyName (method));
             ValidateExtensionTarget (method);
             var numParameters = method.GetParameters ().Length;
-            if (isSetter && !(numParameters == 2 && method.ReturnType == typeof(void)))
-                throw new ServiceException ("KRPCProperty " + method + " is not a property setter; it must take the value to set and return nothing");
+            if (isSetter && !(numParameters == 2 && (method.ReturnType == typeof(void) || method.ReturnType == typeof(Operation))))
+                throw new ServiceException ("KRPCProperty " + method + " is not a property setter; it must take the value to set and return nothing or an Operation");
             if (!isSetter && !(numParameters == 1 && method.ReturnType != typeof(void)))
                 throw new ServiceException ("KRPCProperty " + method + " is not a property getter; it must take no arguments and return a value");
             ValidatePropertyIds (method, !isSetter, isSetter);

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using KRPC.Server;
 using KRPC.Service;
@@ -23,26 +24,33 @@ namespace KRPC
 
         /// <summary>
         /// Hold the game on the current tick for a client, so that the calls it makes next are
-        /// executed in this tick rather than in later ones. Yields to the next tick if this one
+        /// executed in this tick rather than in later ones. Waits for the next tick if this one
         /// has already been held and let go.
         /// </summary>
-        internal void HoldTick (IClient caller)
+        internal Operation HoldTick (IClient caller)
         {
             if (!executingRPCs)
                 throw new InvalidOperationException (
                     "The tick can only be held by a client making a call, " +
                     "not by a stream or an event");
-            var client = ConnectedClient (caller).Client;
-            // Renewing a hold would let a client hold the game for as long as it liked
-            if (TickHeld)
-                throw new InvalidOperationException (
-                    HoldsTick (caller)
-                    ? "This client is already holding the tick"
-                    : "Another client is holding the tick");
-            // One hold per tick. Holding a tick that has already been held and released would
-            // defer it a second time, so the call waits for the next tick
-            if (heldTick)
-                throw new YieldException<Action> (() => HoldTick (caller));
+            return Operation.Of (Hold (ConnectedClient (caller).Client));
+        }
+
+        IEnumerable<Step> Hold (IClient<IMessageStream> client)
+        {
+            while (true) {
+                // Renewing a hold would let a client hold the game for as long as it liked
+                if (TickHeld)
+                    throw new InvalidOperationException (
+                        HoldsTick (client)
+                        ? "This client is already holding the tick"
+                        : "Another client is holding the tick");
+                // One hold per tick. Holding a tick that has already been held and released
+                // would defer it a second time, so the call waits for the next tick
+                if (!heldTick)
+                    break;
+                yield return Step.Next;
+            }
             tickHoldClient = client;
             tickHoldDeadline = Stopwatch.GetTimestamp () +
                 StopwatchExtensions.MicrosecondsToTicks (Configuration.TickHoldTimeout);
@@ -64,13 +72,13 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Let the game move on from the current tick and hold the next one. The hold yields,
-        /// and its continuation runs at the start of the next update, before any polling.
+        /// Let the game move on from the current tick and hold the next one. The hold waits,
+        /// and resumes at the start of the next update, before any polling.
         /// </summary>
-        internal void NextTick (IClient caller)
+        internal Operation NextTick (IClient caller)
         {
             ReleaseTick (caller);
-            HoldTick (caller);
+            return HoldTick (caller);
         }
 
         /// <summary>
@@ -103,10 +111,10 @@ namespace KRPC
         }
 
         /// <summary>
-        /// End a client's hold on the tick because a call it made yielded. Only a later update
-        /// runs the call, and the hold stops a later update.
+        /// End a client's hold on the tick because a call it made waits. Only a later update
+        /// runs the call on, and the hold stops a later update.
         /// </summary>
-        void ReleaseTickToYield (IClient<IMessageStream> client)
+        void ReleaseTickToWait (IClient<IMessageStream> client)
         {
             if (!HoldsTick (client))
                 return;

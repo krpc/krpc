@@ -28,11 +28,23 @@ namespace KRPC.Test.Service
             return null;
         }
 
-        static ProcedureSignature Signature (string method, bool isInternal, string service = "KRPC")
+        public static Operation ReturnsAnOperation ()
+        {
+            return null;
+        }
+
+        public static Operation<IList<int>> ReturnsAnOperationOfAList ()
+        {
+            return null;
+        }
+
+        static ProcedureSignature Signature (
+            string method, bool isInternal = false, string service = "KRPC",
+            ProcedureKind kind = ProcedureKind.Method)
         {
             var handler = new ProcedureHandler (typeof(ProcedureSignatureTest).GetMethod (method), false);
             return new ProcedureSignature (
-                service, ProcedureKind.Method, null, method, 1, string.Empty, handler, GameScene.All, false, string.Empty,
+                service, kind, null, method, 1, string.Empty, handler, GameScene.All, false, string.Empty,
                 isInternal);
         }
 
@@ -60,6 +72,38 @@ namespace KRPC.Test.Service
         {
             var exn = Assert.Throws<ServiceException> (() => Signature ("ReturnsAStream", true, "TestService"));
             StringAssert.Contains ("TestService.ReturnsAStream is internal", exn.Message);
+        }
+
+        [Test]
+        public void AnOperationReturnsNoValue ()
+        {
+            var procedure = Signature ("ReturnsAnOperation");
+            Assert.IsTrue (procedure.IsOperation);
+            Assert.IsFalse (procedure.HasReturnType);
+        }
+
+        [Test]
+        public void AnOperationReturnsTheValueOfItsSteps ()
+        {
+            var procedure = Signature ("ReturnsAnOperationOfAList");
+            Assert.IsTrue (procedure.IsOperation);
+            Assert.AreEqual (typeof(IList<int>), procedure.ReturnSpec.Type);
+        }
+
+        [Test]
+        public void AGetterReturnsAnOperationOfAValue ()
+        {
+            var procedure = Signature ("ReturnsAnOperationOfAList", kind: ProcedureKind.Getter);
+            Assert.IsTrue (procedure.IsOperation);
+            Assert.AreEqual (typeof(IList<int>), procedure.ReturnSpec.Type);
+        }
+
+        [Test]
+        public void AGetterReturnsAnOperationWithNoValue ()
+        {
+            var exn = Assert.Throws<ServiceException> (
+                () => Signature ("ReturnsAnOperation", kind: ProcedureKind.Getter));
+            StringAssert.Contains ("returns an operation with no value, which a getter cannot do", exn.Message);
         }
 
         [TestCase ("ProcedureNoArgsNoReturn", ProcedureKind.Method, null, "ProcedureNoArgsNoReturn")]

@@ -75,12 +75,12 @@ namespace KRPC.Test
             message.WriteDelimitedTo (stream);
         }
 
-        static SchemaMessage BlockingRequest (ulong id, int yields)
+        static SchemaMessage BlockingRequest (ulong id, int updates)
         {
             var message = MessageHarness.Request (id, "TestService", "BlockingProcedureReturns");
             message.Request.Calls [0].Arguments.Add (new Schema.KRPC.Argument {
                 Position = 0,
-                Value = Encoder.Encode (yields, TypeSpec.Create (typeof (int)))
+                Value = Encoder.Encode (updates, TypeSpec.Create (typeof (int)))
             });
             return message;
         }
@@ -140,7 +140,7 @@ namespace KRPC.Test
         }
 
         [Test]
-        public void AYieldingCallHoldsUpTheRequestsBehindIt ()
+        public void AWaitingCallHoldsUpTheRequestsBehindIt ()
         {
             var mock = new Mock<ITestService> (MockBehavior.Strict);
             mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
@@ -153,7 +153,7 @@ namespace KRPC.Test
             var responses = Receive (3, updates);
             CollectionAssert.AreEqual (new ulong[] { 1, 2, 3 }, new [] {
                 responses [0].Response.Id, responses [1].Response.Id, responses [2].Response.Id });
-            // The call yields on five updates, and completes on the sixth
+            // The call waits five updates, and completes on the sixth
             Assert.GreaterOrEqual (updates [0], 6);
         }
 
@@ -165,7 +165,7 @@ namespace KRPC.Test
                 .Returns ((int n, int sum) => Blocking (n, sum));
             TestService.Service = mock.Object;
             // The first response is held back while the second request is queued, and the
-            // second request yields until its sixth update
+            // second request waits until its sixth update
             SendAhead (MessageHarness.Request (1, "KRPC", "GetClientName"), BlockingRequest (2, 5));
             var updates = new List<int> ();
             var responses = Receive (2, updates);
@@ -178,12 +178,13 @@ namespace KRPC.Test
         public void QueuedRequestsAreDroppedWhenTheClientDisconnects ()
         {
             var mock = new Mock<ITestService> (MockBehavior.Strict);
+            var cleanups = 0;
             mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
-                .Returns ((int n, int sum) => Blocking (n, sum));
+                .Returns ((int n, int sum) => Operation.Of<int> (Sum (n, sum, () => cleanups++)));
             var executed = 0;
             mock.Setup (x => x.ProcedureNoArgsNoReturn ()).Callback (() => executed++);
             TestService.Service = mock.Object;
-            // The requests behind the yielding call would run once it completes, on its
+            // The requests behind the waiting call would run once it completes, on its
             // eleventh update
             Send (BlockingRequest (1, 10));
             for (ulong id = 2; id <= 10; id++)
@@ -200,6 +201,8 @@ namespace KRPC.Test
             for (int i = 0; i < 50; i++)
                 core.Update ();
             Assert.AreEqual (0, executed);
+            // The disconnect disposed the operation the call was waiting on
+            Assert.AreEqual (1, cleanups);
         }
 
         static SchemaMessage EchoListRequest (ulong id, params string[] values)
@@ -276,12 +279,24 @@ namespace KRPC.Test
             Assert.AreEqual ("ObjectDestroyedException", error.Exception);
         }
 
-        // Yields until n reaches zero, then returns the sum of the values of n
-        static int Blocking (int n, int sum)
+        // Waits an update for each value of n down to one, then returns their sum
+        static Operation<int> Blocking (int n, int sum)
         {
-            if (n == 0)
-                return sum;
-            throw new YieldException<Func<int>> (() => Blocking (n - 1, sum + n));
+            return Operation.Of<int> (Sum (n, sum, null));
+        }
+
+        static IEnumerable<Step> Sum (int n, int sum, Action cleanup)
+        {
+            try {
+                for (; n > 0; n--) {
+                    sum += n;
+                    yield return Step.Next;
+                }
+                yield return Step.Return (sum);
+            } finally {
+                if (cleanup != null)
+                    cleanup ();
+            }
         }
     }
 }

@@ -515,7 +515,7 @@ namespace KRPC.Server.Message
         /// Read the bytes that have arrived, and the session's requests among them, up to the
         /// inbox's depth. The byte client reports a closed peer only once the bytes before the
         /// close have been read, which the core does not poll for while a call is pending or
-        /// yielding.
+        /// waiting.
         /// </summary>
         void ReadAhead ()
         {

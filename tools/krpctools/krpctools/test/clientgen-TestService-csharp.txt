@@ -1456,7 +1456,7 @@ namespace KRPC.Client.Services.TestService
         }
 
         /// <summary>
-        /// Throws a <see cref="global::KRPC.Client.Services.TestService.CustomException" /> after yielding the given number of times.
+        /// Throws a <see cref="global::KRPC.Client.Services.TestService.CustomException" /> after waiting the given number of updates.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "ThrowCustomExceptionAfterYielding", typeof(_TypeSpecs))]
         public int ThrowCustomExceptionAfterYielding (int yields)

@@ -2495,7 +2495,7 @@
    .. member:: uint32_t deferred_calls
 
       The number of calls left for the next update, because the update ran out of time
-      or the call yielded.
+      or the call takes several ticks.
 
    .. member:: uint32_t streams
 

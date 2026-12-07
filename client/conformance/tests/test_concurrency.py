@@ -881,7 +881,9 @@ def test_remove_stream_from_callback(connected):
     # The first value arrives after ten of the server's updates, so the first call of the
     # callback runs on the thread of the client that runs callbacks
     stream = connected.add_stream(
-        "TestService", "BlockingProcedure", values.sint32(10), values.sint32(0)
+        "ConformanceService",
+        "ValueAfter",
+        values.sint32(10),
     )
     remove = pb.Command(remove=pb.Remove(stream=stream.handle))
     callback = stream.add_callback(pb.Behavior(run=remove))

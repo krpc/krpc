@@ -144,17 +144,32 @@ namespace TestServer
         /// Returns after the given time, in milliseconds, without holding up other calls.
         /// </summary>
         [KRPCProcedure]
-        public static int Block (int milliseconds)
+        public static Operation<int> Block (int milliseconds)
         {
-            var timer = Stopwatch.StartNew ();
-            return BlockUntil (timer, milliseconds);
+            return Operation.Of<int> (BlockFor (Stopwatch.StartNew (), milliseconds));
         }
 
-        static int BlockUntil (Stopwatch timer, int milliseconds)
+        static IEnumerable<Step> BlockFor (Stopwatch timer, int milliseconds)
         {
-            if (timer.ElapsedMilliseconds >= milliseconds)
-                return milliseconds;
-            throw new YieldException<Func<int>> (() => BlockUntil (timer, milliseconds));
+            yield return Step.Until (() => timer.ElapsedMilliseconds >= milliseconds);
+            yield return Step.Return (milliseconds);
+        }
+
+        /// <summary>
+        /// Returns the given number of updates after waiting that many updates. A stream of it
+        /// gets its first value after that many updates.
+        /// </summary>
+        [KRPCProcedure]
+        public static Operation<int> ValueAfter (int updates)
+        {
+            return Operation.Of<int> (WaitUpdates (updates));
+        }
+
+        static IEnumerable<Step> WaitUpdates (int updates)
+        {
+            for (var i = 0; i < updates; i++)
+                yield return Step.Next;
+            yield return Step.Return (updates);
         }
 
         /// <summary>

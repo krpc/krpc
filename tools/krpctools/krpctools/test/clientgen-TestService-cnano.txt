@@ -2947,7 +2947,7 @@ static inline krpc_error_t krpc_TestService_ThrowCustomException_call(krpc_schem
 static inline krpc_error_t krpc_TestService_ThrowCustomException_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
- * Throws a #KRPC_EXCEPTION_TESTSERVICE_CUSTOMEXCEPTION after yielding the given number of times.
+ * Throws a #KRPC_EXCEPTION_TESTSERVICE_CUSTOMEXCEPTION after waiting the given number of updates.
  */
 static inline krpc_error_t krpc_TestService_ThrowCustomExceptionAfterYielding(krpc_connection_t connection, int32_t * returnValue, int32_t yields);
 

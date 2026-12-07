@@ -69,7 +69,7 @@ namespace KRPC.Test.Utils
         [Test]
         public void GetPropertiesWithAttribute ()
         {
-            Assert.AreEqual (8, Reflection.GetPropertiesWith<KRPCPropertyAttribute> (typeof(TestService)).Count ());
+            Assert.AreEqual (9, Reflection.GetPropertiesWith<KRPCPropertyAttribute> (typeof(TestService)).Count ());
             Assert.AreEqual (4, Reflection.GetPropertiesWith<KRPCPropertyAttribute> (typeof(TestService.TestClass)).Count ());
             Assert.AreEqual (0, Reflection.GetPropertiesWith<KRPCPropertyAttribute> (typeof(string)).Count ());
         }

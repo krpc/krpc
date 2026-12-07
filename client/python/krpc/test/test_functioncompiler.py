@@ -613,31 +613,24 @@ class TestFunctionCompiler(ServerTestCase, unittest.TestCase):
             event.wait(5)
             self.assertTrue(event.stream())
 
-    def test_event_calling_a_procedure_that_pauses(self) -> None:
+    def test_event_calling_an_operation(self) -> None:
         blocking = self.conn.test_service.blocking_procedure
-        event = self.conn.add_event(lambda: blocking(2) > 0)
-        with event.condition:
-            with self.assertRaisesRegex(
-                RuntimeError, "A function is evaluated within a single tick"
-            ):
-                event.wait(5)
+        with self.assertRaisesRegex(RuntimeError, "is an operation"):
+            self.conn.add_event(lambda: blocking(2) > 0)
 
-    def test_stream_calling_a_procedure_that_pauses(self) -> None:
+    def test_stream_calling_an_operation(self) -> None:
         blocking = self.conn.test_service.blocking_procedure
-        with self.conn.add_stream(lambda: blocking(2) + 1) as stream:
-            with self.assertRaisesRegex(
-                RuntimeError, "A function is evaluated within a single tick"
-            ):
-                stream()
+        with self.assertRaisesRegex(RuntimeError, "is an operation"):
+            self.conn.add_stream(lambda: blocking(2) + 1)
 
-    def test_run_function_calling_a_procedure_that_pauses(self) -> None:
+    def test_run_function_calling_an_operation(self) -> None:
         def go() -> None:
             self.conn.test_service.blocking_procedure(3)
             self.conn.test_service.string_property = "carried on"
 
-        # The server reports the pause as KRPC.InvalidOperationException,
+        # The server refuses the function as KRPC.InvalidOperationException,
         # which the client raises as a RuntimeError
-        with self.assertRaisesRegex(RuntimeError, "paused execution"):
+        with self.assertRaisesRegex(RuntimeError, "is an operation"):
             self.conn.run(go)
 
     def test_statement_loops(self) -> None:

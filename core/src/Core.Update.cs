@@ -12,7 +12,7 @@ namespace KRPC
 {
     public sealed partial class Core
     {
-        // The calls to execute in this update: new requests, and calls the previous update yielded or deferred
+        // The calls to execute in this update: new requests, and calls the previous update left waiting or deferred
         List<RequestContinuation> rpcContinuations = new List<RequestContinuation> ();
 
         Stopwatch updateTimer = Stopwatch.StartNew ();
@@ -167,7 +167,7 @@ namespace KRPC
 
         Stopwatch rpcPollTimer = new Stopwatch ();
         Stopwatch rpcExecTimer = new Stopwatch ();
-        List<RequestContinuation> rpcYieldedContinuations = new List<RequestContinuation> ();
+        List<RequestContinuation> rpcDeferredContinuations = new List<RequestContinuation> ();
 
         /// <summary>
         /// Receive and execute calls for up to <paramref name="allowance"/> stopwatch ticks,
@@ -185,8 +185,8 @@ namespace KRPC
             ulong rpcsExecuted = 0;
 
             // Calls left for later by an update that threw
-            rpcContinuations.AddRange (rpcYieldedContinuations);
-            rpcYieldedContinuations.Clear ();
+            rpcContinuations.AddRange (rpcDeferredContinuations);
+            rpcDeferredContinuations.Clear ();
             UpdateServers ();
 
             while (true) {
@@ -213,10 +213,10 @@ namespace KRPC
             for (int i = 0; i < Servers.Count; i++)
                 Servers [i].InnerServer.Flush ();
 
-            // The yielded and deferred calls run in the next update
+            // The waiting and deferred calls run in the next update
             var tmp = rpcContinuations;
-            rpcContinuations = rpcYieldedContinuations;
-            rpcYieldedContinuations = tmp;
+            rpcContinuations = rpcDeferredContinuations;
+            rpcDeferredContinuations = tmp;
 
             if (Stopwatch.GetTimestamp () >= budgetEnd)
                 frameBound = true;
@@ -279,30 +279,35 @@ namespace KRPC
                     var continuation = rpcContinuations [i];
 
                     // The client disconnected after its request was read
-                    if (!continuation.Client.Connected)
-                        continue;
-
-                    if (!TickHeld && Stopwatch.GetTimestamp () > budgetEnd) {
-                        rpcYieldedContinuations.Add (continuation);
+                    if (!continuation.Client.Connected) {
+                        continuation.Dispose ();
                         continue;
                     }
 
-                    try {
-                        ExecuteContinuation (continuation);
+                    if (!TickHeld && Stopwatch.GetTimestamp () > budgetEnd) {
+                        rpcDeferredContinuations.Add (continuation);
+                        continue;
+                    }
+
+                    if (ExecuteContinuation (continuation)) {
                         ClientState state;
                         if (clients.TryGetValue (continuation.Client.Guid, out state))
                             state.CallWait.ResponseSent (Stopwatch.GetTimestamp ());
-                    } catch (YieldException<RequestContinuation> e) {
-                        rpcYieldedContinuations.Add (e.Value);
-                        ReleaseTickToYield (e.Value.Client);
+                    } else {
+                        ReleaseTickToWait (continuation.Client);
+                        rpcDeferredContinuations.Add (continuation);
                     }
                     executed++;
                 }
-            } finally {
-                // After a throw, the call that threw is dropped and the calls after it run in
+            } catch {
+                // After a throw, the request that threw is dropped and those after it run in
                 // the next update
+                if (i < rpcContinuations.Count)
+                    rpcContinuations [i].Dispose ();
+                throw;
+            } finally {
                 for (int j = i + 1; j < rpcContinuations.Count; j++)
-                    rpcYieldedContinuations.Add (rpcContinuations [j]);
+                    rpcDeferredContinuations.Add (rpcContinuations [j]);
                 rpcContinuations.Clear ();
                 executingRPCs = false;
                 rpcExecTimer.Stop ();
@@ -357,8 +362,8 @@ namespace KRPC
             pollRequestsCurrentClients.Clear ();
             for (int i = 0; i < rpcContinuations.Count; i++)
                 pollRequestsCurrentClients.Add (rpcContinuations [i].Client);
-            for (int i = 0; i < rpcYieldedContinuations.Count; i++)
-                pollRequestsCurrentClients.Add (rpcYieldedContinuations [i].Client);
+            for (int i = 0; i < rpcDeferredContinuations.Count; i++)
+                pollRequestsCurrentClients.Add (rpcDeferredContinuations [i].Client);
             for (int i = 0; i < clientOrder.Count; i++) {
                 var state = clientOrder [i];
                 var client = state.Client;
@@ -385,10 +390,10 @@ namespace KRPC
         }
 
         /// <summary>
-        /// Execute the continuation and send a response to the client,
-        /// or throw a YieldException if the continuation is not complete.
+        /// Execute the continuation and send a response to the client. Returns false, sending
+        /// nothing, while a call in it waits.
         /// </summary>
-        void ExecuteContinuation (RequestContinuation continuation)
+        bool ExecuteContinuation (RequestContinuation continuation)
         {
             var client = continuation.Client;
 
@@ -396,9 +401,10 @@ namespace KRPC
             try {
                 CallContext.Set (client, Configuration.VerboseErrors);
                 response = continuation.Run ();
-            } catch (YieldException) {
-                throw;
+                if (response == null)
+                    return false;
             } catch (System.Exception e) {
+                continuation.Dispose ();
                 response = new Response { Id = continuation.Id, Error = Service.Services.Instance.HandleException (e) };
             } finally {
                 CallContext.Clear ();
@@ -407,6 +413,25 @@ namespace KRPC
             client.Stream.Write (response);
             if (Logger.ShouldLog (Logger.Severity.Debug))
                 LogCalls (continuation, response);
+            return true;
+        }
+
+        /// <summary>
+        /// Dispose the operations a client's requests are waiting on, which runs their cleanup
+        /// as soon as the client disconnects. The update drops the requests.
+        /// </summary>
+        void DisposeRequests (IClient client)
+        {
+            DisposeRequests (rpcContinuations, client);
+            DisposeRequests (rpcDeferredContinuations, client);
+        }
+
+        static void DisposeRequests (List<RequestContinuation> continuations, IClient client)
+        {
+            foreach (var continuation in continuations) {
+                if (continuation.Client.Guid == client.Guid)
+                    continuation.Dispose ();
+            }
         }
 
         /// <summary>

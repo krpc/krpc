@@ -175,6 +175,7 @@
     <Compile Include="Service\Attributes\KRPCProcedureAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCProcedureIdAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCPropertyAttribute.cs" />
+    <Compile Include="Service\Attributes\KRPCPropertySetterAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCServiceAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCStructAttribute.cs" />
     <Compile Include="Service\Attributes\RequiresModAttribute.cs" />
@@ -238,6 +239,7 @@
     <Compile Include="Service\Messages\StreamResult.cs" />
     <Compile Include="Service\Messages\StreamUpdate.cs" />
     <Compile Include="Service\ObjectStore.cs" />
+    <Compile Include="Service\Operation.cs" />
     <Compile Include="Service\ProcedureCallContinuation.cs" />
     <Compile Include="Service\ProcedureCallStream.cs" />
     <Compile Include="Service\ProcedureHandler.cs" />
@@ -268,6 +270,7 @@
     <Compile Include="Service\StdLib\DecimalRounding.cs" />
     <Compile Include="Service\StdLib\ImageFormat.cs" />
     <Compile Include="Service\StdLib\StdLib.cs" />
+    <Compile Include="Service\Step.cs" />
     <Compile Include="Service\Stream.cs" />
     <Compile Include="Service\TypeKind.cs" />
     <Compile Include="Service\TypeSpec.cs" />

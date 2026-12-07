@@ -88,6 +88,7 @@ namespace KRPC.Service.Scanner
             RemoveClassesInServiceCycles (signatures, errors);
             RemoveUnavailableMembers (signatures, errors);
             CheckRequiresModHasEffect (errors);
+            CheckPropertySettersHaveEffect (errors);
 
             var classes = ClassesByType (signatures);
             SetSubclassAvailability (signatures, classes);
@@ -344,6 +345,20 @@ namespace KRPC.Service.Scanner
                 if (member.DeclaringType.IsPublicType () && !RequiresModHasEffect (member))
                     HandleError (errors, null, "RequiresMod on " + member.DeclaringType + "." + member.Name +
                                  " has no effect, as it is not a KRPCProcedure, a KRPCMethod or a KRPCProperty");
+            }
+        }
+
+        /// <summary>
+        /// Report each KRPCPropertySetter that names no KRPCProperty of its own type.
+        /// </summary>
+        static void CheckPropertySettersHaveEffect (IList<ScanError> errors)
+        {
+            foreach (var member in Reflection.GetMembersWith<KRPCPropertySetterAttribute> ()) {
+                var name = Reflection.GetAttribute<KRPCPropertySetterAttribute> (member).Property;
+                var property = member.DeclaringType.GetProperty (name, ValidationUtils.DeclaredMembers);
+                if (property == null || !Reflection.HasAttribute<KRPCPropertyAttribute> (property))
+                    HandleError (errors, null, "KRPCPropertySetter on " + member.DeclaringType + "." + member.Name +
+                                 " has no effect, as " + name + " is not a KRPCProperty of " + member.DeclaringType);
             }
         }
 

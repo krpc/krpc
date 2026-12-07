@@ -1480,7 +1480,7 @@ Service documentation string.
 
 .. http:post:: /test-service/throw-custom-exception-after-yielding
 
-   Throws a :ref:`CustomException <http-TestService.CustomException>` after yielding the given number of times.
+   Throws a :ref:`CustomException <http-TestService.CustomException>` after waiting the given number of updates.
 
 
    :reqjson int32 yields:

@@ -1129,11 +1129,11 @@ def test_duplicate_argument_position_fails_its_call(server):
     assert "TestService.Int32ToString" in error.description
 
 
-def test_error_after_a_yield_fails_its_call(server):
-    """A call that yields on the server and then throws fails with the exception, in the
-    ``error`` field of its result, as a call that throws without yielding does. The other
-    calls in the request run, and their results stay in order."""
-    # Yields three times
+def test_error_after_a_wait_fails_its_call(server):
+    """A call that runs over several updates on the server and then throws fails with the
+    exception, in the ``error`` field of its result, as a call that throws at once does. The
+    other calls in the request run, and their results stay in order."""
+    # Waits three updates
     call = raw.procedure_call(
         "TestService", "ThrowCustomExceptionAfterYielding", b"\x06"
     )

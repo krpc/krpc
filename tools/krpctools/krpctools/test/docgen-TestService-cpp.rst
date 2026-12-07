@@ -1205,7 +1205,7 @@
 
    .. function:: int32_t throw_custom_exception_after_yielding(int32_t yields)
 
-      Throws a :class:`CustomException` after yielding the given number of times.
+      Throws a :class:`CustomException` after waiting the given number of updates.
 
       :Parameters:
 

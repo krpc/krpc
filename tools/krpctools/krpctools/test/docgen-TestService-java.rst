@@ -895,7 +895,7 @@
 
    .. method:: int throwCustomExceptionAfterYielding(int yields)
 
-      Throws a :type:`CustomException` after yielding the given number of times.
+      Throws a :type:`CustomException` after waiting the given number of updates.
 
       :param int yields:
    

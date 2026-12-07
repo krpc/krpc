@@ -582,7 +582,7 @@ class TestService : public ::krpc::RemoteService {
   ::std::int32_t throw_custom_exception();
 
   /**
-   * Throws a krpc::services::TestService::CustomException after yielding the given number of times.
+   * Throws a krpc::services::TestService::CustomException after waiting the given number of updates.
    */
   ::std::int32_t throw_custom_exception_after_yielding(::std::int32_t yields);
 

@@ -113,14 +113,8 @@ namespace KRPC.Service.KRPC
         [KRPCMethod]
         public static Expression TryCatchAll (Expression body, [KRPCNullable] Expression message, Expression handler)
         {
-            // Rethrow the YieldException of a procedure that pauses execution, so the pause is
-            // still reported
-            var yielded = LinqExpression.Catch (
-                LinqExpression.Parameter (typeof (YieldException), "yielded"),
-                LinqExpression.Rethrow (typeof (void)));
             return new Expression (LinqExpression.TryCatch (
                 AsStatement (body),
-                yielded,
                 BuildCatchBlock (
                     typeof (System.Exception), null, message, "The second argument of TryCatchAll", handler)));
         }

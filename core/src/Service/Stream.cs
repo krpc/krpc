@@ -89,6 +89,11 @@ namespace KRPC.Service
         /// </summary>
         public void Update() {
             var now = Now ();
+            // A run in progress advances in every update, as its steps count ticks
+            if (Running) {
+                UpdateInternal ();
+                return;
+            }
             // The first update is never rate limited, so a new stream sends its value at once
             if (updated && rate != 0) {
                 if (now < due)
@@ -105,6 +110,19 @@ namespace KRPC.Service
         /// Implements the actual stream update.
         /// </summary>
         public abstract void UpdateInternal();
+
+        /// <summary>
+        /// Whether the stream is part way through a run that spans several updates.
+        /// </summary>
+        protected virtual bool Running {
+            get { return false; }
+        }
+
+        /// <summary>
+        /// Called when the stream is removed from the server.
+        /// </summary>
+        public virtual void Removed() {
+        }
 
         /// <summary>
         /// Set the result to an error, which ends the stream once it is sent.
