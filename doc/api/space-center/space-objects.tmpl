@@ -1,0 +1,9 @@
+.. default-domain:: {{ domain.sphinxname }}
+.. highlight:: {{ domain.highlight }}
+{{ domain.currentmodule('SpaceCenter') }}
+{% import domain.macros as macros with context %}
+
+Space Objects
+=============
+
+{{ macros.enumeration(services['SpaceCenter'].enumerations['SpaceObjectSizeClass']) }}

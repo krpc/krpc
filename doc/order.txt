@@ -957,6 +957,16 @@ SpaceCenter.CommNode.IsHome
 SpaceCenter.CommNode.IsControlPoint
 SpaceCenter.CommNode.IsVessel
 SpaceCenter.CommNode.Vessel
+SpaceCenter.SpaceObjectSizeClass
+SpaceCenter.SpaceObjectSizeClass.A
+SpaceCenter.SpaceObjectSizeClass.B
+SpaceCenter.SpaceObjectSizeClass.C
+SpaceCenter.SpaceObjectSizeClass.D
+SpaceCenter.SpaceObjectSizeClass.E
+SpaceCenter.SpaceObjectSizeClass.F
+SpaceCenter.SpaceObjectSizeClass.G
+SpaceCenter.SpaceObjectSizeClass.H
+SpaceCenter.SpaceObjectSizeClass.I
 SpaceCenter.CrewMember
 SpaceCenter.CrewMember.Name
 SpaceCenter.CrewMember.Type
@@ -3547,3 +3557,5 @@ Debug.Reputation
 Debug.UnlockTechnologyTree
 Debug.UpgradeFacilities
 Debug.MaxKerbalExperience
+Debug.SpawnAsteroid
+Debug.SpawnComet
