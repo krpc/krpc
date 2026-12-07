@@ -2185,9 +2185,14 @@ associated configuration node.</p>
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Tag</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Part.Tag" title="Link to this definition">#</a></dt>
 <dd><p>The name tag for the part. Can be set to a custom string using the
 in-game user interface. Throws an exception if no name tag part module is installed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSPModdingLibs/KSPCommunityPartModules">KSPCommunityPartModules</a> or <a class="reference external" href="https://github.com/KSP-KOS/KOS">kOS</a></p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.</p>
+<p>KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.</p>
 </div>
 </dd></dl>
 
@@ -3535,10 +3540,11 @@ The remaining properties in this section are only available when it is.</p>
 <dd><p>Whether the tank is highly pressurized, which is what a pressure-fed engine needs to
 draw from (see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Engine.PressureFed" title="property: KRPC.Client.Services.SpaceCenter.Engine.PressureFed"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Engine.PressureFed</span></code></a>). Throws an exception if the part is
 not a RealFuels fuel tank (see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Part.HasRealFuelsTank" title="property: KRPC.Client.Services.SpaceCenter.Part.HasRealFuelsTank"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Part.HasRealFuelsTank</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
+<dl class="field-list simple">
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -3551,10 +3557,11 @@ longer span of in-game time than a physics frame does. The rate is zero for a
 tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
 temperature RealFuels holds down instead, and in the editor. Throws an exception
 if the part is not a RealFuels fuel tank (see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Part.HasRealFuelsTank" title="property: KRPC.Client.Services.SpaceCenter.Part.HasRealFuelsTank"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Part.HasRealFuelsTank</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
+<dl class="field-list simple">
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -4283,11 +4290,10 @@ to boost the power.</p>
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4299,11 +4305,10 @@ Throws an exception if set in flight, or outside zero to <a class="reference int
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4314,11 +4319,10 @@ Throws an exception if set in flight, or outside zero to <a class="reference int
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4330,11 +4334,10 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4345,11 +4348,10 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4360,11 +4362,10 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4375,11 +4376,10 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4390,11 +4390,10 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4405,11 +4404,10 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4420,11 +4418,10 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4436,11 +4433,10 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4452,10 +4448,13 @@ exception if set in flight.</p>
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. A disabled antenna does not communicate and draws no power.</p>
+<p>A disabled antenna does not communicate and draws no power.</p>
 </div>
 </dd></dl>
 
@@ -4467,11 +4466,10 @@ exception if set in flight.</p>
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4483,11 +4481,10 @@ cannot.</p>
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4498,11 +4495,10 @@ cannot.</p>
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4513,13 +4509,10 @@ cannot.</p>
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas. <code class="docutils literal notranslate"><span class="pre">null</span></code> if the antenna does not point at a vessel. Throws an
-exception if set to <code class="docutils literal notranslate"><span class="pre">null</span></code>, or if the antenna cannot be pointed
-(see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Antenna.CanTarget" title="property: KRPC.Client.Services.SpaceCenter.Antenna.CanTarget"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Antenna.CanTarget</span></code></a>).</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -4530,12 +4523,15 @@ exception if set to <code class="docutils literal notranslate"><span class="pre"
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. Also the body of a position the antenna points at, or
-<code class="docutils literal notranslate"><span class="pre">null</span></code> if it points at neither. Throws an exception if set to <code class="docutils literal notranslate"><span class="pre">null</span></code>, or if
-the antenna cannot be pointed (see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Antenna.CanTarget" title="property: KRPC.Client.Services.SpaceCenter.Antenna.CanTarget"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Antenna.CanTarget</span></code></a>).</p>
+<p>Also the body of a position the antenna points at, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if it points at
+neither. Throws an exception if set to <code class="docutils literal notranslate"><span class="pre">null</span></code>, or if the antenna cannot be pointed
+(see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Antenna.CanTarget" title="property: KRPC.Client.Services.SpaceCenter.Antenna.CanTarget"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Antenna.CanTarget</span></code></a>).</p>
 </div>
 </dd></dl>
 
@@ -4556,11 +4552,10 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 </dd></dl>
 
 <dl class="cs function">
@@ -4579,11 +4574,13 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <dt class="field-even">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-even"><p>Flight</p>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-(see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Antenna.CanTarget" title="property: KRPC.Client.Services.SpaceCenter.Antenna.CanTarget"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Antenna.CanTarget</span></code></a>).</p>
+<p>Throws an exception if the antenna cannot be pointed (see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Antenna.CanTarget" title="property: KRPC.Client.Services.SpaceCenter.Antenna.CanTarget"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Antenna.CanTarget</span></code></a>).</p>
 </div>
 </dd></dl>
 
@@ -4601,11 +4598,13 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <dt class="field-even">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-even"><p>Flight</p>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-(see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Antenna.CanTarget" title="property: KRPC.Client.Services.SpaceCenter.Antenna.CanTarget"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Antenna.CanTarget</span></code></a>).</p>
+<p>Throws an exception if the antenna cannot be pointed (see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Antenna.CanTarget" title="property: KRPC.Client.Services.SpaceCenter.Antenna.CanTarget"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Antenna.CanTarget</span></code></a>).</p>
 </div>
 </dd></dl>
 
@@ -4623,11 +4622,13 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <dt class="field-even">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-even"><p>Flight</p>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-(see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Antenna.CanTarget" title="property: KRPC.Client.Services.SpaceCenter.Antenna.CanTarget"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Antenna.CanTarget</span></code></a>).</p>
+<p>Throws an exception if the antenna cannot be pointed (see <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Antenna.CanTarget" title="property: KRPC.Client.Services.SpaceCenter.Antenna.CanTarget"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Antenna.CanTarget</span></code></a>).</p>
 </div>
 </dd></dl>
 
@@ -6069,11 +6070,10 @@ RealFuels (see <a class="reference internal" href="#property-KRPC.Client.Service
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -6087,11 +6087,10 @@ RealFuels (see <a class="reference internal" href="#property-KRPC.Client.Service
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -6104,11 +6103,10 @@ managed by RealFuels (see <a class="reference internal" href="#property-KRPC.Cli
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -6122,11 +6120,10 @@ by RealFuels (see <a class="reference internal" href="#property-KRPC.Client.Serv
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -6141,11 +6138,10 @@ engine runs. Throws an exception if the engine is not managed by RealFuels
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -6158,11 +6154,10 @@ managed by RealFuels (see <a class="reference internal" href="#property-KRPC.Cli
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 </dd></dl>
 
 <dl class="cs property">
@@ -6175,11 +6170,10 @@ engine is not managed by RealFuels (see <a class="reference internal" href="#pro
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 </dd></dl>
 
 </dd></dl>

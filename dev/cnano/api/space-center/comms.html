@@ -1931,20 +1931,22 @@ Obtained by calling <code class="xref c c-func docutils literal notranslate"><sp
 <dt class="sig sig-object c" id="c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_ForwardDataRate">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_SpaceCenter_CommLink_ForwardDataRate</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t" title="krpc_SpaceCenter_CommLink_t"><span class="n"><span class="pre">krpc_SpaceCenter_CommLink_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_ForwardDataRate" title="Link to this definition">#</a><br /></dt>
 <dd><p>The data rate from <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_Start" title="krpc_SpaceCenter_CommLink_Start"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_SpaceCenter_CommLink_Start()</span></code></a> to <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_End" title="krpc_SpaceCenter_CommLink_End"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_SpaceCenter_CommLink_End()</span></code></a>, in bits per second.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
+<dl class="field-list simple">
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_ReverseDataRate">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_SpaceCenter_CommLink_ReverseDataRate</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t" title="krpc_SpaceCenter_CommLink_t"><span class="n"><span class="pre">krpc_SpaceCenter_CommLink_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_ReverseDataRate" title="Link to this definition">#</a><br /></dt>
 <dd><p>The data rate from <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_End" title="krpc_SpaceCenter_CommLink_End"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_SpaceCenter_CommLink_End()</span></code></a> to <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_Start" title="krpc_SpaceCenter_CommLink_Start"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_SpaceCenter_CommLink_Start()</span></code></a>, in bits per second.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
+<dl class="field-list simple">
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -1952,10 +1954,11 @@ Obtained by calling <code class="xref c c-func docutils literal notranslate"><sp
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_SpaceCenter_CommLink_StartAntenna</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="parts.html#c.krpc_SpaceCenter_Antenna_t" title="krpc_SpaceCenter_Antenna_t"><span class="n"><span class="pre">krpc_SpaceCenter_Antenna_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t" title="krpc_SpaceCenter_CommLink_t"><span class="n"><span class="pre">krpc_SpaceCenter_CommLink_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_StartAntenna" title="Link to this definition">#</a><br /></dt>
 <dd><p>The antenna at <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_Start" title="krpc_SpaceCenter_CommLink_Start"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_SpaceCenter_CommLink_Start()</span></code></a> that transmits over the link, or <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> if
 <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_Start" title="krpc_SpaceCenter_CommLink_Start"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_SpaceCenter_CommLink_Start()</span></code></a> is a ground station or an unloaded vessel.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
+<dl class="field-list simple">
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -1963,10 +1966,11 @@ Obtained by calling <code class="xref c c-func docutils literal notranslate"><sp
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_SpaceCenter_CommLink_EndAntenna</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="parts.html#c.krpc_SpaceCenter_Antenna_t" title="krpc_SpaceCenter_Antenna_t"><span class="n"><span class="pre">krpc_SpaceCenter_Antenna_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t" title="krpc_SpaceCenter_CommLink_t"><span class="n"><span class="pre">krpc_SpaceCenter_CommLink_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_EndAntenna" title="Link to this definition">#</a><br /></dt>
 <dd><p>The antenna at <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_End" title="krpc_SpaceCenter_CommLink_End"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_SpaceCenter_CommLink_End()</span></code></a> that receives over the link, or <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> if
 <a class="reference internal" href="#c.krpc_SpaceCenter_CommLink_t.krpc_SpaceCenter_CommLink_End" title="krpc_SpaceCenter_CommLink_End"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_SpaceCenter_CommLink_End()</span></code></a> is a ground station or an unloaded vessel.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
+<dl class="field-list simple">
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>

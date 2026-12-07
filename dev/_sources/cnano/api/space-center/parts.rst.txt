@@ -331,10 +331,11 @@ Part
       in-game user interface. Throws an exception if no name tag part module is installed.
 
    
+      :Requires: |mod KSPCommunityPartModules| or |mod kOS|
 
       .. note::
 
-         Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+         KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Part_FlagURL(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Part_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Part_set_FlagURL(krpc_connection_t connection, krpc_SpaceCenter_Part_t instance, const char * value)
@@ -1354,10 +1355,7 @@ Part
       not a RealFuels fuel tank (see :func:`krpc_SpaceCenter_Part_HasRealFuelsTank`).
 
    
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Part_BoiloffRate(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Part_t instance)
 
@@ -1370,10 +1368,7 @@ Part
       if the part is not a RealFuels fuel tank (see :func:`krpc_SpaceCenter_Part_HasRealFuelsTank`).
 
    
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -2052,10 +2047,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TransmitPower(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Antenna_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_set_TransmitPower(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, float value)
@@ -2065,10 +2057,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_MaxTransmitPower(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2076,10 +2065,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TechLevel(krpc_connection_t connection, int32_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_set_TechLevel(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, int32_t value)
@@ -2089,10 +2075,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_MaxTechLevel(krpc_connection_t connection, int32_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2100,10 +2083,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Band(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2111,10 +2091,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Frequency(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2122,10 +2099,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_DataRate(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2133,10 +2107,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Beamwidth(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2144,10 +2115,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_IdlePowerDraw(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2155,10 +2123,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_ActivePowerDraw(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2167,10 +2132,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Enabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Antenna_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_set_Enabled(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, bool value)
@@ -2180,10 +2142,11 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+         A disabled antenna does not communicate and draws no power.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_DisablePermanently(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2192,10 +2155,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_CanTarget(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2204,10 +2164,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TargetMode(krpc_connection_t connection, krpc_SpaceCenter_AntennaTargetMode_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2215,10 +2172,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TargetVessel(krpc_connection_t connection, krpc_SpaceCenter_Vessel_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_set_TargetVessel(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, krpc_SpaceCenter_Vessel_t value)
@@ -2227,12 +2181,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas. ``nullptr`` if the antenna does not point at a vessel. Throws an
-         exception if set to ``nullptr``, or if the antenna cannot be pointed
-         (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TargetBody(krpc_connection_t connection, krpc_SpaceCenter_CelestialBody_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_set_TargetBody(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, krpc_SpaceCenter_CelestialBody_t value)
@@ -2241,12 +2190,13 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Also the body of a position the antenna points at, or
-         ``nullptr`` if it points at neither. Throws an exception if set to ``nullptr``, or if
-         the antenna cannot be pointed (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
+         Also the body of a position the antenna points at, or ``nullptr`` if it points at
+         neither. Throws an exception if set to ``nullptr``, or if the antenna cannot be pointed
+         (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TargetDirection(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Antenna_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -2260,10 +2210,7 @@ Antenna
       :returns: The direction as a unit vector.
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_SetTargetPosition(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, krpc_SpaceCenter_CelestialBody_t body, double latitude, double longitude, double altitude)
 
@@ -2278,11 +2225,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_SetTargetAzimuthElevation(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, double azimuth, double elevation)
 
@@ -2295,11 +2242,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_SetTargetOrbitRelative(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, double deflection, double elevation)
 
@@ -2312,11 +2259,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
 
 
 
@@ -3361,10 +3308,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_IgnitionResources(krpc_connection_t connection, krpc_dictionary_string_double_t * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3375,10 +3319,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_HasUllage(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3388,10 +3329,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_PropellantStability(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3402,10 +3340,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_PropellantReliability(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3417,10 +3352,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_PressureFed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3430,10 +3362,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_HasFeedPressure(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3443,10 +3372,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -6527,3 +6453,7 @@ Wheel
    .. macro:: KRPC_SPACECENTER_MOTORSTATE_NOTENOUGHRESOURCES
 
       The motor does not have enough resources to run.
+
+
+
+.. include:: /mods.inc

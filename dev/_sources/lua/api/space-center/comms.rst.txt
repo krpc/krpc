@@ -87,9 +87,7 @@ Communications
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: reverse_data_rate: number
 
@@ -97,9 +95,7 @@ Communications
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: start_antenna: SpaceCenter.Antenna | nil
 
@@ -108,9 +104,7 @@ Communications
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: end_antenna: SpaceCenter.Antenna | nil
 
@@ -119,9 +113,7 @@ Communications
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
 
 
@@ -175,3 +167,7 @@ Communications
    .. attribute:: vessel: SpaceCenter.Vessel | Types.none
 
       The vessel for this communication node, or null if the node is not a vessel.
+
+
+
+.. include:: /mods.inc

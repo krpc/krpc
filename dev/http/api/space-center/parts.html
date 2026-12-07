@@ -2655,7 +2655,7 @@ associated configuration node.</p>
 in-game user interface. Throws an exception if no name tag part module is installed.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.</p>
+<p>KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -2668,6 +2668,9 @@ in-game user interface. Throws an exception if no name tag part module is instal
 <li><p><strong>value</strong> (<em>string</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSPModdingLibs/KSPCommunityPartModules">KSPCommunityPartModules</a> or <a class="reference external" href="https://github.com/KSP-KOS/KOS">kOS</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2678,7 +2681,7 @@ in-game user interface. Throws an exception if no name tag part module is instal
 in-game user interface. Throws an exception if no name tag part module is installed.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.</p>
+<p>KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -2690,6 +2693,9 @@ in-game user interface. Throws an exception if no name tag part module is instal
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>string</em>) – The new value.</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSPModdingLibs/KSPCommunityPartModules">KSPCommunityPartModules</a> or <a class="reference external" href="https://github.com/KSP-KOS/KOS">kOS</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -5068,10 +5074,6 @@ The remaining properties in this section are only available when it is.</p>
 <dd><p>Whether the tank is highly pressurized, which is what a pressure-fed engine needs to
 draw from (see <a class="reference internal" href="#get--space-center-engine-(id)-pressure-fed" title="GET /space-center/engine/(id)/pressure-fed"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/engine/(id)/pressure-fed</span></code></a>). Throws an exception if the part is
 not a RealFuels fuel tank (see <a class="reference internal" href="#get--space-center-part-(id)-has-real-fuels-tank" title="GET /space-center/part/(id)/has-real-fuels-tank"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/has-real-fuels-tank</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -5082,6 +5084,9 @@ not a RealFuels fuel tank (see <a class="reference internal" href="#get--space-c
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>bool</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -5096,10 +5101,6 @@ longer span of in-game time than a physics frame does. The rate is zero for a
 tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
 temperature RealFuels holds down instead, and in the editor. Throws an exception
 if the part is not a RealFuels fuel tank (see <a class="reference internal" href="#get--space-center-part-(id)-has-real-fuels-tank" title="GET /space-center/part/(id)/has-real-fuels-tank"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/has-real-fuels-tank</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -5110,6 +5111,9 @@ if the part is not a RealFuels fuel tank (see <a class="reference internal" href
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>double</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6562,10 +6566,6 @@ to boost the power.</p>
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-gain">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/gain</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-gain" title="Link to this definition">#</a></dt>
 <dd><p>The gain of the antenna, in <span class="math notranslate nohighlight">\(\mathrm{dBi}\)</span>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6576,6 +6576,9 @@ to boost the power.</p>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>float</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6585,10 +6588,6 @@ to boost the power.</p>
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/transmit-power</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-transmit-power" title="Link to this definition">#</a></dt>
 <dd><p>Returns the transmit power of the antenna, in <span class="math notranslate nohighlight">\(\mathrm{dBm}\)</span>, and sets it in the editor.
 Throws an exception if set in flight, or outside zero to <a class="reference internal" href="#get--space-center-antenna-(id)-max-transmit-power" title="GET /space-center/antenna/(id)/max-transmit-power"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/max-transmit-power</span></code></a>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6600,6 +6599,9 @@ Throws an exception if set in flight, or outside zero to <a class="reference int
 <li><p><strong>value</strong> (<em>float</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6608,10 +6610,6 @@ Throws an exception if set in flight, or outside zero to <a class="reference int
 <span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/transmit-power</span></span><a class="headerlink" href="#put--space-center-antenna-(id)-transmit-power" title="Link to this definition">#</a></dt>
 <dd><p>Returns the transmit power of the antenna, in <span class="math notranslate nohighlight">\(\mathrm{dBm}\)</span>, and sets it in the editor.
 Throws an exception if set in flight, or outside zero to <a class="reference internal" href="#get--space-center-antenna-(id)-max-transmit-power" title="GET /space-center/antenna/(id)/max-transmit-power"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/max-transmit-power</span></code></a>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6623,6 +6621,9 @@ Throws an exception if set in flight, or outside zero to <a class="reference int
 <li><p><strong>value</strong> (<em>float</em>) – The new value.</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6630,10 +6631,6 @@ Throws an exception if set in flight, or outside zero to <a class="reference int
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-max-transmit-power">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/max-transmit-power</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-max-transmit-power" title="Link to this definition">#</a></dt>
 <dd><p>The largest transmit power the antenna can be set to, in <span class="math notranslate nohighlight">\(\mathrm{dBm}\)</span>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6645,6 +6642,9 @@ Throws an exception if set in flight, or outside zero to <a class="reference int
 <li><p><strong>value</strong> (<em>float</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6653,10 +6653,6 @@ Throws an exception if set in flight, or outside zero to <a class="reference int
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/tech-level</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-tech-level" title="Link to this definition">#</a></dt>
 <dd><p>Returns the tech level of the antenna, and sets it in the editor. Throws an
 exception if set in flight, or outside zero to <a class="reference internal" href="#get--space-center-antenna-(id)-max-tech-level" title="GET /space-center/antenna/(id)/max-tech-level"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/max-tech-level</span></code></a>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6668,6 +6664,9 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <li><p><strong>value</strong> (<em>int32</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6676,10 +6675,6 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/tech-level</span></span><a class="headerlink" href="#put--space-center-antenna-(id)-tech-level" title="Link to this definition">#</a></dt>
 <dd><p>Returns the tech level of the antenna, and sets it in the editor. Throws an
 exception if set in flight, or outside zero to <a class="reference internal" href="#get--space-center-antenna-(id)-max-tech-level" title="GET /space-center/antenna/(id)/max-tech-level"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/max-tech-level</span></code></a>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6691,6 +6686,9 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <li><p><strong>value</strong> (<em>int32</em>) – The new value.</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6698,10 +6696,6 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-max-tech-level">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/max-tech-level</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-max-tech-level" title="Link to this definition">#</a></dt>
 <dd><p>The highest tech level the antenna can be set to.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6713,6 +6707,9 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <li><p><strong>value</strong> (<em>int32</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6720,10 +6717,6 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-band">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/band</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-band" title="Link to this definition">#</a></dt>
 <dd><p>The name of the radio frequency band the antenna uses, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;S&quot;</span></code>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6735,6 +6728,9 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <li><p><strong>value</strong> (<em>string</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6742,10 +6738,6 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-frequency">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/frequency</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-frequency" title="Link to this definition">#</a></dt>
 <dd><p>The frequency of the antenna’s band, in Hz.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6756,6 +6748,9 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>double</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6764,10 +6759,6 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-data-rate">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/data-rate</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-data-rate" title="Link to this definition">#</a></dt>
 <dd><p>The highest data rate the antenna supports, in bits per second.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6778,6 +6769,9 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>double</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6786,10 +6780,6 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-beamwidth">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/beamwidth</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-beamwidth" title="Link to this definition">#</a></dt>
 <dd><p>The half-power beamwidth of the antenna, in degrees.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6800,6 +6790,9 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>double</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6808,10 +6801,6 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-idle-power-draw">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/idle-power-draw</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-idle-power-draw" title="Link to this definition">#</a></dt>
 <dd><p>The power the antenna draws while idle, in watts.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6822,6 +6811,9 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>double</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6831,10 +6823,6 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/active-power-draw</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-active-power-draw" title="Link to this definition">#</a></dt>
 <dd><p>The power the antenna draws while transmitting, in watts. This includes
 <a class="reference internal" href="#get--space-center-antenna-(id)-idle-power-draw" title="GET /space-center/antenna/(id)/idle-power-draw"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/idle-power-draw</span></code></a>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6845,6 +6833,9 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>double</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6856,7 +6847,7 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 exception if set in flight.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. A disabled antenna does not communicate and draws no power.</p>
+<p>A disabled antenna does not communicate and draws no power.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -6869,6 +6860,9 @@ exception if set in flight.</p>
 <li><p><strong>value</strong> (<em>bool</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6879,7 +6873,7 @@ exception if set in flight.</p>
 exception if set in flight.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. A disabled antenna does not communicate and draws no power.</p>
+<p>A disabled antenna does not communicate and draws no power.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -6892,6 +6886,9 @@ exception if set in flight.</p>
 <li><p><strong>value</strong> (<em>bool</em>) – The new value.</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6899,15 +6896,14 @@ exception if set in flight.</p>
 <dt class="sig sig-object http" id="post--space-center-antenna-(id)-disable-permanently">
 <span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/disable-permanently</span></span><a class="headerlink" href="#post--space-center-antenna-(id)-disable-permanently" title="Link to this definition">#</a></dt>
 <dd><p>Disable the antenna for the rest of the flight. It then draws no power.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-spacecenter-antenna"><span class="std std-ref">Antenna</span></a> object.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6917,10 +6913,6 @@ exception if set in flight.</p>
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/can-target</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-can-target" title="Link to this definition">#</a></dt>
 <dd><p>Whether the antenna can be pointed at a target. Omnidirectional antennas
 cannot.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6932,6 +6924,9 @@ cannot.</p>
 <li><p><strong>value</strong> (<em>bool</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6939,10 +6934,6 @@ cannot.</p>
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-target-mode">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/target-mode</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-target-mode" title="Link to this definition">#</a></dt>
 <dd><p>The kind of target the antenna points at.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6954,6 +6945,9 @@ cannot.</p>
 <li><p><strong>value</strong> (<em>SpaceCenter.AntennaTargetMode</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6961,12 +6955,6 @@ cannot.</p>
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-target-vessel">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/target-vessel</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-target-vessel" title="Link to this definition">#</a></dt>
 <dd><p>Returns the vessel the antenna points at, and sets the vessel to point at.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas. <code class="docutils literal notranslate"><span class="pre">null</span></code> if the antenna does not point at a vessel. Throws an
-exception if set to <code class="docutils literal notranslate"><span class="pre">null</span></code>, or if the antenna cannot be pointed
-(see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6978,6 +6966,9 @@ exception if set to <code class="docutils literal notranslate"><span class="pre"
 <li><p><strong>value</strong> (<em>SpaceCenter.Vessel?</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -6985,12 +6976,6 @@ exception if set to <code class="docutils literal notranslate"><span class="pre"
 <dt class="sig sig-object http" id="put--space-center-antenna-(id)-target-vessel">
 <span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/target-vessel</span></span><a class="headerlink" href="#put--space-center-antenna-(id)-target-vessel" title="Link to this definition">#</a></dt>
 <dd><p>Returns the vessel the antenna points at, and sets the vessel to point at.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas. <code class="docutils literal notranslate"><span class="pre">null</span></code> if the antenna does not point at a vessel. Throws an
-exception if set to <code class="docutils literal notranslate"><span class="pre">null</span></code>, or if the antenna cannot be pointed
-(see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -7002,6 +6987,9 @@ exception if set to <code class="docutils literal notranslate"><span class="pre"
 <li><p><strong>value</strong> (<em>SpaceCenter.Vessel?</em>) – The new value.</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -7011,9 +6999,9 @@ exception if set to <code class="docutils literal notranslate"><span class="pre"
 <dd><p>Returns the body the antenna points at, and sets the body to point at the center of.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. Also the body of a position the antenna points at, or
-<code class="docutils literal notranslate"><span class="pre">null</span></code> if it points at neither. Throws an exception if set to <code class="docutils literal notranslate"><span class="pre">null</span></code>, or if
-the antenna cannot be pointed (see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
+<p>Also the body of a position the antenna points at, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if it points at
+neither. Throws an exception if set to <code class="docutils literal notranslate"><span class="pre">null</span></code>, or if the antenna cannot be pointed
+(see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -7026,6 +7014,9 @@ the antenna cannot be pointed (see <a class="reference internal" href="#get--spa
 <li><p><strong>value</strong> (<em>SpaceCenter.CelestialBody?</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -7035,9 +7026,9 @@ the antenna cannot be pointed (see <a class="reference internal" href="#get--spa
 <dd><p>Returns the body the antenna points at, and sets the body to point at the center of.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. Also the body of a position the antenna points at, or
-<code class="docutils literal notranslate"><span class="pre">null</span></code> if it points at neither. Throws an exception if set to <code class="docutils literal notranslate"><span class="pre">null</span></code>, or if
-the antenna cannot be pointed (see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
+<p>Also the body of a position the antenna points at, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if it points at
+neither. Throws an exception if set to <code class="docutils literal notranslate"><span class="pre">null</span></code>, or if the antenna cannot be pointed
+(see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -7050,6 +7041,9 @@ the antenna cannot be pointed (see <a class="reference internal" href="#get--spa
 <li><p><strong>value</strong> (<em>SpaceCenter.CelestialBody?</em>) – The new value.</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -7058,10 +7052,6 @@ the antenna cannot be pointed (see <a class="reference internal" href="#get--spa
 <span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/target-direction</span></span><a class="headerlink" href="#post--space-center-antenna-(id)-target-direction" title="Link to this definition">#</a></dt>
 <dd><p>The direction the antenna points in, in the given reference frame. Throws an
 exception if the antenna has no target (see <a class="reference internal" href="#get--space-center-antenna-(id)-target-mode" title="GET /space-center/antenna/(id)/target-mode"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/target-mode</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -7078,6 +7068,9 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <li><p><strong>value</strong> (<em>tuple&lt;double, double, double&gt;</em>) – The direction as a unit vector.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -7087,8 +7080,7 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <dd><p>Point the antenna at a position on or above a body.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-(see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
+<p>Throws an exception if the antenna cannot be pointed (see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -7104,6 +7096,9 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <li><p><strong>altitude</strong> (<em>double</em>) – The altitude above sea level, in meters.</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -7113,8 +7108,7 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <dd><p>Point the antenna in a direction relative to the vessel’s position on the surface.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-(see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
+<p>Throws an exception if the antenna cannot be pointed (see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -7128,6 +7122,9 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <li><p><strong>elevation</strong> (<em>double</em>) – The elevation above the horizon, in degrees, from -90 to 90.</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -7137,8 +7134,7 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <dd><p>Point the antenna in a direction relative to the vessel’s orbital velocity.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-(see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
+<p>Throws an exception if the antenna cannot be pointed (see <a class="reference internal" href="#get--space-center-antenna-(id)-can-target" title="GET /space-center/antenna/(id)/can-target"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/antenna/(id)/can-target</span></code></a>).</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -7151,6 +7147,9 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <li><p><strong>deflection</strong> (<em>double</em>) – The angle from the orbital velocity in the orbital plane, in degrees, from -180 to 180.</p></li>
 <li><p><strong>elevation</strong> (<em>double</em>) – The angle out of the orbital plane, in degrees, from -90 to 90.</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -9705,10 +9704,6 @@ The remaining properties in this section are only available when it is.</p>
 <dd><p>The number of times the engine can still be ignited, or -1 if it can be ignited an
 unlimited number of times. Throws an exception if the engine is not managed by
 RealFuels (see <a class="reference internal" href="#get--space-center-engine-(id)-has-real-fuels" title="GET /space-center/engine/(id)/has-real-fuels"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/engine/(id)/has-real-fuels</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9720,6 +9715,9 @@ RealFuels (see <a class="reference internal" href="#get--space-center-engine-(id
 <li><p><strong>value</strong> (<em>int32</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -9730,10 +9728,6 @@ RealFuels (see <a class="reference internal" href="#get--space-center-engine-(id
 the amount of each that is required. The engine uses up an ignition and fails to
 light if they are not available. Throws an exception if the engine is not managed by
 RealFuels (see <a class="reference internal" href="#get--space-center-engine-(id)-has-real-fuels" title="GET /space-center/engine/(id)/has-real-fuels"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/engine/(id)/has-real-fuels</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9745,6 +9739,9 @@ RealFuels (see <a class="reference internal" href="#get--space-center-engine-(id
 <li><p><strong>value</strong> (<em>dictionary&lt;string, double&gt;</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -9754,10 +9751,6 @@ RealFuels (see <a class="reference internal" href="#get--space-center-engine-(id
 <dd><p>Whether the engine’s propellant is subject to ullage, so that it must be settled
 before the engine will run reliably. Throws an exception if the engine is not
 managed by RealFuels (see <a class="reference internal" href="#get--space-center-engine-(id)-has-real-fuels" title="GET /space-center/engine/(id)/has-real-fuels"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/engine/(id)/has-real-fuels</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9769,6 +9762,9 @@ managed by RealFuels (see <a class="reference internal" href="#get--space-center
 <li><p><strong>value</strong> (<em>bool</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -9779,10 +9775,6 @@ managed by RealFuels (see <a class="reference internal" href="#get--space-center
 (fully settled). Acceleration along the engine’s thrust axis settles it, and
 coasting and rotation unsettle it. Throws an exception if the engine is not managed
 by RealFuels (see <a class="reference internal" href="#get--space-center-engine-(id)-has-real-fuels" title="GET /space-center/engine/(id)/has-real-fuels"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/engine/(id)/has-real-fuels</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9793,6 +9785,9 @@ by RealFuels (see <a class="reference internal" href="#get--space-center-engine-
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>double</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -9805,10 +9800,6 @@ This is <a class="reference internal" href="#get--space-center-engine-(id)-prope
 setting, and is the value RealFuels itself tests against when deciding whether the
 engine runs. Throws an exception if the engine is not managed by RealFuels
 (see <a class="reference internal" href="#get--space-center-engine-(id)-has-real-fuels" title="GET /space-center/engine/(id)/has-real-fuels"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/engine/(id)/has-real-fuels</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9820,6 +9811,9 @@ engine runs. Throws an exception if the engine is not managed by RealFuels
 <li><p><strong>value</strong> (<em>double</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -9829,10 +9823,6 @@ engine runs. Throws an exception if the engine is not managed by RealFuels
 <dd><p>Whether the engine is fed by tank pressure rather than by a pump, and so needs to
 draw from a highly pressurized tank. Throws an exception if the engine is not
 managed by RealFuels (see <a class="reference internal" href="#get--space-center-engine-(id)-has-real-fuels" title="GET /space-center/engine/(id)/has-real-fuels"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/engine/(id)/has-real-fuels</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9843,6 +9833,9 @@ managed by RealFuels (see <a class="reference internal" href="#get--space-center
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>bool</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -9853,10 +9846,6 @@ managed by RealFuels (see <a class="reference internal" href="#get--space-center
 <dd><p>Whether the tanks feeding the engine supply the pressure it needs. Always
 <code class="docutils literal notranslate"><span class="pre">true</span></code> for an engine that is not pressure fed. Throws an exception if the
 engine is not managed by RealFuels (see <a class="reference internal" href="#get--space-center-engine-(id)-has-real-fuels" title="GET /space-center/engine/(id)/has-real-fuels"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/engine/(id)/has-real-fuels</span></code></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealFuels.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -9867,6 +9856,9 @@ engine is not managed by RealFuels (see <a class="reference internal" href="#get
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>bool</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
 </dd>
 </dl>
 </dd></dl>

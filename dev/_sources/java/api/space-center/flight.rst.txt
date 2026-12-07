@@ -657,10 +657,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. method:: float getTrueAirSpeed()
 
@@ -725,10 +722,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. method:: float getDragCoefficient()
 
@@ -738,10 +732,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. method:: float getLiftCoefficient()
 
@@ -751,10 +742,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. method:: float getBallisticCoefficient()
 
@@ -763,10 +751,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. method:: float getThrustSpecificFuelConsumption()
 
@@ -778,10 +763,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
 
 
@@ -801,3 +783,6 @@ Flight
    .. method:: org.javatuples.Triplet<Double,Double,Double> getTorque()
 
       The torque, in :math:`\mathrm{N \cdot m}`.
+
+
+.. include:: /mods.inc

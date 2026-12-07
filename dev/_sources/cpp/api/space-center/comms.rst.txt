@@ -87,20 +87,14 @@ Communications
       The data rate from :func:`CommLink::start` to :func:`CommLink::end`, in bits per second.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: double reverse_data_rate()
 
       The data rate from :func:`CommLink::end` to :func:`CommLink::start`, in bits per second.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: std::optional<Antenna> start_antenna()
 
@@ -108,10 +102,7 @@ Communications
       :func:`CommLink::start` is a ground station or an unloaded vessel.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: std::optional<Antenna> end_antenna()
 
@@ -119,10 +110,7 @@ Communications
       :func:`CommLink::end` is a ground station or an unloaded vessel.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
 
 
@@ -174,3 +162,6 @@ Communications
    .. member:: std::optional<Vessel> vessel
 
       The vessel for this communication node, or null if the node is not a vessel.
+
+
+.. include:: /mods.inc

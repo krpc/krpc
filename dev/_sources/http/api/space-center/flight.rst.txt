@@ -904,14 +904,11 @@ object takes the identifier as ``(id)``.
 
    The vessels Reynolds number.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1011,14 +1008,11 @@ object takes the identifier as ``(id)``.
    The current amount of stall, between 0 and 1. A value greater than 0.005 indicates
    a minor stall and a value greater than 0.5 indicates a large-scale stall.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1028,14 +1022,11 @@ object takes the identifier as ``(id)``.
    The coefficient of drag. This is the amount of drag produced by the vessel.
    It depends on air speed, air density and wing area.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1045,14 +1036,11 @@ object takes the identifier as ``(id)``.
    The coefficient of lift. This is the amount of lift produced by the vessel, and
    depends on air speed, air density and wing area.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1061,14 +1049,11 @@ object takes the identifier as ``(id)``.
 
    The `ballistic coefficient <https://en.wikipedia.org/wiki/Ballistic_coefficient>`_.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1080,14 +1065,11 @@ object takes the identifier as ``(id)``.
    efficient vessel. This value is the number of Newtons of fuel that are burned,
    per hour, to produce one newton of thrust.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1108,3 +1090,7 @@ Passed and returned as an object with these fields:
 
 ``torque`` (tuple<double, double, double>)
    The torque, in :math:`\mathrm{N \cdot m}`.
+
+
+
+.. include:: /mods.inc

@@ -323,10 +323,11 @@ Part
       in-game user interface. Throws an exception if no name tag part module is installed.
 
    
+      :Requires: |mod KSPCommunityPartModules| or |mod kOS|
 
       .. note::
 
-         Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+         KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
    .. function:: std::string flag_url()
    .. function:: void set_flag_url(std::string value)
@@ -1346,10 +1347,7 @@ Part
       not a RealFuels fuel tank (see :func:`Part::has_real_fuels_tank`).
 
    
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: double boiloff_rate()
 
@@ -1362,10 +1360,7 @@ Part
       if the part is not a RealFuels fuel tank (see :func:`Part::has_real_fuels_tank`).
 
    
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -1969,10 +1964,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: float transmit_power()
    .. function:: void set_transmit_power(float value)
@@ -1982,10 +1974,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: float max_transmit_power()
 
@@ -1993,10 +1982,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: int32_t tech_level()
    .. function:: void set_tech_level(int32_t value)
@@ -2006,10 +1992,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: int32_t max_tech_level()
 
@@ -2017,10 +2000,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: std::string band()
 
@@ -2028,10 +2008,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: double frequency()
 
@@ -2039,10 +2016,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: double data_rate()
 
@@ -2050,10 +2024,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: double beamwidth()
 
@@ -2061,10 +2032,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: double idle_power_draw()
 
@@ -2072,10 +2040,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: double active_power_draw()
 
@@ -2084,10 +2049,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: bool enabled()
    .. function:: void set_enabled(bool value)
@@ -2097,10 +2059,11 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+         A disabled antenna does not communicate and draws no power.
 
    .. function:: void disable_permanently()
 
@@ -2109,10 +2072,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: bool can_target()
 
@@ -2121,10 +2081,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: AntennaTargetMode target_mode()
 
@@ -2132,10 +2089,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: std::optional<Vessel> target_vessel()
    .. function:: void set_target_vessel(std::optional<Vessel> value)
@@ -2144,12 +2098,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas. ``NULL`` if the antenna does not point at a vessel. Throws an
-         exception if set to ``NULL``, or if the antenna cannot be pointed
-         (see :func:`Antenna::can_target`).
+      :Requires: |mod RealAntennas|
 
    .. function:: std::optional<CelestialBody> target_body()
    .. function:: void set_target_body(std::optional<CelestialBody> value)
@@ -2158,12 +2107,13 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Also the body of a position the antenna points at, or
-         ``NULL`` if it points at neither. Throws an exception if set to ``NULL``, or if
-         the antenna cannot be pointed (see :func:`Antenna::can_target`).
+         Also the body of a position the antenna points at, or ``NULL`` if it points at
+         neither. Throws an exception if set to ``NULL``, or if the antenna cannot be pointed
+         (see :func:`Antenna::can_target`).
 
    .. function:: std::tuple<double, double, double> target_direction(ReferenceFrame reference_frame)
 
@@ -2177,10 +2127,7 @@ Antenna
       :returns: The direction as a unit vector.
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: void set_target_position(CelestialBody body, double latitude, double longitude, double altitude)
 
@@ -2195,11 +2142,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`Antenna::can_target`).
+         Throws an exception if the antenna cannot be pointed (see :func:`Antenna::can_target`).
 
    .. function:: void set_target_azimuth_elevation(double azimuth, double elevation)
 
@@ -2212,11 +2159,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`Antenna::can_target`).
+         Throws an exception if the antenna cannot be pointed (see :func:`Antenna::can_target`).
 
    .. function:: void set_target_orbit_relative(double deflection, double elevation)
 
@@ -2229,11 +2176,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`Antenna::can_target`).
+         Throws an exception if the antenna cannot be pointed (see :func:`Antenna::can_target`).
 
 
 
@@ -3242,10 +3189,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: std::map<std::string, double> ignition_resources()
 
@@ -3256,10 +3200,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: bool has_ullage()
 
@@ -3269,10 +3210,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: double propellant_stability()
 
@@ -3283,10 +3221,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: double propellant_reliability()
 
@@ -3298,10 +3233,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: bool pressure_fed()
 
@@ -3311,10 +3243,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: bool has_feed_pressure()
 
@@ -3324,10 +3253,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -5540,3 +5466,7 @@ Wheel
    .. enumerator:: not_enough_resources
 
       The motor does not have enough resources to run.
+
+
+
+.. include:: /mods.inc

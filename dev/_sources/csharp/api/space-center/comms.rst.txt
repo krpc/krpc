@@ -87,20 +87,14 @@ Communications
       The data rate from :prop:`CommLink.Start` to :prop:`CommLink.End`, in bits per second.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. property:: double ReverseDataRate { get; }
 
       The data rate from :prop:`CommLink.End` to :prop:`CommLink.Start`, in bits per second.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. property:: Antenna StartAntenna { get; }
 
@@ -108,10 +102,7 @@ Communications
       :prop:`CommLink.Start` is a ground station or an unloaded vessel.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. property:: Antenna EndAntenna { get; }
 
@@ -119,10 +110,7 @@ Communications
       :prop:`CommLink.End` is a ground station or an unloaded vessel.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
 
 
@@ -176,3 +164,6 @@ Communications
    .. property:: Vessel Vessel { get; }
 
       The vessel for this communication node, or null if the node is not a vessel.
+
+
+.. include:: /mods.inc

@@ -98,10 +98,7 @@ Communications
       The data rate from :meth:`CommLink.getStart()` to :meth:`CommLink.getEnd()`, in bits per second.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: double getReverseDataRate()
 
@@ -109,10 +106,7 @@ Communications
       The data rate from :meth:`CommLink.getEnd()` to :meth:`CommLink.getStart()`, in bits per second.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: Antenna getStartAntenna()
 
@@ -121,10 +115,7 @@ Communications
       :meth:`CommLink.getStart()` is a ground station or an unloaded vessel.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: Antenna getEndAntenna()
 
@@ -133,10 +124,7 @@ Communications
       :meth:`CommLink.getEnd()` is a ground station or an unloaded vessel.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
 
 
@@ -190,3 +178,6 @@ Communications
    .. method:: Vessel getVessel()
 
       The vessel for this communication node, or null if the node is not a vessel.
+
+
+.. include:: /mods.inc

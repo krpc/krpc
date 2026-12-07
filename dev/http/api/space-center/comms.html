@@ -2009,10 +2009,6 @@ object takes the identifier as <code class="docutils literal notranslate"><span 
 <dt class="sig sig-object http" id="get--space-center-comm-link-(id)-forward-data-rate">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/comm-link/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/forward-data-rate</span></span><a class="headerlink" href="#get--space-center-comm-link-(id)-forward-data-rate" title="Link to this definition">#</a></dt>
 <dd><p>The data rate from <a class="reference internal" href="#get--space-center-comm-link-(id)-start" title="GET /space-center/comm-link/(id)/start"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/comm-link/(id)/start</span></code></a> to <a class="reference internal" href="#get--space-center-comm-link-(id)-end" title="GET /space-center/comm-link/(id)/end"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/comm-link/(id)/end</span></code></a>, in bits per second.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2023,6 +2019,9 @@ object takes the identifier as <code class="docutils literal notranslate"><span 
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>double</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -2031,10 +2030,6 @@ object takes the identifier as <code class="docutils literal notranslate"><span 
 <dt class="sig sig-object http" id="get--space-center-comm-link-(id)-reverse-data-rate">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/comm-link/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/reverse-data-rate</span></span><a class="headerlink" href="#get--space-center-comm-link-(id)-reverse-data-rate" title="Link to this definition">#</a></dt>
 <dd><p>The data rate from <a class="reference internal" href="#get--space-center-comm-link-(id)-end" title="GET /space-center/comm-link/(id)/end"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/comm-link/(id)/end</span></code></a> to <a class="reference internal" href="#get--space-center-comm-link-(id)-start" title="GET /space-center/comm-link/(id)/start"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/comm-link/(id)/start</span></code></a>, in bits per second.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2045,6 +2040,9 @@ object takes the identifier as <code class="docutils literal notranslate"><span 
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>double</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -2054,10 +2052,6 @@ object takes the identifier as <code class="docutils literal notranslate"><span 
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/comm-link/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/start-antenna</span></span><a class="headerlink" href="#get--space-center-comm-link-(id)-start-antenna" title="Link to this definition">#</a></dt>
 <dd><p>The antenna at <a class="reference internal" href="#get--space-center-comm-link-(id)-start" title="GET /space-center/comm-link/(id)/start"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/comm-link/(id)/start</span></code></a> that transmits over the link, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if
 <a class="reference internal" href="#get--space-center-comm-link-(id)-start" title="GET /space-center/comm-link/(id)/start"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/comm-link/(id)/start</span></code></a> is a ground station or an unloaded vessel.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2068,6 +2062,9 @@ object takes the identifier as <code class="docutils literal notranslate"><span 
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>SpaceCenter.Antenna?</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -2077,10 +2074,6 @@ object takes the identifier as <code class="docutils literal notranslate"><span 
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/comm-link/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/end-antenna</span></span><a class="headerlink" href="#get--space-center-comm-link-(id)-end-antenna" title="Link to this definition">#</a></dt>
 <dd><p>The antenna at <a class="reference internal" href="#get--space-center-comm-link-(id)-end" title="GET /space-center/comm-link/(id)/end"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/comm-link/(id)/end</span></code></a> that receives over the link, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if
 <a class="reference internal" href="#get--space-center-comm-link-(id)-end" title="GET /space-center/comm-link/(id)/end"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/comm-link/(id)/end</span></code></a> is a ground station or an unloaded vessel.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Requires RealAntennas.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2091,6 +2084,9 @@ object takes the identifier as <code class="docutils literal notranslate"><span 
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>SpaceCenter.Antenna?</em>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>

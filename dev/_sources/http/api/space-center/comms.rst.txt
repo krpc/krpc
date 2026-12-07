@@ -158,14 +158,11 @@ object takes the identifier as ``(id)``.
 
    The data rate from :http:get:`/space-center/comm-link/(id)/start` to :http:get:`/space-center/comm-link/(id)/end`, in bits per second.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`CommLink <http-SpaceCenter.CommLink>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -174,14 +171,11 @@ object takes the identifier as ``(id)``.
 
    The data rate from :http:get:`/space-center/comm-link/(id)/end` to :http:get:`/space-center/comm-link/(id)/start`, in bits per second.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`CommLink <http-SpaceCenter.CommLink>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -191,14 +185,11 @@ object takes the identifier as ``(id)``.
    The antenna at :http:get:`/space-center/comm-link/(id)/start` that transmits over the link, or ``null`` if
    :http:get:`/space-center/comm-link/(id)/start` is a ground station or an unloaded vessel.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`CommLink <http-SpaceCenter.CommLink>` object.
 
    :resjson SpaceCenter.Antenna? value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -208,14 +199,11 @@ object takes the identifier as ``(id)``.
    The antenna at :http:get:`/space-center/comm-link/(id)/end` that receives over the link, or ``null`` if
    :http:get:`/space-center/comm-link/(id)/end` is a ground station or an unloaded vessel.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`CommLink <http-SpaceCenter.CommLink>` object.
 
    :resjson SpaceCenter.Antenna? value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -271,3 +259,7 @@ Passed and returned as an object with these fields:
 
 ``vessel`` (SpaceCenter.Vessel?)
    The vessel for this communication node, or null if the node is not a vessel.
+
+
+
+.. include:: /mods.inc

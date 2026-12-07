@@ -570,12 +570,13 @@ object takes the identifier as ``(id)``.
 
    .. note::
 
-      Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+      KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
    :resjson string value:
+   :Requires: |mod KSPCommunityPartModules| or |mod kOS|
 
 .. http:put:: /space-center/part/(id)/tag
 
@@ -584,12 +585,13 @@ object takes the identifier as ``(id)``.
 
    .. note::
 
-      Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+      KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
    :reqjson string value: The new value.
+   :Requires: |mod KSPCommunityPartModules| or |mod kOS|
 
 
 
@@ -2226,14 +2228,11 @@ object takes the identifier as ``(id)``.
    draw from (see :http:get:`/space-center/engine/(id)/pressure-fed`). Throws an exception if the part is
    not a RealFuels fuel tank (see :http:get:`/space-center/part/(id)/has-real-fuels-tank`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
    :resjson bool value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -2248,14 +2247,11 @@ object takes the identifier as ``(id)``.
    temperature RealFuels holds down instead, and in the editor. Throws an exception
    if the part is not a RealFuels fuel tank (see :http:get:`/space-center/part/(id)/has-real-fuels-tank`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
    :resjson double value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -3354,14 +3350,11 @@ object takes the identifier as ``(id)``.
 
    The gain of the antenna, in :math:`\mathrm{dBi}`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson float value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3371,28 +3364,22 @@ object takes the identifier as ``(id)``.
    Returns the transmit power of the antenna, in :math:`\mathrm{dBm}`, and sets it in the editor.
    Throws an exception if set in flight, or outside zero to :http:get:`/space-center/antenna/(id)/max-transmit-power`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson float value:
+   :Requires: |mod RealAntennas|
 
 .. http:put:: /space-center/antenna/(id)/transmit-power
 
    Returns the transmit power of the antenna, in :math:`\mathrm{dBm}`, and sets it in the editor.
    Throws an exception if set in flight, or outside zero to :http:get:`/space-center/antenna/(id)/max-transmit-power`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson float value: The new value.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3401,14 +3388,11 @@ object takes the identifier as ``(id)``.
 
    The largest transmit power the antenna can be set to, in :math:`\mathrm{dBm}`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson float value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3418,28 +3402,22 @@ object takes the identifier as ``(id)``.
    Returns the tech level of the antenna, and sets it in the editor. Throws an
    exception if set in flight, or outside zero to :http:get:`/space-center/antenna/(id)/max-tech-level`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson int32 value:
+   :Requires: |mod RealAntennas|
 
 .. http:put:: /space-center/antenna/(id)/tech-level
 
    Returns the tech level of the antenna, and sets it in the editor. Throws an
    exception if set in flight, or outside zero to :http:get:`/space-center/antenna/(id)/max-tech-level`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson int32 value: The new value.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3448,14 +3426,11 @@ object takes the identifier as ``(id)``.
 
    The highest tech level the antenna can be set to.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson int32 value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3464,14 +3439,11 @@ object takes the identifier as ``(id)``.
 
    The name of the radio frequency band the antenna uses, e.g. ``"S"``.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson string value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3480,14 +3452,11 @@ object takes the identifier as ``(id)``.
 
    The frequency of the antenna's band, in Hz.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3496,14 +3465,11 @@ object takes the identifier as ``(id)``.
 
    The highest data rate the antenna supports, in bits per second.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3512,14 +3478,11 @@ object takes the identifier as ``(id)``.
 
    The half-power beamwidth of the antenna, in degrees.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3528,14 +3491,11 @@ object takes the identifier as ``(id)``.
 
    The power the antenna draws while idle, in watts.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3545,14 +3505,11 @@ object takes the identifier as ``(id)``.
    The power the antenna draws while transmitting, in watts. This includes
    :http:get:`/space-center/antenna/(id)/idle-power-draw`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3564,12 +3521,13 @@ object takes the identifier as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+      A disabled antenna does not communicate and draws no power.
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson bool value:
+   :Requires: |mod RealAntennas|
 
 .. http:put:: /space-center/antenna/(id)/enabled
 
@@ -3578,12 +3536,13 @@ object takes the identifier as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+      A disabled antenna does not communicate and draws no power.
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson bool value: The new value.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3592,13 +3551,10 @@ object takes the identifier as ``(id)``.
 
    Disable the antenna for the rest of the flight. It then draws no power.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3609,14 +3565,11 @@ object takes the identifier as ``(id)``.
    Whether the antenna can be pointed at a target. Omnidirectional antennas
    cannot.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson bool value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3625,14 +3578,11 @@ object takes the identifier as ``(id)``.
 
    The kind of target the antenna points at.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson SpaceCenter.AntennaTargetMode value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3641,31 +3591,21 @@ object takes the identifier as ``(id)``.
 
    Returns the vessel the antenna points at, and sets the vessel to point at.
 
-   .. note::
-
-      Requires RealAntennas. ``null`` if the antenna does not point at a vessel. Throws an
-      exception if set to ``null``, or if the antenna cannot be pointed
-      (see :http:get:`/space-center/antenna/(id)/can-target`).
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson SpaceCenter.Vessel? value:
+   :Requires: |mod RealAntennas|
 
 .. http:put:: /space-center/antenna/(id)/target-vessel
 
    Returns the vessel the antenna points at, and sets the vessel to point at.
 
-   .. note::
-
-      Requires RealAntennas. ``null`` if the antenna does not point at a vessel. Throws an
-      exception if set to ``null``, or if the antenna cannot be pointed
-      (see :http:get:`/space-center/antenna/(id)/can-target`).
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson SpaceCenter.Vessel? value: The new value.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3676,14 +3616,15 @@ object takes the identifier as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. Also the body of a position the antenna points at, or
-      ``null`` if it points at neither. Throws an exception if set to ``null``, or if
-      the antenna cannot be pointed (see :http:get:`/space-center/antenna/(id)/can-target`).
+      Also the body of a position the antenna points at, or ``null`` if it points at
+      neither. Throws an exception if set to ``null``, or if the antenna cannot be pointed
+      (see :http:get:`/space-center/antenna/(id)/can-target`).
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson SpaceCenter.CelestialBody? value:
+   :Requires: |mod RealAntennas|
 
 .. http:put:: /space-center/antenna/(id)/target-body
 
@@ -3691,14 +3632,15 @@ object takes the identifier as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. Also the body of a position the antenna points at, or
-      ``null`` if it points at neither. Throws an exception if set to ``null``, or if
-      the antenna cannot be pointed (see :http:get:`/space-center/antenna/(id)/can-target`).
+      Also the body of a position the antenna points at, or ``null`` if it points at
+      neither. Throws an exception if set to ``null``, or if the antenna cannot be pointed
+      (see :http:get:`/space-center/antenna/(id)/can-target`).
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson SpaceCenter.CelestialBody? value: The new value.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3708,15 +3650,12 @@ object takes the identifier as ``(id)``.
    The direction the antenna points in, in the given reference frame. Throws an
    exception if the antenna has no target (see :http:get:`/space-center/antenna/(id)/target-mode`).
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson SpaceCenter.ReferenceFrame reference_frame: The reference frame that the returned direction is in.
    :resjson tuple<double, double, double> value: The direction as a unit vector.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3728,8 +3667,7 @@ object takes the identifier as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-      (see :http:get:`/space-center/antenna/(id)/can-target`).
+      Throws an exception if the antenna cannot be pointed (see :http:get:`/space-center/antenna/(id)/can-target`).
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
@@ -3738,6 +3676,7 @@ object takes the identifier as ``(id)``.
    :reqjson double latitude: The latitude, in degrees.
    :reqjson double longitude: The longitude, in degrees.
    :reqjson double altitude: The altitude above sea level, in meters.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3749,14 +3688,14 @@ object takes the identifier as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-      (see :http:get:`/space-center/antenna/(id)/can-target`).
+      Throws an exception if the antenna cannot be pointed (see :http:get:`/space-center/antenna/(id)/can-target`).
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson double azimuth: The azimuth, in degrees clockwise from north, from 0 to 360.
    :reqjson double elevation: The elevation above the horizon, in degrees, from -90 to 90.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3768,14 +3707,14 @@ object takes the identifier as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-      (see :http:get:`/space-center/antenna/(id)/can-target`).
+      Throws an exception if the antenna cannot be pointed (see :http:get:`/space-center/antenna/(id)/can-target`).
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson double deflection: The angle from the orbital velocity in the orbital plane, in degrees, from -180 to 180.
    :reqjson double elevation: The angle out of the orbital plane, in degrees, from -90 to 90.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -5619,14 +5558,11 @@ object takes the identifier as ``(id)``.
    unlimited number of times. Throws an exception if the engine is not managed by
    RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson int32 value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5638,14 +5574,11 @@ object takes the identifier as ``(id)``.
    light if they are not available. Throws an exception if the engine is not managed by
    RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson dictionary<string, double> value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5656,14 +5589,11 @@ object takes the identifier as ``(id)``.
    before the engine will run reliably. Throws an exception if the engine is not
    managed by RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson bool value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5675,14 +5605,11 @@ object takes the identifier as ``(id)``.
    coasting and rotation unsettle it. Throws an exception if the engine is not managed
    by RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson double value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5695,14 +5622,11 @@ object takes the identifier as ``(id)``.
    engine runs. Throws an exception if the engine is not managed by RealFuels
    (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson double value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5713,14 +5637,11 @@ object takes the identifier as ``(id)``.
    draw from a highly pressurized tank. Throws an exception if the engine is not
    managed by RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson bool value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5731,14 +5652,11 @@ object takes the identifier as ``(id)``.
    ``true`` for an engine that is not pressure fed. Throws an exception if the
    engine is not managed by RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson bool value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -11107,3 +11025,7 @@ Passed and returned as the name of one of its values:
 
 ``"not_enough_resources"``
    The motor does not have enough resources to run.
+
+
+
+.. include:: /mods.inc

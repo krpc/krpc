@@ -110,10 +110,7 @@ Communications
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getReverseDataRate()
 
@@ -122,10 +119,7 @@ Communications
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getStartAntenna()
 
@@ -135,10 +129,7 @@ Communications
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Antenna` or ``null``
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getEndAntenna()
 
@@ -148,10 +139,7 @@ Communications
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Antenna` or ``null``
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
 
 
@@ -211,3 +199,6 @@ Communications
       The vessel for this communication node, or null if the node is not a vessel.
 
       :Type: :class:`SpaceCenter.Vessel` or ``null``
+
+
+.. include:: /mods.inc

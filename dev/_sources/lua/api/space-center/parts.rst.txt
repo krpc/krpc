@@ -301,9 +301,11 @@ Part
 
       :Attribute: Can be read or written
 
+      :Requires: |mod KSPCommunityPartModules| or |mod kOS|
+
       .. note::
 
-         Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+         KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
    .. attribute:: flag_url: string
 
@@ -1239,9 +1241,7 @@ Part
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. attribute:: boiloff_rate: number
 
@@ -1255,9 +1255,7 @@ Part
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -1811,9 +1809,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: transmit_power: number
 
@@ -1822,9 +1818,7 @@ Antenna
 
       :Attribute: Can be read or written
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: max_transmit_power: number
 
@@ -1832,9 +1826,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: tech_level: number
 
@@ -1843,9 +1835,7 @@ Antenna
 
       :Attribute: Can be read or written
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: max_tech_level: number
 
@@ -1853,9 +1843,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: band: string
 
@@ -1863,9 +1851,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: frequency: number
 
@@ -1873,9 +1859,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: data_rate: number
 
@@ -1883,9 +1867,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: beamwidth: number
 
@@ -1893,9 +1875,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: idle_power_draw: number
 
@@ -1903,9 +1883,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: active_power_draw: number
 
@@ -1914,9 +1892,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: enabled: boolean
 
@@ -1925,18 +1901,18 @@ Antenna
 
       :Attribute: Can be read or written
 
+      :Requires: |mod RealAntennas|
+
       .. note::
 
-         Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+         A disabled antenna does not communicate and draws no power.
 
    .. method:: disable_permanently()
 
       Disable the antenna for the rest of the flight. It then draws no power.
 
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: can_target: boolean
 
@@ -1945,9 +1921,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: target_mode: SpaceCenter.AntennaTargetMode
 
@@ -1955,9 +1929,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: target_vessel: SpaceCenter.Vessel | nil
 
@@ -1965,11 +1937,7 @@ Antenna
 
       :Attribute: Can be read or written
 
-      .. note::
-
-         Requires RealAntennas. ``nil`` if the antenna does not point at a vessel. Throws an
-         exception if set to ``nil``, or if the antenna cannot be pointed
-         (see :attr:`SpaceCenter.Antenna.can_target`).
+      :Requires: |mod RealAntennas|
 
    .. attribute:: target_body: SpaceCenter.CelestialBody | nil
 
@@ -1977,11 +1945,13 @@ Antenna
 
       :Attribute: Can be read or written
 
+      :Requires: |mod RealAntennas|
+
       .. note::
 
-         Requires RealAntennas. Also the body of a position the antenna points at, or
-         ``nil`` if it points at neither. Throws an exception if set to ``nil``, or if
-         the antenna cannot be pointed (see :attr:`SpaceCenter.Antenna.can_target`).
+         Also the body of a position the antenna points at, or ``nil`` if it points at
+         neither. Throws an exception if set to ``nil``, or if the antenna cannot be pointed
+         (see :attr:`SpaceCenter.Antenna.can_target`).
 
    .. method:: target_direction(reference_frame: SpaceCenter.ReferenceFrame): Tuple
 
@@ -1991,9 +1961,7 @@ Antenna
       :param reference_frame: The reference frame that the returned direction is in.
       :returns: The direction as a unit vector.
 
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: set_target_position(body: SpaceCenter.CelestialBody, latitude: number, longitude: number, altitude: number)
 
@@ -2004,10 +1972,11 @@ Antenna
       :param longitude: The longitude, in degrees.
       :param altitude: The altitude above sea level, in meters.
 
+      :Requires: |mod RealAntennas|
+
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :attr:`SpaceCenter.Antenna.can_target`).
+         Throws an exception if the antenna cannot be pointed (see :attr:`SpaceCenter.Antenna.can_target`).
 
    .. method:: set_target_azimuth_elevation(azimuth: number, elevation: number)
 
@@ -2016,10 +1985,11 @@ Antenna
       :param azimuth: The azimuth, in degrees clockwise from north, from 0 to 360.
       :param elevation: The elevation above the horizon, in degrees, from -90 to 90.
 
+      :Requires: |mod RealAntennas|
+
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :attr:`SpaceCenter.Antenna.can_target`).
+         Throws an exception if the antenna cannot be pointed (see :attr:`SpaceCenter.Antenna.can_target`).
 
    .. method:: set_target_orbit_relative(deflection: number, elevation: number)
 
@@ -2028,10 +1998,11 @@ Antenna
       :param deflection: The angle from the orbital velocity in the orbital plane, in degrees, from -180 to 180.
       :param elevation: The angle out of the orbital plane, in degrees, from -90 to 90.
 
+      :Requires: |mod RealAntennas|
+
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :attr:`SpaceCenter.Antenna.can_target`).
+         Throws an exception if the antenna cannot be pointed (see :attr:`SpaceCenter.Antenna.can_target`).
 
 
 
@@ -2966,9 +2937,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. attribute:: ignition_resources: Map
 
@@ -2979,9 +2948,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. attribute:: has_ullage: boolean
 
@@ -2991,9 +2958,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. attribute:: propellant_stability: number
 
@@ -3004,9 +2969,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. attribute:: propellant_reliability: number
 
@@ -3018,9 +2981,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. attribute:: pressure_fed: boolean
 
@@ -3030,9 +2991,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. attribute:: has_feed_pressure: boolean
 
@@ -3042,9 +3001,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -5054,3 +5011,7 @@ Wheel
    .. data:: not_enough_resources
 
       The motor does not have enough resources to run.
+
+
+
+.. include:: /mods.inc

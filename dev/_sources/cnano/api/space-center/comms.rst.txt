@@ -95,20 +95,14 @@ Communications
       The data rate from :func:`krpc_SpaceCenter_CommLink_Start` to :func:`krpc_SpaceCenter_CommLink_End`, in bits per second.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_CommLink_ReverseDataRate(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_CommLink_t instance)
 
       The data rate from :func:`krpc_SpaceCenter_CommLink_End` to :func:`krpc_SpaceCenter_CommLink_Start`, in bits per second.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_CommLink_StartAntenna(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t * returnValue, krpc_SpaceCenter_CommLink_t instance)
 
@@ -116,10 +110,7 @@ Communications
       :func:`krpc_SpaceCenter_CommLink_Start` is a ground station or an unloaded vessel.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_CommLink_EndAntenna(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t * returnValue, krpc_SpaceCenter_CommLink_t instance)
 
@@ -127,10 +118,7 @@ Communications
       :func:`krpc_SpaceCenter_CommLink_End` is a ground station or an unloaded vessel.
 
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
 
 
@@ -213,3 +201,7 @@ Communications
       .. macro:: KRPC_FIELD_SPACECENTER_COMMNODE_VESSEL
 
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. include:: /mods.inc

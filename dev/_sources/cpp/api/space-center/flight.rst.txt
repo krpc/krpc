@@ -620,10 +620,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. function:: float true_air_speed()
 
@@ -680,10 +677,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. function:: float drag_coefficient()
 
@@ -692,10 +686,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. function:: float lift_coefficient()
 
@@ -704,10 +695,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. function:: float ballistic_coefficient()
 
@@ -715,10 +703,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. function:: float thrust_specific_fuel_consumption()
 
@@ -729,10 +714,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
 
 
@@ -749,3 +731,6 @@ Flight
    .. member:: std::tuple<double, double, double> torque
 
       The torque, in :math:`\mathrm{N \cdot m}`.
+
+
+.. include:: /mods.inc

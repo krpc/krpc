@@ -109,10 +109,7 @@ Communications
       :Attribute: Read-only, cannot be set
       :rtype: float
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: reverse_data_rate
 
@@ -121,10 +118,7 @@ Communications
       :Attribute: Read-only, cannot be set
       :rtype: float
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: start_antenna
 
@@ -134,10 +128,7 @@ Communications
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Antenna` or None
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. attribute:: end_antenna
 
@@ -147,10 +138,7 @@ Communications
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Antenna` or None
    
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
 
 
@@ -210,3 +198,6 @@ Communications
       The vessel for this communication node, or null if the node is not a vessel.
 
       :rtype: :class:`Vessel` or None
+
+
+.. include:: /mods.inc

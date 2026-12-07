@@ -387,10 +387,11 @@ Part
       :Property: Can be read or written
       :rtype: ``string``
    
+      :Requires: |mod KSPCommunityPartModules| or |mod kOS|
 
       .. note::
 
-         Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+         KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
    .. method:: getFlagURL()
                setFlagURL(value)
@@ -1592,10 +1593,7 @@ Part
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
    
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: getBoiloffRate()
 
@@ -1610,10 +1608,7 @@ Part
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -2286,10 +2281,7 @@ Antenna
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getTransmitPower()
                setTransmitPower(value)
@@ -2301,10 +2293,7 @@ Antenna
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getMaxTransmitPower()
 
@@ -2314,10 +2303,7 @@ Antenna
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getTechLevel()
                setTechLevel(value)
@@ -2329,10 +2315,7 @@ Antenna
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getMaxTechLevel()
 
@@ -2342,10 +2325,7 @@ Antenna
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getBand()
 
@@ -2355,10 +2335,7 @@ Antenna
       :rtype: ``string``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getFrequency()
 
@@ -2368,10 +2345,7 @@ Antenna
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getDataRate()
 
@@ -2381,10 +2355,7 @@ Antenna
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getBeamwidth()
 
@@ -2394,10 +2365,7 @@ Antenna
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getIdlePowerDraw()
 
@@ -2407,10 +2375,7 @@ Antenna
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getActivePowerDraw()
 
@@ -2421,10 +2386,7 @@ Antenna
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getEnabled()
                setEnabled(value)
@@ -2436,10 +2398,11 @@ Antenna
       :rtype: ``boolean``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+         A disabled antenna does not communicate and draws no power.
 
    .. method:: disablePermanently()
 
@@ -2447,10 +2410,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getCanTarget()
 
@@ -2461,10 +2421,7 @@ Antenna
       :rtype: ``boolean``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getTargetMode()
 
@@ -2474,10 +2431,7 @@ Antenna
       :rtype: :class:`SpaceCenter.AntennaTargetMode`
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getTargetVessel()
                setTargetVessel(value)
@@ -2488,12 +2442,7 @@ Antenna
       :rtype: :class:`SpaceCenter.Vessel` or ``null``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas. ``null`` if the antenna does not point at a vessel. Throws an
-         exception if set to ``null``, or if the antenna cannot be pointed
-         (see :meth:`SpaceCenter.Antenna.getCanTarget`).
+      :Requires: |mod RealAntennas|
 
    .. method:: getTargetBody()
                setTargetBody(value)
@@ -2504,12 +2453,13 @@ Antenna
       :rtype: :class:`SpaceCenter.CelestialBody` or ``null``
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Also the body of a position the antenna points at, or
-         ``null`` if it points at neither. Throws an exception if set to ``null``, or if
-         the antenna cannot be pointed (see :meth:`SpaceCenter.Antenna.getCanTarget`).
+         Also the body of a position the antenna points at, or ``null`` if it points at
+         neither. Throws an exception if set to ``null``, or if the antenna cannot be pointed
+         (see :meth:`SpaceCenter.Antenna.getCanTarget`).
 
    .. method:: targetDirection(referenceFrame)
 
@@ -2522,10 +2472,7 @@ Antenna
       :rtype: ``[number, number, number]``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: setTargetPosition(body, latitude, longitude, altitude)
 
@@ -2541,11 +2488,11 @@ Antenna
       :type altitude: ``number``
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :meth:`SpaceCenter.Antenna.getCanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :meth:`SpaceCenter.Antenna.getCanTarget`).
 
    .. method:: setTargetAzimuthElevation(azimuth, elevation)
 
@@ -2557,11 +2504,11 @@ Antenna
       :type elevation: ``number``
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :meth:`SpaceCenter.Antenna.getCanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :meth:`SpaceCenter.Antenna.getCanTarget`).
 
    .. method:: setTargetOrbitRelative(deflection, elevation)
 
@@ -2573,11 +2520,11 @@ Antenna
       :type elevation: ``number``
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :meth:`SpaceCenter.Antenna.getCanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :meth:`SpaceCenter.Antenna.getCanTarget`).
 
 
 
@@ -3741,10 +3688,7 @@ Engine
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: getIgnitionResources()
 
@@ -3757,10 +3701,7 @@ Engine
       :rtype: ``Map`` from ``string`` to ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: getHasUllage()
 
@@ -3772,10 +3713,7 @@ Engine
       :rtype: ``boolean``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: getPropellantStability()
 
@@ -3788,10 +3726,7 @@ Engine
       :rtype: ``number``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: getPropellantReliability()
 
@@ -3805,10 +3740,7 @@ Engine
       :rtype: ``number``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: getPressureFed()
 
@@ -3820,10 +3752,7 @@ Engine
       :rtype: ``boolean``
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: getHasFeedPressure()
 
@@ -3835,10 +3764,7 @@ Engine
       :rtype: ``boolean``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -6382,3 +6308,7 @@ Wheel
    .. attribute:: notEnoughResources
 
       The motor does not have enough resources to run.
+
+
+
+.. include:: /mods.inc

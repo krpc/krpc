@@ -342,10 +342,11 @@ Part
       in-game user interface. Throws an exception if no name tag part module is installed.
 
    
+      :Requires: |mod KSPCommunityPartModules| or |mod kOS|
 
       .. note::
 
-         Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+         KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
    .. method:: String getFlagURL()
 
@@ -1418,10 +1419,7 @@ Part
       not a RealFuels fuel tank (see :meth:`Part.getHasRealFuelsTank()`).
 
    
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: double getBoiloffRate()
 
@@ -1435,10 +1433,7 @@ Part
       if the part is not a RealFuels fuel tank (see :meth:`Part.getHasRealFuelsTank()`).
 
    
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -2057,10 +2052,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: float getTransmitPower()
 
@@ -2071,10 +2063,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: float getMaxTransmitPower()
 
@@ -2083,10 +2072,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: int getTechLevel()
 
@@ -2097,10 +2083,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: int getMaxTechLevel()
 
@@ -2109,10 +2092,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: String getBand()
 
@@ -2121,10 +2101,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: double getFrequency()
 
@@ -2133,10 +2110,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: double getDataRate()
 
@@ -2145,10 +2119,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: double getBeamwidth()
 
@@ -2157,10 +2128,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: double getIdlePowerDraw()
 
@@ -2169,10 +2137,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: double getActivePowerDraw()
 
@@ -2182,10 +2147,7 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: boolean getEnabled()
 
@@ -2196,10 +2158,11 @@ Antenna
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+         A disabled antenna does not communicate and draws no power.
 
    .. method:: void disablePermanently()
 
@@ -2207,10 +2170,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: boolean getCanTarget()
 
@@ -2220,10 +2180,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: AntennaTargetMode getTargetMode()
 
@@ -2232,10 +2189,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: Vessel getTargetVessel()
 
@@ -2245,12 +2199,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas. ``null`` if the antenna does not point at a vessel. Throws an
-         exception if set to ``null``, or if the antenna cannot be pointed
-         (see :meth:`Antenna.getCanTarget()`).
+      :Requires: |mod RealAntennas|
 
    .. method:: CelestialBody getTargetBody()
 
@@ -2260,12 +2209,13 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Also the body of a position the antenna points at, or
-         ``null`` if it points at neither. Throws an exception if set to ``null``, or if
-         the antenna cannot be pointed (see :meth:`Antenna.getCanTarget()`).
+         Also the body of a position the antenna points at, or ``null`` if it points at
+         neither. Throws an exception if set to ``null``, or if the antenna cannot be pointed
+         (see :meth:`Antenna.getCanTarget()`).
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> targetDirection(ReferenceFrame referenceFrame)
 
@@ -2276,10 +2226,7 @@ Antenna
       :returns: The direction as a unit vector.
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: void setTargetPosition(CelestialBody body, double latitude, double longitude, double altitude)
 
@@ -2291,11 +2238,11 @@ Antenna
       :param double altitude: The altitude above sea level, in meters.
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :meth:`Antenna.getCanTarget()`).
+         Throws an exception if the antenna cannot be pointed (see :meth:`Antenna.getCanTarget()`).
 
    .. method:: void setTargetAzimuthElevation(double azimuth, double elevation)
 
@@ -2305,11 +2252,11 @@ Antenna
       :param double elevation: The elevation above the horizon, in degrees, from -90 to 90.
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :meth:`Antenna.getCanTarget()`).
+         Throws an exception if the antenna cannot be pointed (see :meth:`Antenna.getCanTarget()`).
 
    .. method:: void setTargetOrbitRelative(double deflection, double elevation)
 
@@ -2319,11 +2266,11 @@ Antenna
       :param double elevation: The angle out of the orbital plane, in degrees, from -90 to 90.
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :meth:`Antenna.getCanTarget()`).
+         Throws an exception if the antenna cannot be pointed (see :meth:`Antenna.getCanTarget()`).
 
 
 
@@ -3390,10 +3337,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: java.util.Map<String,Double> getIgnitionResources()
 
@@ -3405,10 +3349,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: boolean getHasUllage()
 
@@ -3419,10 +3360,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: double getPropellantStability()
 
@@ -3434,10 +3372,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: double getPropellantReliability()
 
@@ -3450,10 +3385,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: boolean getPressureFed()
 
@@ -3464,10 +3396,7 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: boolean getHasFeedPressure()
 
@@ -3478,10 +3407,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -5794,3 +5720,7 @@ Wheel
    .. field:: public MotorState NOT_ENOUGH_RESOURCES
 
       The motor does not have enough resources to run.
+
+
+
+.. include:: /mods.inc

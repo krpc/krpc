@@ -1191,6 +1191,7 @@ and <a class="reference internal" href="../extending/attributes.html#attribute-K
 <span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">deprecated_reason</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">internal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">multi_tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">ModRequirement</span><span class="w"> </span><span class="na">required_mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -1264,6 +1265,16 @@ available in. If this repeated field is empty, the procedure is available in all
 streams, events and server side functions. The services a client library exposes leave it out.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">multi_tick</span></code> - Whether the procedure may take more than one game update to complete. Such a
 call can complete in a later update than the one it starts in.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">required_mods</span></code> - The mods the procedure needs, as alternatives. A call succeeds when every
+mod of any one alternative is available. If this repeated field is empty, the procedure needs no
+mod. Each alternative is a <code class="docutils literal notranslate"><span class="pre">ModRequirement</span></code> message, with the format:</p>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">ModRequirement</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mods</span></code> holds the names of the mods, such as <code class="docutils literal notranslate"><span class="pre">FAR</span></code>.</p>
+</li>
 </ul>
 </section>
 <section id="classes">
