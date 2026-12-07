@@ -169,6 +169,21 @@ namespace KRPC.SpaceCenter.Services
         }
 
         /// <summary>
+        /// The asteroids and comets in the game, tracked or not.
+        /// </summary>
+        [KRPCProperty]
+        public static IList<Vessel> SpaceObjects {
+            get {
+                var vessels = new List<Vessel> ();
+                foreach (var vessel in FlightGlobals.Vessels) {
+                    if (SpaceObject.Is (vessel))
+                        vessels.Add (new Vessel (vessel));
+                }
+                return vessels;
+            }
+        }
+
+        /// <summary>
         /// A list of available launch sites.
         /// </summary>
         [KRPCProperty]

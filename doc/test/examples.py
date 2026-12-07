@@ -183,6 +183,22 @@ def _rename_servo_group(test) -> None:
     test.wait_until(renamed, message="the servo group to stay renamed MyGroup")
 
 
+def _spawn_asteroid(test) -> None:
+    conn = test.connect()
+    space_center = conn.space_center
+    conn.debug.spawn_asteroid(
+        space_center.bodies["Kerbin"],
+        20000000,
+        0.1,
+        0,
+        0,
+        0,
+        0,
+        space_center.ut,
+        space_center.SpaceObjectSizeClass.c,
+    )
+
+
 def _switch_on_camera(test) -> None:
     conn = test.connect()
     part = conn.space_center.active_vessel.parts.with_name("OnboardCamera")[0]
@@ -652,6 +668,12 @@ API = [
         "api/lidar/RaycastExample",
         "api/space-center/SpaceCenterExample",
         "api/ui/UIExample",
+    ),
+    Example(
+        "api/space-center/SpaceObjectsExample",
+        "orbit",
+        prepare=_spawn_asteroid,
+        check=checks.space_objects_tracked,
     ),
     Example(
         "api/docking-camera/DockingCameraExample",

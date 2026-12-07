@@ -427,6 +427,7 @@ SpaceCenter.Funds
 SpaceCenter.Reputation
 SpaceCenter.ActiveVessel
 SpaceCenter.Vessels
+SpaceCenter.SpaceObjects
 SpaceCenter.LaunchSites
 SpaceCenter.Bodies
 SpaceCenter.TargetBody
@@ -537,6 +538,7 @@ SpaceCenter.Vessel.Flight
 SpaceCenter.Vessel.Orbit
 SpaceCenter.Vessel.Control
 SpaceCenter.Vessel.Comms
+SpaceCenter.Vessel.SpaceObject
 SpaceCenter.Vessel.AutoPilot
 SpaceCenter.Vessel.CrewCapacity
 SpaceCenter.Vessel.CrewCount
@@ -957,6 +959,19 @@ SpaceCenter.CommNode.IsHome
 SpaceCenter.CommNode.IsControlPoint
 SpaceCenter.CommNode.IsVessel
 SpaceCenter.CommNode.Vessel
+SpaceCenter.SpaceObject
+SpaceCenter.SpaceObject.Vessel
+SpaceCenter.SpaceObject.Kind
+SpaceCenter.SpaceObject.SizeClass
+SpaceCenter.SpaceObject.CometType
+SpaceCenter.SpaceObject.Tracked
+SpaceCenter.SpaceObject.StartTracking
+SpaceCenter.SpaceObject.StopTracking
+SpaceCenter.SpaceObject.SignalStrength
+SpaceCenter.SpaceObject.TimeToSignalLoss
+SpaceCenter.SpaceObjectKind
+SpaceCenter.SpaceObjectKind.Asteroid
+SpaceCenter.SpaceObjectKind.Comet
 SpaceCenter.SpaceObjectSizeClass
 SpaceCenter.SpaceObjectSizeClass.A
 SpaceCenter.SpaceObjectSizeClass.B

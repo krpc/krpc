@@ -6,4 +6,13 @@
 Space Objects
 =============
 
+{% if domain.codeext %}
+The following example tracks every asteroid and comet that the tracking station is not yet
+tracking:
+
+.. literalinclude:: /scripts/api/space-center/SpaceObjectsExample.{{ domain.codeext }}
+{% endif %}
+
+{{ macros.class(services['SpaceCenter'].classes['SpaceObject']) }}
+{{ macros.enumeration(services['SpaceCenter'].enumerations['SpaceObjectKind']) }}
 {{ macros.enumeration(services['SpaceCenter'].enumerations['SpaceObjectSizeClass']) }}

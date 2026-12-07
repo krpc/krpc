@@ -229,6 +229,8 @@
     <Compile Include="Services\SASMode.cs" />
     <Compile Include="Services\SimulatedFlight.cs" />
     <Compile Include="Services\SpaceCenter.cs" />
+    <Compile Include="Services\SpaceObject.cs" />
+    <Compile Include="Services\SpaceObjectKind.cs" />
     <Compile Include="Services\SpaceObjectSizeClass.cs" />
     <Compile Include="Services\SupportedMods.cs" />
     <Compile Include="Services\SpeedMode.cs" />

@@ -5,6 +5,7 @@ namespace KRPC.SpaceCenter.Services
 {
     /// <summary>
     /// The size class of an asteroid or comet, from A for the smallest to I for the largest.
+    /// See <see cref="SpaceObject.SizeClass"/>.
     /// </summary>
     [Serializable]
     [KRPCEnum (Service = "SpaceCenter")]
