@@ -2785,6 +2785,43 @@ A <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC10Expression6br
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10Expression10wait_ticksERN4krpc10ConnectionE10Expression">
+<span id="_CPPv3N4krpc8services4KRPC10Expression10wait_ticksERN4krpc10ConnectionE10Expression"></span><span id="_CPPv2N4krpc8services4KRPC10Expression10wait_ticksERN4krpc10ConnectionE10Expression"></span><span id="krpc::services::KRPC::Expression::wait_ticks__krpc::ConnectionR.Expression"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC10ExpressionE" title="krpc::services::KRPC::Expression"><span class="n"><span class="pre">Expression</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wait_ticks</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">krpc</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../cpp.html#_CPPv4N4krpc10ConnectionE" title="krpc::Connection"><span class="n"><span class="pre">Connection</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">connection</span></span>, <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC10ExpressionE" title="krpc::services::KRPC::Expression"><span class="n"><span class="pre">Expression</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">ticks</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10Expression10wait_ticksERN4krpc10ConnectionE10Expression" title="Link to this definition">#</a><br /></dt>
+<dd><p>A statement that waits for the given number of ticks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ticks</strong> – The number of ticks, an integer.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A paused update does not count. Throws an exception if the number of ticks is
+negative.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10Expression10wait_untilERN4krpc10ConnectionE10Expression10Expression">
+<span id="_CPPv3N4krpc8services4KRPC10Expression10wait_untilERN4krpc10ConnectionE10Expression10Expression"></span><span id="_CPPv2N4krpc8services4KRPC10Expression10wait_untilERN4krpc10ConnectionE10Expression10Expression"></span><span id="krpc::services::KRPC::Expression::wait_until__krpc::ConnectionR.Expression.Expression"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC10ExpressionE" title="krpc::services::KRPC::Expression"><span class="n"><span class="pre">Expression</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wait_until</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">krpc</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../cpp.html#_CPPv4N4krpc10ConnectionE" title="krpc::Connection"><span class="n"><span class="pre">Connection</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">connection</span></span>, <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC10ExpressionE" title="krpc::services::KRPC::Expression"><span class="n"><span class="pre">Expression</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">condition</span></span>, <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC10ExpressionE" title="krpc::services::KRPC::Expression"><span class="n"><span class="pre">Expression</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">timeout_ticks</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10Expression10wait_untilERN4krpc10ConnectionE10Expression10Expression" title="Link to this definition">#</a><br /></dt>
+<dd><p>A statement that waits until a condition holds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>condition</strong> – The boolean condition, evaluated at once and then in each update. It cannot itself wait.</p></li>
+<li><p><strong>timeout_ticks</strong> – The number of ticks to wait before failing, an integer, or 0 for no timeout.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The timeout is evaluated once, when the wait starts. Throws an exception if the
+condition has not held within the timeout.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10Expression6throw_ERN4krpc10ConnectionENSt6stringENSt6stringE10Expression">
 <span id="_CPPv3N4krpc8services4KRPC10Expression6throw_ERN4krpc10ConnectionENSt6stringENSt6stringE10Expression"></span><span id="_CPPv2N4krpc8services4KRPC10Expression6throw_ERN4krpc10ConnectionENSt6stringENSt6stringE10Expression"></span><span id="krpc::services::KRPC::Expression::throw___krpc::ConnectionR.ss.ss.Expression"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC10ExpressionE" title="krpc::services::KRPC::Expression"><span class="n"><span class="pre">Expression</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">throw_</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">krpc</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../cpp.html#_CPPv4N4krpc10ConnectionE" title="krpc::Connection"><span class="n"><span class="pre">Connection</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">connection</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">service</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span>, <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC10ExpressionE" title="krpc::services::KRPC::Expression"><span class="n"><span class="pre">Expression</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">message</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10Expression6throw_ERN4krpc10ConnectionENSt6stringENSt6stringE10Expression" title="Link to this definition">#</a><br /></dt>
 <dd><p>A throw statement, which raises the named exception.</p>

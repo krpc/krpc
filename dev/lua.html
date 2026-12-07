@@ -2115,10 +2115,10 @@ arguments, for <a class="reference internal" href="lua/api/krpc/expressions.html
 <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions"><span class="std std-ref">server side functions guide</span></a> describes how to build functions.</p>
 <section id="running-a-function">
 <h3>Running a Function<a class="headerlink" href="#running-a-function" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="#lua-krpc.Connection.run" title="krpc.Connection.run"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">run()</span></code></a> runs a function once, and returns its value. The server runs the whole
-function within one physics tick, so every value it reads comes from the same moment in the game.
-In the example, the altitude and the speed are consistent with each other, which two separate calls
-cannot guarantee.</p>
+<p><a class="reference internal" href="#lua-krpc.Connection.run" title="krpc.Connection.run"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">run()</span></code></a> runs a function once, and returns its value. The server runs the
+function in one game update, so every value it reads comes from the same moment in the game. A
+function that <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans several updates. In the example, the
+altitude and the speed are consistent with each other, which two separate calls cannot guarantee.</p>
 <p>A function takes arguments through its parameters. The following compiles a function ahead of its
 first run, then passes it an argument:</p>
 <div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="kd">local</span><span class="w"> </span><span class="nv">krpc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">require</span><span class="w"> </span><span class="s1">'krpc'</span>
@@ -2315,8 +2315,9 @@ ones, and returns the function.</p>
 <dl class="lua method">
 <dt class="sig sig-object lua" id="lua-krpc.Connection.run">
 <span class="sig-name descname"><span class="pre">run</span></span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">func</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="lua/api/krpc/expressions.html#lua-KRPC.Expression" title="KRPC.Expression"><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">KRPC.Expression</span></code></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">...</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">any</span></code><a class="headerlink" href="#lua-krpc.Connection.run" title="Link to this definition">#</a></dt>
-<dd><p>Runs a server side function within a single physics tick, and returns its value. The
-arguments are passed to the function’s parameters, with <code class="docutils literal notranslate"><span class="pre">nil</span></code> or <a class="reference internal" href="#lua-krpc.Types.none" title="krpc.Types.none"><code class="xref lua lua-data docutils literal notranslate"><span class="pre">Types.none</span></code></a> for a null. Returns <code class="docutils literal notranslate"><span class="pre">nil</span></code> for a function with no value, and for a null
+<dd><p>Runs a server side function in one game update, and returns its value. A function that waits
+spans several updates. The arguments are passed to the function’s parameters, with <code class="docutils literal notranslate"><span class="pre">nil</span></code> or
+<a class="reference internal" href="#lua-krpc.Types.none" title="krpc.Types.none"><code class="xref lua lua-data docutils literal notranslate"><span class="pre">Types.none</span></code></a> for a null. Returns <code class="docutils literal notranslate"><span class="pre">nil</span></code> for a function with no value, and for a null
 value.</p>
 <p>Raises an error if the number of arguments differs from the number of parameters, or an
 argument does not match its parameter.</p>

@@ -2785,6 +2785,43 @@ A <a class="reference internal" href="#krpc.client.services.KRPC.Expression.brea
 </dd></dl>
 
 <dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KRPC.Expression.waitTicks(Connection, Expression)">
+<span class="pre">static</span> <a class="reference internal" href="#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><span class="pre">Expression</span></a> <span class="sig-name descname"><span class="pre">waitTicks</span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../java.html#krpc.client.Connection" title="krpc.client.Connection"><span class="pre">Connection</span></a><em> <span class="pre">connection</span></em>, <a class="reference internal" href="#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><span class="pre">Expression</span></a><em> <span class="pre">ticks</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KRPC.Expression.waitTicks(Connection, Expression)" title="Link to this definition">#</a></dt>
+<dd><p>A statement that waits for the given number of ticks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ticks</strong> (<span><a class="reference internal" href="#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><code class="xref java java-type docutils literal notranslate"><span class="pre">Expression</span></code></a></span>) – The number of ticks, an integer.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A paused update does not count. Throws an exception if the number of ticks is
+negative.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KRPC.Expression.waitUntil(Connection, Expression, Expression)">
+<span class="pre">static</span> <a class="reference internal" href="#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><span class="pre">Expression</span></a> <span class="sig-name descname"><span class="pre">waitUntil</span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../java.html#krpc.client.Connection" title="krpc.client.Connection"><span class="pre">Connection</span></a><em> <span class="pre">connection</span></em>, <a class="reference internal" href="#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><span class="pre">Expression</span></a><em> <span class="pre">condition</span></em>, <a class="reference internal" href="#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><span class="pre">Expression</span></a><em> <span class="pre">timeoutTicks</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KRPC.Expression.waitUntil(Connection, Expression, Expression)" title="Link to this definition">#</a></dt>
+<dd><p>A statement that waits until a condition holds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>condition</strong> (<span><a class="reference internal" href="#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><code class="xref java java-type docutils literal notranslate"><span class="pre">Expression</span></code></a></span>) – The boolean condition, evaluated at once and then in each update. It cannot itself wait.</p></li>
+<li><p><strong>timeoutTicks</strong> (<span><a class="reference internal" href="#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><code class="xref java java-type docutils literal notranslate"><span class="pre">Expression</span></code></a></span>) – The number of ticks to wait before failing, an integer, or 0 for no timeout.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The timeout is evaluated once, when the wait starts. Throws an exception if the
+condition has not held within the timeout.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.KRPC.Expression.throw_(Connection, String, String, Expression)">
 <span class="pre">static</span> <a class="reference internal" href="#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><span class="pre">Expression</span></a> <span class="sig-name descname"><span class="pre">throw_</span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../java.html#krpc.client.Connection" title="krpc.client.Connection"><span class="pre">Connection</span></a><em> <span class="pre">connection</span></em>, <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><em> <span class="pre">service</span></em>, <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><em> <span class="pre">name</span></em>, <a class="reference internal" href="#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><span class="pre">Expression</span></a><em> <span class="pre">message</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KRPC.Expression.throw_(Connection, String, String, Expression)" title="Link to this definition">#</a></dt>
 <dd><p>A throw statement, which raises the named exception.</p>

@@ -607,7 +607,8 @@ a burn.</p>
 <p>Its two optional arguments cap the rate: <code class="docutils literal notranslate"><span class="pre">maxRailsRate</span></code> for rails warp, 100,000 by default, and
 <code class="docutils literal notranslate"><span class="pre">maxPhysicsRate</span></code> for physics warp, 2 by default.</p>
 <p><code class="docutils literal notranslate"><span class="pre">WarpTo</span></code> takes many physics ticks, so it ends any <a class="reference internal" href="control-loops.html#holding-a-tick"><span class="std std-ref">hold on the tick</span></a> that your client has. It raises an exception if the game scene
-changes during the warp. A <a class="reference internal" href="server-side-functions.html#server-side-functions"><span class="std std-ref">server side function</span></a> cannot call it.</p>
+changes during the warp. A <a class="reference internal" href="server-side-functions.html#server-side-functions-waits"><span class="std std-ref">server side function</span></a> that calls it
+waits for the warp to finish.</p>
 </section>
 <section id="warp-factors">
 <h2>Warp Factors<a class="headerlink" href="#warp-factors" title="Link to this heading">#</a></h2>

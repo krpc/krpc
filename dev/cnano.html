@@ -2442,10 +2442,9 @@ fills in the call template. It names the procedure and carries no arguments, for
 <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_CallWithArguments()</span></code> to supply each one, as in
 <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-collections"><span class="std std-ref">Functions and Collections</span></a>.
 <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-api"><span class="std std-ref">The Expression API</span></a> in the <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions"><span class="std std-ref">server side functions guide</span></a> describes how to build functions.</p>
-<p><a class="reference internal" href="#c.krpc_run_function" title="krpc_run_function"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_run_function()</span></code></a> runs a function once, within one physics tick. Its arguments and its
-value are encoded bytes. Encode each argument at the type of its parameter with the
-<code class="docutils literal notranslate"><span class="pre">krpc_encode_</span></code> functions, and decode the value at the function’s type with the
-<code class="docutils literal notranslate"><span class="pre">krpc_decode_</span></code> functions.</p>
+<p><a class="reference internal" href="#c.krpc_run_function" title="krpc_run_function"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_run_function()</span></code></a> runs a function once, in one game update. A function that <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans several updates. Its arguments and its value are encoded bytes.
+Encode each argument at the type of its parameter with the <code class="docutils literal notranslate"><span class="pre">krpc_encode_</span></code> functions, and decode
+the value at the function’s type with the <code class="docutils literal notranslate"><span class="pre">krpc_decode_</span></code> functions.</p>
 <p>A function takes arguments through its parameters. The following compiles a function ahead of its
 first run, then passes it an argument:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;krpc_cnano.h&gt;</span>
@@ -2916,8 +2915,8 @@ Declared in <code class="docutils literal notranslate"><span class="pre">krpc_cn
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_run_function">
 <a class="reference internal" href="#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_run_function</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_bytes_t" title="krpc_bytes_t"><span class="n"><span class="pre">krpc_bytes_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">result</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">isNull</span></span>, <a class="reference internal" href="cnano/api/krpc/expressions.html#c.krpc_KRPC_Expression_t" title="krpc_KRPC_Expression_t"><span class="n"><span class="pre">krpc_KRPC_Expression_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">function</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">krpc_list_nullable_bytes_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">arguments</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_run_function" title="Link to this definition">#</a><br /></dt>
-<dd><p>Runs a server side function within a single physics tick. Declared in
-<code class="docutils literal notranslate"><span class="pre">krpc_cnano/functions.h</span></code>.</p>
+<dd><p>Runs a server side function in one game update. A function that waits spans several updates.
+Declared in <code class="docutils literal notranslate"><span class="pre">krpc_cnano/functions.h</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

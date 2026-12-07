@@ -640,6 +640,31 @@ assembled and run.
 
    
 
+   .. method:: static Expression waitTicks(Connection connection, Expression ticks)
+
+      A statement that waits for the given number of ticks.
+
+      :param Expression ticks: The number of ticks, an integer.
+   
+
+      .. note::
+
+         A paused update does not count. Throws an exception if the number of ticks is
+         negative.
+
+   .. method:: static Expression waitUntil(Connection connection, Expression condition, Expression timeoutTicks)
+
+      A statement that waits until a condition holds.
+
+      :param Expression condition: The boolean condition, evaluated at once and then in each update. It cannot itself wait.
+      :param Expression timeoutTicks: The number of ticks to wait before failing, an integer, or 0 for no timeout.
+   
+
+      .. note::
+
+         The timeout is evaluated once, when the wait starts. Throws an exception if the
+         condition has not held within the timeout.
+
    .. method:: static Expression throw_(Connection connection, String service, String name, Expression message)
 
       A throw statement, which raises the named exception.

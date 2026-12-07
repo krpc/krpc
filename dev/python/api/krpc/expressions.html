@@ -2955,6 +2955,47 @@ A <a class="reference internal" href="#KRPC.Expression.break_" title="KRPC.Expre
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="KRPC.Expression.wait_ticks">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">wait_ticks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticks</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.Expression.wait_ticks" title="Link to this definition">#</a></dt>
+<dd><p>A statement that waits for the given number of ticks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ticks</strong> (<a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><em>Expression</em></a>) – The number of ticks, an integer.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A paused update does not count. Throws an exception if the number of ticks is
+negative.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="KRPC.Expression.wait_until">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">wait_until</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">condition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_ticks</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.Expression.wait_until" title="Link to this definition">#</a></dt>
+<dd><p>A statement that waits until a condition holds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>condition</strong> (<a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><em>Expression</em></a>) – The boolean condition, evaluated at once and then in each update. It cannot itself wait.</p></li>
+<li><p><strong>timeout_ticks</strong> (<a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><em>Expression</em></a>) – The number of ticks to wait before failing, an integer, or 0 for no timeout.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The timeout is evaluated once, when the wait starts. Throws an exception if the
+condition has not held within the timeout.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="KRPC.Expression.throw">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">throw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">service</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.Expression.throw" title="Link to this definition">#</a></dt>
 <dd><p>A throw statement, which raises the named exception.</p>

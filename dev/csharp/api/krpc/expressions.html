@@ -2980,6 +2980,49 @@ A <a class="reference internal" href="#function-KRPC.Client.Services.KRPC.Expres
 </dd></dl>
 
 <dl class="cs function">
+<dt class="sig sig-object cs" id="function-KRPC.Client.Services.KRPC.Expression.WaitTicks">
+<span id="function-KRPC.Client.Services.KRPC.Expression.WaitTicks(IConnection,Expression)"></span><span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><a class="reference internal" href="#class-KRPC.Client.Services.KRPC.Expression" title="class: KRPC.Client.Services.KRPC.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">WaitTicks</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference internal" href="../../../csharp.html#class-KRPC.Client.IConnection" title="class: KRPC.Client.IConnection"><span class="pre">IConnection</span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#class-KRPC.Client.Services.KRPC.Expression" title="class: KRPC.Client.Services.KRPC.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="n"><span class="pre">ticks</span></span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.KRPC.Expression.WaitTicks" title="Link to this definition">#</a></dt>
+<dd><p>A statement that waits for the given number of ticks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ticks</strong> – The number of ticks, an integer.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-even"><p>All</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A paused update does not count. Throws an exception if the number of ticks is
+negative.</p>
+</div>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-KRPC.Client.Services.KRPC.Expression.WaitUntil">
+<span id="function-KRPC.Client.Services.KRPC.Expression.WaitUntil(IConnection,Expression,Expression)"></span><span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><a class="reference internal" href="#class-KRPC.Client.Services.KRPC.Expression" title="class: KRPC.Client.Services.KRPC.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">WaitUntil</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference internal" href="../../../csharp.html#class-KRPC.Client.IConnection" title="class: KRPC.Client.IConnection"><span class="pre">IConnection</span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#class-KRPC.Client.Services.KRPC.Expression" title="class: KRPC.Client.Services.KRPC.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="n"><span class="pre">condition</span></span>, <a class="reference internal" href="#class-KRPC.Client.Services.KRPC.Expression" title="class: KRPC.Client.Services.KRPC.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="n"><span class="pre">timeoutTicks</span></span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.KRPC.Expression.WaitUntil" title="Link to this definition">#</a></dt>
+<dd><p>A statement that waits until a condition holds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>condition</strong> – The boolean condition, evaluated at once and then in each update. It cannot itself wait.</p></li>
+<li><p><strong>timeoutTicks</strong> – The number of ticks to wait before failing, an integer, or 0 for no timeout.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-even"><p>All</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The timeout is evaluated once, when the wait starts. Throws an exception if the
+condition has not held within the timeout.</p>
+</div>
+</dd></dl>
+
+<dl class="cs function">
 <dt class="sig sig-object cs" id="function-KRPC.Client.Services.KRPC.Expression.Throw">
 <span id="function-KRPC.Client.Services.KRPC.Expression.Throw(IConnection,string,string,Expression)"></span><span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><a class="reference internal" href="#class-KRPC.Client.Services.KRPC.Expression" title="class: KRPC.Client.Services.KRPC.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Throw</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference internal" href="../../../csharp.html#class-KRPC.Client.IConnection" title="class: KRPC.Client.IConnection"><span class="pre">IConnection</span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="n"><span class="pre">service</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="n"><span class="pre">name</span></span>, <a class="reference internal" href="#class-KRPC.Client.Services.KRPC.Expression" title="class: KRPC.Client.Services.KRPC.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="n"><span class="pre">message</span></span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.KRPC.Expression.Throw" title="Link to this definition">#</a></dt>
 <dd><p>A throw statement, which raises the named exception.</p>

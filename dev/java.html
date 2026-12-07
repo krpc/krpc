@@ -2512,16 +2512,17 @@ API</span></a> in the server side functions guide describes these methods, and
 shows how to build larger functions.</p>
 <section id="running-a-function">
 <h3>Running a Function<a class="headerlink" href="#running-a-function" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="#krpc.client.Connection.run(KRPC.Expression, Object)" title="krpc.client.Connection.run(KRPC.Expression, Object)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">run</span></code></a> runs a function once, and returns its value. The server runs the whole
-function within one physics tick, so every value it reads comes from the same moment in the game. In
-the example, the altitude and the speed are consistent with each other, which two separate calls
-cannot guarantee.</p>
+<p><a class="reference internal" href="#krpc.client.Connection.run(KRPC.Expression, Object)" title="krpc.client.Connection.run(KRPC.Expression, Object)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">run</span></code></a> runs a function once, and returns its value. The server runs the function in
+one game update, so every value it reads comes from the same moment in the game. A function that
+<a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans several updates. In the example, the altitude
+and the speed are consistent with each other, which two separate calls cannot guarantee.</p>
 </section>
 <section id="streaming-a-function">
 <h3>Streaming a Function<a class="headerlink" href="#streaming-a-function" title="Link to this heading">#</a></h3>
 <p>Pass a function to <a class="reference internal" href="#krpc.client.Connection.addStream(Class, String, Object)" title="krpc.client.Connection.addStream(Class, String, Object)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">addStream</span></code></a> to stream its value. The server evaluates the
-function on each update, within one physics tick. The following streams the vessel’s altitude in
-kilometers:</p>
+function once per game update. A function that <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans
+several updates, and the stream keeps its last value during a run. The following streams the
+vessel’s altitude in kilometers:</p>
 <div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Connection</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Stream</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.KRPC.Expression</span><span class="p">;</span>
@@ -2955,11 +2956,11 @@ the function has parameters.</p>
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.Connection.run(KRPC.Expression, Object)">
 <span class="pre">&lt;</span><span class="pre">T</span><span class="pre">&gt;</span> <span class="pre">T</span> <span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><a class="reference internal" href="java/api/krpc/krpc.html#krpc.client.services.KRPC.KRPC" title="krpc.client.services.KRPC.KRPC"><span class="pre">KRPC</span></a><span class="pre">.</span><a class="reference internal" href="java/api/krpc/expressions.html#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><span class="pre">Expression</span></a><em> <span class="pre">function</span></em>, <a class="reference internal" href="java/api/ui/object.html#krpc.client.services.UI.Object" title="krpc.client.services.UI.Object"><span class="pre">Object</span></a><span class="pre">...</span><em> <span class="pre">args</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.Connection.run(KRPC.Expression, Object)" title="Link to this definition">#</a></dt>
-<dd><p>Runs a server side function within a single physics tick, and returns its value. The value is
-<code class="docutils literal notranslate"><span class="pre">null</span></code> for a function with no value, and for a null value. The arguments are passed to the
-function’s parameters, with a number widened as Java widens it. An <code class="docutils literal notranslate"><span class="pre">int</span></code> or a <code class="docutils literal notranslate"><span class="pre">long</span></code>
-passes to an unsigned parameter of its width bit for bit, as the client holds unsigned values
-in signed types.</p>
+<dd><p>Runs a server side function in one game update, and returns its value. A function that waits
+spans several updates. The value is <code class="docutils literal notranslate"><span class="pre">null</span></code> for a function with no value, and for a null
+value. The arguments are passed to the function’s parameters, with a number widened as Java
+widens it. An <code class="docutils literal notranslate"><span class="pre">int</span></code> or a <code class="docutils literal notranslate"><span class="pre">long</span></code> passes to an unsigned parameter of its width bit for bit,
+as the client holds unsigned values in signed types.</p>
 <p>Throws an <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">IllegalArgumentException</span></code></a> if the number of arguments differs from
 the number of parameters, or if a parameter cannot take its argument.</p>
 </dd></dl>

@@ -2270,14 +2270,15 @@ side functions guide</span></a> shows how to build larger functions.</p>
 <section id="running-a-function">
 <h3>Running a Function<a class="headerlink" href="#running-a-function" title="Link to this heading">#</a></h3>
 <p><a class="reference internal" href="#krpc.Connection.run" title="krpc.Connection.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run()</span></code></a> runs a function once, and returns its value. The server runs the
-whole function within one physics tick, so every value it reads comes from the same moment in the
-game. In the example, the altitude and the speed are consistent with each other, which two
-separate calls cannot guarantee.</p>
+function in one game update, so every value it reads comes from the same moment in the game. A
+function that <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans several updates. In the example, the
+altitude and the speed are consistent with each other, which two separate calls cannot guarantee.</p>
 </section>
 <section id="streaming-a-function">
 <h3>Streaming a Function<a class="headerlink" href="#streaming-a-function" title="Link to this heading">#</a></h3>
-<p>Pass a function to <a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> to stream its value. The server
-evaluates the function on each update, within one physics tick. The following streams the
+<p>Pass a function to <a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> to stream its value. The server evaluates the
+function once per game update. A function that <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans
+several updates, and the stream keeps its last value during a run. The following streams the
 vessel’s altitude in kilometers:</p>
 <div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 
@@ -2579,6 +2580,8 @@ separator.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">print</span></code> writes a line to the game’s log with <a class="reference internal" href="python/api/stdlib.html#StdLib.print" title="StdLib.print"><code class="xref py py-meth docutils literal notranslate"><span class="pre">StdLib.print()</span></code></a>. An argument computed on the
 server is a string, a number or a bool. A constant argument is formatted on the client, as
 <code class="docutils literal notranslate"><span class="pre">str()</span></code> formats it. <code class="docutils literal notranslate"><span class="pre">sep</span></code> is a constant.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">krpc.wait_ticks</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc.wait_until</span></code> <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">wait on the server</span></a>. The condition of <code class="docutils literal notranslate"><span class="pre">wait_until</span></code> is a lambda, and its optional
+<code class="docutils literal notranslate"><span class="pre">timeout_ticks</span></code> a timeout in ticks.</p></li>
 </ul>
 </section>
 <section id="statements">
@@ -3059,11 +3062,12 @@ It runs on the connection’s callback thread, as the callbacks of a stream do.<
 <dl class="py method">
 <dt class="sig sig-object py" id="krpc.Connection.run">
 <span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.run" title="Link to this definition">#</a></dt>
-<dd><p>Runs a function on the server, within a single physics tick, and returns the value it
-produces. The value is <code class="docutils literal notranslate"><span class="pre">None</span></code> when the function has no result or its result is null.
-The function is a <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code> object, or a Python function or lambda, which is
-compiled with <a class="reference internal" href="#krpc.Connection.compile" title="krpc.Connection.compile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compile()</span></code></a> on every call. The arguments are passed to the function’s
-parameters. A function built with the expression API takes positional arguments only.</p>
+<dd><p>Runs a function on the server, in one game update, and returns the value it produces. A
+function that waits spans several updates. The value is <code class="docutils literal notranslate"><span class="pre">None</span></code> when the function has no
+result or its result is null. The function is a <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code> object, or a Python
+function or lambda, which is compiled with <a class="reference internal" href="#krpc.Connection.compile" title="krpc.Connection.compile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compile()</span></code></a> on every call. The arguments are
+passed to the function’s parameters. A function built with the expression API takes positional
+arguments only.</p>
 <p>Raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for a value that is not a function, and for an argument its parameter
 cannot take, naming the argument’s position.</p>
 </dd></dl>

@@ -2989,6 +2989,49 @@ A <a class="reference internal" href="#KRPC.Expression.break" title="KRPC.Expres
 </dd></dl>
 
 <dl class="js function">
+<dt class="sig sig-object js" id="KRPC.Expression.waitTicks">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">Expression</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">waitTicks</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticks</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.Expression.waitTicks" title="Link to this definition">#</a></dt>
+<dd><p>A statement that waits for the given number of ticks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ticks</strong> (<a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.Expression</span></code></a>) – The number of ticks, an integer.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.Expression</span></code></a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A paused update does not count. Throws an exception if the number of ticks is
+negative.</p>
+</div>
+</dd></dl>
+
+<dl class="js function">
+<dt class="sig sig-object js" id="KRPC.Expression.waitUntil">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">Expression</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">waitUntil</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">condition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeoutTicks</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.Expression.waitUntil" title="Link to this definition">#</a></dt>
+<dd><p>A statement that waits until a condition holds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>condition</strong> (<a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.Expression</span></code></a>) – The boolean condition, evaluated at once and then in each update. It cannot itself wait.</p></li>
+<li><p><strong>timeoutTicks</strong> (<a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.Expression</span></code></a>) – The number of ticks to wait before failing, an integer, or 0 for no timeout.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#KRPC.Expression" title="KRPC.Expression"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.Expression</span></code></a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The timeout is evaluated once, when the wait starts. Throws an exception if the
+condition has not held within the timeout.</p>
+</div>
+</dd></dl>
+
+<dl class="js function">
 <dt class="sig sig-object js" id="KRPC.Expression.throw">
 <span class="sig-prename descclassname"><span class="n"><span class="pre">Expression</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">throw</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">service</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.Expression.throw" title="Link to this definition">#</a></dt>
 <dd><p>A throw statement, which raises the named exception.</p>

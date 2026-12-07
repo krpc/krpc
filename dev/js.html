@@ -2408,6 +2408,9 @@ a comparator that subtracts a number, such as <code class="docutils literal notr
 <code class="docutils literal notranslate"><span class="pre">replaceAll</span></code> is a constant with no <code class="docutils literal notranslate"><span class="pre">$</span></code> pattern.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">Math</span></code> functions with a <code class="docutils literal notranslate"><span class="pre">StdLib</span></code> procedure, <code class="docutils literal notranslate"><span class="pre">Number.isNaN</span></code> and <code class="docutils literal notranslate"><span class="pre">Number.isFinite</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">console.log</span></code>, which writes a line to the game’s log with <a class="reference internal" href="js/api/stdlib.html#StdLib.print" title="StdLib.print"><code class="xref js js-meth docutils literal notranslate"><span class="pre">StdLib.print()</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">waitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">waitUntil</span></code> <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">wait on the server</span></a>.
+Capture them from the client’s module. The condition of <code class="docutils literal notranslate"><span class="pre">waitUntil</span></code> is an arrow function, and
+its optional second argument a timeout in ticks.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">throw</span> <span class="pre">new</span> <span class="pre">Error(message)</span></code>, <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, <code class="docutils literal notranslate"><span class="pre">RangeError</span></code> and a service’s exception class,
 and <code class="docutils literal notranslate"><span class="pre">try</span></code>, <code class="docutils literal notranslate"><span class="pre">catch</span></code> and <code class="docutils literal notranslate"><span class="pre">finally</span></code>.</p></li>
 </ul>
@@ -2489,10 +2492,11 @@ namespace. The same checks apply to JavaScript with <code class="docutils litera
 </section>
 <section id="running-a-function">
 <h3>Running a Function<a class="headerlink" href="#running-a-function" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="#krpc-org-krpc.Connection.run" title="&#64;krpc-org/krpc.Connection.run"><code class="xref js js-meth docutils literal notranslate"><span class="pre">Connection.run()</span></code></a> compiles a function with no parameters and runs it once. The server runs
-the whole function within one physics tick, so every value it reads comes from the same moment in
-the game. In the first example, the altitude and the speed are consistent with each other, which
-two separate calls cannot guarantee.</p>
+<p><a class="reference internal" href="#krpc-org-krpc.Connection.run" title="&#64;krpc-org/krpc.Connection.run"><code class="xref js js-meth docutils literal notranslate"><span class="pre">Connection.run()</span></code></a> compiles a function with no parameters and runs it once. The server runs the
+function in one game update, so every value it reads comes from the same moment in the game. A
+function that <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans several updates. In the first
+example, the altitude and the speed are consistent with each other, which two separate calls cannot
+guarantee.</p>
 <p>A function takes arguments through the parameters after its captures. <a class="reference internal" href="#krpc-org-krpc.Connection.compile" title="&#64;krpc-org/krpc.Connection.compile"><code class="xref js js-meth docutils literal notranslate"><span class="pre">Connection.compile()</span></code></a>
 compiles it once, with a type for each of those parameters, and <a class="reference internal" href="#krpc-org-krpc.Connection.run" title="&#64;krpc-org/krpc.Connection.run"><code class="xref js js-meth docutils literal notranslate"><span class="pre">Connection.run()</span></code></a> passes the
 arguments:</p>
@@ -2730,7 +2734,8 @@ such as <code class="docutils literal notranslate"><span class="pre">[types.doub
 <dl class="js method">
 <dt class="sig sig-object js" id="krpc-org-krpc.Connection.run">
 <span class="sig-prename descclassname"><span class="n"><span class="pre">Connection</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">run</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">...args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc-org-krpc.Connection.run" title="Link to this definition">#</a></dt>
-<dd><p>Runs a server side function once, within a single physics tick.</p>
+<dd><p>Runs a server side function once, in one game update. A function that waits spans several
+updates.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Arguments<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

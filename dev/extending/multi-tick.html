@@ -686,6 +686,8 @@ operation holds:</p>
 <span class="p">}</span>
 </pre></div>
 </div>
+<p>A <code class="docutils literal notranslate"><span class="pre">finally</span></code> block runs with the client of the call that started the operation, even after that
+client disconnects.</p>
 </section>
 <section id="property-setters">
 <h2>Property Setters<a class="headerlink" href="#property-setters" title="Link to this heading">#</a></h2>
@@ -732,8 +734,9 @@ last value, and the run advances in every update, whatever the stream’s rate. 
 disposes the run. A run that fails ends the stream with its error.</p>
 <p>A stream of an operation that acts on the game, such as <code class="docutils literal notranslate"><span class="pre">SpaceCenter.WarpTo</span></code>, repeats the action
 after each run.</p>
-<p>A <a class="reference internal" href="../user-guide/server-side-functions.html#server-side-functions"><span class="std std-ref">server side function</span></a> runs within a tick, so a function that calls
-an operation is refused when it is built.</p>
+<p>A <a class="reference internal" href="../user-guide/server-side-functions.html#server-side-functions"><span class="std std-ref">server side function</span></a> that calls an operation waits for it, and
+its run ends on a later tick. A function stream or event runs the function as a stream runs an
+operation.</p>
 </section>
 </section>
 

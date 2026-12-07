@@ -1098,8 +1098,9 @@ function ends the event’s stream with that error.</p>
 </section>
 <section id="runfunction">
 <span id="communication-protocol-run-function"></span><h3>RunFunction<a class="headerlink" href="#runfunction" title="Link to this heading">#</a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">RunFunction</span></code> procedure evaluates a server side function once, within a single physics tick.
-Its first argument is the function, built using the <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code> class.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">RunFunction</span></code> procedure evaluates a server side function once, in one game update. A function
+that waits spans several updates. Its first argument is the function, built using the
+<code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code> class.</p>
 <p>The second argument is a list of the function’s arguments, one per parameter of a function built
 with <code class="docutils literal notranslate"><span class="pre">Expression.Lambda</span></code>. Each is <a class="reference internal" href="#communication-protocol-protobuf-encoding"><span class="std std-ref">encoded</span></a>
 according to the type given by the function’s <code class="docutils literal notranslate"><span class="pre">ParameterTypes</span></code> property, and is null for a null

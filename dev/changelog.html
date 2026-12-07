@@ -687,7 +687,8 @@
 <ul>
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">Expression.IsInstance</span></code>, which tests whether an object is an object of a class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Check an <code class="docutils literal notranslate"><span class="pre">Expression.Cast</span></code> of an object to a derived class when the function runs (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Refuse a function that calls a procedure that takes several ticks, such as setting <code class="docutils literal notranslate"><span class="pre">SpaceCenter.Camera.Mode</span></code> or reading <code class="docutils literal notranslate"><span class="pre">SpaceCenter.Stage.DeltaV</span></code>, when the function is built (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
+<li><p>Let a function wait for a procedure that takes several ticks, such as <code class="docutils literal notranslate"><span class="pre">WarpTo</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Expression.WaitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">Expression.WaitUntil</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
 </ul>
 </li>
 <li><p>Protocol</p>
@@ -829,6 +830,11 @@
 <li><p>Take a lambda reading the property in <code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
 </ul>
 </li>
+<li><p>Server side functions</p>
+<ul>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Function.WaitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">Function.WaitUntil</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="id1">
@@ -869,6 +875,11 @@
 <li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Compile <code class="docutils literal notranslate"><span class="pre">instanceof</span></code> of an object and a class in server side functions, narrowing the object where the test is true (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Compare objects of a class and its base class in server side functions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Server side functions</p>
+<ul>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">waitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">waitUntil</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="lua-client">
@@ -904,6 +915,11 @@
 </ul>
 </li>
 <li><p>Compile class patterns in a <code class="docutils literal notranslate"><span class="pre">match</span></code> in server side functions, such as <code class="docutils literal notranslate"><span class="pre">case</span> <span class="pre">Circle():</span></code>, narrowing the subject in the case (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1466">#1466</a>)</p></li>
+<li><p>Server side functions</p>
+<ul>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">krpc.wait_ticks</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc.wait_until</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="krpctools">

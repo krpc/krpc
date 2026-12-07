@@ -160,7 +160,8 @@ Server
 
   * Add ``Expression.IsInstance``, which tests whether an object is an object of a class (:issue:`1459`)
   * Check an ``Expression.Cast`` of an object to a derived class when the function runs (:issue:`1459`)
-  * :breaking:`Breaking` Refuse a function that calls a procedure that takes several ticks, such as setting ``SpaceCenter.Camera.Mode`` or reading ``SpaceCenter.Stage.DeltaV``, when the function is built (:issue:`1468`)
+  * Let a function wait for a procedure that takes several ticks, such as ``WarpTo`` (:issue:`1470`)
+  * Add ``Expression.WaitTicks`` and ``Expression.WaitUntil`` (:issue:`1470`)
 
 * Protocol
 
@@ -295,6 +296,10 @@ C# client
   * Name a property with ``nameof`` in ``AddStream``, ``AddEvent``, ``GetCall`` and ``GetSetCall`` (:issue:`1465`)
   * Take a lambda reading the property in ``GetSetCallTemplate`` (:issue:`1465`)
 
+* Server side functions
+
+  * Add ``Function.WaitTicks`` and ``Function.WaitUntil``, for a function to wait on the server (:issue:`1470`)
+
 
 
 C++ client
@@ -334,6 +339,10 @@ JavaScript client
 * Give an object returned as its base class its own class (:issue:`1459`)
 * Compile ``instanceof`` of an object and a class in server side functions, narrowing the object where the test is true (:issue:`1459`)
 * Compare objects of a class and its base class in server side functions (:issue:`1459`)
+* Server side functions
+
+  * Add ``waitTicks`` and ``waitUntil``, for a function to wait on the server (:issue:`1470`)
+
 
 
 Lua client
@@ -368,6 +377,10 @@ Python client
   * Take a lambda of one call in ``get_call`` (:issue:`1465`)
 
 * Compile class patterns in a ``match`` in server side functions, such as ``case Circle():``, narrowing the subject in the case (:issue:`1466`)
+* Server side functions
+
+  * Add ``krpc.wait_ticks`` and ``krpc.wait_until``, for a function to wait on the server (:issue:`1470`)
+
 
 
 krpctools

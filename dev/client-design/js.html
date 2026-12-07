@@ -885,6 +885,9 @@ first, as the server’s <code class="docutils literal notranslate"><span class=
 <li><p><strong>A catch records which branch matched.</strong> Each <code class="docutils literal notranslate"><span class="pre">e</span> <span class="pre">instanceof</span> <span class="pre">X</span></code> branch catches its exceptions
 by name, innermost first, and the branches run after the catches, so an exception from one
 branch is not caught by the next, as in Python.</p></li>
+<li><p><strong>The waits are captures.</strong> <code class="docutils literal notranslate"><span class="pre">waitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">waitUntil</span></code> are module functions passed in the
+captures. The compiler matches them by identity, as a function reads no global beyond the
+builtins.</p></li>
 <li><p><strong>The body is typed by server forms.</strong> Each generated module declares a <code class="docutils literal notranslate"><span class="pre">Server</span></code> namespace,
 with a synchronous form of the service and each class, and adds them to the package’s
 <code class="docutils literal notranslate"><span class="pre">ServerTypes</span></code> and <code class="docutils literal notranslate"><span class="pre">ClientTypes</span></code> interfaces by declaration merging, so mods’ modules join

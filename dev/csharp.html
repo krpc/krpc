@@ -2396,19 +2396,19 @@ vessel’s altitude and speed together:</p>
 side functions guide</span></a> shows how to build larger functions.</p>
 <section id="running-a-function">
 <h3>Running a Function<a class="headerlink" href="#running-a-function" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="#function-KRPC.Client.Connection.Run" title="function: KRPC.Client.Connection.Run"><code class="xref cs cs-meth docutils literal notranslate"><span class="pre">Run</span></code></a> runs a function once, and returns its value. The server runs
-the whole function within one physics tick, so every value it reads comes from the same moment in
-the game. In the example, the altitude and the speed are consistent with each other, which two
-separate calls cannot guarantee.</p>
+<p><a class="reference internal" href="#function-KRPC.Client.Connection.Run" title="function: KRPC.Client.Connection.Run"><code class="xref cs cs-meth docutils literal notranslate"><span class="pre">Run</span></code></a> runs a function once, and returns its value. The server runs the
+function in one game update, so every value it reads comes from the same moment in the game. A
+function that <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans several updates. In the example, the
+altitude and the speed are consistent with each other, which two separate calls cannot guarantee.</p>
 <p>Use <a class="reference internal" href="#function-KRPC.Client.Connection.Run" title="function: KRPC.Client.Connection.Run"><code class="xref cs cs-meth docutils literal notranslate"><span class="pre">Run</span></code></a> for a function with effects, such as a call of
 <a class="reference internal" href="csharp/api/space-center/control.html#function-KRPC.Client.Services.SpaceCenter.Control.ActivateNextStage" title="function: KRPC.Client.Services.SpaceCenter.Control.ActivateNextStage"><code class="xref cs cs-meth docutils literal notranslate"><span class="pre">ActivateNextStage</span></code></a>. A stream or an event evaluates
 its function on every update, which repeats the effects.</p>
 </section>
 <section id="streaming-a-function">
 <h3>Streaming a Function<a class="headerlink" href="#streaming-a-function" title="Link to this heading">#</a></h3>
-<p>Pass <a class="reference internal" href="#function-KRPC.Client.Connection.AddStream" title="function: KRPC.Client.Connection.AddStream"><code class="xref cs cs-meth docutils literal notranslate"><span class="pre">AddStream</span></code></a> a lambda that does more than make one call, to
-stream its value. The server evaluates the function on each update, within one physics tick. The
-following streams the vessel’s altitude in kilometers:</p>
+<p>Pass <a class="reference internal" href="#function-KRPC.Client.Connection.AddStream" title="function: KRPC.Client.Connection.AddStream"><code class="xref cs cs-meth docutils literal notranslate"><span class="pre">AddStream</span></code></a> a lambda that does more than make one call, to stream
+its value. The server evaluates the function once per game update. A function that <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans several updates, and the stream keeps its last value during a
+run. The following streams the vessel’s altitude in kilometers:</p>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
 <span class="k">using</span><span class="w"> </span><span class="nn">System.Threading</span><span class="p">;</span>
 <span class="k">using</span><span class="w"> </span><span class="nn">KRPC.Client</span><span class="p">;</span>
@@ -2733,6 +2733,8 @@ evaluates to a list. One that evaluates to the <a class="reference external" hre
 <a class="reference internal" href="csharp/api/stdlib.html#function-KRPC.Client.Services.StdLib.StdLib.Print" title="function: KRPC.Client.Services.StdLib.StdLib.Print"><code class="xref cs cs-meth docutils literal notranslate"><span class="pre">Print</span></code></a>. It formats its arguments as
 <code class="docutils literal notranslate"><span class="pre">string.Format</span></code> does. Convert a number computed on the server with
 <code class="docutils literal notranslate"><span class="pre">ToString(CultureInfo.InvariantCulture)</span></code> before passing it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Function.WaitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">Function.WaitUntil</span></code> <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">wait on the server</span></a>. The condition of <code class="docutils literal notranslate"><span class="pre">WaitUntil</span></code> is a lambda, and its optional
+second argument a timeout in ticks.</p></li>
 <li><p>The string members <code class="docutils literal notranslate"><span class="pre">Length</span></code>, <code class="docutils literal notranslate"><span class="pre">Substring</span></code>, <code class="docutils literal notranslate"><span class="pre">IndexOf</span></code>, <code class="docutils literal notranslate"><span class="pre">Contains</span></code>, <code class="docutils literal notranslate"><span class="pre">StartsWith</span></code>,
 <code class="docutils literal notranslate"><span class="pre">EndsWith</span></code>, <code class="docutils literal notranslate"><span class="pre">Replace</span></code>, <code class="docutils literal notranslate"><span class="pre">ToUpperInvariant</span></code>, <code class="docutils literal notranslate"><span class="pre">ToLowerInvariant</span></code>, <code class="docutils literal notranslate"><span class="pre">Trim</span></code>,
 <code class="docutils literal notranslate"><span class="pre">TrimStart</span></code> and <code class="docutils literal notranslate"><span class="pre">TrimEnd</span></code> compile to the server’s string operations. So does
@@ -2978,25 +2980,26 @@ effects. Throws an <a class="reference external" href="https://learn.microsoft.c
 <dl class="cs function">
 <dt class="sig sig-object cs" id="function-KRPC.Client.Connection.Run">
 <span id="function-KRPC.Client.Connection.Run<TResult>(Expression<Func<TResult>>)"></span><span class="pre">TResult</span><span class="w"> </span><span class="sig-name descname"><span class="pre">Run</span></span><span class="p"><span class="pre">&lt;</span></span><span class="pre">TResult</span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Linq.Expressions.Expression-1" title="type: msdn ~&gt; System.Linq.Expressions.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Func-1" title="type: msdn ~&gt; System.Func"><span class="pre">Func</span></a><span class="p"><span class="pre">&lt;</span></span><span class="pre">TResult</span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">expression</span></span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Connection.Run" title="Link to this definition">#</a></dt>
-<dd><p>Runs a lambda expression on the server, within a single physics tick, and returns its
-value. The lambda is compiled into a server side function on every call. Throws
-<a class="reference internal" href="#class-KRPC.Client.CompilationException" title="class: KRPC.Client.CompilationException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">CompilationException</span></code></a> if the lambda cannot be compiled.</p>
+<dd><p>Runs a lambda expression on the server, in one game update, and returns its value. A lambda
+that waits spans several updates. The lambda is compiled into a server side function on every
+call. Throws <a class="reference internal" href="#class-KRPC.Client.CompilationException" title="class: KRPC.Client.CompilationException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">CompilationException</span></code></a> if the lambda cannot be compiled.</p>
 </dd></dl>
 
 <dl class="cs function">
 <dt class="sig sig-object cs" id="function-KRPC.Client.Connection.Run(Expression&lt;Action&gt;)">
 <span class="pre">void</span><span class="w"> </span><span class="sig-name descname"><span class="pre">Run</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Linq.Expressions.Expression-1" title="type: msdn ~&gt; System.Linq.Expressions.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Action" title="type: msdn ~&gt; System.Action"><span class="pre">Action</span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n"><span class="pre">expression</span></span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Connection.Run(Expression<Action>)" title="Link to this definition">#</a></dt>
-<dd><p>Runs a lambda expression with no value on the server, within a single physics tick. Throws
-<a class="reference internal" href="#class-KRPC.Client.CompilationException" title="class: KRPC.Client.CompilationException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">CompilationException</span></code></a> if the lambda cannot be compiled, or makes
+<dd><p>Runs a lambda expression with no value on the server, in one game update. A lambda that
+waits spans several updates.
+Throws <a class="reference internal" href="#class-KRPC.Client.CompilationException" title="class: KRPC.Client.CompilationException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">CompilationException</span></code></a> if the lambda cannot be compiled, or makes
 no remote procedure call.</p>
 </dd></dl>
 
 <dl class="cs function">
 <dt class="sig sig-object cs" id="function-KRPC.Client.Connection.Run&lt;TResult&gt;(KRPC.Client.Services.KRPC.Expression,object[])">
 <span class="pre">TResult</span><span class="w"> </span><span class="sig-name descname"><span class="pre">Run</span></span><span class="p"><span class="pre">&lt;</span></span><span class="pre">TResult</span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference internal" href="csharp/api/krpc/expressions.html#class-KRPC.Client.Services.KRPC.Expression" title="class: KRPC.Client.Services.KRPC.Expression"><span class="pre">KRPC.Client.Services.KRPC.Expression</span></a><span class="w"> </span><span class="n"><span class="pre">function</span></span>, <span class="property"><span class="k"><span class="pre">params</span></span><span class="w"> </span></span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Object" title="type: msdn ~&gt; System.Object"><span class="pre">object</span></a><span class="p"><span class="pre">[]</span></span><span class="w"> </span><span class="n"><span class="pre">args</span></span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Connection.Run<TResult>(KRPC.Client.Services.KRPC.Expression,object[])" title="Link to this definition">#</a></dt>
-<dd><p>Runs a server side function within a single physics tick, and returns its value. The
-arguments are passed to the function’s parameters. A null value needs a reference type or a
-nullable value type as <code class="docutils literal notranslate"><span class="pre">TResult</span></code>.</p>
+<dd><p>Runs a server side function in one game update, and returns its value. A function that waits
+spans several updates. The arguments are passed to the function’s parameters. A null value
+needs a reference type or a nullable value type as <code class="docutils literal notranslate"><span class="pre">TResult</span></code>.</p>
 <p>Throws an <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.ArgumentException" title="type: msdn ~&gt; System.ArgumentException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">System.ArgumentException</span></code></a> if the function has no value, the number of
 arguments is wrong, a parameter cannot take its argument, or <code class="docutils literal notranslate"><span class="pre">TResult</span></code> cannot hold the
 function’s value.</p>
@@ -3005,8 +3008,9 @@ function’s value.</p>
 <dl class="cs function">
 <dt class="sig sig-object cs" id="function-KRPC.Client.Connection.Run(KRPC.Client.Services.KRPC.Expression,object[])">
 <span class="pre">void</span><span class="w"> </span><span class="sig-name descname"><span class="pre">Run</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference internal" href="csharp/api/krpc/expressions.html#class-KRPC.Client.Services.KRPC.Expression" title="class: KRPC.Client.Services.KRPC.Expression"><span class="pre">KRPC.Client.Services.KRPC.Expression</span></a><span class="w"> </span><span class="n"><span class="pre">function</span></span>, <span class="property"><span class="k"><span class="pre">params</span></span><span class="w"> </span></span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Object" title="type: msdn ~&gt; System.Object"><span class="pre">object</span></a><span class="p"><span class="pre">[]</span></span><span class="w"> </span><span class="n"><span class="pre">args</span></span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Connection.Run(KRPC.Client.Services.KRPC.Expression,object[])" title="Link to this definition">#</a></dt>
-<dd><p>Runs a server side function with no value within a single physics tick. The arguments are
-passed to the function’s parameters, as for the overload above.</p>
+<dd><p>Runs a server side function with no value in one game update. A function that waits spans
+several updates. The arguments are passed to the function’s parameters, as for the overload
+above.</p>
 </dd></dl>
 
 <dl class="cs function">
