@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using KRPC.KSA.Utils;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using KSA;
@@ -109,7 +110,7 @@ namespace KRPC.KSA.Services
         /// Docking and undocking replace the vehicles involved. See <see cref="Vehicle"/>.
         /// </remarks>
         [KRPCMethod]
-        public IList<Vehicle> Undock ()
+        public Operation<IList<Vehicle>> Undock ()
         {
             var p = Part.InternalPart;
             if (!port.Docked)

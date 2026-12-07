@@ -34,12 +34,12 @@ namespace KRPC.KSA.Services
         /// orbit.
         /// </remarks>
         [KRPCMethod]
-        public static void SetCircularOrbit (Vehicle vehicle, Body body, double altitude)
+        public static Operation SetCircularOrbit (Vehicle vehicle, Body body, double altitude)
         {
             if (ReferenceEquals (body, null))
                 throw new ArgumentNullException (nameof (body));
             var parent = body.InternalBody;
-            Teleport (vehicle, global::KSA.Orbit.Create (parent, new OrbitData (
+            return Teleport (vehicle, global::KSA.Orbit.Create (parent, new OrbitData (
                 Universe.GetElapsedTime (), parent.Mass, parent.MeanRadius + altitude, 0, 0, 0, 0), LineColor (vehicle)));
         }
 
@@ -63,13 +63,13 @@ namespace KRPC.KSA.Services
         /// orbit.
         /// </remarks>
         [KRPCMethod]
-        public static void SetOrbit (
+        public static Operation SetOrbit (
             Vehicle vehicle, Body body, double semiMajorAxis, double eccentricity, double inclination,
             double longitudeOfAscendingNode, double argumentOfPeriapsis, double meanAnomalyAtEpoch, double epoch)
         {
             if (ReferenceEquals (body, null))
                 throw new ArgumentNullException (nameof (body));
-            Teleport (vehicle, Orbit.FromElements (
+            return Teleport (vehicle, Orbit.FromElements (
                 body.InternalBody, semiMajorAxis, eccentricity, inclination, longitudeOfAscendingNode,
                 argumentOfPeriapsis, meanAnomalyAtEpoch, epoch, LineColor (vehicle)));
         }
@@ -86,7 +86,7 @@ namespace KRPC.KSA.Services
         /// Throws an exception if the body has no surface.
         /// </remarks>
         [KRPCMethod]
-        public static void SetLanded (Vehicle vehicle, Body body, double latitude, double longitude)
+        public static Operation SetLanded (Vehicle vehicle, Body body, double latitude, double longitude)
         {
             if (ReferenceEquals (vehicle, null))
                 throw new ArgumentNullException (nameof (vehicle));
@@ -96,7 +96,7 @@ namespace KRPC.KSA.Services
             var v = vehicle.InternalVehicle;
             var orbit = v.Orbit;
             v.TeleportToLocation (celestial, latitude, longitude);
-            WaitForTeleport (v, orbit, 10);
+            return WaitForTeleport (v, orbit);
         }
 
         /// <summary>
@@ -111,14 +111,14 @@ namespace KRPC.KSA.Services
         /// the same body.
         /// </remarks>
         [KRPCMethod]
-        public static void SetPosition (Vehicle vehicle, Tuple<double, double, double> position, ReferenceFrame referenceFrame)
+        public static Operation SetPosition (Vehicle vehicle, Tuple<double, double, double> position, ReferenceFrame referenceFrame)
         {
             if (ReferenceEquals (vehicle, null))
                 throw new ArgumentNullException (nameof (vehicle));
             if (ReferenceEquals (referenceFrame, null))
                 throw new ArgumentNullException (nameof (referenceFrame));
             var v = vehicle.InternalVehicle;
-            SetState (vehicle, referenceFrame.PositionToEcl (Vectors.ToVector (position)), v.GetVelocityEcl ());
+            return SetState (vehicle, referenceFrame.PositionToEcl (Vectors.ToVector (position)), v.GetVelocityEcl ());
         }
 
         /// <summary>
@@ -132,21 +132,21 @@ namespace KRPC.KSA.Services
         /// the same body.
         /// </remarks>
         [KRPCMethod]
-        public static void SetVelocity (Vehicle vehicle, Tuple<double, double, double> velocity, ReferenceFrame referenceFrame)
+        public static Operation SetVelocity (Vehicle vehicle, Tuple<double, double, double> velocity, ReferenceFrame referenceFrame)
         {
             if (ReferenceEquals (vehicle, null))
                 throw new ArgumentNullException (nameof (vehicle));
             if (ReferenceEquals (referenceFrame, null))
                 throw new ArgumentNullException (nameof (referenceFrame));
             var positionEcl = vehicle.InternalVehicle.GetPositionEcl ();
-            SetState (vehicle, positionEcl, referenceFrame.VelocityToEcl (positionEcl, Vectors.ToVector (velocity)));
+            return SetState (vehicle, positionEcl, referenceFrame.VelocityToEcl (positionEcl, Vectors.ToVector (velocity)));
         }
 
-        static void SetState (Vehicle vehicle, double3 positionEcl, double3 velocityEcl)
+        static Operation SetState (Vehicle vehicle, double3 positionEcl, double3 velocityEcl)
         {
             var parent = vehicle.InternalVehicle.Orbit.Parent;
             var ecl2Cci = parent.GetCci2Cce ().Inverse ();
-            Teleport (vehicle, global::KSA.Orbit.CreateFromStateCci (
+            return Teleport (vehicle, global::KSA.Orbit.CreateFromStateCci (
                 parent, Universe.GetElapsedTime (),
                 (positionEcl - parent.GetPositionEcl ()).Transform (ecl2Cci),
                 (velocityEcl - parent.GetVelocityEcl ()).Transform (ecl2Cci), LineColor (vehicle)));
@@ -163,7 +163,7 @@ namespace KRPC.KSA.Services
         /// This is the inverse of <see cref="Vehicle.Rotation"/>.
         /// </remarks>
         [KRPCMethod]
-        public static void SetRotation (Vehicle vehicle, Tuple<double, double, double, double> rotation, ReferenceFrame referenceFrame)
+        public static Operation SetRotation (Vehicle vehicle, Tuple<double, double, double, double> rotation, ReferenceFrame referenceFrame)
         {
             if (ReferenceEquals (vehicle, null))
                 throw new ArgumentNullException (nameof (vehicle));
@@ -174,7 +174,7 @@ namespace KRPC.KSA.Services
             var helm2Cce = referenceFrame.RotationToEcl (Vectors.ToRotation (rotation));
             var body2Cce = doubleQuat.Concatenate (v.Helm2Body.Inverse (), helm2Cce);
             InputEvents.TeleportInputBuffer.Add (new InputEvents.TeleportInputData { Vehicle = v, Body2Cce = body2Cce });
-            Waits.Until (() => Math.Abs (doubleQuat.Dot (v.Body2Cce, body2Cce)) > 1 - 1e-6);
+            return Operation.Of (Waits.Until (() => Math.Abs (doubleQuat.Dot (v.Body2Cce, body2Cce)) > 1 - 1e-6));
         }
 
         /// <summary>
@@ -188,7 +188,7 @@ namespace KRPC.KSA.Services
         /// This is the inverse of <see cref="Vehicle.AngularVelocity"/>.
         /// </remarks>
         [KRPCMethod]
-        public static void SetAngularVelocity (Vehicle vehicle, Tuple<double, double, double> angularVelocity, ReferenceFrame referenceFrame)
+        public static Operation SetAngularVelocity (Vehicle vehicle, Tuple<double, double, double> angularVelocity, ReferenceFrame referenceFrame)
         {
             if (ReferenceEquals (vehicle, null))
                 throw new ArgumentNullException (nameof (vehicle));
@@ -199,7 +199,7 @@ namespace KRPC.KSA.Services
             // The game gives the rates in the vehicle's body frame
             var bodyRates = angularVelocityEcl.Transform (v.Body2Cce.Inverse ());
             InputEvents.TeleportInputBuffer.Add (new InputEvents.TeleportInputData { Vehicle = v, BodyRates = bodyRates });
-            Waits.Until (() => (v.BodyRates - bodyRates).Length () < 1e-6);
+            return Operation.Of (Waits.Until (() => (v.BodyRates - bodyRates).Length () < 1e-6));
         }
 
         static byte4 LineColor (Vehicle vehicle)
@@ -209,27 +209,24 @@ namespace KRPC.KSA.Services
             return vehicle.InternalVehicle.Orbit.OrbitLineColor;
         }
 
-        static void Teleport (Vehicle vehicle, global::KSA.Orbit orbit)
+        static Operation Teleport (Vehicle vehicle, global::KSA.Orbit orbit)
         {
             if (ReferenceEquals (vehicle, null))
                 throw new ArgumentNullException (nameof (vehicle));
             var v = vehicle.InternalVehicle;
             var previous = v.Orbit;
             InputEvents.TeleportInputBuffer.Add (new InputEvents.TeleportInputData { Vehicle = v, Orbit = orbit });
-            WaitForTeleport (v, previous, 10);
+            return WaitForTeleport (v, previous);
         }
 
-        static void WaitForTeleport (global::KSA.Vehicle vehicle, global::KSA.Orbit previous, int updates)
+        static Operation WaitForTeleport (global::KSA.Vehicle vehicle, global::KSA.Orbit previous)
         {
             // The game replaces the vehicle's orbit, or logs an error and keeps it. The
             // vehicle's position and velocity follow at the start of the next frame.
-            if (!ReferenceEquals (vehicle.Orbit, previous)) {
-                Waits.Until (() => false, 1);
-                return;
-            }
-            if (updates == 0)
-                throw new InvalidOperationException ("The game could not place the vehicle on the orbit");
-            throw new YieldException<Action> (() => WaitForTeleport (vehicle, previous, updates - 1));
+            return Operation.Of (
+                Step.Until (() => !ReferenceEquals (vehicle.Orbit, previous), 10,
+                    "The game could not place the vehicle on the orbit"),
+                Step.Next);
         }
 
         /// <summary>
@@ -241,9 +238,9 @@ namespace KRPC.KSA.Services
         /// The batteries keep their charge.
         /// </remarks>
         [KRPCMethod]
-        public static void FillResources (Vehicle vehicle)
+        public static Operation FillResources (Vehicle vehicle)
         {
-            ChangeResources (vehicle, refill: true);
+            return ChangeResources (vehicle, refill: true);
         }
 
         /// <summary>
@@ -255,12 +252,12 @@ namespace KRPC.KSA.Services
         /// The batteries keep their charge.
         /// </remarks>
         [KRPCMethod]
-        public static void EmptyResources (Vehicle vehicle)
+        public static Operation EmptyResources (Vehicle vehicle)
         {
-            ChangeResources (vehicle, refill: false);
+            return ChangeResources (vehicle, refill: false);
         }
 
-        static void ChangeResources (Vehicle vehicle, bool refill)
+        static Operation ChangeResources (Vehicle vehicle, bool refill)
         {
             if (ReferenceEquals (vehicle, null))
                 throw new ArgumentNullException (nameof (vehicle));
@@ -270,7 +267,7 @@ namespace KRPC.KSA.Services
                 Vehicle = v, Refill = refill, Empty = !refill
             });
             // The propellant mass is unchanged for a vehicle already full or empty
-            Waits.Until (() => v.PropellantMass != mass, 2);
+            return Operation.Of (Waits.Until (() => v.PropellantMass != mass, 2));
         }
 
         /// <summary>
@@ -284,7 +281,7 @@ namespace KRPC.KSA.Services
         /// Throws an exception if the name is in use.
         /// </remarks>
         [KRPCMethod]
-        public static Vehicle DuplicateVehicle (Vehicle vehicle, string name)
+        public static Operation<Vehicle> DuplicateVehicle (Vehicle vehicle, string name)
         {
             if (ReferenceEquals (vehicle, null))
                 throw new ArgumentNullException (nameof (vehicle));
@@ -306,16 +303,8 @@ namespace KRPC.KSA.Services
                 Orbit = global::KSA.Orbit.CreateFromStateCci (
                     v.Orbit.Parent, state.StateTime, state.PositionCci + offset, state.VelocityCci, v.Orbit.OrbitLineColor)
             });
-            return WaitForVehicle (name, 10);
-        }
-
-        static Vehicle WaitForVehicle (string name, int updates)
-        {
-            if (Universe.CurrentSystem.All.TryGet (name, out Astronomical created) && created is global::KSA.Vehicle vehicle)
-                return new Vehicle (vehicle);
-            if (updates == 0)
-                throw new InvalidOperationException ("The vehicle was not created");
-            throw new YieldException<Func<Vehicle>> (() => WaitForVehicle (name, updates - 1));
+            return Operation.Of<Vehicle> (Waits.Returning (
+                Vehicles.Created (name), () => new Vehicle (Vehicles.Named (name))));
         }
 
         /// <summary>
@@ -324,13 +313,13 @@ namespace KRPC.KSA.Services
         /// </summary>
         /// <param name="vehicle">The vehicle.</param>
         [KRPCMethod]
-        public static void ExplodeVehicle (Vehicle vehicle)
+        public static Operation ExplodeVehicle (Vehicle vehicle)
         {
             if (ReferenceEquals (vehicle, null))
                 throw new ArgumentNullException (nameof (vehicle));
             var v = vehicle.InternalVehicle;
             InputEvents.VehicleExplodeBuffer.Add (new InputEvents.VehicleExplodeData { Vehicle = v });
-            Waits.Until (() => !Vehicles.Exists (v));
+            return Operation.Of (Waits.Until (() => !Vehicles.Exists (v)));
         }
 
         /// <summary>

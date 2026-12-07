@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using KRPC.KSA.Utils;
 using KRPC.Service;
 using KRPC.Service.Attributes;
@@ -296,20 +297,25 @@ namespace KRPC.KSA.Services
         /// Throws an exception if the auto-pilot is not engaged.
         /// </summary>
         [KRPCMethod]
-        public void Wait ()
+        public Operation Wait ()
         {
-            WaitForTarget (WaitSettleUpdates);
+            return Operation.Of (WaitForTarget ());
         }
 
-        void WaitForTarget (int updates)
+        IEnumerable<Step> WaitForTarget ()
+        {
+            for (var updates = WaitSettleUpdates; !OnTarget (updates); updates = Math.Max (0, updates - 1))
+                yield return Step.Next;
+        }
+
+        bool OnTarget (int updates)
         {
             var computer = Computer;
             if (computer.AttitudeMode != FlightComputerAttitudeMode.Auto)
                 throw new InvalidOperationException ("The auto-pilot is not engaged");
             var tolerance = RadiansToDegrees (2 * computer.AngleDeadband);
             var rollDone = computer.RollMode == FlightComputerRollMode.Decoupled || RollError <= tolerance;
-            if (updates > 0 || !(Error <= tolerance) || !rollDone)
-                throw new YieldException<Action> (() => WaitForTarget (Math.Max (0, updates - 1)));
+            return updates == 0 && Error <= tolerance && rollDone;
         }
 
         static AutoPilotMode GetMode (FlightComputer computer)

@@ -207,7 +207,7 @@ namespace KRPC.KSA.Services
         /// Throws an exception if the vehicle is not the <see cref="KSA.ActiveVehicle"/>.
         /// </remarks>
         [KRPCMethod]
-        public IList<Vehicle> ActivateNextSequence ()
+        public Operation<IList<Vehicle>> ActivateNextSequence ()
         {
             var v = InternalVehicle;
             if (!ReferenceEquals (v, Program.ControlledVehicle))

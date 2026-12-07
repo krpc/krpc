@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KRPC.KSA.Utils;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using KSA;
@@ -76,10 +77,16 @@ namespace KRPC.KSA.Services
                 _ = Part.InternalPart;
                 return engine.IsActive;
             }
-            set {
-                engine.SetIsActive (Part.InternalVehicle, value);
-                Waits.Until (() => engine.IsActive == value);
-            }
+        }
+
+        /// <summary>
+        /// Sets <see cref="Active"/>.
+        /// </summary>
+        [KRPCPropertySetter (nameof (Active))]
+        public Operation SetActive (bool active)
+        {
+            engine.SetIsActive (Part.InternalVehicle, active);
+            return Operation.Of (Waits.Until (() => engine.IsActive == active));
         }
 
         /// <summary>

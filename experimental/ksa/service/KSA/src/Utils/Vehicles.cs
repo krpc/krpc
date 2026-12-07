@@ -37,23 +37,41 @@ namespace KRPC.KSA.Utils
         /// Return the vehicles that are not in <paramref name="before"/>, once the given
         /// number of server updates have passed.
         /// </summary>
-        public static IList<Services.Vehicle> Separated (HashSet<Vehicle> before, int updates)
+        public static Operation<IList<Services.Vehicle>> Separated (HashSet<Vehicle> before, int updates)
         {
-            if (updates > 0)
-                throw new YieldException<Func<IList<Services.Vehicle>>> (() => Separated (before, updates - 1));
-            return All.Where (x => !before.Contains (x)).Select (x => new Services.Vehicle (x)).ToList ();
+            return Operation.Of<IList<Services.Vehicle>> (
+                Waits.Returning (Waits.Until (() => false, updates), () => New (before)));
         }
 
         /// <summary>
         /// Return the vehicles that are not in <paramref name="before"/>, once the condition
         /// holds and a new vehicle exists, or after the given number of server updates.
         /// </summary>
-        public static IList<Services.Vehicle> SeparatedWhen (Func<bool> condition, HashSet<Vehicle> before, int updates = 10)
+        public static Operation<IList<Services.Vehicle>> SeparatedWhen (Func<bool> condition, HashSet<Vehicle> before, int updates = 10)
         {
-            var separated = All.Where (x => !before.Contains (x)).Select (x => new Services.Vehicle (x)).ToList ();
-            if (updates > 0 && (!condition () || separated.Count == 0))
-                throw new YieldException<Func<IList<Services.Vehicle>>> (() => SeparatedWhen (condition, before, updates - 1));
-            return separated;
+            return Operation.Of<IList<Services.Vehicle>> (Waits.Returning (
+                Waits.Until (() => condition () && All.Any (x => !before.Contains (x)), updates), () => New (before)));
+        }
+
+        /// <summary>
+        /// The vehicle with the given name, or null if there is none.
+        /// </summary>
+        public static Vehicle Named (string name)
+        {
+            return System.All.TryGet (name, out Astronomical found) ? found as Vehicle : null;
+        }
+
+        /// <summary>
+        /// Wait for the game to create the vehicle with the given name.
+        /// </summary>
+        public static Step Created (string name)
+        {
+            return Step.Until (() => Named (name) != null, 10, "The vehicle was not created");
+        }
+
+        static IList<Services.Vehicle> New (HashSet<Vehicle> before)
+        {
+            return All.Where (x => !before.Contains (x)).Select (x => new Services.Vehicle (x)).ToList ();
         }
 
         /// <summary>

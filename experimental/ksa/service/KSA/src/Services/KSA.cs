@@ -160,19 +160,13 @@ namespace KRPC.KSA.Services
         /// warp, for example when its menu pauses the game, or a vehicle's supplies run out.
         /// </remarks>
         [KRPCProcedure]
-        public static void WarpTo (double ut)
+        public static Operation WarpTo (double ut)
         {
             var seconds = ut - Universe.GetElapsedSeconds ();
             if (!(seconds > 0))
-                return;
+                return Operation.Of ();
             Universe.AutoWarpTo (Universe.GetElapsedTime () + seconds);
-            WaitForWarp ();
-        }
-
-        static void WaitForWarp ()
-        {
-            if (Universe.IsAutoWarpActive)
-                throw new YieldException<Action> (WaitForWarp);
+            return Operation.Of (Step.Until (() => !Universe.IsAutoWarpActive));
         }
 
         /// <summary>
@@ -201,7 +195,7 @@ namespace KRPC.KSA.Services
         /// of the game's kittens.
         /// </remarks>
         [KRPCProcedure]
-        public static Vehicle LaunchVehicle (string name, string site)
+        public static Operation<Vehicle> LaunchVehicle (string name, string site)
         {
             var save = VehicleDesign.Find (name);
             if (save == null)
@@ -237,18 +231,13 @@ namespace KRPC.KSA.Services
                 Orbit = state.Orbit,
                 Root = tree.Root
             });
-            return WaitForLaunch (id, 0);
-        }
-
-        static Vehicle WaitForLaunch (string id, int updates)
-        {
-            if (Universe.CurrentSystem.All.TryGet (id, out Astronomical created) && created is global::KSA.Vehicle vehicle) {
-                Universe.FollowInHoveredViewport (vehicle);
-                return new Vehicle (vehicle);
-            }
-            if (updates >= 10)
-                throw new InvalidOperationException ("The vehicle was not created");
-            throw new YieldException<Func<Vehicle>> (() => WaitForLaunch (id, updates + 1));
+            return Operation.Of<Vehicle> (Utils.Waits.Returning (
+                Utils.Vehicles.Created (id),
+                () => {
+                    var vehicle = Utils.Vehicles.Named (id);
+                    Universe.FollowInHoveredViewport (vehicle);
+                    return new Vehicle (vehicle);
+                }));
         }
 
         // The game's save list, with no public accessor
@@ -290,32 +279,24 @@ namespace KRPC.KSA.Services
         /// Throws an exception if the save does not exist.
         /// </remarks>
         [KRPCProcedure]
-        public static void Load (string name)
+        public static Operation Load (string name)
         {
             var save = FindSave (name);
             if (save == null)
                 throw new ArgumentException ("Save '" + name + "' not found");
-            var loaded = false;
-            Exception error = null;
-            // The load replaces every vehicle, so it runs once the vehicle solver step that
-            // follows the server update has been queued
-            KRPC.Utils.DeferredActions.Enqueue (() => {
-                try {
-                    save.Load ();
-                } catch (Exception e) {
-                    error = e;
-                }
-                loaded = true;
-            });
-            WaitForLoad (() => loaded, () => error);
+            return Operation.Of (LoadSave (save));
         }
 
-        static void WaitForLoad (Func<bool> loaded, Func<Exception> error)
+        static IEnumerable<Step> LoadSave (GameSave save)
         {
-            if (!loaded ())
-                throw new YieldException<Action> (() => WaitForLoad (loaded, error));
-            if (error () != null)
-                throw new InvalidOperationException ("Failed to load save: " + error ().Message);
+            // The load replaces every vehicle, so it runs once the vehicle solver step that
+            // follows the server update has been queued
+            yield return Step.Update;
+            try {
+                save.Load ();
+            } catch (Exception e) {
+                throw new InvalidOperationException ("Failed to load save: " + e.Message);
+            }
         }
 
         /// <summary>
@@ -357,7 +338,7 @@ namespace KRPC.KSA.Services
         /// Throws an exception in the vehicle editor, or if a screenshot is already being taken.
         /// </remarks>
         [KRPCProcedure]
-        public static string TakeScreenshot (int scale = 1, bool ui = false)
+        public static Operation<string> TakeScreenshot (int scale = 1, bool ui = false)
         {
             if (!(scale >= 1 && scale <= 8))
                 throw new ArgumentOutOfRangeException (nameof (scale));
@@ -372,11 +353,23 @@ namespace KRPC.KSA.Services
             // second replaces the first
             var start = DateTime.Now.AddSeconds (-1);
             capture.Request (scale, ui ? "ui" : string.Empty);
-            var timer = Stopwatch.StartNew ();
-            return WaitForScreenshot (capture, folder, start, timer);
+            return Operation.Of<string> (WaitForScreenshot (capture, folder, start));
         }
 
-        static string WaitForScreenshot (ScreenshotCapture capture, string folder, DateTime start, Stopwatch timer)
+        static IEnumerable<Step> WaitForScreenshot (ScreenshotCapture capture, string folder, DateTime start)
+        {
+            var timer = Stopwatch.StartNew ();
+            string path;
+            while ((path = Screenshot (capture, folder, start)) == null) {
+                if (timer.Elapsed.TotalSeconds > 60)
+                    throw new InvalidOperationException ("The screenshot was not saved");
+                yield return Step.Next;
+            }
+            yield return Step.Return (path);
+        }
+
+        // The path of the screenshot, or null until it is written
+        static string Screenshot (ScreenshotCapture capture, string folder, DateTime start)
         {
             // The game writes the file on a worker thread once the capture is done
             if (!capture.IsActive && Directory.Exists (folder)) {
@@ -385,9 +378,7 @@ namespace KRPC.KSA.Services
                         return path;
                 }
             }
-            if (timer.Elapsed.TotalSeconds > 60)
-                throw new InvalidOperationException ("The screenshot was not saved");
-            throw new YieldException<Func<string>> (() => WaitForScreenshot (capture, folder, start, timer));
+            return null;
         }
 
         static bool IsCompletePng (string path)

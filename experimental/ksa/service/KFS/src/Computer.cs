@@ -91,7 +91,7 @@ namespace KRPC.KSA.FlightSoftware
         /// </remarks>
         /// <param name="files">The source files, by name, as for <see cref="Build"/>.</param>
         [KRPCMethod]
-        public void Load (IDictionary<string, string> files)
+        public Operation Load (IDictionary<string, string> files)
         {
             KFS.CheckAvailable ();
             var host = Host;
@@ -101,7 +101,7 @@ namespace KRPC.KSA.FlightSoftware
                 throw new InvalidOperationException ("The program has errors:\n" + string.Join ("\n", errors));
             }
             var layout = host.Layout;
-            Run (host, c => {
+            return Run (host, c => {
                 var result = c.Load (image, layout);
                 if (!result.Ok)
                     throw new InvalidOperationException ("The computer rejected the program: " + result);
@@ -155,9 +155,9 @@ namespace KRPC.KSA.FlightSoftware
         /// Start the loaded program. Throws an exception if no program is loaded.
         /// </summary>
         [KRPCMethod]
-        public void Start ()
+        public Operation Start ()
         {
-            Run (Host, c => {
+            return Run (Host, c => {
                 if (!c.TryStart (c.DispatchTimeNs, ResetCause.PowerOn))
                     throw new InvalidOperationException ("No program is loaded");
             });
@@ -168,9 +168,9 @@ namespace KRPC.KSA.FlightSoftware
         /// program is loaded.
         /// </summary>
         [KRPCMethod]
-        public void Reset ()
+        public Operation Reset ()
         {
-            Run (Host, c => {
+            return Run (Host, c => {
                 if (!c.TryStart (c.DispatchTimeNs, ResetCause.Player))
                     throw new InvalidOperationException ("No program is loaded");
             });
@@ -180,9 +180,9 @@ namespace KRPC.KSA.FlightSoftware
         /// Stop the program, and give the vehicle back to the pilot. The program stays loaded.
         /// </summary>
         [KRPCMethod]
-        public void Stop ()
+        public Operation Stop ()
         {
-            Run (Host, c => c.Stop ());
+            return Run (Host, c => c.Stop ());
         }
 
         /// <summary>
@@ -192,9 +192,9 @@ namespace KRPC.KSA.FlightSoftware
         /// <see cref="Start"/> or <see cref="Reset"/> runs the program again.
         /// </remarks>
         [KRPCMethod]
-        public void Kill ()
+        public Operation Kill ()
         {
-            Run (Host, c => c.KillSwitch ());
+            return Run (Host, c => c.KillSwitch ());
         }
 
         // A change queued for the computer, made on the physics thread before its next tick
@@ -204,7 +204,7 @@ namespace KRPC.KSA.FlightSoftware
             public Exception Error;
         }
 
-        void Run (KfsVehicleHost host, Action<VehicleComputer> action)
+        Operation Run (KfsVehicleHost host, Action<VehicleComputer> action)
         {
             KFS.CheckAvailable ();
             var request = new Request ();
@@ -216,7 +216,7 @@ namespace KRPC.KSA.FlightSoftware
                 }
                 request.Done = true;
             });
-            Wait (request);
+            return Operation.Of (Wait (request));
         }
 
         // Throws if the computer will never tick: the vehicle is gone, or kFS is off
@@ -226,12 +226,13 @@ namespace KRPC.KSA.FlightSoftware
             KFS.CheckAvailable ();
         }
 
-        void Wait (Request request)
+        IEnumerable<Step> Wait (Request request)
         {
-            if (!request.Done) {
-                CheckTicking ();
-                throw new YieldException<Action> (() => Wait (request));
-            }
+            yield return Step.Until (() => {
+                if (!request.Done)
+                    CheckTicking ();
+                return request.Done;
+            });
             if (request.Error != null)
                 ExceptionDispatchInfo.Capture (request.Error).Throw ();
         }
@@ -335,9 +336,9 @@ namespace KRPC.KSA.FlightSoftware
         /// Clear the computer's console.
         /// </summary>
         [KRPCMethod]
-        public void ClearLog ()
+        public Operation ClearLog ()
         {
-            Run (Host, c => c.Console.Clear ());
+            return Run (Host, c => c.Console.Clear ());
         }
 
         /// <summary>
@@ -348,6 +349,9 @@ namespace KRPC.KSA.FlightSoftware
         public IList<string> Globals {
             get { return InternalComputer.Leaves.Select (leaf => leaf.Path).ToList (); }
         }
+
+        // Ticks a read waits for the computer to copy its memory
+        const int ReadTicks = 1000;
 
         static GlobalLeaf Leaf (HostComputer computer, string path)
         {
@@ -363,17 +367,28 @@ namespace KRPC.KSA.FlightSoftware
         /// </summary>
         /// <param name="path">The path of the variable, as in <see cref="Globals"/>.</param>
         [KRPCMethod]
-        public double ReadGlobal (string path)
+        public Operation<double> ReadGlobal (string path)
         {
-            var computer = InternalComputer;
-            var leaf = Leaf (computer, path);
-            computer.WantRam ();
-            var ram = computer.Snapshot.Ram;
-            if (ram == null || ram.Length < leaf.Address + leaf.Size) {
-                CheckTicking ();
-                throw new YieldException<Func<double>> (() => ReadGlobal (path));
-            }
-            return leaf.Read (ram);
+            return Operation.Of<double> (ReadGlobalSteps (path));
+        }
+
+        // Reads the variable, or reads again in each tick until the computer has copied its memory
+        IEnumerable<Step> ReadGlobalSteps (string path)
+        {
+            var value = 0.0;
+            yield return Step.Until (() => {
+                var computer = InternalComputer;
+                var leaf = Leaf (computer, path);
+                computer.WantRam ();
+                var ram = computer.Snapshot.Ram;
+                if (ram == null || ram.Length < leaf.Address + leaf.Size) {
+                    CheckTicking ();
+                    return false;
+                }
+                value = leaf.Read (ram);
+                return true;
+            }, ReadTicks, "The computer did not copy its memory");
+            yield return Step.Return (value);
         }
 
         /// <summary>
@@ -386,14 +401,14 @@ namespace KRPC.KSA.FlightSoftware
         /// </remarks>
         /// <param name="values">The values, by the paths in <see cref="Globals"/>.</param>
         [KRPCMethod]
-        public void WriteGlobals (IDictionary<string, double> values)
+        public Operation WriteGlobals (IDictionary<string, double> values)
         {
             if (values == null)
                 throw new ArgumentNullException (nameof (values));
             var computer = InternalComputer;
             foreach (var path in values.Keys)
                 Leaf (computer, path);
-            Run (Host, c => {
+            return Run (Host, c => {
                 var writes = values.Select (x => {
                     var leaf = Leaf (c, x.Key);
                     return (leaf.Address, Bytes: Encode (leaf, x.Value));

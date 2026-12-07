@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using KRPC.KSA.Utils;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 
@@ -81,7 +82,7 @@ namespace KRPC.KSA.Services
         /// </summary>
         /// <returns>The vehicles that separated from this one.</returns>
         [KRPCMethod]
-        public IList<Vehicle> Decouple ()
+        public Operation<IList<Vehicle>> Decouple ()
         {
             var p = Part.InternalPart;
             if (!decoupler.IsEnabled || !Attached (p))
