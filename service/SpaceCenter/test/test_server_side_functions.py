@@ -225,6 +225,27 @@ class TestServerSideFunctions(TestCase):
 
         self.assertAlmostEqual(0, self.conn.run(wait_one_second), delta=0.2)
 
+    def test_a_function_waits_inside_a_try_statement(self):
+        sc = self.sc
+        target = sc.ut + 30
+
+        def warp_then_time_out() -> str:
+            message: str = ""
+            try:
+                sc.warp_to(target)
+                krpc.wait_until(lambda: False, timeout_ticks=5)
+            except Exception as error:
+                krpc.wait_ticks(1)
+                message = error  # pyright: ignore[reportAssignmentType]
+            finally:
+                message = message + " at " + str(round(sc.ut - target))
+            return message
+
+        self.assertEqual(
+            "Timed out after 5 ticks waiting for the condition at 0",
+            self.conn.run(warp_then_time_out),
+        )
+
     def test_a_function_stream_waits_for_the_game(self):
         sc = self.sc
 

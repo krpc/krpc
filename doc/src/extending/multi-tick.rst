@@ -61,6 +61,9 @@ operation holds:
    :end-before: [/docs]
    :dedent:
 
+A ``finally`` block runs with the client of the call that started the operation, even after that
+client disconnects.
+
 Property Setters
 ----------------
 

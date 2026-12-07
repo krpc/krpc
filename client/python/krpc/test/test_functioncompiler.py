@@ -652,6 +652,23 @@ class TestFunctionCompiler(ServerTestCase, unittest.TestCase):
         ):
             self.conn.run(go)
 
+    def test_wait_inside_try(self) -> None:
+        counter = self.conn.test_service.counter
+
+        def go() -> str:
+            message = ""
+            try:
+                krpc.wait_until(lambda: False, timeout_ticks=2)
+            except Exception as error:
+                krpc.wait_ticks(1)
+                message = "caught " + error  # pyright: ignore[reportOperatorIssue]
+            finally:
+                counter("Compiler.wait_inside_try")
+            return message
+
+        self.assertTrue(self.conn.run(go).startswith("caught Timed out after 2 ticks"))
+        self.assertEqual(2, counter("Compiler.wait_inside_try"))
+
     def test_wait_until_takes_a_lambda(self) -> None:
         def condition() -> bool:
             return True

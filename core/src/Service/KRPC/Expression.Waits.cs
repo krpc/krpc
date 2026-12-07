@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Runtime.ExceptionServices;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using LinqExpression = System.Linq.Expressions.Expression;
@@ -150,36 +151,6 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// Throws an exception if the function waits inside a try statement.
-        /// </summary>
-        sealed class WaitPlaceChecker : ExpressionVisitor
-        {
-            int tries;
-
-            protected override LinqExpression VisitLambda<T> (Expression<T> node)
-            {
-                return node;
-            }
-
-            protected override LinqExpression VisitTry (TryExpression node)
-            {
-                tries++;
-                base.VisitTry (node);
-                tries--;
-                return node;
-            }
-
-            protected override LinqExpression VisitExtension (LinqExpression node)
-            {
-                if (node is WaitExpression && tries > 0)
-                    throw new InvalidOperationException (
-                        "A function cannot wait for an operation inside a try statement, or inside " +
-                        "a loop over a collection that is not a list");
-                return base.VisitExtension (node);
-            }
-        }
-
-        /// <summary>
         /// The value a run of a function that waits ends with.
         /// </summary>
         sealed class FunctionResult
@@ -197,21 +168,45 @@ namespace KRPC.Service.KRPC
             return new FunctionResult (value);
         }
 
-        static object EndWait (Operation operation, string procedure, bool hasValue)
+        static object EndWait (Operation operation, string procedure, bool hasValue, Exception failure)
         {
             operation.Dispose ();
+            if (failure != null)
+                Rethrow (failure);
             operation.CheckReturned (procedure, hasValue);
             return operation.Value;
+        }
+
+        static void Rethrow (Exception exception)
+        {
+            ExceptionDispatchInfo.Capture (exception).Throw ();
+        }
+
+        // Given to a step in place of a failure, to end the run through its finally blocks
+        static readonly Exception Disposing = new Exception ("The run was disposed");
+
+        // Run an operation's steps due in this update, keeping a failure for the step to throw
+        static bool Advance (Operation operation, out Exception failure)
+        {
+            failure = null;
+            try {
+                return operation.Run ();
+            } catch (Exception e) {
+                failure = e;
+                return true;
+            }
         }
 
         static readonly MethodInfo DoneMethod = Helper (nameof (Done));
         static readonly MethodInfo CheckStartedMethod = typeof (Operation).GetMethod (
             nameof (Operation.CheckStarted), BindingFlags.Static | BindingFlags.NonPublic);
         static readonly MethodInfo EndWaitMethod = Helper (nameof (EndWait));
+        static readonly MethodInfo RethrowMethod = Helper (nameof (Rethrow));
 
         // The function as a state machine: given its arguments, a step that runs it up to its
-        // next wait. Null for a function that does not wait.
-        Func<object[], Func<object>> start;
+        // next wait, given the failure of the operation it waited for. Null for a function
+        // that does not wait.
+        Func<object[], Func<Exception, object>> start;
 
         /// <summary>
         /// The steps of a run of a function that waits, with the given arguments. Gives the
@@ -222,21 +217,26 @@ namespace KRPC.Service.KRPC
             Compile ();
             var step = start (arguments ?? NoArguments);
             Operation waiting = null;
+            Exception failure = null;
             object value;
             try {
                 while (true) {
-                    var next = step ();
+                    waiting = null;
+                    var next = step (failure);
                     waiting = next as Operation;
                     if (waiting == null) {
                         value = ((FunctionResult)next).Value;
                         break;
                     }
-                    while (!waiting.Run ())
+                    while (!Advance (waiting, out failure))
                         yield return Step.Next;
                 }
             } finally {
-                if (waiting != null)
+                // A run disposed during a wait runs the function's pending finally blocks
+                if (waiting != null) {
                     waiting.Dispose ();
+                    step (Disposing);
+                }
             }
             result (CheckResult (value));
         }
@@ -250,7 +250,6 @@ namespace KRPC.Service.KRPC
             var body = lambda == null ? internalExpression : lambda.Body;
             body = new InvokeInliner ().Visit (body);
             body = new SharedWaitCopier ().Copy (body);
-            new WaitPlaceChecker ().Visit (body);
             body = new ValuedLabelRewriter ().Visit (body);
             var lowering = new Lowering (body);
             var arguments = LinqExpression.Parameter (typeof (object[]), "arguments");
@@ -258,7 +257,7 @@ namespace KRPC.Service.KRPC
             var outer = LinqExpression.Block (
                 lowering.Variables.Concat (Parameters),
                 setup.Concat (new [] { lowering.Step }));
-            start = LinqExpression.Lambda<Func<object[], Func<object>>> (outer, arguments).Compile ();
+            start = LinqExpression.Lambda<Func<object[], Func<Exception, object>>> (outer, arguments).Compile ();
         }
 
         /// <summary>
@@ -460,12 +459,16 @@ namespace KRPC.Service.KRPC
         sealed class Lowering
         {
             readonly HashSet<LinqExpression> waiting;
-            readonly List<LinqExpression> statements = new List<LinqExpression> ();
             readonly List<ParameterExpression> variables = new List<ParameterExpression> ();
-            readonly List<SwitchCase> resumes = new List<SwitchCase> ();
             readonly ParameterExpression state = LinqExpression.Variable (typeof (int), "state");
             readonly ParameterExpression pending = LinqExpression.Variable (typeof (Operation), "pending");
+            readonly ParameterExpression failure = LinqExpression.Parameter (typeof (Exception), "failure");
             readonly LabelTarget exit = LinqExpression.Label (typeof (object), "exit");
+            // The statements and resume points of the region being lowered: the function, or
+            // the body of a try statement, which is entered through its own dispatch
+            List<LinqExpression> statements = new List<LinqExpression> ();
+            List<KeyValuePair<int, LabelTarget>> resumes = new List<KeyValuePair<int, LabelTarget>> ();
+            int resumeCount;
 
             public Lowering (LinqExpression body)
             {
@@ -480,10 +483,19 @@ namespace KRPC.Service.KRPC
                     value = Convert (Value (body), typeof (object));
                 }
                 statements.Add (LinqExpression.Return (exit, LinqExpression.Call (DoneMethod, value)));
-                var dispatch = LinqExpression.Switch (typeof (void), state, null, null, resumes);
-                Step = LinqExpression.Lambda<Func<object>> (LinqExpression.Block (
-                    new [] { dispatch }.Concat (statements)
-                        .Concat (new [] { LinqExpression.Label (exit, LinqExpression.Constant (null)) })));
+                Step = LinqExpression.Lambda<Func<Exception, object>> (LinqExpression.Block (
+                    new [] { Dispatch (resumes) }.Concat (statements)
+                        .Concat (new [] { LinqExpression.Label (exit, LinqExpression.Constant (null)) })),
+                    failure);
+            }
+
+            // Jump to the resume point of the state
+            LinqExpression Dispatch (IList<KeyValuePair<int, LabelTarget>> points)
+            {
+                if (points.Count == 0)
+                    return LinqExpression.Empty ();
+                return LinqExpression.Switch (typeof (void), state, null, null, points.Select (
+                    x => LinqExpression.SwitchCase (LinqExpression.Goto (x.Value), LinqExpression.Constant (x.Key))));
             }
 
             /// <summary>
@@ -543,6 +555,9 @@ namespace KRPC.Service.KRPC
                     if (loop.BreakLabel != null)
                         statements.Add (LinqExpression.Label (loop.BreakLabel));
                     return;
+                case ExpressionType.Try:
+                    Try ((TryExpression)node);
+                    return;
                 default:
                     statements.Add (Value (node));
                     return;
@@ -583,8 +598,9 @@ namespace KRPC.Service.KRPC
                 case ExpressionType.AndAlso:
                 case ExpressionType.OrElse:
                     return ShortCircuit ((BinaryExpression)node);
-                // Loops have no value
+                // Loops and tries have no value
                 case ExpressionType.Loop:
+                case ExpressionType.Try:
                     Statement (node);
                     return LinqExpression.Empty ();
                 }
@@ -614,21 +630,27 @@ namespace KRPC.Service.KRPC
                 statements.Add (LinqExpression.Label (end));
             }
 
+            // The state is not 0 while the function waits, so a finally block is skipped. A
+            // disposed run resumes with the state 0, and leaves through each finally block
             LinqExpression Wait (WaitExpression wait)
             {
                 var operation = Value (wait.Operation);
                 var procedure = LinqExpression.Constant (wait.Procedure);
                 var resume = LinqExpression.Label ();
-                var number = resumes.Count + 1;
+                var number = ++resumeCount;
                 statements.Add (LinqExpression.Assign (pending, LinqExpression.Call (
                     CheckStartedMethod, Convert (operation, typeof (Operation)), procedure)));
                 statements.Add (LinqExpression.Assign (state, LinqExpression.Constant (number)));
                 statements.Add (LinqExpression.Return (exit, pending));
                 statements.Add (LinqExpression.Label (resume));
-                resumes.Add (LinqExpression.SwitchCase (
-                    LinqExpression.Goto (resume), LinqExpression.Constant (number)));
+                resumes.Add (new KeyValuePair<int, LabelTarget> (number, resume));
+                statements.Add (LinqExpression.Assign (state, LinqExpression.Constant (0)));
+                statements.Add (LinqExpression.IfThen (
+                    LinqExpression.ReferenceEqual (failure, LinqExpression.Constant (Disposing)),
+                    LinqExpression.Return (exit, LinqExpression.Constant (null))));
                 var hasValue = wait.Type != typeof (void);
-                var end = LinqExpression.Call (EndWaitMethod, pending, procedure, LinqExpression.Constant (hasValue));
+                var end = LinqExpression.Call (
+                    EndWaitMethod, pending, procedure, LinqExpression.Constant (hasValue), failure);
                 if (!hasValue) {
                     statements.Add (end);
                     return LinqExpression.Empty ();
@@ -636,6 +658,68 @@ namespace KRPC.Service.KRPC
                 var value = Temporary (wait.Type);
                 statements.Add (LinqExpression.Assign (value, Convert (end, wait.Type)));
                 return value;
+            }
+
+            // A try statement that waits in its body is entered through a dispatch of its own,
+            // as a jump cannot enter a try body. A handler that waits runs after the try, from
+            // the exception the try keeps
+            void Try (TryExpression node)
+            {
+                if (Waits (node.Finally))
+                    throw new InvalidOperationException (
+                        "A function cannot wait for an operation inside a finally block");
+                // The Expression API builds a try with handlers or a finally, and no fault or filter
+                if (node.Fault != null || node.Handlers.Any (x => x.Filter != null) ||
+                    (node.Handlers.Count > 0 && node.Finally != null))
+                    throw Unsupported (node);
+                ParameterExpression which = null;
+                if (node.Handlers.Any (x => Waits (x.Body))) {
+                    which = Temporary (typeof (int));
+                    statements.Add (LinqExpression.Assign (which, LinqExpression.Constant (0)));
+                }
+                var entry = LinqExpression.Label ();
+                statements.Add (LinqExpression.Label (entry));
+                var outerStatements = statements;
+                var outerResumes = resumes;
+                statements = new List<LinqExpression> ();
+                resumes = new List<KeyValuePair<int, LabelTarget>> ();
+                Statement (node.Body);
+                var body = LinqExpression.Block (typeof (void), new [] { Dispatch (resumes) }.Concat (statements));
+                foreach (var point in resumes)
+                    outerResumes.Add (new KeyValuePair<int, LabelTarget> (point.Key, entry));
+                statements = outerStatements;
+                resumes = outerResumes;
+                // A handler that waits keeps the exception, and runs after the try
+                var handlers = new List<CatchBlock> ();
+                var moved = new List<KeyValuePair<LinqExpression, ParameterExpression>> ();
+                foreach (var handler in node.Handlers) {
+                    if (!Waits (handler.Body)) {
+                        handlers.Add (handler);
+                        continue;
+                    }
+                    var kept = handler.Variable ?? LinqExpression.Variable (handler.Test, "caught");
+                    variables.Add (kept);
+                    moved.Add (new KeyValuePair<LinqExpression, ParameterExpression> (handler.Body, kept));
+                    var exception = LinqExpression.Parameter (handler.Test, "exception");
+                    handlers.Add (LinqExpression.Catch (exception, LinqExpression.Block (
+                        typeof (void),
+                        LinqExpression.Assign (kept, exception),
+                        LinqExpression.Assign (which, LinqExpression.Constant (moved.Count)))));
+                }
+                LinqExpression finalizer = null;
+                if (node.Finally != null)
+                    finalizer = LinqExpression.IfThen (
+                        LinqExpression.Equal (state, LinqExpression.Constant (0)), node.Finally);
+                statements.Add (LinqExpression.MakeTry (typeof (void), body, finalizer, null, handlers));
+                for (int i = 0; i < moved.Count; i++) {
+                    var skip = LinqExpression.Label ();
+                    statements.Add (LinqExpression.IfThen (
+                        LinqExpression.NotEqual (which, LinqExpression.Constant (i + 1)), LinqExpression.Goto (skip)));
+                    var handlerBody = new RethrowReplacer (moved [i].Value).Visit (moved [i].Key);
+                    waiting.UnionWith (new WaitMarker ().Mark (handlerBody));
+                    Statement (handlerBody);
+                    statements.Add (LinqExpression.Label (skip));
+                }
             }
 
             // The right operand is evaluated only when the left one does not decide the value
@@ -758,6 +842,41 @@ namespace KRPC.Service.KRPC
             {
                 return new NotSupportedException (
                     "A function cannot wait for an operation inside a " + node.NodeType + " node");
+            }
+        }
+
+        /// <summary>
+        /// Replaces a rethrow in a handler with a throw of the exception it caught, for a
+        /// handler that runs after its try statement.
+        /// </summary>
+        sealed class RethrowReplacer : ExpressionVisitor
+        {
+            readonly ParameterExpression caught;
+
+            public RethrowReplacer (ParameterExpression exception)
+            {
+                caught = exception;
+            }
+
+            protected override LinqExpression VisitUnary (UnaryExpression node)
+            {
+                if (node.NodeType != ExpressionType.Throw || node.Operand != null)
+                    return base.VisitUnary (node);
+                var rethrow = LinqExpression.Call (RethrowMethod, caught);
+                return node.Type == typeof (void)
+                    ? (LinqExpression)rethrow
+                    : LinqExpression.Block (rethrow, LinqExpression.Default (node.Type));
+            }
+
+            // A rethrow in a nested handler rethrows that handler's exception
+            protected override CatchBlock VisitCatchBlock (CatchBlock node)
+            {
+                return node;
+            }
+
+            protected override LinqExpression VisitLambda<T> (Expression<T> node)
+            {
+                return node;
             }
         }
 

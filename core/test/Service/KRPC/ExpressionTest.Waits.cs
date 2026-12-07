@@ -228,17 +228,20 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
-        public void ASetLoopCannotWait ()
+        public void ASetLoopWaits ()
         {
             MockOperations ();
-            var x = Expression.Variable ("x", Type.Int ());
-            var values = Expression.CreateSet (new HashSet<Expression> { Expression.ConstantInt (1) });
-            var function = Expression.BlockWithVariables (new List<Expression> { x }, new List<Expression> {
-                Expression.ForEach (x, values, Blocking (1))
+            var total = IntVariable ("total");
+            var x = IntVariable ("x");
+            var values = Expression.CreateSet (new HashSet<Expression> {
+                Expression.ConstantInt (1), Expression.ConstantInt (2) });
+            var function = Expression.BlockWithVariables (new List<Expression> { total, x }, new List<Expression> {
+                Expression.Assign (total, Expression.ConstantInt (0)),
+                Expression.ForEach (x, values, Expression.Assign (
+                    total, Expression.Add (total, Expression.Add (x, Blocking (1))))),
+                total
             });
-            var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (function));
-            StringAssert.Contains ("a loop over a collection that is not a list", exn.Message);
+            Assert.AreEqual (5, Decode (RunFunctionOver (3, function), typeof (int)));
         }
 
         [TestCase (false)]
@@ -246,7 +249,7 @@ namespace KRPC.Test.Service.KRPC
         public void AMatchOrSwitchWaits (bool isSwitch)
         {
             MockOperations ();
-            var result = Expression.Variable ("result", Type.Int ());
+            var result = IntVariable ("result");
             var cases = new List<IList<Expression>> {
                 new List<Expression> { Expression.ConstantInt (1) },
                 new List<Expression> { Expression.ConstantInt (2) }
@@ -345,14 +348,177 @@ namespace KRPC.Test.Service.KRPC
             StringAssert.Contains ("inside a nested function", exn.Message);
         }
 
+        // A mock whose BlockingProcedureReturns (n) takes an update, then fails for a negative
+        // n, and returns n otherwise
+        static Mock<ITestService> MockFailingOperations ()
+        {
+            var mock = MockOperations ();
+            mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
+                .Returns ((int n, int sum) => Operation.Of<int> (n < 0 ? NextThenFail () : NextThenReturn (1, n)));
+            return mock;
+        }
+
+        static Expression IntVariable (string name)
+        {
+            return Expression.Variable (name, Type.Int ());
+        }
+
         [Test]
-        public void AWaitInATryIsRefused ()
+        public void ATryWaitsAndRunsItsFinallyOnce ()
         {
             MockOperations ();
-            var function = Expression.TryCatchAll (Blocking (1), null, Expression.ConstantInt (0));
+            var result = IntVariable ("result");
+            var finished = IntVariable ("finished");
+            var function = Expression.BlockWithVariables (new List<Expression> { result, finished }, new List<Expression> {
+                Expression.Assign (finished, Expression.ConstantInt (0)),
+                Expression.TryFinally (
+                    Expression.Assign (result, Expression.Add (Blocking (1), Blocking (2))),
+                    Increment (finished)),
+                Expression.Add (result, Expression.Multiply (finished, Expression.ConstantInt (10)))
+            });
+            Assert.AreEqual (13, Decode (RunFunctionOver (4, function), typeof (int)));
+        }
+
+        [Test]
+        public void ATryInALoopWaitsOnEachIteration ()
+        {
+            MockOperations ();
+            var total = IntVariable ("total");
+            var finished = IntVariable ("finished");
+            var x = IntVariable ("x");
+            var values = Expression.CreateList (new List<Expression> {
+                Expression.ConstantInt (1), Expression.ConstantInt (2) });
+            var function = Expression.BlockWithVariables (new List<Expression> { total, finished, x }, new List<Expression> {
+                Expression.Assign (total, Expression.ConstantInt (0)),
+                Expression.Assign (finished, Expression.ConstantInt (0)),
+                Expression.ForEach (x, values, Expression.TryFinally (
+                    Expression.TryFinally (
+                        Expression.Assign (total, Expression.Add (total, Blocking (1))),
+                        Increment (finished)),
+                    Increment (finished))),
+                Expression.Add (total, Expression.Multiply (finished, Expression.ConstantInt (10)))
+            });
+            Assert.AreEqual (42, Decode (RunFunctionOver (3, function), typeof (int)));
+        }
+
+        [Test]
+        public void ACatchHandlesAFailedWait ()
+        {
+            MockFailingOperations ();
+            var result = IntVariable ("result");
+            var message = Expression.Variable ("message", Type.String ());
+            var function = Expression.BlockWithVariables (new List<Expression> { result, message }, new List<Expression> {
+                Expression.Assign (result, Expression.ConstantInt (0)),
+                Expression.TryCatch (
+                    Expression.Assign (result, Blocking (-1)),
+                    "KRPC", "ArgumentException", message,
+                    Expression.Assign (result, Expression.ConstantInt (-1))),
+                Expression.StringConcat (new List<Expression> { message, Expression.ConvertToString (result) })
+            });
+            Assert.AreEqual ("broken-1", Decode (RunFunctionOver (2, function), typeof (string)));
+        }
+
+        [Test]
+        public void AHandlerWaits ()
+        {
+            MockFailingOperations ();
+            var result = IntVariable ("result");
+            var message = Expression.Variable ("message", Type.String ());
+            var function = Expression.BlockWithVariables (new List<Expression> { result, message }, new List<Expression> {
+                Expression.Assign (result, Expression.ConstantInt (0)),
+                Expression.TryCatchAll (
+                    Expression.Assign (result, Blocking (-1)),
+                    message,
+                    Expression.Assign (result, Blocking (5))),
+                Expression.StringConcat (new List<Expression> { message, Expression.ConvertToString (result) })
+            });
+            Assert.AreEqual ("broken5", Decode (RunFunctionOver (3, function), typeof (string)));
+        }
+
+        [Test]
+        public void AHandlerOfAnExceptionWithSeveralTypesWaits ()
+        {
+            MockOperations ();
+            var result = IntVariable ("result");
+            var tries = IntVariable ("tries");
+            var handler = Expression.BlockWithVariables (new List<Expression> { tries }, new List<Expression> {
+                Expression.Assign (tries, Expression.ConstantInt (0)),
+                Expression.While (
+                    Expression.LessThan (tries, Expression.ConstantInt (2)),
+                    Expression.Block (new List<Expression> {
+                        Expression.WaitTicks (Expression.ConstantInt (1)),
+                        Increment (tries)
+                    })),
+                Expression.Assign (result, tries)
+            });
+            var function = Expression.BlockWithVariables (new List<Expression> { result }, new List<Expression> {
+                Expression.Assign (result, Expression.ConstantInt (0)),
+                Expression.TryCatch (
+                    Expression.WaitUntil (Expression.ConstantBool (false), Expression.ConstantInt (1)),
+                    "KRPC", "TimeoutException", null, handler),
+                result
+            });
+            Assert.AreEqual (2, Decode (RunFunctionOver (4, function), typeof (int)));
+        }
+
+        [Test]
+        public void AHandlerThatWaitsBreaksOutOfItsLoop ()
+        {
+            MockOperations ();
+            var tries = IntVariable ("tries");
+            var handler = Expression.Block (new List<Expression> {
+                Expression.WaitTicks (Expression.ConstantInt (1)),
+                Expression.Break ()
+            });
+            var function = Expression.BlockWithVariables (new List<Expression> { tries }, new List<Expression> {
+                Expression.Assign (tries, Expression.ConstantInt (0)),
+                Expression.While (Expression.ConstantBool (true), Expression.Block (new List<Expression> {
+                    Increment (tries),
+                    Expression.TryCatch (
+                        Expression.WaitUntil (Expression.ConstantBool (false), Expression.ConstantInt (1)),
+                        "KRPC", "TimeoutException", null, handler)
+                })),
+                tries
+            });
+            Assert.AreEqual (1, Decode (RunFunctionOver (3, function), typeof (int)));
+        }
+
+        [Test]
+        public void AnUncaughtFailureRunsTheFinallyAndFailsTheFunction ()
+        {
+            var mock = MockFailingOperations ();
+            mock.Setup (x => x.ProcedureNoArgsNoReturn ());
+            var function = Expression.TryFinally (
+                Blocking (-1), Expression.Call (BuildProcedureCall ("ProcedureNoArgsNoReturn")));
+            var operation = global::KRPC.Service.KRPC.KRPC.RunFunction (function);
+            Assert.IsFalse (operation.Run ());
+            mock.Verify (x => x.ProcedureNoArgsNoReturn (), Times.Never ());
+            Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (() => operation.Run ());
+            mock.Verify (x => x.ProcedureNoArgsNoReturn (), Times.Once ());
+        }
+
+        [Test]
+        public void DisposingAFunctionRunsItsFinally ()
+        {
+            var mock = MockOperations ();
+            mock.Setup (x => x.ProcedureNoArgsNoReturn ());
+            var function = Expression.TryFinally (
+                Blocking (1), Expression.Call (BuildProcedureCall ("ProcedureNoArgsNoReturn")));
+            var operation = global::KRPC.Service.KRPC.KRPC.RunFunction (function);
+            Assert.IsFalse (operation.Run ());
+            mock.Verify (x => x.ProcedureNoArgsNoReturn (), Times.Never ());
+            operation.Dispose ();
+            mock.Verify (x => x.ProcedureNoArgsNoReturn (), Times.Once ());
+        }
+
+        [Test]
+        public void AWaitInAFinallyIsRefused ()
+        {
+            MockOperations ();
+            var function = Expression.TryFinally (Expression.ConstantInt (0), Blocking (1));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
                 () => global::KRPC.Service.KRPC.KRPC.RunFunction (function));
-            StringAssert.Contains ("inside a try statement", exn.Message);
+            StringAssert.Contains ("inside a finally block", exn.Message);
         }
 
         [Test]

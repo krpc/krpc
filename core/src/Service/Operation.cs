@@ -237,18 +237,23 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Dispose the steps, running their pending <c>finally</c> blocks. A failure there is
-        /// logged, as no call is left to report it to.
+        /// Dispose the steps, running their pending <c>finally</c> blocks in the context of
+        /// the call. A failure there is logged, as no call is left to report it to.
         /// </summary>
         public void Dispose ()
         {
             if (disposed)
                 return;
             disposed = true;
+            var outerClient = CallContext.Client;
+            var outerVerboseErrors = CallContext.VerboseErrors;
+            CallContext.Set (client, verboseErrors);
             try {
                 steps.Dispose ();
             } catch (Exception e) {
                 Logger.WriteLine ("Failed to clean up an operation: " + e, Logger.Severity.Error);
+            } finally {
+                CallContext.Set (outerClient, outerVerboseErrors);
             }
         }
     }
