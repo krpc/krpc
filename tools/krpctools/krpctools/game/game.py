@@ -11,6 +11,7 @@ import copy
 import getpass
 import importlib
 import os
+import posixpath
 import shutil
 
 import krpc
@@ -198,7 +199,7 @@ class Game:
         if not runtime:
             runtime = "/tmp"
             name = "krpc-%s-%d.sock" % (getpass.getuser(), index)
-        self.local_socket_path = os.path.join(runtime, name)
+        self.local_socket_path = posixpath.join(runtime, name)
 
     def prepare(self):
         """Prepare what the games of a run with -n install, once before they start. A game
