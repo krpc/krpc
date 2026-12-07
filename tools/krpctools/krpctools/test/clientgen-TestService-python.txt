@@ -1522,6 +1522,12 @@ class TestService(metaclass=_DeclaredClass):
         """
         raise _declaration("TestService", None)
 
+    def some_game_scenes_procedure(self) -> None:
+        """
+        A procedure available in some game scenes.
+        """
+        raise _declaration("TestService", None)
+
     def sparse_enum_to_int(self, x: SparseEnum) -> _builtins.int:
         raise _declaration("TestService", None)
 

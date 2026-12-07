@@ -875,6 +875,14 @@ Service documentation string.
 
 
 
+.. staticmethod:: some_game_scenes_procedure()
+
+   A procedure available in some game scenes.
+
+
+
+
+
 .. staticmethod:: sparse_enum_to_int(x: TestService.SparseEnum): number
 
 

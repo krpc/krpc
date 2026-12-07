@@ -754,6 +754,14 @@ namespace TestServer
             };
         }
 
+        /// <summary>
+        /// A procedure available in some game scenes.
+        /// </summary>
+        [KRPCProcedure (GameScene = GameScene.SpaceCenter | GameScene.Flight)]
+        public static void SomeGameScenesProcedure ()
+        {
+        }
+
         static int setterOperationProperty;
 
         /// <summary>

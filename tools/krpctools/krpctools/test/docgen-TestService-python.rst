@@ -1141,6 +1141,16 @@ Service documentation string.
 
 
 
+.. staticmethod:: some_game_scenes_procedure()
+
+   A procedure available in some game scenes.
+
+   :Game Scenes: Space Center, Flight
+
+
+
+
+
 .. staticmethod:: sparse_enum_to_int(x)
 
 

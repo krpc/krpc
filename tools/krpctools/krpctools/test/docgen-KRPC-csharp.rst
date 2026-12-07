@@ -12,7 +12,7 @@
 
       The clients that are currently connected to the server.
 
-      :Game Scenes: All
+   
 
    .. property:: GameScene GameScene { get; set; }
 
@@ -27,14 +27,13 @@
       editor button does. Leaving flight saves the game first, unless the game
       cannot be saved, e.g. while under acceleration.
 
-      :Game Scenes: All
+   
 
    .. property:: uint GameStateLoads { get; }
 
       The number of game states that have finished loading.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -45,7 +44,7 @@
       Returns the identifier for the current client.
 
 
-      :Game Scenes: All
+   
 
    .. function:: string GetClientName()
 
@@ -53,7 +52,7 @@
       This is an empty string if the client has no name.
 
 
-      :Game Scenes: All
+   
 
    .. function:: KRPC.Schema.KRPC.Services GetServices()
 
@@ -61,14 +60,14 @@
       structures and exceptions.
 
 
-      :Game Scenes: All
+   
 
    .. function:: ServerStatus GetStatus()
 
       Returns the status of the server, with its version, settings and performance statistics.
 
 
-      :Game Scenes: All
+   
 
    .. function:: void HoldTick()
 
@@ -77,8 +76,7 @@
       advances, so a read, compute and write all happen in the state of one tick.
 
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
       .. note::
@@ -103,8 +101,7 @@
       is currently being held.
 
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
       .. note::
@@ -123,7 +120,7 @@
 
       Whether the game is paused.
 
-      :Game Scenes: All
+   
 
    .. function:: void ReleaseTick()
 
@@ -131,7 +128,7 @@
       nothing when no tick is held, which is the case once a hold has timed out.
 
 
-      :Game Scenes: All
+   
 
 
 
@@ -152,7 +149,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression Aggregate(IConnection connection, Expression arg, Expression func)
 
@@ -164,8 +161,7 @@
        * **func** -- The accumulator function.
 
       :returns: The accumulated value.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -182,8 +178,7 @@
        * **func** -- The accumulator function.
 
       :returns: The accumulated value.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -199,7 +194,7 @@
        * **predicate** -- The predicate function.
 
       :returns: Whether all items satisfy the predicate.
-      :Game Scenes: All
+   
 
    .. function:: static Expression And(IConnection connection, Expression arg0, Expression arg1)
 
@@ -210,8 +205,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -227,7 +221,7 @@
        * **predicate** -- The predicate function.
 
       :returns: Whether any item satisfies the predicate.
-      :Game Scenes: All
+   
 
    .. function:: static Expression Append(IConnection connection, Expression collection, Expression value)
 
@@ -238,8 +232,7 @@
        * **collection** -- The list or set to add to.
        * **value** -- The value to add.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -254,8 +247,7 @@
        * **variable** -- The variable to assign to.
        * **value** -- The value to assign.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -271,8 +263,7 @@
        * **arg** -- The list or set.
 
       :returns: The average of the elements in the collection.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -286,7 +277,7 @@
 
        * **statements** -- The statements.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression BlockWithVariables(IConnection connection, System.Collections.Generic.IList<Expression> variables, System.Collections.Generic.IList<Expression> statements)
 
@@ -297,8 +288,7 @@
        * **variables** -- The local variables of the block.
        * **statements** -- The statements.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -310,7 +300,7 @@
       A break statement, which ends the enclosing loop or :meth:`Expression.Switch`.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression BuildDictionary(IConnection connection, Expression arg, Expression keyFunc, Expression valueFunc)
 
@@ -324,8 +314,7 @@
        * **valueFunc** -- The function computing an element's value.
 
       :returns: The dictionary.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -339,8 +328,7 @@
 
        * **call** -- The procedure call.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -358,8 +346,7 @@
        * **call** -- The call template.
        * **args** -- Expressions computing the call's arguments, by position.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -378,8 +365,7 @@
        * **arg** -- The value to cast.
        * **type** -- Type to cast the argument to.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -396,7 +382,7 @@
 
        * **collection** -- The list, set or dictionary.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression Concat(IConnection connection, Expression arg1, Expression arg2)
 
@@ -408,8 +394,7 @@
        * **arg2** -- The second collection.
 
       :returns: The first collection followed by the second.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -425,8 +410,7 @@
        * **ifTrue** -- The value when the condition is true.
        * **ifFalse** -- The value when the condition is false.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -441,7 +425,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConditionalOr(IConnection connection, Expression arg0, Expression arg1)
 
@@ -452,7 +436,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConstantBool(IConnection connection, bool value)
 
@@ -462,7 +446,7 @@
 
        * **value** -- The value.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConstantBytes(IConnection connection, byte[] value)
 
@@ -472,7 +456,7 @@
 
        * **value** -- The value.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConstantDouble(IConnection connection, double value)
 
@@ -482,7 +466,7 @@
 
        * **value** -- The value.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConstantEnum(IConnection connection, string service, string name, int value)
 
@@ -494,7 +478,7 @@
        * **name** -- The name of the enumeration.
        * **value** -- The value of the member of the enumeration.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConstantEnumById(IConnection connection, uint serviceId, uint enumerationId, int value)
 
@@ -506,7 +490,7 @@
        * **enumerationId** -- The id of the enumeration.
        * **value** -- The value of the member of the enumeration.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConstantFloat(IConnection connection, float value)
 
@@ -516,7 +500,7 @@
 
        * **value** -- The value.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConstantInt(IConnection connection, int value)
 
@@ -526,7 +510,7 @@
 
        * **value** -- The value.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConstantLong(IConnection connection, long value)
 
@@ -536,7 +520,7 @@
 
        * **value** -- The value.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConstantNull(IConnection connection, Type type)
 
@@ -546,8 +530,7 @@
 
        * **type** -- The type of the value.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -561,8 +544,7 @@
 
        * **value** -- The object identifier of the object.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -576,7 +558,7 @@
 
        * **value** -- The value.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConstantUInt(IConnection connection, uint value)
 
@@ -586,7 +568,7 @@
 
        * **value** -- The value.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConstantULong(IConnection connection, ulong value)
 
@@ -596,7 +578,7 @@
 
        * **value** -- The value.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression Contains(IConnection connection, Expression arg, Expression value)
 
@@ -608,7 +590,7 @@
        * **value** -- The value to look for.
 
       :returns: Whether the collection contains the value.
-      :Game Scenes: All
+   
 
    .. function:: static Expression ContainsKey(IConnection connection, Expression dictionary, Expression key)
 
@@ -620,14 +602,14 @@
        * **key** -- The key to look for.
 
       :returns: Whether the dictionary contains the key.
-      :Game Scenes: All
+   
 
    .. function:: static Expression Continue(IConnection connection)
 
       A continue statement, which skips to the next iteration of the enclosing loop.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ConvertToString(IConnection connection, Expression arg)
 
@@ -638,8 +620,7 @@
        * **arg** -- The value to convert.
 
       :returns: The string representation of the value.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -656,7 +637,7 @@
        * **arg** -- The list, set or dictionary.
 
       :returns: The number of elements in the collection.
-      :Game Scenes: All
+   
 
    .. function:: static Expression CreateDictionary(IConnection connection, System.Collections.Generic.IList<Expression> keys, System.Collections.Generic.IList<Expression> values)
 
@@ -670,8 +651,7 @@
        * **values** -- The values.
 
       :returns: The dictionary.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -688,7 +668,7 @@
        * **valueType** -- The type of the dictionary's values.
 
       :returns: The empty dictionary.
-      :Game Scenes: All
+   
 
    .. function:: static Expression CreateEmptyList(IConnection connection, Type valueType)
 
@@ -699,7 +679,7 @@
        * **valueType** -- The type of the values the list holds.
 
       :returns: The empty list.
-      :Game Scenes: All
+   
 
    .. function:: static Expression CreateEmptySet(IConnection connection, Type valueType)
 
@@ -711,7 +691,7 @@
        * **valueType** -- The type of the values the set holds.
 
       :returns: The empty set.
-      :Game Scenes: All
+   
 
    .. function:: static Expression CreateList(IConnection connection, System.Collections.Generic.IList<Expression> values)
 
@@ -723,7 +703,7 @@
        * **values** -- The values.
 
       :returns: The list.
-      :Game Scenes: All
+   
 
    .. function:: static Expression CreateSet(IConnection connection, System.Collections.Generic.ISet<Expression> values)
 
@@ -735,8 +715,7 @@
        * **values** -- The values.
 
       :returns: The set.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -753,7 +732,7 @@
        * **fieldValues** -- The values of the structure's fields, in the order the structure declares them.
 
       :returns: The structure.
-      :Game Scenes: All
+   
 
    .. function:: static Expression CreateTuple(IConnection connection, System.Collections.Generic.IList<Expression> elements)
 
@@ -765,7 +744,7 @@
        * **elements** -- The elements.
 
       :returns: The tuple.
-      :Game Scenes: All
+   
 
    .. function:: static Expression DictionaryKeys(IConnection connection, Expression dictionary)
 
@@ -776,8 +755,7 @@
        * **dictionary** -- The dictionary.
 
       :returns: The keys of the dictionary.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -793,7 +771,7 @@
        * **dictionary** -- The dictionary.
 
       :returns: The values of the dictionary.
-      :Game Scenes: All
+   
 
    .. function:: static Expression Distinct(IConnection connection, Expression arg)
 
@@ -805,8 +783,7 @@
        * **arg** -- The collection.
 
       :returns: The distinct values of the collection.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -821,7 +798,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ElementAt(IConnection connection, Expression arg, Expression index)
 
@@ -833,8 +810,7 @@
        * **index** -- The position of the value, counting from zero.
 
       :returns: The value at the given position.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -849,8 +825,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -868,8 +843,7 @@
        * **arg2** -- The second collection.
 
       :returns: The difference between the two collections.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -884,8 +858,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -900,8 +873,7 @@
        * **arg** -- The collection.
 
       :returns: The first value.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -917,8 +889,7 @@
        * **collection** -- The collection to iterate over.
        * **body** -- The statement evaluated on each iteration.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -936,8 +907,7 @@
        * **index** -- The index or key of the element.
 
       :returns: The element.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -956,7 +926,7 @@
        * **name** -- The name of the field to access.
 
       :returns: The value of the field.
-      :Game Scenes: All
+   
 
    .. function:: static Expression GetFieldByIndex(IConnection connection, Expression arg, int index)
 
@@ -969,8 +939,7 @@
        * **index** -- The position of the field to access.
 
       :returns: The value of the field.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -985,7 +954,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression GreaterThanOrEqual(IConnection connection, Expression arg0, Expression arg1)
 
@@ -996,7 +965,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression GroupBy(IConnection connection, Expression arg, Expression key)
 
@@ -1008,14 +977,13 @@
        * **key** -- A function producing the key to group values by.
 
       :returns: A dictionary of each key to the values that produced it.
-      :Game Scenes: All
+   
 
    .. property:: bool HasReturnType { get; }
 
       Whether the expression evaluates to a value.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1031,8 +999,7 @@
        * **condition** -- The boolean condition.
        * **body** -- The statement evaluated when the condition is true.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1048,8 +1015,7 @@
        * **body** -- The statement evaluated when the condition is true.
        * **elseBody** -- The statement evaluated when the condition is false.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1065,8 +1031,7 @@
        * **arg2** -- The second collection.
 
       :returns: The intersection of the two collections.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1082,7 +1047,7 @@
        * **args** -- The arguments to call the function with.
 
       :returns: A function call.
-      :Game Scenes: All
+   
 
    .. function:: static Expression IsInstance(IConnection connection, Expression value, Type type)
 
@@ -1093,8 +1058,7 @@
        * **value** -- The value.
        * **type** -- The class.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1109,7 +1073,7 @@
 
        * **value** -- The value.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression Lambda(IConnection connection, System.Collections.Generic.IList<Expression> parameters, Expression body)
 
@@ -1121,8 +1085,7 @@
        * **body** -- The body of the function.
 
       :returns: A function.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1139,8 +1102,7 @@
        * **arg** -- The collection.
 
       :returns: The last value.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1155,8 +1117,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1172,7 +1133,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression LessThanOrEqual(IConnection connection, Expression arg0, Expression arg1)
 
@@ -1183,7 +1144,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression Match(IConnection connection, Expression value, System.Collections.Generic.IList<System.Collections.Generic.IList<Expression>> cases, System.Collections.Generic.IList<Expression> bodies)
 
@@ -1195,8 +1156,7 @@
        * **cases** -- The test values of each case.
        * **bodies** -- The statement of each case.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1212,8 +1172,7 @@
        * **arg** -- The list or set.
 
       :returns: The largest value in the collection.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1229,8 +1188,7 @@
        * **key** -- A function producing the key to compare values by.
 
       :returns: The value with the largest key.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1245,8 +1203,7 @@
        * **arg** -- The list or set.
 
       :returns: The smallest value in the collection.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1262,8 +1219,7 @@
        * **key** -- A function producing the key to compare values by.
 
       :returns: The value with the smallest key.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1279,7 +1235,7 @@
        * **arg1** -- The second operand.
 
       :returns: The remainder of arg0 divided by arg1
-      :Game Scenes: All
+   
 
    .. function:: static Expression Multiply(IConnection connection, Expression arg0, Expression arg1)
 
@@ -1290,7 +1246,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression Negate(IConnection connection, Expression arg)
 
@@ -1300,7 +1256,7 @@
 
        * **arg** -- The operand.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression Not(IConnection connection, Expression arg)
 
@@ -1310,8 +1266,7 @@
 
        * **arg** -- The operand.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1326,8 +1281,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1343,8 +1297,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1360,8 +1313,7 @@
        * **key** -- A function producing the key to order values by.
 
       :returns: The ordered collection.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1377,8 +1329,7 @@
        * **type** -- The type of the parameter.
 
       :returns: A named parameter.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1389,8 +1340,7 @@
 
       The types of the function's parameters.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1406,7 +1356,7 @@
        * **arg1** -- The second operand.
 
       :returns: arg0 raised to the power of arg1, at the common type of the operands
-      :Game Scenes: All
+   
 
    .. function:: static Expression Remove(IConnection connection, Expression collection, Expression value)
 
@@ -1418,8 +1368,7 @@
        * **value** -- The value to remove, or the key of the entry to remove.
 
       :returns: Whether the collection held the value.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1434,8 +1383,7 @@
        * **list** -- The list.
        * **index** -- The index of the element, counting from zero.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1449,22 +1397,21 @@
 
        * **value** -- The value to return.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression ReturnNothing(IConnection connection)
 
       A return statement, which ends the enclosing function with no value.
 
 
-      :Game Scenes: All
+   
 
    .. property:: Type ReturnType { get; }
 
       The type of the value the expression evaluates to. Throws an exception if the
       value cannot be sent to a client.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1481,8 +1428,7 @@
        * **arg** -- The collection.
 
       :returns: The reversed collection.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1497,8 +1443,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1515,8 +1460,7 @@
        * **func** -- The function, taking an element of the collection.
 
       :returns: The collection of function results.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1533,8 +1477,7 @@
        * **func** -- The function, taking an element of the collection and returning a collection.
 
       :returns: The flattened collection of function results.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1550,8 +1493,7 @@
        * **index** -- The index of the element, counting from zero, or the key of the entry.
        * **value** -- The value to set.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1568,8 +1510,7 @@
        * **count** -- The number of values to skip.
 
       :returns: The collection without its first count values.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1585,8 +1526,7 @@
        * **initialValue** -- The initial value of the variable.
 
       :returns: A state variable.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1603,8 +1543,7 @@
        * **args** -- The strings to concatenate, in order.
 
       :returns: The concatenated string.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1620,7 +1559,7 @@
        * **value** -- The string to search for.
 
       :returns: Whether the value occurs in the string.
-      :Game Scenes: All
+   
 
    .. function:: static Expression StringEndsWith(IConnection connection, Expression arg, Expression value)
 
@@ -1632,7 +1571,7 @@
        * **value** -- The string to test for.
 
       :returns: Whether the string ends with the value.
-      :Game Scenes: All
+   
 
    .. function:: static Expression StringGet(IConnection connection, Expression arg, Expression index)
 
@@ -1644,8 +1583,7 @@
        * **index** -- The position of the character, counting from zero.
 
       :returns: The character at the given position.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1661,7 +1599,7 @@
        * **value** -- The string to search for.
 
       :returns: The position of the value, counting from zero, or -1 if it does not occur.
-      :Game Scenes: All
+   
 
    .. function:: static Expression StringJoin(IConnection connection, Expression separator, Expression values)
 
@@ -1673,7 +1611,7 @@
        * **values** -- The strings to join.
 
       :returns: The joined string.
-      :Game Scenes: All
+   
 
    .. function:: static Expression StringLength(IConnection connection, Expression arg)
 
@@ -1684,7 +1622,7 @@
        * **arg** -- The string.
 
       :returns: The length of the string.
-      :Game Scenes: All
+   
 
    .. function:: static Expression StringReplace(IConnection connection, Expression arg, Expression oldValue, Expression newValue)
 
@@ -1697,8 +1635,7 @@
        * **newValue** -- The string to replace it with.
 
       :returns: The string with the replacements made.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1714,7 +1651,7 @@
        * **separator** -- The string that separates the parts.
 
       :returns: The parts of the string.
-      :Game Scenes: All
+   
 
    .. function:: static Expression StringStartsWith(IConnection connection, Expression arg, Expression value)
 
@@ -1726,7 +1663,7 @@
        * **value** -- The string to test for.
 
       :returns: Whether the string starts with the value.
-      :Game Scenes: All
+   
 
    .. function:: static Expression StringSubstring(IConnection connection, Expression arg, Expression start, Expression length)
 
@@ -1739,8 +1676,7 @@
        * **length** -- The number of characters to take.
 
       :returns: The substring.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1755,7 +1691,7 @@
        * **arg** -- The string.
 
       :returns: The string in lower case.
-      :Game Scenes: All
+   
 
    .. function:: static Expression StringToUpper(IConnection connection, Expression arg)
 
@@ -1766,7 +1702,7 @@
        * **arg** -- The string.
 
       :returns: The string in upper case.
-      :Game Scenes: All
+   
 
    .. function:: static Expression StringTrim(IConnection connection, Expression arg)
 
@@ -1777,7 +1713,7 @@
        * **arg** -- The string.
 
       :returns: The trimmed string.
-      :Game Scenes: All
+   
 
    .. function:: static Expression StringTrimEnd(IConnection connection, Expression arg)
 
@@ -1788,7 +1724,7 @@
        * **arg** -- The string.
 
       :returns: The trimmed string.
-      :Game Scenes: All
+   
 
    .. function:: static Expression StringTrimStart(IConnection connection, Expression arg)
 
@@ -1799,7 +1735,7 @@
        * **arg** -- The string.
 
       :returns: The trimmed string.
-      :Game Scenes: All
+   
 
    .. function:: static Expression Subtract(IConnection connection, Expression arg0, Expression arg1)
 
@@ -1810,7 +1746,7 @@
        * **arg0** -- The first operand.
        * **arg1** -- The second operand.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression Sum(IConnection connection, Expression arg)
 
@@ -1821,7 +1757,7 @@
        * **arg** -- The list or set.
 
       :returns: The sum of the elements in the collection.
-      :Game Scenes: All
+   
 
    .. function:: static Expression Switch(IConnection connection, Expression value, System.Collections.Generic.IList<System.Collections.Generic.IList<Expression>> cases, System.Collections.Generic.IList<Expression> bodies)
 
@@ -1833,8 +1769,7 @@
        * **cases** -- The test values of each case.
        * **bodies** -- The statement of each case.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1851,8 +1786,7 @@
        * **count** -- The number of values to take.
 
       :returns: The first count values of the collection.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1868,8 +1802,7 @@
        * **name** -- The name of the exception.
        * **message** -- The message of the exception.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1888,8 +1821,7 @@
        * **exceptionId** -- The id of the exception.
        * **message** -- The message of the exception.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1905,7 +1837,7 @@
        * **arg** -- The collection.
 
       :returns: The collection as a list.
-      :Game Scenes: All
+   
 
    .. function:: static Expression ToSet(IConnection connection, Expression arg)
 
@@ -1916,8 +1848,7 @@
        * **arg** -- The collection.
 
       :returns: The collection as a set.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1935,8 +1866,7 @@
        * **message** -- A string variable assigned the exception's message, or null.
        * **handler** -- The statement evaluated when the exception is caught.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1953,7 +1883,7 @@
        * **message** -- A string variable assigned the exception's message, or null.
        * **handler** -- The statement evaluated when an exception is caught.
 
-      :Game Scenes: All
+   
 
    .. function:: static Expression TryCatchById(IConnection connection, Expression body, uint serviceId, uint exceptionId, Expression message, Expression handler)
 
@@ -1967,8 +1897,7 @@
        * **message** -- A string variable assigned the exception's message, or null.
        * **handler** -- The statement evaluated when the exception is caught.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1984,8 +1913,7 @@
        * **body** -- The statement to evaluate.
        * **finalizer** -- The statement evaluated after the body.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -2002,8 +1930,7 @@
        * **arg2** -- The second collection.
 
       :returns: The union of the two collections.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -2019,7 +1946,7 @@
        * **type** -- The type of the variable.
 
       :returns: A local variable.
-      :Game Scenes: All
+   
 
    .. function:: static Expression WaitTicks(IConnection connection, Expression ticks)
 
@@ -2029,8 +1956,7 @@
 
        * **ticks** -- The number of ticks, an integer.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -2046,8 +1972,7 @@
        * **condition** -- The boolean condition, evaluated at once and then in each update. It cannot itself wait.
        * **timeoutTicks** -- The number of ticks to wait before failing, an integer, or 0 for no timeout.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -2064,8 +1989,7 @@
        * **func** -- The predicate function, taking an element of the collection.
 
       :returns: The filtered collection.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -2080,8 +2004,7 @@
        * **condition** -- The boolean condition.
        * **body** -- The statement evaluated on each iteration.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -2098,8 +2021,7 @@
        * **func** -- A function combining a value from each collection.
 
       :returns: The combined collection.
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -2117,14 +2039,14 @@
       A boolean type.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static Type Bytes(IConnection connection)
 
       A byte sequence type.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static Type ClassType(IConnection connection, string service, string name)
 
@@ -2135,7 +2057,7 @@
        * **service** -- The name of the service the class is defined in.
        * **name** -- The name of the class.
 
-      :Game Scenes: All
+   
 
    .. function:: static Type ClassTypeById(IConnection connection, uint serviceId, uint classId)
 
@@ -2146,13 +2068,13 @@
        * **serviceId** -- The id of the service the class is defined in.
        * **classId** -- The id of the class.
 
-      :Game Scenes: All
+   
 
    .. property:: TypeCode Code { get; }
 
       The kind of the type.
 
-      :Game Scenes: All
+   
 
    .. function:: static Type DictionaryType(IConnection connection, Type keyType, Type valueType)
 
@@ -2164,14 +2086,14 @@
        * **keyType** -- The type of the keys of the dictionary.
        * **valueType** -- The type of the values of the dictionary.
 
-      :Game Scenes: All
+   
 
    .. function:: static Type Double(IConnection connection)
 
       A double precision floating point number type.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static Type EnumerationType(IConnection connection, string service, string name)
 
@@ -2182,7 +2104,7 @@
        * **service** -- The name of the service the enumeration is defined in.
        * **name** -- The name of the enumeration.
 
-      :Game Scenes: All
+   
 
    .. function:: static Type EnumerationTypeById(IConnection connection, uint serviceId, uint enumerationId)
 
@@ -2193,21 +2115,21 @@
        * **serviceId** -- The id of the service the enumeration is defined in.
        * **enumerationId** -- The id of the enumeration.
 
-      :Game Scenes: All
+   
 
    .. function:: static Type Float(IConnection connection)
 
       A single precision floating point number type.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static Type Int(IConnection connection)
 
       A signed 32-bit integer type.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static Type ListType(IConnection connection, Type valueType)
 
@@ -2217,27 +2139,26 @@
 
        * **valueType** -- The type of the elements of the list.
 
-      :Game Scenes: All
+   
 
    .. function:: static Type Long(IConnection connection)
 
       A signed 64-bit integer type.
 
 
-      :Game Scenes: All
+   
 
    .. property:: string Name { get; }
 
       The name of a class, enumeration or structure type, or an empty string.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Nullable { get; }
 
       Whether a value of the type may be null.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -2252,13 +2173,13 @@
 
        * **valueType** -- The type of the value.
 
-      :Game Scenes: All
+   
 
    .. property:: string Service { get; }
 
       The service a class, enumeration or structure type is defined in, or an empty string.
 
-      :Game Scenes: All
+   
 
    .. function:: static Type SetType(IConnection connection, Type valueType)
 
@@ -2268,14 +2189,14 @@
 
        * **valueType** -- The type of the elements of the set.
 
-      :Game Scenes: All
+   
 
    .. function:: static Type String(IConnection connection)
 
       A string type.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static Type StructType(IConnection connection, string service, string name)
 
@@ -2286,7 +2207,7 @@
        * **service** -- The name of the service the structure is defined in.
        * **name** -- The name of the structure.
 
-      :Game Scenes: All
+   
 
    .. function:: static Type StructTypeById(IConnection connection, uint serviceId, uint structId)
 
@@ -2297,7 +2218,7 @@
        * **serviceId** -- The id of the service the structure is defined in.
        * **structId** -- The id of the structure.
 
-      :Game Scenes: All
+   
 
    .. function:: static Type TupleType(IConnection connection, System.Collections.Generic.IList<Type> valueTypes)
 
@@ -2307,14 +2228,13 @@
 
        * **valueTypes** -- The types of the elements of the tuple.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Type> Types { get; }
 
       The types of the elements of a tuple, list, set or dictionary type.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -2326,14 +2246,14 @@
       An unsigned 32-bit integer type.
 
 
-      :Game Scenes: All
+   
 
    .. function:: static Type ULong(IConnection connection)
 
       An unsigned 64-bit integer type.
 
 
-      :Game Scenes: All
+   
 
 
 

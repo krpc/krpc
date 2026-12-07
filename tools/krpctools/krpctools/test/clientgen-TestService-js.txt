@@ -192,6 +192,8 @@ export interface Service extends RemoteService<"TestService"> {
   setDefault(options: { x?: ReadonlySet<number> }): Promise<Set<number>>;
   /** A procedure named after the C++ call helper of the setter of Level. */
   setLevelCall(): Promise<number>;
+  /** A procedure available in some game scenes. */
+  someGameScenesProcedure(): Promise<void>;
   sparseEnumToInt(x: SparseEnum): Promise<number>;
   stringDefault(x?: string): Promise<string>;
   stringDefault(options: { x?: string }): Promise<string>;
@@ -1204,6 +1206,8 @@ export declare namespace Server {
     setDefault(options: { x?: ReadonlySet<number> }): Set<number>;
     /** A procedure named after the C++ call helper of the setter of Level. */
     setLevelCall(): number;
+    /** A procedure available in some game scenes. */
+    someGameScenesProcedure(): void;
     sparseEnumToInt(x: SparseEnum): number;
     stringDefault(x?: string): string;
     stringDefault(options: { x?: string }): string;

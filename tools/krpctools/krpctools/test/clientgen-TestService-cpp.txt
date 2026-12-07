@@ -534,6 +534,11 @@ class TestService : public ::krpc::RemoteService {
    */
   ::std::int32_t set_level_call();
 
+  /**
+   * A procedure available in some game scenes.
+   */
+  void some_game_scenes_procedure();
+
   ::std::int32_t sparse_enum_to_int(::krpc::services::TestService::SparseEnum x);
 
   ::std::string string_default(::std::string x);
@@ -869,6 +874,8 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Call<::std::int32_t> set_level_call_call();
 
+  ::krpc::Call<void> some_game_scenes_procedure_call();
+
   ::krpc::Call<::std::int32_t> sparse_enum_to_int_call(::krpc::services::TestService::SparseEnum x);
 
   ::krpc::Call<::std::string> string_default_call(::std::string x);
@@ -1142,6 +1149,8 @@ class TestService : public ::krpc::RemoteService {
   static ::krpc::schema::ProcedureCall set_default_call_template();
 
   static ::krpc::schema::ProcedureCall set_level_call_call_template();
+
+  static ::krpc::schema::ProcedureCall some_game_scenes_procedure_call_template();
 
   static ::krpc::schema::ProcedureCall sparse_enum_to_int_call_template();
 
@@ -4072,6 +4081,10 @@ inline ::std::int32_t TestService::set_level_call() {
   return _result;
 }
 
+inline void TestService::some_game_scenes_procedure() {
+  this->_connection.invoke("TestService", "SomeGameScenesProcedure", {}, ::krpc::Connection::Returns::value);
+}
+
 inline ::std::int32_t TestService::sparse_enum_to_int(::krpc::services::TestService::SparseEnum x) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -5089,6 +5102,10 @@ inline ::krpc::Call<::std::int32_t> TestService::set_level_call_call() {
   return ::krpc::Call<::std::int32_t>(this->_connection, ::krpc::Connection::build_call("TestService", "SetLevelCall"));
 }
 
+inline ::krpc::Call<void> TestService::some_game_scenes_procedure_call() {
+  return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("TestService", "SomeGameScenesProcedure"));
+}
+
 inline ::krpc::Call<::std::int32_t> TestService::sparse_enum_to_int_call(::krpc::services::TestService::SparseEnum x) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -5725,6 +5742,10 @@ inline ::krpc::schema::ProcedureCall TestService::set_default_call_template() {
 
 inline ::krpc::schema::ProcedureCall TestService::set_level_call_call_template() {
   return ::krpc::Connection::build_call("TestService", "SetLevelCall");
+}
+
+inline ::krpc::schema::ProcedureCall TestService::some_game_scenes_procedure_call_template() {
+  return ::krpc::Connection::build_call("TestService", "SomeGameScenesProcedure");
 }
 
 inline ::krpc::schema::ProcedureCall TestService::sparse_enum_to_int_call_template() {

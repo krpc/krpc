@@ -1009,6 +1009,13 @@
    
       :Multi-Tick: Setting it may take more than one game update to complete.
 
+   .. function:: void some_game_scenes_procedure()
+
+      A procedure available in some game scenes.
+
+
+      :Game Scenes: Space Center, Flight
+
    .. function:: int32_t sparse_enum_to_int(SparseEnum x)
 
 

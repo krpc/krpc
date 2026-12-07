@@ -1267,6 +1267,15 @@ namespace KRPC.Client.Services.TestService
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
         }
 
+        /// <summary>
+        /// A procedure available in some game scenes.
+        /// </summary>
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "SomeGameScenesProcedure", typeof(_TypeSpecs))]
+        public void SomeGameScenesProcedure ()
+        {
+            connection.Invoke ("TestService", "SomeGameScenesProcedure");
+        }
+
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "SparseEnumToInt", typeof(_TypeSpecs))]
         public int SparseEnumToInt (global::KRPC.Client.Services.TestService.SparseEnum x)
         {

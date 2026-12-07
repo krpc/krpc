@@ -1255,6 +1255,16 @@ Service documentation string.
 
 
 
+.. function:: someGameScenesProcedure()
+
+   A procedure available in some game scenes.
+
+   :Game Scenes: Space Center, Flight
+
+
+
+
+
 .. function:: sparseEnumToInt(x)
 
 
