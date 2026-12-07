@@ -81,6 +81,9 @@ object takes the identifier as ``(id)``.
 {{ object_parameter(x) }}
 {% endif %}
    :resjson {{ domain.return_type(x.type) }} value:{% if hasdoc(x.documentation, './returns') %} {{ gendoc(x.documentation, './returns') | singleline }}{% endif +%}
+{% if x.getter.multi_tick != None %}
+   :Multi-Tick: {{ x.getter.multi_tick }}
+{% endif %}
 
 {% endif %}
 {% if x.setter != None %}
@@ -91,6 +94,9 @@ object takes the identifier as ``(id)``.
 {{ object_parameter(x) }}
 {% endif %}
    :reqjson {{ domain.parameter_type(x.type) }} value: The new value.
+{% if x.setter.multi_tick != None %}
+   :Multi-Tick: {{ x.setter.multi_tick }}
+{% endif %}
 
 {% endif %}
 {% if x.appended != '' %}{{ x.appended }}
@@ -112,6 +118,9 @@ object takes the identifier as ``(id)``.
 {% endfor %}
 {% if x.return_type != None %}
    :resjson {{ domain.return_type(x.return_type) }} value:{% if hasdoc(x.documentation, './returns') %} {{ gendoc(x.documentation, './returns') | singleline }}{% endif +%}
+{% endif %}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
 {% endif %}
 
 {% if x.appended != '' %}{{ x.appended | indent }}

@@ -61,6 +61,9 @@
    :rtype: {{ domain.type_description(x.return_type) }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
@@ -83,6 +86,9 @@
 {% endif %}
    :rtype: {{ domain.type_description(x.type) }}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
@@ -109,6 +115,9 @@
    :rtype: {{ domain.type_description(x.return_type) }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
@@ -135,6 +144,9 @@
    :rtype: {{ domain.type_description(x.return_type) }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 

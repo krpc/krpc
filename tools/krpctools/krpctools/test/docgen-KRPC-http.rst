@@ -127,6 +127,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       stream or an event inside a hold waits out the timeout.
 
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -151,6 +152,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       the timeout is not reported, and the next call takes whatever tick it lands on.
 
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

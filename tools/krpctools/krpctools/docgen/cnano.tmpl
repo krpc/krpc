@@ -59,6 +59,9 @@
 {% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
@@ -85,6 +88,9 @@
 {% endif %}{% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
@@ -107,6 +113,9 @@
 {% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
@@ -127,6 +136,9 @@
 {% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 

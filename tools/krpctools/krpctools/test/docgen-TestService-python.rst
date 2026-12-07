@@ -66,6 +66,7 @@ Service documentation string.
    :param int sum:
    :rtype: int
    
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1128,6 +1129,18 @@ Service documentation string.
 
 
 
+.. attribute:: setter_operation_property
+
+   A property whose setter is an operation.
+
+   :Attribute: Can be read or written
+   :rtype: int
+   
+   :Multi-Tick: Setting it may take more than one game update to complete.
+
+
+
+
 .. staticmethod:: sparse_enum_to_int(x)
 
 
@@ -1374,6 +1387,7 @@ Service documentation string.
    :param int yields:
    :rtype: int
    
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

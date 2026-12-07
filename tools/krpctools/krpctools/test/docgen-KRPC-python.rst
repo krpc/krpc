@@ -104,6 +104,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
    advances, so a read, compute and write all happen in the state of one tick.
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -130,6 +131,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
    is currently being held.
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 

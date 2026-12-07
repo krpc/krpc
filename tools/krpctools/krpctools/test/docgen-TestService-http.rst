@@ -70,6 +70,7 @@ Service documentation string.
    :reqjson int32 n:
    :reqjson int32 sum: Optional, defaults to ``0``.
    :resjson int32 value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1217,6 +1218,24 @@ Service documentation string.
 
 
 
+.. http:get:: /test-service/setter-operation-property
+
+   A property whose setter is an operation.
+
+
+   :resjson int32 value:
+
+.. http:put:: /test-service/setter-operation-property
+
+   A property whose setter is an operation.
+
+
+   :reqjson int32 value: The new value.
+   :Multi-Tick: May take more than one game update to complete.
+
+
+
+
 .. http:post:: /test-service/sparse-enum-to-int
 
 
@@ -1485,6 +1504,7 @@ Service documentation string.
 
    :reqjson int32 yields:
    :resjson int32 value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

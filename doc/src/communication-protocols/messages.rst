@@ -549,7 +549,7 @@ Details about a procedure are given by a ``Procedure`` message, with the format:
 .. literalinclude:: /communication-protocols/krpc.proto
    :language: protobuf
    :start-at: message Procedure {
-   :end-at: string deprecated_reason = 8;
+   :end-at: bool multi_tick = 11;
    :append: }
 
 .. literalinclude:: /communication-protocols/krpc.proto
@@ -621,6 +621,9 @@ The fields are:
 
 * ``internal`` - Whether the procedure is for client libraries only, which call it to implement
   streams, events and server side functions. The services a client library exposes leave it out.
+
+* ``multi_tick`` - Whether the procedure may take more than one game update to complete. Such a
+  call can complete in a later update than the one it starts in.
 
 Classes
 ^^^^^^^

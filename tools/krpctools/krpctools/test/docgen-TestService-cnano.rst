@@ -74,6 +74,7 @@ Service documentation string.
 
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1291,6 +1292,17 @@ Service documentation string.
 
 
 
+.. function:: krpc_error_t krpc_TestService_SetterOperationProperty(krpc_connection_t connection, int32_t * returnValue)
+.. function:: krpc_error_t krpc_TestService_set_SetterOperationProperty(krpc_connection_t connection, int32_t value)
+
+   A property whose setter is an operation.
+
+   
+   :Multi-Tick: Setting it may take more than one game update to complete.
+
+
+
+
 .. function:: krpc_error_t krpc_TestService_SparseEnumToInt(krpc_connection_t connection, int32_t * returnValue, krpc_TestService_SparseEnum_t x)
 
 
@@ -1566,6 +1578,7 @@ Service documentation string.
 
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

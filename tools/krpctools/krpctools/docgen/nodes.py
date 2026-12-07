@@ -269,6 +269,19 @@ class Parameter(Appendable):
         self.documentation = documentation
 
 
+MULTI_TICK = "May take more than one game update to complete."
+
+
+def _property_multi_tick(getter, setter):
+    """The multi-tick note of a property, naming the accessor when only one of two is"""
+    gets = getter is not None and getter.is_multi_tick
+    sets = setter is not None and setter.is_multi_tick
+    if getter is not None and setter is not None and gets != sets:
+        accessor = "Getting" if gets else "Setting"
+        return accessor + " it may take more than one game update to complete."
+    return MULTI_TICK if gets or sets else None
+
+
 class Procedure(Appendable):
     member_type = "procedure"
 
@@ -283,6 +296,7 @@ class Procedure(Appendable):
         game_scenes=None,
         deprecated=False,
         deprecated_reason="",
+        multi_tick=False,
     ):
         super().__init__()
         self.types = types
@@ -303,6 +317,8 @@ class Procedure(Appendable):
             for info in parameters
         ]
         self.game_scenes = game_scenes
+        self.is_multi_tick = multi_tick
+        self.multi_tick = MULTI_TICK if multi_tick else None
         self.documentation = documentation
         self.deprecated = deprecated
         self.deprecated_reason = deprecated_reason
@@ -332,13 +348,14 @@ class Property(Appendable):
             self.deprecated_reason = setter.deprecated_reason
         self.getter = getter
         self.setter = setter
+        self.multi_tick = _property_multi_tick(getter, setter)
         self.cref = "M:%s.%s" % (service_name, name)
 
 
 class ClassMethod(Appendable):
     member_type = "class_method"
 
-    def __init__(
+    def __init__(  # noqa: PLR0913
         self,
         service_name,
         class_name,
@@ -350,6 +367,7 @@ class ClassMethod(Appendable):
         game_scenes=None,
         deprecated=False,
         deprecated_reason="",
+        multi_tick=False,
     ):
         super().__init__()
         self.types = types
@@ -372,6 +390,8 @@ class ClassMethod(Appendable):
             for info in parameters
         ]
         self.game_scenes = game_scenes
+        self.is_multi_tick = multi_tick
+        self.multi_tick = MULTI_TICK if multi_tick else None
         self.documentation = documentation
         self.deprecated = deprecated
         self.deprecated_reason = deprecated_reason
@@ -381,7 +401,7 @@ class ClassMethod(Appendable):
 class ClassStaticMethod(Appendable):
     member_type = "class_static_method"
 
-    def __init__(
+    def __init__(  # noqa: PLR0913
         self,
         service_name,
         class_name,
@@ -393,6 +413,7 @@ class ClassStaticMethod(Appendable):
         game_scenes=None,
         deprecated=False,
         deprecated_reason="",
+        multi_tick=False,
     ):
         super().__init__()
         self.types = types
@@ -415,6 +436,8 @@ class ClassStaticMethod(Appendable):
             for info in parameters
         ]
         self.game_scenes = game_scenes
+        self.is_multi_tick = multi_tick
+        self.multi_tick = MULTI_TICK if multi_tick else None
         self.documentation = documentation
         self.deprecated = deprecated
         self.deprecated_reason = deprecated_reason
@@ -445,6 +468,7 @@ class ClassProperty(Appendable):
         self.fullname = service_name + "." + class_name + "." + name
         self.getter = getter
         self.setter = setter
+        self.multi_tick = _property_multi_tick(getter, setter)
         self.cref = "M:%s.%s.%s" % (service_name, class_name, name)
 
 

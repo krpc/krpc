@@ -34,6 +34,17 @@ namespace KRPC.Test.Server.ProtocolBuffers
                 Encode (GameScene.SpaceCenter | GameScene.AstronautComplex));
         }
 
+        [TestCase ("BlockingProcedureReturns", true)]
+        [TestCase ("get_OperationProperty", true)]
+        [TestCase ("set_OperationProperty", true)]
+        [TestCase ("ProcedureNoArgsReturns", false)]
+        public void EncodeMultiTick (string name, bool multiTick)
+        {
+            var procedure = global::KRPC.Service.Services.Instance.Signatures ["TestService"].Procedures [name];
+            Assert.AreEqual (multiTick, procedure.ToProtobufMessage ().MultiTick);
+            Assert.AreEqual (multiTick, procedure.Serialize ().Contains ("multi_tick"));
+        }
+
         [Test]
         public void EncodeIds ()
         {

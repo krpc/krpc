@@ -754,6 +754,28 @@ namespace TestServer
             };
         }
 
+        static int setterOperationProperty;
+
+        /// <summary>
+        /// A property whose setter is an operation.
+        /// </summary>
+        [KRPCProperty]
+        public static int SetterOperationProperty {
+            get { return setterOperationProperty; }
+        }
+
+        [KRPCPropertySetter (nameof (SetterOperationProperty))]
+        public static Operation SetSetterOperationProperty (int value)
+        {
+            return Operation.Of (SetAfterAnUpdate (value));
+        }
+
+        static IEnumerable<Step> SetAfterAnUpdate (int value)
+        {
+            yield return Step.Next;
+            setterOperationProperty = value;
+        }
+
         [KRPCProcedure]
         public static Operation<int> BlockingProcedure (int n, int sum = 0)
         {

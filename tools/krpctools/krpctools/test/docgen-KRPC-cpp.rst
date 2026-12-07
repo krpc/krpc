@@ -83,6 +83,7 @@
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -107,6 +108,7 @@
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

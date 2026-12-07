@@ -1635,6 +1635,24 @@ namespace KRPC.Client.Services.TestService
         }
 
         /// <summary>
+        /// A property whose setter is an operation.
+        /// </summary>
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "get_SetterOperationProperty", typeof(_TypeSpecs))]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_SetterOperationProperty", typeof(_TypeSpecs))]
+        public int SetterOperationProperty {
+            get {
+                var _result = connection.Invoke ("TestService", "get_SetterOperationProperty");
+                return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
+            }
+            set {
+                var _args = new global::Google.Protobuf.ByteString[] {
+                    global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec1)
+                };
+                connection.Invoke ("TestService", "set_SetterOperationProperty", _args);
+            }
+        }
+
+        /// <summary>
         /// Property documentation string.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "get_StringProperty", typeof(_TypeSpecs))]
