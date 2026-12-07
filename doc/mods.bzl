@@ -17,7 +17,10 @@ def _documented(mods, services):
     return [by_name[name] for name in names]
 
 def mods_rst(mods, services, tested):
-    """A link target for each documented or tested mod, and a 'Tested with' substitution for each documented one.
+    """A link target for each documented or tested mod, and substitutions for each documented one.
+
+    The substitutions are 'Tested with' and 'mod <name>', a link that docgen writes for the mods
+    a member requires.
 
     Args:
       mods: MODS from the registry.
@@ -31,6 +34,7 @@ def mods_rst(mods, services, tested):
     lines = [".. Generated from service/registry.bzl", ""]
     for m in _documented(mods, services):
         lines.append(".. _%s: https://github.com/%s" % (m.title, m.repo))
+        lines.append(".. |mod %s| replace:: `%s`_" % (m.name, m.title))
         if m.versions:
             lines.append(".. |%s tested| replace:: Tested with %s %s." % (m.title, m.title, _versions(m)))
     for name in tested:

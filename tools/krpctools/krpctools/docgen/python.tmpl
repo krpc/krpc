@@ -61,6 +61,9 @@
    :rtype: {{ domain.type_description(x.return_type) }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
 {% endif %}
@@ -86,6 +89,9 @@
 {% endif %}
    :rtype: {{ domain.type_description(x.type) }}
    {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
 {% endif %}
@@ -115,6 +121,9 @@
    :rtype: {{ domain.type_description(x.return_type) }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
 {% endif %}
@@ -144,6 +153,9 @@
    :rtype: {{ domain.type_description(x.return_type) }}
 {% endif %}
    {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
 {% endif %}

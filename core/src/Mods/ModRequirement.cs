@@ -24,6 +24,14 @@ namespace KRPC.Mods
         internal IList<IList<ModAPI>> Alternatives { get; private set; }
 
         /// <summary>
+        /// The names of the mods of each alternative.
+        /// </summary>
+        internal IList<IList<string>> Names ()
+        {
+            return Alternatives.Select (x => (IList<string>)x.Select (y => y.Name).ToList ()).ToList ();
+        }
+
+        /// <summary>
         /// Whether the requirements list the same alternatives, in the same order.
         /// </summary>
         public override bool Equals (ModRequirement other)

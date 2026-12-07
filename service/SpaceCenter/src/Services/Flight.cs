@@ -1232,9 +1232,6 @@ namespace KRPC.SpaceCenter.Services
         /// <summary>
         /// The vessels Reynolds number.
         /// </summary>
-        /// <remarks>
-        /// Requires Ferram Aerospace Research.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (FAR))]
         public float ReynoldsNumber {
@@ -1336,9 +1333,6 @@ namespace KRPC.SpaceCenter.Services
         /// The current amount of stall, between 0 and 1. A value greater than 0.005 indicates
         /// a minor stall and a value greater than 0.5 indicates a large-scale stall.
         /// </summary>
-        /// <remarks>
-        /// Requires Ferram Aerospace Research.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (FAR))]
         public float StallFraction {
@@ -1355,9 +1349,6 @@ namespace KRPC.SpaceCenter.Services
         /// The coefficient of drag. This is the amount of drag produced by the vessel.
         /// It depends on air speed, air density and wing area.
         /// </summary>
-        /// <remarks>
-        /// Requires Ferram Aerospace Research.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (FAR))]
         public float DragCoefficient {
@@ -1368,9 +1359,6 @@ namespace KRPC.SpaceCenter.Services
         /// The coefficient of lift. This is the amount of lift produced by the vessel, and
         /// depends on air speed, air density and wing area.
         /// </summary>
-        /// <remarks>
-        /// Requires Ferram Aerospace Research.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (FAR))]
         public float LiftCoefficient {
@@ -1380,9 +1368,6 @@ namespace KRPC.SpaceCenter.Services
         /// <summary>
         /// The <a href="https://en.wikipedia.org/wiki/Ballistic_coefficient">ballistic coefficient</a>.
         /// </summary>
-        /// <remarks>
-        /// Requires Ferram Aerospace Research.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (FAR))]
         public float BallisticCoefficient {
@@ -1395,9 +1380,6 @@ namespace KRPC.SpaceCenter.Services
         /// efficient vessel. This value is the number of Newtons of fuel that are burned,
         /// per hour, to produce one newton of thrust.
         /// </summary>
-        /// <remarks>
-        /// Requires Ferram Aerospace Research.
-        /// </remarks>
         [KRPCProperty]
         [RequiresMod (typeof (FAR))]
         public float ThrustSpecificFuelConsumption {

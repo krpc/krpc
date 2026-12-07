@@ -549,7 +549,7 @@ Details about a procedure are given by a ``Procedure`` message, with the format:
 .. literalinclude:: /communication-protocols/krpc.proto
    :language: protobuf
    :start-at: message Procedure {
-   :end-at: bool multi_tick = 11;
+   :end-at: repeated ModRequirement required_mods = 12;
    :append: }
 
 .. literalinclude:: /communication-protocols/krpc.proto
@@ -624,6 +624,17 @@ The fields are:
 
 * ``multi_tick`` - Whether the procedure may take more than one game update to complete. Such a
   call can complete in a later update than the one it starts in.
+
+* ``required_mods`` - The mods the procedure needs, as alternatives. A call succeeds when every
+  mod of any one alternative is available. If this repeated field is empty, the procedure needs no
+  mod. Each alternative is a ``ModRequirement`` message, with the format:
+
+  .. literalinclude:: /communication-protocols/krpc.proto
+     :language: protobuf
+     :start-at: message ModRequirement {
+     :end-at: }
+
+  ``mods`` holds the names of the mods, such as ``FAR``.
 
 Classes
 ^^^^^^^

@@ -230,7 +230,7 @@ alone. `doc/test/examples.py` declares how each runs, `unsupported.txt` lists th
    installed-but-unneeded are both wrong.
  * Pytest groups tests by mod set; game restarts at most once per set.
  * A new mod integration adds the mod to the list in `doc/src/user-guide/mods.rst`, the one page
-   that links the mod. Each member that needs the mod has `<remarks>Requires X.</remarks>`.
+   that links the mod. docgen lists the mods a member needs, from its `RequiresMod` attributes.
 
 ### Iterating without reloading
 

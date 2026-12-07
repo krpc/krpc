@@ -45,6 +45,22 @@ namespace KRPC.Test.Server.ProtocolBuffers
             Assert.AreEqual (multiTick, procedure.Serialize ().Contains ("multi_tick"));
         }
 
+        [TestCase ("get_Available", "")]
+        [TestCase ("get_Number", "TestMod")]
+        [TestCase ("AllModsProcedure", "TestMod and OtherTestMod")]
+        [TestCase ("AnyModProcedure", "OtherTestMod or TestMod")]
+        public void EncodeRequiredMods (string name, string mods)
+        {
+            var procedure = global::KRPC.Service.Services.Instance.Signatures ["TestServiceMod"].Procedures [name];
+            var wire = procedure.ToProtobufMessage ().RequiredMods
+                .Select (x => string.Join (" and ", x.Mods.ToArray ())).ToArray ();
+            Assert.AreEqual (mods, string.Join (" or ", wire));
+            var definition = procedure.Serialize () ["required_mods"] as IList<IList<string>>;
+            var names = definition == null ? new string [0] :
+                definition.Select (x => string.Join (" and ", x.ToArray ())).ToArray ();
+            Assert.AreEqual (mods, string.Join (" or ", names));
+        }
+
         [Test]
         public void EncodeIds ()
         {

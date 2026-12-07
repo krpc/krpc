@@ -229,6 +229,8 @@ namespace KRPC.Service.Scanner
                 result ["return_type"] = TypeUtils.SerializeType (ReturnSpec);
             if (GameScene != GameScene.All)
                 result ["game_scenes"] = GameSceneUtils.Serialize(GameScene);
+            if (RequiredMods != null)
+                result ["required_mods"] = RequiredMods.Names ();
             result ["documentation"] = Documentation;
             ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
             if (Internal)
