@@ -1189,6 +1189,8 @@ and <a class="reference internal" href="../extending/attributes.html#attribute-K
 <span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">documentation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">deprecated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">deprecated_reason</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">internal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">multi_tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -1260,6 +1262,8 @@ available in. If this repeated field is empty, the procedure is available in all
 <li><p><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> - The reason for the deprecation.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">internal</span></code> - Whether the procedure is for client libraries only, which call it to implement
 streams, events and server side functions. The services a client library exposes leave it out.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">multi_tick</span></code> - Whether the procedure may take more than one game update to complete. Such a
+call can complete in a later update than the one it starts in.</p></li>
 </ul>
 </section>
 <section id="classes">

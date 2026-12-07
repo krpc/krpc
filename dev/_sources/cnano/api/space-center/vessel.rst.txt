@@ -291,12 +291,15 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_SpaceCenter_Vessel_DeltaV(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Vessel_t instance)
 
       Total delta-v for the vessel in the current situation, in :math:`\mathrm{m/s}`.
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Requires the stock delta-v display to be ready. Units are meters per second.
 
@@ -306,17 +309,23 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_SpaceCenter_Vessel_SeaLevelDeltaV(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Vessel_t instance)
 
       Total sea-level delta-v for the vessel, in :math:`\mathrm{m/s}`.
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_SpaceCenter_Vessel_BurnTime(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Vessel_t instance)
 
       Total burn time for the vessel, in seconds.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Vessel_Parts(krpc_connection_t connection, krpc_SpaceCenter_Parts_t * returnValue, krpc_SpaceCenter_Vessel_t instance)
 
@@ -1205,6 +1214,7 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

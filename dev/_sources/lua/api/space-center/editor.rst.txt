@@ -38,6 +38,8 @@ Editor
       :param craft_directory: Name of the directory in the current saves "Ships" directory, that contains the craft file. For example ``"VAB"`` or ``"SPH"``.
       :param name: Name of the vessel to load. This is the name of the ".craft" file in the save directory, without the ".craft" file extension.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          The vessel is loaded into whichever editor is open, regardless of which
@@ -52,6 +54,8 @@ Editor
       :param crew: The Kerbals to place in the vessel, by name. Controls how the vessel is crewed, as described in the remarks.
       :param recover: If true and there is a vessel on the launch site, recover it before launching. Defaults to ``true``.
       :param flag_url: If not ``nil``, the asset URL of the mission flag to use for the launch. Defaults to ``''``.
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

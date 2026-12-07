@@ -59,6 +59,7 @@ Service
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -91,6 +92,7 @@ Service
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

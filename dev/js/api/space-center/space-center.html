@@ -1883,6 +1883,9 @@ or <code class="docutils literal notranslate"><span class="pre">&quot;MakingHist
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="vessel.html#SpaceCenter.Vessel" title="SpaceCenter.Vessel"><code class="xref js js-class docutils literal notranslate"><span class="pre">SpaceCenter.Vessel</span></code></a> or <code class="docutils literal notranslate"><span class="pre">null</span></code></p>
 </dd>
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Setting it may take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2029,6 +2032,9 @@ that can be launched.</p>
 <li><p><strong>flagUrl</strong> (<code class="docutils literal notranslate"><span class="pre">string</span></code>) – If not <code class="docutils literal notranslate"><span class="pre">null</span></code>, the asset URL of the mission flag to use for the launch. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -2057,6 +2063,9 @@ or the craft has too few seats for the requested crew.</p></li>
 <li><p><strong>recover</strong> (<code class="docutils literal notranslate"><span class="pre">boolean</span></code>) – If true and there is a vessel on the launch pad, recover it before launching. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -2076,6 +2085,9 @@ Throws an exception if any of the games pre-flight checks fail.</p>
 <li><p><strong>name</strong> (<code class="docutils literal notranslate"><span class="pre">string</span></code>) – Name of the vessel to launch.</p></li>
 <li><p><strong>recover</strong> (<code class="docutils literal notranslate"><span class="pre">boolean</span></code>) – If true and there is a vessel on the runway, recover it before launching. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2130,6 +2142,9 @@ current save game.</p>
 <li><p><strong>name</strong> (<code class="docutils literal notranslate"><span class="pre">string</span></code>) – Name of the save.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2147,6 +2162,11 @@ current save game.</p>
 <dt class="sig sig-object js" id="SpaceCenter.quickload">
 <span class="sig-prename descclassname"><span class="n"><span class="pre">SpaceCenter</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">quickload</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#SpaceCenter.quickload" title="Link to this definition">#</a></dt>
 <dd><p>Load a quicksave.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the same as calling <a class="reference internal" href="#SpaceCenter.load" title="SpaceCenter.load"><code class="xref js js-func docutils literal notranslate"><span class="pre">SpaceCenter.load()</span></code></a> with the name “quicksave”.</p>
@@ -2189,6 +2209,11 @@ game only when this is true.</p>
 <dt class="sig sig-object js" id="SpaceCenter.revertToLaunch">
 <span class="sig-prename descclassname"><span class="n"><span class="pre">SpaceCenter</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">revertToLaunch</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#SpaceCenter.revertToLaunch" title="Link to this definition">#</a></dt>
 <dd><p>Revert the current flight to launch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="js function">
@@ -2472,6 +2497,9 @@ time warp, the warp rate is limited by <em>maxPhysicsRate</em>.</p>
 </dd>
 <dt class="field-even">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-even"><p>Space Center, Flight, Tracking Station</p>
+</dd>
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">

@@ -1850,6 +1850,11 @@ or <code class="docutils literal notranslate"><span class="pre">&quot;MakingHist
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.SpaceCenter.setActiveVessel(Vessel)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setActiveVessel</span></span><span class="sig-paren">(</span><a class="reference internal" href="vessel.html#krpc.client.services.SpaceCenter.Vessel" title="krpc.client.services.SpaceCenter.Vessel"><span class="pre">Vessel</span></a><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.SpaceCenter.setActiveVessel(Vessel)" title="Link to this definition">#</a></dt>
 <dd><p>The currently active vessel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Setting it may take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -1959,6 +1964,9 @@ that can be launched.</p>
 <li><p><strong>flagUrl</strong> (<span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><code class="xref java java-type docutils literal notranslate"><span class="pre">String</span></code></a></span>) – If not <code class="docutils literal notranslate"><span class="pre">null</span></code>, the asset URL of the mission flag to use for the launch.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1987,6 +1995,9 @@ or the craft has too few seats for the requested crew.</p></li>
 <li><p><strong>recover</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">boolean</span></code></span>) – If true and there is a vessel on the launch pad, recover it before launching.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -2006,6 +2017,9 @@ Throws an exception if any of the games pre-flight checks fail.</p>
 <li><p><strong>name</strong> (<span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><code class="xref java java-type docutils literal notranslate"><span class="pre">String</span></code></a></span>) – Name of the vessel to launch.</p></li>
 <li><p><strong>recover</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">boolean</span></code></span>) – If true and there is a vessel on the runway, recover it before launching.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2054,6 +2068,9 @@ current save game.</p>
 <li><p><strong>name</strong> (<span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><code class="xref java java-type docutils literal notranslate"><span class="pre">String</span></code></a></span>) – Name of the save.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2071,6 +2088,11 @@ current save game.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.SpaceCenter.quickload()">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">quickload</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.SpaceCenter.quickload()" title="Link to this definition">#</a></dt>
 <dd><p>Load a quicksave.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the same as calling <a class="reference internal" href="#krpc.client.services.SpaceCenter.SpaceCenter.load(String)" title="krpc.client.services.SpaceCenter.SpaceCenter.load(String)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">SpaceCenter.load(String)</span></code></a> with the name “quicksave”.</p>
@@ -2100,6 +2122,11 @@ game only when this is true.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.SpaceCenter.revertToLaunch()">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">revertToLaunch</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.SpaceCenter.revertToLaunch()" title="Link to this definition">#</a></dt>
 <dd><p>Revert the current flight to launch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2323,6 +2350,9 @@ time warp, the warp rate is limited by <em>maxPhysicsRate</em>.</p>
 </dd>
 <dt class="field-even">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-even"><p>Space Center, Flight, Tracking Station</p>
+</dd>
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">

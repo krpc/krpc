@@ -145,6 +145,8 @@ This service provides the scan data, scanners and maps of
    :param format: The format of the image. Defaults to ``StdLib.ImageFormat.png``.
    :param quality: The quality of a JPEG image, from 1 to 100. Defaults to ``75``.
 
+   :Multi-Tick: May take more than one game update to complete.
+
 
 
 

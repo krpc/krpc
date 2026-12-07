@@ -1856,6 +1856,11 @@ or <code class="docutils literal notranslate"><span class="pre">&quot;MakingHist
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter17set_active_vesselENSt8optionalI6VesselEE">
 <span id="_CPPv3N4krpc8services11SpaceCenter17set_active_vesselENSt8optionalI6VesselEE"></span><span id="_CPPv2N4krpc8services11SpaceCenter17set_active_vesselENSt8optionalI6VesselEE"></span><span id="krpc::services::SpaceCenter::set_active_vessel__std::optional:Vessel:"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_active_vessel</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="vessel.html#_CPPv4N4krpc8services11SpaceCenter6VesselE" title="krpc::services::SpaceCenter::Vessel"><span class="n"><span class="pre">Vessel</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter17set_active_vesselENSt8optionalI6VesselEE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The currently active vessel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Setting it may take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1965,6 +1970,9 @@ that can be launched.</p>
 <li><p><strong>flag_url</strong> – If not <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, the asset URL of the mission flag to use for the launch.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1993,6 +2001,9 @@ or the craft has too few seats for the requested crew.</p></li>
 <li><p><strong>recover</strong> – If true and there is a vessel on the launch pad, recover it before launching.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -2012,6 +2023,9 @@ Throws an exception if any of the games pre-flight checks fail.</p>
 <li><p><strong>name</strong> – Name of the vessel to launch.</p></li>
 <li><p><strong>recover</strong> – If true and there is a vessel on the runway, recover it before launching.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2060,6 +2074,9 @@ current save game.</p>
 <li><p><strong>name</strong> – Name of the save.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2077,6 +2094,11 @@ current save game.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter9quickloadEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter9quickloadEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter9quickloadEv"></span><span id="krpc::services::SpaceCenter::quickload"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">quickload</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter9quickloadEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Load a quicksave.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the same as calling <a class="reference internal" href="#_CPPv4N4krpc8services11SpaceCenter4loadENSt6stringE" title="krpc::services::SpaceCenter::load"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">load()</span></code></a> with the name “quicksave”.</p>
@@ -2106,6 +2128,11 @@ game only when this is true.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter16revert_to_launchEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter16revert_to_launchEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter16revert_to_launchEv"></span><span id="krpc::services::SpaceCenter::revert_to_launch"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">revert_to_launch</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter16revert_to_launchEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Revert the current flight to launch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2329,6 +2356,9 @@ time warp, the warp rate is limited by <em>max_physics_rate</em>.</p>
 </dd>
 <dt class="field-even">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-even"><p>Space Center, Flight, Tracking Station</p>
+</dd>
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">

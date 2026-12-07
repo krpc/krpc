@@ -303,6 +303,8 @@ AutoPilot
 
       :param timeout: Maximum time to wait in seconds. If not specified, waits indefinitely. Defaults to ``-1.0``.
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: stopping_angle_threshold: number
 
       The threshold, in degrees, below which the pointing error must fall for

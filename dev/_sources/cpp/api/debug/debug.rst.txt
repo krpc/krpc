@@ -36,6 +36,7 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -60,6 +61,7 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -79,6 +81,8 @@ Service
        * **altitude** -- Height above the terrain to settle at, in meters. Defaults to 0, resting on the surface.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: void set_flight(SpaceCenter::CelestialBody body, double latitude, double longitude, double altitude, double speed, double heading, double pitch = 0.0, double roll = 0.0, double angle_of_attack = 0.0)
 
@@ -101,6 +105,7 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -120,6 +125,7 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -140,6 +146,7 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

@@ -55,6 +55,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    :Attribute: Can be read or written
 
+   :Multi-Tick: Setting it may take more than one game update to complete.
+
 
 
 
@@ -142,6 +144,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param recover: If true and there is a vessel on the launch site, recover it before launching. Defaults to ``true``.
    :param flag_url: If not ``nil``, the asset URL of the mission flag to use for the launch. Defaults to ``''``.
 
+   :Multi-Tick: May take more than one game update to complete.
+
    .. note::
 
       The *crew* parameter controls how the craft is crewed:
@@ -166,6 +170,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param name: Name of the vessel to launch.
    :param recover: If true and there is a vessel on the launch pad, recover it before launching. Defaults to ``true``.
 
+   :Multi-Tick: May take more than one game update to complete.
+
    .. note::
 
       This is equivalent to calling :meth:`SpaceCenter.launch_vessel` with the craft directory
@@ -181,6 +187,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    :param name: Name of the vessel to launch.
    :param recover: If true and there is a vessel on the runway, recover it before launching. Defaults to ``true``.
+
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -219,6 +227,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    :param name: Name of the save.
 
+   :Multi-Tick: May take more than one game update to complete.
+
 
 
 
@@ -238,6 +248,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    Load a quicksave.
 
+
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -274,6 +286,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    Revert the current flight to launch.
 
+
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -447,6 +461,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param ut: The universal time to warp to, in seconds.
    :param max_rails_rate: The maximum warp rate in regular "on-rails" time warp. Defaults to ``100000.0``.
    :param max_physics_rate: The maximum warp rate in physical time warp. Defaults to ``2.0``.
+
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 

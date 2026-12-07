@@ -78,6 +78,8 @@ Monitor
       :type id: ``number``
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: getPageButtons()
 
       The names of the prop's buttons that select the monitor's pages, e.g.
@@ -96,6 +98,8 @@ Monitor
       :param name: The name of the button, from :meth:`RasterPropMonitor.Monitor.getPageButtons`.
       :type name: ``string``
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: captureButton(name, page)
 

@@ -173,6 +173,7 @@ Server
 
   * Advance a stream of a call that takes several ticks in every update, whatever the stream's rate (:issue:`1468`)
 
+* Report a procedure that may take more than one game update as ``multi_tick``, in ``KRPC.GetServices`` and the service definitions (:issue:`1472`)
 
 
 SpaceCenter service
@@ -414,6 +415,7 @@ krpctools
 * Add ``java-class-index`` to clientgen, for the class index a jar of generated Java services needs (:issue:`1459`)
 * Mark inherited members on the C-nano and HTTP API pages (:issue:`1459`)
 * Name the base of each class on the API pages (:issue:`1459`)
+* Mark a procedure that may take more than one game update as Multi-Tick in the docs ``docgen`` generates (:issue:`1472`)
 
 
 v0.8.0

@@ -260,11 +260,16 @@ Vessel
       Recalculates the vessel's delta-v figures, and waits until they are current.
       Throws an exception if the vessel is not the active vessel.
 
+
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: delta_v: number
 
       Total delta-v for the vessel in the current situation, in :math:`\mathrm{m/s}`.
 
       :Attribute: Read-only, cannot be set
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Requires the stock delta-v display to be ready. Units are meters per second.
 
@@ -274,17 +279,23 @@ Vessel
 
       :Attribute: Read-only, cannot be set
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: sea_level_delta_v: number
 
       Total sea-level delta-v for the vessel, in :math:`\mathrm{m/s}`.
 
       :Attribute: Read-only, cannot be set
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: burn_time: number
 
       Total burn time for the vessel, in seconds.
 
       :Attribute: Read-only, cannot be set
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: parts: SpaceCenter.Parts
 
@@ -1075,6 +1086,8 @@ Vessel
       in with :meth:`SpaceCenter.Control.board`. The kerbal climbs out onto the ladder by the
       hatch, if there is one.
 
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

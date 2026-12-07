@@ -69,6 +69,8 @@ Monitor
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: std::vector<std::string> page_buttons()
 
       The names of the prop's buttons that select the monitor's pages, e.g.
@@ -87,6 +89,8 @@ Monitor
        * **name** -- The name of the button, from :func:`Monitor::page_buttons`.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: void capture_button(std::string name, std::string page)
 

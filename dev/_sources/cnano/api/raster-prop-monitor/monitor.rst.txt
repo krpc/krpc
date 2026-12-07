@@ -73,6 +73,8 @@ Monitor
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_PageButtons(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
 
       The names of the prop's buttons that select the monitor's pages, e.g.
@@ -91,6 +93,8 @@ Monitor
        * **name** -- The name of the button, from :func:`krpc_RasterPropMonitor_Monitor_PageButtons`.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_CaptureButton(krpc_connection_t connection, krpc_RasterPropMonitor_Monitor_t instance, const char * name, const char * page)
 

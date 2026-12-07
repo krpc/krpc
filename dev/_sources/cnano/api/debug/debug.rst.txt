@@ -31,6 +31,7 @@ options.
 
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -58,6 +59,7 @@ options.
 
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -81,6 +83,7 @@ options.
 
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -106,6 +109,7 @@ options.
 
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -128,6 +132,7 @@ options.
 
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -151,6 +156,7 @@ options.
 
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 

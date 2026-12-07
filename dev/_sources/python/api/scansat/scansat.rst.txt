@@ -172,6 +172,7 @@ This service provides the scan data, scanners and maps of
    :rtype: bytes
    :Game Scenes: Space Center, Flight, Tracking Station
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

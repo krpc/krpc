@@ -651,6 +651,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`AutoPilot <http-SpaceCenter.AutoPilot>` object.
 
    :reqjson double timeout: Maximum time to wait in seconds. If not specified, waits indefinitely. Optional, defaults to ``-1.0``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

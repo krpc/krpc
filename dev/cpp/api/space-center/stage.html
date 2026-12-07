@@ -1861,6 +1861,11 @@ the C# <code class="docutils literal notranslate"><span class="pre">Resources()<
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage7delta_vEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage7delta_vEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage7delta_vEv"></span><span id="krpc::services::SpaceCenter::Stage::delta_v"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">delta_v</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage7delta_vEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Delta-v for this stage in the current situation, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Delta-v is only defined for <strong>activation</strong> stages (<code class="docutils literal notranslate"><span class="pre">decouple</span></code> is <code class="docutils literal notranslate"><span class="pre">false</span></code>).
@@ -1872,90 +1877,165 @@ Calling this on a decouple stage raises an error.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage14vacuum_delta_vEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage14vacuum_delta_vEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage14vacuum_delta_vEv"></span><span id="krpc::services::SpaceCenter::Stage::vacuum_delta_v"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">vacuum_delta_v</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage14vacuum_delta_vEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Vacuum delta-v for this stage, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage17sea_level_delta_vEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage17sea_level_delta_vEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage17sea_level_delta_vEv"></span><span id="krpc::services::SpaceCenter::Stage::sea_level_delta_v"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sea_level_delta_v</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage17sea_level_delta_vEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Sea-level delta-v for this stage, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage6thrustEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage6thrustEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage6thrustEv"></span><span id="krpc::services::SpaceCenter::Stage::thrust"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thrust</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage6thrustEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Thrust in the current situation, in newtons.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage13vacuum_thrustEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage13vacuum_thrustEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage13vacuum_thrustEv"></span><span id="krpc::services::SpaceCenter::Stage::vacuum_thrust"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">vacuum_thrust</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage13vacuum_thrustEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Vacuum thrust, in newtons.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage16sea_level_thrustEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage16sea_level_thrustEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage16sea_level_thrustEv"></span><span id="krpc::services::SpaceCenter::Stage::sea_level_thrust"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sea_level_thrust</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage16sea_level_thrustEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Sea-level thrust, in newtons.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage3twrEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage3twrEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage3twrEv"></span><span id="krpc::services::SpaceCenter::Stage::twr"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">twr</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage3twrEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Thrust-to-weight ratio in the current situation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage10vacuum_twrEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage10vacuum_twrEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage10vacuum_twrEv"></span><span id="krpc::services::SpaceCenter::Stage::vacuum_twr"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">vacuum_twr</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage10vacuum_twrEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Vacuum thrust-to-weight ratio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage13sea_level_twrEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage13sea_level_twrEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage13sea_level_twrEv"></span><span id="krpc::services::SpaceCenter::Stage::sea_level_twr"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sea_level_twr</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage13sea_level_twrEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Sea-level thrust-to-weight ratio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage16specific_impulseEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage16specific_impulseEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage16specific_impulseEv"></span><span id="krpc::services::SpaceCenter::Stage::specific_impulse"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">specific_impulse</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage16specific_impulseEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Specific impulse in the current situation, in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage23vacuum_specific_impulseEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage23vacuum_specific_impulseEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage23vacuum_specific_impulseEv"></span><span id="krpc::services::SpaceCenter::Stage::vacuum_specific_impulse"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">vacuum_specific_impulse</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage23vacuum_specific_impulseEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Vacuum specific impulse, in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage26sea_level_specific_impulseEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage26sea_level_specific_impulseEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage26sea_level_specific_impulseEv"></span><span id="krpc::services::SpaceCenter::Stage::sea_level_specific_impulse"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sea_level_specific_impulse</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage26sea_level_specific_impulseEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Sea-level specific impulse, in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage9burn_timeEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage9burn_timeEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage9burn_timeEv"></span><span id="krpc::services::SpaceCenter::Stage::burn_time"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">burn_time</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage9burn_timeEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Burn time for this stage, in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage10start_massEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage10start_massEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage10start_massEv"></span><span id="krpc::services::SpaceCenter::Stage::start_mass"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">start_mass</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage10start_massEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The mass of the vessel after the stage activates, in <span class="math notranslate nohighlight">\(\mathrm{kg}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage8end_massEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage8end_massEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage8end_massEv"></span><span id="krpc::services::SpaceCenter::Stage::end_mass"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end_mass</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage8end_massEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The mass of the vessel when the stage burns out, in <span class="math notranslate nohighlight">\(\mathrm{kg}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage8dry_massEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage8dry_massEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage8dry_massEv"></span><span id="krpc::services::SpaceCenter::Stage::dry_mass"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dry_mass</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage8dry_massEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The dry mass of the vessel after the stage activates, in <span class="math notranslate nohighlight">\(\mathrm{kg}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Includes the parts of all later stages.</p>
@@ -1966,6 +2046,11 @@ Calling this on a decouple stage raises an error.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter5Stage9fuel_massEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter5Stage9fuel_massEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter5Stage9fuel_massEv"></span><span id="krpc::services::SpaceCenter::Stage::fuel_mass"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fuel_mass</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter5Stage9fuel_massEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The fuel mass of the vessel when the stage activates, in <span class="math notranslate nohighlight">\(\mathrm{kg}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Includes the fuel of all later stages, and the fuel left in the parts the stage

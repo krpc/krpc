@@ -1883,6 +1883,11 @@ client calls a procedure that takes more than one tick to finish, such as stagin
 or warping. Stream updates are sent once the tick is released, so waiting for a
 stream or an event inside a hold waits out the timeout.</p>
 </div>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="http post">
@@ -1908,6 +1913,11 @@ as the loop runs. End the loop with <a class="reference internal" href="#post--k
 <p>Every limit of <a class="reference internal" href="#post--krpc-hold-tick" title="POST /krpc/hold-tick"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/krpc/hold-tick</span></code></a> applies, the timeout included. A hold lost to
 the timeout is not reported, and the next call takes whatever tick it lands on.</p>
 </div>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="http get">

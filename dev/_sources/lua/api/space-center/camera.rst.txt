@@ -17,6 +17,8 @@ Camera
 
       :Attribute: Can be read or written
 
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
       .. note::
 
          Setting the mode to :data:`SpaceCenter.CameraMode.iva` throws an exception if the

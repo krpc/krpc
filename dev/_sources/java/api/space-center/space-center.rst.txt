@@ -47,6 +47,7 @@ Service
       The currently active vessel.
 
    
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
    .. method:: java.util.List<Vessel> getVessels()
 
@@ -119,6 +120,7 @@ Service
       :param boolean recover: If true and there is a vessel on the launch site, recover it before launching.
       :param String flagUrl: If not ``null``, the asset URL of the mission flag to use for the launch.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -141,6 +143,7 @@ Service
       :param String name: Name of the vessel to launch.
       :param boolean recover: If true and there is a vessel on the launch pad, recover it before launching.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -155,6 +158,7 @@ Service
       :param String name: Name of the vessel to launch.
       :param boolean recover: If true and there is a vessel on the runway, recover it before launching.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -186,6 +190,7 @@ Service
 
       :param String name: Name of the save.
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: void quicksave()
 
@@ -202,6 +207,7 @@ Service
       Load a quicksave.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -232,6 +238,7 @@ Service
       Revert the current flight to launch.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: void transferCrew(CrewMember crewMember, Part targetPart)
 
@@ -386,6 +393,7 @@ Service
       :param float maxPhysicsRate: The maximum warp rate in physical time warp.
       :Game Scenes: Space Center, Flight, Tracking Station
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

@@ -622,6 +622,9 @@ then returns it:</p>
 </div>
 <p>The method body runs in the call. The server then takes the iterator’s steps, up to the first one
 that waits, in the same tick. Each step says when the iterator resumes.</p>
+<p>The service definitions mark the procedure <code class="docutils literal notranslate"><span class="pre">multi_tick</span></code>, and the API reference shows it as
+Multi-Tick. An operation can complete in the update it starts in, so the mark means the call may
+take more than one update.</p>
 <section id="steps">
 <h2>Steps<a class="headerlink" href="#steps" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">

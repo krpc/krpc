@@ -1309,6 +1309,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
 
    :resjson list<SpaceCenter.Vessel> value: A list of vessel objects that are jettisoned from the active vessel.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1482,6 +1483,7 @@ object takes the identifier as ``(id)``.
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1532,6 +1534,7 @@ object takes the identifier as ``(id)``.
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

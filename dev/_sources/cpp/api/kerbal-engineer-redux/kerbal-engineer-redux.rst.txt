@@ -40,6 +40,8 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: std::optional<SuicideBurn> suicide_burn(SpaceCenter::Vessel vessel)
 
       The suicide burn that stops the vessel at the terrain, or ``NULL`` if its orbit
@@ -52,6 +54,8 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: std::vector<Stage> stages(SpaceCenter::Vessel vessel)
 
       The stages of the vessel, lowest stage number first. Throws an exception if the
@@ -63,6 +67,7 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -99,6 +104,8 @@ Service
        * **delta_v** -- The delta-v, in :math:`\mathrm{m/s}`.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: std::optional<Rendezvous> rendezvous(SpaceCenter::Vessel vessel)
 

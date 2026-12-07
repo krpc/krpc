@@ -5409,6 +5409,11 @@ correspond to the coordinate axes of the <a class="reference internal" href="ves
 <span class="sig-name descname"><span class="pre">decouple</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="vessel.html#lua-SpaceCenter.Vessel" title="SpaceCenter.Vessel"><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">SpaceCenter.Vessel</span></code></a><a class="headerlink" href="#lua-SpaceCenter.Decoupler.decouple" title="Link to this definition">#</a></dt>
 <dd><p>Fires the decoupler. Returns the new vessel created when the decoupler fires.
 Throws an exception if the decoupler has already fired.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When called, the active vessel may change. It is therefore possible that,
@@ -5633,6 +5638,11 @@ docking port is not docked to anything.</p>
 <dd><p>Undocks the docking port and returns the new <a class="reference internal" href="vessel.html#lua-SpaceCenter.Vessel" title="SpaceCenter.Vessel"><code class="xref lua lua-class docutils literal notranslate"><span class="pre">SpaceCenter.Vessel</span></code></a> that is created.
 This method can be called for either docking port in a docked pair.
 Throws an exception if the docking port is not docked to anything.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When called, the active vessel may change. It is therefore possible that,

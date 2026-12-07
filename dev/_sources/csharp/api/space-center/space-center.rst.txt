@@ -42,6 +42,8 @@ Service
 
       :Game Scenes: All
 
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
    .. property:: System.Collections.Generic.IList<Vessel> Vessels { get; }
 
       A list of all the vessels in the game.
@@ -112,6 +114,7 @@ Service
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -138,6 +141,7 @@ Service
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -156,6 +160,7 @@ Service
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -193,6 +198,8 @@ Service
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: void Quicksave()
 
       Save a quicksave.
@@ -212,6 +219,7 @@ Service
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -244,6 +252,8 @@ Service
 
 
       :Game Scenes: All
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: void TransferCrew(CrewMember crewMember, Part targetPart)
 
@@ -392,6 +402,7 @@ Service
 
       :Game Scenes: Space Center, Flight, Tracking Station
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

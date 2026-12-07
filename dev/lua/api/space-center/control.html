@@ -2515,6 +2515,9 @@ the in-game UI.</p>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>A list of vessel objects that are jettisoned from the active vessel.</p>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -2647,6 +2650,11 @@ vessel is not a kerbal on EVA.</p>
 <dd><p>Climb into the part whose hatch the kerbal is standing at, ending the EVA. The
 kerbal takes a seat in that part and its own vessel ceases to exist. If the
 kerbal was the active vessel, the game switches to the vessel it boarded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>A kerbal can only board through a hatch it is already at, which
@@ -2689,6 +2697,11 @@ within reach, or if the kerbal is doing something it cannot grab a ladder from.<
 <span class="sig-name descname"><span class="pre">release_ladder</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#lua-SpaceCenter.Control.release_ladder" title="Link to this definition">#</a></dt>
 <dd><p>Let go of the ladder the kerbal is holding, as pressing the jump key in-game
 does. Does nothing if it is not holding one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Throws an exception if the vessel is not a kerbal on EVA.</p>

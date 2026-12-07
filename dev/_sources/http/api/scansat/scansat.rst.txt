@@ -169,6 +169,7 @@ This service provides the scan data, scanners and maps of
    :reqjson StdLib.ImageFormat format: The format of the image. Optional, defaults to ``"png"``.
    :reqjson int32 quality: The quality of a JPEG image, from 1 to 100. Optional, defaults to ``75``.
    :resjson bytes value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

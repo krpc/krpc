@@ -47,6 +47,7 @@ Service
       The currently active vessel.
 
    
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
    .. function:: std::vector<Vessel> vessels()
 
@@ -120,6 +121,7 @@ Service
        * **flag_url** -- If not ``NULL``, the asset URL of the mission flag to use for the launch.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -145,6 +147,7 @@ Service
        * **recover** -- If true and there is a vessel on the launch pad, recover it before launching.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -162,6 +165,7 @@ Service
        * **recover** -- If true and there is a vessel on the runway, recover it before launching.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -198,6 +202,7 @@ Service
        * **name** -- Name of the save.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: void quicksave()
 
@@ -216,6 +221,7 @@ Service
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -247,6 +253,7 @@ Service
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: void transfer_crew(CrewMember crew_member, Part target_part)
 
@@ -399,6 +406,7 @@ Service
 
       :Game Scenes: Space Center, Flight, Tracking Station
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

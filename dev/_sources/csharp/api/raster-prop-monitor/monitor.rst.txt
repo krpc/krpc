@@ -68,6 +68,8 @@ Monitor
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. property:: System.Collections.Generic.IList<string> PageButtons { get; }
 
       The names of the prop's buttons that select the monitor's pages, e.g.
@@ -86,6 +88,8 @@ Monitor
        * **name** -- The name of the button, from :prop:`Monitor.PageButtons`.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: void CaptureButton(string name, string page)
 

@@ -53,6 +53,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    The currently active vessel.
 
    
+   :Multi-Tick: Setting it may take more than one game update to complete.
 
 
 
@@ -157,6 +158,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
     * **flagUrl** -- If not ``nullptr``, the asset URL of the mission flag to use for the launch.
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -185,6 +187,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
     * **recover** -- If true and there is a vessel on the launch pad, recover it before launching.
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -205,6 +208,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
     * **recover** -- If true and there is a vessel on the runway, recover it before launching.
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -251,6 +255,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
     * **name** -- Name of the save.
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -275,6 +280,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -315,6 +321,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -516,6 +523,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    :Game Scenes: Space Center, Flight, Tracking Station
 
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 

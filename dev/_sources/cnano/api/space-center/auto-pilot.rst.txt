@@ -349,6 +349,8 @@ AutoPilot
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_SpaceCenter_AutoPilot_StoppingAngleThreshold(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_AutoPilot_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_AutoPilot_set_StoppingAngleThreshold(krpc_connection_t connection, krpc_SpaceCenter_AutoPilot_t instance, float value)
 

@@ -63,6 +63,8 @@ Monitor
 
       :param id: The button's index in :attr:`RasterPropMonitor.Monitor.buttons`.
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: page_buttons: List
 
       The names of the prop's buttons that select the monitor's pages, e.g.
@@ -77,6 +79,8 @@ Monitor
       Throws an exception if the button does not select the monitor's pages.
 
       :param name: The name of the button, from :attr:`RasterPropMonitor.Monitor.page_buttons`.
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: capture_button(name: string, page: string)
 

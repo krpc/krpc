@@ -287,12 +287,15 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: float delta_v()
 
       Total delta-v for the vessel in the current situation, in :math:`\mathrm{m/s}`.
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Requires the stock delta-v display to be ready. Units are meters per second.
 
@@ -302,17 +305,23 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: float sea_level_delta_v()
 
       Total sea-level delta-v for the vessel, in :math:`\mathrm{m/s}`.
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: float burn_time()
 
       Total burn time for the vessel, in seconds.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: Parts parts()
 
@@ -1163,6 +1172,7 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

@@ -358,6 +358,8 @@ AutoPilot
       :param float timeout: Maximum time to wait in seconds. If not specified, waits indefinitely.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: stopping_angle_threshold
 
       The threshold, in degrees, below which the pointing error must fall for

@@ -45,6 +45,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`Camera <http-SpaceCenter.Camera>` object.
 
    :reqjson SpaceCenter.CameraMode value: The new value.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

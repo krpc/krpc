@@ -490,6 +490,8 @@ Control
 
       :returns: A list of vessel objects that are jettisoned from the active vessel.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          When called, the active vessel may change. It is therefore possible that,
@@ -576,6 +578,8 @@ Control
       kerbal was the active vessel, the game switches to the vessel it boarded.
 
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          A kerbal can only board through a hatch it is already at, which
@@ -610,6 +614,8 @@ Control
       Let go of the ladder the kerbal is holding, as pressing the jump key in-game
       does. Does nothing if it is not holding one.
 
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

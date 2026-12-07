@@ -71,6 +71,8 @@ Monitor
       :param int id: The button's index in :meth:`Monitor.getButtons()`.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: java.util.List<String> getPageButtons()
 
 
@@ -87,6 +89,8 @@ Monitor
 
       :param String name: The name of the button, from :meth:`Monitor.getPageButtons()`.
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: void captureButton(String name, String page)
 

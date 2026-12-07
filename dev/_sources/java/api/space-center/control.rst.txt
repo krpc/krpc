@@ -590,6 +590,7 @@ Control
       :returns: A list of vessel objects that are jettisoned from the active vessel.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -692,6 +693,7 @@ Control
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -732,6 +734,7 @@ Control
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

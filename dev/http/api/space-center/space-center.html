@@ -1889,6 +1889,9 @@ or <code class="docutils literal notranslate"><span class="pre">&quot;MakingHist
 <li><p><strong>value</strong> (<em>SpaceCenter.Vessel?</em>) – The new value.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2064,6 +2067,9 @@ or the craft has too few seats for the requested crew.</p></li>
 <li><p><strong>flag_url</strong> (<em>string</em>) – If not <code class="docutils literal notranslate"><span class="pre">null</span></code>, the asset URL of the mission flag to use for the launch. Optional, defaults to <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2084,6 +2090,9 @@ Throws an exception if any of the games pre-flight checks fail.</p>
 <li><p><strong>recover</strong> (<em>bool</em>) – If true and there is a vessel on the launch pad, recover it before launching. Optional, defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2103,6 +2112,9 @@ Throws an exception if any of the games pre-flight checks fail.</p>
 <li><p><strong>name</strong> (<em>string</em>) – Name of the vessel to launch.</p></li>
 <li><p><strong>recover</strong> (<em>bool</em>) – If true and there is a vessel on the runway, recover it before launching. Optional, defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2147,6 +2159,9 @@ current save game.</p>
 <li><p><strong>name</strong> (<em>string</em>) – Name of the save.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2168,6 +2183,11 @@ current save game.</p>
 <p class="admonition-title">Note</p>
 <p>This is the same as calling <a class="reference internal" href="#post--space-center-load" title="POST /space-center/load"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/space-center/load</span></code></a> with the name “quicksave”.</p>
 </div>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="http get">
@@ -2207,6 +2227,11 @@ game only when this is true.</p>
 <dt class="sig sig-object http" id="post--space-center-revert-to-launch">
 <span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/space-center/revert-to-launch</span></span><a class="headerlink" href="#post--space-center-revert-to-launch" title="Link to this definition">#</a></dt>
 <dd><p>Revert the current flight to launch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="http post">
@@ -2518,6 +2543,9 @@ Throws an exception if the game scene changes during the time warp.</p>
 <li><p><strong>max_rails_rate</strong> (<em>float</em>) – The maximum warp rate in regular “on-rails” time warp. Optional, defaults to <code class="docutils literal notranslate"><span class="pre">100000.0</span></code>.</p></li>
 <li><p><strong>max_physics_rate</strong> (<em>float</em>) – The maximum warp rate in physical time warp. Optional, defaults to <code class="docutils literal notranslate"><span class="pre">2.0</span></code>.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 </dd></dl>

@@ -2186,6 +2186,11 @@ calculation, and waits only when the game has calculated none.</p>
 <span class="sig-name descname"><span class="pre">recalculate_delta_v</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#lua-SpaceCenter.Vessel.recalculate_delta_v" title="Link to this definition">#</a></dt>
 <dd><p>Recalculates the vessel’s delta-v figures, and waits until they are current.
 Throws an exception if the vessel is not the active vessel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="lua attribute">
@@ -2195,6 +2200,9 @@ Throws an exception if the vessel is not the active vessel.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Attribute<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2211,6 +2219,9 @@ Throws an exception if the vessel is not the active vessel.</p>
 <dt class="field-odd">Attribute<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Read-only, cannot be set</p>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2222,6 +2233,9 @@ Throws an exception if the vessel is not the active vessel.</p>
 <dt class="field-odd">Attribute<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Read-only, cannot be set</p>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2232,6 +2246,9 @@ Throws an exception if the vessel is not the active vessel.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Attribute<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -3393,6 +3410,11 @@ return the vessel it becomes. The game switches to that vessel, which can then b
 walked around and flown using its <a class="reference internal" href="#lua-SpaceCenter.Vessel.control" title="SpaceCenter.Vessel.control"><code class="xref lua lua-attr docutils literal notranslate"><span class="pre">SpaceCenter.Vessel.control</span></code></a>, and brought back
 in with <a class="reference internal" href="control.html#lua-SpaceCenter.Control.board" title="SpaceCenter.Control.board"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">SpaceCenter.Control:board()</span></code></a>. The kerbal climbs out onto the ladder by the
 hatch, if there is one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Throws an exception if EVA is disabled for the game, if the crew member is not in

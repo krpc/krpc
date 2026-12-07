@@ -296,6 +296,8 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: float getDeltaV()
 
 
@@ -303,6 +305,7 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Requires the stock delta-v display to be ready. Units are meters per second.
 
@@ -313,6 +316,8 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: float getSeaLevelDeltaV()
 
 
@@ -320,12 +325,16 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: float getBurnTime()
 
 
       Total burn time for the vessel, in seconds.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: Parts getParts()
 
@@ -1198,6 +1207,7 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

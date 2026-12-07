@@ -317,6 +317,8 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: delta_v
 
       Total delta-v for the vessel in the current situation, in :math:`\mathrm{m/s}`.
@@ -325,6 +327,7 @@ Vessel
       :rtype: float
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Requires the stock delta-v display to be ready. Units are meters per second.
 
@@ -336,6 +339,8 @@ Vessel
       :rtype: float
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: sea_level_delta_v
 
       Total sea-level delta-v for the vessel, in :math:`\mathrm{m/s}`.
@@ -344,6 +349,8 @@ Vessel
       :rtype: float
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: burn_time
 
       Total burn time for the vessel, in seconds.
@@ -351,6 +358,8 @@ Vessel
       :Attribute: Read-only, cannot be set
       :rtype: float
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: parts
 
@@ -1281,6 +1290,7 @@ Vessel
       :rtype: :class:`Vessel`
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

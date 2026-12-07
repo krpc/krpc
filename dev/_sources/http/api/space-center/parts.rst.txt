@@ -4264,6 +4264,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`Decoupler <http-SpaceCenter.Decoupler>` object.
 
    :resjson SpaceCenter.Vessel value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -4530,6 +4531,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`DockingPort <http-SpaceCenter.DockingPort>` object.
 
    :resjson SpaceCenter.Vessel value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

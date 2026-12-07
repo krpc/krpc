@@ -2794,6 +2794,7 @@ Decoupler
       :rtype: :class:`Vessel`
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -2982,6 +2983,7 @@ Docking Port
       :rtype: :class:`Vessel`
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

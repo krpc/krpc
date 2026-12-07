@@ -55,6 +55,7 @@ Service
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -88,6 +89,7 @@ Service
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

@@ -40,6 +40,7 @@ This service provides the flight readouts of
    :rtype: :class:`Impact` or None
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -54,6 +55,7 @@ This service provides the flight readouts of
    :rtype: :class:`SuicideBurn` or None
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -67,6 +69,7 @@ This service provides the flight readouts of
    :rtype: list(:class:`Stage`)
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -106,6 +109,7 @@ This service provides the flight readouts of
    :rtype: :class:`BurnTime` or None
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

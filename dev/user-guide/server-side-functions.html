@@ -1168,7 +1168,8 @@ counts physics ticks, 50 per second of game time outside time warp.</p>
 <p>The other clients build the waits with the <a class="reference internal" href="#server-side-functions-api"><span class="std std-ref">expression API</span></a>,
 through <a class="reference internal" href="../python/api/krpc/expressions.html#KRPC.Expression.wait_until" title="KRPC.Expression.wait_until"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.wait_until()</span></code></a> and <a class="reference internal" href="../python/api/krpc/expressions.html#KRPC.Expression.wait_ticks" title="KRPC.Expression.wait_ticks"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.wait_ticks()</span></code></a>.</p>
 <p>Some procedures also run over several ticks, such as <code class="docutils literal notranslate"><span class="pre">SpaceCenter.WarpTo</span></code>,
-<code class="docutils literal notranslate"><span class="pre">SpaceCenter.LaunchVessel</span></code> and the delta-v of a stage. A function waits for each one it calls.
+<code class="docutils literal notranslate"><span class="pre">SpaceCenter.LaunchVessel</span></code> and the delta-v of a stage. The API reference marks each one as
+Multi-Tick. A function waits for each one it calls.
 Its locals keep their values across a wait, so a value read before the wait can be stale after
 it.</p>
 <p>An event or stream runs its function again once a run ends, and keeps its last value during a

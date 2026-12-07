@@ -38,6 +38,7 @@ This service provides the flight readouts of
 
    :reqjson SpaceCenter.Vessel vessel: The active vessel.
    :resjson KerbalEngineerRedux.Impact? value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -52,6 +53,7 @@ This service provides the flight readouts of
 
    :reqjson SpaceCenter.Vessel vessel: The active vessel.
    :resjson KerbalEngineerRedux.SuicideBurn? value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -70,6 +72,7 @@ This service provides the flight readouts of
 
    :reqjson SpaceCenter.Vessel vessel: The active vessel.
    :resjson list<KerbalEngineerRedux.Stage> value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -104,6 +107,7 @@ This service provides the flight readouts of
    :reqjson SpaceCenter.Vessel vessel: The active vessel.
    :reqjson double delta_v: The delta-v, in :math:`\mathrm{m/s}`.
    :resjson KerbalEngineerRedux.BurnTime? value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

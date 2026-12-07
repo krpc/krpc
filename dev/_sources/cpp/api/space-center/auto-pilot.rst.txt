@@ -345,6 +345,8 @@ AutoPilot
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: float stopping_angle_threshold()
    .. function:: void set_stopping_angle_threshold(float value)
 

@@ -115,6 +115,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`Monitor <http-RasterPropMonitor.Monitor>` object.
 
    :reqjson int32 id: The button's index in :http:get:`/raster-prop-monitor/monitor/(id)/buttons`.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -143,6 +144,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`Monitor <http-RasterPropMonitor.Monitor>` object.
 
    :reqjson string name: The name of the button, from :http:get:`/raster-prop-monitor/monitor/(id)/page-buttons`.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

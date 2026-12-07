@@ -38,6 +38,7 @@ This service provides the flight readouts of
 
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -54,6 +55,7 @@ This service provides the flight readouts of
 
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -69,6 +71,7 @@ This service provides the flight readouts of
 
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -112,6 +115,7 @@ This service provides the flight readouts of
 
    :Game Scenes: Flight
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

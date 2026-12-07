@@ -126,6 +126,8 @@ Service
       :param int quality: The quality of a JPEG image, from 1 to 100.
       :Game Scenes: Space Center, Flight, Tracking Station
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: Scanner scanner(SpaceCenter.Part part)
 
       The scanner on a part.

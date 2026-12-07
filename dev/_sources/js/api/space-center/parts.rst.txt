@@ -2863,6 +2863,7 @@ Decoupler
       :rtype: :class:`SpaceCenter.Vessel`
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -3052,6 +3053,7 @@ Docking Port
       :rtype: :class:`SpaceCenter.Vessel`
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

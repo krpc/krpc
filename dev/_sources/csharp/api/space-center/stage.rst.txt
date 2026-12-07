@@ -56,6 +56,7 @@ Stage
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Delta-v is only defined for **activation** stages (``decouple`` is ``false``).
                 Calling this on a decouple stage raises an error.
@@ -66,11 +67,15 @@ Stage
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. property:: float SeaLevelDeltaV { get; }
 
       Sea-level delta-v for this stage, in :math:`\mathrm{m/s}`.
 
       :Game Scenes: All
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float Thrust { get; }
 
@@ -78,11 +83,15 @@ Stage
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. property:: float VacuumThrust { get; }
 
       Vacuum thrust, in newtons.
 
       :Game Scenes: All
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float SeaLevelThrust { get; }
 
@@ -90,11 +99,15 @@ Stage
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. property:: float TWR { get; }
 
       Thrust-to-weight ratio in the current situation.
 
       :Game Scenes: All
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float VacuumTWR { get; }
 
@@ -102,11 +115,15 @@ Stage
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. property:: float SeaLevelTWR { get; }
 
       Sea-level thrust-to-weight ratio.
 
       :Game Scenes: All
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float SpecificImpulse { get; }
 
@@ -114,11 +131,15 @@ Stage
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. property:: float VacuumSpecificImpulse { get; }
 
       Vacuum specific impulse, in seconds.
 
       :Game Scenes: All
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float SeaLevelSpecificImpulse { get; }
 
@@ -126,11 +147,15 @@ Stage
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. property:: float BurnTime { get; }
 
       Burn time for this stage, in seconds.
 
       :Game Scenes: All
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float StartMass { get; }
 
@@ -138,11 +163,15 @@ Stage
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. property:: float EndMass { get; }
 
       The mass of the vessel when the stage burns out, in :math:`\mathrm{kg}`.
 
       :Game Scenes: All
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float DryMass { get; }
 
@@ -150,6 +179,7 @@ Stage
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -161,6 +191,7 @@ Stage
 
       :Game Scenes: All
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

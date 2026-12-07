@@ -1833,6 +1833,9 @@ scenario to fly or a script to test, without flying there first.</p>
 <li><p><strong>altitude</strong> – Altitude of the orbit, in meters above sea level.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1859,6 +1862,9 @@ the same units and conventions as <a class="reference internal" href="../space-c
 <li><p><strong>epoch</strong> – Universal time of the epoch, in seconds.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1880,6 +1886,9 @@ and wait for it to come to rest.</p>
 <li><p><strong>longitude</strong> – Longitude in degrees.</p></li>
 <li><p><strong>altitude</strong> – Height above the terrain to settle at, in meters. Defaults to 0, resting on the surface. Defaults to <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1905,6 +1914,9 @@ without flying the craft up from the runway.</p>
 <li><p><strong>angle_of_attack</strong> – Angle of attack in degrees: how far the airspeed vector sits below the nose, in the pitch plane. 0 (the default) puts the airspeed along the nose; a positive value gives a nose-up attitude relative to the flight path, so the flight-path angle is <em>pitch</em> minus this. Defaults to <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1925,6 +1937,9 @@ alongside another vessel, pass a position in that vessel’s reference frame.</p
 <li><p><strong>position</strong> – Position of the vessel’s center of mass, in meters.</p></li>
 <li><p><strong>reference_frame</strong> – Reference frame the position is in. Defaults to the reference frame of the body being orbited.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -1947,6 +1962,9 @@ in orbit and in the atmosphere alike.</p>
 <li><p><strong>velocity</strong> – Velocity in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p></li>
 <li><p><strong>reference_frame</strong> – Reference frame the velocity is in. Defaults to the reference frame of the body being orbited, which rotates with it, so a zero velocity leaves the vessel at rest relative to the ground.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">

@@ -66,6 +66,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :Property: Can be read or written
    :rtype: :class:`SpaceCenter.Vessel` or ``null``
    
+   :Multi-Tick: Setting it may take more than one game update to complete.
 
 
 
@@ -183,6 +184,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param flagUrl: If not ``null``, the asset URL of the mission flag to use for the launch. Defaults to ``""``.
    :type flagUrl: ``string``
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -210,6 +212,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param recover: If true and there is a vessel on the launch pad, recover it before launching. Defaults to ``true``.
    :type recover: ``boolean``
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -229,6 +232,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param recover: If true and there is a vessel on the runway, recover it before launching. Defaults to ``true``.
    :type recover: ``boolean``
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -273,6 +277,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param name: Name of the save.
    :type name: ``string``
    
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -295,6 +300,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    Load a quicksave.
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -336,6 +342,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    Revert the current flight to launch.
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -557,6 +564,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :type maxPhysicsRate: ``number``
    :Game Scenes: Space Center, Flight, Tracking Station
 
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 

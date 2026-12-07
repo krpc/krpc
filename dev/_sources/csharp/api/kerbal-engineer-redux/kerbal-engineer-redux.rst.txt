@@ -35,6 +35,8 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: SuicideBurn? SuicideBurn(SpaceCenter.Vessel vessel)
 
       The suicide burn that stops the vessel at the terrain, or ``null`` if its orbit
@@ -47,6 +49,8 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: System.Collections.Generic.IList<Stage> Stages(SpaceCenter.Vessel vessel)
 
       The stages of the vessel, lowest stage number first. Throws an exception if the
@@ -58,6 +62,7 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -94,6 +99,8 @@ Service
        * **deltaV** -- The delta-v, in :math:`\mathrm{m/s}`.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: Rendezvous? Rendezvous(SpaceCenter.Vessel vessel)
 

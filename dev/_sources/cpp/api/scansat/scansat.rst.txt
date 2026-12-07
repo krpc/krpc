@@ -153,6 +153,8 @@ Service
 
       :Game Scenes: Space Center, Flight, Tracking Station
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: Scanner scanner(SpaceCenter::Part part)
 
       The scanner on a part.

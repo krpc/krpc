@@ -1854,6 +1854,11 @@ structures and exceptions.</p>
 <dd><p>Hold the game on its current physics tick until <a class="reference internal" href="#lua-KRPC.release_tick" title="KRPC.release_tick"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">KRPC.release_tick()</span></code></a> is called
 or the hold times out. Every call made in between is executed before the game
 advances, so a read, compute and write all happen in the state of one tick.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The game renders no frame, takes no input and runs no physics while the tick is
@@ -1882,6 +1887,11 @@ nothing when no tick is held, which is the case once a hold has timed out.</p>
 <dd><p>Let the game move on from the tick being held and hold the one after it, so that a
 program acts on consecutive physics ticks. Holds the soonest tick it can if no tick
 is currently being held.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>A release and a hold made as two separate calls let the game advance between them.

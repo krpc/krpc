@@ -636,6 +636,7 @@ Control
       :rtype: ``Array`` of :class:`SpaceCenter.Vessel`
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -753,6 +754,7 @@ Control
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -794,6 +796,7 @@ Control
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

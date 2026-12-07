@@ -34,6 +34,7 @@ options.
 
    :reqjson SpaceCenter.CelestialBody body: Body to orbit.
    :reqjson double altitude: Altitude of the orbit, in meters above sea level.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -58,6 +59,7 @@ options.
    :reqjson double argument_of_periapsis: Argument of periapsis, in radians.
    :reqjson double mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
    :reqjson double epoch: Universal time of the epoch, in seconds.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -73,6 +75,7 @@ options.
    :reqjson double latitude: Latitude in degrees.
    :reqjson double longitude: Longitude in degrees.
    :reqjson double altitude: Height above the terrain to settle at, in meters. Defaults to 0, resting on the surface. Optional, defaults to ``0.0``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -101,6 +104,7 @@ options.
    :reqjson double pitch: Pitch above the horizon, in degrees. Defaults to 0 (level). Optional, defaults to ``0.0``.
    :reqjson double roll: Roll, in degrees. Defaults to 0 (wings level). Optional, defaults to ``0.0``.
    :reqjson double angle_of_attack: Angle of attack in degrees: how far the airspeed vector sits below the nose, in the pitch plane. 0 (the default) puts the airspeed along the nose; a positive value gives a nose-up attitude relative to the flight path, so the flight-path angle is *pitch* minus this. Optional, defaults to ``0.0``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -120,6 +124,7 @@ options.
 
    :reqjson tuple<double, double, double> position: Position of the vessel's center of mass, in meters.
    :reqjson SpaceCenter.ReferenceFrame? reference_frame: Reference frame the position is in. Defaults to the reference frame of the body being orbited. Optional, defaults to ``null``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -140,6 +145,7 @@ options.
 
    :reqjson tuple<double, double, double> velocity: Velocity in :math:`\mathrm{m/s}`.
    :reqjson SpaceCenter.ReferenceFrame? reference_frame: Reference frame the velocity is in. Defaults to the reference frame of the body being orbited, which rotates with it, so a zero velocity leaves the vessel at rest relative to the ground. Optional, defaults to ``null``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

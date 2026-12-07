@@ -352,6 +352,8 @@ AutoPilot
       :param double timeout: Maximum time to wait in seconds. If not specified, waits indefinitely.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: float getStoppingAngleThreshold()
 
    .. method:: void setStoppingAngleThreshold(float value)

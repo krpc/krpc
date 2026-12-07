@@ -75,6 +75,8 @@ Monitor
       :param int id: The button's index in :attr:`Monitor.buttons`.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: page_buttons
 
       The names of the prop's buttons that select the monitor's pages, e.g.
@@ -92,6 +94,8 @@ Monitor
 
       :param str name: The name of the button, from :attr:`Monitor.page_buttons`.
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: capture_button(name, page)
 

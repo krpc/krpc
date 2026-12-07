@@ -490,6 +490,7 @@ object takes the identifier as ``(id)``.
 
    :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -503,6 +504,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 .. note:: Requires the stock delta-v display to be ready. Units are meters per second.
 
@@ -517,6 +519,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -529,6 +532,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -541,6 +545,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1785,6 +1790,7 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`CrewMember <http-SpaceCenter.CrewMember>` object.
 
    :resjson SpaceCenter.Vessel value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
