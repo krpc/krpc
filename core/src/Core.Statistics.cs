@@ -155,7 +155,7 @@ namespace KRPC
 
         /// <summary>
         /// Number of calls left for the next update, because the update ran out of time or
-        /// the call yielded.
+        /// the call takes several ticks.
         /// </summary>
         public uint DeferredCalls { get; private set; }
 

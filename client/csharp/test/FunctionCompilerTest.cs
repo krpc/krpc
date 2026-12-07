@@ -1383,13 +1383,13 @@ namespace KRPC.Client.Test
         }
 
         [Test]
-        public void TestCallingAProcedureThatPauses ()
+        public void TestCallingAnOperation ()
         {
-            // The server reports the pause as KRPC.InvalidOperationException
+            // The server refuses the function when it is built
             var testService = Connection.TestService ();
-            var exn = Assert.Throws<InvalidOperationException> (
+            var exn = Assert.Throws<CompilationException> (
                 () => Connection.Run (() => testService.BlockingProcedure (3, 0)));
-            StringAssert.Contains ("paused execution", exn.Message);
+            StringAssert.Contains ("is an operation", exn.Message);
         }
 
         [Test]

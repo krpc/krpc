@@ -331,15 +331,26 @@ namespace KRPC.Test.Service
         }
 
         [KRPCProcedure]
-        public static void BlockingProcedureNoReturn (int n)
+        public static Operation BlockingProcedureNoReturn (int n)
         {
-            Service.BlockingProcedureNoReturn (n);
+            return Service.BlockingProcedureNoReturn (n);
         }
 
         [KRPCProcedure]
-        public static int BlockingProcedureReturns (int n, int sum = 0)
+        public static Operation<int> BlockingProcedureReturns (int n, int sum = 0)
         {
             return Service.BlockingProcedureReturns (n, sum);
+        }
+
+        [KRPCProperty]
+        public static Operation<string> OperationProperty {
+            get { return Service.OperationProperty; }
+        }
+
+        [KRPCPropertySetter (nameof (OperationProperty))]
+        public static Operation SetOperationProperty (string text)
+        {
+            return Service.SetOperationProperty (text);
         }
 
         [KRPCProcedure]

@@ -53,16 +53,10 @@ namespace KRPC.Benchmarks
 
         static ProcedureResult Execute (ProcedureSignature procedure, ProcedureCall call)
         {
-            try {
-                // ExecuteCall decodes the arguments into buffers it holds statically, but reads
-                // them back out before invoking the procedure, so a benchmark call running inside
-                // the server's own call to this procedure does not disturb it.
-                return Services.Instance.ExecuteCall (procedure, call);
-            } catch (YieldException) {
-                throw new ArgumentException (
-                    "Procedure " + procedure.FullyQualifiedName +
-                    " yields, so it spans several updates and cannot be benchmarked in a loop");
-            }
+            // ExecuteCall decodes the arguments into buffers it holds statically, but reads
+            // them back out before invoking the procedure, so a benchmark call running inside
+            // the server's own call to this procedure does not disturb it.
+            return Services.Instance.ExecuteCall (procedure, call);
         }
     }
 }

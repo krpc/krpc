@@ -61,21 +61,21 @@ namespace KRPC.Test
         }
 
         [Test]
-        public void ACallThatYieldedBeforeAFailedResponseRunsInTheNextUpdate ()
+        public void ACallThatWaitedBeforeAFailedResponseRunsInTheNextUpdate ()
         {
             core.Configuration.TickHoldTimeout = 1000;
-            // The second hold follows a release in the same tick, so it yields to the next.
+            // The second hold follows a release in the same tick, so it waits for the next.
             // The failing call is ready with it, on the update's second pass
-            var yielding = Connect (ScriptedClient.Batched (
+            var waiting = Connect (ScriptedClient.Batched (
                 0, 0, new [] { "HoldTick" }, new [] { "ReleaseTick", "HoldTick" }));
             var failing = Connect (new ScriptedClient (1, 0, "GetClientName"));
             failing.WriteFailures = 1;
             Assert.Throws<InvalidOperationException> (core.Update);
-            Assert.AreEqual (1, yielding.Written.Count);
+            Assert.AreEqual (1, waiting.Written.Count);
             core.Update ();
             core.Update ();
-            Assert.AreEqual (2, yielding.Written.Count);
-            Assert.IsFalse (yielding.Written [1].HasError);
+            Assert.AreEqual (2, waiting.Written.Count);
+            Assert.IsFalse (waiting.Written [1].HasError);
         }
 
         [Test]

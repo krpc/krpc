@@ -767,24 +767,31 @@ namespace KRPC.SpaceCenter.Services
         /// Throws an exception if staging is locked.
         /// </remarks>
         [KRPCMethod]
-        public IList<Vessel> ActivateNextStage ()
+        public Operation<IList<Vessel>> ActivateNextStage ()
+        {
+            CheckCanStage ();
+            return Operation.Of<IList<Vessel>> (Stage ());
+        }
+
+        void CheckCanStage ()
         {
             CheckActiveVessel ();
             if (StageLock)
                 throw new InvalidOperationException("Staging is locked");
-            if (!StageManager.CanSeparate)
-                throw new YieldException<Func<IList<Vessel>>> (ActivateNextStage);
-            var preVessels = FlightGlobals.Vessels.ToArray ();
-            StageManager.ActivateNextStage ();
-            return PostActivateStage (preVessels);
         }
 
-        IList<Vessel> PostActivateStage (global::Vessel[] preVessels)
+        IEnumerable<Step> Stage ()
         {
-            if (!StageManager.CanSeparate)
-                throw new YieldException<Func<IList<Vessel>>> (() => PostActivateStage(preVessels));
-            var postVessels = FlightGlobals.Vessels;
-            return postVessels.Except (preVessels).Select (vessel => new Vessel (vessel)).ToList ();
+            if (!StageManager.CanSeparate) {
+                yield return Step.Until (() => StageManager.CanSeparate);
+                // The vessel or the lock may have changed while we waited
+                CheckCanStage ();
+            }
+            var preVessels = FlightGlobals.Vessels.ToArray ();
+            StageManager.ActivateNextStage ();
+            yield return Step.Until (() => StageManager.CanSeparate);
+            yield return Step.Return (
+                FlightGlobals.Vessels.Except (preVessels).Select (vessel => new Vessel (vessel)).ToList ());
         }
 
         /// <summary>
@@ -1043,27 +1050,25 @@ namespace KRPC.SpaceCenter.Services
         /// Throws an exception if the vessel is not a kerbal on EVA.
         /// </remarks>
         [KRPCMethod]
-        public void ReleaseLadder ()
+        public Operation ReleaseLadder ()
         {
-            var eva = CheckEVA ();
-            if (!eva.OnALadder)
-                return;
-            ReleaseLadderWhenAble (eva, 0);
+            return Operation.Of (ReleaseLadderWhenAble (CheckEVA ()));
         }
 
-        static void ReleaseLadderWhenAble (KerbalEVA eva, int tick)
+        static IEnumerable<Step> ReleaseLadderWhenAble (KerbalEVA eva)
         {
-            if (eva == null || eva.vessel == null || !eva.OnALadder)
-                return;
             // A kerbal that has just taken hold of a ladder is still swinging onto it, and
             // cannot let go again until it is on, so wait for it
-            if (!eva.fsm.Started || !eva.fsm.CurrentState.IsValid (eva.On_ladderLetGo)) {
-                if (tick > 200)
-                    throw new InvalidOperationException (
-                        "The kerbal cannot let go of the ladder from what it is currently doing");
-                throw new YieldException<Action> (() => ReleaseLadderWhenAble (eva, tick + 1));
-            }
-            eva.fsm.RunEvent (eva.On_ladderLetGo);
+            yield return Step.Until (
+                () => !OnALadder (eva) || (eva.fsm.Started && eva.fsm.CurrentState.IsValid (eva.On_ladderLetGo)),
+                200, "The kerbal cannot let go of the ladder from what it is currently doing");
+            if (OnALadder (eva))
+                eva.fsm.RunEvent (eva.On_ladderLetGo);
+        }
+
+        static bool OnALadder (KerbalEVA eva)
+        {
+            return eva != null && eva.vessel != null && eva.OnALadder;
         }
 
         /// <summary>
@@ -1080,7 +1085,7 @@ namespace KRPC.SpaceCenter.Services
         /// with it in that case.
         /// </remarks>
         [KRPCMethod]
-        public void Board ()
+        public Operation Board ()
         {
             var eva = CheckEVA ();
             if (!HighLogic.CurrentGame.Parameters.Flight.CanBoard)
@@ -1097,7 +1102,13 @@ namespace KRPC.SpaceCenter.Services
                     "Transfer or discard the data before boarding.");
             var crewMember = eva.vessel.GetVesselCrew () [0];
             eva.BoardPart (part);
-            throw new YieldException<Action> (() => WaitForBoard (crewMember, part, 0));
+            // The kerbal is aboard once it appears in the part's crew; a vessel switch
+            // cannot signal it, as the game only switches when the kerbal was the active
+            // vessel. Waiting for the part's vessel to also be unpacked hands control
+            // back only once that vessel can be flown.
+            return Operation.Of (Step.Next, Step.Until (
+                () => part != null && part.protoModuleCrew.Contains (crewMember) && !part.vessel.packed,
+                200, "The kerbal failed to board the vessel"));
         }
 
         static bool CarryingScienceData (global::Vessel vessel)
@@ -1109,19 +1120,6 @@ namespace KRPC.SpaceCenter.Services
                         return true;
                 }
             return false;
-        }
-
-        static void WaitForBoard (ProtoCrewMember crewMember, global::Part part, int tick)
-        {
-            // The kerbal is aboard once it appears in the part's crew; a vessel switch
-            // cannot signal it, as the game only switches when the kerbal was the active
-            // vessel. Waiting for the part's vessel to also be unpacked hands control
-            // back only once that vessel can be flown.
-            if (part != null && part.protoModuleCrew.Contains (crewMember) && !part.vessel.packed)
-                return;
-            if (tick > 200)
-                throw new InvalidOperationException ("The kerbal failed to board the vessel");
-            throw new YieldException<Action> (() => WaitForBoard (crewMember, part, tick + 1));
         }
 
         KerbalEVA CheckEVA ()

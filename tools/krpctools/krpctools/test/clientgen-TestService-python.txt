@@ -1578,7 +1578,7 @@ class TestService(metaclass=_DeclaredClass):
 
     def throw_custom_exception_after_yielding(self, yields: _builtins.int) -> _builtins.int:
         """
-        Throws a :class:`krpc.services.testservice.CustomException` after yielding the given number of times.
+        Throws a :class:`krpc.services.testservice.CustomException` after waiting the given number of updates.
         """
         raise _declaration("TestService", None)
 

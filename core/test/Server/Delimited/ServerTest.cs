@@ -270,7 +270,7 @@ namespace KRPC.Test.Server.Delimited
             var client = harness.Handshake ();
             harness.Send (MessageHarness.Disconnect (Reason.Closed));
             harness.Client.PeerClosed = true;
-            // The core does not poll a client whose call is yielding
+            // The core does not poll a client whose call is waiting
             harness.Server.Update ();
             Assert.IsFalse (client.Connected);
         }

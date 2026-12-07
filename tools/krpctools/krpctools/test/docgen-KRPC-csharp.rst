@@ -2579,7 +2579,7 @@
    .. property:: uint DeferredCalls { get; }
 
       The number of calls left for the next update, because the update ran out of time
-      or the call yielded.
+      or the call takes several ticks.
 
    .. property:: uint Streams { get; }
 

@@ -71,6 +71,36 @@ namespace KRPC.Test.Service
         }
 
         [Test]
+        public void PropertySetterMethod ()
+        {
+            var type = typeof(InvalidPropertySetters);
+            Assert.AreEqual (
+                type.GetMethod ("SetValid"), ValidationUtils.GetPropertySetter (type.GetProperty ("Valid")));
+        }
+
+        [Test]
+        public void PropertySetterOfAnOperationGetterTakesItsValue ()
+        {
+            var type = typeof(InvalidPropertySetters);
+            Assert.AreEqual (
+                type.GetMethod ("SetOperationGetter"),
+                ValidationUtils.GetPropertySetter (type.GetProperty ("OperationGetter")));
+        }
+
+        [TestCase ("OperationGetterWithASetAccessor", "has a getter that is an operation, and a set accessor")]
+        [TestCase ("WithBoth", "has a setter and a KRPCPropertySetter")]
+        [TestCase ("WithTwo", "has more than one KRPCPropertySetter")]
+        [TestCase ("WithAWrongType", "is not a setter")]
+        [TestCase ("ReturningNothing", "is not a setter")]
+        [TestCase ("WithAStaticSetter", "is not a setter")]
+        public void InvalidPropertySetter (string property, string message)
+        {
+            var exn = Assert.Throws<ServiceException> (
+                () => ValidationUtils.GetPropertySetter (typeof(InvalidPropertySetters).GetProperty (property)));
+            StringAssert.Contains (message, exn.Message);
+        }
+
+        [Test]
         public void ExtensionPropertyIdForTheOtherAccessor ()
         {
             var service = ServiceWithTestClass ();

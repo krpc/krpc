@@ -165,91 +165,91 @@ namespace KRPC.SpaceCenter.Services
         /// Delta-v for this stage in the current situation, in <unit>m/s</unit>.
         /// </summary>
         [KRPCProperty]
-        public float DeltaV => Figure (stage => stage.deltaVActual);
+        public Operation<float> DeltaV => Figure (stage => stage.deltaVActual);
 
         /// <summary>
         /// Vacuum delta-v for this stage, in <unit>m/s</unit>.
         /// </summary>
         [KRPCProperty]
-        public float VacuumDeltaV => Figure (stage => stage.deltaVinVac);
+        public Operation<float> VacuumDeltaV => Figure (stage => stage.deltaVinVac);
 
         /// <summary>
         /// Sea-level delta-v for this stage, in <unit>m/s</unit>.
         /// </summary>
         [KRPCProperty]
-        public float SeaLevelDeltaV => Figure (stage => stage.deltaVatASL);
+        public Operation<float> SeaLevelDeltaV => Figure (stage => stage.deltaVatASL);
 
         /// <summary>
         /// Thrust in the current situation, in newtons.
         /// </summary>
         [KRPCProperty]
-        public float Thrust => Figure (stage => stage.thrustActual * 1000f);
+        public Operation<float> Thrust => Figure (stage => stage.thrustActual * 1000f);
 
         /// <summary>
         /// Vacuum thrust, in newtons.
         /// </summary>
         [KRPCProperty]
-        public float VacuumThrust => Figure (stage => stage.thrustVac * 1000f);
+        public Operation<float> VacuumThrust => Figure (stage => stage.thrustVac * 1000f);
 
         /// <summary>
         /// Sea-level thrust, in newtons.
         /// </summary>
         [KRPCProperty]
-        public float SeaLevelThrust => Figure (stage => stage.thrustASL * 1000f);
+        public Operation<float> SeaLevelThrust => Figure (stage => stage.thrustASL * 1000f);
 
         /// <summary>
         /// Thrust-to-weight ratio in the current situation.
         /// </summary>
         [KRPCProperty]
-        public float TWR => Figure (stage => stage.TWRActual);
+        public Operation<float> TWR => Figure (stage => stage.TWRActual);
 
         /// <summary>
         /// Vacuum thrust-to-weight ratio.
         /// </summary>
         [KRPCProperty]
-        public float VacuumTWR => Figure (stage => stage.TWRVac);
+        public Operation<float> VacuumTWR => Figure (stage => stage.TWRVac);
 
         /// <summary>
         /// Sea-level thrust-to-weight ratio.
         /// </summary>
         [KRPCProperty]
-        public float SeaLevelTWR => Figure (stage => stage.TWRASL);
+        public Operation<float> SeaLevelTWR => Figure (stage => stage.TWRASL);
 
         /// <summary>
         /// Specific impulse in the current situation, in seconds.
         /// </summary>
         [KRPCProperty]
-        public float SpecificImpulse => Figure (stage => (float)stage.ispActual);
+        public Operation<float> SpecificImpulse => Figure (stage => (float)stage.ispActual);
 
         /// <summary>
         /// Vacuum specific impulse, in seconds.
         /// </summary>
         [KRPCProperty]
-        public float VacuumSpecificImpulse => Figure (stage => (float)stage.ispVac);
+        public Operation<float> VacuumSpecificImpulse => Figure (stage => (float)stage.ispVac);
 
         /// <summary>
         /// Sea-level specific impulse, in seconds.
         /// </summary>
         [KRPCProperty]
-        public float SeaLevelSpecificImpulse => Figure (stage => (float)stage.ispASL);
+        public Operation<float> SeaLevelSpecificImpulse => Figure (stage => (float)stage.ispASL);
 
         /// <summary>
         /// Burn time for this stage, in seconds.
         /// </summary>
         [KRPCProperty]
-        public float BurnTime => Figure (stage => (float)stage.stageBurnTime);
+        public Operation<float> BurnTime => Figure (stage => (float)stage.stageBurnTime);
 
         /// <summary>
         /// The mass of the vessel after the stage activates, in <unit>kg</unit>.
         /// </summary>
         [KRPCProperty]
-        public float StartMass => Figure (stage => stage.startMass * 1000f);
+        public Operation<float> StartMass => Figure (stage => stage.startMass * 1000f);
 
         /// <summary>
         /// The mass of the vessel when the stage burns out, in <unit>kg</unit>.
         /// </summary>
         [KRPCProperty]
-        public float EndMass => Figure (stage => stage.endMass * 1000f);
+        public Operation<float> EndMass => Figure (stage => stage.endMass * 1000f);
 
         /// <summary>
         /// The dry mass of the vessel after the stage activates, in <unit>kg</unit>.
@@ -258,7 +258,7 @@ namespace KRPC.SpaceCenter.Services
         /// Includes the parts of all later stages.
         /// </remarks>
         [KRPCProperty]
-        public float DryMass => Figure (stage => stage.dryMass * 1000f);
+        public Operation<float> DryMass => Figure (stage => stage.dryMass * 1000f);
 
         /// <summary>
         /// The fuel mass of the vessel when the stage activates, in <unit>kg</unit>.
@@ -268,14 +268,14 @@ namespace KRPC.SpaceCenter.Services
         /// decouples. The stage burns <see cref="StartMass" /> minus <see cref="EndMass" />.
         /// </remarks>
         [KRPCProperty]
-        public float FuelMass => Figure (stage => stage.fuelMass * 1000f);
+        public Operation<float> FuelMass => Figure (stage => stage.fuelMass * 1000f);
 
         /// <summary>
         /// Read a figure off the stage's entry in the stock delta-v simulation. In flight
         /// the game is asked for a run when the figures are out of date, and the read
-        /// yields until it has finished.
+        /// waits until it has finished.
         /// </summary>
-        T Figure<T> (Func<DeltaVStageInfo, T> read)
+        Operation<T> Figure<T> (Func<DeltaVStageInfo, T> read)
         {
             if (decoupleStage)
                 throw new InvalidOperationException (
@@ -286,7 +286,7 @@ namespace KRPC.SpaceCenter.Services
             if (ship == null || !ship.IsReady || !EditorDeltaV.Ready)
                 throw new InvalidOperationException (
                     "Delta-v has not been calculated for this vessel yet.");
-            return read (BurnStage (ship));
+            return Operation.Return (read (BurnStage (ship)));
         }
 
         /// <summary>

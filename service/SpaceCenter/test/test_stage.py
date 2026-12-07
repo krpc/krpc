@@ -213,6 +213,40 @@ class TestStageDeltaVJettisoned(TestCase):
         self.assertTrue(self.vessel.delta_v_ready)
 
 
+class TestStageDeltaVStream(TestCase):
+    """A stream of a delta-v figure waits through the calculations the game needs, then
+    makes the read again after each value, so it follows the figure as staging changes
+    it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.vessel = cls.launch("Staging")
+        # Added straight after the launch, while the game may hold no figures yet
+        cls.stream = cls.connect().add_stream(getattr, cls.vessel, "vacuum_delta_v")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.stream.remove()
+
+    def test_first_value(self):
+        self.assertGreater(self.stream(), 0)
+
+    def test_value_follows_staging(self):
+        self.set_circular_orbit("Kerbin", 250000)
+        self.vessel.control.throttle = 0
+        before = self.stream()
+        # The first few stages ignite engines without separating anything
+        for _ in range(6):
+            if self.vessel.control.activate_next_stage():
+                break
+            self.wait(1)
+        self.wait_until(
+            lambda: self.stream() != before, message="delta-v after staging"
+        )
+        self.wait_until(lambda: self.vessel.delta_v_ready, message="delta-v current")
+        self.assertAlmostEqual(self.vessel.vacuum_delta_v, self.stream(), delta=1)
+
+
 class TestStageDeltaVWithoutEngines(TestCase):
     """CrewlessCommandPod carries no engine. The game runs its simulation but leaves the
     ready flag down, and the zeros it computed are what there is to report."""

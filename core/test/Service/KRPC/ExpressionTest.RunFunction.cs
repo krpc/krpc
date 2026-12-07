@@ -89,20 +89,17 @@ namespace KRPC.Test.Service.KRPC
             Assert.AreEqual (5, obj.IntProperty);
         }
 
-        [Test]
-        public void RunFunctionWithAPausingProcedureIsAnError ()
+        [TestCase ("BlockingProcedureReturns")]
+        [TestCase ("get_OperationProperty")]
+        public void AFunctionCannotCallAnOperation (string procedure)
         {
-            var mock = new Mock<global::KRPC.Test.Service.ITestService> (MockBehavior.Strict);
-            mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
-                .Returns ((int n, int sum) => {
-                    throw new global::KRPC.Service.YieldException<System.Func<int>> (() => 0);
-                });
-            global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var expr = Expression.Call (BuildProcedureCall (
-                "BlockingProcedureReturns", new Argument (0, 1)));
+            var call = procedure == "BlockingProcedureReturns" ?
+                BuildProcedureCall (procedure, new Argument (0, 1)) : BuildProcedureCall (procedure);
             var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => global::KRPC.Service.KRPC.KRPC.RunFunction (expr));
-            StringAssert.Contains ("paused execution", exn.Message);
+                () => Expression.Call (call));
+            Assert.AreEqual (
+                "A function cannot call TestService." + procedure + ", " +
+                "as it is an operation, which runs over several ticks", exn.Message);
         }
 
         [Test]

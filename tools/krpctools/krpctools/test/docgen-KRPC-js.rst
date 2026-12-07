@@ -2556,7 +2556,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
    .. attribute:: deferredCalls
 
       The number of calls left for the next update, because the update ran out of time
-      or the call yielded.
+      or the call takes several ticks.
 
       :Type: ``number``
 

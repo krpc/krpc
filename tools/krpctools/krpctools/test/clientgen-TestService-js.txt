@@ -223,7 +223,7 @@ export interface Service extends RemoteService<"TestService"> {
    * {@link TestStruct.intField}.
    */
   throwCustomException(): Promise<number>;
-  /** Throws a {@link CustomException} after yielding the given number of times. */
+  /** Throws a {@link CustomException} after waiting the given number of updates. */
   throwCustomExceptionAfterYielding(yields: number): Promise<number>;
   throwCustomExceptionLater(): Promise<number>;
   throwInvalidOperationException(): Promise<number>;
@@ -1231,7 +1231,7 @@ export declare namespace Server {
      * {@link TestStruct.intField}.
      */
     throwCustomException(): number;
-    /** Throws a {@link CustomException} after yielding the given number of times. */
+    /** Throws a {@link CustomException} after waiting the given number of updates. */
     throwCustomExceptionAfterYielding(yields: number): number;
     throwCustomExceptionLater(): number;
     throwInvalidOperationException(): number;

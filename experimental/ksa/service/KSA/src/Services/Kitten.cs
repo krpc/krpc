@@ -343,7 +343,7 @@ namespace KRPC.KSA.Services
         /// Throws an exception if the kitten is not in a seat, or the vehicle has no EVA hatch.
         /// </remarks>
         [KRPCMethod]
-        public void GoOnEva ()
+        public Operation GoOnEva ()
         {
             var seat = Seat ?? throw new InvalidOperationException ("The kitten is not in a seat");
             var vehicle = seat.Part.InternalVehicle;
@@ -363,7 +363,7 @@ namespace KRPC.KSA.Services
             case EvaRequest.NotOnRoster:
                 throw new InvalidOperationException ("The kitten is not in the seat");
             }
-            WaitFor (() => OnEva, "The kitten did not go on EVA", 10);
+            return Operation.Of (Step.Until (() => OnEva, 10, "The kitten did not go on EVA"));
         }
 
         /// <summary>
@@ -407,14 +407,15 @@ namespace KRPC.KSA.Services
         /// within one meter.
         /// </remarks>
         [KRPCMethod]
-        public Vehicle Board ()
+        public Operation<Vehicle> Board ()
         {
             var eva = EvaOrThrow;
             var (status, host, door) = eva.FindBoardTarget ();
             if (status != BoardTargetStatus.Found)
                 throw new InvalidOperationException ("No EVA hatch with a free seat is in range");
             InputEvents.KittenBoardBuffer.Add (new InputEvents.KittenBoardData { Kitten = eva, Host = host, Door = door });
-            return WaitFor (() => !OnEva, () => new Vehicle (host), "The kitten did not board the vehicle", 10);
+            return Operation.Of<Vehicle> (Waits.Returning (
+                Step.Until (() => !OnEva, 10, "The kitten did not board the vehicle"), () => new Vehicle (host)));
         }
 
         /// <summary>
@@ -466,9 +467,9 @@ namespace KRPC.KSA.Services
         /// <see cref="CanCarry"/>.
         /// </remarks>
         [KRPCMethod]
-        public void Take (Habitat habitat, int meals = 0, int canisters = 0)
+        public Operation Take (Habitat habitat, int meals = 0, int canisters = 0)
         {
-            Carry (habitat, CarryDirection.Take, meals, canisters);
+            return Carry (habitat, CarryDirection.Take, meals, canisters);
         }
 
         /// <summary>
@@ -485,9 +486,9 @@ namespace KRPC.KSA.Services
         /// <see cref="CanCarry"/>.
         /// </remarks>
         [KRPCMethod]
-        public void Stow (Habitat habitat, int meals = 0, int canisters = 0)
+        public Operation Stow (Habitat habitat, int meals = 0, int canisters = 0)
         {
-            Carry (habitat, CarryDirection.Stow, meals, canisters);
+            return Carry (habitat, CarryDirection.Stow, meals, canisters);
         }
 
         /// <summary>
@@ -505,7 +506,7 @@ namespace KRPC.KSA.Services
             return eva != null && eva.CheckCarry (habitat.Part.InternalVehicle, habitat.InternalHabitat) == CarryCheck.Ready;
         }
 
-        void Carry (Habitat habitat, CarryDirection direction, int meals, int canisters)
+        Operation Carry (Habitat habitat, CarryDirection direction, int meals, int canisters)
         {
             if (ReferenceEquals (habitat, null))
                 throw new ArgumentNullException (nameof (habitat));
@@ -527,7 +528,7 @@ namespace KRPC.KSA.Services
                 throw new InvalidOperationException ("The habitat is out of reach");
             }
             if (meals == 0 && canisters == 0)
-                return;
+                return Operation.Of ();
             var before = (CarriedMeals, CarriedCanisters);
             // As the game's carry window takes and stows supplies
             InputEvents.KittenCarryBuffer.Add (new InputEvents.KittenCarryData {
@@ -537,25 +538,7 @@ namespace KRPC.KSA.Services
                 Direction = direction,
                 Load = new CarryLoad (meals, canisters)
             });
-            Waits.Until (() => (CarriedMeals, CarriedCanisters) != before);
-        }
-
-        static void WaitFor (Func<bool> condition, string error, int updates)
-        {
-            if (condition ())
-                return;
-            if (updates == 0)
-                throw new InvalidOperationException (error);
-            throw new YieldException<Action> (() => WaitFor (condition, error, updates - 1));
-        }
-
-        static T WaitFor<T> (Func<bool> condition, Func<T> result, string error, int updates)
-        {
-            if (condition ())
-                return result ();
-            if (updates == 0)
-                throw new InvalidOperationException (error);
-            throw new YieldException<Func<T>> (() => WaitFor (condition, result, error, updates - 1));
+            return Operation.Of (Waits.Until (() => (CarriedMeals, CarriedCanisters) != before));
         }
 
         /// <summary>

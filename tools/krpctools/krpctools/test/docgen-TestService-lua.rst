@@ -1047,7 +1047,7 @@ Service documentation string.
 
 .. staticmethod:: throw_custom_exception_after_yielding(yields: number): number
 
-   Throws a :class:`TestService.CustomException` after yielding the given number of times.
+   Throws a :class:`TestService.CustomException` after waiting the given number of updates.
 
 
 

@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using KRPC.KSA.Utils;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using KSA;
@@ -79,9 +80,9 @@ namespace KRPC.KSA.Services
         /// Throws an exception if the part is broken.
         /// </remarks>
         [KRPCMethod]
-        public void Deploy ()
+        public Operation Deploy ()
         {
-            Move (module.Shared.Duration, KeyframeAnimationModule.DeploymentState.Retracted,
+            return Move (module.Shared.Duration, KeyframeAnimationModule.DeploymentState.Retracted,
                   DeployableState.Deploying, DeployableState.Deployed);
         }
 
@@ -92,21 +93,21 @@ namespace KRPC.KSA.Services
         /// Throws an exception if the part is broken.
         /// </remarks>
         [KRPCMethod]
-        public void Retract ()
+        public Operation Retract ()
         {
-            Move (0, KeyframeAnimationModule.DeploymentState.Deployed,
+            return Move (0, KeyframeAnimationModule.DeploymentState.Deployed,
                   DeployableState.Retracting, DeployableState.Retracted);
         }
 
         // The arguments the part's menu passes to the game
-        void Move (float timeGoal, KeyframeAnimationModule.DeploymentState mirrorState,
+        Operation Move (float timeGoal, KeyframeAnimationModule.DeploymentState mirrorState,
                    DeployableState moving, DeployableState done)
         {
             if (State == DeployableState.Broken)
                 throw new InvalidOperationException ("The part is broken");
             module.TimeGoal = timeGoal;
             applyToMirroredParts.Invoke (module, new object [] { timeGoal, mirrorState });
-            Waits.Until (() => State == moving || State == done);
+            return Operation.Of (Waits.Until (() => State == moving || State == done));
         }
     }
 }

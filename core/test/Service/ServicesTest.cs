@@ -685,22 +685,38 @@ namespace KRPC.Test.Service
 
         int BlockingProcedureNoReturnFnCount;
 
-        void BlockingProcedureNoReturnFn (int n)
+        IEnumerable<Step> BlockingProcedureNoReturnFn (int n)
         {
             BlockingProcedureNoReturnFnCount++;
-            if (n == 0)
-                return;
-            throw new YieldException<Action> (() => BlockingProcedureNoReturnFn(n - 1));
+            for (; n > 0; n--) {
+                yield return Step.Next;
+                BlockingProcedureNoReturnFnCount++;
+            }
         }
 
         int BlockingProcedureReturnsFnCount;
 
-        int BlockingProcedureReturnsFn (int n, int sum)
+        IEnumerable<Step> BlockingProcedureReturnsFn (int n, int sum)
         {
             BlockingProcedureReturnsFnCount++;
-            if (n == 0)
-                return sum;
-            throw new YieldException<Func<int>> (() => BlockingProcedureReturnsFn(n - 1, sum + n));
+            for (; n > 0; n--) {
+                sum += n;
+                yield return Step.Next;
+                BlockingProcedureReturnsFnCount++;
+            }
+            yield return Step.Return (sum);
+        }
+
+        // Runs a call until it completes
+        static ProcedureResult RunToEnd (ProcedureCallContinuation continuation)
+        {
+            for (int i = 0; i < 1000; i++) {
+                var result = continuation.Run ();
+                if (result != null)
+                    return result;
+            }
+            Assert.Fail ("The call did not complete");
+            return null;
         }
 
         // A string followed by a byte it does not use
@@ -857,20 +873,12 @@ namespace KRPC.Test.Service
             const int num = 42;
             var mock = new Mock<ITestService> (MockBehavior.Strict);
             mock.Setup (x => x.BlockingProcedureNoReturn (It.IsAny<int> ()))
-                .Callback ((int n) => BlockingProcedureNoReturnFn (n));
+                .Returns ((int n) => Operation.Of (BlockingProcedureNoReturnFn (n)));
             TestService.Service = mock.Object;
             var call = Call ("TestService", "BlockingProcedureNoReturn", Arg (0, num));
             BlockingProcedureNoReturnFnCount = 0;
-            ProcedureResult result = null;
-            var continuation = new ProcedureCallContinuation (call);
-            while (result == null) {
-                try {
-                    result = continuation.Run ();
-                } catch (YieldException<ProcedureCallContinuation> e) {
-                    continuation = e.Value;
-                }
-            }
-            // Verify the procedure is called once, but the handler function is called multiple times
+            var result = RunToEnd (new ProcedureCallContinuation (call));
+            // Verify the procedure is called once, but its steps run multiple times
             mock.Verify (x => x.BlockingProcedureNoReturn (It.IsAny<int> ()), Times.Once ());
             Assert.AreEqual (num + 1, BlockingProcedureNoReturnFnCount);
             CheckResultEmpty (result);
@@ -883,20 +891,12 @@ namespace KRPC.Test.Service
             const int expectedResult = 55;
             var mock = new Mock<ITestService> (MockBehavior.Strict);
             mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
-                .Returns ((int n, int sum) => BlockingProcedureReturnsFn (n, sum));
+                .Returns ((int n, int sum) => Operation.Of<int> (BlockingProcedureReturnsFn (n, sum)));
             TestService.Service = mock.Object;
             var call = Call ("TestService", "BlockingProcedureReturns", Arg (0, num));
             BlockingProcedureReturnsFnCount = 0;
-            ProcedureResult result = null;
-            var continuation = new ProcedureCallContinuation (call);
-            while (result == null) {
-                try {
-                    result = continuation.Run ();
-                } catch (YieldException<ProcedureCallContinuation> e) {
-                    continuation = e.Value;
-                }
-            }
-            // Verify the KRPCProcedure is called once, but the handler function is called multiple times
+            var result = RunToEnd (new ProcedureCallContinuation (call));
+            // Verify the KRPCProcedure is called once, but its steps run multiple times
             mock.Verify (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()), Times.Once ());
             Assert.AreEqual (num + 1, BlockingProcedureReturnsFnCount);
             CheckResultNotEmpty (result);
@@ -905,12 +905,14 @@ namespace KRPC.Test.Service
 
         int BlockingProcedureThrowsFnCount;
 
-        int BlockingProcedureThrowsFn (int n)
+        IEnumerable<Step> BlockingProcedureThrowsFn (int n)
         {
             BlockingProcedureThrowsFnCount++;
-            if (n == 0)
-                throw new ArgumentException ("test exception");
-            throw new YieldException<Func<int>> (() => BlockingProcedureThrowsFn (n - 1));
+            for (; n > 0; n--) {
+                yield return Step.Next;
+                BlockingProcedureThrowsFnCount++;
+            }
+            throw new ArgumentException ("test exception");
         }
 
         [Test]
@@ -919,20 +921,12 @@ namespace KRPC.Test.Service
             const int num = 3;
             var mock = new Mock<ITestService> (MockBehavior.Strict);
             mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
-                .Returns ((int n, int sum) => BlockingProcedureThrowsFn (n));
+                .Returns ((int n, int sum) => Operation.Of<int> (BlockingProcedureThrowsFn (n)));
             TestService.Service = mock.Object;
             var call = Call ("TestService", "BlockingProcedureReturns", Arg (0, num));
             BlockingProcedureThrowsFnCount = 0;
-            ProcedureResult result = null;
-            var continuation = new ProcedureCallContinuation (call);
-            while (result == null) {
-                try {
-                    result = continuation.Run ();
-                } catch (YieldException<ProcedureCallContinuation> e) {
-                    continuation = e.Value;
-                }
-            }
-            // The exception a continuation throws keeps its type and message
+            var result = RunToEnd (new ProcedureCallContinuation (call));
+            // The exception a step throws keeps its type and message
             Assert.AreEqual (num + 1, BlockingProcedureThrowsFnCount);
             CheckError ("ArgumentException", "test exception", result);
         }
@@ -943,7 +937,7 @@ namespace KRPC.Test.Service
             var mock = new Mock<ITestService> (MockBehavior.Strict);
             mock.Setup (x => x.ProcedureNoArgsReturns ()).Returns ("foo");
             mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
-                .Returns ((int n, int sum) => BlockingProcedureThrowsFn (n));
+                .Returns ((int n, int sum) => Operation.Of<int> (BlockingProcedureThrowsFn (n)));
             TestService.Service = mock.Object;
             var valid = new Schema.KRPC.ProcedureCall { Service = "TestService", Procedure = "ProcedureNoArgsReturns" };
             var blocking = new Schema.KRPC.ProcedureCall { Service = "TestService", Procedure = "BlockingProcedureReturns" };
@@ -958,13 +952,8 @@ namespace KRPC.Test.Service
             BlockingProcedureThrowsFnCount = 0;
             var continuation = new RequestContinuation (null, request.ToMessage ());
             Response response = null;
-            while (response == null) {
-                try {
-                    response = continuation.Run ();
-                } catch (YieldException<RequestContinuation> e) {
-                    continuation = e.Value;
-                }
-            }
+            while (response == null)
+                response = continuation.Run ();
             Assert.AreEqual (4, BlockingProcedureThrowsFnCount);
             mock.Verify (x => x.ProcedureNoArgsReturns (), Times.Exactly (2));
             Assert.AreEqual (7, response.Id);

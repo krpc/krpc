@@ -505,17 +505,17 @@ namespace KRPC.SpaceCenter.Services
         /// Throws an exception if the vessel is not the active vessel.
         /// </summary>
         [KRPCMethod (GameScene = GameScene.Flight)]
-        public void RecalculateDeltaV ()
+        public Operation RecalculateDeltaV ()
         {
             FlightDeltaV.Recalculate (Id);
-            FlightDeltaV.Wait (Id);
+            return Operation.Of (FlightDeltaV.Wait (Id));
         }
 
         /// <summary>
         /// Total delta-v for the vessel in the current situation, in <unit>m/s</unit>.
         /// </summary>
         [KRPCProperty (GameScene = GameScene.Flight)]
-        public float DeltaV {
+        public Operation<float> DeltaV {
             get { return FlightDeltaV.Read (Id, dv => (float)dv.TotalDeltaVActual); }
         }
 
@@ -523,7 +523,7 @@ namespace KRPC.SpaceCenter.Services
         /// Total vacuum delta-v for the vessel, in <unit>m/s</unit>.
         /// </summary>
         [KRPCProperty (GameScene = GameScene.Flight)]
-        public float VacuumDeltaV {
+        public Operation<float> VacuumDeltaV {
             get { return FlightDeltaV.Read (Id, dv => (float)dv.TotalDeltaVVac); }
         }
 
@@ -531,7 +531,7 @@ namespace KRPC.SpaceCenter.Services
         /// Total sea-level delta-v for the vessel, in <unit>m/s</unit>.
         /// </summary>
         [KRPCProperty (GameScene = GameScene.Flight)]
-        public float SeaLevelDeltaV {
+        public Operation<float> SeaLevelDeltaV {
             get { return FlightDeltaV.Read (Id, dv => (float)dv.TotalDeltaVASL); }
         }
 
@@ -539,7 +539,7 @@ namespace KRPC.SpaceCenter.Services
         /// Total burn time for the vessel, in seconds.
         /// </summary>
         [KRPCProperty (GameScene = GameScene.Flight)]
-        public float BurnTime {
+        public Operation<float> BurnTime {
             get { return FlightDeltaV.Read (Id, dv => (float)dv.TotalBurnTime); }
         }
 

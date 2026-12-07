@@ -417,11 +417,13 @@ def test_first_value(connected, control, request, case):
         control.conformance_service.set_value(name(request), 3)
         assert watched(connected, name(request)).get() == 3
     else:
-        # The procedure returns after ten of the server's updates
+        # The value arrives after ten of the server's updates
         stream = connected.add_stream(
-            "TestService", "BlockingProcedure", values.sint32(10), values.sint32(0)
+            "ConformanceService",
+            "ValueAfter",
+            values.sint32(10),
         )
-        assert stream.get() == 55
+        assert stream.get() == 10
 
 
 @profile("streams")

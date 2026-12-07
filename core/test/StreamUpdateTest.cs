@@ -524,59 +524,95 @@ namespace KRPC.Test
             Assert.AreEqual ("foo", ResultFor (Update (), id).Value);
         }
 
-        [Test]
-        public void AStreamHeldInAContinuationRunsTheCallAgain ()
+        // A stream of OperationProperty, whose runs wait until ready, return the value, and
+        // count their cleanups
+        ulong AddOperationStream (Func<bool> ready, Func<string> value)
         {
-            var loaded = false;
             var mock = new Mock<ITestService> (MockBehavior.Strict);
-            mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
-                .Returns ((int n, int sum) => {
-                    throw new YieldException<Func<int>> (() => {
-                        if (!loaded)
-                            throw new global::KRPC.Service.KRPC.ObjectNotLoadedException ("not loaded");
-                        return 42;
-                    });
-                });
+            mock.Setup (x => x.OperationProperty)
+                .Returns (() => Operation.Of<string> (OperationSteps (ready, value)));
             TestService.Service = mock.Object;
-            var call = new ProcedureCall ("TestService", "BlockingProcedureReturns");
-            call.Arguments.Add (new Argument (0, 1));
-            var id = Add (new ProcedureCallStream (call));
-            for (var i = 0; i < 4; i++)
-                Assert.AreEqual (0, Update ().Count);
-            Assert.IsEmpty (client.RemovedStreams);
+            return Add (new ProcedureCallStream (new ProcedureCall ("TestService", "get_OperationProperty")));
+        }
 
-            loaded = true;
-            SentResult result = null;
-            for (var i = 0; i < 4 && result == null; i++) {
-                var update = Update ();
-                if (update.Count > 0)
-                    result = ResultFor (update, id);
+        int cleanups;
+
+        IEnumerable<Step> OperationSteps (Func<bool> ready, Func<string> value)
+        {
+            try {
+                yield return Step.Until (ready);
+                yield return Step.Return (value ());
+            } finally {
+                cleanups++;
             }
-            Assert.IsNotNull (result);
-            Assert.AreEqual (42, result.Value);
-            // Each hold runs the call from the start
-            mock.Verify (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()), Times.AtLeast (3));
         }
 
         [Test]
-        public void AStreamWhoseContinuationThrowsEnds ()
+        public void AStreamOfAnOperationHoldsItsValueDuringARun ()
+        {
+            var ready = false;
+            var value = "foo";
+            var id = AddOperationStream (() => ready, () => value);
+            for (var i = 0; i < 4; i++)
+                Assert.AreEqual (0, Update ().Count);
+            ready = true;
+            Assert.AreEqual ("foo", ResultFor (Update (), id).Value);
+            // Each update after a run completes starts the next run
+            ready = false;
+            value = "bar";
+            for (var i = 0; i < 4; i++)
+                Assert.AreEqual (0, Update ().Count);
+            ready = true;
+            Assert.AreEqual ("bar", ResultFor (Update (), id).Value);
+            Assert.IsEmpty (client.RemovedStreams);
+        }
+
+        [Test]
+        public void ARunAdvancesInEachUpdateOfARateLimitedStream ()
+        {
+            var checks = 0;
+            var mock = new Mock<ITestService> (MockBehavior.Strict);
+            mock.Setup (x => x.OperationProperty)
+                .Returns (() => Operation.Of<string> (OperationSteps (() => ++checks >= 3, () => "foo")));
+            TestService.Service = mock.Object;
+            // The clock stands still, so the rate allows only the first run to start
+            var stream = new ProcedureCallStream (new ProcedureCall ("TestService", "get_OperationProperty"));
+            stream.Now = () => 0;
+            var id = Add (stream);
+            core.SetStreamRate (client, id, 1);
+            Assert.AreEqual (0, Update ().Count);
+            Assert.AreEqual (0, Update ().Count);
+            Assert.AreEqual ("foo", ResultFor (Update (), id).Value);
+            Assert.AreEqual (0, Update ().Count);
+            Assert.AreEqual (3, checks);
+        }
+
+        [Test]
+        public void RemovingAStreamCleansUpItsRun ()
+        {
+            cleanups = 0;
+            var id = AddOperationStream (() => false, () => "foo");
+            Assert.AreEqual (0, Update ().Count);
+            Assert.AreEqual (0, cleanups);
+            core.RemoveStream (client, id);
+            Update ();
+            Assert.AreEqual (new List<ulong> { id }, client.RemovedStreams);
+            Assert.AreEqual (1, cleanups);
+        }
+
+        [Test]
+        public void AFailedRunEndsTheStream ()
         {
             var mock = new Mock<ITestService> (MockBehavior.Strict);
-            mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
-                .Returns ((int n, int sum) => {
-                    throw new YieldException<Func<int>> (() => {
-                        throw new ArgumentException ("the continuation failed");
-                    });
-                });
+            mock.Setup (x => x.OperationProperty)
+                .Returns (() => Operation.Of<string> (new [] { Step.Until (() => false, 2, "timed out") }));
             TestService.Service = mock.Object;
-            var call = new ProcedureCall ("TestService", "BlockingProcedureReturns");
-            call.Arguments.Add (new Argument (0, 1));
-            var id = Add (new ProcedureCallStream (call));
+            var id = Add (new ProcedureCallStream (new ProcedureCall ("TestService", "get_OperationProperty")));
             Assert.AreEqual (0, Update ().Count);
-            var update = Update ();
-            Assert.AreEqual (1, update.Count);
-            Assert.AreEqual ("ArgumentException", ResultFor (update, id).ErrorName);
-            StringAssert.Contains ("the continuation failed", ResultFor (update, id).Error);
+            Assert.AreEqual (0, Update ().Count);
+            var result = ResultFor (Update (), id);
+            Assert.AreEqual ("TimeoutException", result.ErrorName);
+            Assert.AreEqual ("timed out", result.Error);
             Assert.AreEqual (new List<ulong> { id }, client.RemovedStreams);
         }
 

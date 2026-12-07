@@ -257,7 +257,7 @@ class TestGrpc(ksatest.TestCase):
         ksatest.wait_until(lambda: "grpc second" not in client_names(self.conn))
         self.assertIn("grpc test", client_names(self.conn))
 
-    def test_yielding_call(self):
+    def test_waiting_call(self):
         channel, stub = open_channel("grpc warp")
         try:
             ut = stub.KSA.GetUT(pb.KSA.GetUTRequest()).value
@@ -269,7 +269,7 @@ class TestGrpc(ksatest.TestCase):
 
             thread = threading.Thread(target=warp)
             thread.start()
-            # Other clients' calls run while the warp yields
+            # Other clients' calls run while the warp waits
             self.stub.KSA.GetUT(pb.KSA.GetUTRequest())
             self.assertTrue(thread.is_alive())
             thread.join(timeout=60)

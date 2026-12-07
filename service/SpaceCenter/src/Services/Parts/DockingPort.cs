@@ -130,7 +130,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <see cref="SpaceCenter.ActiveVessel"/> no longer refer to the active vessel.
         /// </remarks>
         [KRPCMethod]
-        public Vessel Undock ()
+        public Operation<Vessel> Undock ()
         {
             // Error if we're not docked
             if (State != DockingPortState.Docked)
@@ -145,7 +145,8 @@ namespace KRPC.SpaceCenter.Services.Parts
             // that docked in flight; a given port only ever offers one of them.
             if (InternalPort.InvokeEvent ("Decouple") || InternalPort.InvokeEvent ("Undock") ||
                 (dockedPort != null && (dockedPort.InvokeEvent ("Decouple") || dockedPort.InvokeEvent ("Undock")))) {
-                return PartSeparation.NewVessel (Part, preVesselIds, () => State != DockingPortState.Docked);
+                return Operation.Of<Vessel> (
+                    PartSeparation.NewVessel (Part, preVesselIds, () => State != DockingPortState.Docked));
             }
 
             // Failed to undock

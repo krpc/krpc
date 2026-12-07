@@ -1,4 +1,5 @@
 import math
+import threading
 import unittest
 
 from krpc.services.stdlib import ImageFormat
@@ -217,6 +218,29 @@ class TestScanSat(TestCase):
         )
 
     def test_map(self):
+        image = self.scansat.map(self.kerbin, self.scansat.MapType.altimetry)
+        assert_png(image, (720, 360))
+
+    def test_map_after_a_client_disconnects_while_rendering(self):
+        # The disconnect drops the render and destroys its map
+        conn = self.connect(use_cached=False)
+        kerbin = conn.space_center.bodies["Kerbin"]
+        started = threading.Event()
+
+        def render():
+            started.set()
+            try:
+                conn.scan_sat.map(kerbin, conn.scan_sat.MapType.altimetry, width=1440)
+            except Exception:  # The connection closes during the call
+                pass
+
+        thread = threading.Thread(target=render)
+        thread.start()
+        started.wait()
+        self.wait(0.2)
+        self.assertTrue(thread.is_alive(), "The render ended before the disconnect")
+        conn.close()
+        thread.join(timeout=10)
         image = self.scansat.map(self.kerbin, self.scansat.MapType.altimetry)
         assert_png(image, (720, 360))
 

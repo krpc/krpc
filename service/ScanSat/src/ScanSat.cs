@@ -318,7 +318,7 @@ namespace KRPC.ScanSat
         /// <param name="format">The format of the image.</param>
         /// <param name="quality">The quality of a JPEG image, from 1 to 100.</param>
         [KRPCProcedure (GameScene = scanScenes)]
-        public static byte[] Map (SpaceCenter.Services.CelestialBody body, MapType type, int width = 720,
+        public static Operation<byte[]> Map (SpaceCenter.Services.CelestialBody body, MapType type, int width = 720,
                                   MapProjection projection = MapProjection.Rectangular, bool color = true, string resource = "",
                                   ImageFormat format = ImageFormat.PNG, int quality = 75)
         {
@@ -326,56 +326,57 @@ namespace KRPC.ScanSat
             ImageEncoder.CheckQuality (format, quality);
             if (width < minMapWidth || width > maxMapWidth)
                 throw new ArgumentOutOfRangeException (nameof (width), "The width must be between " + minMapWidth + " and " + maxMapWidth);
-            var showResource = !string.IsNullOrEmpty (resource);
-            if (showResource)
+            if (!string.IsNullOrEmpty (resource))
                 CheckResource (resource);
-            var map = API.Map.New (internalBody, API.Map.Source);
+            return Operation.Of<byte[]> (BuildMap (internalBody, type, width, projection, color, resource, format, quality));
+        }
+
+        // Builds a slice of the map each game frame, under SCANsat's own time budget. The map
+        // is destroyed when the operation ends, including when its client disconnects
+        static IEnumerable<Step> BuildMap (global::CelestialBody body, MapType type, int width,
+                                           MapProjection projection, bool color, string resource,
+                                           ImageFormat format, int quality)
+        {
+            var showResource = !string.IsNullOrEmpty (resource);
+            var map = API.Map.New (body, API.Map.Source);
             try {
                 API.Map.SetColor (map, color);
                 API.Map.SetProjection (map, (int)projection);
-                API.Map.SetBody (map, internalBody);
+                API.Map.SetBody (map, body);
                 API.Map.SetSize (map, width, width / 2, 2, 0, 0);
                 if (showResource) {
                     var node = API.Resource.Get (resource, false);
-                    API.Resource.CurrentBodyConfig (node, internalBody.bodyName);
+                    API.Resource.CurrentBodyConfig (node, body.bodyName);
                     API.Map.SetResource (map, node);
                 }
                 API.Map.Reset (map, (int)type, showResource, true);
-            } catch {
-                API.Map.Destroy (map);
-                throw;
-            }
-            return BuildMap (map, format, quality);
-        }
-
-        // Builds a slice of the map each game frame, under SCANsat's own time budget
-        static byte[] BuildMap (object map, ImageFormat format, int quality)
-        {
-            try {
-                API.Map.Build (map);
-                if (!API.Map.IsComplete (map))
-                    throw new YieldException<Func<byte[]>> (() => BuildMap (map, format, quality));
+                while (true) {
+                    API.Map.Build (map);
+                    if (API.Map.IsComplete (map))
+                        break;
+                    yield return Step.Next;
+                }
                 var texture = API.Map.Texture (map);
                 if (texture == null)
                     throw new InvalidOperationException ("SCANsat did not render the map");
-                var active = RenderTexture.active;
-                var image = new Texture2D (texture.width, texture.height, TextureFormat.ARGB32, false);
-                try {
-                    RenderTexture.active = texture;
-                    image.ReadPixels (new Rect (0, 0, texture.width, texture.height), 0, 0);
-                    image.Apply ();
-                    var encoded = ImageEncoder.Encode (image, format, quality);
-                    API.Map.Destroy (map);
-                    return encoded;
-                } finally {
-                    RenderTexture.active = active;
-                    UnityEngine.Object.Destroy (image);
-                }
-            } catch (YieldException) {
-                throw;
-            } catch {
+                yield return Step.Return (Encode (texture, format, quality));
+            } finally {
                 API.Map.Destroy (map);
-                throw;
+            }
+        }
+
+        static byte[] Encode (RenderTexture texture, ImageFormat format, int quality)
+        {
+            var active = RenderTexture.active;
+            var image = new Texture2D (texture.width, texture.height, TextureFormat.ARGB32, false);
+            try {
+                RenderTexture.active = texture;
+                image.ReadPixels (new Rect (0, 0, texture.width, texture.height), 0, 0);
+                image.Apply ();
+                return ImageEncoder.Encode (image, format, quality);
+            } finally {
+                RenderTexture.active = active;
+                UnityEngine.Object.Destroy (image);
             }
         }
     }

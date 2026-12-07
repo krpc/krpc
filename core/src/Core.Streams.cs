@@ -173,8 +173,11 @@ namespace KRPC
         /// </summary>
         bool RemoveStreamInternal (ClientState state, ulong id)
         {
-            if (!state.Streams.Remove (id))
+            Service.Stream stream;
+            if (!state.Streams.TryGetValue (id, out stream))
                 return false;
+            state.Streams.Remove (id);
+            stream.Removed ();
             state.Client.Stream.StreamRemoved (id);
             Streams--;
             return true;

@@ -33,7 +33,7 @@ namespace KRPC.Test.Service
         public void TestService ()
         {
             var service = services ["TestService"];
-            Assert.AreEqual (85, service.Procedures.Count);
+            Assert.AreEqual (87, service.Procedures.Count);
             Assert.AreEqual (3, service.Classes.Count);
             Assert.AreEqual (3, service.Enumerations.Count);
             Assert.AreEqual (3, service.Structs.Count);
@@ -1155,16 +1155,31 @@ namespace KRPC.Test.Service
                     MessageAssert.HasGameScene (proc, global::KRPC.Service.GameScene.Flight);
                     MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "BlockingProcedureNoReturn") {
+                    Assert.IsTrue (proc.IsOperation);
                     MessageAssert.HasParameters (proc, 1);
                     MessageAssert.HasParameter (proc, 0, typeof(int), "n");
                     MessageAssert.HasNoReturnType (proc);
                     MessageAssert.HasGameScene (proc, global::KRPC.Service.GameScene.Flight);
                     MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "BlockingProcedureReturns") {
+                    Assert.IsTrue (proc.IsOperation);
                     MessageAssert.HasParameters (proc, 2);
                     MessageAssert.HasParameter (proc, 0, typeof(int), "n");
                     MessageAssert.HasParameterWithDefaultValue (proc, 1, typeof(int), "sum", 0);
                     MessageAssert.HasReturnType (proc, typeof(int));
+                    MessageAssert.HasGameScene (proc, global::KRPC.Service.GameScene.Flight);
+                    MessageAssert.HasNoDocumentation (proc);
+                } else if (proc.Name == "get_OperationProperty") {
+                    Assert.IsTrue (proc.IsOperation);
+                    MessageAssert.HasNoParameters (proc);
+                    MessageAssert.HasReturnType (proc, typeof(string));
+                    MessageAssert.HasGameScene (proc, global::KRPC.Service.GameScene.Flight);
+                    MessageAssert.HasNoDocumentation (proc);
+                } else if (proc.Name == "set_OperationProperty") {
+                    Assert.IsTrue (proc.IsOperation);
+                    MessageAssert.HasParameters (proc, 1);
+                    MessageAssert.HasParameter (proc, 0, typeof(string), "value");
+                    MessageAssert.HasNoReturnType (proc);
                     MessageAssert.HasGameScene (proc, global::KRPC.Service.GameScene.Flight);
                     MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "EchoList") {
@@ -1356,8 +1371,8 @@ namespace KRPC.Test.Service
                 }
                 foundProcedures++;
             }
-            Assert.AreEqual (85, foundProcedures);
-            Assert.AreEqual (85, service.Procedures.Count);
+            Assert.AreEqual (87, foundProcedures);
+            Assert.AreEqual (87, service.Procedures.Count);
         }
 
         [Test]

@@ -80,7 +80,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <see cref="SpaceCenter.ActiveVessel"/> no longer refer to the active vessel.
         /// </remarks>
         [KRPCMethod]
-        public Vessel Decouple ()
+        public Operation<Vessel> Decouple ()
         {
             if (Decoupled)
                 throw new InvalidOperationException ("Decoupler has already fired");
@@ -90,7 +90,7 @@ namespace KRPC.SpaceCenter.Services.Parts
             // Fire the decoupler
             InternalDecoupler.Decouple ();
 
-            return PartSeparation.NewVessel (Part, preVesselIds, () => Decoupled);
+            return Operation.Of<Vessel> (PartSeparation.NewVessel (Part, preVesselIds, () => Decoupled));
         }
 
         /// <summary>

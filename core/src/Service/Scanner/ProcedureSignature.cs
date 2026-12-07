@@ -95,6 +95,12 @@ namespace KRPC.Service.Scanner
         internal bool Streamable { get; private set; }
 
         /// <summary>
+        /// Whether the procedure is an operation, which spans several ticks. Its method returns
+        /// an <see cref="Operation" />.
+        /// </summary>
+        internal bool IsOperation { get; private set; }
+
+        /// <summary>
         /// The procedure's parameters.
         /// </summary>
         public IList<ParameterSignature> Parameters { get; private set; }
@@ -157,10 +163,16 @@ namespace KRPC.Service.Scanner
             Internal = isInternal;
             if (Internal && serviceName != "KRPC")
                 throw new ServiceException (FullyQualifiedName + " is internal, which only a procedure of the KRPC service can be");
-            Streamable = !Reflection.HasAttribute<NotStreamableAttribute> (handler.Method);
             Parameters = handler.Parameters.Select (x => new ParameterSignature (FullyQualifiedName, x)).ToList ();
 
             var returnType = handler.Method.ReturnType;
+            if (typeof (Operation).IsAssignableFrom (returnType)) {
+                if (kind == ProcedureKind.Getter && returnType == typeof (Operation))
+                    throw new ServiceException (FullyQualifiedName + " returns an operation with no value, which a getter cannot do");
+                IsOperation = true;
+                returnType = returnType == typeof (Operation) ? typeof (void) : returnType.GetGenericArguments () [0];
+            }
+            Streamable = !Reflection.HasAttribute<NotStreamableAttribute> (handler.Method);
             HasReturnType = (returnType != typeof(void));
             if (HasReturnType) {
                 if (!TypeUtils.IsAValidType (returnType))

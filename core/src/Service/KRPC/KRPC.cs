@@ -342,9 +342,9 @@ namespace KRPC.Service.KRPC
         /// </remarks>
         [KRPCProcedure]
         [NotStreamable]
-        public static void HoldTick ()
+        public static Operation HoldTick ()
         {
-            Core.Instance.HoldTick (CallContext.Client);
+            return Core.Instance.HoldTick (CallContext.Client);
         }
 
         /// <summary>
@@ -376,9 +376,9 @@ namespace KRPC.Service.KRPC
         /// </remarks>
         [KRPCProcedure]
         [NotStreamable]
-        public static void NextTick ()
+        public static Operation NextTick ()
         {
-            Core.Instance.NextTick (CallContext.Client);
+            return Core.Instance.NextTick (CallContext.Client);
         }
     }
 }

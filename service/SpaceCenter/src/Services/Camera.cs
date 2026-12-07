@@ -50,58 +50,60 @@ namespace KRPC.SpaceCenter.Services
             get {
                 return CurrentMode;
             }
-            set {
-                if (value == CameraMode.Map && !MapView.MapIsEnabled)
-                    MapView.EnterMapView ();
-                else if (value != CameraMode.Map && MapView.MapIsEnabled)
-                    MapView.ExitMapView ();
-                else {
-                    switch (value) {
-                    case CameraMode.Automatic:
-                        CameraManager.Instance.SetCameraFlight ();
-                        FlightCamera.SetMode (FlightCamera.Modes.AUTO);
-                        break;
-                    case CameraMode.Free:
-                        CameraManager.Instance.SetCameraFlight ();
-                        FlightCamera.SetMode (FlightCamera.Modes.FREE);
-                        break;
-                    case CameraMode.Chase:
-                        CameraManager.Instance.SetCameraFlight ();
-                        FlightCamera.SetMode (FlightCamera.Modes.CHASE);
-                        break;
-                    case CameraMode.Locked:
-                        CameraManager.Instance.SetCameraFlight ();
-                        FlightCamera.SetMode (FlightCamera.Modes.LOCKED);
-                        break;
-                    case CameraMode.Orbital:
-                        CameraManager.Instance.SetCameraFlight ();
-                        FlightCamera.SetMode (FlightCamera.Modes.ORBITAL);
-                        break;
-                    case CameraMode.IVA:
-                        EnterIVA (0);
-                        break;
-                    }
+        }
+
+        /// <summary>
+        /// Sets <see cref="Mode"/>.
+        /// </summary>
+        [KRPCPropertySetter (nameof (Mode))]
+        public Operation SetMode (CameraMode mode)
+        {
+            if (mode == CameraMode.Map && !MapView.MapIsEnabled)
+                MapView.EnterMapView ();
+            else if (mode != CameraMode.Map && MapView.MapIsEnabled)
+                MapView.ExitMapView ();
+            else {
+                switch (mode) {
+                case CameraMode.Automatic:
+                    CameraManager.Instance.SetCameraFlight ();
+                    FlightCamera.SetMode (FlightCamera.Modes.AUTO);
+                    break;
+                case CameraMode.Free:
+                    CameraManager.Instance.SetCameraFlight ();
+                    FlightCamera.SetMode (FlightCamera.Modes.FREE);
+                    break;
+                case CameraMode.Chase:
+                    CameraManager.Instance.SetCameraFlight ();
+                    FlightCamera.SetMode (FlightCamera.Modes.CHASE);
+                    break;
+                case CameraMode.Locked:
+                    CameraManager.Instance.SetCameraFlight ();
+                    FlightCamera.SetMode (FlightCamera.Modes.LOCKED);
+                    break;
+                case CameraMode.Orbital:
+                    CameraManager.Instance.SetCameraFlight ();
+                    FlightCamera.SetMode (FlightCamera.Modes.ORBITAL);
+                    break;
+                case CameraMode.IVA:
+                    return Operation.Of (EnterIVA ());
                 }
             }
+            return Operation.Of ();
         }
 
         /// <summary>
         /// Switch the camera to IVA mode. The game spawns a vessel's kerbals in its
         /// interiors a few frames after the vessel loads, so we wait for one to appear.
         /// </summary>
-        static void EnterIVA (int tick)
+        static IEnumerable<Step> EnterIVA ()
         {
             var cameraManager = CameraManager.Instance;
             // Selecting the kerbal already in view leaves IVA
             if (cameraManager.currentCameraMode == CameraManager.CameraMode.IVA)
-                return;
+                yield break;
             if (FlightGlobals.ActiveVessel.GetCrewCount () == 0)
                 throw new InvalidOperationException ("The active vessel has no crew");
-            if (cameraManager.SetCameraIVA ())
-                return;
-            if (tick > 500)
-                throw new InvalidOperationException ("Failed to switch the camera to IVA mode");
-            throw new YieldException<Action> (() => EnterIVA (tick + 1));
+            yield return Step.Until (cameraManager.SetCameraIVA, 500, "Failed to switch the camera to IVA mode");
         }
 
         /// <summary>

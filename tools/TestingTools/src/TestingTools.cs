@@ -128,10 +128,10 @@ namespace TestingTools
         /// Load an existing save game.
         /// </summary>
         [KRPCProcedure]
-        public static void LoadSave (string directory, string name)
+        public static Operation LoadSave (string directory, string name)
         {
             HighLogic.SaveFolder = directory;
-            KRPC.SpaceCenter.Services.SpaceCenter.Load (name);
+            return KRPC.SpaceCenter.Services.SpaceCenter.Load (name);
         }
 
         /// <summary>

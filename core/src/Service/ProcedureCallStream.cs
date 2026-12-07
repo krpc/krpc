@@ -7,9 +7,7 @@ namespace KRPC.Service
 {
     sealed class ProcedureCallStream : Stream
     {
-        readonly ProcedureCallContinuation original;
-        // The original call, or the continuation of a call that yielded
-        ProcedureCallContinuation continuation;
+        readonly ProcedureCallContinuation call;
 
         public ProcedureCallStream (ProcedureCall call)
         {
@@ -26,8 +24,7 @@ namespace KRPC.Service
                 throw new KRPC.InvalidOperationException (name + " cannot be streamed.");
             // Decoded to check them when the stream is added
             services.CheckArguments (procedure, call.Arguments);
-            original = new ProcedureCallContinuation (call);
-            continuation = original;
+            this.call = new ProcedureCallContinuation (call);
         }
 
         public override void UpdateInternal() {
@@ -37,15 +34,9 @@ namespace KRPC.Service
             var oldSpec = result.Spec;
             var oldEncodedValue = result.EncodedValue;
 
-            // The next update runs the original call, unless this one yields
-            var current = continuation;
-            continuation = original;
-            try {
-                current.RunInto (result);
-            } catch (YieldException<ProcedureCallContinuation> e) {
-                continuation = e.Value;
+            // A run of an operation leaves the result unchanged until it completes
+            if (!call.RunInto (result))
                 return;
-            }
             // A held stream keeps its last value
             if (result.HasError && Services.IsHeld (result.Error)) {
                 Restore (wasSet, oldValue, oldSpec, oldEncodedValue);
@@ -69,6 +60,15 @@ namespace KRPC.Service
                 return;
             }
             Changed |= !wasSet || !Equals (encoded, oldEncodedValue);
+        }
+
+        protected override bool Running {
+            get { return call.Running; }
+        }
+
+        public override void Removed ()
+        {
+            call.Dispose ();
         }
 
         void Restore (bool wasSet, object value, TypeSpec spec, ByteString encodedValue)

@@ -7,7 +7,7 @@ namespace KRPC.Service
     /// <summary>
     /// A continuation that runs a client request.
     /// </summary>
-    sealed class RequestContinuation
+    sealed class RequestContinuation : System.IDisposable
     {
         public IClient<IMessageStream> Client { get; private set; }
 
@@ -16,7 +16,7 @@ namespace KRPC.Service
         /// </summary>
         public ulong Id { get; private set; }
 
-        ProcedureCallContinuation call;
+        readonly ProcedureCallContinuation call;
         readonly ProcedureCallContinuation[] calls;
         readonly ProcedureResult[] results;
 
@@ -41,44 +41,49 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Execute the procedure calls contained in the request.
-        /// Throws a YieldException if any of the procedure calls yield. Calling this method again will
-        /// then re-execute those procedure calls that yielded.
-        /// If all of the procedures complete, with either a return value or an error,
-        /// a response containing all of the return values and errors is returned.
+        /// Execute the procedure calls contained in the request. Returns null while any of the
+        /// calls waits, and running the request again runs those calls on.
+        /// Once all of the calls complete, with either a return value or an error, returns a
+        /// response containing all of the return values and errors.
         /// </summary>
         public Response Run ()
         {
             if (call != null) {
                 // Special case when the request contains a single call, as the logic is much simpler
-                try {
-                    var result = call.Run();
-                    var response = new Response { Id = Id };
-                    response.Results.Add(result);
-                    return response;
-                } catch (YieldException<ProcedureCallContinuation> e) {
-                    call = e.Value;
-                    throw new YieldException<RequestContinuation> (this);
-                }
-            } else {
-                bool yielded = false;
-                for (int i = 0; i < calls.Length; i++) {
-                    if (results [i] == null) {
-                        try {
-                            results [i] = calls [i].Run ();
-                        } catch (YieldException<ProcedureCallContinuation> e) {
-                            calls [i] = e.Value;
-                            yielded = true;
-                        }
-                    }
-                }
-                if (yielded)
-                    throw new YieldException<RequestContinuation> (this);
+                var result = call.Run ();
+                if (result == null)
+                    return null;
                 var response = new Response { Id = Id };
-                for (int i = 0; i < results.Length; i++)
-                    response.Results.Add (results [i]);
+                response.Results.Add (result);
                 return response;
             }
+            bool waiting = false;
+            for (int i = 0; i < calls.Length; i++) {
+                if (results [i] == null) {
+                    results [i] = calls [i].Run ();
+                    if (results [i] == null)
+                        waiting = true;
+                }
+            }
+            if (waiting)
+                return null;
+            var batchResponse = new Response { Id = Id };
+            for (int i = 0; i < results.Length; i++)
+                batchResponse.Results.Add (results [i]);
+            return batchResponse;
+        }
+
+        /// <summary>
+        /// Dispose the operations the request's calls are waiting on.
+        /// </summary>
+        public void Dispose ()
+        {
+            if (call != null) {
+                call.Dispose ();
+                return;
+            }
+            for (int i = 0; i < calls.Length; i++)
+                calls [i].Dispose ();
         }
     }
 }

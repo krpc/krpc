@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using KRPC.Service;
 
 namespace KRPC.Test.Service
 {
@@ -70,9 +71,13 @@ namespace KRPC.Test.Service
 
         TestService.TestEnum ProcedureEnumReturn ();
 
-        void BlockingProcedureNoReturn (int n);
+        Operation BlockingProcedureNoReturn (int n);
 
-        int BlockingProcedureReturns (int n, int sum);
+        Operation<int> BlockingProcedureReturns (int n, int sum);
+
+        Operation<string> OperationProperty { get; }
+
+        Operation SetOperationProperty (string text);
 
         IList<string> EchoList (IList<string> l);
 

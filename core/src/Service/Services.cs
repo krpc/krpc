@@ -215,10 +215,14 @@ namespace KRPC.Service
 
         /// <summary>
         /// Executes a procedure call and returns the result, holding an error if the call fails.
-        /// Throws YieldException, containing a continuation, if the call yields.
+        /// Throws an exception if the procedure is an operation, which spans several updates.
         /// </summary>
         public ProcedureResult ExecuteCall (ProcedureSignature procedure, ProcedureCall call)
         {
+            if (procedure.IsOperation)
+                throw new ArgumentException (
+                    procedure.FullyQualifiedName + " is an operation, which spans several updates, " +
+                    "so it cannot be executed in one call");
             var result = new ProcedureResult ();
             ExecuteCallInto (procedure, call, result);
             return result;
@@ -326,11 +330,10 @@ namespace KRPC.Service
 
         /// <summary>
         /// Executes a procedure call and writes its result, or the error if the call fails,
-        /// into an existing ProcedureResult.
-        /// Throws YieldException, containing a continuation, if the call yields. The result is
-        /// unchanged.
+        /// into an existing ProcedureResult. Returns the operation of a procedure that is
+        /// one, with the result unchanged, or null.
         /// </summary>
-        internal void ExecuteCallInto (ProcedureSignature procedure, ProcedureCall call, ProcedureResult result)
+        internal Operation ExecuteCallInto (ProcedureSignature procedure, ProcedureCall call, ProcedureResult result)
         {
             object returnValue;
             try {
@@ -340,35 +343,43 @@ namespace KRPC.Service
                 if ((CallContext.GameScene & available.GameScene) == 0)
                     throw new KRPC.UnsupportedSceneException ("Procedure not available in game scene '" + GameSceneUtils.Name (CallContext.GameScene) + "'");
                 returnValue = procedure.Handler.Invoke (instanceBuffer, argumentBuffer);
-            } catch (YieldException) {
-                throw;
+                if (procedure.IsOperation) {
+                    if (returnValue == null)
+                        throw new RPCException (procedure.FullyQualifiedName + " returned a null operation");
+                    return (Operation)returnValue;
+                }
             } catch (System.Exception e) {
                 result.Reset ();
                 result.Error = HandleException (e);
-                return;
+                return null;
             }
             SetReturnValue (procedure, returnValue, result);
+            return null;
         }
 
         /// <summary>
-        /// Runs the continuation of a procedure call that yielded, and writes its result, or
-        /// the error if the call fails, into an existing ProcedureResult.
-        /// Throws YieldException, containing a continuation, if the call yields again. The result
-        /// is unchanged.
+        /// Runs the steps of an operation that are due, and writes its result, or the error if
+        /// it fails, into an existing ProcedureResult. Returns whether it completed. A completed
+        /// or failed operation is disposed. While it runs, the result is unchanged.
         /// </summary>
-        internal void ExecuteCallInto (ProcedureSignature procedure, Func<object> continuation, ProcedureResult result)
+        internal bool RunOperationInto (ProcedureSignature procedure, Operation operation, ProcedureResult result)
         {
-            object returnValue;
             try {
-                returnValue = continuation ();
-            } catch (YieldException) {
-                throw;
+                if (!operation.Run ())
+                    return false;
+                if (procedure.HasReturnType && !operation.HasValue)
+                    throw new RPCException (procedure.FullyQualifiedName + " completed without returning a value");
+                if (!procedure.HasReturnType && operation.HasValue)
+                    throw new RPCException (procedure.FullyQualifiedName + " returned a value, but has no return type");
             } catch (System.Exception e) {
+                operation.Dispose ();
                 result.Reset ();
                 result.Error = HandleException (e);
-                return;
+                return true;
             }
-            SetReturnValue (procedure, returnValue, result);
+            operation.Dispose ();
+            SetReturnValue (procedure, operation.Value, result);
+            return true;
         }
 
         void SetReturnValue (ProcedureSignature procedure, object returnValue, ProcedureResult result)

@@ -154,12 +154,12 @@ namespace KRPC.SpaceCenter.Services
         /// background afterwards; see <see cref="EditorVessel.DeltaVReady"/>.
         /// </remarks>
         [KRPCMethod]
-        public void LoadVessel (string craftDirectory, string name)
+        public Operation LoadVessel (string craftDirectory, string name)
         {
             var path = SpaceCenter.GetFullCraftDirectory (craftDirectory) + "/" + name + ".craft";
             if (!File.Exists (path))
                 throw new ArgumentException ("Craft file not found: " + path, nameof (name));
-            throw new YieldException<Action> (() => StartVesselLoad (path, 0));
+            return Operation.Of (LoadVesselWhenReady (path));
         }
 
         /// <summary>
@@ -183,7 +183,7 @@ namespace KRPC.SpaceCenter.Services
         /// Throws an exception if any of the games pre-flight checks fail.
         /// </remarks>
         [KRPCMethod]
-        public void LaunchVessel (
+        public Operation LaunchVessel (
             string launchSite, IList<string> crew = null, bool recover = true, string flagUrl = "")
         {
             var ship = EditorLogic.fetch == null ? null : EditorLogic.fetch.ship;
@@ -193,7 +193,7 @@ namespace KRPC.SpaceCenter.Services
             var craftDirectory = Facility == EditorFacility.SPH ? "SPH" : "VAB";
             var name = KSPUtil.SanitizeString (EditorLogic.autoShipName, '_', true);
             ShipConstruction.SaveShip (ship, name);
-            SpaceCenter.LaunchVessel (craftDirectory, name, launchSite, crew, recover, flagUrl);
+            return SpaceCenter.LaunchVessel (craftDirectory, name, launchSite, crew, recover, flagUrl);
         }
 
         /// <summary>
@@ -224,12 +224,10 @@ namespace KRPC.SpaceCenter.Services
         /// rebuild itself is what the game does when a craft file is chosen in its own
         /// craft browser.
         /// </summary>
-        static void StartVesselLoad (string path, int settled)
+        static IEnumerable<Step> LoadVesselWhenReady (string path)
         {
-            if (!Ready)
-                throw new YieldException<Action> (() => StartVesselLoad (path, 0));
-            if (settled < SettleFrames)
-                throw new YieldException<Action> (() => StartVesselLoad (path, settled + 1));
+            for (var settled = 0; settled <= SettleFrames; settled = Ready ? settled + 1 : 0)
+                yield return Step.Next;
             EditorLogic.LoadShipFromFile (path);
             // The game leaves itself set to read this file again the next time the editor
             // starts up, which would load the vessel on a later entry into the editor.

@@ -418,8 +418,8 @@ once, with every step in the same physics tick:
 
 .. note::
 
-   A procedure that runs over several ticks, such as ``SpaceCenter.WarpTo``, is an error in a
-   function. See :ref:`server-side-functions-errors`.
+   A function cannot call a procedure that runs over several ticks, such as
+   ``SpaceCenter.WarpTo``. Building the function fails.
 
 .. _server-side-functions-arguments:
 
@@ -610,8 +610,6 @@ These rules apply to handlers:
 * **A handler also catches exceptions from the calls in the function.** A handler for an
   exception catches it whether the function raises it, or a remote procedure the function calls
   does.
-* **A procedure that pauses execution passes through every handler**, including a catch-all.
-  It is reported as an error.
 * **Some errors are caught only by a catch-all handler**, as they have no exception class to name.
   These are a call to a procedure that is unavailable in the current game scene, and a procedure
   that returns null when its return type does not allow it. Uncaught, each reaches your program
@@ -796,10 +794,9 @@ way through a load. To keep one running, catch the exception in the function:
 
 The handler gives ``False``, so the event does not fire while the vessel loads.
 
-**Procedures that pause.** Some procedures pause execution and resume on a later tick, such as
-``SpaceCenter.WarpTo`` and ``SpaceCenter.LaunchVessel``. Calling one is an error in any function.
-The procedure keeps its effects up to the pause, so a ``WarpTo`` called this way leaves the game
-warping.
+**Procedures that run over several ticks.** Some procedures resume on a later tick, such as
+``SpaceCenter.WarpTo``, ``SpaceCenter.LaunchVessel`` and the delta-v of a stage. A function that
+calls one fails when it is built, before any of it runs.
 
 .. note::
 

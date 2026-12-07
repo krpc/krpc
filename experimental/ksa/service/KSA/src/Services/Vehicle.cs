@@ -84,11 +84,11 @@ namespace KRPC.KSA.Services
         /// If the vehicle is the active vehicle, the game hands control to a nearby vehicle.
         /// </remarks>
         [KRPCMethod]
-        public void Destroy ()
+        public Operation Destroy ()
         {
             var v = InternalVehicle;
             InputEvents.VehicleDestroyBuffer.Add (new InputEvents.VehicleDestroyData { Vehicle = v });
-            Waits.Until (() => !Vehicles.Exists (v));
+            return Operation.Of (Waits.Until (() => !Vehicles.Exists (v)));
         }
 
         /// <summary>
@@ -107,13 +107,13 @@ namespace KRPC.KSA.Services
         /// Throws an exception if the vehicle cannot be recovered, see <see cref="CanRecover"/>.
         /// </remarks>
         [KRPCMethod]
-        public void Recover ()
+        public Operation Recover ()
         {
             var v = InternalVehicle;
             if (!v.CanRecover)
                 throw new InvalidOperationException ("The vehicle cannot be recovered");
             v.Recover ();
-            Waits.Until (() => !Vehicles.Exists (v));
+            return Operation.Of (Waits.Until (() => !Vehicles.Exists (v)));
         }
 
         /// <summary>
@@ -792,7 +792,7 @@ namespace KRPC.KSA.Services
         /// trajectory.
         /// </remarks>
         [KRPCMethod]
-        public Burn AddBurn (double ut, float prograde = 0, float normal = 0, float radial = 0)
+        public Operation<Burn> AddBurn (double ut, float prograde = 0, float normal = 0, float radial = 0)
         {
             var v = InternalVehicle;
             if (!double.IsFinite (prograde) || !double.IsFinite (normal) || !double.IsFinite (radial))
@@ -804,17 +804,11 @@ namespace KRPC.KSA.Services
                 ?? throw new ArgumentException ("The time of the burn is beyond the predicted trajectory");
             var burn = global::KSA.Burn.Create (patch.Orbit.GetPointAt (time), ut, new double3 (prograde, normal, radial), patch, v);
             v.FlightComputer.AddBurn (burn);
-            return WaitForTiming (v, burn, 0);
-        }
-
-        // The flight computer times the next burn in its solver step. We wait for that, so the
-        // ignition time is known on return, unless the game is paused
-        static Burn WaitForTiming (global::KSA.Vehicle vehicle, global::KSA.Burn burn, int updates)
-        {
-            var result = new Burn (vehicle, burn);
-            if (updates < 10 && !Universe.IsPaused () && !result.IsTimed)
-                throw new YieldException<Func<Burn>> (() => WaitForTiming (vehicle, burn, updates + 1));
-            return result;
+            // The flight computer times the next burn in its solver step. We wait for that, so the
+            // ignition time is known on return, unless the game is paused
+            return Operation.Of<Burn> (Waits.Returning (
+                Waits.Until (() => Universe.IsPaused () || new Burn (v, burn).IsTimed),
+                () => new Burn (v, burn)));
         }
 
         /// <summary>

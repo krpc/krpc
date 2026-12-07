@@ -1,5 +1,6 @@
 using System;
 using KRPC.KSA.Utils;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using KSA;
@@ -98,14 +99,14 @@ namespace KRPC.KSA.Services
         /// it is armed. Throws an exception if it is not stowed.
         /// </summary>
         [KRPCMethod]
-        public void Deploy ()
+        public Operation Deploy ()
         {
             var p = Part.InternalPart;
             var deploy = p.SubtreeModules.Get<ParachuteDeploy> ();
             if (deploy.Length == 0 || parachute.State != ChuteState.Stowed)
                 throw new InvalidOperationException ("The parachute cannot deploy");
             deploy[0].SetIsActive (p.Tree.OwningVehicle, true);
-            Waits.Until (() => parachute.State != ChuteState.Stowed);
+            return Operation.Of (Waits.Until (() => parachute.State != ChuteState.Stowed));
         }
 
         /// <summary>
@@ -113,14 +114,14 @@ namespace KRPC.KSA.Services
         /// be cut. See <see cref="CanCut"/>.
         /// </summary>
         [KRPCMethod]
-        public void Cut ()
+        public Operation Cut ()
         {
             if (!CanCut)
                 throw new InvalidOperationException ("The parachute cannot be cut");
             var p = Part.InternalPart;
             var cut = p.SubtreeModules.Get<ParachuteCut> ();
             cut[0].SetIsActive (p.Tree.OwningVehicle, true);
-            Waits.Until (() => parachute.State == ChuteState.Cut);
+            return Operation.Of (Waits.Until (() => parachute.State == ChuteState.Cut));
         }
     }
 }

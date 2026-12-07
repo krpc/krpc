@@ -64,7 +64,7 @@ namespace KRPC.MechJeb
             TargetController.Load ();
             ThrustLimiter.Load ();
             Translatron.Load ();
-            Operation.Load ();
+            Maneuver.Operation.Load ();
             TimeSelector.Load ();
         }
 

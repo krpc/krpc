@@ -1,5 +1,6 @@
 using System;
 using KRPC.KSA.Utils;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using KSA;
@@ -146,7 +147,7 @@ namespace KRPC.KSA.Services
         /// move them.
         /// </remarks>
         [KRPCMethod]
-        public void Transfer (Habitat to, int meals = 0, int canisters = 0)
+        public Operation Transfer (Habitat to, int meals = 0, int canisters = 0)
         {
             if (ReferenceEquals (to, null))
                 throw new ArgumentNullException (nameof (to));
@@ -170,7 +171,7 @@ namespace KRPC.KSA.Services
                 throw new InvalidOperationException ("The crew of the habitat zone are incapacitated");
             }
             if (meals == 0 && canisters == 0)
-                return;
+                return Operation.Of ();
             var before = (Meals, Canisters);
             // As the game's habitat zones window moves supplies
             InputEvents.HabitatTransferBuffer.Add (new InputEvents.HabitatTransferData {
@@ -180,7 +181,7 @@ namespace KRPC.KSA.Services
                 Meals = meals,
                 Canisters = canisters
             });
-            Waits.Until (() => (Meals, Canisters) != before);
+            return Operation.Of (Waits.Until (() => (Meals, Canisters) != before));
         }
     }
 }

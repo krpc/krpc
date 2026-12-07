@@ -1499,7 +1499,7 @@ Service documentation string.
 
 .. function:: throwCustomExceptionAfterYielding(yields)
 
-   Throws a :class:`TestService.CustomException` after yielding the given number of times.
+   Throws a :class:`TestService.CustomException` after waiting the given number of updates.
 
    :param yields:
    :type yields: ``number``
