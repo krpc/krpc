@@ -329,10 +329,10 @@ side functions guide <server-side-functions>` shows how to build larger function
 Running a Function
 ^^^^^^^^^^^^^^^^^^
 
-:meth:`~KRPC.Client.Connection.Run` runs a function once, and returns its value. The server runs
-the whole function within one physics tick, so every value it reads comes from the same moment in
-the game. In the example, the altitude and the speed are consistent with each other, which two
-separate calls cannot guarantee.
+:meth:`~KRPC.Client.Connection.Run` runs a function once, and returns its value. The server runs the
+function in one game update, so every value it reads comes from the same moment in the game. A
+function that :ref:`waits <server-side-functions-waits>` spans several updates. In the example, the
+altitude and the speed are consistent with each other, which two separate calls cannot guarantee.
 
 Use :meth:`~KRPC.Client.Connection.Run` for a function with effects, such as a call of
 :meth:`~KRPC.Client.Services.SpaceCenter.Control.ActivateNextStage`. A stream or an event evaluates
@@ -341,9 +341,10 @@ its function on every update, which repeats the effects.
 Streaming a Function
 ^^^^^^^^^^^^^^^^^^^^
 
-Pass :meth:`~KRPC.Client.Connection.AddStream` a lambda that does more than make one call, to
-stream its value. The server evaluates the function on each update, within one physics tick. The
-following streams the vessel's altitude in kilometers:
+Pass :meth:`~KRPC.Client.Connection.AddStream` a lambda that does more than make one call, to stream
+its value. The server evaluates the function once per game update. A function that :ref:`waits
+<server-side-functions-waits>` spans several updates, and the stream keeps its last value during a
+run. The following streams the vessel's altitude in kilometers:
 
 .. literalinclude:: /scripts/csharp/CompiledFunctionStream.cs
 
@@ -550,6 +551,9 @@ Library Methods
   :meth:`~KRPC.Client.Services.StdLib.StdLib.Print`. It formats its arguments as
   ``string.Format`` does. Convert a number computed on the server with
   ``ToString(CultureInfo.InvariantCulture)`` before passing it.
+* ``Function.WaitTicks`` and ``Function.WaitUntil`` :ref:`wait on the server
+  <server-side-functions-waits>`. The condition of ``WaitUntil`` is a lambda, and its optional
+  second argument a timeout in ticks.
 * The string members ``Length``, ``Substring``, ``IndexOf``, ``Contains``, ``StartsWith``,
   ``EndsWith``, ``Replace``, ``ToUpperInvariant``, ``ToLowerInvariant``, ``Trim``,
   ``TrimStart`` and ``TrimEnd`` compile to the server's string operations. So does
@@ -763,21 +767,22 @@ Client API Reference
 
    .. function:: TResult Run<TResult>(Expression<Func<TResult>> expression)
 
-      Runs a lambda expression on the server, in one physics tick until it waits, and returns its
-      value. The lambda is compiled into a server side function on every call. Throws
-      :type:`~KRPC.Client.CompilationException` if the lambda cannot be compiled.
+      Runs a lambda expression on the server, in one game update, and returns its value. A lambda
+      that waits spans several updates. The lambda is compiled into a server side function on every
+      call. Throws :type:`~KRPC.Client.CompilationException` if the lambda cannot be compiled.
 
    .. function:: void Run(Expression<Action> expression)
 
-      Runs a lambda expression with no value on the server, in one physics tick until it waits.
+      Runs a lambda expression with no value on the server, in one game update. A lambda that
+      waits spans several updates.
       Throws :type:`~KRPC.Client.CompilationException` if the lambda cannot be compiled, or makes
       no remote procedure call.
 
    .. function:: TResult Run<TResult>(KRPC.Client.Services.KRPC.Expression function, params object[] args)
 
-      Runs a server side function in one physics tick until it waits, and returns its value. The
-      arguments are passed to the function's parameters. A null value needs a reference type or a
-      nullable value type as ``TResult``.
+      Runs a server side function in one game update, and returns its value. A function that waits
+      spans several updates. The arguments are passed to the function's parameters. A null value
+      needs a reference type or a nullable value type as ``TResult``.
 
       Throws an :type:`System.ArgumentException` if the function has no value, the number of
       arguments is wrong, a parameter cannot take its argument, or ``TResult`` cannot hold the
@@ -785,8 +790,9 @@ Client API Reference
 
    .. function:: void Run(KRPC.Client.Services.KRPC.Expression function, params object[] args)
 
-      Runs a server side function with no value in one physics tick until it waits. The arguments
-      are passed to the function's parameters, as for the overload above.
+      Runs a server side function with no value in one game update. A function that waits spans
+      several updates. The arguments are passed to the function's parameters, as for the overload
+      above.
 
    .. function:: Event AddEvent(Expression<Func<bool>> expression)
 

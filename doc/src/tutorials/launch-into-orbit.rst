@@ -201,6 +201,11 @@ programs poll in a loop with a short pause, as those clients have no events.
          :start-at: // Fine tune the apoapsis at 25% thrust
          :end-before: // Plan circularization burn (using vis-viva equation)
 
+.. seealso::
+
+   A server side function can :ref:`wait on the server <server-side-functions-waits>`, and run
+   the whole sequence from one call. In C and Lua, such a function replaces the polling loop.
+
 Planning the Circularization Burn
 ---------------------------------
 

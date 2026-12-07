@@ -82,7 +82,8 @@ Its two optional arguments cap the rate: ``maxRailsRate`` for rails warp, 100,00
 
 ``WarpTo`` takes many physics ticks, so it ends any :ref:`hold on the tick
 <holding-a-tick>` that your client has. It raises an exception if the game scene
-changes during the warp. A :ref:`server side function <server-side-functions>` cannot call it.
+changes during the warp. A :ref:`server side function <server-side-functions-waits>` that calls it
+waits for the warp to finish.
 
 Warp Factors
 ------------

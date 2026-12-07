@@ -473,6 +473,8 @@ USER_GUIDE = [
         "low-flight",
         "user-guide/server-side-functions/AltitudeEvent",
         "user-guide/server-side-functions/CustomEvent",
+        "user-guide/server-side-functions/WaitForAltitude",
+        "user-guide/server-side-functions/WaitStatement",
         run=Interactive(checks.climb_past(1000)),
     ),
     Example(

@@ -360,17 +360,18 @@ shows how to build larger functions.
 Running a Function
 ^^^^^^^^^^^^^^^^^^
 
-:meth:`~Connection.run` runs a function once, and returns its value. The server runs the whole
-function within one physics tick, so every value it reads comes from the same moment in the game. In
-the example, the altitude and the speed are consistent with each other, which two separate calls
-cannot guarantee.
+:meth:`~Connection.run` runs a function once, and returns its value. The server runs the function in
+one game update, so every value it reads comes from the same moment in the game. A function that
+:std:ref:`waits <server-side-functions-waits>` spans several updates. In the example, the altitude
+and the speed are consistent with each other, which two separate calls cannot guarantee.
 
 Streaming a Function
 ^^^^^^^^^^^^^^^^^^^^
 
 Pass a function to :meth:`~Connection.addStream` to stream its value. The server evaluates the
-function on each update, within one physics tick. The following streams the vessel's altitude in
-kilometers:
+function once per game update. A function that :std:ref:`waits <server-side-functions-waits>` spans
+several updates, and the stream keeps its last value during a run. The following streams the
+vessel's altitude in kilometers:
 
 .. literalinclude:: /scripts/java/FunctionStream.java
 
@@ -594,11 +595,11 @@ Client API Reference
 
    .. method:: <T> T run(KRPC.Expression function, Object... args)
 
-      Runs a server side function in one physics tick until it waits, and returns its value. The
-      value is ``null`` for a function with no value, and for a null value. The arguments are passed
-      to the function's parameters, with a number widened as Java widens it. An ``int`` or a
-      ``long`` passes to an unsigned parameter of its width bit for bit, as the client holds
-      unsigned values in signed types.
+      Runs a server side function in one game update, and returns its value. A function that waits
+      spans several updates. The value is ``null`` for a function with no value, and for a null
+      value. The arguments are passed to the function's parameters, with a number widened as Java
+      widens it. An ``int`` or a ``long`` passes to an unsigned parameter of its width bit for bit,
+      as the client holds unsigned values in signed types.
 
       Throws an :type:`~java.lang.IllegalArgumentException` if the number of arguments differs from
       the number of parameters, or if a parameter cannot take its argument.

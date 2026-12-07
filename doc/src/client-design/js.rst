@@ -313,6 +313,9 @@ its source with ``Function.prototype.toString`` and parses it with acorn.
 * **A catch records which branch matched.** Each ``e instanceof X`` branch catches its exceptions
   by name, innermost first, and the branches run after the catches, so an exception from one
   branch is not caught by the next, as in Python.
+* **The waits are captures.** ``waitTicks`` and ``waitUntil`` are module functions passed in the
+  captures. The compiler matches them by identity, as a function reads no global beyond the
+  builtins.
 * **The body is typed by server forms.** Each generated module declares a ``Server`` namespace,
   with a synchronous form of the service and each class, and adds them to the package's
   ``ServerTypes`` and ``ClientTypes`` interfaces by declaration merging, so mods' modules join

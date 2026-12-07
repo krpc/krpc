@@ -432,10 +432,10 @@ fills in the call template. It names the procedure and carries no arguments, for
 :ref:`server-side-functions-api` in the :ref:`server side functions guide
 <server-side-functions>` describes how to build functions.
 
-:func:`krpc_run_function` runs a function once, within one physics tick. Its arguments and its
-value are encoded bytes. Encode each argument at the type of its parameter with the
-``krpc_encode_`` functions, and decode the value at the function's type with the
-``krpc_decode_`` functions.
+:func:`krpc_run_function` runs a function once, in one game update. A function that :ref:`waits
+<server-side-functions-waits>` spans several updates. Its arguments and its value are encoded bytes.
+Encode each argument at the type of its parameter with the ``krpc_encode_`` functions, and decode
+the value at the function's type with the ``krpc_decode_`` functions.
 
 A function takes arguments through its parameters. The following compiles a function ahead of its
 first run, then passes it an argument:
@@ -783,8 +783,8 @@ Client API Reference
 
 .. function:: krpc_error_t krpc_run_function(krpc_connection_t connection, krpc_bytes_t * result, bool * isNull, krpc_KRPC_Expression_t function, const krpc_list_nullable_bytes_t * arguments)
 
-   Runs a server side function in one physics tick until it waits. Declared in
-   ``krpc_cnano/functions.h``.
+   Runs a server side function in one game update. A function that waits spans several updates.
+   Declared in ``krpc_cnano/functions.h``.
 
    :param connection: The connection.
    :param result: The encoded value of the function, allocated on the heap. No bytes for a
