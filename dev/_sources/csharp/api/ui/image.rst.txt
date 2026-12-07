@@ -24,8 +24,7 @@ Image
       The picture to show, as the contents of a PNG or JPEG file. Set it to an empty
       array to show a plain rectangle instead.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -45,8 +44,7 @@ Image
        * **width** -- How many pixels wide the picture is.
        * **height** -- How many pixels tall the picture is.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -69,8 +67,7 @@ Image
        * **width** -- How many pixels wide the block is.
        * **height** -- How many pixels tall the block is.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -83,5 +80,3 @@ Image
 
       The color the image is tinted with, or the color of the rectangle when no
       picture is set.
-
-      :Game Scenes: All

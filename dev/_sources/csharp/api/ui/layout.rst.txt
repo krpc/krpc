@@ -17,26 +17,25 @@ Layout
       The gap left between the elements, in pixels. A grid layout uses it in both
       directions.
 
-      :Game Scenes: All
+   
 
    .. property:: Padding Padding { get; set; }
 
       The gap left inside the edges of the panel.
 
-      :Game Scenes: All
+   
 
    .. property:: TextAnchor ChildAlignment { get; set; }
 
       Where the elements are placed within the space the layout has to fill.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double> CellSize { get; set; }
 
       The size of each cell of a grid layout, in pixels.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -47,8 +46,7 @@ Layout
 
       What fixes the shape of a grid layout.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -59,8 +57,7 @@ Layout
       The number of columns or rows that :prop:`Layout.Constraint` fixes, ignored when
       the constraint is :value:`GridConstraint.Flexible`.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

@@ -1821,44 +1821,24 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IList-1" title="type: msdn ~&gt; System.Collections.Generic.IList"><span class="pre">IList</span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="pre">Expansions</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Expansions" title="Link to this definition">#</a></dt>
 <dd><p>The names of the installed expansions, for example <code class="docutils literal notranslate"><span class="pre">&quot;Serenity&quot;</span></code> (Breaking Ground)
 or <code class="docutils literal notranslate"><span class="pre">&quot;MakingHistory&quot;</span></code> (Making History).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Science">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Single" title="type: msdn ~&gt; System.Single"><span class="pre">float</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Science</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Science" title="Link to this definition">#</a></dt>
 <dd><p>The current amount of science.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Funds">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Funds</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Funds" title="Link to this definition">#</a></dt>
 <dd><p>The current amount of funds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Reputation">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Single" title="type: msdn ~&gt; System.Single"><span class="pre">float</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Reputation</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Reputation" title="Link to this definition">#</a></dt>
 <dd><p>The current amount of reputation.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -1866,11 +1846,8 @@ or <code class="docutils literal notranslate"><span class="pre">&quot;MakingHist
 <a class="reference internal" href="vessel.html#class-KRPC.Client.Services.SpaceCenter.Vessel" title="class: KRPC.Client.Services.SpaceCenter.Vessel"><span class="pre">Vessel</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">ActiveVessel</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.ActiveVessel" title="Link to this definition">#</a></dt>
 <dd><p>The currently active vessel.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
-<dd class="field-even"><p>Setting it may take more than one game update to complete.</p>
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Setting it may take more than one game update to complete.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1879,22 +1856,12 @@ or <code class="docutils literal notranslate"><span class="pre">&quot;MakingHist
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Vessels">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IList-1" title="type: msdn ~&gt; System.Collections.Generic.IList"><span class="pre">IList</span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="vessel.html#class-KRPC.Client.Services.SpaceCenter.Vessel" title="class: KRPC.Client.Services.SpaceCenter.Vessel"><span class="pre">Vessel</span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="pre">Vessels</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Vessels" title="Link to this definition">#</a></dt>
 <dd><p>A list of all the vessels in the game.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.LaunchSites">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IList-1" title="type: msdn ~&gt; System.Collections.Generic.IList"><span class="pre">IList</span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#struct-KRPC.Client.Services.SpaceCenter.LaunchSite" title="struct: KRPC.Client.Services.SpaceCenter.LaunchSite"><span class="pre">LaunchSite</span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="pre">LaunchSites</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.LaunchSites" title="Link to this definition">#</a></dt>
 <dd><p>A list of available launch sites.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -1902,11 +1869,6 @@ or <code class="docutils literal notranslate"><span class="pre">&quot;MakingHist
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IDictionary-2" title="type: msdn ~&gt; System.Collections.Generic.IDictionary"><span class="pre">IDictionary</span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="celestial-body.html#class-KRPC.Client.Services.SpaceCenter.CelestialBody" title="class: KRPC.Client.Services.SpaceCenter.CelestialBody"><span class="pre">CelestialBody</span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="pre">Bodies</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Bodies" title="Link to this definition">#</a></dt>
 <dd><p>A dictionary of all celestial bodies (planets, moons, etc.) in the game,
 keyed by the name of the body.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -1964,9 +1926,6 @@ that can be launched.</p>
 <li><p><strong>craftDirectory</strong> – Name of the directory in the current saves “Ships” directory. For example <code class="docutils literal notranslate"><span class="pre">&quot;VAB&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;SPH&quot;</span></code>.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -1985,11 +1944,8 @@ that can be launched.</p>
 <li><p><strong>flagUrl</strong> – If not <code class="docutils literal notranslate"><span class="pre">null</span></code>, the asset URL of the mission flag to use for the launch.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
-<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
-<dd class="field-odd"><p>May take more than one game update to complete.</p>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2019,11 +1975,8 @@ or the craft has too few seats for the requested crew.</p></li>
 <li><p><strong>recover</strong> – If true and there is a vessel on the launch pad, recover it before launching.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
-<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
-<dd class="field-odd"><p>May take more than one game update to complete.</p>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2045,11 +1998,8 @@ Throws an exception if any of the games pre-flight checks fail.</p>
 <li><p><strong>recover</strong> – If true and there is a vessel on the runway, recover it before launching.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
-<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
-<dd class="field-odd"><p>May take more than one game update to complete.</p>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2083,9 +2033,6 @@ current save game.</p>
 <li><p><strong>name</strong> – Name of the save.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2101,11 +2048,8 @@ current save game.</p>
 <li><p><strong>name</strong> – Name of the save.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
-<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
-<dd class="field-odd"><p>May take more than one game update to complete.</p>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2114,11 +2058,6 @@ current save game.</p>
 <dt class="sig sig-object cs" id="function-KRPC.Client.Services.SpaceCenter.SpaceCenter.Quicksave">
 <span id="function-KRPC.Client.Services.SpaceCenter.SpaceCenter.Quicksave()"></span><span class="pre">void</span><span class="w"> </span><span class="sig-name descname"><span class="pre">Quicksave</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.SpaceCenter.SpaceCenter.Quicksave" title="Link to this definition">#</a></dt>
 <dd><p>Save a quicksave.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the same as calling <a class="reference internal" href="#function-KRPC.Client.Services.SpaceCenter.SpaceCenter.Save" title="function: KRPC.Client.Services.SpaceCenter.SpaceCenter.Save"><code class="xref cs cs-meth docutils literal notranslate"><span class="pre">SpaceCenter.Save</span></code></a> with the name “quicksave”.</p>
@@ -2130,11 +2069,8 @@ current save game.</p>
 <span id="function-KRPC.Client.Services.SpaceCenter.SpaceCenter.Quickload()"></span><span class="pre">void</span><span class="w"> </span><span class="sig-name descname"><span class="pre">Quickload</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.SpaceCenter.SpaceCenter.Quickload" title="Link to this definition">#</a></dt>
 <dd><p>Load a quicksave.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
-<dd class="field-even"><p>May take more than one game update to complete.</p>
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2147,11 +2083,6 @@ current save game.</p>
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.CanSave">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">CanSave</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.CanSave" title="Link to this definition">#</a></dt>
 <dd><p>Whether the game can be saved.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The game cannot be saved in some flight states, e.g. while under acceleration
@@ -2165,11 +2096,6 @@ game only when this is true.</p>
 <dt class="sig sig-object cs" id="function-KRPC.Client.Services.SpaceCenter.SpaceCenter.CanRevertToLaunch">
 <span id="function-KRPC.Client.Services.SpaceCenter.SpaceCenter.CanRevertToLaunch()"></span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">CanRevertToLaunch</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.SpaceCenter.SpaceCenter.CanRevertToLaunch" title="Link to this definition">#</a></dt>
 <dd><p>Whether the current flight can be reverted to launch.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
@@ -2177,11 +2103,8 @@ game only when this is true.</p>
 <span id="function-KRPC.Client.Services.SpaceCenter.SpaceCenter.RevertToLaunch()"></span><span class="pre">void</span><span class="w"> </span><span class="sig-name descname"><span class="pre">RevertToLaunch</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.SpaceCenter.SpaceCenter.RevertToLaunch" title="Link to this definition">#</a></dt>
 <dd><p>Revert the current flight to launch.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
-<dd class="field-even"><p>May take more than one game update to complete.</p>
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2240,33 +2163,18 @@ game only when this is true.</p>
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.UT">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">UT</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.UT" title="Link to this definition">#</a></dt>
 <dd><p>The current universal time in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.G">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">G</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.G" title="Link to this definition">#</a></dt>
 <dd><p>The value of the <a class="reference external" href="https://en.wikipedia.org/wiki/Gravitational_constant">gravitational constant</a> G in <span class="math notranslate nohighlight">\(\mathrm{N(m/kg)^{2}}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.BuoyancyScalar">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">BuoyancyScalar</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.BuoyancyScalar" title="Link to this definition">#</a></dt>
 <dd><p>The multiplier the game applies to every buoyant force.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Stock KSP sets it to 1.2. A buoyant force is a fifth larger than
@@ -2424,9 +2332,6 @@ Throws an exception if the game scene changes during the time warp.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The corresponding position, as a vector, in reference frame <em>to</em>.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2445,9 +2350,6 @@ Throws an exception if the game scene changes during the time warp.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The corresponding direction, as a vector, in reference frame <em>to</em>.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2465,9 +2367,6 @@ Throws an exception if the game scene changes during the time warp.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The corresponding rotation, as a quaternion of the form <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">w)</span></code>, in reference frame <em>to</em>.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2490,9 +2389,6 @@ reference frames into account.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The corresponding velocity, as a vector, in reference frame <em>to</em>.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2511,9 +2407,6 @@ If no hit occurs, returns infinity.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The distance to the hit, in meters, or infinity if there was no hit.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2544,165 +2437,90 @@ If no hit occurs, returns <code class="docutils literal notranslate"><span class
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.FARAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">FARAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.FARAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether Ferram Aerospace Research is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.AGExtAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">AGExtAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.AGExtAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether Action Groups Extended is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.RealFuelsAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">RealFuelsAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.RealFuelsAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether RealFuels is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.RealChuteAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">RealChuteAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.RealChuteAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether RealChute is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.ProceduralFairingsAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">ProceduralFairingsAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.ProceduralFairingsAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether Procedural Fairings is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.NearFutureSolarAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">NearFutureSolarAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.NearFutureSolarAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether Near Future Solar is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.DMagicAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">DMagicAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.DMagicAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether DMagic’s DMModuleScienceAnimateGeneric is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.FirespitterAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">FirespitterAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.FirespitterAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether Firespitter is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.KerbalActuatorsAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">KerbalActuatorsAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.KerbalActuatorsAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether KerbalActuators is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.KSPCommunityPartModulesAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">KSPCommunityPartModulesAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.KSPCommunityPartModulesAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether KSPCommunityPartModules is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.KOSAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">KOSAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.KOSAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether kOS is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.B9PartSwitchAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">B9PartSwitchAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.B9PartSwitchAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether B9PartSwitch is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.TweakScaleRescaledAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">TweakScaleRescaledAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.TweakScaleRescaledAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether TweakScale Rescaled is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.RealAntennasAvailable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">RealAntennasAvailable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.RealAntennasAvailable" title="Link to this definition">#</a></dt>
 <dd><p>Whether RealAntennas is installed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Kerbals">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IList-1" title="type: msdn ~&gt; System.Collections.Generic.IList"><span class="pre">IList</span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="vessel.html#class-KRPC.Client.Services.SpaceCenter.CrewMember" title="class: KRPC.Client.Services.SpaceCenter.CrewMember"><span class="pre">CrewMember</span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="pre">Kerbals</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.Kerbals" title="Link to this definition">#</a></dt>
 <dd><p>The Kerbals in the roster.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
@@ -2712,9 +2530,6 @@ If no hit occurs, returns <code class="docutils literal notranslate"><span class
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p></p></dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2725,9 +2540,6 @@ If no hit occurs, returns <code class="docutils literal notranslate"><span class
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p></p></dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2735,11 +2547,6 @@ If no hit occurs, returns <code class="docutils literal notranslate"><span class
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.MapFilter">
 <a class="reference internal" href="#enum-KRPC.Client.Services.SpaceCenter.MapFilterType" title="enum: KRPC.Client.Services.SpaceCenter.MapFilterType"><span class="pre">MapFilterType</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">MapFilter</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.MapFilter" title="Link to this definition">#</a></dt>
 <dd><p>The visible objects in map mode.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
@@ -2763,11 +2570,6 @@ If no hit occurs, returns <code class="docutils literal notranslate"><span class
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.GameMode">
 <a class="reference internal" href="#enum-KRPC.Client.Services.SpaceCenter.GameMode" title="enum: KRPC.Client.Services.SpaceCenter.GameMode"><span class="pre">GameMode</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">GameMode</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.GameMode" title="Link to this definition">#</a></dt>
 <dd><p>The current mode the game is in.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -2820,11 +2622,6 @@ is active, or <a class="reference internal" href="#enumerator-KRPC.Client.Servic
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.SpaceCenter.AlarmManager">
 <a class="reference internal" href="alarms.html#class-KRPC.Client.Services.SpaceCenter.AlarmManager" title="class: KRPC.Client.Services.SpaceCenter.AlarmManager"><span class="pre">AlarmManager</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">AlarmManager</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.SpaceCenter.AlarmManager" title="Link to this definition">#</a></dt>
 <dd><p>The alarm manager.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>

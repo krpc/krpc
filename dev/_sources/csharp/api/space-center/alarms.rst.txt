@@ -15,7 +15,7 @@ Alarms
 
       A list of all alarms.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<Alarm> AlarmsWithType(AlarmType type)
 
@@ -25,7 +25,7 @@ Alarms
 
        * **type** -- The type of alarm to return.
 
-      :Game Scenes: All
+   
 
    .. function:: Alarm AlarmWithName(string name)
 
@@ -37,7 +37,7 @@ Alarms
 
        * **name** -- The title of the alarm to return.
 
-      :Game Scenes: All
+   
 
    .. function:: static Alarm AddAlarm(IConnection connection, double time, string title = "Alarm", string description = "")
 
@@ -49,7 +49,7 @@ Alarms
        * **title** -- Title for the alarm.
        * **description** -- Description for the alarm.
 
-      :Game Scenes: All
+   
 
    .. function:: static Alarm AddVesselAlarm(IConnection connection, double time, Vessel vessel, string title = "Vessel Alarm", string description = "")
 
@@ -62,7 +62,7 @@ Alarms
        * **title** -- Title for the alarm.
        * **description** -- Description for the alarm.
 
-      :Game Scenes: All
+   
 
    .. function:: static Alarm AddApoapsisAlarm(IConnection connection, Vessel vessel, double offset = 60.0, string title = "Apoapsis Alarm", string description = "")
 
@@ -75,7 +75,7 @@ Alarms
        * **title** -- Title for the alarm.
        * **description** -- Description for the alarm.
 
-      :Game Scenes: All
+   
 
    .. function:: static Alarm AddPeriapsisAlarm(IConnection connection, Vessel vessel, double offset = 60.0, string title = "Periapsis Alarm", string description = "")
 
@@ -88,7 +88,7 @@ Alarms
        * **title** -- Title for the alarm.
        * **description** -- Description for the alarm.
 
-      :Game Scenes: All
+   
 
    .. function:: static Alarm AddManeuverNodeAlarm(IConnection connection, Vessel vessel, Node node, double offset = 60.0, bool addBurnTime = true, string title = "Maneuver Node Alarm", string description = "")
 
@@ -103,7 +103,7 @@ Alarms
        * **title** -- Title for the alarm.
        * **description** -- Description for the alarm.
 
-      :Game Scenes: All
+   
 
    .. function:: static Alarm AddSOIAlarm(IConnection connection, Vessel vessel, double offset = 60.0, string title = "SOI Change Alarm", string description = "")
 
@@ -116,7 +116,7 @@ Alarms
        * **title** -- Title for the alarm.
        * **description** -- Description for the alarm.
 
-      :Game Scenes: All
+   
 
    .. function:: static Alarm AddTransferWindowAlarm(IConnection connection, Vessel vessel, CelestialBody target, string title = "Transfer Window Alarm", string description = "")
 
@@ -130,8 +130,7 @@ Alarms
        * **title** -- Title for the alarm.
        * **description** -- Description for the alarm.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -152,44 +151,43 @@ Alarms
       KSP destroys and recreates an alarm when it is edited.
       This id will remain constant between the old and new alarms.
 
-      :Game Scenes: All
+   
 
    .. property:: AlarmType Type { get; }
 
       Type of alarm.
 
-      :Game Scenes: All
+   
 
    .. property:: string Title { get; set; }
 
       Title of the alarm.
 
-      :Game Scenes: All
+   
 
    .. property:: string Description { get; set; }
 
       Description of the alarm.
 
-      :Game Scenes: All
+   
 
    .. property:: double Time { get; set; }
 
       Time the alarm will trigger, in seconds since epoch.
 
-      :Game Scenes: All
+   
 
    .. property:: double TimeUntil { get; }
 
       Time until the alarm triggers, in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: double EventOffset { get; set; }
 
       Seconds between the alarm going off and the event it references.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -200,15 +198,14 @@ Alarms
 
       Vessel the alarm references. ``null`` if it does not reference a vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: Node Node { get; set; }
 
       Maneuver node the alarm references. Only valid for alarms of type
       :value:`AlarmType.Maneuver`.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -220,8 +217,7 @@ Alarms
       Origin body for the transfer window. Only valid for alarms of type
       :value:`AlarmType.TransferWindow`.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -233,8 +229,7 @@ Alarms
       Destination body for the transfer window. Only valid for alarms of type
       :value:`AlarmType.TransferWindow`.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -245,46 +240,45 @@ Alarms
 
       The action taken on time warp when the alarm fires.
 
-      :Game Scenes: All
+   
 
    .. property:: AlarmMessageAction MessageAction { get; set; }
 
       The on-screen message behavior when the alarm fires.
 
-      :Game Scenes: All
+   
 
    .. property:: bool PlaySound { get; set; }
 
       Whether the alarm plays a sound when it fires.
 
-      :Game Scenes: All
+   
 
    .. property:: bool DeleteOnDismiss { get; set; }
 
       Whether the alarm is deleted automatically once the player has dismissed
       the triggered message.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Triggered { get; }
 
       Whether the time of the alarm has passed and its actions have been triggered.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Actioned { get; }
 
       Whether the alarm's actions were triggered and then completed or closed.
 
-      :Game Scenes: All
+   
 
    .. function:: void Remove()
 
       Removes the alarm.
 
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

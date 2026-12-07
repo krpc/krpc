@@ -16,52 +16,51 @@ Service
       The names of the installed expansions, for example ``"Serenity"`` (Breaking Ground)
       or ``"MakingHistory"`` (Making History).
 
-      :Game Scenes: All
+   
 
    .. property:: float Science { get; }
 
       The current amount of science.
 
-      :Game Scenes: All
+   
 
    .. property:: double Funds { get; }
 
       The current amount of funds.
 
-      :Game Scenes: All
+   
 
    .. property:: float Reputation { get; }
 
       The current amount of reputation.
 
-      :Game Scenes: All
+   
 
    .. property:: Vessel ActiveVessel { get; set; }
 
       The currently active vessel.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: Setting it may take more than one game update to complete.
 
    .. property:: System.Collections.Generic.IList<Vessel> Vessels { get; }
 
       A list of all the vessels in the game.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<LaunchSite> LaunchSites { get; }
 
       A list of available launch sites.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IDictionary<string,CelestialBody> Bodies { get; }
 
       A dictionary of all celestial bodies (planets, moons, etc.) in the game,
       keyed by the name of the body.
 
-      :Game Scenes: All
+   
 
    .. property:: CelestialBody TargetBody { get; set; }
 
@@ -97,7 +96,7 @@ Service
 
        * **craftDirectory** -- Name of the directory in the current saves "Ships" directory. For example ``"VAB"`` or ``"SPH"``.
 
-      :Game Scenes: All
+   
 
    .. function:: void LaunchVessel(string craftDirectory, string name, string launchSite, System.Collections.Generic.IList<string> crew = null, bool recover = true, string flagUrl = "")
 
@@ -112,8 +111,7 @@ Service
        * **recover** -- If true and there is a vessel on the launch site, recover it before launching.
        * **flagUrl** -- If not ``null``, the asset URL of the mission flag to use for the launch.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
       .. note::
@@ -139,8 +137,7 @@ Service
        * **name** -- Name of the vessel to launch.
        * **recover** -- If true and there is a vessel on the launch pad, recover it before launching.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
       .. note::
@@ -158,8 +155,7 @@ Service
        * **name** -- Name of the vessel to launch.
        * **recover** -- If true and there is a vessel on the runway, recover it before launching.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
       .. note::
@@ -184,7 +180,7 @@ Service
 
        * **name** -- Name of the save.
 
-      :Game Scenes: All
+   
 
    .. function:: void Load(string name)
 
@@ -196,8 +192,7 @@ Service
 
        * **name** -- Name of the save.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. function:: void Quicksave()
@@ -205,8 +200,7 @@ Service
       Save a quicksave.
 
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -217,8 +211,7 @@ Service
       Load a quicksave.
 
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
       .. note::
@@ -229,8 +222,7 @@ Service
 
       Whether the game can be saved.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -244,15 +236,14 @@ Service
       Whether the current flight can be reverted to launch.
 
 
-      :Game Scenes: All
+   
 
    .. function:: void RevertToLaunch()
 
       Revert the current flight to launch.
 
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. function:: void TransferCrew(CrewMember crewMember, Part targetPart)
@@ -288,20 +279,19 @@ Service
 
       The current universal time in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: double G { get; }
 
       The value of the `gravitational constant <https://en.wikipedia.org/wiki/Gravitational_constant>`_ G in :math:`\mathrm{N(m/kg)^{2}}`.
 
-      :Game Scenes: All
+   
 
    .. property:: double BuoyancyScalar { get; }
 
       The multiplier the game applies to every buoyant force.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -420,7 +410,7 @@ Service
        * **to** -- The reference frame to covert the position to.
 
       :returns: The corresponding position, as a vector, in reference frame *to*.
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> TransformDirection(System.Tuple<double,double,double> direction, ReferenceFrame from, ReferenceFrame to)
 
@@ -433,7 +423,7 @@ Service
        * **to** -- The reference frame to covert the direction to.
 
       :returns: The corresponding direction, as a vector, in reference frame *to*.
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double,double> TransformRotation(System.Tuple<double,double,double,double> rotation, ReferenceFrame from, ReferenceFrame to)
 
@@ -446,7 +436,7 @@ Service
        * **to** -- The reference frame to covert the rotation to.
 
       :returns: The corresponding rotation, as a quaternion of the form ``(x, y, z, w)``, in reference frame *to*.
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> TransformVelocity(System.Tuple<double,double,double> position, System.Tuple<double,double,double> velocity, ReferenceFrame from, ReferenceFrame to)
 
@@ -462,7 +452,7 @@ Service
        * **to** -- The reference frame to covert the velocity to.
 
       :returns: The corresponding velocity, as a vector, in reference frame *to*.
-      :Game Scenes: All
+   
 
    .. function:: double RaycastDistance(System.Tuple<double,double,double> position, System.Tuple<double,double,double> direction, ReferenceFrame referenceFrame)
 
@@ -476,7 +466,7 @@ Service
        * **referenceFrame** -- The reference frame that the position and direction are in.
 
       :returns: The distance to the hit, in meters, or infinity if there was no hit.
-      :Game Scenes: All
+   
 
    .. function:: Part RaycastPart(System.Tuple<double,double,double> position, System.Tuple<double,double,double> direction, ReferenceFrame referenceFrame)
 
@@ -496,91 +486,91 @@ Service
 
       Whether Ferram Aerospace Research is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool AGExtAvailable { get; }
 
       Whether Action Groups Extended is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool RealFuelsAvailable { get; }
 
       Whether RealFuels is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool RealChuteAvailable { get; }
 
       Whether RealChute is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool ProceduralFairingsAvailable { get; }
 
       Whether Procedural Fairings is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool NearFutureSolarAvailable { get; }
 
       Whether Near Future Solar is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool DMagicAvailable { get; }
 
       Whether DMagic's DMModuleScienceAnimateGeneric is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool FirespitterAvailable { get; }
 
       Whether Firespitter is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool KerbalActuatorsAvailable { get; }
 
       Whether KerbalActuators is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool KSPCommunityPartModulesAvailable { get; }
 
       Whether KSPCommunityPartModules is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool KOSAvailable { get; }
 
       Whether kOS is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool B9PartSwitchAvailable { get; }
 
       Whether B9PartSwitch is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool TweakScaleRescaledAvailable { get; }
 
       Whether TweakScale Rescaled is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool RealAntennasAvailable { get; }
 
       Whether RealAntennas is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<CrewMember> Kerbals { get; }
 
       The Kerbals in the roster.
 
-      :Game Scenes: All
+   
 
    .. function:: void CreateKerbal(string name, string job, bool male)
 
@@ -592,7 +582,7 @@ Service
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: CrewMember GetKerbal(string name)
 
@@ -602,13 +592,13 @@ Service
 
 
 
-      :Game Scenes: All
+   
 
    .. property:: MapFilterType MapFilter { get; set; }
 
       The visible objects in map mode.
 
-      :Game Scenes: All
+   
 
    .. function:: void Screenshot(string filePath, int scale = 1)
 
@@ -625,7 +615,7 @@ Service
 
       The current mode the game is in.
 
-      :Game Scenes: All
+   
 
    .. property:: WarpMode WarpMode { get; }
 
@@ -657,7 +647,7 @@ Service
 
       The alarm manager.
 
-      :Game Scenes: All
+   
 
 
 

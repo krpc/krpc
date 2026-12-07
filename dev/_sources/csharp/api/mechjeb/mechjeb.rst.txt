@@ -19,7 +19,7 @@ Service
 
       Whether MechJeb is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Ready { get; }
 

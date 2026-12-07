@@ -23,8 +23,7 @@ Control
 
       Whether the control responds to the user.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -36,8 +35,7 @@ Control
       The color the control is tinted with. White, the default, leaves the control drawn
       as the skin has it.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -52,5 +50,3 @@ Control
 
       A short piece of text shown beside the pointer while it rests on the
       control. Empty, the default, shows nothing.
-
-      :Game Scenes: All

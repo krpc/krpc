@@ -28,14 +28,13 @@ Parts
 
       A list of all of the vessels parts.
 
-      :Game Scenes: All
+   
 
    .. property:: Part Root { get; }
 
       The vessels root part.
 
-      :Game Scenes: All
-
+   
 
       .. note:: See the discussion on :rst:ref:`user-guide-parts-tree`.
 
@@ -63,7 +62,7 @@ Parts
 
        * **name** -- The name of the part.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<Part> WithTitle(string title)
 
@@ -73,7 +72,7 @@ Parts
 
        * **title** -- The title of the part.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<Part> WithTag(string tag)
 
@@ -83,7 +82,7 @@ Parts
 
        * **tag** -- The name tag of the part.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<Part> WithModule(string moduleName)
 
@@ -94,7 +93,7 @@ Parts
 
        * **moduleName** -- The name of the module.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<Module> ModulesWithName(string moduleName)
 
@@ -105,14 +104,13 @@ Parts
 
        * **moduleName** -- The name of the module.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Antenna> Antennas { get; }
 
       A list of all antennas in the vessel.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -124,32 +122,31 @@ Parts
 
       A list of all cargo bays in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<ControlSurface> ControlSurfaces { get; }
 
       A list of all control surfaces in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Decoupler> Decouplers { get; }
 
       A list of all decouplers in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<DockingPort> DockingPorts { get; }
 
       A list of all docking ports in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Engine> Engines { get; }
 
       A list of all engines in the vessel.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -161,127 +158,127 @@ Parts
 
       A list of all science experiments in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Fairing> Fairings { get; }
 
       A list of all fairings in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Intake> Intakes { get; }
 
       A list of all intakes in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Leg> Legs { get; }
 
       A list of all landing legs attached to the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<LaunchClamp> LaunchClamps { get; }
 
       A list of all launch clamps attached to the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Light> Lights { get; }
 
       A list of all lights in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Parachute> Parachutes { get; }
 
       A list of all parachutes in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Radiator> Radiators { get; }
 
       A list of all radiators in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<ResourceDrain> ResourceDrains { get; }
 
       A list of all resource drains in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<RCS> RCS { get; }
 
       A list of all RCS blocks/thrusters in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<ReactionWheel> ReactionWheels { get; }
 
       A list of all reaction wheels in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<ResourceConverter> ResourceConverters { get; }
 
       A list of all resource converters in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<ResourceHarvester> ResourceHarvesters { get; }
 
       A list of all resource harvesters in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<RoboticController> RoboticControllers { get; }
 
       A list of all robotic controllers in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<RoboticHinge> RoboticHinges { get; }
 
       A list of all robotic hinges in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<RoboticPiston> RoboticPistons { get; }
 
       A list of all robotic pistons in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<RoboticRotation> RoboticRotations { get; }
 
       A list of all robotic rotations in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<RoboticRotor> RoboticRotors { get; }
 
       A list of all robotic rotors in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Sensor> Sensors { get; }
 
       A list of all sensors in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<SolarPanel> SolarPanels { get; }
 
       A list of all solar panels in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Wheel> Wheels { get; }
 
       A list of all wheels in the vessel.
 
-      :Game Scenes: All
+   
 
 
 
@@ -300,13 +297,13 @@ Part
       `part cfg files <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
       For example "Mark1-2Pod".
 
-      :Game Scenes: All
+   
 
    .. property:: string Title { get; }
 
       Title of the part, as shown when the part is right clicked in-game. For example "Mk1-2 Command Pod".
 
-      :Game Scenes: All
+   
 
    .. property:: ConfigNode Config { get; }
 
@@ -316,15 +313,14 @@ Part
       configuration of the part's modules. Returns ``null`` if the part has no
       associated configuration node.
 
-      :Game Scenes: All
+   
 
    .. property:: string Tag { get; set; }
 
       The name tag for the part. Can be set to a custom string using the
       in-game user interface. Throws an exception if no name tag part module is installed.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -334,7 +330,7 @@ Part
 
       The asset URL for the part's flag.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Highlighted { get; set; }
 
@@ -357,7 +353,7 @@ Part
 
       The cost of the part with its resources full, in units of funds.
 
-      :Game Scenes: All
+   
 
    .. property:: Vessel Vessel { get; }
 
@@ -371,8 +367,7 @@ Part
       This, in combination with :prop:`Part.Children`, can be used to traverse the vessels
       parts tree.
 
-      :Game Scenes: All
-
+   
 
       .. note:: See the discussion on :rst:ref:`user-guide-parts-tree`.
 
@@ -382,8 +377,7 @@ Part
       This, in combination with :prop:`Part.Parent`, can be used to traverse the vessels
       parts tree.
 
-      :Game Scenes: All
-
+   
 
       .. note:: See the discussion on :rst:ref:`user-guide-parts-tree`.
 
@@ -392,8 +386,7 @@ Part
       Whether the part is axially attached to its parent, i.e. on the top
       or bottom of its parent. If the part has no parent, returns ``false``.
 
-      :Game Scenes: All
-
+   
 
       .. note:: See the discussion on :rst:ref:`user-guide-parts-attachment-modes`.
 
@@ -402,8 +395,7 @@ Part
       Whether the part is radially attached to its parent, i.e. on the side of its parent.
       If the part has no parent, returns ``false``.
 
-      :Game Scenes: All
-
+   
 
       .. note:: See the discussion on :rst:ref:`user-guide-parts-attachment-modes`.
 
@@ -412,8 +404,7 @@ Part
       The stage in which this part will be activated. Returns -1 if the part is not
       activated by staging.
 
-      :Game Scenes: All
-
+   
 
       .. note:: See the discussion on :rst:ref:`user-guide-parts-staging`.
 
@@ -422,8 +413,7 @@ Part
       The stage in which this part will be decoupled. Returns -1 if the part is never
       decoupled from the vessel.
 
-      :Game Scenes: All
-
+   
 
       .. note:: See the discussion on :rst:ref:`user-guide-parts-staging`.
 
@@ -432,21 +422,21 @@ Part
       Whether the part is
       `massless <https://wiki.kerbalspaceprogram.com/wiki/Massless_part>`_.
 
-      :Game Scenes: All
+   
 
    .. property:: double Mass { get; }
 
       The current mass of the part, including resources it contains, in kilograms.
       Returns zero if the part is massless.
 
-      :Game Scenes: All
+   
 
    .. property:: double DryMass { get; }
 
       The mass of the part, not including any resources it contains, in kilograms.
       Returns zero if the part is massless.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Shielded { get; }
 
@@ -591,7 +581,7 @@ Part
 
       The crash tolerance of the part, in :math:`\mathrm{m/s}`.
 
-      :Game Scenes: All
+   
 
    .. property:: float BreakingForce { get; }
 
@@ -721,20 +711,19 @@ Part
 
       Maximum temperature that the part can survive, in Kelvin.
 
-      :Game Scenes: All
+   
 
    .. property:: double MaxSkinTemperature { get; }
 
       Maximum temperature that the skin of the part can survive, in Kelvin.
 
-      :Game Scenes: All
+   
 
    .. property:: double MaxPressure { get; }
 
       Maximum pressure that the part can survive, in Pascals.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -812,7 +801,7 @@ Part
 
       The number of crew members that can occupy the part.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<CrewMember> Crew { get; }
 
@@ -830,19 +819,19 @@ Part
 
       A :prop:`Part.Resources` object for the part.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Crossfeed { get; }
 
       Whether this part is crossfeed capable.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IsFuelLine { get; }
 
       Whether this part is a fuel line.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Part> FuelLinesFrom { get; }
 
@@ -868,8 +857,7 @@ Part
 
       The modules for this part.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -880,8 +868,7 @@ Part
 
       An :prop:`Part.Antenna` if the part is an antenna, otherwise ``null``.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -894,40 +881,39 @@ Part
 
       A :prop:`Part.CargoBay` if the part is a cargo bay, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: ControlSurface ControlSurface { get; }
 
       A :prop:`Part.ControlSurface` if the part is an aerodynamic control surface,
       otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: Decoupler Decoupler { get; }
 
       A :prop:`Part.Decoupler` if the part is a decoupler, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: DockingPort DockingPort { get; }
 
       A :prop:`Part.DockingPort` if the part is a docking port, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: Engine Engine { get; }
 
       An :prop:`Part.Engine` if the part is an engine, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: Experiment Experiment { get; }
 
       An :prop:`Part.Experiment` if the part contains a
       single science experiment, otherwise ``null``.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -938,20 +924,19 @@ Part
 
       A list of :prop:`Part.Experiment` objects that the part contains.
 
-      :Game Scenes: All
+   
 
    .. property:: Fairing Fairing { get; }
 
       A :prop:`Part.Fairing` if the part is a fairing, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: Intake Intake { get; }
 
       An :prop:`Part.Intake` if the part is an intake, otherwise ``null``.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -963,112 +948,112 @@ Part
 
       A :prop:`Part.Leg` if the part is a landing leg, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: LaunchClamp LaunchClamp { get; }
 
       A :prop:`Part.LaunchClamp` if the part is a launch clamp, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: Light Light { get; }
 
       A :prop:`Part.Light` if the part is a light, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: Parachute Parachute { get; }
 
       A :prop:`Part.Parachute` if the part is a parachute, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: Radiator Radiator { get; }
 
       A :prop:`Part.Radiator` if the part is a radiator, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: ResourceDrain ResourceDrain { get; }
 
       A :prop:`Part.ResourceDrain` if the part is a resource drain, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: RCS RCS { get; }
 
       A :prop:`Part.RCS` if the part is an RCS block/thruster, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: ReactionWheel ReactionWheel { get; }
 
       A :prop:`Part.ReactionWheel` if the part is a reaction wheel, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: ResourceConverter ResourceConverter { get; }
 
       A :prop:`Part.ResourceConverter` if the part is a resource converter,
       otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: ResourceHarvester ResourceHarvester { get; }
 
       A :prop:`Part.ResourceHarvester` if the part is a resource harvester,
       otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: RoboticController RoboticController { get; }
 
       A :prop:`Part.RoboticController` if the part is a robotic controller,
       otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: RoboticHinge RoboticHinge { get; }
 
       A :prop:`Part.RoboticHinge` if the part is a robotic hinge, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: RoboticPiston RoboticPiston { get; }
 
       A :prop:`Part.RoboticPiston` if the part is a robotic piston, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: RoboticRotation RoboticRotation { get; }
 
       A :prop:`Part.RoboticRotation` if the part is a robotic rotation servo, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: RoboticRotor RoboticRotor { get; }
 
       A :prop:`Part.RoboticRotor` if the part is a robotic rotor, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: Sensor Sensor { get; }
 
       A :prop:`Part.Sensor` if the part is a sensor, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: SolarPanel SolarPanel { get; }
 
       A :prop:`Part.SolarPanel` if the part is a solar panel, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. property:: Wheel Wheel { get; }
 
       A :prop:`Part.Wheel` if the part is a wheel, otherwise ``null``.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Position(ReferenceFrame referenceFrame)
 
@@ -1340,14 +1325,14 @@ Part
 
       Auto-strut mode.
 
-      :Game Scenes: All
+   
 
    .. property:: bool HasRealFuelsTank { get; }
 
       Whether the part is a fuel tank managed by RealFuels.
       The remaining properties in this section are only available when it is.
 
-      :Game Scenes: All
+   
 
    .. property:: bool HighlyPressurized { get; }
 
@@ -1355,8 +1340,7 @@ Part
       draw from (see :prop:`Engine.PressureFed`). Throws an exception if the part is
       not a RealFuels fuel tank (see :prop:`Part.HasRealFuelsTank`).
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1372,8 +1356,7 @@ Part
       temperature RealFuels holds down instead, and in the editor. Throws an exception
       if the part is not a RealFuels fuel tank (see :prop:`Part.HasRealFuelsTank`).
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1487,13 +1470,13 @@ Module
 
       Name of the PartModule. For example, "ModuleEngines".
 
-      :Game Scenes: All
+   
 
    .. property:: Part Part { get; }
 
       The part that contains this module.
 
-      :Game Scenes: All
+   
 
    .. property:: ConfigNode Config { get; }
 
@@ -1503,14 +1486,14 @@ Module
       resources produced by a generator. Returns ``null`` if the module's
       configuration node cannot be found.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<PartField> FieldList { get; }
 
       A list of all the fields of the module, including those not visible in the right-click
       menu of the part. Filter by :prop:`PartField.Visible` to get just the visible ones.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<PartEvent> EventList { get; }
 
@@ -1519,14 +1502,14 @@ Module
       :prop:`PartEvent.Visible` and :prop:`PartEvent.Active` to get just the ones
       shown in the menu.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<PartAction> ActionList { get; }
 
       A list of all the actions of the module. These are the parts actions that can be assigned
       to action groups in the in-game editor.
 
-      :Game Scenes: All
+   
 
 
 
@@ -1543,42 +1526,41 @@ Module
 
       The part module that contains this field.
 
-      :Game Scenes: All
+   
 
    .. property:: string Name { get; }
 
       The identifier of the field. This is stable and does not change between game versions,
       unlike :prop:`PartField.GuiName`.
 
-      :Game Scenes: All
+   
 
    .. property:: string GuiName { get; }
 
       The name of the field, as displayed in the right-click menu of the part. This may be
       empty for fields that are not visible in the menu.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Visible { get; }
 
       Whether the field is visible in the right-click menu of the part, in the current scene
       (flight or editor).
 
-      :Game Scenes: All
+   
 
    .. property:: FieldType Type { get; }
 
       The type of the field.
 
-      :Game Scenes: All
+   
 
    .. property:: string Value { get; set; }
 
       The value of the field, as a string. This works for fields of any type, and returns the
       same string that is shown in the right-click menu of the part.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1590,8 +1572,7 @@ Module
 
       The value of a boolean field.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1602,8 +1583,7 @@ Module
 
       The value of an integer field.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1614,8 +1594,7 @@ Module
 
       The value of a single precision floating point field.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1626,8 +1605,7 @@ Module
 
       The value of a double precision floating point field.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1639,8 +1617,7 @@ Module
       Set the value of the field to its original value.
 
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1695,40 +1672,40 @@ Module
 
       The part module that contains this event.
 
-      :Game Scenes: All
+   
 
    .. property:: string Name { get; }
 
       The identifier of the event. This is stable and does not change between game versions,
       unlike :prop:`PartEvent.GuiName`.
 
-      :Game Scenes: All
+   
 
    .. property:: string GuiName { get; }
 
       The name of the event, as displayed in the right-click menu of the part.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Visible { get; }
 
       Whether the event is visible in the right-click menu of the part, in the current scene
       (flight or editor).
 
-      :Game Scenes: All
+   
 
    .. property:: bool Active { get; }
 
       Whether the event is currently active.
 
-      :Game Scenes: All
+   
 
    .. function:: void Trigger()
 
       Trigger the event. Equivalent to clicking the button in the right-click menu of the part.
 
 
-      :Game Scenes: All
+   
 
 
 
@@ -1741,27 +1718,27 @@ Module
 
       The part module that contains this action.
 
-      :Game Scenes: All
+   
 
    .. property:: string Name { get; }
 
       The identifier of the action. This is stable and does not change between game versions,
       unlike :prop:`PartAction.GuiName`.
 
-      :Game Scenes: All
+   
 
    .. property:: string GuiName { get; }
 
       The name of the action, as displayed in the in-game editor.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Activated { set; }
 
       Activate or deactivate the action. Equivalent to triggering the action from an action
       group. Set to ``true`` to activate the action, or ``false`` to deactivate it.
 
-      :Game Scenes: All
+   
 
 
 
@@ -1780,14 +1757,13 @@ Config Node
 
       The name of the configuration node. For example "MODULE".
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IDictionary<string,string> Values { get; }
 
       The values stored in the node, as a dictionary mapping names to values.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -1802,7 +1778,7 @@ Config Node
 
        * **name** -- Name of the value.
 
-      :Game Scenes: All
+   
 
    .. function:: string GetValue(string name)
 
@@ -1814,7 +1790,7 @@ Config Node
 
        * **name** -- Name of the value.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<string> FindValues(string name)
 
@@ -1824,13 +1800,13 @@ Config Node
 
        * **name** -- Name of the values.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<ConfigNode> Nodes { get; }
 
       The child nodes contained in this node.
 
-      :Game Scenes: All
+   
 
    .. function:: bool HasNode(string name)
 
@@ -1840,7 +1816,7 @@ Config Node
 
        * **name** -- Name of the child node.
 
-      :Game Scenes: All
+   
 
    .. function:: ConfigNode GetNode(string name)
 
@@ -1852,7 +1828,7 @@ Config Node
 
        * **name** -- Name of the child node.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<ConfigNode> FindNodes(string name)
 
@@ -1862,7 +1838,7 @@ Config Node
 
        * **name** -- Name of the child nodes.
 
-      :Game Scenes: All
+   
 
 
 
@@ -2530,8 +2506,7 @@ Deployable Part
 
       The current state of the part.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -2548,8 +2523,7 @@ Deployable Part
 
       Whether the part is fully deployed.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -5141,7 +5115,7 @@ Undercarriage
 
       Whether the part is touching the ground.
 
-      :Game Scenes: All
+   
 
    .. property:: bool HasSuspension { get; }
 
@@ -5270,70 +5244,70 @@ Wheel
 
       Radius of the wheel, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: bool HasBrakes { get; }
 
       Whether the wheel has brakes.
 
-      :Game Scenes: All
+   
 
    .. property:: float Brakes { get; set; }
 
       The braking force, as a percentage of maximum, when the brakes are applied.
 
-      :Game Scenes: All
+   
 
    .. property:: bool AutoFrictionControl { get; set; }
 
       Whether automatic friction control is enabled.
 
-      :Game Scenes: All
+   
 
    .. property:: float ManualFrictionControl { get; set; }
 
       Manual friction control value. Only has an effect if automatic friction control is disabled.
       A value between 0 and 5 inclusive.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Powered { get; }
 
       Whether the wheel is powered by a motor.
 
-      :Game Scenes: All
+   
 
    .. property:: bool MotorEnabled { get; set; }
 
       Whether the motor is enabled.
 
-      :Game Scenes: All
+   
 
    .. property:: bool MotorInverted { get; set; }
 
       Whether the direction of the motor is inverted.
 
-      :Game Scenes: All
+   
 
    .. property:: MotorState MotorState { get; }
 
       Whether the direction of the motor is inverted.
 
-      :Game Scenes: All
+   
 
    .. property:: float MotorOutput { get; }
 
       The output of the motor. This is the torque currently being generated, in
       :math:`\mathrm{N \cdot m}`.
 
-      :Game Scenes: All
+   
 
    .. property:: bool TractionControlEnabled { get; set; }
 
       Whether automatic traction control is enabled.
       A wheel only has traction control if it is powered.
 
-      :Game Scenes: All
+   
 
    .. property:: float TractionControl { get; set; }
 
@@ -5341,7 +5315,7 @@ Wheel
       Only takes effect if the wheel has automatic traction control enabled.
       A value between 0 and 5 inclusive.
 
-      :Game Scenes: All
+   
 
    .. property:: float DriveLimiter { get; set; }
 
@@ -5349,25 +5323,25 @@ Wheel
       Only takes effect if the wheel has automatic traction control disabled.
       A value between 0 and 100 inclusive.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Steerable { get; }
 
       Whether the wheel has steering.
 
-      :Game Scenes: All
+   
 
    .. property:: bool SteeringEnabled { get; set; }
 
       Whether the wheel steering is enabled.
 
-      :Game Scenes: All
+   
 
    .. property:: bool SteeringInverted { get; set; }
 
       Whether the wheel steering is inverted.
 
-      :Game Scenes: All
+   
 
    .. property:: bool SteeringAngleAuto { get; set; }
 
@@ -5375,61 +5349,61 @@ Wheel
       reducing the maximum angle as the vessel moves faster. See also
       :prop:`Wheel.SteeringAngleLimit`.
 
-      :Game Scenes: All
+   
 
    .. property:: float SteeringAngleLimit { get; set; }
 
       The steering angle limit.
 
-      :Game Scenes: All
+   
 
    .. property:: float SteeringResponseTime { get; set; }
 
       Steering response time.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Broken { get; }
 
       Whether the wheel is broken.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Repairable { get; }
 
       Whether the wheel is repairable.
 
-      :Game Scenes: All
+   
 
    .. property:: float Stress { get; }
 
       Current stress on the wheel.
 
-      :Game Scenes: All
+   
 
    .. property:: float StressTolerance { get; }
 
       Stress tolerance of the wheel.
 
-      :Game Scenes: All
+   
 
    .. property:: float StressPercentage { get; }
 
       Current stress on the wheel as a percentage of its stress tolerance.
 
-      :Game Scenes: All
+   
 
    .. property:: float Deflection { get; }
 
       Current deflection of the wheel.
 
-      :Game Scenes: All
+   
 
    .. property:: float Slip { get; }
 
       Current slip of the wheel.
 
-      :Game Scenes: All
+   
 
 
 

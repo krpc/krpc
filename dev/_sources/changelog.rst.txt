@@ -416,6 +416,7 @@ krpctools
 * Mark inherited members on the C-nano and HTTP API pages (:issue:`1459`)
 * Name the base of each class on the API pages (:issue:`1459`)
 * Mark a procedure that may take more than one game update as Multi-Tick in the docs ``docgen`` generates (:issue:`1472`)
+* List the game scenes of a C# member in the docs ``docgen`` generates only when they are restricted, as for the other languages (:issue:`1473`)
 
 
 v0.8.0

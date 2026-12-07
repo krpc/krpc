@@ -280,100 +280,100 @@ Service
 
       Whether engines and RCS thrusters draw no propellant.
 
-      :Game Scenes: All
+   
 
    .. property:: bool InfiniteElectricity { get; set; }
 
       Whether parts draw no electric charge.
 
-      :Game Scenes: All
+   
 
    .. property:: bool NoCrashDamage { get; set; }
 
       Whether parts survive collisions that would otherwise destroy them.
 
-      :Game Scenes: All
+   
 
    .. property:: bool UnbreakableJoints { get; set; }
 
       Whether the joints between parts are rigid and cannot break.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IgnoreMaxTemperature { get; set; }
 
       Whether parts survive temperatures above their maximum, instead of exploding.
 
-      :Game Scenes: All
+   
 
    .. property:: bool AllowPartClipping { get; set; }
 
       Whether parts may be placed so that they intersect one another in the editor.
 
-      :Game Scenes: All
+   
 
    .. property:: bool NonStrictAttachmentOrientation { get; set; }
 
       Whether parts may be attached in any orientation, rather than only the ones their
       attachment nodes allow.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IgnoreKerbalInventoryLimits { get; set; }
 
       Whether a kerbal's inventory may hold more than its slot and mass limits allow.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IgnoreEVAConstructionMassLimit { get; set; }
 
       Whether EVA construction may move parts heavier than a kerbal can normally carry.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IgnoreAgencyMindsetOnContracts { get; set; }
 
       Whether contracts are offered regardless of the agency mindset that normally
       restricts which ones appear.
 
-      :Game Scenes: All
+   
 
    .. property:: bool PauseOnVesselUnpack { get; set; }
 
       Whether the game pauses whenever a vessel comes off rails.
 
-      :Game Scenes: All
+   
 
    .. property:: bool BiomesVisible { get; set; }
 
       Whether biome boundaries are drawn on the surface of bodies.
 
-      :Game Scenes: All
+   
 
    .. property:: double GravityMultiplier { get; set; }
 
       Multiplier applied to the force of gravity on every vessel. 1 is normal gravity,
       0 is weightlessness.
 
-      :Game Scenes: All
+   
 
    .. property:: double Funds { get; set; }
 
       The number of funds the player has. Only available in career mode.
 
-      :Game Scenes: All
+   
 
    .. property:: float Science { get; set; }
 
       The amount of science the player has. Only available in career and science mode.
 
-      :Game Scenes: All
+   
 
    .. property:: float Reputation { get; set; }
 
       The player's reputation. Only available in career mode.
 
-      :Game Scenes: All
+   
 
    .. function:: void UnlockTechnologyTree()
 
@@ -381,7 +381,7 @@ Service
       Only available in career and science mode.
 
 
-      :Game Scenes: All
+   
 
    .. function:: void UpgradeFacilities()
 
@@ -389,11 +389,8 @@ Service
       Only available in career mode.
 
 
-      :Game Scenes: All
+   
 
    .. function:: void MaxKerbalExperience()
 
       Raise every kerbal in the roster to the highest experience level.
-
-
-      :Game Scenes: All

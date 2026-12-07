@@ -25,14 +25,13 @@ Panel
       How the background of the panel is drawn. A box is the frame to group related
       controls in, and is how a group box is made.
 
-      :Game Scenes: All
+   
 
    .. property:: StdLib.ColorRGBA Color { get; set; }
 
       The color the background of the panel is tinted with.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -43,8 +42,7 @@ Panel
 
       Whether the user can move the panel by dragging it.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -60,29 +58,28 @@ Panel
       The layout that arranges the elements of the panel, or ``null`` if they are
       positioned by hand.
 
-      :Game Scenes: All
+   
 
    .. function:: Layout AddHorizontalLayout()
 
       Arrange the elements of the panel in a row.
 
 
-      :Game Scenes: All
+   
 
    .. function:: Layout AddVerticalLayout()
 
       Arrange the elements of the panel in a column.
 
 
-      :Game Scenes: All
+   
 
    .. function:: Layout AddGridLayout()
 
       Arrange the elements of the panel in a grid of equally sized cells.
 
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -93,8 +90,7 @@ Panel
 
       Sizes the panel to fit what it contains.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -108,8 +104,7 @@ Panel
       part of the older until the older is brought to the front.
 
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

@@ -25,8 +25,7 @@ Input Control
 
       Whether the user has changed the control's value.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

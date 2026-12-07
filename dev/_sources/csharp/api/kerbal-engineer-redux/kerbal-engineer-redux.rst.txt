@@ -22,7 +22,7 @@ Service
 
       Whether Kerbal Engineer Redux is available.
 
-      :Game Scenes: All
+   
 
    .. function:: Impact? Impact(SpaceCenter.Vessel vessel)
 

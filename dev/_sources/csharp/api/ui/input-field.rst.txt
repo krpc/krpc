@@ -25,14 +25,13 @@ InputField
 
       The value of the input field.
 
-      :Game Scenes: All
+   
 
    .. property:: Text Text { get; }
 
       The text component of the input field.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -43,8 +42,7 @@ InputField
 
       The placeholder text component of the input field.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -56,8 +54,7 @@ InputField
       The content the field accepts from the user. Keystrokes that do not fit are
       ignored as they are typed, so a numeric field only ever shows a number.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -68,15 +65,14 @@ InputField
 
       The most characters the user can type into the field, or 0 for no limit.
 
-      :Game Scenes: All
+   
 
    .. property:: bool ReadOnly { get; set; }
 
       Whether the user is stopped from editing the field. The value can still be
       selected and copied, and a client can still set it.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

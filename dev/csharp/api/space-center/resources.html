@@ -2057,9 +2057,6 @@ Use <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCent
 <li><p><strong>maxAmount</strong> – The maximum amount of resource to transfer.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -2076,11 +2073,6 @@ is left.</p>
 <span id="function-KRPC.Client.Services.SpaceCenter.ResourceTransfer.Cancel()"></span><span class="pre">void</span><span class="w"> </span><span class="sig-name descname"><span class="pre">Cancel</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.SpaceCenter.ResourceTransfer.Cancel" title="Link to this definition">#</a></dt>
 <dd><p>Cancel the transfer. No more of the resource is moved and
 <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.ResourceTransfer.Complete" title="property: KRPC.Client.Services.SpaceCenter.ResourceTransfer.Complete"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">ResourceTransfer.Complete</span></code></a> becomes true.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
@@ -2088,11 +2080,6 @@ is left.</p>
 <span id="function-KRPC.Client.Services.SpaceCenter.ResourceTransfer.Remove()"></span><span class="pre">void</span><span class="w"> </span><span class="sig-name descname"><span class="pre">Remove</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.SpaceCenter.ResourceTransfer.Remove" title="Link to this definition">#</a></dt>
 <dd><p>Remove the transfer, releasing the memory the server holds for it. The
 transfer is canceled if it has not finished.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Any further use of this object throws an exception. A transfer that is left is
@@ -2106,11 +2093,6 @@ those may be the rest of the flight away.</p>
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.ResourceTransfer.Amount">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Single" title="type: msdn ~&gt; System.Single"><span class="pre">float</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Amount</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.ResourceTransfer.Amount" title="Link to this definition">#</a></dt>
 <dd><p>The amount of the resource that has been transferred.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -2118,11 +2100,6 @@ those may be the rest of the flight away.</p>
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Complete</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.ResourceTransfer.Complete" title="Link to this definition">#</a></dt>
 <dd><p>Whether the transfer has completed. Also becomes true if the transfer is
 canceled by calling <a class="reference internal" href="#function-KRPC.Client.Services.SpaceCenter.ResourceTransfer.Cancel" title="function: KRPC.Client.Services.SpaceCenter.ResourceTransfer.Cancel"><code class="xref cs cs-meth docutils literal notranslate"><span class="pre">ResourceTransfer.Cancel</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>

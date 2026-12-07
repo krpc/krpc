@@ -27,7 +27,7 @@ Container
 
        * **visible** -- Whether the new panel is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: Text AddText(string content, bool visible = true)
 
@@ -38,7 +38,7 @@ Container
        * **content** -- The text.
        * **visible** -- Whether the text is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: InputField AddInputField(bool visible = true)
 
@@ -48,7 +48,7 @@ Container
 
        * **visible** -- Whether the input field is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: Button AddButton(string content, bool visible = true)
 
@@ -59,7 +59,7 @@ Container
        * **content** -- The label for the button.
        * **visible** -- Whether the button is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: Toggle AddToggle(string content, bool visible = true)
 
@@ -70,15 +70,14 @@ Container
        * **content** -- The label for the toggle.
        * **visible** -- Whether the toggle is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: ToggleGroup AddToggleGroup()
 
       Add a toggle group to this object, to make a set of toggles into radio buttons.
 
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -94,7 +93,7 @@ Container
        * **vertical** -- Whether the slider runs from bottom to top, rather than from left to right.
        * **visible** -- Whether the slider is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: Dropdown AddDropdown(bool visible = true)
 
@@ -104,7 +103,7 @@ Container
 
        * **visible** -- Whether the dropdown is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: Image AddImage(bool visible = true)
 
@@ -114,7 +113,7 @@ Container
 
        * **visible** -- Whether the image is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: ScrollView AddScrollView(bool visible = true)
 
@@ -123,5 +122,3 @@ Container
       :parameters:
 
        * **visible** -- Whether the scroll view is visible.
-
-      :Game Scenes: All

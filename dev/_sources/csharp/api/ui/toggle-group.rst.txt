@@ -30,14 +30,13 @@ Toggle Group
 
       The toggle in the group that is checked, or ``null`` if none of them are.
 
-      :Game Scenes: All
+   
 
    .. property:: bool AllowSwitchOff { get; set; }
 
       Whether all of the toggles in the group are allowed to be unchecked at once.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

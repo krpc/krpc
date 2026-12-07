@@ -16,14 +16,10 @@ Service
 
       Whether the LiDAR mod is installed.
 
-      :Game Scenes: All
+   
 
    .. function:: Laser Laser(SpaceCenter.Part part)
 
       Get the LiDAR on a part.
 
       :parameters:
-
-
-
-      :Game Scenes: All

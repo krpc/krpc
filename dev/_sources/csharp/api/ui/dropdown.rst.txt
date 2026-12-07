@@ -25,8 +25,7 @@ Dropdown
 
       The options that the dropdown offers.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -37,8 +36,7 @@ Dropdown
 
       The position in :prop:`Dropdown.Options` of the option that is chosen.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

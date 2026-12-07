@@ -62,32 +62,31 @@ Communications
 
       The type of link.
 
-      :Game Scenes: All
+   
 
    .. property:: double SignalStrength { get; }
 
       Signal strength of the link.
 
-      :Game Scenes: All
+   
 
    .. property:: CommNode Start { get; }
 
       Start point of the link.
 
-      :Game Scenes: All
+   
 
    .. property:: CommNode End { get; }
 
       End point of the link.
 
-      :Game Scenes: All
+   
 
    .. property:: double ForwardDataRate { get; }
 
       The data rate from :prop:`CommLink.Start` to :prop:`CommLink.End`, in bits per second.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -97,8 +96,7 @@ Communications
 
       The data rate from :prop:`CommLink.End` to :prop:`CommLink.Start`, in bits per second.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -109,8 +107,7 @@ Communications
       The antenna at :prop:`CommLink.Start` that transmits over the link, or ``null`` if
       :prop:`CommLink.Start` is a ground station or an unloaded vessel.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -121,8 +118,7 @@ Communications
       The antenna at :prop:`CommLink.End` that receives over the link, or ``null`` if
       :prop:`CommLink.End` is a ground station or an unloaded vessel.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

@@ -23,7 +23,7 @@ Scanner
 
       The scan types of the scanner.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Active { get; set; }
 
@@ -42,32 +42,32 @@ Scanner
 
       The field of view of the scanner at its best altitude, in degrees.
 
-      :Game Scenes: All
+   
 
    .. property:: float MinAltitude { get; }
 
       The lowest altitude the scanner scans at, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: float BestAltitude { get; }
 
       The lowest altitude for the full field of view, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: float MaxAltitude { get; }
 
       The highest altitude the scanner scans at, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: bool RequiresLight { get; }
 
       Whether the scanner only scans in daylight, when :prop:`ScanSat.DaylightCheck <ScanSat.ScanSat.DaylightCheck>`
       is on.
 
-      :Game Scenes: All
+   
 
    .. property:: ScannerState State { get; }
 

@@ -14,7 +14,7 @@ Service
 
       Whether Infernal Robotics is installed.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<ServoGroup> ServoGroups(SpaceCenter.Vessel vessel)
 

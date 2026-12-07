@@ -20,7 +20,7 @@ Service
 
       Whether SCANsat is available.
 
-      :Game Scenes: All
+   
 
    .. function:: double Coverage(SpaceCenter.CelestialBody body, ScanType type)
 
@@ -126,7 +126,7 @@ Service
       The names of the resources SCANsat maps. Empty if SCANsat's resource scanning
       is off.
 
-      :Game Scenes: All
+   
 
    .. function:: byte[] Map(SpaceCenter.CelestialBody body, MapType type, int width = 720, MapProjection projection = MapProjection.Rectangular, bool color = true, string resource = "", StdLib.ImageFormat format = StdLib.ImageFormat.PNG, int quality = 75)
 
@@ -159,7 +159,7 @@ Service
 
        * **part** -- The part.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<Scanner> Scanners(SpaceCenter.Vessel vessel)
 
@@ -176,40 +176,40 @@ Service
       Whether scanners scan while their vessel is not the active vessel. A setting of
       SCANsat.
 
-      :Game Scenes: All
+   
 
    .. property:: bool DaylightCheck { get; }
 
       Whether scanners that need light stop scanning in darkness. A setting of SCANsat.
 
-      :Game Scenes: All
+   
 
    .. property:: bool InstantResourceScan { get; }
 
       Whether the stock orbital survey fills the high resolution resource scan of a body
       at once. A setting of SCANsat.
 
-      :Game Scenes: All
+   
 
    .. property:: bool StockResourceScan { get; }
 
       Whether the stock resource scanners work. A setting of SCANsat.
 
-      :Game Scenes: All
+   
 
    .. property:: bool BiomeLock { get; }
 
       Whether resource abundances are approximate until a surface sample is taken in the
       biome. A setting of SCANsat.
 
-      :Game Scenes: All
+   
 
    .. property:: bool RequireNarrowBand { get; }
 
       Whether a narrow-band scanner is needed on the vessel for exact resource
       abundances. A setting of SCANsat.
 
-      :Game Scenes: All
+   
 
 
 

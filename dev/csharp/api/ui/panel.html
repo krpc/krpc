@@ -1830,22 +1830,12 @@ Added to a <a class="reference internal" href="canvas.html#class-KRPC.Client.Ser
 <a class="reference internal" href="#enum-KRPC.Client.Services.UI.PanelStyle" title="enum: KRPC.Client.Services.UI.PanelStyle"><span class="pre">PanelStyle</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Style</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.UI.Panel.Style" title="Link to this definition">#</a></dt>
 <dd><p>How the background of the panel is drawn. A box is the frame to group related
 controls in, and is how a group box is made.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.UI.Panel.Color">
 <a class="reference internal" href="../stdlib.html#struct-KRPC.Client.Services.StdLib.ColorRGBA" title="struct: KRPC.Client.Services.StdLib.ColorRGBA"><span class="pre">StdLib.ColorRGBA</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Color</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.UI.Panel.Color" title="Link to this definition">#</a></dt>
 <dd><p>The color the background of the panel is tinted with.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Has no effect while the style of the panel is <a class="reference internal" href="#enumerator-KRPC.Client.Services.UI.PanelStyle.None" title="enumerator: KRPC.Client.Services.UI.PanelStyle.None"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">PanelStyle.None</span></code></a>,
@@ -1857,11 +1847,6 @@ as the panel is then not drawn at all.</p>
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.UI.Panel.Draggable">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Draggable</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.UI.Panel.Draggable" title="Link to this definition">#</a></dt>
 <dd><p>Whether the user can move the panel by dragging it.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Dragging anywhere on the panel moves it, including over the elements it
@@ -1878,44 +1863,24 @@ contains.</p>
 <a class="reference internal" href="layout.html#class-KRPC.Client.Services.UI.Layout" title="class: KRPC.Client.Services.UI.Layout"><span class="pre">Layout</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Layout</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.UI.Panel.Layout" title="Link to this definition">#</a></dt>
 <dd><p>The layout that arranges the elements of the panel, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if they are
 positioned by hand.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
 <dt class="sig sig-object cs" id="function-KRPC.Client.Services.UI.Panel.AddHorizontalLayout">
 <span id="function-KRPC.Client.Services.UI.Panel.AddHorizontalLayout()"></span><a class="reference internal" href="layout.html#class-KRPC.Client.Services.UI.Layout" title="class: KRPC.Client.Services.UI.Layout"><span class="pre">Layout</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">AddHorizontalLayout</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.UI.Panel.AddHorizontalLayout" title="Link to this definition">#</a></dt>
 <dd><p>Arrange the elements of the panel in a row.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
 <dt class="sig sig-object cs" id="function-KRPC.Client.Services.UI.Panel.AddVerticalLayout">
 <span id="function-KRPC.Client.Services.UI.Panel.AddVerticalLayout()"></span><a class="reference internal" href="layout.html#class-KRPC.Client.Services.UI.Layout" title="class: KRPC.Client.Services.UI.Layout"><span class="pre">Layout</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">AddVerticalLayout</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.UI.Panel.AddVerticalLayout" title="Link to this definition">#</a></dt>
 <dd><p>Arrange the elements of the panel in a column.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
 <dt class="sig sig-object cs" id="function-KRPC.Client.Services.UI.Panel.AddGridLayout">
 <span id="function-KRPC.Client.Services.UI.Panel.AddGridLayout()"></span><a class="reference internal" href="layout.html#class-KRPC.Client.Services.UI.Layout" title="class: KRPC.Client.Services.UI.Layout"><span class="pre">Layout</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">AddGridLayout</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.UI.Panel.AddGridLayout" title="Link to this definition">#</a></dt>
 <dd><p>Arrange the elements of the panel in a grid of equally sized cells.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The number of columns follows from the size of the panel and the size of a cell.
@@ -1927,11 +1892,6 @@ Use <a class="reference internal" href="layout.html#property-KRPC.Client.Service
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.UI.Panel.SizeFitter">
 <a class="reference internal" href="size-fitter.html#class-KRPC.Client.Services.UI.SizeFitter" title="class: KRPC.Client.Services.UI.SizeFitter"><span class="pre">SizeFitter</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">SizeFitter</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.UI.Panel.SizeFitter" title="Link to this definition">#</a></dt>
 <dd><p>Sizes the panel to fit what it contains.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Both directions start out unconstrained, which leaves the size of the panel
@@ -1945,11 +1905,6 @@ alone.</p>
 <dd><p>Draw the panel in front of the other elements beside it. Elements are drawn
 in the order they were added, so of two overlapping panels the newer hides
 part of the older until the older is brought to the front.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>A draggable panel also brings itself to the front when the user starts

@@ -1834,9 +1834,6 @@ be at any later time.</p>
 <li><p><strong>referenceFrame</strong> – The reference frame that <em>position</em> and <em>velocity</em> are in. Defaults to <a class="reference internal" href="celestial-body.html#property-KRPC.Client.Services.SpaceCenter.CelestialBody.NonRotatingReferenceFrame" title="property: KRPC.Client.Services.SpaceCenter.CelestialBody.NonRotatingReferenceFrame"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">CelestialBody.NonRotatingReferenceFrame</span></code></a> of <em>body</em>.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1877,9 +1874,6 @@ so it describes where an object on it would be at any time.</p>
 <li><p><strong>epoch</strong> – The universal time, in seconds, that <em>meanAnomalyAtEpoch</em> is measured at.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1908,11 +1902,6 @@ them repeatedly, for example once per update.</p>
 <dt class="sig sig-object cs" id="function-KRPC.Client.Services.SpaceCenter.Orbit.Remove">
 <span id="function-KRPC.Client.Services.SpaceCenter.Orbit.Remove()"></span><span class="pre">void</span><span class="w"> </span><span class="sig-name descname"><span class="pre">Remove</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.SpaceCenter.Orbit.Remove" title="Link to this definition">#</a></dt>
 <dd><p>Remove the orbit, releasing the memory the server holds for it.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Only an orbit created by <a class="reference internal" href="#function-KRPC.Client.Services.SpaceCenter.Orbit.CreateFromPositionAndVelocity" title="function: KRPC.Client.Services.SpaceCenter.Orbit.CreateFromPositionAndVelocity"><code class="xref cs cs-meth docutils literal notranslate"><span class="pre">Orbit.CreateFromPositionAndVelocity</span></code></a> or
@@ -1928,11 +1917,6 @@ created it, and is removed when that client disconnects.</p>
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.Body">
 <a class="reference internal" href="celestial-body.html#class-KRPC.Client.Services.SpaceCenter.CelestialBody" title="class: KRPC.Client.Services.SpaceCenter.CelestialBody"><span class="pre">CelestialBody</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Body</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Body" title="Link to this definition">#</a></dt>
 <dd><p>The celestial body (e.g. planet or moon) around which the object is orbiting.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -1948,11 +1932,6 @@ directions as those of
 <a class="reference internal" href="celestial-body.html#property-KRPC.Client.Services.SpaceCenter.CelestialBody.NonRotatingReferenceFrame" title="property: KRPC.Client.Services.SpaceCenter.CelestialBody.NonRotatingReferenceFrame"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">CelestialBody.NonRotatingReferenceFrame</span></code></a> of
 <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Body" title="property: KRPC.Client.Services.SpaceCenter.Orbit.Body"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Orbit.Body</span></code></a>.</p></li>
 </ul>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For the orbit of a vessel, the origin is the point the vessel’s orbit has
@@ -1976,11 +1955,6 @@ directions.</p></li>
 <li><p>The y-axis points in the orbital prograde direction.</p></li>
 <li><p>The z-axis points in the orbital normal direction.</p></li>
 </ul>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For the orbit of a vessel, the origin is the point the vessel’s orbit has
@@ -1994,11 +1968,6 @@ reached rather than the vessel’s own center of mass, which is what
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Apoapsis</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Apoapsis" title="Link to this definition">#</a></dt>
 <dd><p>Gets the apoapsis of the orbit, in meters, from the center of mass
 of the body being orbited.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For the apoapsis altitude reported on the in-game map view,
@@ -2011,11 +1980,6 @@ use <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCent
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Periapsis</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Periapsis" title="Link to this definition">#</a></dt>
 <dd><p>The periapsis of the orbit, in meters, from the center of mass
 of the body being orbited.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For the periapsis altitude reported on the in-game map view,
@@ -2027,11 +1991,6 @@ use <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCent
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.ApoapsisAltitude">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">ApoapsisAltitude</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.ApoapsisAltitude" title="Link to this definition">#</a></dt>
 <dd><p>The apoapsis of the orbit, in meters, above the sea level of the body being orbited.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is equal to <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Apoapsis" title="property: KRPC.Client.Services.SpaceCenter.Orbit.Apoapsis"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Orbit.Apoapsis</span></code></a> minus the equatorial radius of the body.</p>
@@ -2042,11 +2001,6 @@ use <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCent
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.PeriapsisAltitude">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">PeriapsisAltitude</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.PeriapsisAltitude" title="Link to this definition">#</a></dt>
 <dd><p>The periapsis of the orbit, in meters, above the sea level of the body being orbited.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is equal to <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Periapsis" title="property: KRPC.Client.Services.SpaceCenter.Orbit.Periapsis"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Orbit.Periapsis</span></code></a> minus the equatorial radius of the body.</p>
@@ -2057,33 +2011,18 @@ use <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCent
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.SemiMajorAxis">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">SemiMajorAxis</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.SemiMajorAxis" title="Link to this definition">#</a></dt>
 <dd><p>The semi-major axis of the orbit, in meters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.SemiMinorAxis">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">SemiMinorAxis</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.SemiMinorAxis" title="Link to this definition">#</a></dt>
 <dd><p>The semi-minor axis of the orbit, in meters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.SemiLatusRectum">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">SemiLatusRectum</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.SemiLatusRectum" title="Link to this definition">#</a></dt>
 <dd><p>The semi-latus rectum of the orbit, in meters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -2092,11 +2031,6 @@ use <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCent
 <dd><p>The current radius of the orbit, in meters. This is the distance between the center
 of mass of the object in orbit, and the center of mass of the body around which it
 is orbiting.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This value will change over time if the orbit is elliptical.</p>
@@ -2108,11 +2042,6 @@ is orbiting.</p>
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Altitude</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Altitude" title="Link to this definition">#</a></dt>
 <dd><p>The current altitude of the object, in meters above the sea level of the body
 being orbited.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is equal to <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Radius" title="property: KRPC.Client.Services.SpaceCenter.Orbit.Radius"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Orbit.Radius</span></code></a> minus the equatorial radius of the body.</p>
@@ -2129,9 +2058,6 @@ being orbited.</p>
 <li><p><strong>ut</strong> – The universal time to measure the radius at.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2144,9 +2070,6 @@ being orbited.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>trueAnomaly</strong> – The true anomaly.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2165,9 +2088,6 @@ frame.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position as a vector.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2184,9 +2104,6 @@ frame.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position as a vector.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2206,9 +2123,6 @@ reference frame.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position as a vector.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2226,9 +2140,6 @@ frame.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The velocity as a vector. The vector points in the direction of travel, and its magnitude is the speed in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2245,9 +2156,6 @@ frame.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The velocity as a vector. The vector points in the direction of travel, and its magnitude is the speed in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2267,9 +2175,6 @@ reference frame.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The velocity as a vector. The vector points in the direction of travel, and its magnitude is the speed in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2277,11 +2182,6 @@ reference frame.</p>
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.Speed">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Speed</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Speed" title="Link to this definition">#</a></dt>
 <dd><p>The current orbital speed of the object in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This value will change over time if the orbit is elliptical.</p>
@@ -2298,9 +2198,6 @@ reference frame.</p>
 <li><p><strong>ut</strong> – The universal time to measure the speed at.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2313,9 +2210,6 @@ reference frame.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>radius</strong> – The orbital radius in meters.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2336,9 +2230,6 @@ an ellipse the speed is <code class="docutils literal notranslate"><span class="
 <li><p><strong>trueAnomaly</strong> – The true anomaly.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2346,11 +2237,6 @@ an ellipse the speed is <code class="docutils literal notranslate"><span class="
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.SpecificEnergy">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">SpecificEnergy</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.SpecificEnergy" title="Link to this definition">#</a></dt>
 <dd><p>The specific orbital energy, in <span class="math notranslate nohighlight">\(\mathrm{J/kg}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the sum of the orbit’s specific kinetic and potential energy,
@@ -2364,55 +2250,30 @@ orbital radius. It is negative for a bound (elliptical) orbit.</p>
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.SpecificAngularMomentum">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">SpecificAngularMomentum</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.SpecificAngularMomentum" title="Link to this definition">#</a></dt>
 <dd><p>The specific relative angular momentum, in <span class="math notranslate nohighlight">\(\mathrm{m^{2}/s}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.Period">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Period</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Period" title="Link to this definition">#</a></dt>
 <dd><p>The orbital period, in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.MeanMotion">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">MeanMotion</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.MeanMotion" title="Link to this definition">#</a></dt>
 <dd><p>The mean motion, in <span class="math notranslate nohighlight">\(\mathrm{rad/s}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.TimeToApoapsis">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">TimeToApoapsis</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.TimeToApoapsis" title="Link to this definition">#</a></dt>
 <dd><p>The time until the object reaches apoapsis, in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.TimeToPeriapsis">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">TimeToPeriapsis</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.TimeToPeriapsis" title="Link to this definition">#</a></dt>
 <dd><p>The time until the object reaches periapsis, in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -2420,11 +2281,6 @@ orbital radius. It is negative for a bound (elliptical) orbit.</p>
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Eccentricity</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Eccentricity" title="Link to this definition">#</a></dt>
 <dd><p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Orbital_eccentricity">eccentricity</a>
 of the orbit.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -2433,22 +2289,12 @@ of the orbit.</p>
 <dd><p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Orbital_inclination">inclination</a>
 of the orbit,
 in radians.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.LongitudeOfAscendingNode">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">LongitudeOfAscendingNode</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.LongitudeOfAscendingNode" title="Link to this definition">#</a></dt>
 <dd><p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Longitude_of_the_ascending_node">longitude of the ascending node</a>, in radians.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For a near-equatorial orbit, the ascending node is ill-defined and
@@ -2460,11 +2306,6 @@ this value may vary erratically over time.</p>
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.ArgumentOfPeriapsis">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">ArgumentOfPeriapsis</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.ArgumentOfPeriapsis" title="Link to this definition">#</a></dt>
 <dd><p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Argument_of_periapsis">argument of periapsis</a>, in radians.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For a near-circular orbit, the periapsis is ill-defined and
@@ -2476,11 +2317,6 @@ this value may vary erratically over time.</p>
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.MeanAnomalyAtEpoch">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">MeanAnomalyAtEpoch</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.MeanAnomalyAtEpoch" title="Link to this definition">#</a></dt>
 <dd><p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Mean_anomaly">mean anomaly at epoch</a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -2489,22 +2325,12 @@ this value may vary erratically over time.</p>
 <dd><p>The universal time, in seconds, at which the
 <a class="reference external" href="https://en.wikipedia.org/wiki/Mean_anomaly">mean anomaly at epoch</a>
 is measured.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.MeanAnomaly">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">MeanAnomaly</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.MeanAnomaly" title="Link to this definition">#</a></dt>
 <dd><p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Mean_anomaly">mean anomaly</a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
@@ -2517,9 +2343,6 @@ is measured.</p>
 <li><p><strong>ut</strong> – The universal time in seconds.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2527,11 +2350,6 @@ is measured.</p>
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.EccentricAnomaly">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">EccentricAnomaly</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.EccentricAnomaly" title="Link to this definition">#</a></dt>
 <dd><p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Eccentric_anomaly">eccentric anomaly</a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
@@ -2544,9 +2362,6 @@ is measured.</p>
 <li><p><strong>ut</strong> – The universal time, in seconds.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2554,11 +2369,6 @@ is measured.</p>
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Orbit.TrueAnomaly">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">TrueAnomaly</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.TrueAnomaly" title="Link to this definition">#</a></dt>
 <dd><p>The <a class="reference external" href="https://en.wikipedia.org/wiki/True_anomaly">true anomaly</a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
@@ -2570,9 +2380,6 @@ is measured.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>ut</strong> – The universal time in seconds.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2587,9 +2394,6 @@ is measured.</p>
 <li><p><strong>radius</strong> – The orbital radius in meters.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2602,9 +2406,6 @@ is measured.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>trueAnomaly</strong> – True anomaly.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2619,9 +2420,6 @@ is measured.</p>
 <li><p><strong>target</strong> – Target orbit.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2635,9 +2433,6 @@ is measured.</p>
 <li><p><strong>target</strong> – Target orbit.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2649,11 +2444,6 @@ is measured.</p>
 <p>Deprecated. Use <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.Speed" title="property: KRPC.Client.Services.SpaceCenter.Orbit.Speed"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Orbit.Speed</span></code></a> instead.</p>
 </div>
 <p>The current orbital speed in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
@@ -2670,9 +2460,6 @@ is measured.</p>
 <li><p><strong>ut</strong> – The universal time to measure the speed at.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2684,11 +2471,6 @@ is measured.</p>
 <p>Deprecated. Use <a class="reference internal" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.SpecificEnergy" title="property: KRPC.Client.Services.SpaceCenter.Orbit.SpecificEnergy"><code class="xref cs cs-prop docutils literal notranslate"><span class="pre">Orbit.SpecificEnergy</span></code></a> instead.</p>
 </div>
 <p>The specific orbital energy of the orbit, in <span class="math notranslate nohighlight">\(\mathrm{J/kg}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
@@ -2705,9 +2487,6 @@ The reference plane is the plane from which the orbits inclination is measured.<
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The direction as a unit vector.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2726,9 +2505,6 @@ in the given reference frame.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The direction as a unit vector.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2742,9 +2518,6 @@ in the given reference frame.</p>
 <li><p><strong>target</strong> – Target orbit.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2753,11 +2526,6 @@ in the given reference frame.</p>
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">TimeToSOIChange</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.TimeToSOIChange" title="Link to this definition">#</a></dt>
 <dd><p>The time until the object changes sphere of influence, in seconds. Returns <code class="docutils literal notranslate"><span class="pre">NaN</span></code>
 if the object is not going to change sphere of influence.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -2765,11 +2533,6 @@ if the object is not going to change sphere of influence.</p>
 <a class="reference internal" href="#class-KRPC.Client.Services.SpaceCenter.Orbit" title="class: KRPC.Client.Services.SpaceCenter.Orbit"><span class="pre">Orbit</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">NextOrbit</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Orbit.NextOrbit" title="Link to this definition">#</a></dt>
 <dd><p>If the object is going to change sphere of influence in the future, returns the new
 orbit after the change. Otherwise returns <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
@@ -2781,9 +2544,6 @@ orbit after the change. Otherwise returns <code class="docutils literal notransl
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>target</strong> – Target orbit.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2799,9 +2559,6 @@ orbit after the change. Otherwise returns <code class="docutils literal notransl
 <li><p><strong>target</strong> – Target orbit.</p></li>
 <li><p><strong>orbits</strong> – The number of future orbits to search.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
 </dd>
 </dl>
 </dd></dl>

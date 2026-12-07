@@ -30,16 +30,14 @@ Scroll View
 
       The panel that is scrolled, which the elements to show are added to.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Horizontal { get; set; }
 
       Whether the view can be scrolled from side to side.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Vertical { get; set; }
 
       Whether the view can be scrolled up and down.
-
-      :Game Scenes: All

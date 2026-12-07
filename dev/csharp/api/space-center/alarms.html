@@ -1819,11 +1819,6 @@ Obtained by calling <a class="reference internal" href="space-center.html#proper
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.AlarmManager.Alarms">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IList-1" title="type: msdn ~&gt; System.Collections.Generic.IList"><span class="pre">IList</span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#class-KRPC.Client.Services.SpaceCenter.Alarm" title="class: KRPC.Client.Services.SpaceCenter.Alarm"><span class="pre">Alarm</span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="pre">Alarms</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.AlarmManager.Alarms" title="Link to this definition">#</a></dt>
 <dd><p>A list of all alarms.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
@@ -1835,9 +1830,6 @@ Obtained by calling <a class="reference internal" href="space-center.html#proper
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>type</strong> – The type of alarm to return.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1854,9 +1846,6 @@ one alarm shares the given title, the first one found is returned.</p>
 <li><p><strong>name</strong> – The title of the alarm to return.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -1871,9 +1860,6 @@ one alarm shares the given title, the first one found is returned.</p>
 <li><p><strong>title</strong> – Title for the alarm.</p></li>
 <li><p><strong>description</strong> – Description for the alarm.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1891,9 +1877,6 @@ one alarm shares the given title, the first one found is returned.</p>
 <li><p><strong>description</strong> – Description for the alarm.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -1910,9 +1893,6 @@ one alarm shares the given title, the first one found is returned.</p>
 <li><p><strong>description</strong> – Description for the alarm.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -1928,9 +1908,6 @@ one alarm shares the given title, the first one found is returned.</p>
 <li><p><strong>title</strong> – Title for the alarm.</p></li>
 <li><p><strong>description</strong> – Description for the alarm.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1950,9 +1927,6 @@ one alarm shares the given title, the first one found is returned.</p>
 <li><p><strong>description</strong> – Description for the alarm.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -1968,9 +1942,6 @@ one alarm shares the given title, the first one found is returned.</p>
 <li><p><strong>title</strong> – Title for the alarm.</p></li>
 <li><p><strong>description</strong> – Description for the alarm.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1988,9 +1959,6 @@ current parent body to the target body.</p>
 <li><p><strong>title</strong> – Title for the alarm.</p></li>
 <li><p><strong>description</strong> – Description for the alarm.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>All</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2014,77 +1982,42 @@ properties on the returned alarm can still be used to inspect or adjust it.</p>
 <dd><p>Unique identifier of the alarm.
 KSP destroys and recreates an alarm when it is edited.
 This id will remain constant between the old and new alarms.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.Type">
 <a class="reference internal" href="#enum-KRPC.Client.Services.SpaceCenter.AlarmType" title="enum: KRPC.Client.Services.SpaceCenter.AlarmType"><span class="pre">AlarmType</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Type</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.Type" title="Link to this definition">#</a></dt>
 <dd><p>Type of alarm.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.Title">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Title</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.Title" title="Link to this definition">#</a></dt>
 <dd><p>Title of the alarm.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.Description">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.String" title="type: msdn ~&gt; System.String"><span class="pre">string</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Description</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.Description" title="Link to this definition">#</a></dt>
 <dd><p>Description of the alarm.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.Time">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Time</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.Time" title="Link to this definition">#</a></dt>
 <dd><p>Time the alarm will trigger, in seconds since epoch.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.TimeUntil">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">TimeUntil</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.TimeUntil" title="Link to this definition">#</a></dt>
 <dd><p>Time until the alarm triggers, in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.EventOffset">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Double" title="type: msdn ~&gt; System.Double"><span class="pre">double</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">EventOffset</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.EventOffset" title="Link to this definition">#</a></dt>
 <dd><p>Seconds between the alarm going off and the event it references.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For a maneuver alarm that includes the burn time, setting this sets the margin
@@ -2096,11 +2029,6 @@ before the start of the burn, and the value read back includes half the burn tim
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.Vessel">
 <a class="reference internal" href="vessel.html#class-KRPC.Client.Services.SpaceCenter.Vessel" title="class: KRPC.Client.Services.SpaceCenter.Vessel"><span class="pre">Vessel</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Vessel</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.Vessel" title="Link to this definition">#</a></dt>
 <dd><p>Vessel the alarm references. <code class="docutils literal notranslate"><span class="pre">null</span></code> if it does not reference a vessel.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -2108,11 +2036,6 @@ before the start of the burn, and the value read back includes half the burn tim
 <a class="reference internal" href="node.html#class-KRPC.Client.Services.SpaceCenter.Node" title="class: KRPC.Client.Services.SpaceCenter.Node"><span class="pre">Node</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Node</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.Node" title="Link to this definition">#</a></dt>
 <dd><p>Maneuver node the alarm references. Only valid for alarms of type
 <a class="reference internal" href="#enumerator-KRPC.Client.Services.SpaceCenter.AlarmType.Maneuver" title="enumerator: KRPC.Client.Services.SpaceCenter.AlarmType.Maneuver"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">AlarmType.Maneuver</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Throws an exception if the alarm is not of
@@ -2125,11 +2048,6 @@ type <a class="reference internal" href="#enumerator-KRPC.Client.Services.SpaceC
 <a class="reference internal" href="celestial-body.html#class-KRPC.Client.Services.SpaceCenter.CelestialBody" title="class: KRPC.Client.Services.SpaceCenter.CelestialBody"><span class="pre">CelestialBody</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">OriginBody</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.OriginBody" title="Link to this definition">#</a></dt>
 <dd><p>Origin body for the transfer window. Only valid for alarms of type
 <a class="reference internal" href="#enumerator-KRPC.Client.Services.SpaceCenter.AlarmType.TransferWindow" title="enumerator: KRPC.Client.Services.SpaceCenter.AlarmType.TransferWindow"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">AlarmType.TransferWindow</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Throws an exception if the alarm is not of
@@ -2142,11 +2060,6 @@ type <a class="reference internal" href="#enumerator-KRPC.Client.Services.SpaceC
 <a class="reference internal" href="celestial-body.html#class-KRPC.Client.Services.SpaceCenter.CelestialBody" title="class: KRPC.Client.Services.SpaceCenter.CelestialBody"><span class="pre">CelestialBody</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">DestinationBody</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.DestinationBody" title="Link to this definition">#</a></dt>
 <dd><p>Destination body for the transfer window. Only valid for alarms of type
 <a class="reference internal" href="#enumerator-KRPC.Client.Services.SpaceCenter.AlarmType.TransferWindow" title="enumerator: KRPC.Client.Services.SpaceCenter.AlarmType.TransferWindow"><code class="xref cs cs-value docutils literal notranslate"><span class="pre">AlarmType.TransferWindow</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Throws an exception if the alarm is not of
@@ -2158,33 +2071,18 @@ type <a class="reference internal" href="#enumerator-KRPC.Client.Services.SpaceC
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.WarpAction">
 <a class="reference internal" href="#enum-KRPC.Client.Services.SpaceCenter.AlarmWarpAction" title="enum: KRPC.Client.Services.SpaceCenter.AlarmWarpAction"><span class="pre">AlarmWarpAction</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">WarpAction</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.WarpAction" title="Link to this definition">#</a></dt>
 <dd><p>The action taken on time warp when the alarm fires.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.MessageAction">
 <a class="reference internal" href="#enum-KRPC.Client.Services.SpaceCenter.AlarmMessageAction" title="enum: KRPC.Client.Services.SpaceCenter.AlarmMessageAction"><span class="pre">AlarmMessageAction</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">MessageAction</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.MessageAction" title="Link to this definition">#</a></dt>
 <dd><p>The on-screen message behavior when the alarm fires.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.PlaySound">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">PlaySound</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.PlaySound" title="Link to this definition">#</a></dt>
 <dd><p>Whether the alarm plays a sound when it fires.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
@@ -2192,44 +2090,24 @@ type <a class="reference internal" href="#enumerator-KRPC.Client.Services.SpaceC
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">DeleteOnDismiss</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span><span class="w"> </span><span class="k"><span class="pre">set</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.DeleteOnDismiss" title="Link to this definition">#</a></dt>
 <dd><p>Whether the alarm is deleted automatically once the player has dismissed
 the triggered message.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.Triggered">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Triggered</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.Triggered" title="Link to this definition">#</a></dt>
 <dd><p>Whether the time of the alarm has passed and its actions have been triggered.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.Services.SpaceCenter.Alarm.Actioned">
 <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="sig-name descname"><span class="pre">Actioned</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.Services.SpaceCenter.Alarm.Actioned" title="Link to this definition">#</a></dt>
 <dd><p>Whether the alarm’s actions were triggered and then completed or closed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cs function">
 <dt class="sig sig-object cs" id="function-KRPC.Client.Services.SpaceCenter.Alarm.Remove">
 <span id="function-KRPC.Client.Services.SpaceCenter.Alarm.Remove()"></span><span class="pre">void</span><span class="w"> </span><span class="sig-name descname"><span class="pre">Remove</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-KRPC.Client.Services.SpaceCenter.Alarm.Remove" title="Link to this definition">#</a></dt>
 <dd><p>Removes the alarm.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>All</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Any further use of this object throws an exception.</p>

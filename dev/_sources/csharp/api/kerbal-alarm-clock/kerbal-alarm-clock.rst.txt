@@ -14,7 +14,7 @@ Service
 
       Whether Kerbal Alarm Clock is available.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Alarm> Alarms { get; }
 

@@ -16,11 +16,9 @@ Laser
 
       Get the part containing this LiDAR.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<double> Cloud { get; }
 
       Get the point cloud from the LiDAR.
       Returns an empty list on failure.
-
-      :Game Scenes: All

@@ -26,18 +26,16 @@ Slider
       The value of the slider, between :prop:`Slider.Min` and :prop:`Slider.Max`.
       Setting a value outside the range is refused.
 
-      :Game Scenes: All
+   
 
    .. property:: float Min { get; set; }
 
       The value at the low end of the slider, which is its left hand end, or the
       bottom of a vertical slider. Must not be greater than :prop:`Slider.Max`.
 
-      :Game Scenes: All
+   
 
    .. property:: float Max { get; set; }
 
       The value at the high end of the slider, which is its right hand end, or the
       top of a vertical slider. Must not be less than :prop:`Slider.Min`.
-
-      :Game Scenes: All

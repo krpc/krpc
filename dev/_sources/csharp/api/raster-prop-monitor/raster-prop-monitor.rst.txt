@@ -21,7 +21,7 @@ Service
 
       Whether Raster Prop Monitor is installed.
 
-      :Game Scenes: All
+   
 
    .. function:: Computer Computer(SpaceCenter.Part part)
 

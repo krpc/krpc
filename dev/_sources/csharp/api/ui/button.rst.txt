@@ -24,14 +24,13 @@ Button
 
       The text for the button.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Clicked { get; set; }
 
       Whether the button has been clicked.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -42,8 +41,7 @@ Button
 
       Whether the user is holding the button down right now.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

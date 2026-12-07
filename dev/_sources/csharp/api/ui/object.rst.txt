@@ -16,14 +16,13 @@ Object
 
       The rect transform for the UI object.
 
-      :Game Scenes: All
+   
 
    .. property:: LayoutElement LayoutElement { get; }
 
       How much space the UI object asks a layout for.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -34,8 +33,7 @@ Object
 
       Whether the UI object is visible.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -47,6 +45,3 @@ Object
    .. function:: void Remove()
 
       Remove the UI object.
-
-
-      :Game Scenes: All

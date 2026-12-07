@@ -31,14 +31,13 @@ Toggle
 
       The text for the toggle.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Checked { get; set; }
 
       Whether the toggle is checked.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -49,8 +48,7 @@ Toggle
 
       The group that the toggle belongs to, or ``null`` if it does not belong to one.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

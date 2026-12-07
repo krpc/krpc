@@ -15,13 +15,13 @@ Size Fitter
 
       How the width of the panel is chosen.
 
-      :Game Scenes: All
+   
 
    .. property:: ContentSizeFit VerticalFit { get; set; }
 
       How the height of the panel is chosen.
 
-      :Game Scenes: All
+   
 
 
 

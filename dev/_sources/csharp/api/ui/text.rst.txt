@@ -23,7 +23,7 @@ Text
 
       The text string
 
-      :Game Scenes: All
+   
 
    .. property:: bool WordWrap { get; set; }
 
@@ -31,14 +31,13 @@ Text
       has. Text that does not wrap carries on past the edge, and its preferred size
       is that of a single line, so a changing value leaves a layout in place.
 
-      :Game Scenes: All
+   
 
    .. property:: string Font { get; set; }
 
       Name of the font
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -49,37 +48,37 @@ Text
 
       A list of all available fonts.
 
-      :Game Scenes: All
+   
 
    .. property:: int Size { get; set; }
 
       Font size.
 
-      :Game Scenes: All
+   
 
    .. property:: FontStyle Style { get; set; }
 
       Font style.
 
-      :Game Scenes: All
+   
 
    .. property:: StdLib.ColorRGBA Color { get; set; }
 
       The color the text is drawn in.
 
-      :Game Scenes: All
+   
 
    .. property:: TextAnchor Alignment { get; set; }
 
       Alignment.
 
-      :Game Scenes: All
+   
 
    .. property:: float LineSpacing { get; set; }
 
       Line spacing.
 
-      :Game Scenes: All
+   
 
 
 

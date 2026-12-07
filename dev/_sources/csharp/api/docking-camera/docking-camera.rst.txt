@@ -14,7 +14,7 @@ Service
 
       Whether Docking Camera (KURS) is available.
 
-      :Game Scenes: All
+   
 
    .. function:: Camera Camera(SpaceCenter.Part part)
 
@@ -24,5 +24,3 @@ Service
       :parameters:
 
        * **part** -- The part.
-
-      :Game Scenes: All

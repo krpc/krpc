@@ -15,7 +15,7 @@ Service
       Returns the identifier for the current client.
 
 
-      :Game Scenes: All
+   
 
    .. function:: string GetClientName()
 
@@ -23,20 +23,20 @@ Service
       This is an empty string if the client has no name.
 
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<ClientInfo> Clients { get; }
 
       The clients that are currently connected to the server.
 
-      :Game Scenes: All
+   
 
    .. function:: ServerStatus GetStatus()
 
       Returns the status of the server, with its version, settings and performance statistics.
 
 
-      :Game Scenes: All
+   
 
    .. function:: KRPC.Schema.KRPC.Services GetServices()
 
@@ -44,7 +44,7 @@ Service
       structures and exceptions.
 
 
-      :Game Scenes: All
+   
 
    .. function:: void HoldTick()
 
@@ -53,8 +53,7 @@ Service
       advances, so a read, compute and write all happen in the state of one tick.
 
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
       .. note::
@@ -78,7 +77,7 @@ Service
       nothing when no tick is held, which is the case once a hold has timed out.
 
 
-      :Game Scenes: All
+   
 
    .. function:: void NextTick()
 
@@ -87,8 +86,7 @@ Service
       is currently being held.
 
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
       .. note::
@@ -116,20 +114,19 @@ Service
       editor button does. Leaving flight saves the game first, unless the game
       cannot be saved, e.g. while under acceleration.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Paused { get; set; }
 
       Whether the game is paused.
 
-      :Game Scenes: All
+   
 
    .. property:: uint GameStateLoads { get; }
 
       The number of game states that have finished loading.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

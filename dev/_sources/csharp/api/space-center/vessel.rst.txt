@@ -16,19 +16,19 @@ Vessel
 
       The name of the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: VesselType Type { get; set; }
 
       The type of the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: VesselSituation Situation { get; }
 
       The situation the vessel is in.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Loaded { get; }
 
@@ -36,7 +36,7 @@ Vessel
       because it is within loading range of the active vessel. A vessel that is not
       loaded exists only as orbital data and is always on-rails (see :prop:`Vessel.Packed`).
 
-      :Game Scenes: All
+   
 
    .. property:: bool Packed { get; }
 
@@ -44,7 +44,7 @@ Vessel
       simulation suspended and follows its orbit analytically. A vessel that is not
       loaded (see :prop:`Vessel.Loaded`) is always packed.
 
-      :Game Scenes: All
+   
 
    .. property:: float PhysicsRange { get; set; }
 
@@ -87,7 +87,7 @@ Vessel
 
       Whether the vessel is recoverable.
 
-      :Game Scenes: All
+   
 
    .. function:: void Recover()
 
@@ -95,8 +95,7 @@ Vessel
       science the vessel is worth are awarded.
 
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -114,8 +113,7 @@ Vessel
       is recovered: no funds, no science and no crew.
 
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -133,20 +131,20 @@ Vessel
 
       The mission elapsed time in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: LaunchSite? LaunchSite { get; }
 
       The launch site the vessel was launched from, or ``null`` if the vessel was
       not launched from a known launch site, such as a vessel spawned by a contract.
 
-      :Game Scenes: All
+   
 
    .. property:: string Biome { get; }
 
       The name of the biome the vessel is currently in.
 
-      :Game Scenes: All
+   
 
    .. function:: Flight Flight(ReferenceFrame referenceFrame = null)
 
@@ -171,7 +169,7 @@ Vessel
 
       The current orbit of the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: Control Control { get; }
 
@@ -199,19 +197,19 @@ Vessel
 
       The number of crew that can occupy the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: int CrewCount { get; }
 
       The number of crew that are occupying the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<CrewMember> Crew { get; }
 
       The crew in the vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: Resources Resources { get; }
 
@@ -1069,87 +1067,87 @@ Vessel
 
       The crew members name.
 
-      :Game Scenes: All
+   
 
    .. property:: CrewMemberType Type { get; }
 
       The type of crew member.
 
-      :Game Scenes: All
+   
 
    .. property:: bool OnMission { get; }
 
       Whether the crew member is on a mission, assigned to a vessel.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Inactive { get; }
 
       Whether the crew member is inactive, and so unavailable for a mission until
       :prop:`CrewMember.InactiveUntil`.
 
-      :Game Scenes: All
+   
 
    .. property:: double? InactiveUntil { get; }
 
       The universal time at which the crew member stops being inactive, in seconds.
       Returns ``null`` if the crew member is not inactive.
 
-      :Game Scenes: All
+   
 
    .. property:: float Courage { get; set; }
 
       The crew members courage.
 
-      :Game Scenes: All
+   
 
    .. property:: float Stupidity { get; set; }
 
       The crew members stupidity.
 
-      :Game Scenes: All
+   
 
    .. property:: float Experience { get; set; }
 
       The crew members experience.
 
-      :Game Scenes: All
+   
 
    .. property:: int ExperienceLevel { get; }
 
       The crew member's experience level, the number of stars, from 0 to 5.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Badass { get; set; }
 
       Whether the crew member is a badass.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Veteran { get; set; }
 
       Whether the crew member is a veteran.
 
-      :Game Scenes: All
+   
 
    .. property:: string Trait { get; }
 
       The crew member's job.
 
-      :Game Scenes: All
+   
 
    .. property:: CrewMemberGender Gender { get; }
 
       The crew member's gender.
 
-      :Game Scenes: All
+   
 
    .. property:: RosterStatus RosterStatus { get; }
 
       The crew member's current roster status.
 
-      :Game Scenes: All
+   
 
    .. property:: Part Part { get; }
 
@@ -1181,13 +1179,13 @@ Vessel
 
       The crew member's suit type.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<FlightLogEntry> CareerLog { get; }
 
       The entries in the crew member's career flight log.
 
-      :Game Scenes: All
+   
 
 
 

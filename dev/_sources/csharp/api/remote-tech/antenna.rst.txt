@@ -22,7 +22,7 @@ Antenna
 
       Whether the antenna has a connection.
 
-      :Game Scenes: All
+   
 
    .. property:: Target Target { get; set; }
 
@@ -31,25 +31,25 @@ Antenna
       To set the target to a celestial body, ground station or vessel see :prop:`Antenna.TargetBody`,
       :prop:`Antenna.TargetGroundStation` and :prop:`Antenna.TargetVessel`.
 
-      :Game Scenes: All
+   
 
    .. property:: SpaceCenter.CelestialBody TargetBody { get; set; }
 
       The celestial body the antenna is targetting.
 
-      :Game Scenes: All
+   
 
    .. property:: string TargetGroundStation { get; set; }
 
       The ground station the antenna is targetting.
 
-      :Game Scenes: All
+   
 
    .. property:: SpaceCenter.Vessel TargetVessel { get; set; }
 
       The vessel the antenna is targetting.
 
-      :Game Scenes: All
+   
 
 
 

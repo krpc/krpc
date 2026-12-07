@@ -21,24 +21,22 @@ Layout Element
       The smallest size the element can be given, in pixels. A negative value in either
       direction leaves that direction unconstrained.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double> PreferredSize { get; set; }
 
       The size the element asks for, in pixels. A negative value in either direction
       leaves that direction unconstrained.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double> FlexibleSize { get; set; }
 
       The share the element takes of the space left over once every element has its
       preferred size. A negative value in either direction takes no share.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IgnoreLayout { get; set; }
 
       Whether the layout leaves the element out and lets it be positioned by hand.
-
-      :Game Scenes: All

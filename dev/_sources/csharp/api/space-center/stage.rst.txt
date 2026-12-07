@@ -26,13 +26,13 @@ Stage
 
       The stage number (activation stage for burn stages, decouple stage otherwise).
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Part> Parts { get; }
 
       The parts that belong to this stage.
 
-      :Game Scenes: All
+   
 
    .. function:: Resources Resources(bool cumulative = true)
 
@@ -42,8 +42,7 @@ Stage
 
        * **cumulative** -- When ``false``, only resources assigned to this stage. When ``true``, resources for this stage and all later activation or decouple stage numbers are included. On activation stages, unstaged resource containers (for example fuel tanks) are grouped with the first higher activation stage before they are detached.
 
-      :Game Scenes: All
-
+   
 
       .. note:: This is an RPC method: call ``resources()`` (optional ``cumulative`` argument).
                 For activation stages, unstaged resource containers (for example fuel tanks)
@@ -54,8 +53,7 @@ Stage
 
       Delta-v for this stage in the current situation, in :math:`\mathrm{m/s}`.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Delta-v is only defined for **activation** stages (``decouple`` is ``false``).
@@ -65,120 +63,105 @@ Stage
 
       Vacuum delta-v for this stage, in :math:`\mathrm{m/s}`.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float SeaLevelDeltaV { get; }
 
       Sea-level delta-v for this stage, in :math:`\mathrm{m/s}`.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float Thrust { get; }
 
       Thrust in the current situation, in newtons.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float VacuumThrust { get; }
 
       Vacuum thrust, in newtons.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float SeaLevelThrust { get; }
 
       Sea-level thrust, in newtons.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float TWR { get; }
 
       Thrust-to-weight ratio in the current situation.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float VacuumTWR { get; }
 
       Vacuum thrust-to-weight ratio.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float SeaLevelTWR { get; }
 
       Sea-level thrust-to-weight ratio.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float SpecificImpulse { get; }
 
       Specific impulse in the current situation, in seconds.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float VacuumSpecificImpulse { get; }
 
       Vacuum specific impulse, in seconds.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float SeaLevelSpecificImpulse { get; }
 
       Sea-level specific impulse, in seconds.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float BurnTime { get; }
 
       Burn time for this stage, in seconds.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float StartMass { get; }
 
       The mass of the vessel after the stage activates, in :math:`\mathrm{kg}`.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float EndMass { get; }
 
       The mass of the vessel when the stage burns out, in :math:`\mathrm{kg}`.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
    .. property:: float DryMass { get; }
 
       The dry mass of the vessel after the stage activates, in :math:`\mathrm{kg}`.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
       .. note::
@@ -189,8 +172,7 @@ Stage
 
       The fuel mass of the vessel when the stage activates, in :math:`\mathrm{kg}`.
 
-      :Game Scenes: All
-
+   
       :Multi-Tick: May take more than one game update to complete.
 
       .. note::

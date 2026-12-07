@@ -16,7 +16,7 @@ Waypoints
 
       A list of all existing waypoints.
 
-      :Game Scenes: All
+   
 
    .. function:: Waypoint AddWaypoint(double latitude, double longitude, CelestialBody body, string name)
 
@@ -30,7 +30,7 @@ Waypoints
        * **body** -- Celestial body the waypoint is attached to.
        * **name** -- Name of the waypoint.
 
-      :Game Scenes: All
+   
 
    .. function:: Waypoint AddWaypointAtAltitude(double latitude, double longitude, double altitude, CelestialBody body, string name)
 
@@ -45,20 +45,20 @@ Waypoints
        * **body** -- Celestial body the waypoint is attached to.
        * **name** -- Name of the waypoint.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IDictionary<string,int> Colors { get; }
 
       An example map of known color - seed pairs.
       Any other integers may be used as seed.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<string> Icons { get; }
 
       Returns all available icons (from "GameData/Squad/Contracts/Icons/").
 
-      :Game Scenes: All
+   
 
 
 
