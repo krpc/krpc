@@ -225,10 +225,11 @@ class CppLanguage(Language):
         return None if native is None else self.qualify(native)
 
     def exception_alias(self, service: str, name: str, mapped_type: str) -> str | None:
-        # The server removes a stream with this exception, thrown as the client's StreamError
-        if (service, name) == ("KRPC", "StreamRemovedException"):
-            return "::krpc::StreamError"
-        return self.native_exception(mapped_type)
+        alias = super().exception_alias(service, name, mapped_type)
+        return alias or self.native_exception(mapped_type)
+
+    def stream_error(self) -> str | None:
+        return "::krpc::StreamError"
 
     def parse_name(self, name):
         return super().parse_name(snake_case(name))

@@ -5,7 +5,6 @@ from krpc.schema.KRPC_pb2 import Type
 from krpc.service import RESERVED_ENUM_VALUE_NAMES, RESERVED_PARAMETER_NAMES
 from krpc.types import (
     NATIVE_EXCEPTIONS,
-    STREAM_REMOVED,
     ClassType,
     DictionaryType,
     EnumerationType,
@@ -68,11 +67,8 @@ class PythonLanguage(Language):
         native = NATIVE_EXCEPTIONS.get(mapped_type)
         return native.__name__ if native else None
 
-    def exception_alias(self, service: str, name: str, mapped_type: str) -> str | None:
-        # The server removes a stream with this exception, raised as the client's StreamError
-        if (service, name) == STREAM_REMOVED:
-            return "krpc.error.StreamError"
-        return None
+    def stream_error(self) -> str | None:
+        return "krpc.error.StreamError"
 
     def parse_type(self, typ):
         if isinstance(typ, ValueType):
