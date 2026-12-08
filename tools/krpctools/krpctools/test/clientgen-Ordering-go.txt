@@ -8,7 +8,7 @@ import (
 
 	"github.com/krpc/krpc-go"
 
-	"github.com/krpc/krpc-go/serviceb"
+	"github.com/krpc/krpc-go/ksp/serviceb"
 )
 
 // Service is the ServiceA service, over a connection.

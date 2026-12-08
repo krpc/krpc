@@ -80,11 +80,22 @@ def is_pointer(typ):
     return typ.nullable and not isinstance(typ, ClassType)
 
 
+# The services of no game, whose packages are at the module's root: the core's, and those of
+# the tests, as tools/krpctools/services.bzl has them
+ROOT_SERVICES = frozenset(
+    ["KRPC", "StdLib", "TestService", "ConformanceService", "DeprecatedService"]
+)
+
+
 def import_path(service):
-    """The import path of the Go package of a service"""
+    """The import path of the Go package of a service, for a service generated without an
+    --include for it. A service of no game is at the module's root, and another is taken to be
+    a KSP service, under ksp/."""
     if service == RUNTIME_SERVICE:
         return MODULE
-    return "%s/%s" % (MODULE, package_name(service))
+    if service in ROOT_SERVICES:
+        return "%s/%s" % (MODULE, package_name(service))
+    return "%s/ksp/%s" % (MODULE, package_name(service))
 
 
 class Unsupported(Exception):

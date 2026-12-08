@@ -37,8 +37,8 @@ class TestClientGenGo(ClientGenTestCase, unittest.TestCase):
         actual = self.generate("Main", defs, includes)
         self.assertIn('\t"example.com/mymod/other"\n', actual)
         self.assertIn('\t"github.com/krpc/krpc-go/path"\n', actual)
-        # A shipped service with no include takes the package it ships in
-        self.assertIn('\t"github.com/krpc/krpc-go/spacecenter"\n', actual)
+        # A KSP service with no include takes the package it ships in
+        self.assertIn('\t"github.com/krpc/krpc-go/ksp/spacecenter"\n', actual)
 
     def test_member_hiding_an_object_method(self):
         # An instance member named as a method of krpc.Object would hide it, and one named as

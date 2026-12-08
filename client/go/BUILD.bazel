@@ -3,6 +3,7 @@ load("//tools/build:conformance.bzl", "conformance_test")
 load("//tools/build/go:defs.bzl", "go_fmt_test")
 load("//tools/build/protobuf:go.bzl", "protobuf_go")
 load("//tools/krpctools:clientgen.bzl", "clientgen_dispatch", "clientgen_services")
+load(":services.bzl", "GO_MODULE", "GO_SERVICE_OUTS", "go_services")
 
 exports_files([
     "CHANGELOG.md",
@@ -24,7 +25,7 @@ protobuf_go(
     name = "schema-src",
     src = "//protobuf:krpc.proto",
     out = "internal/schema/krpc.pb.go",
-    importpath = "github.com/krpc/krpc-go/internal/schema",
+    importpath = GO_MODULE + "/internal/schema",
 )
 
 go_library(
@@ -33,7 +34,7 @@ go_library(
         "internal/schema/doc.go",
         ":schema-src",
     ],
-    importpath = "github.com/krpc/krpc-go/internal/schema",
+    importpath = GO_MODULE + "/internal/schema",
     visibility = ["//client/go:__subpackages__"],
     deps = [
         "@org_golang_google_protobuf//reflect/protoreflect",
@@ -44,12 +45,17 @@ go_library(
 go_library(
     name = "faults",
     srcs = ["internal/faults/faults.go"],
-    importpath = "github.com/krpc/krpc-go/internal/faults",
+    importpath = GO_MODULE + "/internal/faults",
     visibility = ["//client/go:__subpackages__"],
 )
 
 # The stubs of each service, one package per service
-clientgen_services("go")
+clientgen_services(
+    "go",
+    outs = GO_SERVICE_OUTS,
+)
+
+go_services()
 
 # The runtime, with the stubs of the KRPC service
 go_library(
@@ -58,7 +64,7 @@ go_library(
         ["*.go"],
         exclude = ["*_test.go"],
     ) + [":services-krpc"],
-    importpath = "github.com/krpc/krpc-go",
+    importpath = GO_MODULE,
     visibility = ["//visibility:public"],
     deps = [
         ":faults",
@@ -73,7 +79,7 @@ go_library(
     name = "testservice",
     testonly = True,
     srcs = [":services-testservice"],
-    importpath = "github.com/krpc/krpc-go/testservice",
+    importpath = GO_MODULE + "/testservice",
     deps = [":krpc"],
 )
 
@@ -82,14 +88,14 @@ protobuf_go(
     name = "testee-schema-src",
     src = "//client/conformance:testee.proto",
     out = "conformance/testee/testee.pb.go",
-    importpath = "github.com/krpc/krpc-go/conformance/testee",
+    importpath = GO_MODULE + "/conformance/testee",
 )
 
 go_library(
     name = "testee-schema",
     testonly = True,
     srcs = [":testee-schema-src"],
-    importpath = "github.com/krpc/krpc-go/conformance/testee",
+    importpath = GO_MODULE + "/conformance/testee",
     deps = [
         "@org_golang_google_protobuf//reflect/protoreflect",
         "@org_golang_google_protobuf//runtime/protoimpl",
@@ -100,7 +106,7 @@ go_library(
     name = "conformanceservice",
     testonly = True,
     srcs = [":services-conformanceservice"],
-    importpath = "github.com/krpc/krpc-go/conformanceservice",
+    importpath = GO_MODULE + "/conformanceservice",
     deps = [
         ":krpc",
         ":testservice",
