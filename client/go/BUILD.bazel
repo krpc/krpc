@@ -1,6 +1,6 @@
 load("@rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
 load("//tools/build:conformance.bzl", "conformance_test")
-load("//tools/build/go:defs.bzl", "go_fmt_test")
+load("//tools/build/go:defs.bzl", "go_deprecation_signals", "go_fmt_test")
 load("//tools/build/protobuf:go.bzl", "protobuf_go")
 load("//tools/krpctools:clientgen.bzl", "clientgen_dispatch", "clientgen_services")
 load(":services.bzl", "GO_MODULE", "GO_SERVICE_OUTS", "go_services")
@@ -83,6 +83,29 @@ go_library(
     deps = [":krpc"],
 )
 
+# The stubs of the DeprecatedService, for the deprecation conformance tests
+go_library(
+    name = "deprecatedservice",
+    testonly = True,
+    srcs = [":services-deprecatedservice"],
+    importpath = GO_MODULE + "/deprecatedservice",
+    deps = [":krpc"],
+)
+
+# The deprecation reports for a use of each member the deprecation conformance tests name
+go_deprecation_signals(
+    name = "conformance-deprecation-signals",
+    testonly = True,
+    src = "conformance/deprecations/uses.go",
+    out = "conformance/deprecation_signals.go",
+    deps = [
+        ":conformanceservice",
+        ":deprecatedservice",
+        ":krpc",
+        ":testservice",
+    ],
+)
+
 # The conformance tests, driving the client through its testee
 protobuf_go(
     name = "testee-schema-src",
@@ -118,7 +141,7 @@ go_binary(
     testonly = True,
     # The dispatch of each service, without the stubs of the conformance services, which
     # are packages of their own
-    srcs = glob(["conformance/*.go"]) + clientgen_dispatch(
+    srcs = glob(["conformance/*.go"]) + [":conformance-deprecation-signals"] + clientgen_dispatch(
         out = "conformance/{snake_service}_dispatch.go",
         language = "go",
         services = False,

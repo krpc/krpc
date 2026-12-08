@@ -553,7 +553,7 @@ Each client signals the use of a deprecated member with the language's own mecha
 A stream, and the call a server side function makes, use a procedure too. Python, Lua and
 JavaScript warn when the client builds the call or its call template. In C++ and C-nano, the
 ``_call`` and ``_call_template`` functions carry the attribute, and in Go the ``Call`` and
-``Template`` functions carry the ``Deprecated:`` paragraph. In C#, the lambda that names the
+``CallTemplate`` functions carry the ``Deprecated:`` paragraph. In C#, the lambda that names the
 procedure warns.
 
 A member of a deprecated service, class, enumeration or structure is deprecated. A member with no
@@ -567,8 +567,8 @@ function per accessor marks each function. C# marks the property where both acce
 deprecation, and each deprecated ``get`` or ``set`` otherwise. The JavaScript modules split the
 property into ``get`` and ``set`` declarations where the accessors differ.
 
-A deprecated service is marked too: the C# extension method and service class, and the C++, Java
-and Python service class. The Python and Lua clients keep it out of the client's attributes, so
+A deprecated service is marked too: the C# extension method and service class, the C++, Java and
+Python service class, and the Go ``Service`` type and ``New`` function. The Python and Lua clients keep it out of the client's attributes, so
 that reading it reaches the attribute-miss hook, which warns. In JavaScript it is a getter on the
 connection, which warns.
 

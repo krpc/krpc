@@ -376,6 +376,11 @@ NOT_PINS: list[tuple[str, re.Pattern[str]]] = [
     ("experimental/ksa/config.bzl", re.compile(r'(?m)^(client|ksa)_version = "')),
     # The installed JDK of CI, which the jdk entry pins where it is installed
     (".bazelrc", re.compile(r"_version=local_jdk")),
+    # The indirect requires of the Go tools, which go mod tidy writes
+    (
+        "tools/build/go/go.mod",
+        re.compile(r"(?m)^(?=\s*[\w.-]+\.[\w./-]+ v\S+ // indirect$)"),
+    ),
 ]
 
 # Not scanned: lock files the regenerators write, and the KSP mods (the mods command and

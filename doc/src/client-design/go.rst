@@ -23,14 +23,19 @@ types a ``Procedure`` parameter takes.
   runtime's own names keep clear of the service's, which is why the base of the client's errors
   is ``RemoteError`` and not ``Error``, the name of a ``KRPC`` exception.
 * **A type named** ``Service`` **or** ``New`` **takes a trailing underscore**, as in
-  ``Service_``. The package declares both names for the service itself. The names built from a type, such as
-  ``BindService``, keep the server's name.
+  ``Service_``. The package declares both names for the service itself. The names built from a
+  type, such as ``BindService``, keep the server's name.
 * **A class member named** ``Object``, ``ID`` **or** ``Connection`` **takes a trailing underscore**, as
   in ``ID_``. Each class promotes those names from the ``krpc.Object`` it embeds.
 * **Generation fails on a name the package cannot declare.** These are two declarations of
   one name, a class member named as the base class the class embeds, and a structure field named
   ``Equal`` or ``Compare``. An escape would break the doc links, which name the server's names. The services
   kRPC ships have none.
+* **A deprecated member has a** ``Deprecated:`` **paragraph in its doc comment**, the Go
+  convention. A deprecated service puts it on ``Service`` and ``New``. The compiler ignores the
+  paragraph, and the ``staticcheck`` check ``SA1019`` reports a use of the member. The testee
+  reports the check's messages, which the build records by running it on
+  ``conformance/deprecations/uses.go``.
 * **The shipped stubs are formatted as gofmt formats them.** The Bazel ``clientgen`` rule runs
   its Go output through gofmt, as a template cannot align fields as gofmt does.
 
@@ -273,4 +278,7 @@ Departures From the Specification
 * A stream of a procedure that returns an event, which has no ``Call`` form.
 * Zero, negative and NaN timeouts, which a ``time.Duration`` holds with other meanings or not at
   all.
-* The deprecation signals, as the compiler does not report a ``Deprecated:`` paragraph.
+
+``conformance/expected-failures.txt`` lists the deprecation of a member a deprecated class
+inherits, as the member is the base class's, and the extension members, which the bundled stubs
+lack.

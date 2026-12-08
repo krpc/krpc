@@ -225,6 +225,32 @@ hold = "the oldest supported Go"
 at = [
   "client/go/go.mod: go {version}",
   "doc/src/go.rst: needs Go {major_minor} or later",
+  "tools/build/go/go.mod: go {version}",
+  "go.work: go {version}",
+]
+
+# The deprecation check the Go conformance testee reports
+[[dep]]
+name = "staticcheck"
+version = "0.8.2"
+source = "regex:https://proxy.golang.org/honnef.co/go/tools/@v/list"
+tag = 'v(\d+\.\d+\.\d+)(?![-.\d])'
+note = "Run bazel run @rules_go//go -- -C $PWD/tools/build/go mod tidy, which updates go.sum."
+at = [
+  "tools/build/go/go.mod: honnef.co/go/tools v{version}",
+  { file = "tools/build/go/go.sum", text = "honnef.co/go/tools v{version} h1:", generated = true, strict = false },
+]
+
+# The x/tools that rules_go builds nogo with, which the Go tools share
+[[dep]]
+name = "x-tools"
+version = "0.51.0"
+source = "regex:https://raw.githubusercontent.com/bazel-contrib/rules_go/v{dep:rules_go}/go.mod"
+tag = 'golang.org/x/tools v(\d+\.\d+\.\d+)'
+note = "Run bazel run @rules_go//go -- -C $PWD/tools/build/go mod tidy, which updates go.sum."
+at = [
+  "tools/build/go/go.mod: golang.org/x/tools v{version}",
+  { file = "tools/build/go/go.sum", text = "golang.org/x/tools v{version} h1:", generated = true, strict = false },
 ]
 
 [[dep]]

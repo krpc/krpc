@@ -8,6 +8,20 @@ go_binary(
     visibility = ["//visibility:public"],
 )
 
+# Runs staticcheck's deprecation check on a source that uses the members of a service, for a
+# conformance testee
+go_binary(
+    name = "deprecations",
+    srcs = ["deprecations/main.go"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@co_honnef_go_tools//staticcheck/sa1019",
+        "@org_golang_x_tools//go/analysis",
+        "@org_golang_x_tools//go/analysis/checker",
+        "@org_golang_x_tools//go/packages",
+    ],
+)
+
 # The vet analyzers, run as each Go package compiles
 nogo(
     name = "nogo",
@@ -18,5 +32,5 @@ nogo(
 go_fmt_test(
     name = "lint",
     size = "small",
-    srcs = glob(["*.go"]),
+    srcs = glob(["**/*.go"]),
 )

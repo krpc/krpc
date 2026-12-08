@@ -21,6 +21,8 @@ type Service struct {
 }
 
 // New is the DeprecatedService service over a connection.
+//
+// Deprecated: Use TestService instead.
 func New(conn *krpc.Connection) *Service {
 	return &Service{conn: conn}
 }

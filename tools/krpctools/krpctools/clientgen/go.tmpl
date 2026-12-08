@@ -79,7 +79,7 @@ type Service struct {
 	conn *{{ rt }}Connection
 }
 
-// New is the {{ service_name }} service over a connection.
+// New is the {{ service_name }} service over a connection.{{ service_deprecation }}
 func New(conn *{{ rt }}Connection) *Service {
 	return &Service{conn: conn}
 }

@@ -1,6 +1,7 @@
 " Go tools "
 
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load("@rules_go//go:def.bzl", "GoArchive")
 
 def _gofmt_impl(ctx):
     stamp = ctx.actions.declare_file(ctx.label.name + ".stamp")
@@ -62,3 +63,54 @@ def go_fmt_test(name, srcs, max_width = 0, **kwargs):
         targets = [":" + check],
         **kwargs
     )
+
+def _deprecation_signals_impl(ctx):
+    sdk = ctx.toolchains["@rules_go//go:toolchain"].sdk
+    packages = depset(transitive = [dep[GoArchive].transitive for dep in ctx.attr.deps]).to_list()
+    args = ctx.actions.args()
+    args.add(ctx.outputs.out)
+    args.add(ctx.file.src)
+    args.add("go")
+    args.add(ctx.executable._deprecations)
+    args.add("-goroot", sdk.root_file.dirname)
+    srcs = []
+    for package in packages:
+        files = [x for x in package.srcs if x.extension == "go"]
+        srcs += files
+        args.add("-pkg", "%s=%s" % (package.importpath, ",".join([x.path for x in files])))
+    args.add(ctx.file.src)
+    ctx.actions.run(
+        executable = ctx.executable._tool,
+        tools = [ctx.executable._deprecations],
+        arguments = [args],
+        inputs = depset([ctx.file.src] + srcs, transitive = [sdk.srcs]),
+        outputs = [ctx.outputs.out],
+        # The standard library is read from the SDK's sources, without the go command
+        env = {"GO111MODULE": "off"},
+        mnemonic = "GoDeprecationSignals",
+        progress_message = "Recording the deprecation reports of %{label}",
+    )
+    return [DefaultInfo(files = depset([ctx.outputs.out]))]
+
+go_deprecation_signals = rule(
+    implementation = _deprecation_signals_impl,
+    doc = "Runs staticcheck's deprecation check on a source that uses the members of a " +
+          "service, and writes a Go source of package main holding its reports for each " +
+          "use, as described in //tools/build:deprecation_signals.py.",
+    attrs = {
+        "src": attr.label(allow_single_file = [".go"], mandatory = True),
+        "deps": attr.label_list(providers = [GoArchive]),
+        "out": attr.output(mandatory = True),
+        "_deprecations": attr.label(
+            default = Label("//tools/build/go:deprecations"),
+            executable = True,
+            cfg = "exec",
+        ),
+        "_tool": attr.label(
+            default = Label("//tools/build:deprecation_signals"),
+            executable = True,
+            cfg = "exec",
+        ),
+    },
+    toolchains = ["@rules_go//go:toolchain"],
+)

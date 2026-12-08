@@ -15,6 +15,7 @@ import (
 	"net"
 	"os"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -253,7 +254,7 @@ func dispatch(ctx context.Context, command *testee.Command, reply *testee.Reply)
 	case *testee.Command_Pause:
 		return nil, errors.New("the client has no race points")
 	case *testee.Command_DeprecationSignals:
-		return nil, unsupported("Go reports a deprecated member through tools, from its doc comment")
+		return deprecation(c.DeprecationSignals)
 	}
 	return nil, unsupported(fmt.Sprintf("the testee has no command %T", command.Command))
 }
@@ -340,6 +341,29 @@ func duration(seconds float64) (time.Duration, error) {
 type unsupportedError struct{ message string }
 
 func (e *unsupportedError) Error() string { return e.message }
+
+// Whether a procedure is a property's setter, named set_X or Class_set_X
+func isSetter(procedure string) bool {
+	return strings.HasPrefix(procedure, "set_") || strings.Contains(procedure, "_set_")
+}
+
+// The reports of staticcheck's deprecation check for a use of a member, which the build records
+func deprecation(c *testee.DeprecationSignals) (*testee.Value, error) {
+	member := c.Service
+	if c.Member != "" {
+		member += "." + c.Member
+	}
+	if c.Use != "" {
+		member += ":" + c.Use
+	} else if c.Invoke != nil && isSetter(c.Invoke.Procedure) {
+		member += ":set"
+	}
+	signals, ok := deprecationSignals[member]
+	if !ok {
+		return nil, fmt.Errorf("the testee has no use of %s", member)
+	}
+	return resultList(resultString)(signals), nil
+}
 
 func unsupported(message string) error { return &unsupportedError{message} }
 

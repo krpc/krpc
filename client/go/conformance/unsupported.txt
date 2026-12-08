@@ -3,44 +3,6 @@ test_calls.py::test_skipped_required_argument[procedure]  # Go has no way to lea
 test_calls.py::test_skipped_required_argument[method]  # As test_skipped_required_argument[procedure]
 test_calls.py::test_skipped_required_argument[static-method]  # As test_skipped_required_argument[procedure]
 test_calls.py::test_class_extension_members  # The testee dispatch covers KRPC, TestService and ConformanceService only
-test_calls.py::test_deprecated_procedure  # Go marks a deprecated member in its doc comment, which the compiler does not report
-test_calls.py::test_deprecated_property[getter]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_property[setter]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_class  # As test_deprecated_procedure
-test_calls.py::test_deprecated_method  # As test_deprecated_procedure
-test_calls.py::test_deprecated_enum  # As test_deprecated_procedure
-test_calls.py::test_deprecated_enum_value  # As test_deprecated_procedure
-test_calls.py::test_deprecated_struct  # As test_deprecated_procedure
-test_calls.py::test_deprecated_struct_field  # As test_deprecated_procedure
-test_calls.py::test_deprecated_exception  # As test_deprecated_procedure
-test_calls.py::test_deprecated_class_member[method]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_class_member[static-method]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_class_member[property]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_enum_member  # As test_deprecated_procedure
-test_calls.py::test_deprecated_struct_member  # As test_deprecated_procedure
-test_calls.py::test_deprecated_service  # As test_deprecated_procedure
-test_calls.py::test_deprecated_service_member[procedure]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_service_member[property]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_service_member[class]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_service_member[class-method]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_service_member[enum]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_service_member[enum-value]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_service_member[struct]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_service_member[struct-field]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_service_member[exception]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_reason  # As test_deprecated_procedure
-test_calls.py::test_deprecated_reason_of_member  # As test_deprecated_procedure
-test_calls.py::test_deprecated_reason_of_container  # As test_deprecated_procedure
-test_calls.py::test_deprecated_reason_of_class  # As test_deprecated_procedure
-test_calls.py::test_deprecated_class_inherited_member  # As test_deprecated_procedure
-test_calls.py::test_not_deprecated[procedure]  # As test_deprecated_procedure
-test_calls.py::test_not_deprecated[property]  # As test_deprecated_procedure
-test_calls.py::test_not_deprecated[class]  # As test_deprecated_procedure
-test_calls.py::test_not_deprecated[enum]  # As test_deprecated_procedure
-test_calls.py::test_not_deprecated[enum-value]  # As test_deprecated_procedure
-test_calls.py::test_not_deprecated[struct]  # As test_deprecated_procedure
-test_calls.py::test_not_deprecated[struct-field]  # As test_deprecated_procedure
-test_calls.py::test_not_deprecated[exception]  # As test_deprecated_procedure
 test_connection.py::test_handshake_timeout_values[zero]  # Go's zero time.Duration is the default timeout
 test_connection.py::test_handshake_timeout_values[negative]  # A negative time.Duration is no limit, as Go's network settings take it
 test_connection.py::test_handshake_timeout_values[nan]  # A time.Duration cannot hold NaN
@@ -75,9 +37,6 @@ test_values.py::test_null_in_non_nullable_slot[dictionary-value]  # The client's
 test_values.py::test_null_in_non_nullable_slot[tuple-item]  # The client's type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[struct-field]  # The client's type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[nested-element]  # The client's type cannot hold null
-test_calls.py::test_deprecated_stream[procedure]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_stream[property]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_stream[method]  # As test_deprecated_procedure
 test_streams.py::test_hash  # Go has no hash of a handle
 test_events.py::test_hash  # As test_streams.py::test_hash
 test_streams.py::test_wait_timeout_values[negative]  # A wait takes a context, whose deadline cannot be negative or NaN
@@ -86,11 +45,5 @@ test_events.py::test_wait_timeout_values[negative]  # As test_streams.py::test_w
 test_events.py::test_wait_timeout_values[nan]  # As test_streams.py::test_wait_timeout_values[negative]
 test_streams.py::test_procedure_returning_an_event  # A procedure that returns an event has no Call form, so Go has no way to stream it
 test_streams.py::test_members[extension-member]  # As test_calls.py::test_class_extension_members
-test_calls.py::test_deprecated_call[procedure]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_call[property]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_call[method]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_call_template[procedure]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_call_template[property]  # As test_deprecated_procedure
-test_calls.py::test_deprecated_call_template[method]  # As test_deprecated_procedure
 test_functions.py::test_null_for_non_nullable_type[TestClass]  # A Go class type can hold null
 test_functions.py::test_stream_null_for_non_nullable_type[TestClass]  # As test_null_for_non_nullable_type[TestClass]

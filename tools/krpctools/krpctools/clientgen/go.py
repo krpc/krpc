@@ -64,6 +64,14 @@ def _deprecation(info):
     return "Deprecated: " + (info["deprecated_reason"] or "do not use.")
 
 
+def _deprecation_comment(info):
+    """The deprecation paragraph to end a one line doc comment with, if the member is
+    deprecated"""
+    if not info["deprecated"]:
+        return ""
+    return "\n//\n" + _comment(_deprecation(info))
+
+
 def _comment(text, indent=""):
     """Text as the lines of a Go comment"""
     if not text:
@@ -624,21 +632,19 @@ class GoGenerator(Generator[GoLanguage]):
             }
             for name, cls in context["classes"].items()
         ]
+        service = {
+            "documentation": context["service_documentation"],
+            "deprecated": context["service_deprecated"],
+            "deprecated_reason": context["service_deprecated_reason"],
+        }
         type_codecs, struct_fields = self._type_codecs(context)
         result = {
             "service_name": self._service,
             "package": package_name(self._service),
             "is_runtime": self._service == RUNTIME_SERVICE,
             "rt": self.language.runtime(""),
-            "service_doc": _comment(
-                self._doc(
-                    {
-                        "documentation": context["service_documentation"],
-                        "deprecated": context["service_deprecated"],
-                        "deprecated_reason": context["service_deprecated_reason"],
-                    }
-                )
-            ),
+            "service_doc": _comment(self._doc(service)),
+            "service_deprecation": _deprecation_comment(service),
             "enums": enums,
             "structs": structs,
             "classes": classes,
@@ -894,11 +900,7 @@ class GoGenerator(Generator[GoLanguage]):
                 )
             member["doc"] = _comment(self._doc(member["info"], extra))
             # The deprecation paragraph of the comments of the member's Call and template forms
-            member["deprecation"] = ""
-            if member["info"]["deprecated"]:
-                member["deprecation"] = "\n//\n" + _comment(
-                    _deprecation(member["info"])
-                )
+            member["deprecation"] = _deprecation_comment(member["info"])
             for option in member["options"]:
                 option_type = types.setdefault(
                     option["function"],

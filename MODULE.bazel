@@ -215,8 +215,10 @@ go_sdk.nogo(
 )
 
 go_deps = use_extension("@gazelle//:extensions.bzl", "go_deps")
-go_deps.from_file(go_mod = "//client/go:go.mod")
-use_repo(go_deps, "org_golang_google_protobuf")
+
+# The Go client's modules, and those of the Go tools the build runs
+go_deps.from_file(go_work = "//:go.work")
+use_repo(go_deps, "co_honnef_go_tools", "org_golang_google_protobuf", "org_golang_x_tools")
 
 http_archive(
     name = "com_google_googletest",

@@ -177,6 +177,10 @@ The lock files regenerate with these commands, after a hand edit of the file nam
 * ``client/js/package.json``: ``bazel run -- @pnpm --dir $PWD/client/js install --lockfile-only``
 * ``client/go/go.mod``: ``bazel run @rules_go//go -- -C $PWD/client/go mod tidy -e``. The
   generated packages are not in the directory, and ``-e`` passes over them.
+* ``tools/build/go/go.mod``, the Go tools the build runs:
+  ``bazel run @rules_go//go -- -C $PWD/tools/build/go mod tidy``.
+
+Bazel reads the Go modules from ``go.work`` at the repository root, which names both.
 
 A C# target depends on a NuGet package through its lowercase name, such as
 ``@paket.main//google.protobuf``. The target framework of the target selects the package's assets
