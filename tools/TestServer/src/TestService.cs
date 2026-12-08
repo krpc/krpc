@@ -832,6 +832,17 @@ namespace TestServer
         {
         }
 
+        static int accessorGameScenesProperty;
+
+        /// <summary>
+        /// A property whose getter is available in fewer game scenes than its setter.
+        /// </summary>
+        [KRPCProperty (GetterGameScene = GameScene.Flight)]
+        public static int AccessorGameScenesProperty {
+            get { return accessorGameScenesProperty; }
+            set { accessorGameScenesProperty = value; }
+        }
+
         static int setterOperationProperty;
 
         /// <summary>

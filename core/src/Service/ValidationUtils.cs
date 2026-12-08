@@ -126,12 +126,17 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Check that a property sets an id only for an accessor it has.
+        /// Check that a property sets an id or a game scene only for an accessor it has.
         /// </summary>
-        static void ValidatePropertyIds (MemberInfo property, bool hasGetter, bool hasSetter)
+        static void ValidatePropertyAccessors (MemberInfo property, bool hasGetter, bool hasSetter)
         {
             var attribute = Reflection.GetAttribute<KRPCPropertyAttribute> (property);
-            ValidateAccessorIds ("KRPCProperty " + property, attribute.GetterId, attribute.SetterId, hasGetter, hasSetter);
+            var context = "KRPCProperty " + property;
+            ValidateAccessorIds (context, attribute.GetterId, attribute.SetterId, hasGetter, hasSetter);
+            if (attribute.GetterGameScene != GameScene.Inherit && !hasGetter)
+                throw new ServiceException (context + " sets GetterGameScene, but has no getter");
+            if (attribute.SetterGameScene != GameScene.Inherit && !hasSetter)
+                throw new ServiceException (context + " sets SetterGameScene, but has no setter");
         }
 
         /// <summary>
@@ -300,7 +305,7 @@ namespace KRPC.Service
             var declaringType = property.DeclaringType;
             if (declaringType == null || !Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
                 throw new ServiceException ("KRPCProperty " + property + " is not declared inside a KRPCService");
-            ValidatePropertyIds (property, property.GetGetMethod () != null, GetPropertySetter (property) != null);
+            ValidatePropertyAccessors (property, property.GetGetMethod () != null, GetPropertySetter (property) != null);
         }
 
         /// <summary>
@@ -428,7 +433,9 @@ namespace KRPC.Service
                 if (TypeUtils.HoldsACall (property.PropertyType))
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " holds a call, which a struct field cannot");
                 var propertyAttribute = Reflection.GetAttribute<KRPCPropertyAttribute> (property);
-                if (propertyAttribute.GameScene != GameScene.Inherit)
+                if (propertyAttribute.GameScene != GameScene.Inherit ||
+                    propertyAttribute.GetterGameScene != GameScene.Inherit ||
+                    propertyAttribute.SetterGameScene != GameScene.Inherit)
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " sets a game scene, which struct fields cannot do");
                 if (propertyAttribute.GetterId != 0 || propertyAttribute.SetterId != 0)
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " sets an id, which struct fields cannot do");
@@ -528,7 +535,7 @@ namespace KRPC.Service
             var declaringType = property.DeclaringType;
             if (declaringType == null || !declaringType.IsAssignableFrom (cls))
                 throw new ServiceException ("KRPCProperty " + property + " is not declared inside a KRPCClass");
-            ValidatePropertyIds (property, property.GetGetMethod () != null, GetPropertySetter (property) != null);
+            ValidatePropertyAccessors (property, property.GetGetMethod () != null, GetPropertySetter (property) != null);
         }
 
         /// <summary>
@@ -571,6 +578,7 @@ namespace KRPC.Service
         /// 4. A getter must take only the instance and return a value
         /// 5. A setter must take the instance and the value to set, and return nothing or an
         ///    operation
+        /// 6. Must set its game scenes with GameScene, as the method is one accessor
         /// </summary>
         public static void ValidateKRPCExtensionProperty (MethodInfo method)
         {
@@ -586,7 +594,12 @@ namespace KRPC.Service
                 throw new ServiceException ("KRPCProperty " + method + " is not a property setter; it must take the value to set and return nothing or an Operation");
             if (!isSetter && !(numParameters == 1 && method.ReturnType != typeof(void)))
                 throw new ServiceException ("KRPCProperty " + method + " is not a property getter; it must take no arguments and return a value");
-            ValidatePropertyIds (method, !isSetter, isSetter);
+            var attribute = Reflection.GetAttribute<KRPCPropertyAttribute> (method);
+            if (attribute.GetterGameScene != GameScene.Inherit || attribute.SetterGameScene != GameScene.Inherit)
+                throw new ServiceException (
+                    "KRPCProperty " + method + " sets GetterGameScene or SetterGameScene; " +
+                    "the method of an extension property sets its game scenes with GameScene");
+            ValidatePropertyAccessors (method, !isSetter, isSetter);
         }
 
         /// <summary>

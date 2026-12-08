@@ -8,6 +8,14 @@
 
    Service documentation string.
 
+   .. method:: int getAccessorGameScenesProperty()
+
+   .. method:: void setAccessorGameScenesProperty(int value)
+
+      A property whose getter is available in fewer game scenes than its setter.
+
+      :Game Scenes: Flight (getter); All (setter)
+
    .. method:: String addMultipleValues(float x, int y, long z)
 
 

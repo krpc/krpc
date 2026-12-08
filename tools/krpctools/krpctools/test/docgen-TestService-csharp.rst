@@ -8,6 +8,12 @@
 
    Service documentation string.
 
+   .. property:: int AccessorGameScenesProperty { get; set; }
+
+      A property whose getter is available in fewer game scenes than its setter.
+
+      :Game Scenes: Flight (getter); All (setter)
+
    .. function:: string AddMultipleValues(float x, int y, long z)
 
 

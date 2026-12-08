@@ -217,7 +217,7 @@ namespace KRPC.Service.Scanner
             AddProcedure (new ProcedureSignature (
                 Name, isSetter ? ProcedureKind.Setter : ProcedureKind.Getter, null, property.Name,
                 AttributeUtils.GetPropertyId (property, isSetter), property.GetDocumentation (), handler,
-                AttributeUtils.GetPropertyGameScene(property, gameScene),
+                AttributeUtils.GetPropertyGameScene(property, gameScene, isSetter),
                 deprecated, deprecatedReason,
                 requiredMod: GetPropertyRequiredMod (property),
                 notStreamable: AttributeUtils.GetPropertyNotStreamable (property, method)));
@@ -377,7 +377,7 @@ namespace KRPC.Service.Scanner
                 Name, isSetter ? ProcedureKind.Setter : ProcedureKind.Getter, cls, property.Name,
                 AttributeUtils.GetClassPropertyId (classType, property, isSetter),
                 property.GetDocumentation (), handler,
-                AttributeUtils.GetPropertyGameScene(property, Classes [cls].GameScene),
+                AttributeUtils.GetPropertyGameScene(property, Classes [cls].GameScene, isSetter),
                 deprecated, deprecatedReason,
                 requiredMod: AttributeUtils.GetPropertyRequiredMod (property, Classes [cls].RequiredMods),
                 notStreamable: AttributeUtils.GetPropertyNotStreamable (property, method)));
@@ -481,7 +481,7 @@ namespace KRPC.Service.Scanner
         {
             var gameScene = kind == ProcedureKind.Method
                 ? AttributeUtils.GetMethodGameScene (method, cls.GameScene)
-                : AttributeUtils.GetPropertyGameScene (method, cls.GameScene);
+                : AttributeUtils.GetPropertyGameScene (method, cls.GameScene, kind == ProcedureKind.Setter);
             var requiredMods = AttributeUtils.GetRequiredMod (
                 method, AttributeUtils.GetRequiredMod (method.DeclaringType, cls.RequiredMods));
             return new Availability (gameScene, requiredMods);

@@ -9,6 +9,15 @@
 Service documentation string.
 
 
+.. attribute:: accessor_game_scenes_property: number
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+   :Attribute: Can be read or written
+
+
+
+
 .. staticmethod:: add_multiple_values(x: number, y: number, z: number): string
 
 

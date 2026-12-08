@@ -7,6 +7,17 @@
 Service documentation string.
 
 
+.. function:: krpc_error_t krpc_TestService_AccessorGameScenesProperty(krpc_connection_t connection, int32_t * returnValue)
+.. function:: krpc_error_t krpc_TestService_set_AccessorGameScenesProperty(krpc_connection_t connection, int32_t value)
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+   :Game Scenes: Flight (getter); All (setter)
+
+
+
+
+
 .. function:: krpc_error_t krpc_TestService_AddMultipleValues(krpc_connection_t connection, char * * returnValue, float x, int32_t y, int64_t z)
 
 

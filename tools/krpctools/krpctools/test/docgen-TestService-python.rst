@@ -9,6 +9,18 @@
 Service documentation string.
 
 
+.. attribute:: accessor_game_scenes_property
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+   :Attribute: Can be read or written
+   :rtype: int
+   :Game Scenes: Flight (getter); All (setter)
+
+
+
+
+
 .. staticmethod:: add_multiple_values(x, y, z)
 
 

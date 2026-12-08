@@ -330,6 +330,15 @@ def _property_not_streamable(getter, setter):
     )
 
 
+def _property_game_scenes(getter, setter):
+    """The game scenes of a property, naming the accessor when the two differ"""
+    if getter is None:
+        return setter.game_scenes
+    if setter is None or setter.game_scenes == getter.game_scenes:
+        return getter.game_scenes
+    return "%s (getter); %s (setter)" % (getter.game_scenes, setter.game_scenes)
+
+
 class Procedure(Appendable):
     member_type = "procedure"
 
@@ -388,7 +397,6 @@ class Property(Appendable):
         self.fullname = service_name + "." + name
         if getter is not None:
             self.type = getter.return_type
-            self.game_scenes = getter.game_scenes
             self.required_mods = getter.required_mods
             self.documentation = getter.documentation
             self.deprecated = getter.deprecated
@@ -396,13 +404,13 @@ class Property(Appendable):
         else:
             assert setter is not None
             self.type = setter.parameters[0].type
-            self.game_scenes = setter.game_scenes
             self.required_mods = setter.required_mods
             self.documentation = setter.documentation
             self.deprecated = setter.deprecated
             self.deprecated_reason = setter.deprecated_reason
         self.getter = getter
         self.setter = setter
+        self.game_scenes = _property_game_scenes(getter, setter)
         self.multi_tick = _property_multi_tick(getter, setter)
         self.not_streamable = _property_not_streamable(getter, setter)
         self.cref = "M:%s.%s" % (service_name, name)
@@ -523,7 +531,6 @@ class ClassProperty(Appendable):
         self.class_name = class_name
         if getter is not None:
             self.type = getter.return_type
-            self.game_scenes = getter.game_scenes
             self.required_mods = getter.required_mods
             self.documentation = getter.documentation
             self.deprecated = getter.deprecated
@@ -531,7 +538,6 @@ class ClassProperty(Appendable):
         else:
             assert setter is not None
             self.type = setter.parameters[1].type
-            self.game_scenes = setter.game_scenes
             self.required_mods = setter.required_mods
             self.documentation = setter.documentation
             self.deprecated = setter.deprecated
@@ -540,6 +546,7 @@ class ClassProperty(Appendable):
         self.fullname = service_name + "." + class_name + "." + name
         self.getter = getter
         self.setter = setter
+        self.game_scenes = _property_game_scenes(getter, setter)
         self.multi_tick = _property_multi_tick(getter, setter)
         self.not_streamable = _property_not_streamable(getter, setter)
         self.cref = "M:%s.%s.%s" % (service_name, class_name, name)

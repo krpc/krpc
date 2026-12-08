@@ -51,6 +51,14 @@ namespace KRPC.Test.Service
         [TestCase ("AvailabilityBase_get_Label", typeof(AvailabilityUnexposedEditorDerived), GameScene.EditorVAB, true)]
         [TestCase ("AvailabilityBase_get_Label", typeof(AvailabilityUnexposedEditorDerived), GameScene.Flight, false)]
         [TestCase ("AvailabilityBase_get_Label", typeof(AvailabilityBase), GameScene.EditorVAB, false)]
+        [TestCase ("AvailabilityBase_get_Setting", typeof(AvailabilityDerived), GameScene.Flight, true)]
+        [TestCase ("AvailabilityBase_get_Setting", typeof(AvailabilityDerived), GameScene.EditorVAB, false)]
+        [TestCase ("AvailabilityBase_set_Setting", typeof(AvailabilityDerived), GameScene.Flight, true)]
+        [TestCase ("AvailabilityBase_set_Setting", typeof(AvailabilityDerived), GameScene.EditorVAB, true)]
+        [TestCase ("AvailabilityBase_get_Reading", typeof(AvailabilityDerived), GameScene.EditorVAB, true)]
+        [TestCase ("AvailabilityBase_get_Reading", typeof(AvailabilityDerived), GameScene.SpaceCenter, false)]
+        [TestCase ("AvailabilityBase_set_Reading", typeof(AvailabilityDerived), GameScene.SpaceCenter, true)]
+        [TestCase ("AvailabilityBase_set_Reading", typeof(AvailabilityDerived), GameScene.EditorVAB, false)]
         [TestCase ("AvailabilityDerived_Own", typeof(AvailabilityDerived), GameScene.Flight, true)]
         [TestCase ("AvailabilityDerived_Own", typeof(AvailabilityDerived), GameScene.SpaceCenter, false)]
         [TestCase ("AvailabilityBase_ExtensionOnAvailabilityBase", typeof(AvailabilityEditorDerived), GameScene.EditorVAB, true)]
@@ -63,6 +71,8 @@ namespace KRPC.Test.Service
             ObjectStore.Instance.AddInstance (instance);
             var call = new ProcedureCall ("TestServiceAvailability", procedure);
             call.Arguments.Add (new Argument (0, instance));
+            if (procedure.Contains ("_set_"))
+                call.Arguments.Add (new Argument (1, 1));
             var result = new ProcedureCallContinuation (call).Run ();
             Assert.AreEqual (!available, result.HasError, result.HasError ? result.Error.Description : string.Empty);
             if (!available)

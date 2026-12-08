@@ -13,6 +13,13 @@
 
       Construct an instance of this service.
 
+   .. function:: int32_t accessor_game_scenes_property()
+   .. function:: void set_accessor_game_scenes_property(int32_t value)
+
+      A property whose getter is available in fewer game scenes than its setter.
+
+      :Game Scenes: Flight (getter); All (setter)
+
    .. function:: std::string add_multiple_values(float x, int32_t y, int64_t z)
 
 

@@ -150,12 +150,15 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Get the game scene(s) that the property, class property or extension property
-        /// should be available during
+        /// Get the game scene(s) that the getter or the setter of a property, class property or
+        /// extension property should be available during: the accessor's own, then the
+        /// property's, then the inherited ones
         /// </summary>
-        public static GameScene GetPropertyGameScene (MemberInfo property, GameScene inherited)
+        public static GameScene GetPropertyGameScene (MemberInfo property, GameScene inherited, bool isSetter)
         {
-            return Inherit (Reflection.GetAttribute<KRPCPropertyAttribute> (property).GameScene, inherited);
+            var attribute = Reflection.GetAttribute<KRPCPropertyAttribute> (property);
+            var accessorGameScene = isSetter ? attribute.SetterGameScene : attribute.GetterGameScene;
+            return Inherit (accessorGameScene, Inherit (attribute.GameScene, inherited));
         }
 
         /// <summary>

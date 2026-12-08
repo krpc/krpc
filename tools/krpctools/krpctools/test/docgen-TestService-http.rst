@@ -9,6 +9,23 @@
 Service documentation string.
 
 
+.. http:get:: /test-service/accessor-game-scenes-property
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+
+   :resjson int32 value:
+
+.. http:put:: /test-service/accessor-game-scenes-property
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+
+   :reqjson int32 value: The new value.
+
+
+
+
 .. http:post:: /test-service/add-multiple-values
 
 

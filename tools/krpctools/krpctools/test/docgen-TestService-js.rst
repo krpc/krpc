@@ -10,6 +10,19 @@
 Service documentation string.
 
 
+.. function:: getAccessorGameScenesProperty()
+              setAccessorGameScenesProperty(value)
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+   :Property: Can be read or written
+   :rtype: ``number``
+   :Game Scenes: Flight (getter); All (setter)
+
+
+
+
+
 .. function:: addMultipleValues(x, y, z)
 
 

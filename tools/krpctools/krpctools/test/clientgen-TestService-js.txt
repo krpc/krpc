@@ -250,6 +250,10 @@ export interface Service extends RemoteService<"TestService"> {
   uint64SpecialDefaults(maximum?: number | bigint): Promise<bigint[]>;
   uint64SpecialDefaults(options: { maximum?: number | bigint }): Promise<bigint[]>;
   uint64ToString(value: number | bigint): Promise<string>;
+  /** A property whose getter is available in fewer game scenes than its setter. */
+  getAccessorGameScenesProperty(): Promise<number>;
+  /** A property whose getter is available in fewer game scenes than its setter. */
+  setAccessorGameScenesProperty(value: number): Promise<void>;
   /**
    * Deprecated property documentation string.
    *
@@ -1325,6 +1329,8 @@ export declare namespace Server {
     uint64SpecialDefaults(maximum?: number | bigint): bigint[];
     uint64SpecialDefaults(options: { maximum?: number | bigint }): bigint[];
     uint64ToString(value: number | bigint): string;
+    /** A property whose getter is available in fewer game scenes than its setter. */
+    accessorGameScenesProperty: number;
     /**
      * Deprecated property documentation string.
      *

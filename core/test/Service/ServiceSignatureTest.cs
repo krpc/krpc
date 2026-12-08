@@ -96,6 +96,27 @@ namespace KRPC.Test.Service
             StringAssert.Contains ("sets SetterId, but has no setter", exn.Message);
         }
 
+        [TestCase ("GetPropertyWithAGetterGameScene")]
+        [TestCase ("GetPropertyWithASetterGameScene")]
+        public void ExtensionPropertyAccessorGameScene (string method)
+        {
+            var service = ServiceWithTestClass ();
+            var exn = Assert.Throws<ServiceException> (
+                () => service.AddClassExtensionProperty (
+                    typeof(TestService.TestClass), typeof(InvalidExtensions).GetMethod (method)));
+            StringAssert.Contains ("sets its game scenes with GameScene", exn.Message);
+        }
+
+        [TestCase ("GetterGameSceneWithoutAGetter", "sets GetterGameScene, but has no getter")]
+        [TestCase ("SetterGameSceneWithoutASetter", "sets SetterGameScene, but has no setter")]
+        public void InvalidPropertyAccessor (string property, string message)
+        {
+            var type = typeof(InvalidPropertyAccessors);
+            var exn = Assert.Throws<ServiceException> (
+                () => ValidationUtils.ValidateKRPCClassProperty (type, type.GetProperty (property)));
+            StringAssert.Contains (message, exn.Message);
+        }
+
         [Test]
         public void ExtensionPropertyAccessorPair ()
         {

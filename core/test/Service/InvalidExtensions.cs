@@ -1,3 +1,4 @@
+using KRPC.Service;
 using KRPC.Service.Attributes;
 
 namespace KRPC.Test.Service
@@ -83,6 +84,18 @@ namespace KRPC.Test.Service
 
         [KRPCProperty (SetterId = 6)]
         public static string GetPropertyWithASetterId (this TestService.TestClass obj)
+        {
+            return obj.Value;
+        }
+
+        [KRPCProperty (GetterGameScene = GameScene.All)]
+        public static string GetPropertyWithAGetterGameScene (this TestService.TestClass obj)
+        {
+            return obj.Value;
+        }
+
+        [KRPCProperty (SetterGameScene = GameScene.All)]
+        public static string GetPropertyWithASetterGameScene (this TestService.TestClass obj)
         {
             return obj.Value;
         }

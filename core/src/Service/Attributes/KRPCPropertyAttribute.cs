@@ -10,14 +10,25 @@ namespace KRPC.Service.Attributes
     public sealed class KRPCPropertyAttribute : Attribute
     {
         /// <summary>
-        /// Whether the return value (of the getter) can be null.
+        /// Whether the value can be null, both as the getter's return value and as the setter's
+        /// argument.
         /// </summary>
         public bool Nullable { get; set; }
 
         /// <summary>
-        /// Game scene(s) in which the property is available.
+        /// Game scene(s) in which both accessors are available.
         /// </summary>
         public GameScene GameScene { get; set; }
+
+        /// <summary>
+        /// Game scene(s) in which the getter is available, in place of <see cref="GameScene"/>.
+        /// </summary>
+        public GameScene GetterGameScene { get; set; }
+
+        /// <summary>
+        /// Game scene(s) in which the setter is available, in place of <see cref="GameScene"/>.
+        /// </summary>
+        public GameScene SetterGameScene { get; set; }
 
         /// <summary>
         /// The id of the getter, which defaults to a hash of its name.
@@ -35,6 +46,8 @@ namespace KRPC.Service.Attributes
         public KRPCPropertyAttribute ()
         {
             GameScene = GameScene.Inherit;
+            GetterGameScene = GameScene.Inherit;
+            SetterGameScene = GameScene.Inherit;
         }
     }
 }

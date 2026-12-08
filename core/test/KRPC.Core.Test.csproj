@@ -105,6 +105,7 @@
     <Compile Include="Service\InvalidExtensions.cs" />
     <Compile Include="Service\InvalidInheritance.cs" />
     <Compile Include="Service\InvalidProcedureIds.cs" />
+    <Compile Include="Service\InvalidPropertyAccessors.cs" />
     <Compile Include="Service\InvalidPropertySetters.cs" />
     <Compile Include="Service\KRPC\KRPCTest.cs" />
     <Compile Include="Service\MessageAssert.cs" />
