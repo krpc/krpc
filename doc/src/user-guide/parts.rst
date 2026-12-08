@@ -345,6 +345,14 @@ with ``ModuleEnginesFX``, such as the jet engines:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/parts/PartModules.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 ``PartField.Name``, ``PartEvent.Name`` and ``PartAction.Name`` are the identifiers in the module's
 code, which stay the same across game versions and languages. The names the menu shows are
 ``GuiName``, and they change with the game's language.

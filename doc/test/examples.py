@@ -599,6 +599,7 @@ CLIENT = [
         "client/Threads",
         "client/Timeout",
     ),
+    *_loops("orbit", "client/Updates"),
     # The C-nano client prints each error, including the one the example shows
     Example(
         "client/Errors",
@@ -711,7 +712,6 @@ API = [
         # These clients have no events, so their examples set up the page and stop
         per_language={
             "cnano": {"run": Exit()},
-            "go": {"run": Exit()},
             "lua": {"run": Exit()},
         },
     ),

@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"log"
+	"slices"
 
 	"github.com/krpc/krpc-go"
 	"github.com/krpc/krpc-go/ksp/rasterpropmonitor"
@@ -28,6 +29,17 @@ func main() {
 
 	// A press of the NAV button shows the page
 	check(monitor.CaptureButton(ctx, "buttonR1", "krpc"))
+
+	// Each press of the ENTER button toggles SAS
+	buttons := must(monitor.Buttons(ctx))
+	enter := int32(slices.Index(buttons, "button_ENTER"))
+	pressed := must(display.ButtonPressed(ctx, enter))
+	control := must(vessel.Control(ctx))
+	for {
+		check(pressed.Wait(ctx))
+		sas := must(control.SAS(ctx))
+		check(control.SetSAS(ctx, !sas))
+	}
 }
 
 // The value of a call, exiting on an error

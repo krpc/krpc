@@ -97,6 +97,14 @@ it on every tick. This example updates a stream ten times a second:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/streams-and-events/StreamRate.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 The rate is a maximum, counted in real time rather than game time. A stream with a rate can
 therefore be a tick or more older than the other streams.
 

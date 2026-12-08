@@ -45,7 +45,9 @@ Every generated method takes a ``context.Context`` first and returns an ``error`
 
 * **The context bounds the wait.** A canceled or expired context returns its error at once. The
   client abandons the request's id, and discards the response when it arrives. The server still
-  runs the call.
+  runs the call. A stream that an abandoned call adds is removed, on a goroutine of its own, as
+  the reading goroutine makes no writes. A context that ends after the response arrives still
+  gives the call its result.
 * **The context of** ``Connect`` **bounds the dial and the handshake only.** The connection
   outlives it. The handshake ends at the earlier of the context's deadline and
   ``HandshakeTimeout``, as ``net.Dialer`` treats its ``Timeout``, so a program that passes
@@ -136,6 +138,9 @@ A class embeds its base class, and a class with no base embeds ``krpc.Object``:
 * **A class's codec reaches the object through the field of each base**, as in
   ``x.DeployablePart.Object``. The fields name the path, as a class can embed a base named
   ``Object``, such as the ``UI`` service's ``Object``.
+* **A** ``Call`` **form is named apart from the members of the class's bases**, and of the
+  classes of its service derived from it, as a promoted method of the same name hides it or is
+  hidden by it.
 * **An object keeps its own class**, as a value of its declared class cannot change its type.
   ``krpc.Object`` holds the class, and ``krpc.As`` converts the object to that class or a base
   of it, reporting whether it could, as a type assertion does. ``==`` compares the class too.
@@ -144,6 +149,46 @@ A class embeds its base class, and a class with no base embeds ``krpc.Object``:
 * **Each class's codec registers the class**, by its ids and by its Go type, as the package
   initializes. The codec of a derived class takes the codec of its base, so Go initializes the
   base first. ``krpc.ClassOf`` names the class, which the testee reports.
+
+Streams and Events
+------------------
+
+Each member that can be streamed has a ``Call`` form, such as ``flight.MeanAltitudeCall()``, which
+builds the call without making it. ``krpc.AddStream`` takes the ``krpc.Call[T]``, so a stream's
+type is the member's. The call holds its connection, as the method does, and the stream runs over
+it.
+
+The ``Call`` form of a member ``Foo`` is ``Foo_Call`` where its scope has a member named
+``FooCall``. Server names hold only letters and digits, so no member name contains ``_``.
+
+* **A stream registers on the reading goroutine.** The response to ``KRPC.AddStream`` runs a hook
+  that registers the stream before the goroutine reads the next message. An update in the same
+  read as the response then reaches the stream.
+* **A value is new to a wait until it is read or waited for.** A stream counts its values, and
+  ``Get`` and ``Wait`` mark the count seen. Each wait compares with the count when it began, so
+  several waits all return on one value. An event counts its firings in the same way.
+* **Get waits only for the first value.** Its context bounds that wait. Once the stream has a
+  value, ``Get`` reads it without checking the context.
+* **An update channel holds the latest update.** ``Updates`` returns a channel of ``Update[T]``
+  with one slot, and a new update replaces one not received, as ``time.Ticker`` drops ticks for a
+  slow receiver. The reading goroutine never blocks on a program. An ``Update`` carries a value
+  or an error, so the channel sees what ``Get`` would.
+* **The channel closes when the stream ends.** An error that ends it is the last update. A close of
+  the stream or the connection gives no last update, as the program made it. ``Updates`` returns
+  the same channel on every call, as ``ctx.Done()`` does, so a ``select`` in a loop registers
+  nothing new.
+* **Streams and events are** ``io.Closer``\ s. ``Close`` removes one, and waits for the server.
+* **No callbacks.** A program follows updates through the channel, and a callback API would be a
+  second way to do the same.
+* **No conditions.** The ``conditions`` profile tests a lock held across a wait, the monitor idiom
+  of Python, Java and C#. A Go program waits with ``Wait`` or the channel.
+* **The scoping construct is** ``defer``. A function removes a stream it added with
+  ``defer stream.Close()``.
+* **No race points.** The client has no hooks to pause its reading goroutine, so it leaves out the
+  ``races`` profile. The race detector runs over the native tests.
+
+``KRPC.StreamRemovedException`` is raised as the client's ``*krpc.StreamError``, so the stubs
+generate no type for it.
 
 Errors
 ------
@@ -195,8 +240,10 @@ Departures From the Specification
 
 * A null for a value type, and a skipped argument with no default. A nil slice or map is the empty
   value.
-* A hash of a value, and an interrupt of a goroutine.
+* A hash of a value or of a stream handle, and an interrupt of a goroutine.
 * A static method called through an object, as a static method is a package function.
+* A negative or NaN wait timeout, as a wait takes a context.
+* A stream of a procedure that returns an event, which has no ``Call`` form.
 * Zero, negative and NaN timeouts, which a ``time.Duration`` holds with other meanings or not at
   all.
 * The deprecation signals, as the compiler does not report a ``Deprecated:`` paragraph.

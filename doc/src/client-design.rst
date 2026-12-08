@@ -52,7 +52,7 @@ Clients
      - Dynamic, with generated declarations
    * - :doc:`Go <client-design/go>`
      - Goroutines, with calls in flight at once
-     - No
+     - Yes
      - Pre-generated
 
 Names
@@ -581,8 +581,8 @@ JavaScript also runs on one thread, but the socket's ``message`` event reads eac
 several calls can wait at once and stream updates arrive between calls. The :doc:`JavaScript page
 <client-design/js>` covers it.
 
-Go reads each message on a goroutine of its own, so calls from several goroutines wait at once.
-The :doc:`Go page <client-design/go>` covers it.
+Go reads each message on a goroutine of its own, so calls from several goroutines wait at once and
+stream updates arrive between calls. The :doc:`Go page <client-design/go>` covers it.
 
 Threaded Clients
 ----------------

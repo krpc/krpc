@@ -251,12 +251,120 @@ Match an error with ``errors.As``:
   ``io.EOF``.
 * A call once the connection is closed returns a :type:`ConnectionError` that
   ``errors.Is(err, krpc.ErrClosed)`` matches.
+* A stream that was removed, or that cannot be added, returns a :type:`StreamError`.
 * A malformed result from the server is an :type:`EncodingError`.
 
 Each of these implements :type:`RemoteError`. A context that ends returns the context's own error,
 such as ``context.DeadlineExceeded``. A misuse the client rejects before making a call, such as a
 null object for a parameter that cannot hold one, is a :type:`UsageError`, which does not implement
 :type:`RemoteError`.
+
+Streaming Data
+--------------
+
+A common use of kRPC is to read data from the game continuously. Calling a procedure in a loop
+sends a request and waits for its response each time:
+
+.. literalinclude:: /scripts/go/Streaming1.go
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+A *stream* is more efficient. The server runs the call repeatedly, and sends your program the
+result each time it changes:
+
+.. literalinclude:: /scripts/go/Streaming2.go
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+Each member that can be streamed has a ``Call`` form, which builds the call without making it, such
+as ``vessel.PositionCall(frame)`` for ``vessel.Position(ctx, frame)``. A member that returns an
+event or a message has none. A method with no return value, and a setter, has a
+``krpc.Call[struct{}]``, whose stream runs the call on each update. :func:`AddStream` adds a
+stream of a call, and returns a :type:`Stream`. The stream's type comes from the call, so
+``position`` is a ``*krpc.Stream[[3]float64]``.
+
+:meth:`Stream.Get` returns the latest value. Its context bounds the wait for the first value, and
+once the stream has a value, ``Get`` returns at once. A property streams in the same way:
+
+.. literalinclude:: /scripts/go/Streaming3.go
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+Stream Rate
+^^^^^^^^^^^
+
+A stream updates on every physics tick, unless you set a rate in Hertz with
+:meth:`Stream.SetRate`:
+
+.. literalinclude:: /scripts/go/StreamRate.go
+   :start-at: // Update the stream
+   :end-at: altitude.SetRate(ctx, 10)
+   :dedent:
+
+Waiting for Changes
+^^^^^^^^^^^^^^^^^^^
+
+:meth:`Stream.Wait` waits for the stream's next value. It returns at once for a value you have not
+read or waited for, and takes a context, which bounds the wait. The following prints the
+temperature of a part each time it changes, until the part is destroyed:
+
+.. literalinclude:: /scripts/go/StreamEnd.go
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+Update Channels
+^^^^^^^^^^^^^^^
+
+:meth:`Stream.Updates` returns a channel of the stream's updates, so a ``select`` waits on a
+stream beside timers, other streams and a context:
+
+.. literalinclude:: /scripts/go/Updates.go
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+Each :type:`Update` holds a ``Value``, or the ``Err`` a ``Get`` would return. The channel holds
+the latest update. It has one slot, and a new update replaces one you have not received, so a
+slow reader never holds up the client. Every call of ``Updates`` returns the same channel.
+
+The channel closes when the stream ends, so a ``range`` over it ends. An error that ends the
+stream is the channel's last update.
+
+Removing a Stream
+^^^^^^^^^^^^^^^^^
+
+A stream runs until :meth:`Stream.Close` removes it, or the connection closes. ``defer`` removes a
+stream when the function that added it returns:
+
+.. literalinclude:: /scripts/go/StreamScope.go
+   :start-at: altitude, err := krpc.AddStream
+   :end-at: defer altitude.Close()
+   :dedent:
+
+A stream also ends when its call fails on the server, such as once a part it reads is destroyed.
+:meth:`Stream.Get` and :meth:`Stream.Wait` then return the error the call raised. A closed stream
+returns a :type:`StreamError`, and a stream of a closed connection a :type:`ConnectionError` that
+``errors.Is(err, krpc.ErrClosed)`` matches.
+
+Events
+------
+
+Some procedures return an *event*, a :type:`Event`, which fires when something happens in the
+game. :meth:`Event.Wait` waits for it to fire. The following toggles SAS each time the ENTER button
+of a Raster Prop Monitor display is pressed:
+
+.. literalinclude:: /scripts/api/raster-prop-monitor/RasterPropMonitorExample.go
+   :start-at: pressed := must(
+   :end-at: }
+   :dedent:
+
+A firing you have not waited for makes the next wait return at once, and several such
+firings make one. :meth:`Event.Updates` is a channel that receives an ``Update[struct{}]`` when the
+event fires, and :meth:`Event.Close` removes the event.
 
 Concurrency
 -----------
@@ -397,6 +505,80 @@ Client API Reference
    A tuple of two values of mixed types, in the fields ``V0`` and ``V1``. ``Tuple3`` to ``Tuple6``
    hold three to six values, in ``V0`` onward. A tuple whose values share one type is an array.
 
+.. go:type:: Call[T any] struct
+
+   A call of a procedure, built without making it. The ``Call`` form of a member builds one, such
+   as ``flight.MeanAltitudeCall()``. It is a :type:`Procedure`.
+
+.. go:type:: CallTemplate struct
+
+      The message of the call, as the server's ``KRPC.AddStream`` takes it.
+
+.. go:func:: AddStream[T any](ctx context.Context, call Call[T]) (*Stream[T], error)
+
+   Adds a stream of a call, over the call's connection.
+
+.. go:type:: Stream[T any] struct
+
+   A stream of the value of a call. Copies of a ``*Stream`` are the one stream, and its methods
+   are safe for concurrent use.
+
+   .. go:method:: Get(ctx context.Context) (T, error)
+
+      The stream's latest value. The context bounds the wait for the first value. Returns the
+      error that ended the stream once it has ended.
+
+   .. go:method:: Wait(ctx context.Context) error
+
+      Waits for the stream's next value. It returns at once for a value that has not been read or
+      waited for, and returns the context's error when the context ends first.
+
+   .. go:method:: Updates() <-chan Update[T]
+
+      A channel holding the stream's latest update. It has one slot, and closes when the stream
+      ends. An error that ends the stream is its last update. Each call returns the same
+      channel.
+
+   .. go:method:: Rate() float32
+
+      The stream's rate, in Hertz. Zero is no limit.
+
+   .. go:method:: SetRate(ctx context.Context, rate float32) error
+
+      Sets the stream's rate, in Hertz. Zero is no limit.
+
+   .. go:method:: Close() error
+
+      Removes the stream. Close of a stream that has ended returns nil at once.
+
+.. go:type:: Update[T any] struct
+
+   An update of a stream: the new ``Value``, or the ``Err`` that :meth:`Stream.Get` would
+   return.
+
+.. go:type:: Event struct
+
+   An event, which fires each time its stream's value becomes true. Copies of an ``*Event`` are
+   the one event, and its methods are safe for concurrent use.
+
+   .. go:method:: Wait(ctx context.Context) error
+
+      Waits for the event to fire. It returns at once for a firing that has not been waited for.
+
+   .. go:method:: Updates() <-chan Update[struct{}]
+
+      A channel that receives an update when the event fires. Firings not yet received make one
+      update. It closes when the event ends, and an error that ends the event is its last
+      update. A firing no wait has seen gives the channel its first update.
+
+   .. go:method:: Stream() *Stream[bool]
+
+      The event's stream, of a bool that is false until the event fires.
+
+   .. go:method:: Close() error
+
+      Removes the event. Close of an event that has ended returns nil at once.
+
 .. go:type:: RemoteError interface
 
    The interface every error of the client's own implements.
@@ -429,6 +611,10 @@ Client API Reference
 
    Matches, with ``errors.Is``, the :type:`ConnectionError` of a use of a connection after its
    :meth:`Connection.Close`.
+
+.. go:type:: StreamError struct
+
+   A stream or event that was removed, or that cannot be added.
 
 .. go:type:: EncodingError struct
 
