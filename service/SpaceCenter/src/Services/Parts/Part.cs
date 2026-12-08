@@ -119,7 +119,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// configuration of the part's modules. Returns <c>null</c> if the part has no
         /// associated configuration node.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (Nullable = true)]
         public ConfigNode Config {
             get {
                 var info = InternalPart.partInfo;

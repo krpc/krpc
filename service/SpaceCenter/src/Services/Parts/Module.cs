@@ -96,7 +96,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// resources produced by a generator. Returns <c>null</c> if the module's
         /// configuration node cannot be found.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (Nullable = true)]
         public ConfigNode Config {
             get {
                 var node = FindConfigNode ();
