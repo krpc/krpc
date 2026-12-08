@@ -616,6 +616,11 @@ connection.</p>
 call succeeds.</p>
 </dd>
 </dl>
+<dl class="simple" id="spec-streams-abandoned-add">
+<dt><code class="docutils literal notranslate"><span class="pre">streams-abandoned-add</span> <span class="pre">[streams,</span> <span class="pre">concurrency]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A call that adds a stream, interrupted while waiting, abandons its id. The client
+removes the stream that the response to that id adds, as no handle holds it.</p>
+</dd>
+</dl>
 <dl class="simple" id="spec-streams-procedure-returning-an-event">
 <dt><code class="docutils literal notranslate"><span class="pre">streams-procedure-returning-an-event</span> <span class="pre">[streams]</span> <span class="pre">[MUST]</span></code></dt><dd><p>Streaming a procedure that returns an event raises the stream error.</p>
 </dd>

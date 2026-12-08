@@ -710,7 +710,8 @@ language. Leaving the block removes the event: the server stops sending its firi
 </dd>
 </dl>
 <dl class="simple" id="spec-events-wait-after-close">
-<dt><code class="docutils literal notranslate"><span class="pre">events-wait-after-close</span> <span class="pre">[events]</span> <span class="pre">[MUST]</span></code></dt><dd><p>Waiting on an event after the connection closes raises the connection error.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">events-wait-after-close</span> <span class="pre">[events]</span> <span class="pre">[MUST]</span></code></dt><dd><p>Waiting on an event after the connection closes raises the connection error. An
+unseen firing is discarded.</p>
 </dd>
 </dl>
 </section>
