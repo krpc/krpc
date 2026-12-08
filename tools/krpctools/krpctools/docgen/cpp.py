@@ -46,7 +46,7 @@ class CppDomain(Domain[CppLanguage]):
         alias = self.language.exception_alias(
             exception.service_name, exception.name, exception.mapped_type
         )
-        if alias == "::krpc::StreamError":
+        if alias == self.language.stream_error():
             return "An alias of :class:`krpc::StreamError`."
         if alias is not None:
             return "An alias of ``%s``." % alias

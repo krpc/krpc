@@ -19,7 +19,7 @@ from krpc.limits import (
     UINT64_MAX,
 )
 from krpc.schema.KRPC_pb2 import Type
-from krpc.types import ValueType
+from krpc.types import STREAM_REMOVED, ValueType
 
 # The finite extremes of the floating point types, by protobuf type code. They are named
 # "lowest" rather than "min" because C++ numeric_limits<T>::min() is the smallest positive
@@ -139,6 +139,14 @@ class Language:
         """The native form of an exception that gets no class of its own, or None for one that
         does: the type its generated name is an alias of, or in a language with no type
         aliases, the expression that creates it from message"""
+        # The server removes a stream with this exception, raised as the client's stream error
+        if (service, name) == STREAM_REMOVED:
+            return self.stream_error()
+        return None
+
+    def stream_error(self) -> str | None:
+        """The client's type of a stream removal, which KRPC.StreamRemovedException is raised
+        as, or None for a client with no stream error type of its own"""
         return None
 
     def parse_special_value(self, value, typ):

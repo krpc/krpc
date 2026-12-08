@@ -187,10 +187,11 @@ class JavaLanguage(Language):
         return self.native_exceptions.get(mapped_type)
 
     def exception_alias(self, service: str, name: str, mapped_type: str) -> str | None:
-        # The server removes a stream with this exception, thrown as the client's own
-        if (service, name) == ("KRPC", "StreamRemovedException"):
-            return "krpc.client.StreamException"
-        return self.native_exception(mapped_type)
+        alias = super().exception_alias(service, name, mapped_type)
+        return alias or self.native_exception(mapped_type)
+
+    def stream_error(self) -> str | None:
+        return "krpc.client.StreamException"
 
     def parse_name(self, name):
         return super().parse_name(lower_camel_case(name))

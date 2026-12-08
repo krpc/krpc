@@ -205,10 +205,12 @@ class CsharpLanguage(Language):
 
     def exception_type(self, service: str, name: str, mapped_type: str) -> str | None:
         """The type an exception with no class of its own is thrown as, or None"""
-        # The server removes a stream with this exception, thrown as the client's own
-        if (service, name) == ("KRPC", "StreamRemovedException"):
-            return "global::KRPC.Client.StreamException"
-        return _NATIVE_EXCEPTIONS.get(mapped_type)
+        # The base class's alias, as our own exception_alias wraps this type
+        alias = super().exception_alias(service, name, mapped_type)
+        return alias or _NATIVE_EXCEPTIONS.get(mapped_type)
+
+    def stream_error(self) -> str | None:
+        return "global::KRPC.Client.StreamException"
 
     def exception_alias(self, service: str, name: str, mapped_type: str) -> str | None:
         typ = self.exception_type(service, name, mapped_type)
