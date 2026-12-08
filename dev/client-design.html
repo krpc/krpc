@@ -938,7 +938,7 @@ function for each procedure, ending in <code class="docutils literal notranslate
 </div>
 <p>A setter is called through its property in each client, except C#, whose expression trees cannot
 assign. C# names the property and the value with <code class="docutils literal notranslate"><span class="pre">Connection.GetSetCall</span> <span class="pre">(()</span> <span class="pre">=&gt;</span> <span class="pre">control.Pitch,</span>
-<span class="pre">0.1f)</span></code>.</p>
+<span class="pre">0.1f)</span></code>, and streams it with <code class="docutils literal notranslate"><span class="pre">connection.AddSetStream</span> <span class="pre">(()</span> <span class="pre">=&gt;</span> <span class="pre">control.Pitch,</span> <span class="pre">0.1f)</span></code>.</p>
 <p>In Python, C#, Java and JavaScript, the stream runs on the connection the method is called on,
 whichever connection the object came from. In C++, it runs on the object’s client, or for a
 static method the client passed to it.</p>

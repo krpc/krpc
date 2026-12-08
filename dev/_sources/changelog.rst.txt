@@ -298,6 +298,7 @@ C# client
   * Add ``Connection.GetSetCall``, the call of a property setter, such as ``GetSetCall (() => control.Pitch, 0.1f)`` (:issue:`1465`)
   * Name a property with ``nameof`` in ``AddStream``, ``AddEvent``, ``GetCall`` and ``GetSetCall`` (:issue:`1465`)
   * Take a lambda reading the property in ``GetSetCallTemplate`` (:issue:`1465`)
+  * Add ``Connection.AddSetStream``, to stream a property setter (:issue:`1479`)
 
 * Server side functions
 

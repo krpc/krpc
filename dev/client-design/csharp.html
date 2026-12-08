@@ -657,13 +657,15 @@ lambda with no parameter, such as <code class="docutils literal notranslate"><sp
 is an error there.</p>
 <p>An expression tree cannot assign, so a setter is named by a read of its property, as
 <code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate</span> <span class="pre">((Engine</span> <span class="pre">x)</span> <span class="pre">=&gt;</span> <span class="pre">x.Throttle)</span></code>. <code class="docutils literal notranslate"><span class="pre">GetSetCall</span> <span class="pre">(()</span> <span class="pre">=&gt;</span> <span class="pre">engine.Throttle,</span> <span class="pre">0.5f)</span></code>
-takes the value as a second argument, and is named apart from <code class="docutils literal notranslate"><span class="pre">GetCall</span></code>, which would otherwise
-differ only by the value. The stub’s property carries the setter’s procedure in an
-<code class="docutils literal notranslate"><span class="pre">RPCSetterAttribute</span></code>, with the service’s <code class="docutils literal notranslate"><span class="pre">_TypeSpecs</span></code> class for the value’s spec.</p>
+and <code class="docutils literal notranslate"><span class="pre">AddSetStream</span> <span class="pre">(()</span> <span class="pre">=&gt;</span> <span class="pre">control.Throttle,</span> <span class="pre">0.5f)</span></code> take the value as a second argument. They are
+named apart from <code class="docutils literal notranslate"><span class="pre">GetCall</span></code> and <code class="docutils literal notranslate"><span class="pre">AddStream</span></code>, which would otherwise differ only by the value.
+The stub’s property carries the setter’s procedure in an <code class="docutils literal notranslate"><span class="pre">RPCSetterAttribute</span></code>, with the
+service’s <code class="docutils literal notranslate"><span class="pre">_TypeSpecs</span></code> class for the value’s spec.</p>
 <p>A lambda cannot read a property with no getter, such as <code class="docutils literal notranslate"><span class="pre">Part.Glow</span></code>. Each lambda form has a
 <code class="docutils literal notranslate"><span class="pre">nameof</span></code> twin, checked at run time only: <code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate&lt;Part&gt;</span> <span class="pre">(nameof</span> <span class="pre">(Part.Glow))</span></code>,
-<code class="docutils literal notranslate"><span class="pre">GetSetCall</span> <span class="pre">(part,</span> <span class="pre">nameof</span> <span class="pre">(Part.Glow),</span> <span class="pre">true)</span></code>, and <code class="docutils literal notranslate"><span class="pre">AddStream&lt;double&gt;</span> <span class="pre">(flight,</span> <span class="pre">nameof</span>
-<span class="pre">(Flight.MeanAltitude))</span></code>, <code class="docutils literal notranslate"><span class="pre">AddEvent</span></code> and <code class="docutils literal notranslate"><span class="pre">GetCall</span></code> for a getter.</p>
+<code class="docutils literal notranslate"><span class="pre">GetSetCall</span> <span class="pre">(part,</span> <span class="pre">nameof</span> <span class="pre">(Part.Glow),</span> <span class="pre">true)</span></code> and <code class="docutils literal notranslate"><span class="pre">AddSetStream</span></code> for a setter, and
+<code class="docutils literal notranslate"><span class="pre">AddStream&lt;double&gt;</span> <span class="pre">(flight,</span> <span class="pre">nameof</span> <span class="pre">(Flight.MeanAltitude))</span></code>, <code class="docutils literal notranslate"><span class="pre">AddEvent</span></code> and <code class="docutils literal notranslate"><span class="pre">GetCall</span></code> for a
+getter.</p>
 </section>
 <section id="ownership">
 <h2>Ownership<a class="headerlink" href="#ownership" title="Link to this heading">#</a></h2>
