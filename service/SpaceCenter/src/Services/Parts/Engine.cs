@@ -176,8 +176,9 @@ namespace KRPC.SpaceCenter.Services.Parts
                 if (engine.useAtmCurve && engine.atmCurve != null)
                     flowMultiplier = engine.atmCurve.Evaluate (flowMultiplier);
             }
+            // An engine in the editor has no vessel, and is at rest
             if (engine.useVelCurve && engine.velCurve != null)
-                flowMultiplier *= engine.velCurve.Evaluate ((float)engine.vessel.mach);
+                flowMultiplier *= engine.velCurve.Evaluate (engine.vessel != null ? (float)engine.vessel.mach : 0f);
 
             // Apply KSP's soft cap on the flow multiplier. Above flowMultCap the excess is
             // compressed, so extra ram flow gives diminishing returns, and then a lower
@@ -255,6 +256,9 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// when activated and fueled, with its throttle and throttle limiter set to 100%.
         /// Takes the given pressure into account.
         /// </summary>
+        /// <remarks>
+        /// In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
+        /// </remarks>
         /// <param name="pressure">Atmospheric pressure in atmospheres</param>
         [KRPCMethod (GameScene = GameScene.Flight | GameScene.Editor)]
         public float MaxThrustAt (double pressure)

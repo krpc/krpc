@@ -941,5 +941,29 @@ class TestPartsEngineSupersonic(EngineTestBase, TestCase):
         engine.active = False
 
 
+class TestPartsEngineEditor(EngineTestBase, TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.new_save()
+        cls.enter_editor("VAB", craft="PartsEngine")
+        cls.vessel = None
+        cls.parts = cls.connect().space_center.editor.vessel.parts
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.leave_editor()
+
+    def test_max_thrust_at(self):
+        engine = self.get_engine("liquidEngine")  # LV-T30 "Reliant"
+        self.assertAlmostEqual(
+            engine.max_vacuum_thrust, engine.max_thrust_at(0), delta=1
+        )
+
+    def test_jet_max_thrust_at(self):
+        # A jet in the editor is at rest and has no air flow
+        engine = self.get_engine("JetEngine")  # J-33 "Wheesley"
+        self.assertLess(engine.max_thrust_at(1), 0.01 * engine.max_vacuum_thrust)
+
+
 if __name__ == "__main__":
     unittest.main()
