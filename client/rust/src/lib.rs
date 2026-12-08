@@ -76,6 +76,26 @@
 //!
 //! A stream is also a [`futures_core::Stream`] of its values, and an [`Event`] is awaited to
 //! wait for it to fire.
+//!
+//! A call fails with an [`Error`]. Each exception a service lists has a type in its module,
+//! which [`Error::is`] and [`Error::downcast`] match:
+//!
+//! ```no_run
+//! # #[cfg(feature = "space-center")]
+//! # mod example {
+//! use krpc::krpc::InvalidOperationError;
+//! # use krpc::space_center::SpaceCenter;
+//!
+//! # fn example(sc: SpaceCenter) -> krpc::Result<()> {
+//! match sc.reputation() {
+//!     Ok(reputation) => println!("{reputation}"),
+//!     Err(e) if e.is::<InvalidOperationError>() => println!("a sandbox game"),
+//!     Err(e) => return Err(e),
+//! }
+//! # Ok(())
+//! # }
+//! # }
+//! ```
 
 mod call;
 mod client;
@@ -96,7 +116,7 @@ pub use call::{Call, CallFuture, EventCall};
 pub use client::{Connection, Options, default_socket_path};
 pub use error::{
     ArgumentError, ConnectionError, ConnectionStatus, DisconnectReason, EncodingError, Error,
-    Result, ServerError, StreamError,
+    Exception, Result, ServerError, StreamError,
 };
 pub use object::{RemoteObject, cast, object_id};
 pub use stream::{Event, Stream, StreamRef};
@@ -114,6 +134,7 @@ pub mod __private {
     pub mod codec {
         pub use crate::codec::*;
     }
+    pub use crate::error::RegisteredException;
     pub use crate::object::{ClassInfo, Object, Registered};
     pub use inventory;
     pub mod schema {

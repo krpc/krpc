@@ -35,6 +35,7 @@ pub fn uses(
     deprecated_struct.value; // use: TestService.DeprecatedStruct.Value
     partly_deprecated_struct.value; // use: TestService.PartlyDeprecatedStruct.Value
     partly_deprecated_struct.old_value; // use: TestService.PartlyDeprecatedStruct.OldValue
+    size_of::<test_service::DeprecatedError>(); // use: TestService.DeprecatedException
     test_service.deprecated_procedure_call(1.0).stream(); // use: TestService.DeprecatedProcedure:stream
     test_service.deprecated_procedure_call(1.0); // use: TestService.DeprecatedProcedure:call
     test_service.deprecated_property_call().stream(); // use: TestService.DeprecatedProperty:stream
@@ -51,6 +52,7 @@ pub fn uses(
     deprecated_service::ServiceEnum::Value; // use: DeprecatedService.ServiceEnum.Value
     size_of::<deprecated_service::ServiceStruct>(); // use: DeprecatedService.ServiceStruct
     service_struct.field; // use: DeprecatedService.ServiceStruct.Field
+    size_of::<deprecated_service::ServiceError>(); // use: DeprecatedService.ServiceException
     size_of::<TestService>(); // use: TestService
     test_service.float_to_string(1.0); // use: TestService.FloatToString
     test_service.float_to_string_call(1.0).stream(); // use: TestService.FloatToString:stream
@@ -62,4 +64,5 @@ pub fn uses(
     test_service::TestEnum::ValueA; // use: TestService.TestEnum.ValueA
     size_of::<test_service::TestStruct>(); // use: TestService.TestStruct
     test_struct.int_field; // use: TestService.TestStruct.IntField
+    size_of::<test_service::CustomError>(); // use: TestService.CustomException
 }

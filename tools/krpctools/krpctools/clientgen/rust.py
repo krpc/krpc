@@ -8,10 +8,12 @@ from krpc.types import EventType
 
 from ..lang.cpp import helper_names
 from ..lang.rust import (
+    CRATE,
     RustLanguage,
     Unsupported,
+    crate_path,
+    exception_type_name,
     flag_constant,
-    module_name,
     type_name,
 )
 from . import crefs
@@ -57,21 +59,22 @@ class RustGenerator(Generator[RustLanguage]):
         return RustDocParser(self.parse_cref, self.language).parse(documentation)
 
     def format_cref(self, target):
+        # A member of another service is named by its full path, as krpc::ArgumentError would
+        # name the client's own error
         if target.service == self._service:
             prefix = ""
         else:
-            prefix = module_name(target.service) + "::"
+            prefix = crate_path(target.service) + "::"
         name = self.language.parse_name
         service = type_name(target.service)
         if target.kind == crefs.SERVICE:
             return "`%s%s`" % (prefix, service)
         typ = type_name(target.type) if target.type else None
-        if target.kind in (
-            crefs.CLASS,
-            crefs.ENUMERATION,
-            crefs.STRUCT,
-            crefs.EXCEPTION,
-        ):
+        if target.kind == crefs.EXCEPTION:
+            if self.language.exception_alias(target.service, target.type, ""):
+                return "`%s::StreamError`" % CRATE
+            return "`%s%s`" % (prefix, exception_type_name(target.type))
+        if target.kind in (crefs.CLASS, crefs.ENUMERATION, crefs.STRUCT):
             return "`%s%s`" % (prefix, typ)
         if target.kind == crefs.PROCEDURE:
             return "`%s%s::%s`" % (prefix, service, name(target.member))
@@ -159,6 +162,16 @@ class RustGenerator(Generator[RustLanguage]):
             ],
             "classes": classes,
             "service_members": [m for m in members if m["owner"] is None],
+            "exceptions": [
+                {
+                    "name": exception_type_name(name),
+                    "remote_name": name,
+                    "doc": self._doc(exception),
+                    "deprecated": self._deprecated(exception),
+                }
+                for name, exception in context["exceptions"].items()
+                if exception["alias"] is None
+            ],
         }
         _check_unique(
             "%s module" % self._service,
@@ -166,7 +179,8 @@ class RustGenerator(Generator[RustLanguage]):
             + [x["name"] for x in result["enums"]]
             + [x["name"] for x in result["structs"]]
             + [x["name"] for x in classes]
-            + [x["name"] + "Bound" for x in classes if x["statics"]],
+            + [x["name"] + "Bound" for x in classes if x["statics"]]
+            + [x["name"] for x in result["exceptions"]],
         )
         return result
 

@@ -5,6 +5,8 @@
   `Option` for each argument with a default, such as `vessel.flight(None)`
 - Add streams, which a call adds with `stream()`, such as `mean_altitude_call().stream()`, and
   events
+- Give each exception a service lists a type in the service's module, matched with `Error::is`
+  and `Error::downcast`
 - Add an async API on tokio: `Connection::connect_async`, the `_call` form of each member, awaited
   for its value, and an `_async` form of each method of the client that blocks
 - Reach the members of a base class through `Deref`, and convert an object to its own class

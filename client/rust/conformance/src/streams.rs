@@ -186,19 +186,14 @@ impl Conv for EventKind {
         }
     }
 
+    // The codec table holds no events
     fn enc(_: &mut Vec<u8>, _: &Event) -> krpc::Result<()> {
-        Err(no_encoding())
+        unreachable!()
     }
 
     fn dec(_: Option<&Connection>, _: &[u8]) -> krpc::Result<Event> {
-        Err(no_encoding())
+        unreachable!()
     }
-}
-
-fn no_encoding() -> krpc::Error {
-    krpc::Error::Encoding(krpc::EncodingError {
-        message: "an event has no encoding".into(),
-    })
 }
 
 async fn add_stream(client: &Connection, c: &testee::Invoke) -> R<Arc<dyn StreamHandle>> {

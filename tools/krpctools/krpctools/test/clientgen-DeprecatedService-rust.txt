@@ -293,3 +293,38 @@ impl ServiceStruct {
         })
     }
 }
+
+
+/// An exception.
+#[deprecated(note = "Use TestService instead.")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ServiceError(krpc::ServerError);
+
+krpc::__private::inventory::submit! {
+    krpc::__private::RegisteredException("DeprecatedService", "ServiceException")
+}
+
+impl krpc::Exception for ServiceError {
+    const SERVICE: &'static str = "DeprecatedService";
+    const NAME: &'static str = "ServiceException";
+    fn from_server_error(error: krpc::ServerError) -> Self {
+        Self(error)
+    }
+    fn server_error(&self) -> &krpc::ServerError {
+        &self.0
+    }
+}
+
+impl ::std::fmt::Display for ServiceError {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        ::std::fmt::Display::fmt(&self.0, f)
+    }
+}
+
+impl ::std::error::Error for ServiceError {}
+
+impl ::std::convert::From<ServiceError> for krpc::Error {
+    fn from(e: ServiceError) -> Self {
+        krpc::Error::Server(e.0)
+    }
+}

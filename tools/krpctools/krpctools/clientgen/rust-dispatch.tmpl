@@ -54,6 +54,15 @@ pub async fn add_stream_{{ function }}(client: &::krpc::Connection, procedure: &
         _ => ::std::result::Result::Err(v::unsupported(format!("the testee cannot stream {{ service_name }}.{procedure}"))),
     }
 }
+/// The path of the exception type of the service an error is, if it is one
+pub fn exception_type_{{ function }}(error: &::krpc::Error) -> ::std::option::Option<&'static str> {
+{% for name in exceptions %}
+    if error.is::<{{ module }}::{{ name }}>() {
+        return ::std::option::Option::Some("{{ module }}::{{ name }}");
+    }
+{% endfor %}
+    ::std::option::Option::None
+}
 {% for cls in classes %}
 
 pub struct {{ cls.name }};

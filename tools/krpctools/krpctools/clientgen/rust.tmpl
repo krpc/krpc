@@ -315,3 +315,46 @@ impl {{ struct.name }} {
     }
 }
 {% endfor %}
+
+{% for e in exceptions %}
+
+{% if e.doc %}
+{{ lines(e.doc) -}}
+{% else %}
+/// An exception of the {{ service_name }} service.
+{% endif %}
+{% if e.deprecated %}
+{{ e.deprecated }}
+{% endif %}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct {{ e.name }}({{ rt }}::ServerError);
+
+{{ private }}inventory::submit! {
+    {{ private }}RegisteredException("{{ service_name }}", "{{ e.remote_name }}")
+}
+
+impl {{ rt }}::Exception for {{ e.name }} {
+    const SERVICE: &'static str = "{{ service_name }}";
+    const NAME: &'static str = "{{ e.remote_name }}";
+    fn from_server_error(error: {{ rt }}::ServerError) -> Self {
+        Self(error)
+    }
+    fn server_error(&self) -> &{{ rt }}::ServerError {
+        &self.0
+    }
+}
+
+impl ::std::fmt::Display for {{ e.name }} {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        ::std::fmt::Display::fmt(&self.0, f)
+    }
+}
+
+impl ::std::error::Error for {{ e.name }} {}
+
+impl ::std::convert::From<{{ e.name }}> for {{ rt }}::Error {
+    fn from(e: {{ e.name }}) -> Self {
+        {{ rt }}::Error::Server(e.0)
+    }
+}
+{% endfor %}

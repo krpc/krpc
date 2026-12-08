@@ -210,8 +210,10 @@ fn register(client: &Connection, id: u64, event: bool, check: Check) -> Arc<Stre
     let stream = StreamState::new(id, event, check);
     let mut state = client.state();
     match state.error.clone() {
+        // As end_calls ends the streams, a close discarding the unseen firings
         Some(error) => {
-            stream.end(error, false);
+            let close = error.is_closed();
+            stream.end(error, close);
         }
         None => {
             state.streams.insert(id, stream.clone());

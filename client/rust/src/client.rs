@@ -8,7 +8,7 @@ use std::time::Duration;
 use prost::Message;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt, BufReader};
 use tokio::runtime::Handle;
-use tokio::sync::{mpsc, oneshot, watch};
+use tokio::sync::{mpsc, oneshot};
 use tokio::task::JoinHandle;
 
 use crate::error::{
@@ -308,8 +308,6 @@ struct Inner {
     client_id: Vec<u8>,
     writes: mpsc::UnboundedSender<Write>,
     state: Mutex<State>,
-    // True once the reader has stopped
-    reader_done: watch::Receiver<bool>,
     reader: Mutex<Option<JoinHandle<()>>>,
     writer: Mutex<Option<JoinHandle<()>>>,
     // The runtime the connection's tasks run on, and the thread running it for a connection
@@ -324,7 +322,7 @@ struct Inner {
 impl Drop for Inner {
     fn drop(&mut self) {
         let state = self.state.get_mut().unwrap();
-        if !state.closed && state.error.is_none() {
+        if state.error.is_none() {
             let _ = self.writes.send(Write::Frame(frame(&disconnect_message(
                 schema::disconnect::Reason::Closed,
                 String::new(),
@@ -366,7 +364,13 @@ pub(crate) struct State {
     pub(crate) streams: HashMap<u64, Arc<StreamState>>,
     // The error that ended the connection, once it has ended
     pub(crate) error: Option<Error>,
-    closed: bool,
+}
+
+impl State {
+    /// Whether the client has closed the connection
+    fn closed(&self) -> bool {
+        self.error.as_ref().is_some_and(Error::is_closed)
+    }
 }
 
 /// A hook run by the reader with a call's result, before it reads the next message
@@ -516,7 +520,6 @@ impl Connection {
         };
 
         let (writes, queue) = mpsc::unbounded_channel();
-        let (done_tx, reader_done) = watch::channel(false);
         let inner = Arc::new(Inner {
             client_id,
             writes,
@@ -526,9 +529,7 @@ impl Connection {
                 abandoned: HashMap::new(),
                 streams: HashMap::new(),
                 error: None,
-                closed: false,
             }),
-            reader_done,
             reader: Mutex::new(None),
             writer: Mutex::new(None),
             runtime: Handle::current(),
@@ -540,7 +541,6 @@ impl Connection {
             Arc::downgrade(&inner),
             reader,
             options.stall_timeout,
-            done_tx,
         ));
         *inner.reader.lock().unwrap() = Some(task);
         Ok(Connection { inner })
@@ -598,6 +598,7 @@ impl Connection {
             client: self.clone(),
             id,
             response: rx,
+            answered: false,
         })
     }
 
@@ -670,15 +671,14 @@ impl Connection {
     async fn close_on_runtime(&self) -> Result<()> {
         let ended = {
             let mut state = self.state();
-            if state.closed {
+            if state.closed() {
                 return Ok(());
             }
-            state.closed = true;
-            let ended = state.error.is_some();
-            if !ended {
-                state.error = Some(ConnectionError::new("the connection is closed").into());
-            }
-            ended
+            // A call after the close fails as closed, also on a connection already lost
+            state
+                .error
+                .replace(ConnectionError::closed().into())
+                .is_some()
         };
         // The calls waiting for responses fail now, as the server may answer them before it
         // reads the disconnect
@@ -692,17 +692,14 @@ impl Connection {
         // The writer shuts its side down after the disconnect, and the server then closes. A
         // write that stays blocked, such as on a full send buffer, leaves the wait to time out.
         let _ = self.inner.writes.send(Write::Shutdown);
-        if !ended {
-            let mut done = self.inner.reader_done.clone();
-            let _ = tokio::time::timeout(CLOSE_WAIT, done.wait_for(|x| *x)).await;
-        }
-        let tasks = [
-            self.inner.reader.lock().unwrap().take(),
-            self.inner.writer.lock().unwrap().take(),
-        ];
-        for task in tasks.into_iter().flatten() {
-            task.abort();
-            let _ = task.await;
+        let reader = self.inner.reader.lock().unwrap().take();
+        let writer = self.inner.writer.lock().unwrap().take();
+        for (task, wait) in [(reader, !ended), (writer, false)] {
+            let Some(mut task) = task else { continue };
+            if !wait || tokio::time::timeout(CLOSE_WAIT, &mut task).await.is_err() {
+                task.abort();
+                let _ = task.await;
+            }
         }
         Ok(())
     }
@@ -727,6 +724,9 @@ pub(crate) struct Request {
     client: Connection,
     id: u64,
     response: oneshot::Receiver<Result<schema::Response>>,
+    // Whether the response has arrived, or the connection ended, either of which takes the
+    // request out of pending
+    answered: bool,
 }
 
 impl Request {
@@ -735,6 +735,7 @@ impl Request {
         // blocking_recv consumes the receiver, which Drop keeps the request from giving up
         let (_, closed) = oneshot::channel();
         let response = std::mem::replace(&mut self.response, closed).blocking_recv();
+        self.answered = true;
         self.result(response)
     }
 
@@ -767,14 +768,16 @@ impl Future for Request {
 
     fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
         let response = std::task::ready!(Pin::new(&mut self.response).poll(cx));
+        self.answered = true;
         Poll::Ready(self.result(response))
     }
 }
 
 impl Drop for Request {
     fn drop(&mut self) {
-        // A response that has arrived, or a connection that has ended, has already taken the
-        // request out of pending
+        if self.answered {
+            return;
+        }
         let mut state = self.client.state();
         if let Some(pending) = state.pending.remove(&self.id) {
             state.abandoned.insert(self.id, pending.on_result);
@@ -852,9 +855,9 @@ async fn read_message(
         if size > MAX_MESSAGE_SIZE {
             return Err(malformed("message size over 32 bits"));
         }
-        // The buffer grows as the data arrives, so a corrupt size allocates no more than the
-        // data sent
-        let mut data = Vec::new();
+        // The buffer grows past its first 64 KiB as the data arrives, so a corrupt size allocates
+        // no more than the data sent
+        let mut data = Vec::with_capacity(size.min(64 * 1024) as usize);
         (&mut *reader)
             .take(size)
             .read_to_end(&mut data)
@@ -942,12 +945,7 @@ async fn write_loop(
 }
 
 /// Reads messages until the connection ends, passing each response to its call
-async fn read_loop(
-    inner: Weak<Inner>,
-    mut reader: Reader,
-    stall_timeout: Option<Duration>,
-    done: watch::Sender<bool>,
-) {
+async fn read_loop(inner: Weak<Inner>, mut reader: Reader, stall_timeout: Option<Duration>) {
     let _stopped = RuntimeStopped(inner.clone());
     loop {
         let message = read_message(&mut reader, stall_timeout).await;
@@ -985,7 +983,6 @@ async fn read_loop(
             break;
         }
     }
-    let _ = done.send(true);
 }
 
 /// Fails the connection when the reader is dropped before it ends the connection, as when the
@@ -1027,7 +1024,7 @@ fn deliver(client: &Connection, response: schema::Response) -> std::result::Resu
             (Some(pending.tx), pending.on_result)
         } else if let Some(on_result) = state.abandoned.remove(&response.id) {
             (None, on_result)
-        } else if state.closed {
+        } else if state.closed() {
             // A response that arrives once the client has sent its disconnect reaches no call
             return Ok(());
         } else {

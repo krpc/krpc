@@ -251,9 +251,11 @@ rust_test(
     conformance_test(
         name = name,
         size = "medium",
+        conventions = "conformance/conventions.json",
         expected_failures = "conformance/expected-failures.txt",
         profiles = [
             "core",
+            "error-types",
             "defaults",
             "skipped-arguments",
             "streams",

@@ -42,7 +42,8 @@ from ..lang.language import VALUE_TYPE_NAMES
 from ..lang.rust import CRATE as RUST_CRATE
 from ..lang.rust import RustLanguage
 from ..lang.rust import crate_path as rust_crate_path
-from ..lang.rust import flag_constant as rust_flag_constant
+from ..lang.rust import enum_value_name as rust_enum_value_name
+from ..lang.rust import exception_type_name as rust_exception_type_name
 from ..lang.rust import type_name as rust_type_name
 from .cnano import CnanoGenerator
 from .generator import (
@@ -1182,6 +1183,10 @@ class RustDispatchGenerator(StubDispatchGenerator):
     def generate_context(self):
         context = super().generate_context()
         context["function"] = snake_case(self._service)
+        context["module"] = rust_crate_path(self._service)
+        context["exceptions"] = [
+            rust_exception_type_name(x) for x in context["exceptions"]
+        ]
         context["classes"] = [
             {"name": name, "class": self.class_type(self._service, name)}
             for name, _ in sorted(self._get_defs("classes"))
@@ -1202,10 +1207,7 @@ class RustDispatchGenerator(StubDispatchGenerator):
 
     def enum_constant(self, enum_name, value_name):
         enum = dict(self._get_defs("enumerations"))[enum_name]
-        if enum.get("flags", False):
-            value_name = rust_flag_constant(value_name)
-        else:
-            value_name = rust_type_name(value_name)
+        value_name = rust_enum_value_name(value_name, enum.get("flags", False))
         return "%s::%s" % (self.class_type(self._service, enum_name), value_name)
 
     def _kind(self, typ):

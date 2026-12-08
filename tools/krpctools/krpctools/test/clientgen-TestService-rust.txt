@@ -1193,9 +1193,9 @@ impl TestService {
         krpc::__private::call(::std::option::Option::Some(&self.connection), "TestService", "ThrowArgumentOutOfRangeException", |c, d| krpc::__private::codec::result(c, d, krpc::__private::codec::dec_sint32), [::std::option::Option::Some(krpc::__private::codec::arg(0, &foo, krpc::__private::codec::enc_sint32))])
     }
 
-    /// Throws a `CustomException`.
+    /// Throws a `CustomError`.
     ///
-    /// Links to each kind of member: `TestService`, `TestClass`, `TestEnum`, `TestStruct`, `krpc::InvalidOperationException`, `TestService::float_to_string`, `TestService::string_property`, `TestService::set_string_property_private_get`, `TestClass::float_to_string`, `TestClass::static_method`, `TestClass::int_property`, `TestClass::set_string_property_private_get`, `TestEnum::ValueA` and `TestStruct::int_field`.
+    /// Links to each kind of member: `TestService`, `TestClass`, `TestEnum`, `TestStruct`, `krpc::krpc::InvalidOperationError`, `TestService::float_to_string`, `TestService::string_property`, `TestService::set_string_property_private_get`, `TestClass::float_to_string`, `TestClass::static_method`, `TestClass::int_property`, `TestClass::set_string_property_private_get`, `TestEnum::ValueA` and `TestStruct::int_field`.
     pub fn throw_custom_exception(&self) -> krpc::Result<i32> {
         self.throw_custom_exception_call().wait()
     }
@@ -1205,7 +1205,7 @@ impl TestService {
         krpc::__private::call(::std::option::Option::Some(&self.connection), "TestService", "ThrowCustomException", |c, d| krpc::__private::codec::result(c, d, krpc::__private::codec::dec_sint32), [])
     }
 
-    /// Throws a `CustomException` after waiting the given number of updates.
+    /// Throws a `CustomError` after waiting the given number of updates.
     pub fn throw_custom_exception_after_yielding(&self, yields: i32) -> krpc::Result<i32> {
         self.throw_custom_exception_after_yielding_call(yields).wait()
     }
@@ -4181,5 +4181,106 @@ impl TestTree {
             value: krpc::__private::codec::field(connection, &items[0], krpc::__private::codec::dec_sint32)?,
             children: krpc::__private::codec::field(connection, &items[1], |c, d| krpc::__private::codec::dec_list(c, d, TestTree::__decode))?,
         })
+    }
+}
+
+
+/// An exception of the TestService service.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CustomError(krpc::ServerError);
+
+krpc::__private::inventory::submit! {
+    krpc::__private::RegisteredException("TestService", "CustomException")
+}
+
+impl krpc::Exception for CustomError {
+    const SERVICE: &'static str = "TestService";
+    const NAME: &'static str = "CustomException";
+    fn from_server_error(error: krpc::ServerError) -> Self {
+        Self(error)
+    }
+    fn server_error(&self) -> &krpc::ServerError {
+        &self.0
+    }
+}
+
+impl ::std::fmt::Display for CustomError {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        ::std::fmt::Display::fmt(&self.0, f)
+    }
+}
+
+impl ::std::error::Error for CustomError {}
+
+impl ::std::convert::From<CustomError> for krpc::Error {
+    fn from(e: CustomError) -> Self {
+        krpc::Error::Server(e.0)
+    }
+}
+
+/// Deprecated exception documentation string.
+#[deprecated(note = "Use CustomException instead.")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DeprecatedError(krpc::ServerError);
+
+krpc::__private::inventory::submit! {
+    krpc::__private::RegisteredException("TestService", "DeprecatedException")
+}
+
+impl krpc::Exception for DeprecatedError {
+    const SERVICE: &'static str = "TestService";
+    const NAME: &'static str = "DeprecatedException";
+    fn from_server_error(error: krpc::ServerError) -> Self {
+        Self(error)
+    }
+    fn server_error(&self) -> &krpc::ServerError {
+        &self.0
+    }
+}
+
+impl ::std::fmt::Display for DeprecatedError {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        ::std::fmt::Display::fmt(&self.0, f)
+    }
+}
+
+impl ::std::error::Error for DeprecatedError {}
+
+impl ::std::convert::From<DeprecatedError> for krpc::Error {
+    fn from(e: DeprecatedError) -> Self {
+        krpc::Error::Server(e.0)
+    }
+}
+
+/// An exception named RuntimeError.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct RuntimeError(krpc::ServerError);
+
+krpc::__private::inventory::submit! {
+    krpc::__private::RegisteredException("TestService", "RuntimeError")
+}
+
+impl krpc::Exception for RuntimeError {
+    const SERVICE: &'static str = "TestService";
+    const NAME: &'static str = "RuntimeError";
+    fn from_server_error(error: krpc::ServerError) -> Self {
+        Self(error)
+    }
+    fn server_error(&self) -> &krpc::ServerError {
+        &self.0
+    }
+}
+
+impl ::std::fmt::Display for RuntimeError {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        ::std::fmt::Display::fmt(&self.0, f)
+    }
+}
+
+impl ::std::error::Error for RuntimeError {}
+
+impl ::std::convert::From<RuntimeError> for krpc::Error {
+    fn from(e: RuntimeError) -> Self {
+        krpc::Error::Server(e.0)
     }
 }

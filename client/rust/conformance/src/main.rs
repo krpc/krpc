@@ -53,6 +53,7 @@ use values::*;
 
 const PROFILES: &[&str] = &[
     "core",
+    "error-types",
     "defaults",
     "skipped-arguments",
     "streams",
@@ -580,6 +581,38 @@ fn flags(
     Ok(d::TestFlags::result(&op(flag(a)?, flag(b)?)))
 }
 
+/// The types an error matches: the type its variant holds, and the exception type of a
+/// service. A remote error also matches Error::is_remote, which stands for the remote error
+/// type, as every error is a krpc::Error.
+fn native_types(error: &krpc::Error) -> Vec<String> {
+    let variant = match error {
+        krpc::Error::Connection(_) => Some("krpc::ConnectionError"),
+        krpc::Error::Server(_) => Some("krpc::ServerError"),
+        krpc::Error::Stream(_) => Some("krpc::StreamError"),
+        krpc::Error::Encoding(_) => Some("krpc::EncodingError"),
+        krpc::Error::Argument(_) => Some("krpc::ArgumentError"),
+        _ => None,
+    };
+    let exception = match error {
+        krpc::Error::Server(e) => match e.service.as_str() {
+            "KRPC" => krpc_dispatch::exception_type_krpc(error),
+            "TestService" => test_service_dispatch::exception_type_test_service(error),
+            "TestService2" => test_service2_dispatch::exception_type_test_service2(error),
+            "ConformanceService" => {
+                conformance_service_dispatch::exception_type_conformance_service(error)
+            }
+            _ => None,
+        },
+        _ => None,
+    };
+    let remote = error.is_remote().then_some("krpc::Error::is_remote");
+    [variant, exception, remote]
+        .into_iter()
+        .flatten()
+        .map(String::from)
+        .collect()
+}
+
 /// The reply's form of an error
 fn to_error(error: &TError) -> testee::Error {
     use testee::error::Kind;
@@ -599,6 +632,7 @@ fn to_error(error: &TError) -> testee::Error {
         }
         TError::Connection(error) => {
             e.message = error.to_string();
+            e.native_types = native_types(error);
             e.kind = match error {
                 krpc::Error::Stream(_) => Kind::Stream,
                 krpc::Error::Connection(c) => {

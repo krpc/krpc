@@ -39,6 +39,16 @@ _INTEGER_EXTREMES = {
 }
 
 
+def error_name(name: str) -> str:
+    """The name of an exception of a service as an error type, for a language whose error
+    types end in Error: a trailing Exception becomes Error, and another name gains it"""
+    if name.endswith("Exception"):
+        return name.removesuffix("Exception") + "Error"
+    if name.endswith("Error"):
+        return name
+    return name + "Error"
+
+
 def special_value_name(value, typ):
     """The symbolic name of value, if it is a special value of the value type typ,
     otherwise None."""

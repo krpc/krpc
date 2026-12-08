@@ -15,7 +15,13 @@ from krpc.types import (
 )
 from krpc.utils import snake_case, upper_snake_case, words
 
-from .language import VALUE_TYPE_NAMES, Language, float32_literal, string_literal
+from .language import (
+    VALUE_TYPE_NAMES,
+    Language,
+    error_name,
+    float32_literal,
+    string_literal,
+)
 
 # The name of the client's crate, as other crates use it
 CRATE = "krpc"
@@ -40,6 +46,12 @@ def type_name(name):
     return "_".join(
         "".join(word.capitalize() for word in words(part)) for part in name.split("_")
     )
+
+
+def exception_type_name(name):
+    """The name of the error type of an exception of a service, which ends in Error as a Rust
+    error type does"""
+    return type_name(error_name(name))
 
 
 def flag_constant(name):
@@ -186,6 +198,9 @@ class RustLanguage(Language):
 
     def parse_enum_value_name(self, name):
         return type_name(name)
+
+    def stream_error(self):
+        return self.runtime("StreamError")
 
     def runtime(self, name):
         """A name in the client's crate"""

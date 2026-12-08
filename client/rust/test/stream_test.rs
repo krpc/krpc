@@ -241,7 +241,7 @@ async fn closing_the_client_ends_the_iteration() {
     assert_eq!(next(&mut stream).await.unwrap().unwrap(), 1);
     client.close_async().await.unwrap();
     assert!(next(&mut stream).await.is_none());
-    assert!(stream.get_async().await.is_err());
+    assert!(stream.get_async().await.unwrap_err().is_closed());
 }
 
 #[test]
@@ -294,4 +294,14 @@ async fn two_borrows_are_held_at_once() {
     let a = stream.borrow_async().await.unwrap();
     let b = stream.borrow_async().await.unwrap();
     assert_eq!((*a, *b), (3, 3));
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_call_after_closing_a_lost_connection_is_closed() {
+    let (server, client) = Server::start().await;
+    drop(server);
+    let lost = uint64(&client).await.unwrap_err();
+    assert!(!lost.is_closed());
+    client.close_async().await.unwrap();
+    assert!(uint64(&client).await.unwrap_err().is_closed());
 }
