@@ -49,9 +49,26 @@ func procedureCall(service, procedure string, args []Argument) (*schema.Procedur
 }
 
 // Procedure is a call that a member of the KRPC service takes, such as
-// KRPC.Expression.Call.
+// KRPC.Expression.Call: a [Call], or a [CallTemplate].
 type Procedure interface {
 	procedureCall() (*schema.ProcedureCall, error)
+}
+
+// CallTemplate is the call template of a procedure: a call that names the procedure and
+// carries no arguments, for KRPC.Expression.CallWithArguments to supply each one. The
+// CallTemplate form of each member returns one, such as
+// spacecenter.FlightMeanAltitudeCallTemplate().
+type CallTemplate struct {
+	service, procedure string
+}
+
+// NewCallTemplate builds the call template of a procedure. The generated packages call it.
+func NewCallTemplate(service, procedure string) CallTemplate {
+	return CallTemplate{service: service, procedure: procedure}
+}
+
+func (t CallTemplate) procedureCall() (*schema.ProcedureCall, error) {
+	return &schema.ProcedureCall{Service: t.service, Procedure: t.procedure}, nil
 }
 
 // ProcedureCodec is the codec of a call a procedure takes. A call is never a result, so it

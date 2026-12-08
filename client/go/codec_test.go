@@ -79,13 +79,13 @@ func TestNullObject(t *testing.T) {
 
 func TestEnum(t *testing.T) {
 	type mode int32
-	if _, err := Enum[mode](0, 1, 2).Decode(nil, []byte{0x06}); err == nil {
+	if _, err := Enum[mode]("Test", "Mode", 0, 1, 2).Decode(nil, []byte{0x06}); err == nil {
 		t.Error("an undeclared value decoded")
 	}
-	if v, err := Flags[mode](7).Decode(nil, []byte{0x0a}); err != nil || v != 5 {
+	if v, err := Flags[mode]("Test", "Mode", 7).Decode(nil, []byte{0x0a}); err != nil || v != 5 {
 		t.Errorf("flags decoded %d, %v", v, err)
 	}
-	if _, err := Flags[mode](7).Decode(nil, []byte{0x10}); err == nil {
+	if _, err := Flags[mode]("Test", "Mode", 7).Decode(nil, []byte{0x10}); err == nil {
 		t.Error("a flag outside the mask decoded")
 	}
 }

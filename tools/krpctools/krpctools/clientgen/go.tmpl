@@ -38,6 +38,13 @@
 	return {{ rt }}InvokeVoid(ctx, {{ conn }}, "{{ service_name }}", "{{ m.procedure }}"{{ passed(m) }}
 {% endif %}
 {% endmacro %}
+{% macro template(m, ref) %}
+
+// {{ m.template }} is the call template of {{ ref }}, for a server side function.{{ m.deprecation }}
+func {{ m.template }}() {{ rt }}CallTemplate {
+	return {{ rt }}NewCallTemplate("{{ service_name }}", "{{ m.procedure }}")
+}
+{% endmacro %}
 {% macro call_body(m, conn) %}
 {{ arguments(m) -}}
 {% if m.return_type %}
@@ -86,11 +93,12 @@ func (s *Service) {{ m.name }}{{ signature(m) }} {
 }
 {% if m.streamable %}
 
-// {{ m.call }} is the call of [Service.{{ m.name }}], for a stream.
+// {{ m.call }} is the call of [Service.{{ m.name }}], for a stream.{{ m.deprecation }}
 func (s *Service) {{ m.call }}{{ call_signature(m) }} {
 {{ call_body(m, "s.conn") -}}
 }
 {% endif %}
+{{ template(m, "[Service." + m.name + "]") -}}
 {% endfor %}
 {% for cls in classes %}
 
@@ -110,11 +118,12 @@ func ({{ m.receiver }} {{ cls.name }}) {{ m.name }}{{ signature(m) }} {
 }
 {% if m.streamable %}
 
-// {{ m.call }} is the call of [{{ cls.name }}.{{ m.name }}], for a stream.
+// {{ m.call }} is the call of [{{ cls.name }}.{{ m.name }}], for a stream.{{ m.deprecation }}
 func ({{ m.receiver }} {{ cls.name }}) {{ m.call }}{{ call_signature(m) }} {
 {{ call_body(m, m.receiver + ".Connection()") -}}
 }
 {% endif %}
+{{ template(m, "[" + cls.name + "." + m.name + "]") -}}
 {% endfor %}
 {% endfor %}
 {% for m in static_members %}
@@ -127,11 +136,12 @@ func {{ m.owner }}{{ m.name }}{{ signature(m, True) }} {
 }
 {% if m.streamable %}
 
-// {{ m.owner }}{{ m.call }} is the call of [{{ m.owner }}{{ m.name }}], for a stream.
+// {{ m.owner }}{{ m.call }} is the call of [{{ m.owner }}{{ m.name }}], for a stream.{{ m.deprecation }}
 func {{ m.owner }}{{ m.call }}{{ call_signature(m, True) }} {
 {{ call_body(m, "conn") -}}
 }
 {% endif %}
+{{ template(m, "[" + m.owner + m.name + "]") -}}
 {% endfor %}
 {% for cls in bound_classes %}
 
@@ -155,7 +165,7 @@ func (b {{ cls.name }}Bound) {{ m.name }}{{ signature(m) }} {
 }
 {% if m.streamable %}
 
-// {{ m.call }} is the call of [{{ m.owner }}{{ m.name }}], for a stream.
+// {{ m.call }} is the call of [{{ m.owner }}{{ m.name }}], for a stream.{{ m.deprecation }}
 func (b {{ cls.name }}Bound) {{ m.call }}{{ call_signature(m) }} {
 	return {{ m.owner }}{{ m.call }}(b.conn{% for p in m.params %}, {{ p.name }}{% endfor %}{% if m.interface %}, opts...{% endif %})
 }

@@ -33,8 +33,17 @@ func (s *Service) Procedure(ctx context.Context) (string, error) {
 }
 
 // ProcedureCall is the call of [Service.Procedure], for a stream.
+//
+// Deprecated: Use TestService instead.
 func (s *Service) ProcedureCall() krpc.Call[string] {
 	return krpc.NewCall(s.conn, "DeprecatedService", "Procedure", krpc.String)
+}
+
+// ProcedureCallTemplate is the call template of [Service.Procedure], for a server side function.
+//
+// Deprecated: Use TestService instead.
+func ProcedureCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("DeprecatedService", "Procedure")
 }
 
 // A procedure returning a structure.
@@ -45,8 +54,17 @@ func (s *Service) StructProcedure(ctx context.Context) (ServiceStruct, error) {
 }
 
 // StructProcedureCall is the call of [Service.StructProcedure], for a stream.
+//
+// Deprecated: Use TestService instead.
 func (s *Service) StructProcedureCall() krpc.Call[ServiceStruct] {
 	return krpc.NewCall(s.conn, "DeprecatedService", "StructProcedure", ServiceStructCodec)
+}
+
+// StructProcedureCallTemplate is the call template of [Service.StructProcedure], for a server side function.
+//
+// Deprecated: Use TestService instead.
+func StructProcedureCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("DeprecatedService", "StructProcedure")
 }
 
 // A property.
@@ -57,8 +75,17 @@ func (s *Service) Property(ctx context.Context) (string, error) {
 }
 
 // PropertyCall is the call of [Service.Property], for a stream.
+//
+// Deprecated: Use TestService instead.
 func (s *Service) PropertyCall() krpc.Call[string] {
 	return krpc.NewCall(s.conn, "DeprecatedService", "get_Property", krpc.String)
+}
+
+// PropertyCallTemplate is the call template of [Service.Property], for a server side function.
+//
+// Deprecated: Use TestService instead.
+func PropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("DeprecatedService", "get_Property")
 }
 
 // A property.
@@ -71,10 +98,19 @@ func (s *Service) SetProperty(ctx context.Context, value string) error {
 }
 
 // SetPropertyCall is the call of [Service.SetProperty], for a stream.
+//
+// Deprecated: Use TestService instead.
 func (s *Service) SetPropertyCall(value string) krpc.Call[struct{}] {
 	return krpc.NewVoidCall(s.conn, "DeprecatedService", "set_Property",
 		krpc.Arg(0, krpc.String, value),
 	)
+}
+
+// SetPropertyCallTemplate is the call template of [Service.SetProperty], for a server side function.
+//
+// Deprecated: Use TestService instead.
+func SetPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("DeprecatedService", "set_Property")
 }
 
 // A class deprecated with a reason of its own.
@@ -101,10 +137,19 @@ func (x ServiceClass) Method(ctx context.Context) (string, error) {
 }
 
 // MethodCall is the call of [ServiceClass.Method], for a stream.
+//
+// Deprecated: Use TestService instead.
 func (x ServiceClass) MethodCall() krpc.Call[string] {
 	return krpc.NewCall(x.Connection(), "DeprecatedService", "ServiceClass_Method", krpc.String,
 		krpc.Arg(0, ServiceClassCodec, x),
 	)
+}
+
+// ServiceClassMethodCallTemplate is the call template of [ServiceClass.Method], for a server side function.
+//
+// Deprecated: Use TestService instead.
+func ServiceClassMethodCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("DeprecatedService", "ServiceClass_Method")
 }
 
 // A static method.
@@ -115,8 +160,17 @@ func ReasonedClassStaticMethod(ctx context.Context, conn *krpc.Connection) (stri
 }
 
 // ReasonedClassStaticMethodCall is the call of [ReasonedClassStaticMethod], for a stream.
+//
+// Deprecated: Use "TestService.TestClass" instead.
 func ReasonedClassStaticMethodCall(conn *krpc.Connection) krpc.Call[string] {
 	return krpc.NewCall(conn, "DeprecatedService", "ReasonedClass_static_StaticMethod", krpc.String)
+}
+
+// ReasonedClassStaticMethodCallTemplate is the call template of [ReasonedClassStaticMethod], for a server side function.
+//
+// Deprecated: Use "TestService.TestClass" instead.
+func ReasonedClassStaticMethodCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("DeprecatedService", "ReasonedClass_static_StaticMethod")
 }
 
 // A static method.
@@ -127,8 +181,17 @@ func ServiceClassStaticMethod(ctx context.Context, conn *krpc.Connection) (strin
 }
 
 // ServiceClassStaticMethodCall is the call of [ServiceClassStaticMethod], for a stream.
+//
+// Deprecated: Use TestService instead.
 func ServiceClassStaticMethodCall(conn *krpc.Connection) krpc.Call[string] {
 	return krpc.NewCall(conn, "DeprecatedService", "ServiceClass_static_StaticMethod", krpc.String)
+}
+
+// ServiceClassStaticMethodCallTemplate is the call template of [ServiceClassStaticMethod], for a server side function.
+//
+// Deprecated: Use TestService instead.
+func ServiceClassStaticMethodCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("DeprecatedService", "ServiceClass_static_StaticMethod")
 }
 
 // ReasonedClassBound is the ReasonedClass class bound to a connection, whose methods are its
@@ -150,6 +213,8 @@ func (b ReasonedClassBound) StaticMethod(ctx context.Context) (string, error) {
 }
 
 // StaticMethodCall is the call of [ReasonedClassStaticMethod], for a stream.
+//
+// Deprecated: Use "TestService.TestClass" instead.
 func (b ReasonedClassBound) StaticMethodCall() krpc.Call[string] {
 	return ReasonedClassStaticMethodCall(b.conn)
 }
@@ -173,6 +238,8 @@ func (b ServiceClassBound) StaticMethod(ctx context.Context) (string, error) {
 }
 
 // StaticMethodCall is the call of [ServiceClassStaticMethod], for a stream.
+//
+// Deprecated: Use TestService instead.
 func (b ServiceClassBound) StaticMethodCall() krpc.Call[string] {
 	return ServiceClassStaticMethodCall(b.conn)
 }
@@ -243,10 +310,10 @@ var ReasonedClassCodec = krpc.Class("DeprecatedService", "ReasonedClass", 197364
 var ServiceClassCodec = krpc.Class("DeprecatedService", "ServiceClass", 1973646969, 2466249606, nil, func(o krpc.Object) ServiceClass { return ServiceClass{Object: o} })
 
 // ServiceEnumCodec is the codec of [ServiceEnum].
-var ServiceEnumCodec = krpc.Enum[ServiceEnum](0)
+var ServiceEnumCodec = krpc.Enum[ServiceEnum]("DeprecatedService", "ServiceEnum", 0)
 
 // ServiceStructCodec is the codec of [ServiceStruct].
-var ServiceStructCodec = krpc.Struct[ServiceStruct]()
+var ServiceStructCodec = krpc.Struct[ServiceStruct]("DeprecatedService", "ServiceStruct")
 
 // The fields of each structure's codec, set once every codec exists, as a structure can hold
 // itself through a list

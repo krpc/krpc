@@ -76,11 +76,11 @@ func As[T RemoteObject](obj RemoteObject) (T, bool) {
 		return zero, false
 	}
 	o := obj.object()
-	x, ok := classTypes.Load(reflect.TypeFor[T]())
+	x, ok := registry.Load(reflect.TypeFor[T]())
 	if !ok || o.IsNull() {
 		return zero, false
 	}
-	target := x.(*class)
+	target := x.(registeredType).class
 	if !o.class.derives(target) {
 		return zero, false
 	}
@@ -141,8 +141,8 @@ func (c *class) ownClass(serviceID, classID uint32) (*class, error) {
 // The ids of a class in the Object message
 type classIDs struct{ service, class uint32 }
 
-// The classes of the generated packages, by their ids and by their Go types
-var classes, classTypes sync.Map
+// The classes of the generated packages, by their ids
+var classes sync.Map
 
 // ClassCodec is the codec of a class, which the codec of a class derived from it names as its
 // base.

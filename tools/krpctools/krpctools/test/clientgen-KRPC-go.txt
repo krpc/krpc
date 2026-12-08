@@ -32,6 +32,11 @@ func (s *Service) GetClientIDCall() Call[[]byte] {
 	return NewCall(s.conn, "KRPC", "GetClientID", Bytes)
 }
 
+// GetClientIDCallTemplate is the call template of [Service.GetClientID], for a server side function.
+func GetClientIDCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "GetClientID")
+}
+
 // Returns the name of the current client. This is an empty string if the client has no name.
 func (s *Service) GetClientName(ctx context.Context) (string, error) {
 	return Invoke(ctx, s.conn, "KRPC", "GetClientName", String)
@@ -42,6 +47,11 @@ func (s *Service) GetClientNameCall() Call[string] {
 	return NewCall(s.conn, "KRPC", "GetClientName", String)
 }
 
+// GetClientNameCallTemplate is the call template of [Service.GetClientName], for a server side function.
+func GetClientNameCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "GetClientName")
+}
+
 // Returns the status of the server, with its version, settings and performance statistics.
 func (s *Service) GetStatus(ctx context.Context) (ServerStatus, error) {
 	return Invoke(ctx, s.conn, "KRPC", "GetStatus", ServerStatusCodec)
@@ -50,6 +60,11 @@ func (s *Service) GetStatus(ctx context.Context) (ServerStatus, error) {
 // GetStatusCall is the call of [Service.GetStatus], for a stream.
 func (s *Service) GetStatusCall() Call[ServerStatus] {
 	return NewCall(s.conn, "KRPC", "GetStatus", ServerStatusCodec)
+}
+
+// GetStatusCallTemplate is the call template of [Service.GetStatus], for a server side function.
+func GetStatusCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "GetStatus")
 }
 
 // Hold the game on its current physics tick until [Service.ReleaseTick] is called or the
@@ -73,6 +88,11 @@ func (s *Service) HoldTickCall() Call[struct{}] {
 	return NewVoidCall(s.conn, "KRPC", "HoldTick")
 }
 
+// HoldTickCallTemplate is the call template of [Service.HoldTick], for a server side function.
+func HoldTickCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "HoldTick")
+}
+
 // Let the game move on from the tick being held and hold the one after it, so that a program
 // acts on consecutive physics ticks. Holds the soonest tick it can if no tick is currently
 // being held.
@@ -93,6 +113,11 @@ func (s *Service) NextTickCall() Call[struct{}] {
 	return NewVoidCall(s.conn, "KRPC", "NextTick")
 }
 
+// NextTickCallTemplate is the call template of [Service.NextTick], for a server side function.
+func NextTickCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "NextTick")
+}
+
 // Let the game move on from the tick that [Service.HoldTick] held it on. Does nothing when
 // no tick is held, which is the case once a hold has timed out.
 func (s *Service) ReleaseTick(ctx context.Context) error {
@@ -104,6 +129,11 @@ func (s *Service) ReleaseTickCall() Call[struct{}] {
 	return NewVoidCall(s.conn, "KRPC", "ReleaseTick")
 }
 
+// ReleaseTickCallTemplate is the call template of [Service.ReleaseTick], for a server side function.
+func ReleaseTickCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "ReleaseTick")
+}
+
 // The clients that are currently connected to the server.
 func (s *Service) Clients(ctx context.Context) ([]ClientInfo, error) {
 	return Invoke(ctx, s.conn, "KRPC", "get_Clients", codecListKRPCClientInfo)
@@ -112,6 +142,11 @@ func (s *Service) Clients(ctx context.Context) ([]ClientInfo, error) {
 // ClientsCall is the call of [Service.Clients], for a stream.
 func (s *Service) ClientsCall() Call[[]ClientInfo] {
 	return NewCall(s.conn, "KRPC", "get_Clients", codecListKRPCClientInfo)
+}
+
+// ClientsCallTemplate is the call template of [Service.Clients], for a server side function.
+func ClientsCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "get_Clients")
 }
 
 // The current game scene. Setting this switches the game to the given scene, or opens/closes
@@ -131,6 +166,11 @@ func (s *Service) GameSceneCall() Call[GameScene] {
 	return NewCall(s.conn, "KRPC", "get_GameScene", GameSceneCodec)
 }
 
+// GameSceneCallTemplate is the call template of [Service.GameScene], for a server side function.
+func GameSceneCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "get_GameScene")
+}
+
 // The number of game states that have finished loading.
 //
 // Increases once a game load, quickload, revert or scene change has finished.
@@ -143,6 +183,11 @@ func (s *Service) GameStateLoadsCall() Call[uint32] {
 	return NewCall(s.conn, "KRPC", "get_GameStateLoads", Uint32)
 }
 
+// GameStateLoadsCallTemplate is the call template of [Service.GameStateLoads], for a server side function.
+func GameStateLoadsCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "get_GameStateLoads")
+}
+
 // Whether the game is paused.
 func (s *Service) Paused(ctx context.Context) (bool, error) {
 	return Invoke(ctx, s.conn, "KRPC", "get_Paused", Bool)
@@ -151,6 +196,11 @@ func (s *Service) Paused(ctx context.Context) (bool, error) {
 // PausedCall is the call of [Service.Paused], for a stream.
 func (s *Service) PausedCall() Call[bool] {
 	return NewCall(s.conn, "KRPC", "get_Paused", Bool)
+}
+
+// PausedCallTemplate is the call template of [Service.Paused], for a server side function.
+func PausedCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "get_Paused")
 }
 
 // The services the server provides, with their procedures, properties, classes,
@@ -162,6 +212,11 @@ func (s *Service) Services(ctx context.Context) ([]ServiceInfo, error) {
 // ServicesCall is the call of [Service.Services], for a stream.
 func (s *Service) ServicesCall() Call[[]ServiceInfo] {
 	return NewCall(s.conn, "KRPC", "get_Services", codecListKRPCServiceInfo)
+}
+
+// ServicesCallTemplate is the call template of [Service.Services], for a server side function.
+func ServicesCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "get_Services")
 }
 
 // The current game scene. Setting this switches the game to the given scene, or opens/closes
@@ -185,6 +240,11 @@ func (s *Service) SetGameSceneCall(value GameScene) Call[struct{}] {
 	)
 }
 
+// SetGameSceneCallTemplate is the call template of [Service.SetGameScene], for a server side function.
+func SetGameSceneCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "set_GameScene")
+}
+
 // Whether the game is paused.
 func (s *Service) SetPaused(ctx context.Context, value bool) error {
 	return InvokeVoid(ctx, s.conn, "KRPC", "set_Paused",
@@ -197,6 +257,11 @@ func (s *Service) SetPausedCall(value bool) Call[struct{}] {
 	return NewVoidCall(s.conn, "KRPC", "set_Paused",
 		Arg(0, Bool, value),
 	)
+}
+
+// SetPausedCallTemplate is the call template of [Service.SetPaused], for a server side function.
+func SetPausedCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "set_Paused")
 }
 
 // A server side expression.
@@ -223,6 +288,11 @@ func (x Expression) HasReturnTypeCall() Call[bool] {
 	)
 }
 
+// ExpressionHasReturnTypeCallTemplate is the call template of [Expression.HasReturnType], for a server side function.
+func ExpressionHasReturnTypeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_get_HasReturnType")
+}
+
 // The types of the function's parameters.
 //
 // Empty for a function that is not created with [ExpressionLambda].
@@ -237,6 +307,11 @@ func (x Expression) ParameterTypesCall() Call[[]Type] {
 	return NewCall(x.Connection(), "KRPC", "Expression_get_ParameterTypes", codecListKRPCType,
 		Arg(0, ExpressionCodec, x),
 	)
+}
+
+// ExpressionParameterTypesCallTemplate is the call template of [Expression.ParameterTypes], for a server side function.
+func ExpressionParameterTypesCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_get_ParameterTypes")
 }
 
 // The type of the value the expression evaluates to. Throws an exception if the value cannot
@@ -258,6 +333,11 @@ func (x Expression) ReturnTypeCall() Call[Type] {
 	)
 }
 
+// ExpressionReturnTypeCallTemplate is the call template of [Expression.ReturnType], for a server side function.
+func ExpressionReturnTypeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_get_ReturnType")
+}
+
 // The type of a value a procedure takes or returns.
 type Type struct {
 	Object
@@ -277,6 +357,11 @@ func (x Type) CodeCall() Call[TypeCode] {
 	)
 }
 
+// TypeCodeCallTemplate is the call template of [Type.Code], for a server side function.
+func TypeCodeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_get_Code")
+}
+
 // The name of a class, enumeration or structure type, or an empty string.
 func (x Type) Name(ctx context.Context) (string, error) {
 	return Invoke(ctx, x.Connection(), "KRPC", "Type_get_Name", String,
@@ -289,6 +374,11 @@ func (x Type) NameCall() Call[string] {
 	return NewCall(x.Connection(), "KRPC", "Type_get_Name", String,
 		Arg(0, TypeCodec, x),
 	)
+}
+
+// TypeNameCallTemplate is the call template of [Type.Name], for a server side function.
+func TypeNameCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_get_Name")
 }
 
 // Whether a value of the type may be null.
@@ -308,6 +398,11 @@ func (x Type) NullableCall() Call[bool] {
 	)
 }
 
+// TypeNullableCallTemplate is the call template of [Type.Nullable], for a server side function.
+func TypeNullableCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_get_Nullable")
+}
+
 // The service a class, enumeration or structure type is defined in, or an empty string.
 func (x Type) Service(ctx context.Context) (string, error) {
 	return Invoke(ctx, x.Connection(), "KRPC", "Type_get_Service", String,
@@ -320,6 +415,11 @@ func (x Type) ServiceCall() Call[string] {
 	return NewCall(x.Connection(), "KRPC", "Type_get_Service", String,
 		Arg(0, TypeCodec, x),
 	)
+}
+
+// TypeServiceCallTemplate is the call template of [Type.Service], for a server side function.
+func TypeServiceCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_get_Service")
 }
 
 // The types of the elements of a tuple, list, set or dictionary type.
@@ -339,6 +439,11 @@ func (x Type) TypesCall() Call[[]Type] {
 	)
 }
 
+// TypeTypesCallTemplate is the call template of [Type.Types], for a server side function.
+func TypeTypesCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_get_Types")
+}
+
 // Numerical addition.
 func ExpressionAdd(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Add", ExpressionCodec,
@@ -353,6 +458,11 @@ func ExpressionAddCall(conn *Connection, arg0 Expression, arg1 Expression) Call[
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
+}
+
+// ExpressionAddCallTemplate is the call template of [ExpressionAdd], for a server side function.
+func ExpressionAddCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Add")
 }
 
 // The result of applying an accumulator function over a collection.
@@ -371,6 +481,11 @@ func ExpressionAggregateCall(conn *Connection, arg Expression, func_ Expression)
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, func_),
 	)
+}
+
+// ExpressionAggregateCallTemplate is the call template of [ExpressionAggregate], for a server side function.
+func ExpressionAggregateCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Aggregate")
 }
 
 // The result of applying an accumulator function over a collection, starting from a seed.
@@ -393,6 +508,11 @@ func ExpressionAggregateWithSeedCall(conn *Connection, arg Expression, seed Expr
 	)
 }
 
+// ExpressionAggregateWithSeedCallTemplate is the call template of [ExpressionAggregateWithSeed], for a server side function.
+func ExpressionAggregateWithSeedCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_AggregateWithSeed")
+}
+
 // Whether a predicate function returns true for every value of a collection.
 func ExpressionAll(ctx context.Context, conn *Connection, arg Expression, predicate Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_All", ExpressionCodec,
@@ -407,6 +527,11 @@ func ExpressionAllCall(conn *Connection, arg Expression, predicate Expression) C
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, predicate),
 	)
+}
+
+// ExpressionAllCallTemplate is the call template of [ExpressionAll], for a server side function.
+func ExpressionAllCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_All")
 }
 
 // Logical or bitwise and, which evaluates both operands.
@@ -427,6 +552,11 @@ func ExpressionAndCall(conn *Connection, arg0 Expression, arg1 Expression) Call[
 	)
 }
 
+// ExpressionAndCallTemplate is the call template of [ExpressionAnd], for a server side function.
+func ExpressionAndCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_And")
+}
+
 // Whether a predicate function returns true for any value of a collection.
 func ExpressionAny(ctx context.Context, conn *Connection, arg Expression, predicate Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Any", ExpressionCodec,
@@ -441,6 +571,11 @@ func ExpressionAnyCall(conn *Connection, arg Expression, predicate Expression) C
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, predicate),
 	)
+}
+
+// ExpressionAnyCallTemplate is the call template of [ExpressionAny], for a server side function.
+func ExpressionAnyCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Any")
 }
 
 // A statement adding a value to a list or a set.
@@ -459,6 +594,11 @@ func ExpressionAppendCall(conn *Connection, collection Expression, value Express
 		Arg(0, ExpressionCodec, collection),
 		Arg(1, ExpressionCodec, value),
 	)
+}
+
+// ExpressionAppendCallTemplate is the call template of [ExpressionAppend], for a server side function.
+func ExpressionAppendCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Append")
 }
 
 // An assignment to a local variable, state variable or function parameter.
@@ -480,6 +620,11 @@ func ExpressionAssignCall(conn *Connection, variable Expression, value Expressio
 	)
 }
 
+// ExpressionAssignCallTemplate is the call template of [ExpressionAssign], for a server side function.
+func ExpressionAssignCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Assign")
+}
+
 // The average of the values of a collection.
 //
 // Throws an exception if the collection is empty and its values are not nullable.
@@ -496,6 +641,11 @@ func ExpressionAverageCall(conn *Connection, arg Expression) Call[Expression] {
 	)
 }
 
+// ExpressionAverageCallTemplate is the call template of [ExpressionAverage], for a server side function.
+func ExpressionAverageCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Average")
+}
+
 // A block of statements, whose value is that of its last statement.
 func ExpressionBlock(ctx context.Context, conn *Connection, statements []Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Block", ExpressionCodec,
@@ -508,6 +658,11 @@ func ExpressionBlockCall(conn *Connection, statements []Expression) Call[Express
 	return NewCall(conn, "KRPC", "Expression_static_Block", ExpressionCodec,
 		Arg(0, codecListKRPCExpression, statements),
 	)
+}
+
+// ExpressionBlockCallTemplate is the call template of [ExpressionBlock], for a server side function.
+func ExpressionBlockCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Block")
 }
 
 // A block of statements with local variables.
@@ -529,6 +684,11 @@ func ExpressionBlockWithVariablesCall(conn *Connection, variables []Expression, 
 	)
 }
 
+// ExpressionBlockWithVariablesCallTemplate is the call template of [ExpressionBlockWithVariables], for a server side function.
+func ExpressionBlockWithVariablesCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_BlockWithVariables")
+}
+
 // A break statement, which ends the enclosing loop or [ExpressionSwitch].
 func ExpressionBreak(ctx context.Context, conn *Connection) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Break", ExpressionCodec)
@@ -537,6 +697,11 @@ func ExpressionBreak(ctx context.Context, conn *Connection) (Expression, error) 
 // ExpressionBreakCall is the call of [ExpressionBreak], for a stream.
 func ExpressionBreakCall(conn *Connection) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_Break", ExpressionCodec)
+}
+
+// ExpressionBreakCallTemplate is the call template of [ExpressionBreak], for a server side function.
+func ExpressionBreakCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Break")
 }
 
 // A dictionary built from a collection, with a key and a value computed from each element.
@@ -559,6 +724,11 @@ func ExpressionBuildDictionaryCall(conn *Connection, arg Expression, keyFunc Exp
 	)
 }
 
+// ExpressionBuildDictionaryCallTemplate is the call template of [ExpressionBuildDictionary], for a server side function.
+func ExpressionBuildDictionaryCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_BuildDictionary")
+}
+
 // An RPC call.
 //
 // The instance the call is made on, and the values of its arguments, are fixed when the
@@ -576,6 +746,11 @@ func ExpressionCallCall(conn *Connection, call Procedure) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_Call", ExpressionCodec,
 		Arg(0, ProcedureCodec, call),
 	)
+}
+
+// ExpressionCallCallTemplate is the call template of [ExpressionCall], for a server side function.
+func ExpressionCallCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Call")
 }
 
 // An RPC call, with its arguments computed by expressions.
@@ -599,6 +774,11 @@ func ExpressionCallWithArgumentsCall(conn *Connection, call Procedure, args_ map
 	)
 }
 
+// ExpressionCallWithArgumentsCallTemplate is the call template of [ExpressionCallWithArguments], for a server side function.
+func ExpressionCallWithArgumentsCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_CallWithArguments")
+}
+
 // A value cast to the given type.
 //
 // A tuple or collection is cast element by element, and each object in it to its own class
@@ -620,6 +800,11 @@ func ExpressionCastCall(conn *Connection, arg Expression, type_ Type) Call[Expre
 	)
 }
 
+// ExpressionCastCallTemplate is the call template of [ExpressionCast], for a server side function.
+func ExpressionCastCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Cast")
+}
+
 // A statement removing every value from a list or a set, or every entry from a dictionary.
 func ExpressionClear(ctx context.Context, conn *Connection, collection Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Clear", ExpressionCodec,
@@ -632,6 +817,11 @@ func ExpressionClearCall(conn *Connection, collection Expression) Call[Expressio
 	return NewCall(conn, "KRPC", "Expression_static_Clear", ExpressionCodec,
 		Arg(0, ExpressionCodec, collection),
 	)
+}
+
+// ExpressionClearCallTemplate is the call template of [ExpressionClear], for a server side function.
+func ExpressionClearCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Clear")
 }
 
 // The values of one collection followed by those of another.
@@ -650,6 +840,11 @@ func ExpressionConcatCall(conn *Connection, arg1 Expression, arg2 Expression) Ca
 		Arg(0, ExpressionCodec, arg1),
 		Arg(1, ExpressionCodec, arg2),
 	)
+}
+
+// ExpressionConcatCallTemplate is the call template of [ExpressionConcat], for a server side function.
+func ExpressionConcatCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Concat")
 }
 
 // The second argument if the condition is true, and the third argument otherwise.
@@ -672,6 +867,11 @@ func ExpressionConditionalCall(conn *Connection, condition Expression, ifTrue Ex
 	)
 }
 
+// ExpressionConditionalCallTemplate is the call template of [ExpressionConditional], for a server side function.
+func ExpressionConditionalCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Conditional")
+}
+
 // Logical and, which evaluates the second operand only when the first is true.
 func ExpressionConditionalAnd(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConditionalAnd", ExpressionCodec,
@@ -686,6 +886,11 @@ func ExpressionConditionalAndCall(conn *Connection, arg0 Expression, arg1 Expres
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
+}
+
+// ExpressionConditionalAndCallTemplate is the call template of [ExpressionConditionalAnd], for a server side function.
+func ExpressionConditionalAndCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConditionalAnd")
 }
 
 // Logical or, which evaluates the second operand only when the first is false.
@@ -704,6 +909,11 @@ func ExpressionConditionalOrCall(conn *Connection, arg0 Expression, arg1 Express
 	)
 }
 
+// ExpressionConditionalOrCallTemplate is the call template of [ExpressionConditionalOr], for a server side function.
+func ExpressionConditionalOrCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConditionalOr")
+}
+
 // A constant value of boolean type.
 func ExpressionConstantBool(ctx context.Context, conn *Connection, value bool) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantBool", ExpressionCodec,
@@ -716,6 +926,11 @@ func ExpressionConstantBoolCall(conn *Connection, value bool) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_ConstantBool", ExpressionCodec,
 		Arg(0, Bool, value),
 	)
+}
+
+// ExpressionConstantBoolCallTemplate is the call template of [ExpressionConstantBool], for a server side function.
+func ExpressionConstantBoolCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantBool")
 }
 
 // A constant value of bytes type.
@@ -732,6 +947,11 @@ func ExpressionConstantBytesCall(conn *Connection, value []byte) Call[Expression
 	)
 }
 
+// ExpressionConstantBytesCallTemplate is the call template of [ExpressionConstantBytes], for a server side function.
+func ExpressionConstantBytesCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantBytes")
+}
+
 // A constant value of double precision floating point type.
 func ExpressionConstantDouble(ctx context.Context, conn *Connection, value float64) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantDouble", ExpressionCodec,
@@ -744,6 +964,11 @@ func ExpressionConstantDoubleCall(conn *Connection, value float64) Call[Expressi
 	return NewCall(conn, "KRPC", "Expression_static_ConstantDouble", ExpressionCodec,
 		Arg(0, Double, value),
 	)
+}
+
+// ExpressionConstantDoubleCallTemplate is the call template of [ExpressionConstantDouble], for a server side function.
+func ExpressionConstantDoubleCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantDouble")
 }
 
 // A constant value of an enumeration a service defines.
@@ -764,6 +989,11 @@ func ExpressionConstantEnumCall(conn *Connection, service string, name string, v
 	)
 }
 
+// ExpressionConstantEnumCallTemplate is the call template of [ExpressionConstantEnum], for a server side function.
+func ExpressionConstantEnumCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantEnum")
+}
+
 // A constant value of an enumeration a service defines, named by ids.
 func ExpressionConstantEnumById(ctx context.Context, conn *Connection, serviceId uint32, enumerationId uint32, value int32) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantEnumById", ExpressionCodec,
@@ -782,6 +1012,11 @@ func ExpressionConstantEnumByIdCall(conn *Connection, serviceId uint32, enumerat
 	)
 }
 
+// ExpressionConstantEnumByIdCallTemplate is the call template of [ExpressionConstantEnumById], for a server side function.
+func ExpressionConstantEnumByIdCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantEnumById")
+}
+
 // A constant value of single precision floating point type.
 func ExpressionConstantFloat(ctx context.Context, conn *Connection, value float32) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantFloat", ExpressionCodec,
@@ -794,6 +1029,11 @@ func ExpressionConstantFloatCall(conn *Connection, value float32) Call[Expressio
 	return NewCall(conn, "KRPC", "Expression_static_ConstantFloat", ExpressionCodec,
 		Arg(0, Float, value),
 	)
+}
+
+// ExpressionConstantFloatCallTemplate is the call template of [ExpressionConstantFloat], for a server side function.
+func ExpressionConstantFloatCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantFloat")
 }
 
 // A constant value of integer type.
@@ -810,6 +1050,11 @@ func ExpressionConstantIntCall(conn *Connection, value int32) Call[Expression] {
 	)
 }
 
+// ExpressionConstantIntCallTemplate is the call template of [ExpressionConstantInt], for a server side function.
+func ExpressionConstantIntCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantInt")
+}
+
 // A constant value of long integer type.
 func ExpressionConstantLong(ctx context.Context, conn *Connection, value int64) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantLong", ExpressionCodec,
@@ -822,6 +1067,11 @@ func ExpressionConstantLongCall(conn *Connection, value int64) Call[Expression] 
 	return NewCall(conn, "KRPC", "Expression_static_ConstantLong", ExpressionCodec,
 		Arg(0, Sint64, value),
 	)
+}
+
+// ExpressionConstantLongCallTemplate is the call template of [ExpressionConstantLong], for a server side function.
+func ExpressionConstantLongCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantLong")
 }
 
 // A null constant of the given type.
@@ -840,6 +1090,11 @@ func ExpressionConstantNullCall(conn *Connection, type_ Type) Call[Expression] {
 	)
 }
 
+// ExpressionConstantNullCallTemplate is the call template of [ExpressionConstantNull], for a server side function.
+func ExpressionConstantNullCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantNull")
+}
+
 // A constant object, an instance of a class a service defines.
 //
 // The object is given by its object identifier.
@@ -856,6 +1111,11 @@ func ExpressionConstantObjectCall(conn *Connection, value uint64) Call[Expressio
 	)
 }
 
+// ExpressionConstantObjectCallTemplate is the call template of [ExpressionConstantObject], for a server side function.
+func ExpressionConstantObjectCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantObject")
+}
+
 // A constant value of string type.
 func ExpressionConstantString(ctx context.Context, conn *Connection, value string) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantString", ExpressionCodec,
@@ -868,6 +1128,11 @@ func ExpressionConstantStringCall(conn *Connection, value string) Call[Expressio
 	return NewCall(conn, "KRPC", "Expression_static_ConstantString", ExpressionCodec,
 		Arg(0, String, value),
 	)
+}
+
+// ExpressionConstantStringCallTemplate is the call template of [ExpressionConstantString], for a server side function.
+func ExpressionConstantStringCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantString")
 }
 
 // A constant value of unsigned integer type.
@@ -884,6 +1149,11 @@ func ExpressionConstantUIntCall(conn *Connection, value uint32) Call[Expression]
 	)
 }
 
+// ExpressionConstantUIntCallTemplate is the call template of [ExpressionConstantUInt], for a server side function.
+func ExpressionConstantUIntCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantUInt")
+}
+
 // A constant value of unsigned long integer type.
 func ExpressionConstantULong(ctx context.Context, conn *Connection, value uint64) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantULong", ExpressionCodec,
@@ -896,6 +1166,11 @@ func ExpressionConstantULongCall(conn *Connection, value uint64) Call[Expression
 	return NewCall(conn, "KRPC", "Expression_static_ConstantULong", ExpressionCodec,
 		Arg(0, Uint64, value),
 	)
+}
+
+// ExpressionConstantULongCallTemplate is the call template of [ExpressionConstantULong], for a server side function.
+func ExpressionConstantULongCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConstantULong")
 }
 
 // Whether a collection contains a value.
@@ -914,6 +1189,11 @@ func ExpressionContainsCall(conn *Connection, arg Expression, value Expression) 
 	)
 }
 
+// ExpressionContainsCallTemplate is the call template of [ExpressionContains], for a server side function.
+func ExpressionContainsCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Contains")
+}
+
 // Whether a dictionary contains a key.
 func ExpressionContainsKey(ctx context.Context, conn *Connection, dictionary Expression, key Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ContainsKey", ExpressionCodec,
@@ -930,6 +1210,11 @@ func ExpressionContainsKeyCall(conn *Connection, dictionary Expression, key Expr
 	)
 }
 
+// ExpressionContainsKeyCallTemplate is the call template of [ExpressionContainsKey], for a server side function.
+func ExpressionContainsKeyCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ContainsKey")
+}
+
 // A continue statement, which skips to the next iteration of the enclosing loop.
 func ExpressionContinue(ctx context.Context, conn *Connection) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Continue", ExpressionCodec)
@@ -938,6 +1223,11 @@ func ExpressionContinue(ctx context.Context, conn *Connection) (Expression, erro
 // ExpressionContinueCall is the call of [ExpressionContinue], for a stream.
 func ExpressionContinueCall(conn *Connection) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_Continue", ExpressionCodec)
+}
+
+// ExpressionContinueCallTemplate is the call template of [ExpressionContinue], for a server side function.
+func ExpressionContinueCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Continue")
 }
 
 // The string representation of a value.
@@ -957,6 +1247,11 @@ func ExpressionConvertToStringCall(conn *Connection, arg Expression) Call[Expres
 	)
 }
 
+// ExpressionConvertToStringCallTemplate is the call template of [ExpressionConvertToString], for a server side function.
+func ExpressionConvertToStringCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ConvertToString")
+}
+
 // The number of values in a collection.
 func ExpressionCount(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Count", ExpressionCodec,
@@ -969,6 +1264,11 @@ func ExpressionCountCall(conn *Connection, arg Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_Count", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionCountCallTemplate is the call template of [ExpressionCount], for a server side function.
+func ExpressionCountCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Count")
 }
 
 // A dictionary of the given keys and corresponding values, with numbers widened to their
@@ -991,6 +1291,11 @@ func ExpressionCreateDictionaryCall(conn *Connection, keys []Expression, values 
 	)
 }
 
+// ExpressionCreateDictionaryCallTemplate is the call template of [ExpressionCreateDictionary], for a server side function.
+func ExpressionCreateDictionaryCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_CreateDictionary")
+}
+
 // An empty dictionary of the given key and value types. Throws an exception if the key type
 // is nullable or not a valid key type.
 func ExpressionCreateEmptyDictionary(ctx context.Context, conn *Connection, keyType Type, valueType Type) (Expression, error) {
@@ -1008,6 +1313,11 @@ func ExpressionCreateEmptyDictionaryCall(conn *Connection, keyType Type, valueTy
 	)
 }
 
+// ExpressionCreateEmptyDictionaryCallTemplate is the call template of [ExpressionCreateEmptyDictionary], for a server side function.
+func ExpressionCreateEmptyDictionaryCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_CreateEmptyDictionary")
+}
+
 // An empty list of the given value type.
 func ExpressionCreateEmptyList(ctx context.Context, conn *Connection, valueType Type) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_CreateEmptyList", ExpressionCodec,
@@ -1020,6 +1330,11 @@ func ExpressionCreateEmptyListCall(conn *Connection, valueType Type) Call[Expres
 	return NewCall(conn, "KRPC", "Expression_static_CreateEmptyList", ExpressionCodec,
 		Arg(0, TypeCodec, valueType),
 	)
+}
+
+// ExpressionCreateEmptyListCallTemplate is the call template of [ExpressionCreateEmptyList], for a server side function.
+func ExpressionCreateEmptyListCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_CreateEmptyList")
 }
 
 // An empty set of the given value type. Throws an exception if the value type is nullable.
@@ -1036,6 +1351,11 @@ func ExpressionCreateEmptySetCall(conn *Connection, valueType Type) Call[Express
 	)
 }
 
+// ExpressionCreateEmptySetCallTemplate is the call template of [ExpressionCreateEmptySet], for a server side function.
+func ExpressionCreateEmptySetCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_CreateEmptySet")
+}
+
 // A list of the given values, with numbers widened to their common type. Throws an exception
 // if there are no values.
 func ExpressionCreateList(ctx context.Context, conn *Connection, values []Expression) (Expression, error) {
@@ -1049,6 +1369,11 @@ func ExpressionCreateListCall(conn *Connection, values []Expression) Call[Expres
 	return NewCall(conn, "KRPC", "Expression_static_CreateList", ExpressionCodec,
 		Arg(0, codecListKRPCExpression, values),
 	)
+}
+
+// ExpressionCreateListCallTemplate is the call template of [ExpressionCreateList], for a server side function.
+func ExpressionCreateListCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_CreateList")
 }
 
 // A set of the given values, with numbers widened to their common type. Throws an exception
@@ -1068,6 +1393,11 @@ func ExpressionCreateSetCall(conn *Connection, values map[Expression]struct{}) C
 	)
 }
 
+// ExpressionCreateSetCallTemplate is the call template of [ExpressionCreateSet], for a server side function.
+func ExpressionCreateSetCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_CreateSet")
+}
+
 // A structure with the given field values. Throws an exception if the field values do not
 // match its fields.
 func ExpressionCreateStruct(ctx context.Context, conn *Connection, type_ Type, fieldValues []Expression) (Expression, error) {
@@ -1085,6 +1415,11 @@ func ExpressionCreateStructCall(conn *Connection, type_ Type, fieldValues []Expr
 	)
 }
 
+// ExpressionCreateStructCallTemplate is the call template of [ExpressionCreateStruct], for a server side function.
+func ExpressionCreateStructCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_CreateStruct")
+}
+
 // A tuple of the given elements. Throws an exception if there are no elements or more than
 // seven.
 func ExpressionCreateTuple(ctx context.Context, conn *Connection, elements []Expression) (Expression, error) {
@@ -1098,6 +1433,11 @@ func ExpressionCreateTupleCall(conn *Connection, elements []Expression) Call[Exp
 	return NewCall(conn, "KRPC", "Expression_static_CreateTuple", ExpressionCodec,
 		Arg(0, codecListKRPCExpression, elements),
 	)
+}
+
+// ExpressionCreateTupleCallTemplate is the call template of [ExpressionCreateTuple], for a server side function.
+func ExpressionCreateTupleCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_CreateTuple")
 }
 
 // The keys of a dictionary, as a list.
@@ -1117,6 +1457,11 @@ func ExpressionDictionaryKeysCall(conn *Connection, dictionary Expression) Call[
 	)
 }
 
+// ExpressionDictionaryKeysCallTemplate is the call template of [ExpressionDictionaryKeys], for a server side function.
+func ExpressionDictionaryKeysCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_DictionaryKeys")
+}
+
 // The values of a dictionary, as a list.
 func ExpressionDictionaryValues(ctx context.Context, conn *Connection, dictionary Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_DictionaryValues", ExpressionCodec,
@@ -1129,6 +1474,11 @@ func ExpressionDictionaryValuesCall(conn *Connection, dictionary Expression) Cal
 	return NewCall(conn, "KRPC", "Expression_static_DictionaryValues", ExpressionCodec,
 		Arg(0, ExpressionCodec, dictionary),
 	)
+}
+
+// ExpressionDictionaryValuesCallTemplate is the call template of [ExpressionDictionaryValues], for a server side function.
+func ExpressionDictionaryValuesCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_DictionaryValues")
 }
 
 // The values of a collection with duplicates removed, keeping the first occurrence of each.
@@ -1147,6 +1497,11 @@ func ExpressionDistinctCall(conn *Connection, arg Expression) Call[Expression] {
 	)
 }
 
+// ExpressionDistinctCallTemplate is the call template of [ExpressionDistinct], for a server side function.
+func ExpressionDistinctCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Distinct")
+}
+
 // Numerical division.
 func ExpressionDivide(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Divide", ExpressionCodec,
@@ -1161,6 +1516,11 @@ func ExpressionDivideCall(conn *Connection, arg0 Expression, arg1 Expression) Ca
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
+}
+
+// ExpressionDivideCallTemplate is the call template of [ExpressionDivide], for a server side function.
+func ExpressionDivideCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Divide")
 }
 
 // The value at the given position in a collection.
@@ -1179,6 +1539,11 @@ func ExpressionElementAtCall(conn *Connection, arg Expression, index Expression)
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, index),
 	)
+}
+
+// ExpressionElementAtCallTemplate is the call template of [ExpressionElementAt], for a server side function.
+func ExpressionElementAtCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ElementAt")
 }
 
 // Equality comparison.
@@ -1200,6 +1565,11 @@ func ExpressionEqualCall(conn *Connection, arg0 Expression, arg1 Expression) Cal
 	)
 }
 
+// ExpressionEqualCallTemplate is the call template of [ExpressionEqual], for a server side function.
+func ExpressionEqualCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Equal")
+}
+
 // The values of the first collection that are not in the second, with duplicates removed.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
@@ -1216,6 +1586,11 @@ func ExpressionExceptCall(conn *Connection, arg1 Expression, arg2 Expression) Ca
 		Arg(0, ExpressionCodec, arg1),
 		Arg(1, ExpressionCodec, arg2),
 	)
+}
+
+// ExpressionExceptCallTemplate is the call template of [ExpressionExcept], for a server side function.
+func ExpressionExceptCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Except")
 }
 
 // Logical or bitwise exclusive or.
@@ -1236,6 +1611,11 @@ func ExpressionExclusiveOrCall(conn *Connection, arg0 Expression, arg1 Expressio
 	)
 }
 
+// ExpressionExclusiveOrCallTemplate is the call template of [ExpressionExclusiveOr], for a server side function.
+func ExpressionExclusiveOrCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ExclusiveOr")
+}
+
 // The first value of a collection.
 //
 // Throws an exception if the collection is empty.
@@ -1250,6 +1630,11 @@ func ExpressionFirstCall(conn *Connection, arg Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_First", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionFirstCallTemplate is the call template of [ExpressionFirst], for a server side function.
+func ExpressionFirstCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_First")
 }
 
 // A loop that evaluates the body once for each value of a collection.
@@ -1274,6 +1659,11 @@ func ExpressionForEachCall(conn *Connection, variable Expression, collection Exp
 	)
 }
 
+// ExpressionForEachCallTemplate is the call template of [ExpressionForEach], for a server side function.
+func ExpressionForEachCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ForEach")
+}
+
 // An element of a tuple, list or dictionary.
 //
 // A tuple takes a constant integer index, a list a zero indexed integer and a dictionary a
@@ -1294,6 +1684,11 @@ func ExpressionGetCall(conn *Connection, arg Expression, index Expression) Call[
 	)
 }
 
+// ExpressionGetCallTemplate is the call template of [ExpressionGet], for a server side function.
+func ExpressionGetCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Get")
+}
+
 // The value of a field of a structure. Throws an exception if the value is not a structure,
 // or has no field of the given name.
 func ExpressionGetField(ctx context.Context, conn *Connection, arg Expression, name string) (Expression, error) {
@@ -1309,6 +1704,11 @@ func ExpressionGetFieldCall(conn *Connection, arg Expression, name string) Call[
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, String, name),
 	)
+}
+
+// ExpressionGetFieldCallTemplate is the call template of [ExpressionGetField], for a server side function.
+func ExpressionGetFieldCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_GetField")
 }
 
 // The value of a field of a structure, named by its position. Throws an exception if the
@@ -1330,6 +1730,11 @@ func ExpressionGetFieldByIndexCall(conn *Connection, arg Expression, index int32
 	)
 }
 
+// ExpressionGetFieldByIndexCallTemplate is the call template of [ExpressionGetFieldByIndex], for a server side function.
+func ExpressionGetFieldByIndexCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_GetFieldByIndex")
+}
+
 // Greater than numerical comparison.
 func ExpressionGreaterThan(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_GreaterThan", ExpressionCodec,
@@ -1344,6 +1749,11 @@ func ExpressionGreaterThanCall(conn *Connection, arg0 Expression, arg1 Expressio
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
+}
+
+// ExpressionGreaterThanCallTemplate is the call template of [ExpressionGreaterThan], for a server side function.
+func ExpressionGreaterThanCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_GreaterThan")
 }
 
 // Greater than or equal numerical comparison.
@@ -1362,6 +1772,11 @@ func ExpressionGreaterThanOrEqualCall(conn *Connection, arg0 Expression, arg1 Ex
 	)
 }
 
+// ExpressionGreaterThanOrEqualCallTemplate is the call template of [ExpressionGreaterThanOrEqual], for a server side function.
+func ExpressionGreaterThanOrEqualCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_GreaterThanOrEqual")
+}
+
 // The values of a collection grouped by the key a function produces for each of them.
 func ExpressionGroupBy(ctx context.Context, conn *Connection, arg Expression, key Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_GroupBy", ExpressionCodec,
@@ -1376,6 +1791,11 @@ func ExpressionGroupByCall(conn *Connection, arg Expression, key Expression) Cal
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, key),
 	)
+}
+
+// ExpressionGroupByCallTemplate is the call template of [ExpressionGroupBy], for a server side function.
+func ExpressionGroupByCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_GroupBy")
 }
 
 // An if statement, with no value.
@@ -1394,6 +1814,11 @@ func ExpressionIfThenCall(conn *Connection, condition Expression, body Expressio
 		Arg(0, ExpressionCodec, condition),
 		Arg(1, ExpressionCodec, body),
 	)
+}
+
+// ExpressionIfThenCallTemplate is the call template of [ExpressionIfThen], for a server side function.
+func ExpressionIfThenCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_IfThen")
 }
 
 // An if-else statement, with no value.
@@ -1416,6 +1841,11 @@ func ExpressionIfThenElseCall(conn *Connection, condition Expression, body Expre
 	)
 }
 
+// ExpressionIfThenElseCallTemplate is the call template of [ExpressionIfThenElse], for a server side function.
+func ExpressionIfThenElseCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_IfThenElse")
+}
+
 // The values in both of two collections, with duplicates removed.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
@@ -1434,6 +1864,11 @@ func ExpressionIntersectCall(conn *Connection, arg1 Expression, arg2 Expression)
 	)
 }
 
+// ExpressionIntersectCallTemplate is the call template of [ExpressionIntersect], for a server side function.
+func ExpressionIntersectCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Intersect")
+}
+
 // A function call.
 func ExpressionInvoke(ctx context.Context, conn *Connection, function Expression, args_ map[string]Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Invoke", ExpressionCodec,
@@ -1448,6 +1883,11 @@ func ExpressionInvokeCall(conn *Connection, function Expression, args_ map[strin
 		Arg(0, ExpressionCodec, function),
 		Arg(1, codecDictionaryStringKRPCExpression, args_),
 	)
+}
+
+// ExpressionInvokeCallTemplate is the call template of [ExpressionInvoke], for a server side function.
+func ExpressionInvokeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Invoke")
 }
 
 // Whether a value is an object of a class, or of a class derived from it.
@@ -1469,6 +1909,11 @@ func ExpressionIsInstanceCall(conn *Connection, value Expression, type_ Type) Ca
 	)
 }
 
+// ExpressionIsInstanceCallTemplate is the call template of [ExpressionIsInstance], for a server side function.
+func ExpressionIsInstanceCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_IsInstance")
+}
+
 // Whether a value is null. Throws an exception if the type of the value cannot be null.
 func ExpressionIsNull(ctx context.Context, conn *Connection, value Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_IsNull", ExpressionCodec,
@@ -1481,6 +1926,11 @@ func ExpressionIsNullCall(conn *Connection, value Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_IsNull", ExpressionCodec,
 		Arg(0, ExpressionCodec, value),
 	)
+}
+
+// ExpressionIsNullCallTemplate is the call template of [ExpressionIsNull], for a server side function.
+func ExpressionIsNullCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_IsNull")
 }
 
 // A function with the given parameters and body.
@@ -1503,6 +1953,11 @@ func ExpressionLambdaCall(conn *Connection, parameters []Expression, body Expres
 	)
 }
 
+// ExpressionLambdaCallTemplate is the call template of [ExpressionLambda], for a server side function.
+func ExpressionLambdaCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Lambda")
+}
+
 // The last value of a collection.
 //
 // Throws an exception if the collection is empty.
@@ -1517,6 +1972,11 @@ func ExpressionLastCall(conn *Connection, arg Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_Last", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionLastCallTemplate is the call template of [ExpressionLast], for a server side function.
+func ExpressionLastCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Last")
 }
 
 // Bitwise left shift.
@@ -1538,6 +1998,11 @@ func ExpressionLeftShiftCall(conn *Connection, arg0 Expression, arg1 Expression)
 	)
 }
 
+// ExpressionLeftShiftCallTemplate is the call template of [ExpressionLeftShift], for a server side function.
+func ExpressionLeftShiftCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_LeftShift")
+}
+
 // Less than numerical comparison.
 func ExpressionLessThan(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_LessThan", ExpressionCodec,
@@ -1554,6 +2019,11 @@ func ExpressionLessThanCall(conn *Connection, arg0 Expression, arg1 Expression) 
 	)
 }
 
+// ExpressionLessThanCallTemplate is the call template of [ExpressionLessThan], for a server side function.
+func ExpressionLessThanCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_LessThan")
+}
+
 // Less than or equal numerical comparison.
 func ExpressionLessThanOrEqual(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_LessThanOrEqual", ExpressionCodec,
@@ -1568,6 +2038,11 @@ func ExpressionLessThanOrEqualCall(conn *Connection, arg0 Expression, arg1 Expre
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
+}
+
+// ExpressionLessThanOrEqualCallTemplate is the call template of [ExpressionLessThanOrEqual], for a server side function.
+func ExpressionLessThanOrEqualCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_LessThanOrEqual")
 }
 
 // A match statement, which evaluates the first matching case.
@@ -1591,6 +2066,11 @@ func ExpressionMatchCall(conn *Connection, value Expression, cases [][]Expressio
 	)
 }
 
+// ExpressionMatchCallTemplate is the call template of [ExpressionMatch], for a server side function.
+func ExpressionMatchCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Match")
+}
+
 // The largest value of a collection.
 //
 // Throws an exception if the collection is empty and its values are not nullable.
@@ -1605,6 +2085,11 @@ func ExpressionMaxCall(conn *Connection, arg Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_Max", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionMaxCallTemplate is the call template of [ExpressionMax], for a server side function.
+func ExpressionMaxCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Max")
 }
 
 // The value of a collection with the largest key.
@@ -1625,6 +2110,11 @@ func ExpressionMaxByCall(conn *Connection, arg Expression, key Expression) Call[
 	)
 }
 
+// ExpressionMaxByCallTemplate is the call template of [ExpressionMaxBy], for a server side function.
+func ExpressionMaxByCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_MaxBy")
+}
+
 // The smallest value of a collection.
 //
 // Throws an exception if the collection is empty and its values are not nullable.
@@ -1639,6 +2129,11 @@ func ExpressionMinCall(conn *Connection, arg Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_Min", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionMinCallTemplate is the call template of [ExpressionMin], for a server side function.
+func ExpressionMinCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Min")
 }
 
 // The value of a collection with the smallest key.
@@ -1659,6 +2154,11 @@ func ExpressionMinByCall(conn *Connection, arg Expression, key Expression) Call[
 	)
 }
 
+// ExpressionMinByCallTemplate is the call template of [ExpressionMinBy], for a server side function.
+func ExpressionMinByCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_MinBy")
+}
+
 // Numerical modulo operator.
 func ExpressionModulo(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Modulo", ExpressionCodec,
@@ -1673,6 +2173,11 @@ func ExpressionModuloCall(conn *Connection, arg0 Expression, arg1 Expression) Ca
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
+}
+
+// ExpressionModuloCallTemplate is the call template of [ExpressionModulo], for a server side function.
+func ExpressionModuloCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Modulo")
 }
 
 // Numerical multiplication.
@@ -1691,6 +2196,11 @@ func ExpressionMultiplyCall(conn *Connection, arg0 Expression, arg1 Expression) 
 	)
 }
 
+// ExpressionMultiplyCallTemplate is the call template of [ExpressionMultiply], for a server side function.
+func ExpressionMultiplyCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Multiply")
+}
+
 // Numerical negation, which negates a uint as a long.
 func ExpressionNegate(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Negate", ExpressionCodec,
@@ -1703,6 +2213,11 @@ func ExpressionNegateCall(conn *Connection, arg Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_Negate", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionNegateCallTemplate is the call template of [ExpressionNegate], for a server side function.
+func ExpressionNegateCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Negate")
 }
 
 // Logical or bitwise negation.
@@ -1719,6 +2234,11 @@ func ExpressionNotCall(conn *Connection, arg Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_Not", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionNotCallTemplate is the call template of [ExpressionNot], for a server side function.
+func ExpressionNotCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Not")
 }
 
 // Inequality comparison.
@@ -1740,6 +2260,11 @@ func ExpressionNotEqualCall(conn *Connection, arg0 Expression, arg1 Expression) 
 	)
 }
 
+// ExpressionNotEqualCallTemplate is the call template of [ExpressionNotEqual], for a server side function.
+func ExpressionNotEqualCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_NotEqual")
+}
+
 // Logical or bitwise or, which evaluates both operands.
 //
 // Also takes two values of a flags enumeration, and gives their combination.
@@ -1758,6 +2283,11 @@ func ExpressionOrCall(conn *Connection, arg0 Expression, arg1 Expression) Call[E
 	)
 }
 
+// ExpressionOrCallTemplate is the call template of [ExpressionOr], for a server side function.
+func ExpressionOrCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Or")
+}
+
 // The values of a collection ordered by the key a function produces for each of them.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
@@ -1774,6 +2304,11 @@ func ExpressionOrderByCall(conn *Connection, arg Expression, key Expression) Cal
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, key),
 	)
+}
+
+// ExpressionOrderByCallTemplate is the call template of [ExpressionOrderBy], for a server side function.
+func ExpressionOrderByCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_OrderBy")
 }
 
 // A named parameter of a function.
@@ -1795,6 +2330,11 @@ func ExpressionParameterCall(conn *Connection, name string, type_ Type) Call[Exp
 	)
 }
 
+// ExpressionParameterCallTemplate is the call template of [ExpressionParameter], for a server side function.
+func ExpressionParameterCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Parameter")
+}
+
 // Numerical power operator.
 func ExpressionPower(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Power", ExpressionCodec,
@@ -1809,6 +2349,11 @@ func ExpressionPowerCall(conn *Connection, arg0 Expression, arg1 Expression) Cal
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
+}
+
+// ExpressionPowerCallTemplate is the call template of [ExpressionPower], for a server side function.
+func ExpressionPowerCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Power")
 }
 
 // A removal of a value from a list or a set, or of an entry from a dictionary.
@@ -1829,6 +2374,11 @@ func ExpressionRemoveCall(conn *Connection, collection Expression, value Express
 	)
 }
 
+// ExpressionRemoveCallTemplate is the call template of [ExpressionRemove], for a server side function.
+func ExpressionRemoveCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Remove")
+}
+
 // A statement removing the element at an index of a list.
 //
 // Throws an exception if the index is out of range.
@@ -1847,6 +2397,11 @@ func ExpressionRemoveAtCall(conn *Connection, list Expression, index Expression)
 	)
 }
 
+// ExpressionRemoveAtCallTemplate is the call template of [ExpressionRemoveAt], for a server side function.
+func ExpressionRemoveAtCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_RemoveAt")
+}
+
 // A return statement, which ends the enclosing function with a value.
 func ExpressionReturn(ctx context.Context, conn *Connection, value Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Return", ExpressionCodec,
@@ -1861,6 +2416,11 @@ func ExpressionReturnCall(conn *Connection, value Expression) Call[Expression] {
 	)
 }
 
+// ExpressionReturnCallTemplate is the call template of [ExpressionReturn], for a server side function.
+func ExpressionReturnCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Return")
+}
+
 // A return statement, which ends the enclosing function with no value.
 func ExpressionReturnNothing(ctx context.Context, conn *Connection) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ReturnNothing", ExpressionCodec)
@@ -1869,6 +2429,11 @@ func ExpressionReturnNothing(ctx context.Context, conn *Connection) (Expression,
 // ExpressionReturnNothingCall is the call of [ExpressionReturnNothing], for a stream.
 func ExpressionReturnNothingCall(conn *Connection) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_ReturnNothing", ExpressionCodec)
+}
+
+// ExpressionReturnNothingCallTemplate is the call template of [ExpressionReturnNothing], for a server side function.
+func ExpressionReturnNothingCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ReturnNothing")
 }
 
 // The values of a collection in the opposite order.
@@ -1885,6 +2450,11 @@ func ExpressionReverseCall(conn *Connection, arg Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_Reverse", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionReverseCallTemplate is the call template of [ExpressionReverse], for a server side function.
+func ExpressionReverseCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Reverse")
 }
 
 // Bitwise right shift.
@@ -1906,6 +2476,11 @@ func ExpressionRightShiftCall(conn *Connection, arg0 Expression, arg1 Expression
 	)
 }
 
+// ExpressionRightShiftCallTemplate is the call template of [ExpressionRightShift], for a server side function.
+func ExpressionRightShiftCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_RightShift")
+}
+
 // The result of a function for each value of a collection.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
@@ -1922,6 +2497,11 @@ func ExpressionSelectCall(conn *Connection, arg Expression, func_ Expression) Ca
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, func_),
 	)
+}
+
+// ExpressionSelectCallTemplate is the call template of [ExpressionSelect], for a server side function.
+func ExpressionSelectCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Select")
 }
 
 // The values of the collections a function returns for each value of a collection, flattened
@@ -1941,6 +2521,11 @@ func ExpressionSelectManyCall(conn *Connection, arg Expression, func_ Expression
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, func_),
 	)
+}
+
+// ExpressionSelectManyCallTemplate is the call template of [ExpressionSelectMany], for a server side function.
+func ExpressionSelectManyCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_SelectMany")
 }
 
 // A statement setting an element of a list, or an entry of a dictionary.
@@ -1964,6 +2549,11 @@ func ExpressionSetCall(conn *Connection, collection Expression, index Expression
 	)
 }
 
+// ExpressionSetCallTemplate is the call template of [ExpressionSet], for a server side function.
+func ExpressionSetCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Set")
+}
+
 // A collection without its first count values.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
@@ -1980,6 +2570,11 @@ func ExpressionSkipCall(conn *Connection, arg Expression, count Expression) Call
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, count),
 	)
+}
+
+// ExpressionSkipCallTemplate is the call template of [ExpressionSkip], for a server side function.
+func ExpressionSkipCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Skip")
 }
 
 // A variable that keeps its value between evaluations of a function.
@@ -2001,6 +2596,11 @@ func ExpressionStateVariableCall(conn *Connection, name string, initialValue Exp
 	)
 }
 
+// ExpressionStateVariableCallTemplate is the call template of [ExpressionStateVariable], for a server side function.
+func ExpressionStateVariableCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StateVariable")
+}
+
 // The concatenation of strings.
 //
 // Use [ExpressionConvertToString] to convert other values to strings.
@@ -2015,6 +2615,11 @@ func ExpressionStringConcatCall(conn *Connection, args_ []Expression) Call[Expre
 	return NewCall(conn, "KRPC", "Expression_static_StringConcat", ExpressionCodec,
 		Arg(0, codecListKRPCExpression, args_),
 	)
+}
+
+// ExpressionStringConcatCallTemplate is the call template of [ExpressionStringConcat], for a server side function.
+func ExpressionStringConcatCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringConcat")
 }
 
 // Whether one string occurs within another.
@@ -2033,6 +2638,11 @@ func ExpressionStringContainsCall(conn *Connection, arg Expression, value Expres
 	)
 }
 
+// ExpressionStringContainsCallTemplate is the call template of [ExpressionStringContains], for a server side function.
+func ExpressionStringContainsCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringContains")
+}
+
 // Whether a string ends with another.
 func ExpressionStringEndsWith(ctx context.Context, conn *Connection, arg Expression, value Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringEndsWith", ExpressionCodec,
@@ -2047,6 +2657,11 @@ func ExpressionStringEndsWithCall(conn *Connection, arg Expression, value Expres
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, value),
 	)
+}
+
+// ExpressionStringEndsWithCallTemplate is the call template of [ExpressionStringEndsWith], for a server side function.
+func ExpressionStringEndsWithCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringEndsWith")
 }
 
 // The character at the given position in a string, as a string of length one.
@@ -2067,6 +2682,11 @@ func ExpressionStringGetCall(conn *Connection, arg Expression, index Expression)
 	)
 }
 
+// ExpressionStringGetCallTemplate is the call template of [ExpressionStringGet], for a server side function.
+func ExpressionStringGetCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringGet")
+}
+
 // The position of the first occurrence of one string within another.
 func ExpressionStringIndexOf(ctx context.Context, conn *Connection, arg Expression, value Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringIndexOf", ExpressionCodec,
@@ -2081,6 +2701,11 @@ func ExpressionStringIndexOfCall(conn *Connection, arg Expression, value Express
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, value),
 	)
+}
+
+// ExpressionStringIndexOfCallTemplate is the call template of [ExpressionStringIndexOf], for a server side function.
+func ExpressionStringIndexOfCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringIndexOf")
 }
 
 // Strings joined together, separated by another string.
@@ -2099,6 +2724,11 @@ func ExpressionStringJoinCall(conn *Connection, separator Expression, values Exp
 	)
 }
 
+// ExpressionStringJoinCallTemplate is the call template of [ExpressionStringJoin], for a server side function.
+func ExpressionStringJoinCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringJoin")
+}
+
 // The number of characters in a string.
 func ExpressionStringLength(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringLength", ExpressionCodec,
@@ -2111,6 +2741,11 @@ func ExpressionStringLengthCall(conn *Connection, arg Expression) Call[Expressio
 	return NewCall(conn, "KRPC", "Expression_static_StringLength", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionStringLengthCallTemplate is the call template of [ExpressionStringLength], for a server side function.
+func ExpressionStringLengthCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringLength")
 }
 
 // A string with every occurrence of one string replaced by another.
@@ -2133,6 +2768,11 @@ func ExpressionStringReplaceCall(conn *Connection, arg Expression, oldValue Expr
 	)
 }
 
+// ExpressionStringReplaceCallTemplate is the call template of [ExpressionStringReplace], for a server side function.
+func ExpressionStringReplaceCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringReplace")
+}
+
 // The parts of a string separated by another string.
 func ExpressionStringSplit(ctx context.Context, conn *Connection, arg Expression, separator Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringSplit", ExpressionCodec,
@@ -2149,6 +2789,11 @@ func ExpressionStringSplitCall(conn *Connection, arg Expression, separator Expre
 	)
 }
 
+// ExpressionStringSplitCallTemplate is the call template of [ExpressionStringSplit], for a server side function.
+func ExpressionStringSplitCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringSplit")
+}
+
 // Whether a string starts with another.
 func ExpressionStringStartsWith(ctx context.Context, conn *Connection, arg Expression, value Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringStartsWith", ExpressionCodec,
@@ -2163,6 +2808,11 @@ func ExpressionStringStartsWithCall(conn *Connection, arg Expression, value Expr
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, value),
 	)
+}
+
+// ExpressionStringStartsWithCallTemplate is the call template of [ExpressionStringStartsWith], for a server side function.
+func ExpressionStringStartsWithCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringStartsWith")
 }
 
 // Part of a string.
@@ -2185,6 +2835,11 @@ func ExpressionStringSubstringCall(conn *Connection, arg Expression, start Expre
 	)
 }
 
+// ExpressionStringSubstringCallTemplate is the call template of [ExpressionStringSubstring], for a server side function.
+func ExpressionStringSubstringCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringSubstring")
+}
+
 // A string in lower case, independently of the game's language.
 func ExpressionStringToLower(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringToLower", ExpressionCodec,
@@ -2197,6 +2852,11 @@ func ExpressionStringToLowerCall(conn *Connection, arg Expression) Call[Expressi
 	return NewCall(conn, "KRPC", "Expression_static_StringToLower", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionStringToLowerCallTemplate is the call template of [ExpressionStringToLower], for a server side function.
+func ExpressionStringToLowerCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringToLower")
 }
 
 // A string in upper case, independently of the game's language.
@@ -2213,6 +2873,11 @@ func ExpressionStringToUpperCall(conn *Connection, arg Expression) Call[Expressi
 	)
 }
 
+// ExpressionStringToUpperCallTemplate is the call template of [ExpressionStringToUpper], for a server side function.
+func ExpressionStringToUpperCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringToUpper")
+}
+
 // A string with white space removed from both ends.
 func ExpressionStringTrim(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringTrim", ExpressionCodec,
@@ -2225,6 +2890,11 @@ func ExpressionStringTrimCall(conn *Connection, arg Expression) Call[Expression]
 	return NewCall(conn, "KRPC", "Expression_static_StringTrim", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionStringTrimCallTemplate is the call template of [ExpressionStringTrim], for a server side function.
+func ExpressionStringTrimCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringTrim")
 }
 
 // A string with white space removed from its end.
@@ -2241,6 +2911,11 @@ func ExpressionStringTrimEndCall(conn *Connection, arg Expression) Call[Expressi
 	)
 }
 
+// ExpressionStringTrimEndCallTemplate is the call template of [ExpressionStringTrimEnd], for a server side function.
+func ExpressionStringTrimEndCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringTrimEnd")
+}
+
 // A string with white space removed from its start.
 func ExpressionStringTrimStart(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringTrimStart", ExpressionCodec,
@@ -2253,6 +2928,11 @@ func ExpressionStringTrimStartCall(conn *Connection, arg Expression) Call[Expres
 	return NewCall(conn, "KRPC", "Expression_static_StringTrimStart", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionStringTrimStartCallTemplate is the call template of [ExpressionStringTrimStart], for a server side function.
+func ExpressionStringTrimStartCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_StringTrimStart")
 }
 
 // Numerical subtraction.
@@ -2271,6 +2951,11 @@ func ExpressionSubtractCall(conn *Connection, arg0 Expression, arg1 Expression) 
 	)
 }
 
+// ExpressionSubtractCallTemplate is the call template of [ExpressionSubtract], for a server side function.
+func ExpressionSubtractCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Subtract")
+}
+
 // The sum of the values of a collection.
 func ExpressionSum(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Sum", ExpressionCodec,
@@ -2283,6 +2968,11 @@ func ExpressionSumCall(conn *Connection, arg Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_Sum", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionSumCallTemplate is the call template of [ExpressionSum], for a server side function.
+func ExpressionSumCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Sum")
 }
 
 // A switch statement, which evaluates from the first matching case on.
@@ -2306,6 +2996,11 @@ func ExpressionSwitchCall(conn *Connection, value Expression, cases [][]Expressi
 	)
 }
 
+// ExpressionSwitchCallTemplate is the call template of [ExpressionSwitch], for a server side function.
+func ExpressionSwitchCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Switch")
+}
+
 // The first count values of a collection.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
@@ -2322,6 +3017,11 @@ func ExpressionTakeCall(conn *Connection, arg Expression, count Expression) Call
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, count),
 	)
+}
+
+// ExpressionTakeCallTemplate is the call template of [ExpressionTake], for a server side function.
+func ExpressionTakeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Take")
 }
 
 // A throw statement, which raises the named exception.
@@ -2346,6 +3046,11 @@ func ExpressionThrowCall(conn *Connection, service string, name string, message 
 	)
 }
 
+// ExpressionThrowCallTemplate is the call template of [ExpressionThrow], for a server side function.
+func ExpressionThrowCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Throw")
+}
+
 // A throw statement, which raises the exception with the given ids.
 //
 // Raises the exception as [ExpressionThrow] does. Throws an exception if the service does
@@ -2367,6 +3072,11 @@ func ExpressionThrowByIdCall(conn *Connection, serviceId uint32, exceptionId uin
 	)
 }
 
+// ExpressionThrowByIdCallTemplate is the call template of [ExpressionThrowById], for a server side function.
+func ExpressionThrowByIdCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ThrowById")
+}
+
 // A collection as a list.
 func ExpressionToList(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ToList", ExpressionCodec,
@@ -2379,6 +3089,11 @@ func ExpressionToListCall(conn *Connection, arg Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_ToList", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionToListCallTemplate is the call template of [ExpressionToList], for a server side function.
+func ExpressionToListCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ToList")
 }
 
 // A collection as a set.
@@ -2395,6 +3110,11 @@ func ExpressionToSetCall(conn *Connection, arg Expression) Call[Expression] {
 	return NewCall(conn, "KRPC", "Expression_static_ToSet", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
+}
+
+// ExpressionToSetCallTemplate is the call template of [ExpressionToSet], for a server side function.
+func ExpressionToSetCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_ToSet")
 }
 
 // A try-catch statement that handles the named exception.
@@ -2422,6 +3142,11 @@ func ExpressionTryCatchCall(conn *Connection, body Expression, service string, n
 	)
 }
 
+// ExpressionTryCatchCallTemplate is the call template of [ExpressionTryCatch], for a server side function.
+func ExpressionTryCatchCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_TryCatch")
+}
+
 // A try-catch statement that handles any exception.
 func ExpressionTryCatchAll(ctx context.Context, conn *Connection, body Expression, message Expression, handler Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_TryCatchAll", ExpressionCodec,
@@ -2438,6 +3163,11 @@ func ExpressionTryCatchAllCall(conn *Connection, body Expression, message Expres
 		Arg(1, codecNullableKRPCExpression, message),
 		Arg(2, ExpressionCodec, handler),
 	)
+}
+
+// ExpressionTryCatchAllCallTemplate is the call template of [ExpressionTryCatchAll], for a server side function.
+func ExpressionTryCatchAllCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_TryCatchAll")
 }
 
 // A try-catch statement that handles the exception with the given ids.
@@ -2465,6 +3195,11 @@ func ExpressionTryCatchByIdCall(conn *Connection, body Expression, serviceId uin
 	)
 }
 
+// ExpressionTryCatchByIdCallTemplate is the call template of [ExpressionTryCatchById], for a server side function.
+func ExpressionTryCatchByIdCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_TryCatchById")
+}
+
 // A try-finally statement.
 //
 // The finalizer is evaluated after the body, whether or not the body raises an exception. A
@@ -2482,6 +3217,11 @@ func ExpressionTryFinallyCall(conn *Connection, body Expression, finalizer Expre
 		Arg(0, ExpressionCodec, body),
 		Arg(1, ExpressionCodec, finalizer),
 	)
+}
+
+// ExpressionTryFinallyCallTemplate is the call template of [ExpressionTryFinally], for a server side function.
+func ExpressionTryFinallyCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_TryFinally")
 }
 
 // The values in either of two collections, with duplicates removed.
@@ -2502,6 +3242,11 @@ func ExpressionUnionCall(conn *Connection, arg1 Expression, arg2 Expression) Cal
 	)
 }
 
+// ExpressionUnionCallTemplate is the call template of [ExpressionUnion], for a server side function.
+func ExpressionUnionCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Union")
+}
+
 // A local variable, declared by [ExpressionBlockWithVariables].
 func ExpressionVariable(ctx context.Context, conn *Connection, name string, type_ Type) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Variable", ExpressionCodec,
@@ -2518,6 +3263,11 @@ func ExpressionVariableCall(conn *Connection, name string, type_ Type) Call[Expr
 	)
 }
 
+// ExpressionVariableCallTemplate is the call template of [ExpressionVariable], for a server side function.
+func ExpressionVariableCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Variable")
+}
+
 // A statement that waits for the given number of ticks.
 //
 // A paused update does not count. Throws an exception if the number of ticks is negative.
@@ -2532,6 +3282,11 @@ func ExpressionWaitTicksCall(conn *Connection, ticks Expression) Call[Expression
 	return NewCall(conn, "KRPC", "Expression_static_WaitTicks", ExpressionCodec,
 		Arg(0, ExpressionCodec, ticks),
 	)
+}
+
+// ExpressionWaitTicksCallTemplate is the call template of [ExpressionWaitTicks], for a server side function.
+func ExpressionWaitTicksCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_WaitTicks")
 }
 
 // A statement that waits until a condition holds.
@@ -2553,6 +3308,11 @@ func ExpressionWaitUntilCall(conn *Connection, condition Expression, timeoutTick
 	)
 }
 
+// ExpressionWaitUntilCallTemplate is the call template of [ExpressionWaitUntil], for a server side function.
+func ExpressionWaitUntilCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_WaitUntil")
+}
+
 // The values of a collection for which a predicate function returns true.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
@@ -2571,6 +3331,11 @@ func ExpressionWhereCall(conn *Connection, arg Expression, func_ Expression) Cal
 	)
 }
 
+// ExpressionWhereCallTemplate is the call template of [ExpressionWhere], for a server side function.
+func ExpressionWhereCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Where")
+}
+
 // A while loop, which evaluates the body while the condition is true.
 //
 // A [ExpressionBreak] or [ExpressionContinue] in the body applies to this loop.
@@ -2587,6 +3352,11 @@ func ExpressionWhileCall(conn *Connection, condition Expression, body Expression
 		Arg(0, ExpressionCodec, condition),
 		Arg(1, ExpressionCodec, body),
 	)
+}
+
+// ExpressionWhileCallTemplate is the call template of [ExpressionWhile], for a server side function.
+func ExpressionWhileCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_While")
 }
 
 // The results of a function applied to the values of two collections in pairs.
@@ -2610,6 +3380,11 @@ func ExpressionZipCall(conn *Connection, arg1 Expression, arg2 Expression, func_
 	)
 }
 
+// ExpressionZipCallTemplate is the call template of [ExpressionZip], for a server side function.
+func ExpressionZipCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Expression_static_Zip")
+}
+
 // A boolean type.
 func TypeBool(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Bool", TypeCodec)
@@ -2620,6 +3395,11 @@ func TypeBoolCall(conn *Connection) Call[Type] {
 	return NewCall(conn, "KRPC", "Type_static_Bool", TypeCodec)
 }
 
+// TypeBoolCallTemplate is the call template of [TypeBool], for a server side function.
+func TypeBoolCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_Bool")
+}
+
 // A byte sequence type.
 func TypeBytes(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Bytes", TypeCodec)
@@ -2628,6 +3408,11 @@ func TypeBytes(ctx context.Context, conn *Connection) (Type, error) {
 // TypeBytesCall is the call of [TypeBytes], for a stream.
 func TypeBytesCall(conn *Connection) Call[Type] {
 	return NewCall(conn, "KRPC", "Type_static_Bytes", TypeCodec)
+}
+
+// TypeBytesCallTemplate is the call template of [TypeBytes], for a server side function.
+func TypeBytesCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_Bytes")
 }
 
 // The type of a class defined by a service.
@@ -2646,6 +3431,11 @@ func TypeClassTypeCall(conn *Connection, service string, name string) Call[Type]
 	)
 }
 
+// TypeClassTypeCallTemplate is the call template of [TypeClassType], for a server side function.
+func TypeClassTypeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_ClassType")
+}
+
 // The type of a class defined by a service, named by ids.
 func TypeClassTypeById(ctx context.Context, conn *Connection, serviceId uint32, classId uint32) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_ClassTypeById", TypeCodec,
@@ -2660,6 +3450,11 @@ func TypeClassTypeByIdCall(conn *Connection, serviceId uint32, classId uint32) C
 		Arg(0, Uint32, serviceId),
 		Arg(1, Uint32, classId),
 	)
+}
+
+// TypeClassTypeByIdCallTemplate is the call template of [TypeClassTypeById], for a server side function.
+func TypeClassTypeByIdCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_ClassTypeById")
 }
 
 // A dictionary type. Throws an exception if the key type is nullable or not a valid key
@@ -2679,6 +3474,11 @@ func TypeDictionaryTypeCall(conn *Connection, keyType Type, valueType Type) Call
 	)
 }
 
+// TypeDictionaryTypeCallTemplate is the call template of [TypeDictionaryType], for a server side function.
+func TypeDictionaryTypeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_DictionaryType")
+}
+
 // A double precision floating point number type.
 func TypeDouble(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Double", TypeCodec)
@@ -2687,6 +3487,11 @@ func TypeDouble(ctx context.Context, conn *Connection) (Type, error) {
 // TypeDoubleCall is the call of [TypeDouble], for a stream.
 func TypeDoubleCall(conn *Connection) Call[Type] {
 	return NewCall(conn, "KRPC", "Type_static_Double", TypeCodec)
+}
+
+// TypeDoubleCallTemplate is the call template of [TypeDouble], for a server side function.
+func TypeDoubleCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_Double")
 }
 
 // The type of an enumeration defined by a service.
@@ -2705,6 +3510,11 @@ func TypeEnumerationTypeCall(conn *Connection, service string, name string) Call
 	)
 }
 
+// TypeEnumerationTypeCallTemplate is the call template of [TypeEnumerationType], for a server side function.
+func TypeEnumerationTypeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_EnumerationType")
+}
+
 // The type of an enumeration defined by a service, named by ids.
 func TypeEnumerationTypeById(ctx context.Context, conn *Connection, serviceId uint32, enumerationId uint32) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_EnumerationTypeById", TypeCodec,
@@ -2721,6 +3531,11 @@ func TypeEnumerationTypeByIdCall(conn *Connection, serviceId uint32, enumeration
 	)
 }
 
+// TypeEnumerationTypeByIdCallTemplate is the call template of [TypeEnumerationTypeById], for a server side function.
+func TypeEnumerationTypeByIdCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_EnumerationTypeById")
+}
+
 // A single precision floating point number type.
 func TypeFloat(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Float", TypeCodec)
@@ -2731,6 +3546,11 @@ func TypeFloatCall(conn *Connection) Call[Type] {
 	return NewCall(conn, "KRPC", "Type_static_Float", TypeCodec)
 }
 
+// TypeFloatCallTemplate is the call template of [TypeFloat], for a server side function.
+func TypeFloatCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_Float")
+}
+
 // A signed 32-bit integer type.
 func TypeInt(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Int", TypeCodec)
@@ -2739,6 +3559,11 @@ func TypeInt(ctx context.Context, conn *Connection) (Type, error) {
 // TypeIntCall is the call of [TypeInt], for a stream.
 func TypeIntCall(conn *Connection) Call[Type] {
 	return NewCall(conn, "KRPC", "Type_static_Int", TypeCodec)
+}
+
+// TypeIntCallTemplate is the call template of [TypeInt], for a server side function.
+func TypeIntCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_Int")
 }
 
 // A list type.
@@ -2755,6 +3580,11 @@ func TypeListTypeCall(conn *Connection, valueType Type) Call[Type] {
 	)
 }
 
+// TypeListTypeCallTemplate is the call template of [TypeListType], for a server side function.
+func TypeListTypeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_ListType")
+}
+
 // A signed 64-bit integer type.
 func TypeLong(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Long", TypeCodec)
@@ -2763,6 +3593,11 @@ func TypeLong(ctx context.Context, conn *Connection) (Type, error) {
 // TypeLongCall is the call of [TypeLong], for a stream.
 func TypeLongCall(conn *Connection) Call[Type] {
 	return NewCall(conn, "KRPC", "Type_static_Long", TypeCodec)
+}
+
+// TypeLongCallTemplate is the call template of [TypeLong], for a server side function.
+func TypeLongCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_Long")
 }
 
 // A nullable type, holding a value of the given type or null.
@@ -2779,6 +3614,11 @@ func TypeNullableTypeCall(conn *Connection, valueType Type) Call[Type] {
 	)
 }
 
+// TypeNullableTypeCallTemplate is the call template of [TypeNullableType], for a server side function.
+func TypeNullableTypeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_NullableType")
+}
+
 // A set type. Throws an exception if the element type is nullable.
 func TypeSetType(ctx context.Context, conn *Connection, valueType Type) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_SetType", TypeCodec,
@@ -2793,6 +3633,11 @@ func TypeSetTypeCall(conn *Connection, valueType Type) Call[Type] {
 	)
 }
 
+// TypeSetTypeCallTemplate is the call template of [TypeSetType], for a server side function.
+func TypeSetTypeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_SetType")
+}
+
 // A string type.
 func TypeString(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_String", TypeCodec)
@@ -2801,6 +3646,11 @@ func TypeString(ctx context.Context, conn *Connection) (Type, error) {
 // TypeStringCall is the call of [TypeString], for a stream.
 func TypeStringCall(conn *Connection) Call[Type] {
 	return NewCall(conn, "KRPC", "Type_static_String", TypeCodec)
+}
+
+// TypeStringCallTemplate is the call template of [TypeString], for a server side function.
+func TypeStringCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_String")
 }
 
 // The type of a structure defined by a service.
@@ -2819,6 +3669,11 @@ func TypeStructTypeCall(conn *Connection, service string, name string) Call[Type
 	)
 }
 
+// TypeStructTypeCallTemplate is the call template of [TypeStructType], for a server side function.
+func TypeStructTypeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_StructType")
+}
+
 // The type of a structure defined by a service, named by ids.
 func TypeStructTypeById(ctx context.Context, conn *Connection, serviceId uint32, structId uint32) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_StructTypeById", TypeCodec,
@@ -2835,6 +3690,11 @@ func TypeStructTypeByIdCall(conn *Connection, serviceId uint32, structId uint32)
 	)
 }
 
+// TypeStructTypeByIdCallTemplate is the call template of [TypeStructTypeById], for a server side function.
+func TypeStructTypeByIdCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_StructTypeById")
+}
+
 // A tuple type. Throws an exception if there are no element types or more than seven.
 func TypeTupleType(ctx context.Context, conn *Connection, valueTypes []Type) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_TupleType", TypeCodec,
@@ -2849,6 +3709,11 @@ func TypeTupleTypeCall(conn *Connection, valueTypes []Type) Call[Type] {
 	)
 }
 
+// TypeTupleTypeCallTemplate is the call template of [TypeTupleType], for a server side function.
+func TypeTupleTypeCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_TupleType")
+}
+
 // An unsigned 32-bit integer type.
 func TypeUInt(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_UInt", TypeCodec)
@@ -2859,6 +3724,11 @@ func TypeUIntCall(conn *Connection) Call[Type] {
 	return NewCall(conn, "KRPC", "Type_static_UInt", TypeCodec)
 }
 
+// TypeUIntCallTemplate is the call template of [TypeUInt], for a server side function.
+func TypeUIntCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_UInt")
+}
+
 // An unsigned 64-bit integer type.
 func TypeULong(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_ULong", TypeCodec)
@@ -2867,6 +3737,11 @@ func TypeULong(ctx context.Context, conn *Connection) (Type, error) {
 // TypeULongCall is the call of [TypeULong], for a stream.
 func TypeULongCall(conn *Connection) Call[Type] {
 	return NewCall(conn, "KRPC", "Type_static_ULong", TypeCodec)
+}
+
+// TypeULongCallTemplate is the call template of [TypeULong], for a server side function.
+func TypeULongCallTemplate() CallTemplate {
+	return NewCallTemplate("KRPC", "Type_static_ULong")
 }
 
 // ExpressionBound is the Expression class bound to a connection, whose methods are its
@@ -5583,67 +6458,67 @@ func init() {
 }
 
 // AccessorInfoCodec is the codec of [AccessorInfo].
-var AccessorInfoCodec = Struct[AccessorInfo]()
+var AccessorInfoCodec = Struct[AccessorInfo]("KRPC", "AccessorInfo")
 
 // ClassInfoCodec is the codec of [ClassInfo].
-var ClassInfoCodec = Struct[ClassInfo]()
+var ClassInfoCodec = Struct[ClassInfo]("KRPC", "ClassInfo")
 
 // ClientInfoCodec is the codec of [ClientInfo].
-var ClientInfoCodec = Struct[ClientInfo]()
+var ClientInfoCodec = Struct[ClientInfo]("KRPC", "ClientInfo")
 
 // EnumerationInfoCodec is the codec of [EnumerationInfo].
-var EnumerationInfoCodec = Struct[EnumerationInfo]()
+var EnumerationInfoCodec = Struct[EnumerationInfo]("KRPC", "EnumerationInfo")
 
 // EnumerationValueInfoCodec is the codec of [EnumerationValueInfo].
-var EnumerationValueInfoCodec = Struct[EnumerationValueInfo]()
+var EnumerationValueInfoCodec = Struct[EnumerationValueInfo]("KRPC", "EnumerationValueInfo")
 
 // ExceptionInfoCodec is the codec of [ExceptionInfo].
-var ExceptionInfoCodec = Struct[ExceptionInfo]()
+var ExceptionInfoCodec = Struct[ExceptionInfo]("KRPC", "ExceptionInfo")
 
 // ExpressionCodec is the codec of [Expression].
 var ExpressionCodec = Class("KRPC", "Expression", 1, 3155522758, nil, func(o Object) Expression { return Expression{Object: o} })
 
 // GameSceneCodec is the codec of [GameScene].
-var GameSceneCodec = Enum[GameScene](0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+var GameSceneCodec = Enum[GameScene]("KRPC", "GameScene", 0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
 
 // ModRequirementInfoCodec is the codec of [ModRequirementInfo].
-var ModRequirementInfoCodec = Struct[ModRequirementInfo]()
+var ModRequirementInfoCodec = Struct[ModRequirementInfo]("KRPC", "ModRequirementInfo")
 
 // ParameterInfoCodec is the codec of [ParameterInfo].
-var ParameterInfoCodec = Struct[ParameterInfo]()
+var ParameterInfoCodec = Struct[ParameterInfo]("KRPC", "ParameterInfo")
 
 // ProcedureInfoCodec is the codec of [ProcedureInfo].
-var ProcedureInfoCodec = Struct[ProcedureInfo]()
+var ProcedureInfoCodec = Struct[ProcedureInfo]("KRPC", "ProcedureInfo")
 
 // PropertyInfoCodec is the codec of [PropertyInfo].
-var PropertyInfoCodec = Struct[PropertyInfo]()
+var PropertyInfoCodec = Struct[PropertyInfo]("KRPC", "PropertyInfo")
 
 // ServerSettingsCodec is the codec of [ServerSettings].
-var ServerSettingsCodec = Struct[ServerSettings]()
+var ServerSettingsCodec = Struct[ServerSettings]("KRPC", "ServerSettings")
 
 // ServerStatisticsCodec is the codec of [ServerStatistics].
-var ServerStatisticsCodec = Struct[ServerStatistics]()
+var ServerStatisticsCodec = Struct[ServerStatistics]("KRPC", "ServerStatistics")
 
 // ServerStatusCodec is the codec of [ServerStatus].
-var ServerStatusCodec = Struct[ServerStatus]()
+var ServerStatusCodec = Struct[ServerStatus]("KRPC", "ServerStatus")
 
 // ServiceInfoCodec is the codec of [ServiceInfo].
-var ServiceInfoCodec = Struct[ServiceInfo]()
+var ServiceInfoCodec = Struct[ServiceInfo]("KRPC", "ServiceInfo")
 
 // StructFieldInfoCodec is the codec of [StructFieldInfo].
-var StructFieldInfoCodec = Struct[StructFieldInfo]()
+var StructFieldInfoCodec = Struct[StructFieldInfo]("KRPC", "StructFieldInfo")
 
 // StructInfoCodec is the codec of [StructInfo].
-var StructInfoCodec = Struct[StructInfo]()
+var StructInfoCodec = Struct[StructInfo]("KRPC", "StructInfo")
 
 // TypeCodec is the codec of [Type].
 var TypeCodec = Class("KRPC", "Type", 1, 1893707194, nil, func(o Object) Type { return Type{Object: o} })
 
 // TypeCodeCodec is the codec of [TypeCode].
-var TypeCodeCodec = Enum[TypeCode](1, 2, 3, 4, 5, 6, 7, 8, 9, 100, 101, 102, 200, 201, 300, 301, 302, 303)
+var TypeCodeCodec = Enum[TypeCode]("KRPC", "TypeCode", 1, 2, 3, 4, 5, 6, 7, 8, 9, 100, 101, 102, 200, 201, 300, 301, 302, 303)
 
 // TypeInfoCodec is the codec of [TypeInfo].
-var TypeInfoCodec = Struct[TypeInfo]()
+var TypeInfoCodec = Struct[TypeInfo]("KRPC", "TypeInfo")
 
 // The codecs of the composite types the package uses
 var (

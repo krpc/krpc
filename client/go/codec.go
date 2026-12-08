@@ -3,7 +3,6 @@ package krpc
 import (
 	"maps"
 	"math"
-	"reflect"
 	"slices"
 	"unicode/utf8"
 
@@ -234,20 +233,24 @@ func Nullable[T any](c Codec[T]) Codec[*T] {
 	}
 }
 
-// Enum is the codec of an enumeration with the given values. Decoding a value it does not
-// declare fails.
-func Enum[T ~int32](values ...T) Codec[T] {
+// Enum is the codec of a service's enumeration, with the given values. Decoding a value it
+// does not declare fails.
+func Enum[T ~int32](service, name string, values ...T) Codec[T] {
 	declared := make(map[T]bool, len(values))
 	for _, x := range values {
 		declared[x] = true
 	}
-	return enumCodec(func(v T) bool { return declared[v] })
+	c := enumCodec(func(v T) bool { return declared[v] })
+	register(schema.Type_ENUMERATION, service, name, c)
+	return c
 }
 
-// Flags is the codec of a flags enumeration, whose values combine the flags in the mask.
-// Decoding a value with a bit outside the mask fails.
-func Flags[T ~int32](mask T) Codec[T] {
-	return enumCodec(func(v T) bool { return v&^mask == 0 })
+// Flags is the codec of a service's flags enumeration, whose values combine the flags in the
+// mask. Decoding a value with a bit outside the mask fails.
+func Flags[T ~int32](service, name string, mask T) Codec[T] {
+	c := enumCodec(func(v T) bool { return v&^mask == 0 })
+	register(schema.Type_ENUMERATION, service, name, c)
+	return c
 }
 
 func enumCodec[T ~int32](declared func(T) bool) Codec[T] {
@@ -266,8 +269,9 @@ func enumCodec[T ~int32](declared func(T) bool) Codec[T] {
 
 // Class is the codec of a class, whose values are objects, given the class's service, name
 // and ids, the codec of its base class or nil, and the function that puts an object in a
-// value of the class. It registers the class, so that an object returned as a
-// base class takes it as its own class. The generated packages call it as they initialize.
+// value of the class. It registers the class, so that an object returned as a base class
+// takes it as its own class, and a server side function can return its objects. The
+// generated packages call it as they initialize.
 //
 // The zero value of the class is null, which the codec cannot encode. An object is an Object
 // message, which a client sends with the id alone.
@@ -297,7 +301,7 @@ func Class[T interface {
 		class: declared,
 	}
 	classes.Store(classIDs{serviceID, classID}, declared)
-	classTypes.Store(reflect.TypeFor[T](), declared)
+	register(schema.Type_CLASS, service, name, c)
 	return c
 }
 
@@ -316,16 +320,33 @@ var noneCodec = Codec[struct{}]{
 }
 
 // The items of a List, Set or Tuple message, each the nested encoding of a value
-func encodeItems[T any](item Codec[T], values func(yield func(T) bool)) ([][]byte, error) {
-	var items [][]byte
+func encodeItems[T any](encodeNested func(T) ([]byte, error), values func(yield func(T) bool), count int) ([][]byte, error) {
+	items := make([][]byte, 0, count)
 	for x := range values {
-		data, err := item.encodeNested(x)
+		data, err := encodeNested(x)
 		if err != nil {
 			return nil, err
 		}
 		items = append(items, data)
 	}
 	return items, nil
+}
+
+// A Dictionary message of entries, each the nested encodings of a key and value
+func encodeEntries[K, V any](encodeKey func(K) ([]byte, error), encodeValue func(V) ([]byte, error), entries func(yield func(K, V) bool), count int) ([]byte, error) {
+	dictionary := &schema.Dictionary{Entries: make([]*schema.DictionaryEntry, 0, count)}
+	for k, x := range entries {
+		kd, err := encodeKey(k)
+		if err != nil {
+			return nil, err
+		}
+		vd, err := encodeValue(x)
+		if err != nil {
+			return nil, err
+		}
+		dictionary.Entries = append(dictionary.Entries, &schema.DictionaryEntry{Key: kd, Value: vd})
+	}
+	return marshal(dictionary)
 }
 
 func marshal(message proto.Message) ([]byte, error) {
@@ -347,7 +368,7 @@ func unmarshal(data []byte, message proto.Message) error {
 func List[T any](item Codec[T]) Codec[[]T] {
 	return Codec[[]T]{
 		encode: func(v []T) ([]byte, error) {
-			items, err := encodeItems(item, slices.Values(v))
+			items, err := encodeItems(item.encodeNested, slices.Values(v), len(v))
 			if err != nil {
 				return nil, err
 			}
@@ -374,7 +395,7 @@ func List[T any](item Codec[T]) Codec[[]T] {
 func Set[T comparable](item Codec[T]) Codec[map[T]struct{}] {
 	return Codec[map[T]struct{}]{
 		encode: func(v map[T]struct{}) ([]byte, error) {
-			items, err := encodeItems(item, maps.Keys(v))
+			items, err := encodeItems(item.encodeNested, maps.Keys(v), len(v))
 			if err != nil {
 				return nil, err
 			}
@@ -403,19 +424,7 @@ func Set[T comparable](item Codec[T]) Codec[map[T]struct{}] {
 func Dictionary[K comparable, V any](key Codec[K], value Codec[V]) Codec[map[K]V] {
 	return Codec[map[K]V]{
 		encode: func(v map[K]V) ([]byte, error) {
-			dictionary := &schema.Dictionary{Entries: make([]*schema.DictionaryEntry, 0, len(v))}
-			for k, x := range v {
-				kd, err := key.encodeNested(k)
-				if err != nil {
-					return nil, err
-				}
-				vd, err := value.encodeNested(x)
-				if err != nil {
-					return nil, err
-				}
-				dictionary.Entries = append(dictionary.Entries, &schema.DictionaryEntry{Key: kd, Value: vd})
-			}
-			return marshal(dictionary)
+			return encodeEntries(key.encodeNested, value.encodeNested, maps.All(v), len(v))
 		},
 		decode: func(conn *Connection, data []byte) (map[K]V, error) {
 			var dictionary schema.Dictionary
@@ -459,10 +468,11 @@ func Field[S, F any](codec Codec[F], field func(*S) *F) StructField[S] {
 // Struct is the codec of a service's structure. Its package gives the fields with SetFields
 // as it initializes, once the codecs of the fields exist, as a structure can hold itself
 // through a list.
-func Struct[S any]() Codec[S] {
+func Struct[S any](service, name string) Codec[S] {
 	fields := new([]StructField[S])
 	c := structCodec(fields)
 	c.fields = fields
+	register(schema.Type_STRUCT, service, name, c)
 	return c
 }
 
@@ -492,22 +502,31 @@ func structCodec[S any](fields *[]StructField[S]) Codec[S] {
 		},
 		decode: func(conn *Connection, data []byte) (S, error) {
 			var v S
-			var tuple schema.Tuple
-			if err := unmarshal(data, &tuple); err != nil {
+			items, err := tupleItems(data, len(*fields))
+			if err != nil {
 				return v, err
 			}
-			// Items past the fields are ignored
-			if len(tuple.Items) < len(*fields) {
-				return v, encodingError("%d items, where %d are expected", len(tuple.Items), len(*fields))
-			}
 			for i, f := range *fields {
-				if err := f.decode(conn, tuple.Items[i], &v); err != nil {
+				if err := f.decode(conn, items[i], &v); err != nil {
 					return v, err
 				}
 			}
 			return v, nil
 		},
 	}
+}
+
+// The items of a Tuple message, of which there are at least count. Items past them are
+// ignored.
+func tupleItems(data []byte, count int) ([][]byte, error) {
+	var tuple schema.Tuple
+	if err := unmarshal(data, &tuple); err != nil {
+		return nil, err
+	}
+	if len(tuple.Items) < count {
+		return nil, encodingError("%d items, where %d are expected", len(tuple.Items), count)
+	}
+	return tuple.Items, nil
 }
 
 const nullMessage = "null in a position that cannot hold null"

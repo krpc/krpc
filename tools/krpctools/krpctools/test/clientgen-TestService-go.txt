@@ -41,6 +41,11 @@ func (s *Service) AddMultipleValuesCall(x float32, y int32, z int64) krpc.Call[s
 	)
 }
 
+// AddMultipleValuesCallTemplate is the call template of [Service.AddMultipleValues], for a server side function.
+func AddMultipleValuesCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "AddMultipleValues")
+}
+
 func (s *Service) AddToObjectDictionary(ctx context.Context, d map[string]TestClass, key string) (map[string]TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "AddToObjectDictionary", codecDictionaryStringTestServiceTestClass,
 		krpc.Arg(0, codecDictionaryStringTestServiceTestClass, d),
@@ -54,6 +59,11 @@ func (s *Service) AddToObjectDictionaryCall(d map[string]TestClass, key string) 
 		krpc.Arg(0, codecDictionaryStringTestServiceTestClass, d),
 		krpc.Arg(1, krpc.String, key),
 	)
+}
+
+// AddToObjectDictionaryCallTemplate is the call template of [Service.AddToObjectDictionary], for a server side function.
+func AddToObjectDictionaryCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "AddToObjectDictionary")
 }
 
 func (s *Service) AddToObjectList(ctx context.Context, l []TestClass, value string) ([]TestClass, error) {
@@ -71,6 +81,11 @@ func (s *Service) AddToObjectListCall(l []TestClass, value string) krpc.Call[[]T
 	)
 }
 
+// AddToObjectListCallTemplate is the call template of [Service.AddToObjectList], for a server side function.
+func AddToObjectListCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "AddToObjectList")
+}
+
 func (s *Service) AddToObjectSet(ctx context.Context, h map[TestClass]struct{}, value string) (map[TestClass]struct{}, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "AddToObjectSet", codecSetTestServiceTestClass,
 		krpc.Arg(0, codecSetTestServiceTestClass, h),
@@ -84,6 +99,11 @@ func (s *Service) AddToObjectSetCall(h map[TestClass]struct{}, value string) krp
 		krpc.Arg(0, codecSetTestServiceTestClass, h),
 		krpc.Arg(1, krpc.String, value),
 	)
+}
+
+// AddToObjectSetCallTemplate is the call template of [Service.AddToObjectSet], for a server side function.
+func AddToObjectSetCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "AddToObjectSet")
 }
 
 // Options:
@@ -112,6 +132,11 @@ func (s *Service) BlockingProcedureCall(n int32, opts ...BlockingProcedureOption
 	return krpc.NewCall(s.conn, "TestService", "BlockingProcedure", krpc.Sint32, args...)
 }
 
+// BlockingProcedureCallTemplate is the call template of [Service.BlockingProcedure], for a server side function.
+func BlockingProcedureCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "BlockingProcedure")
+}
+
 func (s *Service) BoolToString(ctx context.Context, value bool) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "BoolToString", krpc.String,
 		krpc.Arg(0, krpc.Bool, value),
@@ -123,6 +148,11 @@ func (s *Service) BoolToStringCall(value bool) krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "BoolToString", krpc.String,
 		krpc.Arg(0, krpc.Bool, value),
 	)
+}
+
+// BoolToStringCallTemplate is the call template of [Service.BoolToString], for a server side function.
+func BoolToStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "BoolToString")
 }
 
 // Options:
@@ -145,6 +175,11 @@ func (s *Service) BytesDefaultCall(opts ...BytesDefaultOption) krpc.Call[[]byte]
 	return krpc.NewCall(s.conn, "TestService", "BytesDefault", krpc.Bytes, args...)
 }
 
+// BytesDefaultCallTemplate is the call template of [Service.BytesDefault], for a server side function.
+func BytesDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "BytesDefault")
+}
+
 func (s *Service) BytesToHexString(ctx context.Context, value []byte) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "BytesToHexString", krpc.String,
 		krpc.Arg(0, krpc.Bytes, value),
@@ -158,6 +193,11 @@ func (s *Service) BytesToHexStringCall(value []byte) krpc.Call[string] {
 	)
 }
 
+// BytesToHexStringCallTemplate is the call template of [Service.BytesToHexString], for a server side function.
+func BytesToHexStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "BytesToHexString")
+}
+
 // A procedure whose C++ helpers are named as the procedures declared after it.
 func (s *Service) Count(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "Count", krpc.Sint32)
@@ -166,6 +206,11 @@ func (s *Service) Count(ctx context.Context) (int32, error) {
 // Count_Call is the call of [Service.Count], for a stream.
 func (s *Service) Count_Call() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "Count", krpc.Sint32)
+}
+
+// CountCallTemplate is the call template of [Service.Count], for a server side function.
+func CountCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Count")
 }
 
 // A procedure named after the C++ call helper of Count.
@@ -178,6 +223,11 @@ func (s *Service) CountCallCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "CountCall", krpc.Sint32)
 }
 
+// CountCallCallTemplate is the call template of [Service.CountCall], for a server side function.
+func CountCallCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "CountCall")
+}
+
 // A procedure named after the C++ call template helper of Count.
 func (s *Service) CountCallTemplate(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "CountCallTemplate", krpc.Sint32)
@@ -186,6 +236,11 @@ func (s *Service) CountCallTemplate(ctx context.Context) (int32, error) {
 // CountCallTemplateCall is the call of [Service.CountCallTemplate], for a stream.
 func (s *Service) CountCallTemplateCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "CountCallTemplate", krpc.Sint32)
+}
+
+// CountCallTemplateCallTemplate is the call template of [Service.CountCallTemplate], for a server side function.
+func CountCallTemplateCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "CountCallTemplate")
 }
 
 // Options:
@@ -207,6 +262,11 @@ func (s *Service) CounterCall(opts ...CounterOption) krpc.Call[int32] {
 		args = append(args, o.counterArg())
 	}
 	return krpc.NewCall(s.conn, "TestService", "Counter", krpc.Sint32, args...)
+}
+
+// CounterCallTemplate is the call template of [Service.Counter], for a server side function.
+func CounterCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Counter")
 }
 
 // Returns a struct whose IntField counts the number of times it has been called, so that a
@@ -232,6 +292,11 @@ func (s *Service) CounterStructCall(opts ...CounterStructOption) krpc.Call[TestS
 	return krpc.NewCall(s.conn, "TestService", "CounterStruct", TestStructCodec, args...)
 }
 
+// CounterStructCallTemplate is the call template of [Service.CounterStruct], for a server side function.
+func CounterStructCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "CounterStruct")
+}
+
 // A new circle.
 func (s *Service) CreateCircle(ctx context.Context, name string, radius float64) (Circle, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "CreateCircle", CircleCodec,
@@ -248,6 +313,11 @@ func (s *Service) CreateCircleCall(name string, radius float64) krpc.Call[Circle
 	)
 }
 
+// CreateCircleCallTemplate is the call template of [Service.CreateCircle], for a server side function.
+func CreateCircleCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "CreateCircle")
+}
+
 // Create an instance of a deprecated class documentation string.
 //
 // Deprecated: Use CreateTestObject instead.
@@ -256,8 +326,17 @@ func (s *Service) CreateDeprecatedClass(ctx context.Context) (DeprecatedClass, e
 }
 
 // CreateDeprecatedClassCall is the call of [Service.CreateDeprecatedClass], for a stream.
+//
+// Deprecated: Use CreateTestObject instead.
 func (s *Service) CreateDeprecatedClassCall() krpc.Call[DeprecatedClass] {
 	return krpc.NewCall(s.conn, "TestService", "CreateDeprecatedClass", DeprecatedClassCodec)
+}
+
+// CreateDeprecatedClassCallTemplate is the call template of [Service.CreateDeprecatedClass], for a server side function.
+//
+// Deprecated: Use CreateTestObject instead.
+func CreateDeprecatedClassCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "CreateDeprecatedClass")
 }
 
 // A new object of the class named Object.
@@ -274,6 +353,11 @@ func (s *Service) CreateObjectCall(name string) krpc.Call[Object] {
 	)
 }
 
+// CreateObjectCallTemplate is the call template of [Service.CreateObject], for a server side function.
+func CreateObjectCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "CreateObject")
+}
+
 func (s *Service) CreateTestObject(ctx context.Context, value string) (TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "CreateTestObject", TestClassCodec,
 		krpc.Arg(0, krpc.String, value),
@@ -285,6 +369,11 @@ func (s *Service) CreateTestObjectCall(value string) krpc.Call[TestClass] {
 	return krpc.NewCall(s.conn, "TestService", "CreateTestObject", TestClassCodec,
 		krpc.Arg(0, krpc.String, value),
 	)
+}
+
+// CreateTestObjectCallTemplate is the call template of [Service.CreateTestObject], for a server side function.
+func CreateTestObjectCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "CreateTestObject")
 }
 
 // A new triangle.
@@ -301,6 +390,11 @@ func (s *Service) CreateTriangleCall(name string) krpc.Call[Triangle] {
 	)
 }
 
+// CreateTriangleCallTemplate is the call template of [Service.CreateTriangle], for a server side function.
+func CreateTriangleCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "CreateTriangle")
+}
+
 // Deprecated procedure documentation string.
 //
 // Deprecated: Use FloatToString instead.
@@ -311,10 +405,19 @@ func (s *Service) DeprecatedProcedure(ctx context.Context, value float32) (strin
 }
 
 // DeprecatedProcedureCall is the call of [Service.DeprecatedProcedure], for a stream.
+//
+// Deprecated: Use FloatToString instead.
 func (s *Service) DeprecatedProcedureCall(value float32) krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "DeprecatedProcedure", krpc.String,
 		krpc.Arg(0, krpc.Float, value),
 	)
+}
+
+// DeprecatedProcedureCallTemplate is the call template of [Service.DeprecatedProcedure], for a server side function.
+//
+// Deprecated: Use FloatToString instead.
+func DeprecatedProcedureCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DeprecatedProcedure")
 }
 
 // Deprecated procedure with no reason documentation string.
@@ -327,10 +430,19 @@ func (s *Service) DeprecatedProcedureNoMessage(ctx context.Context, value float3
 }
 
 // DeprecatedProcedureNoMessageCall is the call of [Service.DeprecatedProcedureNoMessage], for a stream.
+//
+// Deprecated: do not use.
 func (s *Service) DeprecatedProcedureNoMessageCall(value float32) krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "DeprecatedProcedureNoMessage", krpc.String,
 		krpc.Arg(0, krpc.Float, value),
 	)
+}
+
+// DeprecatedProcedureNoMessageCallTemplate is the call template of [Service.DeprecatedProcedureNoMessage], for a server side function.
+//
+// Deprecated: do not use.
+func DeprecatedProcedureNoMessageCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DeprecatedProcedureNoMessage")
 }
 
 // Procedure returning a deprecated struct documentation string.
@@ -341,8 +453,17 @@ func (s *Service) DeprecatedStructProcedure(ctx context.Context) (DeprecatedStru
 }
 
 // DeprecatedStructProcedureCall is the call of [Service.DeprecatedStructProcedure], for a stream.
+//
+// Deprecated: Use TestStruct instead.
 func (s *Service) DeprecatedStructProcedureCall() krpc.Call[DeprecatedStruct] {
 	return krpc.NewCall(s.conn, "TestService", "DeprecatedStructProcedure", DeprecatedStructCodec)
+}
+
+// DeprecatedStructProcedureCallTemplate is the call template of [Service.DeprecatedStructProcedure], for a server side function.
+//
+// Deprecated: Use TestStruct instead.
+func DeprecatedStructProcedureCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DeprecatedStructProcedure")
 }
 
 // The description of a shape.
@@ -357,6 +478,11 @@ func (s *Service) DescribeShapeCall(shape Shape) krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "DescribeShape", krpc.String,
 		krpc.Arg(0, ShapeCodec, shape),
 	)
+}
+
+// DescribeShapeCallTemplate is the call template of [Service.DescribeShape], for a server side function.
+func DescribeShapeCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DescribeShape")
 }
 
 // Options:
@@ -377,6 +503,11 @@ func (s *Service) DictionaryDefaultCall(opts ...DictionaryDefaultOption) krpc.Ca
 		args = append(args, o.dictionaryDefaultArg())
 	}
 	return krpc.NewCall(s.conn, "TestService", "DictionaryDefault", codecDictionarySint32Bool, args...)
+}
+
+// DictionaryDefaultCallTemplate is the call template of [Service.DictionaryDefault], for a server side function.
+func DictionaryDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DictionaryDefault")
 }
 
 // Procedure whose defaults are the special values of double.
@@ -405,6 +536,11 @@ func (s *Service) DoubleSpecialDefaultsCall(opts ...DoubleSpecialDefaultsOption)
 	return krpc.NewCall(s.conn, "TestService", "DoubleSpecialDefaults", codecListDouble, args...)
 }
 
+// DoubleSpecialDefaultsCallTemplate is the call template of [Service.DoubleSpecialDefaults], for a server side function.
+func DoubleSpecialDefaultsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DoubleSpecialDefaults")
+}
+
 func (s *Service) DoubleToString(ctx context.Context, value float64) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "DoubleToString", krpc.String,
 		krpc.Arg(0, krpc.Double, value),
@@ -416,6 +552,11 @@ func (s *Service) DoubleToStringCall(value float64) krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "DoubleToString", krpc.String,
 		krpc.Arg(0, krpc.Double, value),
 	)
+}
+
+// DoubleToStringCallTemplate is the call template of [Service.DoubleToString], for a server side function.
+func DoubleToStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DoubleToString")
 }
 
 // The expression tree of a function, as text.
@@ -432,6 +573,11 @@ func (s *Service) DumpExpressionTreeCall(expression krpc.Expression) krpc.Call[s
 	)
 }
 
+// DumpExpressionTreeCallTemplate is the call template of [Service.DumpExpressionTree], for a server side function.
+func DumpExpressionTreeCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DumpExpressionTree")
+}
+
 func (s *Service) EchoBranch(ctx context.Context, value TestBranch) (TestBranch, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoBranch", TestBranchCodec,
 		krpc.Arg(0, TestBranchCodec, value),
@@ -443,6 +589,11 @@ func (s *Service) EchoBranchCall(value TestBranch) krpc.Call[TestBranch] {
 	return krpc.NewCall(s.conn, "TestService", "EchoBranch", TestBranchCodec,
 		krpc.Arg(0, TestBranchCodec, value),
 	)
+}
+
+// EchoBranchCallTemplate is the call template of [Service.EchoBranch], for a server side function.
+func EchoBranchCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoBranch")
 }
 
 func (s *Service) EchoDictionaryOfNullableObjects(ctx context.Context, d map[string]TestClass) (map[string]TestClass, error) {
@@ -458,6 +609,11 @@ func (s *Service) EchoDictionaryOfNullableObjectsCall(d map[string]TestClass) kr
 	)
 }
 
+// EchoDictionaryOfNullableObjectsCallTemplate is the call template of [Service.EchoDictionaryOfNullableObjects], for a server side function.
+func EchoDictionaryOfNullableObjectsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoDictionaryOfNullableObjects")
+}
+
 func (s *Service) EchoGrid(ctx context.Context, value TestGrid) (TestGrid, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoGrid", TestGridCodec,
 		krpc.Arg(0, TestGridCodec, value),
@@ -469,6 +625,11 @@ func (s *Service) EchoGridCall(value TestGrid) krpc.Call[TestGrid] {
 	return krpc.NewCall(s.conn, "TestService", "EchoGrid", TestGridCodec,
 		krpc.Arg(0, TestGridCodec, value),
 	)
+}
+
+// EchoGridCallTemplate is the call template of [Service.EchoGrid], for a server side function.
+func EchoGridCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoGrid")
 }
 
 func (s *Service) EchoListOfNullableInts(ctx context.Context, l []*int32) ([]*int32, error) {
@@ -484,6 +645,11 @@ func (s *Service) EchoListOfNullableIntsCall(l []*int32) krpc.Call[[]*int32] {
 	)
 }
 
+// EchoListOfNullableIntsCallTemplate is the call template of [Service.EchoListOfNullableInts], for a server side function.
+func EchoListOfNullableIntsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoListOfNullableInts")
+}
+
 func (s *Service) EchoListOfNullableObjects(ctx context.Context, l []TestClass) ([]TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoListOfNullableObjects", codecListNullableTestServiceTestClass,
 		krpc.Arg(0, codecListNullableTestServiceTestClass, l),
@@ -495,6 +661,11 @@ func (s *Service) EchoListOfNullableObjectsCall(l []TestClass) krpc.Call[[]TestC
 	return krpc.NewCall(s.conn, "TestService", "EchoListOfNullableObjects", codecListNullableTestServiceTestClass,
 		krpc.Arg(0, codecListNullableTestServiceTestClass, l),
 	)
+}
+
+// EchoListOfNullableObjectsCallTemplate is the call template of [Service.EchoListOfNullableObjects], for a server side function.
+func EchoListOfNullableObjectsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoListOfNullableObjects")
 }
 
 func (s *Service) EchoNestedListOfNullableObjects(ctx context.Context, l [][]TestClass) ([][]TestClass, error) {
@@ -510,6 +681,11 @@ func (s *Service) EchoNestedListOfNullableObjectsCall(l [][]TestClass) krpc.Call
 	)
 }
 
+// EchoNestedListOfNullableObjectsCallTemplate is the call template of [Service.EchoNestedListOfNullableObjects], for a server side function.
+func EchoNestedListOfNullableObjectsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNestedListOfNullableObjects")
+}
+
 func (s *Service) EchoNestedNullableStruct(ctx context.Context, value TestNestedNullableStruct) (TestNestedNullableStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNestedNullableStruct", TestNestedNullableStructCodec,
 		krpc.Arg(0, TestNestedNullableStructCodec, value),
@@ -521,6 +697,11 @@ func (s *Service) EchoNestedNullableStructCall(value TestNestedNullableStruct) k
 	return krpc.NewCall(s.conn, "TestService", "EchoNestedNullableStruct", TestNestedNullableStructCodec,
 		krpc.Arg(0, TestNestedNullableStructCodec, value),
 	)
+}
+
+// EchoNestedNullableStructCallTemplate is the call template of [Service.EchoNestedNullableStruct], for a server side function.
+func EchoNestedNullableStructCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNestedNullableStruct")
 }
 
 func (s *Service) EchoNullableBool(ctx context.Context, value *bool) (*bool, error) {
@@ -536,6 +717,11 @@ func (s *Service) EchoNullableBoolCall(value *bool) krpc.Call[*bool] {
 	)
 }
 
+// EchoNullableBoolCallTemplate is the call template of [Service.EchoNullableBool], for a server side function.
+func EchoNullableBoolCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableBool")
+}
+
 func (s *Service) EchoNullableBytes(ctx context.Context, value *[]byte) (*[]byte, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableBytes", codecNullableBytes,
 		krpc.Arg(0, codecNullableBytes, value),
@@ -547,6 +733,11 @@ func (s *Service) EchoNullableBytesCall(value *[]byte) krpc.Call[*[]byte] {
 	return krpc.NewCall(s.conn, "TestService", "EchoNullableBytes", codecNullableBytes,
 		krpc.Arg(0, codecNullableBytes, value),
 	)
+}
+
+// EchoNullableBytesCallTemplate is the call template of [Service.EchoNullableBytes], for a server side function.
+func EchoNullableBytesCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableBytes")
 }
 
 func (s *Service) EchoNullableDictionary(ctx context.Context, d *map[string]int32) (*map[string]int32, error) {
@@ -562,6 +753,11 @@ func (s *Service) EchoNullableDictionaryCall(d *map[string]int32) krpc.Call[*map
 	)
 }
 
+// EchoNullableDictionaryCallTemplate is the call template of [Service.EchoNullableDictionary], for a server side function.
+func EchoNullableDictionaryCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableDictionary")
+}
+
 func (s *Service) EchoNullableDouble(ctx context.Context, value *float64) (*float64, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableDouble", codecNullableDouble,
 		krpc.Arg(0, codecNullableDouble, value),
@@ -573,6 +769,11 @@ func (s *Service) EchoNullableDoubleCall(value *float64) krpc.Call[*float64] {
 	return krpc.NewCall(s.conn, "TestService", "EchoNullableDouble", codecNullableDouble,
 		krpc.Arg(0, codecNullableDouble, value),
 	)
+}
+
+// EchoNullableDoubleCallTemplate is the call template of [Service.EchoNullableDouble], for a server side function.
+func EchoNullableDoubleCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableDouble")
 }
 
 func (s *Service) EchoNullableEnum(ctx context.Context, x *TestEnum) (*TestEnum, error) {
@@ -588,6 +789,11 @@ func (s *Service) EchoNullableEnumCall(x *TestEnum) krpc.Call[*TestEnum] {
 	)
 }
 
+// EchoNullableEnumCallTemplate is the call template of [Service.EchoNullableEnum], for a server side function.
+func EchoNullableEnumCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableEnum")
+}
+
 func (s *Service) EchoNullableFlags(ctx context.Context, x *TestFlags) (*TestFlags, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableFlags", codecNullableTestServiceTestFlags,
 		krpc.Arg(0, codecNullableTestServiceTestFlags, x),
@@ -601,6 +807,11 @@ func (s *Service) EchoNullableFlagsCall(x *TestFlags) krpc.Call[*TestFlags] {
 	)
 }
 
+// EchoNullableFlagsCallTemplate is the call template of [Service.EchoNullableFlags], for a server side function.
+func EchoNullableFlagsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableFlags")
+}
+
 func (s *Service) EchoNullableFloat(ctx context.Context, value *float32) (*float32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableFloat", codecNullableFloat,
 		krpc.Arg(0, codecNullableFloat, value),
@@ -612,6 +823,11 @@ func (s *Service) EchoNullableFloatCall(value *float32) krpc.Call[*float32] {
 	return krpc.NewCall(s.conn, "TestService", "EchoNullableFloat", codecNullableFloat,
 		krpc.Arg(0, codecNullableFloat, value),
 	)
+}
+
+// EchoNullableFloatCallTemplate is the call template of [Service.EchoNullableFloat], for a server side function.
+func EchoNullableFloatCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableFloat")
 }
 
 // Returns the given value.
@@ -628,6 +844,11 @@ func (s *Service) EchoNullableIntCall(value *int32) krpc.Call[*int32] {
 	)
 }
 
+// EchoNullableIntCallTemplate is the call template of [Service.EchoNullableInt], for a server side function.
+func EchoNullableIntCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableInt")
+}
+
 func (s *Service) EchoNullableList(ctx context.Context, l *[]int32) (*[]int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableList", codecNullableListSint32,
 		krpc.Arg(0, codecNullableListSint32, l),
@@ -639,6 +860,11 @@ func (s *Service) EchoNullableListCall(l *[]int32) krpc.Call[*[]int32] {
 	return krpc.NewCall(s.conn, "TestService", "EchoNullableList", codecNullableListSint32,
 		krpc.Arg(0, codecNullableListSint32, l),
 	)
+}
+
+// EchoNullableListCallTemplate is the call template of [Service.EchoNullableList], for a server side function.
+func EchoNullableListCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableList")
 }
 
 func (s *Service) EchoNullableLong(ctx context.Context, value *int64) (*int64, error) {
@@ -654,6 +880,11 @@ func (s *Service) EchoNullableLongCall(value *int64) krpc.Call[*int64] {
 	)
 }
 
+// EchoNullableLongCallTemplate is the call template of [Service.EchoNullableLong], for a server side function.
+func EchoNullableLongCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableLong")
+}
+
 func (s *Service) EchoNullableSet(ctx context.Context, h *map[int32]struct{}) (*map[int32]struct{}, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableSet", codecNullableSetSint32,
 		krpc.Arg(0, codecNullableSetSint32, h),
@@ -665,6 +896,11 @@ func (s *Service) EchoNullableSetCall(h *map[int32]struct{}) krpc.Call[*map[int3
 	return krpc.NewCall(s.conn, "TestService", "EchoNullableSet", codecNullableSetSint32,
 		krpc.Arg(0, codecNullableSetSint32, h),
 	)
+}
+
+// EchoNullableSetCallTemplate is the call template of [Service.EchoNullableSet], for a server side function.
+func EchoNullableSetCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableSet")
 }
 
 func (s *Service) EchoNullableString(ctx context.Context, value *string) (*string, error) {
@@ -680,6 +916,11 @@ func (s *Service) EchoNullableStringCall(value *string) krpc.Call[*string] {
 	)
 }
 
+// EchoNullableStringCallTemplate is the call template of [Service.EchoNullableString], for a server side function.
+func EchoNullableStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableString")
+}
+
 func (s *Service) EchoNullableTuple(ctx context.Context, t *krpc.Tuple2[int32, int64]) (*krpc.Tuple2[int32, int64], error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableTuple", codecNullableTuple2Sint32Sint64,
 		krpc.Arg(0, codecNullableTuple2Sint32Sint64, t),
@@ -691,6 +932,11 @@ func (s *Service) EchoNullableTupleCall(t *krpc.Tuple2[int32, int64]) krpc.Call[
 	return krpc.NewCall(s.conn, "TestService", "EchoNullableTuple", codecNullableTuple2Sint32Sint64,
 		krpc.Arg(0, codecNullableTuple2Sint32Sint64, t),
 	)
+}
+
+// EchoNullableTupleCallTemplate is the call template of [Service.EchoNullableTuple], for a server side function.
+func EchoNullableTupleCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableTuple")
 }
 
 func (s *Service) EchoNullableUInt(ctx context.Context, value *uint32) (*uint32, error) {
@@ -706,6 +952,11 @@ func (s *Service) EchoNullableUIntCall(value *uint32) krpc.Call[*uint32] {
 	)
 }
 
+// EchoNullableUIntCallTemplate is the call template of [Service.EchoNullableUInt], for a server side function.
+func EchoNullableUIntCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableUInt")
+}
+
 func (s *Service) EchoNullableULong(ctx context.Context, value *uint64) (*uint64, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableULong", codecNullableUint64,
 		krpc.Arg(0, codecNullableUint64, value),
@@ -717,6 +968,11 @@ func (s *Service) EchoNullableULongCall(value *uint64) krpc.Call[*uint64] {
 	return krpc.NewCall(s.conn, "TestService", "EchoNullableULong", codecNullableUint64,
 		krpc.Arg(0, codecNullableUint64, value),
 	)
+}
+
+// EchoNullableULongCallTemplate is the call template of [Service.EchoNullableULong], for a server side function.
+func EchoNullableULongCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoNullableULong")
 }
 
 // Returns the shape it is given, as a shape.
@@ -733,6 +989,11 @@ func (s *Service) EchoShapeCall(shape Shape) krpc.Call[Shape] {
 	)
 }
 
+// EchoShapeCallTemplate is the call template of [Service.EchoShape], for a server side function.
+func EchoShapeCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoShape")
+}
+
 // Returns the shapes it is given, as shapes.
 func (s *Service) EchoShapes(ctx context.Context, shapes []Shape) ([]Shape, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoShapes", codecListTestServiceShape,
@@ -745,6 +1006,11 @@ func (s *Service) EchoShapesCall(shapes []Shape) krpc.Call[[]Shape] {
 	return krpc.NewCall(s.conn, "TestService", "EchoShapes", codecListTestServiceShape,
 		krpc.Arg(0, codecListTestServiceShape, shapes),
 	)
+}
+
+// EchoShapesCallTemplate is the call template of [Service.EchoShapes], for a server side function.
+func EchoShapesCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoShapes")
 }
 
 func (s *Service) EchoStringSet(ctx context.Context, h map[string]struct{}) (map[string]struct{}, error) {
@@ -760,6 +1026,11 @@ func (s *Service) EchoStringSetCall(h map[string]struct{}) krpc.Call[map[string]
 	)
 }
 
+// EchoStringSetCallTemplate is the call template of [Service.EchoStringSet], for a server side function.
+func EchoStringSetCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoStringSet")
+}
+
 func (s *Service) EchoTestObject(ctx context.Context, value TestClass) (TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoTestObject", codecNullableTestServiceTestClass,
 		krpc.Arg(0, codecNullableTestServiceTestClass, value),
@@ -771,6 +1042,11 @@ func (s *Service) EchoTestObjectCall(value TestClass) krpc.Call[TestClass] {
 	return krpc.NewCall(s.conn, "TestService", "EchoTestObject", codecNullableTestServiceTestClass,
 		krpc.Arg(0, codecNullableTestServiceTestClass, value),
 	)
+}
+
+// EchoTestObjectCallTemplate is the call template of [Service.EchoTestObject], for a server side function.
+func EchoTestObjectCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoTestObject")
 }
 
 func (s *Service) EchoTree(ctx context.Context, value TestTree) (TestTree, error) {
@@ -786,6 +1062,11 @@ func (s *Service) EchoTreeCall(value TestTree) krpc.Call[TestTree] {
 	)
 }
 
+// EchoTreeCallTemplate is the call template of [Service.EchoTree], for a server side function.
+func EchoTreeCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoTree")
+}
+
 func (s *Service) EchoTupleWithANullableObject(ctx context.Context, t krpc.Tuple2[int32, TestClass]) (krpc.Tuple2[int32, TestClass], error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoTupleWithANullableObject", codecTuple2Sint32NullableTestServiceTestClass,
 		krpc.Arg(0, codecTuple2Sint32NullableTestServiceTestClass, t),
@@ -797,6 +1078,11 @@ func (s *Service) EchoTupleWithANullableObjectCall(t krpc.Tuple2[int32, TestClas
 	return krpc.NewCall(s.conn, "TestService", "EchoTupleWithANullableObject", codecTuple2Sint32NullableTestServiceTestClass,
 		krpc.Arg(0, codecTuple2Sint32NullableTestServiceTestClass, t),
 	)
+}
+
+// EchoTupleWithANullableObjectCallTemplate is the call template of [Service.EchoTupleWithANullableObject], for a server side function.
+func EchoTupleWithANullableObjectCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EchoTupleWithANullableObject")
 }
 
 // Options:
@@ -819,6 +1105,11 @@ func (s *Service) EmptyListDefaultCall(opts ...EmptyListDefaultOption) krpc.Call
 	return krpc.NewCall(s.conn, "TestService", "EmptyListDefault", codecListString, args...)
 }
 
+// EmptyListDefaultCallTemplate is the call template of [Service.EmptyListDefault], for a server side function.
+func EmptyListDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EmptyListDefault")
+}
+
 // Options:
 //
 //   - [WithEnumDefaultX], which defaults to TestEnumValueC
@@ -839,6 +1130,11 @@ func (s *Service) EnumDefaultCall(opts ...EnumDefaultOption) krpc.Call[TestEnum]
 	return krpc.NewCall(s.conn, "TestService", "EnumDefault", TestEnumCodec, args...)
 }
 
+// EnumDefaultCallTemplate is the call template of [Service.EnumDefault], for a server side function.
+func EnumDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EnumDefault")
+}
+
 func (s *Service) EnumEcho(ctx context.Context, x TestEnum) (TestEnum, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EnumEcho", TestEnumCodec,
 		krpc.Arg(0, TestEnumCodec, x),
@@ -850,6 +1146,11 @@ func (s *Service) EnumEchoCall(x TestEnum) krpc.Call[TestEnum] {
 	return krpc.NewCall(s.conn, "TestService", "EnumEcho", TestEnumCodec,
 		krpc.Arg(0, TestEnumCodec, x),
 	)
+}
+
+// EnumEchoCallTemplate is the call template of [Service.EnumEcho], for a server side function.
+func EnumEchoCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EnumEcho")
 }
 
 // Options:
@@ -872,6 +1173,11 @@ func (s *Service) EnumListDefaultCall(opts ...EnumListDefaultOption) krpc.Call[[
 	return krpc.NewCall(s.conn, "TestService", "EnumListDefault", codecListTestServiceTestEnum, args...)
 }
 
+// EnumListDefaultCallTemplate is the call template of [Service.EnumListDefault], for a server side function.
+func EnumListDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EnumListDefault")
+}
+
 func (s *Service) EnumToString(ctx context.Context, x TestEnum) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EnumToString", krpc.String,
 		krpc.Arg(0, TestEnumCodec, x),
@@ -883,6 +1189,11 @@ func (s *Service) EnumToStringCall(x TestEnum) krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "EnumToString", krpc.String,
 		krpc.Arg(0, TestEnumCodec, x),
 	)
+}
+
+// EnumToStringCallTemplate is the call template of [Service.EnumToString], for a server side function.
+func EnumToStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "EnumToString")
 }
 
 // Options:
@@ -905,6 +1216,11 @@ func (s *Service) FlagsDefaultCall(opts ...FlagsDefaultOption) krpc.Call[TestFla
 	return krpc.NewCall(s.conn, "TestService", "FlagsDefault", TestFlagsCodec, args...)
 }
 
+// FlagsDefaultCallTemplate is the call template of [Service.FlagsDefault], for a server side function.
+func FlagsDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "FlagsDefault")
+}
+
 func (s *Service) FlagsEcho(ctx context.Context, x TestFlags) (TestFlags, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "FlagsEcho", TestFlagsCodec,
 		krpc.Arg(0, TestFlagsCodec, x),
@@ -916,6 +1232,11 @@ func (s *Service) FlagsEchoCall(x TestFlags) krpc.Call[TestFlags] {
 	return krpc.NewCall(s.conn, "TestService", "FlagsEcho", TestFlagsCodec,
 		krpc.Arg(0, TestFlagsCodec, x),
 	)
+}
+
+// FlagsEchoCallTemplate is the call template of [Service.FlagsEcho], for a server side function.
+func FlagsEchoCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "FlagsEcho")
 }
 
 func (s *Service) FlagsListEcho(ctx context.Context, x []TestFlags) ([]TestFlags, error) {
@@ -931,6 +1252,11 @@ func (s *Service) FlagsListEchoCall(x []TestFlags) krpc.Call[[]TestFlags] {
 	)
 }
 
+// FlagsListEchoCallTemplate is the call template of [Service.FlagsListEcho], for a server side function.
+func FlagsListEchoCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "FlagsListEcho")
+}
+
 func (s *Service) FlagsStructEcho(ctx context.Context, x TestFlagsStruct) (TestFlagsStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "FlagsStructEcho", TestFlagsStructCodec,
 		krpc.Arg(0, TestFlagsStructCodec, x),
@@ -944,6 +1270,11 @@ func (s *Service) FlagsStructEchoCall(x TestFlagsStruct) krpc.Call[TestFlagsStru
 	)
 }
 
+// FlagsStructEchoCallTemplate is the call template of [Service.FlagsStructEcho], for a server side function.
+func FlagsStructEchoCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "FlagsStructEcho")
+}
+
 func (s *Service) FlagsToInt(ctx context.Context, x TestFlags) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "FlagsToInt", krpc.Sint32,
 		krpc.Arg(0, TestFlagsCodec, x),
@@ -955,6 +1286,11 @@ func (s *Service) FlagsToIntCall(x TestFlags) krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "FlagsToInt", krpc.Sint32,
 		krpc.Arg(0, TestFlagsCodec, x),
 	)
+}
+
+// FlagsToIntCallTemplate is the call template of [Service.FlagsToInt], for a server side function.
+func FlagsToIntCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "FlagsToInt")
 }
 
 // Procedure whose defaults are the special values of float, plus a finite fraction that no
@@ -986,6 +1322,11 @@ func (s *Service) FloatSpecialDefaultsCall(opts ...FloatSpecialDefaultsOption) k
 	return krpc.NewCall(s.conn, "TestService", "FloatSpecialDefaults", codecListFloat, args...)
 }
 
+// FloatSpecialDefaultsCallTemplate is the call template of [Service.FloatSpecialDefaults], for a server side function.
+func FloatSpecialDefaultsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "FloatSpecialDefaults")
+}
+
 // Procedure documentation string.
 func (s *Service) FloatToString(ctx context.Context, value float32) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "FloatToString", krpc.String,
@@ -998,6 +1339,11 @@ func (s *Service) FloatToStringCall(value float32) krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "FloatToString", krpc.String,
 		krpc.Arg(0, krpc.Float, value),
 	)
+}
+
+// FloatToStringCallTemplate is the call template of [Service.FloatToString], for a server side function.
+func FloatToStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "FloatToString")
 }
 
 func (s *Service) HexStringToBytes(ctx context.Context, value string) ([]byte, error) {
@@ -1013,6 +1359,11 @@ func (s *Service) HexStringToBytesCall(value string) krpc.Call[[]byte] {
 	)
 }
 
+// HexStringToBytesCallTemplate is the call template of [Service.HexStringToBytes], for a server side function.
+func HexStringToBytesCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "HexStringToBytes")
+}
+
 func (s *Service) IncrementDictionary(ctx context.Context, d map[string]int32) (map[string]int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "IncrementDictionary", codecDictionaryStringSint32,
 		krpc.Arg(0, codecDictionaryStringSint32, d),
@@ -1024,6 +1375,11 @@ func (s *Service) IncrementDictionaryCall(d map[string]int32) krpc.Call[map[stri
 	return krpc.NewCall(s.conn, "TestService", "IncrementDictionary", codecDictionaryStringSint32,
 		krpc.Arg(0, codecDictionaryStringSint32, d),
 	)
+}
+
+// IncrementDictionaryCallTemplate is the call template of [Service.IncrementDictionary], for a server side function.
+func IncrementDictionaryCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "IncrementDictionary")
 }
 
 func (s *Service) IncrementList(ctx context.Context, l []int32) ([]int32, error) {
@@ -1039,6 +1395,11 @@ func (s *Service) IncrementListCall(l []int32) krpc.Call[[]int32] {
 	)
 }
 
+// IncrementListCallTemplate is the call template of [Service.IncrementList], for a server side function.
+func IncrementListCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "IncrementList")
+}
+
 func (s *Service) IncrementListOfStructs(ctx context.Context, l []TestStruct) ([]TestStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "IncrementListOfStructs", codecListTestServiceTestStruct,
 		krpc.Arg(0, codecListTestServiceTestStruct, l),
@@ -1050,6 +1411,11 @@ func (s *Service) IncrementListOfStructsCall(l []TestStruct) krpc.Call[[]TestStr
 	return krpc.NewCall(s.conn, "TestService", "IncrementListOfStructs", codecListTestServiceTestStruct,
 		krpc.Arg(0, codecListTestServiceTestStruct, l),
 	)
+}
+
+// IncrementListOfStructsCallTemplate is the call template of [Service.IncrementListOfStructs], for a server side function.
+func IncrementListOfStructsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "IncrementListOfStructs")
 }
 
 func (s *Service) IncrementNestedCollection(ctx context.Context, d map[string][]int32) (map[string][]int32, error) {
@@ -1065,6 +1431,11 @@ func (s *Service) IncrementNestedCollectionCall(d map[string][]int32) krpc.Call[
 	)
 }
 
+// IncrementNestedCollectionCallTemplate is the call template of [Service.IncrementNestedCollection], for a server side function.
+func IncrementNestedCollectionCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "IncrementNestedCollection")
+}
+
 func (s *Service) IncrementSet(ctx context.Context, h map[int32]struct{}) (map[int32]struct{}, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "IncrementSet", codecSetSint32,
 		krpc.Arg(0, codecSetSint32, h),
@@ -1078,6 +1449,11 @@ func (s *Service) IncrementSetCall(h map[int32]struct{}) krpc.Call[map[int32]str
 	)
 }
 
+// IncrementSetCallTemplate is the call template of [Service.IncrementSet], for a server side function.
+func IncrementSetCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "IncrementSet")
+}
+
 func (s *Service) IncrementTuple(ctx context.Context, t krpc.Tuple2[int32, int64]) (krpc.Tuple2[int32, int64], error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "IncrementTuple", codecTuple2Sint32Sint64,
 		krpc.Arg(0, codecTuple2Sint32Sint64, t),
@@ -1089,6 +1465,11 @@ func (s *Service) IncrementTupleCall(t krpc.Tuple2[int32, int64]) krpc.Call[krpc
 	return krpc.NewCall(s.conn, "TestService", "IncrementTuple", codecTuple2Sint32Sint64,
 		krpc.Arg(0, codecTuple2Sint32Sint64, t),
 	)
+}
+
+// IncrementTupleCallTemplate is the call template of [Service.IncrementTuple], for a server side function.
+func IncrementTupleCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "IncrementTuple")
 }
 
 // Procedure whose defaults are the extremes of int.
@@ -1114,6 +1495,11 @@ func (s *Service) Int32SpecialDefaultsCall(opts ...Int32SpecialDefaultsOption) k
 	return krpc.NewCall(s.conn, "TestService", "Int32SpecialDefaults", codecListSint32, args...)
 }
 
+// Int32SpecialDefaultsCallTemplate is the call template of [Service.Int32SpecialDefaults], for a server side function.
+func Int32SpecialDefaultsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Int32SpecialDefaults")
+}
+
 func (s *Service) Int32ToString(ctx context.Context, value int32) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "Int32ToString", krpc.String,
 		krpc.Arg(0, krpc.Sint32, value),
@@ -1125,6 +1511,11 @@ func (s *Service) Int32ToStringCall(value int32) krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "Int32ToString", krpc.String,
 		krpc.Arg(0, krpc.Sint32, value),
 	)
+}
+
+// Int32ToStringCallTemplate is the call template of [Service.Int32ToString], for a server side function.
+func Int32ToStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Int32ToString")
 }
 
 // Procedure whose defaults are the extremes of long.
@@ -1150,6 +1541,11 @@ func (s *Service) Int64SpecialDefaultsCall(opts ...Int64SpecialDefaultsOption) k
 	return krpc.NewCall(s.conn, "TestService", "Int64SpecialDefaults", codecListSint64, args...)
 }
 
+// Int64SpecialDefaultsCallTemplate is the call template of [Service.Int64SpecialDefaults], for a server side function.
+func Int64SpecialDefaultsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Int64SpecialDefaults")
+}
+
 func (s *Service) Int64ToString(ctx context.Context, value int64) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "Int64ToString", krpc.String,
 		krpc.Arg(0, krpc.Sint64, value),
@@ -1161,6 +1557,11 @@ func (s *Service) Int64ToStringCall(value int64) krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "Int64ToString", krpc.String,
 		krpc.Arg(0, krpc.Sint64, value),
 	)
+}
+
+// Int64ToStringCallTemplate is the call template of [Service.Int64ToString], for a server side function.
+func Int64ToStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Int64ToString")
 }
 
 func (s *Service) IntToFlags(ctx context.Context, x int32) (TestFlags, error) {
@@ -1176,6 +1577,11 @@ func (s *Service) IntToFlagsCall(x int32) krpc.Call[TestFlags] {
 	)
 }
 
+// IntToFlagsCallTemplate is the call template of [Service.IntToFlags], for a server side function.
+func IntToFlagsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "IntToFlags")
+}
+
 func (s *Service) IntToSparseEnum(ctx context.Context, x int32) (SparseEnum, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "IntToSparseEnum", SparseEnumCodec,
 		krpc.Arg(0, krpc.Sint32, x),
@@ -1187,6 +1593,11 @@ func (s *Service) IntToSparseEnumCall(x int32) krpc.Call[SparseEnum] {
 	return krpc.NewCall(s.conn, "TestService", "IntToSparseEnum", SparseEnumCodec,
 		krpc.Arg(0, krpc.Sint32, x),
 	)
+}
+
+// IntToSparseEnumCallTemplate is the call template of [Service.IntToSparseEnum], for a server side function.
+func IntToSparseEnumCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "IntToSparseEnum")
 }
 
 // Returns firstValue and from joined by an at sign, e.g. name@host. The parameter names are:
@@ -1208,6 +1619,11 @@ func (s *Service) JoinWithAtSignCall(firstValue string, from string) krpc.Call[s
 	)
 }
 
+// JoinWithAtSignCallTemplate is the call template of [Service.JoinWithAtSign], for a server side function.
+func JoinWithAtSignCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "JoinWithAtSign")
+}
+
 // A procedure named after the C++ call helper of the getter of Level.
 func (s *Service) LevelCall(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "LevelCall", krpc.Sint32)
@@ -1216,6 +1632,11 @@ func (s *Service) LevelCall(ctx context.Context) (int32, error) {
 // LevelCallCall is the call of [Service.LevelCall], for a stream.
 func (s *Service) LevelCallCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "LevelCall", krpc.Sint32)
+}
+
+// LevelCallCallTemplate is the call template of [Service.LevelCall], for a server side function.
+func LevelCallCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "LevelCall")
 }
 
 // Options:
@@ -1238,6 +1659,11 @@ func (s *Service) ListDefaultCall(opts ...ListDefaultOption) krpc.Call[[]int32] 
 	return krpc.NewCall(s.conn, "TestService", "ListDefault", codecListSint32, args...)
 }
 
+// ListDefaultCallTemplate is the call template of [Service.ListDefault], for a server side function.
+func ListDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ListDefault")
+}
+
 func (s *Service) NestedStructEcho(ctx context.Context, x TestNestedStruct) (TestNestedStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "NestedStructEcho", TestNestedStructCodec,
 		krpc.Arg(0, TestNestedStructCodec, x),
@@ -1249,6 +1675,11 @@ func (s *Service) NestedStructEchoCall(x TestNestedStruct) krpc.Call[TestNestedS
 	return krpc.NewCall(s.conn, "TestService", "NestedStructEcho", TestNestedStructCodec,
 		krpc.Arg(0, TestNestedStructCodec, x),
 	)
+}
+
+// NestedStructEchoCallTemplate is the call template of [Service.NestedStructEcho], for a server side function.
+func NestedStructEchoCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "NestedStructEcho")
 }
 
 func (s *Service) NotNullableObject(ctx context.Context, value TestClass) (TestClass, error) {
@@ -1264,6 +1695,11 @@ func (s *Service) NotNullableObjectCall(value TestClass) krpc.Call[TestClass] {
 	)
 }
 
+// NotNullableObjectCallTemplate is the call template of [Service.NotNullableObject], for a server side function.
+func NotNullableObjectCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "NotNullableObject")
+}
+
 // A procedure that a stream cannot call.
 func (s *Service) NotStreamableProcedure(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "NotStreamableProcedure", krpc.Sint32)
@@ -1272,6 +1708,11 @@ func (s *Service) NotStreamableProcedure(ctx context.Context) (int32, error) {
 // NotStreamableProcedureCall is the call of [Service.NotStreamableProcedure], for a stream.
 func (s *Service) NotStreamableProcedureCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "NotStreamableProcedure", krpc.Sint32)
+}
+
+// NotStreamableProcedureCallTemplate is the call template of [Service.NotStreamableProcedure], for a server side function.
+func NotStreamableProcedureCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "NotStreamableProcedure")
 }
 
 // Options:
@@ -1294,6 +1735,11 @@ func (s *Service) NullDefaultCall(opts ...NullDefaultOption) krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "NullDefault", krpc.String, args...)
 }
 
+// NullDefaultCallTemplate is the call template of [Service.NullDefault], for a server side function.
+func NullDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "NullDefault")
+}
+
 func (s *Service) NullableStructEcho(ctx context.Context, x TestNullableStruct) (TestNullableStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "NullableStructEcho", TestNullableStructCodec,
 		krpc.Arg(0, TestNullableStructCodec, x),
@@ -1305,6 +1751,11 @@ func (s *Service) NullableStructEchoCall(x TestNullableStruct) krpc.Call[TestNul
 	return krpc.NewCall(s.conn, "TestService", "NullableStructEcho", TestNullableStructCodec,
 		krpc.Arg(0, TestNullableStructCodec, x),
 	)
+}
+
+// NullableStructEchoCallTemplate is the call template of [Service.NullableStructEcho], for a server side function.
+func NullableStructEchoCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "NullableStructEcho")
 }
 
 // Options:
@@ -1319,6 +1770,11 @@ func (s *Service) OnTimer(ctx context.Context, milliseconds uint32, opts ...OnTi
 		args = append(args, o.onTimerArg())
 	}
 	return krpc.InvokeEvent(ctx, s.conn, "TestService", "OnTimer", args...)
+}
+
+// OnTimerCallTemplate is the call template of [Service.OnTimer], for a server side function.
+func OnTimerCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "OnTimer")
 }
 
 // Options:
@@ -1349,6 +1805,11 @@ func (s *Service) OptionalArgumentsCall(x string, opts ...OptionalArgumentsOptio
 	return krpc.NewCall(s.conn, "TestService", "OptionalArguments", krpc.String, args...)
 }
 
+// OptionalArgumentsCallTemplate is the call template of [Service.OptionalArguments], for a server side function.
+func OptionalArgumentsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "OptionalArguments")
+}
+
 // Procedure returning a partly deprecated struct documentation string.
 func (s *Service) PartlyDeprecatedStructProcedure(ctx context.Context) (PartlyDeprecatedStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "PartlyDeprecatedStructProcedure", PartlyDeprecatedStructCodec)
@@ -1359,10 +1820,20 @@ func (s *Service) PartlyDeprecatedStructProcedureCall() krpc.Call[PartlyDeprecat
 	return krpc.NewCall(s.conn, "TestService", "PartlyDeprecatedStructProcedure", PartlyDeprecatedStructCodec)
 }
 
+// PartlyDeprecatedStructProcedureCallTemplate is the call template of [Service.PartlyDeprecatedStructProcedure], for a server side function.
+func PartlyDeprecatedStructProcedureCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "PartlyDeprecatedStructProcedure")
+}
+
 func (s *Service) RemoveEventAfter(ctx context.Context, milliseconds uint32) (*krpc.Event, error) {
 	return krpc.InvokeEvent(ctx, s.conn, "TestService", "RemoveEventAfter",
 		krpc.Arg(0, krpc.Uint32, milliseconds),
 	)
+}
+
+// RemoveEventAfterCallTemplate is the call template of [Service.RemoveEventAfter], for a server side function.
+func RemoveEventAfterCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "RemoveEventAfter")
 }
 
 func (s *Service) RemoveTestObject(ctx context.Context, value TestClass) error {
@@ -1378,6 +1849,11 @@ func (s *Service) RemoveTestObjectCall(value TestClass) krpc.Call[struct{}] {
 	)
 }
 
+// RemoveTestObjectCallTemplate is the call template of [Service.RemoveTestObject], for a server side function.
+func RemoveTestObjectCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "RemoveTestObject")
+}
+
 func (s *Service) ResetCustomExceptionLater(ctx context.Context) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "ResetCustomExceptionLater")
 }
@@ -1385,6 +1861,11 @@ func (s *Service) ResetCustomExceptionLater(ctx context.Context) error {
 // ResetCustomExceptionLaterCall is the call of [Service.ResetCustomExceptionLater], for a stream.
 func (s *Service) ResetCustomExceptionLaterCall() krpc.Call[struct{}] {
 	return krpc.NewVoidCall(s.conn, "TestService", "ResetCustomExceptionLater")
+}
+
+// ResetCustomExceptionLaterCallTemplate is the call template of [Service.ResetCustomExceptionLater], for a server side function.
+func ResetCustomExceptionLaterCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ResetCustomExceptionLater")
 }
 
 func (s *Service) ResetInvalidOperationExceptionLater(ctx context.Context) error {
@@ -1396,6 +1877,11 @@ func (s *Service) ResetInvalidOperationExceptionLaterCall() krpc.Call[struct{}] 
 	return krpc.NewVoidCall(s.conn, "TestService", "ResetInvalidOperationExceptionLater")
 }
 
+// ResetInvalidOperationExceptionLaterCallTemplate is the call template of [Service.ResetInvalidOperationExceptionLater], for a server side function.
+func ResetInvalidOperationExceptionLaterCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ResetInvalidOperationExceptionLater")
+}
+
 func (s *Service) ReturnNullWhenNotAllowed(ctx context.Context) (TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ReturnNullWhenNotAllowed", TestClassCodec)
 }
@@ -1403,6 +1889,11 @@ func (s *Service) ReturnNullWhenNotAllowed(ctx context.Context) (TestClass, erro
 // ReturnNullWhenNotAllowedCall is the call of [Service.ReturnNullWhenNotAllowed], for a stream.
 func (s *Service) ReturnNullWhenNotAllowedCall() krpc.Call[TestClass] {
 	return krpc.NewCall(s.conn, "TestService", "ReturnNullWhenNotAllowed", TestClassCodec)
+}
+
+// ReturnNullWhenNotAllowedCallTemplate is the call template of [Service.ReturnNullWhenNotAllowed], for a server side function.
+func ReturnNullWhenNotAllowedCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ReturnNullWhenNotAllowed")
 }
 
 // Options:
@@ -1425,6 +1916,11 @@ func (s *Service) ScalarDefaultCall(opts ...ScalarDefaultOption) krpc.Call[int32
 	return krpc.NewCall(s.conn, "TestService", "ScalarDefault", krpc.Sint32, args...)
 }
 
+// ScalarDefaultCallTemplate is the call template of [Service.ScalarDefault], for a server side function.
+func ScalarDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ScalarDefault")
+}
+
 // A procedure named Service, as the C# client names the class of a service.
 func (s *Service) Service(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "Service", krpc.Sint32)
@@ -1433,6 +1929,11 @@ func (s *Service) Service(ctx context.Context) (int32, error) {
 // ServiceCall is the call of [Service.Service], for a stream.
 func (s *Service) ServiceCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "Service", krpc.Sint32)
+}
+
+// ServiceCallTemplate is the call template of [Service.Service], for a server side function.
+func ServiceCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Service")
 }
 
 // Options:
@@ -1455,6 +1956,11 @@ func (s *Service) SetDefaultCall(opts ...SetDefaultOption) krpc.Call[map[int32]s
 	return krpc.NewCall(s.conn, "TestService", "SetDefault", codecSetSint32, args...)
 }
 
+// SetDefaultCallTemplate is the call template of [Service.SetDefault], for a server side function.
+func SetDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "SetDefault")
+}
+
 // A procedure named after the C++ call helper of the setter of Level.
 func (s *Service) SetLevelCall(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "SetLevelCall", krpc.Sint32)
@@ -1465,6 +1971,11 @@ func (s *Service) SetLevelCallCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "SetLevelCall", krpc.Sint32)
 }
 
+// SetLevelCallCallTemplate is the call template of [Service.SetLevelCall], for a server side function.
+func SetLevelCallCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "SetLevelCall")
+}
+
 // A procedure available in some game scenes.
 func (s *Service) SomeGameScenesProcedure(ctx context.Context) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "SomeGameScenesProcedure")
@@ -1473,6 +1984,11 @@ func (s *Service) SomeGameScenesProcedure(ctx context.Context) error {
 // SomeGameScenesProcedureCall is the call of [Service.SomeGameScenesProcedure], for a stream.
 func (s *Service) SomeGameScenesProcedureCall() krpc.Call[struct{}] {
 	return krpc.NewVoidCall(s.conn, "TestService", "SomeGameScenesProcedure")
+}
+
+// SomeGameScenesProcedureCallTemplate is the call template of [Service.SomeGameScenesProcedure], for a server side function.
+func SomeGameScenesProcedureCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "SomeGameScenesProcedure")
 }
 
 func (s *Service) SparseEnumToInt(ctx context.Context, x SparseEnum) (int32, error) {
@@ -1486,6 +2002,11 @@ func (s *Service) SparseEnumToIntCall(x SparseEnum) krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "SparseEnumToInt", krpc.Sint32,
 		krpc.Arg(0, SparseEnumCodec, x),
 	)
+}
+
+// SparseEnumToIntCallTemplate is the call template of [Service.SparseEnumToInt], for a server side function.
+func SparseEnumToIntCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "SparseEnumToInt")
 }
 
 // Options:
@@ -1508,6 +2029,11 @@ func (s *Service) StringDefaultCall(opts ...StringDefaultOption) krpc.Call[strin
 	return krpc.NewCall(s.conn, "TestService", "StringDefault", krpc.String, args...)
 }
 
+// StringDefaultCallTemplate is the call template of [Service.StringDefault], for a server side function.
+func StringDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StringDefault")
+}
+
 func (s *Service) StringToBool(ctx context.Context, value string) (bool, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StringToBool", krpc.Bool,
 		krpc.Arg(0, krpc.String, value),
@@ -1519,6 +2045,11 @@ func (s *Service) StringToBoolCall(value string) krpc.Call[bool] {
 	return krpc.NewCall(s.conn, "TestService", "StringToBool", krpc.Bool,
 		krpc.Arg(0, krpc.String, value),
 	)
+}
+
+// StringToBoolCallTemplate is the call template of [Service.StringToBool], for a server side function.
+func StringToBoolCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StringToBool")
 }
 
 func (s *Service) StringToDouble(ctx context.Context, value string) (float64, error) {
@@ -1534,6 +2065,11 @@ func (s *Service) StringToDoubleCall(value string) krpc.Call[float64] {
 	)
 }
 
+// StringToDoubleCallTemplate is the call template of [Service.StringToDouble], for a server side function.
+func StringToDoubleCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StringToDouble")
+}
+
 func (s *Service) StringToEnum(ctx context.Context, value string) (TestEnum, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StringToEnum", TestEnumCodec,
 		krpc.Arg(0, krpc.String, value),
@@ -1545,6 +2081,11 @@ func (s *Service) StringToEnumCall(value string) krpc.Call[TestEnum] {
 	return krpc.NewCall(s.conn, "TestService", "StringToEnum", TestEnumCodec,
 		krpc.Arg(0, krpc.String, value),
 	)
+}
+
+// StringToEnumCallTemplate is the call template of [Service.StringToEnum], for a server side function.
+func StringToEnumCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StringToEnum")
 }
 
 func (s *Service) StringToFloat(ctx context.Context, value string) (float32, error) {
@@ -1560,6 +2101,11 @@ func (s *Service) StringToFloatCall(value string) krpc.Call[float32] {
 	)
 }
 
+// StringToFloatCallTemplate is the call template of [Service.StringToFloat], for a server side function.
+func StringToFloatCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StringToFloat")
+}
+
 func (s *Service) StringToInt32(ctx context.Context, value string) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StringToInt32", krpc.Sint32,
 		krpc.Arg(0, krpc.String, value),
@@ -1571,6 +2117,11 @@ func (s *Service) StringToInt32Call(value string) krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "StringToInt32", krpc.Sint32,
 		krpc.Arg(0, krpc.String, value),
 	)
+}
+
+// StringToInt32CallTemplate is the call template of [Service.StringToInt32], for a server side function.
+func StringToInt32CallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StringToInt32")
 }
 
 func (s *Service) StringToInt64(ctx context.Context, value string) (int64, error) {
@@ -1586,6 +2137,11 @@ func (s *Service) StringToInt64Call(value string) krpc.Call[int64] {
 	)
 }
 
+// StringToInt64CallTemplate is the call template of [Service.StringToInt64], for a server side function.
+func StringToInt64CallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StringToInt64")
+}
+
 func (s *Service) StringToUInt32(ctx context.Context, value string) (uint32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StringToUInt32", krpc.Uint32,
 		krpc.Arg(0, krpc.String, value),
@@ -1599,6 +2155,11 @@ func (s *Service) StringToUInt32Call(value string) krpc.Call[uint32] {
 	)
 }
 
+// StringToUInt32CallTemplate is the call template of [Service.StringToUInt32], for a server side function.
+func StringToUInt32CallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StringToUInt32")
+}
+
 func (s *Service) StringToUInt64(ctx context.Context, value string) (uint64, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StringToUInt64", krpc.Uint64,
 		krpc.Arg(0, krpc.String, value),
@@ -1610,6 +2171,11 @@ func (s *Service) StringToUInt64Call(value string) krpc.Call[uint64] {
 	return krpc.NewCall(s.conn, "TestService", "StringToUInt64", krpc.Uint64,
 		krpc.Arg(0, krpc.String, value),
 	)
+}
+
+// StringToUInt64CallTemplate is the call template of [Service.StringToUInt64], for a server side function.
+func StringToUInt64CallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StringToUInt64")
 }
 
 // Options:
@@ -1632,6 +2198,11 @@ func (s *Service) StructDefaultCall(opts ...StructDefaultOption) krpc.Call[TestS
 	return krpc.NewCall(s.conn, "TestService", "StructDefault", TestStructCodec, args...)
 }
 
+// StructDefaultCallTemplate is the call template of [Service.StructDefault], for a server side function.
+func StructDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StructDefault")
+}
+
 func (s *Service) StructEcho(ctx context.Context, x TestStruct) (TestStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StructEcho", TestStructCodec,
 		krpc.Arg(0, TestStructCodec, x),
@@ -1643,6 +2214,11 @@ func (s *Service) StructEchoCall(x TestStruct) krpc.Call[TestStruct] {
 	return krpc.NewCall(s.conn, "TestService", "StructEcho", TestStructCodec,
 		krpc.Arg(0, TestStructCodec, x),
 	)
+}
+
+// StructEchoCallTemplate is the call template of [Service.StructEcho], for a server side function.
+func StructEchoCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StructEcho")
 }
 
 func (s *Service) StructEchoNullable(ctx context.Context, x *TestStruct) (*TestStruct, error) {
@@ -1658,6 +2234,11 @@ func (s *Service) StructEchoNullableCall(x *TestStruct) krpc.Call[*TestStruct] {
 	)
 }
 
+// StructEchoNullableCallTemplate is the call template of [Service.StructEchoNullable], for a server side function.
+func StructEchoNullableCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "StructEchoNullable")
+}
+
 func (s *Service) SwapObjectTuple(ctx context.Context, t [2]TestClass) ([2]TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "SwapObjectTuple", codecTuple2TestServiceTestClassTestServiceTestClass,
 		krpc.Arg(0, codecTuple2TestServiceTestClassTestServiceTestClass, t),
@@ -1671,6 +2252,11 @@ func (s *Service) SwapObjectTupleCall(t [2]TestClass) krpc.Call[[2]TestClass] {
 	)
 }
 
+// SwapObjectTupleCallTemplate is the call template of [Service.SwapObjectTuple], for a server side function.
+func SwapObjectTupleCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "SwapObjectTuple")
+}
+
 func (s *Service) ThrowArgumentException(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowArgumentException", krpc.Sint32)
 }
@@ -1678,6 +2264,11 @@ func (s *Service) ThrowArgumentException(ctx context.Context) (int32, error) {
 // ThrowArgumentExceptionCall is the call of [Service.ThrowArgumentException], for a stream.
 func (s *Service) ThrowArgumentExceptionCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "ThrowArgumentException", krpc.Sint32)
+}
+
+// ThrowArgumentExceptionCallTemplate is the call template of [Service.ThrowArgumentException], for a server side function.
+func ThrowArgumentExceptionCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ThrowArgumentException")
 }
 
 func (s *Service) ThrowArgumentNullException(ctx context.Context, foo string) (int32, error) {
@@ -1693,6 +2284,11 @@ func (s *Service) ThrowArgumentNullExceptionCall(foo string) krpc.Call[int32] {
 	)
 }
 
+// ThrowArgumentNullExceptionCallTemplate is the call template of [Service.ThrowArgumentNullException], for a server side function.
+func ThrowArgumentNullExceptionCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ThrowArgumentNullException")
+}
+
 func (s *Service) ThrowArgumentOutOfRangeException(ctx context.Context, foo int32) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowArgumentOutOfRangeException", krpc.Sint32,
 		krpc.Arg(0, krpc.Sint32, foo),
@@ -1704,6 +2300,11 @@ func (s *Service) ThrowArgumentOutOfRangeExceptionCall(foo int32) krpc.Call[int3
 	return krpc.NewCall(s.conn, "TestService", "ThrowArgumentOutOfRangeException", krpc.Sint32,
 		krpc.Arg(0, krpc.Sint32, foo),
 	)
+}
+
+// ThrowArgumentOutOfRangeExceptionCallTemplate is the call template of [Service.ThrowArgumentOutOfRangeException], for a server side function.
+func ThrowArgumentOutOfRangeExceptionCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ThrowArgumentOutOfRangeException")
 }
 
 // Throws a [CustomError].
@@ -1722,6 +2323,11 @@ func (s *Service) ThrowCustomExceptionCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "ThrowCustomException", krpc.Sint32)
 }
 
+// ThrowCustomExceptionCallTemplate is the call template of [Service.ThrowCustomException], for a server side function.
+func ThrowCustomExceptionCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ThrowCustomException")
+}
+
 // Throws a [CustomError] after waiting the given number of updates.
 func (s *Service) ThrowCustomExceptionAfterYielding(ctx context.Context, yields int32) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowCustomExceptionAfterYielding", krpc.Sint32,
@@ -1736,6 +2342,11 @@ func (s *Service) ThrowCustomExceptionAfterYieldingCall(yields int32) krpc.Call[
 	)
 }
 
+// ThrowCustomExceptionAfterYieldingCallTemplate is the call template of [Service.ThrowCustomExceptionAfterYielding], for a server side function.
+func ThrowCustomExceptionAfterYieldingCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ThrowCustomExceptionAfterYielding")
+}
+
 func (s *Service) ThrowCustomExceptionLater(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowCustomExceptionLater", krpc.Sint32)
 }
@@ -1743,6 +2354,11 @@ func (s *Service) ThrowCustomExceptionLater(ctx context.Context) (int32, error) 
 // ThrowCustomExceptionLaterCall is the call of [Service.ThrowCustomExceptionLater], for a stream.
 func (s *Service) ThrowCustomExceptionLaterCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "ThrowCustomExceptionLater", krpc.Sint32)
+}
+
+// ThrowCustomExceptionLaterCallTemplate is the call template of [Service.ThrowCustomExceptionLater], for a server side function.
+func ThrowCustomExceptionLaterCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ThrowCustomExceptionLater")
 }
 
 func (s *Service) ThrowInvalidOperationException(ctx context.Context) (int32, error) {
@@ -1754,6 +2370,11 @@ func (s *Service) ThrowInvalidOperationExceptionCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "ThrowInvalidOperationException", krpc.Sint32)
 }
 
+// ThrowInvalidOperationExceptionCallTemplate is the call template of [Service.ThrowInvalidOperationException], for a server side function.
+func ThrowInvalidOperationExceptionCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ThrowInvalidOperationException")
+}
+
 func (s *Service) ThrowInvalidOperationExceptionLater(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowInvalidOperationExceptionLater", krpc.Sint32)
 }
@@ -1761,6 +2382,11 @@ func (s *Service) ThrowInvalidOperationExceptionLater(ctx context.Context) (int3
 // ThrowInvalidOperationExceptionLaterCall is the call of [Service.ThrowInvalidOperationExceptionLater], for a stream.
 func (s *Service) ThrowInvalidOperationExceptionLaterCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "ThrowInvalidOperationExceptionLater", krpc.Sint32)
+}
+
+// ThrowInvalidOperationExceptionLaterCallTemplate is the call template of [Service.ThrowInvalidOperationExceptionLater], for a server side function.
+func ThrowInvalidOperationExceptionLaterCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ThrowInvalidOperationExceptionLater")
 }
 
 // Throws the system exception of the given name, which the server maps to the KRPC exception
@@ -1776,6 +2402,11 @@ func (s *Service) ThrowMappedExceptionCall(name string) krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "ThrowMappedException", krpc.Sint32,
 		krpc.Arg(0, krpc.String, name),
 	)
+}
+
+// ThrowMappedExceptionCallTemplate is the call template of [Service.ThrowMappedException], for a server side function.
+func ThrowMappedExceptionCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "ThrowMappedException")
 }
 
 // Options:
@@ -1798,6 +2429,11 @@ func (s *Service) TupleDefaultCall(opts ...TupleDefaultOption) krpc.Call[krpc.Tu
 	return krpc.NewCall(s.conn, "TestService", "TupleDefault", codecTuple2Sint32Bool, args...)
 }
 
+// TupleDefaultCallTemplate is the call template of [Service.TupleDefault], for a server side function.
+func TupleDefaultCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TupleDefault")
+}
+
 func (s *Service) UInt32ToString(ctx context.Context, value uint32) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "UInt32ToString", krpc.String,
 		krpc.Arg(0, krpc.Uint32, value),
@@ -1811,6 +2447,11 @@ func (s *Service) UInt32ToStringCall(value uint32) krpc.Call[string] {
 	)
 }
 
+// UInt32ToStringCallTemplate is the call template of [Service.UInt32ToString], for a server side function.
+func UInt32ToStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "UInt32ToString")
+}
+
 func (s *Service) UInt64ToString(ctx context.Context, value uint64) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "UInt64ToString", krpc.String,
 		krpc.Arg(0, krpc.Uint64, value),
@@ -1822,6 +2463,11 @@ func (s *Service) UInt64ToStringCall(value uint64) krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "UInt64ToString", krpc.String,
 		krpc.Arg(0, krpc.Uint64, value),
 	)
+}
+
+// UInt64ToStringCallTemplate is the call template of [Service.UInt64ToString], for a server side function.
+func UInt64ToStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "UInt64ToString")
 }
 
 // Procedure whose default is the largest uint.
@@ -1846,6 +2492,11 @@ func (s *Service) Uint32SpecialDefaultsCall(opts ...Uint32SpecialDefaultsOption)
 	return krpc.NewCall(s.conn, "TestService", "Uint32SpecialDefaults", codecListUint32, args...)
 }
 
+// Uint32SpecialDefaultsCallTemplate is the call template of [Service.Uint32SpecialDefaults], for a server side function.
+func Uint32SpecialDefaultsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Uint32SpecialDefaults")
+}
+
 // Procedure whose default is the largest ulong.
 //
 // Options:
@@ -1868,6 +2519,11 @@ func (s *Service) Uint64SpecialDefaultsCall(opts ...Uint64SpecialDefaultsOption)
 	return krpc.NewCall(s.conn, "TestService", "Uint64SpecialDefaults", codecListUint64, args...)
 }
 
+// Uint64SpecialDefaultsCallTemplate is the call template of [Service.Uint64SpecialDefaults], for a server side function.
+func Uint64SpecialDefaultsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Uint64SpecialDefaults")
+}
+
 // A property whose getter is available in fewer game scenes than its setter.
 func (s *Service) AccessorGameScenesProperty(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_AccessorGameScenesProperty", krpc.Sint32)
@@ -1878,6 +2534,11 @@ func (s *Service) AccessorGameScenesPropertyCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "get_AccessorGameScenesProperty", krpc.Sint32)
 }
 
+// AccessorGameScenesPropertyCallTemplate is the call template of [Service.AccessorGameScenesProperty], for a server side function.
+func AccessorGameScenesPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "get_AccessorGameScenesProperty")
+}
+
 // A deprecated property whose setter gives its own reason.
 //
 // Deprecated: Use StringProperty instead.
@@ -1886,8 +2547,17 @@ func (s *Service) DeprecatedAccessorsProperty(ctx context.Context) (int32, error
 }
 
 // DeprecatedAccessorsPropertyCall is the call of [Service.DeprecatedAccessorsProperty], for a stream.
+//
+// Deprecated: Use StringProperty instead.
 func (s *Service) DeprecatedAccessorsPropertyCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "get_DeprecatedAccessorsProperty", krpc.Sint32)
+}
+
+// DeprecatedAccessorsPropertyCallTemplate is the call template of [Service.DeprecatedAccessorsProperty], for a server side function.
+//
+// Deprecated: Use StringProperty instead.
+func DeprecatedAccessorsPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "get_DeprecatedAccessorsProperty")
 }
 
 // Deprecated property documentation string.
@@ -1898,8 +2568,17 @@ func (s *Service) DeprecatedProperty(ctx context.Context) (string, error) {
 }
 
 // DeprecatedPropertyCall is the call of [Service.DeprecatedProperty], for a stream.
+//
+// Deprecated: Use StringProperty instead.
 func (s *Service) DeprecatedPropertyCall() krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "get_DeprecatedProperty", krpc.String)
+}
+
+// DeprecatedPropertyCallTemplate is the call template of [Service.DeprecatedProperty], for a server side function.
+//
+// Deprecated: Use StringProperty instead.
+func DeprecatedPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "get_DeprecatedProperty")
 }
 
 // A property whose setter alone is deprecated.
@@ -1912,6 +2591,11 @@ func (s *Service) DeprecatedSetterPropertyCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "get_DeprecatedSetterProperty", krpc.Sint32)
 }
 
+// DeprecatedSetterPropertyCallTemplate is the call template of [Service.DeprecatedSetterProperty], for a server side function.
+func DeprecatedSetterPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "get_DeprecatedSetterProperty")
+}
+
 // A property whose C++ helpers are named as the procedures declared after it.
 func (s *Service) Level(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_Level", krpc.Sint32)
@@ -1920,6 +2604,11 @@ func (s *Service) Level(ctx context.Context) (int32, error) {
 // Level_Call is the call of [Service.Level], for a stream.
 func (s *Service) Level_Call() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "get_Level", krpc.Sint32)
+}
+
+// LevelCallTemplate is the call template of [Service.Level], for a server side function.
+func LevelCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "get_Level")
 }
 
 // A property whose getter alone a stream cannot call.
@@ -1932,6 +2621,11 @@ func (s *Service) NotStreamableGetterPropertyCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "get_NotStreamableGetterProperty", krpc.Sint32)
 }
 
+// NotStreamableGetterPropertyCallTemplate is the call template of [Service.NotStreamableGetterProperty], for a server side function.
+func NotStreamableGetterPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "get_NotStreamableGetterProperty")
+}
+
 func (s *Service) NullableObject(ctx context.Context) (TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_NullableObject", codecNullableTestServiceTestClass)
 }
@@ -1939,6 +2633,11 @@ func (s *Service) NullableObject(ctx context.Context) (TestClass, error) {
 // NullableObjectCall is the call of [Service.NullableObject], for a stream.
 func (s *Service) NullableObjectCall() krpc.Call[TestClass] {
 	return krpc.NewCall(s.conn, "TestService", "get_NullableObject", codecNullableTestServiceTestClass)
+}
+
+// NullableObjectCallTemplate is the call template of [Service.NullableObject], for a server side function.
+func NullableObjectCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "get_NullableObject")
 }
 
 // A property holding an object.
@@ -1951,6 +2650,11 @@ func (s *Service) ObjectPropertyCall() krpc.Call[TestClass] {
 	return krpc.NewCall(s.conn, "TestService", "get_ObjectProperty", codecNullableTestServiceTestClass)
 }
 
+// ObjectPropertyCallTemplate is the call template of [Service.ObjectProperty], for a server side function.
+func ObjectPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "get_ObjectProperty")
+}
+
 // A property whose setter is an operation.
 func (s *Service) SetterOperationProperty(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_SetterOperationProperty", krpc.Sint32)
@@ -1959,6 +2663,11 @@ func (s *Service) SetterOperationProperty(ctx context.Context) (int32, error) {
 // SetterOperationPropertyCall is the call of [Service.SetterOperationProperty], for a stream.
 func (s *Service) SetterOperationPropertyCall() krpc.Call[int32] {
 	return krpc.NewCall(s.conn, "TestService", "get_SetterOperationProperty", krpc.Sint32)
+}
+
+// SetterOperationPropertyCallTemplate is the call template of [Service.SetterOperationProperty], for a server side function.
+func SetterOperationPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "get_SetterOperationProperty")
 }
 
 // Property documentation string.
@@ -1971,6 +2680,11 @@ func (s *Service) StringPropertyCall() krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "get_StringProperty", krpc.String)
 }
 
+// StringPropertyCallTemplate is the call template of [Service.StringProperty], for a server side function.
+func StringPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "get_StringProperty")
+}
+
 func (s *Service) StringPropertyPrivateSet(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_StringPropertyPrivateSet", krpc.String)
 }
@@ -1978,6 +2692,11 @@ func (s *Service) StringPropertyPrivateSet(ctx context.Context) (string, error) 
 // StringPropertyPrivateSetCall is the call of [Service.StringPropertyPrivateSet], for a stream.
 func (s *Service) StringPropertyPrivateSetCall() krpc.Call[string] {
 	return krpc.NewCall(s.conn, "TestService", "get_StringPropertyPrivateSet", krpc.String)
+}
+
+// StringPropertyPrivateSetCallTemplate is the call template of [Service.StringPropertyPrivateSet], for a server side function.
+func StringPropertyPrivateSetCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "get_StringPropertyPrivateSet")
 }
 
 // A property whose getter is available in fewer game scenes than its setter.
@@ -1994,6 +2713,11 @@ func (s *Service) SetAccessorGameScenesPropertyCall(value int32) krpc.Call[struc
 	)
 }
 
+// SetAccessorGameScenesPropertyCallTemplate is the call template of [Service.SetAccessorGameScenesProperty], for a server side function.
+func SetAccessorGameScenesPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "set_AccessorGameScenesProperty")
+}
+
 // A deprecated property whose setter gives its own reason.
 //
 // Deprecated: Set StringProperty instead.
@@ -2004,10 +2728,19 @@ func (s *Service) SetDeprecatedAccessorsProperty(ctx context.Context, value int3
 }
 
 // SetDeprecatedAccessorsPropertyCall is the call of [Service.SetDeprecatedAccessorsProperty], for a stream.
+//
+// Deprecated: Set StringProperty instead.
 func (s *Service) SetDeprecatedAccessorsPropertyCall(value int32) krpc.Call[struct{}] {
 	return krpc.NewVoidCall(s.conn, "TestService", "set_DeprecatedAccessorsProperty",
 		krpc.Arg(0, krpc.Sint32, value),
 	)
+}
+
+// SetDeprecatedAccessorsPropertyCallTemplate is the call template of [Service.SetDeprecatedAccessorsProperty], for a server side function.
+//
+// Deprecated: Set StringProperty instead.
+func SetDeprecatedAccessorsPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "set_DeprecatedAccessorsProperty")
 }
 
 // Deprecated property documentation string.
@@ -2020,10 +2753,19 @@ func (s *Service) SetDeprecatedProperty(ctx context.Context, value string) error
 }
 
 // SetDeprecatedPropertyCall is the call of [Service.SetDeprecatedProperty], for a stream.
+//
+// Deprecated: Use StringProperty instead.
 func (s *Service) SetDeprecatedPropertyCall(value string) krpc.Call[struct{}] {
 	return krpc.NewVoidCall(s.conn, "TestService", "set_DeprecatedProperty",
 		krpc.Arg(0, krpc.String, value),
 	)
+}
+
+// SetDeprecatedPropertyCallTemplate is the call template of [Service.SetDeprecatedProperty], for a server side function.
+//
+// Deprecated: Use StringProperty instead.
+func SetDeprecatedPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "set_DeprecatedProperty")
 }
 
 // A property whose setter alone is deprecated.
@@ -2036,10 +2778,19 @@ func (s *Service) SetDeprecatedSetterProperty(ctx context.Context, value int32) 
 }
 
 // SetDeprecatedSetterPropertyCall is the call of [Service.SetDeprecatedSetterProperty], for a stream.
+//
+// Deprecated: Use StringProperty instead.
 func (s *Service) SetDeprecatedSetterPropertyCall(value int32) krpc.Call[struct{}] {
 	return krpc.NewVoidCall(s.conn, "TestService", "set_DeprecatedSetterProperty",
 		krpc.Arg(0, krpc.Sint32, value),
 	)
+}
+
+// SetDeprecatedSetterPropertyCallTemplate is the call template of [Service.SetDeprecatedSetterProperty], for a server side function.
+//
+// Deprecated: Use StringProperty instead.
+func SetDeprecatedSetterPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "set_DeprecatedSetterProperty")
 }
 
 // A property whose C++ helpers are named as the procedures declared after it.
@@ -2056,6 +2807,11 @@ func (s *Service) SetLevel_Call(value int32) krpc.Call[struct{}] {
 	)
 }
 
+// SetLevelCallTemplate is the call template of [Service.SetLevel], for a server side function.
+func SetLevelCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "set_Level")
+}
+
 // A property whose getter alone a stream cannot call.
 func (s *Service) SetNotStreamableGetterProperty(ctx context.Context, value int32) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "set_NotStreamableGetterProperty",
@@ -2070,6 +2826,11 @@ func (s *Service) SetNotStreamableGetterPropertyCall(value int32) krpc.Call[stru
 	)
 }
 
+// SetNotStreamableGetterPropertyCallTemplate is the call template of [Service.SetNotStreamableGetterProperty], for a server side function.
+func SetNotStreamableGetterPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "set_NotStreamableGetterProperty")
+}
+
 func (s *Service) SetNullableObject(ctx context.Context, value TestClass) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "set_NullableObject",
 		krpc.Arg(0, codecNullableTestServiceTestClass, value),
@@ -2081,6 +2842,11 @@ func (s *Service) SetNullableObjectCall(value TestClass) krpc.Call[struct{}] {
 	return krpc.NewVoidCall(s.conn, "TestService", "set_NullableObject",
 		krpc.Arg(0, codecNullableTestServiceTestClass, value),
 	)
+}
+
+// SetNullableObjectCallTemplate is the call template of [Service.SetNullableObject], for a server side function.
+func SetNullableObjectCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "set_NullableObject")
 }
 
 // A property holding an object.
@@ -2097,6 +2863,11 @@ func (s *Service) SetObjectPropertyCall(value TestClass) krpc.Call[struct{}] {
 	)
 }
 
+// SetObjectPropertyCallTemplate is the call template of [Service.SetObjectProperty], for a server side function.
+func SetObjectPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "set_ObjectProperty")
+}
+
 // A property whose setter is an operation.
 func (s *Service) SetSetterOperationProperty(ctx context.Context, value int32) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "set_SetterOperationProperty",
@@ -2109,6 +2880,11 @@ func (s *Service) SetSetterOperationPropertyCall(value int32) krpc.Call[struct{}
 	return krpc.NewVoidCall(s.conn, "TestService", "set_SetterOperationProperty",
 		krpc.Arg(0, krpc.Sint32, value),
 	)
+}
+
+// SetSetterOperationPropertyCallTemplate is the call template of [Service.SetSetterOperationProperty], for a server side function.
+func SetSetterOperationPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "set_SetterOperationProperty")
 }
 
 // Property documentation string.
@@ -2125,6 +2901,11 @@ func (s *Service) SetStringPropertyCall(value string) krpc.Call[struct{}] {
 	)
 }
 
+// SetStringPropertyCallTemplate is the call template of [Service.SetStringProperty], for a server side function.
+func SetStringPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "set_StringProperty")
+}
+
 func (s *Service) SetStringPropertyPrivateGet(ctx context.Context, value string) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "set_StringPropertyPrivateGet",
 		krpc.Arg(0, krpc.String, value),
@@ -2136,6 +2917,11 @@ func (s *Service) SetStringPropertyPrivateGetCall(value string) krpc.Call[struct
 	return krpc.NewVoidCall(s.conn, "TestService", "set_StringPropertyPrivateGet",
 		krpc.Arg(0, krpc.String, value),
 	)
+}
+
+// SetStringPropertyPrivateGetCallTemplate is the call template of [Service.SetStringPropertyPrivateGet], for a server side function.
+func SetStringPropertyPrivateGetCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "set_StringPropertyPrivateGet")
 }
 
 // A class named after the class a class with static methods nests.
@@ -2167,6 +2953,11 @@ func (x Shape) AreaCallCall() krpc.Call[float64] {
 	)
 }
 
+// ShapeAreaCallCallTemplate is the call template of [Shape.AreaCall], for a server side function.
+func ShapeAreaCallCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Shape_AreaCall")
+}
+
 // A description of the shape.
 func (x Shape) Describe(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Shape_Describe", krpc.String,
@@ -2179,6 +2970,11 @@ func (x Shape) Describe_Call() krpc.Call[string] {
 	return krpc.NewCall(x.Connection(), "TestService", "Shape_Describe", krpc.String,
 		krpc.Arg(0, ShapeCodec, x),
 	)
+}
+
+// ShapeDescribeCallTemplate is the call template of [Shape.Describe], for a server side function.
+func ShapeDescribeCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Shape_Describe")
 }
 
 // The name of the shape.
@@ -2195,6 +2991,11 @@ func (x Shape) NameCall() krpc.Call[string] {
 	)
 }
 
+// ShapeNameCallTemplate is the call template of [Shape.Name], for a server side function.
+func ShapeNameCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Shape_get_Name")
+}
+
 // The name of the shape.
 func (x Shape) SetName(ctx context.Context, value string) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "Shape_set_Name",
@@ -2209,6 +3010,11 @@ func (x Shape) SetNameCall(value string) krpc.Call[struct{}] {
 		krpc.Arg(0, ShapeCodec, x),
 		krpc.Arg(1, krpc.String, value),
 	)
+}
+
+// ShapeSetNameCallTemplate is the call template of [Shape.SetName], for a server side function.
+func ShapeSetNameCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Shape_set_Name")
 }
 
 // A class derived from [Shape].
@@ -2231,6 +3037,11 @@ func (x Circle) Area_Call() krpc.Call[float64] {
 	)
 }
 
+// CircleAreaCallTemplate is the call template of [Circle.Area], for a server side function.
+func CircleAreaCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Circle_Area")
+}
+
 // The description of the circle, named as the C++ call helper of the method of the base
 // class, which is named apart from it.
 func (x Circle) DescribeCall(ctx context.Context) (string, error) {
@@ -2244,6 +3055,11 @@ func (x Circle) DescribeCallCall() krpc.Call[string] {
 	return krpc.NewCall(x.Connection(), "TestService", "Circle_DescribeCall", krpc.String,
 		krpc.Arg(0, CircleCodec, x),
 	)
+}
+
+// CircleDescribeCallCallTemplate is the call template of [Circle.DescribeCall], for a server side function.
+func CircleDescribeCallCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Circle_DescribeCall")
 }
 
 // The radius of the circle.
@@ -2260,6 +3076,11 @@ func (x Circle) RadiusCall() krpc.Call[float64] {
 	)
 }
 
+// CircleRadiusCallTemplate is the call template of [Circle.Radius], for a server side function.
+func CircleRadiusCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Circle_get_Radius")
+}
+
 // The radius of the circle.
 func (x Circle) SetRadius(ctx context.Context, value float64) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "Circle_set_Radius",
@@ -2274,6 +3095,11 @@ func (x Circle) SetRadiusCall(value float64) krpc.Call[struct{}] {
 		krpc.Arg(0, CircleCodec, x),
 		krpc.Arg(1, krpc.Double, value),
 	)
+}
+
+// CircleSetRadiusCallTemplate is the call template of [Circle.SetRadius], for a server side function.
+func CircleSetRadiusCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Circle_set_Radius")
 }
 
 // A class named ClassBase.
@@ -2313,10 +3139,19 @@ func (x DeprecatedClass) DeprecatedMethod(ctx context.Context) (string, error) {
 }
 
 // DeprecatedMethodCall is the call of [DeprecatedClass.DeprecatedMethod], for a stream.
+//
+// Deprecated: Use TestClass.GetValue instead.
 func (x DeprecatedClass) DeprecatedMethodCall() krpc.Call[string] {
 	return krpc.NewCall(x.Connection(), "TestService", "DeprecatedClass_DeprecatedMethod", krpc.String,
 		krpc.Arg(0, DeprecatedClassCodec, x),
 	)
+}
+
+// DeprecatedClassDeprecatedMethodCallTemplate is the call template of [DeprecatedClass.DeprecatedMethod], for a server side function.
+//
+// Deprecated: Use TestClass.GetValue instead.
+func DeprecatedClassDeprecatedMethodCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DeprecatedClass_DeprecatedMethod")
 }
 
 // Method with no deprecation of its own documentation string.
@@ -2329,10 +3164,19 @@ func (x DeprecatedClass) InheritedMethod(ctx context.Context) (string, error) {
 }
 
 // InheritedMethodCall is the call of [DeprecatedClass.InheritedMethod], for a stream.
+//
+// Deprecated: Use TestClass instead.
 func (x DeprecatedClass) InheritedMethodCall() krpc.Call[string] {
 	return krpc.NewCall(x.Connection(), "TestService", "DeprecatedClass_InheritedMethod", krpc.String,
 		krpc.Arg(0, DeprecatedClassCodec, x),
 	)
+}
+
+// DeprecatedClassInheritedMethodCallTemplate is the call template of [DeprecatedClass.InheritedMethod], for a server side function.
+//
+// Deprecated: Use TestClass instead.
+func DeprecatedClassInheritedMethodCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DeprecatedClass_InheritedMethod")
 }
 
 // Property with no deprecation of its own documentation string.
@@ -2345,10 +3189,19 @@ func (x DeprecatedClass) InheritedProperty(ctx context.Context) (string, error) 
 }
 
 // InheritedPropertyCall is the call of [DeprecatedClass.InheritedProperty], for a stream.
+//
+// Deprecated: Use TestClass instead.
 func (x DeprecatedClass) InheritedPropertyCall() krpc.Call[string] {
 	return krpc.NewCall(x.Connection(), "TestService", "DeprecatedClass_get_InheritedProperty", krpc.String,
 		krpc.Arg(0, DeprecatedClassCodec, x),
 	)
+}
+
+// DeprecatedClassInheritedPropertyCallTemplate is the call template of [DeprecatedClass.InheritedProperty], for a server side function.
+//
+// Deprecated: Use TestClass instead.
+func DeprecatedClassInheritedPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DeprecatedClass_get_InheritedProperty")
 }
 
 // Property with no deprecation of its own documentation string.
@@ -2362,11 +3215,20 @@ func (x DeprecatedClass) SetInheritedProperty(ctx context.Context, value string)
 }
 
 // SetInheritedPropertyCall is the call of [DeprecatedClass.SetInheritedProperty], for a stream.
+//
+// Deprecated: Use TestClass instead.
 func (x DeprecatedClass) SetInheritedPropertyCall(value string) krpc.Call[struct{}] {
 	return krpc.NewVoidCall(x.Connection(), "TestService", "DeprecatedClass_set_InheritedProperty",
 		krpc.Arg(0, DeprecatedClassCodec, x),
 		krpc.Arg(1, krpc.String, value),
 	)
+}
+
+// DeprecatedClassSetInheritedPropertyCallTemplate is the call template of [DeprecatedClass.SetInheritedProperty], for a server side function.
+//
+// Deprecated: Use TestClass instead.
+func DeprecatedClassSetInheritedPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DeprecatedClass_set_InheritedProperty")
 }
 
 // A class named DocEnum.
@@ -2433,6 +3295,11 @@ func (x Names) BoundCall() krpc.Call[int32] {
 	)
 }
 
+// NamesBoundCallTemplate is the call template of [Names.Bound], for a server side function.
+func NamesBoundCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_Bound")
+}
+
 // A method named after a method of a Penlight class.
 func (x Names) ClassOf(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_ClassOf", krpc.Sint32,
@@ -2445,6 +3312,11 @@ func (x Names) ClassOfCall() krpc.Call[int32] {
 	return krpc.NewCall(x.Connection(), "TestService", "Names_ClassOf", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
+}
+
+// NamesClassOfCallTemplate is the call template of [Names.ClassOf], for a server side function.
+func NamesClassOfCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_ClassOf")
 }
 
 // A method named after a Python builtin.
@@ -2461,6 +3333,11 @@ func (x Names) FloatCall() krpc.Call[int32] {
 	)
 }
 
+// NamesFloatCallTemplate is the call template of [Names.Float], for a server side function.
+func NamesFloatCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_Float")
+}
+
 // A method named after a method of java.lang.Object.
 func (x Names) HashCode(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_HashCode", krpc.Sint32,
@@ -2473,6 +3350,11 @@ func (x Names) HashCodeCall() krpc.Call[int32] {
 	return krpc.NewCall(x.Connection(), "TestService", "Names_HashCode", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
+}
+
+// NamesHashCodeCallTemplate is the call template of [Names.HashCode], for a server side function.
+func NamesHashCodeCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_HashCode")
 }
 
 // A method with parameters named after names in the generated code.
@@ -2519,6 +3401,11 @@ func (x Names) InstanceParametersCall(client int32, connection int32, instance i
 	)
 }
 
+// NamesInstanceParametersCallTemplate is the call template of [Names.InstanceParameters], for a server side function.
+func NamesInstanceParametersCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_InstanceParameters")
+}
+
 // A method named after the Python client package.
 func (x Names) Krpc(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_Krpc", krpc.Sint32,
@@ -2531,6 +3418,11 @@ func (x Names) KrpcCall() krpc.Call[int32] {
 	return krpc.NewCall(x.Connection(), "TestService", "Names_Krpc", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
+}
+
+// NamesKrpcCallTemplate is the call template of [Names.Krpc], for a server side function.
+func NamesKrpcCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_Krpc")
 }
 
 // A method named after the C++ call helper of the setter of Size.
@@ -2547,6 +3439,11 @@ func (x Names) SetSizeCallCall() krpc.Call[int32] {
 	)
 }
 
+// NamesSetSizeCallCallTemplate is the call template of [Names.SetSizeCall], for a server side function.
+func NamesSetSizeCallCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_SetSizeCall")
+}
+
 // A method named after the C++ call helper of the getter of Size.
 func (x Names) SizeCall(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_SizeCall", krpc.Sint32,
@@ -2559,6 +3456,11 @@ func (x Names) SizeCallCall() krpc.Call[int32] {
 	return krpc.NewCall(x.Connection(), "TestService", "Names_SizeCall", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
+}
+
+// NamesSizeCallCallTemplate is the call template of [Names.SizeCall], for a server side function.
+func NamesSizeCallCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_SizeCall")
 }
 
 // A method named after a method of java.lang.Object.
@@ -2577,6 +3479,11 @@ func (x Names) ToStringCall(value int32) krpc.Call[string] {
 	)
 }
 
+// NamesToStringCallTemplate is the call template of [Names.ToString], for a server side function.
+func NamesToStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_ToString")
+}
+
 // A method whose C++ helpers are named as the methods declared after it.
 func (x Names) Total(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_Total", krpc.Sint32,
@@ -2589,6 +3496,11 @@ func (x Names) Total_Call() krpc.Call[int32] {
 	return krpc.NewCall(x.Connection(), "TestService", "Names_Total", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
+}
+
+// NamesTotalCallTemplate is the call template of [Names.Total], for a server side function.
+func NamesTotalCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_Total")
 }
 
 // A method named after the C++ call helper of Total.
@@ -2605,6 +3517,11 @@ func (x Names) TotalCallCall() krpc.Call[int32] {
 	)
 }
 
+// NamesTotalCallCallTemplate is the call template of [Names.TotalCall], for a server side function.
+func NamesTotalCallCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_TotalCall")
+}
+
 // A method named after the C++ call template helper of Total.
 func (x Names) TotalCallTemplate(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_TotalCallTemplate", krpc.Sint32,
@@ -2617,6 +3534,11 @@ func (x Names) TotalCallTemplateCall() krpc.Call[int32] {
 	return krpc.NewCall(x.Connection(), "TestService", "Names_TotalCallTemplate", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
+}
+
+// NamesTotalCallTemplateCallTemplate is the call template of [Names.TotalCallTemplate], for a server side function.
+func NamesTotalCallTemplateCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_TotalCallTemplate")
 }
 
 // A method declared after methods named after Python builtins, with defaults that name them.
@@ -2648,6 +3570,11 @@ func (obj Names) WithDefaultsCall(opts ...NamesWithDefaultsOption) krpc.Call[flo
 	return krpc.NewCall(obj.Connection(), "TestService", "Names_WithDefaults", krpc.Double, args...)
 }
 
+// NamesWithDefaultsCallTemplate is the call template of [Names.WithDefaults], for a server side function.
+func NamesWithDefaultsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_WithDefaults")
+}
+
 // A property named after a Python builtin.
 func (x Names) Property(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_get_Property", krpc.Sint32,
@@ -2660,6 +3587,11 @@ func (x Names) PropertyCall() krpc.Call[int32] {
 	return krpc.NewCall(x.Connection(), "TestService", "Names_get_Property", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
+}
+
+// NamesPropertyCallTemplate is the call template of [Names.Property], for a server side function.
+func NamesPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_get_Property")
 }
 
 // A property whose C++ helpers are named as the methods declared after it.
@@ -2676,6 +3608,11 @@ func (x Names) Size_Call() krpc.Call[int32] {
 	)
 }
 
+// NamesSizeCallTemplate is the call template of [Names.Size], for a server side function.
+func NamesSizeCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_get_Size")
+}
+
 // A property declared after the property named Property.
 func (x Names) Value(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_get_Value", krpc.Sint32,
@@ -2688,6 +3625,11 @@ func (x Names) ValueCall() krpc.Call[int32] {
 	return krpc.NewCall(x.Connection(), "TestService", "Names_get_Value", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
+}
+
+// NamesValueCallTemplate is the call template of [Names.Value], for a server side function.
+func NamesValueCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_get_Value")
 }
 
 // A property named after a Python builtin.
@@ -2706,6 +3648,11 @@ func (x Names) SetPropertyCall(value int32) krpc.Call[struct{}] {
 	)
 }
 
+// NamesSetPropertyCallTemplate is the call template of [Names.SetProperty], for a server side function.
+func NamesSetPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_set_Property")
+}
+
 // A property whose C++ helpers are named as the methods declared after it.
 func (x Names) SetSize(ctx context.Context, value int32) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "Names_set_Size",
@@ -2722,6 +3669,11 @@ func (x Names) SetSize_Call(value int32) krpc.Call[struct{}] {
 	)
 }
 
+// NamesSetSizeCallTemplate is the call template of [Names.SetSize], for a server side function.
+func NamesSetSizeCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_set_Size")
+}
+
 // A property declared after the property named Property.
 func (x Names) SetValue(ctx context.Context, value int32) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "Names_set_Value",
@@ -2736,6 +3688,11 @@ func (x Names) SetValueCall(value int32) krpc.Call[struct{}] {
 		krpc.Arg(0, NamesCodec, x),
 		krpc.Arg(1, krpc.Sint32, value),
 	)
+}
+
+// NamesSetValueCallTemplate is the call template of [Names.SetValue], for a server side function.
+func NamesSetValueCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_set_Value")
 }
 
 // A class named after a keyword of Python.
@@ -2760,6 +3717,11 @@ func (x Object) NameCall() krpc.Call[string] {
 	return krpc.NewCall(x.Connection(), "TestService", "Object_get_Name", krpc.String,
 		krpc.Arg(0, ObjectCodec, x),
 	)
+}
+
+// ObjectNameCallTemplate is the call template of [Object.Name], for a server side function.
+func ObjectNameCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Object_get_Name")
 }
 
 // A class named Optional.
@@ -2827,6 +3789,11 @@ func (x TestClass) EchoNullableObjectCall(value TestClass) krpc.Call[TestClass] 
 	)
 }
 
+// TestClassEchoNullableObjectCallTemplate is the call template of [TestClass.EchoNullableObject], for a server side function.
+func TestClassEchoNullableObjectCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_EchoNullableObject")
+}
+
 func (obj TestClass) FloatToString(ctx context.Context, x float32) (string, error) {
 	return krpc.Invoke(ctx, obj.Connection(), "TestService", "TestClass_FloatToString", krpc.String,
 		krpc.Arg(0, TestClassCodec, obj),
@@ -2840,6 +3807,11 @@ func (obj TestClass) FloatToStringCall(x float32) krpc.Call[string] {
 		krpc.Arg(0, TestClassCodec, obj),
 		krpc.Arg(1, krpc.Float, x),
 	)
+}
+
+// TestClassFloatToStringCallTemplate is the call template of [TestClass.FloatToString], for a server side function.
+func TestClassFloatToStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_FloatToString")
 }
 
 // Method documentation string.
@@ -2856,6 +3828,11 @@ func (x TestClass) GetValueCall() krpc.Call[string] {
 	)
 }
 
+// TestClassGetValueCallTemplate is the call template of [TestClass.GetValue], for a server side function.
+func TestClassGetValueCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_GetValue")
+}
+
 func (x TestClass) ObjectToString(ctx context.Context, other TestClass) (string, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "TestClass_ObjectToString", krpc.String,
 		krpc.Arg(0, TestClassCodec, x),
@@ -2869,6 +3846,11 @@ func (x TestClass) ObjectToStringCall(other TestClass) krpc.Call[string] {
 		krpc.Arg(0, TestClassCodec, x),
 		krpc.Arg(1, codecNullableTestServiceTestClass, other),
 	)
+}
+
+// TestClassObjectToStringCallTemplate is the call template of [TestClass.ObjectToString], for a server side function.
+func TestClassObjectToStringCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_ObjectToString")
 }
 
 // Options:
@@ -2901,6 +3883,11 @@ func (self_ TestClass) OptionalArgumentsCall(x string, opts ...TestClassOptional
 	return krpc.NewCall(self_.Connection(), "TestService", "TestClass_OptionalArguments", krpc.String, args...)
 }
 
+// TestClassOptionalArgumentsCallTemplate is the call template of [TestClass.OptionalArguments], for a server side function.
+func TestClassOptionalArgumentsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_OptionalArguments")
+}
+
 // Property documentation string.
 func (x TestClass) IntProperty(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "TestClass_get_IntProperty", krpc.Sint32,
@@ -2913,6 +3900,11 @@ func (x TestClass) IntPropertyCall() krpc.Call[int32] {
 	return krpc.NewCall(x.Connection(), "TestService", "TestClass_get_IntProperty", krpc.Sint32,
 		krpc.Arg(0, TestClassCodec, x),
 	)
+}
+
+// TestClassIntPropertyCallTemplate is the call template of [TestClass.IntProperty], for a server side function.
+func TestClassIntPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_get_IntProperty")
 }
 
 // A property of the object, holding another object.
@@ -2929,6 +3921,11 @@ func (x TestClass) ObjectPropertyCall() krpc.Call[TestClass] {
 	)
 }
 
+// TestClassObjectPropertyCallTemplate is the call template of [TestClass.ObjectProperty], for a server side function.
+func TestClassObjectPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_get_ObjectProperty")
+}
+
 func (x TestClass) StringPropertyPrivateSet(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "TestClass_get_StringPropertyPrivateSet", krpc.String,
 		krpc.Arg(0, TestClassCodec, x),
@@ -2940,6 +3937,11 @@ func (x TestClass) StringPropertyPrivateSetCall() krpc.Call[string] {
 	return krpc.NewCall(x.Connection(), "TestService", "TestClass_get_StringPropertyPrivateSet", krpc.String,
 		krpc.Arg(0, TestClassCodec, x),
 	)
+}
+
+// TestClassStringPropertyPrivateSetCallTemplate is the call template of [TestClass.StringPropertyPrivateSet], for a server side function.
+func TestClassStringPropertyPrivateSetCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_get_StringPropertyPrivateSet")
 }
 
 // Property documentation string.
@@ -2958,6 +3960,11 @@ func (x TestClass) SetIntPropertyCall(value int32) krpc.Call[struct{}] {
 	)
 }
 
+// TestClassSetIntPropertyCallTemplate is the call template of [TestClass.SetIntProperty], for a server side function.
+func TestClassSetIntPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_set_IntProperty")
+}
+
 // A property of the object, holding another object.
 func (x TestClass) SetObjectProperty(ctx context.Context, value TestClass) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "TestClass_set_ObjectProperty",
@@ -2974,6 +3981,11 @@ func (x TestClass) SetObjectPropertyCall(value TestClass) krpc.Call[struct{}] {
 	)
 }
 
+// TestClassSetObjectPropertyCallTemplate is the call template of [TestClass.SetObjectProperty], for a server side function.
+func TestClassSetObjectPropertyCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_set_ObjectProperty")
+}
+
 func (x TestClass) SetStringPropertyPrivateGet(ctx context.Context, value string) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "TestClass_set_StringPropertyPrivateGet",
 		krpc.Arg(0, TestClassCodec, x),
@@ -2987,6 +3999,11 @@ func (x TestClass) SetStringPropertyPrivateGetCall(value string) krpc.Call[struc
 		krpc.Arg(0, TestClassCodec, x),
 		krpc.Arg(1, krpc.String, value),
 	)
+}
+
+// TestClassSetStringPropertyPrivateGetCallTemplate is the call template of [TestClass.SetStringPropertyPrivateGet], for a server side function.
+func TestClassSetStringPropertyPrivateGetCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_set_StringPropertyPrivateGet")
 }
 
 // A class named after the connection type of the generated Python module.
@@ -3024,6 +4041,11 @@ func BoundMakeCall(conn *krpc.Connection) krpc.Call[int32] {
 	return krpc.NewCall(conn, "TestService", "Bound_static_Make", krpc.Sint32)
 }
 
+// BoundMakeCallTemplate is the call template of [BoundMake], for a server side function.
+func BoundMakeCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Bound_static_Make")
+}
+
 // A new circle with a radius of one.
 func CircleUnit(ctx context.Context, conn *krpc.Connection, name string) (Circle, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Circle_static_Unit", CircleCodec,
@@ -3038,6 +4060,11 @@ func CircleUnitCall(conn *krpc.Connection, name string) krpc.Call[Circle] {
 	)
 }
 
+// CircleUnitCallTemplate is the call template of [CircleUnit], for a server side function.
+func CircleUnitCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Circle_static_Unit")
+}
+
 // Static method with no deprecation of its own documentation string.
 //
 // Deprecated: Use TestClass instead.
@@ -3046,8 +4073,17 @@ func DeprecatedClassInheritedStaticMethod(ctx context.Context, conn *krpc.Connec
 }
 
 // DeprecatedClassInheritedStaticMethodCall is the call of [DeprecatedClassInheritedStaticMethod], for a stream.
+//
+// Deprecated: Use TestClass instead.
 func DeprecatedClassInheritedStaticMethodCall(conn *krpc.Connection) krpc.Call[string] {
 	return krpc.NewCall(conn, "TestService", "DeprecatedClass_static_InheritedStaticMethod", krpc.String)
+}
+
+// DeprecatedClassInheritedStaticMethodCallTemplate is the call template of [DeprecatedClassInheritedStaticMethod], for a server side function.
+//
+// Deprecated: Use TestClass instead.
+func DeprecatedClassInheritedStaticMethodCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "DeprecatedClass_static_InheritedStaticMethod")
 }
 
 // A static method named after the method that binds the static methods of a class to a
@@ -3061,6 +4097,11 @@ func NamesBindCall(conn *krpc.Connection) krpc.Call[int32] {
 	return krpc.NewCall(conn, "TestService", "Names_static_Bind", krpc.Sint32)
 }
 
+// NamesBindCallTemplate is the call template of [NamesBind], for a server side function.
+func NamesBindCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_static_Bind")
+}
+
 // A static method whose C++ call helper is named as the static method declared after it.
 func NamesCreate(ctx context.Context, conn *krpc.Connection) (int32, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Names_static_Create", krpc.Sint32)
@@ -3071,6 +4112,11 @@ func NamesCreate_Call(conn *krpc.Connection) krpc.Call[int32] {
 	return krpc.NewCall(conn, "TestService", "Names_static_Create", krpc.Sint32)
 }
 
+// NamesCreateCallTemplate is the call template of [NamesCreate], for a server side function.
+func NamesCreateCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_static_Create")
+}
+
 // A static method named after the C++ call helper of Create.
 func NamesCreateCall(ctx context.Context, conn *krpc.Connection) (int32, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Names_static_CreateCall", krpc.Sint32)
@@ -3079,6 +4125,11 @@ func NamesCreateCall(ctx context.Context, conn *krpc.Connection) (int32, error) 
 // NamesCreateCallCall is the call of [NamesCreateCall], for a stream.
 func NamesCreateCallCall(conn *krpc.Connection) krpc.Call[int32] {
 	return krpc.NewCall(conn, "TestService", "Names_static_CreateCall", krpc.Sint32)
+}
+
+// NamesCreateCallCallTemplate is the call template of [NamesCreateCall], for a server side function.
+func NamesCreateCallCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_static_CreateCall")
 }
 
 // A structure with the given value in its field named Bound.
@@ -3093,6 +4144,11 @@ func NamesMakeStructCall(conn *krpc.Connection, bound int32) krpc.Call[NamesStru
 	return krpc.NewCall(conn, "TestService", "Names_static_MakeStruct", NamesStructCodec,
 		krpc.Arg(0, krpc.Sint32, bound),
 	)
+}
+
+// NamesMakeStructCallTemplate is the call template of [NamesMakeStruct], for a server side function.
+func NamesMakeStructCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_static_MakeStruct")
 }
 
 // A static method with parameters named after names in the generated code.
@@ -3137,6 +4193,11 @@ func NamesParametersCall(conn *krpc.Connection, client int32, connection int32, 
 	)
 }
 
+// NamesParametersCallTemplate is the call template of [NamesParameters], for a server side function.
+func NamesParametersCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_static_Parameters")
+}
+
 // A method named after a C++ integer type.
 func NamesUint64T(ctx context.Context, conn *krpc.Connection) (int32, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Names_static_Uint64T", krpc.Sint32)
@@ -3145,6 +4206,11 @@ func NamesUint64T(ctx context.Context, conn *krpc.Connection) (int32, error) {
 // NamesUint64TCall is the call of [NamesUint64T], for a stream.
 func NamesUint64TCall(conn *krpc.Connection) krpc.Call[int32] {
 	return krpc.NewCall(conn, "TestService", "Names_static_Uint64T", krpc.Sint32)
+}
+
+// NamesUint64TCallTemplate is the call template of [NamesUint64T], for a server side function.
+func NamesUint64TCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Names_static_Uint64T")
 }
 
 // The kind of a shape.
@@ -3159,6 +4225,11 @@ func ShapeKindOfCall(conn *krpc.Connection, shape Shape) krpc.Call[string] {
 	return krpc.NewCall(conn, "TestService", "Shape_static_KindOf", krpc.String,
 		krpc.Arg(0, ShapeCodec, shape),
 	)
+}
+
+// ShapeKindOfCallTemplate is the call template of [ShapeKindOf], for a server side function.
+func ShapeKindOfCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "Shape_static_KindOf")
 }
 
 // Returns static followed by a and b_.
@@ -3184,6 +4255,11 @@ func TestClassStaticMethodCall(conn *krpc.Connection, opts ...TestClassStaticMet
 	return krpc.NewCall(conn, "TestService", "TestClass_static_StaticMethod", krpc.String, args...)
 }
 
+// TestClassStaticMethodCallTemplate is the call template of [TestClassStaticMethod], for a server side function.
+func TestClassStaticMethodCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_static_StaticMethod")
+}
+
 func TestClassStaticNullableObject(ctx context.Context, conn *krpc.Connection, value TestClass) (TestClass, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "TestClass_static_StaticNullableObject", codecNullableTestServiceTestClass,
 		krpc.Arg(0, codecNullableTestServiceTestClass, value),
@@ -3195,6 +4271,11 @@ func TestClassStaticNullableObjectCall(conn *krpc.Connection, value TestClass) k
 	return krpc.NewCall(conn, "TestService", "TestClass_static_StaticNullableObject", codecNullableTestServiceTestClass,
 		krpc.Arg(0, codecNullableTestServiceTestClass, value),
 	)
+}
+
+// TestClassStaticNullableObjectCallTemplate is the call template of [TestClassStaticNullableObject], for a server side function.
+func TestClassStaticNullableObjectCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_static_StaticNullableObject")
 }
 
 // Options:
@@ -3223,6 +4304,11 @@ func TestClassStaticOptionalArgumentsCall(conn *krpc.Connection, x string, opts 
 		args = append(args, o.testClassStaticOptionalArgumentsArg())
 	}
 	return krpc.NewCall(conn, "TestService", "TestClass_static_StaticOptionalArguments", krpc.String, args...)
+}
+
+// TestClassStaticOptionalArgumentsCallTemplate is the call template of [TestClassStaticOptionalArguments], for a server side function.
+func TestClassStaticOptionalArgumentsCallTemplate() krpc.CallTemplate {
+	return krpc.NewCallTemplate("TestService", "TestClass_static_StaticOptionalArguments")
 }
 
 // BoundBound is the Bound class bound to a connection, whose methods are its
@@ -3307,6 +4393,8 @@ func (b DeprecatedClassBound) InheritedStaticMethod(ctx context.Context) (string
 }
 
 // InheritedStaticMethodCall is the call of [DeprecatedClassInheritedStaticMethod], for a stream.
+//
+// Deprecated: Use TestClass instead.
 func (b DeprecatedClassBound) InheritedStaticMethodCall() krpc.Call[string] {
 	return DeprecatedClassInheritedStaticMethodCall(b.conn)
 }
@@ -4861,10 +5949,10 @@ var ConnectionCodec = krpc.Class("TestService", "Connection", 857051661, 3896547
 var DeprecatedClassCodec = krpc.Class("TestService", "DeprecatedClass", 857051661, 3568109615, nil, func(o krpc.Object) DeprecatedClass { return DeprecatedClass{Object: o} })
 
 // DeprecatedEnumCodec is the codec of [DeprecatedEnum].
-var DeprecatedEnumCodec = krpc.Enum[DeprecatedEnum](0, 1)
+var DeprecatedEnumCodec = krpc.Enum[DeprecatedEnum]("TestService", "DeprecatedEnum", 0, 1)
 
 // DeprecatedStructCodec is the codec of [DeprecatedStruct].
-var DeprecatedStructCodec = krpc.Struct[DeprecatedStruct]()
+var DeprecatedStructCodec = krpc.Struct[DeprecatedStruct]("TestService", "DeprecatedStruct")
 
 // DocEnumCodec is the codec of [DocEnum].
 var DocEnumCodec = krpc.Class("TestService", "DocEnum", 857051661, 603411414, nil, func(o krpc.Object) DocEnum { return DocEnum{Object: o} })
@@ -4897,10 +5985,10 @@ var NamedTupleCodec = krpc.Class("TestService", "NamedTuple", 857051661, 1250749
 var NamesCodec = krpc.Class("TestService", "Names", 857051661, 1855894211, nil, func(o krpc.Object) Names { return Names{Object: o} })
 
 // NamesEnumCodec is the codec of [NamesEnum].
-var NamesEnumCodec = krpc.Enum[NamesEnum](0, 1)
+var NamesEnumCodec = krpc.Enum[NamesEnum]("TestService", "NamesEnum", 0, 1)
 
 // NamesStructCodec is the codec of [NamesStruct].
-var NamesStructCodec = krpc.Struct[NamesStruct]()
+var NamesStructCodec = krpc.Struct[NamesStruct]("TestService", "NamesStruct")
 
 // NoneCodec is the codec of [None].
 var NoneCodec = krpc.Class("TestService", "None", 857051661, 1501271004, nil, func(o krpc.Object) None { return None{Object: o} })
@@ -4915,10 +6003,10 @@ var OptionalCodec = krpc.Class("TestService", "Optional", 857051661, 863092313, 
 var OverrideCodec = krpc.Class("TestService", "Override", 857051661, 1594866755, nil, func(o krpc.Object) Override { return Override{Object: o} })
 
 // PartlyDeprecatedEnumCodec is the codec of [PartlyDeprecatedEnum].
-var PartlyDeprecatedEnumCodec = krpc.Enum[PartlyDeprecatedEnum](0, 1)
+var PartlyDeprecatedEnumCodec = krpc.Enum[PartlyDeprecatedEnum]("TestService", "PartlyDeprecatedEnum", 0, 1)
 
 // PartlyDeprecatedStructCodec is the codec of [PartlyDeprecatedStruct].
-var PartlyDeprecatedStructCodec = krpc.Struct[PartlyDeprecatedStruct]()
+var PartlyDeprecatedStructCodec = krpc.Struct[PartlyDeprecatedStruct]("TestService", "PartlyDeprecatedStruct")
 
 // RPCExceptionCodec is the codec of [RPCException].
 var RPCExceptionCodec = krpc.Class("TestService", "RPCException", 857051661, 2519724906, nil, func(o krpc.Object) RPCException { return RPCException{Object: o} })
@@ -4939,7 +6027,7 @@ var ServiceCodec = krpc.Class("TestService", "Service", 857051661, 236550102, ni
 var ShapeCodec = krpc.Class("TestService", "Shape", 857051661, 1888675040, nil, func(o krpc.Object) Shape { return Shape{Object: o} })
 
 // SparseEnumCodec is the codec of [SparseEnum].
-var SparseEnumCodec = krpc.Enum[SparseEnum](2, -1, 100)
+var SparseEnumCodec = krpc.Enum[SparseEnum]("TestService", "SparseEnum", 2, -1, 100)
 
 // StreamCodec is the codec of [Stream].
 var StreamCodec = krpc.Class("TestService", "Stream", 857051661, 1899031582, nil, func(o krpc.Object) Stream { return Stream{Object: o} })
@@ -4948,43 +6036,43 @@ var StreamCodec = krpc.Class("TestService", "Stream", 857051661, 1899031582, nil
 var StringCodec = krpc.Class("TestService", "String", 857051661, 237236146, nil, func(o krpc.Object) String { return String{Object: o} })
 
 // TestBranchCodec is the codec of [TestBranch].
-var TestBranchCodec = krpc.Struct[TestBranch]()
+var TestBranchCodec = krpc.Struct[TestBranch]("TestService", "TestBranch")
 
 // TestClassCodec is the codec of [TestClass].
 var TestClassCodec = krpc.Class("TestService", "TestClass", 857051661, 3511177853, nil, func(o krpc.Object) TestClass { return TestClass{Object: o} })
 
 // TestEnumCodec is the codec of [TestEnum].
-var TestEnumCodec = krpc.Enum[TestEnum](0, 1, 2)
+var TestEnumCodec = krpc.Enum[TestEnum]("TestService", "TestEnum", 0, 1, 2)
 
 // TestFlagsCodec is the codec of [TestFlags].
-var TestFlagsCodec = krpc.Flags[TestFlags](7)
+var TestFlagsCodec = krpc.Flags[TestFlags]("TestService", "TestFlags", 7)
 
 // TestFlagsStructCodec is the codec of [TestFlagsStruct].
-var TestFlagsStructCodec = krpc.Struct[TestFlagsStruct]()
+var TestFlagsStructCodec = krpc.Struct[TestFlagsStruct]("TestService", "TestFlagsStruct")
 
 // TestGridCodec is the codec of [TestGrid].
-var TestGridCodec = krpc.Struct[TestGrid]()
+var TestGridCodec = krpc.Struct[TestGrid]("TestService", "TestGrid")
 
 // TestLeafCodec is the codec of [TestLeaf].
-var TestLeafCodec = krpc.Struct[TestLeaf]()
+var TestLeafCodec = krpc.Struct[TestLeaf]("TestService", "TestLeaf")
 
 // TestNestedNullableStructCodec is the codec of [TestNestedNullableStruct].
-var TestNestedNullableStructCodec = krpc.Struct[TestNestedNullableStruct]()
+var TestNestedNullableStructCodec = krpc.Struct[TestNestedNullableStruct]("TestService", "TestNestedNullableStruct")
 
 // TestNestedStructCodec is the codec of [TestNestedStruct].
-var TestNestedStructCodec = krpc.Struct[TestNestedStruct]()
+var TestNestedStructCodec = krpc.Struct[TestNestedStruct]("TestService", "TestNestedStruct")
 
 // TestNullableStructCodec is the codec of [TestNullableStruct].
-var TestNullableStructCodec = krpc.Struct[TestNullableStruct]()
+var TestNullableStructCodec = krpc.Struct[TestNullableStruct]("TestService", "TestNullableStruct")
 
 // TestServiceConnectionCodec is the codec of [TestServiceConnection].
 var TestServiceConnectionCodec = krpc.Class("TestService", "TestServiceConnection", 857051661, 665525020, nil, func(o krpc.Object) TestServiceConnection { return TestServiceConnection{Object: o} })
 
 // TestStructCodec is the codec of [TestStruct].
-var TestStructCodec = krpc.Struct[TestStruct]()
+var TestStructCodec = krpc.Struct[TestStruct]("TestService", "TestStruct")
 
 // TestTreeCodec is the codec of [TestTree].
-var TestTreeCodec = krpc.Struct[TestTree]()
+var TestTreeCodec = krpc.Struct[TestTree]("TestService", "TestTree")
 
 // TriangleCodec is the codec of [Triangle].
 var TriangleCodec = krpc.Class("TestService", "Triangle", 857051661, 2435196320, ShapeCodec, func(o krpc.Object) Triangle { return Triangle{Shape: Shape{Object: o}} })

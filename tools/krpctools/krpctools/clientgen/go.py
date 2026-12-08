@@ -59,6 +59,11 @@ RUNTIME_ERROR_TYPES = frozenset(
 )
 
 
+def _deprecation(info):
+    """The deprecation paragraph of a doc comment"""
+    return "Deprecated: " + (info["deprecated_reason"] or "do not use.")
+
+
 def _comment(text, indent=""):
     """Text as the lines of a Go comment"""
     if not text:
@@ -77,6 +82,29 @@ def _comment(text, indent=""):
                 )
             )
     return "\n".join(lines)
+
+
+def _package_names(result, templates=True):
+    """The names the package declares at its top level, with a name it declares twice listed
+    twice"""
+    names = list(GENERATED_TYPE_NAMES)
+    if result["is_runtime"]:
+        names.extend(RUNTIME_ERROR_TYPES)
+    for key in ("classes", "enums", "structs", "type_codecs", "option_interfaces"):
+        names.extend(x["name"] for x in result[key])
+    names.extend(v["name"] for x in result["enums"] for v in x["values"])
+    names.extend(x["type"] for x in result["exceptions"])
+    for m in result["static_members"]:
+        names.append(m["owner"] + m["name"])
+        if m["streamable"]:
+            names.append(m["owner"] + m["call"])
+    for cls in result["bound_classes"]:
+        names.extend(("Bind" + cls["name"], cls["name"] + "Bound"))
+    for x in result["option_types"]:
+        names.extend((x["type_name"], x["function"]))
+    if templates:
+        names.extend(m["template"] for m in result["members"])
+    return names
 
 
 class GoGenerator(Generator[GoLanguage]):
@@ -406,13 +434,18 @@ class GoGenerator(Generator[GoLanguage]):
         for name, enum in context["enumerations"].items():
             go_type = type_name(name)
             if enum["flags"]:
-                codec = "%s[%s](%d)" % (rt("Flags"), go_type, enum["mask"])
+                values = [str(enum["mask"])]
+                codec = rt("Flags")
             else:
-                codec = "%s[%s](%s)" % (
-                    rt("Enum"),
-                    go_type,
-                    ", ".join(str(x["value"]) for x in enum["values"]),
-                )
+                values = [str(x["value"]) for x in enum["values"]]
+                codec = rt("Enum")
+            codec = '%s[%s]("%s", "%s", %s)' % (
+                codec,
+                go_type,
+                self._service,
+                name,
+                ", ".join(values),
+            )
             codecs.append((name, codec))
         for name, struct in context["structs"].items():
             go_type = type_name(name)
@@ -429,7 +462,8 @@ class GoGenerator(Generator[GoLanguage]):
                 )
                 for field in struct["fields"]
             ]
-            codecs.append((name, "%s[%s]()" % (rt("Struct"), go_type)))
+            codec = '%s[%s]("%s", "%s")' % (rt("Struct"), go_type, self._service, name)
+            codecs.append((name, codec))
             struct_fields.append({"codec": codec_name(name), "fields": fields})
         type_codecs = [
             {"name": codec_name(name), "type": type_name(name), "codec": codec}
@@ -520,7 +554,7 @@ class GoGenerator(Generator[GoLanguage]):
         if extra:
             text = (text + "\n\n" + extra) if text else extra
         if info.get("deprecated"):
-            text += "\n\nDeprecated: " + (info["deprecated_reason"] or "do not use.")
+            text += "\n\n" + _deprecation(info)
         return text
 
     # Context
@@ -623,7 +657,10 @@ class GoGenerator(Generator[GoLanguage]):
                 if exception["alias"] is None
             ],
         }
+        # Every member the stubs declare, which the testee's dispatch looks up
+        result["members"] = members
         result.update(self._options(members))
+        self._templates(members, result)
         self._check_names(result)
         result["codecs"] = sorted(self._codecs.items())
         imports = set(self._imports)
@@ -638,23 +675,8 @@ class GoGenerator(Generator[GoLanguage]):
     def _check_names(result):
         """Fails for two declarations of the package with one name, which do not compile. The
         names come from the server's, and a doc link names each with no escape."""
-        names = list(GENERATED_TYPE_NAMES)
-        if result["is_runtime"]:
-            names.extend(RUNTIME_ERROR_TYPES)
-        for key in ("classes", "enums", "structs", "type_codecs", "option_interfaces"):
-            names.extend(x["name"] for x in result[key])
-        names.extend(constant for x in result["enums"] for constant, _ in x["names"])
-        names.extend(x["type"] for x in result["exceptions"])
-        for m in result["static_members"]:
-            names.append(m["owner"] + m["name"])
-            if m["streamable"]:
-                names.append(m["owner"] + m["call"])
-        for cls in result["bound_classes"]:
-            names.extend(("Bind" + cls["name"], cls["name"] + "Bound"))
-        for x in result["option_types"]:
-            names.extend((x["type_name"], x["function"]))
         seen = set()
-        for name in names:
+        for name in _package_names(result):
             if name in seen:
                 raise RuntimeError("the package declares %s twice" % name)
             seen.add(name)
@@ -829,6 +851,20 @@ class GoGenerator(Generator[GoLanguage]):
         return member
 
     @staticmethod
+    def _templates(members, context):
+        """The call template of each member, a package function, as it names no object. One
+        named as another name of the package, or as another template, takes an underscore, as in
+        Foo_CallTemplate."""
+        taken = set(_package_names(context, templates=False))
+        for m in members:
+            prefix = (m["owner"] or "") + m["name"]
+            m["template"] = prefix + "CallTemplate"
+            while m["template"] in taken:
+                prefix += "_"
+                m["template"] = prefix + "CallTemplate"
+            taken.add(m["template"])
+
+    @staticmethod
     def _option_names(members):
         """Names the option function of each option"""
         functions = option_functions(
@@ -857,6 +893,12 @@ class GoGenerator(Generator[GoLanguage]):
                     for o in member["options"]
                 )
             member["doc"] = _comment(self._doc(member["info"], extra))
+            # The deprecation paragraph of the comments of the member's Call and template forms
+            member["deprecation"] = ""
+            if member["info"]["deprecated"]:
+                member["deprecation"] = "\n//\n" + _comment(
+                    _deprecation(member["info"])
+                )
             for option in member["options"]:
                 option_type = types.setdefault(
                     option["function"],
