@@ -314,6 +314,21 @@ class TestControlActiveVessel(ControlMixin, TestCase):
         self.assertEqual(100, node.prograde)
         self.control.remove_nodes()
 
+    def test_throttle_with_a_later_handler_copying_it_back(self):
+        # A fly-by-wire handler after kRPC's copies the tick's throttle back onto the
+        # game's throttle, as MechJeb does in its RSS/RO mode (#1475)
+        testing_tools = self.connect().testing_tools
+        self.control.throttle = 0
+        self.wait()
+        testing_tools.add_throttle_copy_back()
+        try:
+            self.control.throttle = 1
+            self.wait()
+            self.assertEqual(1, self.control.throttle)
+        finally:
+            testing_tools.remove_throttle_copy_back()
+            self.control.throttle = 0
+
     def test_clear_on_disconnect(self):
         conn = self.connect(use_cached=False)
         control = conn.space_center.active_vessel.control

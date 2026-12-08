@@ -580,9 +580,10 @@ namespace KRPC.SpaceCenter
         /// Throttle is handled differently to the other control axes. Rather than being
         /// an additive per-frame input on the FlightCtrlState, the active vessel's throttle
         /// is a persistent value latched onto FlightInputHandler, so that it survives across
-        /// frames and stays in sync with the throttle gauge. The input is consumed once
-        /// handled so that it is not also re-applied via the per-frame FlightCtrlState in
-        /// ControlInputs.Add.
+        /// frames and stays in sync with the throttle gauge. It is also written to this
+        /// frame's state, as another fly-by-wire handler that runs later may copy that state
+        /// back onto FlightInputHandler. The input is consumed once handled so that it is not
+        /// also re-applied via the per-frame FlightCtrlState in ControlInputs.Add.
         ///
         /// A RemoteTech flight computer rebuilds the control state from its own queue before
         /// this runs. That delays the latched throttle, and zeroes it when the connection
@@ -597,6 +598,7 @@ namespace KRPC.SpaceCenter
                 return;
             if (inputs.ThrottleUpdated) {
                 FlightInputHandler.state.mainThrottle = inputs.Throttle;
+                state.mainThrottle = inputs.Throttle;
                 inputs.LatchedThrottle = FlightInputHandler.state.mainThrottle;
                 inputs.Throttle = 0f;
                 inputs.ThrottleUpdated = false;
