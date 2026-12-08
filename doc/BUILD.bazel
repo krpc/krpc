@@ -470,10 +470,8 @@ js_library(
 # The example programs, which //doc/test checks are each run in game or listed
 filegroup(
     name = "scripts",
-    srcs = glob(
-        ["src/scripts/**/*.%s" % ext for ext in ("c", "cpp", "cs", "go", "java", "js", "lua", "py")],
-        exclude = ["src/scripts/**/*.lib.cs"],
-    ),
+    # The coverage test tells the examples from the other files
+    srcs = glob(["src/scripts/**"]),
     visibility = ["//doc/test:__pkg__"],
 )
 

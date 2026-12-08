@@ -596,6 +596,7 @@ CLIENT = [
         "client/StaticMethods",
         "client/StreamRate",
         "client/StreamScope",
+        "client/Tasks",
         "client/Threads",
         "client/Timeout",
     ),
@@ -608,6 +609,7 @@ CLIENT = [
     ),
     *_exits(
         "low-flight",
+        "client/Async",
         "client/CompiledEvent",
         "client/CustomEvent",
         "client/Event",
@@ -646,6 +648,18 @@ CLIENT = [
         "client/ConditionVariables",
         "orbit",
         run=Interactive(checks.toggle_abort),
+    ),
+    Example(
+        "client/StreamChanged",
+        "orbit",
+        run=Interactive(checks.toggle_abort),
+        expect_output=("Abort pressed",),
+    ),
+    Example(
+        "client/StreamThread",
+        "orbit",
+        run=Interactive(checks.toggle_abort, then=Loop()),
+        expect_output=("Abort is true",),
     ),
     Example(
         "client/EndCallback",

@@ -2,3 +2,4 @@
 # example in two or more client languages must be in each of them, or be listed here. The
 # language is * for every language that lacks the example, and the key can hold * wildcards.
 go *  # The Go client has no KSA service yet
+rust *  # The Rust client has no KSA service yet

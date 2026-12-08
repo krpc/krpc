@@ -20,7 +20,13 @@ import pytest
 from tools.doc_examples.harness import ExampleRunner
 from tools.doc_examples.languages import REPO
 from tools.doc_examples.listing import Entry, find
-from tools.doc_examples.spec import Example, example_path
+from tools.doc_examples.spec import LANGUAGES, Example, example_path
+
+
+def register_markers(config: pytest.Config) -> None:
+    """Registers the marker of each language, which marks the tests of its examples"""
+    for language in LANGUAGES.values():
+        config.addinivalue_line("markers", "%s: an example in this language" % language)
 
 
 def _test(example: Example, language: str) -> Callable[[ExampleRunner], None]:
