@@ -12,7 +12,8 @@ pub(crate) type Decoder<T> = fn(Option<&Connection>, Option<&[u8]>) -> Result<T>
 /// A call of a procedure, built without making it. The `_call` form of each member of a
 /// service's stubs returns one, such as `flight.mean_altitude_call()`.
 ///
-/// Await a call to make it from async code, or call [`Call::wait`] to block on it.
+/// Await a call to make it from async code, or call [`Call::wait`] to block on it. A call also
+/// adds a stream.
 #[must_use = "a call does nothing until it is awaited or waited for"]
 pub struct Call<T> {
     client: Option<Connection>,
@@ -67,6 +68,14 @@ impl<T> Call<T> {
         self
     }
 
+    /// The message of the call. Fails when an argument could not be encoded.
+    pub(crate) fn procedure_call(&self) -> Result<schema::ProcedureCall> {
+        match &self.error {
+            Some(e) => Err(e.clone()),
+            None => Ok(self.call.clone()),
+        }
+    }
+
     /// The connection the call is made over.
     pub fn connection(&self) -> Option<&Connection> {
         self.client.as_ref()
@@ -93,7 +102,7 @@ impl<T> Call<T> {
         // Before the call is sent, which a panic would leave made
         check_blocking();
         let (client, call, decode) = self.parts()?;
-        let result = client.submit(call)?.wait()?;
+        let result = client.submit(call, None)?.wait()?;
         decode_result(&client, &result, decode)
     }
 }
@@ -124,7 +133,7 @@ impl<T> IntoFuture for Call<T> {
 
     fn into_future(self) -> CallFuture<T> {
         let request = self.parts().and_then(|(client, call, decode)| {
-            let request = client.submit(call)?;
+            let request = client.submit(call, None)?;
             Ok((client, request, decode))
         });
         CallFuture {
@@ -179,4 +188,50 @@ pub(crate) fn decode_result<T>(
         return decode(Some(client), None);
     }
     decode(Some(client), Some(&result.value))
+}
+
+/// A call of a procedure that returns an event, which the `_call` form of such a member
+/// returns. Call [`EventCall::event`] or await [`EventCall::event_async`] to make the call.
+#[must_use = "a call does nothing until its event is added"]
+#[derive(Clone, Debug)]
+pub struct EventCall(Call<()>);
+
+/// A call of a procedure that returns an event, with its arguments as [`call`] takes them
+#[doc(hidden)]
+pub fn event_call(
+    client: Option<&Connection>,
+    service: &str,
+    procedure: &str,
+    arguments: impl IntoIterator<Item = Option<Result<schema::Argument>>>,
+) -> EventCall {
+    EventCall(call(
+        client,
+        service,
+        procedure,
+        crate::codec::result_void,
+        arguments,
+    ))
+}
+
+impl EventCall {
+    /// Makes the call, and blocks the thread until the event is added.
+    ///
+    /// # Panics
+    ///
+    /// Panics when called from within an async runtime, where [`EventCall::event_async`] is
+    /// awaited instead.
+    pub fn event(self) -> Result<crate::Event> {
+        let (client, call, _) = self.0.parts()?;
+        client
+            .clone()
+            .block_on(async move { crate::stream::add_event(&client, call).await })
+    }
+
+    /// Makes the call, and adds the event. The async form of [`EventCall::event`].
+    ///
+    /// Cancel safe: a dropped future removes the event its response adds.
+    pub async fn event_async(self) -> Result<crate::Event> {
+        let (client, call, _) = self.0.parts()?;
+        crate::stream::add_event(&client, call).await
+    }
 }

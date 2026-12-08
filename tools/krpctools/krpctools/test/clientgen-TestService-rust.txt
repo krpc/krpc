@@ -901,6 +901,18 @@ impl TestService {
 
     /// Arguments with defaults, which `None` passes:
     ///
+    /// - `repeats`, which defaults to `1`
+    pub fn on_timer(&self, milliseconds: u32, repeats: ::std::option::Option<u32>) -> krpc::Result<krpc::Event> {
+        self.on_timer_call(milliseconds, repeats).event()
+    }
+
+    /// The call of [`Self::on_timer`], whose event async code adds.
+    pub fn on_timer_call(&self, milliseconds: u32, repeats: ::std::option::Option<u32>) -> krpc::EventCall {
+        krpc::__private::event_call(::std::option::Option::Some(&self.connection), "TestService", "OnTimer", [::std::option::Option::Some(krpc::__private::codec::arg(0, &milliseconds, krpc::__private::codec::enc_uint32)), krpc::__private::codec::arg_default(1, repeats.as_ref(), krpc::__private::codec::enc_uint32)])
+    }
+
+    /// Arguments with defaults, which `None` passes:
+    ///
     /// - `y`, which defaults to `"foo"`
     /// - `z`, which defaults to `"bar"`
     /// - `obj`, which defaults to null
@@ -921,6 +933,15 @@ impl TestService {
     /// The call of [`Self::partly_deprecated_struct_procedure`], which async code awaits.
     pub fn partly_deprecated_struct_procedure_call(&self) -> krpc::Call<PartlyDeprecatedStruct> {
         krpc::__private::call(::std::option::Option::Some(&self.connection), "TestService", "PartlyDeprecatedStructProcedure", |c, d| krpc::__private::codec::result(c, d, PartlyDeprecatedStruct::__decode), [])
+    }
+
+    pub fn remove_event_after(&self, milliseconds: u32) -> krpc::Result<krpc::Event> {
+        self.remove_event_after_call(milliseconds).event()
+    }
+
+    /// The call of [`Self::remove_event_after`], whose event async code adds.
+    pub fn remove_event_after_call(&self, milliseconds: u32) -> krpc::EventCall {
+        krpc::__private::event_call(::std::option::Option::Some(&self.connection), "TestService", "RemoveEventAfter", [::std::option::Option::Some(krpc::__private::codec::arg(0, &milliseconds, krpc::__private::codec::enc_uint32))])
     }
 
     pub fn remove_test_object(&self, value: &TestClass) -> krpc::Result<()> {

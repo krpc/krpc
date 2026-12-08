@@ -18,10 +18,10 @@
 {% macro member(m, connection, receiver, target, first) %}
 {{ lines(m.doc) -}}
 {{ deprecated(m) }}    pub fn {{ m.name }}({{ params(m, receiver) }}) -> {{ rt }}::Result<{{ m.return_type }}> {
-        {{ forward(m, target, first) }}.wait()
+        {{ forward(m, target, first) }}.{{ m.wait }}()
     }
 
-    /// The call of [`Self::{{ m.name }}`], which async code awaits.
+    /// {{ m.call_doc }}
 {{ deprecated(m) }}    pub fn {{ m.call_name }}({{ params(m, receiver) }}) -> {{ m.call_type }} {
         {{ m.constructor | format(connection) }}
     }
@@ -187,7 +187,7 @@ impl {{ cls.name }}Bound {
         {{ cls.name }}::{{ m.name }}(&self.connection{% for p in m.params %}, {{ p.name }}{% endfor %})
     }
 
-    /// The call of [`Self::{{ m.name }}`], which async code awaits.
+    /// {{ m.call_doc }}
 {{ deprecated(m) }}    pub fn {{ m.call_name }}({{ params(m, "&self") }}) -> {{ m.call_type }} {
         {{ cls.name }}::{{ m.call_name }}(&self.connection{% for p in m.params %}, {{ p.name }}{% endfor %})
     }

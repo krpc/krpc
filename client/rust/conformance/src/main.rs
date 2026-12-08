@@ -36,6 +36,7 @@ mod codecs;
 mod conformance_service_dispatch;
 mod deprecation_signals;
 mod krpc_dispatch;
+mod streams;
 mod test_service2_dispatch;
 mod test_service_dispatch;
 mod values;
@@ -54,6 +55,8 @@ const PROFILES: &[&str] = &[
     "core",
     "defaults",
     "skipped-arguments",
+    "streams",
+    "events",
     "connections",
     "inheritance",
     "concurrency",
@@ -302,7 +305,7 @@ async fn run(command: testee::Command) -> testee::Reply {
         id: command.id,
         ..Default::default()
     };
-    match dispatch(&command).await {
+    match dispatch(&command, &mut reply).await {
         Err(e) => reply.result = Some(reply::Result::Error(to_error(&e))),
         Ok(Some(value)) => reply.result = Some(reply::Result::Value(value)),
         Ok(None) => {}
@@ -310,7 +313,10 @@ async fn run(command: testee::Command) -> testee::Reply {
     reply
 }
 
-async fn dispatch(command: &testee::Command) -> R<Option<Value>> {
+async fn dispatch(command: &testee::Command, reply: &mut testee::Reply) -> R<Option<Value>> {
+    if let Some(result) = streams::command(command, reply).await {
+        return result;
+    }
     let Some(c) = &command.command else {
         return Err(unsupported("the command is empty"));
     };
@@ -394,6 +400,7 @@ async fn connect(name: &str, c: &testee::Connect) -> R<()> {
     }
     if name.is_empty() {
         clear_handles();
+        streams::clear();
         set_default_client(None);
     }
     let mut options = Options::new().name(c.name.clone());
@@ -593,6 +600,7 @@ fn to_error(error: &TError) -> testee::Error {
         TError::Connection(error) => {
             e.message = error.to_string();
             e.kind = match error {
+                krpc::Error::Stream(_) => Kind::Stream,
                 krpc::Error::Connection(c) => {
                     e.status = c.status.map(|x| x.name()).unwrap_or_default();
                     e.reason = c.reason.map(|x| x.name()).unwrap_or_default();

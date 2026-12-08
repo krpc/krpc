@@ -1227,6 +1227,9 @@ class RustDispatchGenerator(StubDispatchGenerator):
     def object(self, typ):
         return self._nullable(typ, self._kind(typ))
 
+    def event(self, typ):
+        return {"kind": "crate::streams::EventKind"}
+
     def enum(self, typ):
         return self._nullable(typ, self._kind(typ))
 
@@ -1276,6 +1279,7 @@ class RustDispatchGenerator(StubDispatchGenerator):
             parameters.append(value)
         return_type = self.get_return_type(procedure)
         result = self.result(return_type) if return_type is not None else None
+        event = isinstance(return_type, EventType)
         passed = [p["pass"] for p in parameters[first:]]
         module = rust_crate_path(service)
         kind = stub["kind"]
@@ -1308,5 +1312,8 @@ class RustDispatchGenerator(StubDispatchGenerator):
             "count": len(parameters),
             "result": result,
             "invoke": form(stub["name"]),
-            "call": form(stub["call_name"]),
+            # The call, which async code awaits, or whose event it adds
+            "call": form(stub["call_name"]) + (".event_async()" if event else ""),
+            # The call of the member, which adds a stream
+            "stream_call": None if event else form(stub["call_name"]),
         }

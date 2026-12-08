@@ -23,8 +23,9 @@ class TestClientGenRust(ClientGenTestCase, unittest.TestCase):
         self.assertIn(
             "krpc::__private::codec::arg_default(1, divisor.as_ref(),", actual
         )
-        # The _call form takes the same parameters
+        # The _call form takes the same parameters, and has no _stream form beside it
         self.assertIn("pub fn counter_call(&self, id:", actual)
+        self.assertNotIn("pub fn counter_stream(", actual)
 
     def test_client_module(self):
         # Stubs name the client's crate as krpc by default

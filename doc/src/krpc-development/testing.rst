@@ -36,6 +36,7 @@ Each client's ``:test`` suite groups its tests by what they depend on:
 * ``:compiler-test`` - for the JavaScript client, the function compiler against a ``TestServer``.
 * ``:communication-*`` - for the C-nano client, each transport against a server the test listens
   on.
+* ``:stream-test`` - for the Rust client, its stream API against a server the test runs.
 * ``:lint`` - the language's linters, where it has them.
 
 ``//client/http:test`` tests the :doc:`HTTP server </http>` against a ``TestServer``, through a

@@ -246,8 +246,10 @@ class RustLanguage(Language):
             if len(typ.value_types) > MAX_TUPLE:
                 raise Unsupported()
             return "(%s,)" % ", ".join(self.parse_type(t) for t in typ.value_types)
-        # The client has no events or calls
-        if isinstance(typ, (EventType, CallType)):
+        if isinstance(typ, EventType):
+            return self.runtime("Event")
+        # The client has no calls as arguments
+        if isinstance(typ, CallType):
             raise Unsupported()
         raise RuntimeError("Unknown type '%s'" % str(typ))
 

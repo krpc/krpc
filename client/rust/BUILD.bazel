@@ -19,6 +19,7 @@ test_suite(
         ":conformance",
         ":conformance-async",
         ":lint",
+        ":stream-test",
         ":unit",
     ],
 )
@@ -143,6 +144,18 @@ rust_test(
     crate = ":krpc",
 )
 
+rust_test(
+    name = "stream-test",
+    size = "small",
+    srcs = ["test/stream_test.rs"],
+    deps = [
+        ":krpc",
+        "@crates//:futures-core",
+        "@crates//:prost",
+        "@crates//:tokio",
+    ],
+)
+
 # The conformance tests through the blocking API, and through the async API. The coverage
 # table shows the shared lists.
 [
@@ -154,6 +167,8 @@ rust_test(
             "core",
             "defaults",
             "skipped-arguments",
+            "streams",
+            "events",
             "connections",
             "inheritance",
             "concurrency",
@@ -185,6 +200,7 @@ rustfmt_test(
     targets = [
         ":krpc",
         ":conformance-testee",
+        ":stream-test",
     ],
 )
 
@@ -195,6 +211,7 @@ rust_clippy_test(
     targets = [
         ":krpc",
         ":krpc-test-hooks",
+        ":stream-test",
         ":test-services",
         ":unit",
         ":conformance-testee",

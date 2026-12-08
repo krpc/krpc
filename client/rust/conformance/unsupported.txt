@@ -34,3 +34,8 @@ test_values.py::test_null_in_non_nullable_slot[dictionary-value]  # The client's
 test_values.py::test_null_in_non_nullable_slot[tuple-item]  # The client's type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[struct-field]  # The client's type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[nested-element]  # The client's type cannot hold null
+test_streams.py::test_wait_timeout_values[negative]  # A wait takes a Duration, which cannot be negative
+test_streams.py::test_wait_timeout_values[nan]  # A wait takes a Duration, which cannot hold NaN
+test_events.py::test_wait_timeout_values[negative]  # As test_streams.py::test_wait_timeout_values[negative]
+test_events.py::test_wait_timeout_values[nan]  # As test_streams.py::test_wait_timeout_values[nan]
+test_streams.py::test_procedure_returning_an_event  # A procedure that returns an event returns an EventCall, which has no stream

@@ -36,6 +36,24 @@ pub async fn invoke_{{ function }}(client: &::krpc::Connection, procedure: &str,
         _ => ::std::result::Result::Err(v::unsupported(format!("the testee cannot call {{ service_name }}.{procedure}"))),
     }
 }
+
+/// Adds a stream of a call of a procedure of the service, made through the stubs
+pub async fn add_stream_{{ function }}(client: &::krpc::Connection, procedure: &str, args: &[v::Value], bound: bool) -> v::R<::std::sync::Arc<dyn crate::streams::StreamHandle>> {
+    match procedure {
+{% for member in members if member.stream_call %}
+        "{{ member.remote_name }}" => {
+{{ arguments(member) -}}
+            let stream = method!({{ member.stream_call }}.stream_async(), {{ member.stream_call }}.stream())?;
+{% if member.result %}
+            ::std::result::Result::Ok(crate::streams::stream_of(stream, <{{ member.result.kind }} as v::Conv>::result))
+{% else %}
+            ::std::result::Result::Ok(crate::streams::stream_of(stream, crate::streams::result_void))
+{% endif %}
+        }
+{% endfor %}
+        _ => ::std::result::Result::Err(v::unsupported(format!("the testee cannot stream {{ service_name }}.{procedure}"))),
+    }
+}
 {% for cls in classes %}
 
 pub struct {{ cls.name }};

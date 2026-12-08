@@ -35,8 +35,11 @@ pub fn uses(
     deprecated_struct.value; // use: TestService.DeprecatedStruct.Value
     partly_deprecated_struct.value; // use: TestService.PartlyDeprecatedStruct.Value
     partly_deprecated_struct.old_value; // use: TestService.PartlyDeprecatedStruct.OldValue
+    test_service.deprecated_procedure_call(1.0).stream(); // use: TestService.DeprecatedProcedure:stream
     test_service.deprecated_procedure_call(1.0); // use: TestService.DeprecatedProcedure:call
+    test_service.deprecated_property_call().stream(); // use: TestService.DeprecatedProperty:stream
     test_service.deprecated_property_call(); // use: TestService.DeprecatedProperty:call
+    deprecated_class.deprecated_method_call().stream(); // use: TestService.DeprecatedClass.DeprecatedMethod:stream
     deprecated_class.deprecated_method_call(); // use: TestService.DeprecatedClass.DeprecatedMethod:call
     size_of::<DeprecatedService>(); // use: DeprecatedService
     deprecated_service.procedure(); // use: DeprecatedService.Procedure
@@ -50,6 +53,7 @@ pub fn uses(
     service_struct.field; // use: DeprecatedService.ServiceStruct.Field
     size_of::<TestService>(); // use: TestService
     test_service.float_to_string(1.0); // use: TestService.FloatToString
+    test_service.float_to_string_call(1.0).stream(); // use: TestService.FloatToString:stream
     test_service.float_to_string_call(1.0); // use: TestService.FloatToString:call
     test_service.string_property(); // use: TestService.StringProperty
     test_service.set_string_property("value"); // use: TestService.StringProperty:set

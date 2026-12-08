@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::pin::Pin;
 use std::sync::{Arc, Mutex, OnceLock, Weak};
@@ -15,6 +15,7 @@ use crate::error::{
     ConnectionError, ConnectionStatus, DisconnectReason, argument_error, encoding_error,
     server_error,
 };
+use crate::stream::StreamState;
 use crate::{Error, Result, schema};
 
 /// The protocol version the client speaks
@@ -357,13 +358,23 @@ fn disconnect_message(reason: schema::disconnect::Reason, message: String) -> sc
 
 pub(crate) struct State {
     next_id: u64,
-    // The calls waiting for their responses, and the requests whose callers stopped waiting,
-    // by request id
-    pending: HashMap<u64, oneshot::Sender<Result<schema::Response>>>,
-    abandoned: HashSet<u64>,
+    // The calls waiting for their responses, by request id, and the requests whose callers
+    // stopped waiting, with the hook each runs on its result
+    pending: HashMap<u64, Pending>,
+    abandoned: HashMap<u64, Option<OnResult>>,
+    // The streams the client holds, by id
+    pub(crate) streams: HashMap<u64, Arc<StreamState>>,
     // The error that ended the connection, once it has ended
     pub(crate) error: Option<Error>,
     closed: bool,
+}
+
+/// A hook run by the reader with a call's result, before it reads the next message
+pub(crate) type OnResult = Box<dyn FnOnce(&Connection, &schema::ProcedureResult) + Send>;
+
+struct Pending {
+    tx: oneshot::Sender<Result<schema::Response>>,
+    on_result: Option<OnResult>,
 }
 
 enum Write {
@@ -512,7 +523,8 @@ impl Connection {
             state: Mutex::new(State {
                 next_id: 0,
                 pending: HashMap::new(),
-                abandoned: HashSet::new(),
+                abandoned: HashMap::new(),
+                streams: HashMap::new(),
                 error: None,
                 closed: false,
             }),
@@ -558,8 +570,13 @@ impl Connection {
 
     /// Queues a request with one call, whose result the returned request waits for. The
     /// request is queued before the function returns, so it reaches the server ahead of any
-    /// later request.
-    pub(crate) fn submit(&self, call: schema::ProcedureCall) -> Result<Request> {
+    /// later request. The hook, when given, runs on the reader with the call's result, unless
+    /// the call failed as a whole, even once the request is dropped.
+    pub(crate) fn submit(
+        &self,
+        call: schema::ProcedureCall,
+        on_result: Option<OnResult>,
+    ) -> Result<Request> {
         let (tx, rx) = oneshot::channel();
         let id = {
             let mut state = self.state();
@@ -568,7 +585,7 @@ impl Connection {
             }
             state.next_id += 1;
             let id = state.next_id;
-            state.pending.insert(id, tx);
+            state.pending.insert(id, Pending { tx, on_result });
             id
         };
         self.queue(&schema::Message {
@@ -584,12 +601,28 @@ impl Connection {
         })
     }
 
-    /// Queues a message for the writer. A write error ends the connection.
-    fn queue(&self, message: &schema::Message) {
-        let _ = self.inner.writes.send(Write::Frame(frame(message)));
+    /// Sends a request with one call, without waiting for its response, which is dropped.
+    /// The request is queued before the function returns, so it reaches the server ahead of
+    /// any later request.
+    pub(crate) fn send(&self, call: schema::ProcedureCall) {
+        let _ = self.submit(call, None);
     }
 
-    /// Ends the connection with an error, failing the calls waiting for responses
+    /// Queues a message for the writer. A write error ends the connection.
+    fn queue(&self, message: &schema::Message) {
+        // The writer is gone once the runtime of a connection made by connect_async stops
+        if self
+            .inner
+            .writes
+            .send(Write::Frame(frame(message)))
+            .is_err()
+        {
+            self.fail(runtime_stopped());
+        }
+    }
+
+    /// Ends the connection with an error, failing the calls waiting for responses and ending
+    /// the streams
     fn fail(&self, error: Error) {
         {
             let mut state = self.state();
@@ -597,18 +630,26 @@ impl Connection {
                 state.error = Some(error);
             }
         }
-        self.end_calls();
+        self.end_calls(false);
     }
 
-    /// Fails the calls waiting for responses with the connection's error
-    fn end_calls(&self) {
-        let (error, pending) = {
+    /// Fails the calls waiting for responses, and ends the streams, with the connection's
+    /// error. A close discards the events' unseen firings.
+    fn end_calls(&self, close: bool) {
+        let (error, pending, streams) = {
             let mut state = self.state();
             let error = state.error.clone().expect("the connection has ended");
-            (error, std::mem::take(&mut state.pending))
+            (
+                error,
+                std::mem::take(&mut state.pending),
+                std::mem::take(&mut state.streams),
+            )
         };
-        for (_, tx) in pending {
-            let _ = tx.send(Err(error.clone()));
+        for (_, call) in pending {
+            let _ = call.tx.send(Err(error.clone()));
+        }
+        for (_, stream) in streams {
+            stream.end(error.clone(), close);
         }
     }
 
@@ -641,7 +682,7 @@ impl Connection {
         };
         // The calls waiting for responses fail now, as the server may answer them before it
         // reads the disconnect
-        self.end_calls();
+        self.end_calls(true);
         if !ended {
             self.queue(&disconnect_message(
                 schema::disconnect::Reason::Closed,
@@ -681,7 +722,7 @@ impl Connection {
 }
 
 /// A request waiting for its response. Dropping it abandons the request, so that its
-/// response is dropped.
+/// response is dropped. Its hook still runs on its result.
 pub(crate) struct Request {
     client: Connection,
     id: u64,
@@ -735,8 +776,8 @@ impl Drop for Request {
         // A response that has arrived, or a connection that has ended, has already taken the
         // request out of pending
         let mut state = self.client.state();
-        if state.pending.remove(&self.id).is_some() {
-            state.abandoned.insert(self.id);
+        if let Some(pending) = state.pending.remove(&self.id) {
+            state.abandoned.insert(self.id, pending.on_result);
         }
     }
 }
@@ -907,6 +948,7 @@ async fn read_loop(
     stall_timeout: Option<Duration>,
     done: watch::Sender<bool>,
 ) {
+    let _stopped = RuntimeStopped(inner.clone());
     loop {
         let message = read_message(&mut reader, stall_timeout).await;
         let Some(inner) = inner.upgrade() else {
@@ -946,13 +988,28 @@ async fn read_loop(
     let _ = done.send(true);
 }
 
+/// Fails the connection when the reader is dropped before it ends the connection, as when the
+/// runtime of a connection made by connect_async stops, so that no call waits for a response
+/// that cannot arrive
+struct RuntimeStopped(Weak<Inner>);
+
+impl Drop for RuntimeStopped {
+    fn drop(&mut self) {
+        if let Some(inner) = self.0.upgrade() {
+            Connection { inner }.fail(runtime_stopped());
+        }
+    }
+}
+
 /// Handles a message from the server. A disconnect ends the connection with its reason.
 fn handle(client: &Connection, message: schema::Message) -> std::result::Result<(), ReadError> {
     use schema::message::Content;
     match message.content {
         Some(Content::Response(response)) => deliver(client, response),
-        // The client adds no streams, so an update holds none of its results
-        Some(Content::StreamUpdate(_)) => Ok(()),
+        Some(Content::StreamUpdate(update)) => {
+            crate::stream::update(client, update);
+            Ok(())
+        }
         Some(Content::Disconnect(d)) => Err(ReadError::Disconnected(disconnect_error(&d))),
         // A message of a type the schema does not declare
         None => Ok(()),
@@ -964,12 +1021,12 @@ fn handle(client: &Connection, message: schema::Message) -> std::result::Result<
 
 /// Passes a response to the call waiting for it
 fn deliver(client: &Connection, response: schema::Response) -> std::result::Result<(), ReadError> {
-    let tx = {
+    let (tx, on_result) = {
         let mut state = client.state();
-        if let Some(tx) = state.pending.remove(&response.id) {
-            tx
-        } else if state.abandoned.remove(&response.id) {
-            return Ok(());
+        if let Some(pending) = state.pending.remove(&response.id) {
+            (Some(pending.tx), pending.on_result)
+        } else if let Some(on_result) = state.abandoned.remove(&response.id) {
+            (None, on_result)
         } else if state.closed {
             // A response that arrives once the client has sent its disconnect reaches no call
             return Ok(());
@@ -980,7 +1037,15 @@ fn deliver(client: &Connection, response: schema::Response) -> std::result::Resu
             )));
         }
     };
-    let _ = tx.send(Ok(response));
+    if let Some(hook) = on_result
+        && response.error.is_none()
+        && response.results.len() == 1
+    {
+        hook(client, &response.results[0]);
+    }
+    if let Some(tx) = tx {
+        let _ = tx.send(Ok(response));
+    }
     Ok(())
 }
 

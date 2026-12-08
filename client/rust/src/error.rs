@@ -14,6 +14,8 @@ pub enum Error {
     Connection(ConnectionError),
     /// An error a procedure call raised on the server.
     Server(ServerError),
+    /// A stream or event that was removed, or that cannot be added.
+    Stream(StreamError),
     /// A value the client cannot encode or decode.
     Encoding(EncodingError),
     /// An argument the client cannot pass, such as a call through a null object.
@@ -25,6 +27,7 @@ impl fmt::Display for Error {
         match self {
             Error::Connection(e) => e.fmt(f),
             Error::Server(e) => e.fmt(f),
+            Error::Stream(e) => e.fmt(f),
             Error::Encoding(e) => e.fmt(f),
             Error::Argument(e) => e.fmt(f),
         }
@@ -209,6 +212,19 @@ impl fmt::Display for ServerError {
     }
 }
 
+/// A stream or event that was removed, or that cannot be added.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct StreamError {
+    /// What went wrong.
+    pub message: String,
+}
+
+impl fmt::Display for StreamError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.message)
+    }
+}
+
 /// A value the client cannot encode or decode.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct EncodingError {
@@ -249,6 +265,12 @@ pub(crate) fn argument_error(message: impl Into<String>) -> Error {
 
 /// The error of a call's result, as the client raises it
 pub(crate) fn server_error(e: &schema::Error) -> Error {
+    // The server removes a stream with this exception, which the client raises as its own
+    if e.service == "KRPC" && e.exception == "StreamRemovedException" {
+        return Error::Stream(StreamError {
+            message: e.description.clone(),
+        });
+    }
     Error::Server(ServerError {
         service: e.service.clone(),
         name: e.exception.clone(),

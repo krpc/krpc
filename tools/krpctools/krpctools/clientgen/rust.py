@@ -1,5 +1,6 @@
 """The Rust stubs of a service: one module per service. Each member makes its call and
-blocks, and has a `_call` form that returns the call for async code. A parameter with a default is an `Option`, which None leaves out of the
+blocks, and has a `_call` form that returns the call, which async code awaits and which adds
+a stream. A parameter with a default is an `Option`, which None leaves out of the
 call."""
 
 from krpc.schema.KRPC_pb2 import Type
@@ -307,9 +308,7 @@ class RustGenerator(Generator[RustLanguage]):
         rust_name = self._member_name(member_kind, member)
 
         return_type = self.get_return_type(procedure)
-        # The client has no events
-        if isinstance(return_type, EventType):
-            raise Unsupported()
+        event = isinstance(return_type, EventType)
         rust_type = self.language.parse_type(return_type)
 
         parameters = self.generate_context_parameters(name, procedure)
@@ -342,6 +341,14 @@ class RustGenerator(Generator[RustLanguage]):
             args.append(self.language.argument(i, local, typ, default))
 
         info = self._info(procedure)
+        if event:
+            call_type = self.language.runtime("EventCall")
+            constructor = self.language.private("event_call")
+            decoder = ""
+        else:
+            call_type = "%s<%s>" % (self.language.runtime("Call"), rust_type)
+            constructor = self.language.private("call")
+            decoder = self.language.result_decoder(return_type) + ", "
         extra = ""
         if defaults:
             extra = "Arguments with defaults, which `None` passes:\n\n" + "\n".join(
@@ -356,15 +363,16 @@ class RustGenerator(Generator[RustLanguage]):
             "procedure": name,
             "params": params,
             "return_type": rust_type,
-            "call_type": "%s<%s>" % (self.language.runtime("Call"), rust_type),
-            "constructor": '%s(%%s, "%s", "%s", %s, [%s])'
+            "call_type": call_type,
+            # The method of the call that makes it and blocks
+            "wait": "event" if event else "wait",
+            "call_doc": "The call of [`Self::%s`], %s."
             % (
-                self.language.private("call"),
-                self._service,
-                name,
-                self.language.result_decoder(return_type),
-                ", ".join(args),
+                rust_name,
+                "whose event async code adds" if event else "which async code awaits",
             ),
+            "constructor": '%s(%%s, "%s", "%s", %s[%s])'
+            % (constructor, self._service, name, decoder, ", ".join(args)),
             "doc": self._doc(info, extra, indent="    "),
             "deprecated": self._deprecated(info),
         }
