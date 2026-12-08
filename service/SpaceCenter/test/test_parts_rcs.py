@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 from krpctools.game.geometry import cross, distance, dot, norm
 from krpctools.game.ksp import Mixin, TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 if TYPE_CHECKING:
     from krpc.ksp.spacecenter import Control, Parts, Vessel
@@ -662,6 +663,20 @@ class TestPartsRCSVacuum(RCSTest, TestCase):
         rcs.translation_override = (0, 0, 0)
         rcs.input_override = False
         self.set_pitch_heading_roll(0, 90, 0)  # leave the vessel at rest
+
+
+class TestPartsRCSEditor(EditorCraft, RCSTestBase, TestCase):
+    craft = "PartsRCS"
+    vessel = None
+
+    def test_design_members(self):
+        rcs = self.get_rcs("RCSBlock.v2")
+        data = self.rcs_data["RCSBlock.v2"]
+        self.assertCountEqual(data["propellants"].keys(), rcs.propellants)
+        self.assertAlmostEqual(data["propellants"], rcs.propellant_ratios, places=3)
+        self.assert_flight_only(
+            rcs, "active", "available_torque", "thrusters", "has_fuel"
+        )
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// An aerodynamic control surface. Obtained by calling <see cref="Part.ControlSurface"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class ControlSurface : Equatable<ControlSurface>, IGameObjectState
     {
         ModuleRef controlSurfaceRef;
@@ -65,13 +65,13 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this control surface.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
         /// Whether the control surface has pitch control enabled.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool PitchEnabled {
             get { return !InternalControlSurface.ignorePitch; }
             set { InternalControlSurface.ignorePitch = !value; }
@@ -80,7 +80,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the control surface has yaw control enabled.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool YawEnabled {
             get { return !InternalControlSurface.ignoreYaw; }
             set { InternalControlSurface.ignoreYaw = !value; }
@@ -89,7 +89,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the control surface has roll control enabled.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool RollEnabled {
             get { return !InternalControlSurface.ignoreRoll; }
             set { InternalControlSurface.ignoreRoll = !value; }
@@ -99,7 +99,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The authority limiter for the control surface, which controls how far the
         /// control surface will move.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float AuthorityLimiter {
             get { return InternalControlSurface.authorityLimiter; }
             set { InternalControlSurface.Fields ["authorityLimiter"].SetValue (value, InternalControlSurface); }
@@ -108,7 +108,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the control surface movement is inverted.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool Inverted {
             get { return InternalControlSurface.deployInvert; }
             set { InternalControlSurface.deployInvert = value; }
@@ -118,7 +118,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Whether the control surface has been fully deployed. Throws an exception if set
         /// while <see cref="DeflectionOverride"/> is enabled, which holds the surface deployed.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool Deployed {
             get { return InternalControlSurface.deploy; }
             set {
@@ -139,7 +139,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <see cref="DeflectionOverride"/> is enabled, <see cref="Deflection"/> drives the
         /// angle. A value set here takes effect when the override is released.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float DeployAngle {
             get { return ActuatorControlAddon.GetControlSurfaceDeployAngle (InternalControlSurface); }
             set {
@@ -153,7 +153,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The minimum <see cref="DeployAngle"/> of the control surface, in degrees.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float MinDeployAngle {
             get { return InternalControlSurface.deployAngleLimits.x; }
         }
@@ -161,7 +161,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The maximum <see cref="DeployAngle"/> of the control surface, in degrees.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float MaxDeployAngle {
             get { return InternalControlSurface.deployAngleLimits.y; }
         }
@@ -173,7 +173,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The prior state is restored when the override is released, when the
         /// controlling client disconnects, or when the vessel changes.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool DeflectionOverride {
             get { return ActuatorControlAddon.GetControlSurfaceOverride (InternalControlSurface); }
             set { ActuatorControlAddon.SetControlSurfaceOverride (InternalControlSurface, value); }
@@ -183,7 +183,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The deflection command applied when <see cref="DeflectionOverride"/> is enabled, as a
         /// value between -1 and 1, mapped onto the surface's deploy angle range.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float Deflection {
             get { return ActuatorControlAddon.GetControlSurfaceDeflection (InternalControlSurface); }
             set { ActuatorControlAddon.SetControlSurfaceDeflection (InternalControlSurface, value); }
@@ -193,7 +193,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The current angle of the control surface from its neutral position, in degrees.
         /// Includes the <see cref="DeployAngle"/> while the surface is deployed.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float DeflectionAngle {
             get { return StockAerodynamics.GetControlSurfaceDeflection (InternalControlSurface); }
         }
@@ -202,7 +202,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The angle the control surface deflects by for a full control input, in degrees,
         /// before the <see cref="AuthorityLimiter"/> is applied.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float ControlRange {
             get { return InternalControlSurface.ctrlSurfaceRange; }
         }
@@ -210,7 +210,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The rate the control surface deflects at, in degrees per second.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float ActuatorSpeed {
             get { return InternalControlSurface.actuatorSpeed; }
         }
@@ -218,7 +218,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Surface area of the control surface in <unit>m^2</unit>.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float SurfaceArea {
             get { return InternalControlSurface.ctrlSurfaceArea; }
         }
@@ -228,7 +228,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// in the positive and negative pitch, roll and yaw axes of the vessel. These axes
         /// correspond to the coordinate axes of the <see cref="Vessel.ReferenceFrame"/>.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public AxisRange AvailableTorque {
             get { return new AxisRange (AvailableTorqueVectors); }
         }

@@ -14,7 +14,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// An RCS block or thruster. Obtained by calling <see cref="Part.RCS"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class RCS : Equatable<RCS>, IGameObjectState
     {
         ModuleRef rcsRef;
@@ -68,7 +68,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this RCS.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
@@ -78,7 +78,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// (<see cref="Enabled"/>), or it is covered by a fairing
         /// (<see cref="Part.Shielded"/>) and cannot thrust while shielded.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Active {
             get {
                 var p = Part.InternalPart;
@@ -94,7 +94,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the RCS thrusters are enabled.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool Enabled {
             get { return InternalRCS.rcsEnabled; }
             set { InternalRCS.rcsEnabled = value; }
@@ -103,7 +103,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the RCS thruster will fire when pitch control input is given.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool PitchEnabled {
             get { return InternalRCS.enablePitch; }
             set { InternalRCS.enablePitch = value; }
@@ -112,7 +112,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the RCS thruster will fire when yaw control input is given.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool YawEnabled {
             get { return InternalRCS.enableYaw; }
             set { InternalRCS.enableYaw = value; }
@@ -121,7 +121,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the RCS thruster will fire when roll control input is given.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool RollEnabled {
             get { return InternalRCS.enableRoll; }
             set { InternalRCS.enableRoll = value; }
@@ -130,7 +130,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the RCS thruster will fire when forward control input is given.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool ForwardEnabled {
             get { return InternalRCS.enableZ; }
             set { InternalRCS.enableZ = value; }
@@ -139,7 +139,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the RCS thruster will fire when up control input is given.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool UpEnabled {
             get { return InternalRCS.enableY; }
             set { InternalRCS.enableY = value; }
@@ -148,7 +148,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the RCS thruster will fire when right control input is given.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool RightEnabled {
             get { return InternalRCS.enableX; }
             set { InternalRCS.enableX = value; }
@@ -162,7 +162,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// controlling client disconnects or the vessel changes.
         /// Precision mode leaves an overridden block at full thrust.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool InputOverride {
             get { return ActuatorControlAddon.GetRCSOverride (InternalRCS); }
             set { ActuatorControlAddon.SetRCSOverride (InternalRCS, value); }
@@ -176,7 +176,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The block ignores the component for an axis it is disabled for, such as pitch when
         /// <see cref="PitchEnabled"/> is <c>false</c>.
         /// </remarks>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public Tuple3 RotationOverride {
             get { return ActuatorControlAddon.GetRCSRotation (InternalRCS).ToTuple (); }
             set { ActuatorControlAddon.SetRCSRotation (InternalRCS, value.ToVector ()); }
@@ -191,7 +191,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The block ignores the component for an axis it is disabled for, such as right when
         /// <see cref="RightEnabled"/> is <c>false</c>.
         /// </remarks>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public Tuple3 TranslationOverride {
             get { return ActuatorControlAddon.GetRCSTranslation (InternalRCS).ToTuple (); }
             set { ActuatorControlAddon.SetRCSTranslation (InternalRCS, value.ToVector ()); }
@@ -208,7 +208,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// driven by <see cref="InputOverride"/> is exempt, so <see cref="OverrideWrench"/>
         /// can report the larger torque an override reaches.
         /// </remarks>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public AxisRange AvailableTorque {
             get { return new AxisRange (AvailableTorqueVectors); }
         }
@@ -232,7 +232,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// driven by <see cref="InputOverride"/> is exempt, so <see cref="OverrideWrench"/>
         /// can report the larger force an override reaches.
         /// </remarks>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public AxisRange AvailableForce {
             get { return new AxisRange (AvailableForceVectors); }
         }
@@ -250,7 +250,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// vessel's reference frame (<see cref="Vessel.ReferenceFrame"/>).
         /// Returns zero if the RCS is inactive.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public Tuple3 Force {
             get { return AppliedForceAndTorque ().Item1.ToTuple (); }
         }
@@ -260,7 +260,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// in <unit>N.m</unit>. The vector is in the vessel's reference frame
         /// (<see cref="Vessel.ReferenceFrame"/>). Returns zero if the RCS is inactive.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public Tuple3 Torque {
             get { return AppliedForceAndTorque ().Item2.ToTuple (); }
         }
@@ -279,7 +279,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The demands do not have to be applied. The prediction leaves out full thrust, which
         /// <see cref="Force"/> and <see cref="Torque"/> include.
         /// </remarks>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public Wrench OverrideWrench (Tuple3 rotation, Tuple3 translation)
         {
             var forceAndTorque = DemandForceAndTorque (rotation, translation);
@@ -462,7 +462,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Takes the thrusters current <see cref="ThrustLimit"/> and atmospheric conditions
         /// into account.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float AvailableThrust {
             get {
                 if (!HasFuel)
@@ -476,7 +476,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// in Newtons, with the <see cref="ThrustLimit"/> set to 100%.
         /// Takes atmospheric conditions into account.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float MaxThrust {
             get { return GetThrust (1f, InternalRCS.vessel.staticPressurekPa); }
         }
@@ -485,7 +485,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The maximum amount of thrust that can be produced by the RCS thrusters when active
         /// in a vacuum, in Newtons.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float MaxVacuumThrust {
             get { return InternalRCS.thrusterPower * 1000f; }
         }
@@ -493,7 +493,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The thrust limiter of the thruster. A value between 0 and 1.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float ThrustLimit {
             get { return InternalRCS.thrustPercentage / 100f; }
             set { InternalRCS.thrustPercentage = (value * 100f).Clamp (0f, 100f); }
@@ -502,7 +502,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// A list of thrusters, one of each nozzel in the RCS part.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public IList<Thruster> Thrusters {
             get {
                 // The mesh carries the nozzles of every part variant, and the game fires only the
@@ -519,7 +519,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The current specific impulse of the RCS, in seconds. Returns zero
         /// if the RCS is not active.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float SpecificImpulse {
             get { return InternalRCS.realISP; }
         }
@@ -527,7 +527,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The vacuum specific impulse of the RCS, in seconds.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float VacuumSpecificImpulse {
             get { return InternalRCS.atmosphereCurve.Evaluate (0); }
         }
@@ -535,7 +535,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The specific impulse of the RCS at sea level on Kerbin, in seconds.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float KerbinSeaLevelSpecificImpulse {
             get { return InternalRCS.atmosphereCurve.Evaluate (1); }
         }
@@ -553,7 +553,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The names of resources that the RCS consumes.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public IList<string> Propellants {
             get { return InternalRCS.propellants.Select (x => x.name).ToList (); }
         }
@@ -574,7 +574,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the RCS has fuel available.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool HasFuel {
             get
             {

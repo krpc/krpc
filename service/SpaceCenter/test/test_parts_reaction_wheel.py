@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsReactionWheel(TestCase):
@@ -67,6 +68,24 @@ class TestPartsReactionWheel(TestCase):
         self.assertTrue(self.control.reaction_wheels)
         for wheel in self.wheels:
             self.assertTrue(wheel.active)
+
+
+class TestPartsReactionWheelEditor(EditorCraft, TestCase):
+    craft = "PartsReactionWheel"
+
+    def test_reaction_wheel(self):
+        wheel = self.parts.with_name("asasmodule1-2")[0].reaction_wheel
+        pos_torque = (30000, 30000, 30000)
+        self.assertFalse(wheel.broken)
+        self.assertTrue(wheel.active)
+        self.assertEqual(pos_torque, wheel.available_torque[0])
+        try:
+            wheel.active = False
+            self.assertFalse(wheel.active)
+            self.assertEqual((0, 0, 0), wheel.available_torque[0])
+        finally:
+            wheel.active = True
+        self.assertTrue(wheel.active)
 
 
 if __name__ == "__main__":
