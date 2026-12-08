@@ -24,6 +24,7 @@ CRAFT = (
     "PartsRadiator",
     "PartsRCS",
     "PartsReactionWheel",
+    "PartsResourceDrain",
     "PartsRobotic",
     "PartsSolarPanel",
     "PartsWheelsLegs",
@@ -31,11 +32,6 @@ CRAFT = (
 
 # Classes with a part that are not part modules
 NOT_PART_CLASSES = ("CrewMember", "Force", "Resource")
-
-# Classes the sweep does not reach, and why
-UNREACHED = {
-    "ResourceDrain": "no test craft carries a drain valve",
-}
 
 # The number of objects of a class swept on each craft
 OBJECTS_PER_CLASS = 3
@@ -141,9 +137,8 @@ class TestEditorPartClasses(EditorSweep, TestCase):
     craft = CRAFT
 
     def test_every_class_swept(self):
-        expected = set(self.getters) - self.bases - set(UNREACHED)
+        expected = set(self.getters) - self.bases
         self.assertEqual(set(), expected - self.swept)
-        self.assertEqual(set(), set(UNREACHED) & self.swept)
 
 
 # The mod craft, which reach the classes through the mods' modules
