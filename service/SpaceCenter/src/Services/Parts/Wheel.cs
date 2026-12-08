@@ -156,7 +156,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the direction of the motor is inverted.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public MotorState MotorState {
             get {
                 CheckMotor();
@@ -168,7 +168,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The output of the motor. This is the torque currently being generated, in
         /// <unit>N.m</unit>.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float MotorOutput {
             get {
                 CheckMotor();
@@ -320,7 +320,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the wheel is broken.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Broken {
             get { return InternalDamage != null && InternalDamage.isDamaged; }
         }
@@ -336,7 +336,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Current stress on the wheel.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float Stress {
             get {
                 return CheckedDamage.totalStress;
@@ -356,7 +356,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Current stress on the wheel as a percentage of its stress tolerance.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float StressPercentage {
             get {
                 return CheckedDamage.stressPercent;
@@ -366,7 +366,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Current deflection of the wheel.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float Deflection {
             get {
                 return CheckedDamage.currentDeflection;
@@ -376,7 +376,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Current slip of the wheel.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float Slip {
             get {
                 return CheckedDamage.currentSlip;

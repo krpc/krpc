@@ -11,7 +11,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A robotic rotation servo. Obtained by calling <see cref="Part.RoboticRotation"/>.
     /// </summary>
-    [KRPCClass(Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass(Service = "SpaceCenter")]
     public class RoboticRotation : RoboticPositionServo
     {
         static readonly Func<ModuleRoboticRotationServo, BaseAxisField> targetAngleAxisField =
@@ -46,7 +46,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Current angle.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float CurrentAngle {
             // servo.currentAngle is only refreshed while the part action window is open, so read
             // the live transform angle directly (this is the value KSP copies into currentAngle).

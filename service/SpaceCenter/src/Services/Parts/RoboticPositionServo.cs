@@ -7,7 +7,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// The base class of robotic hinges, pistons and rotation servos, which move to a target
     /// position.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public abstract class RoboticPositionServo : RoboticServo
     {
         /// <summary>
@@ -55,7 +55,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Move the servo to its built position.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void MoveHome ()
         {
             SetTargetHome ();

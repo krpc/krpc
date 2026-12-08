@@ -8,7 +8,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A landing leg. Obtained by calling <see cref="Part.Leg"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Leg : Undercarriage
     {
         internal static bool Is (Part part)
@@ -28,7 +28,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Returns whether the leg is touching the ground.
         /// </summary>
         [Obsolete ("Use <see cref=\"P:KRPC.SpaceCenter.Services.Parts.Undercarriage.Grounded\"/> instead.")]
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool IsGrounded {
             get { return Grounded; }
         }

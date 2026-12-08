@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsRadiator(TestCase):
@@ -79,6 +80,25 @@ class TestPartsRadiatorBreak(TestCase):
         while self.radiator.state != self.state.broken:
             self.wait()
         self.assertEqual(self.state.broken, self.radiator.state)
+
+
+class TestPartsRadiatorEditor(EditorCraft, TestCase):
+    craft = "PartsRadiator"
+
+    def test_deploy(self):
+        state = self.connect().space_center.DeployableState
+        radiator = self.parts.with_name("foldingRadMed")[0].radiator
+        fixed = self.parts.with_name("radPanelSm")[0].radiator
+        self.assertTrue(fixed.deployed)
+        self.assertFalse(fixed.deployable)
+        self.assertEqual(state.retracted, radiator.state)
+        radiator.deployed = True
+        self.wait_until(lambda: radiator.deployed, message="the radiator to deploy")
+        radiator.deployed = False
+        self.wait_until(
+            lambda: radiator.state == state.retracted,
+            message="the radiator to retract",
+        )
 
 
 if __name__ == "__main__":

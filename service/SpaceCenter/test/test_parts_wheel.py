@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsWheel(TestCase):
@@ -304,6 +305,37 @@ class TestPartsWheelGrounded(TestCase):
                 self.assertAlmostEqual(runway, altitude(wheel), delta=0.02)
             else:
                 self.assertGreater(altitude(wheel), runway + 0.5)
+
+
+class TestPartsWheelEditor(EditorCraft, TestCase):
+    craft = "PartsWheelsLegs"
+
+    def test_deploy(self):
+        state = self.connect().space_center.DeployableState
+        wheel = self.parts.with_name("SmallGearBay")[0].wheel
+        self.assertTrue(wheel.deployable)
+        initial = wheel.state
+        self.assertIn(initial, (state.deployed, state.retracted))
+        deployed = initial == state.deployed
+        try:
+            wheel.deployed = not deployed
+            self.wait_until(
+                lambda: (
+                    wheel.state in (state.deployed, state.retracted)
+                    and wheel.deployed != deployed
+                ),
+                message="the gear to move",
+            )
+        finally:
+            wheel.deployed = deployed
+        self.wait_until(lambda: wheel.state == initial, message="the gear to return")
+
+    def test_settings(self):
+        wheel = self.parts.with_name("roverWheel1")[0].wheel
+        self.check_toggle(wheel, "motor_enabled")
+        self.assert_flight_only(
+            wheel, "motor_state", "motor_output", "stress", "slip", "grounded"
+        )
 
 
 if __name__ == "__main__":

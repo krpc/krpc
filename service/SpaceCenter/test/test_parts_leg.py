@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsLeg(TestCase):
@@ -174,6 +175,37 @@ class TestPartsLegLanded(TestCase):
                 self.assertAlmostEqual(runway, altitudes[leg], delta=0.02)
             else:
                 self.assertGreater(altitudes[leg], runway + 0.5)
+
+
+class TestPartsLegEditor(EditorCraft, TestCase):
+    craft = "PartsWheelsLegs"
+
+    def test_deploy_one_part(self):
+        state = self.connect().space_center.DeployableState
+        legs = [x.leg for x in self.parts.with_name("landingLeg1-2")]
+        leg = legs[0]
+        initial = [x.state for x in legs]
+        self.assertIn(initial[0], (state.deployed, state.retracted))
+        deployed = initial[0] == state.deployed
+        try:
+            leg.deployed = not deployed
+            self.wait_until(
+                lambda: (
+                    leg.state in (state.deployed, state.retracted)
+                    and leg.deployed != deployed
+                ),
+                message="the leg to move",
+            )
+            self.wait(1)
+            self.assertEqual(initial[1:], [x.state for x in legs[1:]])
+        finally:
+            leg.deployed = deployed
+        self.wait_until(lambda: leg.state == initial[0], message="the leg to return")
+
+    def test_flight_members(self):
+        leg = self.parts.with_name("miniLandingLeg")[0].leg
+        self.assertTrue(leg.has_suspension)
+        self.assert_flight_only(leg, "grounded", "load", "suspension_travel")
 
 
 if __name__ == "__main__":

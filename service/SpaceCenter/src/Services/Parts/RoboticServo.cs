@@ -9,7 +9,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// The base class of robotic hinges, pistons, rotation servos and rotors.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public abstract class RoboticServo : Equatable<RoboticServo>, IGameObjectState
     {
         ModuleRef servoRef;
@@ -69,7 +69,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this servo.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the servo is currently moving.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool IsMoving {
             get { return InternalBaseServo.IsMoving (); }
         }

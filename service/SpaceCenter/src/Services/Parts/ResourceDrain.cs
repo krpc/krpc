@@ -15,7 +15,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A resource drain. Obtained by calling <see cref="Part.ResourceDrain"/>.
     /// </summary>
-    [KRPCClass(Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass(Service = "SpaceCenter")]
     public class ResourceDrain : Equatable<ResourceDrain>, IGameObjectState
     {
         ModuleRef drainRef;
@@ -65,7 +65,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this resource drain.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
@@ -129,7 +129,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Activates resource draining for all enabled parts.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Start()
         {
             InternalDrain.TurnOnDrain();
@@ -138,7 +138,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Turns off resource draining.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Stop()
         {
             InternalDrain.TurnOffDrain();

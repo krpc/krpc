@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsSolarPanel(TestCase):
@@ -100,6 +101,28 @@ class TestPartsSolarPanelBreak(TestCase):
         self.control.activate_next_stage()
         self.wait(1)
         self.assertEqual(self.state.broken, self.panel.state)
+
+
+class TestPartsSolarPanelEditor(EditorCraft, TestCase):
+    craft = "Parts"
+
+    def test_deploy_one_part(self):
+        # The panel's symmetry counterpart stays retracted
+        state = self.connect().space_center.DeployableState
+        panel, other = (x.solar_panel for x in self.parts.with_name("solarPanels2"))
+        self.assertEqual(state.retracted, panel.state)
+        self.assertEqual(state.retracted, other.state)
+        try:
+            panel.deployed = True
+            self.wait_until(lambda: panel.deployed, message="the panel to deploy")
+            self.wait(1)
+            self.assertEqual(state.retracted, other.state)
+        finally:
+            panel.deployed = False
+        self.wait_until(
+            lambda: panel.state == state.retracted, message="the panel to retract"
+        )
+        self.assert_flight_only(panel, "energy_flow", "sun_exposure")
 
 
 if __name__ == "__main__":
