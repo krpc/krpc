@@ -499,7 +499,7 @@ changes with ``push`` and the like, keeps that property on the server between ev
 property starts as it is when the function is compiled, and your program's object keeps its
 value:
 
-.. literalinclude:: /scripts/user-guide/server-side-functions/FiringCounter.js
+.. literalinclude:: /scripts/user-guide/server-side-functions/compiled/FiringCounter.js
    :language: javascript
    :start-after: [docs]
    :end-before: [/docs]
