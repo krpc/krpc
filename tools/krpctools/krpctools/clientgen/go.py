@@ -21,12 +21,14 @@ from krpc.types import (
 from krpc.utils import lower_camel_case
 
 from ..lang.go import (
+    GENERATED_TYPE_NAMES,
     MODULE,
     RUNTIME_SERVICE,
     GoLanguage,
     Unsupported,
     codec_name,
     enum_constant,
+    exception_type_name,
     import_path,
     is_pointer,
     option_functions,
@@ -39,6 +41,11 @@ from .generator import Generator
 
 # The longest line of a doc comment, before the "// " prefix
 DOC_WIDTH = 90
+
+# The error types the runtime package declares by hand
+RUNTIME_ERROR_TYPES = frozenset(
+    ["ConnectionError", "EncodingError", "RemoteError", "ServerError", "UsageError"]
+)
 
 
 def _comment(text, indent=""):
@@ -477,7 +484,7 @@ class GoGenerator(Generator[GoLanguage]):
         if target.kind == crefs.SERVICE:
             return "[%sService]" % prefix
         if target.kind == crefs.EXCEPTION:
-            return target.type
+            return "[%s%s]" % (prefix, exception_type_name(target.type))
         if target.kind in (crefs.CLASS, crefs.ENUMERATION, crefs.STRUCT):
             return "[%s%s]" % (prefix, type_name(target.type))
         if target.kind == crefs.PROCEDURE:
@@ -596,8 +603,17 @@ class GoGenerator(Generator[GoLanguage]):
             "bound_classes": [x for x in classes if x["statics"]],
             "type_codecs": type_codecs,
             "struct_fields": struct_fields,
+            "exceptions": [
+                {
+                    "name": name,
+                    "type": exception_type_name(name),
+                    "doc": _comment(self._doc(exception)),
+                }
+                for name, exception in context["exceptions"].items()
+            ],
         }
         result.update(self._options(members))
+        self._check_names(result)
         result["codecs"] = sorted(self._codecs.items())
         imports = set(self._imports)
         if not result["is_runtime"]:
@@ -606,6 +622,28 @@ class GoGenerator(Generator[GoLanguage]):
         result["std_imports"] = sorted(self._std_imports | {"context"})
         result["order_helpers"] = sorted(self._order_helpers)
         return result
+
+    @staticmethod
+    def _check_names(result):
+        """Fails for two declarations of the package with one name, which do not compile. The
+        names come from the server's, and a doc link names each with no escape."""
+        names = list(GENERATED_TYPE_NAMES)
+        if result["is_runtime"]:
+            names.extend(RUNTIME_ERROR_TYPES)
+        for key in ("classes", "enums", "structs", "type_codecs", "option_interfaces"):
+            names.extend(x["name"] for x in result[key])
+        names.extend(constant for x in result["enums"] for constant, _ in x["names"])
+        names.extend(x["type"] for x in result["exceptions"])
+        names.extend(m["owner"] + m["name"] for m in result["static_members"])
+        for cls in result["bound_classes"]:
+            names.extend(("Bind" + cls["name"], cls["name"] + "Bound"))
+        for x in result["option_types"]:
+            names.extend((x["type_name"], x["function"]))
+        seen = set()
+        for name in names:
+            if name in seen:
+                raise RuntimeError("the package declares %s twice" % name)
+            seen.add(name)
 
     def members(self, context):
         """The members the package generates, one per procedure, in the order of their

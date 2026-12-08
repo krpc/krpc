@@ -97,6 +97,9 @@ func ConnectLocal(ctx context.Context, opts Options) (*Connection, error) {
 			return nil, err
 		}
 	}
+	if err := checkSocketPath(path); err != nil {
+		return nil, err
+	}
 	return connect(ctx, "unix", path, opts)
 }
 
@@ -438,7 +441,7 @@ func (c *Connection) ClientID() []byte {
 // Sends a request with one call, and waits for its response
 func (c *Connection) invoke(ctx context.Context, call *schema.ProcedureCall) (*schema.ProcedureResult, error) {
 	if c == nil {
-		return nil, &UsageError{Message: "a call needs a connection, which a null object has none of"}
+		return nil, usageError("a call needs a connection, which a null object has none of")
 	}
 	ch := make(chan result, 1)
 	c.mu.Lock()
@@ -473,7 +476,7 @@ func (c *Connection) invoke(ctx context.Context, call *schema.ProcedureCall) (*s
 			return nil, r.err
 		}
 		if r.response.Error != nil {
-			return nil, rpcError(r.response.Error)
+			return nil, serverError(r.response.Error)
 		}
 		if len(r.response.Results) != 1 {
 			return nil, encodingError(
@@ -488,14 +491,5 @@ func (c *Connection) invoke(ctx context.Context, call *schema.ProcedureCall) (*s
 		}
 		c.mu.Unlock()
 		return nil, ctx.Err()
-	}
-}
-
-func rpcError(e *schema.Error) error {
-	return &RPCError{
-		Service:     e.Service,
-		Name:        e.Exception,
-		Description: e.Description,
-		StackTrace:  e.StackTrace,
 	}
 }

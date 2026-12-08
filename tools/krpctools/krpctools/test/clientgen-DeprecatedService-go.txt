@@ -173,6 +173,20 @@ func (x ServiceStruct) Compare(other ServiceStruct) int {
 	)
 }
 
+// An exception.
+//
+// Deprecated: Use TestService instead.
+type ServiceError struct {
+	*krpc.ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *ServiceError) Unwrap() error { return e.ServerError }
+
+func init() {
+	krpc.RegisterException("DeprecatedService", "ServiceException", func(e *krpc.ServerError) error { return &ServiceError{e} })
+}
+
 // ReasonedClassCodec is the codec of [ReasonedClass].
 var ReasonedClassCodec = krpc.Class("DeprecatedService", "ReasonedClass", 1973646969, 1551149589, nil, func(o krpc.Object) ReasonedClass { return ReasonedClass{Object: o} })
 

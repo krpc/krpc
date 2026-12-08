@@ -132,9 +132,11 @@ go_binary(
 conformance_test(
     name = "conformance",
     size = "medium",
+    conventions = "conformance/conventions.json",
     expected_failures = "conformance/expected-failures.txt",
     profiles = [
         "core",
+        "error-types",
         "defaults",
         "skipped-arguments",
         "connections",

@@ -204,6 +204,28 @@ func compareNullable[T any](a, b *T, compare func(T, T) int) int {
 	return compare(*a, *b)
 }
 {% endif %}
+{% for e in exceptions %}
+
+{% if e.doc %}
+{{ e.doc }}
+{% else %}
+// {{ e.type }} is an exception of the {{ service_name }} service.
+{% endif %}
+type {{ e.type }} struct {
+	*{{ rt }}ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *{{ e.type }}) Unwrap() error { return e.ServerError }
+{% endfor %}
+{% if exceptions %}
+
+func init() {
+{% for e in exceptions %}
+	{{ rt }}RegisterException("{{ service_name }}", "{{ e.name }}", func(e *{{ rt }}ServerError) error { return &{{ e.type }}{e} })
+{% endfor %}
+}
+{% endif %}
 {% for i in option_interfaces %}
 
 {{ i.doc }}

@@ -68,7 +68,7 @@ func TestNullable(t *testing.T) {
 func TestNullObject(t *testing.T) {
 	type thing struct{ Object }
 	codec := Class("Test", "Thing", 1, 1, nil, func(o Object) thing { return thing{o} })
-	if _, err := codec.Encode(thing{}); err == nil {
+	if _, err := codec.Encode(thing{}); !errors.As(err, new(*UsageError)) {
 		t.Error("a null object encoded at a position that cannot hold null")
 	}
 	nullable := NullableClass(codec)

@@ -858,10 +858,10 @@ func (s *Service) ThrowArgumentOutOfRangeException(ctx context.Context, foo int3
 	)
 }
 
-// Throws a CustomException.
+// Throws a [CustomError].
 //
 // Links to each kind of member: [Service], [TestClass], [TestEnum], [TestStruct],
-// InvalidOperationException, [Service.FloatToString], [Service.StringProperty],
+// [krpc.InvalidOperationError], [Service.FloatToString], [Service.StringProperty],
 // [Service.SetStringPropertyPrivateGet], [TestClass.FloatToString], [TestClassStaticMethod],
 // [TestClass.IntProperty], [TestClass.SetStringPropertyPrivateGet], [TestEnumValueA] and
 // [TestStruct.IntField].
@@ -869,7 +869,7 @@ func (s *Service) ThrowCustomException(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowCustomException", krpc.Sint32)
 }
 
-// Throws a CustomException after waiting the given number of updates.
+// Throws a [CustomError] after waiting the given number of updates.
 func (s *Service) ThrowCustomExceptionAfterYielding(ctx context.Context, yields int32) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowCustomExceptionAfterYielding", krpc.Sint32,
 		krpc.Arg(0, krpc.Sint32, yields),
@@ -2302,6 +2302,38 @@ func compareNullable[T any](a, b *T, compare func(T, T) int) int {
 		return 1
 	}
 	return compare(*a, *b)
+}
+
+// CustomError is an exception of the TestService service.
+type CustomError struct {
+	*krpc.ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *CustomError) Unwrap() error { return e.ServerError }
+
+// Deprecated exception documentation string.
+//
+// Deprecated: Use CustomException instead.
+type DeprecatedError struct {
+	*krpc.ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *DeprecatedError) Unwrap() error { return e.ServerError }
+
+// An exception named RuntimeError.
+type RuntimeError struct {
+	*krpc.ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *RuntimeError) Unwrap() error { return e.ServerError }
+
+func init() {
+	krpc.RegisterException("TestService", "CustomException", func(e *krpc.ServerError) error { return &CustomError{e} })
+	krpc.RegisterException("TestService", "DeprecatedException", func(e *krpc.ServerError) error { return &DeprecatedError{e} })
+	krpc.RegisterException("TestService", "RuntimeError", func(e *krpc.ServerError) error { return &RuntimeError{e} })
 }
 
 // BlockingProcedureOption is an optional argument of [Service.BlockingProcedure]:

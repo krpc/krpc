@@ -91,6 +91,26 @@ class TestClientGenGo(ClientGenTestCase, unittest.TestCase):
         self.assertIn("type DivisorOption interface {", actual)
         self.assertIn("func WithDivisor(value int32) Divisor_Option {", actual)
 
+    def test_exception_named_as_another_type(self):
+        # FooException and FooError both have the error type FooError
+        exceptions = [fx.exception("FooException", 1), fx.exception("FooError", 2)]
+        with self.assertRaisesRegex(RuntimeError, "FooError"):
+            self.generate("Main", [fx.service("Main", 1, exceptions=exceptions)])
+
+    def test_two_option_interfaces_with_one_name(self):
+        # The procedure VesselFlight and the method Vessel.Flight both have the option
+        # interface VesselFlightOption
+        option = fx.parameter("x", fx.typ("sint32"), "AA==")
+        procedure = fx.procedure("VesselFlight", 1, [option])
+        vessel = fx.cls(
+            "Vessel",
+            1,
+            methods=[fx.procedure("Flight", 2, [option], None, "Vessel_Flight")],
+        )
+        defs = [fx.service("Main", 1, procedures=[procedure], classes=[vessel])]
+        with self.assertRaisesRegex(RuntimeError, "VesselFlightOption"):
+            self.generate("Main", defs)
+
     def test_runtime_package(self):
         # The KRPC service's stubs are in the runtime's package, which names its own types
         # unqualified

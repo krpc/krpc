@@ -26,6 +26,7 @@ import (
 
 var profiles = []string{
 	"core",
+	"error-types",
 	"defaults",
 	"skipped-arguments",
 	"connections",
@@ -332,12 +333,12 @@ func (e *unsupportedError) Error() string { return e.message }
 func unsupported(message string) error { return &unsupportedError{message} }
 
 func toError(err error) *testee.Error {
-	e := &testee.Error{Message: err.Error(), NativeTypes: []string{fmt.Sprintf("%T", err)}}
+	e := &testee.Error{Message: err.Error(), NativeTypes: nativeTypes(err)}
 	var unsupportedErr *unsupportedError
 	var connErr *krpc.ConnectionError
 	var encodingErr *krpc.EncodingError
 	var usageErr *krpc.UsageError
-	var rpcErr *krpc.RPCError
+	var serverErr *krpc.ServerError
 	switch {
 	case errors.As(err, &unsupportedErr):
 		e.Kind = testee.Error_UNSUPPORTED
@@ -351,10 +352,10 @@ func toError(err error) *testee.Error {
 		e.Kind = testee.Error_ENCODING
 	case errors.As(err, &usageErr):
 		e.Kind = testee.Error_ARGUMENT
-	case errors.As(err, &rpcErr):
+	case errors.As(err, &serverErr):
 		e.Kind = testee.Error_SERVER
-		e.Service = rpcErr.Service
-		e.Name = rpcErr.Name
+		e.Service = serverErr.Service
+		e.Name = serverErr.Name
 	default:
 		e.Kind = testee.Error_SERVER
 	}
@@ -362,4 +363,31 @@ func toError(err error) *testee.Error {
 		e.Cause = fmt.Sprintf("%T: %v", cause, cause)
 	}
 	return e
+}
+
+// The types an error matches with errors.As: the type of each error in its tree, and the
+// client's remote error interface
+func nativeTypes(err error) []string {
+	var types []string
+	var walk func(error)
+	walk = func(x error) {
+		if x == nil {
+			return
+		}
+		types = append(types, fmt.Sprintf("%T", x))
+		switch x := x.(type) {
+		case interface{ Unwrap() error }:
+			walk(x.Unwrap())
+		case interface{ Unwrap() []error }:
+			for _, y := range x.Unwrap() {
+				walk(y)
+			}
+		}
+	}
+	walk(err)
+	var remote krpc.RemoteError
+	if errors.As(err, &remote) {
+		types = append(types, "krpc.RemoteError")
+	}
+	return types
 }

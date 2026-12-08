@@ -5,3 +5,5 @@
 - Pass the arguments that have defaults as options, such as `WithReferenceFrame`
 - Embed the base class of each class, which carries the members the class inherits
 - Convert an object returned as a base class to its own class with `krpc.As`
+- Return each exception a service lists as a type of its package, such as
+  `krpc.InvalidOperationError`

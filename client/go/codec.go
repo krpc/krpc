@@ -31,9 +31,9 @@ type Codec[T any] struct {
 func (c Codec[T]) Encode(value T) ([]byte, error) {
 	if c.null(value) {
 		if c.nullable {
-			return nil, encodingError("null has no encoding of its own, only a flag of the argument")
+			return nil, usageError("null has no encoding of its own, only a flag of the argument")
 		}
-		return nil, encodingError("null in a position that cannot hold null")
+		return nil, usageError(nullMessage)
 	}
 	return c.encode(value)
 }
@@ -68,7 +68,7 @@ func (c Codec[T]) decodeNested(conn *Connection, data []byte) (T, error) {
 func encodeNested(nullable, null bool, encode func() ([]byte, error)) ([]byte, error) {
 	if null {
 		if !nullable {
-			return nil, encodingError("null in a position that cannot hold null")
+			return nil, usageError(nullMessage)
 		}
 		return []byte{0}, nil
 	}
@@ -502,3 +502,5 @@ func structCodec[S any](fields *[]StructField[S]) Codec[S] {
 		},
 	}
 }
+
+const nullMessage = "null in a position that cannot hold null"

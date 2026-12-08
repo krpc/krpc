@@ -33,6 +33,16 @@ def type_name(name):
     return name + "_" if name in GENERATED_TYPE_NAMES else name
 
 
+def exception_type_name(name):
+    """The name of the error type of an exception of a service, which ends in Error as a Go
+    error type does: a trailing Exception becomes Error, and another name gains it"""
+    if name.endswith("Exception"):
+        name = name.removesuffix("Exception") + "Error"
+    elif not name.endswith("Error"):
+        name += "Error"
+    return type_name(name)
+
+
 def codec_name(name):
     """The name of the exported codec of a class, enumeration or structure"""
     return name + "Codec"

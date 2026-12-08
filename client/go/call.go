@@ -59,7 +59,7 @@ func call(ctx context.Context, conn *Connection, service, procedure string, args
 		return nil, err
 	}
 	if result.Error != nil {
-		return nil, rpcError(result.Error)
+		return nil, serverError(result.Error)
 	}
 	return result, nil
 }

@@ -8,6 +8,29 @@ import (
 	"strings"
 )
 
+// The size of the path of a socket address, with its terminating NUL
+var socketPathSize = func() int {
+	switch runtime.GOOS {
+	case "darwin", "ios", "freebsd", "netbsd", "openbsd", "dragonfly":
+		return 104
+	}
+	return 108
+}()
+
+// Fails for a path too long for a socket address. The operating system copies the path into
+// a fixed size address, with a terminating NUL, apart from a Linux abstract socket, whose
+// name starts with @ or NUL.
+func checkSocketPath(path string) error {
+	limit := socketPathSize - 1
+	if runtime.GOOS == "linux" && (strings.HasPrefix(path, "@") || strings.HasPrefix(path, "\x00")) {
+		limit = socketPathSize
+	}
+	if len(path) > limit {
+		return usageError("the socket path is %d bytes, where the limit is %d", len(path), limit)
+	}
+	return nil
+}
+
 // DefaultSocketPath is the path ConnectLocal connects to when Options.Path is empty. It is
 // krpc.sock in XDG_RUNTIME_DIR, or in LOCALAPPDATA on Windows, and otherwise
 // krpc-<user>.sock in /tmp, or in the temporary directory on Windows.

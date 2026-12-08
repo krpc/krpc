@@ -1289,8 +1289,8 @@ func ExpressionTake(ctx context.Context, conn *Connection, arg Expression, count
 // A throw statement, which raises the named exception.
 //
 // The client receives the exception as an error from the function, or from the stream or
-// event evaluating it. For example, the service KRPC and the name Error raise Error. Throws
-// an exception if the service does not declare it.
+// event evaluating it. For example, the service KRPC and the name Error raise [Error].
+// Throws an exception if the service does not declare it.
 func ExpressionThrow(ctx context.Context, conn *Connection, service string, name string, message Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Throw", ExpressionCodec,
 		Arg(0, String, service),
@@ -2343,8 +2343,8 @@ func (b ExpressionBound) Take(ctx context.Context, arg Expression, count Express
 // A throw statement, which raises the named exception.
 //
 // The client receives the exception as an error from the function, or from the stream or
-// event evaluating it. For example, the service KRPC and the name Error raise Error. Throws
-// an exception if the service does not declare it.
+// event evaluating it. For example, the service KRPC and the name Error raise [Error].
+// Throws an exception if the service does not declare it.
 func (b ExpressionBound) Throw(ctx context.Context, service string, name string, message Expression) (Expression, error) {
 	return ExpressionThrow(ctx, b.conn, service, name, message)
 }
@@ -3369,6 +3369,162 @@ func compareBool(a, b bool) int {
 		return 1
 	}
 	return -1
+}
+
+// A method was invoked where at least one of the passed arguments does not meet the
+// parameter specification of the method.
+type ArgumentError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *ArgumentError) Unwrap() error { return e.ServerError }
+
+// A null reference was passed to a method that does not accept it as a valid argument.
+type ArgumentNullError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *ArgumentNullError) Unwrap() error { return e.ServerError }
+
+// The value of an argument is outside the allowable range of values as defined by the
+// invoked method.
+type ArgumentOutOfRangeError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *ArgumentOutOfRangeError) Unwrap() error { return e.ServerError }
+
+// An integer was divided by zero.
+type DivideByZeroError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *DivideByZeroError) Unwrap() error { return e.ServerError }
+
+// A general error, described by its message.
+type Error struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *Error) Unwrap() error { return e.ServerError }
+
+// An index was outside the bounds of a collection, string or array.
+type IndexOutOfRangeError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *IndexOutOfRangeError) Unwrap() error { return e.ServerError }
+
+// A method call was made to a method that is invalid given the current state of the object.
+type InvalidOperationError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *InvalidOperationError) Unwrap() error { return e.ServerError }
+
+// A key was not found in a dictionary.
+type KeyNotFoundError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *KeyNotFoundError) Unwrap() error { return e.ServerError }
+
+// A method was invoked that is not supported.
+type NotSupportedError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *NotSupportedError) Unwrap() error { return e.ServerError }
+
+// A value was null where its type does not allow one.
+type NullReferenceError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *NullReferenceError) Unwrap() error { return e.ServerError }
+
+// The game object that a service object refers to no longer exists, so the object cannot be
+// used. For example, the part it represents was destroyed, or the vessel it belongs to was
+// recovered.
+//
+// See [ObjectNotLoadedError] for a game object that exists but is not loaded.
+type ObjectDestroyedError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *ObjectDestroyedError) Unwrap() error { return e.ServerError }
+
+// The game object that a service object refers to exists, but is not loaded. For example,
+// the game is loading, or the vessel carrying the part is unloaded.
+//
+// See [ObjectDestroyedError] for a game object that no longer exists.
+type ObjectNotLoadedError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *ObjectNotLoadedError) Unwrap() error { return e.ServerError }
+
+// An arithmetic or conversion operation overflowed.
+type OverflowError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *OverflowError) Unwrap() error { return e.ServerError }
+
+// A stream was removed by the server, e.g. an event that has finished.
+type StreamRemovedError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *StreamRemovedError) Unwrap() error { return e.ServerError }
+
+// An operation did not complete in the time allotted to it.
+type TimeoutError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *TimeoutError) Unwrap() error { return e.ServerError }
+
+// The procedure is not available in the current game scene.
+type UnsupportedSceneError struct {
+	*ServerError
+}
+
+// Unwrap is the server error the exception wraps.
+func (e *UnsupportedSceneError) Unwrap() error { return e.ServerError }
+
+func init() {
+	RegisterException("KRPC", "ArgumentException", func(e *ServerError) error { return &ArgumentError{e} })
+	RegisterException("KRPC", "ArgumentNullException", func(e *ServerError) error { return &ArgumentNullError{e} })
+	RegisterException("KRPC", "ArgumentOutOfRangeException", func(e *ServerError) error { return &ArgumentOutOfRangeError{e} })
+	RegisterException("KRPC", "DivideByZeroException", func(e *ServerError) error { return &DivideByZeroError{e} })
+	RegisterException("KRPC", "Error", func(e *ServerError) error { return &Error{e} })
+	RegisterException("KRPC", "IndexOutOfRangeException", func(e *ServerError) error { return &IndexOutOfRangeError{e} })
+	RegisterException("KRPC", "InvalidOperationException", func(e *ServerError) error { return &InvalidOperationError{e} })
+	RegisterException("KRPC", "KeyNotFoundException", func(e *ServerError) error { return &KeyNotFoundError{e} })
+	RegisterException("KRPC", "NotSupportedException", func(e *ServerError) error { return &NotSupportedError{e} })
+	RegisterException("KRPC", "NullReferenceException", func(e *ServerError) error { return &NullReferenceError{e} })
+	RegisterException("KRPC", "ObjectDestroyedException", func(e *ServerError) error { return &ObjectDestroyedError{e} })
+	RegisterException("KRPC", "ObjectNotLoadedException", func(e *ServerError) error { return &ObjectNotLoadedError{e} })
+	RegisterException("KRPC", "OverflowException", func(e *ServerError) error { return &OverflowError{e} })
+	RegisterException("KRPC", "StreamRemovedException", func(e *ServerError) error { return &StreamRemovedError{e} })
+	RegisterException("KRPC", "TimeoutException", func(e *ServerError) error { return &TimeoutError{e} })
+	RegisterException("KRPC", "UnsupportedSceneException", func(e *ServerError) error { return &UnsupportedSceneError{e} })
 }
 
 // AccessorInfoCodec is the codec of [AccessorInfo].
