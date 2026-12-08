@@ -88,10 +88,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <inheritdoc />
         protected override void Deploy (bool value)
         {
-            if (value)
-                InternalDeployableRadiator.Extend ();
-            else
-                InternalDeployableRadiator.Retract ();
+            DeployModule (InternalDeployableRadiator, value);
         }
     }
 }

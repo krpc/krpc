@@ -94,10 +94,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <inheritdoc />
         protected override void Deploy (bool value)
         {
-            if (value)
-                InternalDeployment.Extend ();
-            else
-                InternalDeployment.Retract ();
+            DeployModule (InternalDeployment, value);
         }
 
         /// <summary>
