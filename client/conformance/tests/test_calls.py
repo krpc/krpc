@@ -15,9 +15,9 @@ from driver.errors import (
     assert_interrupt_error,
 )
 from driver.framing import encode_sint32, encode_size
-from driver.helpers import create
+from driver.helpers import create, to_string
 from driver.scripted import ScriptedServer, definitions, is_call, serve_definitions
-from driver.testee import TesteeError, invocation, wait_until
+from driver.testee import TesteeError, wait_until
 
 import krpc.schema.KRPC_pb2 as KRPC
 from krpc.attributes import Attributes
@@ -143,10 +143,6 @@ def held_calls(endpoint, count, order, held):
         server.serve()
 
     return script
-
-
-def to_string(value):
-    return invocation("TestService", "Int32ToString", values.sint32(value))
 
 
 # The test vectors of the name case conversion specification: each name, as the server defines it,

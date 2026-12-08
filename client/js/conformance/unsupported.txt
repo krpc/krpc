@@ -9,6 +9,7 @@ test_streams.py::test_hash  # JavaScript has no hash of a handle
 test_events.py::test_hash  # As test_streams.py::test_hash
 test_concurrency.py::test_interrupted_wait[stream]  # As test_calls.py::test_abandoned_id
 test_concurrency.py::test_interrupted_wait[event]  # As test_calls.py::test_abandoned_id
+test_streams.py::test_abandoned_add  # As test_calls.py::test_abandoned_id
 test_streams.py::test_callback_fatal_error  # JavaScript has no kind of error apart from its ordinary ones
 test_streams.py::test_first_call_fatal_error  # As test_streams.py::test_callback_fatal_error
 test_streams.py::test_end_callback_fatal_error_on_remove  # As test_streams.py::test_callback_fatal_error

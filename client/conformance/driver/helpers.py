@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 
 from driver import values
-from driver.testee import Callback, Client, Ending, Stream, TesteeError
+from driver.testee import Callback, Client, Ending, Stream, TesteeError, invocation
 
 
 def name(request: pytest.FixtureRequest, suffix: str = "") -> str:
@@ -30,6 +30,11 @@ def ended(stream: Stream) -> bool:
     except TesteeError:
         return True
     return False
+
+
+def to_string(value: int) -> Any:
+    """An invocation of TestService.Int32ToString."""
+    return invocation("TestService", "Int32ToString", values.sint32(value))
 
 
 def watched(client: Client, value_name: str) -> Stream:
