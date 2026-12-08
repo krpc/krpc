@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using ObjectDestroyedException = KRPC.Service.KRPC.ObjectDestroyedException;
@@ -9,8 +10,9 @@ namespace KRPC.InfernalRobotics
     /// <summary>
     /// Represents a servo. Obtained using
     /// <see cref="ServoGroup.Servos"/>,
-    /// <see cref="ServoGroup.ServoWithName"/>
-    /// or <see cref="InfernalRobotics.ServoWithName"/>.
+    /// <see cref="ServoGroup.ServoWithName"/>,
+    /// <see cref="InfernalRobotics.ServoWithName"/>
+    /// or <see cref="InfernalRobotics.Servo"/>.
     /// </summary>
     [KRPCClass (Service = "InfernalRobotics")]
     public class Servo : Equatable<Servo>, IGameObjectState
@@ -111,7 +113,7 @@ namespace KRPC.InfernalRobotics
         /// <summary>
         /// Whether the servo should be highlighted in-game.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Highlight {
             set { Internal.Highlight = value; }
         }
@@ -119,7 +121,7 @@ namespace KRPC.InfernalRobotics
         /// <summary>
         /// The position of the servo.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float Position {
             get { return Internal.Position; }
         }
@@ -178,7 +180,7 @@ namespace KRPC.InfernalRobotics
         /// <summary>
         /// The current speed at which the servo is moving.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float CurrentSpeed {
             get { return Internal.CommandedSpeed; }
         }
@@ -195,7 +197,7 @@ namespace KRPC.InfernalRobotics
         /// <summary>
         /// Whether the servo is moving.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool IsMoving {
             get { return Internal.IsMoving; }
         }
@@ -229,7 +231,7 @@ namespace KRPC.InfernalRobotics
         /// <summary>
         /// The target position the servo is moving towards.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float TargetPosition {
             get { return Internal.TargetPosition; }
         }
@@ -237,7 +239,7 @@ namespace KRPC.InfernalRobotics
         /// <summary>
         /// The target speed the servo is moving at.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float TargetSpeed {
             get { return Internal.TargetSpeed; }
         }
@@ -372,7 +374,7 @@ namespace KRPC.InfernalRobotics
         /// <summary>
         /// Whether the servo is running, when operating as a rotor.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool IsRunning {
             get { return Internal.IsRunning; }
         }
@@ -388,7 +390,7 @@ namespace KRPC.InfernalRobotics
         /// <summary>
         /// Moves the servo to the right.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void MoveRight ()
         {
             Internal.MoveRight ();
@@ -397,7 +399,7 @@ namespace KRPC.InfernalRobotics
         /// <summary>
         /// Moves the servo to the left.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void MoveLeft ()
         {
             Internal.MoveLeft ();
@@ -406,6 +408,9 @@ namespace KRPC.InfernalRobotics
         /// <summary>
         /// Moves the servo to the center.
         /// </summary>
+        /// <remarks>
+        /// In the editor, the servo and its symmetry counterparts move at once.
+        /// </remarks>
         [KRPCMethod]
         public void MoveCenter ()
         {
@@ -416,6 +421,10 @@ namespace KRPC.InfernalRobotics
         /// Moves the servo to <paramref name="position"/> and sets the
         /// speed multiplier to <paramref name="speed"/>.
         /// </summary>
+        /// <remarks>
+        /// In the editor, the servo and its symmetry counterparts move at once, and
+        /// <paramref name="speed"/> is ignored.
+        /// </remarks>
         /// <param name="position">The position to move the servo to.</param>
         /// <param name="speed">Speed multiplier for the movement.</param>
         [KRPCMethod]
@@ -427,7 +436,7 @@ namespace KRPC.InfernalRobotics
         /// <summary>
         /// Stops the servo.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Stop ()
         {
             Internal.Stop ();

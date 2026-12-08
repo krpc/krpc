@@ -190,5 +190,56 @@ class TestServo(TestCase):
             servo.sort_presets()
 
 
+class TestServoEditor(TestCase):
+    mods = ["InfernalRobotics"]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.new_save()
+        cls.enter_editor("VAB", craft="InfernalRobotics")
+        conn = cls.connect()
+        cls.ir = conn.infernal_robotics
+        cls.parts = conn.space_center.editor.vessel.parts
+        cls.unsupported = conn.krpc.UnsupportedSceneException
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.leave_editor()
+
+    def servo(self):
+        return self.ir.servo(self.parts.with_name("IR.Rotatron.Basic.v3")[0])
+
+    def test_servo_on_part(self):
+        servo = self.servo()
+        self.assertEqual("Rotatron - Basic", servo.name)
+        self.assertEqual(servo, self.ir.servo(servo.part))
+        self.assertIsNone(self.ir.servo(self.parts.root))
+        self.assertEqual("IR.Rotatron.Basic.v3", servo.part.name)
+        self.assertEqual(-360, servo.min_config_position)
+        self.assertFalse(servo.is_locked)
+
+    def test_move_to(self):
+        servo = self.servo()
+        try:
+            servo.move_to(45, 1)
+            self.wait_until(
+                lambda: abs(servo.commanded_position - 45) < 0.1,
+                message="the servo to move",
+            )
+        finally:
+            servo.move_center()
+        self.wait_until(
+            lambda: abs(servo.commanded_position) < 0.1,
+            message="the servo to return to center",
+        )
+
+    def test_flight_members(self):
+        servo = self.servo()
+        for name in ("position", "is_moving", "target_position", "is_running"):
+            with self.subTest(member=name):
+                self.assertRaises(self.unsupported, getattr, servo, name)
+        self.assertRaises(self.unsupported, servo.stop)
+
+
 if __name__ == "__main__":
     unittest.main()
