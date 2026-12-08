@@ -1,5 +1,5 @@
 """Checks that every KSP documentation example is declared in the manifest or listed as
-unsupported."""
+unsupported, and is in every client language or listed as missing."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ class TestCoverage(Coverage, unittest.TestCase):
     setups = SETUPS
     listing = HERE / "unsupported.txt"
     minimum = 100
+    missing = HERE / "missing.txt"
 
 
 if __name__ == "__main__":

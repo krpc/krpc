@@ -1,0 +1,18 @@
+# The examples some client languages lack, one per line, as "<language> <key>  # reason". An
+# example in two or more client languages must be in each of them, or be listed here. The
+# language is * for every language that lacks the example, and the key can hold * wildcards.
+* client/*  # Each client guide's examples are its own
+cpp user-guide/server-side-functions/FunctionStream  # The tab includes the C++ guide's FunctionStream.cpp
+java user-guide/server-side-functions/FunctionStream  # The tab includes the Java guide's FunctionStream.java
+csharp user-guide/server-side-functions/compiled/FiringCounter  # A C# lambda cannot assign, and the tab says how C# builds the function
+csharp user-guide/server-side-functions/compiled/ThrottleLimit  # As user-guide/server-side-functions/compiled/FiringCounter
+csharp user-guide/server-side-functions/compiled/TotalThrust  # A C# lambda has no local variables, which the tab says in place of an example
+cnano user-guide/server-side-functions/compiled/*  # Only Python, C# and JavaScript compile a function from the language's own code
+cpp user-guide/server-side-functions/compiled/*  # As cnano user-guide/server-side-functions/compiled/*
+java user-guide/server-side-functions/compiled/*  # As cnano user-guide/server-side-functions/compiled/*
+lua user-guide/server-side-functions/compiled/*  # As cnano user-guide/server-side-functions/compiled/*
+lua user-guide/server-side-functions/CollectionEvent  # Lua has no events, so its tab polls in OutOfFuelCheck.lua
+lua user-guide/server-side-functions/NotLoadedEvent  # Lua has no events, so its tab polls in NotLoadedCheck.lua
+lua user-guide/server-side-functions/TargetEvent  # Lua has no events, so its tab polls in TargetCheck.lua
+cnano user-guide/streams-and-events/*  # C-nano has no streams or events
+lua user-guide/streams-and-events/*  # Lua has no streams or events

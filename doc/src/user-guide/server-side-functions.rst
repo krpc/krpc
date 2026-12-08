@@ -72,14 +72,14 @@ This event fires when the vessel's altitude exceeds 1000 meters:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/AltitudeEvent.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/AltitudeEvent.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/AltitudeEvent.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/AltitudeEvent.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -87,7 +87,7 @@ This event fires when the vessel's altitude exceeds 1000 meters:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/AltitudeEvent.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/AltitudeEvent.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -116,14 +116,14 @@ For example:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/CapturedValue.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/CapturedValue.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/CapturedValue.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/CapturedValue.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -131,7 +131,7 @@ For example:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/CapturedValue.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/CapturedValue.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -150,14 +150,14 @@ computation on each stream update:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/AltitudeStream.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/AltitudeStream.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/AltitudeStream.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/AltitudeStream.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -165,7 +165,7 @@ computation on each stream update:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/AltitudeStream.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/AltitudeStream.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -177,14 +177,14 @@ read in a single physics tick per update:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/EngineThrusts.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/EngineThrusts.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/EngineThrusts.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/EngineThrusts.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -192,7 +192,7 @@ read in a single physics tick per update:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/EngineThrusts.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/EngineThrusts.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -214,14 +214,14 @@ engines that staging reveals:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/OutOfFuelEvent.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/OutOfFuelEvent.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/OutOfFuelEvent.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/OutOfFuelEvent.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -229,7 +229,7 @@ engines that staging reveals:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/OutOfFuelEvent.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/OutOfFuelEvent.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -245,14 +245,14 @@ case:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/UpperCaseName.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/UpperCaseName.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/UpperCaseName.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/UpperCaseName.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -260,7 +260,7 @@ case:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/UpperCaseName.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/UpperCaseName.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -285,14 +285,14 @@ This one computes the fraction of liquid fuel left:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/FuelFraction.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/FuelFraction.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/FuelFraction.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/FuelFraction.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -300,7 +300,7 @@ This one computes the fraction of liquid fuel left:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/FuelFraction.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/FuelFraction.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -326,14 +326,14 @@ This function collects a rating for each active engine:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/BurnRatings.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/BurnRatings.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/BurnRatings.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/BurnRatings.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -341,7 +341,7 @@ This function collects a rating for each active engine:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/BurnRatings.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/BurnRatings.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -355,7 +355,7 @@ A variable keeps one type for the whole function. How it gets that type depends 
       A variable takes its type from its first assignment. A type annotation sets the type, and
       each value assigned then widens to it, as an integer does to a float:
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/TotalThrust.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/TotalThrust.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
@@ -372,7 +372,7 @@ A variable keeps one type for the whole function. How it gets that type depends 
 
       A number is always a double, so a running total needs no type:
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/TotalThrust.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/TotalThrust.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -393,14 +393,14 @@ several updates:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/RunOnce.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/RunOnce.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/RunOnce.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/RunOnce.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -408,7 +408,7 @@ several updates:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/RunOnce.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/RunOnce.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -433,7 +433,7 @@ serves many inputs. This computes how long a burn takes, for several changes in 
       The function is a ``def`` with a type annotation on each parameter. Its arguments bind as
       Python binds them, with defaults and keyword arguments:
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/BurnTime.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/BurnTime.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
@@ -442,7 +442,7 @@ serves many inputs. This computes how long a burn takes, for several changes in 
 
       The function is a lambda with typed parameters:
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/BurnTime.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/BurnTime.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -452,7 +452,7 @@ serves many inputs. This computes how long a burn takes, for several changes in 
 
       The parameters follow the captures, and ``compile`` takes their types:
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/BurnTime.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/BurnTime.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -471,7 +471,7 @@ counts the stream updates in which the engines are firing:
 
       Declare a captured variable ``nonlocal``:
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/FiringCounter.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/FiringCounter.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
@@ -490,7 +490,7 @@ counts the stream updates in which the engines are firing:
 
       Assign a property of a captured object:
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/FiringCounter.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/FiringCounter.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -519,7 +519,7 @@ throttles back as the vertical speed nears 100 m/s:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/ThrottleLimit.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/ThrottleLimit.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
@@ -531,7 +531,7 @@ throttles back as the vertical speed nears 100 m/s:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/ThrottleLimit.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/ThrottleLimit.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -552,7 +552,7 @@ vessel to climb past 1000 m, then for one more second of game time:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitForAltitude.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/WaitForAltitude.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
@@ -562,7 +562,7 @@ vessel to climb past 1000 m, then for one more second of game time:
       A C# lambda is a single expression, so this one only waits for the altitude, with a
       timeout:
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitForAltitude.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/WaitForAltitude.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -570,7 +570,7 @@ vessel to climb past 1000 m, then for one more second of game time:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitForAltitude.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/WaitForAltitude.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -608,14 +608,14 @@ on the stream or event evaluating the function:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/CheckFuel.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/CheckFuel.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/CheckFuel.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/CheckFuel.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -623,7 +623,7 @@ on the stream or event evaluating the function:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/CheckFuel.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/CheckFuel.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -636,14 +636,14 @@ A function can also handle an exception, with the language's try statement:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/SwitchModes.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/SwitchModes.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/SwitchModes.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/SwitchModes.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -651,7 +651,7 @@ A function can also handle an exception, with the language's try statement:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/SwitchModes.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/SwitchModes.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -680,14 +680,14 @@ angle between the vessel's facing direction and its velocity relative to the sur
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/SurfaceAngle.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/SurfaceAngle.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/SurfaceAngle.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/SurfaceAngle.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -695,7 +695,7 @@ angle between the vessel's facing direction and its velocity relative to the sur
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/SurfaceAngle.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/SurfaceAngle.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -727,14 +727,14 @@ game's log, ``KSP.log``. This logs the vessel's mass from the server:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/PrintMass.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/PrintMass.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/PrintMass.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/PrintMass.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -742,7 +742,7 @@ game's log, ``KSP.log``. This logs the vessel's mass from the server:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/PrintMass.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/PrintMass.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -773,14 +773,14 @@ run it with different values, give it parameters, as in :ref:`server-side-functi
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/CompiledStep.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/CompiledStep.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/CompiledStep.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/CompiledStep.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -788,7 +788,7 @@ run it with different values, give it parameters, as in :ref:`server-side-functi
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/CompiledStep.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/CompiledStep.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
@@ -875,14 +875,14 @@ other assignment to a variable or the other branch of a conditional:
 
    .. group-tab:: Python
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/HeaviestEngine.py
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/HeaviestEngine.py
          :language: python
          :start-after: [docs]
          :end-before: [/docs]
 
    .. group-tab:: C#
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/HeaviestEngine.cs
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/HeaviestEngine.cs
          :language: csharp
          :start-after: [docs]
          :end-before: [/docs]
@@ -890,7 +890,7 @@ other assignment to a variable or the other branch of a conditional:
 
    .. group-tab:: JavaScript
 
-      .. literalinclude:: /scripts/user-guide/server-side-functions/HeaviestEngine.js
+      .. literalinclude:: /scripts/user-guide/server-side-functions/compiled/HeaviestEngine.js
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]

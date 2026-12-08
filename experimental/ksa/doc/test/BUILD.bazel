@@ -24,7 +24,10 @@ py_library(
         "flights.py",
         "spec.py",
     ],
-    data = ["unsupported.txt"],
+    data = [
+        "missing.txt",
+        "unsupported.txt",
+    ],
     imports = ["../../../.."],
     deps = ["//tools/doc_examples"],
 )

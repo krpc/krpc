@@ -1,5 +1,6 @@
 """The checks that every documentation example of a game is declared in its manifest or listed
-as unsupported, and that neither names an example that does not exist."""
+as unsupported, that neither names an example that does not exist, and that an example in
+several client languages is in each of them."""
 
 from __future__ import annotations
 
@@ -10,7 +11,7 @@ from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from tools.doc_examples import listing
-from tools.doc_examples.spec import Example, example_key
+from tools.doc_examples.spec import CLIENT_FOLDERS, Example, example_key
 
 _Base: Any = unittest.TestCase if TYPE_CHECKING else object
 
@@ -37,12 +38,36 @@ class Coverage(_Base):
     listing: ClassVar[pathlib.Path]
     # The fewest example files the scripts folder holds, to catch a wrong path
     minimum: ClassVar[int]
+    # The listing of the examples some client languages lack
+    missing: ClassVar[pathlib.Path]
 
     @classmethod
     def setUpClass(cls):
         cls.files = example_files(cls.scripts)
         cls.unsupported = listing.read(cls.listing)
+        cls.absent = listing.read(cls.missing)
         cls.declared = {e.key for e in cls.examples}
+        # The client languages each example lacks, for an example in two or more of them
+        cls.lacking = {
+            key: CLIENT_FOLDERS - have
+            for key, have in cls.files.items()
+            if len(have) >= 2 and have != CLIENT_FOLDERS
+        }
+
+    @staticmethod
+    def stale(
+        entries: list[listing.Entry], name: str, languages: Mapping[str, set[str]]
+    ) -> list[str]:
+        """The entries of a listing that match no language of any example in the mapping."""
+        return [
+            f"{name}:{e.line}: {e.language} {e.key}"
+            for e in entries
+            if not any(
+                e.matches(language, key)
+                for key, have in languages.items()
+                for language in have
+            )
+        ]
 
     def test_found_examples(self):
         self.assertGreaterEqual(
@@ -85,23 +110,40 @@ class Coverage(_Base):
         self.assertEqual([], bad)
 
     def test_listed_examples_exist(self):
-        stale = [
-            f"unsupported.txt:{e.line}: {e.language} {e.key}"
-            for e in self.unsupported
-            if e.key not in self.files
-            or (e.language != "*" and e.language not in self.files[e.key])
+        self.assertEqual(
+            [], self.stale(self.unsupported, self.listing.name, self.files)
+        )
+
+    def test_every_language(self):
+        """An example in two or more client languages is in each of them, or the listing
+        of missing examples gives the reason."""
+        missing = [
+            f"{language} {key}"
+            for key, languages in sorted(self.lacking.items())
+            for language in sorted(languages)
+            if not listing.find(self.absent, language, key)
         ]
-        self.assertEqual([], stale)
+        self.assertEqual(
+            [],
+            missing,
+            "Add these examples, or list them in " + self.missing.name,
+        )
+
+    def test_missing_entries_exist(self):
+        self.assertEqual(
+            [],
+            self.stale(self.absent, self.missing.name, self.lacking),
+            "These entries name no missing example",
+        )
 
     def test_unsupported_not_declared(self):
         """An example unsupported in every language has no manifest entry."""
         both = [
-            e.key
-            for e in self.unsupported
-            if e.key in self.declared
-            and all(
-                listing.find(self.unsupported, language, e.key)
-                for language in self.files[e.key]
+            key
+            for key in sorted(self.declared & self.files.keys())
+            if all(
+                listing.find(self.unsupported, language, key)
+                for language in self.files[key]
             )
         ]
         self.assertEqual([], both)

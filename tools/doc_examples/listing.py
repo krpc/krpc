@@ -1,10 +1,13 @@
-"""The examples a game's tests cannot run, listed in its unsupported.txt.
+"""The listings of examples by language and key, such as the examples a game's tests cannot
+run, in its unsupported.txt.
 
-Each line is "<language> <key>  # reason", where the language is "*" for every language that
-has the example. Blank lines and lines starting with "#" are ignored."""
+Each line is "<language> <key>  # reason", where the language is "*" for every language the
+listing's header names. The key is an fnmatch pattern, as in "user-guide/streams-and-events/*",
+whose "*" also matches across folders. Blank lines and lines starting with "#" are ignored."""
 
 from __future__ import annotations
 
+import fnmatch
 import pathlib
 import re
 from dataclasses import dataclass
@@ -22,7 +25,7 @@ class Entry:
     line: int
 
     def matches(self, language: str, key: str) -> bool:
-        return self.key == key and self.language in ("*", language)
+        return self.language in ("*", language) and fnmatch.fnmatchcase(key, self.key)
 
 
 class ListingError(Exception):

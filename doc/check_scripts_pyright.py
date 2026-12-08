@@ -26,7 +26,7 @@ CONFIG = "pyrightconfig.json"
 # - SwitchModes.py adds a handler's exception to a string. In a server side
 #   function the handler binds the exception's message, which is a string.
 ALLOWED = {
-    ("user-guide/server-side-functions/SwitchModes.py", "reportOperatorIssue"),
+    ("user-guide/server-side-functions/compiled/SwitchModes.py", "reportOperatorIssue"),
     ("tutorials/raster-prop-monitor/CameraVideo.py", "reportMissingImports"),
 }
 
