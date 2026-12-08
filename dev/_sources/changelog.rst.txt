@@ -207,6 +207,7 @@ SpaceCenter service
 * :deprecated:`Deprecated` ``Leg.IsGrounded``, superseded by ``Leg.Grounded`` (:issue:`1461`)
 * Stop the time warp of ``WarpTo`` when its client disconnects (:issue:`1468`)
 * :breaking:`Breaking` Fail with a timeout error when a kerbal does not board, leave the vessel or let go of a ladder in time, or the camera does not switch to IVA (:issue:`1468`)
+* Fix ``Control.Throttle`` being undone by MechJeb with "Module disabling does not kill throttle" enabled (:issue:`1475`)
 * Crew
 
   * Make ``CrewMember.EVA`` throw at once with the reason when the game fails to spawn the kerbal
