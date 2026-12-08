@@ -502,7 +502,7 @@ namespace KRPC.SpaceCenter.Services.Parts
                 CheckHasMode (value);
                 if (value == InternalMultiModeEngine.mode)
                     return;
-                InternalMultiModeEngine.Invoke ("ModeEvent", 0);
+                InternalMultiModeEngine.ModeEvent ();
             }
         }
 
@@ -530,7 +530,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         public void ToggleMode ()
         {
             CheckMultiMode ();
-            InternalMultiModeEngine.Invoke ("ModeEvent", 0);
+            InternalMultiModeEngine.ModeEvent ();
         }
 
         /// <summary>
@@ -547,9 +547,9 @@ namespace KRPC.SpaceCenter.Services.Parts
                 if (value == InternalMultiModeEngine.autoSwitch)
                     return;
                 if (value)
-                    InternalMultiModeEngine.Invoke ("EnableAutoSwitch", 0);
+                    InternalMultiModeEngine.EnableAutoSwitch ();
                 else
-                    InternalMultiModeEngine.Invoke ("DisableAutoSwitch", 0);
+                    InternalMultiModeEngine.DisableAutoSwitch ();
             }
         }
 
