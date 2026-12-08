@@ -900,12 +900,23 @@ def wait_until(condition: Any, timeout: float = REPLY_TIMEOUT) -> bool:
 def update_barrier(client: Client, control: Any, name: str) -> None:
     """Wait until the client has called the callbacks for each update before this one. A
     later update of a stream of the barrier's own reaches its callback, as the client calls
-    callbacks for one update at a time, in order."""
+    callbacks for one update at a time, in order. Without callbacks, the barrier waits for
+    the stream's next value, which the client stores after the updates before it."""
     stream = client.add_stream("ConformanceService", "Value", pb.Value(string=name))
-    callback = stream.add_callback()
-    (value,) = callback.wait_for_calls(1)
+    if client.has_profile("callbacks"):
+        callback = stream.add_callback()
+        (value,) = callback.wait_for_calls(1)
+
+        def updated() -> bool:
+            return callback.calls[-1:] == [value + 1]
+    else:
+        value = stream.get()
+
+        def updated() -> bool:
+            return stream.get() == value + 1
+
     control.conformance_service.set_value(name, value + 1)
-    assert wait_until(lambda: callback.calls[-1:] == [value + 1])
+    assert wait_until(updated)
     stream.remove()
 
 

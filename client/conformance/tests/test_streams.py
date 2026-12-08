@@ -647,15 +647,17 @@ def test_undecodable_value(client, scripted):
     other = scripted_counter(client)
     scripted.send_update([(1, encode_sint32(1)), (2, encode_sint32(1))])
     assert stream.get() == 1
-    ending = stream.add_end_callback()
+    ending = stream.add_end_callback() if client.has_profile("callbacks") else None
     # A varint cut short
     scripted.send_update([(1, b"\xff"), (2, encode_sint32(2))])
     assert wait_until(lambda: other.get() == 2)
     assert stream.get() == 1
     scripted.send_update([(1, encode_sint32(3))])
+    # A stream that had ended would raise its error here
     assert wait_until(lambda: stream.get() == 3)
     round_trip(client)
-    assert ending.calls == []
+    if ending is not None:
+        assert ending.calls == []
 
 
 section("Removing Streams")
