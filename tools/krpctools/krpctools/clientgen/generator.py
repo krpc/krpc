@@ -18,7 +18,7 @@ from krpc.types import (
 from krpc.utils import lower_camel_case, snake_case
 
 from ..definitions import ACCESSORS, calls, members, procedure_of
-from ..lang.language import Language
+from ..lang.language import Language, string_literal
 from ..utils import (
     as_type,
     decode_default_value,
@@ -32,11 +32,6 @@ from .docparser import flatten_deprecation_reason
 LanguageT = TypeVar("LanguageT", bound=Language)
 
 _RETURNS = re.compile(r"\s*<returns>.*?</returns>", re.DOTALL)
-
-
-def string_literal(text):
-    """Text escaped for a double-quoted string literal, in each language clientgen writes one"""
-    return text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
 
 def inherit_deprecation(defs):

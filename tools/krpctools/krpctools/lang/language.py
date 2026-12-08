@@ -82,6 +82,11 @@ def float32_literal(value):
     return repr(float(value))
 
 
+def string_literal(text):
+    """Text escaped for a double-quoted string literal, in each language clientgen writes one"""
+    return text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+
+
 class Language:
     # Language source for each special value, keyed by (protobuf type code, symbolic name).
     # A value with no entry is written as an ordinary literal.

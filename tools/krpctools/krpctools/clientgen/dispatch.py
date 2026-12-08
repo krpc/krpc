@@ -30,9 +30,17 @@ from ..lang.cnano import enum_value_macro
 from ..lang.cpp import CppLanguage, helper_names
 from ..lang.csharp import CsharpLanguage, service_accessor
 from ..lang.csharp import type_name as csharp_type_name
+from ..lang.go import RUNTIME_SERVICE as go_runtime_service
+from ..lang.go import GoLanguage
+from ..lang.go import codec_name as go_codec_name
+from ..lang.go import enum_constant as go_enum_constant
+from ..lang.go import is_pointer as go_is_pointer
+from ..lang.go import package_name as go_package_name
+from ..lang.go import type_name as go_type_name
 from ..lang.java import JavaLanguage
 from .cnano import CnanoGenerator
 from .generator import Generator
+from .go import GoGenerator
 
 # The kind of value each value type converts as, named after the field of a conformance Value
 VALUE_KINDS = {
@@ -953,3 +961,198 @@ class CnanoDispatchGenerator(DispatchGenerator, CnanoGenerator):
         """The function that fills in the call template of a member. It takes the call to fill
         in."""
         return self.call(kind, cls, name, parameters) + "_call_template"
+
+
+class GoDispatchGenerator(DispatchGenerator, GoGenerator):
+    """A conversion is an arg, a function from a Value to the Go value and an error, and a
+    result, a function from the Go value to a Value. A parameter with a default is passed as
+    the option the stubs declare for it."""
+
+    def __init__(self, macro_template, service, definitions, includes=None):
+        super().__init__(macro_template, service, definitions, includes)
+        # Names the types of every service qualified by its package, as the testee does
+        self.language = GoLanguage(None)
+
+    def generate_context(self):
+        self._imports = set()
+        # The members of the stubs of each service, by procedure
+        self._stub_members = {}
+        context = super().generate_context()
+        context["imports"] = sorted(
+            self._imports - {self.import_path(go_runtime_service)}
+        )
+        return context
+
+    def _stubs(self, service):
+        """The members the stubs of a service declare, by procedure"""
+        if service not in self._stub_members:
+            generator = GoGenerator(
+                self._macro_template, service, self._definitions, self._includes
+            )
+            context = generator.generate_context()
+            generator.drop_inherited_members(context)
+            self._stub_members[service] = {
+                m["procedure"]: m for m in generator.members(context)
+            }
+        return self._stub_members[service]
+
+    def _stub(self, name, procedure):
+        """The service and stub member a procedure calls, or None for the member if the stubs
+        leave it out. A member a class inherits is the member of the class that declares it,
+        which the class promotes."""
+        service = self._service
+        cls, kind = procedure["class"], procedure["kind"]
+        if cls is not None and kind != STATIC_METHOD:
+            service, declaring = self.declaring_class(
+                service, cls, kind, procedure["member"]
+            )
+            # The call name of the member in the declaring class
+            name = "%s_%s" % (declaring, name[len(cls) + 1 :])
+        return service, self._stubs(service).get(name)
+
+    def _member(self, name, procedure):
+        if self._stub(name, procedure)[1] is None:
+            return None
+        return super()._member(name, procedure)
+
+    def _import_service(self, service):
+        """Record the import of a service's package, the dispatch's own service included, as
+        the testee is package main"""
+        self._imports.add(self.import_path(service))
+
+    def class_type(self, service, name):
+        return self.language.qualified(service, name)
+
+    def object_field(self, service, name):
+        """The path from a value of a class to the Object it holds, through the field of each
+        base class it embeds"""
+        bases = [go_type_name(base) for _, base in self.class_ancestors(service, name)]
+        return ".".join(bases + ["Object"])
+
+    def enum_constant(self, enum_name, value_name):
+        return self.language.qualified(
+            self._service, go_enum_constant(enum_name, value_name), escape=False
+        )
+
+    def _nullable(self, typ, conversion):
+        if go_is_pointer(typ):
+            return {
+                "arg": "argNullable(%s)" % conversion["arg"],
+                "result": "resultNullable(%s)" % conversion["result"],
+            }
+        return conversion
+
+    def _conversion(self, typ, function, items=None, type_args=""):
+        """The pair of testee functions of a type, argFunction and resultFunction, applied to
+        the conversions of its items when it has them"""
+        conversion = {}
+        for side in ("arg", "result"):
+            conversion[side] = side + function + type_args
+            if items is not None:
+                conversion[side] += "(%s)" % ", ".join(x[side] for x in items)
+        return self._nullable(typ, conversion)
+
+    def scalar(self, typ, kind):
+        return self._conversion(typ, kind.capitalize())
+
+    def object(self, typ):
+        self._import_service(typ.protobuf_type.service)
+        service = typ.protobuf_type.service
+        name = typ.protobuf_type.name
+        cls = self.class_type(service, name)
+        return {
+            "arg": "argObject(%s)"
+            % self.language.qualified(service, go_codec_name(name), escape=False),
+            "result": "resultObject(func(x %s) krpc.Object { return x.%s })"
+            % (cls, self.object_field(service, name)),
+        }
+
+    def enum(self, typ):
+        self._import_service(typ.protobuf_type.service)
+        service = typ.protobuf_type.service
+        name = typ.protobuf_type.name
+        cls = self.class_type(service, name)
+        return self._nullable(
+            typ,
+            {
+                "arg": "argEnum(members%s%s)" % (service, name),
+                "result": 'resultEnum[%s]("%s", "%s")' % (cls, service, name),
+            },
+        )
+
+    def struct(self, typ, struct):
+        self._import_service(typ.protobuf_type.service)
+        return self._conversion(typ, self._service + struct["name"])
+
+    def list(self, typ, item):
+        return self._conversion(typ, "List", [item])
+
+    def set(self, typ, item):
+        return self._conversion(typ, "Set", [item])
+
+    def dictionary(self, typ, key, value):
+        return self._conversion(typ, "Dictionary", [key, value])
+
+    def tuple(self, typ, items):
+        array = self.language.array_type(typ)
+        if array is not None:
+            return self._conversion(typ, "Array", items[:1], "[%s]" % array)
+        return self._conversion(typ, "Tuple%d" % len(items), items)
+
+    def _convert_member(self, name, procedure):
+        service, stub = self._stub(name, procedure)
+        package = go_package_name(service)
+        if stub["kind"] != "method" or stub["options"]:
+            self._import_service(service)
+        parameters = []
+        for i, parameter in enumerate(procedure["parameters"]):
+            value = self.parameter(self.as_type(parameter["type"]))
+            value["name"] = "a%d" % i
+            value["index"] = i
+            value["option"] = None
+            parameters.append(value)
+        for option in stub["options"]:
+            parameters[option["position"]]["option"] = "%s.%s" % (
+                package,
+                option["function"],
+            )
+        return_type = self.get_return_type(procedure)
+        result = self.result(return_type) if return_type is not None else None
+        required = [p for p in parameters if p["option"] is None]
+        optional = [p for p in parameters if p["option"] is not None]
+        kind = stub["kind"]
+        args = [p["name"] for p in required[1 if kind == "method" else 0 :]]
+        if optional:
+            args.append("opts...")
+        call_args = ", ".join(["ctx"] + args)
+        bound_call = None
+        if kind == "service":
+            call = "%s.New(conn).%s(%s)" % (package, stub["name"], call_args)
+        elif kind == "method":
+            call = "a0.%s(%s)" % (stub["name"], call_args)
+        else:
+            call = "%s.%s%s(%s)" % (
+                package,
+                stub["owner"],
+                stub["name"],
+                ", ".join(["ctx", "conn"] + args),
+            )
+            bound_call = "%s.Bind%s(conn).%s(%s)" % (
+                package,
+                stub["owner"],
+                stub["name"],
+                call_args,
+            )
+        options_type = None
+        if stub["interface"]:
+            options_type = "%s.%s" % (package, stub["interface"])
+        return {
+            "remote_name": name,
+            "parameters": parameters,
+            "required": len(required),
+            "count": len(parameters),
+            "options_type": options_type,
+            "result": result,
+            "call": call,
+            "bound_call": bound_call,
+        }

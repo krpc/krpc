@@ -6,6 +6,7 @@ from ..clientgen.dispatch import (
     CnanoDispatchGenerator,
     CppDispatchGenerator,
     CsharpDispatchGenerator,
+    GoDispatchGenerator,
     JavaDispatchGenerator,
 )
 from ..definitions import Definitions
@@ -34,6 +35,21 @@ def generate(language, generator, service):
 
 
 class TestClientGenDispatch(unittest.TestCase):
+    def test_go(self):
+        content = generate("go", GoDispatchGenerator, "TestService")
+        self.assertIn("r, err := testservice.New(conn).FloatToString(ctx, a0)", content)
+        self.assertIn("r, err := a0.GetValue(ctx)", content)
+        # A parameter with a default is passed as its option, unless skipped
+        self.assertIn("var opts []testservice.CounterOption", content)
+        self.assertIn("opts = append(opts, testservice.WithDivisor(v))", content)
+        self.assertIn(
+            "r, err := testservice.BindTestClass(conn).StaticMethod(ctx, opts...)",
+            content,
+        )
+        self.assertIn(
+            "r, err := testservice.TestClassStaticMethod(ctx, conn, opts...)", content
+        )
+
     def test_csharp(self):
         content = generate("csharp", CsharpDispatchGenerator, "TestService")
         self.assertIn(
