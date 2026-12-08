@@ -75,6 +75,8 @@ type Connection struct {
 	abandoned map[uint64]bool
 	// The streams the client holds, by id
 	streams map[uint64]*streamState
+	// The types of the server side functions the client has used, by object id
+	functions map[uint64]*functionTypes
 	// The error that ended the connection, once it has ended
 	err    error
 	closed bool
@@ -153,6 +155,7 @@ func newConn(netConn net.Conn, stallTimeout time.Duration) *Connection {
 		pending:      map[uint64]*pendingCall{},
 		abandoned:    map[uint64]bool{},
 		streams:      map[uint64]*streamState{},
+		functions:    map[uint64]*functionTypes{},
 		done:         make(chan struct{}),
 		writeLock:    make(chan struct{}, 1),
 	}
@@ -490,11 +493,16 @@ func (c *Connection) removeStream(ctx context.Context, id uint64) error {
 	return InvokeVoid(ctx, c, "KRPC", "RemoveStream", Arg(0, Uint64, id))
 }
 
+// The error of a call over the connection of a null object
+func errNoConnection() error {
+	return usageError("a call needs a connection, which a null object has none of")
+}
+
 // Sends a request with one call, and waits for its response. addsStream, when not nil, runs on
 // the reading goroutine with the id of the stream the call adds.
 func (c *Connection) invoke(ctx context.Context, call *schema.ProcedureCall, addsStream func(id uint64)) (*schema.ProcedureResult, error) {
 	if c == nil {
-		return nil, usageError("a call needs a connection, which a null object has none of")
+		return nil, errNoConnection()
 	}
 	ch := make(chan result, 1)
 	c.mu.Lock()

@@ -988,11 +988,8 @@ class GoDispatchGenerator(DispatchGenerator, GoGenerator):
             generator = GoGenerator(
                 self._macro_template, service, self._definitions, self._includes
             )
-            context = generator.generate_context()
-            generator.drop_inherited_members(context)
-            self._stub_members[service] = {
-                m["procedure"]: m for m in generator.members(context)
-            }
+            stubs = generator.parse_context(generator.generate_context())
+            self._stub_members[service] = {m["procedure"]: m for m in stubs["members"]}
         return self._stub_members[service]
 
     def _stub(self, name, procedure):
@@ -1104,8 +1101,7 @@ class GoDispatchGenerator(DispatchGenerator, GoGenerator):
     def _convert_member(self, name, procedure):
         service, stub = self._stub(name, procedure)
         package = go_package_name(service)
-        if stub["kind"] != "method" or stub["options"]:
-            self._import_service(service)
+        self._import_service(service)
         parameters = []
         for i, parameter in enumerate(procedure["parameters"]):
             value = self.parameter(self.as_type(parameter["type"]))
@@ -1164,4 +1160,5 @@ class GoDispatchGenerator(DispatchGenerator, GoGenerator):
             "bound_call": bound_call,
             "stream_call": stream_call,
             "bound_stream_call": bound_stream_call,
+            "template": "%s.%s()" % (package, stub["template"]),
         }

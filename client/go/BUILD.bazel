@@ -147,6 +147,8 @@ conformance_test(
         "skipped-arguments",
         "streams",
         "events",
+        "functions",
+        "function-types",
         "connections",
         "inheritance",
         "concurrency",

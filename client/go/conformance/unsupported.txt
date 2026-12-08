@@ -86,3 +86,11 @@ test_events.py::test_wait_timeout_values[negative]  # As test_streams.py::test_w
 test_events.py::test_wait_timeout_values[nan]  # As test_streams.py::test_wait_timeout_values[negative]
 test_streams.py::test_procedure_returning_an_event  # A procedure that returns an event has no Call form, so Go has no way to stream it
 test_streams.py::test_members[extension-member]  # As test_calls.py::test_class_extension_members
+test_calls.py::test_deprecated_call[procedure]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_call[property]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_call[method]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_call_template[procedure]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_call_template[property]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_call_template[method]  # As test_deprecated_procedure
+test_functions.py::test_null_for_non_nullable_type[TestClass]  # A Go class type can hold null
+test_functions.py::test_stream_null_for_non_nullable_type[TestClass]  # As test_null_for_non_nullable_type[TestClass]

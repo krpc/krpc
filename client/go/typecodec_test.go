@@ -78,6 +78,46 @@ func TestTypeCodecRoundTrip(t *testing.T) {
 	}
 }
 
+func TestConvertNumber(t *testing.T) {
+	cases := []struct {
+		value any
+		code  schema.Type_TypeCode
+		want  any
+		fails bool
+	}{
+		{6, schema.Type_SINT32, int32(6), false},
+		{int64(1) << 31, schema.Type_SINT32, nil, true},
+		{-1, schema.Type_UINT32, nil, true},
+		{uint64(1) << 63, schema.Type_SINT64, nil, true},
+		{uint64(1) << 63, schema.Type_UINT64, uint64(1) << 63, false},
+		{2, schema.Type_DOUBLE, float64(2), false},
+		{1.5, schema.Type_FLOAT, float32(1.5), false},
+		{0.1, schema.Type_FLOAT, float32(0.1), false},
+		{1e300, schema.Type_FLOAT, nil, true},
+		// An integer a floating point type cannot hold exactly does not convert
+		{1<<24 + 1, schema.Type_FLOAT, nil, true},
+		{1 << 24, schema.Type_FLOAT, float32(1 << 24), false},
+		{uint64(1)<<53 + 1, schema.Type_DOUBLE, nil, true},
+		// A floating point number does not convert to an integer type
+		{1.5, schema.Type_SINT32, 1.5, false},
+		// A value of a named type is left as it is
+		{namedInt(1), schema.Type_SINT32, namedInt(1), false},
+	}
+	for _, c := range cases {
+		v, err := convertNumber(reflect.ValueOf(c.value), c.code)
+		if (err != nil) != c.fails {
+			t.Errorf("%T %v to %v: error %v", c.value, c.value, c.code, err)
+			continue
+		}
+		if err == nil && v.Interface() != c.want {
+			t.Errorf("%T %v to %v: %T %v", c.value, c.value, c.code, v.Interface(), v.Interface())
+		}
+	}
+}
+
+// A named integer type, as an enumeration is
+type namedInt int32
+
 func TestDerivedClassArgument(t *testing.T) {
 	shapeType := &schema.Type{Code: schema.Type_CLASS, Service: "Test", Name: "Shape"}
 	circleType := &schema.Type{Code: schema.Type_CLASS, Service: "Test", Name: "Circle"}

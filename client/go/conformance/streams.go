@@ -118,18 +118,11 @@ func resultEvent(e *krpc.Event) *testee.Value {
 }
 
 func addStream(ctx context.Context, conn *krpc.Connection, c *testee.Invoke) (streamHandle, error) {
-	if c.Through != nil {
-		return nil, unsupported("Go calls a static method through its package")
+	s, err := dispatchOf(c)
+	if err != nil {
+		return nil, err
 	}
-	switch c.Service {
-	case "KRPC":
-		return addStreamKRPC(ctx, conn, c.Procedure, c.Arguments, c.Bound)
-	case "TestService":
-		return addStreamTestService(ctx, conn, c.Procedure, c.Arguments, c.Bound)
-	case "ConformanceService":
-		return addStreamConformanceService(ctx, conn, c.Procedure, c.Arguments, c.Bound)
-	}
-	return nil, unsupported("the testee cannot stream service " + c.Service)
+	return s.addStream(ctx, conn, c.Procedure, c.Arguments, c.Bound)
 }
 
 // Waits with a timeout in seconds, where none is no deadline. Reports whether the wait

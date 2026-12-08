@@ -31,6 +31,8 @@ var profiles = []string{
 	"skipped-arguments",
 	"streams",
 	"events",
+	"functions",
+	"function-types",
 	"connections",
 	"inheritance",
 	"concurrency",
@@ -179,6 +181,9 @@ func run(ctx context.Context, command *testee.Command) (reply *testee.Reply) {
 
 func dispatch(ctx context.Context, command *testee.Command, reply *testee.Reply) (*testee.Value, error) {
 	if value, ok, err := streamCommand(ctx, command, reply); ok {
+		return value, err
+	}
+	if value, ok, err := functionCommand(ctx, command, reply); ok {
 		return value, err
 	}
 	switch c := command.Command.(type) {

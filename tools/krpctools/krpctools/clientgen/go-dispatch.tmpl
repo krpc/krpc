@@ -13,6 +13,15 @@ import (
 	"{{ x }}"
 {% endfor %}
 )
+
+func init() {
+	services["{{ service_name }}"] = serviceDispatch{
+		invoke:       invoke{{ service_name }},
+		addStream:    addStream{{ service_name }},
+		call:         call{{ service_name }},
+		callTemplate: callTemplate{{ service_name }},
+	}
+}
 {% for enum in enums %}
 
 // The members of {{ enum.class }}, by the names the server gives them
@@ -98,6 +107,32 @@ func addStream{{ service_name }}(ctx context.Context, conn *krpc.Connection, pro
 {% endfor %}
 	}
 	return nil, unsupported("The testee cannot stream {{ service_name }}." + procedure)
+}
+
+func call{{ service_name }}(ctx context.Context, conn *krpc.Connection, procedure string, args []*testee.Value, bound bool) (krpc.Procedure, error) {
+	switch procedure {
+{% for member in members if member.stream_call %}
+	case "{{ member.remote_name }}":
+{{ arguments(member) -}}
+{% if member.bound_stream_call %}
+		if bound {
+			return {{ member.bound_stream_call }}, nil
+		}
+{% endif %}
+		return {{ member.stream_call }}, nil
+{% endfor %}
+	}
+	return nil, unsupported("The testee cannot build a call of {{ service_name }}." + procedure)
+}
+
+func callTemplate{{ service_name }}(procedure string) (krpc.CallTemplate, error) {
+	switch procedure {
+{% for member in members %}
+	case "{{ member.remote_name }}":
+		return {{ member.template }}, nil
+{% endfor %}
+	}
+	return krpc.CallTemplate{}, unsupported("The testee cannot build a call template of {{ service_name }}." + procedure)
 }
 {% for struct in structs %}
 
