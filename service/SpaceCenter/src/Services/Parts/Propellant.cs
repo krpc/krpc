@@ -8,24 +8,23 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A propellant for an engine. Obtains by calling <see cref="Engine.Propellants"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Propellant : Equatable<Propellant>, IGameObjectState
     {
         readonly int resourceId;
-        readonly uint partId;
+        readonly Part part;
 
-        internal Propellant (global::Propellant propellantResource, global::Part underlyingPart)
+        internal Propellant (global::Propellant propellantResource, Part enginePart)
         {
-            propellantResource.UpdateConnectedResources(underlyingPart);
             resourceId = propellantResource.id;
-            partId = underlyingPart.flightID;
+            part = enginePart;
         }
 
         /// <summary>
         /// The state of the part this belongs to.
         /// </summary>
         public GameObjectState GameObjectState {
-            get { return new Part (partId).GameObjectState; }
+            get { return part.GameObjectState; }
         }
 
         /// <summary>
@@ -33,7 +32,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// </summary>
         public override bool Equals (Propellant other)
         {
-            return !ReferenceEquals (other, null) && partId == other.partId && resourceId == other.resourceId;
+            return !ReferenceEquals (other, null) && part == other.part && resourceId == other.resourceId;
         }
 
         /// <summary>
@@ -41,14 +40,14 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// </summary>
         public override int GetHashCode ()
         {
-            return Hash.Of (partId).And (resourceId);
+            return Hash.Of (part).And (resourceId);
         }
 
         /// <summary>
         /// The KSP part.
         /// </summary>
         public global::Part InternalPart {
-            get { return FlightGlobals.FindPartByID (partId); }
+            get { return part.InternalPart; }
         }
 
         /// <summary>
@@ -65,6 +64,15 @@ namespace KRPC.SpaceCenter.Services.Parts
             }
         }
 
+        // The propellant, with its totals over the resources it can reach brought up to date
+        global::Propellant ConnectedPropellant {
+            get {
+                var propellant = InternalPropellant;
+                propellant.UpdateConnectedResources (InternalPart);
+                return propellant;
+            }
+        }
+
         /// <summary>
         /// The name of the propellant.
         /// </summary>
@@ -76,7 +84,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The current amount of propellant consumed in the current physics update.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public double CurrentAmount {
             get
             { return InternalPropellant.currentAmount; }
@@ -85,7 +93,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The required amount of propellant for the current physics update.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public double CurrentRequirement {
             get
             { return InternalPropellant.currentRequirement; }
@@ -95,20 +103,18 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The total amount of the underlying resource currently reachable given
         /// resource flow rules.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public double TotalResourceAvailable {
-            get
-            { return InternalPropellant.totalResourceAvailable; }
+            get { return ConnectedPropellant.totalResourceAvailable; }
         }
 
         /// <summary>
         /// The total vehicle capacity for the underlying propellant resource,
         /// restricted by resource flow rules.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public double TotalResourceCapacity {
-            get
-            { return InternalPropellant.totalResourceCapacity; }
+            get { return ConnectedPropellant.totalResourceCapacity; }
         }
 
         /// <summary>
@@ -142,7 +148,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// If this propellant is deprived.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool IsDeprived {
             get
             { return InternalPropellant.isDeprived; }

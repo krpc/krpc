@@ -362,12 +362,11 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The propellants that the engine consumes.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight)]
+        [KRPCProperty]
         public IList<Propellant> Propellants {
             get
             {
-                UpdateConnectedResources();
-                return CurrentEngine.propellants.Select (propellant => new Propellant (propellant, CurrentEngine.part)).ToList ();
+                return CurrentEngine.propellants.Select (propellant => new Propellant (propellant, Part)).ToList ();
             }
         }
 

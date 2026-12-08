@@ -34,7 +34,6 @@ NOT_PART_CLASSES = ("CrewMember", "Force", "Resource")
 
 # Classes the sweep does not reach, and why
 UNREACHED = {
-    "Propellant": "Engine.Propellants needs flight",
     "ResourceDrain": "no test craft carries a drain valve",
 }
 
