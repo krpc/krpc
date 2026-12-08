@@ -3,6 +3,7 @@ using Expansions.Serenity;
 using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.SpaceCenter.ExtensionMethods;
+using KRPC.Utils;
 using UnityEngine;
 
 namespace KRPC.SpaceCenter.Services.Parts
@@ -13,6 +14,9 @@ namespace KRPC.SpaceCenter.Services.Parts
     [KRPCClass(Service = "SpaceCenter", GameScene = GameScene.Flight)]
     public class RoboticRotation : RoboticPositionServo
     {
+        static readonly Func<ModuleRoboticRotationServo, BaseAxisField> targetAngleAxisField =
+            Accessor.Getter<ModuleRoboticRotationServo, BaseAxisField> ("targetAngleAxisField");
+
         internal static bool Is(Part part)
         {
             return part.InternalPart.HasModule<ModuleRoboticRotationServo>();
@@ -36,7 +40,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         public float TargetAngle
         {
             get { return InternalServo.targetAngle; }
-            set { InternalServo.targetAngle= value; }
+            set { SetAxisField (targetAngleAxisField (InternalServo), value); }
         }
 
         /// <summary>
@@ -98,7 +102,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <inheritdoc />
         protected override void SetTargetHome ()
         {
-            InternalServo.targetAngle = InternalServo.launchPosition;
+            SetAxisField (targetAngleAxisField (InternalServo), InternalServo.launchPosition);
         }
     }
 }
