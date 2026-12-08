@@ -117,7 +117,7 @@ its own target:
   lists them.
 * ``//client/python``, ``//client/csharp``, ``//client/cpp``, ``//client/cnano``,
   ``//client/java``, ``//client/js``, ``//client/lua``, ``//client/go``, ``//client/rust`` - the
-  client libraries.
+  client libraries. ``//client/rust:crate`` is the Rust crate as ``crates.io`` takes it.
 * ``//protobuf:csharp``, ``//protobuf:java``, ``//protobuf:lua``, ``//protobuf:python`` - the
   protobuf code for each language.
 * ``//doc:html`` - the documentation.

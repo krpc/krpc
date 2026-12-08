@@ -28,3 +28,19 @@ CONFORMANCE_SERVICES = [
     struct(name = "ConformanceService", defs = "//tools/TestServer:ConformanceServiceDefinitions", deps = ["KRPC", "TestService"], test = True, game = None),
     struct(name = "DeprecatedService", defs = "//tools/TestServer:DeprecatedServiceDefinitions", deps = [], test = True, game = None),
 ]
+
+# TestService with the members TestServiceExtensions adds to its classes, and TestService2,
+# whose class one of them returns. A testee built with extensions calls them through its stubs
+EXTENDED_SERVICES = {
+    "TestService": struct(
+        name = "TestService",
+        defs = "//tools/TestServer:ServiceDefinitionsWithExtensions",
+        deps = ["KRPC", "TestService2"],
+        test = True,
+        game = None,
+    ),
+}
+
+EXTENSION_SERVICES = [
+    struct(name = "TestService2", defs = "//tools/TestServer:TestService2ServiceDefinitions", deps = [], test = True, game = None),
+]

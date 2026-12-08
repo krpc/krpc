@@ -9,3 +9,5 @@
   for its value, and an `_async` form of each method of the client that blocks
 - Reach the members of a base class through `Deref`, and convert an object to its own class
   with `krpc::cast`
+- Ship the stubs of every service, each service of the game behind a cargo feature that is on by
+  default

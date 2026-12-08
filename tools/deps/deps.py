@@ -384,6 +384,8 @@ PIN_FORMS: list[tuple[tuple[str, ...], re.Pattern[str]]] = [
 NOT_PINS: list[tuple[str, re.Pattern[str]]] = [
     ("config.bzl", re.compile(r'(?m)^core_version = "')),  # the version of KRPC.Core
     ("tools/krpctools/pyproject.toml", re.compile(r'"krpc >= ')),  # set by the build
+    # The Rust crate's placeholder version, which the build replaces with the train's
+    ("client/rust/BUILD.bazel", re.compile(r"(?<=')version = \"0\.0\.0\"")),
     # The kRPC client release kRPC for KSA works with, and the KSA build, which is closed
     # source and has no release to check. update-ksa.py moves the KSA build.
     ("experimental/ksa/config.bzl", re.compile(r'(?m)^(client|ksa)_version = "')),

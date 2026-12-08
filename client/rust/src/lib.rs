@@ -1,18 +1,23 @@
 //! A client for [kRPC](https://krpc.github.io/krpc), the Remote Procedure Call server for
 //! Kerbal Space Program.
 //!
-//! Each service is a module, such as [`krpc`]. Each member of a service makes its call, and
-//! blocks until the result arrives:
+//! Each service is a module, such as `space_center`. Each member of a service makes its call,
+//! and blocks until the result arrives:
 //!
 //! ```no_run
-//! use krpc::krpc::Krpc;
+//! # #[cfg(feature = "space-center")]
+//! # mod example {
+//! use krpc::space_center::SpaceCenter;
 //! use krpc::{Connection, Options};
 //!
 //! # fn example() -> krpc::Result<()> {
 //! let conn = Connection::connect(Options::new().name("Example"))?;
-//! let status = Krpc::new(&conn).get_status()?;
-//! println!("{}", status.version);
+//! let sc = SpaceCenter::new(&conn);
+//! let vessel = sc.active_vessel()?.expect("no active vessel");
+//! println!("{}", vessel.name()?);
+//! vessel.control()?.set_throttle(1.0)?;
 //! # Ok(())
+//! # }
 //! # }
 //! ```
 //!
@@ -20,13 +25,19 @@
 //! form of a member returns its [`Call`], which adds a stream:
 //!
 //! ```no_run
-//! # use krpc::krpc::Krpc;
-//! # fn example(krpc: Krpc) -> krpc::Result<()> {
-//! let paused = krpc.paused_call().stream()?;
-//! while !paused.get()? {
-//!     paused.changed()?;
+//! # #[cfg(feature = "space-center")]
+//! # mod example {
+//! # use krpc::space_center::SpaceCenter;
+//! # fn example(sc: SpaceCenter) -> krpc::Result<()> {
+//! let vessel = sc.active_vessel()?.expect("no active vessel");
+//! let frame = vessel.orbit()?.body()?.reference_frame()?;
+//! let flight = vessel.flight(Some(Some(&frame)))?;
+//! let altitude = flight.mean_altitude_call().stream()?;
+//! while altitude.get()? < 10_000.0 {
+//!     altitude.changed()?;
 //! }
 //! # Ok(())
+//! # }
 //! # }
 //! ```
 //!
@@ -41,17 +52,22 @@
 //! an `_async` form:
 //!
 //! ```no_run
-//! use krpc::krpc::Krpc;
+//! # #[cfg(feature = "space-center")]
+//! # mod example {
+//! use krpc::space_center::SpaceCenter;
 //! use krpc::{Connection, Options};
 //!
 //! # async fn example() -> krpc::Result<()> {
 //! let conn = Connection::connect_async(Options::new().name("Example")).await?;
-//! let paused = Krpc::new(&conn).paused_call();
-//! let paused = paused.stream_async().await?;
-//! while !paused.get_async().await? {
-//!     paused.changed_async().await?;
+//! let sc = SpaceCenter::new(&conn);
+//! let vessel = sc.active_vessel_call().await?.expect("no active vessel");
+//! let altitude = vessel.flight_call(None).await?.mean_altitude_call();
+//! let altitude = altitude.stream_async().await?;
+//! while altitude.get_async().await? < 10_000.0 {
+//!     altitude.changed_async().await?;
 //! }
 //! # Ok(())
+//! # }
 //! # }
 //! ```
 //!
@@ -73,8 +89,8 @@ mod stream;
 #[allow(clippy::all)]
 mod schema;
 
-pub mod krpc;
-pub mod std_lib;
+mod services;
+pub use services::*;
 
 pub use call::{Call, CallFuture, EventCall};
 pub use client::{Connection, Options, default_socket_path};

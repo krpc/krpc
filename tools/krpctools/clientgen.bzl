@@ -3,8 +3,7 @@
 load("@bazel_skylib//rules:expand_template.bzl", "expand_template")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_java//java:defs.bzl", "java_library")
-load("@rules_rust//rust:defs.bzl", "rust_library")
-load(":services.bzl", "CONFORMANCE_SERVICES", "SERVICES")
+load(":services.bzl", "CONFORMANCE_SERVICES", "EXTENDED_SERVICES", "EXTENSION_SERVICES", "SERVICES")
 
 # The formatter of each language whose generated code has one
 _FORMATTERS = {
@@ -313,7 +312,7 @@ def clientgen_rust(name, service, defs, out = None, deps = []):
     # client by its crate name
     test = service in _test_service_names()
     if out == None:
-        out = "%s/%s.rs" % ("test_services" if test else "src", snake_case(service))
+        out = "%s/%s.rs" % ("test_services" if test else "src/services", snake_case(service))
     clientgen(
         name = name,
         service = service,
@@ -378,54 +377,20 @@ _CLIENTGEN = {
 def _target(service):
     return ":services-%s" % service.lower()
 
-# TestService with the members TestServiceExtensions adds to its classes, and TestService2,
-# whose class one of them returns. A testee built with extensions calls them through its stubs
-_EXTENDED_SERVICES = {
-    "TestService": struct(
-        name = "TestService",
-        defs = "//tools/TestServer:ServiceDefinitionsWithExtensions",
-        deps = ["KRPC", "TestService2"],
-        test = True,
-        game = None,
-    ),
-}
-
-_EXTENSION_SERVICES = [
-    struct(name = "TestService2", defs = "//tools/TestServer:TestService2ServiceDefinitions", deps = [], test = True, game = None),
-]
-
 def _test_service_names():
-    return [s.name for s in SERVICES + CONFORMANCE_SERVICES + _EXTENSION_SERVICES if s.test]
+    return [s.name for s in SERVICES + CONFORMANCE_SERVICES + EXTENSION_SERVICES if s.test]
 
-def clientgen_rust_test_services(name, **kwargs):
-    """Declares the crate of the Rust stubs of the test services.
+def clientgen_test_services():
+    """The targets of the code of the services of the tests, by service name.
 
-    clientgen_services and clientgen_dispatch declare the targets of the stubs.
-
-    Args:
-        name: the name of the crate's rust_library.
-        **kwargs: passed to the rust_library.
+    clientgen_services and clientgen_dispatch declare them, in the package that calls this.
     """
-    services = _test_service_names()
-    write_file(
-        name = name + "-lib",
-        testonly = True,
-        out = "test_services/lib.rs",
-        content = ["//! The stubs of the services of the tests"] +
-                  ["pub mod %s;" % snake_case(x) for x in sorted(services, key = snake_case)],
-    )
-    rust_library(
-        name = name,
-        testonly = True,
-        srcs = [_target(x) for x in services] + [":%s-lib" % name],
-        crate_root = ":%s-lib" % name,
-        **kwargs
-    )
+    return {x: _target(x) for x in _test_service_names()}
 
 def _services(extensions):
     if not extensions:
         return SERVICES
-    return [_EXTENDED_SERVICES.get(service.name, service) for service in SERVICES]
+    return [EXTENDED_SERVICES.get(service.name, service) for service in SERVICES]
 
 def clientgen_services(language, outs = {}, extensions = False):
     """Declares a services-<name> target per service in SERVICES, generating its code.
@@ -471,7 +436,7 @@ def clientgen_dispatch(language, out, services_out = None, services = True, exte
         The targets.
     """
     targets = []
-    conformance = CONFORMANCE_SERVICES + (_EXTENSION_SERVICES if extensions else [])
+    conformance = CONFORMANCE_SERVICES + (EXTENSION_SERVICES if extensions else [])
     dispatched = _DISPATCH_SERVICES + (["TestService2"] if extensions else [])
     for service in conformance:
         _CLIENTGEN[language](

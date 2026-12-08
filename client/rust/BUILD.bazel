@@ -1,8 +1,15 @@
-load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_clippy_test", "rust_library", "rust_test", "rustfmt_test")
+load("@bazel_skylib//rules:expand_template.bzl", "expand_template")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
+load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
+load("@rules_python//python:defs.bzl", "py_test")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_clippy_test", "rust_doc_test", "rust_library", "rust_test", "rustfmt_test")
+load("//:config.bzl", "readable_version", "version_file", "versions")
 load("//tools/build:conformance.bzl", "conformance_test")
+load("//tools/build:python.bzl", "py_pyright_test", "py_ruff_test")
 load("//tools/build:rust.bzl", "rust_deprecation_signals")
 load("//tools/build/protobuf:rust.bzl", "protobuf_rust")
-load("//tools/krpctools:clientgen.bzl", "clientgen_dispatch", "clientgen_rust_test_services", "clientgen_services")
+load("//tools/krpctools:clientgen.bzl", "clientgen_dispatch", "clientgen_services", "clientgen_test_services")
+load(":services.bzl", "RUST_FEATURES", "RUST_FEATURES_TABLE", "rust_services", "rust_stubs_crate")
 
 exports_files([
     "CHANGELOG.md",
@@ -18,6 +25,8 @@ test_suite(
     tests = [
         ":conformance",
         ":conformance-async",
+        ":crate-test",
+        ":doc-test",
         ":lint",
         ":stream-test",
         ":unit",
@@ -30,23 +39,30 @@ protobuf_rust(
     out = "src/schema.rs",
 )
 
-# The stubs of each service, as a module of the crate
-clientgen_services(
+# The stubs of each service, as a module of the crate, and the module that declares them
+_SERVICES = clientgen_services(
     "rust",
     extensions = True,
 )
 
-# The crate, and the crate with the hooks the testee arms, which the published crate leaves off
+rust_services(
+    name = "services-module",
+    out = "src/services.rs",
+)
+
+_CRATE_SRCS = glob(["src/**/*.rs"]) + _SERVICES + [
+    ":schema-src",
+    ":services-module",
+]
+
+# The crate, and the crate with the hooks the testee arms, which the published crate leaves off.
+# The tests use no service of the game, so the second leaves them out.
 [
     rust_library(
         name = name,
         testonly = testonly,
-        srcs = glob(["src/**/*.rs"]) + [
-            ":schema-src",
-            ":services-krpc",
-            ":services-stdlib",
-        ],
-        crate_features = ["test-hooks"] if testonly else [],
+        srcs = _CRATE_SRCS,
+        crate_features = ["test-hooks"] if testonly else RUST_FEATURES,
         crate_name = "krpc",
         visibility = visibility,
         deps = [
@@ -92,8 +108,12 @@ _DISPATCH = clientgen_dispatch(
     services = False,
 )
 
-clientgen_rust_test_services(
+rust_stubs_crate(
     name = "test-services",
+    testonly = True,
+    dir = "test_services",
+    doc = "The stubs of the services of the tests",
+    modules = clientgen_test_services(),
     deps = [":krpc-test-hooks"],
 )
 
@@ -136,12 +156,81 @@ rust_deprecation_signals(
     ]
 ]
 
+# The crate as crates.io takes it. It holds the generated code of the protobuf messages and the
+# services, so a user's build needs neither protoc nor clientgen.
+version = versions["rust"]
+
+crate_version = readable_version(version)
+
+version_file(
+    name = "version",
+    version = version,
+)
+
+# The manifest takes the train's version in place of 0.0.0. The features of the game's services
+# take the place of a marker line.
+expand_template(
+    name = "crate-manifest",
+    out = "crate/Cargo.toml",
+    substitutions = {
+        'version = "0.0.0"': 'version = "%s"' % crate_version,
+        "# The features of the game's services": RUST_FEATURES_TABLE,
+    },
+    template = "Cargo.toml",
+)
+
+pkg_files(
+    name = "crate-files",
+    srcs = [
+        "CHANGELOG.md",
+        "LICENSE",
+        "README.md",
+        ":crate-manifest",
+        ":version",
+    ],
+)
+
+pkg_files(
+    name = "crate-src",
+    srcs = _CRATE_SRCS,
+    strip_prefix = strip_prefix.from_pkg(),
+)
+
+pkg_tar(
+    name = "crate",
+    srcs = [
+        ":crate-files",
+        ":crate-src",
+    ],
+    extension = "tar.gz",
+    package_dir = "krpc-rust-%s" % crate_version,
+    package_file_name = "krpc-rust-%s.crate" % crate_version,
+    visibility = ["//visibility:public"],
+)
+
+py_test(
+    name = "crate-test",
+    size = "small",
+    srcs = ["crate_test.py"],
+    args = ["$(rootpath :crate)"],
+    data = [":crate"],
+    main = "crate_test.py",
+)
+
 # The native tests of the client's own API and internals. The conformance tests cover what
 # every client shares
 rust_test(
     name = "unit",
     size = "small",
     crate = ":krpc",
+)
+
+# The examples in the documentation comments, which are compiled and not run
+rust_doc_test(
+    name = "doc-test",
+    size = "small",
+    crate = ":krpc",
+    crate_features = RUST_FEATURES,
 )
 
 rust_test(
@@ -223,6 +312,20 @@ test_suite(
     name = "lint",
     tests = [
         ":clippy",
+        ":pyright",
+        ":ruff",
         ":rustfmt",
     ],
+)
+
+py_ruff_test(
+    name = "ruff",
+    size = "small",
+    srcs = ["crate_test.py"],
+)
+
+py_pyright_test(
+    name = "pyright",
+    size = "small",
+    srcs = ["crate_test.py"],
 )
