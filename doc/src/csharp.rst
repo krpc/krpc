@@ -237,6 +237,13 @@ Each call to :meth:`~KRPC.Client.Connection.AddStream` creates another stream. A
 value, such as a call to a procedure with no return value, streams as a
 :type:`~KRPC.Client.Stream` with no type parameter. It runs on each update for its effects.
 
+A lambda cannot assign, so :meth:`~KRPC.Client.Connection.AddSetStream` streams a property
+setter. It takes a lambda that reads the property, and the value to set on each update:
+
+.. code-block:: csharp
+
+   var hold = connection.AddSetStream (() => control.Throttle, 0.5f);
+
 A stream runs until you remove it with :meth:`~KRPC.Client.Stream.Remove`, or the connection
 closes. It keeps running after your program drops its last reference to it, so remove a stream you
 no longer need. A ``using`` statement removes a stream at the end of the block:
@@ -764,6 +771,17 @@ Client API Reference
 
       Creates a stream of a server side function with no value, which runs on each update for its
       effects. Throws an :type:`System.ArgumentException` if the function has a value.
+
+   .. function:: Stream AddSetStream<TValue>(Expression<Func<TValue>> property, TValue value)
+
+      Creates a stream of the setter of a property, named by a lambda that reads it, such as
+      ``() => control.Throttle``. It sets the property to the value on each update. Throws an
+      :type:`System.ArgumentException` as :meth:`~KRPC.Client.Connection.GetSetCall` does.
+
+   .. function:: Stream AddSetStream<TValue>(object instance, string property, TValue value)
+
+      Creates a stream of the setter of a property of an object or service, named as
+      ``nameof (Control.Throttle)``, as the overload above does.
 
    .. function:: TResult Run<TResult>(Expression<Func<TResult>> expression)
 

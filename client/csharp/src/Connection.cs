@@ -376,6 +376,32 @@ namespace KRPC.Client
         }
 
         /// <summary>
+        /// Create a stream of the setter of a property, named by a lambda that reads it.
+        /// </summary>
+        /// <remarks>
+        /// The stream sets the property to the value on each update. Throws an exception if the
+        /// property has no setter backed by a RPC, or if the value is not of the property's type.
+        /// </remarks>
+        public Stream AddSetStream<TValue> (Expression<Func<TValue>> property, TValue value)
+        {
+            CheckDisposed ();
+            return new Stream (this, GetSetCall (property, value));
+        }
+
+        /// <summary>
+        /// Create a stream of the setter of a property, named as <c>nameof (Control.Pitch)</c>.
+        /// </summary>
+        /// <remarks>
+        /// The stream sets the property to the value on each update. Throws an exception if the
+        /// property has no setter backed by a RPC, or if the value is not of the property's type.
+        /// </remarks>
+        public Stream AddSetStream<TValue> (object instance, string property, TValue value)
+        {
+            CheckDisposed ();
+            return new Stream (this, GetSetCall (instance, property, value));
+        }
+
+        /// <summary>
         /// Compile a lambda expression into a server side function.
         /// </summary>
         /// <remarks>

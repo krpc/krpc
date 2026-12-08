@@ -68,6 +68,16 @@ namespace KRPC.Client.Test
         }
 
         [Test]
+        public void SetStream ()
+        {
+            var obj = Connection.TestService ().CreateTestObject ("jeb");
+            using (var stream = Connection.AddSetStream (() => obj.IntProperty, 42)) {
+                stream.Get ();
+                Assert.AreEqual (42, obj.IntProperty);
+            }
+        }
+
+        [Test]
         public void SetCallOfAPropertyWithNoSetter ()
         {
             var obj = Connection.TestService ().CreateTestObject ("jeb");

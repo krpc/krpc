@@ -193,12 +193,8 @@ class DispatchGenerator(Generator):
             result = self.result(return_type)
         member_kind, cls, member_name = _classify(name)
         # An event or a stream is a handle to a stream, and a procedure that returns one or a
-        # message is not streamed. A C# expression tree cannot assign, so a setter is not
-        # streamed either.
-        if return_type is None:
-            streamed = member_kind not in (SETTER, CLASS_SETTER)
-        else:
-            streamed = not isinstance(return_type, (MessageType, EventType, StreamType))
+        # message is not streamed
+        streamed = not isinstance(return_type, (MessageType, EventType, StreamType))
         # A call for each number of arguments, where the stub fills in the defaults of the
         # arguments left off the end
         counts = [len(parameters)]
@@ -471,7 +467,7 @@ class CsharpDispatchGenerator(DispatchGenerator):
         return name + "_" if name == owner else name
 
     def call(self, kind, cls, name, parameters):
-        service = "connection.%s ()" % service_accessor(self._service)
+        service = self._service_object()
         name = self._name(name, cls)
         if kind == PROCEDURE:
             return "%s.%s (%s)" % (service, name, _arguments(parameters))
@@ -489,16 +485,36 @@ class CsharpDispatchGenerator(DispatchGenerator):
         return "a0.%s = a1" % name
 
     def stream(self, kind, cls, name, parameters):
+        if kind in (SETTER, CLASS_SETTER):
+            return "connection.AddSetStream (%s)" % self._set_call(kind, cls, name)
         return "connection.AddStream (() => %s)" % self.call(
             kind, cls, name, parameters
         )
 
     def procedure_call(self, kind, cls, name, parameters):
+        if kind in (SETTER, CLASS_SETTER):
+            return "Connection.GetSetCall (%s)" % self._set_call(kind, cls, name)
         return "Connection.GetCall (() => %s)" % self.call(kind, cls, name, parameters)
 
+    def _set_call(self, kind, cls, name):
+        """The arguments that name a setter and its value: the object and the property's name,
+        as a write-only property cannot be read in a lambda"""
+        if kind == SETTER:
+            instance, owner, value = self._service_object(), self._service_class(), "a0"
+        else:
+            instance, owner, value = "a0", self.class_type(self._service, cls), "a1"
+        name = self._name(name, cls)
+        return "%s, nameof (%s.%s), %s" % (instance, owner, name, value)
+
+    def _service_object(self):
+        return "connection.%s ()" % service_accessor(self._service)
+
+    def _service_class(self):
+        return "global::KRPC.Client.Services.%s.Service" % self._service
+
     def call_template(self, kind, cls, name, parameters):
-        service = "connection.%s ()" % service_accessor(self._service)
-        service_class = "global::KRPC.Client.Services.%s.Service" % self._service
+        service = self._service_object()
+        service_class = self._service_class()
         name = self._name(name, cls)
         if kind == PROCEDURE:
             defaults = ", ".join("default" for _ in parameters)
@@ -677,29 +693,17 @@ class JavaDispatchGenerator(DispatchGenerator):
         return "a0.%s(a1)" % self._accessor("set", name)
 
     def stream(self, kind, cls, name, parameters):
-        if kind == PROCEDURE:
-            return 'connection.addStream(%s.class, "%s"%s)' % (
-                self._service,
-                self._name(name),
-                "".join(", " + x["name"] for x in parameters),
-            )
-        if kind == GETTER:
-            return 'connection.addStream(%s.class, "%s")' % (
-                self._service,
-                self._accessor("get", name),
-            )
-        if kind == STATIC_METHOD:
-            return 'connection.addStream(%s.class, "%s"%s)' % (
-                self.class_type(self._service, cls),
-                self._name(name),
-                "".join(", " + x["name"] for x in parameters),
-            )
-        if kind == METHOD:
-            return 'connection.addStream(a0, "%s"%s)' % (
-                self._name(name),
-                "".join(", " + x["name"] for x in parameters[1:]),
-            )
-        return 'connection.addStream(a0, "%s")' % self._accessor("get", name)
+        if kind in (METHOD, CLASS_GETTER, CLASS_SETTER):
+            owner, parameters = "a0", parameters[1:]
+        elif kind == STATIC_METHOD:
+            owner = self.class_type(self._service, cls) + ".class"
+        else:
+            owner = self._service + ".class"
+        return 'connection.addStream(%s, "%s"%s)' % (
+            owner,
+            self._method(kind, name),
+            "".join(", " + x["name"] for x in parameters),
+        )
 
     def procedure_call(self, kind, cls, name, parameters):
         return self.stream(kind, cls, name, parameters).replace(
@@ -711,13 +715,18 @@ class JavaDispatchGenerator(DispatchGenerator):
             owner = self._service
         else:
             owner = self.class_type(self._service, cls)
+        return 'connection.getCallTemplate(%s.class, "%s")' % (
+            owner,
+            self._method(kind, name),
+        )
+
+    def _method(self, kind, name):
+        """The name of the Java method that calls a member"""
         if kind in (GETTER, CLASS_GETTER):
-            method = self._accessor("get", name)
-        elif kind in (SETTER, CLASS_SETTER):
-            method = self._accessor("set", name)
-        else:
-            method = self._name(name)
-        return 'connection.getCallTemplate(%s.class, "%s")' % (owner, method)
+            return self._accessor("get", name)
+        if kind in (SETTER, CLASS_SETTER):
+            return self._accessor("set", name)
+        return self._name(name)
 
     def bound_call(self, cls, name, parameters):
         return "%s.bind(connection).%s(%s)" % (
