@@ -13,7 +13,7 @@ import testee_pb2 as pb
 from driver import profile, section, should, timing, values
 from driver.errors import assert_interrupt_error, is_removed_error
 from driver.framing import encode_sint32
-from driver.helpers import counter, name, raised, round_trip, watched
+from driver.helpers import counter, name, raised, round_trip, to_string, watched
 from driver.scripted import ScriptedServer, definitions, is_call
 from driver.testee import (
     REPLY_TIMEOUT,
@@ -28,10 +28,6 @@ from driver.testee import (
 )
 
 import krpc.schema.KRPC_pb2 as KRPC
-
-
-def to_string(value):
-    return invocation("TestService", "Int32ToString", values.sint32(value))
 
 
 def block(milliseconds):

@@ -5,6 +5,7 @@ it, so each test chooses its updates. A stream sends an update only when its val
 """
 
 import math
+import threading
 import time
 from typing import NamedTuple
 
@@ -14,11 +15,12 @@ from driver import profile, section, should, timing, values
 from driver.errors import (
     assert_argument_error,
     assert_error_kind,
+    assert_interrupt_error,
     assert_native_error,
     error_types,
     is_removed_error,
 )
-from driver.framing import encode_sint32
+from driver.framing import encode_sint32, encode_size
 from driver.helpers import (
     counter,
     create,
@@ -27,6 +29,7 @@ from driver.helpers import (
     raised,
     round_trip,
     single_ending,
+    to_string,
     watched,
 )
 from driver.scripted import ScriptedServer, definitions, null_stream_ids
@@ -235,6 +238,33 @@ def test_null_stream_id(client, server, scripted_server):
         assert client.invoke("TestService", "Int32ToString", values.sint32(1)) == ""
     finally:
         client.close()
+
+
+@should
+@profile("streams", "concurrency")
+def test_abandoned_add(client, scripted):
+    """A call that adds a stream, interrupted while waiting, abandons its id. The client
+    removes the stream that the response to that id adds, as no handle holds it."""
+    held = threading.Event()
+    release = threading.Event()
+
+    def hold(call):
+        held.set()
+        release.wait(REPLY_TIMEOUT)
+
+    scripted.before_response["AddStream"] = hold
+    try:
+        adding = client.start(
+            "adding",
+            add_stream=pb.AddStream(invoke=to_string(1)),
+        )
+        assert held.wait(REPLY_TIMEOUT)
+        client.interrupt("adding")
+    finally:
+        release.set()
+    assert_interrupt_error(client, adding.error())
+    removed = scripted.wait_for_call("RemoveStream")
+    assert removed[0].arguments[0].value == encode_size(1)
 
 
 @profile("streams")
@@ -647,15 +677,17 @@ def test_undecodable_value(client, scripted):
     other = scripted_counter(client)
     scripted.send_update([(1, encode_sint32(1)), (2, encode_sint32(1))])
     assert stream.get() == 1
-    ending = stream.add_end_callback()
+    ending = stream.add_end_callback() if client.has_profile("callbacks") else None
     # A varint cut short
     scripted.send_update([(1, b"\xff"), (2, encode_sint32(2))])
     assert wait_until(lambda: other.get() == 2)
     assert stream.get() == 1
     scripted.send_update([(1, encode_sint32(3))])
+    # A stream that had ended would raise its error here
     assert wait_until(lambda: stream.get() == 3)
     round_trip(client)
-    assert ending.calls == []
+    if ending is not None:
+        assert ending.calls == []
 
 
 section("Removing Streams")

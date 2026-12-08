@@ -15,9 +15,9 @@ from driver.errors import (
     assert_interrupt_error,
 )
 from driver.framing import encode_sint32, encode_size
-from driver.helpers import create
+from driver.helpers import create, to_string
 from driver.scripted import ScriptedServer, definitions, is_call, serve_definitions
-from driver.testee import TesteeError, invocation, wait_until
+from driver.testee import TesteeError, wait_until
 
 import krpc.schema.KRPC_pb2 as KRPC
 from krpc.attributes import Attributes
@@ -143,10 +143,6 @@ def held_calls(endpoint, count, order, held):
         server.serve()
 
     return script
-
-
-def to_string(value):
-    return invocation("TestService", "Int32ToString", values.sint32(value))
 
 
 # The test vectors of the name case conversion specification: each name, as the server defines it,
@@ -1028,16 +1024,22 @@ def test_named_arguments(connected, kind):
 @pytest.mark.parametrize("kind", ["procedure", "method", "static-method"])
 def test_skipped_arguments(connected, kind):
     """The client skips an argument that has a default, by position, and passes the
-    arguments after it. Skipping an argument with no default, at a parameter that cannot
-    hold null, raises the argument error."""
-    a, b, c = values.string("a"), values.string("b"), values.string("c")
+    arguments after it."""
+    a, c = values.string("a"), values.string("c")
     skip = values.skipped()
     assert optional_arguments(connected, kind, a, skip, c) == "afoocnull"
     obj = connected.invoke("TestService", "CreateTestObject", values.string("beta"))
     result = optional_arguments(connected, kind, a, skip, skip, values.obj(obj))
     assert result == "afoobarbeta"
+
+
+@profile("defaults", "skipped-arguments")
+@pytest.mark.parametrize("kind", ["procedure", "method", "static-method"])
+def test_skipped_required_argument(connected, kind):
+    """Skipping an argument with no default, at a parameter that cannot hold null, raises
+    the argument error."""
     with pytest.raises(TesteeError) as error:
-        optional_arguments(connected, kind, skip, b)
+        optional_arguments(connected, kind, values.skipped(), values.string("b"))
     assert_argument_error(connected, error.value.error)
 
 

@@ -344,8 +344,12 @@ def test_scoped_removal(connected, control, request):
 
 
 @profile("events")
-def test_wait_after_close(fixture):
-    """Waiting on an event after the connection closes raises the connection error."""
+@pytest.mark.parametrize("firing", ["none", "unseen"])
+def test_wait_after_close(fixture, firing):
+    """Waiting on an event after the connection closes raises the connection error. An
+    unseen firing is discarded."""
+    if firing == "unseen":
+        fixture.trigger()
     fixture.client.close()
     assert raised(fixture.event.wait).kind == pb.Error.CONNECTION
 
