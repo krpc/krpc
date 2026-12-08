@@ -33,6 +33,13 @@ const closeWaitLimit = time.Second
 // The size limit of a message, as the size prefix is a 32-bit value
 const maxMessageSize = 1<<32 - 1
 
+// Opens the socket of a connection. The in-game tests of the documentation examples replace it,
+// in a build with the krpc_test_redirect tag.
+var dial = func(ctx context.Context, network, address string) (net.Conn, error) {
+	var dialer net.Dialer
+	return dialer.DialContext(ctx, network, address)
+}
+
 // Options are the settings of a connection.
 type Options struct {
 	// The name the server shows for the client.
@@ -117,8 +124,7 @@ func connect(ctx context.Context, network, address string, opts Options) (*Conne
 		ctx, cancel = context.WithTimeout(ctx, handshakeTimeout)
 		defer cancel()
 	}
-	var dialer net.Dialer
-	netConn, err := dialer.DialContext(ctx, network, address)
+	netConn, err := dial(ctx, network, address)
 	if err != nil {
 		return nil, &ConnectionError{Message: "failed to connect to " + address, Err: err}
 	}

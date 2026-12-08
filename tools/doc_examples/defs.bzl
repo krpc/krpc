@@ -61,7 +61,7 @@ def cc_binary_multiple(name, srcs, deps, copts = [], target_compatible_with = No
     return [":" + subname for subname in names]
 
 # buildifier: disable=function-docstring
-def go_binary_multiple(name, srcs, deps):
+def go_binary_multiple(name, srcs, deps, gotags = [], testonly = False):
     names = []
     for src in srcs:
         subname = name + "/" + src
@@ -70,8 +70,10 @@ def go_binary_multiple(name, srcs, deps):
             name = subname,
             srcs = [src],
             deps = deps,
+            gotags = gotags,
+            testonly = testonly,
         )
-    native.filegroup(name = name, srcs = names)
+    native.filegroup(name = name, srcs = names, testonly = testonly)
 
 # buildifier: disable=function-docstring
 def java_binary_multiple(name, srcs, deps, copts):

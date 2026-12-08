@@ -373,8 +373,6 @@ docgen(
     outdir = "src/cpp",
 )
 
-# Server side functions have no paths over HTTP, so the KRPC page marks the expression
-# classes as documented in place of a page for them
 docgen(
     name = "go-api",
     srcs = glob(["api/**/*.tmpl"]),
@@ -383,6 +381,8 @@ docgen(
     outdir = "src/go",
 )
 
+# Server side functions have no paths over HTTP, so the KRPC page marks the expression
+# classes as documented in place of a page for them
 docgen(
     name = "http-api",
     srcs = glob(
@@ -712,10 +712,13 @@ CPP_SHARDS = 4
     for i in range(CPP_SHARDS)
 ]
 
-# The Go example programs, which the in-game tests in //doc/test run
+# The Go example programs, which the in-game tests in //doc/test run. Go connects without
+# libc, so the tag compiles in the move of the client's connections to the game a test runs
+# against, which acts only under the tests' environment variables.
 go_binary_multiple(
     name = "compile-scripts-go",
     srcs = glob(["src/scripts/**/*.go"]),
+    gotags = ["krpc_test_redirect"],
     deps = ["//client/go:krpc"] + GO_SERVICE_LIBRARIES,
 )
 
