@@ -122,6 +122,19 @@ class EngineTestBase(Mixin):
     def get_engine(self, name):
         return next(iter(self.parts.with_name(name))).engine
 
+    def check_symmetry_counterpart(self):
+        engine, counterpart = (
+            part.engine for part in self.parts.with_name("kerbalActuatorsReverserTest")
+        )
+        self.assertFalse(engine.thrust_reversed)
+        self.assertFalse(counterpart.thrust_reversed)
+        try:
+            engine.toggle_thrust_reversal()
+            self.assertTrue(engine.thrust_reversed)
+            self.assertFalse(counterpart.thrust_reversed)
+        finally:
+            engine.thrust_reversed = False
+
     def set_idle(self, engine):
         data = self.engine_data[engine.part.name]
         self.vessel.control.throttle = 0
@@ -826,11 +839,36 @@ class TestPartsEngineReverserKerbalActuators(EngineTestBase, TestCase):
         engine.thrust_reversed = False
         self.assertFalse(engine.thrust_reversed)
 
+    def test_symmetry_counterpart(self):
+        self.check_symmetry_counterpart()
+
     def test_fixed_propeller(self):
         engine = self.get_engine("kerbalActuatorsFixedTest")
         self.assertFalse(engine.can_reverse_thrust)
         self.assertRaises(RuntimeError, getattr, engine, "thrust_reversed")
         self.assertRaises(RuntimeError, engine.toggle_thrust_reversal)
+
+
+class TestPartsEngineReverserKerbalActuatorsEditor(
+    EditorCraft, EngineTestBase, TestCase
+):
+    mods = ["KerbalActuators"]
+    craft = "PartsEngineReverserKerbalActuators"
+    vessel = None
+
+    def test_thrust_reverser(self):
+        engine = self.get_engine("kerbalActuatorsReverserTest")
+        self.assertTrue(engine.can_reverse_thrust)
+        self.assertFalse(engine.thrust_reversed)
+        try:
+            engine.toggle_thrust_reversal()
+            self.assertTrue(engine.thrust_reversed)
+        finally:
+            engine.thrust_reversed = False
+        self.assertFalse(engine.thrust_reversed)
+
+    def test_symmetry_counterpart(self):
+        self.check_symmetry_counterpart()
 
 
 class TestGimbalOverrideAttitude(TestCase):

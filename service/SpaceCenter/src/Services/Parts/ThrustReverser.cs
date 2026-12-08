@@ -103,14 +103,14 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Whether a WBIPropSpinner module can reverse thrust and exposes everything the
         /// adapter drives. The module is present on propellers that cannot necessarily
         /// reverse, so its capability flag is checked along with the state field and the
-        /// event used to toggle it.
+        /// method used to toggle it.
         /// </summary>
         static bool PropSpinnerCanReverse (global::PartModule module)
         {
             var canReverseThrust = BoolField (module, "canReverseThrust");
             return BoolField (module, "reverseThrust") != null &&
                 canReverseThrust != null && canReverseThrust (module) &&
-                module.Events ["ToggleThrustTransform"] != null;
+                PropSpinnerThrustReverser.ToggleThrust (module) != null;
         }
 
         // Keyed by module type and field name, as the modules come from other mods
@@ -210,11 +210,29 @@ namespace KRPC.SpaceCenter.Services.Parts
         ModuleRef reference;
         readonly Func<global::PartModule, bool> reverseThrust;
 
+        readonly Action<global::PartModule> toggleThrust;
+
         internal PropSpinnerThrustReverser (Part part, global::PartModule module)
         {
             this.part = part;
             reference = ModuleRef.ForModule (module);
             reverseThrust = ThrustReverser.BoolField (module, "reverseThrust");
+            toggleThrust = ToggleThrust (module);
+        }
+
+        static readonly Dictionary<Type, Action<global::PartModule>> toggleThrustMethods =
+            new Dictionary<Type, Action<global::PartModule>> ();
+
+        /// <summary>
+        /// The module's ToggleThrust method, or <c>null</c> if it has none. It reverses this
+        /// module only, where the ToggleThrustTransform event also reverses the symmetry
+        /// counterparts.
+        /// </summary>
+        internal static Action<global::PartModule> ToggleThrust (global::PartModule module)
+        {
+            return toggleThrustMethods.GetOrAdd (
+                module.GetType (),
+                type => Accessor.Method<Action<global::PartModule>> (type, "ToggleThrust"));
         }
 
         global::PartModule InternalModule {
@@ -228,9 +246,16 @@ namespace KRPC.SpaceCenter.Services.Parts
             set { if (value != Reversed) Toggle (); }
         }
 
+        // Reverse every spinner on the part, as the ToggleThrustTransform event does
         public void Toggle ()
         {
-            InternalModule.Events ["ToggleThrustTransform"].Invoke ();
+            var spinner = InternalModule;
+            var type = spinner.GetType ();
+            var reversed = !reverseThrust (spinner);
+            foreach (var module in part.InternalPart.Modules) {
+                if (module.GetType () == type && reverseThrust (module) != reversed)
+                    toggleThrust (module);
+            }
         }
     }
 }
