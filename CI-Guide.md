@@ -140,6 +140,9 @@ to each job that did not pass. The first run that passes closes the issue. GitHu
 assignee each time. GitHub's own email for a failed scheduled run goes to the last person to
 change the schedule, which is the merge queue's bot.
 
+GitHub cancels a macOS job it finds no runner for, after up to half an hour, and the run fails.
+A run whose only failures are such jobs posts nothing, and the next day's run repeats them.
+
 ### Linux
 
 The Linux Bazel jobs run in the `ghcr.io/krpc/buildenv` image (`tools/buildenv/`), pinned by

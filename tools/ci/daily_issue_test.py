@@ -1,5 +1,6 @@
 import json
 import unittest
+import zlib
 
 from daily_issue import MARKER, failed_jobs, main, report
 
@@ -28,6 +29,12 @@ class FakeApi:
             return json.dumps({"number": 7})
         if path.endswith("/jobs"):
             return "\n".join(json.dumps(job) for job in self.jobs)
+        if path.endswith("/annotations"):
+            job_id = int(path.split("/")[-2])
+            [found] = [job for job in self.jobs if job["id"] == job_id]
+            return "\n".join(
+                json.dumps({"message": m}) for m in found.get("annotations", [])
+            )
         return "\n".join(json.dumps(issue) for issue in self.issues)
 
 
@@ -35,12 +42,27 @@ def issue(number: int, body: str, login: str = "github-actions[bot]") -> dict:
     return {"number": number, "body": body, "login": login}
 
 
-def job(name: str, conclusion: str) -> dict:
+def job(name: str, conclusion: str, runner: str = "runner", annotations=()) -> dict:
     return {
+        "id": zlib.crc32(name.encode()),
         "name": name,
         "conclusion": conclusion,
         "html_url": "https://job/" + name.replace(" / ", "/"),
+        "runner_name": runner,
+        "annotations": list(annotations),
     }
+
+
+def no_runner(name: str) -> dict:
+    return job(
+        name,
+        "cancelled",
+        runner="",
+        annotations=[
+            "The job was not acquired by Runner of type hosted even after "
+            "multiple attempts"
+        ],
+    )
 
 
 JOBS = [
@@ -60,6 +82,28 @@ class FailedJobsTest(unittest.TestCase):
             [
                 ("windows-test-tools", "failure"),
                 ("windows-test-client-python", "cancelled"),
+            ],
+        )
+
+    def test_marks_a_job_cancelled_for_want_of_a_runner(self):
+        jobs = failed_jobs(
+            REPO,
+            "1",
+            FakeApi(
+                [],
+                [
+                    no_runner("ci / macos-test-core"),
+                    job("ci / macos-test-tools", "cancelled", runner=""),
+                    job("ci / linux-test-core", "cancelled"),
+                ],
+            ),
+        )
+        self.assertEqual(
+            [(j.name, j.no_runner) for j in jobs],
+            [
+                ("macos-test-core", True),
+                ("macos-test-tools", False),
+                ("linux-test-core", False),
             ],
         )
 
@@ -90,6 +134,26 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(path, "repos/krpc/krpc/issues/5/comments")
         self.assertIn("actions/runs/2", fields["body"])
         self.assertIn("windows-test-tools", fields["body"])
+
+    def test_jobs_without_runners_alone_post_nothing(self):
+        api = FakeApi(
+            [issue(5, MARKER + "\nfailed")],
+            [
+                no_runner("ci / macos-test-core"),
+                job("ci / all-checks-passed", "failure"),
+            ],
+        )
+        self.assertEqual(
+            report(REPO, "2", SHA, "failure", api),
+            "failed for want of runners only, posted nothing",
+        )
+        self.assertEqual((api.posts, api.patches), ([], []))
+
+    def test_a_failure_lists_the_jobs_without_runners(self):
+        api = FakeApi([], [*JOBS, no_runner("ci / macos-test-core")])
+        self.assertEqual(report(REPO, "1", SHA, "failure", api), "failed, opened #7")
+        [(_, fields)] = api.posts
+        self.assertIn("macos-test-core) (no runner)", fields["body"])
 
     def test_an_issue_by_a_person_is_not_the_tracking_issue(self):
         api = FakeApi([issue(5, MARKER + "\nfailed", login="someone")], JOBS)
