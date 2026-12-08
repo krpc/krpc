@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.SpaceCenter;
 using KRPC.SpaceCenter.Services.Parts;
@@ -60,7 +61,7 @@ namespace KRPC.RemoteTech
         /// <summary>
         /// Whether the antenna has a connection.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool HasConnection {
             get { return API.AntennaHasConnection (InternalPart); }
         }
@@ -130,7 +131,7 @@ namespace KRPC.RemoteTech
         /// <summary>
         /// The vessel the antenna is targetting.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public SpaceCenter.Services.Vessel TargetVessel {
             get {
                 if (Target != Target.Vessel)

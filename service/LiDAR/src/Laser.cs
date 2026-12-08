@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Collections.Generic;
 using KRPC.Mods;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using UnityEngine;
@@ -91,7 +92,7 @@ namespace KRPC.LiDAR
         /// Get the point cloud from the LiDAR.
         /// Returns an empty list on failure.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty(GameScene = GameScene.Flight)]
         public IList<double> Cloud
         {
             get {

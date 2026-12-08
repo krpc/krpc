@@ -117,5 +117,28 @@ class TestDockingCameraNotInstalled(TestCase):
             conn.docking_camera.camera(vessel.parts.root)
 
 
+class TestDockingCameraEditor(TestCase):
+    mods = ["DockingCamera"]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.new_save()
+        cls.enter_editor("VAB", craft="DockingCamera")
+        conn = cls.connect()
+        cls.dc = conn.docking_camera
+        cls.parts = conn.space_center.editor.vessel.parts
+        cls.unsupported = conn.krpc.UnsupportedSceneException
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.leave_editor()
+
+    def test_image_needs_flight(self):
+        for part_name, _ in CAMERAS:
+            with self.subTest(part=part_name):
+                camera = self.dc.camera(self.parts.with_name(part_name)[0])
+                self.assertRaises(self.unsupported, camera.image)
+
+
 if __name__ == "__main__":
     unittest.main()

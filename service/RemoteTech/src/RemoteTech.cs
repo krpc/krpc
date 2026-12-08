@@ -15,6 +15,9 @@ namespace KRPC.RemoteTech
     [KRPCRequiresMod (typeof (API))]
     public static class RemoteTech
     {
+        // The scenes RemoteTech's core runs in
+        internal const GameScene CoreScenes = GameScene.Flight | GameScene.SpaceCenter | GameScene.TrackingStation;
+
         /// <summary>
         /// Whether RemoteTech is installed.
         /// </summary>
@@ -26,7 +29,7 @@ namespace KRPC.RemoteTech
         /// <summary>
         /// Get a communications object, representing the communication capability of a particular vessel.
         /// </summary>
-        [KRPCProcedure]
+        [KRPCProcedure (GameScene = CoreScenes)]
         public static Comms Comms (SpaceCenter.Services.Vessel vessel)
         {
             return new Comms (vessel);
