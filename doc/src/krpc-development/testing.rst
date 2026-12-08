@@ -211,6 +211,10 @@ craft on the launch pad.
 language, or ``*`` for every language, and the example, with the reason as a comment.
 ``//doc:test`` checks that every example is declared or listed, so a new example needs an entry.
 
+An example in two or more client languages must be in every client language.
+``doc/test/missing.txt`` lists the examples some languages lack, in the same form. Its key can
+hold ``*`` wildcards, which also match across folders.
+
 The parts that do not depend on the game are in ``tools/doc_examples/``: running an example in
 each language, the test classes, the coverage check and the per-example Bazel macros. The kRPC
 for KSA examples use them too, with their own manifest and setups.

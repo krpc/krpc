@@ -1,0 +1,3 @@
+# The examples some client languages lack, one per line, as "<language> <key>  # reason". An
+# example in two or more client languages must be in each of them, or be listed here. The
+# language is * for every language that lacks the example, and the key can hold * wildcards.
