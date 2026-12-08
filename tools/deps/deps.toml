@@ -222,7 +222,10 @@ at = ['MODULE.bazel: go_sdk.download(version = "{version}")']
 name = "go-floor"
 version = "1.26.0"
 hold = "the oldest supported Go"
-at = ["client/go/go.mod: go {version}"]
+at = [
+  "client/go/go.mod: go {version}",
+  "doc/src/go.rst: needs Go {major_minor} or later",
+]
 
 [[dep]]
 name = "protobuf-go"
@@ -877,6 +880,13 @@ version = "0.8.0"
 source = "pypi:sphinx-design"
 regen = ["pip"]
 at = ["tools/build/python/requirements.in: sphinx-design=={version}"]
+
+[[dep]]
+name = "sphinx-go"
+version = "0.1.0"
+source = "pypi:sphinx-go"
+regen = ["pip"]
+at = ["tools/build/python/requirements.in: sphinx-go=={version}"]
 
 [[dep]]
 name = "sphinx-java"

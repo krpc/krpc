@@ -1,29 +1,38 @@
 // Command gofmt formats Go source as gofmt does. With two arguments, it formats the file
 // named by the first into the second, for the generated code. With -check, it reports each
-// file given that gofmt would change, and fails if there is one.
+// file given that gofmt would change, and fails if there is one. -max-width=N also reports
+// each line wider than N columns, with a tab 4 columns wide, as the documentation renders it.
 package main
 
 import (
 	"bytes"
+	"flag"
 	"fmt"
 	"go/format"
 	"os"
+	"strings"
 )
 
+// The width of a tab in the documentation's code blocks
+const tabWidth = 4
+
 func main() {
-	if len(os.Args) > 1 && os.Args[1] == "-check" {
-		os.Exit(check(os.Args[2:]))
+	checkOnly := flag.Bool("check", false, "report the files gofmt would change")
+	maxWidth := flag.Int("max-width", 0, "with -check, the widest line allowed, or 0 for any")
+	flag.Parse()
+	if *checkOnly {
+		os.Exit(check(flag.Args(), *maxWidth))
 	}
-	if len(os.Args) != 3 {
-		fmt.Fprintln(os.Stderr, "usage: gofmt <input> <output> | gofmt -check <file>...")
+	if flag.NArg() != 2 {
+		fmt.Fprintln(os.Stderr, "usage: gofmt <input> <output> | gofmt -check [-max-width=N] <file>...")
 		os.Exit(2)
 	}
-	_, out, err := formatFile(os.Args[1])
+	_, out, err := formatFile(flag.Arg(0))
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	if err := os.WriteFile(os.Args[2], out, 0o644); err != nil {
+	if err := os.WriteFile(flag.Arg(1), out, 0o644); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
@@ -42,18 +51,43 @@ func formatFile(path string) ([]byte, []byte, error) {
 	return src, out, nil
 }
 
-// Reports the files whose source is not formatted, and returns the exit code
-func check(paths []string) int {
+// Reports the files whose source is not formatted, and the lines wider than maxWidth when it
+// is not zero, and returns the exit code
+func check(paths []string, maxWidth int) int {
 	code := 0
 	for _, path := range paths {
 		src, out, err := formatFile(path)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			code = 1
-		} else if !bytes.Equal(src, out) {
+			continue
+		}
+		if !bytes.Equal(src, out) {
 			fmt.Fprintf(os.Stderr, "%s is not formatted. Run gofmt -w on it.\n", path)
 			code = 1
 		}
+		if maxWidth == 0 {
+			continue
+		}
+		for i, line := range strings.Split(string(src), "\n") {
+			if width := renderedWidth(line); width > maxWidth {
+				fmt.Fprintf(os.Stderr, "%s:%d is %d columns wide, over the limit of %d\n", path, i+1, width, maxWidth)
+				code = 1
+			}
+		}
 	}
 	return code
+}
+
+// The width of a line, with each tab reaching the next tab stop
+func renderedWidth(line string) int {
+	width := 0
+	for _, r := range line {
+		if r == '\t' {
+			width += tabWidth - width%tabWidth
+		} else {
+			width++
+		}
+	}
+	return width
 }

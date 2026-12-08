@@ -40,6 +40,9 @@ Example
 The following example prints the name of the active vessel:
 
 .. literalinclude:: /scripts/api/space-center/SpaceCenterExample.{{ domain.codeext }}
+{% if domain.name == 'go' %}
+   :end-before: // The value of a call, exiting on an error
+{% endif %}
 {% endif %}
 
 Mods

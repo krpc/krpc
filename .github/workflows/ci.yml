@@ -55,7 +55,8 @@ jobs:
           - name: build-docs-examples
             build: >-
               //doc:compile-scripts-cnano //doc:compile-scripts-csharp
-              //doc:compile-scripts-docgen //doc:compile-scripts-java
+              //doc:compile-scripts-docgen //doc:compile-scripts-go
+              //doc:compile-scripts-java
             cpp-cache: restore
           - name: test-docs-clangtidy-cnano
             test: //doc:clangtidy-cnano

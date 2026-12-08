@@ -1,0 +1,202 @@
+Go Client Design
+================
+
+The internal design of the Go client. This page builds on the :doc:`shared client design
+</client-design>` and the :doc:`client specification </client-spec>`. Usage is in the :doc:`Go
+guide </go>`. Paths are relative to ``client/go/``.
+
+Packages and Generated Stubs
+----------------------------
+
+The client is the module ``github.com/krpc/krpc-go``. Its root package ``krpc`` is the runtime, with
+the stubs of the ``KRPC`` service. Each other service is a package of its own, named in lower case.
+The ``StdLib`` service is ``stdlib``, and each KSP service is under ``ksp/``, such as
+``ksp/spacecenter``. The protobuf messages are in ``internal/schema``, outside the API, so a
+protobuf release changes no API of the client. A call is a ``Call`` or a ``CallTemplate``, the
+types a ``Procedure`` parameter takes.
+
+* **The module lives in a repository of its own.** A Go module is a repository path and a tag, and
+  ``go get`` runs no generator. The release copies the runtime and the generated code to
+  ``krpc/krpc-go``. This repository commits no generated code, and builds the packages with Bazel.
+* **The KRPC service's stubs share the runtime's package.** ``krpc.New(conn)`` reads as the other
+  services do, and the doc comments of ``New`` and ``Service`` name the ``KRPC`` service. The
+  runtime's own names keep clear of the service's, which is why the base of the client's errors
+  is ``RemoteError`` and not ``Error``, the name of a ``KRPC`` exception.
+* **A type named** ``Service`` **or** ``New`` **takes a trailing underscore**, as in
+  ``Service_``. The package declares both names for the service itself. The names built from a type, such as
+  ``BindService``, keep the server's name.
+* **A class member named** ``Object``, ``ID`` **or** ``Connection`` **takes a trailing underscore**, as
+  in ``ID_``. Each class promotes those names from the ``krpc.Object`` it embeds.
+* **Generation fails on a name the package cannot declare.** These are two declarations of
+  one name, a class member named as the base class the class embeds, and a structure field named
+  ``Equal`` or ``Compare``. An escape would break the doc links, which name the server's names. The services
+  kRPC ships have none.
+* **The shipped stubs are formatted as gofmt formats them.** The Bazel ``clientgen`` rule runs
+  its Go output through gofmt, as a template cannot align fields as gofmt does.
+
+Calls
+-----
+
+Every generated method takes a ``context.Context`` first and returns an ``error`` last:
+
+.. code-block:: go
+
+   vessel, err := spacecenter.New(conn).ActiveVessel(ctx)
+
+* **The context bounds the wait.** A canceled or expired context returns its error at once. The
+  client abandons the request's id, and discards the response when it arrives. The server still
+  runs the call.
+* **The context of** ``Connect`` **bounds the dial and the handshake only.** The connection
+  outlives it. The handshake ends at the earlier of the context's deadline and
+  ``HandshakeTimeout``, as ``net.Dialer`` treats its ``Timeout``, so a program that passes
+  ``context.Background()`` still has a limit.
+* **A connection is safe for concurrent use.** One goroutine reads the socket and hands each
+  response to the call waiting for its id, so calls from several goroutines are in flight at once.
+
+A connection has no timeout of its own, and no ``NameContext(ctx)`` twin of each method. A timeout
+on the connection would sit in a struct, which Go guidance advises against, and twins would double
+the generated API.
+
+Optional Arguments
+------------------
+
+A parameter with a default is passed as a typed functional option. The required parameters stay
+positional:
+
+.. code-block:: go
+
+   flight, err := vessel.Flight(ctx, spacecenter.WithReferenceFrame(rf))
+
+* **One option per parameter name in a service.** ``WithReferenceFrame`` serves every procedure with
+  that parameter. A name used with two types in one service takes the procedure's name too.
+* **Each procedure has its own option interface**, such as ``VesselFlightOption``, implemented by
+  the options it takes. An option the procedure does not take fails to compile.
+* **An option left out leaves the argument out of the call**, and the server fills in the default.
+  The stubs hold no default values, so a default changed on the server needs no new stubs.
+* **Adding a parameter with a default breaks no program**, as an options struct or a positional
+  parameter would, unless it gives an option's name a second type in the service.
+* **An option type named as an option interface takes an underscore.** The option of a parameter
+  ``divisor`` is ``Divisor_Option`` in a service with a procedure ``Divisor`` that has options.
+* **The doc comments list the options.** A method's comment lists its options with their
+  defaults, an option interface's comment its options, and a ``With`` function's comment the
+  procedures that take it. The Go package site, ``pkg.go.dev``, cannot list the
+  implementations of an interface.
+
+Values
+------
+
+* **An object** is a struct embedding ``krpc.Object``, through its base classes, which holds the
+  connection that returned it and the object's id. The zero value is null. Objects compare with
+  ``==`` and work as map keys. ``krpc.Object`` promotes ``IsNull``, ``String``, ``Equal`` and
+  ``Compare`` to every class, so ``clientgen`` fails on an instance method or property of one of
+  these names, which would hide it.
+* **Equal compares ids, as the specification's equality does.** ``==`` also compares the
+  connection, which no struct can leave out, and an object needs its connection for its calls.
+  ``time.Time`` has an ``Equal`` for the same reason. ``Compare`` orders by id, so it agrees with
+  ``Equal``, and is the ordering, as Go has no operators to overload.
+* **A nullable value** is a pointer, apart from an object, whose zero value is null. A program
+  writes an argument with ``new``, as in ``new(int32(5))``, so the runtime has no pointer helper.
+* **A null object where the parameter, element or field cannot hold one** is a
+  ``*krpc.UsageError``, before the request is sent. No other Go type can hold null there.
+* **A nil slice or map** encodes as an empty collection, as Go code treats one.
+* **An enumeration** is a named ``int32`` with a constant per value, such as
+  ``spacecenter.VesselSituationOrbiting``. A flags enumeration combines with ``|``, ``&`` and
+  ``&^``. Its generated ``String`` gives the value's name, or ``VesselSituation(42)`` for a value
+  the package does not declare, as the ``stringer`` tool prints it.
+* **A structure** is a Go struct with a generated ``Equal``, as ``time.Time`` has. A structure
+  with a slice or map field has no ``==``. ``Equal`` compares an object field with the object's
+  ``Equal``. A structure whose fields each have an order also has a generated ``Compare``. A set,
+  a dictionary and a structure of another service have no order, and null orders first.
+* **A tuple whose values share one type** is an array, such as ``[3]float64`` for a vector. An
+  array indexes, compares with ``==`` and converts to a vector library's type. **A tuple of
+  mixed types** is a ``krpc.Tuple2`` to ``krpc.Tuple6``, with fields ``V0`` onward.
+* **The type mapping is written once**, in ``tools/krpctools/krpctools/lang/go.py``, which
+  ``clientgen`` and ``docgen`` share, so the reference names the types the stubs have.
+* **A codec** is built for each type from the runtime's codecs, such as
+  ``krpc.List(krpc.Nullable(krpc.Sint32))``. Each class, enumeration and structure has an
+  exported codec, such as ``spacecenter.VesselCodec``, which the packages of other services
+  use. A package keeps the codecs of the composite types it uses in package variables.
+
+Class Hierarchies
+-----------------
+
+A class embeds its base class, and a class with no base embeds ``krpc.Object``:
+
+.. code-block:: go
+
+   type SolarPanel struct {
+   	DeployablePart
+   }
+
+* **The base promotes the members a class inherits.** The stubs leave them out of the class, so
+  ``panel.Deployed(ctx)`` calls ``DeployablePart_get_Deployed``.
+* **A program passes the embedded field where the base class is expected**, as in
+  ``panel.DeployablePart``. Go has no conversion between two struct types, and an interface per
+  class would double the generated API.
+* **A class's codec reaches the object through the field of each base**, as in
+  ``x.DeployablePart.Object``. The fields name the path, as a class can embed a base named
+  ``Object``, such as the ``UI`` service's ``Object``.
+* **An object keeps its own class**, as a value of its declared class cannot change its type.
+  ``krpc.Object`` holds the class, and ``krpc.As`` converts the object to that class or a base
+  of it, reporting whether it could, as a type assertion does. ``==`` compares the class too.
+  The server gives an id one class, so two objects with one id are equal, unless the program
+  lacks the package of their own class.
+* **Each class's codec registers the class**, by its ids and by its Go type, as the package
+  initializes. The codec of a derived class takes the codec of its base, so Go initializes the
+  base first. ``krpc.ClassOf`` names the class, which the testee reports.
+
+Errors
+------
+
+Every error of the client's own implements ``krpc.RemoteError``, which has an unexported method so
+no other type implements it. A program matches an error with ``errors.As``.
+
+* A server error is a ``*krpc.ServerError``. Each exception a service lists has a type in the
+  service's package, wrapping the server error. The package registers its types with the runtime
+  as it initializes.
+* **An exception type's name ends in** ``Error``, as Go's error types do. A trailing
+  ``Exception`` becomes ``Error``, as in ``*krpc.ArgumentOutOfRangeError``, and another name gains
+  it.
+* Go has no native error type for the .NET exceptions the server maps, so each raises the ``KRPC``
+  service's type, such as ``*krpc.ArgumentError``.
+* A context that ends returns the context's own error, as ``net/http`` and ``database/sql`` do.
+* A use of a connection after its ``Close`` returns a ``*krpc.ConnectionError`` with no cause,
+  whose ``Is`` method matches ``krpc.ErrClosed``, as ``net.ErrClosed`` is matched. A lost
+  connection's error wraps the I/O error. A second ``Close`` returns nil.
+* Go has no argument error of its own, so the client has ``*krpc.UsageError``, for a misuse it
+  rejects before a call. It does not implement ``RemoteError``.
+
+Connections
+-----------
+
+* ``Options.HandshakeTimeout`` and ``Options.StallTimeout`` follow Go's network settings: zero is
+  the default, and a negative value is no limit.
+* ``Close`` sends the disconnect, closes the write side, and waits up to a second for the server
+  to close. The calls still waiting fail at once. It skips the disconnect when another write
+  holds the write lock for a second, as one blocked on a full send buffer does.
+* The reading goroutine writes the disconnect for a protocol failure, with the same limit. It
+  reads no further message, so its wait blocks no other read.
+* The local socket path is checked against the size of a socket address before dialing.
+
+API Reference
+-------------
+
+The reference is on this site, like the other clients' references: the client's own types in the
+guide, and the services' from ``docgen``. ``pkg.go.dev`` has the module's doc comments as well.
+
+* **The pages use the Go domain of** `sphinx-go <https://pypi.org/project/sphinx-go>`_. It has
+  only the directives and roles ``docgen`` and the guide write: ``package``, ``type``, ``func``,
+  ``method``, ``const``, ``var`` and ``field``.
+
+Departures From the Specification
+---------------------------------
+
+``conformance/unsupported.txt`` lists what Go cannot express:
+
+* A null for a value type, and a skipped argument with no default. A nil slice or map is the empty
+  value.
+* A hash of a value, and an interrupt of a goroutine.
+* A static method called through an object, as a static method is a package function.
+* Zero, negative and NaN timeouts, which a ``time.Duration`` holds with other meanings or not at
+  all.
+* The deprecation signals, as the compiler does not report a ``Deprecated:`` paragraph.

@@ -22,6 +22,9 @@ The following example saves the image from an onboard camera of the active vesse
 camera must be switched on:
 
 .. literalinclude:: /scripts/api/docking-camera/DockingCameraExample.{{ domain.codeext }}
+{% if domain.name == 'go' %}
+   :end-before: // The value of a call, exiting on an error
+{% endif %}
 {% endif %}
 
 .. include:: /mods.inc

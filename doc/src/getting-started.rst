@@ -123,7 +123,7 @@ Going Further
 * The :doc:`Python guide <python>` covers the client in depth.
 * The :doc:`tutorials <tutorials>` show more of what kRPC can do.
 * Clients are also available for :doc:`C# <csharp>`, :doc:`C++ <cpp>`, :doc:`C <cnano>`,
-  :doc:`Java <java>`, :doc:`Lua <lua>` and :doc:`JavaScript <js>`.
+  :doc:`Java <java>`, :doc:`Lua <lua>`, :doc:`JavaScript <js>` and :doc:`Go <go>`.
 * Other languages can call the server :doc:`over HTTP <http>`, or speak its
   :doc:`protocol <communication-protocols>` directly.
 * Ask for help on the `kRPC Discord server <https://discord.gg/bXuaTrj>`_.

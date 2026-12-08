@@ -31,7 +31,10 @@ from ..lang.go import (
     exception_type_name,
     import_path,
     is_pointer,
+    member_path,
     option_functions,
+    option_interface,
+    option_type_name,
     package_name,
     type_name,
 )
@@ -487,22 +490,21 @@ class GoGenerator(Generator[GoLanguage]):
             return "[%s%s]" % (prefix, exception_type_name(target.type))
         if target.kind in (crefs.CLASS, crefs.ENUMERATION, crefs.STRUCT):
             return "[%s%s]" % (prefix, type_name(target.type))
-        if target.kind == crefs.PROCEDURE:
-            return "[%sService.%s]" % (prefix, target.member)
-        if target.kind == crefs.PROPERTY:
-            setter = "" if target.getter else "Set"
-            return "[%sService.%s%s]" % (prefix, setter, target.member)
-        if target.kind == crefs.CLASS_STATIC_METHOD:
-            return "[%s%s%s]" % (prefix, target.type, target.member)
         if target.kind == crefs.ENUMERATION_VALUE:
             return "[%s%s]" % (prefix, enum_constant(target.type, target.member))
-        if target.kind == crefs.CLASS_PROPERTY and not target.getter:
-            return "[%s%s.Set%s]" % (prefix, type_name(target.type), target.member)
-        return "[%s%s.%s]" % (
-            prefix,
-            type_name(target.type),
-            self.language.class_member_name(target.member),
-        )
+        setter = "" if target.getter else "Set"
+        if target.kind == crefs.PROCEDURE:
+            path = member_path("service", None, target.member)
+        elif target.kind == crefs.PROPERTY:
+            path = member_path("service", None, setter + target.member)
+        elif target.kind == crefs.CLASS_STATIC_METHOD:
+            path = member_path("static", target.type, target.member)
+        elif target.kind == crefs.CLASS_PROPERTY:
+            path = member_path("method", target.type, setter + target.member)
+        else:
+            name = self.language.class_member_name(target.member)
+            path = member_path("method", target.type, name)
+        return "[%s%s]" % (prefix, path)
 
     def _doc(self, info, extra=""):
         """The doc comment of a definition in the context, with its deprecation"""
@@ -783,10 +785,8 @@ class GoGenerator(Generator[GoLanguage]):
             "codec": self.codec(return_type) if return_type else None,
         }
         if options:
-            # Named as the function or method, qualified by its class
-            prefix = (owner or "") + name
-            member["interface"] = prefix + "Option"
-            member["method"] = lower_camel_case(prefix) + "Arg"
+            member["interface"] = option_interface(owner, name)
+            member["method"] = lower_camel_case((owner or "") + name) + "Arg"
         return member
 
     @staticmethod
@@ -805,15 +805,6 @@ class GoGenerator(Generator[GoLanguage]):
                     (member["owner"], member["name"], option["name"])
                 ]
 
-    @staticmethod
-    def _member_ref(m):
-        """The doc link of a member"""
-        if m["kind"] == "static":
-            return "[%s%s]" % (m["owner"], m["name"])
-        if m["owner"]:
-            return "[%s.%s]" % (type_name(m["owner"]), m["name"])
-        return "[Service.%s]" % m["name"]
-
     def _options(self, members):
         """The option types, one per option function, and the option interface of each
         member. Writes each member's doc."""
@@ -828,20 +819,19 @@ class GoGenerator(Generator[GoLanguage]):
                 )
             member["doc"] = _comment(self._doc(member["info"], extra))
             for option in member["options"]:
-                key = option["function"].removeprefix("With")
-                # Escaped where a member's option interface has the name
-                escape = "_" if key + "Option" in interface_names else ""
                 option_type = types.setdefault(
-                    key,
+                    option["function"],
                     {
-                        "type_name": key + escape + "Option",
+                        "type_name": option_type_name(
+                            option["function"], interface_names
+                        ),
                         "function": option["function"],
                         "go_type": option["type"],
                         "implements": [],
                         "members": [],
                     },
                 )
-                option_type["members"].append(self._member_ref(member))
+                option_type["members"].append(_member_ref(member))
                 option_type["implements"].append(
                     {
                         "method": member["method"],
@@ -857,7 +847,7 @@ class GoGenerator(Generator[GoLanguage]):
                     "%s is an optional argument of %s:\n\n%s"
                     % (
                         m["interface"],
-                        self._member_ref(m),
+                        _member_ref(m),
                         _list("[%s]" % o["function"] for o in m["options"]),
                     )
                 ),
@@ -874,6 +864,11 @@ class GoGenerator(Generator[GoLanguage]):
             "option_types": [types[k] for k in sorted(types)],
             "option_interfaces": interfaces,
         }
+
+
+def _member_ref(member):
+    """The doc link of a member"""
+    return "[%s]" % member_path(member["kind"], member["owner"], member["name"])
 
 
 def _list(items):

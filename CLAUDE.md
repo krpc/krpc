@@ -341,10 +341,10 @@ way writing here goes wrong.
  * **Code in the docs is at most 76 columns wide**, the width of a rendered code block. This
    covers the examples and every `.. code-block::`, except a transcript that must match real
    output. `//doc:lint` checks the formatting of the C, C++, Python and JavaScript examples at
-   that width, and the line length of the Lua ones. It applies no fixes: run clang-format,
-   `ruff format` or `biome check --write` with the config in `doc/src/scripts/`. The C# and Java
-   examples are wrapped by hand. A wrapped line can break a `:start-at:`/`:end-at:` anchor that
-   quotes it.
+   that width, and the line length of the Lua and Go ones, a Go tab counting 4 columns. It
+   applies no fixes: run clang-format, `ruff format` or `biome check --write` with the config in
+   `doc/src/scripts/`. The C#, Java and Go examples are wrapped by hand. A wrapped line can break
+   a `:start-at:`/`:end-at:` anchor that quotes it.
  * **Address the reader**: "you" in the client guides, "we" when walking through a script. Do not
    write about an abstract "a client" or "a program".
  * Reuse the stock forms already in the docs.

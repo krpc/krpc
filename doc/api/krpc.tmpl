@@ -32,4 +32,7 @@ Example
 The following example prints the version of the server:
 
 .. literalinclude:: /scripts/api/krpc/KRPCExample.{{ domain.codeext }}
+{% if domain.name == 'go' %}
+   :end-before: // The value of a call, exiting on an error
+{% endif %}
 {% endif %}

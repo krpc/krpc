@@ -69,6 +69,28 @@ def option_functions(parameters):
     return names
 
 
+def member_path(kind, owner, name):
+    """The name of a member of a service as its package declares it: a method of Service, a
+    method of a class, or for a static method, a function named by its class"""
+    if kind == "static":
+        return owner + name
+    if owner:
+        return type_name(owner) + "." + name
+    return "Service." + name
+
+
+def option_interface(owner, name):
+    """The interface of the options of a function or method"""
+    return (owner or "") + name + "Option"
+
+
+def option_type_name(function, interfaces):
+    """The type of an option function, named by the function without its With. One named as an
+    option interface of the package takes an underscore, as in Foo_Option."""
+    key = function.removeprefix("With")
+    return key + ("_" if key + "Option" in interfaces else "") + "Option"
+
+
 def package_name(service):
     """The name of the Go package of a service"""
     return service.lower()
@@ -124,6 +146,8 @@ class GoLanguage(Language):
     # The methods of krpc.Object a program calls on any object, which no member of a class
     # may hide
     object_methods = {"IsNull", "String", "Equal", "Compare"}
+
+    value_map = {"null": "nil"}
 
     special_values = {
         (Type.DOUBLE, "nan"): "math.NaN()",

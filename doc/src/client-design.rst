@@ -50,6 +50,10 @@ Clients
      - Single, with calls in flight at once
      - Yes
      - Dynamic, with generated declarations
+   * - :doc:`Go <client-design/go>`
+     - Goroutines, with calls in flight at once
+     - No
+     - Pre-generated
 
 Names
 -----
@@ -210,6 +214,7 @@ The case of each name in each client:
      - Python
      - Lua
      - JavaScript
+     - Go
    * - Service
      - UpperCamel
      - UpperCamel, snake header
@@ -218,7 +223,9 @@ The case of each name in each client:
      - snake attribute, lower module
      - snake
      - lowerCamel
+     - UpperCamel ``Service`` type, lower package
    * - Type
+     - UpperCamel
      - UpperCamel
      - UpperCamel
      - UpperCamel
@@ -234,6 +241,7 @@ The case of each name in each client:
      - snake
      - snake
      - lowerCamel
+     - UpperCamel
    * - Property
      - UpperCamel
      - snake, and ``set_`` and snake
@@ -242,6 +250,7 @@ The case of each name in each client:
      - snake
      - snake
      - Accessors
+     - UpperCamel, and ``Set`` and UpperCamel
    * - Enumeration value
      - UpperCamel
      - snake
@@ -250,6 +259,7 @@ The case of each name in each client:
      - snake
      - snake
      - lowerCamel
+     - UpperCamel, after the enumeration's name
    * - Structure field
      - UpperCamel, and lowerCamel constructor parameter
      - snake
@@ -258,6 +268,7 @@ The case of each name in each client:
      - snake
      - snake
      - lowerCamel
+     - UpperCamel
    * - Parameter
      - As written
      - snake
@@ -266,10 +277,12 @@ The case of each name in each client:
      - snake
      - snake
      - lowerCamel
+     - lowerCamel
    * - Exception
      - UpperCamel
      - UpperCamel
      - UPPER, in a macro
+     - UpperCamel
      - UpperCamel
      - UpperCamel
      - UpperCamel
@@ -380,13 +393,16 @@ A static method takes its connection from one place, the one its language gives 
   method runs on the connection of the service the class is reached through.
 * In C#, Java and C++ a class is a type. The connection is the static method's first argument. In
   C-nano, every function takes the connection first.
+* In Go a static method is a function of the service's package, named after its class, such as
+  ``OrbitReferencePlaneDirection``. It takes the connection after the context.
 
 A stream or call of a static method never takes the connection a second time. In C# and Java, a
 stream runs on the connection its ``AddStream`` is called on, and the connection named in the call
 is not used. A ``Call`` in C# and Java holds no connection.
 
-C#, Java and C++ also generate ``Bind`` on each class with static methods. It returns a ``Bound``
-object holding the connection, with each static method minus that parameter. It is the counterpart
+C#, Java, C++ and Go also generate ``Bind`` on each class with static methods, ``Bind<Class>`` in
+Go. It returns a ``Bound`` object, a ``<Class>Bound`` in Go, holding the connection, with each
+static method minus that parameter. It is the counterpart
 of ``conn.krpc.Expression`` in Python, and shortens an expression tree that passes the connection
 at every node. The ``Bound`` methods carry the RPC attribute of the static method, so a C# lambda
 or a Java ``addStream`` takes them as it takes a service's methods. A C++ ``Bound`` is a shorthand
@@ -403,9 +419,10 @@ another service. Each class also has a procedure for every instance member it in
 ``Circle_get_Name`` for the ``Name`` property ``Circle`` inherits from ``Shape``. An extension
 member of a base, added from outside the base's service, has a procedure of the base alone.
 
-* Python, C#, C++, Java, Lua and JavaScript derive each class from its base. A class leaves out
-  the members its bases declare, so an inherited member calls the procedure of the class that
-  declares it. A member matches by name, as a service cannot override or hide a member of a base.
+* Python, C#, C++, Java, Lua and JavaScript derive each class from its base, and in Go a class
+  embeds its base. A class leaves out the members its bases declare, so an inherited member calls
+  the procedure of the class that declares it. A member matches by name, as a service cannot
+  override or hide a member of a base.
 * C-nano has no classes, so it keeps a function for every procedure. A function of a base class
   takes an object of a derived class, as an object is its id. The HTTP gateway does the same with
   its paths. Their API pages list every function or path, and mark each one a class has for an
@@ -416,13 +433,14 @@ member of a base, added from outside the base's service, has a procedure of the 
 * A static method belongs to the class that declares it, and calls that class's procedure. Its
   name differs from those of the static methods of the bases, which the scanner checks.
 * A member a deprecated class inherits warns as a member of that class. Python, Lua and
-  JavaScript wrap it in the derived class. In C#, C++ and Java the member is the base's, so only
-  a use of the class's name warns. C-nano warns from the function the class has for it.
+  JavaScript wrap it in the derived class. In C#, C++, Java and Go the member is the base's, so
+  only a use of the class's name warns. C-nano warns from the function the class has for it.
 * An object returned as its base class equals the object returned as its own class.
 * An object returned as its base class is an object of its own class, as
   :ref:`communication-protocol-proxy-objects` describes. A client finds the class by its ids: Python,
   Lua and JavaScript in the service definitions, C# in the attributes of its generated classes,
-  Java through a ``ServiceLoader`` index, and C++ in a registry its generated headers fill.
+  Java through a ``ServiceLoader`` index, C++ in a registry its generated headers fill, and Go in
+  a registry its generated packages fill.
   C-nano has no classes, and reads the ids without using them. A class that does not derive from
   the declared class is an error, as it shows a fault in the server or the client.
 * A client skips a field of the ``Object`` message it does not know, so a later server can add
@@ -430,8 +448,9 @@ member of a base, added from outside the base's service, has a procedure of the 
 * A server side function in Python, C# or JavaScript casts a captured object to the class the
   client holds it as. The server types a ``ConstantObject`` by the object's own class, which can
   differ. A test of an unrelated class is then false, as it is on the client.
-* A C++ object is a value of its declared class, and keeps the ids of its own class.
-  ``krpc::is_a`` tests them, and ``krpc::cast`` converts the object to a derived class.
+* A C++ or Go object is a value of its declared class, and keeps its own class.
+  ``krpc::is_a`` tests it, and ``krpc::cast`` converts the object to a derived class, as Go's
+  ``krpc.As`` does.
 * ``Bound`` holds the static methods of its class. In C# and C++ it hides the base's ``Bound``, as
   a static method belongs to the class that declares it. In Java it extends the ``Bound`` of the
   nearest base that has one, as the :doc:`Java page <client-design/java>` describes.
@@ -465,7 +484,8 @@ raise each. The clients name them alike:
 
 C++ uses these names in ``krpc::``. C# and Java end each with ``Exception`` in place of ``Error``,
 as their conventions do. Lua has no ``StreamError``, as it has no streams. C-nano returns a code
-per kind.
+per kind. In Go, ``RemoteError`` is an interface the other errors implement, and a program matches
+each with ``errors.As``.
 
 * **The base follows the generated bases.** ``RemoteError`` is named as ``RemoteObject`` and
   ``RemoteService`` are. A program catches every error of the client's own with it.
@@ -519,6 +539,9 @@ Each client signals the use of a deprecated member with the language's own mecha
      - A ``DeprecationWarning`` in Node.js, or a console warning, once per member on a connection,
        and ``@deprecated`` for editors
      -
+   * - Go
+     - A ``Deprecated:`` paragraph in the doc comment, which ``gopls`` and ``staticcheck`` report
+     - A member a deprecated class inherits, which only the class's name signals
 
 A stream, and the call a server side function makes, use a procedure too. Python, Lua and
 JavaScript warn when the client builds the call or its call template. In C++ and C-nano, the
@@ -557,6 +580,9 @@ C-nano treat any other message as a protocol error, including a ``stream_update`
 JavaScript also runs on one thread, but the socket's ``message`` event reads each message, so
 several calls can wait at once and stream updates arrive between calls. The :doc:`JavaScript page
 <client-design/js>` covers it.
+
+Go reads each message on a goroutine of its own, so calls from several goroutines wait at once.
+The :doc:`Go page <client-design/go>` covers it.
 
 Threaded Clients
 ----------------
@@ -743,3 +769,4 @@ dispatcher thread, from a callback:
    client-design/java
    client-design/lua
    client-design/js
+   client-design/go

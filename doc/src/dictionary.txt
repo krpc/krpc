@@ -122,6 +122,9 @@ gimbal
 gimbaled
 gimballed
 gimballing
+gofmt
+goroutine
+goroutines
 greek
 hostname
 inkscape
@@ -260,6 +263,7 @@ unchecks
 undocked
 undocking
 undocks
+unexported
 unix
 unowned
 unpaused

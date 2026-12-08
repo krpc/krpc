@@ -4,6 +4,7 @@ on its own, and the runner of the JavaScript examples."""
 load("@aspect_rules_js//js:defs.bzl", "js_binary")
 load("@rules_cc//cc:defs.bzl", "cc_binary")
 load("@rules_dotnet//dotnet:defs.bzl", "csharp_binary", "csharp_library")
+load("@rules_go//go:def.bzl", "go_binary")
 load("@rules_java//java:java_binary.bzl", "java_binary")
 load("//tools/build:lua.bzl", "lua_binary")
 
@@ -58,6 +59,19 @@ def cc_binary_multiple(name, srcs, deps, copts = [], target_compatible_with = No
         testonly = testonly,
     )
     return [":" + subname for subname in names]
+
+# buildifier: disable=function-docstring
+def go_binary_multiple(name, srcs, deps):
+    names = []
+    for src in srcs:
+        subname = name + "/" + src
+        names.append(subname)
+        go_binary(
+            name = subname,
+            srcs = [src],
+            deps = deps,
+        )
+    native.filegroup(name = name, srcs = names)
 
 # buildifier: disable=function-docstring
 def java_binary_multiple(name, srcs, deps, copts):

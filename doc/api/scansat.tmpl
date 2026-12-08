@@ -22,6 +22,9 @@ The following example switches on the scanners of the active vessel, then prints
 coverage of the body it orbits and the height of the terrain below it:
 
 .. literalinclude:: /scripts/api/scansat/ScanSatExample.{{ domain.codeext }}
+{% if domain.name == 'go' %}
+   :end-before: // The value of a call, exiting on an error
+{% endif %}
 {% endif %}
 
 .. include:: /mods.inc

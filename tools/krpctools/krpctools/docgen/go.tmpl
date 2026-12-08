@@ -1,0 +1,209 @@
+{% macro service(x) %}{{ mark_documented(x) }}
+.. go:package:: {{ domain.package_name(x.name) }}
+
+.. go:type:: Service
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+   Made with ``New(conn)``{% if not domain.runtime_service() %} in package ``{{ domain.package_name(x.name) }}``{% endif %}.
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+
+{% endif %}
+{% for member in x.members.values() %}
+{% if member.member_type == 'procedure' %}
+{{ procedure(member, x.name) | indent }}
+{% elif member.member_type == 'property' %}
+{{ property(member) | indent }}
+{% endif %}
+
+{% endfor %}
+{% for option in domain.service_options() %}
+.. go:func:: {{ option.signature }}
+
+   Passes an optional argument, in place of its default, to {{ option.members | join(', ') }}.
+
+{% endfor %}
+{% endmacro %}
+
+{% macro class(x) %}{{ mark_documented(x) }}
+.. go:type:: {{ domain.type_name(x.name) }}
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+
+{% endif %}
+{% include "class-hierarchy.tmpl" %}
+{% for member in x.own_members.values() %}
+{% if member.member_type == 'class_method' %}
+{{ class_method(member) | indent }}
+{% elif member.member_type == 'class_property' %}
+{{ property(member) | indent }}
+{% endif %}
+
+{% endfor %}
+{% for member in x.own_members.values() %}
+{% if member.member_type == 'class_static_method' %}
+{{ class_static_method(member) }}
+
+{% endif %}
+{% endfor %}
+{% endmacro %}
+
+{% macro body(x, parameters) %}
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+{% for p in parameters %}
+   :param {{ domain.parameter_name(p.name) }}:{% if hasdoc(p.documentation, './param[@name=\''+p.name+'\']') %} {{ gendoc(p.documentation, './param[@name=\''+p.name+'\']') | singleline }}{% endif %}{{ domain.default_text(x, p) }}
+{% endfor %}
+{% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
+{% endif %}
+{% if x.return_type != None %}
+   :rtype: {{ domain.type_description(x.return_type) }}
+{% endif %}
+   {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+
+{% endif %}
+{% if x.appended != '' %}{{ x.appended | indent }}
+{% endif %}
+{% endmacro %}
+
+{% macro procedure(x, service) %}{{ mark_documented(x) }}
+.. go:method:: {{ domain.signature(x.name, x.parameters, x.return_type) }}
+
+{{ body(x, x.parameters) }}
+{% endmacro %}
+
+{% macro class_method(x) %}{{ mark_documented(x) }}
+.. go:method:: {{ domain.signature(domain.member_name(x), x.parameters[1:], x.return_type, x.class_name) }}
+
+{{ body(x, x.parameters[1:]) }}
+{% endmacro %}
+
+{% macro class_static_method(x) %}{{ mark_documented(x) }}
+.. go:func:: {{ domain.signature(x.class_name + x.name, x.parameters, x.return_type, static=True) }}
+
+{{ body(x, x.parameters) }}
+{% endmacro %}
+
+{% macro property(x) %}{{ mark_documented(x) }}
+.. go:method:: {{ domain.property_signatures(x) | join('\n' + ' ' * 15) }}
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+   :Property: {% if x.getter != None and x.setter != None %}Can be read or written{% elif x.getter != None %}Read-only, cannot be set{% else %}Write-only, cannot be read{% endif +%}
+{% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
+{% endif %}
+   :rtype: {{ domain.type_description(x.type) }}
+   {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+
+{% endif %}
+{% if x.appended != '' %}{{ x.appended | indent }}
+{% endif %}
+{% endmacro %}
+
+{% macro enumeration(x) %}{{ mark_documented(x) }}
+.. go:type:: {{ domain.type_name(x.name) }} int32
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}{% endif %}
+{% if x.flags %}   A flags enumeration, whose values combine with ``|``.
+
+{% endif %}
+{% for value in x.values.values() %}{{ mark_documented(value) }}
+.. go:const:: {{ x.name }}{{ value.name }}
+
+{% if value.deprecated %}{{ deprecated(value) | indent }}
+
+{% endif %}
+{{ gendoc(value.documentation) | indent }}
+
+{% if hasdoc(value.documentation, './remarks') %}{{ remarks(value.documentation) | indent }}{% endif %}
+{% endfor %}
+{% endmacro %}
+
+{% macro struct(x) %}{{ mark_documented(x) }}
+.. go:type:: {{ domain.type_name(x.name) }} struct
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+
+{% endif %}
+{% for field in x.fields.values() %}{{ mark_documented(field) }}
+   .. go:field:: {{ field.name }} {{ domain.type(field.type) }}
+
+{% if field.deprecated %}{{ deprecated(field) | indent(width=6) }}
+
+{% endif %}
+{{ gendoc(field.documentation) | indent(width=6) }}
+{% endfor %}
+{% endmacro %}
+
+{% macro exception(x) %}{{ mark_documented(x) }}
+.. go:type:: {{ domain.exception_type_name(x.name) }} struct
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+{% if domain.raised_as(x) %}   {{ domain.raised_as(x) }}
+
+{% endif %}
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}{% endif %}
+{% endmacro %}
+
+{% macro returns(x) %}
+:returns: {{ gendoc(x, './returns') | singleline }}
+{% endmacro %}
+
+{% macro remarks(x) %}
+.. note::
+
+{{ gendoc(x, './remarks') | indent }}
+{% endmacro %}
+
+{% from "deprecated.tmpl" import deprecated with context %}
+
+{% macro game_scenes(x) %}
+{% if x != None and x != 'All' %}
+:Game Scenes: {{ x }}
+{% endif %}
+{% endmacro %}

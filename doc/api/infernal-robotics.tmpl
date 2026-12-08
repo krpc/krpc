@@ -24,6 +24,9 @@ names and positions of all of the servos in the group, then moves all of the
 servos to the right for 1 second.
 
 .. literalinclude:: /scripts/api/infernal-robotics/InfernalRoboticsExample.{{ domain.codeext }}
+{% if domain.name == 'go' %}
+   :end-before: // The value of a call, exiting on an error
+{% endif %}
 {% endif %}
 
 .. include:: /mods.inc

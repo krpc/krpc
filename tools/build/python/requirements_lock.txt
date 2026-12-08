@@ -1490,6 +1490,7 @@ sphinx==9.1.1 \
     #   sphinx-autobuild
     #   sphinx-csharp
     #   sphinx-design
+    #   sphinx-go
     #   sphinx-java
     #   sphinx-lua-ls
     #   sphinx-tabs
@@ -1506,6 +1507,10 @@ sphinx-csharp==1.0.0 \
 sphinx-design==0.8.0 \
     --hash=sha256:57fa4d96378525122947ab6109c6e490190e3119dc10f3e3adf6b71444bf3bb4 \
     --hash=sha256:861fecb064c3da5ff48031a237692ccb7c2e671f8c4aa84d4b9eef3cb8fd9c91
+    # via -r tools/build/python/requirements.in
+sphinx-go==0.1.0 \
+    --hash=sha256:4469ab085c6df666754d55fa7ea26ebd538930618f71c6051253cb7cf7f9d912 \
+    --hash=sha256:50f297fb66169fe4b93462a1bcc07b4eeefad993a624daacd4493b15d458b5c3
     # via -r tools/build/python/requirements.in
 sphinx-java==1.0.0 \
     --hash=sha256:39d7d62624244946b5ebf65dfe951b93a129c9de63900698a9798401a7a214e2 \

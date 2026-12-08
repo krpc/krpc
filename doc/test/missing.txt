@@ -16,3 +16,4 @@ lua user-guide/server-side-functions/NotLoadedEvent  # Lua has no events, so its
 lua user-guide/server-side-functions/TargetEvent  # Lua has no events, so its tab polls in TargetCheck.lua
 cnano user-guide/streams-and-events/*  # C-nano has no streams or events
 lua user-guide/streams-and-events/*  # Lua has no streams or events
+go *  # The Go client documents only its own guide so far
