@@ -1,0 +1,22 @@
+load("@rules_go//go:def.bzl", "go_binary", "nogo")
+load(":defs.bzl", "go_fmt_test")
+
+# Formats the Go source that clientgen generates
+go_binary(
+    name = "gofmt",
+    srcs = ["gofmt.go"],
+    visibility = ["//visibility:public"],
+)
+
+# The vet analyzers, run as each Go package compiles
+nogo(
+    name = "nogo",
+    vet = True,
+    visibility = ["//visibility:public"],
+)
+
+go_fmt_test(
+    name = "lint",
+    size = "small",
+    srcs = glob(["*.go"]),
+)

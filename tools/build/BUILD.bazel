@@ -76,6 +76,7 @@ test_suite(
         ":ruff",
         "//tools/build/dotnet:pyright",
         "//tools/build/dotnet:ruff",
+        "//tools/build/go:lint",
         "//tools/build/protobuf:pyright",
         "//tools/build/protobuf:ruff",
         "//tools/build/python:pyright",

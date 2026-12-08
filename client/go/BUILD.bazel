@@ -1,0 +1,2 @@
+# The module file, which go_deps reads the client's dependencies from
+exports_files(["go.mod"])

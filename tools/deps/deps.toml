@@ -194,6 +194,47 @@ at = [
   "doc/src/client-design/js.rst: which Node.js {version} and browsers",
 ]
 
+[[dep]]
+name = "rules_go"
+version = "0.65.0"
+source = "bcr:rules_go"
+at = ['MODULE.bazel: bazel_dep(name = "rules_go", version = "{version}")']
+
+[[dep]]
+name = "gazelle"
+version = "0.54.0"
+source = "bcr:gazelle"
+below = "1"
+at = ['MODULE.bazel: bazel_dep(name = "gazelle", version = "{version}")']
+
+# The Go the build uses, the Go client's oldest supported Go, so the build checks the client on
+# it. Move below and go-floor to the next release when Go stops supporting this one.
+[[dep]]
+name = "go"
+version = "1.26.11"
+source = "regex:https://go.dev/dl/?mode=json"
+tag = '"version": "go(\d+\.\d+\.\d+)"'
+below = "1.27"
+at = ['MODULE.bazel: go_sdk.download(version = "{version}")']
+
+# The oldest Go the Go client supports, the older of the two releases Go supports
+[[dep]]
+name = "go-floor"
+version = "1.26.0"
+hold = "the oldest supported Go"
+at = ["client/go/go.mod: go {version}"]
+
+[[dep]]
+name = "protobuf-go"
+version = "1.36.12"
+source = "github-tag:protocolbuffers/protobuf-go"
+tag = 'v(\d+\.\d+\.\d+)'
+note = "Run bazel run @rules_go//go -- -C $PWD/client/go mod tidy -e, which updates go.sum."
+at = [
+  "client/go/go.mod: google.golang.org/protobuf v{version}",
+  { file = "client/go/go.sum", text = "google.golang.org/protobuf v{version} h1:", generated = true, strict = false },
+]
+
 # The minor version, here and in the hermetic toolchain. A new major is a new buildenv
 # image, as its apt packages carry the major.
 [[dep]]

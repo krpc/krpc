@@ -359,6 +359,10 @@ PIN_FORMS: list[tuple[tuple[str, ...], re.Pattern[str]]] = [
     (("**/rockspec.tmpl",), re.compile(r'"[\w.-]+ *[<>=~]=? *\d[^"]*"')),
     (("**/vcpkg.json",), re.compile(r'"version>?=": "[^"]*"')),
     (("**/Dockerfile",), re.compile(r"(?m)^FROM \S+|https?://\S*\d\S*")),
+    (
+        ("**/go.mod",),
+        re.compile(r"(?m)^go \S+|^\s*(?:require\s+)?[\w.-]+\.[\w./-]+ v\d\S*"),
+    ),
     ((".bazelversion",), re.compile(r"\S+")),
     ((".bazelrc",), re.compile(r"_version=\S+")),
 ]

@@ -198,6 +198,26 @@ typescript = use_extension("@aspect_rules_ts//ts:extensions.bzl", "typescript")
 typescript.deps(version_from = "//client/js:package.json")
 use_repo(typescript, "npm_typescript")
 
+# Go and the Go client's modules, from its go.mod
+bazel_dep(name = "rules_go", version = "0.65.0")
+bazel_dep(name = "gazelle", version = "0.54.0")
+
+go_sdk = use_extension("@rules_go//go:extensions.bzl", "go_sdk")
+go_sdk.download(version = "1.26.11")
+
+# The vet analyzers, run on the repository's Go packages as they compile
+go_sdk.nogo(
+    includes = [
+        "//client/go:__subpackages__",
+        "//tools/build/go:__subpackages__",
+    ],
+    nogo = "//tools/build/go:nogo",
+)
+
+go_deps = use_extension("@gazelle//:extensions.bzl", "go_deps")
+go_deps.from_file(go_mod = "//client/go:go.mod")
+use_repo(go_deps, "org_golang_google_protobuf")
+
 http_archive(
     name = "com_google_googletest",
     sha256 = "6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5",
