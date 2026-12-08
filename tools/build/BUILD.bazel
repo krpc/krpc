@@ -87,6 +87,8 @@ test_suite(
         "//tools/build/python:pyright",
         "//tools/build/python:requirements.test",
         "//tools/build/python:ruff",
+        "//tools/build/rust:clippy",
+        "//tools/build/rust:rustfmt",
     ],
 )
 

@@ -1,0 +1,27 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_clippy_test", "rustfmt_test")
+
+exports_files(["Cargo.toml"])
+
+# Generates the Rust code of a protobuf file, for protobuf_rust
+rust_binary(
+    name = "protogen",
+    srcs = ["src/protogen.rs"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:prost",
+        "@crates//:prost-build",
+        "@crates//:prost-types",
+    ],
+)
+
+rustfmt_test(
+    name = "rustfmt",
+    size = "small",
+    targets = [":protogen"],
+)
+
+rust_clippy_test(
+    name = "clippy",
+    size = "small",
+    targets = [":protogen"],
+)

@@ -1,0 +1,56 @@
+load("@rules_rust//rust:defs.bzl", "rust_clippy_test", "rust_library", "rustfmt_test")
+load("//tools/build/protobuf:rust.bzl", "protobuf_rust")
+
+exports_files([
+    "Cargo.lock",
+    "Cargo.toml",
+    "conformance/Cargo.toml",
+])
+
+test_suite(
+    name = "test",
+    tests = [
+        ":lint",
+    ],
+)
+
+protobuf_rust(
+    name = "schema-src",
+    src = "//protobuf:krpc.proto",
+    out = "src/schema.rs",
+)
+
+rust_library(
+    name = "krpc",
+    srcs = glob(["src/**/*.rs"]) + [
+        ":schema-src",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:prost",
+    ],
+)
+
+rustfmt_test(
+    name = "rustfmt",
+    size = "small",
+    targets = [
+        ":krpc",
+    ],
+)
+
+rust_clippy_test(
+    name = "clippy",
+    size = "small",
+    targets = [
+        ":krpc",
+    ],
+)
+
+test_suite(
+    name = "lint",
+    tests = [
+        ":clippy",
+        ":rustfmt",
+    ],
+)

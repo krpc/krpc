@@ -1,0 +1,15 @@
+# The build tools of the Rust client, which are not published
+[package]
+name = "krpc-rust-build-tools"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "protogen"
+path = "src/protogen.rs"
+
+[dependencies]
+prost = "0.14.6"
+prost-build = { version = "0.14.6", default-features = false }
+prost-types = "0.14.6"

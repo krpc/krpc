@@ -2,9 +2,9 @@ Building from Source
 ====================
 
 kRPC builds with `Bazel <https://bazel.build>`_. The build is hermetic. It downloads the
-toolchains for C#, Python, Java, C, C++, Lua, JavaScript and Go, and a set of stub KSP
+toolchains for C#, Python, Java, C, C++, Lua, JavaScript, Go and Rust, and a set of stub KSP
 assemblies from the `ksp-lib <https://github.com/krpc/ksp-lib>`_ repository. You do not need
-Mono, the .NET SDK, a JDK, Node.js, Go or a copy of the game to build it.
+Mono, the .NET SDK, a JDK, Node.js, Go, Cargo or a copy of the game to build it.
 
 Requirements
 ------------
@@ -179,6 +179,8 @@ The lock files regenerate with these commands, after a hand edit of the file nam
   generated packages are not in the directory, and ``-e`` passes over them.
 * ``tools/build/go/go.mod``, the Go tools the build runs:
   ``bazel run @rules_go//go -- -C $PWD/tools/build/go mod tidy``.
+* ``client/rust/Cargo.toml``, ``client/rust/conformance/Cargo.toml`` or
+  ``tools/build/rust/Cargo.toml``: ``CARGO_BAZEL_REPIN=1 bazel fetch @crates//...``
 
 Bazel reads the Go modules from ``go.work`` at the repository root, which names both.
 

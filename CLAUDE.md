@@ -37,7 +37,7 @@ Outputs in `bazel-bin`, test logs in `bazel-testlogs`.
 
  * `bazel test //:test` — full non-game suite, including each package's linters: Python, C++, C,
    Java, Lua (luacheck, `.luacheckrc`), Go (gofmt; `go vet` runs as each package compiles),
-   Bazel (buildifier) and the docs. `bazel test //...` does not work.
+   Rust (rustfmt, clippy), Bazel (buildifier) and the docs. `bazel test //...` does not work.
  * **`tools/gates.py` runs the gates before proposing a change**: `bazel build //...`, whose log
    must hold progress messages only, then `//:test`. Its last line is the verdict, `gates: PASS`
    or `gates: FAIL`, with the commit. `--clean` starts from an empty output tree, as a cached

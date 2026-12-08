@@ -106,6 +106,11 @@ common:windows "--repo_env=BAZEL_SH=C:/Program Files/Git/usr/bin/bash.exe"
 # smoke-tests, so the mode does not matter otherwise.
 build:windows --compilation_mode=dbg
 
+# In dbg mode the cc toolchain adds the debug C runtime, msvcrtd, to every link. Rust's
+# standard library links the release one, msvcrt, so each Rust binary asks for both and warns
+# LNK4098. The Rust targets have no C code, so we leave msvcrtd out of their links.
+build:windows --@rules_rust//rust/settings:extra_rustc_flag=-Clink-arg=/NODEFAULTLIB:msvcrtd.lib
+
 # Build the C/C++ clients against a system LLVM instead of downloading the ~2 GB
 # hermetic LLVM release. Selects system clang-tidy/clang-format/libc++ (via the
 # flag) and the system C++ compiler toolchain (via --extra_toolchains, which
