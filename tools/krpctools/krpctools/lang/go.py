@@ -248,12 +248,6 @@ class GoLanguage(Language):
                 "%s.%s has the name of the structure's %s method" % (struct, name, name)
             )
 
-    def array_item_type(self, typ):
-        """The Go type of the values of a tuple whose values share one type, which is an
-        array, or None for a tuple of mixed types"""
-        items = {self.parse_type(t) for t in typ.value_types}
-        return items.pop() if len(items) == 1 else None
-
     def array_type(self, typ):
         """The array type of a tuple whose values share one type, ignoring whether the tuple
         is nullable, or None for a tuple of mixed types"""

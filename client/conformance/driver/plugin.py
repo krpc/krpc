@@ -70,12 +70,17 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     )
     group.addoption("--protocol", default="tcpip", choices=sorted(SERVER_TYPES))
     group.addoption(
-        "--expected-failures", default="", help="The expected failures file"
+        "--expected-failures",
+        action="append",
+        default=[],
+        help="An expected failures file. Repeat it to give several.",
     )
     group.addoption(
         "--unsupported",
-        default="",
-        help="The file of the tests the client's language has no way to carry out",
+        action="append",
+        default=[],
+        help="A file of the tests the client's language has no way to carry out. Repeat it "
+        "to give several.",
     )
     group.addoption(
         "--profiles",
@@ -105,8 +110,8 @@ def pytest_collection_modifyitems(
     config: pytest.Config, items: list[pytest.Item]
 ) -> None:
     protocol = _option(config, "protocol")
-    expected = _read_listing(_option(config, "expected_failures"), protocol)
-    unsupported = _read_listing(_option(config, "unsupported"), protocol)
+    expected = _read_listings(config.getoption("expected_failures"), protocol)
+    unsupported = _read_listings(config.getoption("unsupported"), protocol)
     flagged = sorted(
         x for x, listed in unsupported.items() if listed.flaky or listed.skip
     )
@@ -211,10 +216,16 @@ class Listed(NamedTuple):
     skip: bool
 
 
+def _read_listings(paths: list[str] | None, protocol: str) -> dict[str, Listed]:
+    """The tests expected failures or unsupported files list for the protocol."""
+    expected = {}
+    for path in paths or []:
+        expected.update(_read_listing(path, protocol))
+    return expected
+
+
 def _read_listing(path: str, protocol: str) -> dict[str, Listed]:
     """The tests an expected failures or unsupported file lists for the protocol."""
-    if not path:
-        return {}
     expected = {}
     with open(path, encoding="utf-8") as listing:
         for line in listing:

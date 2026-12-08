@@ -3,6 +3,7 @@
 load("@bazel_skylib//rules:expand_template.bzl", "expand_template")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_java//java:defs.bzl", "java_library")
+load("@rules_rust//rust:defs.bzl", "rust_library")
 load(":services.bzl", "CONFORMANCE_SERVICES", "SERVICES")
 
 # The formatter of each language whose generated code has one
@@ -306,6 +307,24 @@ def clientgen_go(name, service, defs, out = None, deps = []):
         formatter = _FORMATTERS["go"],
     )
 
+# buildifier: disable=function-docstring
+def clientgen_rust(name, service, defs, out = None, deps = []):
+    # The stubs of a test service are in the crate of the test services, which calls the
+    # client by its crate name
+    test = service in _test_service_names()
+    if out == None:
+        out = "%s/%s.rs" % ("test_services" if test else "src", snake_case(service))
+    clientgen(
+        name = name,
+        service = service,
+        defs = defs,
+        deps = deps,
+        out = out,
+        language = "rust",
+        # The stubs the client ships are modules of its crate, which name it crate
+        client_module = None if test else "crate",
+    )
+
 def _lower_camel_case(name):
     """Converts a name to lower camel case, as the JavaScript client names a service."""
     capitals = 0
@@ -353,22 +372,73 @@ _CLIENTGEN = {
     "java": clientgen_java,
     "js": clientgen_js,
     "python": clientgen_python,
+    "rust": clientgen_rust,
 }
 
 def _target(service):
     return ":services-%s" % service.lower()
 
-def clientgen_services(language, outs = {}):
+# TestService with the members TestServiceExtensions adds to its classes, and TestService2,
+# whose class one of them returns. A testee built with extensions calls them through its stubs
+_EXTENDED_SERVICES = {
+    "TestService": struct(
+        name = "TestService",
+        defs = "//tools/TestServer:ServiceDefinitionsWithExtensions",
+        deps = ["KRPC", "TestService2"],
+        test = True,
+        game = None,
+    ),
+}
+
+_EXTENSION_SERVICES = [
+    struct(name = "TestService2", defs = "//tools/TestServer:TestService2ServiceDefinitions", deps = [], test = True, game = None),
+]
+
+def _test_service_names():
+    return [s.name for s in SERVICES + CONFORMANCE_SERVICES + _EXTENSION_SERVICES if s.test]
+
+def clientgen_rust_test_services(name, **kwargs):
+    """Declares the crate of the Rust stubs of the test services.
+
+    clientgen_services and clientgen_dispatch declare the targets of the stubs.
+
+    Args:
+        name: the name of the crate's rust_library.
+        **kwargs: passed to the rust_library.
+    """
+    services = _test_service_names()
+    write_file(
+        name = name + "-lib",
+        testonly = True,
+        out = "test_services/lib.rs",
+        content = ["//! The stubs of the services of the tests"] +
+                  ["pub mod %s;" % snake_case(x) for x in sorted(services, key = snake_case)],
+    )
+    rust_library(
+        name = name,
+        testonly = True,
+        srcs = [_target(x) for x in services] + [":%s-lib" % name],
+        crate_root = ":%s-lib" % name,
+        **kwargs
+    )
+
+def _services(extensions):
+    if not extensions:
+        return SERVICES
+    return [_EXTENDED_SERVICES.get(service.name, service) for service in SERVICES]
+
+def clientgen_services(language, outs = {}, extensions = False):
     """Declares a services-<name> target per service in SERVICES, generating its code.
 
     Args:
         language: the language to generate.
         outs: the output path of a service, by name, where it is not the language's default.
+        extensions: whether the test service has the members TestServiceExtensions adds.
 
     Returns:
         The targets of the services a release ships, which leaves out the test service.
     """
-    for service in SERVICES:
+    for service in _services(extensions):
         _CLIENTGEN[language](
             name = _target(service.name)[1:],
             service = service.name,
@@ -382,7 +452,7 @@ def clientgen_services(language, outs = {}):
 _DISPATCH_SERVICES = ["KRPC", "TestService", "ConformanceService"]
 
 # buildifier: disable=unnamed-macro
-def clientgen_dispatch(language, out, services_out = None, services = True):
+def clientgen_dispatch(language, out, services_out = None, services = True, extensions = False):
     """Declares a conformance-dispatch-<name> target per service a conformance testee calls.
 
     Each generates the service's dispatch. The services-<name> targets of SERVICES must be
@@ -394,12 +464,16 @@ def clientgen_dispatch(language, out, services_out = None, services = True):
         services_out: the output path of a conformance service's code, formatted the same way,
             where it is not the language's default.
         services: whether the targets include the code of the conformance services.
+        extensions: whether the test service has the members TestServiceExtensions adds, as
+            declared by clientgen_services, and the testee calls TestService2.
 
     Returns:
         The targets.
     """
     targets = []
-    for service in CONFORMANCE_SERVICES:
+    conformance = CONFORMANCE_SERVICES + (_EXTENSION_SERVICES if extensions else [])
+    dispatched = _DISPATCH_SERVICES + (["TestService2"] if extensions else [])
+    for service in conformance:
         _CLIENTGEN[language](
             name = _target(service.name)[1:],
             service = service.name,
@@ -412,8 +486,8 @@ def clientgen_dispatch(language, out, services_out = None, services = True):
         )
         if services:
             targets.append(_target(service.name))
-    for service in SERVICES + CONFORMANCE_SERVICES:
-        if service.name not in _DISPATCH_SERVICES:
+    for service in _services(extensions) + conformance:
+        if service.name not in dispatched:
             continue
         target = "conformance-dispatch-%s" % service.name.lower()
         clientgen(

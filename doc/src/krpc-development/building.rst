@@ -116,8 +116,8 @@ its own target:
 * ``//service/<name>``, such as ``//service/SpaceCenter`` - a service. ``service/registry.bzl``
   lists them.
 * ``//client/python``, ``//client/csharp``, ``//client/cpp``, ``//client/cnano``,
-  ``//client/java``, ``//client/js``, ``//client/lua``, ``//client/go`` - the client
-  libraries.
+  ``//client/java``, ``//client/js``, ``//client/lua``, ``//client/go``, ``//client/rust`` - the
+  client libraries.
 * ``//protobuf:csharp``, ``//protobuf:java``, ``//protobuf:lua``, ``//protobuf:python`` - the
   protobuf code for each language.
 * ``//doc:html`` - the documentation.

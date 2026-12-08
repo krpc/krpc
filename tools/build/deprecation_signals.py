@@ -1,6 +1,6 @@
 """Compiles a source that uses the members of a service, and writes a source holding the
-compiler's deprecation warnings for each use, for a conformance testee to report: a C++ header, or
-for an <out> ending in .go, a Go source of package main.
+compiler's deprecation warnings for each use, for a conformance testee to report: a C++ header,
+or for an <out> ending in .go, a Go source of package main, or in .rs, a Rust module.
 
 A line of the source ending in "// use: <service>.<member>" is the use of that member. A warning on
 a line ending in "// setup", which holds what the uses need, is left out. A warning on any other
@@ -8,7 +8,7 @@ line fails the build. Usage:
 
     deprecation_signals.py <out> <source> <compiler kind> <compiler> [<flag>...]
 
-The compiler kind is the toolchain's, such as "msvc-cl", or "go" for
+The compiler kind is the toolchain's, such as "msvc-cl", "rustc", or "go" for
 tools/build/go/deprecations, which prints the reports of staticcheck's deprecation check.
 """
 
@@ -17,6 +17,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 # A toolchain can turn on colors in the compiler's output
 _COLOR = re.compile(r"\x1b\[[0-9;]*m")
@@ -42,11 +43,37 @@ def _warnings(output: str) -> list[tuple[str, int, str]]:
     return [(x[1], int(x[2]), x[3]) for x in found]
 
 
-def _signals(source: str, output: str) -> dict[str, list[str]]:
+def _rustc_warnings(output: str) -> list[tuple[str, int, str]]:
+    """The deprecation warnings in rustc's JSON diagnostics, as the file, line and text."""
+    found = []
+    for diagnostic in _diagnostics(output):
+        if (diagnostic.get("code") or {}).get("code") != "deprecated":
+            continue
+        span = next((x for x in diagnostic["spans"] if x["is_primary"]), None)
+        if span is not None:
+            found.append((span["file_name"], span["line_start"], diagnostic["message"]))
+    return found
+
+
+def _diagnostics(output: str) -> list[dict]:
+    """rustc's JSON diagnostics, skipping the lines of its output that are not JSON, such as
+    the report of a compiler crash"""
+    return [json.loads(x) for x in output.splitlines() if x.startswith("{")]
+
+
+def _rendered(output: str) -> str:
+    """The text of rustc's output, as rustc prints it without --error-format"""
+    return "".join(
+        (json.loads(x).get("rendered") or "") if x.startswith("{") else x + "\n"
+        for x in output.splitlines()
+    )
+
+
+def _signals(source: str, warnings: list[tuple[str, int, str]]) -> dict[str, list[str]]:
     with open(source, encoding="utf-8") as lines:
         tags = dict(enumerate(lines, start=1))
     signals = {x[1]: [] for x in map(_USE.search, tags.values()) if x}
-    for path, line, text in _warnings(output):
+    for path, line, text in warnings:
         if os.path.normcase(os.path.normpath(path)) != os.path.normcase(
             os.path.normpath(source)
         ):
@@ -68,36 +95,70 @@ def _literal(text: str) -> str:
     return json.dumps(text)
 
 
-def _check_flags(kind: str, flags: list[str]) -> list[str]:
+def _rust_literal(text: str) -> str:
+    """A Rust string literal."""
+    escaped = "".join(
+        x if x.isascii() and x.isprintable() and x not in '"\\' else "\\u{%x}" % ord(x)
+        for x in text
+    )
+    return '"%s"' % escaped
+
+
+def _check_flags(kind: str, flags: list[str], scratch: str) -> list[str]:
     """The flags that check the source for warnings, with no output. The MSVC toolchain turns
-    off C4996, a level 3 warning, and the default warning level is 1."""
+    off C4996, a level 3 warning, and the default warning level is 1. rustc writes the crate's
+    metadata, to the scratch directory."""
     if kind == "go":
         return flags
+    if kind == "rustc":
+        return [*flags, "--error-format=json", "--emit=metadata", "--out-dir", scratch]
     if kind != "msvc-cl":
         return [*flags, "-fsyntax-only"]
     flags = [x for x in flags if x.lower() not in ("/wd4996", "-wd4996", "/c", "-c")]
     return [*flags, "/W3", "/Zs"]
 
 
+def _output(kind: str, result: subprocess.CompletedProcess[str]) -> str:
+    """The compiler's output, as it prints it to a terminal"""
+    if kind == "rustc":
+        return _rendered(result.stderr)
+    return _COLOR.sub("", result.stdout + result.stderr)
+
+
+def _compiler_warnings(
+    kind: str, result: subprocess.CompletedProcess[str], output: str
+) -> list[tuple[str, int, str]]:
+    """The deprecation warnings of the compiler's output"""
+    if kind == "rustc":
+        return _rustc_warnings(result.stderr)
+    return _warnings(output)
+
+
 def main() -> int:
     out, source, kind, compiler, *flags = sys.argv[1:]
-    result = subprocess.run(
-        [compiler, *_check_flags(kind, flags)],
-        capture_output=True,
-        encoding="utf-8",
-        errors="replace",
-        check=False,
-    )
-    output = _COLOR.sub("", result.stdout + result.stderr)
+    with tempfile.TemporaryDirectory() as scratch:
+        result = subprocess.run(
+            [compiler, *_check_flags(kind, flags, scratch)],
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
+    output = _output(kind, result)
     if result.returncode != 0:
         sys.stderr.write(output)
         return result.returncode
     try:
-        signals = _signals(source, output)
+        signals = _signals(source, _compiler_warnings(kind, result, output))
     except ValueError as exn:
         sys.stderr.write("%s\n%s" % (exn, output))
         return 1
-    text = _go_source(signals) if out.endswith(".go") else _header(source, signals)
+    if out.endswith(".go"):
+        text = _go_source(signals)
+    elif out.endswith(".rs"):
+        text = _rust_module(source, signals)
+    else:
+        text = _header(source, signals)
     with open(out, "w", encoding="utf-8", newline="\n") as file:
         file.write(text)
     return 0
@@ -119,6 +180,18 @@ def _header(source: str, signals: dict[str, list[str]]) -> str:
         items = ", ".join(_literal(x) for x in texts)
         lines.append("        {%s, {%s}}," % (_literal(member), items))
     return "\n".join([*lines, "};", ""])
+
+
+def _rust_module(source: str, signals: dict[str, list[str]]) -> str:
+    lines = [
+        "//! The compiler's deprecation warnings for %s, generated." % source,
+        "",
+        "pub const DEPRECATION_SIGNALS: &[(&str, &[&str])] = &[",
+    ]
+    for member, texts in sorted(signals.items()):
+        items = ", ".join(_rust_literal(x) for x in texts)
+        lines.append("    (%s, &[%s])," % (_rust_literal(member), items))
+    return "\n".join([*lines, "];", ""])
 
 
 def _go_source(signals: dict[str, list[str]]) -> str:

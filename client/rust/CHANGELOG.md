@@ -1,0 +1,9 @@
+## [v0.9.0] - unreleased
+
+- Add a Rust client, which connects over TCP/IP or a local socket
+- Make each call with a member of a service, which blocks until its result arrives and takes an
+  `Option` for each argument with a default, such as `vessel.flight(None)`
+- Add an async API on tokio: `Connection::connect_async`, the `_call` form of each member, awaited
+  for its value, and an `_async` form of each method of the client that blocks
+- Reach the members of a base class through `Deref`, and convert an object to its own class
+  with `krpc::cast`

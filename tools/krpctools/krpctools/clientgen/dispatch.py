@@ -25,7 +25,7 @@ from krpc.types import (
 )
 from krpc.utils import snake_case
 
-from ..definitions import ACCESSORS, members
+from ..definitions import members
 from ..lang.cnano import enum_value_macro
 from ..lang.cpp import CppLanguage, helper_names
 from ..lang.csharp import CsharpLanguage, service_accessor
@@ -38,30 +38,27 @@ from ..lang.go import is_pointer as go_is_pointer
 from ..lang.go import package_name as go_package_name
 from ..lang.go import type_name as go_type_name
 from ..lang.java import JavaLanguage
+from ..lang.language import VALUE_TYPE_NAMES
+from ..lang.rust import CRATE as RUST_CRATE
+from ..lang.rust import RustLanguage
+from ..lang.rust import crate_path as rust_crate_path
+from ..lang.rust import flag_constant as rust_flag_constant
+from ..lang.rust import type_name as rust_type_name
 from .cnano import CnanoGenerator
-from .generator import Generator, is_streamed
+from .generator import (
+    CLASS_GETTER,
+    CLASS_SETTER,
+    GETTER,
+    METHOD,
+    PROCEDURE,
+    SETTER,
+    STATIC_METHOD,
+    Generator,
+    classify,
+    is_streamed,
+)
 from .go import GoGenerator
-
-# The kind of value each value type converts as, named after the field of a conformance Value
-VALUE_KINDS = {
-    Type.DOUBLE: "double",
-    Type.FLOAT: "float",
-    Type.SINT32: "sint32",
-    Type.SINT64: "sint64",
-    Type.UINT32: "uint32",
-    Type.UINT64: "uint64",
-    Type.BOOL: "bool",
-    Type.STRING: "string",
-    Type.BYTES: "bytes",
-}
-
-PROCEDURE = "procedure"
-GETTER = "getter"
-SETTER = "setter"
-METHOD = "method"
-STATIC_METHOD = "static_method"
-CLASS_GETTER = "class_getter"
-CLASS_SETTER = "class_setter"
+from .rust import RustGenerator
 
 
 class Unsupported(Exception):
@@ -70,8 +67,8 @@ class Unsupported(Exception):
 
 def _kind(typ):
     """The kind of value a scalar, string or bytes type converts as"""
-    if isinstance(typ, ValueType) and typ.protobuf_type.code in VALUE_KINDS:
-        return VALUE_KINDS[typ.protobuf_type.code]
+    if isinstance(typ, ValueType) and typ.protobuf_type.code in VALUE_TYPE_NAMES:
+        return VALUE_TYPE_NAMES[typ.protobuf_type.code]
     raise Unsupported()
 
 
@@ -113,6 +110,7 @@ class DispatchGenerator(Generator):
                         }
                         for x in enumeration["values"]
                     ],
+                    "flags": enumeration.get("flags", False),
                 }
                 for name, enumeration in sorted(self._get_defs("enumerations"))
             ],
@@ -194,14 +192,7 @@ class DispatchGenerator(Generator):
         result = None
         if return_type is not None:
             result = self.result(return_type)
-        member_kind, cls, member_name = (
-            procedure["kind"],
-            procedure["class"],
-            procedure["member"],
-        )
-        # A class's property accessor is called through an object
-        if cls is not None and member_kind in ACCESSORS:
-            member_kind = "class_" + member_kind
+        member_kind, cls, member_name = classify(procedure)
         streamed = is_streamed(return_type)
         # A call for each number of arguments, where the stub fills in the defaults of the
         # arguments left off the end
@@ -285,7 +276,7 @@ class DispatchGenerator(Generator):
     def enum(self, typ):
         raise NotImplementedError
 
-    def enum_constant(self, enum_name, value_name):
+    def enum_constant(self, enum_name, value_name) -> str:
         """The member of an enum of the service, in full, given the names the server gives
         them"""
         return "%s.%s" % (
@@ -962,40 +953,30 @@ class CnanoDispatchGenerator(DispatchGenerator, CnanoGenerator):
         return self.call(kind, cls, name, parameters) + "_call_template"
 
 
-class GoDispatchGenerator(DispatchGenerator, GoGenerator):
-    """A conversion is an arg, a function from a Value to the Go value and an error, and a
-    result, a function from the Go value to a Value. A parameter with a default is passed as
-    the option the stubs declare for it."""
+class StubDispatchGenerator(DispatchGenerator):
+    """The dispatch of a language whose stubs leave some procedures out, such as the members a
+    class inherits, which the stubs leave to the class that declares them"""
 
     def __init__(self, macro_template, service, definitions, includes=None):
         super().__init__(macro_template, service, definitions, includes)
-        # Names the types of every service qualified by its package, as the testee does
-        self.language = GoLanguage(None)
-
-    def generate_context(self):
-        self._imports = set()
         # The members of the stubs of each service, by procedure
         self._stub_members = {}
-        context = super().generate_context()
-        context["imports"] = sorted(
-            self._imports - {self.import_path(go_runtime_service)}
-        )
-        return context
+
+    def stub_members(self, service):
+        """The members the stubs of a service declare, each with its procedure"""
+        raise NotImplementedError
 
     def _stubs(self, service):
         """The members the stubs of a service declare, by procedure"""
         if service not in self._stub_members:
-            generator = GoGenerator(
-                self._macro_template, service, self._definitions, self._includes
-            )
-            stubs = generator.parse_context(generator.generate_context())
-            self._stub_members[service] = {m["procedure"]: m for m in stubs["members"]}
+            self._stub_members[service] = {
+                m["procedure"]: m for m in self.stub_members(service)
+            }
         return self._stub_members[service]
 
     def _stub(self, name, procedure):
         """The service and stub member a procedure calls, or None for the member if the stubs
-        leave it out. A member a class inherits is the member of the class that declares it,
-        which the class promotes."""
+        leave it out. A member a class inherits is the member of the class that declares it."""
         service = self._service
         cls, kind = procedure["class"], procedure["kind"]
         if cls is not None and kind != STATIC_METHOD:
@@ -1010,6 +991,31 @@ class GoDispatchGenerator(DispatchGenerator, GoGenerator):
         if self._stub(name, procedure)[1] is None:
             return None
         return super()._member(name, procedure)
+
+
+class GoDispatchGenerator(StubDispatchGenerator, GoGenerator):
+    """A conversion is an arg, a function from a Value to the Go value and an error, and a
+    result, a function from the Go value to a Value. A parameter with a default is passed as
+    the option the stubs declare for it."""
+
+    def __init__(self, macro_template, service, definitions, includes=None):
+        super().__init__(macro_template, service, definitions, includes)
+        # Names the types of every service qualified by its package, as the testee does
+        self.language = GoLanguage(None)
+
+    def generate_context(self):
+        self._imports = set()
+        context = super().generate_context()
+        context["imports"] = sorted(
+            self._imports - {self.import_path(go_runtime_service)}
+        )
+        return context
+
+    def stub_members(self, service):
+        generator = GoGenerator(
+            self._macro_template, service, self._definitions, self._includes
+        )
+        return generator.parse_context(generator.generate_context())["members"]
 
     def _import_service(self, service):
         """Record the import of a service's package, the dispatch's own service included, as
@@ -1161,4 +1167,146 @@ class GoDispatchGenerator(DispatchGenerator, GoGenerator):
             "stream_call": stream_call,
             "bound_stream_call": bound_stream_call,
             "template": "%s.%s()" % (package, stub["template"]),
+        }
+
+
+class RustDispatchGenerator(StubDispatchGenerator):
+    """A conversion is the kind of value the testee converts it as, a type that implements
+    the testee's Conv trait. The dispatch declares a kind for each class, enum and struct of
+    its service. A parameter with a default is passed as an Option, which None leaves out."""
+
+    def __init__(self, macro_template, service, definitions, includes=None):
+        super().__init__(macro_template, service, definitions, includes)
+        self.language = RustLanguage(None, RUST_CRATE, external=True)
+
+    def generate_context(self):
+        context = super().generate_context()
+        context["function"] = snake_case(self._service)
+        context["classes"] = [
+            {"name": name, "class": self.class_type(self._service, name)}
+            for name, _ in sorted(self._get_defs("classes"))
+        ]
+        for struct in context["structs"]:
+            typ = self.types.as_type(
+                Type(code=Type.STRUCT, service=self._service, name=struct["name"])
+            )
+            struct["hash"] = self.language.hashable(typ)
+            struct["order"] = self.language.orderable(typ)
+        return context
+
+    def stub_members(self, service):
+        return RustGenerator("", service, self._definitions, self._includes).members()
+
+    def class_type(self, service, name):
+        return self.language.qualified(service, name)
+
+    def enum_constant(self, enum_name, value_name):
+        enum = dict(self._get_defs("enumerations"))[enum_name]
+        if enum.get("flags", False):
+            value_name = rust_flag_constant(value_name)
+        else:
+            value_name = rust_type_name(value_name)
+        return "%s::%s" % (self.class_type(self._service, enum_name), value_name)
+
+    def _kind(self, typ):
+        """The kind of a class, enum or struct, which the dispatch of its service declares"""
+        service = typ.protobuf_type.service
+        if service == self._service:
+            return typ.protobuf_type.name
+        return "crate::%s_dispatch::%s" % (snake_case(service), typ.protobuf_type.name)
+
+    @staticmethod
+    def _nullable(typ, kind):
+        return {"kind": "v::Nullable<%s>" % kind if typ.nullable else kind}
+
+    def scalar(self, typ, kind):
+        # The testee's kind of a value, by the field of a conformance Value
+        scalar = "Str" if kind == "string" else kind.capitalize()
+        return self._nullable(typ, "v::" + scalar)
+
+    def object(self, typ):
+        return self._nullable(typ, self._kind(typ))
+
+    def enum(self, typ):
+        return self._nullable(typ, self._kind(typ))
+
+    def struct(self, typ, struct):
+        for field in struct["fields"]:
+            field["name"] = self.language.parse_name(field["remote_name"])
+        return self._nullable(typ, self._kind(typ))
+
+    def list(self, typ, item):
+        return self._nullable(typ, "v::List<%s>" % item["kind"])
+
+    def set(self, typ, item):
+        if not self.language.hashable(typ.value_type):
+            raise Unsupported()
+        return self._nullable(typ, "v::Set<%s>" % item["kind"])
+
+    def dictionary(self, typ, key, value):
+        if not self.language.hashable(typ.key_type):
+            raise Unsupported()
+        return self._nullable(
+            typ, "v::Dictionary<%s, %s>" % (key["kind"], value["kind"])
+        )
+
+    def tuple(self, typ, items):
+        if self.language.array_item_type(typ) is not None:
+            return self._nullable(
+                typ, "v::Array<%s, %d>" % (items[0]["kind"], len(items))
+            )
+        return self._nullable(
+            typ,
+            "v::Tuple%d<%s>" % (len(items), ", ".join(x["kind"] for x in items)),
+        )
+
+    def _convert_member(self, name, procedure):
+        service, stub = self._stub(name, procedure)
+        parameters = []
+        first = 1 if stub["kind"] == "method" else 0
+        for i, parameter in enumerate(procedure["parameters"]):
+            typ = self.as_type(parameter["type"])
+            value = self.parameter(typ)
+            value["name"] = "a%d" % i
+            value["index"] = i
+            value["default"] = i >= first and "default_value" in parameter
+            value["pass"] = self.language.pass_owned(
+                typ, value["name"], value["default"]
+            )
+            parameters.append(value)
+        return_type = self.get_return_type(procedure)
+        result = self.result(return_type) if return_type is not None else None
+        passed = [p["pass"] for p in parameters[first:]]
+        module = rust_crate_path(service)
+        kind = stub["kind"]
+
+        def form(function):
+            """The expression that calls a form of the member through the stubs"""
+            args = ", ".join(passed)
+            if kind == "service":
+                return "%s::%s::new(client).%s(%s)" % (
+                    module,
+                    rust_type_name(service),
+                    function,
+                    args,
+                )
+            if kind == "method":
+                return "a0.%s(%s)" % (function, args)
+            owner = "%s::%s" % (module, rust_type_name(stub["owner"]))
+            unbound = "%s::%s(%s)" % (
+                owner,
+                function,
+                ", ".join(["client"] + passed),
+            )
+            bound = "%s::bind(client).%s(%s)" % (owner, function, args)
+            return "(if bound { %s } else { %s })" % (bound, unbound)
+
+        return {
+            "remote_name": name,
+            "parameters": parameters,
+            "required": len([p for p in parameters if not p["default"]]),
+            "count": len(parameters),
+            "result": result,
+            "invoke": form(stub["name"]),
+            "call": form(stub["call_name"]),
         }

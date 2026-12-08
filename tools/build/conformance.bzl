@@ -10,8 +10,8 @@ def _config_impl(ctx):
             "testee": ctx.executable.testee.short_path,
             "server": ctx.executable.server.short_path,
             "protocol": ctx.attr.protocol,
-            "expected_failures": ctx.file.expected_failures.short_path,
-            "unsupported": ctx.file.unsupported.short_path if ctx.file.unsupported else "",
+            "expected_failures": [x.short_path for x in ctx.files.expected_failures],
+            "unsupported": [x.short_path for x in ctx.files.unsupported],
             "profiles": ctx.file.profiles.short_path,
             "conventions": ctx.file.conventions.short_path if ctx.file.conventions else "",
         }),
@@ -37,8 +37,8 @@ _conformance_test_config = rule(
         "testee": attr.label(executable = True, cfg = "target"),
         "server": attr.label(executable = True, cfg = "target"),
         "protocol": attr.string(),
-        "expected_failures": attr.label(allow_single_file = True),
-        "unsupported": attr.label(allow_single_file = True),
+        "expected_failures": attr.label_list(allow_files = True),
+        "unsupported": attr.label_list(allow_files = True),
         "profiles": attr.label(allow_single_file = True),
         "conventions": attr.label(allow_single_file = True),
     },
@@ -58,16 +58,19 @@ def conformance_test(
     Args:
       name: The prefix of the test names, which end with the protocol.
       testee: The testee executable.
-      expected_failures: The file listing the tests the client fails.
+      expected_failures: The file listing the tests the client fails, or a list of such files.
       profiles: The profiles the client implements. The tests' protocols are added to them,
         as the target <name>-profiles.
-      unsupported: The file listing the tests the client's language has no way to carry out.
+      unsupported: The file listing the tests the client's language has no way to carry out,
+        or a list of such files.
       conventions: The file of the client's native error types and naming, for a client with
         the error-types or definitions profile.
       protocols: The protocols to test over.
       **kwargs: Passed to each test.
     """
     server = Label("//tools/TestServer")
+    expected_failures = _files(expected_failures)
+    unsupported = _files(unsupported)
     _conformance_profiles(
         name = name + "-profiles",
         names = profiles + protocols,
@@ -101,13 +104,18 @@ def conformance_test(
             args = ["--config=$(rootpath :%s)" % config],
             data = [
                 config,
-                expected_failures,
                 profiles,
                 server,
                 testee,
-            ] + ([unsupported] if unsupported else []) + ([conventions] if conventions else []),
+            ] + expected_failures + unsupported + ([conventions] if conventions else []),
             deps = [Label("//client/conformance:driver")],
             **test_kwargs
         )
         tests.append(test)
     native.test_suite(name = name, tests = tests)
+
+def _files(x):
+    """A file, a list of files or None, as a list"""
+    if x == None:
+        return []
+    return x if type(x) == "list" else [x]

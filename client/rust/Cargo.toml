@@ -15,7 +15,9 @@ name = "krpc"
 path = "src/lib.rs"
 
 [dependencies]
+bitflags = "2.13.2"
 futures-core = "0.3.34"
+inventory = "0.3.25"
 prost = "0.14.6"
 tokio = { version = "1.54.1", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
 
@@ -27,3 +29,7 @@ socket2 = "0.6.5"
 
 [dev-dependencies]
 tokio = { version = "1.54.1", features = ["rt-multi-thread"] }
+
+[features]
+# The hooks of the conformance tests, which programs do not use
+test-hooks = []

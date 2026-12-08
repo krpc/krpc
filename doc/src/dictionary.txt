@@ -245,6 +245,7 @@ symlink
 targetting
 teleporting
 testee
+testees
 thruster
 thrusters
 toggleable

@@ -1,0 +1,6 @@
+# The conformance tests the Rust client fails, one per line, with the reason as a comment
+test_calls.py::test_deprecated_exception  # The client has no exception types yet
+test_calls.py::test_deprecated_service_member[exception]  # As test_deprecated_exception
+test_calls.py::test_not_deprecated[exception]  # As test_deprecated_exception
+test_calls.py::test_deprecated_class_inherited_member  # An inherited member is the base class's member, so only the name of the deprecated class warns
+test_objects.py::test_extension_member_of_a_base_class  # The dispatch covers the procedures of the definitions, which hold no Circle_Shout, though Circle reaches Shape's shout through Deref

@@ -3,7 +3,6 @@ through the runtime. A parameter with a default is passed as an option, of a typ
 package declares once per parameter name."""
 
 import collections
-import re
 import textwrap
 
 from krpc.schema.KRPC_pb2 import Type
@@ -40,7 +39,7 @@ from ..lang.go import (
     type_name,
 )
 from . import crefs
-from .docparser import DocParser
+from .docparser import FlatDocParser
 from .generator import Generator, is_streamed
 
 # The longest line of a doc comment, before the "// " prefix
@@ -971,35 +970,8 @@ def _enum_names(name, enum):
     return list(names.values())
 
 
-def _flat(text):
-    return re.sub(r"\s*\n\s*", " ", text or "")
-
-
-class GoDocParser(DocParser):
+class GoDocParser(FlatDocParser):
     """Converts documentation to the text of a Go doc comment"""
-
-    def __init__(self, parse_cref, language):
-        super().__init__(parse_cref)
-        self.language = language
-
-    def parse_node(self, node, indent=0):
-        # The text of an element runs over lines indented for the XML
-        content = _flat(node.text)
-        for child in node:
-            content += self.inner_parse_node(child) + _flat(child.tail)
-        return content
-
-    def parse_summary(self, node):
-        return self.parse_node(node).strip()
-
-    def parse_remarks(self, node):
-        return "\n\n" + self.parse_node(node).strip()
-
-    def parse_param(self, node):
-        return ""
-
-    def parse_returns(self, node):
-        return ""
 
     def parse_paramref(self, node):
         return self.language.parse_parameter_name(node.attrib["name"])

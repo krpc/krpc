@@ -175,6 +175,7 @@ changeloggen(
         "//client/js:CHANGELOG.md",
         "//client/lua:CHANGELOG.md",
         "//client/python:CHANGELOG.md",
+        "//client/rust:CHANGELOG.md",
         "//tools/krpctools:CHANGELOG.md",
     ],
     fragments = ["//:changelog-fragments"],

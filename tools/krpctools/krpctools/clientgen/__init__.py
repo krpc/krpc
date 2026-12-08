@@ -19,12 +19,14 @@ from .dispatch import (
     CsharpDispatchGenerator,
     GoDispatchGenerator,
     JavaDispatchGenerator,
+    RustDispatchGenerator,
 )
 from .docparser import DocumentationMarkupWarning
 from .go import GoGenerator
 from .java import JAVA_CLASS_INDEX, JavaGenerator, java_class_index
 from .js import JsGenerator
 from .python import PythonGenerator
+from .rust import RustGenerator
 
 _default_show_warning = warnings.showwarning
 
@@ -44,12 +46,14 @@ GENERATORS = {
     "cnano": CnanoGenerator,
     "go": GoGenerator,
     "python": PythonGenerator,
+    "rust": RustGenerator,
     # The dispatch of a conformance testee
     "csharp-dispatch": CsharpDispatchGenerator,
     "cpp-dispatch": CppDispatchGenerator,
     "java-dispatch": JavaDispatchGenerator,
     "cnano-dispatch": CnanoDispatchGenerator,
     "go-dispatch": GoDispatchGenerator,
+    "rust-dispatch": RustDispatchGenerator,
 }
 
 
@@ -124,7 +128,8 @@ def main():
     parser.add_argument(
         "--client-module",
         help="For JavaScript, the module the generated code imports the client's functions "
-        + "from. Defaults to the client's package, @krpc-org/krpc.",
+        + "from. Defaults to the client's package, @krpc-org/krpc. For Rust, the path of the "
+        + "client's crate. Defaults to krpc.",
     )
     parser.add_argument(
         "--output-defs",

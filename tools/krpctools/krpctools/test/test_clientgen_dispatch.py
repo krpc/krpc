@@ -8,6 +8,7 @@ from ..clientgen.dispatch import (
     CsharpDispatchGenerator,
     GoDispatchGenerator,
     JavaDispatchGenerator,
+    RustDispatchGenerator,
 )
 from ..definitions import Definitions
 
@@ -48,6 +49,24 @@ class TestClientGenDispatch(unittest.TestCase):
         )
         self.assertIn(
             "r, err := testservice.TestClassStaticMethod(ctx, conn, opts...)", content
+        )
+
+    def test_rust(self):
+        content = generate("rust", RustDispatchGenerator, "TestService")
+        # The blocking testee calls the member, and the async testee awaits its call
+        self.assertIn(
+            "method!(test_services::test_service::TestService::new(client)"
+            ".float_to_string_call(a0), test_services::test_service::TestService::new("
+            "client).float_to_string(a0))",
+            content,
+        )
+        # A parameter with a default is an Option, which a skipped argument leaves None
+        self.assertIn("let a1 = v::optional::<v::Sint32>(args, 1)?;", content)
+        self.assertIn(".counter(a0.as_deref(), a1)", content)
+        self.assertIn(
+            "test_services::test_service::TestClass::bind(client)"
+            ".static_method(a0.as_deref(), a1.as_deref())",
+            content,
         )
 
     def test_csharp(self):

@@ -55,6 +55,7 @@ COMPONENTS = {
     "client/js": "JavaScript client",
     "client/lua": "Lua client",
     "client/python": "Python client",
+    "client/rust": "Rust client",
     "tools/krpctools": "krpctools",
 }
 

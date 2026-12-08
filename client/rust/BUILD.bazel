@@ -1,16 +1,25 @@
-load("@rules_rust//rust:defs.bzl", "rust_clippy_test", "rust_library", "rustfmt_test")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_clippy_test", "rust_library", "rust_test", "rustfmt_test")
+load("//tools/build:conformance.bzl", "conformance_test")
+load("//tools/build:rust.bzl", "rust_deprecation_signals")
 load("//tools/build/protobuf:rust.bzl", "protobuf_rust")
+load("//tools/krpctools:clientgen.bzl", "clientgen_dispatch", "clientgen_rust_test_services", "clientgen_services")
 
 exports_files([
+    "CHANGELOG.md",
     "Cargo.lock",
     "Cargo.toml",
     "conformance/Cargo.toml",
+    "conformance/expected-failures.txt",
+    "conformance/unsupported.txt",
 ])
 
 test_suite(
     name = "test",
     tests = [
+        ":conformance",
+        ":conformance-async",
         ":lint",
+        ":unit",
     ],
 )
 
@@ -20,30 +29,176 @@ protobuf_rust(
     out = "src/schema.rs",
 )
 
-rust_library(
-    name = "krpc",
-    srcs = glob(["src/**/*.rs"]) + [
-        ":schema-src",
-    ],
-    visibility = ["//visibility:public"],
+# The stubs of each service, as a module of the crate
+clientgen_services(
+    "rust",
+    extensions = True,
+)
+
+# The crate, and the crate with the hooks the testee arms, which the published crate leaves off
+[
+    rust_library(
+        name = name,
+        testonly = testonly,
+        srcs = glob(["src/**/*.rs"]) + [
+            ":schema-src",
+            ":services-krpc",
+            ":services-stdlib",
+        ],
+        crate_features = ["test-hooks"] if testonly else [],
+        crate_name = "krpc",
+        visibility = visibility,
+        deps = [
+            "@crates//:bitflags",
+            "@crates//:futures-core",
+            "@crates//:inventory",
+            "@crates//:libc",
+            "@crates//:prost",
+            "@crates//:tokio",
+        ] + select({
+            "@platforms//os:windows": ["@crates//:socket2"],
+            "//conditions:default": [],
+        }),
+    )
+    for name, testonly, visibility in [
+        (
+            "krpc",
+            False,
+            ["//visibility:public"],
+        ),
+        (
+            "krpc-test-hooks",
+            True,
+            ["//visibility:private"],
+        ),
+    ]
+]
+
+protobuf_rust(
+    name = "testee-src",
+    testonly = True,
+    src = "//client/conformance:testee.proto",
+    out = "conformance/src/testee.rs",
+    descriptors = True,
+)
+
+# The stubs of the services of the tests, which the client does not ship, and the dispatch of
+# the conformance testee, which calls them
+_DISPATCH = clientgen_dispatch(
+    out = "conformance/src/{snake_service}_dispatch.rs",
+    extensions = True,
+    language = "rust",
+    services = False,
+)
+
+clientgen_rust_test_services(
+    name = "test-services",
+    deps = [":krpc-test-hooks"],
+)
+
+rust_deprecation_signals(
+    name = "conformance-deprecation-signals",
+    testonly = True,
+    src = "conformance/deprecation_uses.rs",
+    out = "conformance/src/deprecation_signals.rs",
     deps = [
-        "@crates//:prost",
+        ":krpc-test-hooks",
+        ":test-services",
     ],
 )
+
+# The testee, and the testee built to make every call through the async API
+[
+    rust_binary(
+        name = name,
+        testonly = True,
+        srcs = glob(["conformance/src/**/*.rs"]) + _DISPATCH + [
+            ":conformance-deprecation-signals",
+            ":testee-src",
+        ],
+        crate_features = features,
+        deps = [
+            ":krpc-test-hooks",
+            ":test-services",
+            "@crates//:prost",
+            "@crates//:prost-reflect",
+            "@crates//:serde_json",
+            "@crates//:tokio",
+        ],
+    )
+    for name, features in [
+        ("conformance-testee", []),
+        (
+            "conformance-testee-async",
+            ["async"],
+        ),
+    ]
+]
+
+# The native tests of the client's own API and internals. The conformance tests cover what
+# every client shares
+rust_test(
+    name = "unit",
+    size = "small",
+    crate = ":krpc",
+)
+
+# The conformance tests through the blocking API, and through the async API. The coverage
+# table shows the shared lists.
+[
+    conformance_test(
+        name = name,
+        size = "medium",
+        expected_failures = "conformance/expected-failures.txt",
+        profiles = [
+            "core",
+            "defaults",
+            "skipped-arguments",
+            "connections",
+            "inheritance",
+            "concurrency",
+            "bound-classes",
+            "ordering",
+        ],
+        protocols = [
+            "tcpip",
+            "localsocket",
+        ],
+        tags = ["requires-network"],
+        testee = testee,
+        unsupported = ["conformance/unsupported.txt"] + unsupported,
+    )
+    for name, testee, unsupported in [
+        (
+            "conformance",
+            ":conformance-testee",
+            ["conformance/blocking-unsupported.txt"],
+        ),
+        ("conformance-async", ":conformance-testee-async", []),
+    ]
+]
 
 rustfmt_test(
     name = "rustfmt",
     size = "small",
+    # The two testees share their sources
     targets = [
         ":krpc",
+        ":conformance-testee",
     ],
 )
 
 rust_clippy_test(
     name = "clippy",
     size = "small",
+    testonly = True,
     targets = [
         ":krpc",
+        ":krpc-test-hooks",
+        ":test-services",
+        ":unit",
+        ":conformance-testee",
+        ":conformance-testee-async",
     ],
 )
 

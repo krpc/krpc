@@ -1,3 +1,4 @@
+import re
 import warnings
 from xml.etree import ElementTree
 
@@ -115,3 +116,40 @@ class DocParser:
             if line.strip():
                 lines[i] = (" " * width) + line
         return "\n".join(lines).strip("\n")
+
+
+class FlatDocParser(DocParser):
+    """Converts documentation to the text of a doc comment that runs each paragraph onto one
+    line, and leaves out the parameters and the return value"""
+
+    def __init__(self, parse_cref, language):
+        super().__init__(parse_cref)
+        self.language = language
+
+    @staticmethod
+    def escape(text):
+        """Text with the characters the comment's markup would read escaped"""
+        return text
+
+    def parse_node(self, node, indent=0):
+        # The text of an element runs over lines indented for the XML
+        content = self.escape(_flat(node.text))
+        for child in node:
+            content += self.inner_parse_node(child) + self.escape(_flat(child.tail))
+        return content
+
+    def parse_summary(self, node):
+        return self.parse_node(node).strip()
+
+    def parse_remarks(self, node):
+        return "\n\n" + self.parse_node(node).strip()
+
+    def parse_param(self, node):
+        return ""
+
+    def parse_returns(self, node):
+        return ""
+
+
+def _flat(text):
+    return re.sub(r"\s*\n\s*", " ", text or "")
