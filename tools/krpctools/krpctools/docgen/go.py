@@ -55,13 +55,20 @@ class GoDomain(Domain[GoLanguage]):
         # The service's own page registers the package, from the service macro
         return ".. go:package:: %s\n   :no-index:" % package_name(name)
 
-    def type(self, typ):
-        if isinstance(typ, EventType):
-            return "*%s" % self.language.runtime("Event")
-        return super().type(typ)
-
-    def raised_as(self, exception):  # noqa: ARG002
+    def raised_as(self, exception):
+        alias = self.exception_alias(exception)
+        if alias is not None:
+            return "Raised as :go:type:`%s`." % alias
         return "Wraps :go:type:`krpc.ServerError`, which ``errors.As`` also matches."
+
+    def exception_alias(self, exception):
+        """The runtime type an exception is raised as, which the stubs declare no type for"""
+        alias = self.language.exception_alias(
+            exception.service_name, exception.name, exception.mapped_type
+        )
+        if alias is None:
+            return None
+        return "krpc." + alias.rsplit(".", 1)[-1]
 
     @staticmethod
     def type_name(name):
@@ -226,6 +233,8 @@ class GoDomain(Domain[GoLanguage]):
             if is_pointer(typ):
                 return "pointer to %s, nil for null" % ref
             return ref
+        if isinstance(typ, EventType):
+            return ":go:type:`~krpc.Event`"
         return "``%s``" % self.type(typ)
 
     def _go_ref(self, obj):
@@ -251,6 +260,10 @@ class GoDomain(Domain[GoLanguage]):
         return obj.name
 
     def ref(self, obj):
+        if isinstance(obj, ExceptionNode):
+            alias = self.exception_alias(obj)
+            if alias is not None:
+                return alias
         service = obj.service_name if not isinstance(obj, Service) else obj.name
         return "%s.%s" % (package_name(service), self._go_ref(obj))
 

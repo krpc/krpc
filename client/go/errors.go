@@ -68,9 +68,9 @@ var ErrClosed = errors.New("krpc: use of a closed connection")
 func (e *ConnectionError) remoteError() {}
 
 // RemoteError is the interface every error of the client's own implements: a
-// [ConnectionError], a [ServerError] and the service exception types that wrap it, and an
-// [EncodingError]. Match it with errors.As. A [UsageError] is not a RemoteError, as it is
-// raised before any call is made.
+// [ConnectionError], a [ServerError] and the service exception types that wrap it, a
+// [StreamError] and an [EncodingError]. Match it with errors.As. A [UsageError] is not a
+// RemoteError, as it is raised before any call is made.
 type RemoteError interface {
 	error
 	remoteError()
@@ -116,6 +116,10 @@ func RegisterException(service, name string, wrap func(*ServerError) error) {
 }
 
 func serverError(e *schema.Error) error {
+	// The server removes a stream with this exception, which the client raises as its own
+	if e.Service == "KRPC" && e.Exception == "StreamRemovedException" {
+		return &StreamError{Message: e.Description}
+	}
 	err := &ServerError{
 		Service:     e.Service,
 		Name:        e.Exception,

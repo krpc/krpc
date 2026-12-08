@@ -57,7 +57,7 @@ func TestCallDeadlineWithABlockedWrite(t *testing.T) {
 	defer cancel()
 	called := make(chan error, 1)
 	go func() {
-		_, err := c.invoke(ctx, &schema.ProcedureCall{Service: "KRPC", Procedure: "GetStatus"})
+		_, err := c.invoke(ctx, &schema.ProcedureCall{Service: "KRPC", Procedure: "GetStatus"}, nil)
 		called <- err
 	}()
 	select {
@@ -78,7 +78,7 @@ func TestCallDeadlineWithABlockedWrite(t *testing.T) {
 func TestCallAfterClose(t *testing.T) {
 	c, _ := blockedConn(t)
 	c.Close()
-	_, err := c.invoke(context.Background(), &schema.ProcedureCall{Service: "KRPC", Procedure: "GetStatus"})
+	_, err := c.invoke(context.Background(), &schema.ProcedureCall{Service: "KRPC", Procedure: "GetStatus"}, nil)
 	var connErr *ConnectionError
 	if !errors.Is(err, ErrClosed) || !errors.As(err, &connErr) || connErr.Unwrap() != nil {
 		t.Fatalf("the call failed with %v, where ErrClosed with no cause is expected", err)

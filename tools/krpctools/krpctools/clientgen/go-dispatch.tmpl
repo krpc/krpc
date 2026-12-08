@@ -23,10 +23,7 @@ var members{{ service_name }}{{ enum.name }} = map[string]{{ enum.class }}{
 }
 {% endfor %}
 
-func invoke{{ service_name }}(ctx context.Context, conn *krpc.Connection, procedure string, args []*testee.Value, bound bool) (*testee.Value, error) {
-	switch procedure {
-{% for member in members %}
-	case "{{ member.remote_name }}":
+{% macro arguments(member) %}
 		if err := argumentCount(procedure, args, {{ member.required }}, {{ member.count }}); err != nil {
 			return nil, err
 		}
@@ -49,6 +46,12 @@ func invoke{{ service_name }}(ctx context.Context, conn *krpc.Connection, proced
 		}
 {% endif %}
 {% endfor %}
+{% endmacro %}
+func invoke{{ service_name }}(ctx context.Context, conn *krpc.Connection, procedure string, args []*testee.Value, bound bool) (*testee.Value, error) {
+	switch procedure {
+{% for member in members %}
+	case "{{ member.remote_name }}":
+{{ arguments(member) -}}
 {% if member.bound_call %}
 		if bound {
 {% if member.result %}
@@ -74,6 +77,27 @@ func invoke{{ service_name }}(ctx context.Context, conn *krpc.Connection, proced
 {% endfor %}
 	}
 	return nil, unsupported("The testee cannot call {{ service_name }}." + procedure)
+}
+
+func addStream{{ service_name }}(ctx context.Context, conn *krpc.Connection, procedure string, args []*testee.Value, bound bool) (streamHandle, error) {
+	switch procedure {
+{% for member in members if member.stream_call %}
+	case "{{ member.remote_name }}":
+{{ arguments(member) -}}
+		call := {{ member.stream_call }}
+{% if member.bound_stream_call %}
+		if bound {
+			call = {{ member.bound_stream_call }}
+		}
+{% endif %}
+		s, err := krpc.AddStream(ctx, call)
+		if err != nil {
+			return nil, err
+		}
+		return streamOf(s, {% if member.result %}{{ member.result.result }}{% else %}resultVoid{% endif %}), nil
+{% endfor %}
+	}
+	return nil, unsupported("The testee cannot stream {{ service_name }}." + procedure)
 }
 {% for struct in structs %}
 

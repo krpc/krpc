@@ -36,6 +36,15 @@ func (s *Service) Frob(ctx context.Context, opts ...FrobOption) error {
 	return krpc.InvokeVoid(ctx, s.conn, "ServiceA", "Frob", args...)
 }
 
+// FrobCall is the call of [Service.Frob], for a stream.
+func (s *Service) FrobCall(opts ...FrobOption) krpc.Call[struct{}] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.frobArg())
+	}
+	return krpc.NewVoidCall(s.conn, "ServiceA", "Frob", args...)
+}
+
 // Defaults to a collection containing a member of another service's enumeration.
 //
 // Options:
@@ -47,6 +56,15 @@ func (s *Service) FrobAll(ctx context.Context, opts ...FrobAllOption) error {
 		args = append(args, o.frobAllArg())
 	}
 	return krpc.InvokeVoid(ctx, s.conn, "ServiceA", "FrobAll", args...)
+}
+
+// FrobAllCall is the call of [Service.FrobAll], for a stream.
+func (s *Service) FrobAllCall(opts ...FrobAllOption) krpc.Call[struct{}] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.frobAllArg())
+	}
+	return krpc.NewVoidCall(s.conn, "ServiceA", "FrobAll", args...)
 }
 
 // FrobOption is an optional argument of [Service.Frob]:

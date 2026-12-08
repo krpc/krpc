@@ -828,7 +828,7 @@
 
       :param milliseconds:
       :param repeats: Pass it with ``WithRepeats``. Defaults to ``1``.
-      :rtype: ``*krpc.Event``
+      :rtype: :go:type:`~krpc.Event`
    
 
    .. go:method:: OptionalArguments(ctx context.Context, x string, opts ...OptionalArgumentsOption) (string, error)
@@ -854,7 +854,7 @@
 
 
       :param milliseconds:
-      :rtype: ``*krpc.Event``
+      :rtype: :go:type:`~krpc.Event`
    
 
    .. go:method:: RemoveTestObject(ctx context.Context, value TestClass) error

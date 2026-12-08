@@ -39,7 +39,7 @@ from ..lang.go import package_name as go_package_name
 from ..lang.go import type_name as go_type_name
 from ..lang.java import JavaLanguage
 from .cnano import CnanoGenerator
-from .generator import Generator
+from .generator import Generator, is_streamed
 from .go import GoGenerator
 
 # The kind of value each value type converts as, named after the field of a conformance Value
@@ -202,8 +202,7 @@ class DispatchGenerator(Generator):
         # A class's property accessor is called through an object
         if cls is not None and member_kind in ACCESSORS:
             member_kind = "class_" + member_kind
-        # An event is a handle to a stream, and a procedure that returns one is not streamed
-        streamed = not isinstance(return_type, EventType)
+        streamed = is_streamed(return_type)
         # A call for each number of arguments, where the stub fills in the defaults of the
         # arguments left off the end
         counts = [len(parameters)]
@@ -1067,6 +1066,9 @@ class GoDispatchGenerator(DispatchGenerator, GoGenerator):
             % (cls, self.object_field(service, name)),
         }
 
+    def event(self, typ):
+        return {"result": "resultEvent"}
+
     def enum(self, typ):
         self._import_service(typ.protobuf_type.service)
         service = typ.protobuf_type.service
@@ -1124,25 +1126,30 @@ class GoDispatchGenerator(DispatchGenerator, GoGenerator):
         args = [p["name"] for p in required[1 if kind == "method" else 0 :]]
         if optional:
             args.append("opts...")
-        call_args = ", ".join(["ctx"] + args)
-        bound_call = None
-        if kind == "service":
-            call = "%s.New(conn).%s(%s)" % (package, stub["name"], call_args)
-        elif kind == "method":
-            call = "a0.%s(%s)" % (stub["name"], call_args)
-        else:
-            call = "%s.%s%s(%s)" % (
-                package,
-                stub["owner"],
-                stub["name"],
-                ", ".join(["ctx", "conn"] + args),
+
+        def calls(name, lead):
+            """A call of a function of the stubs, and of its bound form for a static
+            method"""
+            if kind == "service":
+                return "%s.New(conn).%s(%s)" % (
+                    package,
+                    name,
+                    ", ".join(lead + args),
+                ), None
+            if kind == "method":
+                return "a0.%s(%s)" % (name, ", ".join(lead + args)), None
+            return (
+                "%s.%s%s(%s)"
+                % (package, stub["owner"], name, ", ".join(lead + ["conn"] + args)),
+                "%s.Bind%s(conn).%s(%s)"
+                % (package, stub["owner"], name, ", ".join(lead + args)),
             )
-            bound_call = "%s.Bind%s(conn).%s(%s)" % (
-                package,
-                stub["owner"],
-                stub["name"],
-                call_args,
-            )
+
+        call, bound_call = calls(stub["name"], ["ctx"])
+        # The Call form of the member, which takes the arguments without the context
+        stream_call, bound_stream_call = (
+            calls(stub["call"], []) if stub["streamable"] else (None, None)
+        )
         options_type = None
         if stub["interface"]:
             options_type = "%s.%s" % (package, stub["interface"])
@@ -1155,4 +1162,6 @@ class GoDispatchGenerator(DispatchGenerator, GoGenerator):
             "result": result,
             "call": call,
             "bound_call": bound_call,
+            "stream_call": stream_call,
+            "bound_stream_call": bound_stream_call,
         }

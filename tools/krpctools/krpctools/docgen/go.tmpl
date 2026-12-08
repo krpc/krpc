@@ -177,6 +177,15 @@
 {% endmacro %}
 
 {% macro exception(x) %}{{ mark_documented(x) }}
+{% if domain.exception_alias(x) %}
+.. go:type:: {{ domain.exception_type_name(x.name) }}
+   :no-index:
+
+{{ gendoc(x.documentation) | indent }}
+
+   {{ domain.raised_as(x) }}
+
+{% else %}
 .. go:type:: {{ domain.exception_type_name(x.name) }} struct
 
 {% if x.deprecated %}{{ deprecated(x) | indent }}
@@ -188,6 +197,7 @@
 
 {% endif %}
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}{% endif %}
+{% endif %}
 {% endmacro %}
 
 {% macro returns(x) %}

@@ -305,10 +305,14 @@ class Generator(Generic[LanguageT]):
             if (service, class_name) in self.class_ancestors(service, other)
         )
         return set(
-            self.parse_name(member)
+            self.helper_scope_name(kind, member)
             for cls in classes
-            for _, member in self.class_procedures(*cls)
+            for kind, member in self.class_procedures(*cls)
         )
+
+    def helper_scope_name(self, kind, member):
+        """The name in the generated code of a member of a class, of the given kind"""
+        return self.parse_name(member)
 
     def derive_class_bases(self, context, spec, root):
         """Derive each class from its base, named by spec(service, name), or from root, and
@@ -604,6 +608,12 @@ def returns_kind(typ):
     if isinstance(typ, EventType):
         return "event"
     return "value"
+
+
+def is_streamed(return_type):
+    """Whether a client can stream a procedure. An event is a handle to a stream, and a
+    procedure that returns one is not streamed."""
+    return not isinstance(return_type, EventType)
 
 
 def _ordered_structs(structs, service_name):

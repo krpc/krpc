@@ -70,9 +70,11 @@ type Connection struct {
 	mu        sync.Mutex
 	nextID    uint64
 	// The calls waiting for their responses, by request id, and the requests whose callers
-	// stopped waiting
-	pending   map[uint64]chan result
-	abandoned map[uint64]struct{}
+	// stopped waiting, with whether each adds a stream
+	pending   map[uint64]*pendingCall
+	abandoned map[uint64]bool
+	// The streams the client holds, by id
+	streams map[uint64]*streamState
 	// The error that ended the connection, once it has ended
 	err    error
 	closed bool
@@ -83,6 +85,13 @@ type Connection struct {
 type result struct {
 	response *schema.Response
 	err      error
+}
+
+// A call waiting for its response. For a call that adds a stream, the hook runs on the reading
+// goroutine with the stream's id as the response arrives, before the next message is read.
+type pendingCall struct {
+	ch         chan result
+	addsStream func(id uint64)
 }
 
 // Connect connects to the server over TCP/IP. The context bounds the dial and the handshake.
@@ -141,8 +150,9 @@ func newConn(netConn net.Conn, stallTimeout time.Duration) *Connection {
 	return &Connection{
 		conn:         netConn,
 		stallTimeout: stallTimeout,
-		pending:      map[uint64]chan result{},
-		abandoned:    map[uint64]struct{}{},
+		pending:      map[uint64]*pendingCall{},
+		abandoned:    map[uint64]bool{},
+		streams:      map[uint64]*streamState{},
 		done:         make(chan struct{}),
 		writeLock:    make(chan struct{}, 1),
 	}
@@ -343,7 +353,7 @@ func (c *Connection) readLoop() {
 				return
 			}
 		case *schema.Message_StreamUpdate:
-			// Streams come in a later phase
+			c.update(content.StreamUpdate)
 		case *schema.Message_Disconnect:
 			c.fail(disconnectError(content.Disconnect))
 			return
@@ -359,14 +369,27 @@ func (c *Connection) readLoop() {
 // Passes a response to the call waiting for it
 func (c *Connection) deliver(response *schema.Response) error {
 	c.mu.Lock()
-	defer c.mu.Unlock()
-	if ch, ok := c.pending[response.Id]; ok {
+	if call, ok := c.pending[response.Id]; ok {
 		delete(c.pending, response.Id)
-		ch <- result{response: response}
+		c.mu.Unlock()
+		if call.addsStream != nil {
+			if id, ok := streamID(response); ok {
+				call.addsStream(id)
+			}
+		}
+		call.ch <- result{response: response}
 		return nil
 	}
-	if _, ok := c.abandoned[response.Id]; ok {
+	defer c.mu.Unlock()
+	if addsStream, ok := c.abandoned[response.Id]; ok {
 		delete(c.abandoned, response.Id)
+		// No handle holds the stream. The remove runs on its own goroutine, as the reading
+		// goroutine makes no writes.
+		if addsStream {
+			if id, ok := streamID(response); ok {
+				go c.removeStream(context.Background(), id)
+			}
+		}
 		return nil
 	}
 	// A response that arrives once the client has sent its disconnect reaches no call
@@ -381,30 +404,38 @@ func (c *Connection) deliver(response *schema.Response) error {
 // failure sends a disconnect with its reason first. The reading goroutine reads no further
 // message, so its wait for the write lock blocks no other read.
 func (c *Connection) fail(err error) {
-	var failure *protocolFailure
-	if errors.As(err, &failure) {
-		c.writeDisconnect(&schema.Disconnect{Reason: failure.reason, Message: failure.message})
-		err = &ConnectionError{Message: failure.message}
-	}
 	var connErr *ConnectionError
-	if !errors.As(err, &connErr) {
+	var failure *protocolFailure
+	switch {
+	case errors.As(err, &connErr):
+		// The error the connection ended with already, which Close passes
+	case errors.As(err, &failure):
+		c.writeDisconnect(&schema.Disconnect{Reason: failure.reason, Message: failure.message})
+		err = &ConnectionError{Message: "the connection failed", Err: failure}
+	default:
 		err = &ConnectionError{Message: "the connection ended", Err: err}
 	}
 	c.mu.Lock()
 	if c.err == nil {
 		c.err = err
 	}
-	c.failPending(err)
+	c.failPending(err, false)
 	c.conn.Close()
 }
 
-// Fails the calls waiting for responses, with c.mu held, which it releases
-func (c *Connection) failPending(err error) {
+// Fails the calls waiting for responses, and ends each stream, discarding an unseen firing for
+// a close, with c.mu held, which it releases
+func (c *Connection) failPending(err error, discard bool) {
 	pending := c.pending
-	c.pending = map[uint64]chan result{}
+	c.pending = map[uint64]*pendingCall{}
+	streams := c.streams
+	c.streams = map[uint64]*streamState{}
 	c.mu.Unlock()
-	for _, ch := range pending {
-		ch <- result{err: err}
+	for _, call := range pending {
+		call.ch <- result{err: err}
+	}
+	for _, stream := range streams {
+		stream.end(err, discard)
 	}
 }
 
@@ -424,7 +455,7 @@ func (c *Connection) Close() error {
 	}
 	// The calls waiting for responses fail now, as the server may answer them before it
 	// reads the disconnect
-	c.failPending(c.err)
+	c.failPending(c.err, true)
 	if !ended && c.writeDisconnect(&schema.Disconnect{Reason: schema.Disconnect_CLOSED}) {
 		if hc, ok := c.conn.(interface{ CloseWrite() error }); ok {
 			hc.CloseWrite()
@@ -444,8 +475,24 @@ func (c *Connection) ClientID() []byte {
 	return append([]byte{}, c.clientID...)
 }
 
-// Sends a request with one call, and waits for its response
-func (c *Connection) invoke(ctx context.Context, call *schema.ProcedureCall) (*schema.ProcedureResult, error) {
+// The id of the stream a response to a call that adds a stream gives, when it gives one
+func streamID(response *schema.Response) (uint64, bool) {
+	r, err := result{response: response}.procedureResult()
+	if err != nil {
+		return 0, false
+	}
+	id, err := decodeResult(nil, Uint64, r)
+	return id, err == nil
+}
+
+// Removes a stream on the server
+func (c *Connection) removeStream(ctx context.Context, id uint64) error {
+	return InvokeVoid(ctx, c, "KRPC", "RemoveStream", Arg(0, Uint64, id))
+}
+
+// Sends a request with one call, and waits for its response. addsStream, when not nil, runs on
+// the reading goroutine with the id of the stream the call adds.
+func (c *Connection) invoke(ctx context.Context, call *schema.ProcedureCall, addsStream func(id uint64)) (*schema.ProcedureResult, error) {
 	if c == nil {
 		return nil, usageError("a call needs a connection, which a null object has none of")
 	}
@@ -458,7 +505,7 @@ func (c *Connection) invoke(ctx context.Context, call *schema.ProcedureCall) (*s
 	}
 	c.nextID++
 	id := c.nextID
-	c.pending[id] = ch
+	c.pending[id] = &pendingCall{ch: ch, addsStream: addsStream}
 	c.mu.Unlock()
 
 	request := &schema.Message{Content: &schema.Message_Request{
@@ -478,24 +525,34 @@ func (c *Connection) invoke(ctx context.Context, call *schema.ProcedureCall) (*s
 	}
 	select {
 	case r := <-ch:
-		if r.err != nil {
-			return nil, r.err
-		}
-		if r.response.Error != nil {
-			return nil, serverError(r.response.Error)
-		}
-		if len(r.response.Results) != 1 {
-			return nil, encodingError(
-				"a response holds %d results, where 1 is expected", len(r.response.Results))
-		}
-		return r.response.Results[0], nil
+		return r.procedureResult()
 	case <-ctx.Done():
 		c.mu.Lock()
-		if _, ok := c.pending[id]; ok {
+		call, waiting := c.pending[id]
+		if waiting {
 			delete(c.pending, id)
-			c.abandoned[id] = struct{}{}
+			c.abandoned[id] = call.addsStream != nil
 		}
 		c.mu.Unlock()
-		return nil, ctx.Err()
+		if waiting {
+			return nil, ctx.Err()
+		}
+		// The response, or the connection's failure, has reached the call already, and any
+		// stream it adds is registered
+		return (<-ch).procedureResult()
 	}
+}
+
+// The result of the one call of a request
+func (r result) procedureResult() (*schema.ProcedureResult, error) {
+	if r.err != nil {
+		return nil, r.err
+	}
+	if r.response.Error != nil {
+		return nil, serverError(r.response.Error)
+	}
+	if len(r.response.Results) != 1 {
+		return nil, encodingError("a response holds %d results, where 1 is expected", len(r.response.Results))
+	}
+	return r.response.Results[0], nil
 }

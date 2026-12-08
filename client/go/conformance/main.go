@@ -29,6 +29,8 @@ var profiles = []string{
 	"error-types",
 	"defaults",
 	"skipped-arguments",
+	"streams",
+	"events",
 	"connections",
 	"inheritance",
 	"concurrency",
@@ -176,6 +178,9 @@ func run(ctx context.Context, command *testee.Command) (reply *testee.Reply) {
 }
 
 func dispatch(ctx context.Context, command *testee.Command, reply *testee.Reply) (*testee.Value, error) {
+	if value, ok, err := streamCommand(ctx, command, reply); ok {
+		return value, err
+	}
 	switch c := command.Command.(type) {
 	case *testee.Command_Connect:
 		return resultNone(), connect(ctx, command.Connection, c.Connect)
@@ -266,6 +271,7 @@ func connect(ctx context.Context, name string, c *testee.Connect) error {
 	}
 	if name == "" {
 		clearHandles()
+		clearStreamHandles()
 	}
 	opts := krpc.Options{Name: c.Name}
 	var err error
@@ -335,6 +341,7 @@ func unsupported(message string) error { return &unsupportedError{message} }
 func toError(err error) *testee.Error {
 	e := &testee.Error{Message: err.Error(), NativeTypes: nativeTypes(err)}
 	var unsupportedErr *unsupportedError
+	var streamErr *krpc.StreamError
 	var connErr *krpc.ConnectionError
 	var encodingErr *krpc.EncodingError
 	var usageErr *krpc.UsageError
@@ -344,6 +351,8 @@ func toError(err error) *testee.Error {
 		e.Kind = testee.Error_UNSUPPORTED
 	case errors.Is(err, context.Canceled):
 		e.Kind = testee.Error_INTERRUPT
+	case errors.As(err, &streamErr):
+		e.Kind = testee.Error_STREAM
 	case errors.As(err, &connErr):
 		e.Kind = testee.Error_CONNECTION
 		e.Status = string(connErr.Status)

@@ -75,3 +75,14 @@ test_values.py::test_null_in_non_nullable_slot[dictionary-value]  # The client's
 test_values.py::test_null_in_non_nullable_slot[tuple-item]  # The client's type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[struct-field]  # The client's type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[nested-element]  # The client's type cannot hold null
+test_calls.py::test_deprecated_stream[procedure]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_stream[property]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_stream[method]  # As test_deprecated_procedure
+test_streams.py::test_hash  # Go has no hash of a handle
+test_events.py::test_hash  # As test_streams.py::test_hash
+test_streams.py::test_wait_timeout_values[negative]  # A wait takes a context, whose deadline cannot be negative or NaN
+test_streams.py::test_wait_timeout_values[nan]  # As test_wait_timeout_values[negative]
+test_events.py::test_wait_timeout_values[negative]  # As test_streams.py::test_wait_timeout_values[negative]
+test_events.py::test_wait_timeout_values[nan]  # As test_streams.py::test_wait_timeout_values[negative]
+test_streams.py::test_procedure_returning_an_event  # A procedure that returns an event has no Call form, so Go has no way to stream it
+test_streams.py::test_members[extension-member]  # As test_calls.py::test_class_extension_members

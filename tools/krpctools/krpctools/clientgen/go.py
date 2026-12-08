@@ -12,6 +12,7 @@ from krpc.types import (
     ClassType,
     DictionaryType,
     EnumerationType,
+    EventType,
     ListType,
     SetType,
     StructType,
@@ -40,14 +41,21 @@ from ..lang.go import (
 )
 from . import crefs
 from .docparser import DocParser
-from .generator import Generator
+from .generator import Generator, is_streamed
 
 # The longest line of a doc comment, before the "// " prefix
 DOC_WIDTH = 90
 
 # The error types the runtime package declares by hand
 RUNTIME_ERROR_TYPES = frozenset(
-    ["ConnectionError", "EncodingError", "RemoteError", "ServerError", "UsageError"]
+    [
+        "ConnectionError",
+        "EncodingError",
+        "RemoteError",
+        "ServerError",
+        "StreamError",
+        "UsageError",
+    ]
 )
 
 
@@ -612,6 +620,7 @@ class GoGenerator(Generator[GoLanguage]):
                     "doc": _comment(self._doc(exception)),
                 }
                 for name, exception in context["exceptions"].items()
+                if exception["alias"] is None
             ],
         }
         result.update(self._options(members))
@@ -636,7 +645,10 @@ class GoGenerator(Generator[GoLanguage]):
             names.extend(x["name"] for x in result[key])
         names.extend(constant for x in result["enums"] for constant, _ in x["names"])
         names.extend(x["type"] for x in result["exceptions"])
-        names.extend(m["owner"] + m["name"] for m in result["static_members"])
+        for m in result["static_members"]:
+            names.append(m["owner"] + m["name"])
+            if m["streamable"]:
+                names.append(m["owner"] + m["call"])
         for cls in result["bound_classes"]:
             names.extend(("Bind" + cls["name"], cls["name"] + "Bound"))
         for x in result["option_types"]:
@@ -685,7 +697,27 @@ class GoGenerator(Generator[GoLanguage]):
             except Unsupported:
                 continue
         self._option_names(members)
+        # The stream helper of a member, FooCall beside Foo. One named as another member of
+        # its scope takes an underscore, as in Foo_Call. The scope of a method includes the
+        # methods of the class's bases, and of the classes derived from it.
+        scopes = {}
+        for m in members:
+            scopes.setdefault((m["kind"], m["owner"]), set()).add(m["name"])
+        for (kind, owner), scope in scopes.items():
+            if kind == "method":
+                scope |= self.helper_scope(self._service, owner)
+        for m in members:
+            call = m["name"] + "Call"
+            if call in scopes[(m["kind"], m["owner"])]:
+                call = m["name"] + "_Call"
+            m["call"] = call
         return members
+
+    def helper_scope_name(self, kind, member):
+        name = member
+        if kind == "setter":
+            name = "Set" + name
+        return self.language.class_member_name(name)
 
     @staticmethod
     def _accessors(owner, prop):
@@ -782,7 +814,14 @@ class GoGenerator(Generator[GoLanguage]):
                 ),
             ),
             "return_type": self.go_type(return_type) if return_type else None,
-            "codec": self.codec(return_type) if return_type else None,
+            "event": isinstance(return_type, EventType),
+            "codec": (
+                self.codec(return_type)
+                if return_type and not isinstance(return_type, EventType)
+                else None
+            ),
+            # A streamed member has a Call form, which builds the call for a stream
+            "streamable": is_streamed(return_type),
         }
         if options:
             member["interface"] = option_interface(owner, name)

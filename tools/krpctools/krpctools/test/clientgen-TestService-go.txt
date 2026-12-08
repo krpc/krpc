@@ -32,8 +32,25 @@ func (s *Service) AddMultipleValues(ctx context.Context, x float32, y int32, z i
 	)
 }
 
+// AddMultipleValuesCall is the call of [Service.AddMultipleValues], for a stream.
+func (s *Service) AddMultipleValuesCall(x float32, y int32, z int64) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "AddMultipleValues", krpc.String,
+		krpc.Arg(0, krpc.Float, x),
+		krpc.Arg(1, krpc.Sint32, y),
+		krpc.Arg(2, krpc.Sint64, z),
+	)
+}
+
 func (s *Service) AddToObjectDictionary(ctx context.Context, d map[string]TestClass, key string) (map[string]TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "AddToObjectDictionary", codecDictionaryStringTestServiceTestClass,
+		krpc.Arg(0, codecDictionaryStringTestServiceTestClass, d),
+		krpc.Arg(1, krpc.String, key),
+	)
+}
+
+// AddToObjectDictionaryCall is the call of [Service.AddToObjectDictionary], for a stream.
+func (s *Service) AddToObjectDictionaryCall(d map[string]TestClass, key string) krpc.Call[map[string]TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "AddToObjectDictionary", codecDictionaryStringTestServiceTestClass,
 		krpc.Arg(0, codecDictionaryStringTestServiceTestClass, d),
 		krpc.Arg(1, krpc.String, key),
 	)
@@ -46,8 +63,24 @@ func (s *Service) AddToObjectList(ctx context.Context, l []TestClass, value stri
 	)
 }
 
+// AddToObjectListCall is the call of [Service.AddToObjectList], for a stream.
+func (s *Service) AddToObjectListCall(l []TestClass, value string) krpc.Call[[]TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "AddToObjectList", codecListTestServiceTestClass,
+		krpc.Arg(0, codecListTestServiceTestClass, l),
+		krpc.Arg(1, krpc.String, value),
+	)
+}
+
 func (s *Service) AddToObjectSet(ctx context.Context, h map[TestClass]struct{}, value string) (map[TestClass]struct{}, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "AddToObjectSet", codecSetTestServiceTestClass,
+		krpc.Arg(0, codecSetTestServiceTestClass, h),
+		krpc.Arg(1, krpc.String, value),
+	)
+}
+
+// AddToObjectSetCall is the call of [Service.AddToObjectSet], for a stream.
+func (s *Service) AddToObjectSetCall(h map[TestClass]struct{}, value string) krpc.Call[map[TestClass]struct{}] {
+	return krpc.NewCall(s.conn, "TestService", "AddToObjectSet", codecSetTestServiceTestClass,
 		krpc.Arg(0, codecSetTestServiceTestClass, h),
 		krpc.Arg(1, krpc.String, value),
 	)
@@ -67,8 +100,27 @@ func (s *Service) BlockingProcedure(ctx context.Context, n int32, opts ...Blocki
 	return krpc.Invoke(ctx, s.conn, "TestService", "BlockingProcedure", krpc.Sint32, args...)
 }
 
+// BlockingProcedureCall is the call of [Service.BlockingProcedure], for a stream.
+func (s *Service) BlockingProcedureCall(n int32, opts ...BlockingProcedureOption) krpc.Call[int32] {
+	args := make([]krpc.Argument, 0, 1+len(opts))
+	args = append(args,
+		krpc.Arg(0, krpc.Sint32, n),
+	)
+	for _, o := range opts {
+		args = append(args, o.blockingProcedureArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "BlockingProcedure", krpc.Sint32, args...)
+}
+
 func (s *Service) BoolToString(ctx context.Context, value bool) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "BoolToString", krpc.String,
+		krpc.Arg(0, krpc.Bool, value),
+	)
+}
+
+// BoolToStringCall is the call of [Service.BoolToString], for a stream.
+func (s *Service) BoolToStringCall(value bool) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "BoolToString", krpc.String,
 		krpc.Arg(0, krpc.Bool, value),
 	)
 }
@@ -84,8 +136,24 @@ func (s *Service) BytesDefault(ctx context.Context, opts ...BytesDefaultOption) 
 	return krpc.Invoke(ctx, s.conn, "TestService", "BytesDefault", krpc.Bytes, args...)
 }
 
+// BytesDefaultCall is the call of [Service.BytesDefault], for a stream.
+func (s *Service) BytesDefaultCall(opts ...BytesDefaultOption) krpc.Call[[]byte] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.bytesDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "BytesDefault", krpc.Bytes, args...)
+}
+
 func (s *Service) BytesToHexString(ctx context.Context, value []byte) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "BytesToHexString", krpc.String,
+		krpc.Arg(0, krpc.Bytes, value),
+	)
+}
+
+// BytesToHexStringCall is the call of [Service.BytesToHexString], for a stream.
+func (s *Service) BytesToHexStringCall(value []byte) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "BytesToHexString", krpc.String,
 		krpc.Arg(0, krpc.Bytes, value),
 	)
 }
@@ -95,14 +163,29 @@ func (s *Service) Count(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "Count", krpc.Sint32)
 }
 
+// Count_Call is the call of [Service.Count], for a stream.
+func (s *Service) Count_Call() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "Count", krpc.Sint32)
+}
+
 // A procedure named after the C++ call helper of Count.
 func (s *Service) CountCall(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "CountCall", krpc.Sint32)
 }
 
+// CountCallCall is the call of [Service.CountCall], for a stream.
+func (s *Service) CountCallCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "CountCall", krpc.Sint32)
+}
+
 // A procedure named after the C++ call template helper of Count.
 func (s *Service) CountCallTemplate(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "CountCallTemplate", krpc.Sint32)
+}
+
+// CountCallTemplateCall is the call of [Service.CountCallTemplate], for a stream.
+func (s *Service) CountCallTemplateCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "CountCallTemplate", krpc.Sint32)
 }
 
 // Options:
@@ -115,6 +198,15 @@ func (s *Service) Counter(ctx context.Context, opts ...CounterOption) (int32, er
 		args = append(args, o.counterArg())
 	}
 	return krpc.Invoke(ctx, s.conn, "TestService", "Counter", krpc.Sint32, args...)
+}
+
+// CounterCall is the call of [Service.Counter], for a stream.
+func (s *Service) CounterCall(opts ...CounterOption) krpc.Call[int32] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.counterArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "Counter", krpc.Sint32, args...)
 }
 
 // Returns a struct whose IntField counts the number of times it has been called, so that a
@@ -131,9 +223,26 @@ func (s *Service) CounterStruct(ctx context.Context, opts ...CounterStructOption
 	return krpc.Invoke(ctx, s.conn, "TestService", "CounterStruct", TestStructCodec, args...)
 }
 
+// CounterStructCall is the call of [Service.CounterStruct], for a stream.
+func (s *Service) CounterStructCall(opts ...CounterStructOption) krpc.Call[TestStruct] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.counterStructArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "CounterStruct", TestStructCodec, args...)
+}
+
 // A new circle.
 func (s *Service) CreateCircle(ctx context.Context, name string, radius float64) (Circle, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "CreateCircle", CircleCodec,
+		krpc.Arg(0, krpc.String, name),
+		krpc.Arg(1, krpc.Double, radius),
+	)
+}
+
+// CreateCircleCall is the call of [Service.CreateCircle], for a stream.
+func (s *Service) CreateCircleCall(name string, radius float64) krpc.Call[Circle] {
+	return krpc.NewCall(s.conn, "TestService", "CreateCircle", CircleCodec,
 		krpc.Arg(0, krpc.String, name),
 		krpc.Arg(1, krpc.Double, radius),
 	)
@@ -146,9 +255,21 @@ func (s *Service) CreateDeprecatedClass(ctx context.Context) (DeprecatedClass, e
 	return krpc.Invoke(ctx, s.conn, "TestService", "CreateDeprecatedClass", DeprecatedClassCodec)
 }
 
+// CreateDeprecatedClassCall is the call of [Service.CreateDeprecatedClass], for a stream.
+func (s *Service) CreateDeprecatedClassCall() krpc.Call[DeprecatedClass] {
+	return krpc.NewCall(s.conn, "TestService", "CreateDeprecatedClass", DeprecatedClassCodec)
+}
+
 // A new object of the class named Object.
 func (s *Service) CreateObject(ctx context.Context, name string) (Object, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "CreateObject", ObjectCodec,
+		krpc.Arg(0, krpc.String, name),
+	)
+}
+
+// CreateObjectCall is the call of [Service.CreateObject], for a stream.
+func (s *Service) CreateObjectCall(name string) krpc.Call[Object] {
+	return krpc.NewCall(s.conn, "TestService", "CreateObject", ObjectCodec,
 		krpc.Arg(0, krpc.String, name),
 	)
 }
@@ -159,9 +280,23 @@ func (s *Service) CreateTestObject(ctx context.Context, value string) (TestClass
 	)
 }
 
+// CreateTestObjectCall is the call of [Service.CreateTestObject], for a stream.
+func (s *Service) CreateTestObjectCall(value string) krpc.Call[TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "CreateTestObject", TestClassCodec,
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
 // A new triangle.
 func (s *Service) CreateTriangle(ctx context.Context, name string) (Triangle, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "CreateTriangle", TriangleCodec,
+		krpc.Arg(0, krpc.String, name),
+	)
+}
+
+// CreateTriangleCall is the call of [Service.CreateTriangle], for a stream.
+func (s *Service) CreateTriangleCall(name string) krpc.Call[Triangle] {
+	return krpc.NewCall(s.conn, "TestService", "CreateTriangle", TriangleCodec,
 		krpc.Arg(0, krpc.String, name),
 	)
 }
@@ -175,11 +310,25 @@ func (s *Service) DeprecatedProcedure(ctx context.Context, value float32) (strin
 	)
 }
 
+// DeprecatedProcedureCall is the call of [Service.DeprecatedProcedure], for a stream.
+func (s *Service) DeprecatedProcedureCall(value float32) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "DeprecatedProcedure", krpc.String,
+		krpc.Arg(0, krpc.Float, value),
+	)
+}
+
 // Deprecated procedure with no reason documentation string.
 //
 // Deprecated: do not use.
 func (s *Service) DeprecatedProcedureNoMessage(ctx context.Context, value float32) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "DeprecatedProcedureNoMessage", krpc.String,
+		krpc.Arg(0, krpc.Float, value),
+	)
+}
+
+// DeprecatedProcedureNoMessageCall is the call of [Service.DeprecatedProcedureNoMessage], for a stream.
+func (s *Service) DeprecatedProcedureNoMessageCall(value float32) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "DeprecatedProcedureNoMessage", krpc.String,
 		krpc.Arg(0, krpc.Float, value),
 	)
 }
@@ -191,9 +340,21 @@ func (s *Service) DeprecatedStructProcedure(ctx context.Context) (DeprecatedStru
 	return krpc.Invoke(ctx, s.conn, "TestService", "DeprecatedStructProcedure", DeprecatedStructCodec)
 }
 
+// DeprecatedStructProcedureCall is the call of [Service.DeprecatedStructProcedure], for a stream.
+func (s *Service) DeprecatedStructProcedureCall() krpc.Call[DeprecatedStruct] {
+	return krpc.NewCall(s.conn, "TestService", "DeprecatedStructProcedure", DeprecatedStructCodec)
+}
+
 // The description of a shape.
 func (s *Service) DescribeShape(ctx context.Context, shape Shape) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "DescribeShape", krpc.String,
+		krpc.Arg(0, ShapeCodec, shape),
+	)
+}
+
+// DescribeShapeCall is the call of [Service.DescribeShape], for a stream.
+func (s *Service) DescribeShapeCall(shape Shape) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "DescribeShape", krpc.String,
 		krpc.Arg(0, ShapeCodec, shape),
 	)
 }
@@ -207,6 +368,15 @@ func (s *Service) DictionaryDefault(ctx context.Context, opts ...DictionaryDefau
 		args = append(args, o.dictionaryDefaultArg())
 	}
 	return krpc.Invoke(ctx, s.conn, "TestService", "DictionaryDefault", codecDictionarySint32Bool, args...)
+}
+
+// DictionaryDefaultCall is the call of [Service.DictionaryDefault], for a stream.
+func (s *Service) DictionaryDefaultCall(opts ...DictionaryDefaultOption) krpc.Call[map[int32]bool] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.dictionaryDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "DictionaryDefault", codecDictionarySint32Bool, args...)
 }
 
 // Procedure whose defaults are the special values of double.
@@ -226,8 +396,24 @@ func (s *Service) DoubleSpecialDefaults(ctx context.Context, opts ...DoubleSpeci
 	return krpc.Invoke(ctx, s.conn, "TestService", "DoubleSpecialDefaults", codecListDouble, args...)
 }
 
+// DoubleSpecialDefaultsCall is the call of [Service.DoubleSpecialDefaults], for a stream.
+func (s *Service) DoubleSpecialDefaultsCall(opts ...DoubleSpecialDefaultsOption) krpc.Call[[]float64] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.doubleSpecialDefaultsArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "DoubleSpecialDefaults", codecListDouble, args...)
+}
+
 func (s *Service) DoubleToString(ctx context.Context, value float64) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "DoubleToString", krpc.String,
+		krpc.Arg(0, krpc.Double, value),
+	)
+}
+
+// DoubleToStringCall is the call of [Service.DoubleToString], for a stream.
+func (s *Service) DoubleToStringCall(value float64) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "DoubleToString", krpc.String,
 		krpc.Arg(0, krpc.Double, value),
 	)
 }
@@ -239,8 +425,22 @@ func (s *Service) DumpExpressionTree(ctx context.Context, expression krpc.Expres
 	)
 }
 
+// DumpExpressionTreeCall is the call of [Service.DumpExpressionTree], for a stream.
+func (s *Service) DumpExpressionTreeCall(expression krpc.Expression) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "DumpExpressionTree", krpc.String,
+		krpc.Arg(0, krpc.ExpressionCodec, expression),
+	)
+}
+
 func (s *Service) EchoBranch(ctx context.Context, value TestBranch) (TestBranch, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoBranch", TestBranchCodec,
+		krpc.Arg(0, TestBranchCodec, value),
+	)
+}
+
+// EchoBranchCall is the call of [Service.EchoBranch], for a stream.
+func (s *Service) EchoBranchCall(value TestBranch) krpc.Call[TestBranch] {
+	return krpc.NewCall(s.conn, "TestService", "EchoBranch", TestBranchCodec,
 		krpc.Arg(0, TestBranchCodec, value),
 	)
 }
@@ -251,8 +451,22 @@ func (s *Service) EchoDictionaryOfNullableObjects(ctx context.Context, d map[str
 	)
 }
 
+// EchoDictionaryOfNullableObjectsCall is the call of [Service.EchoDictionaryOfNullableObjects], for a stream.
+func (s *Service) EchoDictionaryOfNullableObjectsCall(d map[string]TestClass) krpc.Call[map[string]TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "EchoDictionaryOfNullableObjects", codecDictionaryStringNullableTestServiceTestClass,
+		krpc.Arg(0, codecDictionaryStringNullableTestServiceTestClass, d),
+	)
+}
+
 func (s *Service) EchoGrid(ctx context.Context, value TestGrid) (TestGrid, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoGrid", TestGridCodec,
+		krpc.Arg(0, TestGridCodec, value),
+	)
+}
+
+// EchoGridCall is the call of [Service.EchoGrid], for a stream.
+func (s *Service) EchoGridCall(value TestGrid) krpc.Call[TestGrid] {
+	return krpc.NewCall(s.conn, "TestService", "EchoGrid", TestGridCodec,
 		krpc.Arg(0, TestGridCodec, value),
 	)
 }
@@ -263,8 +477,22 @@ func (s *Service) EchoListOfNullableInts(ctx context.Context, l []*int32) ([]*in
 	)
 }
 
+// EchoListOfNullableIntsCall is the call of [Service.EchoListOfNullableInts], for a stream.
+func (s *Service) EchoListOfNullableIntsCall(l []*int32) krpc.Call[[]*int32] {
+	return krpc.NewCall(s.conn, "TestService", "EchoListOfNullableInts", codecListNullableSint32,
+		krpc.Arg(0, codecListNullableSint32, l),
+	)
+}
+
 func (s *Service) EchoListOfNullableObjects(ctx context.Context, l []TestClass) ([]TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoListOfNullableObjects", codecListNullableTestServiceTestClass,
+		krpc.Arg(0, codecListNullableTestServiceTestClass, l),
+	)
+}
+
+// EchoListOfNullableObjectsCall is the call of [Service.EchoListOfNullableObjects], for a stream.
+func (s *Service) EchoListOfNullableObjectsCall(l []TestClass) krpc.Call[[]TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "EchoListOfNullableObjects", codecListNullableTestServiceTestClass,
 		krpc.Arg(0, codecListNullableTestServiceTestClass, l),
 	)
 }
@@ -275,8 +503,22 @@ func (s *Service) EchoNestedListOfNullableObjects(ctx context.Context, l [][]Tes
 	)
 }
 
+// EchoNestedListOfNullableObjectsCall is the call of [Service.EchoNestedListOfNullableObjects], for a stream.
+func (s *Service) EchoNestedListOfNullableObjectsCall(l [][]TestClass) krpc.Call[[][]TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNestedListOfNullableObjects", codecListListNullableTestServiceTestClass,
+		krpc.Arg(0, codecListListNullableTestServiceTestClass, l),
+	)
+}
+
 func (s *Service) EchoNestedNullableStruct(ctx context.Context, value TestNestedNullableStruct) (TestNestedNullableStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNestedNullableStruct", TestNestedNullableStructCodec,
+		krpc.Arg(0, TestNestedNullableStructCodec, value),
+	)
+}
+
+// EchoNestedNullableStructCall is the call of [Service.EchoNestedNullableStruct], for a stream.
+func (s *Service) EchoNestedNullableStructCall(value TestNestedNullableStruct) krpc.Call[TestNestedNullableStruct] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNestedNullableStruct", TestNestedNullableStructCodec,
 		krpc.Arg(0, TestNestedNullableStructCodec, value),
 	)
 }
@@ -287,8 +529,22 @@ func (s *Service) EchoNullableBool(ctx context.Context, value *bool) (*bool, err
 	)
 }
 
+// EchoNullableBoolCall is the call of [Service.EchoNullableBool], for a stream.
+func (s *Service) EchoNullableBoolCall(value *bool) krpc.Call[*bool] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableBool", codecNullableBool,
+		krpc.Arg(0, codecNullableBool, value),
+	)
+}
+
 func (s *Service) EchoNullableBytes(ctx context.Context, value *[]byte) (*[]byte, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableBytes", codecNullableBytes,
+		krpc.Arg(0, codecNullableBytes, value),
+	)
+}
+
+// EchoNullableBytesCall is the call of [Service.EchoNullableBytes], for a stream.
+func (s *Service) EchoNullableBytesCall(value *[]byte) krpc.Call[*[]byte] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableBytes", codecNullableBytes,
 		krpc.Arg(0, codecNullableBytes, value),
 	)
 }
@@ -299,8 +555,22 @@ func (s *Service) EchoNullableDictionary(ctx context.Context, d *map[string]int3
 	)
 }
 
+// EchoNullableDictionaryCall is the call of [Service.EchoNullableDictionary], for a stream.
+func (s *Service) EchoNullableDictionaryCall(d *map[string]int32) krpc.Call[*map[string]int32] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableDictionary", codecNullableDictionaryStringSint32,
+		krpc.Arg(0, codecNullableDictionaryStringSint32, d),
+	)
+}
+
 func (s *Service) EchoNullableDouble(ctx context.Context, value *float64) (*float64, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableDouble", codecNullableDouble,
+		krpc.Arg(0, codecNullableDouble, value),
+	)
+}
+
+// EchoNullableDoubleCall is the call of [Service.EchoNullableDouble], for a stream.
+func (s *Service) EchoNullableDoubleCall(value *float64) krpc.Call[*float64] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableDouble", codecNullableDouble,
 		krpc.Arg(0, codecNullableDouble, value),
 	)
 }
@@ -311,14 +581,35 @@ func (s *Service) EchoNullableEnum(ctx context.Context, x *TestEnum) (*TestEnum,
 	)
 }
 
+// EchoNullableEnumCall is the call of [Service.EchoNullableEnum], for a stream.
+func (s *Service) EchoNullableEnumCall(x *TestEnum) krpc.Call[*TestEnum] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableEnum", codecNullableTestServiceTestEnum,
+		krpc.Arg(0, codecNullableTestServiceTestEnum, x),
+	)
+}
+
 func (s *Service) EchoNullableFlags(ctx context.Context, x *TestFlags) (*TestFlags, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableFlags", codecNullableTestServiceTestFlags,
 		krpc.Arg(0, codecNullableTestServiceTestFlags, x),
 	)
 }
 
+// EchoNullableFlagsCall is the call of [Service.EchoNullableFlags], for a stream.
+func (s *Service) EchoNullableFlagsCall(x *TestFlags) krpc.Call[*TestFlags] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableFlags", codecNullableTestServiceTestFlags,
+		krpc.Arg(0, codecNullableTestServiceTestFlags, x),
+	)
+}
+
 func (s *Service) EchoNullableFloat(ctx context.Context, value *float32) (*float32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableFloat", codecNullableFloat,
+		krpc.Arg(0, codecNullableFloat, value),
+	)
+}
+
+// EchoNullableFloatCall is the call of [Service.EchoNullableFloat], for a stream.
+func (s *Service) EchoNullableFloatCall(value *float32) krpc.Call[*float32] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableFloat", codecNullableFloat,
 		krpc.Arg(0, codecNullableFloat, value),
 	)
 }
@@ -330,8 +621,22 @@ func (s *Service) EchoNullableInt(ctx context.Context, value *int32) (*int32, er
 	)
 }
 
+// EchoNullableIntCall is the call of [Service.EchoNullableInt], for a stream.
+func (s *Service) EchoNullableIntCall(value *int32) krpc.Call[*int32] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableInt", codecNullableSint32,
+		krpc.Arg(0, codecNullableSint32, value),
+	)
+}
+
 func (s *Service) EchoNullableList(ctx context.Context, l *[]int32) (*[]int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableList", codecNullableListSint32,
+		krpc.Arg(0, codecNullableListSint32, l),
+	)
+}
+
+// EchoNullableListCall is the call of [Service.EchoNullableList], for a stream.
+func (s *Service) EchoNullableListCall(l *[]int32) krpc.Call[*[]int32] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableList", codecNullableListSint32,
 		krpc.Arg(0, codecNullableListSint32, l),
 	)
 }
@@ -342,8 +647,22 @@ func (s *Service) EchoNullableLong(ctx context.Context, value *int64) (*int64, e
 	)
 }
 
+// EchoNullableLongCall is the call of [Service.EchoNullableLong], for a stream.
+func (s *Service) EchoNullableLongCall(value *int64) krpc.Call[*int64] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableLong", codecNullableSint64,
+		krpc.Arg(0, codecNullableSint64, value),
+	)
+}
+
 func (s *Service) EchoNullableSet(ctx context.Context, h *map[int32]struct{}) (*map[int32]struct{}, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableSet", codecNullableSetSint32,
+		krpc.Arg(0, codecNullableSetSint32, h),
+	)
+}
+
+// EchoNullableSetCall is the call of [Service.EchoNullableSet], for a stream.
+func (s *Service) EchoNullableSetCall(h *map[int32]struct{}) krpc.Call[*map[int32]struct{}] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableSet", codecNullableSetSint32,
 		krpc.Arg(0, codecNullableSetSint32, h),
 	)
 }
@@ -354,8 +673,22 @@ func (s *Service) EchoNullableString(ctx context.Context, value *string) (*strin
 	)
 }
 
+// EchoNullableStringCall is the call of [Service.EchoNullableString], for a stream.
+func (s *Service) EchoNullableStringCall(value *string) krpc.Call[*string] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableString", codecNullableString,
+		krpc.Arg(0, codecNullableString, value),
+	)
+}
+
 func (s *Service) EchoNullableTuple(ctx context.Context, t *krpc.Tuple2[int32, int64]) (*krpc.Tuple2[int32, int64], error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableTuple", codecNullableTuple2Sint32Sint64,
+		krpc.Arg(0, codecNullableTuple2Sint32Sint64, t),
+	)
+}
+
+// EchoNullableTupleCall is the call of [Service.EchoNullableTuple], for a stream.
+func (s *Service) EchoNullableTupleCall(t *krpc.Tuple2[int32, int64]) krpc.Call[*krpc.Tuple2[int32, int64]] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableTuple", codecNullableTuple2Sint32Sint64,
 		krpc.Arg(0, codecNullableTuple2Sint32Sint64, t),
 	)
 }
@@ -366,8 +699,22 @@ func (s *Service) EchoNullableUInt(ctx context.Context, value *uint32) (*uint32,
 	)
 }
 
+// EchoNullableUIntCall is the call of [Service.EchoNullableUInt], for a stream.
+func (s *Service) EchoNullableUIntCall(value *uint32) krpc.Call[*uint32] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableUInt", codecNullableUint32,
+		krpc.Arg(0, codecNullableUint32, value),
+	)
+}
+
 func (s *Service) EchoNullableULong(ctx context.Context, value *uint64) (*uint64, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoNullableULong", codecNullableUint64,
+		krpc.Arg(0, codecNullableUint64, value),
+	)
+}
+
+// EchoNullableULongCall is the call of [Service.EchoNullableULong], for a stream.
+func (s *Service) EchoNullableULongCall(value *uint64) krpc.Call[*uint64] {
+	return krpc.NewCall(s.conn, "TestService", "EchoNullableULong", codecNullableUint64,
 		krpc.Arg(0, codecNullableUint64, value),
 	)
 }
@@ -379,9 +726,23 @@ func (s *Service) EchoShape(ctx context.Context, shape Shape) (Shape, error) {
 	)
 }
 
+// EchoShapeCall is the call of [Service.EchoShape], for a stream.
+func (s *Service) EchoShapeCall(shape Shape) krpc.Call[Shape] {
+	return krpc.NewCall(s.conn, "TestService", "EchoShape", ShapeCodec,
+		krpc.Arg(0, ShapeCodec, shape),
+	)
+}
+
 // Returns the shapes it is given, as shapes.
 func (s *Service) EchoShapes(ctx context.Context, shapes []Shape) ([]Shape, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoShapes", codecListTestServiceShape,
+		krpc.Arg(0, codecListTestServiceShape, shapes),
+	)
+}
+
+// EchoShapesCall is the call of [Service.EchoShapes], for a stream.
+func (s *Service) EchoShapesCall(shapes []Shape) krpc.Call[[]Shape] {
+	return krpc.NewCall(s.conn, "TestService", "EchoShapes", codecListTestServiceShape,
 		krpc.Arg(0, codecListTestServiceShape, shapes),
 	)
 }
@@ -392,8 +753,22 @@ func (s *Service) EchoStringSet(ctx context.Context, h map[string]struct{}) (map
 	)
 }
 
+// EchoStringSetCall is the call of [Service.EchoStringSet], for a stream.
+func (s *Service) EchoStringSetCall(h map[string]struct{}) krpc.Call[map[string]struct{}] {
+	return krpc.NewCall(s.conn, "TestService", "EchoStringSet", codecSetString,
+		krpc.Arg(0, codecSetString, h),
+	)
+}
+
 func (s *Service) EchoTestObject(ctx context.Context, value TestClass) (TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoTestObject", codecNullableTestServiceTestClass,
+		krpc.Arg(0, codecNullableTestServiceTestClass, value),
+	)
+}
+
+// EchoTestObjectCall is the call of [Service.EchoTestObject], for a stream.
+func (s *Service) EchoTestObjectCall(value TestClass) krpc.Call[TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "EchoTestObject", codecNullableTestServiceTestClass,
 		krpc.Arg(0, codecNullableTestServiceTestClass, value),
 	)
 }
@@ -404,8 +779,22 @@ func (s *Service) EchoTree(ctx context.Context, value TestTree) (TestTree, error
 	)
 }
 
+// EchoTreeCall is the call of [Service.EchoTree], for a stream.
+func (s *Service) EchoTreeCall(value TestTree) krpc.Call[TestTree] {
+	return krpc.NewCall(s.conn, "TestService", "EchoTree", TestTreeCodec,
+		krpc.Arg(0, TestTreeCodec, value),
+	)
+}
+
 func (s *Service) EchoTupleWithANullableObject(ctx context.Context, t krpc.Tuple2[int32, TestClass]) (krpc.Tuple2[int32, TestClass], error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EchoTupleWithANullableObject", codecTuple2Sint32NullableTestServiceTestClass,
+		krpc.Arg(0, codecTuple2Sint32NullableTestServiceTestClass, t),
+	)
+}
+
+// EchoTupleWithANullableObjectCall is the call of [Service.EchoTupleWithANullableObject], for a stream.
+func (s *Service) EchoTupleWithANullableObjectCall(t krpc.Tuple2[int32, TestClass]) krpc.Call[krpc.Tuple2[int32, TestClass]] {
+	return krpc.NewCall(s.conn, "TestService", "EchoTupleWithANullableObject", codecTuple2Sint32NullableTestServiceTestClass,
 		krpc.Arg(0, codecTuple2Sint32NullableTestServiceTestClass, t),
 	)
 }
@@ -421,6 +810,15 @@ func (s *Service) EmptyListDefault(ctx context.Context, opts ...EmptyListDefault
 	return krpc.Invoke(ctx, s.conn, "TestService", "EmptyListDefault", codecListString, args...)
 }
 
+// EmptyListDefaultCall is the call of [Service.EmptyListDefault], for a stream.
+func (s *Service) EmptyListDefaultCall(opts ...EmptyListDefaultOption) krpc.Call[[]string] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.emptyListDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "EmptyListDefault", codecListString, args...)
+}
+
 // Options:
 //
 //   - [WithEnumDefaultX], which defaults to TestEnumValueC
@@ -432,8 +830,24 @@ func (s *Service) EnumDefault(ctx context.Context, opts ...EnumDefaultOption) (T
 	return krpc.Invoke(ctx, s.conn, "TestService", "EnumDefault", TestEnumCodec, args...)
 }
 
+// EnumDefaultCall is the call of [Service.EnumDefault], for a stream.
+func (s *Service) EnumDefaultCall(opts ...EnumDefaultOption) krpc.Call[TestEnum] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.enumDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "EnumDefault", TestEnumCodec, args...)
+}
+
 func (s *Service) EnumEcho(ctx context.Context, x TestEnum) (TestEnum, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EnumEcho", TestEnumCodec,
+		krpc.Arg(0, TestEnumCodec, x),
+	)
+}
+
+// EnumEchoCall is the call of [Service.EnumEcho], for a stream.
+func (s *Service) EnumEchoCall(x TestEnum) krpc.Call[TestEnum] {
+	return krpc.NewCall(s.conn, "TestService", "EnumEcho", TestEnumCodec,
 		krpc.Arg(0, TestEnumCodec, x),
 	)
 }
@@ -449,8 +863,24 @@ func (s *Service) EnumListDefault(ctx context.Context, opts ...EnumListDefaultOp
 	return krpc.Invoke(ctx, s.conn, "TestService", "EnumListDefault", codecListTestServiceTestEnum, args...)
 }
 
+// EnumListDefaultCall is the call of [Service.EnumListDefault], for a stream.
+func (s *Service) EnumListDefaultCall(opts ...EnumListDefaultOption) krpc.Call[[]TestEnum] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.enumListDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "EnumListDefault", codecListTestServiceTestEnum, args...)
+}
+
 func (s *Service) EnumToString(ctx context.Context, x TestEnum) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "EnumToString", krpc.String,
+		krpc.Arg(0, TestEnumCodec, x),
+	)
+}
+
+// EnumToStringCall is the call of [Service.EnumToString], for a stream.
+func (s *Service) EnumToStringCall(x TestEnum) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "EnumToString", krpc.String,
 		krpc.Arg(0, TestEnumCodec, x),
 	)
 }
@@ -466,8 +896,24 @@ func (s *Service) FlagsDefault(ctx context.Context, opts ...FlagsDefaultOption) 
 	return krpc.Invoke(ctx, s.conn, "TestService", "FlagsDefault", TestFlagsCodec, args...)
 }
 
+// FlagsDefaultCall is the call of [Service.FlagsDefault], for a stream.
+func (s *Service) FlagsDefaultCall(opts ...FlagsDefaultOption) krpc.Call[TestFlags] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.flagsDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "FlagsDefault", TestFlagsCodec, args...)
+}
+
 func (s *Service) FlagsEcho(ctx context.Context, x TestFlags) (TestFlags, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "FlagsEcho", TestFlagsCodec,
+		krpc.Arg(0, TestFlagsCodec, x),
+	)
+}
+
+// FlagsEchoCall is the call of [Service.FlagsEcho], for a stream.
+func (s *Service) FlagsEchoCall(x TestFlags) krpc.Call[TestFlags] {
+	return krpc.NewCall(s.conn, "TestService", "FlagsEcho", TestFlagsCodec,
 		krpc.Arg(0, TestFlagsCodec, x),
 	)
 }
@@ -478,14 +924,35 @@ func (s *Service) FlagsListEcho(ctx context.Context, x []TestFlags) ([]TestFlags
 	)
 }
 
+// FlagsListEchoCall is the call of [Service.FlagsListEcho], for a stream.
+func (s *Service) FlagsListEchoCall(x []TestFlags) krpc.Call[[]TestFlags] {
+	return krpc.NewCall(s.conn, "TestService", "FlagsListEcho", codecListTestServiceTestFlags,
+		krpc.Arg(0, codecListTestServiceTestFlags, x),
+	)
+}
+
 func (s *Service) FlagsStructEcho(ctx context.Context, x TestFlagsStruct) (TestFlagsStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "FlagsStructEcho", TestFlagsStructCodec,
 		krpc.Arg(0, TestFlagsStructCodec, x),
 	)
 }
 
+// FlagsStructEchoCall is the call of [Service.FlagsStructEcho], for a stream.
+func (s *Service) FlagsStructEchoCall(x TestFlagsStruct) krpc.Call[TestFlagsStruct] {
+	return krpc.NewCall(s.conn, "TestService", "FlagsStructEcho", TestFlagsStructCodec,
+		krpc.Arg(0, TestFlagsStructCodec, x),
+	)
+}
+
 func (s *Service) FlagsToInt(ctx context.Context, x TestFlags) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "FlagsToInt", krpc.Sint32,
+		krpc.Arg(0, TestFlagsCodec, x),
+	)
+}
+
+// FlagsToIntCall is the call of [Service.FlagsToInt], for a stream.
+func (s *Service) FlagsToIntCall(x TestFlags) krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "FlagsToInt", krpc.Sint32,
 		krpc.Arg(0, TestFlagsCodec, x),
 	)
 }
@@ -510,9 +977,25 @@ func (s *Service) FloatSpecialDefaults(ctx context.Context, opts ...FloatSpecial
 	return krpc.Invoke(ctx, s.conn, "TestService", "FloatSpecialDefaults", codecListFloat, args...)
 }
 
+// FloatSpecialDefaultsCall is the call of [Service.FloatSpecialDefaults], for a stream.
+func (s *Service) FloatSpecialDefaultsCall(opts ...FloatSpecialDefaultsOption) krpc.Call[[]float32] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.floatSpecialDefaultsArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "FloatSpecialDefaults", codecListFloat, args...)
+}
+
 // Procedure documentation string.
 func (s *Service) FloatToString(ctx context.Context, value float32) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "FloatToString", krpc.String,
+		krpc.Arg(0, krpc.Float, value),
+	)
+}
+
+// FloatToStringCall is the call of [Service.FloatToString], for a stream.
+func (s *Service) FloatToStringCall(value float32) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "FloatToString", krpc.String,
 		krpc.Arg(0, krpc.Float, value),
 	)
 }
@@ -523,8 +1006,22 @@ func (s *Service) HexStringToBytes(ctx context.Context, value string) ([]byte, e
 	)
 }
 
+// HexStringToBytesCall is the call of [Service.HexStringToBytes], for a stream.
+func (s *Service) HexStringToBytesCall(value string) krpc.Call[[]byte] {
+	return krpc.NewCall(s.conn, "TestService", "HexStringToBytes", krpc.Bytes,
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
 func (s *Service) IncrementDictionary(ctx context.Context, d map[string]int32) (map[string]int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "IncrementDictionary", codecDictionaryStringSint32,
+		krpc.Arg(0, codecDictionaryStringSint32, d),
+	)
+}
+
+// IncrementDictionaryCall is the call of [Service.IncrementDictionary], for a stream.
+func (s *Service) IncrementDictionaryCall(d map[string]int32) krpc.Call[map[string]int32] {
+	return krpc.NewCall(s.conn, "TestService", "IncrementDictionary", codecDictionaryStringSint32,
 		krpc.Arg(0, codecDictionaryStringSint32, d),
 	)
 }
@@ -535,8 +1032,22 @@ func (s *Service) IncrementList(ctx context.Context, l []int32) ([]int32, error)
 	)
 }
 
+// IncrementListCall is the call of [Service.IncrementList], for a stream.
+func (s *Service) IncrementListCall(l []int32) krpc.Call[[]int32] {
+	return krpc.NewCall(s.conn, "TestService", "IncrementList", codecListSint32,
+		krpc.Arg(0, codecListSint32, l),
+	)
+}
+
 func (s *Service) IncrementListOfStructs(ctx context.Context, l []TestStruct) ([]TestStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "IncrementListOfStructs", codecListTestServiceTestStruct,
+		krpc.Arg(0, codecListTestServiceTestStruct, l),
+	)
+}
+
+// IncrementListOfStructsCall is the call of [Service.IncrementListOfStructs], for a stream.
+func (s *Service) IncrementListOfStructsCall(l []TestStruct) krpc.Call[[]TestStruct] {
+	return krpc.NewCall(s.conn, "TestService", "IncrementListOfStructs", codecListTestServiceTestStruct,
 		krpc.Arg(0, codecListTestServiceTestStruct, l),
 	)
 }
@@ -547,14 +1058,35 @@ func (s *Service) IncrementNestedCollection(ctx context.Context, d map[string][]
 	)
 }
 
+// IncrementNestedCollectionCall is the call of [Service.IncrementNestedCollection], for a stream.
+func (s *Service) IncrementNestedCollectionCall(d map[string][]int32) krpc.Call[map[string][]int32] {
+	return krpc.NewCall(s.conn, "TestService", "IncrementNestedCollection", codecDictionaryStringListSint32,
+		krpc.Arg(0, codecDictionaryStringListSint32, d),
+	)
+}
+
 func (s *Service) IncrementSet(ctx context.Context, h map[int32]struct{}) (map[int32]struct{}, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "IncrementSet", codecSetSint32,
 		krpc.Arg(0, codecSetSint32, h),
 	)
 }
 
+// IncrementSetCall is the call of [Service.IncrementSet], for a stream.
+func (s *Service) IncrementSetCall(h map[int32]struct{}) krpc.Call[map[int32]struct{}] {
+	return krpc.NewCall(s.conn, "TestService", "IncrementSet", codecSetSint32,
+		krpc.Arg(0, codecSetSint32, h),
+	)
+}
+
 func (s *Service) IncrementTuple(ctx context.Context, t krpc.Tuple2[int32, int64]) (krpc.Tuple2[int32, int64], error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "IncrementTuple", codecTuple2Sint32Sint64,
+		krpc.Arg(0, codecTuple2Sint32Sint64, t),
+	)
+}
+
+// IncrementTupleCall is the call of [Service.IncrementTuple], for a stream.
+func (s *Service) IncrementTupleCall(t krpc.Tuple2[int32, int64]) krpc.Call[krpc.Tuple2[int32, int64]] {
+	return krpc.NewCall(s.conn, "TestService", "IncrementTuple", codecTuple2Sint32Sint64,
 		krpc.Arg(0, codecTuple2Sint32Sint64, t),
 	)
 }
@@ -573,8 +1105,24 @@ func (s *Service) Int32SpecialDefaults(ctx context.Context, opts ...Int32Special
 	return krpc.Invoke(ctx, s.conn, "TestService", "Int32SpecialDefaults", codecListSint32, args...)
 }
 
+// Int32SpecialDefaultsCall is the call of [Service.Int32SpecialDefaults], for a stream.
+func (s *Service) Int32SpecialDefaultsCall(opts ...Int32SpecialDefaultsOption) krpc.Call[[]int32] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.int32SpecialDefaultsArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "Int32SpecialDefaults", codecListSint32, args...)
+}
+
 func (s *Service) Int32ToString(ctx context.Context, value int32) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "Int32ToString", krpc.String,
+		krpc.Arg(0, krpc.Sint32, value),
+	)
+}
+
+// Int32ToStringCall is the call of [Service.Int32ToString], for a stream.
+func (s *Service) Int32ToStringCall(value int32) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "Int32ToString", krpc.String,
 		krpc.Arg(0, krpc.Sint32, value),
 	)
 }
@@ -593,8 +1141,24 @@ func (s *Service) Int64SpecialDefaults(ctx context.Context, opts ...Int64Special
 	return krpc.Invoke(ctx, s.conn, "TestService", "Int64SpecialDefaults", codecListSint64, args...)
 }
 
+// Int64SpecialDefaultsCall is the call of [Service.Int64SpecialDefaults], for a stream.
+func (s *Service) Int64SpecialDefaultsCall(opts ...Int64SpecialDefaultsOption) krpc.Call[[]int64] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.int64SpecialDefaultsArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "Int64SpecialDefaults", codecListSint64, args...)
+}
+
 func (s *Service) Int64ToString(ctx context.Context, value int64) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "Int64ToString", krpc.String,
+		krpc.Arg(0, krpc.Sint64, value),
+	)
+}
+
+// Int64ToStringCall is the call of [Service.Int64ToString], for a stream.
+func (s *Service) Int64ToStringCall(value int64) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "Int64ToString", krpc.String,
 		krpc.Arg(0, krpc.Sint64, value),
 	)
 }
@@ -605,8 +1169,22 @@ func (s *Service) IntToFlags(ctx context.Context, x int32) (TestFlags, error) {
 	)
 }
 
+// IntToFlagsCall is the call of [Service.IntToFlags], for a stream.
+func (s *Service) IntToFlagsCall(x int32) krpc.Call[TestFlags] {
+	return krpc.NewCall(s.conn, "TestService", "IntToFlags", TestFlagsCodec,
+		krpc.Arg(0, krpc.Sint32, x),
+	)
+}
+
 func (s *Service) IntToSparseEnum(ctx context.Context, x int32) (SparseEnum, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "IntToSparseEnum", SparseEnumCodec,
+		krpc.Arg(0, krpc.Sint32, x),
+	)
+}
+
+// IntToSparseEnumCall is the call of [Service.IntToSparseEnum], for a stream.
+func (s *Service) IntToSparseEnumCall(x int32) krpc.Call[SparseEnum] {
+	return krpc.NewCall(s.conn, "TestService", "IntToSparseEnum", SparseEnumCodec,
 		krpc.Arg(0, krpc.Sint32, x),
 	)
 }
@@ -622,9 +1200,22 @@ func (s *Service) JoinWithAtSign(ctx context.Context, firstValue string, from st
 	)
 }
 
+// JoinWithAtSignCall is the call of [Service.JoinWithAtSign], for a stream.
+func (s *Service) JoinWithAtSignCall(firstValue string, from string) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "JoinWithAtSign", krpc.String,
+		krpc.Arg(0, krpc.String, firstValue),
+		krpc.Arg(1, krpc.String, from),
+	)
+}
+
 // A procedure named after the C++ call helper of the getter of Level.
 func (s *Service) LevelCall(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "LevelCall", krpc.Sint32)
+}
+
+// LevelCallCall is the call of [Service.LevelCall], for a stream.
+func (s *Service) LevelCallCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "LevelCall", krpc.Sint32)
 }
 
 // Options:
@@ -638,8 +1229,24 @@ func (s *Service) ListDefault(ctx context.Context, opts ...ListDefaultOption) ([
 	return krpc.Invoke(ctx, s.conn, "TestService", "ListDefault", codecListSint32, args...)
 }
 
+// ListDefaultCall is the call of [Service.ListDefault], for a stream.
+func (s *Service) ListDefaultCall(opts ...ListDefaultOption) krpc.Call[[]int32] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.listDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "ListDefault", codecListSint32, args...)
+}
+
 func (s *Service) NestedStructEcho(ctx context.Context, x TestNestedStruct) (TestNestedStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "NestedStructEcho", TestNestedStructCodec,
+		krpc.Arg(0, TestNestedStructCodec, x),
+	)
+}
+
+// NestedStructEchoCall is the call of [Service.NestedStructEcho], for a stream.
+func (s *Service) NestedStructEchoCall(x TestNestedStruct) krpc.Call[TestNestedStruct] {
+	return krpc.NewCall(s.conn, "TestService", "NestedStructEcho", TestNestedStructCodec,
 		krpc.Arg(0, TestNestedStructCodec, x),
 	)
 }
@@ -650,9 +1257,21 @@ func (s *Service) NotNullableObject(ctx context.Context, value TestClass) (TestC
 	)
 }
 
+// NotNullableObjectCall is the call of [Service.NotNullableObject], for a stream.
+func (s *Service) NotNullableObjectCall(value TestClass) krpc.Call[TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "NotNullableObject", TestClassCodec,
+		krpc.Arg(0, TestClassCodec, value),
+	)
+}
+
 // A procedure that a stream cannot call.
 func (s *Service) NotStreamableProcedure(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "NotStreamableProcedure", krpc.Sint32)
+}
+
+// NotStreamableProcedureCall is the call of [Service.NotStreamableProcedure], for a stream.
+func (s *Service) NotStreamableProcedureCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "NotStreamableProcedure", krpc.Sint32)
 }
 
 // Options:
@@ -666,10 +1285,40 @@ func (s *Service) NullDefault(ctx context.Context, opts ...NullDefaultOption) (s
 	return krpc.Invoke(ctx, s.conn, "TestService", "NullDefault", krpc.String, args...)
 }
 
+// NullDefaultCall is the call of [Service.NullDefault], for a stream.
+func (s *Service) NullDefaultCall(opts ...NullDefaultOption) krpc.Call[string] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.nullDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "NullDefault", krpc.String, args...)
+}
+
 func (s *Service) NullableStructEcho(ctx context.Context, x TestNullableStruct) (TestNullableStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "NullableStructEcho", TestNullableStructCodec,
 		krpc.Arg(0, TestNullableStructCodec, x),
 	)
+}
+
+// NullableStructEchoCall is the call of [Service.NullableStructEcho], for a stream.
+func (s *Service) NullableStructEchoCall(x TestNullableStruct) krpc.Call[TestNullableStruct] {
+	return krpc.NewCall(s.conn, "TestService", "NullableStructEcho", TestNullableStructCodec,
+		krpc.Arg(0, TestNullableStructCodec, x),
+	)
+}
+
+// Options:
+//
+//   - [WithRepeats], which defaults to 1
+func (s *Service) OnTimer(ctx context.Context, milliseconds uint32, opts ...OnTimerOption) (*krpc.Event, error) {
+	args := make([]krpc.Argument, 0, 1+len(opts))
+	args = append(args,
+		krpc.Arg(0, krpc.Uint32, milliseconds),
+	)
+	for _, o := range opts {
+		args = append(args, o.onTimerArg())
+	}
+	return krpc.InvokeEvent(ctx, s.conn, "TestService", "OnTimer", args...)
 }
 
 // Options:
@@ -688,9 +1337,32 @@ func (s *Service) OptionalArguments(ctx context.Context, x string, opts ...Optio
 	return krpc.Invoke(ctx, s.conn, "TestService", "OptionalArguments", krpc.String, args...)
 }
 
+// OptionalArgumentsCall is the call of [Service.OptionalArguments], for a stream.
+func (s *Service) OptionalArgumentsCall(x string, opts ...OptionalArgumentsOption) krpc.Call[string] {
+	args := make([]krpc.Argument, 0, 1+len(opts))
+	args = append(args,
+		krpc.Arg(0, krpc.String, x),
+	)
+	for _, o := range opts {
+		args = append(args, o.optionalArgumentsArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "OptionalArguments", krpc.String, args...)
+}
+
 // Procedure returning a partly deprecated struct documentation string.
 func (s *Service) PartlyDeprecatedStructProcedure(ctx context.Context) (PartlyDeprecatedStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "PartlyDeprecatedStructProcedure", PartlyDeprecatedStructCodec)
+}
+
+// PartlyDeprecatedStructProcedureCall is the call of [Service.PartlyDeprecatedStructProcedure], for a stream.
+func (s *Service) PartlyDeprecatedStructProcedureCall() krpc.Call[PartlyDeprecatedStruct] {
+	return krpc.NewCall(s.conn, "TestService", "PartlyDeprecatedStructProcedure", PartlyDeprecatedStructCodec)
+}
+
+func (s *Service) RemoveEventAfter(ctx context.Context, milliseconds uint32) (*krpc.Event, error) {
+	return krpc.InvokeEvent(ctx, s.conn, "TestService", "RemoveEventAfter",
+		krpc.Arg(0, krpc.Uint32, milliseconds),
+	)
 }
 
 func (s *Service) RemoveTestObject(ctx context.Context, value TestClass) error {
@@ -699,16 +1371,38 @@ func (s *Service) RemoveTestObject(ctx context.Context, value TestClass) error {
 	)
 }
 
+// RemoveTestObjectCall is the call of [Service.RemoveTestObject], for a stream.
+func (s *Service) RemoveTestObjectCall(value TestClass) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "RemoveTestObject",
+		krpc.Arg(0, TestClassCodec, value),
+	)
+}
+
 func (s *Service) ResetCustomExceptionLater(ctx context.Context) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "ResetCustomExceptionLater")
+}
+
+// ResetCustomExceptionLaterCall is the call of [Service.ResetCustomExceptionLater], for a stream.
+func (s *Service) ResetCustomExceptionLaterCall() krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "ResetCustomExceptionLater")
 }
 
 func (s *Service) ResetInvalidOperationExceptionLater(ctx context.Context) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "ResetInvalidOperationExceptionLater")
 }
 
+// ResetInvalidOperationExceptionLaterCall is the call of [Service.ResetInvalidOperationExceptionLater], for a stream.
+func (s *Service) ResetInvalidOperationExceptionLaterCall() krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "ResetInvalidOperationExceptionLater")
+}
+
 func (s *Service) ReturnNullWhenNotAllowed(ctx context.Context) (TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ReturnNullWhenNotAllowed", TestClassCodec)
+}
+
+// ReturnNullWhenNotAllowedCall is the call of [Service.ReturnNullWhenNotAllowed], for a stream.
+func (s *Service) ReturnNullWhenNotAllowedCall() krpc.Call[TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "ReturnNullWhenNotAllowed", TestClassCodec)
 }
 
 // Options:
@@ -722,9 +1416,23 @@ func (s *Service) ScalarDefault(ctx context.Context, opts ...ScalarDefaultOption
 	return krpc.Invoke(ctx, s.conn, "TestService", "ScalarDefault", krpc.Sint32, args...)
 }
 
+// ScalarDefaultCall is the call of [Service.ScalarDefault], for a stream.
+func (s *Service) ScalarDefaultCall(opts ...ScalarDefaultOption) krpc.Call[int32] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.scalarDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "ScalarDefault", krpc.Sint32, args...)
+}
+
 // A procedure named Service, as the C# client names the class of a service.
 func (s *Service) Service(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "Service", krpc.Sint32)
+}
+
+// ServiceCall is the call of [Service.Service], for a stream.
+func (s *Service) ServiceCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "Service", krpc.Sint32)
 }
 
 // Options:
@@ -738,9 +1446,23 @@ func (s *Service) SetDefault(ctx context.Context, opts ...SetDefaultOption) (map
 	return krpc.Invoke(ctx, s.conn, "TestService", "SetDefault", codecSetSint32, args...)
 }
 
+// SetDefaultCall is the call of [Service.SetDefault], for a stream.
+func (s *Service) SetDefaultCall(opts ...SetDefaultOption) krpc.Call[map[int32]struct{}] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.setDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "SetDefault", codecSetSint32, args...)
+}
+
 // A procedure named after the C++ call helper of the setter of Level.
 func (s *Service) SetLevelCall(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "SetLevelCall", krpc.Sint32)
+}
+
+// SetLevelCallCall is the call of [Service.SetLevelCall], for a stream.
+func (s *Service) SetLevelCallCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "SetLevelCall", krpc.Sint32)
 }
 
 // A procedure available in some game scenes.
@@ -748,8 +1470,20 @@ func (s *Service) SomeGameScenesProcedure(ctx context.Context) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "SomeGameScenesProcedure")
 }
 
+// SomeGameScenesProcedureCall is the call of [Service.SomeGameScenesProcedure], for a stream.
+func (s *Service) SomeGameScenesProcedureCall() krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "SomeGameScenesProcedure")
+}
+
 func (s *Service) SparseEnumToInt(ctx context.Context, x SparseEnum) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "SparseEnumToInt", krpc.Sint32,
+		krpc.Arg(0, SparseEnumCodec, x),
+	)
+}
+
+// SparseEnumToIntCall is the call of [Service.SparseEnumToInt], for a stream.
+func (s *Service) SparseEnumToIntCall(x SparseEnum) krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "SparseEnumToInt", krpc.Sint32,
 		krpc.Arg(0, SparseEnumCodec, x),
 	)
 }
@@ -765,8 +1499,24 @@ func (s *Service) StringDefault(ctx context.Context, opts ...StringDefaultOption
 	return krpc.Invoke(ctx, s.conn, "TestService", "StringDefault", krpc.String, args...)
 }
 
+// StringDefaultCall is the call of [Service.StringDefault], for a stream.
+func (s *Service) StringDefaultCall(opts ...StringDefaultOption) krpc.Call[string] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.stringDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "StringDefault", krpc.String, args...)
+}
+
 func (s *Service) StringToBool(ctx context.Context, value string) (bool, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StringToBool", krpc.Bool,
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
+// StringToBoolCall is the call of [Service.StringToBool], for a stream.
+func (s *Service) StringToBoolCall(value string) krpc.Call[bool] {
+	return krpc.NewCall(s.conn, "TestService", "StringToBool", krpc.Bool,
 		krpc.Arg(0, krpc.String, value),
 	)
 }
@@ -777,8 +1527,22 @@ func (s *Service) StringToDouble(ctx context.Context, value string) (float64, er
 	)
 }
 
+// StringToDoubleCall is the call of [Service.StringToDouble], for a stream.
+func (s *Service) StringToDoubleCall(value string) krpc.Call[float64] {
+	return krpc.NewCall(s.conn, "TestService", "StringToDouble", krpc.Double,
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
 func (s *Service) StringToEnum(ctx context.Context, value string) (TestEnum, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StringToEnum", TestEnumCodec,
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
+// StringToEnumCall is the call of [Service.StringToEnum], for a stream.
+func (s *Service) StringToEnumCall(value string) krpc.Call[TestEnum] {
+	return krpc.NewCall(s.conn, "TestService", "StringToEnum", TestEnumCodec,
 		krpc.Arg(0, krpc.String, value),
 	)
 }
@@ -789,8 +1553,22 @@ func (s *Service) StringToFloat(ctx context.Context, value string) (float32, err
 	)
 }
 
+// StringToFloatCall is the call of [Service.StringToFloat], for a stream.
+func (s *Service) StringToFloatCall(value string) krpc.Call[float32] {
+	return krpc.NewCall(s.conn, "TestService", "StringToFloat", krpc.Float,
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
 func (s *Service) StringToInt32(ctx context.Context, value string) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StringToInt32", krpc.Sint32,
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
+// StringToInt32Call is the call of [Service.StringToInt32], for a stream.
+func (s *Service) StringToInt32Call(value string) krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "StringToInt32", krpc.Sint32,
 		krpc.Arg(0, krpc.String, value),
 	)
 }
@@ -801,14 +1579,35 @@ func (s *Service) StringToInt64(ctx context.Context, value string) (int64, error
 	)
 }
 
+// StringToInt64Call is the call of [Service.StringToInt64], for a stream.
+func (s *Service) StringToInt64Call(value string) krpc.Call[int64] {
+	return krpc.NewCall(s.conn, "TestService", "StringToInt64", krpc.Sint64,
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
 func (s *Service) StringToUInt32(ctx context.Context, value string) (uint32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StringToUInt32", krpc.Uint32,
 		krpc.Arg(0, krpc.String, value),
 	)
 }
 
+// StringToUInt32Call is the call of [Service.StringToUInt32], for a stream.
+func (s *Service) StringToUInt32Call(value string) krpc.Call[uint32] {
+	return krpc.NewCall(s.conn, "TestService", "StringToUInt32", krpc.Uint32,
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
 func (s *Service) StringToUInt64(ctx context.Context, value string) (uint64, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StringToUInt64", krpc.Uint64,
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
+// StringToUInt64Call is the call of [Service.StringToUInt64], for a stream.
+func (s *Service) StringToUInt64Call(value string) krpc.Call[uint64] {
+	return krpc.NewCall(s.conn, "TestService", "StringToUInt64", krpc.Uint64,
 		krpc.Arg(0, krpc.String, value),
 	)
 }
@@ -824,8 +1623,24 @@ func (s *Service) StructDefault(ctx context.Context, opts ...StructDefaultOption
 	return krpc.Invoke(ctx, s.conn, "TestService", "StructDefault", TestStructCodec, args...)
 }
 
+// StructDefaultCall is the call of [Service.StructDefault], for a stream.
+func (s *Service) StructDefaultCall(opts ...StructDefaultOption) krpc.Call[TestStruct] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.structDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "StructDefault", TestStructCodec, args...)
+}
+
 func (s *Service) StructEcho(ctx context.Context, x TestStruct) (TestStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "StructEcho", TestStructCodec,
+		krpc.Arg(0, TestStructCodec, x),
+	)
+}
+
+// StructEchoCall is the call of [Service.StructEcho], for a stream.
+func (s *Service) StructEchoCall(x TestStruct) krpc.Call[TestStruct] {
+	return krpc.NewCall(s.conn, "TestService", "StructEcho", TestStructCodec,
 		krpc.Arg(0, TestStructCodec, x),
 	)
 }
@@ -836,8 +1651,22 @@ func (s *Service) StructEchoNullable(ctx context.Context, x *TestStruct) (*TestS
 	)
 }
 
+// StructEchoNullableCall is the call of [Service.StructEchoNullable], for a stream.
+func (s *Service) StructEchoNullableCall(x *TestStruct) krpc.Call[*TestStruct] {
+	return krpc.NewCall(s.conn, "TestService", "StructEchoNullable", codecNullableTestServiceTestStruct,
+		krpc.Arg(0, codecNullableTestServiceTestStruct, x),
+	)
+}
+
 func (s *Service) SwapObjectTuple(ctx context.Context, t [2]TestClass) ([2]TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "SwapObjectTuple", codecTuple2TestServiceTestClassTestServiceTestClass,
+		krpc.Arg(0, codecTuple2TestServiceTestClassTestServiceTestClass, t),
+	)
+}
+
+// SwapObjectTupleCall is the call of [Service.SwapObjectTuple], for a stream.
+func (s *Service) SwapObjectTupleCall(t [2]TestClass) krpc.Call[[2]TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "SwapObjectTuple", codecTuple2TestServiceTestClassTestServiceTestClass,
 		krpc.Arg(0, codecTuple2TestServiceTestClassTestServiceTestClass, t),
 	)
 }
@@ -846,14 +1675,33 @@ func (s *Service) ThrowArgumentException(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowArgumentException", krpc.Sint32)
 }
 
+// ThrowArgumentExceptionCall is the call of [Service.ThrowArgumentException], for a stream.
+func (s *Service) ThrowArgumentExceptionCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "ThrowArgumentException", krpc.Sint32)
+}
+
 func (s *Service) ThrowArgumentNullException(ctx context.Context, foo string) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowArgumentNullException", krpc.Sint32,
 		krpc.Arg(0, krpc.String, foo),
 	)
 }
 
+// ThrowArgumentNullExceptionCall is the call of [Service.ThrowArgumentNullException], for a stream.
+func (s *Service) ThrowArgumentNullExceptionCall(foo string) krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "ThrowArgumentNullException", krpc.Sint32,
+		krpc.Arg(0, krpc.String, foo),
+	)
+}
+
 func (s *Service) ThrowArgumentOutOfRangeException(ctx context.Context, foo int32) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowArgumentOutOfRangeException", krpc.Sint32,
+		krpc.Arg(0, krpc.Sint32, foo),
+	)
+}
+
+// ThrowArgumentOutOfRangeExceptionCall is the call of [Service.ThrowArgumentOutOfRangeException], for a stream.
+func (s *Service) ThrowArgumentOutOfRangeExceptionCall(foo int32) krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "ThrowArgumentOutOfRangeException", krpc.Sint32,
 		krpc.Arg(0, krpc.Sint32, foo),
 	)
 }
@@ -869,9 +1717,21 @@ func (s *Service) ThrowCustomException(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowCustomException", krpc.Sint32)
 }
 
+// ThrowCustomExceptionCall is the call of [Service.ThrowCustomException], for a stream.
+func (s *Service) ThrowCustomExceptionCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "ThrowCustomException", krpc.Sint32)
+}
+
 // Throws a [CustomError] after waiting the given number of updates.
 func (s *Service) ThrowCustomExceptionAfterYielding(ctx context.Context, yields int32) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowCustomExceptionAfterYielding", krpc.Sint32,
+		krpc.Arg(0, krpc.Sint32, yields),
+	)
+}
+
+// ThrowCustomExceptionAfterYieldingCall is the call of [Service.ThrowCustomExceptionAfterYielding], for a stream.
+func (s *Service) ThrowCustomExceptionAfterYieldingCall(yields int32) krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "ThrowCustomExceptionAfterYielding", krpc.Sint32,
 		krpc.Arg(0, krpc.Sint32, yields),
 	)
 }
@@ -880,18 +1740,40 @@ func (s *Service) ThrowCustomExceptionLater(ctx context.Context) (int32, error) 
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowCustomExceptionLater", krpc.Sint32)
 }
 
+// ThrowCustomExceptionLaterCall is the call of [Service.ThrowCustomExceptionLater], for a stream.
+func (s *Service) ThrowCustomExceptionLaterCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "ThrowCustomExceptionLater", krpc.Sint32)
+}
+
 func (s *Service) ThrowInvalidOperationException(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowInvalidOperationException", krpc.Sint32)
+}
+
+// ThrowInvalidOperationExceptionCall is the call of [Service.ThrowInvalidOperationException], for a stream.
+func (s *Service) ThrowInvalidOperationExceptionCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "ThrowInvalidOperationException", krpc.Sint32)
 }
 
 func (s *Service) ThrowInvalidOperationExceptionLater(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowInvalidOperationExceptionLater", krpc.Sint32)
 }
 
+// ThrowInvalidOperationExceptionLaterCall is the call of [Service.ThrowInvalidOperationExceptionLater], for a stream.
+func (s *Service) ThrowInvalidOperationExceptionLaterCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "ThrowInvalidOperationExceptionLater", krpc.Sint32)
+}
+
 // Throws the system exception of the given name, which the server maps to the KRPC exception
 // of that name.
 func (s *Service) ThrowMappedException(ctx context.Context, name string) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "ThrowMappedException", krpc.Sint32,
+		krpc.Arg(0, krpc.String, name),
+	)
+}
+
+// ThrowMappedExceptionCall is the call of [Service.ThrowMappedException], for a stream.
+func (s *Service) ThrowMappedExceptionCall(name string) krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "ThrowMappedException", krpc.Sint32,
 		krpc.Arg(0, krpc.String, name),
 	)
 }
@@ -907,14 +1789,37 @@ func (s *Service) TupleDefault(ctx context.Context, opts ...TupleDefaultOption) 
 	return krpc.Invoke(ctx, s.conn, "TestService", "TupleDefault", codecTuple2Sint32Bool, args...)
 }
 
+// TupleDefaultCall is the call of [Service.TupleDefault], for a stream.
+func (s *Service) TupleDefaultCall(opts ...TupleDefaultOption) krpc.Call[krpc.Tuple2[int32, bool]] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.tupleDefaultArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "TupleDefault", codecTuple2Sint32Bool, args...)
+}
+
 func (s *Service) UInt32ToString(ctx context.Context, value uint32) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "UInt32ToString", krpc.String,
 		krpc.Arg(0, krpc.Uint32, value),
 	)
 }
 
+// UInt32ToStringCall is the call of [Service.UInt32ToString], for a stream.
+func (s *Service) UInt32ToStringCall(value uint32) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "UInt32ToString", krpc.String,
+		krpc.Arg(0, krpc.Uint32, value),
+	)
+}
+
 func (s *Service) UInt64ToString(ctx context.Context, value uint64) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "UInt64ToString", krpc.String,
+		krpc.Arg(0, krpc.Uint64, value),
+	)
+}
+
+// UInt64ToStringCall is the call of [Service.UInt64ToString], for a stream.
+func (s *Service) UInt64ToStringCall(value uint64) krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "UInt64ToString", krpc.String,
 		krpc.Arg(0, krpc.Uint64, value),
 	)
 }
@@ -932,6 +1837,15 @@ func (s *Service) Uint32SpecialDefaults(ctx context.Context, opts ...Uint32Speci
 	return krpc.Invoke(ctx, s.conn, "TestService", "Uint32SpecialDefaults", codecListUint32, args...)
 }
 
+// Uint32SpecialDefaultsCall is the call of [Service.Uint32SpecialDefaults], for a stream.
+func (s *Service) Uint32SpecialDefaultsCall(opts ...Uint32SpecialDefaultsOption) krpc.Call[[]uint32] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.uint32SpecialDefaultsArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "Uint32SpecialDefaults", codecListUint32, args...)
+}
+
 // Procedure whose default is the largest ulong.
 //
 // Options:
@@ -945,9 +1859,23 @@ func (s *Service) Uint64SpecialDefaults(ctx context.Context, opts ...Uint64Speci
 	return krpc.Invoke(ctx, s.conn, "TestService", "Uint64SpecialDefaults", codecListUint64, args...)
 }
 
+// Uint64SpecialDefaultsCall is the call of [Service.Uint64SpecialDefaults], for a stream.
+func (s *Service) Uint64SpecialDefaultsCall(opts ...Uint64SpecialDefaultsOption) krpc.Call[[]uint64] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.uint64SpecialDefaultsArg())
+	}
+	return krpc.NewCall(s.conn, "TestService", "Uint64SpecialDefaults", codecListUint64, args...)
+}
+
 // A property whose getter is available in fewer game scenes than its setter.
 func (s *Service) AccessorGameScenesProperty(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_AccessorGameScenesProperty", krpc.Sint32)
+}
+
+// AccessorGameScenesPropertyCall is the call of [Service.AccessorGameScenesProperty], for a stream.
+func (s *Service) AccessorGameScenesPropertyCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "get_AccessorGameScenesProperty", krpc.Sint32)
 }
 
 // A deprecated property whose setter gives its own reason.
@@ -957,6 +1885,11 @@ func (s *Service) DeprecatedAccessorsProperty(ctx context.Context) (int32, error
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_DeprecatedAccessorsProperty", krpc.Sint32)
 }
 
+// DeprecatedAccessorsPropertyCall is the call of [Service.DeprecatedAccessorsProperty], for a stream.
+func (s *Service) DeprecatedAccessorsPropertyCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "get_DeprecatedAccessorsProperty", krpc.Sint32)
+}
+
 // Deprecated property documentation string.
 //
 // Deprecated: Use StringProperty instead.
@@ -964,9 +1897,19 @@ func (s *Service) DeprecatedProperty(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_DeprecatedProperty", krpc.String)
 }
 
+// DeprecatedPropertyCall is the call of [Service.DeprecatedProperty], for a stream.
+func (s *Service) DeprecatedPropertyCall() krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "get_DeprecatedProperty", krpc.String)
+}
+
 // A property whose setter alone is deprecated.
 func (s *Service) DeprecatedSetterProperty(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_DeprecatedSetterProperty", krpc.Sint32)
+}
+
+// DeprecatedSetterPropertyCall is the call of [Service.DeprecatedSetterProperty], for a stream.
+func (s *Service) DeprecatedSetterPropertyCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "get_DeprecatedSetterProperty", krpc.Sint32)
 }
 
 // A property whose C++ helpers are named as the procedures declared after it.
@@ -974,13 +1917,28 @@ func (s *Service) Level(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_Level", krpc.Sint32)
 }
 
+// Level_Call is the call of [Service.Level], for a stream.
+func (s *Service) Level_Call() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "get_Level", krpc.Sint32)
+}
+
 // A property whose getter alone a stream cannot call.
 func (s *Service) NotStreamableGetterProperty(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_NotStreamableGetterProperty", krpc.Sint32)
 }
 
+// NotStreamableGetterPropertyCall is the call of [Service.NotStreamableGetterProperty], for a stream.
+func (s *Service) NotStreamableGetterPropertyCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "get_NotStreamableGetterProperty", krpc.Sint32)
+}
+
 func (s *Service) NullableObject(ctx context.Context) (TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_NullableObject", codecNullableTestServiceTestClass)
+}
+
+// NullableObjectCall is the call of [Service.NullableObject], for a stream.
+func (s *Service) NullableObjectCall() krpc.Call[TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "get_NullableObject", codecNullableTestServiceTestClass)
 }
 
 // A property holding an object.
@@ -988,9 +1946,19 @@ func (s *Service) ObjectProperty(ctx context.Context) (TestClass, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_ObjectProperty", codecNullableTestServiceTestClass)
 }
 
+// ObjectPropertyCall is the call of [Service.ObjectProperty], for a stream.
+func (s *Service) ObjectPropertyCall() krpc.Call[TestClass] {
+	return krpc.NewCall(s.conn, "TestService", "get_ObjectProperty", codecNullableTestServiceTestClass)
+}
+
 // A property whose setter is an operation.
 func (s *Service) SetterOperationProperty(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_SetterOperationProperty", krpc.Sint32)
+}
+
+// SetterOperationPropertyCall is the call of [Service.SetterOperationProperty], for a stream.
+func (s *Service) SetterOperationPropertyCall() krpc.Call[int32] {
+	return krpc.NewCall(s.conn, "TestService", "get_SetterOperationProperty", krpc.Sint32)
 }
 
 // Property documentation string.
@@ -998,13 +1966,30 @@ func (s *Service) StringProperty(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_StringProperty", krpc.String)
 }
 
+// StringPropertyCall is the call of [Service.StringProperty], for a stream.
+func (s *Service) StringPropertyCall() krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "get_StringProperty", krpc.String)
+}
+
 func (s *Service) StringPropertyPrivateSet(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "TestService", "get_StringPropertyPrivateSet", krpc.String)
+}
+
+// StringPropertyPrivateSetCall is the call of [Service.StringPropertyPrivateSet], for a stream.
+func (s *Service) StringPropertyPrivateSetCall() krpc.Call[string] {
+	return krpc.NewCall(s.conn, "TestService", "get_StringPropertyPrivateSet", krpc.String)
 }
 
 // A property whose getter is available in fewer game scenes than its setter.
 func (s *Service) SetAccessorGameScenesProperty(ctx context.Context, value int32) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "set_AccessorGameScenesProperty",
+		krpc.Arg(0, krpc.Sint32, value),
+	)
+}
+
+// SetAccessorGameScenesPropertyCall is the call of [Service.SetAccessorGameScenesProperty], for a stream.
+func (s *Service) SetAccessorGameScenesPropertyCall(value int32) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "set_AccessorGameScenesProperty",
 		krpc.Arg(0, krpc.Sint32, value),
 	)
 }
@@ -1018,11 +2003,25 @@ func (s *Service) SetDeprecatedAccessorsProperty(ctx context.Context, value int3
 	)
 }
 
+// SetDeprecatedAccessorsPropertyCall is the call of [Service.SetDeprecatedAccessorsProperty], for a stream.
+func (s *Service) SetDeprecatedAccessorsPropertyCall(value int32) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "set_DeprecatedAccessorsProperty",
+		krpc.Arg(0, krpc.Sint32, value),
+	)
+}
+
 // Deprecated property documentation string.
 //
 // Deprecated: Use StringProperty instead.
 func (s *Service) SetDeprecatedProperty(ctx context.Context, value string) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "set_DeprecatedProperty",
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
+// SetDeprecatedPropertyCall is the call of [Service.SetDeprecatedProperty], for a stream.
+func (s *Service) SetDeprecatedPropertyCall(value string) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "set_DeprecatedProperty",
 		krpc.Arg(0, krpc.String, value),
 	)
 }
@@ -1036,9 +2035,23 @@ func (s *Service) SetDeprecatedSetterProperty(ctx context.Context, value int32) 
 	)
 }
 
+// SetDeprecatedSetterPropertyCall is the call of [Service.SetDeprecatedSetterProperty], for a stream.
+func (s *Service) SetDeprecatedSetterPropertyCall(value int32) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "set_DeprecatedSetterProperty",
+		krpc.Arg(0, krpc.Sint32, value),
+	)
+}
+
 // A property whose C++ helpers are named as the procedures declared after it.
 func (s *Service) SetLevel(ctx context.Context, value int32) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "set_Level",
+		krpc.Arg(0, krpc.Sint32, value),
+	)
+}
+
+// SetLevel_Call is the call of [Service.SetLevel], for a stream.
+func (s *Service) SetLevel_Call(value int32) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "set_Level",
 		krpc.Arg(0, krpc.Sint32, value),
 	)
 }
@@ -1050,8 +2063,22 @@ func (s *Service) SetNotStreamableGetterProperty(ctx context.Context, value int3
 	)
 }
 
+// SetNotStreamableGetterPropertyCall is the call of [Service.SetNotStreamableGetterProperty], for a stream.
+func (s *Service) SetNotStreamableGetterPropertyCall(value int32) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "set_NotStreamableGetterProperty",
+		krpc.Arg(0, krpc.Sint32, value),
+	)
+}
+
 func (s *Service) SetNullableObject(ctx context.Context, value TestClass) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "set_NullableObject",
+		krpc.Arg(0, codecNullableTestServiceTestClass, value),
+	)
+}
+
+// SetNullableObjectCall is the call of [Service.SetNullableObject], for a stream.
+func (s *Service) SetNullableObjectCall(value TestClass) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "set_NullableObject",
 		krpc.Arg(0, codecNullableTestServiceTestClass, value),
 	)
 }
@@ -1063,9 +2090,23 @@ func (s *Service) SetObjectProperty(ctx context.Context, value TestClass) error 
 	)
 }
 
+// SetObjectPropertyCall is the call of [Service.SetObjectProperty], for a stream.
+func (s *Service) SetObjectPropertyCall(value TestClass) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "set_ObjectProperty",
+		krpc.Arg(0, codecNullableTestServiceTestClass, value),
+	)
+}
+
 // A property whose setter is an operation.
 func (s *Service) SetSetterOperationProperty(ctx context.Context, value int32) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "set_SetterOperationProperty",
+		krpc.Arg(0, krpc.Sint32, value),
+	)
+}
+
+// SetSetterOperationPropertyCall is the call of [Service.SetSetterOperationProperty], for a stream.
+func (s *Service) SetSetterOperationPropertyCall(value int32) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "set_SetterOperationProperty",
 		krpc.Arg(0, krpc.Sint32, value),
 	)
 }
@@ -1077,8 +2118,22 @@ func (s *Service) SetStringProperty(ctx context.Context, value string) error {
 	)
 }
 
+// SetStringPropertyCall is the call of [Service.SetStringProperty], for a stream.
+func (s *Service) SetStringPropertyCall(value string) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "set_StringProperty",
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
 func (s *Service) SetStringPropertyPrivateGet(ctx context.Context, value string) error {
 	return krpc.InvokeVoid(ctx, s.conn, "TestService", "set_StringPropertyPrivateGet",
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
+// SetStringPropertyPrivateGetCall is the call of [Service.SetStringPropertyPrivateGet], for a stream.
+func (s *Service) SetStringPropertyPrivateGetCall(value string) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "TestService", "set_StringPropertyPrivateGet",
 		krpc.Arg(0, krpc.String, value),
 	)
 }
@@ -1105,9 +2160,23 @@ func (x Shape) AreaCall(ctx context.Context) (float64, error) {
 	)
 }
 
+// AreaCallCall is the call of [Shape.AreaCall], for a stream.
+func (x Shape) AreaCallCall() krpc.Call[float64] {
+	return krpc.NewCall(x.Connection(), "TestService", "Shape_AreaCall", krpc.Double,
+		krpc.Arg(0, ShapeCodec, x),
+	)
+}
+
 // A description of the shape.
 func (x Shape) Describe(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Shape_Describe", krpc.String,
+		krpc.Arg(0, ShapeCodec, x),
+	)
+}
+
+// Describe_Call is the call of [Shape.Describe], for a stream.
+func (x Shape) Describe_Call() krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "TestService", "Shape_Describe", krpc.String,
 		krpc.Arg(0, ShapeCodec, x),
 	)
 }
@@ -1119,9 +2188,24 @@ func (x Shape) Name(ctx context.Context) (string, error) {
 	)
 }
 
+// NameCall is the call of [Shape.Name], for a stream.
+func (x Shape) NameCall() krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "TestService", "Shape_get_Name", krpc.String,
+		krpc.Arg(0, ShapeCodec, x),
+	)
+}
+
 // The name of the shape.
 func (x Shape) SetName(ctx context.Context, value string) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "Shape_set_Name",
+		krpc.Arg(0, ShapeCodec, x),
+		krpc.Arg(1, krpc.String, value),
+	)
+}
+
+// SetNameCall is the call of [Shape.SetName], for a stream.
+func (x Shape) SetNameCall(value string) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(x.Connection(), "TestService", "Shape_set_Name",
 		krpc.Arg(0, ShapeCodec, x),
 		krpc.Arg(1, krpc.String, value),
 	)
@@ -1140,10 +2224,24 @@ func (x Circle) Area(ctx context.Context) (float64, error) {
 	)
 }
 
+// Area_Call is the call of [Circle.Area], for a stream.
+func (x Circle) Area_Call() krpc.Call[float64] {
+	return krpc.NewCall(x.Connection(), "TestService", "Circle_Area", krpc.Double,
+		krpc.Arg(0, CircleCodec, x),
+	)
+}
+
 // The description of the circle, named as the C++ call helper of the method of the base
 // class, which is named apart from it.
 func (x Circle) DescribeCall(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Circle_DescribeCall", krpc.String,
+		krpc.Arg(0, CircleCodec, x),
+	)
+}
+
+// DescribeCallCall is the call of [Circle.DescribeCall], for a stream.
+func (x Circle) DescribeCallCall() krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "TestService", "Circle_DescribeCall", krpc.String,
 		krpc.Arg(0, CircleCodec, x),
 	)
 }
@@ -1155,9 +2253,24 @@ func (x Circle) Radius(ctx context.Context) (float64, error) {
 	)
 }
 
+// RadiusCall is the call of [Circle.Radius], for a stream.
+func (x Circle) RadiusCall() krpc.Call[float64] {
+	return krpc.NewCall(x.Connection(), "TestService", "Circle_get_Radius", krpc.Double,
+		krpc.Arg(0, CircleCodec, x),
+	)
+}
+
 // The radius of the circle.
 func (x Circle) SetRadius(ctx context.Context, value float64) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "Circle_set_Radius",
+		krpc.Arg(0, CircleCodec, x),
+		krpc.Arg(1, krpc.Double, value),
+	)
+}
+
+// SetRadiusCall is the call of [Circle.SetRadius], for a stream.
+func (x Circle) SetRadiusCall(value float64) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(x.Connection(), "TestService", "Circle_set_Radius",
 		krpc.Arg(0, CircleCodec, x),
 		krpc.Arg(1, krpc.Double, value),
 	)
@@ -1199,11 +2312,25 @@ func (x DeprecatedClass) DeprecatedMethod(ctx context.Context) (string, error) {
 	)
 }
 
+// DeprecatedMethodCall is the call of [DeprecatedClass.DeprecatedMethod], for a stream.
+func (x DeprecatedClass) DeprecatedMethodCall() krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "TestService", "DeprecatedClass_DeprecatedMethod", krpc.String,
+		krpc.Arg(0, DeprecatedClassCodec, x),
+	)
+}
+
 // Method with no deprecation of its own documentation string.
 //
 // Deprecated: Use TestClass instead.
 func (x DeprecatedClass) InheritedMethod(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "DeprecatedClass_InheritedMethod", krpc.String,
+		krpc.Arg(0, DeprecatedClassCodec, x),
+	)
+}
+
+// InheritedMethodCall is the call of [DeprecatedClass.InheritedMethod], for a stream.
+func (x DeprecatedClass) InheritedMethodCall() krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "TestService", "DeprecatedClass_InheritedMethod", krpc.String,
 		krpc.Arg(0, DeprecatedClassCodec, x),
 	)
 }
@@ -1217,11 +2344,26 @@ func (x DeprecatedClass) InheritedProperty(ctx context.Context) (string, error) 
 	)
 }
 
+// InheritedPropertyCall is the call of [DeprecatedClass.InheritedProperty], for a stream.
+func (x DeprecatedClass) InheritedPropertyCall() krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "TestService", "DeprecatedClass_get_InheritedProperty", krpc.String,
+		krpc.Arg(0, DeprecatedClassCodec, x),
+	)
+}
+
 // Property with no deprecation of its own documentation string.
 //
 // Deprecated: Use TestClass instead.
 func (x DeprecatedClass) SetInheritedProperty(ctx context.Context, value string) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "DeprecatedClass_set_InheritedProperty",
+		krpc.Arg(0, DeprecatedClassCodec, x),
+		krpc.Arg(1, krpc.String, value),
+	)
+}
+
+// SetInheritedPropertyCall is the call of [DeprecatedClass.SetInheritedProperty], for a stream.
+func (x DeprecatedClass) SetInheritedPropertyCall(value string) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(x.Connection(), "TestService", "DeprecatedClass_set_InheritedProperty",
 		krpc.Arg(0, DeprecatedClassCodec, x),
 		krpc.Arg(1, krpc.String, value),
 	)
@@ -1284,9 +2426,23 @@ func (x Names) Bound(ctx context.Context) (int32, error) {
 	)
 }
 
+// BoundCall is the call of [Names.Bound], for a stream.
+func (x Names) BoundCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_Bound", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
 // A method named after a method of a Penlight class.
 func (x Names) ClassOf(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_ClassOf", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
+// ClassOfCall is the call of [Names.ClassOf], for a stream.
+func (x Names) ClassOfCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_ClassOf", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
 }
@@ -1298,9 +2454,23 @@ func (x Names) Float(ctx context.Context) (int32, error) {
 	)
 }
 
+// FloatCall is the call of [Names.Float], for a stream.
+func (x Names) FloatCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_Float", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
 // A method named after a method of java.lang.Object.
 func (x Names) HashCode(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_HashCode", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
+// HashCodeCall is the call of [Names.HashCode], for a stream.
+func (x Names) HashCodeCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_HashCode", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
 }
@@ -1327,9 +2497,38 @@ func (x Names) InstanceParameters(ctx context.Context, client int32, connection 
 	)
 }
 
+// InstanceParametersCall is the call of [Names.InstanceParameters], for a stream.
+func (x Names) InstanceParametersCall(client int32, connection int32, instance int32, returnValue int32, returnValueIsNull int32, null int32, krpc_ int32, java int32, com int32, org int32, nameof int32, self int32, cls int32, invoke int32, procedureCall int32) krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_InstanceParameters", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+		krpc.Arg(1, krpc.Sint32, client),
+		krpc.Arg(2, krpc.Sint32, connection),
+		krpc.Arg(3, krpc.Sint32, instance),
+		krpc.Arg(4, krpc.Sint32, returnValue),
+		krpc.Arg(5, krpc.Sint32, returnValueIsNull),
+		krpc.Arg(6, krpc.Sint32, null),
+		krpc.Arg(7, krpc.Sint32, krpc_),
+		krpc.Arg(8, krpc.Sint32, java),
+		krpc.Arg(9, krpc.Sint32, com),
+		krpc.Arg(10, krpc.Sint32, org),
+		krpc.Arg(11, krpc.Sint32, nameof),
+		krpc.Arg(12, krpc.Sint32, self),
+		krpc.Arg(13, krpc.Sint32, cls),
+		krpc.Arg(14, krpc.Sint32, invoke),
+		krpc.Arg(15, krpc.Sint32, procedureCall),
+	)
+}
+
 // A method named after the Python client package.
 func (x Names) Krpc(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_Krpc", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
+// KrpcCall is the call of [Names.Krpc], for a stream.
+func (x Names) KrpcCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_Krpc", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
 }
@@ -1341,9 +2540,23 @@ func (x Names) SetSizeCall(ctx context.Context) (int32, error) {
 	)
 }
 
+// SetSizeCallCall is the call of [Names.SetSizeCall], for a stream.
+func (x Names) SetSizeCallCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_SetSizeCall", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
 // A method named after the C++ call helper of the getter of Size.
 func (x Names) SizeCall(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_SizeCall", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
+// SizeCallCall is the call of [Names.SizeCall], for a stream.
+func (x Names) SizeCallCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_SizeCall", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
 }
@@ -1356,9 +2569,24 @@ func (x Names) ToString(ctx context.Context, value int32) (string, error) {
 	)
 }
 
+// ToStringCall is the call of [Names.ToString], for a stream.
+func (x Names) ToStringCall(value int32) krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_ToString", krpc.String,
+		krpc.Arg(0, NamesCodec, x),
+		krpc.Arg(1, krpc.Sint32, value),
+	)
+}
+
 // A method whose C++ helpers are named as the methods declared after it.
 func (x Names) Total(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_Total", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
+// Total_Call is the call of [Names.Total], for a stream.
+func (x Names) Total_Call() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_Total", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
 }
@@ -1370,9 +2598,23 @@ func (x Names) TotalCall(ctx context.Context) (int32, error) {
 	)
 }
 
+// TotalCallCall is the call of [Names.TotalCall], for a stream.
+func (x Names) TotalCallCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_TotalCall", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
 // A method named after the C++ call template helper of Total.
 func (x Names) TotalCallTemplate(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_TotalCallTemplate", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
+// TotalCallTemplateCall is the call of [Names.TotalCallTemplate], for a stream.
+func (x Names) TotalCallTemplateCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_TotalCallTemplate", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
 }
@@ -1394,9 +2636,28 @@ func (obj Names) WithDefaults(ctx context.Context, opts ...NamesWithDefaultsOpti
 	return krpc.Invoke(ctx, obj.Connection(), "TestService", "Names_WithDefaults", krpc.Double, args...)
 }
 
+// WithDefaultsCall is the call of [Names.WithDefaults], for a stream.
+func (obj Names) WithDefaultsCall(opts ...NamesWithDefaultsOption) krpc.Call[float64] {
+	args := make([]krpc.Argument, 0, 1+len(opts))
+	args = append(args,
+		krpc.Arg(0, NamesCodec, obj),
+	)
+	for _, o := range opts {
+		args = append(args, o.namesWithDefaultsArg())
+	}
+	return krpc.NewCall(obj.Connection(), "TestService", "Names_WithDefaults", krpc.Double, args...)
+}
+
 // A property named after a Python builtin.
 func (x Names) Property(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_get_Property", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
+// PropertyCall is the call of [Names.Property], for a stream.
+func (x Names) PropertyCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_get_Property", krpc.Sint32,
 		krpc.Arg(0, NamesCodec, x),
 	)
 }
@@ -1408,6 +2669,13 @@ func (x Names) Size(ctx context.Context) (int32, error) {
 	)
 }
 
+// Size_Call is the call of [Names.Size], for a stream.
+func (x Names) Size_Call() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_get_Size", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
 // A property declared after the property named Property.
 func (x Names) Value(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Names_get_Value", krpc.Sint32,
@@ -1415,9 +2683,24 @@ func (x Names) Value(ctx context.Context) (int32, error) {
 	)
 }
 
+// ValueCall is the call of [Names.Value], for a stream.
+func (x Names) ValueCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "Names_get_Value", krpc.Sint32,
+		krpc.Arg(0, NamesCodec, x),
+	)
+}
+
 // A property named after a Python builtin.
 func (x Names) SetProperty(ctx context.Context, value int32) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "Names_set_Property",
+		krpc.Arg(0, NamesCodec, x),
+		krpc.Arg(1, krpc.Sint32, value),
+	)
+}
+
+// SetPropertyCall is the call of [Names.SetProperty], for a stream.
+func (x Names) SetPropertyCall(value int32) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(x.Connection(), "TestService", "Names_set_Property",
 		krpc.Arg(0, NamesCodec, x),
 		krpc.Arg(1, krpc.Sint32, value),
 	)
@@ -1431,9 +2714,25 @@ func (x Names) SetSize(ctx context.Context, value int32) error {
 	)
 }
 
+// SetSize_Call is the call of [Names.SetSize], for a stream.
+func (x Names) SetSize_Call(value int32) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(x.Connection(), "TestService", "Names_set_Size",
+		krpc.Arg(0, NamesCodec, x),
+		krpc.Arg(1, krpc.Sint32, value),
+	)
+}
+
 // A property declared after the property named Property.
 func (x Names) SetValue(ctx context.Context, value int32) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "Names_set_Value",
+		krpc.Arg(0, NamesCodec, x),
+		krpc.Arg(1, krpc.Sint32, value),
+	)
+}
+
+// SetValueCall is the call of [Names.SetValue], for a stream.
+func (x Names) SetValueCall(value int32) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(x.Connection(), "TestService", "Names_set_Value",
 		krpc.Arg(0, NamesCodec, x),
 		krpc.Arg(1, krpc.Sint32, value),
 	)
@@ -1452,6 +2751,13 @@ type Object struct {
 // The name of the object.
 func (x Object) Name(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "Object_get_Name", krpc.String,
+		krpc.Arg(0, ObjectCodec, x),
+	)
+}
+
+// NameCall is the call of [Object.Name], for a stream.
+func (x Object) NameCall() krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "TestService", "Object_get_Name", krpc.String,
 		krpc.Arg(0, ObjectCodec, x),
 	)
 }
@@ -1513,8 +2819,24 @@ func (x TestClass) EchoNullableObject(ctx context.Context, value TestClass) (Tes
 	)
 }
 
+// EchoNullableObjectCall is the call of [TestClass.EchoNullableObject], for a stream.
+func (x TestClass) EchoNullableObjectCall(value TestClass) krpc.Call[TestClass] {
+	return krpc.NewCall(x.Connection(), "TestService", "TestClass_EchoNullableObject", codecNullableTestServiceTestClass,
+		krpc.Arg(0, TestClassCodec, x),
+		krpc.Arg(1, codecNullableTestServiceTestClass, value),
+	)
+}
+
 func (obj TestClass) FloatToString(ctx context.Context, x float32) (string, error) {
 	return krpc.Invoke(ctx, obj.Connection(), "TestService", "TestClass_FloatToString", krpc.String,
+		krpc.Arg(0, TestClassCodec, obj),
+		krpc.Arg(1, krpc.Float, x),
+	)
+}
+
+// FloatToStringCall is the call of [TestClass.FloatToString], for a stream.
+func (obj TestClass) FloatToStringCall(x float32) krpc.Call[string] {
+	return krpc.NewCall(obj.Connection(), "TestService", "TestClass_FloatToString", krpc.String,
 		krpc.Arg(0, TestClassCodec, obj),
 		krpc.Arg(1, krpc.Float, x),
 	)
@@ -1527,8 +2849,23 @@ func (x TestClass) GetValue(ctx context.Context) (string, error) {
 	)
 }
 
+// GetValueCall is the call of [TestClass.GetValue], for a stream.
+func (x TestClass) GetValueCall() krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "TestService", "TestClass_GetValue", krpc.String,
+		krpc.Arg(0, TestClassCodec, x),
+	)
+}
+
 func (x TestClass) ObjectToString(ctx context.Context, other TestClass) (string, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "TestClass_ObjectToString", krpc.String,
+		krpc.Arg(0, TestClassCodec, x),
+		krpc.Arg(1, codecNullableTestServiceTestClass, other),
+	)
+}
+
+// ObjectToStringCall is the call of [TestClass.ObjectToString], for a stream.
+func (x TestClass) ObjectToStringCall(other TestClass) krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "TestService", "TestClass_ObjectToString", krpc.String,
 		krpc.Arg(0, TestClassCodec, x),
 		krpc.Arg(1, codecNullableTestServiceTestClass, other),
 	)
@@ -1551,9 +2888,29 @@ func (self_ TestClass) OptionalArguments(ctx context.Context, x string, opts ...
 	return krpc.Invoke(ctx, self_.Connection(), "TestService", "TestClass_OptionalArguments", krpc.String, args...)
 }
 
+// OptionalArgumentsCall is the call of [TestClass.OptionalArguments], for a stream.
+func (self_ TestClass) OptionalArgumentsCall(x string, opts ...TestClassOptionalArgumentsOption) krpc.Call[string] {
+	args := make([]krpc.Argument, 0, 2+len(opts))
+	args = append(args,
+		krpc.Arg(0, TestClassCodec, self_),
+		krpc.Arg(1, krpc.String, x),
+	)
+	for _, o := range opts {
+		args = append(args, o.testClassOptionalArgumentsArg())
+	}
+	return krpc.NewCall(self_.Connection(), "TestService", "TestClass_OptionalArguments", krpc.String, args...)
+}
+
 // Property documentation string.
 func (x TestClass) IntProperty(ctx context.Context) (int32, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "TestClass_get_IntProperty", krpc.Sint32,
+		krpc.Arg(0, TestClassCodec, x),
+	)
+}
+
+// IntPropertyCall is the call of [TestClass.IntProperty], for a stream.
+func (x TestClass) IntPropertyCall() krpc.Call[int32] {
+	return krpc.NewCall(x.Connection(), "TestService", "TestClass_get_IntProperty", krpc.Sint32,
 		krpc.Arg(0, TestClassCodec, x),
 	)
 }
@@ -1565,8 +2922,22 @@ func (x TestClass) ObjectProperty(ctx context.Context) (TestClass, error) {
 	)
 }
 
+// ObjectPropertyCall is the call of [TestClass.ObjectProperty], for a stream.
+func (x TestClass) ObjectPropertyCall() krpc.Call[TestClass] {
+	return krpc.NewCall(x.Connection(), "TestService", "TestClass_get_ObjectProperty", codecNullableTestServiceTestClass,
+		krpc.Arg(0, TestClassCodec, x),
+	)
+}
+
 func (x TestClass) StringPropertyPrivateSet(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, x.Connection(), "TestService", "TestClass_get_StringPropertyPrivateSet", krpc.String,
+		krpc.Arg(0, TestClassCodec, x),
+	)
+}
+
+// StringPropertyPrivateSetCall is the call of [TestClass.StringPropertyPrivateSet], for a stream.
+func (x TestClass) StringPropertyPrivateSetCall() krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "TestService", "TestClass_get_StringPropertyPrivateSet", krpc.String,
 		krpc.Arg(0, TestClassCodec, x),
 	)
 }
@@ -1574,6 +2945,14 @@ func (x TestClass) StringPropertyPrivateSet(ctx context.Context) (string, error)
 // Property documentation string.
 func (x TestClass) SetIntProperty(ctx context.Context, value int32) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "TestClass_set_IntProperty",
+		krpc.Arg(0, TestClassCodec, x),
+		krpc.Arg(1, krpc.Sint32, value),
+	)
+}
+
+// SetIntPropertyCall is the call of [TestClass.SetIntProperty], for a stream.
+func (x TestClass) SetIntPropertyCall(value int32) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(x.Connection(), "TestService", "TestClass_set_IntProperty",
 		krpc.Arg(0, TestClassCodec, x),
 		krpc.Arg(1, krpc.Sint32, value),
 	)
@@ -1587,8 +2966,24 @@ func (x TestClass) SetObjectProperty(ctx context.Context, value TestClass) error
 	)
 }
 
+// SetObjectPropertyCall is the call of [TestClass.SetObjectProperty], for a stream.
+func (x TestClass) SetObjectPropertyCall(value TestClass) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(x.Connection(), "TestService", "TestClass_set_ObjectProperty",
+		krpc.Arg(0, TestClassCodec, x),
+		krpc.Arg(1, codecNullableTestServiceTestClass, value),
+	)
+}
+
 func (x TestClass) SetStringPropertyPrivateGet(ctx context.Context, value string) error {
 	return krpc.InvokeVoid(ctx, x.Connection(), "TestService", "TestClass_set_StringPropertyPrivateGet",
+		krpc.Arg(0, TestClassCodec, x),
+		krpc.Arg(1, krpc.String, value),
+	)
+}
+
+// SetStringPropertyPrivateGetCall is the call of [TestClass.SetStringPropertyPrivateGet], for a stream.
+func (x TestClass) SetStringPropertyPrivateGetCall(value string) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(x.Connection(), "TestService", "TestClass_set_StringPropertyPrivateGet",
 		krpc.Arg(0, TestClassCodec, x),
 		krpc.Arg(1, krpc.String, value),
 	)
@@ -1624,9 +3019,21 @@ func BoundMake(ctx context.Context, conn *krpc.Connection) (int32, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Bound_static_Make", krpc.Sint32)
 }
 
+// BoundMakeCall is the call of [BoundMake], for a stream.
+func BoundMakeCall(conn *krpc.Connection) krpc.Call[int32] {
+	return krpc.NewCall(conn, "TestService", "Bound_static_Make", krpc.Sint32)
+}
+
 // A new circle with a radius of one.
 func CircleUnit(ctx context.Context, conn *krpc.Connection, name string) (Circle, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Circle_static_Unit", CircleCodec,
+		krpc.Arg(0, krpc.String, name),
+	)
+}
+
+// CircleUnitCall is the call of [CircleUnit], for a stream.
+func CircleUnitCall(conn *krpc.Connection, name string) krpc.Call[Circle] {
+	return krpc.NewCall(conn, "TestService", "Circle_static_Unit", CircleCodec,
 		krpc.Arg(0, krpc.String, name),
 	)
 }
@@ -1638,10 +3045,20 @@ func DeprecatedClassInheritedStaticMethod(ctx context.Context, conn *krpc.Connec
 	return krpc.Invoke(ctx, conn, "TestService", "DeprecatedClass_static_InheritedStaticMethod", krpc.String)
 }
 
+// DeprecatedClassInheritedStaticMethodCall is the call of [DeprecatedClassInheritedStaticMethod], for a stream.
+func DeprecatedClassInheritedStaticMethodCall(conn *krpc.Connection) krpc.Call[string] {
+	return krpc.NewCall(conn, "TestService", "DeprecatedClass_static_InheritedStaticMethod", krpc.String)
+}
+
 // A static method named after the method that binds the static methods of a class to a
 // connection.
 func NamesBind(ctx context.Context, conn *krpc.Connection) (int32, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Names_static_Bind", krpc.Sint32)
+}
+
+// NamesBindCall is the call of [NamesBind], for a stream.
+func NamesBindCall(conn *krpc.Connection) krpc.Call[int32] {
+	return krpc.NewCall(conn, "TestService", "Names_static_Bind", krpc.Sint32)
 }
 
 // A static method whose C++ call helper is named as the static method declared after it.
@@ -1649,14 +3066,31 @@ func NamesCreate(ctx context.Context, conn *krpc.Connection) (int32, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Names_static_Create", krpc.Sint32)
 }
 
+// NamesCreate_Call is the call of [NamesCreate], for a stream.
+func NamesCreate_Call(conn *krpc.Connection) krpc.Call[int32] {
+	return krpc.NewCall(conn, "TestService", "Names_static_Create", krpc.Sint32)
+}
+
 // A static method named after the C++ call helper of Create.
 func NamesCreateCall(ctx context.Context, conn *krpc.Connection) (int32, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Names_static_CreateCall", krpc.Sint32)
 }
 
+// NamesCreateCallCall is the call of [NamesCreateCall], for a stream.
+func NamesCreateCallCall(conn *krpc.Connection) krpc.Call[int32] {
+	return krpc.NewCall(conn, "TestService", "Names_static_CreateCall", krpc.Sint32)
+}
+
 // A structure with the given value in its field named Bound.
 func NamesMakeStruct(ctx context.Context, conn *krpc.Connection, bound int32) (NamesStruct, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Names_static_MakeStruct", NamesStructCodec,
+		krpc.Arg(0, krpc.Sint32, bound),
+	)
+}
+
+// NamesMakeStructCall is the call of [NamesMakeStruct], for a stream.
+func NamesMakeStructCall(conn *krpc.Connection, bound int32) krpc.Call[NamesStruct] {
+	return krpc.NewCall(conn, "TestService", "Names_static_MakeStruct", NamesStructCodec,
 		krpc.Arg(0, krpc.Sint32, bound),
 	)
 }
@@ -1682,14 +3116,47 @@ func NamesParameters(ctx context.Context, conn *krpc.Connection, client int32, c
 	)
 }
 
+// NamesParametersCall is the call of [NamesParameters], for a stream.
+func NamesParametersCall(conn *krpc.Connection, client int32, connection int32, instance int32, returnValue int32, returnValueIsNull int32, null int32, krpc_ int32, java int32, com int32, org int32, nameof int32, self int32, cls int32, invoke int32, procedureCall int32) krpc.Call[int32] {
+	return krpc.NewCall(conn, "TestService", "Names_static_Parameters", krpc.Sint32,
+		krpc.Arg(0, krpc.Sint32, client),
+		krpc.Arg(1, krpc.Sint32, connection),
+		krpc.Arg(2, krpc.Sint32, instance),
+		krpc.Arg(3, krpc.Sint32, returnValue),
+		krpc.Arg(4, krpc.Sint32, returnValueIsNull),
+		krpc.Arg(5, krpc.Sint32, null),
+		krpc.Arg(6, krpc.Sint32, krpc_),
+		krpc.Arg(7, krpc.Sint32, java),
+		krpc.Arg(8, krpc.Sint32, com),
+		krpc.Arg(9, krpc.Sint32, org),
+		krpc.Arg(10, krpc.Sint32, nameof),
+		krpc.Arg(11, krpc.Sint32, self),
+		krpc.Arg(12, krpc.Sint32, cls),
+		krpc.Arg(13, krpc.Sint32, invoke),
+		krpc.Arg(14, krpc.Sint32, procedureCall),
+	)
+}
+
 // A method named after a C++ integer type.
 func NamesUint64T(ctx context.Context, conn *krpc.Connection) (int32, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Names_static_Uint64T", krpc.Sint32)
 }
 
+// NamesUint64TCall is the call of [NamesUint64T], for a stream.
+func NamesUint64TCall(conn *krpc.Connection) krpc.Call[int32] {
+	return krpc.NewCall(conn, "TestService", "Names_static_Uint64T", krpc.Sint32)
+}
+
 // The kind of a shape.
 func ShapeKindOf(ctx context.Context, conn *krpc.Connection, shape Shape) (string, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "Shape_static_KindOf", krpc.String,
+		krpc.Arg(0, ShapeCodec, shape),
+	)
+}
+
+// ShapeKindOfCall is the call of [ShapeKindOf], for a stream.
+func ShapeKindOfCall(conn *krpc.Connection, shape Shape) krpc.Call[string] {
+	return krpc.NewCall(conn, "TestService", "Shape_static_KindOf", krpc.String,
 		krpc.Arg(0, ShapeCodec, shape),
 	)
 }
@@ -1708,8 +3175,24 @@ func TestClassStaticMethod(ctx context.Context, conn *krpc.Connection, opts ...T
 	return krpc.Invoke(ctx, conn, "TestService", "TestClass_static_StaticMethod", krpc.String, args...)
 }
 
+// TestClassStaticMethodCall is the call of [TestClassStaticMethod], for a stream.
+func TestClassStaticMethodCall(conn *krpc.Connection, opts ...TestClassStaticMethodOption) krpc.Call[string] {
+	args := make([]krpc.Argument, 0, len(opts))
+	for _, o := range opts {
+		args = append(args, o.testClassStaticMethodArg())
+	}
+	return krpc.NewCall(conn, "TestService", "TestClass_static_StaticMethod", krpc.String, args...)
+}
+
 func TestClassStaticNullableObject(ctx context.Context, conn *krpc.Connection, value TestClass) (TestClass, error) {
 	return krpc.Invoke(ctx, conn, "TestService", "TestClass_static_StaticNullableObject", codecNullableTestServiceTestClass,
+		krpc.Arg(0, codecNullableTestServiceTestClass, value),
+	)
+}
+
+// TestClassStaticNullableObjectCall is the call of [TestClassStaticNullableObject], for a stream.
+func TestClassStaticNullableObjectCall(conn *krpc.Connection, value TestClass) krpc.Call[TestClass] {
+	return krpc.NewCall(conn, "TestService", "TestClass_static_StaticNullableObject", codecNullableTestServiceTestClass,
 		krpc.Arg(0, codecNullableTestServiceTestClass, value),
 	)
 }
@@ -1730,6 +3213,18 @@ func TestClassStaticOptionalArguments(ctx context.Context, conn *krpc.Connection
 	return krpc.Invoke(ctx, conn, "TestService", "TestClass_static_StaticOptionalArguments", krpc.String, args...)
 }
 
+// TestClassStaticOptionalArgumentsCall is the call of [TestClassStaticOptionalArguments], for a stream.
+func TestClassStaticOptionalArgumentsCall(conn *krpc.Connection, x string, opts ...TestClassStaticOptionalArgumentsOption) krpc.Call[string] {
+	args := make([]krpc.Argument, 0, 1+len(opts))
+	args = append(args,
+		krpc.Arg(0, krpc.String, x),
+	)
+	for _, o := range opts {
+		args = append(args, o.testClassStaticOptionalArgumentsArg())
+	}
+	return krpc.NewCall(conn, "TestService", "TestClass_static_StaticOptionalArguments", krpc.String, args...)
+}
+
 // BoundBound is the Bound class bound to a connection, whose methods are its
 // static methods, which call over the connection.
 type BoundBound struct {
@@ -1744,6 +3239,11 @@ func BindBound(conn *krpc.Connection) BoundBound {
 // A static method, which gives the class its nested class of static methods.
 func (b BoundBound) Make(ctx context.Context) (int32, error) {
 	return BoundMake(ctx, b.conn)
+}
+
+// MakeCall is the call of [BoundMake], for a stream.
+func (b BoundBound) MakeCall() krpc.Call[int32] {
+	return BoundMakeCall(b.conn)
 }
 
 // ShapeBound is the Shape class bound to a connection, whose methods are its
@@ -1762,6 +3262,11 @@ func (b ShapeBound) KindOf(ctx context.Context, shape Shape) (string, error) {
 	return ShapeKindOf(ctx, b.conn, shape)
 }
 
+// KindOfCall is the call of [ShapeKindOf], for a stream.
+func (b ShapeBound) KindOfCall(shape Shape) krpc.Call[string] {
+	return ShapeKindOfCall(b.conn, shape)
+}
+
 // CircleBound is the Circle class bound to a connection, whose methods are its
 // static methods, which call over the connection.
 type CircleBound struct {
@@ -1776,6 +3281,11 @@ func BindCircle(conn *krpc.Connection) CircleBound {
 // A new circle with a radius of one.
 func (b CircleBound) Unit(ctx context.Context, name string) (Circle, error) {
 	return CircleUnit(ctx, b.conn, name)
+}
+
+// UnitCall is the call of [CircleUnit], for a stream.
+func (b CircleBound) UnitCall(name string) krpc.Call[Circle] {
+	return CircleUnitCall(b.conn, name)
 }
 
 // DeprecatedClassBound is the DeprecatedClass class bound to a connection, whose methods are its
@@ -1796,6 +3306,11 @@ func (b DeprecatedClassBound) InheritedStaticMethod(ctx context.Context) (string
 	return DeprecatedClassInheritedStaticMethod(ctx, b.conn)
 }
 
+// InheritedStaticMethodCall is the call of [DeprecatedClassInheritedStaticMethod], for a stream.
+func (b DeprecatedClassBound) InheritedStaticMethodCall() krpc.Call[string] {
+	return DeprecatedClassInheritedStaticMethodCall(b.conn)
+}
+
 // NamesBound is the Names class bound to a connection, whose methods are its
 // static methods, which call over the connection.
 type NamesBound struct {
@@ -1813,9 +3328,19 @@ func (b NamesBound) Bind(ctx context.Context) (int32, error) {
 	return NamesBind(ctx, b.conn)
 }
 
+// BindCall is the call of [NamesBind], for a stream.
+func (b NamesBound) BindCall() krpc.Call[int32] {
+	return NamesBindCall(b.conn)
+}
+
 // A static method whose C++ call helper is named as the static method declared after it.
 func (b NamesBound) Create(ctx context.Context) (int32, error) {
 	return NamesCreate(ctx, b.conn)
+}
+
+// Create_Call is the call of [NamesCreate], for a stream.
+func (b NamesBound) Create_Call() krpc.Call[int32] {
+	return NamesCreate_Call(b.conn)
 }
 
 // A static method named after the C++ call helper of Create.
@@ -1823,9 +3348,19 @@ func (b NamesBound) CreateCall(ctx context.Context) (int32, error) {
 	return NamesCreateCall(ctx, b.conn)
 }
 
+// CreateCallCall is the call of [NamesCreateCall], for a stream.
+func (b NamesBound) CreateCallCall() krpc.Call[int32] {
+	return NamesCreateCallCall(b.conn)
+}
+
 // A structure with the given value in its field named Bound.
 func (b NamesBound) MakeStruct(ctx context.Context, bound int32) (NamesStruct, error) {
 	return NamesMakeStruct(ctx, b.conn, bound)
+}
+
+// MakeStructCall is the call of [NamesMakeStruct], for a stream.
+func (b NamesBound) MakeStructCall(bound int32) krpc.Call[NamesStruct] {
+	return NamesMakeStructCall(b.conn, bound)
 }
 
 // A static method with parameters named after names in the generated code.
@@ -1833,9 +3368,19 @@ func (b NamesBound) Parameters(ctx context.Context, client int32, connection int
 	return NamesParameters(ctx, b.conn, client, connection, instance, returnValue, returnValueIsNull, null, krpc_, java, com, org, nameof, self, cls, invoke, procedureCall)
 }
 
+// ParametersCall is the call of [NamesParameters], for a stream.
+func (b NamesBound) ParametersCall(client int32, connection int32, instance int32, returnValue int32, returnValueIsNull int32, null int32, krpc_ int32, java int32, com int32, org int32, nameof int32, self int32, cls int32, invoke int32, procedureCall int32) krpc.Call[int32] {
+	return NamesParametersCall(b.conn, client, connection, instance, returnValue, returnValueIsNull, null, krpc_, java, com, org, nameof, self, cls, invoke, procedureCall)
+}
+
 // A method named after a C++ integer type.
 func (b NamesBound) Uint64T(ctx context.Context) (int32, error) {
 	return NamesUint64T(ctx, b.conn)
+}
+
+// Uint64TCall is the call of [NamesUint64T], for a stream.
+func (b NamesBound) Uint64TCall() krpc.Call[int32] {
+	return NamesUint64TCall(b.conn)
 }
 
 // TestClassBound is the TestClass class bound to a connection, whose methods are its
@@ -1859,8 +3404,18 @@ func (b TestClassBound) StaticMethod(ctx context.Context, opts ...TestClassStati
 	return TestClassStaticMethod(ctx, b.conn, opts...)
 }
 
+// StaticMethodCall is the call of [TestClassStaticMethod], for a stream.
+func (b TestClassBound) StaticMethodCall(opts ...TestClassStaticMethodOption) krpc.Call[string] {
+	return TestClassStaticMethodCall(b.conn, opts...)
+}
+
 func (b TestClassBound) StaticNullableObject(ctx context.Context, value TestClass) (TestClass, error) {
 	return TestClassStaticNullableObject(ctx, b.conn, value)
+}
+
+// StaticNullableObjectCall is the call of [TestClassStaticNullableObject], for a stream.
+func (b TestClassBound) StaticNullableObjectCall(value TestClass) krpc.Call[TestClass] {
+	return TestClassStaticNullableObjectCall(b.conn, value)
 }
 
 // Options:
@@ -1870,6 +3425,11 @@ func (b TestClassBound) StaticNullableObject(ctx context.Context, value TestClas
 //   - [WithObj], which defaults to nil
 func (b TestClassBound) StaticOptionalArguments(ctx context.Context, x string, opts ...TestClassStaticOptionalArgumentsOption) (string, error) {
 	return TestClassStaticOptionalArguments(ctx, b.conn, x, opts...)
+}
+
+// StaticOptionalArgumentsCall is the call of [TestClassStaticOptionalArguments], for a stream.
+func (b TestClassBound) StaticOptionalArgumentsCall(x string, opts ...TestClassStaticOptionalArgumentsOption) krpc.Call[string] {
+	return TestClassStaticOptionalArgumentsCall(b.conn, x, opts...)
 }
 
 // Deprecated enum documentation string.
@@ -2462,6 +4022,13 @@ type NullDefaultOption interface {
 	nullDefaultArg() krpc.Argument
 }
 
+// OnTimerOption is an optional argument of [Service.OnTimer]:
+//
+//   - [WithRepeats]
+type OnTimerOption interface {
+	onTimerArg() krpc.Argument
+}
+
 // OptionalArgumentsOption is an optional argument of [Service.OptionalArguments]:
 //
 //   - [WithOptionalArgumentsY]
@@ -3048,6 +4615,22 @@ func WithOptionalArgumentsY(value string) OptionalArgumentsYOption {
 
 func (o OptionalArgumentsYOption) optionalArgumentsArg() krpc.Argument {
 	return krpc.Arg(1, krpc.String, o.value)
+}
+
+// RepeatsOption is an optional argument, made by [WithRepeats].
+type RepeatsOption struct {
+	value uint32
+}
+
+// WithRepeats passes an optional argument, in place of its default, to:
+//
+//   - [Service.OnTimer]
+func WithRepeats(value uint32) RepeatsOption {
+	return RepeatsOption{value: value}
+}
+
+func (o RepeatsOption) onTimerArg() krpc.Argument {
+	return krpc.Arg(1, krpc.Uint32, o.value)
 }
 
 // ScalarDefaultXOption is an optional argument, made by [WithScalarDefaultX].

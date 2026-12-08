@@ -27,14 +27,29 @@ func (s *Service) GetClientID(ctx context.Context) ([]byte, error) {
 	return Invoke(ctx, s.conn, "KRPC", "GetClientID", Bytes)
 }
 
+// GetClientIDCall is the call of [Service.GetClientID], for a stream.
+func (s *Service) GetClientIDCall() Call[[]byte] {
+	return NewCall(s.conn, "KRPC", "GetClientID", Bytes)
+}
+
 // Returns the name of the current client. This is an empty string if the client has no name.
 func (s *Service) GetClientName(ctx context.Context) (string, error) {
 	return Invoke(ctx, s.conn, "KRPC", "GetClientName", String)
 }
 
+// GetClientNameCall is the call of [Service.GetClientName], for a stream.
+func (s *Service) GetClientNameCall() Call[string] {
+	return NewCall(s.conn, "KRPC", "GetClientName", String)
+}
+
 // Returns the status of the server, with its version, settings and performance statistics.
 func (s *Service) GetStatus(ctx context.Context) (ServerStatus, error) {
 	return Invoke(ctx, s.conn, "KRPC", "GetStatus", ServerStatusCodec)
+}
+
+// GetStatusCall is the call of [Service.GetStatus], for a stream.
+func (s *Service) GetStatusCall() Call[ServerStatus] {
+	return NewCall(s.conn, "KRPC", "GetStatus", ServerStatusCodec)
 }
 
 // Hold the game on its current physics tick until [Service.ReleaseTick] is called or the
@@ -53,6 +68,11 @@ func (s *Service) HoldTick(ctx context.Context) error {
 	return InvokeVoid(ctx, s.conn, "KRPC", "HoldTick")
 }
 
+// HoldTickCall is the call of [Service.HoldTick], for a stream.
+func (s *Service) HoldTickCall() Call[struct{}] {
+	return NewVoidCall(s.conn, "KRPC", "HoldTick")
+}
+
 // Let the game move on from the tick being held and hold the one after it, so that a program
 // acts on consecutive physics ticks. Holds the soonest tick it can if no tick is currently
 // being held.
@@ -68,15 +88,30 @@ func (s *Service) NextTick(ctx context.Context) error {
 	return InvokeVoid(ctx, s.conn, "KRPC", "NextTick")
 }
 
+// NextTickCall is the call of [Service.NextTick], for a stream.
+func (s *Service) NextTickCall() Call[struct{}] {
+	return NewVoidCall(s.conn, "KRPC", "NextTick")
+}
+
 // Let the game move on from the tick that [Service.HoldTick] held it on. Does nothing when
 // no tick is held, which is the case once a hold has timed out.
 func (s *Service) ReleaseTick(ctx context.Context) error {
 	return InvokeVoid(ctx, s.conn, "KRPC", "ReleaseTick")
 }
 
+// ReleaseTickCall is the call of [Service.ReleaseTick], for a stream.
+func (s *Service) ReleaseTickCall() Call[struct{}] {
+	return NewVoidCall(s.conn, "KRPC", "ReleaseTick")
+}
+
 // The clients that are currently connected to the server.
 func (s *Service) Clients(ctx context.Context) ([]ClientInfo, error) {
 	return Invoke(ctx, s.conn, "KRPC", "get_Clients", codecListKRPCClientInfo)
+}
+
+// ClientsCall is the call of [Service.Clients], for a stream.
+func (s *Service) ClientsCall() Call[[]ClientInfo] {
+	return NewCall(s.conn, "KRPC", "get_Clients", codecListKRPCClientInfo)
 }
 
 // The current game scene. Setting this switches the game to the given scene, or opens/closes
@@ -91,6 +126,11 @@ func (s *Service) GameScene(ctx context.Context) (GameScene, error) {
 	return Invoke(ctx, s.conn, "KRPC", "get_GameScene", GameSceneCodec)
 }
 
+// GameSceneCall is the call of [Service.GameScene], for a stream.
+func (s *Service) GameSceneCall() Call[GameScene] {
+	return NewCall(s.conn, "KRPC", "get_GameScene", GameSceneCodec)
+}
+
 // The number of game states that have finished loading.
 //
 // Increases once a game load, quickload, revert or scene change has finished.
@@ -98,15 +138,30 @@ func (s *Service) GameStateLoads(ctx context.Context) (uint32, error) {
 	return Invoke(ctx, s.conn, "KRPC", "get_GameStateLoads", Uint32)
 }
 
+// GameStateLoadsCall is the call of [Service.GameStateLoads], for a stream.
+func (s *Service) GameStateLoadsCall() Call[uint32] {
+	return NewCall(s.conn, "KRPC", "get_GameStateLoads", Uint32)
+}
+
 // Whether the game is paused.
 func (s *Service) Paused(ctx context.Context) (bool, error) {
 	return Invoke(ctx, s.conn, "KRPC", "get_Paused", Bool)
+}
+
+// PausedCall is the call of [Service.Paused], for a stream.
+func (s *Service) PausedCall() Call[bool] {
+	return NewCall(s.conn, "KRPC", "get_Paused", Bool)
 }
 
 // The services the server provides, with their procedures, properties, classes,
 // enumerations, structures and exceptions, sorted by name.
 func (s *Service) Services(ctx context.Context) ([]ServiceInfo, error) {
 	return Invoke(ctx, s.conn, "KRPC", "get_Services", codecListKRPCServiceInfo)
+}
+
+// ServicesCall is the call of [Service.Services], for a stream.
+func (s *Service) ServicesCall() Call[[]ServiceInfo] {
+	return NewCall(s.conn, "KRPC", "get_Services", codecListKRPCServiceInfo)
 }
 
 // The current game scene. Setting this switches the game to the given scene, or opens/closes
@@ -123,9 +178,23 @@ func (s *Service) SetGameScene(ctx context.Context, value GameScene) error {
 	)
 }
 
+// SetGameSceneCall is the call of [Service.SetGameScene], for a stream.
+func (s *Service) SetGameSceneCall(value GameScene) Call[struct{}] {
+	return NewVoidCall(s.conn, "KRPC", "set_GameScene",
+		Arg(0, GameSceneCodec, value),
+	)
+}
+
 // Whether the game is paused.
 func (s *Service) SetPaused(ctx context.Context, value bool) error {
 	return InvokeVoid(ctx, s.conn, "KRPC", "set_Paused",
+		Arg(0, Bool, value),
+	)
+}
+
+// SetPausedCall is the call of [Service.SetPaused], for a stream.
+func (s *Service) SetPausedCall(value bool) Call[struct{}] {
+	return NewVoidCall(s.conn, "KRPC", "set_Paused",
 		Arg(0, Bool, value),
 	)
 }
@@ -147,11 +216,25 @@ func (x Expression) HasReturnType(ctx context.Context) (bool, error) {
 	)
 }
 
+// HasReturnTypeCall is the call of [Expression.HasReturnType], for a stream.
+func (x Expression) HasReturnTypeCall() Call[bool] {
+	return NewCall(x.Connection(), "KRPC", "Expression_get_HasReturnType", Bool,
+		Arg(0, ExpressionCodec, x),
+	)
+}
+
 // The types of the function's parameters.
 //
 // Empty for a function that is not created with [ExpressionLambda].
 func (x Expression) ParameterTypes(ctx context.Context) ([]Type, error) {
 	return Invoke(ctx, x.Connection(), "KRPC", "Expression_get_ParameterTypes", codecListKRPCType,
+		Arg(0, ExpressionCodec, x),
+	)
+}
+
+// ParameterTypesCall is the call of [Expression.ParameterTypes], for a stream.
+func (x Expression) ParameterTypesCall() Call[[]Type] {
+	return NewCall(x.Connection(), "KRPC", "Expression_get_ParameterTypes", codecListKRPCType,
 		Arg(0, ExpressionCodec, x),
 	)
 }
@@ -168,6 +251,13 @@ func (x Expression) ReturnType(ctx context.Context) (Type, error) {
 	)
 }
 
+// ReturnTypeCall is the call of [Expression.ReturnType], for a stream.
+func (x Expression) ReturnTypeCall() Call[Type] {
+	return NewCall(x.Connection(), "KRPC", "Expression_get_ReturnType", TypeCodec,
+		Arg(0, ExpressionCodec, x),
+	)
+}
+
 // The type of a value a procedure takes or returns.
 type Type struct {
 	Object
@@ -180,9 +270,23 @@ func (x Type) Code(ctx context.Context) (TypeCode, error) {
 	)
 }
 
+// CodeCall is the call of [Type.Code], for a stream.
+func (x Type) CodeCall() Call[TypeCode] {
+	return NewCall(x.Connection(), "KRPC", "Type_get_Code", TypeCodeCodec,
+		Arg(0, TypeCodec, x),
+	)
+}
+
 // The name of a class, enumeration or structure type, or an empty string.
 func (x Type) Name(ctx context.Context) (string, error) {
 	return Invoke(ctx, x.Connection(), "KRPC", "Type_get_Name", String,
+		Arg(0, TypeCodec, x),
+	)
+}
+
+// NameCall is the call of [Type.Name], for a stream.
+func (x Type) NameCall() Call[string] {
+	return NewCall(x.Connection(), "KRPC", "Type_get_Name", String,
 		Arg(0, TypeCodec, x),
 	)
 }
@@ -197,9 +301,23 @@ func (x Type) Nullable(ctx context.Context) (bool, error) {
 	)
 }
 
+// NullableCall is the call of [Type.Nullable], for a stream.
+func (x Type) NullableCall() Call[bool] {
+	return NewCall(x.Connection(), "KRPC", "Type_get_Nullable", Bool,
+		Arg(0, TypeCodec, x),
+	)
+}
+
 // The service a class, enumeration or structure type is defined in, or an empty string.
 func (x Type) Service(ctx context.Context) (string, error) {
 	return Invoke(ctx, x.Connection(), "KRPC", "Type_get_Service", String,
+		Arg(0, TypeCodec, x),
+	)
+}
+
+// ServiceCall is the call of [Type.Service], for a stream.
+func (x Type) ServiceCall() Call[string] {
+	return NewCall(x.Connection(), "KRPC", "Type_get_Service", String,
 		Arg(0, TypeCodec, x),
 	)
 }
@@ -214,9 +332,24 @@ func (x Type) Types(ctx context.Context) ([]Type, error) {
 	)
 }
 
+// TypesCall is the call of [Type.Types], for a stream.
+func (x Type) TypesCall() Call[[]Type] {
+	return NewCall(x.Connection(), "KRPC", "Type_get_Types", codecListKRPCType,
+		Arg(0, TypeCodec, x),
+	)
+}
+
 // Numerical addition.
 func ExpressionAdd(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Add", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
+// ExpressionAddCall is the call of [ExpressionAdd], for a stream.
+func ExpressionAddCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Add", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
@@ -227,6 +360,14 @@ func ExpressionAdd(ctx context.Context, conn *Connection, arg0 Expression, arg1 
 // Throws an exception if the collection is empty.
 func ExpressionAggregate(ctx context.Context, conn *Connection, arg Expression, func_ Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Aggregate", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, func_),
+	)
+}
+
+// ExpressionAggregateCall is the call of [ExpressionAggregate], for a stream.
+func ExpressionAggregateCall(conn *Connection, arg Expression, func_ Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Aggregate", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, func_),
 	)
@@ -243,9 +384,26 @@ func ExpressionAggregateWithSeed(ctx context.Context, conn *Connection, arg Expr
 	)
 }
 
+// ExpressionAggregateWithSeedCall is the call of [ExpressionAggregateWithSeed], for a stream.
+func ExpressionAggregateWithSeedCall(conn *Connection, arg Expression, seed Expression, func_ Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_AggregateWithSeed", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, seed),
+		Arg(2, ExpressionCodec, func_),
+	)
+}
+
 // Whether a predicate function returns true for every value of a collection.
 func ExpressionAll(ctx context.Context, conn *Connection, arg Expression, predicate Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_All", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, predicate),
+	)
+}
+
+// ExpressionAllCall is the call of [ExpressionAll], for a stream.
+func ExpressionAllCall(conn *Connection, arg Expression, predicate Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_All", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, predicate),
 	)
@@ -261,9 +419,25 @@ func ExpressionAnd(ctx context.Context, conn *Connection, arg0 Expression, arg1 
 	)
 }
 
+// ExpressionAndCall is the call of [ExpressionAnd], for a stream.
+func ExpressionAndCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_And", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // Whether a predicate function returns true for any value of a collection.
 func ExpressionAny(ctx context.Context, conn *Connection, arg Expression, predicate Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Any", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, predicate),
+	)
+}
+
+// ExpressionAnyCall is the call of [ExpressionAny], for a stream.
+func ExpressionAnyCall(conn *Connection, arg Expression, predicate Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Any", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, predicate),
 	)
@@ -274,6 +448,14 @@ func ExpressionAny(ctx context.Context, conn *Connection, arg Expression, predic
 // The value goes on the end of a list. A set holding the value is left unchanged.
 func ExpressionAppend(ctx context.Context, conn *Connection, collection Expression, value Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Append", ExpressionCodec,
+		Arg(0, ExpressionCodec, collection),
+		Arg(1, ExpressionCodec, value),
+	)
+}
+
+// ExpressionAppendCall is the call of [ExpressionAppend], for a stream.
+func ExpressionAppendCall(conn *Connection, collection Expression, value Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Append", ExpressionCodec,
 		Arg(0, ExpressionCodec, collection),
 		Arg(1, ExpressionCodec, value),
 	)
@@ -290,6 +472,14 @@ func ExpressionAssign(ctx context.Context, conn *Connection, variable Expression
 	)
 }
 
+// ExpressionAssignCall is the call of [ExpressionAssign], for a stream.
+func ExpressionAssignCall(conn *Connection, variable Expression, value Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Assign", ExpressionCodec,
+		Arg(0, ExpressionCodec, variable),
+		Arg(1, ExpressionCodec, value),
+	)
+}
+
 // The average of the values of a collection.
 //
 // Throws an exception if the collection is empty and its values are not nullable.
@@ -299,9 +489,23 @@ func ExpressionAverage(ctx context.Context, conn *Connection, arg Expression) (E
 	)
 }
 
+// ExpressionAverageCall is the call of [ExpressionAverage], for a stream.
+func ExpressionAverageCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Average", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
 // A block of statements, whose value is that of its last statement.
 func ExpressionBlock(ctx context.Context, conn *Connection, statements []Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Block", ExpressionCodec,
+		Arg(0, codecListKRPCExpression, statements),
+	)
+}
+
+// ExpressionBlockCall is the call of [ExpressionBlock], for a stream.
+func ExpressionBlockCall(conn *Connection, statements []Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Block", ExpressionCodec,
 		Arg(0, codecListKRPCExpression, statements),
 	)
 }
@@ -317,9 +521,22 @@ func ExpressionBlockWithVariables(ctx context.Context, conn *Connection, variabl
 	)
 }
 
+// ExpressionBlockWithVariablesCall is the call of [ExpressionBlockWithVariables], for a stream.
+func ExpressionBlockWithVariablesCall(conn *Connection, variables []Expression, statements []Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_BlockWithVariables", ExpressionCodec,
+		Arg(0, codecListKRPCExpression, variables),
+		Arg(1, codecListKRPCExpression, statements),
+	)
+}
+
 // A break statement, which ends the enclosing loop or [ExpressionSwitch].
 func ExpressionBreak(ctx context.Context, conn *Connection) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Break", ExpressionCodec)
+}
+
+// ExpressionBreakCall is the call of [ExpressionBreak], for a stream.
+func ExpressionBreakCall(conn *Connection) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Break", ExpressionCodec)
 }
 
 // A dictionary built from a collection, with a key and a value computed from each element.
@@ -327,6 +544,15 @@ func ExpressionBreak(ctx context.Context, conn *Connection) (Expression, error) 
 // A repeated key takes the last of its values.
 func ExpressionBuildDictionary(ctx context.Context, conn *Connection, arg Expression, keyFunc Expression, valueFunc Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_BuildDictionary", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, keyFunc),
+		Arg(2, ExpressionCodec, valueFunc),
+	)
+}
+
+// ExpressionBuildDictionaryCall is the call of [ExpressionBuildDictionary], for a stream.
+func ExpressionBuildDictionaryCall(conn *Connection, arg Expression, keyFunc Expression, valueFunc Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_BuildDictionary", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, keyFunc),
 		Arg(2, ExpressionCodec, valueFunc),
@@ -345,6 +571,13 @@ func ExpressionCall(ctx context.Context, conn *Connection, call Procedure) (Expr
 	)
 }
 
+// ExpressionCallCall is the call of [ExpressionCall], for a stream.
+func ExpressionCallCall(conn *Connection, call Procedure) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Call", ExpressionCodec,
+		Arg(0, ProcedureCodec, call),
+	)
+}
+
 // An RPC call, with its arguments computed by expressions.
 //
 // The call is a call template, which names the procedure and carries no arguments. Position
@@ -353,6 +586,14 @@ func ExpressionCall(ctx context.Context, conn *Connection, call Procedure) (Expr
 // receive it. Throws an exception if the call carries an argument.
 func ExpressionCallWithArguments(ctx context.Context, conn *Connection, call Procedure, args_ map[int32]Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_CallWithArguments", ExpressionCodec,
+		Arg(0, ProcedureCodec, call),
+		Arg(1, codecDictionarySint32KRPCExpression, args_),
+	)
+}
+
+// ExpressionCallWithArgumentsCall is the call of [ExpressionCallWithArguments], for a stream.
+func ExpressionCallWithArgumentsCall(conn *Connection, call Procedure, args_ map[int32]Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_CallWithArguments", ExpressionCodec,
 		Arg(0, ProcedureCodec, call),
 		Arg(1, codecDictionarySint32KRPCExpression, args_),
 	)
@@ -371,9 +612,24 @@ func ExpressionCast(ctx context.Context, conn *Connection, arg Expression, type_
 	)
 }
 
+// ExpressionCastCall is the call of [ExpressionCast], for a stream.
+func ExpressionCastCall(conn *Connection, arg Expression, type_ Type) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Cast", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, TypeCodec, type_),
+	)
+}
+
 // A statement removing every value from a list or a set, or every entry from a dictionary.
 func ExpressionClear(ctx context.Context, conn *Connection, collection Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Clear", ExpressionCodec,
+		Arg(0, ExpressionCodec, collection),
+	)
+}
+
+// ExpressionClearCall is the call of [ExpressionClear], for a stream.
+func ExpressionClearCall(conn *Connection, collection Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Clear", ExpressionCodec,
 		Arg(0, ExpressionCodec, collection),
 	)
 }
@@ -383,6 +639,14 @@ func ExpressionClear(ctx context.Context, conn *Connection, collection Expressio
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func ExpressionConcat(ctx context.Context, conn *Connection, arg1 Expression, arg2 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Concat", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg1),
+		Arg(1, ExpressionCodec, arg2),
+	)
+}
+
+// ExpressionConcatCall is the call of [ExpressionConcat], for a stream.
+func ExpressionConcatCall(conn *Connection, arg1 Expression, arg2 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Concat", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg1),
 		Arg(1, ExpressionCodec, arg2),
 	)
@@ -399,9 +663,26 @@ func ExpressionConditional(ctx context.Context, conn *Connection, condition Expr
 	)
 }
 
+// ExpressionConditionalCall is the call of [ExpressionConditional], for a stream.
+func ExpressionConditionalCall(conn *Connection, condition Expression, ifTrue Expression, ifFalse Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Conditional", ExpressionCodec,
+		Arg(0, ExpressionCodec, condition),
+		Arg(1, ExpressionCodec, ifTrue),
+		Arg(2, ExpressionCodec, ifFalse),
+	)
+}
+
 // Logical and, which evaluates the second operand only when the first is true.
 func ExpressionConditionalAnd(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConditionalAnd", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
+// ExpressionConditionalAndCall is the call of [ExpressionConditionalAnd], for a stream.
+func ExpressionConditionalAndCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConditionalAnd", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
@@ -415,9 +696,24 @@ func ExpressionConditionalOr(ctx context.Context, conn *Connection, arg0 Express
 	)
 }
 
+// ExpressionConditionalOrCall is the call of [ExpressionConditionalOr], for a stream.
+func ExpressionConditionalOrCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConditionalOr", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // A constant value of boolean type.
 func ExpressionConstantBool(ctx context.Context, conn *Connection, value bool) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantBool", ExpressionCodec,
+		Arg(0, Bool, value),
+	)
+}
+
+// ExpressionConstantBoolCall is the call of [ExpressionConstantBool], for a stream.
+func ExpressionConstantBoolCall(conn *Connection, value bool) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantBool", ExpressionCodec,
 		Arg(0, Bool, value),
 	)
 }
@@ -429,6 +725,13 @@ func ExpressionConstantBytes(ctx context.Context, conn *Connection, value []byte
 	)
 }
 
+// ExpressionConstantBytesCall is the call of [ExpressionConstantBytes], for a stream.
+func ExpressionConstantBytesCall(conn *Connection, value []byte) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantBytes", ExpressionCodec,
+		Arg(0, Bytes, value),
+	)
+}
+
 // A constant value of double precision floating point type.
 func ExpressionConstantDouble(ctx context.Context, conn *Connection, value float64) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantDouble", ExpressionCodec,
@@ -436,9 +739,25 @@ func ExpressionConstantDouble(ctx context.Context, conn *Connection, value float
 	)
 }
 
+// ExpressionConstantDoubleCall is the call of [ExpressionConstantDouble], for a stream.
+func ExpressionConstantDoubleCall(conn *Connection, value float64) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantDouble", ExpressionCodec,
+		Arg(0, Double, value),
+	)
+}
+
 // A constant value of an enumeration a service defines.
 func ExpressionConstantEnum(ctx context.Context, conn *Connection, service string, name string, value int32) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantEnum", ExpressionCodec,
+		Arg(0, String, service),
+		Arg(1, String, name),
+		Arg(2, Sint32, value),
+	)
+}
+
+// ExpressionConstantEnumCall is the call of [ExpressionConstantEnum], for a stream.
+func ExpressionConstantEnumCall(conn *Connection, service string, name string, value int32) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantEnum", ExpressionCodec,
 		Arg(0, String, service),
 		Arg(1, String, name),
 		Arg(2, Sint32, value),
@@ -454,9 +773,25 @@ func ExpressionConstantEnumById(ctx context.Context, conn *Connection, serviceId
 	)
 }
 
+// ExpressionConstantEnumByIdCall is the call of [ExpressionConstantEnumById], for a stream.
+func ExpressionConstantEnumByIdCall(conn *Connection, serviceId uint32, enumerationId uint32, value int32) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantEnumById", ExpressionCodec,
+		Arg(0, Uint32, serviceId),
+		Arg(1, Uint32, enumerationId),
+		Arg(2, Sint32, value),
+	)
+}
+
 // A constant value of single precision floating point type.
 func ExpressionConstantFloat(ctx context.Context, conn *Connection, value float32) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantFloat", ExpressionCodec,
+		Arg(0, Float, value),
+	)
+}
+
+// ExpressionConstantFloatCall is the call of [ExpressionConstantFloat], for a stream.
+func ExpressionConstantFloatCall(conn *Connection, value float32) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantFloat", ExpressionCodec,
 		Arg(0, Float, value),
 	)
 }
@@ -468,9 +803,23 @@ func ExpressionConstantInt(ctx context.Context, conn *Connection, value int32) (
 	)
 }
 
+// ExpressionConstantIntCall is the call of [ExpressionConstantInt], for a stream.
+func ExpressionConstantIntCall(conn *Connection, value int32) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantInt", ExpressionCodec,
+		Arg(0, Sint32, value),
+	)
+}
+
 // A constant value of long integer type.
 func ExpressionConstantLong(ctx context.Context, conn *Connection, value int64) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantLong", ExpressionCodec,
+		Arg(0, Sint64, value),
+	)
+}
+
+// ExpressionConstantLongCall is the call of [ExpressionConstantLong], for a stream.
+func ExpressionConstantLongCall(conn *Connection, value int64) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantLong", ExpressionCodec,
 		Arg(0, Sint64, value),
 	)
 }
@@ -484,11 +833,25 @@ func ExpressionConstantNull(ctx context.Context, conn *Connection, type_ Type) (
 	)
 }
 
+// ExpressionConstantNullCall is the call of [ExpressionConstantNull], for a stream.
+func ExpressionConstantNullCall(conn *Connection, type_ Type) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantNull", ExpressionCodec,
+		Arg(0, TypeCodec, type_),
+	)
+}
+
 // A constant object, an instance of a class a service defines.
 //
 // The object is given by its object identifier.
 func ExpressionConstantObject(ctx context.Context, conn *Connection, value uint64) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantObject", ExpressionCodec,
+		Arg(0, Uint64, value),
+	)
+}
+
+// ExpressionConstantObjectCall is the call of [ExpressionConstantObject], for a stream.
+func ExpressionConstantObjectCall(conn *Connection, value uint64) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantObject", ExpressionCodec,
 		Arg(0, Uint64, value),
 	)
 }
@@ -500,9 +863,23 @@ func ExpressionConstantString(ctx context.Context, conn *Connection, value strin
 	)
 }
 
+// ExpressionConstantStringCall is the call of [ExpressionConstantString], for a stream.
+func ExpressionConstantStringCall(conn *Connection, value string) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantString", ExpressionCodec,
+		Arg(0, String, value),
+	)
+}
+
 // A constant value of unsigned integer type.
 func ExpressionConstantUInt(ctx context.Context, conn *Connection, value uint32) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ConstantUInt", ExpressionCodec,
+		Arg(0, Uint32, value),
+	)
+}
+
+// ExpressionConstantUIntCall is the call of [ExpressionConstantUInt], for a stream.
+func ExpressionConstantUIntCall(conn *Connection, value uint32) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantUInt", ExpressionCodec,
 		Arg(0, Uint32, value),
 	)
 }
@@ -514,9 +891,24 @@ func ExpressionConstantULong(ctx context.Context, conn *Connection, value uint64
 	)
 }
 
+// ExpressionConstantULongCall is the call of [ExpressionConstantULong], for a stream.
+func ExpressionConstantULongCall(conn *Connection, value uint64) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConstantULong", ExpressionCodec,
+		Arg(0, Uint64, value),
+	)
+}
+
 // Whether a collection contains a value.
 func ExpressionContains(ctx context.Context, conn *Connection, arg Expression, value Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Contains", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, value),
+	)
+}
+
+// ExpressionContainsCall is the call of [ExpressionContains], for a stream.
+func ExpressionContainsCall(conn *Connection, arg Expression, value Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Contains", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, value),
 	)
@@ -530,9 +922,22 @@ func ExpressionContainsKey(ctx context.Context, conn *Connection, dictionary Exp
 	)
 }
 
+// ExpressionContainsKeyCall is the call of [ExpressionContainsKey], for a stream.
+func ExpressionContainsKeyCall(conn *Connection, dictionary Expression, key Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ContainsKey", ExpressionCodec,
+		Arg(0, ExpressionCodec, dictionary),
+		Arg(1, ExpressionCodec, key),
+	)
+}
+
 // A continue statement, which skips to the next iteration of the enclosing loop.
 func ExpressionContinue(ctx context.Context, conn *Connection) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Continue", ExpressionCodec)
+}
+
+// ExpressionContinueCall is the call of [ExpressionContinue], for a stream.
+func ExpressionContinueCall(conn *Connection) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Continue", ExpressionCodec)
 }
 
 // The string representation of a value.
@@ -545,9 +950,23 @@ func ExpressionConvertToString(ctx context.Context, conn *Connection, arg Expres
 	)
 }
 
+// ExpressionConvertToStringCall is the call of [ExpressionConvertToString], for a stream.
+func ExpressionConvertToStringCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ConvertToString", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
 // The number of values in a collection.
 func ExpressionCount(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Count", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionCountCall is the call of [ExpressionCount], for a stream.
+func ExpressionCountCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Count", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -564,10 +983,26 @@ func ExpressionCreateDictionary(ctx context.Context, conn *Connection, keys []Ex
 	)
 }
 
+// ExpressionCreateDictionaryCall is the call of [ExpressionCreateDictionary], for a stream.
+func ExpressionCreateDictionaryCall(conn *Connection, keys []Expression, values []Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_CreateDictionary", ExpressionCodec,
+		Arg(0, codecListKRPCExpression, keys),
+		Arg(1, codecListKRPCExpression, values),
+	)
+}
+
 // An empty dictionary of the given key and value types. Throws an exception if the key type
 // is nullable or not a valid key type.
 func ExpressionCreateEmptyDictionary(ctx context.Context, conn *Connection, keyType Type, valueType Type) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_CreateEmptyDictionary", ExpressionCodec,
+		Arg(0, TypeCodec, keyType),
+		Arg(1, TypeCodec, valueType),
+	)
+}
+
+// ExpressionCreateEmptyDictionaryCall is the call of [ExpressionCreateEmptyDictionary], for a stream.
+func ExpressionCreateEmptyDictionaryCall(conn *Connection, keyType Type, valueType Type) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_CreateEmptyDictionary", ExpressionCodec,
 		Arg(0, TypeCodec, keyType),
 		Arg(1, TypeCodec, valueType),
 	)
@@ -580,9 +1015,23 @@ func ExpressionCreateEmptyList(ctx context.Context, conn *Connection, valueType 
 	)
 }
 
+// ExpressionCreateEmptyListCall is the call of [ExpressionCreateEmptyList], for a stream.
+func ExpressionCreateEmptyListCall(conn *Connection, valueType Type) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_CreateEmptyList", ExpressionCodec,
+		Arg(0, TypeCodec, valueType),
+	)
+}
+
 // An empty set of the given value type. Throws an exception if the value type is nullable.
 func ExpressionCreateEmptySet(ctx context.Context, conn *Connection, valueType Type) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_CreateEmptySet", ExpressionCodec,
+		Arg(0, TypeCodec, valueType),
+	)
+}
+
+// ExpressionCreateEmptySetCall is the call of [ExpressionCreateEmptySet], for a stream.
+func ExpressionCreateEmptySetCall(conn *Connection, valueType Type) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_CreateEmptySet", ExpressionCodec,
 		Arg(0, TypeCodec, valueType),
 	)
 }
@@ -591,6 +1040,13 @@ func ExpressionCreateEmptySet(ctx context.Context, conn *Connection, valueType T
 // if there are no values.
 func ExpressionCreateList(ctx context.Context, conn *Connection, values []Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_CreateList", ExpressionCodec,
+		Arg(0, codecListKRPCExpression, values),
+	)
+}
+
+// ExpressionCreateListCall is the call of [ExpressionCreateList], for a stream.
+func ExpressionCreateListCall(conn *Connection, values []Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_CreateList", ExpressionCodec,
 		Arg(0, codecListKRPCExpression, values),
 	)
 }
@@ -605,6 +1061,13 @@ func ExpressionCreateSet(ctx context.Context, conn *Connection, values map[Expre
 	)
 }
 
+// ExpressionCreateSetCall is the call of [ExpressionCreateSet], for a stream.
+func ExpressionCreateSetCall(conn *Connection, values map[Expression]struct{}) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_CreateSet", ExpressionCodec,
+		Arg(0, codecSetKRPCExpression, values),
+	)
+}
+
 // A structure with the given field values. Throws an exception if the field values do not
 // match its fields.
 func ExpressionCreateStruct(ctx context.Context, conn *Connection, type_ Type, fieldValues []Expression) (Expression, error) {
@@ -614,10 +1077,25 @@ func ExpressionCreateStruct(ctx context.Context, conn *Connection, type_ Type, f
 	)
 }
 
+// ExpressionCreateStructCall is the call of [ExpressionCreateStruct], for a stream.
+func ExpressionCreateStructCall(conn *Connection, type_ Type, fieldValues []Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_CreateStruct", ExpressionCodec,
+		Arg(0, TypeCodec, type_),
+		Arg(1, codecListKRPCExpression, fieldValues),
+	)
+}
+
 // A tuple of the given elements. Throws an exception if there are no elements or more than
 // seven.
 func ExpressionCreateTuple(ctx context.Context, conn *Connection, elements []Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_CreateTuple", ExpressionCodec,
+		Arg(0, codecListKRPCExpression, elements),
+	)
+}
+
+// ExpressionCreateTupleCall is the call of [ExpressionCreateTuple], for a stream.
+func ExpressionCreateTupleCall(conn *Connection, elements []Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_CreateTuple", ExpressionCodec,
 		Arg(0, codecListKRPCExpression, elements),
 	)
 }
@@ -632,9 +1110,23 @@ func ExpressionDictionaryKeys(ctx context.Context, conn *Connection, dictionary 
 	)
 }
 
+// ExpressionDictionaryKeysCall is the call of [ExpressionDictionaryKeys], for a stream.
+func ExpressionDictionaryKeysCall(conn *Connection, dictionary Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_DictionaryKeys", ExpressionCodec,
+		Arg(0, ExpressionCodec, dictionary),
+	)
+}
+
 // The values of a dictionary, as a list.
 func ExpressionDictionaryValues(ctx context.Context, conn *Connection, dictionary Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_DictionaryValues", ExpressionCodec,
+		Arg(0, ExpressionCodec, dictionary),
+	)
+}
+
+// ExpressionDictionaryValuesCall is the call of [ExpressionDictionaryValues], for a stream.
+func ExpressionDictionaryValuesCall(conn *Connection, dictionary Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_DictionaryValues", ExpressionCodec,
 		Arg(0, ExpressionCodec, dictionary),
 	)
 }
@@ -648,9 +1140,24 @@ func ExpressionDistinct(ctx context.Context, conn *Connection, arg Expression) (
 	)
 }
 
+// ExpressionDistinctCall is the call of [ExpressionDistinct], for a stream.
+func ExpressionDistinctCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Distinct", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
 // Numerical division.
 func ExpressionDivide(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Divide", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
+// ExpressionDivideCall is the call of [ExpressionDivide], for a stream.
+func ExpressionDivideCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Divide", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
@@ -661,6 +1168,14 @@ func ExpressionDivide(ctx context.Context, conn *Connection, arg0 Expression, ar
 // Throws an exception if the index is out of range.
 func ExpressionElementAt(ctx context.Context, conn *Connection, arg Expression, index Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ElementAt", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, index),
+	)
+}
+
+// ExpressionElementAtCall is the call of [ExpressionElementAt], for a stream.
+func ExpressionElementAtCall(conn *Connection, arg Expression, index Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ElementAt", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, index),
 	)
@@ -677,11 +1192,27 @@ func ExpressionEqual(ctx context.Context, conn *Connection, arg0 Expression, arg
 	)
 }
 
+// ExpressionEqualCall is the call of [ExpressionEqual], for a stream.
+func ExpressionEqualCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Equal", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // The values of the first collection that are not in the second, with duplicates removed.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func ExpressionExcept(ctx context.Context, conn *Connection, arg1 Expression, arg2 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Except", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg1),
+		Arg(1, ExpressionCodec, arg2),
+	)
+}
+
+// ExpressionExceptCall is the call of [ExpressionExcept], for a stream.
+func ExpressionExceptCall(conn *Connection, arg1 Expression, arg2 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Except", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg1),
 		Arg(1, ExpressionCodec, arg2),
 	)
@@ -697,11 +1228,26 @@ func ExpressionExclusiveOr(ctx context.Context, conn *Connection, arg0 Expressio
 	)
 }
 
+// ExpressionExclusiveOrCall is the call of [ExpressionExclusiveOr], for a stream.
+func ExpressionExclusiveOrCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ExclusiveOr", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // The first value of a collection.
 //
 // Throws an exception if the collection is empty.
 func ExpressionFirst(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_First", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionFirstCall is the call of [ExpressionFirst], for a stream.
+func ExpressionFirstCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_First", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -713,6 +1259,15 @@ func ExpressionFirst(ctx context.Context, conn *Connection, arg Expression) (Exp
 // [ExpressionBreak] or [ExpressionContinue] in the body applies to this loop.
 func ExpressionForEach(ctx context.Context, conn *Connection, variable Expression, collection Expression, body Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ForEach", ExpressionCodec,
+		Arg(0, ExpressionCodec, variable),
+		Arg(1, ExpressionCodec, collection),
+		Arg(2, ExpressionCodec, body),
+	)
+}
+
+// ExpressionForEachCall is the call of [ExpressionForEach], for a stream.
+func ExpressionForEachCall(conn *Connection, variable Expression, collection Expression, body Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ForEach", ExpressionCodec,
 		Arg(0, ExpressionCodec, variable),
 		Arg(1, ExpressionCodec, collection),
 		Arg(2, ExpressionCodec, body),
@@ -731,10 +1286,26 @@ func ExpressionGet(ctx context.Context, conn *Connection, arg Expression, index 
 	)
 }
 
+// ExpressionGetCall is the call of [ExpressionGet], for a stream.
+func ExpressionGetCall(conn *Connection, arg Expression, index Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Get", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, index),
+	)
+}
+
 // The value of a field of a structure. Throws an exception if the value is not a structure,
 // or has no field of the given name.
 func ExpressionGetField(ctx context.Context, conn *Connection, arg Expression, name string) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_GetField", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, String, name),
+	)
+}
+
+// ExpressionGetFieldCall is the call of [ExpressionGetField], for a stream.
+func ExpressionGetFieldCall(conn *Connection, arg Expression, name string) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_GetField", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, String, name),
 	)
@@ -751,9 +1322,25 @@ func ExpressionGetFieldByIndex(ctx context.Context, conn *Connection, arg Expres
 	)
 }
 
+// ExpressionGetFieldByIndexCall is the call of [ExpressionGetFieldByIndex], for a stream.
+func ExpressionGetFieldByIndexCall(conn *Connection, arg Expression, index int32) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_GetFieldByIndex", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, Sint32, index),
+	)
+}
+
 // Greater than numerical comparison.
 func ExpressionGreaterThan(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_GreaterThan", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
+// ExpressionGreaterThanCall is the call of [ExpressionGreaterThan], for a stream.
+func ExpressionGreaterThanCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_GreaterThan", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
@@ -767,9 +1354,25 @@ func ExpressionGreaterThanOrEqual(ctx context.Context, conn *Connection, arg0 Ex
 	)
 }
 
+// ExpressionGreaterThanOrEqualCall is the call of [ExpressionGreaterThanOrEqual], for a stream.
+func ExpressionGreaterThanOrEqualCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_GreaterThanOrEqual", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // The values of a collection grouped by the key a function produces for each of them.
 func ExpressionGroupBy(ctx context.Context, conn *Connection, arg Expression, key Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_GroupBy", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, key),
+	)
+}
+
+// ExpressionGroupByCall is the call of [ExpressionGroupBy], for a stream.
+func ExpressionGroupByCall(conn *Connection, arg Expression, key Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_GroupBy", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, key),
 	)
@@ -780,6 +1383,14 @@ func ExpressionGroupBy(ctx context.Context, conn *Connection, arg Expression, ke
 // Use [ExpressionConditional] for an if-then-else that produces a value.
 func ExpressionIfThen(ctx context.Context, conn *Connection, condition Expression, body Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_IfThen", ExpressionCodec,
+		Arg(0, ExpressionCodec, condition),
+		Arg(1, ExpressionCodec, body),
+	)
+}
+
+// ExpressionIfThenCall is the call of [ExpressionIfThen], for a stream.
+func ExpressionIfThenCall(conn *Connection, condition Expression, body Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_IfThen", ExpressionCodec,
 		Arg(0, ExpressionCodec, condition),
 		Arg(1, ExpressionCodec, body),
 	)
@@ -796,6 +1407,15 @@ func ExpressionIfThenElse(ctx context.Context, conn *Connection, condition Expre
 	)
 }
 
+// ExpressionIfThenElseCall is the call of [ExpressionIfThenElse], for a stream.
+func ExpressionIfThenElseCall(conn *Connection, condition Expression, body Expression, elseBody Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_IfThenElse", ExpressionCodec,
+		Arg(0, ExpressionCodec, condition),
+		Arg(1, ExpressionCodec, body),
+		Arg(2, ExpressionCodec, elseBody),
+	)
+}
+
 // The values in both of two collections, with duplicates removed.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
@@ -806,9 +1426,25 @@ func ExpressionIntersect(ctx context.Context, conn *Connection, arg1 Expression,
 	)
 }
 
+// ExpressionIntersectCall is the call of [ExpressionIntersect], for a stream.
+func ExpressionIntersectCall(conn *Connection, arg1 Expression, arg2 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Intersect", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg1),
+		Arg(1, ExpressionCodec, arg2),
+	)
+}
+
 // A function call.
 func ExpressionInvoke(ctx context.Context, conn *Connection, function Expression, args_ map[string]Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Invoke", ExpressionCodec,
+		Arg(0, ExpressionCodec, function),
+		Arg(1, codecDictionaryStringKRPCExpression, args_),
+	)
+}
+
+// ExpressionInvokeCall is the call of [ExpressionInvoke], for a stream.
+func ExpressionInvokeCall(conn *Connection, function Expression, args_ map[string]Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Invoke", ExpressionCodec,
 		Arg(0, ExpressionCodec, function),
 		Arg(1, codecDictionaryStringKRPCExpression, args_),
 	)
@@ -825,9 +1461,24 @@ func ExpressionIsInstance(ctx context.Context, conn *Connection, value Expressio
 	)
 }
 
+// ExpressionIsInstanceCall is the call of [ExpressionIsInstance], for a stream.
+func ExpressionIsInstanceCall(conn *Connection, value Expression, type_ Type) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_IsInstance", ExpressionCodec,
+		Arg(0, ExpressionCodec, value),
+		Arg(1, TypeCodec, type_),
+	)
+}
+
 // Whether a value is null. Throws an exception if the type of the value cannot be null.
 func ExpressionIsNull(ctx context.Context, conn *Connection, value Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_IsNull", ExpressionCodec,
+		Arg(0, ExpressionCodec, value),
+	)
+}
+
+// ExpressionIsNullCall is the call of [ExpressionIsNull], for a stream.
+func ExpressionIsNullCall(conn *Connection, value Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_IsNull", ExpressionCodec,
 		Arg(0, ExpressionCodec, value),
 	)
 }
@@ -844,11 +1495,26 @@ func ExpressionLambda(ctx context.Context, conn *Connection, parameters []Expres
 	)
 }
 
+// ExpressionLambdaCall is the call of [ExpressionLambda], for a stream.
+func ExpressionLambdaCall(conn *Connection, parameters []Expression, body Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Lambda", ExpressionCodec,
+		Arg(0, codecListKRPCExpression, parameters),
+		Arg(1, ExpressionCodec, body),
+	)
+}
+
 // The last value of a collection.
 //
 // Throws an exception if the collection is empty.
 func ExpressionLast(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Last", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionLastCall is the call of [ExpressionLast], for a stream.
+func ExpressionLastCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Last", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -864,6 +1530,14 @@ func ExpressionLeftShift(ctx context.Context, conn *Connection, arg0 Expression,
 	)
 }
 
+// ExpressionLeftShiftCall is the call of [ExpressionLeftShift], for a stream.
+func ExpressionLeftShiftCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_LeftShift", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // Less than numerical comparison.
 func ExpressionLessThan(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_LessThan", ExpressionCodec,
@@ -872,9 +1546,25 @@ func ExpressionLessThan(ctx context.Context, conn *Connection, arg0 Expression, 
 	)
 }
 
+// ExpressionLessThanCall is the call of [ExpressionLessThan], for a stream.
+func ExpressionLessThanCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_LessThan", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // Less than or equal numerical comparison.
 func ExpressionLessThanOrEqual(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_LessThanOrEqual", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
+// ExpressionLessThanOrEqualCall is the call of [ExpressionLessThanOrEqual], for a stream.
+func ExpressionLessThanOrEqualCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_LessThanOrEqual", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
@@ -892,11 +1582,27 @@ func ExpressionMatch(ctx context.Context, conn *Connection, value Expression, ca
 	)
 }
 
+// ExpressionMatchCall is the call of [ExpressionMatch], for a stream.
+func ExpressionMatchCall(conn *Connection, value Expression, cases [][]Expression, bodies []Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Match", ExpressionCodec,
+		Arg(0, ExpressionCodec, value),
+		Arg(1, codecListListKRPCExpression, cases),
+		Arg(2, codecListKRPCExpression, bodies),
+	)
+}
+
 // The largest value of a collection.
 //
 // Throws an exception if the collection is empty and its values are not nullable.
 func ExpressionMax(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Max", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionMaxCall is the call of [ExpressionMax], for a stream.
+func ExpressionMaxCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Max", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -911,11 +1617,26 @@ func ExpressionMaxBy(ctx context.Context, conn *Connection, arg Expression, key 
 	)
 }
 
+// ExpressionMaxByCall is the call of [ExpressionMaxBy], for a stream.
+func ExpressionMaxByCall(conn *Connection, arg Expression, key Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_MaxBy", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, key),
+	)
+}
+
 // The smallest value of a collection.
 //
 // Throws an exception if the collection is empty and its values are not nullable.
 func ExpressionMin(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Min", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionMinCall is the call of [ExpressionMin], for a stream.
+func ExpressionMinCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Min", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -930,9 +1651,25 @@ func ExpressionMinBy(ctx context.Context, conn *Connection, arg Expression, key 
 	)
 }
 
+// ExpressionMinByCall is the call of [ExpressionMinBy], for a stream.
+func ExpressionMinByCall(conn *Connection, arg Expression, key Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_MinBy", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, key),
+	)
+}
+
 // Numerical modulo operator.
 func ExpressionModulo(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Modulo", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
+// ExpressionModuloCall is the call of [ExpressionModulo], for a stream.
+func ExpressionModuloCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Modulo", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
@@ -946,9 +1683,24 @@ func ExpressionMultiply(ctx context.Context, conn *Connection, arg0 Expression, 
 	)
 }
 
+// ExpressionMultiplyCall is the call of [ExpressionMultiply], for a stream.
+func ExpressionMultiplyCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Multiply", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // Numerical negation, which negates a uint as a long.
 func ExpressionNegate(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Negate", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionNegateCall is the call of [ExpressionNegate], for a stream.
+func ExpressionNegateCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Negate", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -958,6 +1710,13 @@ func ExpressionNegate(ctx context.Context, conn *Connection, arg Expression) (Ex
 // Also takes a value of a flags enumeration, and gives the declared values it does not hold.
 func ExpressionNot(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Not", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionNotCall is the call of [ExpressionNot], for a stream.
+func ExpressionNotCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Not", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -973,6 +1732,14 @@ func ExpressionNotEqual(ctx context.Context, conn *Connection, arg0 Expression, 
 	)
 }
 
+// ExpressionNotEqualCall is the call of [ExpressionNotEqual], for a stream.
+func ExpressionNotEqualCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_NotEqual", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // Logical or bitwise or, which evaluates both operands.
 //
 // Also takes two values of a flags enumeration, and gives their combination.
@@ -983,11 +1750,27 @@ func ExpressionOr(ctx context.Context, conn *Connection, arg0 Expression, arg1 E
 	)
 }
 
+// ExpressionOrCall is the call of [ExpressionOr], for a stream.
+func ExpressionOrCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Or", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // The values of a collection ordered by the key a function produces for each of them.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func ExpressionOrderBy(ctx context.Context, conn *Connection, arg Expression, key Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_OrderBy", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, key),
+	)
+}
+
+// ExpressionOrderByCall is the call of [ExpressionOrderBy], for a stream.
+func ExpressionOrderByCall(conn *Connection, arg Expression, key Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_OrderBy", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, key),
 	)
@@ -1004,9 +1787,25 @@ func ExpressionParameter(ctx context.Context, conn *Connection, name string, typ
 	)
 }
 
+// ExpressionParameterCall is the call of [ExpressionParameter], for a stream.
+func ExpressionParameterCall(conn *Connection, name string, type_ Type) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Parameter", ExpressionCodec,
+		Arg(0, String, name),
+		Arg(1, TypeCodec, type_),
+	)
+}
+
 // Numerical power operator.
 func ExpressionPower(ctx context.Context, conn *Connection, arg0 Expression, arg1 Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Power", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
+// ExpressionPowerCall is the call of [ExpressionPower], for a stream.
+func ExpressionPowerCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Power", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg0),
 		Arg(1, ExpressionCodec, arg1),
 	)
@@ -1022,11 +1821,27 @@ func ExpressionRemove(ctx context.Context, conn *Connection, collection Expressi
 	)
 }
 
+// ExpressionRemoveCall is the call of [ExpressionRemove], for a stream.
+func ExpressionRemoveCall(conn *Connection, collection Expression, value Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Remove", ExpressionCodec,
+		Arg(0, ExpressionCodec, collection),
+		Arg(1, ExpressionCodec, value),
+	)
+}
+
 // A statement removing the element at an index of a list.
 //
 // Throws an exception if the index is out of range.
 func ExpressionRemoveAt(ctx context.Context, conn *Connection, list Expression, index Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_RemoveAt", ExpressionCodec,
+		Arg(0, ExpressionCodec, list),
+		Arg(1, ExpressionCodec, index),
+	)
+}
+
+// ExpressionRemoveAtCall is the call of [ExpressionRemoveAt], for a stream.
+func ExpressionRemoveAtCall(conn *Connection, list Expression, index Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_RemoveAt", ExpressionCodec,
 		Arg(0, ExpressionCodec, list),
 		Arg(1, ExpressionCodec, index),
 	)
@@ -1039,9 +1854,21 @@ func ExpressionReturn(ctx context.Context, conn *Connection, value Expression) (
 	)
 }
 
+// ExpressionReturnCall is the call of [ExpressionReturn], for a stream.
+func ExpressionReturnCall(conn *Connection, value Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Return", ExpressionCodec,
+		Arg(0, ExpressionCodec, value),
+	)
+}
+
 // A return statement, which ends the enclosing function with no value.
 func ExpressionReturnNothing(ctx context.Context, conn *Connection) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ReturnNothing", ExpressionCodec)
+}
+
+// ExpressionReturnNothingCall is the call of [ExpressionReturnNothing], for a stream.
+func ExpressionReturnNothingCall(conn *Connection) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ReturnNothing", ExpressionCodec)
 }
 
 // The values of a collection in the opposite order.
@@ -1049,6 +1876,13 @@ func ExpressionReturnNothing(ctx context.Context, conn *Connection) (Expression,
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func ExpressionReverse(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Reverse", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionReverseCall is the call of [ExpressionReverse], for a stream.
+func ExpressionReverseCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Reverse", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -1064,11 +1898,27 @@ func ExpressionRightShift(ctx context.Context, conn *Connection, arg0 Expression
 	)
 }
 
+// ExpressionRightShiftCall is the call of [ExpressionRightShift], for a stream.
+func ExpressionRightShiftCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_RightShift", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // The result of a function for each value of a collection.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func ExpressionSelect(ctx context.Context, conn *Connection, arg Expression, func_ Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Select", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, func_),
+	)
+}
+
+// ExpressionSelectCall is the call of [ExpressionSelect], for a stream.
+func ExpressionSelectCall(conn *Connection, arg Expression, func_ Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Select", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, func_),
 	)
@@ -1080,6 +1930,14 @@ func ExpressionSelect(ctx context.Context, conn *Connection, arg Expression, fun
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func ExpressionSelectMany(ctx context.Context, conn *Connection, arg Expression, func_ Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_SelectMany", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, func_),
+	)
+}
+
+// ExpressionSelectManyCall is the call of [ExpressionSelectMany], for a stream.
+func ExpressionSelectManyCall(conn *Connection, arg Expression, func_ Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_SelectMany", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, func_),
 	)
@@ -1097,11 +1955,28 @@ func ExpressionSet(ctx context.Context, conn *Connection, collection Expression,
 	)
 }
 
+// ExpressionSetCall is the call of [ExpressionSet], for a stream.
+func ExpressionSetCall(conn *Connection, collection Expression, index Expression, value Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Set", ExpressionCodec,
+		Arg(0, ExpressionCodec, collection),
+		Arg(1, ExpressionCodec, index),
+		Arg(2, ExpressionCodec, value),
+	)
+}
+
 // A collection without its first count values.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func ExpressionSkip(ctx context.Context, conn *Connection, arg Expression, count Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Skip", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, count),
+	)
+}
+
+// ExpressionSkipCall is the call of [ExpressionSkip], for a stream.
+func ExpressionSkipCall(conn *Connection, arg Expression, count Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Skip", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, count),
 	)
@@ -1118,11 +1993,26 @@ func ExpressionStateVariable(ctx context.Context, conn *Connection, name string,
 	)
 }
 
+// ExpressionStateVariableCall is the call of [ExpressionStateVariable], for a stream.
+func ExpressionStateVariableCall(conn *Connection, name string, initialValue Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StateVariable", ExpressionCodec,
+		Arg(0, String, name),
+		Arg(1, ExpressionCodec, initialValue),
+	)
+}
+
 // The concatenation of strings.
 //
 // Use [ExpressionConvertToString] to convert other values to strings.
 func ExpressionStringConcat(ctx context.Context, conn *Connection, args_ []Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringConcat", ExpressionCodec,
+		Arg(0, codecListKRPCExpression, args_),
+	)
+}
+
+// ExpressionStringConcatCall is the call of [ExpressionStringConcat], for a stream.
+func ExpressionStringConcatCall(conn *Connection, args_ []Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringConcat", ExpressionCodec,
 		Arg(0, codecListKRPCExpression, args_),
 	)
 }
@@ -1135,9 +2025,25 @@ func ExpressionStringContains(ctx context.Context, conn *Connection, arg Express
 	)
 }
 
+// ExpressionStringContainsCall is the call of [ExpressionStringContains], for a stream.
+func ExpressionStringContainsCall(conn *Connection, arg Expression, value Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringContains", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, value),
+	)
+}
+
 // Whether a string ends with another.
 func ExpressionStringEndsWith(ctx context.Context, conn *Connection, arg Expression, value Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringEndsWith", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, value),
+	)
+}
+
+// ExpressionStringEndsWithCall is the call of [ExpressionStringEndsWith], for a stream.
+func ExpressionStringEndsWithCall(conn *Connection, arg Expression, value Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringEndsWith", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, value),
 	)
@@ -1153,9 +2059,25 @@ func ExpressionStringGet(ctx context.Context, conn *Connection, arg Expression, 
 	)
 }
 
+// ExpressionStringGetCall is the call of [ExpressionStringGet], for a stream.
+func ExpressionStringGetCall(conn *Connection, arg Expression, index Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringGet", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, index),
+	)
+}
+
 // The position of the first occurrence of one string within another.
 func ExpressionStringIndexOf(ctx context.Context, conn *Connection, arg Expression, value Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringIndexOf", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, value),
+	)
+}
+
+// ExpressionStringIndexOfCall is the call of [ExpressionStringIndexOf], for a stream.
+func ExpressionStringIndexOfCall(conn *Connection, arg Expression, value Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringIndexOf", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, value),
 	)
@@ -1169,9 +2091,24 @@ func ExpressionStringJoin(ctx context.Context, conn *Connection, separator Expre
 	)
 }
 
+// ExpressionStringJoinCall is the call of [ExpressionStringJoin], for a stream.
+func ExpressionStringJoinCall(conn *Connection, separator Expression, values Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringJoin", ExpressionCodec,
+		Arg(0, ExpressionCodec, separator),
+		Arg(1, ExpressionCodec, values),
+	)
+}
+
 // The number of characters in a string.
 func ExpressionStringLength(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringLength", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionStringLengthCall is the call of [ExpressionStringLength], for a stream.
+func ExpressionStringLengthCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringLength", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -1187,6 +2124,15 @@ func ExpressionStringReplace(ctx context.Context, conn *Connection, arg Expressi
 	)
 }
 
+// ExpressionStringReplaceCall is the call of [ExpressionStringReplace], for a stream.
+func ExpressionStringReplaceCall(conn *Connection, arg Expression, oldValue Expression, newValue Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringReplace", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, oldValue),
+		Arg(2, ExpressionCodec, newValue),
+	)
+}
+
 // The parts of a string separated by another string.
 func ExpressionStringSplit(ctx context.Context, conn *Connection, arg Expression, separator Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringSplit", ExpressionCodec,
@@ -1195,9 +2141,25 @@ func ExpressionStringSplit(ctx context.Context, conn *Connection, arg Expression
 	)
 }
 
+// ExpressionStringSplitCall is the call of [ExpressionStringSplit], for a stream.
+func ExpressionStringSplitCall(conn *Connection, arg Expression, separator Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringSplit", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, separator),
+	)
+}
+
 // Whether a string starts with another.
 func ExpressionStringStartsWith(ctx context.Context, conn *Connection, arg Expression, value Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringStartsWith", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, value),
+	)
+}
+
+// ExpressionStringStartsWithCall is the call of [ExpressionStringStartsWith], for a stream.
+func ExpressionStringStartsWithCall(conn *Connection, arg Expression, value Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringStartsWith", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, value),
 	)
@@ -1214,9 +2176,25 @@ func ExpressionStringSubstring(ctx context.Context, conn *Connection, arg Expres
 	)
 }
 
+// ExpressionStringSubstringCall is the call of [ExpressionStringSubstring], for a stream.
+func ExpressionStringSubstringCall(conn *Connection, arg Expression, start Expression, length Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringSubstring", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, start),
+		Arg(2, ExpressionCodec, length),
+	)
+}
+
 // A string in lower case, independently of the game's language.
 func ExpressionStringToLower(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringToLower", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionStringToLowerCall is the call of [ExpressionStringToLower], for a stream.
+func ExpressionStringToLowerCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringToLower", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -1228,9 +2206,23 @@ func ExpressionStringToUpper(ctx context.Context, conn *Connection, arg Expressi
 	)
 }
 
+// ExpressionStringToUpperCall is the call of [ExpressionStringToUpper], for a stream.
+func ExpressionStringToUpperCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringToUpper", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
 // A string with white space removed from both ends.
 func ExpressionStringTrim(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringTrim", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionStringTrimCall is the call of [ExpressionStringTrim], for a stream.
+func ExpressionStringTrimCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringTrim", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -1242,9 +2234,23 @@ func ExpressionStringTrimEnd(ctx context.Context, conn *Connection, arg Expressi
 	)
 }
 
+// ExpressionStringTrimEndCall is the call of [ExpressionStringTrimEnd], for a stream.
+func ExpressionStringTrimEndCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringTrimEnd", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
 // A string with white space removed from its start.
 func ExpressionStringTrimStart(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_StringTrimStart", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionStringTrimStartCall is the call of [ExpressionStringTrimStart], for a stream.
+func ExpressionStringTrimStartCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_StringTrimStart", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -1257,9 +2263,24 @@ func ExpressionSubtract(ctx context.Context, conn *Connection, arg0 Expression, 
 	)
 }
 
+// ExpressionSubtractCall is the call of [ExpressionSubtract], for a stream.
+func ExpressionSubtractCall(conn *Connection, arg0 Expression, arg1 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Subtract", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg0),
+		Arg(1, ExpressionCodec, arg1),
+	)
+}
+
 // The sum of the values of a collection.
 func ExpressionSum(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Sum", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionSumCall is the call of [ExpressionSum], for a stream.
+func ExpressionSumCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Sum", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -1276,11 +2297,28 @@ func ExpressionSwitch(ctx context.Context, conn *Connection, value Expression, c
 	)
 }
 
+// ExpressionSwitchCall is the call of [ExpressionSwitch], for a stream.
+func ExpressionSwitchCall(conn *Connection, value Expression, cases [][]Expression, bodies []Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Switch", ExpressionCodec,
+		Arg(0, ExpressionCodec, value),
+		Arg(1, codecListListKRPCExpression, cases),
+		Arg(2, codecListKRPCExpression, bodies),
+	)
+}
+
 // The first count values of a collection.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func ExpressionTake(ctx context.Context, conn *Connection, arg Expression, count Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Take", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, count),
+	)
+}
+
+// ExpressionTakeCall is the call of [ExpressionTake], for a stream.
+func ExpressionTakeCall(conn *Connection, arg Expression, count Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Take", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 		Arg(1, ExpressionCodec, count),
 	)
@@ -1299,12 +2337,30 @@ func ExpressionThrow(ctx context.Context, conn *Connection, service string, name
 	)
 }
 
+// ExpressionThrowCall is the call of [ExpressionThrow], for a stream.
+func ExpressionThrowCall(conn *Connection, service string, name string, message Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Throw", ExpressionCodec,
+		Arg(0, String, service),
+		Arg(1, String, name),
+		Arg(2, ExpressionCodec, message),
+	)
+}
+
 // A throw statement, which raises the exception with the given ids.
 //
 // Raises the exception as [ExpressionThrow] does. Throws an exception if the service does
 // not declare it.
 func ExpressionThrowById(ctx context.Context, conn *Connection, serviceId uint32, exceptionId uint32, message Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ThrowById", ExpressionCodec,
+		Arg(0, Uint32, serviceId),
+		Arg(1, Uint32, exceptionId),
+		Arg(2, ExpressionCodec, message),
+	)
+}
+
+// ExpressionThrowByIdCall is the call of [ExpressionThrowById], for a stream.
+func ExpressionThrowByIdCall(conn *Connection, serviceId uint32, exceptionId uint32, message Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ThrowById", ExpressionCodec,
 		Arg(0, Uint32, serviceId),
 		Arg(1, Uint32, exceptionId),
 		Arg(2, ExpressionCodec, message),
@@ -1318,11 +2374,25 @@ func ExpressionToList(ctx context.Context, conn *Connection, arg Expression) (Ex
 	)
 }
 
+// ExpressionToListCall is the call of [ExpressionToList], for a stream.
+func ExpressionToListCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ToList", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
 // A collection as a set.
 //
 // Throws an exception if a value is null.
 func ExpressionToSet(ctx context.Context, conn *Connection, arg Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_ToSet", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+	)
+}
+
+// ExpressionToSetCall is the call of [ExpressionToSet], for a stream.
+func ExpressionToSetCall(conn *Connection, arg Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_ToSet", ExpressionCodec,
 		Arg(0, ExpressionCodec, arg),
 	)
 }
@@ -1341,9 +2411,29 @@ func ExpressionTryCatch(ctx context.Context, conn *Connection, body Expression, 
 	)
 }
 
+// ExpressionTryCatchCall is the call of [ExpressionTryCatch], for a stream.
+func ExpressionTryCatchCall(conn *Connection, body Expression, service string, name string, message Expression, handler Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_TryCatch", ExpressionCodec,
+		Arg(0, ExpressionCodec, body),
+		Arg(1, String, service),
+		Arg(2, String, name),
+		Arg(3, codecNullableKRPCExpression, message),
+		Arg(4, ExpressionCodec, handler),
+	)
+}
+
 // A try-catch statement that handles any exception.
 func ExpressionTryCatchAll(ctx context.Context, conn *Connection, body Expression, message Expression, handler Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_TryCatchAll", ExpressionCodec,
+		Arg(0, ExpressionCodec, body),
+		Arg(1, codecNullableKRPCExpression, message),
+		Arg(2, ExpressionCodec, handler),
+	)
+}
+
+// ExpressionTryCatchAllCall is the call of [ExpressionTryCatchAll], for a stream.
+func ExpressionTryCatchAllCall(conn *Connection, body Expression, message Expression, handler Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_TryCatchAll", ExpressionCodec,
 		Arg(0, ExpressionCodec, body),
 		Arg(1, codecNullableKRPCExpression, message),
 		Arg(2, ExpressionCodec, handler),
@@ -1364,12 +2454,31 @@ func ExpressionTryCatchById(ctx context.Context, conn *Connection, body Expressi
 	)
 }
 
+// ExpressionTryCatchByIdCall is the call of [ExpressionTryCatchById], for a stream.
+func ExpressionTryCatchByIdCall(conn *Connection, body Expression, serviceId uint32, exceptionId uint32, message Expression, handler Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_TryCatchById", ExpressionCodec,
+		Arg(0, ExpressionCodec, body),
+		Arg(1, Uint32, serviceId),
+		Arg(2, Uint32, exceptionId),
+		Arg(3, codecNullableKRPCExpression, message),
+		Arg(4, ExpressionCodec, handler),
+	)
+}
+
 // A try-finally statement.
 //
 // The finalizer is evaluated after the body, whether or not the body raises an exception. A
 // break, continue or return cannot leave the finalizer.
 func ExpressionTryFinally(ctx context.Context, conn *Connection, body Expression, finalizer Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_TryFinally", ExpressionCodec,
+		Arg(0, ExpressionCodec, body),
+		Arg(1, ExpressionCodec, finalizer),
+	)
+}
+
+// ExpressionTryFinallyCall is the call of [ExpressionTryFinally], for a stream.
+func ExpressionTryFinallyCall(conn *Connection, body Expression, finalizer Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_TryFinally", ExpressionCodec,
 		Arg(0, ExpressionCodec, body),
 		Arg(1, ExpressionCodec, finalizer),
 	)
@@ -1385,9 +2494,25 @@ func ExpressionUnion(ctx context.Context, conn *Connection, arg1 Expression, arg
 	)
 }
 
+// ExpressionUnionCall is the call of [ExpressionUnion], for a stream.
+func ExpressionUnionCall(conn *Connection, arg1 Expression, arg2 Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Union", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg1),
+		Arg(1, ExpressionCodec, arg2),
+	)
+}
+
 // A local variable, declared by [ExpressionBlockWithVariables].
 func ExpressionVariable(ctx context.Context, conn *Connection, name string, type_ Type) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_Variable", ExpressionCodec,
+		Arg(0, String, name),
+		Arg(1, TypeCodec, type_),
+	)
+}
+
+// ExpressionVariableCall is the call of [ExpressionVariable], for a stream.
+func ExpressionVariableCall(conn *Connection, name string, type_ Type) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Variable", ExpressionCodec,
 		Arg(0, String, name),
 		Arg(1, TypeCodec, type_),
 	)
@@ -1398,6 +2523,13 @@ func ExpressionVariable(ctx context.Context, conn *Connection, name string, type
 // A paused update does not count. Throws an exception if the number of ticks is negative.
 func ExpressionWaitTicks(ctx context.Context, conn *Connection, ticks Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_WaitTicks", ExpressionCodec,
+		Arg(0, ExpressionCodec, ticks),
+	)
+}
+
+// ExpressionWaitTicksCall is the call of [ExpressionWaitTicks], for a stream.
+func ExpressionWaitTicksCall(conn *Connection, ticks Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_WaitTicks", ExpressionCodec,
 		Arg(0, ExpressionCodec, ticks),
 	)
 }
@@ -1413,6 +2545,14 @@ func ExpressionWaitUntil(ctx context.Context, conn *Connection, condition Expres
 	)
 }
 
+// ExpressionWaitUntilCall is the call of [ExpressionWaitUntil], for a stream.
+func ExpressionWaitUntilCall(conn *Connection, condition Expression, timeoutTicks Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_WaitUntil", ExpressionCodec,
+		Arg(0, ExpressionCodec, condition),
+		Arg(1, ExpressionCodec, timeoutTicks),
+	)
+}
+
 // The values of a collection for which a predicate function returns true.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
@@ -1423,11 +2563,27 @@ func ExpressionWhere(ctx context.Context, conn *Connection, arg Expression, func
 	)
 }
 
+// ExpressionWhereCall is the call of [ExpressionWhere], for a stream.
+func ExpressionWhereCall(conn *Connection, arg Expression, func_ Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Where", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg),
+		Arg(1, ExpressionCodec, func_),
+	)
+}
+
 // A while loop, which evaluates the body while the condition is true.
 //
 // A [ExpressionBreak] or [ExpressionContinue] in the body applies to this loop.
 func ExpressionWhile(ctx context.Context, conn *Connection, condition Expression, body Expression) (Expression, error) {
 	return Invoke(ctx, conn, "KRPC", "Expression_static_While", ExpressionCodec,
+		Arg(0, ExpressionCodec, condition),
+		Arg(1, ExpressionCodec, body),
+	)
+}
+
+// ExpressionWhileCall is the call of [ExpressionWhile], for a stream.
+func ExpressionWhileCall(conn *Connection, condition Expression, body Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_While", ExpressionCodec,
 		Arg(0, ExpressionCodec, condition),
 		Arg(1, ExpressionCodec, body),
 	)
@@ -1445,14 +2601,33 @@ func ExpressionZip(ctx context.Context, conn *Connection, arg1 Expression, arg2 
 	)
 }
 
+// ExpressionZipCall is the call of [ExpressionZip], for a stream.
+func ExpressionZipCall(conn *Connection, arg1 Expression, arg2 Expression, func_ Expression) Call[Expression] {
+	return NewCall(conn, "KRPC", "Expression_static_Zip", ExpressionCodec,
+		Arg(0, ExpressionCodec, arg1),
+		Arg(1, ExpressionCodec, arg2),
+		Arg(2, ExpressionCodec, func_),
+	)
+}
+
 // A boolean type.
 func TypeBool(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Bool", TypeCodec)
 }
 
+// TypeBoolCall is the call of [TypeBool], for a stream.
+func TypeBoolCall(conn *Connection) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_Bool", TypeCodec)
+}
+
 // A byte sequence type.
 func TypeBytes(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Bytes", TypeCodec)
+}
+
+// TypeBytesCall is the call of [TypeBytes], for a stream.
+func TypeBytesCall(conn *Connection) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_Bytes", TypeCodec)
 }
 
 // The type of a class defined by a service.
@@ -1463,9 +2638,25 @@ func TypeClassType(ctx context.Context, conn *Connection, service string, name s
 	)
 }
 
+// TypeClassTypeCall is the call of [TypeClassType], for a stream.
+func TypeClassTypeCall(conn *Connection, service string, name string) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_ClassType", TypeCodec,
+		Arg(0, String, service),
+		Arg(1, String, name),
+	)
+}
+
 // The type of a class defined by a service, named by ids.
 func TypeClassTypeById(ctx context.Context, conn *Connection, serviceId uint32, classId uint32) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_ClassTypeById", TypeCodec,
+		Arg(0, Uint32, serviceId),
+		Arg(1, Uint32, classId),
+	)
+}
+
+// TypeClassTypeByIdCall is the call of [TypeClassTypeById], for a stream.
+func TypeClassTypeByIdCall(conn *Connection, serviceId uint32, classId uint32) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_ClassTypeById", TypeCodec,
 		Arg(0, Uint32, serviceId),
 		Arg(1, Uint32, classId),
 	)
@@ -1480,14 +2671,35 @@ func TypeDictionaryType(ctx context.Context, conn *Connection, keyType Type, val
 	)
 }
 
+// TypeDictionaryTypeCall is the call of [TypeDictionaryType], for a stream.
+func TypeDictionaryTypeCall(conn *Connection, keyType Type, valueType Type) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_DictionaryType", TypeCodec,
+		Arg(0, TypeCodec, keyType),
+		Arg(1, TypeCodec, valueType),
+	)
+}
+
 // A double precision floating point number type.
 func TypeDouble(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Double", TypeCodec)
 }
 
+// TypeDoubleCall is the call of [TypeDouble], for a stream.
+func TypeDoubleCall(conn *Connection) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_Double", TypeCodec)
+}
+
 // The type of an enumeration defined by a service.
 func TypeEnumerationType(ctx context.Context, conn *Connection, service string, name string) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_EnumerationType", TypeCodec,
+		Arg(0, String, service),
+		Arg(1, String, name),
+	)
+}
+
+// TypeEnumerationTypeCall is the call of [TypeEnumerationType], for a stream.
+func TypeEnumerationTypeCall(conn *Connection, service string, name string) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_EnumerationType", TypeCodec,
 		Arg(0, String, service),
 		Arg(1, String, name),
 	)
@@ -1501,14 +2713,32 @@ func TypeEnumerationTypeById(ctx context.Context, conn *Connection, serviceId ui
 	)
 }
 
+// TypeEnumerationTypeByIdCall is the call of [TypeEnumerationTypeById], for a stream.
+func TypeEnumerationTypeByIdCall(conn *Connection, serviceId uint32, enumerationId uint32) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_EnumerationTypeById", TypeCodec,
+		Arg(0, Uint32, serviceId),
+		Arg(1, Uint32, enumerationId),
+	)
+}
+
 // A single precision floating point number type.
 func TypeFloat(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Float", TypeCodec)
 }
 
+// TypeFloatCall is the call of [TypeFloat], for a stream.
+func TypeFloatCall(conn *Connection) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_Float", TypeCodec)
+}
+
 // A signed 32-bit integer type.
 func TypeInt(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Int", TypeCodec)
+}
+
+// TypeIntCall is the call of [TypeInt], for a stream.
+func TypeIntCall(conn *Connection) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_Int", TypeCodec)
 }
 
 // A list type.
@@ -1518,14 +2748,33 @@ func TypeListType(ctx context.Context, conn *Connection, valueType Type) (Type, 
 	)
 }
 
+// TypeListTypeCall is the call of [TypeListType], for a stream.
+func TypeListTypeCall(conn *Connection, valueType Type) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_ListType", TypeCodec,
+		Arg(0, TypeCodec, valueType),
+	)
+}
+
 // A signed 64-bit integer type.
 func TypeLong(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_Long", TypeCodec)
 }
 
+// TypeLongCall is the call of [TypeLong], for a stream.
+func TypeLongCall(conn *Connection) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_Long", TypeCodec)
+}
+
 // A nullable type, holding a value of the given type or null.
 func TypeNullableType(ctx context.Context, conn *Connection, valueType Type) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_NullableType", TypeCodec,
+		Arg(0, TypeCodec, valueType),
+	)
+}
+
+// TypeNullableTypeCall is the call of [TypeNullableType], for a stream.
+func TypeNullableTypeCall(conn *Connection, valueType Type) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_NullableType", TypeCodec,
 		Arg(0, TypeCodec, valueType),
 	)
 }
@@ -1537,14 +2786,34 @@ func TypeSetType(ctx context.Context, conn *Connection, valueType Type) (Type, e
 	)
 }
 
+// TypeSetTypeCall is the call of [TypeSetType], for a stream.
+func TypeSetTypeCall(conn *Connection, valueType Type) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_SetType", TypeCodec,
+		Arg(0, TypeCodec, valueType),
+	)
+}
+
 // A string type.
 func TypeString(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_String", TypeCodec)
 }
 
+// TypeStringCall is the call of [TypeString], for a stream.
+func TypeStringCall(conn *Connection) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_String", TypeCodec)
+}
+
 // The type of a structure defined by a service.
 func TypeStructType(ctx context.Context, conn *Connection, service string, name string) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_StructType", TypeCodec,
+		Arg(0, String, service),
+		Arg(1, String, name),
+	)
+}
+
+// TypeStructTypeCall is the call of [TypeStructType], for a stream.
+func TypeStructTypeCall(conn *Connection, service string, name string) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_StructType", TypeCodec,
 		Arg(0, String, service),
 		Arg(1, String, name),
 	)
@@ -1558,9 +2827,24 @@ func TypeStructTypeById(ctx context.Context, conn *Connection, serviceId uint32,
 	)
 }
 
+// TypeStructTypeByIdCall is the call of [TypeStructTypeById], for a stream.
+func TypeStructTypeByIdCall(conn *Connection, serviceId uint32, structId uint32) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_StructTypeById", TypeCodec,
+		Arg(0, Uint32, serviceId),
+		Arg(1, Uint32, structId),
+	)
+}
+
 // A tuple type. Throws an exception if there are no element types or more than seven.
 func TypeTupleType(ctx context.Context, conn *Connection, valueTypes []Type) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_TupleType", TypeCodec,
+		Arg(0, codecListKRPCType, valueTypes),
+	)
+}
+
+// TypeTupleTypeCall is the call of [TypeTupleType], for a stream.
+func TypeTupleTypeCall(conn *Connection, valueTypes []Type) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_TupleType", TypeCodec,
 		Arg(0, codecListKRPCType, valueTypes),
 	)
 }
@@ -1570,9 +2854,19 @@ func TypeUInt(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_UInt", TypeCodec)
 }
 
+// TypeUIntCall is the call of [TypeUInt], for a stream.
+func TypeUIntCall(conn *Connection) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_UInt", TypeCodec)
+}
+
 // An unsigned 64-bit integer type.
 func TypeULong(ctx context.Context, conn *Connection) (Type, error) {
 	return Invoke(ctx, conn, "KRPC", "Type_static_ULong", TypeCodec)
+}
+
+// TypeULongCall is the call of [TypeULong], for a stream.
+func TypeULongCall(conn *Connection) Call[Type] {
+	return NewCall(conn, "KRPC", "Type_static_ULong", TypeCodec)
 }
 
 // ExpressionBound is the Expression class bound to a connection, whose methods are its
@@ -1591,11 +2885,21 @@ func (b ExpressionBound) Add(ctx context.Context, arg0 Expression, arg1 Expressi
 	return ExpressionAdd(ctx, b.conn, arg0, arg1)
 }
 
+// AddCall is the call of [ExpressionAdd], for a stream.
+func (b ExpressionBound) AddCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionAddCall(b.conn, arg0, arg1)
+}
+
 // The result of applying an accumulator function over a collection.
 //
 // Throws an exception if the collection is empty.
 func (b ExpressionBound) Aggregate(ctx context.Context, arg Expression, func_ Expression) (Expression, error) {
 	return ExpressionAggregate(ctx, b.conn, arg, func_)
+}
+
+// AggregateCall is the call of [ExpressionAggregate], for a stream.
+func (b ExpressionBound) AggregateCall(arg Expression, func_ Expression) Call[Expression] {
+	return ExpressionAggregateCall(b.conn, arg, func_)
 }
 
 // The result of applying an accumulator function over a collection, starting from a seed.
@@ -1605,9 +2909,19 @@ func (b ExpressionBound) AggregateWithSeed(ctx context.Context, arg Expression, 
 	return ExpressionAggregateWithSeed(ctx, b.conn, arg, seed, func_)
 }
 
+// AggregateWithSeedCall is the call of [ExpressionAggregateWithSeed], for a stream.
+func (b ExpressionBound) AggregateWithSeedCall(arg Expression, seed Expression, func_ Expression) Call[Expression] {
+	return ExpressionAggregateWithSeedCall(b.conn, arg, seed, func_)
+}
+
 // Whether a predicate function returns true for every value of a collection.
 func (b ExpressionBound) All(ctx context.Context, arg Expression, predicate Expression) (Expression, error) {
 	return ExpressionAll(ctx, b.conn, arg, predicate)
+}
+
+// AllCall is the call of [ExpressionAll], for a stream.
+func (b ExpressionBound) AllCall(arg Expression, predicate Expression) Call[Expression] {
+	return ExpressionAllCall(b.conn, arg, predicate)
 }
 
 // Logical or bitwise and, which evaluates both operands.
@@ -1617,9 +2931,19 @@ func (b ExpressionBound) And(ctx context.Context, arg0 Expression, arg1 Expressi
 	return ExpressionAnd(ctx, b.conn, arg0, arg1)
 }
 
+// AndCall is the call of [ExpressionAnd], for a stream.
+func (b ExpressionBound) AndCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionAndCall(b.conn, arg0, arg1)
+}
+
 // Whether a predicate function returns true for any value of a collection.
 func (b ExpressionBound) Any(ctx context.Context, arg Expression, predicate Expression) (Expression, error) {
 	return ExpressionAny(ctx, b.conn, arg, predicate)
+}
+
+// AnyCall is the call of [ExpressionAny], for a stream.
+func (b ExpressionBound) AnyCall(arg Expression, predicate Expression) Call[Expression] {
+	return ExpressionAnyCall(b.conn, arg, predicate)
 }
 
 // A statement adding a value to a list or a set.
@@ -1627,6 +2951,11 @@ func (b ExpressionBound) Any(ctx context.Context, arg Expression, predicate Expr
 // The value goes on the end of a list. A set holding the value is left unchanged.
 func (b ExpressionBound) Append(ctx context.Context, collection Expression, value Expression) (Expression, error) {
 	return ExpressionAppend(ctx, b.conn, collection, value)
+}
+
+// AppendCall is the call of [ExpressionAppend], for a stream.
+func (b ExpressionBound) AppendCall(collection Expression, value Expression) Call[Expression] {
+	return ExpressionAppendCall(b.conn, collection, value)
 }
 
 // An assignment to a local variable, state variable or function parameter.
@@ -1637,6 +2966,11 @@ func (b ExpressionBound) Assign(ctx context.Context, variable Expression, value 
 	return ExpressionAssign(ctx, b.conn, variable, value)
 }
 
+// AssignCall is the call of [ExpressionAssign], for a stream.
+func (b ExpressionBound) AssignCall(variable Expression, value Expression) Call[Expression] {
+	return ExpressionAssignCall(b.conn, variable, value)
+}
+
 // The average of the values of a collection.
 //
 // Throws an exception if the collection is empty and its values are not nullable.
@@ -1644,9 +2978,19 @@ func (b ExpressionBound) Average(ctx context.Context, arg Expression) (Expressio
 	return ExpressionAverage(ctx, b.conn, arg)
 }
 
+// AverageCall is the call of [ExpressionAverage], for a stream.
+func (b ExpressionBound) AverageCall(arg Expression) Call[Expression] {
+	return ExpressionAverageCall(b.conn, arg)
+}
+
 // A block of statements, whose value is that of its last statement.
 func (b ExpressionBound) Block(ctx context.Context, statements []Expression) (Expression, error) {
 	return ExpressionBlock(ctx, b.conn, statements)
+}
+
+// BlockCall is the call of [ExpressionBlock], for a stream.
+func (b ExpressionBound) BlockCall(statements []Expression) Call[Expression] {
+	return ExpressionBlockCall(b.conn, statements)
 }
 
 // A block of statements with local variables.
@@ -1657,9 +3001,19 @@ func (b ExpressionBound) BlockWithVariables(ctx context.Context, variables []Exp
 	return ExpressionBlockWithVariables(ctx, b.conn, variables, statements)
 }
 
+// BlockWithVariablesCall is the call of [ExpressionBlockWithVariables], for a stream.
+func (b ExpressionBound) BlockWithVariablesCall(variables []Expression, statements []Expression) Call[Expression] {
+	return ExpressionBlockWithVariablesCall(b.conn, variables, statements)
+}
+
 // A break statement, which ends the enclosing loop or [ExpressionSwitch].
 func (b ExpressionBound) Break(ctx context.Context) (Expression, error) {
 	return ExpressionBreak(ctx, b.conn)
+}
+
+// BreakCall is the call of [ExpressionBreak], for a stream.
+func (b ExpressionBound) BreakCall() Call[Expression] {
+	return ExpressionBreakCall(b.conn)
 }
 
 // A dictionary built from a collection, with a key and a value computed from each element.
@@ -1667,6 +3021,11 @@ func (b ExpressionBound) Break(ctx context.Context) (Expression, error) {
 // A repeated key takes the last of its values.
 func (b ExpressionBound) BuildDictionary(ctx context.Context, arg Expression, keyFunc Expression, valueFunc Expression) (Expression, error) {
 	return ExpressionBuildDictionary(ctx, b.conn, arg, keyFunc, valueFunc)
+}
+
+// BuildDictionaryCall is the call of [ExpressionBuildDictionary], for a stream.
+func (b ExpressionBound) BuildDictionaryCall(arg Expression, keyFunc Expression, valueFunc Expression) Call[Expression] {
+	return ExpressionBuildDictionaryCall(b.conn, arg, keyFunc, valueFunc)
 }
 
 // An RPC call.
@@ -1679,6 +3038,11 @@ func (b ExpressionBound) Call(ctx context.Context, call Procedure) (Expression, 
 	return ExpressionCall(ctx, b.conn, call)
 }
 
+// CallCall is the call of [ExpressionCall], for a stream.
+func (b ExpressionBound) CallCall(call Procedure) Call[Expression] {
+	return ExpressionCallCall(b.conn, call)
+}
+
 // An RPC call, with its arguments computed by expressions.
 //
 // The call is a call template, which names the procedure and carries no arguments. Position
@@ -1687,6 +3051,11 @@ func (b ExpressionBound) Call(ctx context.Context, call Procedure) (Expression, 
 // receive it. Throws an exception if the call carries an argument.
 func (b ExpressionBound) CallWithArguments(ctx context.Context, call Procedure, args_ map[int32]Expression) (Expression, error) {
 	return ExpressionCallWithArguments(ctx, b.conn, call, args_)
+}
+
+// CallWithArgumentsCall is the call of [ExpressionCallWithArguments], for a stream.
+func (b ExpressionBound) CallWithArgumentsCall(call Procedure, args_ map[int32]Expression) Call[Expression] {
+	return ExpressionCallWithArgumentsCall(b.conn, call, args_)
 }
 
 // A value cast to the given type.
@@ -1699,9 +3068,19 @@ func (b ExpressionBound) Cast(ctx context.Context, arg Expression, type_ Type) (
 	return ExpressionCast(ctx, b.conn, arg, type_)
 }
 
+// CastCall is the call of [ExpressionCast], for a stream.
+func (b ExpressionBound) CastCall(arg Expression, type_ Type) Call[Expression] {
+	return ExpressionCastCall(b.conn, arg, type_)
+}
+
 // A statement removing every value from a list or a set, or every entry from a dictionary.
 func (b ExpressionBound) Clear(ctx context.Context, collection Expression) (Expression, error) {
 	return ExpressionClear(ctx, b.conn, collection)
+}
+
+// ClearCall is the call of [ExpressionClear], for a stream.
+func (b ExpressionBound) ClearCall(collection Expression) Call[Expression] {
+	return ExpressionClearCall(b.conn, collection)
 }
 
 // The values of one collection followed by those of another.
@@ -1711,6 +3090,11 @@ func (b ExpressionBound) Concat(ctx context.Context, arg1 Expression, arg2 Expre
 	return ExpressionConcat(ctx, b.conn, arg1, arg2)
 }
 
+// ConcatCall is the call of [ExpressionConcat], for a stream.
+func (b ExpressionBound) ConcatCall(arg1 Expression, arg2 Expression) Call[Expression] {
+	return ExpressionConcatCall(b.conn, arg1, arg2)
+}
+
 // The second argument if the condition is true, and the third argument otherwise.
 //
 // Throws an exception if the two values have no common type.
@@ -1718,9 +3102,19 @@ func (b ExpressionBound) Conditional(ctx context.Context, condition Expression, 
 	return ExpressionConditional(ctx, b.conn, condition, ifTrue, ifFalse)
 }
 
+// ConditionalCall is the call of [ExpressionConditional], for a stream.
+func (b ExpressionBound) ConditionalCall(condition Expression, ifTrue Expression, ifFalse Expression) Call[Expression] {
+	return ExpressionConditionalCall(b.conn, condition, ifTrue, ifFalse)
+}
+
 // Logical and, which evaluates the second operand only when the first is true.
 func (b ExpressionBound) ConditionalAnd(ctx context.Context, arg0 Expression, arg1 Expression) (Expression, error) {
 	return ExpressionConditionalAnd(ctx, b.conn, arg0, arg1)
+}
+
+// ConditionalAndCall is the call of [ExpressionConditionalAnd], for a stream.
+func (b ExpressionBound) ConditionalAndCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionConditionalAndCall(b.conn, arg0, arg1)
 }
 
 // Logical or, which evaluates the second operand only when the first is false.
@@ -1728,9 +3122,19 @@ func (b ExpressionBound) ConditionalOr(ctx context.Context, arg0 Expression, arg
 	return ExpressionConditionalOr(ctx, b.conn, arg0, arg1)
 }
 
+// ConditionalOrCall is the call of [ExpressionConditionalOr], for a stream.
+func (b ExpressionBound) ConditionalOrCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionConditionalOrCall(b.conn, arg0, arg1)
+}
+
 // A constant value of boolean type.
 func (b ExpressionBound) ConstantBool(ctx context.Context, value bool) (Expression, error) {
 	return ExpressionConstantBool(ctx, b.conn, value)
+}
+
+// ConstantBoolCall is the call of [ExpressionConstantBool], for a stream.
+func (b ExpressionBound) ConstantBoolCall(value bool) Call[Expression] {
+	return ExpressionConstantBoolCall(b.conn, value)
 }
 
 // A constant value of bytes type.
@@ -1738,9 +3142,19 @@ func (b ExpressionBound) ConstantBytes(ctx context.Context, value []byte) (Expre
 	return ExpressionConstantBytes(ctx, b.conn, value)
 }
 
+// ConstantBytesCall is the call of [ExpressionConstantBytes], for a stream.
+func (b ExpressionBound) ConstantBytesCall(value []byte) Call[Expression] {
+	return ExpressionConstantBytesCall(b.conn, value)
+}
+
 // A constant value of double precision floating point type.
 func (b ExpressionBound) ConstantDouble(ctx context.Context, value float64) (Expression, error) {
 	return ExpressionConstantDouble(ctx, b.conn, value)
+}
+
+// ConstantDoubleCall is the call of [ExpressionConstantDouble], for a stream.
+func (b ExpressionBound) ConstantDoubleCall(value float64) Call[Expression] {
+	return ExpressionConstantDoubleCall(b.conn, value)
 }
 
 // A constant value of an enumeration a service defines.
@@ -1748,9 +3162,19 @@ func (b ExpressionBound) ConstantEnum(ctx context.Context, service string, name 
 	return ExpressionConstantEnum(ctx, b.conn, service, name, value)
 }
 
+// ConstantEnumCall is the call of [ExpressionConstantEnum], for a stream.
+func (b ExpressionBound) ConstantEnumCall(service string, name string, value int32) Call[Expression] {
+	return ExpressionConstantEnumCall(b.conn, service, name, value)
+}
+
 // A constant value of an enumeration a service defines, named by ids.
 func (b ExpressionBound) ConstantEnumById(ctx context.Context, serviceId uint32, enumerationId uint32, value int32) (Expression, error) {
 	return ExpressionConstantEnumById(ctx, b.conn, serviceId, enumerationId, value)
+}
+
+// ConstantEnumByIdCall is the call of [ExpressionConstantEnumById], for a stream.
+func (b ExpressionBound) ConstantEnumByIdCall(serviceId uint32, enumerationId uint32, value int32) Call[Expression] {
+	return ExpressionConstantEnumByIdCall(b.conn, serviceId, enumerationId, value)
 }
 
 // A constant value of single precision floating point type.
@@ -1758,14 +3182,29 @@ func (b ExpressionBound) ConstantFloat(ctx context.Context, value float32) (Expr
 	return ExpressionConstantFloat(ctx, b.conn, value)
 }
 
+// ConstantFloatCall is the call of [ExpressionConstantFloat], for a stream.
+func (b ExpressionBound) ConstantFloatCall(value float32) Call[Expression] {
+	return ExpressionConstantFloatCall(b.conn, value)
+}
+
 // A constant value of integer type.
 func (b ExpressionBound) ConstantInt(ctx context.Context, value int32) (Expression, error) {
 	return ExpressionConstantInt(ctx, b.conn, value)
 }
 
+// ConstantIntCall is the call of [ExpressionConstantInt], for a stream.
+func (b ExpressionBound) ConstantIntCall(value int32) Call[Expression] {
+	return ExpressionConstantIntCall(b.conn, value)
+}
+
 // A constant value of long integer type.
 func (b ExpressionBound) ConstantLong(ctx context.Context, value int64) (Expression, error) {
 	return ExpressionConstantLong(ctx, b.conn, value)
+}
+
+// ConstantLongCall is the call of [ExpressionConstantLong], for a stream.
+func (b ExpressionBound) ConstantLongCall(value int64) Call[Expression] {
+	return ExpressionConstantLongCall(b.conn, value)
 }
 
 // A null constant of the given type.
@@ -1775,6 +3214,11 @@ func (b ExpressionBound) ConstantNull(ctx context.Context, type_ Type) (Expressi
 	return ExpressionConstantNull(ctx, b.conn, type_)
 }
 
+// ConstantNullCall is the call of [ExpressionConstantNull], for a stream.
+func (b ExpressionBound) ConstantNullCall(type_ Type) Call[Expression] {
+	return ExpressionConstantNullCall(b.conn, type_)
+}
+
 // A constant object, an instance of a class a service defines.
 //
 // The object is given by its object identifier.
@@ -1782,9 +3226,19 @@ func (b ExpressionBound) ConstantObject(ctx context.Context, value uint64) (Expr
 	return ExpressionConstantObject(ctx, b.conn, value)
 }
 
+// ConstantObjectCall is the call of [ExpressionConstantObject], for a stream.
+func (b ExpressionBound) ConstantObjectCall(value uint64) Call[Expression] {
+	return ExpressionConstantObjectCall(b.conn, value)
+}
+
 // A constant value of string type.
 func (b ExpressionBound) ConstantString(ctx context.Context, value string) (Expression, error) {
 	return ExpressionConstantString(ctx, b.conn, value)
+}
+
+// ConstantStringCall is the call of [ExpressionConstantString], for a stream.
+func (b ExpressionBound) ConstantStringCall(value string) Call[Expression] {
+	return ExpressionConstantStringCall(b.conn, value)
 }
 
 // A constant value of unsigned integer type.
@@ -1792,9 +3246,19 @@ func (b ExpressionBound) ConstantUInt(ctx context.Context, value uint32) (Expres
 	return ExpressionConstantUInt(ctx, b.conn, value)
 }
 
+// ConstantUIntCall is the call of [ExpressionConstantUInt], for a stream.
+func (b ExpressionBound) ConstantUIntCall(value uint32) Call[Expression] {
+	return ExpressionConstantUIntCall(b.conn, value)
+}
+
 // A constant value of unsigned long integer type.
 func (b ExpressionBound) ConstantULong(ctx context.Context, value uint64) (Expression, error) {
 	return ExpressionConstantULong(ctx, b.conn, value)
+}
+
+// ConstantULongCall is the call of [ExpressionConstantULong], for a stream.
+func (b ExpressionBound) ConstantULongCall(value uint64) Call[Expression] {
+	return ExpressionConstantULongCall(b.conn, value)
 }
 
 // Whether a collection contains a value.
@@ -1802,14 +3266,29 @@ func (b ExpressionBound) Contains(ctx context.Context, arg Expression, value Exp
 	return ExpressionContains(ctx, b.conn, arg, value)
 }
 
+// ContainsCall is the call of [ExpressionContains], for a stream.
+func (b ExpressionBound) ContainsCall(arg Expression, value Expression) Call[Expression] {
+	return ExpressionContainsCall(b.conn, arg, value)
+}
+
 // Whether a dictionary contains a key.
 func (b ExpressionBound) ContainsKey(ctx context.Context, dictionary Expression, key Expression) (Expression, error) {
 	return ExpressionContainsKey(ctx, b.conn, dictionary, key)
 }
 
+// ContainsKeyCall is the call of [ExpressionContainsKey], for a stream.
+func (b ExpressionBound) ContainsKeyCall(dictionary Expression, key Expression) Call[Expression] {
+	return ExpressionContainsKeyCall(b.conn, dictionary, key)
+}
+
 // A continue statement, which skips to the next iteration of the enclosing loop.
 func (b ExpressionBound) Continue(ctx context.Context) (Expression, error) {
 	return ExpressionContinue(ctx, b.conn)
+}
+
+// ContinueCall is the call of [ExpressionContinue], for a stream.
+func (b ExpressionBound) ContinueCall() Call[Expression] {
+	return ExpressionContinueCall(b.conn)
 }
 
 // The string representation of a value.
@@ -1820,9 +3299,19 @@ func (b ExpressionBound) ConvertToString(ctx context.Context, arg Expression) (E
 	return ExpressionConvertToString(ctx, b.conn, arg)
 }
 
+// ConvertToStringCall is the call of [ExpressionConvertToString], for a stream.
+func (b ExpressionBound) ConvertToStringCall(arg Expression) Call[Expression] {
+	return ExpressionConvertToStringCall(b.conn, arg)
+}
+
 // The number of values in a collection.
 func (b ExpressionBound) Count(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionCount(ctx, b.conn, arg)
+}
+
+// CountCall is the call of [ExpressionCount], for a stream.
+func (b ExpressionBound) CountCall(arg Expression) Call[Expression] {
+	return ExpressionCountCall(b.conn, arg)
 }
 
 // A dictionary of the given keys and corresponding values, with numbers widened to their
@@ -1834,10 +3323,20 @@ func (b ExpressionBound) CreateDictionary(ctx context.Context, keys []Expression
 	return ExpressionCreateDictionary(ctx, b.conn, keys, values)
 }
 
+// CreateDictionaryCall is the call of [ExpressionCreateDictionary], for a stream.
+func (b ExpressionBound) CreateDictionaryCall(keys []Expression, values []Expression) Call[Expression] {
+	return ExpressionCreateDictionaryCall(b.conn, keys, values)
+}
+
 // An empty dictionary of the given key and value types. Throws an exception if the key type
 // is nullable or not a valid key type.
 func (b ExpressionBound) CreateEmptyDictionary(ctx context.Context, keyType Type, valueType Type) (Expression, error) {
 	return ExpressionCreateEmptyDictionary(ctx, b.conn, keyType, valueType)
+}
+
+// CreateEmptyDictionaryCall is the call of [ExpressionCreateEmptyDictionary], for a stream.
+func (b ExpressionBound) CreateEmptyDictionaryCall(keyType Type, valueType Type) Call[Expression] {
+	return ExpressionCreateEmptyDictionaryCall(b.conn, keyType, valueType)
 }
 
 // An empty list of the given value type.
@@ -1845,15 +3344,30 @@ func (b ExpressionBound) CreateEmptyList(ctx context.Context, valueType Type) (E
 	return ExpressionCreateEmptyList(ctx, b.conn, valueType)
 }
 
+// CreateEmptyListCall is the call of [ExpressionCreateEmptyList], for a stream.
+func (b ExpressionBound) CreateEmptyListCall(valueType Type) Call[Expression] {
+	return ExpressionCreateEmptyListCall(b.conn, valueType)
+}
+
 // An empty set of the given value type. Throws an exception if the value type is nullable.
 func (b ExpressionBound) CreateEmptySet(ctx context.Context, valueType Type) (Expression, error) {
 	return ExpressionCreateEmptySet(ctx, b.conn, valueType)
+}
+
+// CreateEmptySetCall is the call of [ExpressionCreateEmptySet], for a stream.
+func (b ExpressionBound) CreateEmptySetCall(valueType Type) Call[Expression] {
+	return ExpressionCreateEmptySetCall(b.conn, valueType)
 }
 
 // A list of the given values, with numbers widened to their common type. Throws an exception
 // if there are no values.
 func (b ExpressionBound) CreateList(ctx context.Context, values []Expression) (Expression, error) {
 	return ExpressionCreateList(ctx, b.conn, values)
+}
+
+// CreateListCall is the call of [ExpressionCreateList], for a stream.
+func (b ExpressionBound) CreateListCall(values []Expression) Call[Expression] {
+	return ExpressionCreateListCall(b.conn, values)
 }
 
 // A set of the given values, with numbers widened to their common type. Throws an exception
@@ -1864,16 +3378,31 @@ func (b ExpressionBound) CreateSet(ctx context.Context, values map[Expression]st
 	return ExpressionCreateSet(ctx, b.conn, values)
 }
 
+// CreateSetCall is the call of [ExpressionCreateSet], for a stream.
+func (b ExpressionBound) CreateSetCall(values map[Expression]struct{}) Call[Expression] {
+	return ExpressionCreateSetCall(b.conn, values)
+}
+
 // A structure with the given field values. Throws an exception if the field values do not
 // match its fields.
 func (b ExpressionBound) CreateStruct(ctx context.Context, type_ Type, fieldValues []Expression) (Expression, error) {
 	return ExpressionCreateStruct(ctx, b.conn, type_, fieldValues)
 }
 
+// CreateStructCall is the call of [ExpressionCreateStruct], for a stream.
+func (b ExpressionBound) CreateStructCall(type_ Type, fieldValues []Expression) Call[Expression] {
+	return ExpressionCreateStructCall(b.conn, type_, fieldValues)
+}
+
 // A tuple of the given elements. Throws an exception if there are no elements or more than
 // seven.
 func (b ExpressionBound) CreateTuple(ctx context.Context, elements []Expression) (Expression, error) {
 	return ExpressionCreateTuple(ctx, b.conn, elements)
+}
+
+// CreateTupleCall is the call of [ExpressionCreateTuple], for a stream.
+func (b ExpressionBound) CreateTupleCall(elements []Expression) Call[Expression] {
+	return ExpressionCreateTupleCall(b.conn, elements)
 }
 
 // The keys of a dictionary, as a list.
@@ -1884,9 +3413,19 @@ func (b ExpressionBound) DictionaryKeys(ctx context.Context, dictionary Expressi
 	return ExpressionDictionaryKeys(ctx, b.conn, dictionary)
 }
 
+// DictionaryKeysCall is the call of [ExpressionDictionaryKeys], for a stream.
+func (b ExpressionBound) DictionaryKeysCall(dictionary Expression) Call[Expression] {
+	return ExpressionDictionaryKeysCall(b.conn, dictionary)
+}
+
 // The values of a dictionary, as a list.
 func (b ExpressionBound) DictionaryValues(ctx context.Context, dictionary Expression) (Expression, error) {
 	return ExpressionDictionaryValues(ctx, b.conn, dictionary)
+}
+
+// DictionaryValuesCall is the call of [ExpressionDictionaryValues], for a stream.
+func (b ExpressionBound) DictionaryValuesCall(dictionary Expression) Call[Expression] {
+	return ExpressionDictionaryValuesCall(b.conn, dictionary)
 }
 
 // The values of a collection with duplicates removed, keeping the first occurrence of each.
@@ -1896,9 +3435,19 @@ func (b ExpressionBound) Distinct(ctx context.Context, arg Expression) (Expressi
 	return ExpressionDistinct(ctx, b.conn, arg)
 }
 
+// DistinctCall is the call of [ExpressionDistinct], for a stream.
+func (b ExpressionBound) DistinctCall(arg Expression) Call[Expression] {
+	return ExpressionDistinctCall(b.conn, arg)
+}
+
 // Numerical division.
 func (b ExpressionBound) Divide(ctx context.Context, arg0 Expression, arg1 Expression) (Expression, error) {
 	return ExpressionDivide(ctx, b.conn, arg0, arg1)
+}
+
+// DivideCall is the call of [ExpressionDivide], for a stream.
+func (b ExpressionBound) DivideCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionDivideCall(b.conn, arg0, arg1)
 }
 
 // The value at the given position in a collection.
@@ -1906,6 +3455,11 @@ func (b ExpressionBound) Divide(ctx context.Context, arg0 Expression, arg1 Expre
 // Throws an exception if the index is out of range.
 func (b ExpressionBound) ElementAt(ctx context.Context, arg Expression, index Expression) (Expression, error) {
 	return ExpressionElementAt(ctx, b.conn, arg, index)
+}
+
+// ElementAtCall is the call of [ExpressionElementAt], for a stream.
+func (b ExpressionBound) ElementAtCall(arg Expression, index Expression) Call[Expression] {
+	return ExpressionElementAtCall(b.conn, arg, index)
 }
 
 // Equality comparison.
@@ -1916,11 +3470,21 @@ func (b ExpressionBound) Equal(ctx context.Context, arg0 Expression, arg1 Expres
 	return ExpressionEqual(ctx, b.conn, arg0, arg1)
 }
 
+// EqualCall is the call of [ExpressionEqual], for a stream.
+func (b ExpressionBound) EqualCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionEqualCall(b.conn, arg0, arg1)
+}
+
 // The values of the first collection that are not in the second, with duplicates removed.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func (b ExpressionBound) Except(ctx context.Context, arg1 Expression, arg2 Expression) (Expression, error) {
 	return ExpressionExcept(ctx, b.conn, arg1, arg2)
+}
+
+// ExceptCall is the call of [ExpressionExcept], for a stream.
+func (b ExpressionBound) ExceptCall(arg1 Expression, arg2 Expression) Call[Expression] {
+	return ExpressionExceptCall(b.conn, arg1, arg2)
 }
 
 // Logical or bitwise exclusive or.
@@ -1930,11 +3494,21 @@ func (b ExpressionBound) ExclusiveOr(ctx context.Context, arg0 Expression, arg1 
 	return ExpressionExclusiveOr(ctx, b.conn, arg0, arg1)
 }
 
+// ExclusiveOrCall is the call of [ExpressionExclusiveOr], for a stream.
+func (b ExpressionBound) ExclusiveOrCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionExclusiveOrCall(b.conn, arg0, arg1)
+}
+
 // The first value of a collection.
 //
 // Throws an exception if the collection is empty.
 func (b ExpressionBound) First(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionFirst(ctx, b.conn, arg)
+}
+
+// FirstCall is the call of [ExpressionFirst], for a stream.
+func (b ExpressionBound) FirstCall(arg Expression) Call[Expression] {
+	return ExpressionFirstCall(b.conn, arg)
 }
 
 // A loop that evaluates the body once for each value of a collection.
@@ -1946,6 +3520,11 @@ func (b ExpressionBound) ForEach(ctx context.Context, variable Expression, colle
 	return ExpressionForEach(ctx, b.conn, variable, collection, body)
 }
 
+// ForEachCall is the call of [ExpressionForEach], for a stream.
+func (b ExpressionBound) ForEachCall(variable Expression, collection Expression, body Expression) Call[Expression] {
+	return ExpressionForEachCall(b.conn, variable, collection, body)
+}
+
 // An element of a tuple, list or dictionary.
 //
 // A tuple takes a constant integer index, a list a zero indexed integer and a dictionary a
@@ -1955,10 +3534,20 @@ func (b ExpressionBound) Get(ctx context.Context, arg Expression, index Expressi
 	return ExpressionGet(ctx, b.conn, arg, index)
 }
 
+// GetCall is the call of [ExpressionGet], for a stream.
+func (b ExpressionBound) GetCall(arg Expression, index Expression) Call[Expression] {
+	return ExpressionGetCall(b.conn, arg, index)
+}
+
 // The value of a field of a structure. Throws an exception if the value is not a structure,
 // or has no field of the given name.
 func (b ExpressionBound) GetField(ctx context.Context, arg Expression, name string) (Expression, error) {
 	return ExpressionGetField(ctx, b.conn, arg, name)
+}
+
+// GetFieldCall is the call of [ExpressionGetField], for a stream.
+func (b ExpressionBound) GetFieldCall(arg Expression, name string) Call[Expression] {
+	return ExpressionGetFieldCall(b.conn, arg, name)
 }
 
 // The value of a field of a structure, named by its position. Throws an exception if the
@@ -1969,9 +3558,19 @@ func (b ExpressionBound) GetFieldByIndex(ctx context.Context, arg Expression, in
 	return ExpressionGetFieldByIndex(ctx, b.conn, arg, index)
 }
 
+// GetFieldByIndexCall is the call of [ExpressionGetFieldByIndex], for a stream.
+func (b ExpressionBound) GetFieldByIndexCall(arg Expression, index int32) Call[Expression] {
+	return ExpressionGetFieldByIndexCall(b.conn, arg, index)
+}
+
 // Greater than numerical comparison.
 func (b ExpressionBound) GreaterThan(ctx context.Context, arg0 Expression, arg1 Expression) (Expression, error) {
 	return ExpressionGreaterThan(ctx, b.conn, arg0, arg1)
+}
+
+// GreaterThanCall is the call of [ExpressionGreaterThan], for a stream.
+func (b ExpressionBound) GreaterThanCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionGreaterThanCall(b.conn, arg0, arg1)
 }
 
 // Greater than or equal numerical comparison.
@@ -1979,9 +3578,19 @@ func (b ExpressionBound) GreaterThanOrEqual(ctx context.Context, arg0 Expression
 	return ExpressionGreaterThanOrEqual(ctx, b.conn, arg0, arg1)
 }
 
+// GreaterThanOrEqualCall is the call of [ExpressionGreaterThanOrEqual], for a stream.
+func (b ExpressionBound) GreaterThanOrEqualCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionGreaterThanOrEqualCall(b.conn, arg0, arg1)
+}
+
 // The values of a collection grouped by the key a function produces for each of them.
 func (b ExpressionBound) GroupBy(ctx context.Context, arg Expression, key Expression) (Expression, error) {
 	return ExpressionGroupBy(ctx, b.conn, arg, key)
+}
+
+// GroupByCall is the call of [ExpressionGroupBy], for a stream.
+func (b ExpressionBound) GroupByCall(arg Expression, key Expression) Call[Expression] {
+	return ExpressionGroupByCall(b.conn, arg, key)
 }
 
 // An if statement, with no value.
@@ -1991,11 +3600,21 @@ func (b ExpressionBound) IfThen(ctx context.Context, condition Expression, body 
 	return ExpressionIfThen(ctx, b.conn, condition, body)
 }
 
+// IfThenCall is the call of [ExpressionIfThen], for a stream.
+func (b ExpressionBound) IfThenCall(condition Expression, body Expression) Call[Expression] {
+	return ExpressionIfThenCall(b.conn, condition, body)
+}
+
 // An if-else statement, with no value.
 //
 // Use [ExpressionConditional] for an if-then-else that produces a value.
 func (b ExpressionBound) IfThenElse(ctx context.Context, condition Expression, body Expression, elseBody Expression) (Expression, error) {
 	return ExpressionIfThenElse(ctx, b.conn, condition, body, elseBody)
+}
+
+// IfThenElseCall is the call of [ExpressionIfThenElse], for a stream.
+func (b ExpressionBound) IfThenElseCall(condition Expression, body Expression, elseBody Expression) Call[Expression] {
+	return ExpressionIfThenElseCall(b.conn, condition, body, elseBody)
 }
 
 // The values in both of two collections, with duplicates removed.
@@ -2005,9 +3624,19 @@ func (b ExpressionBound) Intersect(ctx context.Context, arg1 Expression, arg2 Ex
 	return ExpressionIntersect(ctx, b.conn, arg1, arg2)
 }
 
+// IntersectCall is the call of [ExpressionIntersect], for a stream.
+func (b ExpressionBound) IntersectCall(arg1 Expression, arg2 Expression) Call[Expression] {
+	return ExpressionIntersectCall(b.conn, arg1, arg2)
+}
+
 // A function call.
 func (b ExpressionBound) Invoke(ctx context.Context, function Expression, args_ map[string]Expression) (Expression, error) {
 	return ExpressionInvoke(ctx, b.conn, function, args_)
+}
+
+// InvokeCall is the call of [ExpressionInvoke], for a stream.
+func (b ExpressionBound) InvokeCall(function Expression, args_ map[string]Expression) Call[Expression] {
+	return ExpressionInvokeCall(b.conn, function, args_)
 }
 
 // Whether a value is an object of a class, or of a class derived from it.
@@ -2018,9 +3647,19 @@ func (b ExpressionBound) IsInstance(ctx context.Context, value Expression, type_
 	return ExpressionIsInstance(ctx, b.conn, value, type_)
 }
 
+// IsInstanceCall is the call of [ExpressionIsInstance], for a stream.
+func (b ExpressionBound) IsInstanceCall(value Expression, type_ Type) Call[Expression] {
+	return ExpressionIsInstanceCall(b.conn, value, type_)
+}
+
 // Whether a value is null. Throws an exception if the type of the value cannot be null.
 func (b ExpressionBound) IsNull(ctx context.Context, value Expression) (Expression, error) {
 	return ExpressionIsNull(ctx, b.conn, value)
+}
+
+// IsNullCall is the call of [ExpressionIsNull], for a stream.
+func (b ExpressionBound) IsNullCall(value Expression) Call[Expression] {
+	return ExpressionIsNullCall(b.conn, value)
 }
 
 // A function with the given parameters and body.
@@ -2032,11 +3671,21 @@ func (b ExpressionBound) Lambda(ctx context.Context, parameters []Expression, bo
 	return ExpressionLambda(ctx, b.conn, parameters, body)
 }
 
+// LambdaCall is the call of [ExpressionLambda], for a stream.
+func (b ExpressionBound) LambdaCall(parameters []Expression, body Expression) Call[Expression] {
+	return ExpressionLambdaCall(b.conn, parameters, body)
+}
+
 // The last value of a collection.
 //
 // Throws an exception if the collection is empty.
 func (b ExpressionBound) Last(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionLast(ctx, b.conn, arg)
+}
+
+// LastCall is the call of [ExpressionLast], for a stream.
+func (b ExpressionBound) LastCall(arg Expression) Call[Expression] {
+	return ExpressionLastCall(b.conn, arg)
 }
 
 // Bitwise left shift.
@@ -2047,14 +3696,29 @@ func (b ExpressionBound) LeftShift(ctx context.Context, arg0 Expression, arg1 Ex
 	return ExpressionLeftShift(ctx, b.conn, arg0, arg1)
 }
 
+// LeftShiftCall is the call of [ExpressionLeftShift], for a stream.
+func (b ExpressionBound) LeftShiftCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionLeftShiftCall(b.conn, arg0, arg1)
+}
+
 // Less than numerical comparison.
 func (b ExpressionBound) LessThan(ctx context.Context, arg0 Expression, arg1 Expression) (Expression, error) {
 	return ExpressionLessThan(ctx, b.conn, arg0, arg1)
 }
 
+// LessThanCall is the call of [ExpressionLessThan], for a stream.
+func (b ExpressionBound) LessThanCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionLessThanCall(b.conn, arg0, arg1)
+}
+
 // Less than or equal numerical comparison.
 func (b ExpressionBound) LessThanOrEqual(ctx context.Context, arg0 Expression, arg1 Expression) (Expression, error) {
 	return ExpressionLessThanOrEqual(ctx, b.conn, arg0, arg1)
+}
+
+// LessThanOrEqualCall is the call of [ExpressionLessThanOrEqual], for a stream.
+func (b ExpressionBound) LessThanOrEqualCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionLessThanOrEqualCall(b.conn, arg0, arg1)
 }
 
 // A match statement, which evaluates the first matching case.
@@ -2065,11 +3729,21 @@ func (b ExpressionBound) Match(ctx context.Context, value Expression, cases [][]
 	return ExpressionMatch(ctx, b.conn, value, cases, bodies)
 }
 
+// MatchCall is the call of [ExpressionMatch], for a stream.
+func (b ExpressionBound) MatchCall(value Expression, cases [][]Expression, bodies []Expression) Call[Expression] {
+	return ExpressionMatchCall(b.conn, value, cases, bodies)
+}
+
 // The largest value of a collection.
 //
 // Throws an exception if the collection is empty and its values are not nullable.
 func (b ExpressionBound) Max(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionMax(ctx, b.conn, arg)
+}
+
+// MaxCall is the call of [ExpressionMax], for a stream.
+func (b ExpressionBound) MaxCall(arg Expression) Call[Expression] {
+	return ExpressionMaxCall(b.conn, arg)
 }
 
 // The value of a collection with the largest key.
@@ -2079,11 +3753,21 @@ func (b ExpressionBound) MaxBy(ctx context.Context, arg Expression, key Expressi
 	return ExpressionMaxBy(ctx, b.conn, arg, key)
 }
 
+// MaxByCall is the call of [ExpressionMaxBy], for a stream.
+func (b ExpressionBound) MaxByCall(arg Expression, key Expression) Call[Expression] {
+	return ExpressionMaxByCall(b.conn, arg, key)
+}
+
 // The smallest value of a collection.
 //
 // Throws an exception if the collection is empty and its values are not nullable.
 func (b ExpressionBound) Min(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionMin(ctx, b.conn, arg)
+}
+
+// MinCall is the call of [ExpressionMin], for a stream.
+func (b ExpressionBound) MinCall(arg Expression) Call[Expression] {
+	return ExpressionMinCall(b.conn, arg)
 }
 
 // The value of a collection with the smallest key.
@@ -2093,9 +3777,19 @@ func (b ExpressionBound) MinBy(ctx context.Context, arg Expression, key Expressi
 	return ExpressionMinBy(ctx, b.conn, arg, key)
 }
 
+// MinByCall is the call of [ExpressionMinBy], for a stream.
+func (b ExpressionBound) MinByCall(arg Expression, key Expression) Call[Expression] {
+	return ExpressionMinByCall(b.conn, arg, key)
+}
+
 // Numerical modulo operator.
 func (b ExpressionBound) Modulo(ctx context.Context, arg0 Expression, arg1 Expression) (Expression, error) {
 	return ExpressionModulo(ctx, b.conn, arg0, arg1)
+}
+
+// ModuloCall is the call of [ExpressionModulo], for a stream.
+func (b ExpressionBound) ModuloCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionModuloCall(b.conn, arg0, arg1)
 }
 
 // Numerical multiplication.
@@ -2103,9 +3797,19 @@ func (b ExpressionBound) Multiply(ctx context.Context, arg0 Expression, arg1 Exp
 	return ExpressionMultiply(ctx, b.conn, arg0, arg1)
 }
 
+// MultiplyCall is the call of [ExpressionMultiply], for a stream.
+func (b ExpressionBound) MultiplyCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionMultiplyCall(b.conn, arg0, arg1)
+}
+
 // Numerical negation, which negates a uint as a long.
 func (b ExpressionBound) Negate(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionNegate(ctx, b.conn, arg)
+}
+
+// NegateCall is the call of [ExpressionNegate], for a stream.
+func (b ExpressionBound) NegateCall(arg Expression) Call[Expression] {
+	return ExpressionNegateCall(b.conn, arg)
 }
 
 // Logical or bitwise negation.
@@ -2113,6 +3817,11 @@ func (b ExpressionBound) Negate(ctx context.Context, arg Expression) (Expression
 // Also takes a value of a flags enumeration, and gives the declared values it does not hold.
 func (b ExpressionBound) Not(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionNot(ctx, b.conn, arg)
+}
+
+// NotCall is the call of [ExpressionNot], for a stream.
+func (b ExpressionBound) NotCall(arg Expression) Call[Expression] {
+	return ExpressionNotCall(b.conn, arg)
 }
 
 // Inequality comparison.
@@ -2123,6 +3832,11 @@ func (b ExpressionBound) NotEqual(ctx context.Context, arg0 Expression, arg1 Exp
 	return ExpressionNotEqual(ctx, b.conn, arg0, arg1)
 }
 
+// NotEqualCall is the call of [ExpressionNotEqual], for a stream.
+func (b ExpressionBound) NotEqualCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionNotEqualCall(b.conn, arg0, arg1)
+}
+
 // Logical or bitwise or, which evaluates both operands.
 //
 // Also takes two values of a flags enumeration, and gives their combination.
@@ -2130,11 +3844,21 @@ func (b ExpressionBound) Or(ctx context.Context, arg0 Expression, arg1 Expressio
 	return ExpressionOr(ctx, b.conn, arg0, arg1)
 }
 
+// OrCall is the call of [ExpressionOr], for a stream.
+func (b ExpressionBound) OrCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionOrCall(b.conn, arg0, arg1)
+}
+
 // The values of a collection ordered by the key a function produces for each of them.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func (b ExpressionBound) OrderBy(ctx context.Context, arg Expression, key Expression) (Expression, error) {
 	return ExpressionOrderBy(ctx, b.conn, arg, key)
+}
+
+// OrderByCall is the call of [ExpressionOrderBy], for a stream.
+func (b ExpressionBound) OrderByCall(arg Expression, key Expression) Call[Expression] {
+	return ExpressionOrderByCall(b.conn, arg, key)
 }
 
 // A named parameter of a function.
@@ -2145,9 +3869,19 @@ func (b ExpressionBound) Parameter(ctx context.Context, name string, type_ Type)
 	return ExpressionParameter(ctx, b.conn, name, type_)
 }
 
+// ParameterCall is the call of [ExpressionParameter], for a stream.
+func (b ExpressionBound) ParameterCall(name string, type_ Type) Call[Expression] {
+	return ExpressionParameterCall(b.conn, name, type_)
+}
+
 // Numerical power operator.
 func (b ExpressionBound) Power(ctx context.Context, arg0 Expression, arg1 Expression) (Expression, error) {
 	return ExpressionPower(ctx, b.conn, arg0, arg1)
+}
+
+// PowerCall is the call of [ExpressionPower], for a stream.
+func (b ExpressionBound) PowerCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionPowerCall(b.conn, arg0, arg1)
 }
 
 // A removal of a value from a list or a set, or of an entry from a dictionary.
@@ -2157,6 +3891,11 @@ func (b ExpressionBound) Remove(ctx context.Context, collection Expression, valu
 	return ExpressionRemove(ctx, b.conn, collection, value)
 }
 
+// RemoveCall is the call of [ExpressionRemove], for a stream.
+func (b ExpressionBound) RemoveCall(collection Expression, value Expression) Call[Expression] {
+	return ExpressionRemoveCall(b.conn, collection, value)
+}
+
 // A statement removing the element at an index of a list.
 //
 // Throws an exception if the index is out of range.
@@ -2164,9 +3903,19 @@ func (b ExpressionBound) RemoveAt(ctx context.Context, list Expression, index Ex
 	return ExpressionRemoveAt(ctx, b.conn, list, index)
 }
 
+// RemoveAtCall is the call of [ExpressionRemoveAt], for a stream.
+func (b ExpressionBound) RemoveAtCall(list Expression, index Expression) Call[Expression] {
+	return ExpressionRemoveAtCall(b.conn, list, index)
+}
+
 // A return statement, which ends the enclosing function with a value.
 func (b ExpressionBound) Return(ctx context.Context, value Expression) (Expression, error) {
 	return ExpressionReturn(ctx, b.conn, value)
+}
+
+// ReturnCall is the call of [ExpressionReturn], for a stream.
+func (b ExpressionBound) ReturnCall(value Expression) Call[Expression] {
+	return ExpressionReturnCall(b.conn, value)
 }
 
 // A return statement, which ends the enclosing function with no value.
@@ -2174,11 +3923,21 @@ func (b ExpressionBound) ReturnNothing(ctx context.Context) (Expression, error) 
 	return ExpressionReturnNothing(ctx, b.conn)
 }
 
+// ReturnNothingCall is the call of [ExpressionReturnNothing], for a stream.
+func (b ExpressionBound) ReturnNothingCall() Call[Expression] {
+	return ExpressionReturnNothingCall(b.conn)
+}
+
 // The values of a collection in the opposite order.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func (b ExpressionBound) Reverse(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionReverse(ctx, b.conn, arg)
+}
+
+// ReverseCall is the call of [ExpressionReverse], for a stream.
+func (b ExpressionBound) ReverseCall(arg Expression) Call[Expression] {
+	return ExpressionReverseCall(b.conn, arg)
 }
 
 // Bitwise right shift.
@@ -2189,11 +3948,21 @@ func (b ExpressionBound) RightShift(ctx context.Context, arg0 Expression, arg1 E
 	return ExpressionRightShift(ctx, b.conn, arg0, arg1)
 }
 
+// RightShiftCall is the call of [ExpressionRightShift], for a stream.
+func (b ExpressionBound) RightShiftCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionRightShiftCall(b.conn, arg0, arg1)
+}
+
 // The result of a function for each value of a collection.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func (b ExpressionBound) Select(ctx context.Context, arg Expression, func_ Expression) (Expression, error) {
 	return ExpressionSelect(ctx, b.conn, arg, func_)
+}
+
+// SelectCall is the call of [ExpressionSelect], for a stream.
+func (b ExpressionBound) SelectCall(arg Expression, func_ Expression) Call[Expression] {
+	return ExpressionSelectCall(b.conn, arg, func_)
 }
 
 // The values of the collections a function returns for each value of a collection, flattened
@@ -2204,6 +3973,11 @@ func (b ExpressionBound) SelectMany(ctx context.Context, arg Expression, func_ E
 	return ExpressionSelectMany(ctx, b.conn, arg, func_)
 }
 
+// SelectManyCall is the call of [ExpressionSelectMany], for a stream.
+func (b ExpressionBound) SelectManyCall(arg Expression, func_ Expression) Call[Expression] {
+	return ExpressionSelectManyCall(b.conn, arg, func_)
+}
+
 // A statement setting an element of a list, or an entry of a dictionary.
 //
 // A key the dictionary does not hold is added. Throws an exception if the index is out of
@@ -2212,11 +3986,21 @@ func (b ExpressionBound) Set(ctx context.Context, collection Expression, index E
 	return ExpressionSet(ctx, b.conn, collection, index, value)
 }
 
+// SetCall is the call of [ExpressionSet], for a stream.
+func (b ExpressionBound) SetCall(collection Expression, index Expression, value Expression) Call[Expression] {
+	return ExpressionSetCall(b.conn, collection, index, value)
+}
+
 // A collection without its first count values.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func (b ExpressionBound) Skip(ctx context.Context, arg Expression, count Expression) (Expression, error) {
 	return ExpressionSkip(ctx, b.conn, arg, count)
+}
+
+// SkipCall is the call of [ExpressionSkip], for a stream.
+func (b ExpressionBound) SkipCall(arg Expression, count Expression) Call[Expression] {
+	return ExpressionSkipCall(b.conn, arg, count)
 }
 
 // A variable that keeps its value between evaluations of a function.
@@ -2227,6 +4011,11 @@ func (b ExpressionBound) StateVariable(ctx context.Context, name string, initial
 	return ExpressionStateVariable(ctx, b.conn, name, initialValue)
 }
 
+// StateVariableCall is the call of [ExpressionStateVariable], for a stream.
+func (b ExpressionBound) StateVariableCall(name string, initialValue Expression) Call[Expression] {
+	return ExpressionStateVariableCall(b.conn, name, initialValue)
+}
+
 // The concatenation of strings.
 //
 // Use [ExpressionConvertToString] to convert other values to strings.
@@ -2234,14 +4023,29 @@ func (b ExpressionBound) StringConcat(ctx context.Context, args_ []Expression) (
 	return ExpressionStringConcat(ctx, b.conn, args_)
 }
 
+// StringConcatCall is the call of [ExpressionStringConcat], for a stream.
+func (b ExpressionBound) StringConcatCall(args_ []Expression) Call[Expression] {
+	return ExpressionStringConcatCall(b.conn, args_)
+}
+
 // Whether one string occurs within another.
 func (b ExpressionBound) StringContains(ctx context.Context, arg Expression, value Expression) (Expression, error) {
 	return ExpressionStringContains(ctx, b.conn, arg, value)
 }
 
+// StringContainsCall is the call of [ExpressionStringContains], for a stream.
+func (b ExpressionBound) StringContainsCall(arg Expression, value Expression) Call[Expression] {
+	return ExpressionStringContainsCall(b.conn, arg, value)
+}
+
 // Whether a string ends with another.
 func (b ExpressionBound) StringEndsWith(ctx context.Context, arg Expression, value Expression) (Expression, error) {
 	return ExpressionStringEndsWith(ctx, b.conn, arg, value)
+}
+
+// StringEndsWithCall is the call of [ExpressionStringEndsWith], for a stream.
+func (b ExpressionBound) StringEndsWithCall(arg Expression, value Expression) Call[Expression] {
+	return ExpressionStringEndsWithCall(b.conn, arg, value)
 }
 
 // The character at the given position in a string, as a string of length one.
@@ -2251,9 +4055,19 @@ func (b ExpressionBound) StringGet(ctx context.Context, arg Expression, index Ex
 	return ExpressionStringGet(ctx, b.conn, arg, index)
 }
 
+// StringGetCall is the call of [ExpressionStringGet], for a stream.
+func (b ExpressionBound) StringGetCall(arg Expression, index Expression) Call[Expression] {
+	return ExpressionStringGetCall(b.conn, arg, index)
+}
+
 // The position of the first occurrence of one string within another.
 func (b ExpressionBound) StringIndexOf(ctx context.Context, arg Expression, value Expression) (Expression, error) {
 	return ExpressionStringIndexOf(ctx, b.conn, arg, value)
+}
+
+// StringIndexOfCall is the call of [ExpressionStringIndexOf], for a stream.
+func (b ExpressionBound) StringIndexOfCall(arg Expression, value Expression) Call[Expression] {
+	return ExpressionStringIndexOfCall(b.conn, arg, value)
 }
 
 // Strings joined together, separated by another string.
@@ -2261,9 +4075,19 @@ func (b ExpressionBound) StringJoin(ctx context.Context, separator Expression, v
 	return ExpressionStringJoin(ctx, b.conn, separator, values)
 }
 
+// StringJoinCall is the call of [ExpressionStringJoin], for a stream.
+func (b ExpressionBound) StringJoinCall(separator Expression, values Expression) Call[Expression] {
+	return ExpressionStringJoinCall(b.conn, separator, values)
+}
+
 // The number of characters in a string.
 func (b ExpressionBound) StringLength(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionStringLength(ctx, b.conn, arg)
+}
+
+// StringLengthCall is the call of [ExpressionStringLength], for a stream.
+func (b ExpressionBound) StringLengthCall(arg Expression) Call[Expression] {
+	return ExpressionStringLengthCall(b.conn, arg)
 }
 
 // A string with every occurrence of one string replaced by another.
@@ -2273,14 +4097,29 @@ func (b ExpressionBound) StringReplace(ctx context.Context, arg Expression, oldV
 	return ExpressionStringReplace(ctx, b.conn, arg, oldValue, newValue)
 }
 
+// StringReplaceCall is the call of [ExpressionStringReplace], for a stream.
+func (b ExpressionBound) StringReplaceCall(arg Expression, oldValue Expression, newValue Expression) Call[Expression] {
+	return ExpressionStringReplaceCall(b.conn, arg, oldValue, newValue)
+}
+
 // The parts of a string separated by another string.
 func (b ExpressionBound) StringSplit(ctx context.Context, arg Expression, separator Expression) (Expression, error) {
 	return ExpressionStringSplit(ctx, b.conn, arg, separator)
 }
 
+// StringSplitCall is the call of [ExpressionStringSplit], for a stream.
+func (b ExpressionBound) StringSplitCall(arg Expression, separator Expression) Call[Expression] {
+	return ExpressionStringSplitCall(b.conn, arg, separator)
+}
+
 // Whether a string starts with another.
 func (b ExpressionBound) StringStartsWith(ctx context.Context, arg Expression, value Expression) (Expression, error) {
 	return ExpressionStringStartsWith(ctx, b.conn, arg, value)
+}
+
+// StringStartsWithCall is the call of [ExpressionStringStartsWith], for a stream.
+func (b ExpressionBound) StringStartsWithCall(arg Expression, value Expression) Call[Expression] {
+	return ExpressionStringStartsWithCall(b.conn, arg, value)
 }
 
 // Part of a string.
@@ -2290,9 +4129,19 @@ func (b ExpressionBound) StringSubstring(ctx context.Context, arg Expression, st
 	return ExpressionStringSubstring(ctx, b.conn, arg, start, length)
 }
 
+// StringSubstringCall is the call of [ExpressionStringSubstring], for a stream.
+func (b ExpressionBound) StringSubstringCall(arg Expression, start Expression, length Expression) Call[Expression] {
+	return ExpressionStringSubstringCall(b.conn, arg, start, length)
+}
+
 // A string in lower case, independently of the game's language.
 func (b ExpressionBound) StringToLower(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionStringToLower(ctx, b.conn, arg)
+}
+
+// StringToLowerCall is the call of [ExpressionStringToLower], for a stream.
+func (b ExpressionBound) StringToLowerCall(arg Expression) Call[Expression] {
+	return ExpressionStringToLowerCall(b.conn, arg)
 }
 
 // A string in upper case, independently of the game's language.
@@ -2300,9 +4149,19 @@ func (b ExpressionBound) StringToUpper(ctx context.Context, arg Expression) (Exp
 	return ExpressionStringToUpper(ctx, b.conn, arg)
 }
 
+// StringToUpperCall is the call of [ExpressionStringToUpper], for a stream.
+func (b ExpressionBound) StringToUpperCall(arg Expression) Call[Expression] {
+	return ExpressionStringToUpperCall(b.conn, arg)
+}
+
 // A string with white space removed from both ends.
 func (b ExpressionBound) StringTrim(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionStringTrim(ctx, b.conn, arg)
+}
+
+// StringTrimCall is the call of [ExpressionStringTrim], for a stream.
+func (b ExpressionBound) StringTrimCall(arg Expression) Call[Expression] {
+	return ExpressionStringTrimCall(b.conn, arg)
 }
 
 // A string with white space removed from its end.
@@ -2310,9 +4169,19 @@ func (b ExpressionBound) StringTrimEnd(ctx context.Context, arg Expression) (Exp
 	return ExpressionStringTrimEnd(ctx, b.conn, arg)
 }
 
+// StringTrimEndCall is the call of [ExpressionStringTrimEnd], for a stream.
+func (b ExpressionBound) StringTrimEndCall(arg Expression) Call[Expression] {
+	return ExpressionStringTrimEndCall(b.conn, arg)
+}
+
 // A string with white space removed from its start.
 func (b ExpressionBound) StringTrimStart(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionStringTrimStart(ctx, b.conn, arg)
+}
+
+// StringTrimStartCall is the call of [ExpressionStringTrimStart], for a stream.
+func (b ExpressionBound) StringTrimStartCall(arg Expression) Call[Expression] {
+	return ExpressionStringTrimStartCall(b.conn, arg)
 }
 
 // Numerical subtraction.
@@ -2320,9 +4189,19 @@ func (b ExpressionBound) Subtract(ctx context.Context, arg0 Expression, arg1 Exp
 	return ExpressionSubtract(ctx, b.conn, arg0, arg1)
 }
 
+// SubtractCall is the call of [ExpressionSubtract], for a stream.
+func (b ExpressionBound) SubtractCall(arg0 Expression, arg1 Expression) Call[Expression] {
+	return ExpressionSubtractCall(b.conn, arg0, arg1)
+}
+
 // The sum of the values of a collection.
 func (b ExpressionBound) Sum(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionSum(ctx, b.conn, arg)
+}
+
+// SumCall is the call of [ExpressionSum], for a stream.
+func (b ExpressionBound) SumCall(arg Expression) Call[Expression] {
+	return ExpressionSumCall(b.conn, arg)
 }
 
 // A switch statement, which evaluates from the first matching case on.
@@ -2333,11 +4212,21 @@ func (b ExpressionBound) Switch(ctx context.Context, value Expression, cases [][
 	return ExpressionSwitch(ctx, b.conn, value, cases, bodies)
 }
 
+// SwitchCall is the call of [ExpressionSwitch], for a stream.
+func (b ExpressionBound) SwitchCall(value Expression, cases [][]Expression, bodies []Expression) Call[Expression] {
+	return ExpressionSwitchCall(b.conn, value, cases, bodies)
+}
+
 // The first count values of a collection.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func (b ExpressionBound) Take(ctx context.Context, arg Expression, count Expression) (Expression, error) {
 	return ExpressionTake(ctx, b.conn, arg, count)
+}
+
+// TakeCall is the call of [ExpressionTake], for a stream.
+func (b ExpressionBound) TakeCall(arg Expression, count Expression) Call[Expression] {
+	return ExpressionTakeCall(b.conn, arg, count)
 }
 
 // A throw statement, which raises the named exception.
@@ -2349,6 +4238,11 @@ func (b ExpressionBound) Throw(ctx context.Context, service string, name string,
 	return ExpressionThrow(ctx, b.conn, service, name, message)
 }
 
+// ThrowCall is the call of [ExpressionThrow], for a stream.
+func (b ExpressionBound) ThrowCall(service string, name string, message Expression) Call[Expression] {
+	return ExpressionThrowCall(b.conn, service, name, message)
+}
+
 // A throw statement, which raises the exception with the given ids.
 //
 // Raises the exception as [ExpressionThrow] does. Throws an exception if the service does
@@ -2357,9 +4251,19 @@ func (b ExpressionBound) ThrowById(ctx context.Context, serviceId uint32, except
 	return ExpressionThrowById(ctx, b.conn, serviceId, exceptionId, message)
 }
 
+// ThrowByIdCall is the call of [ExpressionThrowById], for a stream.
+func (b ExpressionBound) ThrowByIdCall(serviceId uint32, exceptionId uint32, message Expression) Call[Expression] {
+	return ExpressionThrowByIdCall(b.conn, serviceId, exceptionId, message)
+}
+
 // A collection as a list.
 func (b ExpressionBound) ToList(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionToList(ctx, b.conn, arg)
+}
+
+// ToListCall is the call of [ExpressionToList], for a stream.
+func (b ExpressionBound) ToListCall(arg Expression) Call[Expression] {
+	return ExpressionToListCall(b.conn, arg)
 }
 
 // A collection as a set.
@@ -2367,6 +4271,11 @@ func (b ExpressionBound) ToList(ctx context.Context, arg Expression) (Expression
 // Throws an exception if a value is null.
 func (b ExpressionBound) ToSet(ctx context.Context, arg Expression) (Expression, error) {
 	return ExpressionToSet(ctx, b.conn, arg)
+}
+
+// ToSetCall is the call of [ExpressionToSet], for a stream.
+func (b ExpressionBound) ToSetCall(arg Expression) Call[Expression] {
+	return ExpressionToSetCall(b.conn, arg)
 }
 
 // A try-catch statement that handles the named exception.
@@ -2377,9 +4286,19 @@ func (b ExpressionBound) TryCatch(ctx context.Context, body Expression, service 
 	return ExpressionTryCatch(ctx, b.conn, body, service, name, message, handler)
 }
 
+// TryCatchCall is the call of [ExpressionTryCatch], for a stream.
+func (b ExpressionBound) TryCatchCall(body Expression, service string, name string, message Expression, handler Expression) Call[Expression] {
+	return ExpressionTryCatchCall(b.conn, body, service, name, message, handler)
+}
+
 // A try-catch statement that handles any exception.
 func (b ExpressionBound) TryCatchAll(ctx context.Context, body Expression, message Expression, handler Expression) (Expression, error) {
 	return ExpressionTryCatchAll(ctx, b.conn, body, message, handler)
+}
+
+// TryCatchAllCall is the call of [ExpressionTryCatchAll], for a stream.
+func (b ExpressionBound) TryCatchAllCall(body Expression, message Expression, handler Expression) Call[Expression] {
+	return ExpressionTryCatchAllCall(b.conn, body, message, handler)
 }
 
 // A try-catch statement that handles the exception with the given ids.
@@ -2390,12 +4309,22 @@ func (b ExpressionBound) TryCatchById(ctx context.Context, body Expression, serv
 	return ExpressionTryCatchById(ctx, b.conn, body, serviceId, exceptionId, message, handler)
 }
 
+// TryCatchByIdCall is the call of [ExpressionTryCatchById], for a stream.
+func (b ExpressionBound) TryCatchByIdCall(body Expression, serviceId uint32, exceptionId uint32, message Expression, handler Expression) Call[Expression] {
+	return ExpressionTryCatchByIdCall(b.conn, body, serviceId, exceptionId, message, handler)
+}
+
 // A try-finally statement.
 //
 // The finalizer is evaluated after the body, whether or not the body raises an exception. A
 // break, continue or return cannot leave the finalizer.
 func (b ExpressionBound) TryFinally(ctx context.Context, body Expression, finalizer Expression) (Expression, error) {
 	return ExpressionTryFinally(ctx, b.conn, body, finalizer)
+}
+
+// TryFinallyCall is the call of [ExpressionTryFinally], for a stream.
+func (b ExpressionBound) TryFinallyCall(body Expression, finalizer Expression) Call[Expression] {
+	return ExpressionTryFinallyCall(b.conn, body, finalizer)
 }
 
 // The values in either of two collections, with duplicates removed.
@@ -2405,9 +4334,19 @@ func (b ExpressionBound) Union(ctx context.Context, arg1 Expression, arg2 Expres
 	return ExpressionUnion(ctx, b.conn, arg1, arg2)
 }
 
+// UnionCall is the call of [ExpressionUnion], for a stream.
+func (b ExpressionBound) UnionCall(arg1 Expression, arg2 Expression) Call[Expression] {
+	return ExpressionUnionCall(b.conn, arg1, arg2)
+}
+
 // A local variable, declared by [ExpressionBlockWithVariables].
 func (b ExpressionBound) Variable(ctx context.Context, name string, type_ Type) (Expression, error) {
 	return ExpressionVariable(ctx, b.conn, name, type_)
+}
+
+// VariableCall is the call of [ExpressionVariable], for a stream.
+func (b ExpressionBound) VariableCall(name string, type_ Type) Call[Expression] {
+	return ExpressionVariableCall(b.conn, name, type_)
 }
 
 // A statement that waits for the given number of ticks.
@@ -2415,6 +4354,11 @@ func (b ExpressionBound) Variable(ctx context.Context, name string, type_ Type) 
 // A paused update does not count. Throws an exception if the number of ticks is negative.
 func (b ExpressionBound) WaitTicks(ctx context.Context, ticks Expression) (Expression, error) {
 	return ExpressionWaitTicks(ctx, b.conn, ticks)
+}
+
+// WaitTicksCall is the call of [ExpressionWaitTicks], for a stream.
+func (b ExpressionBound) WaitTicksCall(ticks Expression) Call[Expression] {
+	return ExpressionWaitTicksCall(b.conn, ticks)
 }
 
 // A statement that waits until a condition holds.
@@ -2425,11 +4369,21 @@ func (b ExpressionBound) WaitUntil(ctx context.Context, condition Expression, ti
 	return ExpressionWaitUntil(ctx, b.conn, condition, timeoutTicks)
 }
 
+// WaitUntilCall is the call of [ExpressionWaitUntil], for a stream.
+func (b ExpressionBound) WaitUntilCall(condition Expression, timeoutTicks Expression) Call[Expression] {
+	return ExpressionWaitUntilCall(b.conn, condition, timeoutTicks)
+}
+
 // The values of a collection for which a predicate function returns true.
 //
 // The result is lazily evaluated. [ExpressionToList] makes it concrete.
 func (b ExpressionBound) Where(ctx context.Context, arg Expression, func_ Expression) (Expression, error) {
 	return ExpressionWhere(ctx, b.conn, arg, func_)
+}
+
+// WhereCall is the call of [ExpressionWhere], for a stream.
+func (b ExpressionBound) WhereCall(arg Expression, func_ Expression) Call[Expression] {
+	return ExpressionWhereCall(b.conn, arg, func_)
 }
 
 // A while loop, which evaluates the body while the condition is true.
@@ -2439,12 +4393,22 @@ func (b ExpressionBound) While(ctx context.Context, condition Expression, body E
 	return ExpressionWhile(ctx, b.conn, condition, body)
 }
 
+// WhileCall is the call of [ExpressionWhile], for a stream.
+func (b ExpressionBound) WhileCall(condition Expression, body Expression) Call[Expression] {
+	return ExpressionWhileCall(b.conn, condition, body)
+}
+
 // The results of a function applied to the values of two collections in pairs.
 //
 // The result is as long as the shorter of the two collections. It is lazily evaluated, and
 // [ExpressionToList] makes it concrete.
 func (b ExpressionBound) Zip(ctx context.Context, arg1 Expression, arg2 Expression, func_ Expression) (Expression, error) {
 	return ExpressionZip(ctx, b.conn, arg1, arg2, func_)
+}
+
+// ZipCall is the call of [ExpressionZip], for a stream.
+func (b ExpressionBound) ZipCall(arg1 Expression, arg2 Expression, func_ Expression) Call[Expression] {
+	return ExpressionZipCall(b.conn, arg1, arg2, func_)
 }
 
 // TypeBound is the Type class bound to a connection, whose methods are its
@@ -2463,9 +4427,19 @@ func (b TypeBound) Bool(ctx context.Context) (Type, error) {
 	return TypeBool(ctx, b.conn)
 }
 
+// BoolCall is the call of [TypeBool], for a stream.
+func (b TypeBound) BoolCall() Call[Type] {
+	return TypeBoolCall(b.conn)
+}
+
 // A byte sequence type.
 func (b TypeBound) Bytes(ctx context.Context) (Type, error) {
 	return TypeBytes(ctx, b.conn)
+}
+
+// BytesCall is the call of [TypeBytes], for a stream.
+func (b TypeBound) BytesCall() Call[Type] {
+	return TypeBytesCall(b.conn)
 }
 
 // The type of a class defined by a service.
@@ -2473,9 +4447,19 @@ func (b TypeBound) ClassType(ctx context.Context, service string, name string) (
 	return TypeClassType(ctx, b.conn, service, name)
 }
 
+// ClassTypeCall is the call of [TypeClassType], for a stream.
+func (b TypeBound) ClassTypeCall(service string, name string) Call[Type] {
+	return TypeClassTypeCall(b.conn, service, name)
+}
+
 // The type of a class defined by a service, named by ids.
 func (b TypeBound) ClassTypeById(ctx context.Context, serviceId uint32, classId uint32) (Type, error) {
 	return TypeClassTypeById(ctx, b.conn, serviceId, classId)
+}
+
+// ClassTypeByIdCall is the call of [TypeClassTypeById], for a stream.
+func (b TypeBound) ClassTypeByIdCall(serviceId uint32, classId uint32) Call[Type] {
+	return TypeClassTypeByIdCall(b.conn, serviceId, classId)
 }
 
 // A dictionary type. Throws an exception if the key type is nullable or not a valid key
@@ -2484,9 +4468,19 @@ func (b TypeBound) DictionaryType(ctx context.Context, keyType Type, valueType T
 	return TypeDictionaryType(ctx, b.conn, keyType, valueType)
 }
 
+// DictionaryTypeCall is the call of [TypeDictionaryType], for a stream.
+func (b TypeBound) DictionaryTypeCall(keyType Type, valueType Type) Call[Type] {
+	return TypeDictionaryTypeCall(b.conn, keyType, valueType)
+}
+
 // A double precision floating point number type.
 func (b TypeBound) Double(ctx context.Context) (Type, error) {
 	return TypeDouble(ctx, b.conn)
+}
+
+// DoubleCall is the call of [TypeDouble], for a stream.
+func (b TypeBound) DoubleCall() Call[Type] {
+	return TypeDoubleCall(b.conn)
 }
 
 // The type of an enumeration defined by a service.
@@ -2494,9 +4488,19 @@ func (b TypeBound) EnumerationType(ctx context.Context, service string, name str
 	return TypeEnumerationType(ctx, b.conn, service, name)
 }
 
+// EnumerationTypeCall is the call of [TypeEnumerationType], for a stream.
+func (b TypeBound) EnumerationTypeCall(service string, name string) Call[Type] {
+	return TypeEnumerationTypeCall(b.conn, service, name)
+}
+
 // The type of an enumeration defined by a service, named by ids.
 func (b TypeBound) EnumerationTypeById(ctx context.Context, serviceId uint32, enumerationId uint32) (Type, error) {
 	return TypeEnumerationTypeById(ctx, b.conn, serviceId, enumerationId)
+}
+
+// EnumerationTypeByIdCall is the call of [TypeEnumerationTypeById], for a stream.
+func (b TypeBound) EnumerationTypeByIdCall(serviceId uint32, enumerationId uint32) Call[Type] {
+	return TypeEnumerationTypeByIdCall(b.conn, serviceId, enumerationId)
 }
 
 // A single precision floating point number type.
@@ -2504,9 +4508,19 @@ func (b TypeBound) Float(ctx context.Context) (Type, error) {
 	return TypeFloat(ctx, b.conn)
 }
 
+// FloatCall is the call of [TypeFloat], for a stream.
+func (b TypeBound) FloatCall() Call[Type] {
+	return TypeFloatCall(b.conn)
+}
+
 // A signed 32-bit integer type.
 func (b TypeBound) Int(ctx context.Context) (Type, error) {
 	return TypeInt(ctx, b.conn)
+}
+
+// IntCall is the call of [TypeInt], for a stream.
+func (b TypeBound) IntCall() Call[Type] {
+	return TypeIntCall(b.conn)
 }
 
 // A list type.
@@ -2514,9 +4528,19 @@ func (b TypeBound) ListType(ctx context.Context, valueType Type) (Type, error) {
 	return TypeListType(ctx, b.conn, valueType)
 }
 
+// ListTypeCall is the call of [TypeListType], for a stream.
+func (b TypeBound) ListTypeCall(valueType Type) Call[Type] {
+	return TypeListTypeCall(b.conn, valueType)
+}
+
 // A signed 64-bit integer type.
 func (b TypeBound) Long(ctx context.Context) (Type, error) {
 	return TypeLong(ctx, b.conn)
+}
+
+// LongCall is the call of [TypeLong], for a stream.
+func (b TypeBound) LongCall() Call[Type] {
+	return TypeLongCall(b.conn)
 }
 
 // A nullable type, holding a value of the given type or null.
@@ -2524,9 +4548,19 @@ func (b TypeBound) NullableType(ctx context.Context, valueType Type) (Type, erro
 	return TypeNullableType(ctx, b.conn, valueType)
 }
 
+// NullableTypeCall is the call of [TypeNullableType], for a stream.
+func (b TypeBound) NullableTypeCall(valueType Type) Call[Type] {
+	return TypeNullableTypeCall(b.conn, valueType)
+}
+
 // A set type. Throws an exception if the element type is nullable.
 func (b TypeBound) SetType(ctx context.Context, valueType Type) (Type, error) {
 	return TypeSetType(ctx, b.conn, valueType)
+}
+
+// SetTypeCall is the call of [TypeSetType], for a stream.
+func (b TypeBound) SetTypeCall(valueType Type) Call[Type] {
+	return TypeSetTypeCall(b.conn, valueType)
 }
 
 // A string type.
@@ -2534,9 +4568,19 @@ func (b TypeBound) String(ctx context.Context) (Type, error) {
 	return TypeString(ctx, b.conn)
 }
 
+// StringCall is the call of [TypeString], for a stream.
+func (b TypeBound) StringCall() Call[Type] {
+	return TypeStringCall(b.conn)
+}
+
 // The type of a structure defined by a service.
 func (b TypeBound) StructType(ctx context.Context, service string, name string) (Type, error) {
 	return TypeStructType(ctx, b.conn, service, name)
+}
+
+// StructTypeCall is the call of [TypeStructType], for a stream.
+func (b TypeBound) StructTypeCall(service string, name string) Call[Type] {
+	return TypeStructTypeCall(b.conn, service, name)
 }
 
 // The type of a structure defined by a service, named by ids.
@@ -2544,9 +4588,19 @@ func (b TypeBound) StructTypeById(ctx context.Context, serviceId uint32, structI
 	return TypeStructTypeById(ctx, b.conn, serviceId, structId)
 }
 
+// StructTypeByIdCall is the call of [TypeStructTypeById], for a stream.
+func (b TypeBound) StructTypeByIdCall(serviceId uint32, structId uint32) Call[Type] {
+	return TypeStructTypeByIdCall(b.conn, serviceId, structId)
+}
+
 // A tuple type. Throws an exception if there are no element types or more than seven.
 func (b TypeBound) TupleType(ctx context.Context, valueTypes []Type) (Type, error) {
 	return TypeTupleType(ctx, b.conn, valueTypes)
+}
+
+// TupleTypeCall is the call of [TypeTupleType], for a stream.
+func (b TypeBound) TupleTypeCall(valueTypes []Type) Call[Type] {
+	return TypeTupleTypeCall(b.conn, valueTypes)
 }
 
 // An unsigned 32-bit integer type.
@@ -2554,9 +4608,19 @@ func (b TypeBound) UInt(ctx context.Context) (Type, error) {
 	return TypeUInt(ctx, b.conn)
 }
 
+// UIntCall is the call of [TypeUInt], for a stream.
+func (b TypeBound) UIntCall() Call[Type] {
+	return TypeUIntCall(b.conn)
+}
+
 // An unsigned 64-bit integer type.
 func (b TypeBound) ULong(ctx context.Context) (Type, error) {
 	return TypeULong(ctx, b.conn)
+}
+
+// ULongCall is the call of [TypeULong], for a stream.
+func (b TypeBound) ULongCall() Call[Type] {
+	return TypeULongCall(b.conn)
 }
 
 // The game scene. See [Service.GameScene].
@@ -3484,14 +5548,6 @@ type OverflowError struct {
 // Unwrap is the server error the exception wraps.
 func (e *OverflowError) Unwrap() error { return e.ServerError }
 
-// A stream was removed by the server, e.g. an event that has finished.
-type StreamRemovedError struct {
-	*ServerError
-}
-
-// Unwrap is the server error the exception wraps.
-func (e *StreamRemovedError) Unwrap() error { return e.ServerError }
-
 // An operation did not complete in the time allotted to it.
 type TimeoutError struct {
 	*ServerError
@@ -3522,7 +5578,6 @@ func init() {
 	RegisterException("KRPC", "ObjectDestroyedException", func(e *ServerError) error { return &ObjectDestroyedError{e} })
 	RegisterException("KRPC", "ObjectNotLoadedException", func(e *ServerError) error { return &ObjectNotLoadedError{e} })
 	RegisterException("KRPC", "OverflowException", func(e *ServerError) error { return &OverflowError{e} })
-	RegisterException("KRPC", "StreamRemovedException", func(e *ServerError) error { return &StreamRemovedError{e} })
 	RegisterException("KRPC", "TimeoutException", func(e *ServerError) error { return &TimeoutError{e} })
 	RegisterException("KRPC", "UnsupportedSceneException", func(e *ServerError) error { return &UnsupportedSceneError{e} })
 }

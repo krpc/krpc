@@ -3689,11 +3689,12 @@
 
 
 
-.. go:type:: StreamRemovedError struct
+.. go:type:: StreamRemovedError
+   :no-index:
 
    A stream was removed by the server, e.g. an event that has finished.
 
-   Wraps :go:type:`krpc.ServerError`, which ``errors.As`` also matches.
+   Raised as :go:type:`krpc.StreamError`.
 
 
 

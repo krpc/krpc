@@ -32,11 +32,21 @@ func (s *Service) Procedure(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "DeprecatedService", "Procedure", krpc.String)
 }
 
+// ProcedureCall is the call of [Service.Procedure], for a stream.
+func (s *Service) ProcedureCall() krpc.Call[string] {
+	return krpc.NewCall(s.conn, "DeprecatedService", "Procedure", krpc.String)
+}
+
 // A procedure returning a structure.
 //
 // Deprecated: Use TestService instead.
 func (s *Service) StructProcedure(ctx context.Context) (ServiceStruct, error) {
 	return krpc.Invoke(ctx, s.conn, "DeprecatedService", "StructProcedure", ServiceStructCodec)
+}
+
+// StructProcedureCall is the call of [Service.StructProcedure], for a stream.
+func (s *Service) StructProcedureCall() krpc.Call[ServiceStruct] {
+	return krpc.NewCall(s.conn, "DeprecatedService", "StructProcedure", ServiceStructCodec)
 }
 
 // A property.
@@ -46,11 +56,23 @@ func (s *Service) Property(ctx context.Context) (string, error) {
 	return krpc.Invoke(ctx, s.conn, "DeprecatedService", "get_Property", krpc.String)
 }
 
+// PropertyCall is the call of [Service.Property], for a stream.
+func (s *Service) PropertyCall() krpc.Call[string] {
+	return krpc.NewCall(s.conn, "DeprecatedService", "get_Property", krpc.String)
+}
+
 // A property.
 //
 // Deprecated: Use TestService instead.
 func (s *Service) SetProperty(ctx context.Context, value string) error {
 	return krpc.InvokeVoid(ctx, s.conn, "DeprecatedService", "set_Property",
+		krpc.Arg(0, krpc.String, value),
+	)
+}
+
+// SetPropertyCall is the call of [Service.SetProperty], for a stream.
+func (s *Service) SetPropertyCall(value string) krpc.Call[struct{}] {
+	return krpc.NewVoidCall(s.conn, "DeprecatedService", "set_Property",
 		krpc.Arg(0, krpc.String, value),
 	)
 }
@@ -78,6 +100,13 @@ func (x ServiceClass) Method(ctx context.Context) (string, error) {
 	)
 }
 
+// MethodCall is the call of [ServiceClass.Method], for a stream.
+func (x ServiceClass) MethodCall() krpc.Call[string] {
+	return krpc.NewCall(x.Connection(), "DeprecatedService", "ServiceClass_Method", krpc.String,
+		krpc.Arg(0, ServiceClassCodec, x),
+	)
+}
+
 // A static method.
 //
 // Deprecated: Use "TestService.TestClass" instead.
@@ -85,11 +114,21 @@ func ReasonedClassStaticMethod(ctx context.Context, conn *krpc.Connection) (stri
 	return krpc.Invoke(ctx, conn, "DeprecatedService", "ReasonedClass_static_StaticMethod", krpc.String)
 }
 
+// ReasonedClassStaticMethodCall is the call of [ReasonedClassStaticMethod], for a stream.
+func ReasonedClassStaticMethodCall(conn *krpc.Connection) krpc.Call[string] {
+	return krpc.NewCall(conn, "DeprecatedService", "ReasonedClass_static_StaticMethod", krpc.String)
+}
+
 // A static method.
 //
 // Deprecated: Use TestService instead.
 func ServiceClassStaticMethod(ctx context.Context, conn *krpc.Connection) (string, error) {
 	return krpc.Invoke(ctx, conn, "DeprecatedService", "ServiceClass_static_StaticMethod", krpc.String)
+}
+
+// ServiceClassStaticMethodCall is the call of [ServiceClassStaticMethod], for a stream.
+func ServiceClassStaticMethodCall(conn *krpc.Connection) krpc.Call[string] {
+	return krpc.NewCall(conn, "DeprecatedService", "ServiceClass_static_StaticMethod", krpc.String)
 }
 
 // ReasonedClassBound is the ReasonedClass class bound to a connection, whose methods are its
@@ -110,6 +149,11 @@ func (b ReasonedClassBound) StaticMethod(ctx context.Context) (string, error) {
 	return ReasonedClassStaticMethod(ctx, b.conn)
 }
 
+// StaticMethodCall is the call of [ReasonedClassStaticMethod], for a stream.
+func (b ReasonedClassBound) StaticMethodCall() krpc.Call[string] {
+	return ReasonedClassStaticMethodCall(b.conn)
+}
+
 // ServiceClassBound is the ServiceClass class bound to a connection, whose methods are its
 // static methods, which call over the connection.
 type ServiceClassBound struct {
@@ -126,6 +170,11 @@ func BindServiceClass(conn *krpc.Connection) ServiceClassBound {
 // Deprecated: Use TestService instead.
 func (b ServiceClassBound) StaticMethod(ctx context.Context) (string, error) {
 	return ServiceClassStaticMethod(ctx, b.conn)
+}
+
+// StaticMethodCall is the call of [ServiceClassStaticMethod], for a stream.
+func (b ServiceClassBound) StaticMethodCall() krpc.Call[string] {
+	return ServiceClassStaticMethodCall(b.conn)
 }
 
 // An enumeration.

@@ -7,3 +7,5 @@
 - Convert an object returned as a base class to its own class with `krpc.As`
 - Return each exception a service lists as a type of its package, such as
   `krpc.InvalidOperationError`
+- Add streams, with `krpc.AddStream` and the `Call` form of each member, and events, each with a
+  channel of its updates

@@ -145,6 +145,8 @@ conformance_test(
         "error-types",
         "defaults",
         "skipped-arguments",
+        "streams",
+        "events",
         "connections",
         "inheritance",
         "concurrency",
@@ -167,6 +169,11 @@ go_test(
     size = "small",
     srcs = glob(["*_test.go"]),
     embed = [":krpc"],
+    # The race detector needs cgo, which rules_go has no MSVC toolchain for
+    race = select({
+        "@platforms//os:windows": "off",
+        "//conditions:default": "on",
+    }),
 )
 
 go_fmt_test(

@@ -48,22 +48,6 @@ func procedureCall(service, procedure string, args []Argument) (*schema.Procedur
 	return call, nil
 }
 
-// Calls a procedure, and returns its result, or the error it raised
-func call(ctx context.Context, conn *Connection, service, procedure string, args []Argument) (*schema.ProcedureResult, error) {
-	call, err := procedureCall(service, procedure, args)
-	if err != nil {
-		return nil, err
-	}
-	result, err := conn.invoke(ctx, call)
-	if err != nil {
-		return nil, err
-	}
-	if result.Error != nil {
-		return nil, serverError(result.Error)
-	}
-	return result, nil
-}
-
 // Procedure is a call that a member of the KRPC service takes, such as
 // KRPC.Expression.Call.
 type Procedure interface {
@@ -88,10 +72,29 @@ var ProcedureCodec = Codec[Procedure]{
 
 // Invoke calls a procedure, and decodes its return value. The generated packages call it.
 func Invoke[T any](ctx context.Context, conn *Connection, service, procedure string, codec Codec[T], args ...Argument) (T, error) {
+	return invoke(ctx, conn, service, procedure, codec, nil, args)
+}
+
+// Calls a procedure, and decodes its return value. addsStream, when not nil, runs on the
+// reading goroutine with the id of the stream the call adds.
+func invoke[T any](ctx context.Context, conn *Connection, service, procedure string, codec Codec[T], addsStream func(id uint64), args []Argument) (T, error) {
 	var zero T
-	result, err := call(ctx, conn, service, procedure, args)
+	call, err := procedureCall(service, procedure, args)
 	if err != nil {
 		return zero, err
+	}
+	result, err := conn.invoke(ctx, call, addsStream)
+	if err != nil {
+		return zero, err
+	}
+	return decodeResult(conn, codec, result)
+}
+
+// The value of a call's result, or the error it carries
+func decodeResult[T any](conn *Connection, codec Codec[T], result *schema.ProcedureResult) (T, error) {
+	var zero T
+	if result.Error != nil {
+		return zero, serverError(result.Error)
 	}
 	if result.IsNull {
 		if len(result.Value) > 0 {
@@ -107,6 +110,6 @@ func Invoke[T any](ctx context.Context, conn *Connection, service, procedure str
 
 // InvokeVoid calls a procedure that returns no value. The generated packages call it.
 func InvokeVoid(ctx context.Context, conn *Connection, service, procedure string, args ...Argument) error {
-	_, err := call(ctx, conn, service, procedure, args)
+	_, err := Invoke(ctx, conn, service, procedure, noneCodec, args...)
 	return err
 }

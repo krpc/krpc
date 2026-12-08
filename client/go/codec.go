@@ -308,6 +308,13 @@ func NullableClass[T comparable](c Codec[T]) Codec[T] {
 	return c
 }
 
+// The codec of the value of a procedure that returns nothing
+var noneCodec = Codec[struct{}]{
+	encode:   func(struct{}) ([]byte, error) { return nil, nil },
+	decode:   func(*Connection, []byte) (struct{}, error) { return struct{}{}, nil },
+	nullable: true,
+}
+
 // The items of a List, Set or Tuple message, each the nested encoding of a value
 func encodeItems[T any](item Codec[T], values func(yield func(T) bool)) ([][]byte, error) {
 	var items [][]byte

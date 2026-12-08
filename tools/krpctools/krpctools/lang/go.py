@@ -318,7 +318,7 @@ class GoLanguage(Language):
                 ", ".join(self.parse_type(t) for t in typ.value_types),
             )
         if isinstance(typ, EventType):
-            raise Unsupported()
+            return "*" + self.runtime("Event")
         raise RuntimeError("Unknown type '%s'" % str(typ))
 
     def _key_type(self, typ):
@@ -327,6 +327,9 @@ class GoLanguage(Language):
         if is_pointer(typ):
             raise Unsupported()
         return self.parse_type(typ)
+
+    def stream_error(self):
+        return self.runtime("StreamError")
 
     def parse_default_value(self, value, typ):
         """A default value as the documentation shows it, in Go syntax"""
