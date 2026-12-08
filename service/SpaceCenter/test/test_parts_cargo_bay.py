@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsCargoBay(TestCase):
@@ -85,6 +86,24 @@ class TestPartsCargoBay(TestCase):
                 message="cargo bay to close",
             )
             self.assertFalse(bay.open)
+
+
+class TestPartsCargoBayEditor(EditorCraft, TestCase):
+    craft = "PartsCargoBay"
+
+    def test_open_and_close(self):
+        state = self.connect().space_center.DeployableState
+        bay = self.parts.with_name("ServiceBay.250.v2")[0].cargo_bay
+        self.assertEqual(state.retracted, bay.state)
+        self.assertFalse(bay.open)
+        bay.open = True
+        self.wait_until(lambda: bay.state == state.deployed, message="the bay to open")
+        self.assertTrue(bay.open)
+        bay.open = False
+        self.wait_until(
+            lambda: bay.state == state.retracted, message="the bay to close"
+        )
+        self.assertFalse(bay.open)
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <remarks>
     /// Includes the fairings of ProceduralFairings.
     /// </remarks>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Fairing : Equatable<Fairing>, IGameObjectState
     {
         readonly Module fairing;
@@ -65,7 +65,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this fairing.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
         /// fairing with its "Fairing Decoupler" option off.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Jettison ()
         {
             if (!Jettisoned) {
@@ -99,7 +99,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the fairing has been jettisoned.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Jettisoned
         {
             get {

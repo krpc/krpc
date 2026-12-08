@@ -13,7 +13,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A docking port. Obtained by calling <see cref="Part.DockingPort"/>
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class DockingPort : Equatable<DockingPort>, IGameObjectState
     {
         ModuleRef portRef;
@@ -76,13 +76,13 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this docking port.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
         /// The current state of the docking port.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public DockingPortState State {
             get {
                 // Get the state of this docking port
@@ -111,7 +111,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The part that this docking port is docked to. Returns <c>null</c> if this
         /// docking port is not docked to anything.
         /// </summary>
-        [KRPCProperty (Nullable = true)]
+        [KRPCProperty (Nullable = true, GameScene = GameScene.Flight)]
         public Part DockedPart {
             get {
                 var dockedPart = GetDockedPart;
@@ -129,7 +129,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// after calling this function, the object(s) returned by previous call(s) to
         /// <see cref="SpaceCenter.ActiveVessel"/> no longer refer to the active vessel.
         /// </remarks>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public Operation<Vessel> Undock ()
         {
             // Error if we're not docked

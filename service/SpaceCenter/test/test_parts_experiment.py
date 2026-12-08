@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsExperiment(TestCase):
@@ -198,6 +199,20 @@ class TestPartsExperimentScanner(TestCase):
     def test_title_raises(self):
         with self.assertRaises(RuntimeError):
             self.scanner.title
+
+
+class TestPartsExperimentEditor(EditorCraft, TestCase):
+    craft = "PartsExperiment"
+
+    def test_design_members(self):
+        pod = self.parts.with_name("mk1pod.v2")[0].experiment
+        goo = self.parts.with_name("GooExperiment")[0].experiment
+        self.assertEqual("crewReport", pod.name)
+        self.assertEqual("Crew Report", pod.title)
+        self.assertTrue(pod.rerunnable)
+        self.assertEqual("mysteryGoo", goo.name)
+        self.assertFalse(goo.rerunnable)
+        self.assert_flight_only(goo, "deployed", "has_data", "available", "biome")
 
 
 if __name__ == "__main__":

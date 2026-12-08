@@ -11,7 +11,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A sensor, such as a thermometer. Obtained by calling <see cref="Part.Sensor"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Sensor : Equatable<Sensor>, IGameObjectState
     {
         ModuleRef sensorRef;
@@ -60,13 +60,13 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this sensor.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
         /// Whether the sensor is active.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Active {
             get { return InternalSensor.sensorActive; }
             set { InternalSensor.sensorActive = value; }
@@ -85,7 +85,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <see cref="Flight.GForce"/> (accelerometers) or
         /// <see cref="Flight.StaticPressure"/> (barometers).
         /// </remarks>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public string Value {
             get {
                 // ModuleEnviroSensor only writes its readout into the readoutInfo

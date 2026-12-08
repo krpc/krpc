@@ -14,7 +14,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <remarks>
     /// Includes the parachutes of RealChute.
     /// </remarks>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Parachute : Equatable<Parachute>, IGameObjectState
     {
         ModuleRef parachuteRef;
@@ -92,14 +92,14 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this parachute.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
         /// Deploys the parachute. This has no effect if the parachute has already
         /// been deployed.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Deploy ()
         {
             var parachute = InternalParachute;
@@ -112,7 +112,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the parachute has been deployed.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Deployed {
             get {
                 var parachute = InternalParachute;
@@ -126,7 +126,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Deploys the parachute. This has no effect if the parachute has already
         /// been armed or deployed.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Arm ()
         {
             if (realChute != null)
@@ -143,7 +143,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the parachute has been armed or deployed.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Armed {
             get {
                 if (realChute != null)
@@ -156,7 +156,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Cuts the parachute.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Cut()
         {
             if (realChute != null) {
@@ -172,7 +172,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The current state of the parachute.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public ParachuteState State {
             get {
                 var parachute = InternalParachute;
@@ -192,7 +192,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The altitude at which the parachute will full deploy, in meters.
         /// Only applicable to stock parachutes.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float DeployAltitude {
             get {
                 CheckStock();
@@ -208,7 +208,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The minimum pressure at which the parachute will semi-deploy, in atmospheres.
         /// Only applicable to stock parachutes.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float DeployMinPressure {
             get {
                 CheckStock ();
@@ -227,7 +227,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Note that KSP reports <see cref="ParachuteSafeState.Unsafe"/> for the first
         /// second after the vessel unpacks, before its thermal data is valid.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public ParachuteSafeState SafeState {
             get {
                 CheckStock ();
