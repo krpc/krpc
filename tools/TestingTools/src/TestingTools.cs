@@ -266,6 +266,38 @@ namespace TestingTools
                 new Tuple<double,double,double> (0, 0, 0), null, serviceVessel);
         }
 
+        static Vessel throttleCopyVessel;
+
+        static void CopyThrottleBack (FlightCtrlState state)
+        {
+            FlightInputHandler.state.mainThrottle = state.mainThrottle;
+        }
+
+        /// <summary>
+        /// Add a fly-by-wire handler to the active vessel that copies each tick's throttle back
+        /// onto the game's throttle, as MechJeb does with its "Module disabling does not kill
+        /// throttle" setting. It runs after kRPC's handler, which the pilot addon adds on the
+        /// first physics tick with the vessel loaded.
+        /// </summary>
+        [KRPCProcedure]
+        public static void AddThrottleCopyBack ()
+        {
+            RemoveThrottleCopyBack ();
+            throttleCopyVessel = FlightGlobals.ActiveVessel;
+            throttleCopyVessel.OnFlyByWire += CopyThrottleBack;
+        }
+
+        /// <summary>
+        /// Remove the handler <see cref="AddThrottleCopyBack" /> added.
+        /// </summary>
+        [KRPCProcedure]
+        public static void RemoveThrottleCopyBack ()
+        {
+            if (throttleCopyVessel != null)
+                throttleCopyVessel.OnFlyByWire -= CopyThrottleBack;
+            throttleCopyVessel = null;
+        }
+
         /// <summary>
         /// Reassign every crew member of the given vessel (default: the active vessel) to the Pilot
         /// profession at full experience level. The save's auto-crew fills the pod with whichever
