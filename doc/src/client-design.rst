@@ -298,9 +298,10 @@ it gets a call as a value, such as to use in an expression. The clients do this 
   ``get_call`` or their equivalents. It takes any property or method, and works out the procedure
   at run time. Lua has only ``get_call``, as it has no streams. Python's, C#'s and JavaScript's take
   a lambda of the call.
-* C++ and C-nano cannot look up a method at run time. Their generated stubs instead have an extra
-  function for each procedure, ending in ``_call``. In C++ it returns a typed ``Call<T>``, whose
-  ``stream()`` adds the stream. C-nano has no streams, so its ``_call`` builds the message alone.
+* C++, C-nano and Go cannot look up a method at run time. Their generated stubs instead have an
+  extra function for each procedure. C++ adds one ending in ``_call``, which returns a typed
+  ``Call<T>`` whose ``stream()`` adds the stream. C-nano has no streams, so its ``_call`` builds
+  the message alone. Go adds one ending in ``Call``, which ``krpc.AddStream`` takes.
 
 For the ``MeanAltitude`` property of a ``Flight`` object:
 
@@ -331,6 +332,9 @@ For the ``MeanAltitude`` property of a ``Flight`` object:
    * - JavaScript
      - ``conn.addStream(() => flight.getMeanAltitude())``
      - ``conn.getCall(() => flight.getMeanAltitude())``
+   * - Go
+     - ``krpc.AddStream(ctx, flight.MeanAltitudeCall())``
+     - ``flight.MeanAltitudeCall()``
 
 A setter is called through its property in each client, except C#, whose expression trees cannot
 assign. C# names the property and the value with ``Connection.GetSetCall (() => control.Pitch,
@@ -338,7 +342,8 @@ assign. C# names the property and the value with ``Connection.GetSetCall (() => 
 
 In Python, C#, Java and JavaScript, the stream runs on the connection the method is called on,
 whichever connection the object came from. In C++, it runs on the object's client, or for a
-static method the client passed to it.
+static method the client passed to it. Go's runs on the call's connection, which works the same
+way.
 
 Call Templates
 --------------
@@ -373,6 +378,8 @@ without a lookup at run time generates a function per member, as for the procedu
      - ``conn:get_call_template(Engine.get_has_fuel)``
    * - JavaScript
      - ``conn.getCallTemplate(Engine.prototype.getHasFuel)``
+   * - Go
+     - ``spacecenter.EngineHasFuelCallTemplate()``
 
 A setter takes the same form in each client, except C#, whose design page gives the reason. A
 template is a separate function from the procedure call. A static method has no object to leave
@@ -545,8 +552,9 @@ Each client signals the use of a deprecated member with the language's own mecha
 
 A stream, and the call a server side function makes, use a procedure too. Python, Lua and
 JavaScript warn when the client builds the call or its call template. In C++ and C-nano, the
-``_call`` and ``_call_template`` functions carry the attribute. In C#, the lambda that
-names the procedure warns.
+``_call`` and ``_call_template`` functions carry the attribute, and in Go the ``Call`` and
+``Template`` functions carry the ``Deprecated:`` paragraph. In C#, the lambda that names the
+procedure warns.
 
 A member of a deprecated service, class, enumeration or structure is deprecated. A member with no
 reason of its own takes the reason of its nearest deprecated container. A member a deprecated class
@@ -581,9 +589,6 @@ JavaScript also runs on one thread, but the socket's ``message`` event reads eac
 several calls can wait at once and stream updates arrive between calls. The :doc:`JavaScript page
 <client-design/js>` covers it.
 
-Go reads each message on a goroutine of its own, so calls from several goroutines wait at once and
-stream updates arrive between calls. The :doc:`Go page <client-design/go>` covers it.
-
 Threaded Clients
 ----------------
 
@@ -598,6 +603,9 @@ request to it. The server sends three kinds of message back on the same socket:
 A program can also add **callbacks**, which are functions that run on each new value of a stream.
 Each connection therefore runs two background threads, the **reader thread** and the **dispatcher
 thread**.
+
+Go has the reader as a goroutine, which matches responses to calls by id while several goroutines
+wait. It has no callbacks, so it has no dispatcher. The :doc:`Go page <client-design/go>` covers it.
 
 Layers
 ^^^^^^

@@ -47,6 +47,12 @@ an altitude of 10 km:
       .. literalinclude:: /scripts/index/Launch.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/index/Launch.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
    .. group-tab:: HTTP
 
       .. literalinclude:: /scripts/index/LaunchHTTP.py

@@ -321,6 +321,14 @@ build the whole function with it:
          :start-after: [docs]
          :end-before: [/docs]
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/control-loops/CompiledStep.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 Each iteration is one call, and runs in whichever tick the call lands on. The game can run ticks
 between the iterations, so a loop that has to act on every tick still uses
 :meth:`KRPC.next_tick`. A stream of the function runs it on every tick instead, with no call at

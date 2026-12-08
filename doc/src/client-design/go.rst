@@ -190,6 +190,33 @@ The ``Call`` form of a member ``Foo`` is ``Foo_Call`` where its scope has a memb
 ``KRPC.StreamRemovedException`` is raised as the client's ``*krpc.StreamError``, so the stubs
 generate no type for it.
 
+Server Side Functions
+---------------------
+
+``krpc.Run[T]``, ``krpc.AddFunctionStream[T]``, ``krpc.AddEvent`` and ``krpc.Compile`` are package
+functions, as Go has no generic methods. The type parameter ``T`` is the Go type of the function's
+value, as the type of a stream comes from its ``Call``.
+
+* **The codec comes from** ``T`` **by reflection.** Each service package registers the codecs of its
+  classes, enumerations and structures with the runtime as it initializes, keyed by Go type.
+* **The server's types check** ``T``. The client fetches the function's value and parameter types
+  once per function, and caches them on the connection. A ``T`` that does not describe the value
+  is a ``*krpc.UsageError``. A nullable item must be a pointer, and the whole value may be one.
+  A whole nullable value of a ``T`` that is not a pointer fails as a null arrives. An argument of
+  a class type can be an object of a derived class. An object is never a pointer, as its zero value is the null object. A tuple is an array or a
+  ``TupleN``, as the stubs pick one by the item types and a program may write either.
+* **The arguments of a run are** ``...any``. Each is encoded at its parameter's type, with a
+  Go number of a built-in type converted to the parameter's number type when the value fits.
+* **A call template is a package function**, ``<Class><Member>CallTemplate()`` or
+  ``<Member>CallTemplate()`` for a service member, as a method needs an object. A name taken by
+  another name of the package, or by another template, takes ``_CallTemplate``.
+* **A call is opaque.** ``Call`` and ``CallTemplate`` have no accessors, and ``Procedure`` has an
+  unexported method, so only the client's two types implement it. ``Expression.Call`` and
+  ``CallWithArguments`` take a ``Procedure``.
+
+A null for a class type the server reports as not nullable reaches the program as a null object,
+as a Go class value can hold one. ``conformance/unsupported.txt`` lists the tests of the error.
+
 Errors
 ------
 

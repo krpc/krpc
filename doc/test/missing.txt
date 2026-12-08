@@ -16,13 +16,5 @@ lua user-guide/server-side-functions/NotLoadedEvent  # Lua has no events, so its
 lua user-guide/server-side-functions/TargetEvent  # Lua has no events, so its tab polls in TargetCheck.lua
 cnano user-guide/streams-and-events/*  # C-nano has no streams or events
 lua user-guide/streams-and-events/*  # Lua has no streams or events
-go user-guide/server-side-functions/*  # The Go client has no server side functions yet
-go index/Launch  # As go user-guide/server-side-functions/*
-go tutorials/launch-into-orbit/LaunchIntoOrbit  # As go user-guide/server-side-functions/*
-go tutorials/mechjeb/LaunchToMinmus  # As go user-guide/server-side-functions/*
-go tutorials/parts/CombinedIspFunction  # As go user-guide/server-side-functions/*
-go tutorials/parts/DeployParachutesFunction  # As go user-guide/server-side-functions/*
-go tutorials/suborbital-flight/SubOrbitalFlight  # As go user-guide/server-side-functions/*
-go user-guide/boats-and-submarines/PressureLimitsFunction  # As go user-guide/server-side-functions/*
-go user-guide/control-loops/CompiledStep  # As go user-guide/server-side-functions/*
-go user-guide/streams-and-events/Event  # As go user-guide/server-side-functions/*
+go user-guide/server-side-functions/FunctionStream  # The tab includes the Go guide's FunctionStream.go
+go user-guide/server-side-functions/compiled/*  # As cnano user-guide/server-side-functions/compiled/*

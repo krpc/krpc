@@ -460,6 +460,14 @@ with a single call:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/boats-and-submarines/PressureLimitsFunction.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 :meth:`CelestialBody.pressure_at` takes a negative altitude for a point under the sea, to
 plan how deep a dive can go.
 

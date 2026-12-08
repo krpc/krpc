@@ -179,6 +179,14 @@ for a moment only, which a loop of calls can miss. This example waits for the ve
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/streams-and-events/Event.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 An event fires when its condition becomes true. It fires again each time the condition becomes
 true after being false, so a condition that stays true fires once. On the server, an event is a
 stream with a boolean value, and it is updated and removed in the same way.

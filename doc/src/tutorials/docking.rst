@@ -25,7 +25,8 @@ whole program in your chosen language:
 :download:`C</scripts/tutorials/docking/Docking.c>`,
 :download:`Java</scripts/tutorials/docking/Docking.java>`,
 :download:`Lua</scripts/tutorials/docking/Docking.lua>`,
-:download:`JavaScript</scripts/tutorials/docking/Docking.js>`
+:download:`JavaScript</scripts/tutorials/docking/Docking.js>`,
+:download:`Go</scripts/tutorials/docking/Docking.go>`
 
 Finding the Ports
 -----------------

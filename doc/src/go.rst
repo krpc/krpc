@@ -366,6 +366,70 @@ A firing you have not waited for makes the next wait return at once, and several
 firings make one. :meth:`Event.Updates` is a channel that receives an ``Update[struct{}]`` when the
 event fires, and :meth:`Event.Close` removes the event.
 
+Server Side Functions
+---------------------
+
+A server side function runs inside the game. You build it in your program with the expression API,
+and the client sends it to the server. The following reads the vessel's altitude and speed together:
+
+.. literalinclude:: /scripts/go/RunFunction.go
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+The methods of ``krpc.BindExpression(conn)`` build the function from the calls. Each member
+also has a ``CallTemplate`` function, such as ``spacecenter.FlightMeanAltitudeCallTemplate()``.
+It returns a :type:`CallTemplate`, which names the procedure with no object or arguments, for
+``CallWithArguments`` to supply each argument, as in :std:ref:`server-side-functions-collections`. :std:ref:`The Expression
+API <server-side-functions-api>` in the server side functions guide describes these methods, and
+shows how to build larger functions.
+
+Running a Function
+^^^^^^^^^^^^^^^^^^
+
+:func:`Run` runs a function once, and returns its value. The server runs the function in one game
+update, so every value it reads comes from the same moment in the game. A function that
+:ref:`waits <server-side-functions-waits>` spans several updates. In the example, the altitude and
+the speed are consistent with each other, which two separate calls cannot guarantee.
+
+The type parameter is the Go type of the function's value, and ``struct{}`` for a function with no
+value. The client checks it against the type the server reports, and returns a
+:type:`UsageError` for a mismatch. A function with parameters takes its arguments after the
+function, as in ``krpc.Run[int32](ctx, f, 6, 2)``. A Go number argument converts to the number
+type of its parameter when the value fits. A number in a collection or behind a pointer has the
+parameter's exact Go type.
+
+Streaming a Function
+^^^^^^^^^^^^^^^^^^^^
+
+:func:`AddFunctionStream` streams the value of a function. The server evaluates the function once
+per game update. A function that :ref:`waits <server-side-functions-waits>` spans several updates,
+and the stream keeps its last value during a run. The following streams the vessel's altitude in
+kilometers:
+
+.. literalinclude:: /scripts/go/FunctionStream.go
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+A function stream ends on an error its function raises, as an ordinary stream does. It also ends
+when the game loads or a vessel unloads, as the server cannot pause a function partway through.
+
+Function Events
+^^^^^^^^^^^^^^^
+
+:func:`AddEvent` adds an event that fires each time a function's value becomes true. The server
+checks the function every physics tick, so the event catches a condition that holds for only a
+moment. The following waits until the vessel's altitude exceeds 1000 meters:
+
+.. literalinclude:: /scripts/go/CustomEvent.go
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+:func:`Compile` compiles a function ahead of its first run, which is otherwise slower than the runs
+after it.
+
 Concurrency
 -----------
 
@@ -512,7 +576,13 @@ Client API Reference
 
 .. go:type:: CallTemplate struct
 
-      The message of the call, as the server's ``KRPC.AddStream`` takes it.
+   The call template of a procedure, with no object or arguments. The ``CallTemplate`` form of a
+   member returns one, such as ``spacecenter.FlightMeanAltitudeCallTemplate()``. It is a
+   :type:`Procedure`.
+
+.. go:type:: Procedure interface
+
+   A call that the server side functions take: a :type:`Call` or a :type:`CallTemplate`.
 
 .. go:func:: AddStream[T any](ctx context.Context, call Call[T]) (*Stream[T], error)
 
@@ -578,6 +648,23 @@ Client API Reference
    .. go:method:: Close() error
 
       Removes the event. Close of an event that has ended returns nil at once.
+
+.. go:func:: Run[T any](ctx context.Context, function Expression, args ...any) (T, error)
+
+   Runs a server side function in one game update, and returns its value. A function that waits
+   spans several updates. ``T`` is ``struct{}`` for a function with no value.
+
+.. go:func:: AddFunctionStream[T any](ctx context.Context, function Expression) (*Stream[T], error)
+
+   Adds a stream of the value of a server side function with no parameters.
+
+.. go:func:: AddEvent(ctx context.Context, function Expression) (*Event, error)
+
+   Adds an event that fires each time the bool value of a server side function becomes true.
+
+.. go:func:: Compile(ctx context.Context, function Expression) error
+
+   Compiles a server side function.
 
 .. go:type:: RemoteError interface
 

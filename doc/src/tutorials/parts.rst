@@ -116,6 +116,14 @@ lambda holds no loop, so C# and the other clients build the loop with the
          :start-after: [docs]
          :end-before: [/docs]
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/parts/DeployParachutesFunction.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 'Control From Here' for Docking Ports
 -------------------------------------
 
@@ -280,6 +288,14 @@ function, and the other clients build it with the
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/parts/CombinedIspFunction.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
 
 .. seealso:: The combined specific impulse of each stage is also available
    directly from the staging API, as :attr:`Stage.specific_impulse` on the
