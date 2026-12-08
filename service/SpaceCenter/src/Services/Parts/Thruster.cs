@@ -17,7 +17,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// For example, the S3 KS-25x4 "Mammoth" has four rocket nozzels, and so consists of
     /// four thrusters.
     /// </remarks>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Thruster : Equatable<Thruster>, IGameObjectState
     {
         readonly Part part;
@@ -105,7 +105,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The thrust being produced by the thruster, in Newtons.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float Thrust {
             get {
                 var engine = InternalEngine;
@@ -240,7 +240,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The current gimbal angle in the pitch, roll and yaw axes, in degrees.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public Tuple3 GimbalAngle {
             get {
                 CheckGimballed ();

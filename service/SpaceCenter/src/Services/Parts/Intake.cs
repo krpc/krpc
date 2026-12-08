@@ -9,7 +9,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// An air intake. Obtained by calling <see cref="Part.Intake"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Intake : Equatable<Intake>, IGameObjectState
     {
         ModuleRef intakeRef;
@@ -58,7 +58,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this intake.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
@@ -78,7 +78,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Speed of the flow into the intake, in <unit>m/s</unit>.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float Speed {
             get { return Open ? (float)InternalIntake.intakeSpeed : 0f; }
         }
@@ -86,7 +86,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The rate of flow into the intake, in units of resource per second.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float Flow {
             get { return Open ? InternalIntake.airFlow : 0f; }
         }
@@ -94,7 +94,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The area of the intake's opening, in <unit>m^2</unit>.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float Area {
             get { return (float)InternalIntake.area; }
         }

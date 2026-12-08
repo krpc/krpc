@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsIntake(TestCase):
@@ -36,6 +37,17 @@ class TestPartsIntake(TestCase):
         for intake in self.intakes:
             self.assertTrue(intake.open)
         self.assertTrue(self.control.intakes)
+
+
+class TestPartsIntakeEditor(EditorCraft, TestCase):
+    craft = "PartsIntake"
+
+    def test_open_and_close(self):
+        intake = self.parts.with_name("airScoop")[0].intake
+        self.assertAlmostEqual(0.0031, intake.area)
+        self.assertTrue(intake.open)
+        self.check_toggle(intake, "open")
+        self.assert_flight_only(intake, "speed", "flow")
 
 
 if __name__ == "__main__":

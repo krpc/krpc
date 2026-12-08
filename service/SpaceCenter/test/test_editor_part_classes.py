@@ -36,7 +36,6 @@ NOT_PART_CLASSES = ("CrewMember", "Force", "Resource")
 UNREACHED = {
     "Propellant": "Engine.Propellants needs flight",
     "ResourceDrain": "no test craft carries a drain valve",
-    "Thruster": "Engine.Thrusters and RCS.Thrusters need flight",
 }
 
 # The number of objects of a class swept on each craft
