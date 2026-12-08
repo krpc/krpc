@@ -53,8 +53,7 @@ namespace KRPC.SpaceCenter.ExternalAPI
 
         /// <summary>
         /// The engine's ullage set, which tracks how settled its propellant is and whether its
-        /// tanks supply the feed pressure it needs. Null until the engine has started, so
-        /// outside of flight.
+        /// tanks supply the feed pressure it needs. Null until the engine module has started.
         /// </summary>
         public static object UllageSet (PartModule engine)
         {

@@ -120,9 +120,8 @@ namespace KRPC.SpaceCenter.Services.Parts
         }
 
         /// <summary>
-        /// The engine's ullage set. RealFuels creates it when the engine starts, so it is
-        /// present throughout flight but not in the editor. It is read on each access rather
-        /// than cached, as the engine may not have started when the adapter was created.
+        /// The engine's ullage set. It is read on each access, as RealFuels builds it when the
+        /// engine module starts, which can be after the adapter was created.
         /// </summary>
         object UllageSet {
             get { return ExternalAPI.RealFuels.UllageSet (module); }
