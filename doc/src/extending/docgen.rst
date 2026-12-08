@@ -52,10 +52,10 @@ service's assembly (see :ref:`service-api-clientgen`). Then it writes a page for
        --page launch-control.tmpl python/launch-control.rst
 
 Run ``krpc-docgen`` once for each language: ``cnano``, ``cpp``, ``csharp``, ``go``, ``http``,
-``java``, ``js``, ``lua`` or ``python``. ``http`` documents the path of each procedure on the
-:doc:`HTTP server </http>`. Pass the definitions of every service the documentation links to or
-takes a base class from, as well as the service's own. ``--documented`` writes the full name of
-each member the pages document, to check that none is left out.
+``java``, ``js``, ``lua``, ``python`` or ``rust``. ``http`` documents the path of each procedure
+on the :doc:`HTTP server </http>`. Pass the definitions of every service the documentation links
+to or takes a base class from, as well as the service's own. ``--documented`` writes the full name
+of each member the pages document, to check that none is left out.
 
 The text of the pages is the service's :doc:`documentation </extending/documentation>`.
 ``krpc-servicedefs`` reads it from the XML documentation file beside the assembly. Build the

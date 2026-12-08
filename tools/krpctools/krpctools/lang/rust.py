@@ -89,6 +89,11 @@ def _fields_have(trait, typ, visiting):
 
 
 class RustLanguage(Language):
+    value_map = {"null": "None"}
+
+    # The name of the first parameter of a static method, the connection
+    parameter_reserved = frozenset(["connection"])
+
     keywords = {
         "as",
         "async",
@@ -190,6 +195,11 @@ class RustLanguage(Language):
     def parse_name(self, name):
         """A member, field or parameter name, in snake case"""
         return super().parse_name(snake_case(name))
+
+    def defaulted_parameter_type(self, typ):
+        """The Rust type of a parameter with a default: an Option, whose None leaves the
+        argument out so that the server passes its default"""
+        return "::std::option::Option<%s>" % self.parameter_type(typ)
 
     def member_name(self, name, setter=False):
         """The name of the function of a member, which for the setter of a property is named
@@ -488,8 +498,10 @@ class RustLanguage(Language):
             path = self._parse_type(typ)
             if not names:
                 return "%s::empty()" % path
-            constant = flag_constant if isinstance(value, enum.Flag) else type_name
-            return " | ".join("%s::%s" % (path, constant(name)) for name in names)
+            flags = isinstance(value, enum.Flag)
+            return " | ".join(
+                "%s::%s" % (path, enum_value_name(name, flags)) for name in names
+            )
         if isinstance(typ, TupleType):
             items = ", ".join(
                 self.parse_default_value(x, typ.value_types[i])

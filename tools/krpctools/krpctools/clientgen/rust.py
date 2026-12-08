@@ -12,6 +12,7 @@ from ..lang.rust import (
     RustLanguage,
     Unsupported,
     crate_path,
+    enum_value_name,
     exception_type_name,
     flag_constant,
     type_name,
@@ -83,7 +84,11 @@ class RustGenerator(Generator[RustLanguage]):
             member = self.language.member_name(target.member, not target.getter)
             return "`%s%s::%s`" % (prefix, owner, member)
         if target.kind == crefs.ENUMERATION_VALUE:
-            return "`%s%s::%s`" % (prefix, typ, type_name(target.member))
+            enums = self._definitions.services[target.service]["enumerations"]
+            value = enum_value_name(
+                target.member, enums[target.type].get("flags", False)
+            )
+            return "`%s%s::%s`" % (prefix, typ, value)
         return "`%s%s::%s`" % (prefix, typ, name(target.member))
 
     def _doc(self, info, extra="", indent=""):
@@ -332,8 +337,6 @@ class RustGenerator(Generator[RustLanguage]):
 
         parameters = self.generate_context_parameters(name, procedure)
         first = 1 if kind == "method" else 0
-        # The names the generated function declares beside its parameters
-        reserved = {"client"} if kind == "static" else set()
         params = []
         args = []
         if kind == "method":
@@ -348,14 +351,12 @@ class RustGenerator(Generator[RustLanguage]):
         for i, parameter in enumerate(parameters[first:], first):
             typ = parameter["type"]
             local = parameter["name"]
-            if local in reserved:
-                local += "_"
             default = "default_value" in parameter
-            param_type = self.language.parameter_type(typ)
             if default:
-                # None leaves the argument out, so that the server passes its default
-                param_type = "::std::option::Option<%s>" % param_type
+                param_type = self.language.defaulted_parameter_type(typ)
                 defaults.append((local, parameter["default_value"]))
+            else:
+                param_type = self.language.parameter_type(typ)
             params.append({"name": local, "type": param_type})
             args.append(self.language.argument(i, local, typ, default))
 
@@ -428,7 +429,7 @@ class RustDocParser(FlatDocParser):
         return _escape(text)
 
     def parse_paramref(self, node):
-        return "`%s`" % self.language.parse_name(node.attrib["name"])
+        return "`%s`" % self.language.parse_parameter_name(node.attrib["name"])
 
     @staticmethod
     def parse_a(node):
