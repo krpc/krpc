@@ -168,6 +168,11 @@ pub fn clear() {
     drop(handles);
 }
 
+/// Replies with the handle of a stream
+pub fn reply_stream(reply: &mut testee::Reply, stream: Arc<dyn StreamHandle>) {
+    reply.result = Some(reply::Result::Stream(add_handle(Handle::Stream(stream))));
+}
+
 /// The kind of an event a call returns, which it passes as a handle
 pub struct EventKind;
 
@@ -197,33 +202,15 @@ impl Conv for EventKind {
 }
 
 async fn add_stream(client: &Connection, c: &testee::Invoke) -> R<Arc<dyn StreamHandle>> {
-    if c.through.is_some() {
-        return Err(unsupported("Rust calls a static method through its class"));
-    }
-    match c.service.as_str() {
-        "KRPC" => {
-            crate::krpc_dispatch::add_stream_krpc(client, &c.procedure, &c.arguments, c.bound).await
-        }
-        "TestService" | "TestServiceExtensions" => {
-            crate::test_service_dispatch::add_stream_test_service(
-                client,
-                &c.procedure,
-                &c.arguments,
-                c.bound,
-            )
-            .await
-        }
-        "ConformanceService" => {
-            crate::conformance_service_dispatch::add_stream_conformance_service(
-                client,
-                &c.procedure,
-                &c.arguments,
-                c.bound,
-            )
-            .await
-        }
-        x => Err(unsupported(format!("the testee cannot stream service {x}"))),
-    }
+    crate::check_not_through(c)?;
+    let service = c.service.as_str();
+    dispatch!(
+        service,
+        |d| d::add_stream(client, &c.procedure, &c.arguments, c.bound).await,
+        Err(unsupported(format!(
+            "the testee cannot stream service {service}"
+        )))
+    )
 }
 
 /// The timeout of a wait, in seconds, where none is no limit
@@ -304,7 +291,7 @@ pub async fn command(
         }
         C::EventStream(c) => event_at(c.event).map(|x| {
             let stream = stream_of(x.stream(), Bool::result);
-            reply.result = Some(reply::Result::Stream(add_handle(Handle::Stream(stream))));
+            reply_stream(reply, stream);
             None
         }),
         C::ScopeEvent(c) => {
@@ -378,6 +365,6 @@ async fn add(
         result?;
         return Ok(Some(result_none()));
     }
-    reply.result = Some(reply::Result::Stream(add_handle(Handle::Stream(stream))));
+    reply_stream(reply, stream);
     Ok(None)
 }

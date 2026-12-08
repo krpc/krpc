@@ -1182,7 +1182,6 @@ class RustDispatchGenerator(StubDispatchGenerator):
 
     def generate_context(self):
         context = super().generate_context()
-        context["function"] = snake_case(self._service)
         context["module"] = rust_crate_path(self._service)
         context["exceptions"] = [
             rust_exception_type_name(x) for x in context["exceptions"]
@@ -1314,8 +1313,13 @@ class RustDispatchGenerator(StubDispatchGenerator):
             "count": len(parameters),
             "result": result,
             "invoke": form(stub["name"]),
-            # The call, which async code awaits, or whose event it adds
-            "call": form(stub["call_name"]) + (".event_async()" if event else ""),
-            # The call of the member, which adds a stream
-            "stream_call": None if event else form(stub["call_name"]),
+            "call": form(stub["call_name"]),
+            # The future async code awaits for the result: the call, or the adding of its event
+            "awaited": form(stub["call_name"]) + (".event_async()" if event else ""),
+            # Whether the call adds a stream
+            "streamed": is_streamed(return_type),
+            "template": None
+            if stub["template"] is None
+            else "%s::%s::%s()"
+            % (module, rust_type_name(stub["owner"] or service), stub["template"]),
         }

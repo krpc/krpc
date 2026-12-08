@@ -264,6 +264,8 @@ rust_test(
             "inheritance",
             "concurrency",
             "bound-classes",
+            "functions",
+            "function-types",
             "ordering",
         ],
         protocols = [

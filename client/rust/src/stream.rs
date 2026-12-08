@@ -439,9 +439,18 @@ impl<T: Send + Sync + 'static> Call<T> {
             "AddStream",
             [Some(codec::arg(0, &call, codec::enc_message))],
         )?;
-        let handle = add(&client, request, false, check(decode)).await?;
-        Ok(Stream::from_handle(Arc::new(handle), decode))
+        add_stream(&client, request, decode).await
     }
+}
+
+/// Adds a stream with a call of the procedure that adds it, `AddStream` or another
+pub(crate) async fn add_stream<T: Send + Sync + 'static>(
+    client: &Connection,
+    request: schema::ProcedureCall,
+    decode: Decoder<T>,
+) -> Result<Stream<T>> {
+    let handle = add(client, request, false, check(decode)).await?;
+    Ok(Stream::from_handle(Arc::new(handle), decode))
 }
 
 impl<T: 'static> Stream<T> {

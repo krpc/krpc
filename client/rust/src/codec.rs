@@ -440,6 +440,7 @@ macro_rules! tuple_codec {
     };
 }
 
+tuple_codec!(enc_tuple1, dec_tuple1, 1, (A, ea, da, 0));
 tuple_codec!(enc_tuple2, dec_tuple2, 2, (A, ea, da, 0), (B, eb, db, 1));
 tuple_codec!(
     enc_tuple3,
@@ -556,6 +557,11 @@ pub fn result_nullable<T>(
 /// The result of a procedure that returns nothing
 pub fn result_void(_: Option<&Connection>, _: Option<&[u8]>) -> Result<()> {
     Ok(())
+}
+
+/// Encodes a call as the message a procedure takes
+pub fn enc_procedure<P: crate::Procedure + ?Sized>(out: &mut Vec<u8>, call: &P) -> Result<()> {
+    enc_message(out, &call.__procedure_call()?)
 }
 
 #[cfg(test)]

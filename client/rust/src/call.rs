@@ -1,4 +1,5 @@
 use std::future::{Future, IntoFuture};
+use std::marker::PhantomData;
 use std::pin::Pin;
 use std::task::{Context, Poll};
 
@@ -13,7 +14,7 @@ pub(crate) type Decoder<T> = fn(Option<&Connection>, Option<&[u8]>) -> Result<T>
 /// service's stubs returns one, such as `flight.mean_altitude_call()`.
 ///
 /// Await a call to make it from async code, or call [`Call::wait`] to block on it. A call also
-/// adds a stream.
+/// adds a stream, or gives its message to build a server side function.
 #[must_use = "a call does nothing until it is awaited or waited for"]
 pub struct Call<T> {
     client: Option<Connection>,
@@ -40,7 +41,7 @@ impl<T> std::fmt::Debug for Call<T> {
 }
 
 impl<T> Call<T> {
-    pub(crate) fn new(
+    fn new(
         client: Option<&Connection>,
         service: &str,
         procedure: &str,
@@ -58,7 +59,7 @@ impl<T> Call<T> {
         }
     }
 
-    pub(crate) fn arg(mut self, argument: Result<schema::Argument>) -> Self {
+    fn arg(mut self, argument: Result<schema::Argument>) -> Self {
         match argument {
             Ok(argument) => self.call.arguments.push(argument),
             Err(e) => {
@@ -233,5 +234,87 @@ impl EventCall {
     pub async fn event_async(self) -> Result<crate::Event> {
         let (client, call, _) = self.0.parts()?;
         crate::stream::add_event(&client, call).await
+    }
+}
+
+/// The call of a procedure with no object and no arguments, which
+/// [`Expression::call_with_arguments`](crate::krpc::Expression::call_with_arguments) takes. The
+/// `_call_template` form of each member returns it.
+pub struct CallTemplate<T> {
+    call: schema::ProcedureCall,
+    value: PhantomData<fn() -> T>,
+}
+
+impl<T> Clone for CallTemplate<T> {
+    fn clone(&self) -> Self {
+        Self {
+            call: self.call.clone(),
+            value: PhantomData,
+        }
+    }
+}
+
+impl<T> std::fmt::Debug for CallTemplate<T> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "CallTemplate({}.{})",
+            self.call.service, self.call.procedure
+        )
+    }
+}
+
+/// The call template of a procedure
+#[doc(hidden)]
+pub fn template<T>(service: &str, procedure: &str) -> CallTemplate<T> {
+    call_template(schema::ProcedureCall {
+        service: service.into(),
+        procedure: procedure.into(),
+        ..Default::default()
+    })
+}
+
+mod sealed {
+    pub trait Sealed {}
+}
+
+/// A call of a procedure, which a member that takes a call, such as
+/// [`Expression::call`](crate::krpc::Expression::call), takes: a [`Call`], an [`EventCall`] or a
+/// [`CallTemplate`].
+pub trait Procedure: sealed::Sealed {
+    #[doc(hidden)]
+    fn __procedure_call(&self) -> Result<schema::ProcedureCall>;
+}
+
+impl<T> sealed::Sealed for Call<T> {}
+
+impl<T> Procedure for Call<T> {
+    fn __procedure_call(&self) -> Result<schema::ProcedureCall> {
+        self.procedure_call()
+    }
+}
+
+impl sealed::Sealed for EventCall {}
+
+impl Procedure for EventCall {
+    fn __procedure_call(&self) -> Result<schema::ProcedureCall> {
+        self.0.procedure_call()
+    }
+}
+
+impl<T> sealed::Sealed for CallTemplate<T> {}
+
+impl<T> Procedure for CallTemplate<T> {
+    fn __procedure_call(&self) -> Result<schema::ProcedureCall> {
+        Ok(self.call.clone())
+    }
+}
+
+/// The call template of a call's message
+#[doc(hidden)]
+pub fn call_template<T>(call: schema::ProcedureCall) -> CallTemplate<T> {
+    CallTemplate {
+        call,
+        value: PhantomData,
     }
 }

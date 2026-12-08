@@ -25,10 +25,17 @@ impl DeprecatedService {
         self.procedure_call().wait()
     }
 
-    /// The call of [`Self::procedure`], which async code awaits.
+    /// The call of [`Self::procedure`], which async code awaits, or a server side function takes.
     #[deprecated(note = "Use TestService instead.")]
     pub fn procedure_call(&self) -> krpc::Call<::std::string::String> {
         krpc::__private::call(::std::option::Option::Some(&self.connection), "DeprecatedService", "Procedure", |c, d| krpc::__private::codec::result(c, d, krpc::__private::codec::dec_string), [])
+    }
+
+    /// The call template of [`Self::procedure`], which names the procedure and carries no
+    /// arguments, for `Expression::call_with_arguments`.
+    #[deprecated(note = "Use TestService instead.")]
+    pub fn procedure_call_template() -> krpc::CallTemplate<::std::string::String> {
+        krpc::__private::template("DeprecatedService", "Procedure")
     }
 
     /// A procedure returning a structure.
@@ -37,10 +44,17 @@ impl DeprecatedService {
         self.struct_procedure_call().wait()
     }
 
-    /// The call of [`Self::struct_procedure`], which async code awaits.
+    /// The call of [`Self::struct_procedure`], which async code awaits, or a server side function takes.
     #[deprecated(note = "Use TestService instead.")]
     pub fn struct_procedure_call(&self) -> krpc::Call<ServiceStruct> {
         krpc::__private::call(::std::option::Option::Some(&self.connection), "DeprecatedService", "StructProcedure", |c, d| krpc::__private::codec::result(c, d, ServiceStruct::__decode), [])
+    }
+
+    /// The call template of [`Self::struct_procedure`], which names the procedure and carries no
+    /// arguments, for `Expression::call_with_arguments`.
+    #[deprecated(note = "Use TestService instead.")]
+    pub fn struct_procedure_call_template() -> krpc::CallTemplate<ServiceStruct> {
+        krpc::__private::template("DeprecatedService", "StructProcedure")
     }
 
     /// A property.
@@ -49,10 +63,17 @@ impl DeprecatedService {
         self.property_call().wait()
     }
 
-    /// The call of [`Self::property`], which async code awaits.
+    /// The call of [`Self::property`], which async code awaits, or a server side function takes.
     #[deprecated(note = "Use TestService instead.")]
     pub fn property_call(&self) -> krpc::Call<::std::string::String> {
         krpc::__private::call(::std::option::Option::Some(&self.connection), "DeprecatedService", "get_Property", |c, d| krpc::__private::codec::result(c, d, krpc::__private::codec::dec_string), [])
+    }
+
+    /// The call template of [`Self::property`], which names the procedure and carries no
+    /// arguments, for `Expression::call_with_arguments`.
+    #[deprecated(note = "Use TestService instead.")]
+    pub fn property_call_template() -> krpc::CallTemplate<::std::string::String> {
+        krpc::__private::template("DeprecatedService", "get_Property")
     }
 
     /// A property.
@@ -61,10 +82,17 @@ impl DeprecatedService {
         self.set_property_call(value).wait()
     }
 
-    /// The call of [`Self::set_property`], which async code awaits.
+    /// The call of [`Self::set_property`], which async code awaits, or a server side function takes.
     #[deprecated(note = "Use TestService instead.")]
     pub fn set_property_call(&self, value: &str) -> krpc::Call<()> {
         krpc::__private::call(::std::option::Option::Some(&self.connection), "DeprecatedService", "set_Property", krpc::__private::codec::result_void, [::std::option::Option::Some(krpc::__private::codec::arg(0, value, krpc::__private::codec::enc_string))])
+    }
+
+    /// The call template of [`Self::set_property`], which names the procedure and carries no
+    /// arguments, for `Expression::call_with_arguments`.
+    #[deprecated(note = "Use TestService instead.")]
+    pub fn set_property_call_template() -> krpc::CallTemplate<()> {
+        krpc::__private::template("DeprecatedService", "set_Property")
     }
 }
 
@@ -115,10 +143,17 @@ impl ReasonedClass {
         Self::static_method_call(connection).wait()
     }
 
-    /// The call of [`Self::static_method`], which async code awaits.
+    /// The call of [`Self::static_method`], which async code awaits, or a server side function takes.
     #[deprecated(note = "Use \"TestService.TestClass\" instead.")]
     pub fn static_method_call(connection: &krpc::Connection) -> krpc::Call<::std::string::String> {
         krpc::__private::call(::std::option::Option::Some(connection), "DeprecatedService", "ReasonedClass_static_StaticMethod", |c, d| krpc::__private::codec::result(c, d, krpc::__private::codec::dec_string), [])
+    }
+
+    /// The call template of [`Self::static_method`], which names the procedure and carries no
+    /// arguments, for `Expression::call_with_arguments`.
+    #[deprecated(note = "Use \"TestService.TestClass\" instead.")]
+    pub fn static_method_call_template() -> krpc::CallTemplate<::std::string::String> {
+        krpc::__private::template("DeprecatedService", "ReasonedClass_static_StaticMethod")
     }
 }
 
@@ -135,7 +170,7 @@ impl ReasonedClassBound {
         ReasonedClass::static_method(&self.connection)
     }
 
-    /// The call of [`Self::static_method`], which async code awaits.
+    /// The call of [`Self::static_method`], which async code awaits, or a server side function takes.
     #[deprecated(note = "Use \"TestService.TestClass\" instead.")]
     pub fn static_method_call(&self) -> krpc::Call<::std::string::String> {
         ReasonedClass::static_method_call(&self.connection)
@@ -183,10 +218,17 @@ impl ServiceClass {
         self.method_call().wait()
     }
 
-    /// The call of [`Self::method`], which async code awaits.
+    /// The call of [`Self::method`], which async code awaits, or a server side function takes.
     #[deprecated(note = "Use TestService instead.")]
     pub fn method_call(&self) -> krpc::Call<::std::string::String> {
         krpc::__private::call(krpc::RemoteObject::__object(self).connection(), "DeprecatedService", "ServiceClass_Method", |c, d| krpc::__private::codec::result(c, d, krpc::__private::codec::dec_string), [::std::option::Option::Some(krpc::__private::codec::arg(0, self, krpc::__private::codec::enc_object::<ServiceClass>))])
+    }
+
+    /// The call template of [`Self::method`], which names the procedure and carries no
+    /// arguments, for `Expression::call_with_arguments`.
+    #[deprecated(note = "Use TestService instead.")]
+    pub fn method_call_template() -> krpc::CallTemplate<::std::string::String> {
+        krpc::__private::template("DeprecatedService", "ServiceClass_Method")
     }
 
     /// The static methods of the class, bound to a connection.
@@ -201,10 +243,17 @@ impl ServiceClass {
         Self::static_method_call(connection).wait()
     }
 
-    /// The call of [`Self::static_method`], which async code awaits.
+    /// The call of [`Self::static_method`], which async code awaits, or a server side function takes.
     #[deprecated(note = "Use TestService instead.")]
     pub fn static_method_call(connection: &krpc::Connection) -> krpc::Call<::std::string::String> {
         krpc::__private::call(::std::option::Option::Some(connection), "DeprecatedService", "ServiceClass_static_StaticMethod", |c, d| krpc::__private::codec::result(c, d, krpc::__private::codec::dec_string), [])
+    }
+
+    /// The call template of [`Self::static_method`], which names the procedure and carries no
+    /// arguments, for `Expression::call_with_arguments`.
+    #[deprecated(note = "Use TestService instead.")]
+    pub fn static_method_call_template() -> krpc::CallTemplate<::std::string::String> {
+        krpc::__private::template("DeprecatedService", "ServiceClass_static_StaticMethod")
     }
 }
 
@@ -221,7 +270,7 @@ impl ServiceClassBound {
         ServiceClass::static_method(&self.connection)
     }
 
-    /// The call of [`Self::static_method`], which async code awaits.
+    /// The call of [`Self::static_method`], which async code awaits, or a server side function takes.
     #[deprecated(note = "Use TestService instead.")]
     pub fn static_method_call(&self) -> krpc::Call<::std::string::String> {
         ServiceClass::static_method_call(&self.connection)
@@ -293,6 +342,11 @@ impl ServiceStruct {
         })
     }
 }
+
+krpc::__function_value!(@class ReasonedClass);
+krpc::__function_value!(@class ServiceClass);
+krpc::__function_value!(ServiceEnum, Enumeration, "DeprecatedService", "ServiceEnum");
+krpc::__function_value!(ServiceStruct, Struct, "DeprecatedService", "ServiceStruct");
 
 
 /// An exception.

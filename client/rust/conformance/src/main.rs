@@ -27,14 +27,49 @@ macro_rules! method {
 #[allow(clippy::all, dead_code)]
 mod testee;
 
+/// Runs an expression with the dispatch module of the service a command names, as `$d`. The
+/// stubs of TestService have the members TestServiceExtensions adds to its classes.
+macro_rules! dispatch {
+    ($service:expr, |$d:ident| $body:expr, $other:expr) => {
+        match $service {
+            "KRPC" => {
+                use crate::krpc_dispatch as $d;
+                $body
+            }
+            "TestService" | "TestServiceExtensions" => {
+                use crate::test_service_dispatch as $d;
+                $body
+            }
+            "TestService2" => {
+                use crate::test_service2_dispatch as $d;
+                $body
+            }
+            "ConformanceService" => {
+                use crate::conformance_service_dispatch as $d;
+                $body
+            }
+            _ => $other,
+        }
+    };
+}
+
 /// Whether a procedure is a property's setter, named set_X or Class_set_X
 fn is_setter(procedure: &str) -> bool {
     procedure.starts_with("set_") || procedure.contains("_set_")
 }
 
+/// Fails a command that calls a static method through an object of its class
+fn check_not_through(c: &testee::Invoke) -> R<()> {
+    if c.through.is_some() {
+        return Err(unsupported("Rust calls a static method through its class"));
+    }
+    Ok(())
+}
+
 mod codecs;
 mod conformance_service_dispatch;
 mod deprecation_signals;
+mod functions;
 mod krpc_dispatch;
 mod streams;
 mod test_service2_dispatch;
@@ -62,6 +97,8 @@ const PROFILES: &[&str] = &[
     "inheritance",
     "concurrency",
     "bound-classes",
+    "functions",
+    "function-types",
     "ordering",
 ];
 
@@ -318,6 +355,9 @@ async fn dispatch(command: &testee::Command, reply: &mut testee::Reply) -> R<Opt
     if let Some(result) = streams::command(command, reply).await {
         return result;
     }
+    if let Some(result) = functions::command(command, reply).await {
+        return result;
+    }
     let Some(c) = &command.command else {
         return Err(unsupported("the command is empty"));
     };
@@ -455,36 +495,15 @@ fn duration(seconds: f64) -> R<Option<Duration>> {
 
 /// Calls a procedure through the generated stubs
 async fn invoke(client: &Connection, c: &testee::Invoke) -> R<Value> {
-    if c.through.is_some() {
-        return Err(unsupported("Rust calls a static method through its class"));
-    }
-    match c.service.as_str() {
-        "KRPC" => krpc_dispatch::invoke_krpc(client, &c.procedure, &c.arguments, c.bound).await,
-        // The stubs of TestService have the members TestServiceExtensions adds to its classes
-        "TestService" | "TestServiceExtensions" => {
-            test_service_dispatch::invoke_test_service(client, &c.procedure, &c.arguments, c.bound)
-                .await
-        }
-        "TestService2" => {
-            test_service2_dispatch::invoke_test_service2(
-                client,
-                &c.procedure,
-                &c.arguments,
-                c.bound,
-            )
-            .await
-        }
-        "ConformanceService" => {
-            conformance_service_dispatch::invoke_conformance_service(
-                client,
-                &c.procedure,
-                &c.arguments,
-                c.bound,
-            )
-            .await
-        }
-        x => Err(unsupported(format!("the testee cannot call service {x}"))),
-    }
+    check_not_through(c)?;
+    let service = c.service.as_str();
+    dispatch!(
+        service,
+        |d| d::invoke(client, &c.procedure, &c.arguments, c.bound).await,
+        Err(unsupported(format!(
+            "the testee cannot call service {service}"
+        )))
+    )
 }
 
 use test_service_dispatch as d;
@@ -594,15 +613,7 @@ fn native_types(error: &krpc::Error) -> Vec<String> {
         _ => None,
     };
     let exception = match error {
-        krpc::Error::Server(e) => match e.service.as_str() {
-            "KRPC" => krpc_dispatch::exception_type_krpc(error),
-            "TestService" => test_service_dispatch::exception_type_test_service(error),
-            "TestService2" => test_service2_dispatch::exception_type_test_service2(error),
-            "ConformanceService" => {
-                conformance_service_dispatch::exception_type_conformance_service(error)
-            }
-            _ => None,
-        },
+        krpc::Error::Server(e) => dispatch!(e.service.as_str(), |d| d::exception_type(error), None),
         _ => None,
     };
     let remote = error.is_remote().then_some("krpc::Error::is_remote");

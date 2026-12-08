@@ -362,6 +362,8 @@ pub(crate) struct State {
     abandoned: HashMap<u64, Option<OnResult>>,
     // The streams the client holds, by id
     pub(crate) streams: HashMap<u64, Arc<StreamState>>,
+    // The value and parameter types of the server side functions the client has run, by id
+    pub(crate) signatures: HashMap<u64, Arc<crate::function::Signature>>,
     // The error that ended the connection, once it has ended
     pub(crate) error: Option<Error>,
 }
@@ -528,6 +530,7 @@ impl Connection {
                 pending: HashMap::new(),
                 abandoned: HashMap::new(),
                 streams: HashMap::new(),
+                signatures: HashMap::new(),
                 error: None,
             }),
             reader: Mutex::new(None),

@@ -19,16 +19,16 @@ use crate::values as v;
 {% endfor %}
 {% endmacro %}
 /// Calls a procedure of the service through the stubs
-pub async fn invoke_{{ function }}(client: &::krpc::Connection, procedure: &str, args: &[v::Value], bound: bool) -> v::R<v::Value> {
+pub async fn invoke(client: &::krpc::Connection, procedure: &str, args: &[v::Value], bound: bool) -> v::R<v::Value> {
     match procedure {
 {% for member in members %}
         "{{ member.remote_name }}" => {
 {{ arguments(member) -}}
 {% if member.result %}
-            let r = method!({{ member.call }}, {{ member.invoke }})?;
+            let r = method!({{ member.awaited }}, {{ member.invoke }})?;
             ::std::result::Result::Ok(<{{ member.result.kind }} as v::Conv>::result(&r))
 {% else %}
-            method!({{ member.call }}, {{ member.invoke }})?;
+            method!({{ member.awaited }}, {{ member.invoke }})?;
             ::std::result::Result::Ok(v::result_none())
 {% endif %}
         }
@@ -38,12 +38,12 @@ pub async fn invoke_{{ function }}(client: &::krpc::Connection, procedure: &str,
 }
 
 /// Adds a stream of a call of a procedure of the service, made through the stubs
-pub async fn add_stream_{{ function }}(client: &::krpc::Connection, procedure: &str, args: &[v::Value], bound: bool) -> v::R<::std::sync::Arc<dyn crate::streams::StreamHandle>> {
+pub async fn add_stream(client: &::krpc::Connection, procedure: &str, args: &[v::Value], bound: bool) -> v::R<::std::sync::Arc<dyn crate::streams::StreamHandle>> {
     match procedure {
-{% for member in members if member.stream_call %}
+{% for member in members if member.streamed %}
         "{{ member.remote_name }}" => {
 {{ arguments(member) -}}
-            let stream = method!({{ member.stream_call }}.stream_async(), {{ member.stream_call }}.stream())?;
+            let stream = method!({{ member.call }}.stream_async(), {{ member.call }}.stream())?;
 {% if member.result %}
             ::std::result::Result::Ok(crate::streams::stream_of(stream, <{{ member.result.kind }} as v::Conv>::result))
 {% else %}
@@ -54,8 +54,31 @@ pub async fn add_stream_{{ function }}(client: &::krpc::Connection, procedure: &
         _ => ::std::result::Result::Err(v::unsupported(format!("the testee cannot stream {{ service_name }}.{procedure}"))),
     }
 }
+/// The call of a procedure of the service, as the stubs build it for a stream
+pub fn procedure_call(client: &::krpc::Connection, procedure: &str, args: &[v::Value], bound: bool) -> v::R<::krpc::__private::schema::ProcedureCall> {
+    match procedure {
+{% for member in members %}
+        "{{ member.remote_name }}" => {
+{{ arguments(member) -}}
+            ::std::result::Result::Ok(::krpc::Procedure::__procedure_call(&{{ member.call }})?)
+        }
+{% endfor %}
+        _ => ::std::result::Result::Err(v::unsupported(format!("the testee cannot build a call of {{ service_name }}.{procedure}"))),
+    }
+}
+
+/// The call template of a procedure of the service
+pub fn template(procedure: &str) -> v::R<::krpc::__private::schema::ProcedureCall> {
+    match procedure {
+{% for member in members if member.template %}
+        "{{ member.remote_name }}" => ::std::result::Result::Ok(::krpc::Procedure::__procedure_call(&{{ member.template }})?),
+{% endfor %}
+        _ => ::std::result::Result::Err(v::unsupported(format!("the testee has no call template of {{ service_name }}.{procedure}"))),
+    }
+}
+
 /// The path of the exception type of the service an error is, if it is one
-pub fn exception_type_{{ function }}(error: &::krpc::Error) -> ::std::option::Option<&'static str> {
+pub fn exception_type(error: &::krpc::Error) -> ::std::option::Option<&'static str> {
 {% for name in exceptions %}
     if error.is::<{{ module }}::{{ name }}>() {
         return ::std::option::Option::Some("{{ module }}::{{ name }}");

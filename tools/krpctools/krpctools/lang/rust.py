@@ -241,6 +241,8 @@ class RustLanguage(Language):
     def _parse_type(self, typ):
         if isinstance(typ, ValueType):
             return self.type_map[typ.protobuf_type.code]
+        if isinstance(typ, CallType):
+            return "impl %s" % self.runtime("Procedure")
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return self.qualified(typ.protobuf_type.service, typ.protobuf_type.name)
         if isinstance(typ, ListType):
@@ -263,9 +265,6 @@ class RustLanguage(Language):
             return "(%s,)" % ", ".join(self.parse_type(t) for t in typ.value_types)
         if isinstance(typ, EventType):
             return self.runtime("Event")
-        # The client has no calls as arguments
-        if isinstance(typ, CallType):
-            raise Unsupported()
         raise RuntimeError("Unknown type '%s'" % str(typ))
 
     def _check_hashable(self, typ):
@@ -334,6 +333,9 @@ class RustLanguage(Language):
             inner = "&[u8]"
         elif isinstance(typ, ListType):
             inner = "&[%s]" % self.parse_type(typ.value_type)
+        elif isinstance(typ, CallType):
+            # A member that takes a call takes any form of one
+            inner = "&impl %s" % self.runtime("Procedure")
         else:
             inner = "&" + self._parse_type(typ)
         if typ.nullable if nullable is None else nullable:
@@ -383,39 +385,7 @@ class RustLanguage(Language):
 
     def encoder(self, typ):
         """The function that encodes a value of the type, ignoring whether it can hold null"""
-        if isinstance(typ, ValueType):
-            return self.codec("enc_" + VALUE_TYPE_NAMES[typ.protobuf_type.code])
-        if isinstance(typ, ClassType):
-            return "%s::<%s>" % (self.codec("enc_object"), self._parse_type(typ))
-        if isinstance(typ, (EnumerationType, StructType)):
-            return "%s::__encode" % self._parse_type(typ)
-        if isinstance(typ, ListType):
-            return "|o, v| %s(o, v, %s)" % (
-                self.codec("enc_list"),
-                self.nested_encoder(typ.value_type),
-            )
-        if isinstance(typ, SetType):
-            return "|o, v| %s(o, v, %s)" % (
-                self.codec("enc_set"),
-                self.nested_encoder(typ.value_type),
-            )
-        if isinstance(typ, DictionaryType):
-            return "|o, v| %s(o, v, %s, %s)" % (
-                self.codec("enc_dictionary"),
-                self.nested_encoder(typ.key_type),
-                self.nested_encoder(typ.value_type),
-            )
-        if isinstance(typ, TupleType):
-            if self.array_item_type(typ) is not None:
-                return "|o, v| %s(o, v, %s)" % (
-                    self.codec("enc_array"),
-                    self.nested_encoder(typ.value_types[0]),
-                )
-            return "|o, v| %s(o, v, %s)" % (
-                self.codec("enc_tuple%d" % len(typ.value_types)),
-                ", ".join(self.nested_encoder(t) for t in typ.value_types),
-            )
-        raise Unsupported()
+        return self._codec(typ, "enc")
 
     def nested_encoder(self, typ):
         """The function that encodes a value inside a collection or a structure, with the

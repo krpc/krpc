@@ -42,6 +42,9 @@ pub fn uses(
     test_service.deprecated_property_call(); // use: TestService.DeprecatedProperty:call
     deprecated_class.deprecated_method_call().stream(); // use: TestService.DeprecatedClass.DeprecatedMethod:stream
     deprecated_class.deprecated_method_call(); // use: TestService.DeprecatedClass.DeprecatedMethod:call
+    TestService::deprecated_procedure_call_template(); // use: TestService.DeprecatedProcedure:template
+    TestService::deprecated_property_call_template(); // use: TestService.DeprecatedProperty:template
+    DeprecatedClass::deprecated_method_call_template(); // use: TestService.DeprecatedClass.DeprecatedMethod:template
     size_of::<DeprecatedService>(); // use: DeprecatedService
     deprecated_service.procedure(); // use: DeprecatedService.Procedure
     deprecated_service.property(); // use: DeprecatedService.Property
@@ -57,6 +60,7 @@ pub fn uses(
     test_service.float_to_string(1.0); // use: TestService.FloatToString
     test_service.float_to_string_call(1.0).stream(); // use: TestService.FloatToString:stream
     test_service.float_to_string_call(1.0); // use: TestService.FloatToString:call
+    TestService::float_to_string_call_template(); // use: TestService.FloatToString:template
     test_service.string_property(); // use: TestService.StringProperty
     test_service.set_string_property("value"); // use: TestService.StringProperty:set
     size_of::<test_service::TestClass>(); // use: TestService.TestClass

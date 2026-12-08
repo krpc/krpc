@@ -3,8 +3,8 @@ use std::fmt;
 use std::hash::{Hash, Hasher};
 use std::sync::LazyLock;
 
-use crate::Connection;
 use crate::error::encoding_error;
+use crate::{Connection, schema};
 
 /// A class of a service, as the generated code describes it
 #[doc(hidden)]
@@ -22,16 +22,14 @@ impl ClassInfo {
         (self.service_id, self.class_id)
     }
 
+    /// The class and its base classes, nearest first
+    fn ancestors(&'static self) -> impl Iterator<Item = &'static ClassInfo> {
+        std::iter::successors(Some(self), |x| x.base)
+    }
+
     /// Whether the class is another class or derives from it
     fn derives(&'static self, other: &ClassInfo) -> bool {
-        let mut class = Some(self);
-        while let Some(x) = class {
-            if x.ids() == other.ids() {
-                return true;
-            }
-            class = x.base;
-        }
-        false
+        self.ancestors().any(|x| x.ids() == other.ids())
     }
 
     /// The own class of an object declared as the class, from the ids of the `Object`
@@ -43,6 +41,9 @@ impl ClassInfo {
         service_id: u32,
         class_id: u32,
     ) -> crate::Result<&'static ClassInfo> {
+        if (service_id, class_id) == self.ids() {
+            return Ok(self);
+        }
         let Some(own) = CLASSES.get(&(service_id, class_id)).copied() else {
             return Ok(self);
         };
@@ -62,6 +63,20 @@ impl ClassInfo {
 pub struct Registered(pub &'static ClassInfo);
 
 inventory::collect!(Registered);
+
+/// Whether a server type is a class related to a class of the stubs: the class itself, a base
+/// class of it, or a class derived from it. The server checks the class of each argument, and
+/// the client the class of each value it decodes.
+pub fn is_class(typ: &schema::Type, class: &'static ClassInfo) -> bool {
+    if typ.code != schema::r#type::TypeCode::Class as i32 {
+        return false;
+    }
+    let named = |x: &ClassInfo| x.service == typ.service && x.name == typ.name;
+    class.ancestors().any(named)
+        || inventory::iter::<Registered>
+            .into_iter()
+            .any(|x| named(x.0) && x.0.derives(class))
+}
 
 /// The registered classes, by their ids
 static CLASSES: LazyLock<HashMap<(u32, u32), &'static ClassInfo>> = LazyLock::new(|| {
@@ -245,5 +260,23 @@ mod tests {
     fn debug_is_the_own_class_and_id() {
         let shape = Shape(Object::new(None, 7, Circle::__CLASS));
         assert_eq!(format!("{:?}", shape.0), "Test.Circle(7)");
+    }
+
+    fn class_type(name: &str) -> schema::Type {
+        schema::Type {
+            code: schema::r#type::TypeCode::Class as i32,
+            service: "Test".into(),
+            name: name.into(),
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn a_class_describes_its_bases_and_derived_classes() {
+        assert!(is_class(&class_type("Circle"), Circle::__CLASS));
+        assert!(is_class(&class_type("Shape"), Circle::__CLASS));
+        assert!(is_class(&class_type("Circle"), Shape::__CLASS));
+        assert!(!is_class(&class_type("Square"), Circle::__CLASS));
+        assert!(!is_class(&class_type("Other"), Shape::__CLASS));
     }
 }

@@ -7,6 +7,8 @@
   events
 - Give each exception a service lists a type in the service's module, matched with `Error::is`
   and `Error::downcast`
+- Add server side functions: an `Expression` runs, streams and adds an event at a Rust type that
+  is checked against its value, and each member has a call template
 - Add an async API on tokio: `Connection::connect_async`, the `_call` form of each member, awaited
   for its value, and an `_async` form of each method of the client that blocks
 - Reach the members of a base class through `Deref`, and convert an object to its own class

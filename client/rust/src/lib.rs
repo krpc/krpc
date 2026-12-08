@@ -77,6 +77,9 @@
 //! A stream is also a [`futures_core::Stream`] of its values, and an [`Event`] is awaited to
 //! wait for it to fire.
 //!
+//! A server side function, built with the [`krpc::Expression`] stubs, runs or streams at a
+//! Rust type, as [`function`] describes.
+//!
 //! A call fails with an [`Error`]. Each exception a service lists has a type in its module,
 //! which [`Error::is`] and [`Error::downcast`] match:
 //!
@@ -101,6 +104,7 @@ mod call;
 mod client;
 mod codec;
 mod error;
+pub mod function;
 mod object;
 mod stream;
 
@@ -112,7 +116,7 @@ mod schema;
 mod services;
 pub use services::*;
 
-pub use call::{Call, CallFuture, EventCall};
+pub use call::{Call, CallFuture, CallTemplate, EventCall, Procedure};
 pub use client::{Connection, Options, default_socket_path};
 pub use error::{
     ArgumentError, ConnectionError, ConnectionStatus, DisconnectReason, EncodingError, Error,
@@ -130,12 +134,13 @@ pub use futures_core;
 /// later releases of that major version.
 #[doc(hidden)]
 pub mod __private {
-    pub use crate::call::{call, event_call};
+    pub use crate::call::{call, event_call, template};
     pub mod codec {
         pub use crate::codec::*;
     }
     pub use crate::error::RegisteredException;
-    pub use crate::object::{ClassInfo, Object, Registered};
+    pub use crate::function::is_type;
+    pub use crate::object::{ClassInfo, Object, Registered, is_class};
     pub use inventory;
     pub mod schema {
         pub use crate::schema::*;
@@ -143,5 +148,5 @@ pub mod __private {
 
     /// The hooks of the conformance tests
     #[cfg(feature = "test-hooks")]
-    pub use crate::client::arm_write_fault;
+    pub use crate::{call::call_template, client::arm_write_fault};
 }

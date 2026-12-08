@@ -1,7 +1,7 @@
 """The Rust stubs of a service: one module per service. Each member makes its call and
 blocks, and has a `_call` form that returns the call, which async code awaits and which adds
-a stream. A parameter with a default is an `Option`, which None leaves out of the
-call."""
+a stream, and a `_call_template` form. A parameter with a default is an `Option`, which None
+leaves out of the call."""
 
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import EventType
@@ -204,6 +204,7 @@ class RustGenerator(Generator[RustLanguage]):
         outer = "    " if enum["flags"] else ""
         return {
             "name": type_name(name),
+            "remote_name": name,
             "doc": self._doc(enum, indent=outer),
             "deprecated": self._deprecated(enum, outer),
             "flags": enum["flags"],
@@ -235,6 +236,7 @@ class RustGenerator(Generator[RustLanguage]):
                 ) from ex
         return {
             "name": type_name(name),
+            "remote_name": name,
             "doc": self._doc(struct),
             "deprecated": self._deprecated(struct),
             "fields": fields,
@@ -300,16 +302,19 @@ class RustGenerator(Generator[RustLanguage]):
         return self.language.member_name(member, member_kind in (SETTER, CLASS_SETTER))
 
     def _name_helpers(self, members):
-        """Name the call form of each member, apart from the other members of its scope: the
-        service, or a class with its bases and the classes derived from it, whose members a
-        member hides through Deref"""
+        """Name the call and call template forms of each member, apart from the other members
+        of its scope: the service, or a class with its bases and the classes derived from it,
+        whose members a member hides through Deref"""
         scopes = {None: set(m["name"] for m in members if m["owner"] is None)}
         for m in members:
             owner = m["owner"]
             if owner not in scopes:
                 scopes[owner] = self.helper_scope(self._service, owner)
             names = scopes[owner]
-            m["call_name"] = helper_names(m["name"].rstrip("_"), names)["call"]
+            helpers = helper_names(m["name"].rstrip("_"), names)
+            m["call_name"] = helpers["call"]
+            # A call that returns an event has no template, as a function cannot make it
+            m["template"] = None if m["event"] else helpers["call_template"]
 
     def _member(self, name, procedure):
         member_kind, owner, member = classify(procedure)
@@ -383,10 +388,15 @@ class RustGenerator(Generator[RustLanguage]):
             "call_doc": "The call of [`Self::%s`], %s."
             % (
                 rust_name,
-                "whose event async code adds" if event else "which async code awaits",
+                "whose event async code adds"
+                if event
+                else "which async code awaits, or a server side function takes",
             ),
             "constructor": '%s(%%s, "%s", "%s", %s[%s])'
             % (constructor, self._service, name, decoder, ", ".join(args)),
+            "event": event,
+            # The helper name, set by _name_helpers, where the member has a template
+            "template": None,
             "doc": self._doc(info, extra, indent="    "),
             "deprecated": self._deprecated(info),
         }
@@ -394,7 +404,12 @@ class RustGenerator(Generator[RustLanguage]):
 
 def _names(members):
     """The names of the functions members declare: their own, and their other forms'"""
-    return [name for m in members for name in (m["name"], m["call_name"]) if name]
+    return [
+        name
+        for m in members
+        for name in (m["name"], m["call_name"], m["template"])
+        if name
+    ]
 
 
 def _check_unique(scope, names):
