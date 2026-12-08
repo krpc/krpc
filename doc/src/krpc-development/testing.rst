@@ -50,7 +50,8 @@ checks do.
 
 ``//doc:lint`` checks the formatting of the documentation examples at 76 columns, the width of a
 rendered code block. The C#, Java and Go examples are wrapped to that width by hand, and
-``//doc:gofmt`` checks the Go examples' formatting.
+``//doc:gofmt`` checks the Go examples' formatting. The Rust examples are formatted with
+``rustfmt``, with the ``rustfmt.toml`` in ``doc/src/scripts/``.
 
 The ``clientgen`` and ``docgen`` tests compare the generators' output with golden files in
 ``tools/krpctools/krpctools/test/``. After a change to ``TestService``, the ``KRPC`` service or a

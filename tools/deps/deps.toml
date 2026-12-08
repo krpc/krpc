@@ -284,7 +284,10 @@ at = ['MODULE.bazel: versions = ["{version}"]']
 name = "rust-floor"
 version = "1.88"
 hold = "the oldest supported Rust"
-at = ['client/rust/Cargo.toml: rust-version = "{version}"']
+at = [
+  'client/rust/Cargo.toml: rust-version = "{version}"',
+  "doc/src/rust.rst: requires Rust {version} or later",
+]
 
 [[dep]]
 name = "tokio"
@@ -1031,6 +1034,13 @@ version = "3.12.1"
 source = "pypi:sphinx-lua-ls"
 regen = ["pip"]
 at = ["tools/build/python/requirements.in: sphinx-lua-ls=={version}"]
+
+[[dep]]
+name = "sphinx-rs"
+version = "0.1.0"
+source = "pypi:sphinx-rs"
+regen = ["pip"]
+at = ["tools/build/python/requirements.in: sphinx-rs=={version}"]
 
 [[dep]]
 name = "sphinx-tabs"

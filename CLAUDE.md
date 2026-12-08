@@ -331,7 +331,7 @@ way writing here goes wrong.
  * Examples live in `doc/src/scripts/<page>/`, where `<page>` is the path of the page that
    includes them (or of its template under `doc/api`). They are pulled in with
    `.. literalinclude::` inside a `.. tabs::` block, one tab per client language. The build
-   compiles the C, C++, C# and Java examples, type-checks the Python ones and lints the Lua
+   compiles the C, C++, C#, Java and Rust examples, type-checks the Python ones and lints the Lua
    ones. A `.. code-block::` is for shell commands and for short inline fragments in the client
    guides.
  * A fragment is a complete program whose shown part sits between `[docs]` and `[/docs]`
@@ -342,9 +342,9 @@ way writing here goes wrong.
    covers the examples and every `.. code-block::`, except a transcript that must match real
    output. `//doc:lint` checks the formatting of the C, C++, Python and JavaScript examples at
    that width, and the line length of the Lua and Go ones, a Go tab counting 4 columns. It
-   applies no fixes: run clang-format, `ruff format` or `biome check --write` with the config in
-   `doc/src/scripts/`. The C#, Java and Go examples are wrapped by hand. A wrapped line can break
-   a `:start-at:`/`:end-at:` anchor that quotes it.
+   applies no fixes: run clang-format, `ruff format`, `biome check --write` or `rustfmt` with the
+   config in `doc/src/scripts/`. The C#, Java and Go examples are wrapped by hand. A wrapped line
+   can break a `:start-at:`/`:end-at:` anchor that quotes it.
  * **Address the reader**: "you" in the client guides, "we" when walking through a script. Do not
    write about an abstract "a client" or "a program".
  * Reuse the stock forms already in the docs.

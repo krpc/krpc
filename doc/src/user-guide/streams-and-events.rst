@@ -105,6 +105,14 @@ it on every tick. This example updates a stream ten times a second:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/streams-and-events/StreamRate.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 The rate is a maximum, counted in real time rather than game time. A stream with a rate can
 therefore be a tick or more older than the other streams.
 
@@ -183,6 +191,14 @@ for a moment only, which a loop of calls can miss. This example waits for the ve
 
       .. literalinclude:: /scripts/user-guide/streams-and-events/Event.go
          :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/streams-and-events/Event.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:

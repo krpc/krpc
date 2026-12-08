@@ -64,10 +64,11 @@ assembly with ``<GenerateDocumentationFile>true</GenerateDocumentationFile>`` to
 Sphinx Setup
 ------------
 
-The Python, C++, C and JavaScript pages use the domains built into Sphinx. The C#, Java, Go, Lua
-and HTTP pages need the `sphinx-csharp <https://pypi.org/project/sphinx-csharp>`_,
+The Python, C++, C and JavaScript pages use the domains built into Sphinx. The C#, Java, Go, Lua,
+Rust and HTTP pages need the `sphinx-csharp <https://pypi.org/project/sphinx-csharp>`_,
 `sphinx-java <https://pypi.org/project/sphinx-java>`_,
 `sphinx-go <https://pypi.org/project/sphinx-go>`_,
-`sphinx-lua-ls <https://pypi.org/project/sphinx-lua-ls>`_ and
+`sphinx-lua-ls <https://pypi.org/project/sphinx-lua-ls>`_,
+`sphinx-rs <https://pypi.org/project/sphinx-rs>`_ and
 `sphinxcontrib-httpdomain <https://pypi.org/project/sphinxcontrib-httpdomain>`_ extensions. A
 service whose documentation has units or formulas also needs ``sphinx.ext.mathjax``.

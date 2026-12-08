@@ -1,0 +1,3 @@
+# The width of a rendered code block, for the Rust examples
+edition = "2024"
+max_width = 76

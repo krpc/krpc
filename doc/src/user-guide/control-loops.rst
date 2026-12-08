@@ -96,6 +96,14 @@ compute and write then happens in the state of one tick:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/control-loops/HoldTick.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 Release the tick even when the code in between fails, as the example does. The game
 stays on the held tick until the hold is released or times out.
 
@@ -173,6 +181,14 @@ immediately after it, in a single call. The game then runs no tick the loop has 
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/control-loops/NextTick.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 The call returns once the next tick is held. The loop therefore runs at one iteration per
 physics tick, and the game advances one tick per call. With no tick held, :meth:`KRPC.next_tick`
 holds the soonest one it can, and is the only call the loop needs to open with.
@@ -237,6 +253,13 @@ Holding a vessel's pitch with a proportional controller, one iteration per tick:
 
       .. literalinclude:: /scripts/user-guide/control-loops/PitchHold.go
          :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/control-loops/PitchHold.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
 
@@ -325,6 +348,14 @@ build the whole function with it:
 
       .. literalinclude:: /scripts/user-guide/control-loops/CompiledStep.go
          :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/control-loops/CompiledStep.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:

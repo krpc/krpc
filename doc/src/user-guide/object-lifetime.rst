@@ -81,6 +81,14 @@ can hold onto a part's parachute across a quickload:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/object-lifetime/Quickload.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 Destroyed Objects
 -----------------
 
@@ -149,6 +157,14 @@ library defines:
 
       .. literalinclude:: /scripts/user-guide/object-lifetime/DestroyedPart.go
          :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/object-lifetime/DestroyedPart.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:

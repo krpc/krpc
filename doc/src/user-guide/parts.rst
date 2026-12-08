@@ -84,6 +84,11 @@ This example walks the tree depth first, and prints each part indented by its de
          :language: go
          :end-before: // The value of a call, exiting on an error
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/parts/TreeTraversal.rs
+         :language: rust
+
 For the example vessel, it prints:
 
 .. code-block:: none
@@ -166,6 +171,11 @@ as before, and prints each part's attachment mode:
       .. literalinclude:: /scripts/user-guide/parts/AttachmentModes.go
          :language: go
          :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/parts/AttachmentModes.rs
+         :language: rust
 
 For the example vessel, it prints:
 
@@ -353,6 +363,14 @@ with ``ModuleEnginesFX``, such as the jet engines:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/parts/PartModules.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 ``PartField.Name``, ``PartEvent.Name`` and ``PartAction.Name`` are the identifiers in the module's
 code, which stay the same across game versions and languages. The names the menu shows are
 ``GuiName``, and they change with the game's language.
@@ -438,6 +456,14 @@ opens each cargo bay of the vessel being built, and prints its title:
 
       .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.go
          :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:

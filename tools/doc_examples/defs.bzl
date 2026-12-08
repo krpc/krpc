@@ -6,7 +6,9 @@ load("@rules_cc//cc:defs.bzl", "cc_binary")
 load("@rules_dotnet//dotnet:defs.bzl", "csharp_binary", "csharp_library")
 load("@rules_go//go:def.bzl", "go_binary")
 load("@rules_java//java:java_binary.bzl", "java_binary")
+load("@rules_rust//rust:defs.bzl", "rust_binary")
 load("//tools/build:lua.bzl", "lua_binary")
+load("//tools/krpctools:clientgen.bzl", "snake_case")
 
 # buildifier: disable=function-docstring
 def csharp_library_multiple(name, srcs, target_framework, deps):
@@ -89,6 +91,28 @@ def java_binary_multiple(name, srcs, deps, copts):
             javacopts = copts,
         )
     native.filegroup(name = name, srcs = names)
+
+# buildifier: disable=function-docstring
+def rust_binary_multiple(name, srcs, deps, target_compatible_with = None):
+    names = []
+    for src in srcs:
+        subname = name + "/" + src
+        names.append(subname)
+        stem = src.rpartition("/")[2].rpartition(".")[0]
+        rust_binary(
+            name = subname,
+            srcs = [src],
+            # The crate is named for the file, in snake case
+            crate_name = snake_case(stem),
+            rustc_flags = ["-Dwarnings"],
+            deps = deps,
+            target_compatible_with = target_compatible_with,
+        )
+    native.filegroup(
+        name = name,
+        srcs = names,
+        target_compatible_with = target_compatible_with,
+    )
 
 # buildifier: disable=function-docstring
 def lua_binary_multiple(name, srcs, deps, testonly = False):

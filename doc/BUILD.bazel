@@ -7,6 +7,7 @@ load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
 load("@rules_python//python/entry_points:py_console_script_binary.bzl", "py_console_script_binary")
 load("//:config.bzl", "dev", "versions")
 load("//client/go:services.bzl", "GO_SERVICE_LIBRARIES")
+load("//client/rust:services.bzl", "rust_stubs_crate")
 load("//doc:changelog.bzl", "changeloggen")
 load("//doc:check_documented.bzl", "check_documented_test")
 load("//doc:macros.bzl", "api_toctree")
@@ -19,7 +20,8 @@ load("//tools/build:pkg.bzl", "stage_files")
 load("//tools/build:python.bzl", "py_pyright_test", "py_ruff_test")
 load("//tools/build:sphinx.bzl", "sphinx_build", "sphinx_linkcheck_test", "sphinx_spelling_test")
 load("//tools/build/go:defs.bzl", "go_fmt_test")
-load("//tools/doc_examples:defs.bzl", "cc_binary_multiple", "csharp_binary_multiple", "csharp_library_multiple", "go_binary_multiple", "java_binary_multiple", "lua_binary_multiple")
+load("//tools/doc_examples:defs.bzl", "cc_binary_multiple", "csharp_binary_multiple", "csharp_library_multiple", "go_binary_multiple", "java_binary_multiple", "lua_binary_multiple", "rust_binary_multiple")
+load("//tools/krpctools:clientgen.bzl", "clientgen")
 load("//tools/krpctools:docgen.bzl", "docgen")
 load("//tools/ServiceDefinitions:build.bzl", "service_definitions")
 
@@ -50,6 +52,7 @@ stage_files(
         "src/scripts/**/*.lua",
         "src/scripts/**/*.py",
         "src/scripts/**/*.js",
+        "src/scripts/**/*.rs",
         "src/scripts/**/*.tmpl",
         "src/scripts/**/*.txt",
     ]) + [
@@ -64,6 +67,7 @@ stage_files(
         "src/_static/clients/javascript.svg",
         "src/_static/clients/lua.svg",
         "src/_static/clients/python.svg",
+        "src/_static/clients/rust.svg",
         "src/_static/custom.css",
         "src/_static/external-links.js",
         "src/_templates/build-info.html",
@@ -92,6 +96,8 @@ stage_files(
         ":mods",
         ":python-api",
         ":python-api-toctree",
+        ":rust-api",
+        ":rust-api-toctree",
         ":space-center-mods",
         ":tested-mods",
         "//:media/logo-mark.svg",
@@ -196,6 +202,7 @@ py_console_script_binary(
         "@krpc_pypi//sphinx_go",
         "@krpc_pypi//sphinx_java",
         "@krpc_pypi//sphinx_lua_ls",
+        "@krpc_pypi//sphinx_rs",
         "@krpc_pypi//sphinx_tabs",
         "@krpc_pypi//sphinxcontrib_httpdomain",
         "@krpc_pypi//sphinxcontrib_spelling",
@@ -260,6 +267,7 @@ py_library(
         "@krpc_pypi//sphinx_go",
         "@krpc_pypi//sphinx_java",
         "@krpc_pypi//sphinx_lua_ls",
+        "@krpc_pypi//sphinx_rs",
         "@krpc_pypi//sphinx_tabs",
         "@krpc_pypi//sphinxcontrib_httpdomain",
         "@krpc_pypi//sphinxcontrib_spelling",
@@ -350,6 +358,11 @@ api_toctree(
     language = "python",
 )
 
+api_toctree(
+    name = "rust-api-toctree",
+    language = "rust",
+)
+
 docgen(
     name = "cnano-api",
     srcs = glob(["api/**/*.tmpl"]),
@@ -427,6 +440,14 @@ docgen(
     outdir = "src/python",
 )
 
+docgen(
+    name = "rust-api",
+    srcs = glob(["api/**/*.tmpl"]),
+    defs = defs,
+    language = "rust",
+    outdir = "src/rust",
+)
+
 test_suite(
     name = "test",
     tests = [
@@ -457,8 +478,8 @@ filegroup(
 )
 
 # Type-check the Python example scripts against the typed client generated from
-# this tree, so the examples cannot silently drift from the API. The C, C++, C#
-# and Java examples are compile-checked by :compile-scripts, :luacheck lints the
+# this tree, so the examples cannot silently drift from the API. The C, C++, C#,
+# Java and Rust examples are compile-checked by :compile-scripts, :luacheck lints the
 # Lua ones, and :check-scripts-js type-checks the JavaScript client's ones. The
 # JavaScript protocol examples and BasicArduino.ino have no automated check.
 py_test(
@@ -539,6 +560,7 @@ test_suite(
         ":check-documented-js",
         ":check-documented-lua",
         ":check-documented-python",
+        ":check-documented-rust",
     ],
 )
 
@@ -605,16 +627,25 @@ check_documented_test(
     members = "order.txt",
 )
 
+check_documented_test(
+    name = "check-documented-rust",
+    size = "small",
+    srcs = [":rust-api"],
+    members = "order.txt",
+)
+
 # A new entry needs a job in .github/workflows/ci.yml
 filegroup(
     name = "compile-scripts",
     srcs = [
+        ":compile-scripts-clientgen-rust",
         ":compile-scripts-cnano",
         ":compile-scripts-cpp",
         ":compile-scripts-csharp",
         ":compile-scripts-docgen",
         ":compile-scripts-go",
         ":compile-scripts-java",
+        ":compile-scripts-rust",
     ],
 )
 
@@ -633,6 +664,26 @@ docgen(
     language = "python",
     order = "src/scripts/extending/docgen/order.txt",
     outdir = "compile-scripts-docgen",
+)
+
+# The krpc-clientgen example for Rust: the stubs of the LaunchControl example service, as
+# a module of a crate that uses the client
+clientgen(
+    name = "compile-scripts-clientgen-rust-src",
+    out = "compile-scripts-clientgen-rust/launch_control.rs",
+    defs = ":compile-scripts-docgen-defs",
+    language = "rust",
+    service = "LaunchControl",
+)
+
+rust_stubs_crate(
+    name = "compile-scripts-clientgen-rust",
+    crate_name = "launch_control_example",
+    dir = "compile-scripts-clientgen-rust",
+    doc = "A crate with the stubs of the LaunchControl service",
+    modules = {"LaunchControl": ":compile-scripts-clientgen-rust-src"},
+    rustc_flags = ["-Dwarnings"],
+    deps = ["//client/rust:krpc"],
 )
 
 filegroup(
@@ -734,6 +785,15 @@ java_binary_multiple(
         "//client/java:krpc",
         "@maven//:com_google_protobuf_protobuf_java",
         "@maven//:org_javatuples_javatuples",
+    ],
+)
+
+rust_binary_multiple(
+    name = "compile-scripts-rust",
+    srcs = glob(["src/scripts/**/*.rs"]),
+    deps = [
+        "//client/rust:krpc",
+        "@crates//:tokio",
     ],
 )
 
