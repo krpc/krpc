@@ -353,26 +353,32 @@ def test_no_value_remove(connected, control, request):
     assert control.conformance_service.value(name(request)) == count
 
 
-@profile("streams", "dynamic")
-def test_property_setter(connected, request):
-    """A stream can be made of a property setter, with the value to set. It sets the
-    property on each update, and its value is the client's null value."""
-    obj = create(connected, name(request))
-    stream = connected.add_stream(
-        "TestService", "TestClass_set_IntProperty", values.obj(obj), values.sint32(42)
-    )
+@profile("streams")
+@pytest.mark.parametrize("case", ["class", "service"])
+def test_property_setter(connected, request, case):
+    """A stream can be made of a property setter, of a class or of a service, with the value
+    to set. It sets the property on each update, and its value is the client's null value."""
+    if case == "class":
+        obj = values.obj(create(connected, name(request)))
+        procedure, args = "TestClass_%s_IntProperty", [obj]
+        value, other = values.sint32(42), values.sint32(1)
+        expected = 42
+    else:
+        procedure, args = "%s_StringProperty", []
+        value, other = values.string("streamed"), values.string("other")
+        expected = "streamed"
+    stream = connected.add_stream("TestService", procedure % "set", *args, value)
 
-    def value():
-        return connected.invoke(
-            "TestService", "TestClass_get_IntProperty", values.obj(obj)
-        )
+    def current():
+        return connected.invoke("TestService", procedure % "get", *args)
 
-    assert stream.get() is None
-    assert value() == 42
-    connected.invoke(
-        "TestService", "TestClass_set_IntProperty", values.obj(obj), values.sint32(1)
-    )
-    assert wait_until(lambda: value() == 42)
+    try:
+        assert stream.get() is None
+        assert current() == expected
+        connected.invoke("TestService", procedure % "set", *args, other)
+        assert wait_until(lambda: current() == expected)
+    finally:
+        stream.remove()
 
 
 section("Handles")

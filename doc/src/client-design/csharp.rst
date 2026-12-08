@@ -70,14 +70,16 @@ is an error there.
 
 An expression tree cannot assign, so a setter is named by a read of its property, as
 ``GetSetCallTemplate ((Engine x) => x.Throttle)``. ``GetSetCall (() => engine.Throttle, 0.5f)``
-takes the value as a second argument, and is named apart from ``GetCall``, which would otherwise
-differ only by the value. The stub's property carries the setter's procedure in an
-``RPCSetterAttribute``, with the service's ``_TypeSpecs`` class for the value's spec.
+and ``AddSetStream (() => control.Throttle, 0.5f)`` take the value as a second argument. They are
+named apart from ``GetCall`` and ``AddStream``, which would otherwise differ only by the value.
+The stub's property carries the setter's procedure in an ``RPCSetterAttribute``, with the
+service's ``_TypeSpecs`` class for the value's spec.
 
 A lambda cannot read a property with no getter, such as ``Part.Glow``. Each lambda form has a
 ``nameof`` twin, checked at run time only: ``GetSetCallTemplate<Part> (nameof (Part.Glow))``,
-``GetSetCall (part, nameof (Part.Glow), true)``, and ``AddStream<double> (flight, nameof
-(Flight.MeanAltitude))``, ``AddEvent`` and ``GetCall`` for a getter.
+``GetSetCall (part, nameof (Part.Glow), true)`` and ``AddSetStream`` for a setter, and
+``AddStream<double> (flight, nameof (Flight.MeanAltitude))``, ``AddEvent`` and ``GetCall`` for a
+getter.
 
 Ownership
 ---------
