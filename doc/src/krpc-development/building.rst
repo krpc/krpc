@@ -2,9 +2,9 @@ Building from Source
 ====================
 
 kRPC builds with `Bazel <https://bazel.build>`_. The build is hermetic. It downloads the
-toolchains for C#, Python, Java, C, C++, Lua and JavaScript, and a set of stub KSP assemblies
-from the `ksp-lib <https://github.com/krpc/ksp-lib>`_ repository. You do not need Mono, the .NET
-SDK, a JDK, Node.js or a copy of the game to build it.
+toolchains for C#, Python, Java, C, C++, Lua, JavaScript and Go, and a set of stub KSP
+assemblies from the `ksp-lib <https://github.com/krpc/ksp-lib>`_ repository. You do not need
+Mono, the .NET SDK, a JDK, Node.js, Go or a copy of the game to build it.
 
 Requirements
 ------------
@@ -116,7 +116,8 @@ its own target:
 * ``//service/<name>``, such as ``//service/SpaceCenter`` - a service. ``service/registry.bzl``
   lists them.
 * ``//client/python``, ``//client/csharp``, ``//client/cpp``, ``//client/cnano``,
-  ``//client/java``, ``//client/js``, ``//client/lua`` - the client libraries.
+  ``//client/java``, ``//client/js``, ``//client/lua``, ``//client/go:krpc`` - the client
+  libraries.
 * ``//protobuf:csharp``, ``//protobuf:java``, ``//protobuf:lua``, ``//protobuf:python`` - the
   protobuf code for each language.
 * ``//doc:html`` - the documentation.
@@ -174,6 +175,8 @@ The lock files regenerate with these commands, after a hand edit of the file nam
 * ``tools/build/dotnet/paket.dependencies``: ``bazel run //tools/build/dotnet:update``
 * ``maven.install`` in ``MODULE.bazel``: ``RULES_JVM_EXTERNAL_REPIN=1 bazel run @unpinned_maven//:pin``
 * ``client/js/package.json``: ``bazel run -- @pnpm --dir $PWD/client/js install --lockfile-only``
+* ``client/go/go.mod``: ``bazel run @rules_go//go -- -C $PWD/client/go mod tidy -e``. The
+  generated packages are not in the directory, and ``-e`` passes over them.
 
 A C# target depends on a NuGet package through its lowercase name, such as
 ``@paket.main//google.protobuf``. The target framework of the target selects the package's assets

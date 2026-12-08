@@ -1,0 +1,2 @@
+# The conformance tests the Go client fails, one per line, with the reason as a comment
+test_objects.py::test_extension_member_of_a_base_class  # The bundled stubs lack the extension members, which only the server's build holds

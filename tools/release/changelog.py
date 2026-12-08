@@ -50,6 +50,7 @@ COMPONENTS = {
     "client/cnano": "C-nano client",
     "client/csharp": "C# client",
     "client/cpp": "C++ client",
+    "client/go": "Go client",
     "client/java": "Java client",
     "client/js": "JavaScript client",
     "client/lua": "Lua client",

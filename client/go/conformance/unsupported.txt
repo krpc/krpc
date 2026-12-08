@@ -1,0 +1,77 @@
+# The conformance tests the Go client's language has no way to carry out, one per line, with the reason as a comment
+test_calls.py::test_skipped_required_argument[procedure]  # Go has no way to leave out an argument with no default
+test_calls.py::test_skipped_required_argument[method]  # As test_skipped_required_argument[procedure]
+test_calls.py::test_skipped_required_argument[static-method]  # As test_skipped_required_argument[procedure]
+test_calls.py::test_class_extension_members  # The testee dispatch covers KRPC, TestService and ConformanceService only
+test_calls.py::test_deprecated_procedure  # Go marks a deprecated member in its doc comment, which the compiler does not report
+test_calls.py::test_deprecated_property[getter]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_property[setter]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_class  # As test_deprecated_procedure
+test_calls.py::test_deprecated_method  # As test_deprecated_procedure
+test_calls.py::test_deprecated_enum  # As test_deprecated_procedure
+test_calls.py::test_deprecated_enum_value  # As test_deprecated_procedure
+test_calls.py::test_deprecated_struct  # As test_deprecated_procedure
+test_calls.py::test_deprecated_struct_field  # As test_deprecated_procedure
+test_calls.py::test_deprecated_exception  # As test_deprecated_procedure
+test_calls.py::test_deprecated_class_member[method]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_class_member[static-method]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_class_member[property]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_enum_member  # As test_deprecated_procedure
+test_calls.py::test_deprecated_struct_member  # As test_deprecated_procedure
+test_calls.py::test_deprecated_service  # As test_deprecated_procedure
+test_calls.py::test_deprecated_service_member[procedure]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_service_member[property]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_service_member[class]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_service_member[class-method]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_service_member[enum]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_service_member[enum-value]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_service_member[struct]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_service_member[struct-field]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_service_member[exception]  # As test_deprecated_procedure
+test_calls.py::test_deprecated_reason  # As test_deprecated_procedure
+test_calls.py::test_deprecated_reason_of_member  # As test_deprecated_procedure
+test_calls.py::test_deprecated_reason_of_container  # As test_deprecated_procedure
+test_calls.py::test_deprecated_reason_of_class  # As test_deprecated_procedure
+test_calls.py::test_deprecated_class_inherited_member  # As test_deprecated_procedure
+test_calls.py::test_not_deprecated[procedure]  # As test_deprecated_procedure
+test_calls.py::test_not_deprecated[property]  # As test_deprecated_procedure
+test_calls.py::test_not_deprecated[class]  # As test_deprecated_procedure
+test_calls.py::test_not_deprecated[enum]  # As test_deprecated_procedure
+test_calls.py::test_not_deprecated[enum-value]  # As test_deprecated_procedure
+test_calls.py::test_not_deprecated[struct]  # As test_deprecated_procedure
+test_calls.py::test_not_deprecated[struct-field]  # As test_deprecated_procedure
+test_calls.py::test_not_deprecated[exception]  # As test_deprecated_procedure
+test_connection.py::test_handshake_timeout_values[zero]  # Go's zero time.Duration is the default timeout
+test_connection.py::test_handshake_timeout_values[negative]  # A negative time.Duration is no limit, as Go's network settings take it
+test_connection.py::test_handshake_timeout_values[nan]  # A time.Duration cannot hold NaN
+test_connection.py::test_stall_timeout_values[zero]  # As test_handshake_timeout_values[zero]
+test_connection.py::test_stall_timeout_values[negative]  # As test_handshake_timeout_values[negative]
+test_connection.py::test_stall_timeout_values[nan]  # As test_handshake_timeout_values[nan]
+test_connection.py::test_close_interrupted  # Go has no interrupt of a goroutine
+test_objects.py::test_hash  # Go has no hash of a value
+test_objects.py::test_hash_across_connections  # As test_hash
+test_objects.py::test_static_method_through_an_object_connection  # Go calls a static method through its package
+test_values.py::test_structure_hash  # As test_objects.py::test_hash
+test_values.py::test_null_for_non_nullable[double]  # The client's type cannot hold null
+test_values.py::test_null_for_non_nullable[float]  # The client's type cannot hold null
+test_values.py::test_null_for_non_nullable[sint32]  # The client's type cannot hold null
+test_values.py::test_null_for_non_nullable[sint64]  # The client's type cannot hold null
+test_values.py::test_null_for_non_nullable[uint32]  # The client's type cannot hold null
+test_values.py::test_null_for_non_nullable[uint64]  # The client's type cannot hold null
+test_values.py::test_null_for_non_nullable[bool]  # The client's type cannot hold null
+test_values.py::test_null_for_non_nullable[enum]  # The client's type cannot hold null
+test_values.py::test_null_for_non_nullable[string]  # The client's type cannot hold null
+test_values.py::test_null_for_non_nullable[tuple]  # The client's type cannot hold null
+test_values.py::test_null_for_non_nullable[struct]  # The client's type cannot hold null
+test_values.py::test_null_for_non_nullable[bytes]  # A nil slice is the empty value in Go
+test_values.py::test_null_for_non_nullable[list]  # As test_null_for_non_nullable[bytes]
+test_values.py::test_null_for_non_nullable[set]  # A nil map is the empty value in Go
+test_values.py::test_null_for_non_nullable[dictionary]  # As test_null_for_non_nullable[set]
+test_values.py::test_null_in_non_nullable_slot[list-element]  # The client's type cannot hold null
+test_values.py::test_null_in_non_nullable_slot[string-element]  # The client's type cannot hold null
+test_values.py::test_null_in_non_nullable_slot[set-element]  # The client's type cannot hold null
+test_values.py::test_null_in_non_nullable_slot[dictionary-key]  # The client's type cannot hold null
+test_values.py::test_null_in_non_nullable_slot[dictionary-value]  # The client's type cannot hold null
+test_values.py::test_null_in_non_nullable_slot[tuple-item]  # The client's type cannot hold null
+test_values.py::test_null_in_non_nullable_slot[struct-field]  # The client's type cannot hold null
+test_values.py::test_null_in_non_nullable_slot[nested-element]  # The client's type cannot hold null

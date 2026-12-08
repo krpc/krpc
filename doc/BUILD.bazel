@@ -164,6 +164,7 @@ changeloggen(
         "//client/cnano:CHANGELOG.md",
         "//client/csharp:CHANGELOG.md",
         "//client/cpp:CHANGELOG.md",
+        "//client/go:CHANGELOG.md",
         "//client/java:CHANGELOG.md",
         "//client/js:CHANGELOG.md",
         "//client/lua:CHANGELOG.md",

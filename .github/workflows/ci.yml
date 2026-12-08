@@ -91,6 +91,9 @@ jobs:
             test: //client/js:test
             artifact: client-js
             path: bazel-bin/client/js/krpc-js-*.tgz
+          - name: test-client-go
+            build: //client/go:krpc
+            test: //client/go:test
           - name: test-client-http
             test: //client/http:test
           - name: test-tools
@@ -207,6 +210,9 @@ jobs:
           - name: test-client-js
             build: //client/js:js
             test: //client/js:test
+          - name: test-client-go
+            build: //client/go/...
+            test: //client/go:test
           - name: test-client-http
             test: //client/http:test
           - name: test-tools
