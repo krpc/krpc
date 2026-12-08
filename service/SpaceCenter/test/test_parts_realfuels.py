@@ -2,6 +2,7 @@ import time
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsRealFuels(TestCase):
@@ -93,7 +94,7 @@ class TestPartsRealFuels(TestCase):
         self.assertRaises(RuntimeError, getattr, engine_part, "boiloff_rate")
 
 
-class TestPartsRealFuelsEditor(TestCase):
+class TestPartsRealFuelsEditor(EditorCraft, TestCase):
     """Exercise the RealFuels state that can be read from the editor.
 
     RealFuels sets an engine's ignitions, ullage and pressure feeding from its config
@@ -104,16 +105,7 @@ class TestPartsRealFuelsEditor(TestCase):
     """
 
     mods = ["RealFuels", "RealFuels-Stock"]
-
-    @classmethod
-    def setUpClass(cls):
-        cls.new_save()
-        cls.enter_editor("VAB", craft="PartsEngine")
-        cls.parts = cls.connect().space_center.editor.vessel.parts
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.leave_editor()
+    craft = "PartsEngine"
 
     def part_with_name(self, name):
         parts = self.parts.with_name(name)
@@ -147,8 +139,8 @@ class TestPartsRealFuelsEditor(TestCase):
         self.assertTrue(any(tank.highly_pressurized for tank in tanks))
         self.assertTrue(any(not tank.highly_pressurized for tank in tanks))
         for tank in tanks:
-            # Nothing boils off in the editor.
-            self.assertEqual(0, tank.boiloff_rate)
+            # Boiloff happens in flight
+            self.assert_flight_only(tank, "boiloff_rate")
 
 
 class TestPartsRealFuelsBoiloff(TestCase):
