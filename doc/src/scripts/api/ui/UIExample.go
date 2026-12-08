@@ -18,7 +18,8 @@ func main() {
 	check(ui.New(conn).Message(ctx, "Hello, World!",
 		ui.WithDuration(10),
 		ui.WithPosition(ui.MessagePositionTopCenter),
-		ui.WithColor(stdlib.ColorRGBA{R: 1, G: 0.92, B: 0.016, A: 1}),
+		ui.WithColor(stdlib.ColorRGBA{
+			R: 1, G: 0.92, B: 0.016, A: 1}),
 		ui.WithSize(20)))
 }
 

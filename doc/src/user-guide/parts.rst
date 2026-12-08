@@ -78,6 +78,12 @@ This example walks the tree depth first, and prints each part indented by its de
       .. literalinclude:: /scripts/user-guide/parts/TreeTraversal.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/parts/TreeTraversal.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
 For the example vessel, it prints:
 
 .. code-block:: none
@@ -154,6 +160,12 @@ as before, and prints each part's attachment mode:
 
       .. literalinclude:: /scripts/user-guide/parts/AttachmentModes.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/parts/AttachmentModes.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
 
 For the example vessel, it prints:
 
@@ -410,6 +422,14 @@ opens each cargo bay of the vessel being built, and prints its title:
 
       .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.js
          :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.go
+         :language: go
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:

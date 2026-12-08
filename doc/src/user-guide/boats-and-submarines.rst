@@ -66,6 +66,14 @@ with:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/boats-and-submarines/BuoyantForce.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 Compare that force with the vessel's weight. A hull with more buoyancy than its weight
 floats. A submarine trims its tanks to move between the two.
 :attr:`Part.displacement` and :meth:`Part.buoyant_force_at` give the same figures for one
@@ -146,6 +154,14 @@ what the other two axes carry:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/boats-and-submarines/CenterOfBuoyancy.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 :attr:`Flight.center_of_buoyancy` is null when no part of the vessel is in the water, or the body
 has no ocean.
 
@@ -207,6 +223,14 @@ mass:
 
       .. literalinclude:: /scripts/user-guide/boats-and-submarines/BuoyantTorque.js
          :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/boats-and-submarines/BuoyantTorque.go
+         :language: go
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:
@@ -277,6 +301,14 @@ nose-up in the vehicle assembly building is simulated floating on its bottom:
 
       .. literalinclude:: /scripts/user-guide/boats-and-submarines/EditorTorque.js
          :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/boats-and-submarines/EditorTorque.go
+         :language: go
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:
@@ -354,6 +386,14 @@ settings, a part is destroyed when its static plus dynamic pressure exceeds
 
       .. literalinclude:: /scripts/user-guide/boats-and-submarines/PressureLimits.js
          :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/boats-and-submarines/PressureLimits.go
+         :language: go
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:
@@ -465,3 +505,9 @@ sits from its center of mass:
 
       .. literalinclude:: /scripts/user-guide/boats-and-submarines/BuoyancyTrim.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/boats-and-submarines/BuoyancyTrim.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error

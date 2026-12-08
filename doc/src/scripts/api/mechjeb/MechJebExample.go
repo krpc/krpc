@@ -13,7 +13,9 @@ import (
 
 func main() {
 	ctx := context.Background()
-	conn := must(krpc.Connect(ctx, krpc.Options{Name: "MechJeb Example"}))
+	conn := must(krpc.Connect(ctx, krpc.Options{
+		Name: "MechJeb Example",
+	}))
 	defer conn.Close()
 	vessel := must(spacecenter.New(conn).ActiveVessel(ctx))
 	ascent := must(mechjeb.New(conn).AscentGuidance(ctx))

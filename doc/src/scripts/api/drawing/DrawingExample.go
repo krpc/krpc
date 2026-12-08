@@ -12,7 +12,9 @@ import (
 
 func main() {
 	ctx := context.Background()
-	conn := must(krpc.Connect(ctx, krpc.Options{Name: "Drawing Example"}))
+	conn := must(krpc.Connect(ctx, krpc.Options{
+		Name: "Drawing Example",
+	}))
 	defer conn.Close()
 	vessel := must(spacecenter.New(conn).ActiveVessel(ctx))
 	frame := must(vessel.ReferenceFrame(ctx))

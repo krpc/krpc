@@ -12,7 +12,9 @@ import (
 
 func main() {
 	ctx := context.Background()
-	conn := must(krpc.Connect(ctx, krpc.Options{Name: "SCANsat Example"}))
+	conn := must(krpc.Connect(ctx, krpc.Options{
+		Name: "SCANsat Example",
+	}))
 	defer conn.Close()
 	vessel := must(spacecenter.New(conn).ActiveVessel(ctx))
 	ss := scansat.New(conn)

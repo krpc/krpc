@@ -49,6 +49,12 @@ your Kerbals by deploying all the parachutes:
       .. literalinclude:: /scripts/tutorials/parts/DeployParachutes.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/parts/DeployParachutes.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
 The script deploys the parachutes one call at a time, and the game can advance between the
 calls. A :ref:`server side function <server-side-functions>` deploys them all in the same
 physics tick, with a single call. Python and JavaScript compile it from a function. A C#
@@ -153,6 +159,12 @@ control the vessel from it:
       .. literalinclude:: /scripts/tutorials/parts/ControlFromHere.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/parts/ControlFromHere.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
 Combined Specific Impulse
 -------------------------
 
@@ -196,6 +208,12 @@ https://wiki.kerbalspaceprogram.com/wiki/Specific_impulse#Multiple_engines
 
       .. literalinclude:: /scripts/tutorials/parts/CombinedIsp.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/parts/CombinedIsp.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
 
 The script reads the thrust and specific impulse of each engine with separate calls, which can
 land in different physics ticks. A :ref:`server side function <server-side-functions>`

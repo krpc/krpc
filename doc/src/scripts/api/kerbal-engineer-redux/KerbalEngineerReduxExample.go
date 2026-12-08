@@ -30,7 +30,8 @@ func main() {
 	if burn == nil {
 		fmt.Println("Not enough delta-v for the burn")
 	} else {
-		fmt.Printf("A 500 m/s burn takes %.1f seconds\n", burn.Duration)
+		fmt.Printf("A 500 m/s burn takes %.1f seconds\n",
+			burn.Duration)
 	}
 }
 
