@@ -178,9 +178,11 @@ namespace KRPC.Test
         public void QueuedRequestsAreDroppedWhenTheClientDisconnects ()
         {
             var mock = new Mock<ITestService> (MockBehavior.Strict);
+            var started = false;
             var cleanups = 0;
             mock.Setup (x => x.BlockingProcedureReturns (It.IsAny<int> (), It.IsAny<int> ()))
-                .Returns ((int n, int sum) => Operation.Of<int> (Sum (n, sum, () => cleanups++)));
+                .Returns ((int n, int sum) => Operation.Of<int> (
+                    Sum (n, sum, () => cleanups++, () => started = true)));
             var executed = 0;
             mock.Setup (x => x.ProcedureNoArgsNoReturn ()).Callback (() => executed++);
             TestService.Service = mock.Object;
@@ -189,11 +191,15 @@ namespace KRPC.Test
             Send (BlockingRequest (1, 10));
             for (ulong id = 2; id <= 10; id++)
                 Send (MessageHarness.Request (id));
-            for (int i = 0; i < 5; i++)
+            // The reader thread delivers the waiting call some time after the send
+            var timer = Stopwatch.StartNew ();
+            while (!started) {
+                Assert.Less (timer.ElapsedMilliseconds, 10000, "Timed out waiting for the call");
                 core.Update ();
+            }
             socket.Close ();
             // The reader thread reads the end of the stream some time after the close
-            var timer = Stopwatch.StartNew ();
+            timer.Restart ();
             while (server.Clients.Any (x => x.Connected)) {
                 Assert.Less (timer.ElapsedMilliseconds, 10000, "Timed out waiting for the disconnect");
                 Thread.Sleep (1);
@@ -285,8 +291,10 @@ namespace KRPC.Test
             return Operation.Of<int> (Sum (n, sum, null));
         }
 
-        static IEnumerable<Step> Sum (int n, int sum, Action cleanup)
+        static IEnumerable<Step> Sum (int n, int sum, Action cleanup, Action start = null)
         {
+            if (start != null)
+                start ();
             try {
                 for (; n > 0; n--) {
                     sum += n;
