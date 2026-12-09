@@ -1,5 +1,6 @@
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
@@ -59,6 +60,8 @@ class LuaLanguage(Language):
             return self.type_map[typ.protobuf_type.code]
         if isinstance(typ, (StreamType, EventType)):
             return self.type_map[Type.UINT64]
+        if isinstance(typ, CallType):
+            return "krpc.Procedure"
         if isinstance(typ, MessageType):
             # A table, named by the protobuf message type it holds
             return "krpc.schema.%s" % typ.message_type.__name__

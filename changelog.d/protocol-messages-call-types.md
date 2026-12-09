@@ -39,3 +39,11 @@
     `get_call_template`, in place of the `ProcedureCall` message (#1486)
   - **Breaking:** Take a `Procedure`, which `Call` and `CallTemplate` derive from, in
     `KRPC.Expression.call` and `call_with_arguments` (#1486)
+
+## client/lua
+
+- Server side functions
+  - **Breaking:** Return a `krpc.Call` from `Connection:get_call`, and a `krpc.CallTemplate`
+    from `get_call_template`, in place of the `ProcedureCall` message table (#1486)
+  - **Breaking:** Take a `krpc.Procedure`, which `Call` and `CallTemplate` derive from, in
+    `KRPC.Expression.call` and `call_with_arguments` (#1486)

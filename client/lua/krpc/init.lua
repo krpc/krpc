@@ -7,6 +7,7 @@ local Types = require 'krpc.types'
 local encoder = require 'krpc.encoder'
 local decoder = require 'krpc.decoder'
 local errors = require 'krpc.error'
+local calls = require 'krpc.call'
 
 local krpc = {}
 
@@ -16,6 +17,11 @@ krpc.limits = limits
 
 -- The error classes, such as krpc.ConnectionError
 for name, cls in pairs(errors) do
+  krpc[name] = cls
+end
+
+-- The call classes, such as krpc.Call
+for name, cls in pairs(calls) do
   krpc[name] = cls
 end
 

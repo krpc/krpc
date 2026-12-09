@@ -982,14 +982,13 @@ and a comparison:
 
 Two kinds of object appear here:
 
-* A **procedure call message** describes an RPC without invoking it. Each client builds one
-  from a call written in its own language, as the examples show. Building a call message is a
-  local operation.
-* An **expression object** is a node of the tree. :meth:`Expression.call` embeds a procedure
-  call message, which the server invokes on each evaluation. A procedure with no return value
+* A **call** describes an RPC without invoking it. Each client builds one from a call written in
+  its own language, as the examples show. Building a call is a local operation.
+* An **expression object** is a node of the tree. :meth:`Expression.call` embeds a call, which
+  the server invokes on each evaluation. A procedure with no return value
   embeds as a statement.
 
-A call message carries its arguments, as the call for a stream does. A call template carries none,
+A call carries its arguments, as the call for a stream does. A call template carries none,
 for :meth:`Expression.call_with_arguments` to give each one as an expression. See
 :ref:`server-side-functions-collections`.
 
