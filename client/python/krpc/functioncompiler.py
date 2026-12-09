@@ -33,13 +33,16 @@ from krpc.definiteassignment import (
     nonlocal_names,
     pattern_names,
 )
-from krpc.definitions import GETTER, METHOD, STATIC_METHOD
 from krpc.encoder import Encoder
 from krpc.error import CompilationError
 from krpc.expressionutils import (
+    GETTER,
+    METHOD,
     NUMERIC_CODES,
     NUMERIC_NAMES,
+    STATIC_METHOD,
     Metadata,
+    Signature,
     build_ptype,
     common_numeric_code,
     common_ptype,
@@ -1005,7 +1008,7 @@ class _Compiler:
                 procedure = self._metadata.procedures.get(
                     (message.service, message.procedure)
                 )
-                if procedure is not None and procedure.HasField("return_type"):
+                if procedure is not None and procedure.return_type is not None:
                     ptype = procedure.return_type
                 else:
                     return_type = cast(
@@ -4696,7 +4699,7 @@ class _Compiler:
         self,
         node: ast.AST | None,
         service: str,
-        procedure: KRPC.Procedure,
+        procedure: Signature,
         args: list[_Result | None],
     ) -> _Result:
         # A StdLib call computes the same value from the same arguments
@@ -4722,7 +4725,7 @@ class _Compiler:
                 node, arg, procedure, parameter
             )
         expression = self._expr.call_with_arguments(call, expressions)
-        if not procedure.HasField("return_type"):
+        if procedure.return_type is None:
             self._valueless_calls.append(expression)
             return _Result(expression=expression)
         return _Result(expression=expression, ptype=procedure.return_type)
@@ -4731,7 +4734,7 @@ class _Compiler:
         self,
         node: ast.AST | None,
         result: _Result,
-        procedure: KRPC.Procedure,
+        procedure: Signature,
         parameter: KRPC.Parameter | None,
     ) -> Expression:
         if parameter is None:
@@ -4888,7 +4891,7 @@ class _Compiler:
         class_name: str | None,
         member: str,
         kind: str,
-    ) -> tuple[str, KRPC.Procedure]:
+    ) -> tuple[str, Signature]:
         entry = self._metadata.members.get((service, class_name, member, kind))
         if entry is None and class_name is not None:
             # An extension member of a base class has a procedure of the base class alone

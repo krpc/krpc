@@ -20,7 +20,8 @@ Dynamic Stubs
 
 The client has no generated code. ``Connection:_init`` calls ``KRPC.GetServices``, registers the
 types of every service, then builds each service, as a procedure can name a type from any service.
-``service.members`` takes each member's kind from the group the ``Services`` message puts it in.
+The builders take each method, static method and property from its group in the ``Services``
+message. A class member's instance parameter comes from its class.
 
 * ``_construct_func`` compiles each procedure with ``load``, into a function with fixed parameters.
   Arguments are read by position, so a ``nil`` leaves a hole and the later ones are still sent.

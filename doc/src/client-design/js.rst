@@ -9,8 +9,10 @@ Services and Declarations
 -------------------------
 
 Every service is built at connect from ``GetServices``. The client then has the members of the
-server it connects to. ``members`` in ``definitions.ts`` takes each member's kind from the group
-the ``Services`` message puts it in.
+server it connects to. ``serviceCallables`` in ``types.ts`` lists the methods and property
+accessors of a service and its classes, from their groups in the ``Services`` message, with the
+types of each call. A class member's instance comes first. The connection and the function
+compiler build their members from it.
 
 * A connect registers the types of every service, then the members of every class, then the
   services.

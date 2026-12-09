@@ -1,7 +1,7 @@
 import { create, fromBinary } from "@bufbuild/protobuf";
 import { Call, type CallTemplate, templateOf } from "./calls.js";
 import { decode, encode, NO_OBJECTS, type ObjectFactory } from "./codec.js";
-import { members as definedMembers, type MemberKind } from "./definitions.js";
+import type { MemberKind } from "./definitions.js";
 import {
   type Deprecatable,
   Deprecations,
@@ -19,13 +19,12 @@ import {
   StreamError,
 } from "./errors.js";
 import { Functions } from "./functions.js";
-import { accessorName, camelCase, memberName, serviceName, typeName } from "./naming.js";
+import { accessorName, memberName, serviceName, typeName } from "./naming.js";
 import { deriveClass, ObjectCache, RemoteObject, RemoteService } from "./objects.js";
 import { namedOf, name as nameValue, registered } from "./registry.js";
 import {
   type Argument,
   ArgumentSchema,
-  type Procedure,
   type ProcedureCall,
   ProcedureCallSchema,
   type Service,
@@ -37,9 +36,12 @@ import type { Expression } from "./services/KRPC.js";
 import { Session } from "./session.js";
 import { type Event, type Stream, StreamManager } from "./streams.js";
 import {
+  type CallTypes,
+  callables,
+  classCallables,
   MalformedDefinitionsError,
   type Struct,
-  type Type,
+  serviceCallables,
   Types,
   UnknownTypeError,
 } from "./types.js";
@@ -408,58 +410,41 @@ function isInherited(
 }
 
 /** A procedure, with the types its arguments and result are encoded as. */
-interface Signature {
+interface Signature extends CallTypes {
   readonly service: string;
   readonly procedure: string;
-  readonly parameters: readonly {
-    readonly name: string;
-    readonly type: Type;
-    readonly optional: boolean;
-  }[];
-  readonly result: Type | null;
 }
 
 /** The signature of a procedure, or null for a procedure with a type the client cannot use. */
-function signature(types: Types, service: string, procedure: Procedure): Signature | null {
-  try {
-    return {
-      service,
-      procedure: procedure.name,
-      parameters: procedure.parameters.map((x) => {
-        if (x.type === undefined) {
-          throw new UnknownTypeError(`Parameter ${x.name} has no type`);
-        }
-        return { name: camelCase(x.name), type: types.get(x.type), optional: x.hasDefaultValue };
-      }),
-      result: procedure.returnType === undefined ? null : types.get(procedure.returnType),
-    };
-  } catch (error) {
-    if (error instanceof UnknownTypeError) {
-      return null;
-    }
-    throw error;
-  }
+function signature(service: string, procedure: string, types: CallTypes | null): Signature | null {
+  return types === null ? null : { service, procedure, ...types };
 }
 
-/** The procedures of the KRPC service of each connection, by name. */
-const krpcProcedures = new WeakMap<Context, Map<string, Procedure>>();
+/** The signatures of the procedures of the KRPC service of each connection, by name. */
+const krpcSignatures = new WeakMap<Context, Map<string, Signature | null>>();
+
+/** The signatures of the procedures of the KRPC service, by name. */
+function krpcSignaturesOf(context: Context): Map<string, Signature | null> {
+  const result = new Map<string, Signature | null>();
+  const service = context.services.find((x) => x.name === "KRPC");
+  if (service === undefined) {
+    return result;
+  }
+  for (const [, x] of serviceCallables(context.types, service)) {
+    result.set(x.procedure, signature("KRPC", x.procedure, x.types));
+  }
+  return result;
+}
 
 /** Calls a procedure of the KRPC service, such as an internal one the services leave out. */
 function callKRPC(context: Context, name: string, args: readonly unknown[]): Promise<unknown> {
-  let procedures = krpcProcedures.get(context);
-  if (procedures === undefined) {
-    const service = context.services.find((x) => x.name === "KRPC");
-    procedures = new Map(
-      (service === undefined ? [] : definedMembers(service)).map((x) => [
-        x.procedure.name,
-        x.procedure,
-      ]),
-    );
-    krpcProcedures.set(context, procedures);
+  let signatures = krpcSignatures.get(context);
+  if (signatures === undefined) {
+    signatures = krpcSignaturesOf(context);
+    krpcSignatures.set(context, signatures);
   }
-  const procedure = procedures.get(name);
-  const sig = procedure === undefined ? null : signature(context.types, "KRPC", procedure);
-  if (sig === null) {
+  const sig = signatures.get(name);
+  if (sig === undefined || sig === null) {
     return Promise.reject(new TypeError(`The server has no procedure KRPC.${name}`));
   }
   return invoke(context, sig, args);
@@ -694,54 +679,61 @@ function addClassMembers(
   // The members deprecated classes inherit, wrapped once every class has its own members
   const inherited: { cls: new (id: bigint) => RemoteObject; key: string; message: string }[] = [];
   for (const service of context.services) {
-    for (const { kind, className, name: member, procedure } of definedMembers(service)) {
-      if (procedure.internal || className === null) {
-        continue;
-      }
-      const sig = signature(context.types, service.name, procedure);
-      if (sig === null) {
-        continue;
-      }
+    for (const definition of service.classes) {
+      const className = definition.name;
       const qualified = `${service.name}.${className}`;
       const cls = classes.get(qualified);
       if (cls === undefined) {
         continue;
       }
-      const key = memberKey(kind, member);
-      const message = deprecationMessage(
+      for (const {
+        kind,
+        name: member,
+        definition: x,
+        internal,
         procedure,
-        service.name,
-        `${service.name}.${typeName(className)}.${key}`,
-      );
-      if (kind === "static") {
-        define(
-          cls,
-          key,
-          procedureMember(context, sig, message, (...args: unknown[]) => {
-            warnOf(context, message);
-            return invoke(context, sig, args);
-          }),
-        );
-        continue;
-      }
-      if (isInherited(instanceMembers, context.types, qualified, member)) {
-        if (message !== undefined && deprecatedClasses.has(qualified)) {
-          inherited.push({ cls, key, message });
+        types,
+      } of classCallables(context.types, service.name, definition)) {
+        const sig = signature(service.name, procedure, types);
+        if (internal || sig === null) {
+          continue;
         }
-        continue;
-      }
-      const call = function (this: RemoteObject, ...args: unknown[]) {
-        return invoke(context, sig, [this, ...args], 1);
-      };
-      let fn = call;
-      if (message !== undefined) {
-        fn = function (this: RemoteObject, ...args: unknown[]) {
-          warnOf(context, message);
-          return call.apply(this, args);
+        const key = memberKey(kind, member);
+        const message = deprecationMessage(
+          x,
+          service.name,
+          `${service.name}.${typeName(className)}.${key}`,
+        );
+        if (kind === "static") {
+          define(
+            cls,
+            key,
+            procedureMember(context, sig, message, (...args: unknown[]) => {
+              warnOf(context, message);
+              return invoke(context, sig, args);
+            }),
+          );
+          continue;
+        }
+        if (isInherited(instanceMembers, context.types, qualified, member)) {
+          if (message !== undefined && deprecatedClasses.has(qualified)) {
+            inherited.push({ cls, key, message });
+          }
+          continue;
+        }
+        const call = function (this: RemoteObject, ...args: unknown[]) {
+          return invoke(context, sig, [this, ...args], 1);
         };
-        unwrapped.set(fn, call);
+        let fn = call;
+        if (message !== undefined) {
+          fn = function (this: RemoteObject, ...args: unknown[]) {
+            warnOf(context, message);
+            return call.apply(this, args);
+          };
+          unwrapped.set(fn, call);
+        }
+        define(cls.prototype, key, procedureMember(context, sig, message, fn));
       }
-      define(cls.prototype, key, procedureMember(context, sig, message, fn));
     }
   }
   for (const { cls, key, message } of inherited) {
@@ -792,22 +784,23 @@ function serviceMembers(
   };
   let hasMembers =
     service.classes.length > 0 || service.enumerations.length > 0 || service.exceptions.length > 0;
-  for (const { kind, className, name, procedure } of definedMembers(service)) {
+  for (const { kind, name, definition, internal, procedure, types } of callables(
+    context.types,
+    "method",
+    service.procedures,
+    service.properties,
+  )) {
     // An internal procedure is for client libraries only
-    if (procedure.internal) {
-      continue;
-    }
-    if (className !== null) {
-      hasMembers ||= kind === "static";
+    if (internal) {
       continue;
     }
     hasMembers = true;
-    const sig = signature(context.types, service.name, procedure);
+    const sig = signature(service.name, procedure, types);
     if (sig === null) {
       continue;
     }
     const key = memberKey(kind, name);
-    const message = deprecationMessage(procedure, service.name, `${service.name}.${key}`);
+    const message = deprecationMessage(definition, service.name, `${service.name}.${key}`);
     members[key] = procedureMember(context, sig, message, (...args: unknown[]) => {
       warnOf(context, message);
       return invoke(context, sig, args);

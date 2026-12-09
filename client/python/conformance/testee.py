@@ -24,7 +24,6 @@ from google.protobuf import json_format
 
 import krpc
 import krpc.error
-from krpc.attributes import Attributes
 from krpc.connection import Connection
 from krpc.declarations import service_attribute, type_name
 from krpc.decoder import Decoder
@@ -489,54 +488,41 @@ class Testee:
         """The callable for a procedure, and the arguments to call it with. Getters and
         setters resolve to getattr and setattr, the form add_stream takes for a property.
         """
-        name = command.procedure
+        kind, class_name, name = parse_procedure(command.procedure)
+        member = member_name(name)
         args = [self._from_value(x) for x in command.arguments]
-        if Attributes.is_a_class_member(name):
-            member = Attributes.get_class_member_name(name)
-            if Attributes.is_a_class_static_method(name):
-                if command.HasField("through"):
-                    through = self._from_value(command.through)
-                    return getattr(through, member_name(member)), args
-                service = getattr(
-                    self._connection(), service_attribute(command.service)
-                )
-                cls = getattr(
-                    service, type_name(command.service, Attributes.get_class_name(name))
-                )
-                return getattr(cls, member_name(member)), args
-            if Attributes.is_a_class_property_getter(name):
-                return getattr, [args[0], member_name(member)]
-            if Attributes.is_a_class_property_setter(name):
-                return setattr, [args[0], member_name(member), args[1]]
-            return getattr(args[0], member_name(member)), args[1:]
-        service = getattr(self._connection(), service_attribute(command.service))
-        if Attributes.is_a_property_getter(name):
-            return getattr, [service, member_name(Attributes.get_property_name(name))]
-        if Attributes.is_a_property_setter(name):
-            prop = member_name(Attributes.get_property_name(name))
-            return setattr, [service, prop, args[0]]
-        return getattr(service, member_name(name)), args
+        if kind == "static_method" and command.HasField("through"):
+            return getattr(self._from_value(command.through), member), args
+        if class_name is not None and kind != "static_method":
+            if kind == "getter":
+                return getattr, [args[0], member]
+            if kind == "setter":
+                return setattr, [args[0], member, args[1]]
+            return getattr(args[0], member), args[1:]
+        owner = self._owner(command, class_name)
+        if kind == "getter":
+            return getattr, [owner, member]
+        if kind == "setter":
+            return setattr, [owner, member, args[0]]
+        return getattr(owner, member), args
 
     def _resolve_template(self, command: pb.Invoke) -> list[Any]:
         """The arguments of get_call_template for a procedure, which name the member through
         its class or service"""
-        name = command.procedure
+        kind, class_name, name = parse_procedure(command.procedure)
+        owner = self._owner(command, class_name)
+        if kind == "getter":
+            return [getattr, owner, member_name(name)]
+        if kind == "setter":
+            return [setattr, owner, member_name(name)]
+        return [getattr(owner, member_name(name))]
+
+    def _owner(self, command: pb.Invoke, class_name: str | None) -> Any:
+        """The service a procedure belongs to, or its class"""
         service = getattr(self._connection(), service_attribute(command.service))
-        if Attributes.is_a_class_member(name):
-            owner = getattr(
-                service, type_name(command.service, Attributes.get_class_name(name))
-            )
-            member = Attributes.get_class_member_name(name)
-            if Attributes.is_a_class_property_getter(name):
-                return [getattr, owner, member_name(member)]
-            if Attributes.is_a_class_property_setter(name):
-                return [setattr, owner, member_name(member)]
-            return [getattr(owner, member_name(member))]
-        if Attributes.is_a_property_getter(name):
-            return [getattr, service, member_name(Attributes.get_property_name(name))]
-        if Attributes.is_a_property_setter(name):
-            return [setattr, service, member_name(Attributes.get_property_name(name))]
-        return [getattr(service, member_name(name))]
+        if class_name is None:
+            return service
+        return getattr(service, type_name(command.service, class_name))
 
     def _call_back(
         self,
@@ -910,6 +896,25 @@ def declared_type(service: str, name: str) -> Any:
 def is_service(value: object) -> bool:
     """Whether a value is a service, which the client builds from the server's definitions."""
     return isinstance(value, RemoteService)
+
+
+def parse_procedure(name: str) -> tuple[str, str | None, str]:
+    """The kind, class name and name of the member a procedure name gives, by the naming
+    convention of procedures. A test can name a member the server has no procedure for, such
+    as a member a class inherits, which the client reaches through its base class."""
+    if name.startswith(("get_", "set_")):
+        return name[:3] + "ter", None, name[4:]
+    if "_" not in name:
+        return "method", None, name
+    class_name = name.partition("_")[0]
+    member = name.rpartition("_")[2]
+    if "_static_" in name:
+        return "static_method", class_name, member
+    if "_get_" in name:
+        return "getter", class_name, member
+    if "_set_" in name:
+        return "setter", class_name, member
+    return "method", class_name, member
 
 
 class Unsupported(Exception):

@@ -9,7 +9,6 @@ import * as readline from "node:readline";
 import { create, fromJsonString, type MessageInitShape, toJson } from "@bufbuild/protobuf";
 import { decode, encode } from "../dist/codec.js";
 import { type Connection, connect, contextOf, type DynamicConnection } from "../dist/connection.js";
-import { members as definedMembers } from "../dist/definitions.js";
 import {
   ConnectionError,
   EncodingError,
@@ -26,7 +25,13 @@ import type { Expression } from "../dist/services/KRPC.js";
 // The generated module of the test service, which declares its enumerations and structures
 import * as TestService from "../dist/services/TestService.js";
 import { Event, Stream } from "../dist/streams.js";
-import { RemoteEnum, RemoteFlags, RemoteStruct, type Type } from "../dist/types.js";
+import {
+  RemoteEnum,
+  RemoteFlags,
+  RemoteStruct,
+  serviceCallables,
+  type Type,
+} from "../dist/types.js";
 import { equals } from "../dist/values.js";
 import {
   type AddFunctionStream,
@@ -501,10 +506,13 @@ function endingCall(error: unknown): Call {
 function resultType(conn: Connection, command: Invoke): Type | undefined {
   const context = contextOf(conn);
   const service = context.services.find((x) => x.name === command.service);
-  const procedure = (service === undefined ? [] : definedMembers(service))
-    .map((x) => x.procedure)
-    .find((x) => x.name === command.procedure);
-  return procedure?.returnType === undefined ? undefined : context.types.get(procedure.returnType);
+  if (service === undefined) {
+    return undefined;
+  }
+  const found = serviceCallables(context.types, service).find(
+    ([, x]) => x.procedure === command.procedure,
+  );
+  return found?.[1].types?.result ?? undefined;
 }
 
 /** Calls a procedure, given the name the server gives it. The arguments include the instance of

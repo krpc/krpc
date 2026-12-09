@@ -3,7 +3,6 @@ from __future__ import annotations
 from collections.abc import Callable, Hashable, Iterable, Iterator
 from typing import (
     TYPE_CHECKING,
-    NamedTuple,
     TypeVar,
 )
 
@@ -39,89 +38,6 @@ Key = tuple[str, str, str]
 
 Node = TypeVar("Node")
 NodeKey = TypeVar("NodeKey", bound=Hashable)
-
-
-# The kinds of member a procedure is
-PROCEDURE = "procedure"
-METHOD = "method"
-STATIC_METHOD = "static_method"
-GETTER = "getter"
-SETTER = "setter"
-
-
-class Member(NamedTuple):
-    """A procedure of a service, as the member it is. The procedure is named as a call names
-    it, and a class member's takes the instance as its first parameter."""
-
-    kind: str
-    class_name: str | None
-    name: str
-    procedure: KRPC.Procedure
-
-
-def members(service: KRPC.Service) -> Iterator[Member]:
-    """The procedures of a service and of its classes, from the tree of its definitions"""
-    yield from _members(service.procedures, [], service.properties, None, None)
-    for cls in service.classes:
-        this = KRPC.Parameter(
-            name="this",
-            type=KRPC.Type(code=KRPC.Type.CLASS, service=service.name, name=cls.name),
-        )
-        yield from _members(
-            cls.methods, cls.static_methods, cls.properties, cls.name, this
-        )
-
-
-def _members(
-    methods: Iterable[KRPC.Procedure],
-    static_methods: Iterable[KRPC.Procedure],
-    properties: Iterable[KRPC.Property],
-    class_name: str | None,
-    this: KRPC.Parameter | None,
-) -> Iterator[Member]:
-    """The members of a service, or of a class with this its instance"""
-    instance = [] if this is None else [this]
-    for method in methods:
-        procedure = KRPC.Procedure()
-        procedure.CopyFrom(method)
-        procedure.name = method.procedure
-        if this is not None:
-            del procedure.parameters[:]
-            procedure.parameters.extend([this, *method.parameters])
-        kind = PROCEDURE if class_name is None else METHOD
-        yield Member(kind, class_name, method.name, procedure)
-    for method in static_methods:
-        procedure = KRPC.Procedure()
-        procedure.CopyFrom(method)
-        procedure.name = method.procedure
-        yield Member(STATIC_METHOD, class_name, method.name, procedure)
-    for prop in properties:
-        if prop.HasField("getter"):
-            getter = _accessor(prop, prop.getter, instance)
-            getter.return_type.CopyFrom(prop.type)
-            yield Member(GETTER, class_name, prop.name, getter)
-        if prop.HasField("setter"):
-            setter = _accessor(prop, prop.setter, instance)
-            setter.parameters.add(name="value", type=prop.type)
-            yield Member(SETTER, class_name, prop.name, setter)
-
-
-def _accessor(
-    prop: KRPC.Property, accessor: KRPC.Accessor, instance: list[KRPC.Parameter]
-) -> KRPC.Procedure:
-    """A property accessor as a procedure"""
-    return KRPC.Procedure(
-        name=accessor.procedure,
-        procedure=accessor.procedure,
-        id=accessor.id,
-        parameters=instance,
-        game_scenes=accessor.game_scenes,
-        documentation=prop.documentation,
-        deprecated=accessor.deprecated,
-        deprecated_reason=accessor.deprecated_reason,
-        multi_tick=accessor.multi_tick,
-        required_mods=accessor.required_mods,
-    )
 
 
 class Definition:

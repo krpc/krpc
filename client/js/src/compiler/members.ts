@@ -1,23 +1,15 @@
-import { type ServiceMember, members as serviceMembers } from "../definitions.js";
+import type { MemberKind } from "../definitions.js";
 import { deprecationMessage } from "../deprecation.js";
 import { nativeError } from "../errors.js";
-import { camelCase, memberName, typeName } from "../naming.js";
-import type { Procedure, Service } from "../schema/krpc_pb.js";
-import { type Type, type Types, UnknownTypeError } from "../types.js";
-
-/** A parameter of a procedure, named in lower camel case. */
-export interface Parameter {
-  readonly name: string;
-  readonly type: Type;
-  readonly optional: boolean;
-}
+import { memberName, typeName } from "../naming.js";
+import type { Service } from "../schema/krpc_pb.js";
+import { type Callable, type CallTypes, serviceCallables, type Types } from "../types.js";
 
 /** A procedure a function can call, with the types of its parameters and result. */
-export interface Member {
+export interface Member extends CallTypes {
   readonly service: string;
-  readonly procedure: Procedure;
-  readonly parameters: readonly Parameter[];
-  readonly result: Type | null;
+  /** The name of the procedure, as a call names it. */
+  readonly procedure: string;
   /** The member's name in messages, such as `SpaceCenter.Vessel.flight`. */
   readonly name: string;
   /** The warning for a use of a deprecated member. */
@@ -64,9 +56,9 @@ export class MemberIndex {
     }
     this.exceptions = exceptions;
     for (const service of services) {
-      for (const member of serviceMembers(service)) {
-        if (!member.procedure.internal) {
-          this.#add(service.name, member, types);
+      for (const [className, x] of serviceCallables(types, service)) {
+        if (!x.internal) {
+          this.#add(service.name, className, x);
         }
       }
     }
@@ -113,28 +105,14 @@ export class MemberIndex {
     return this.#services.get(service);
   }
 
-  #add(service: string, { kind, className, name, procedure }: ServiceMember, types: Types): void {
-    let member: Member;
-    try {
-      member = {
-        service,
-        procedure,
-        parameters: procedure.parameters.map((x) => {
-          if (x.type === undefined) {
-            throw new UnknownTypeError(`Parameter ${x.name} has no type`);
-          }
-          return { name: camelCase(x.name), type: types.get(x.type), optional: x.hasDefaultValue };
-        }),
-        result: procedure.returnType === undefined ? null : types.get(procedure.returnType),
-        name: "",
-        deprecation: undefined,
-      };
-    } catch (error) {
-      // A member with a type the client cannot use cannot be called
-      if (error instanceof UnknownTypeError) {
-        return;
-      }
-      throw error;
+  #add(
+    service: string,
+    className: string | null,
+    { kind, name, definition, procedure, types }: Callable,
+  ): void {
+    // A member with a type the client cannot use cannot be called
+    if (types === null) {
+      return;
     }
     const members =
       className === null
@@ -142,7 +120,14 @@ export class MemberIndex {
         : this.#members(service, className);
     const prefix = className === null ? service : `${service}.${typeName(className)}`;
     const [map, key] = memberMap(members, kind, name);
-    map.set(key, withDeprecation(member, `${prefix}.${key}`));
+    const qualified = `${prefix}.${key}`;
+    map.set(key, {
+      service,
+      procedure,
+      ...types,
+      name: qualified,
+      deprecation: deprecationMessage(definition, service, qualified),
+    });
   }
 
   #members(service: string, className: string): Members {
@@ -159,7 +144,7 @@ export class MemberIndex {
 /** The map a member goes in, and its key: the getter of `Name` is `name` in the getters. */
 function memberMap(
   members: Members,
-  kind: ServiceMember["kind"],
+  kind: MemberKind,
   name: string,
 ): [Map<string, Member>, string] {
   switch (kind) {
@@ -172,11 +157,6 @@ function memberMap(
     default:
       return [members.methods, memberName(name)];
   }
-}
-
-function withDeprecation(member: Member, qualified: string): Member {
-  const deprecation = deprecationMessage(member.procedure, member.service, qualified);
-  return { ...member, name: qualified, deprecation };
 }
 
 function emptyMembers(): Members {

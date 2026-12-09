@@ -24,9 +24,7 @@ from krpc.declarations import is_class_type
 from krpc.definiteassignment import DefiniteAssignment, is_irrefutable, pattern_names
 from krpc.error import CompilationError
 from krpc.expressionutils import (
-    Result as _Result,
-)
-from krpc.expressionutils import (
+    SETTER,
     build_ptype,
     common_ptype,
     is_no_more_nullable,
@@ -35,6 +33,9 @@ from krpc.expressionutils import (
     plain_ptype,
     same_shape,
     with_nullable,
+)
+from krpc.expressionutils import (
+    Result as _Result,
 )
 from krpc.types import NATIVE_EXCEPTIONS, RemoteObject
 
@@ -1275,7 +1276,7 @@ class _StatementCompiler:
                 protobuf_type.service,
                 protobuf_type.name,
                 target.attr,
-                "setter",
+                SETTER,
             )
             args: list[_Result | None] = [base, value]
         elif base.is_value and is_service_object(base.value):
@@ -1284,13 +1285,13 @@ class _StatementCompiler:
                 self._compiler._service_name(base.value),
                 None,
                 target.attr,
-                "setter",
+                SETTER,
             )
             args = [value]
         elif not base.is_value:
             base_service, class_name = self._compiler._class_of(node, base)
             service, procedure = self._compiler._member(
-                node, base_service, class_name, target.attr, "setter"
+                node, base_service, class_name, target.attr, SETTER
             )
             args = [base, value]
         else:

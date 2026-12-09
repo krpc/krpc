@@ -1,8 +1,12 @@
-import { deprecationMessage } from "./deprecation.js";
+import { accessors, instanceType, type MemberKind } from "./definitions.js";
+import { type Deprecatable, deprecationMessage } from "./deprecation.js";
 import { EncodingError } from "./errors.js";
-import { memberName, typeName } from "./naming.js";
+import { camelCase, memberName, typeName } from "./naming.js";
 import { name as nameValue, registered } from "./registry.js";
 import {
+  type Class,
+  type Procedure,
+  type Property,
   type Type as ProtobufType,
   type Service,
   Type_TypeCode as TypeCode,
@@ -297,6 +301,146 @@ function sameNames(a: readonly { name: string }[], b: readonly { name: string }[
 /** A type a client cannot use: a type code from a later version of the protocol, or a type that
  * names a class, enumeration or structure no service defines. */
 export class UnknownTypeError extends Error {}
+
+/** A parameter of a call, named in lower camel case. */
+export interface CallParameter {
+  readonly name: string;
+  readonly type: Type;
+  readonly optional: boolean;
+}
+
+/** The types of the parameters of a call, with the instance of a class member first, and the
+ * type of its result. */
+export interface CallTypes {
+  readonly parameters: readonly CallParameter[];
+  readonly result: Type | null;
+}
+
+/** A method, static method or property accessor, with the types of a call of its procedure. */
+export interface Callable {
+  readonly kind: MemberKind;
+  readonly name: string;
+  readonly definition: Deprecatable;
+  /** The name of the procedure, as a call names it. */
+  readonly procedure: string;
+  readonly internal: boolean;
+  /** Null for a member with a type the client cannot use. */
+  readonly types: CallTypes | null;
+}
+
+/** The methods, of the given kind, and the property accessors of a service or class. An
+ * instance member takes an instance of the given type first. */
+export function callables(
+  types: Types,
+  methodKind: "method" | "static",
+  methods: readonly Procedure[],
+  properties: readonly Property[],
+  instance?: ProtobufType,
+): Callable[] {
+  const result: Callable[] = methods.map((x) => ({
+    kind: methodKind,
+    name: x.name,
+    definition: x,
+    procedure: x.procedure,
+    internal: x.internal,
+    types: methodTypes(types, x, instance),
+  }));
+  for (const x of properties) {
+    for (const [kind, accessor] of accessors(x)) {
+      result.push({
+        kind,
+        name: x.name,
+        definition: accessor,
+        procedure: accessor.procedure,
+        internal: false,
+        types: accessorTypes(types, x, kind, instance),
+      });
+    }
+  }
+  return result;
+}
+
+/** The methods, static methods and property accessors of a class of a service. */
+export function classCallables(types: Types, service: string, cls: Class): Callable[] {
+  const instance = instanceType(service, cls.name);
+  return [
+    ...callables(types, "method", cls.methods, cls.properties, instance),
+    ...callables(types, "static", cls.staticMethods, []),
+  ];
+}
+
+/** The callables of a service and of its classes, each with the name of its class, or null
+ * for a member of the service. */
+export function serviceCallables(types: Types, service: Service): [string | null, Callable][] {
+  const result: [string | null, Callable][] = callables(
+    types,
+    "method",
+    service.procedures,
+    service.properties,
+  ).map((x) => [null, x]);
+  for (const cls of service.classes) {
+    result.push(
+      ...classCallables(types, service.name, cls).map((x): [string, Callable] => [cls.name, x]),
+    );
+  }
+  return result;
+}
+
+function methodTypes(types: Types, method: Procedure, instance?: ProtobufType): CallTypes | null {
+  return knownTypes(() => ({
+    parameters: [
+      ...instanceParameter(types, instance),
+      ...method.parameters.map((x) => ({
+        name: camelCase(x.name),
+        type: types.get(typed(x.type, `Parameter ${x.name}`)),
+        optional: x.hasDefaultValue,
+      })),
+    ],
+    result: method.returnType === undefined ? null : types.get(method.returnType),
+  }));
+}
+
+function accessorTypes(
+  types: Types,
+  prop: Property,
+  kind: "getter" | "setter",
+  instance?: ProtobufType,
+): CallTypes | null {
+  return knownTypes(() => {
+    const value = types.get(typed(prop.type, `Property ${prop.name}`));
+    const parameters = instanceParameter(types, instance);
+    return kind === "getter"
+      ? { parameters, result: value }
+      : {
+          parameters: [...parameters, { name: "value", type: value, optional: false }],
+          result: null,
+        };
+  });
+}
+
+function instanceParameter(types: Types, instance: ProtobufType | undefined): CallParameter[] {
+  return instance === undefined
+    ? []
+    : [{ name: "this", type: types.get(instance), optional: false }];
+}
+
+function typed(type: ProtobufType | undefined, what: string): ProtobufType {
+  if (type === undefined) {
+    throw new UnknownTypeError(`${what} has no type`);
+  }
+  return type;
+}
+
+function knownTypes(build: () => CallTypes): CallTypes | null {
+  try {
+    return build();
+  } catch (error) {
+    if (error instanceof UnknownTypeError) {
+      return null;
+    }
+    throw error;
+  }
+}
 
 /** Service definitions the client cannot build its services from. */
 export class MalformedDefinitionsError extends Error {}
