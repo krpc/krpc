@@ -75,15 +75,19 @@ namespace KRPC.Service
                 // Worked out on first use, as a structure's fields come from reflection. Two
                 // threads that race here store the same answer.
                 if (holdsOnlyValues == 0)
-                    holdsOnlyValues = WorkOutHoldsOnlyValues () ? 1 : 2;
+                    holdsOnlyValues = WorkOutHoldsOnlyValues (new HashSet<Type> ()) ? 1 : 2;
                 return holdsOnlyValues == 1;
             }
         }
 
         int holdsOnlyValues;
 
-        bool WorkOutHoldsOnlyValues ()
+        // Visiting holds the structures the check is inside of, as a structure can hold
+        // itself through a list
+        bool WorkOutHoldsOnlyValues (ISet<Type> visiting)
         {
+            if (holdsOnlyValues != 0)
+                return holdsOnlyValues == 1;
             switch (Kind) {
             case TypeKind.Enum:
             case TypeKind.Double:
@@ -97,15 +101,20 @@ namespace KRPC.Service
             case TypeKind.Bytes:
                 return true;
             case TypeKind.Struct:
+                // A structure inside itself holds nothing the outer one does not
+                if (!visiting.Add (Type))
+                    return true;
                 IList<System.Reflection.PropertyInfo> fields;
                 IList<TypeSpec> fieldSpecs;
                 TypeUtils.GetStructFieldsAndSpecs (Type, out fields, out fieldSpecs);
-                return fieldSpecs.All (x => x.HoldsOnlyValues);
+                var result = fieldSpecs.All (x => x.WorkOutHoldsOnlyValues (visiting));
+                visiting.Remove (Type);
+                return result;
             case TypeKind.Tuple:
             case TypeKind.List:
             case TypeKind.Set:
             case TypeKind.Dictionary:
-                return types.All (x => x.HoldsOnlyValues);
+                return types.All (x => x.WorkOutHoldsOnlyValues (visiting));
             default:
                 return false;
             }

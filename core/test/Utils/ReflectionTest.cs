@@ -35,14 +35,14 @@ namespace KRPC.Test.Utils
         {
             Assert.AreEqual (10, Reflection.GetTypesWith<KRPCServiceAttribute> ().Count ());
             Assert.AreEqual (21, Reflection.GetTypesWith<KRPCClassAttribute> ().Count ());
-            Assert.AreEqual (11, Reflection.GetTypesWith<KRPCStructAttribute> ().Count ());
+            Assert.AreEqual (13, Reflection.GetTypesWith<KRPCStructAttribute> ().Count ());
             Assert.AreEqual (0, Reflection.GetTypesWith<KRPCPropertyAttribute> ().Count ());
         }
 
         [Test]
         public void GetMethodsWithAttribute ()
         {
-            Assert.AreEqual (46, Reflection.GetMethodsWith<KRPCProcedureAttribute> (typeof(TestService)).Count ());
+            Assert.AreEqual (47, Reflection.GetMethodsWith<KRPCProcedureAttribute> (typeof(TestService)).Count ());
             Assert.AreEqual (8, Reflection.GetMethodsWith<KRPCMethodAttribute> (typeof(TestService.TestClass)).Count ());
             Assert.AreEqual (0, Reflection.GetMethodsWith<KRPCProcedureAttribute> (typeof(TestService.TestClass)).Count ());
             Assert.AreEqual (0, Reflection.GetMethodsWith<KRPCProcedureAttribute> (typeof(string)).Count ());

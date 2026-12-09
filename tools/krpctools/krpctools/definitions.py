@@ -46,11 +46,12 @@ class Definitions:
     def collection_types(types):
         """The structural types among the given types, and the ones they contain, innermost
         first, so that a type always follows the types it is composed of. A structure counts as
-        one, as it is composed of the types of its fields in the same way."""
+        one, as it is composed of the types of its fields in the same way. A list does not wait
+        on a structure it holds, as a structure can hold itself through a list."""
         return topological_order(
-            [typ for typ in types if _is_collection(typ)],
+            _with_contained_collection_types(types),
             lambda typ: typ.protobuf_type.SerializeToString(),
-            _contained_collection_types,
+            _ordering_dependencies,
         )
 
 
@@ -149,6 +150,35 @@ def _register_exception(service, name):
 
 def _is_collection(typ):
     return isinstance(typ, (TupleType, ListType, SetType, DictionaryType, StructType))
+
+
+def _with_contained_collection_types(types):
+    """The structural types among the given types, and every one they contain, in the order
+    they are reached in"""
+    result = []
+    seen = set()
+
+    def visit(typ):
+        key = typ.protobuf_type.SerializeToString()
+        if key in seen:
+            return
+        seen.add(key)
+        result.append(typ)
+        for contained in _contained_collection_types(typ):
+            visit(contained)
+
+    for typ in types:
+        if _is_collection(typ):
+            visit(typ)
+    return result
+
+
+def _ordering_dependencies(typ):
+    """The types that must precede the given type. A list does not wait on a structure it
+    holds, which needs only a forward declaration."""
+    if isinstance(typ, ListType) and isinstance(typ.value_type, StructType):
+        return []
+    return _contained_collection_types(typ)
 
 
 def _contained_collection_types(typ):

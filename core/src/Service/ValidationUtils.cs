@@ -411,8 +411,7 @@ namespace KRPC.Service
         /// 3. Every field must have a valid kRPC type
         /// 4. A field must not be restricted to a game scene
         /// 5. There must be at least one field
-        /// 6. The structure must not contain itself, directly or through the fields of another
-        ///    structure
+        /// 6. The structure may contain itself only through a list
         /// </summary>
         public static void ValidateStructFields (Type type)
         {
@@ -436,41 +435,54 @@ namespace KRPC.Service
             }
             if (TypeUtils.GetStructFields (type).Count == 0)
                 throw new ServiceException ("KRPCStruct " + type + " does not have any fields");
-            CheckStructIsNotRecursive (type, type, new List<Type> ());
+            CheckStructIsNotRecursive (type, TypeUtils.IsAStructType);
         }
 
         /// <summary>
-        /// Check that none of the fields of the given structure type contain the structure type
-        /// the check started from, whether directly or through the fields of another structure.
-        /// A structure value is serialized inline, so a structure containing itself could not be
-        /// serialized at all.
+        /// Check that the given structure type contains itself, if at all, only through a list.
+        /// IsAStruct tells the structure types apart.
         /// </summary>
-        static void CheckStructIsNotRecursive (Type start, Type type, IList<Type> path)
+        internal static void CheckStructIsNotRecursive (Type type, Func<Type, bool> isAStruct)
+        {
+            CheckStructIsNotRecursive (type, type, new List<Type> (), isAStruct);
+        }
+
+        /// <summary>
+        /// Check that the given structure type contains itself, if at all, only through a list.
+        /// The list holds a structure as its element type, or through lists only. A list can be
+        /// empty, so a value of the structure is finite. The check follows each field, and each element of
+        /// a collection other than a list, and stops at a list of a structure.
+        /// </summary>
+        static void CheckStructIsNotRecursive (Type start, Type type, IList<Type> path, Func<Type, bool> isAStruct)
         {
             path.Add (type);
             foreach (var property in TypeUtils.GetStructFields (type)) {
-                foreach (var fieldStructType in StructTypesIn (property.PropertyType)) {
+                foreach (var fieldStructType in StructTypesIn (property.PropertyType, isAStruct, false)) {
                     if (fieldStructType == start)
-                        throw new ServiceException ("KRPCStruct " + start + " contains itself, via " +
+                        throw new ServiceException ("KRPCStruct " + start + " contains itself other than through a list, via " +
                             string.Join (" -> ", path.Select (x => x.Name).Concat (new [] { start.Name }).ToArray ()));
                     if (!path.Contains (fieldStructType))
-                        CheckStructIsNotRecursive (start, fieldStructType, path);
+                        CheckStructIsNotRecursive (start, fieldStructType, path, isAStruct);
                 }
             }
             path.RemoveAt (path.Count - 1);
         }
 
         /// <summary>
-        /// The structure types that the given type is, or holds in a collection.
+        /// The structure types that the given type is, or holds in a collection, other than
+        /// those it holds through lists only. BelowList is whether the type is the element of a
+        /// list, or of lists only.
         /// </summary>
-        static IEnumerable<Type> StructTypesIn (Type type)
+        static IEnumerable<Type> StructTypesIn (Type type, Func<Type, bool> isAStruct, bool belowList)
         {
             type = System.Nullable.GetUnderlyingType (type) ?? type;
-            if (TypeUtils.IsAStructType (type)) {
-                yield return type;
-            } else if (TypeUtils.IsACollectionType (type)) {
+            if (isAStruct (type)) {
+                if (!belowList)
+                    yield return type;
+            } else if (type.IsGenericType) {
+                var isAList = Reflection.IsGenericType (type, typeof (IList<>));
                 foreach (var argument in type.GetGenericArguments ()) {
-                    foreach (var structType in StructTypesIn (argument))
+                    foreach (var structType in StructTypesIn (argument, isAStruct, isAList))
                         yield return structType;
                 }
             }

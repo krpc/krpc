@@ -365,7 +365,33 @@ Service documentation string.
 
 
 
+.. function:: krpc_error_t krpc_TestService_EchoBranch(krpc_connection_t connection, krpc_TestService_TestBranch_t * returnValue, const krpc_TestService_TestBranch_t * value)
+
+
+
+   :Parameters:
+
+
+
+   
+
+
+
+
 .. function:: krpc_error_t krpc_TestService_EchoDictionaryOfNullableObjects(krpc_connection_t connection, krpc_dictionary_string_nullable_object_t * returnValue, const krpc_dictionary_string_nullable_object_t * d)
+
+
+
+   :Parameters:
+
+
+
+   
+
+
+
+
+.. function:: krpc_error_t krpc_TestService_EchoGrid(krpc_connection_t connection, krpc_TestService_TestGrid_t * returnValue, const krpc_TestService_TestGrid_t * value)
 
 
 
@@ -666,6 +692,19 @@ Service documentation string.
 
 
 .. function:: krpc_error_t krpc_TestService_EchoTestObject(krpc_connection_t connection, krpc_TestService_TestClass_t * returnValue, krpc_TestService_TestClass_t value)
+
+
+
+   :Parameters:
+
+
+
+   
+
+
+
+
+.. function:: krpc_error_t krpc_TestService_EchoTree(krpc_connection_t connection, krpc_TestService_TestTree_t * returnValue, const krpc_TestService_TestTree_t * value)
 
 
 
@@ -2831,6 +2870,34 @@ Service documentation string.
 
 
 
+.. type:: krpc_TestService_TestBranch_t
+
+   A branch, which holds its leaves.
+
+   .. macro:: KRPC_STRUCT_TESTSERVICE_TESTBRANCH
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+
+
+      .. macro:: KRPC_FIELD_TESTSERVICE_TESTBRANCH_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_TestService_TestLeaf_t leaves
+
+
+
+      .. macro:: KRPC_FIELD_TESTSERVICE_TESTBRANCH_LEAVES
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
 .. type:: krpc_TestService_TestFlagsStruct_t
 
    Flags struct documentation string.
@@ -2845,6 +2912,62 @@ Service documentation string.
 
 
       .. macro:: KRPC_FIELD_TESTSERVICE_TESTFLAGSSTRUCT_FLAGSFIELD
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_TestService_TestGrid_t
+
+   A grid of cells, each of which is a grid.
+
+   .. macro:: KRPC_STRUCT_TESTSERVICE_TESTGRID
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+
+
+      .. macro:: KRPC_FIELD_TESTSERVICE_TESTGRID_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_list_TestService_TestGrid_t cells
+
+
+
+      .. macro:: KRPC_FIELD_TESTSERVICE_TESTGRID_CELLS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_TestService_TestLeaf_t
+
+   A leaf, which holds a branch.
+
+   .. macro:: KRPC_STRUCT_TESTSERVICE_TESTLEAF
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: int32_t value
+
+
+
+      .. macro:: KRPC_FIELD_TESTSERVICE_TESTLEAF_VALUE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_TestService_TestBranch_t branch
+
+
+
+      .. macro:: KRPC_FIELD_TESTSERVICE_TESTLEAF_BRANCH
 
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
@@ -3011,6 +3134,34 @@ Service documentation string.
 
 
       .. macro:: KRPC_FIELD_TESTSERVICE_TESTSTRUCT_LISTFIELD
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_TestService_TestTree_t
+
+   A node of a tree, which holds its children.
+
+   .. macro:: KRPC_STRUCT_TESTSERVICE_TESTTREE
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: int32_t value
+
+
+
+      .. macro:: KRPC_FIELD_TESTSERVICE_TESTTREE_VALUE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_TestService_TestTree_t children
+
+
+
+      .. macro:: KRPC_FIELD_TESTSERVICE_TESTTREE_CHILDREN
 
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 

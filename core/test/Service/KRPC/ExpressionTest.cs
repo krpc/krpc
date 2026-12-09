@@ -118,6 +118,27 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
+        public void CallGivesACopyOfATree ()
+        {
+            var leaf = new global::KRPC.Test.Service.TestService.TestTreeStruct {
+                Value = 2, Children = new List<global::KRPC.Test.Service.TestService.TestTreeStruct> ()
+            };
+            var root = new global::KRPC.Test.Service.TestService.TestTreeStruct {
+                Value = 1, Children = new List<global::KRPC.Test.Service.TestService.TestTreeStruct> { leaf }
+            };
+            var mock = new Mock<global::KRPC.Test.Service.ITestService> (MockBehavior.Strict);
+            mock.Setup (x => x.EchoTree (It.IsAny<global::KRPC.Test.Service.TestService.TestTreeStruct> ()))
+                .Returns (root);
+            global::KRPC.Test.Service.TestService.Service = mock.Object;
+            var copy = Eval<global::KRPC.Test.Service.TestService.TestTreeStruct> (Expression.Call (BuildCall (
+                "EchoTree", new Argument (0, new global::KRPC.Test.Service.TestService.TestTreeStruct ()))));
+            Assert.AreEqual (1, copy.Value);
+            Assert.AreNotSame (root.Children, copy.Children);
+            Assert.AreEqual (2, copy.Children [0].Value);
+            Assert.AreNotSame (leaf.Children, copy.Children [0].Children);
+        }
+
+        [Test]
         public void CallGivesACopyOfATupleHoldingACollection ()
         {
             var held = System.Tuple.Create (1, (IList<string>)new List<string> { "a" });

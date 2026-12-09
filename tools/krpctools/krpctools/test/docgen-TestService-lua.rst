@@ -252,7 +252,23 @@ Service documentation string.
 
 
 
+.. staticmethod:: echo_branch(value: TestService.TestBranch): TestService.TestBranch
+
+
+
+
+
+
+
 .. staticmethod:: echo_dictionary_of_nullable_objects(d: Map): Map
+
+
+
+
+
+
+
+.. staticmethod:: echo_grid(value: TestService.TestGrid): TestService.TestGrid
 
 
 
@@ -439,6 +455,14 @@ Service documentation string.
 
 
 .. staticmethod:: echo_test_object(value: TestService.TestClass | Types.none): TestService.TestClass | nil
+
+
+
+
+
+
+
+.. staticmethod:: echo_tree(value: TestService.TestTree): TestService.TestTree
 
 
 
@@ -1826,12 +1850,60 @@ Service documentation string.
 
 
 
+.. class:: TestBranch
+
+   A branch, which holds its leaves.
+
+
+   .. attribute:: name: string
+
+
+
+
+   .. attribute:: leaves: List
+
+
+
+
+
 .. class:: TestFlagsStruct
 
    Flags struct documentation string.
 
 
    .. attribute:: flags_field: TestService.TestFlags
+
+
+
+
+
+.. class:: TestGrid
+
+   A grid of cells, each of which is a grid.
+
+
+   .. attribute:: name: string
+
+
+
+
+   .. attribute:: cells: List
+
+
+
+
+
+.. class:: TestLeaf
+
+   A leaf, which holds a branch.
+
+
+   .. attribute:: value: number
+
+
+
+
+   .. attribute:: branch: TestService.TestBranch
 
 
 
@@ -1926,6 +1998,22 @@ Service documentation string.
 
 
    .. attribute:: list_field: List
+
+
+
+
+
+.. class:: TestTree
+
+   A node of a tree, which holds its children.
+
+
+   .. attribute:: value: number
+
+
+
+
+   .. attribute:: children: List
 
 
 

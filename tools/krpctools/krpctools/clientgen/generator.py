@@ -12,7 +12,6 @@ from krpc.definitions import topological_order
 from krpc.types import (
     DictionaryType,
     EventType,
-    ListType,
     SetType,
     StreamType,
     StructType,
@@ -684,7 +683,9 @@ def returns_kind(typ):
 def _ordered_structs(structs, service_name):
     """The given structures, which are the ones the named service defines, ordered so that
     each follows the ones its fields carry. A generated declaration of a structure names the
-    types of its fields, and C and C++ need a type to be declared before it is named."""
+    types of its fields, and C and C++ need a type to be declared before it is named. A
+    structure held in a list needs only a forward declaration, so the order leaves those
+    out, as a structure can hold itself through a list."""
 
     def dependencies(item):
         _, struct = item
@@ -702,13 +703,14 @@ def _ordered_structs(structs, service_name):
 
 
 def _struct_names_in(typ):
-    """The service and name of every structure the given type is, or holds in a collection"""
+    """The service and name of every structure the given type is, or holds in a collection
+    other than a list"""
     if isinstance(typ, StructType):
         yield (typ.protobuf_type.service, typ.protobuf_type.name)
     elif isinstance(typ, TupleType):
         for value_type in typ.value_types:
             yield from _struct_names_in(value_type)
-    elif isinstance(typ, (ListType, SetType)):
+    elif isinstance(typ, SetType):
         yield from _struct_names_in(typ.value_type)
     elif isinstance(typ, DictionaryType):
         yield from _struct_names_in(typ.key_type)

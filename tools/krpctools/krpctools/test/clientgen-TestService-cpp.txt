@@ -81,11 +81,15 @@ class TestService : public ::krpc::RemoteService {
   struct DeprecatedStruct;
   struct NamesStruct;
   struct PartlyDeprecatedStruct;
+  struct TestBranch;
   struct TestFlagsStruct;
+  struct TestGrid;
+  struct TestLeaf;
   struct TestNestedNullableStruct;
   struct TestStruct;
   struct TestNestedStruct;
   struct TestNullableStruct;
+  struct TestTree;
 
   class CustomException : public ::krpc::ServerError {
    public:
@@ -350,7 +354,11 @@ class TestService : public ::krpc::RemoteService {
    */
   ::std::string dump_expression_tree(::krpc::services::KRPC::Expression expression);
 
+  ::krpc::services::TestService::TestBranch echo_branch(::krpc::services::TestService::TestBranch value);
+
   ::std::map<::std::string, ::std::optional<::krpc::services::TestService::TestClass> > echo_dictionary_of_nullable_objects(::std::map<::std::string, ::std::optional<::krpc::services::TestService::TestClass> > d);
+
+  ::krpc::services::TestService::TestGrid echo_grid(::krpc::services::TestService::TestGrid value);
 
   ::std::vector<::std::optional<::std::int32_t> > echo_list_of_nullable_ints(::std::vector<::std::optional<::std::int32_t> > l);
 
@@ -408,6 +416,8 @@ class TestService : public ::krpc::RemoteService {
   ::std::set<::std::string> echo_string_set(::std::set<::std::string> h);
 
   ::std::optional<::krpc::services::TestService::TestClass> echo_test_object(::std::optional<::krpc::services::TestService::TestClass> value);
+
+  ::krpc::services::TestService::TestTree echo_tree(::krpc::services::TestService::TestTree value);
 
   ::std::tuple<::std::int32_t, ::std::optional<::krpc::services::TestService::TestClass> > echo_tuple_with_a_nullable_object(::std::tuple<::std::int32_t, ::std::optional<::krpc::services::TestService::TestClass> > t);
 
@@ -736,7 +746,11 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Call<::std::string> dump_expression_tree_call(::krpc::services::KRPC::Expression expression);
 
+  ::krpc::Call<::krpc::services::TestService::TestBranch> echo_branch_call(::krpc::services::TestService::TestBranch value);
+
   ::krpc::Call<::std::map<::std::string, ::std::optional<::krpc::services::TestService::TestClass> >> echo_dictionary_of_nullable_objects_call(::std::map<::std::string, ::std::optional<::krpc::services::TestService::TestClass> > d);
+
+  ::krpc::Call<::krpc::services::TestService::TestGrid> echo_grid_call(::krpc::services::TestService::TestGrid value);
 
   ::krpc::Call<::std::vector<::std::optional<::std::int32_t> >> echo_list_of_nullable_ints_call(::std::vector<::std::optional<::std::int32_t> > l);
 
@@ -783,6 +797,8 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::Call<::std::set<::std::string>> echo_string_set_call(::std::set<::std::string> h);
 
   ::krpc::Call<::std::optional<::krpc::services::TestService::TestClass>> echo_test_object_call(::std::optional<::krpc::services::TestService::TestClass> value);
+
+  ::krpc::Call<::krpc::services::TestService::TestTree> echo_tree_call(::krpc::services::TestService::TestTree value);
 
   ::krpc::Call<::std::tuple<::std::int32_t, ::std::optional<::krpc::services::TestService::TestClass> >> echo_tuple_with_a_nullable_object_call(::std::tuple<::std::int32_t, ::std::optional<::krpc::services::TestService::TestClass> > t);
 
@@ -1012,7 +1028,11 @@ class TestService : public ::krpc::RemoteService {
 
   static ::krpc::CallTemplate dump_expression_tree_call_template();
 
+  static ::krpc::CallTemplate echo_branch_call_template();
+
   static ::krpc::CallTemplate echo_dictionary_of_nullable_objects_call_template();
+
+  static ::krpc::CallTemplate echo_grid_call_template();
 
   static ::krpc::CallTemplate echo_list_of_nullable_ints_call_template();
 
@@ -1059,6 +1079,8 @@ class TestService : public ::krpc::RemoteService {
   static ::krpc::CallTemplate echo_string_set_call_template();
 
   static ::krpc::CallTemplate echo_test_object_call_template();
+
+  static ::krpc::CallTemplate echo_tree_call_template();
 
   static ::krpc::CallTemplate echo_tuple_with_a_nullable_object_call_template();
 
@@ -2548,6 +2570,50 @@ value(value), old_value(old_value) {}
   };
 
   /**
+   * A branch, which holds its leaves.
+   */
+  struct TestBranch {
+    ::std::string name;
+    ::std::vector<::krpc::services::TestService::TestLeaf> leaves;
+
+    TestBranch() : name(), leaves() {}
+
+    TestBranch(::std::string name, ::std::vector<::krpc::services::TestService::TestLeaf> leaves) :
+name(name), leaves(leaves) {}
+
+    bool operator==(const TestBranch& other) const {
+      return this->name == other.name && this->leaves == other.leaves;
+    }
+
+    bool operator!=(const TestBranch& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const TestBranch& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->leaves < other.leaves)
+        return true;
+      return false;
+    }
+
+    bool operator>(const TestBranch& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const TestBranch& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const TestBranch& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
    * Flags struct documentation string.
    */
   struct TestFlagsStruct {
@@ -2582,6 +2648,94 @@ flags_field(flags_field) {}
     }
 
     bool operator>=(const TestFlagsStruct& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * A grid of cells, each of which is a grid.
+   */
+  struct TestGrid {
+    ::std::string name;
+    ::std::vector<::std::vector<::krpc::services::TestService::TestGrid> > cells;
+
+    TestGrid() : name(), cells() {}
+
+    TestGrid(::std::string name, ::std::vector<::std::vector<::krpc::services::TestService::TestGrid> > cells) :
+name(name), cells(cells) {}
+
+    bool operator==(const TestGrid& other) const {
+      return this->name == other.name && this->cells == other.cells;
+    }
+
+    bool operator!=(const TestGrid& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const TestGrid& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->cells < other.cells)
+        return true;
+      return false;
+    }
+
+    bool operator>(const TestGrid& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const TestGrid& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const TestGrid& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * A leaf, which holds a branch.
+   */
+  struct TestLeaf {
+    ::std::int32_t value;
+    ::krpc::services::TestService::TestBranch branch;
+
+    TestLeaf() : value(), branch() {}
+
+    TestLeaf(::std::int32_t value, ::krpc::services::TestService::TestBranch branch) :
+value(value), branch(branch) {}
+
+    bool operator==(const TestLeaf& other) const {
+      return this->value == other.value && this->branch == other.branch;
+    }
+
+    bool operator!=(const TestLeaf& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const TestLeaf& other) const {
+      if (this->value < other.value)
+        return true;
+      if (other.value < this->value)
+        return false;
+      if (this->branch < other.branch)
+        return true;
+      return false;
+    }
+
+    bool operator>(const TestLeaf& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const TestLeaf& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const TestLeaf& other) const {
       return !(*this < other);
     }
   };
@@ -2794,6 +2948,50 @@ int_field(int_field), nullable_int_field(nullable_int_field), nullable_enum_fiel
       return !(*this < other);
     }
   };
+
+  /**
+   * A node of a tree, which holds its children.
+   */
+  struct TestTree {
+    ::std::int32_t value;
+    ::std::vector<::krpc::services::TestService::TestTree> children;
+
+    TestTree() : value(), children() {}
+
+    TestTree(::std::int32_t value, ::std::vector<::krpc::services::TestService::TestTree> children) :
+value(value), children(children) {}
+
+    bool operator==(const TestTree& other) const {
+      return this->value == other.value && this->children == other.children;
+    }
+
+    bool operator!=(const TestTree& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const TestTree& other) const {
+      if (this->value < other.value)
+        return true;
+      if (other.value < this->value)
+        return false;
+      if (this->children < other.children)
+        return true;
+      return false;
+    }
+
+    bool operator>(const TestTree& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const TestTree& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const TestTree& other) const {
+      return !(*this < other);
+    }
+  };
 };
 
 }  // namespace services
@@ -2857,9 +3055,36 @@ namespace encoder {
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
   // a tuple of those values
+  inline std::string encode(const services::TestService::TestBranch& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.leaves));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
   inline std::string encode(const services::TestService::TestFlagsStruct& value) {
     ::krpc::CodecMessage<::krpc::schema::Tuple> message;
     message->add_items(encode_item(value.flags_field));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::TestService::TestGrid& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.cells));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::TestService::TestLeaf& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.value));
+    message->add_items(encode_item(value.branch));
     return krpc::encoder::encode(*message);
   }
 
@@ -2902,6 +3127,15 @@ namespace encoder {
     message->add_items(encode_item(value.nullable_enum_field));
     message->add_items(encode_item(value.nullable_string_field));
     message->add_items(encode_item(value.nullable_object_field));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::TestService::TestTree& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.value));
+    message->add_items(encode_item(value.children));
     return krpc::encoder::encode(*message);
   }
 
@@ -2984,12 +3218,45 @@ namespace decoder {
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
+  inline void decode(services::TestService::TestBranch& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 2)
+      throw EncodingError("Value for TestBranch does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.leaves, message->items(1), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
   inline void decode(services::TestService::TestFlagsStruct& value, const std::string& data, ::krpc::Connection* connection) {
     ::krpc::CodecMessage<::krpc::schema::Tuple> message;
     if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
     if (message->items_size() < 1)
       throw EncodingError("Value for TestFlagsStruct does not have all of its fields");
     decode_item(value.flags_field, message->items(0), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::TestService::TestGrid& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 2)
+      throw EncodingError("Value for TestGrid does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.cells, message->items(1), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::TestService::TestLeaf& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 2)
+      throw EncodingError("Value for TestLeaf does not have all of its fields");
+    decode_item(value.value, message->items(0), connection);
+    decode_item(value.branch, message->items(1), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
@@ -3042,6 +3309,17 @@ namespace decoder {
     decode_item(value.nullable_object_field, message->items(4), connection);
   }
 
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::TestService::TestTree& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 2)
+      throw EncodingError("Value for TestTree does not have all of its fields");
+    decode_item(value.value, message->items(0), connection);
+    decode_item(value.children, message->items(1), connection);
+  }
+
 }  // namespace decoder
 
 inline std::size_t hash_value(const services::TestService::DeprecatedStruct& value) {
@@ -3069,9 +3347,30 @@ inline std::size_t hash_value(const services::TestService::PartlyDeprecatedStruc
   return seed;
 }
 
+inline std::size_t hash_value(const services::TestService::TestBranch& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.leaves));
+  return seed;
+}
+
 inline std::size_t hash_value(const services::TestService::TestFlagsStruct& value) {
   std::size_t seed = 0;
   hash_combine(&seed, hash_value(value.flags_field));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::TestService::TestGrid& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.cells));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::TestService::TestLeaf& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.value));
+  hash_combine(&seed, hash_value(value.branch));
   return seed;
 }
 
@@ -3106,6 +3405,13 @@ inline std::size_t hash_value(const services::TestService::TestNullableStruct& v
   hash_combine(&seed, hash_value(value.nullable_enum_field));
   hash_combine(&seed, hash_value(value.nullable_string_field));
   hash_combine(&seed, hash_value(value.nullable_object_field));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::TestService::TestTree& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.value));
+  hash_combine(&seed, hash_value(value.children));
   return seed;
 }
 
@@ -3392,12 +3698,32 @@ inline ::std::string TestService::dump_expression_tree(::krpc::services::KRPC::E
   return _result;
 }
 
+inline ::krpc::services::TestService::TestBranch TestService::echo_branch(::krpc::services::TestService::TestBranch value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  auto _data = this->_connection.invoke("TestService", "EchoBranch", _args, ::krpc::Connection::Returns::value);
+  ::krpc::services::TestService::TestBranch _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
 inline ::std::map<::std::string, ::std::optional<::krpc::services::TestService::TestClass> > TestService::echo_dictionary_of_nullable_objects(::std::map<::std::string, ::std::optional<::krpc::services::TestService::TestClass> > d) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(d));
   auto _data = this->_connection.invoke("TestService", "EchoDictionaryOfNullableObjects", _args, ::krpc::Connection::Returns::value);
   ::std::map<::std::string, ::std::optional<::krpc::services::TestService::TestClass> > _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::krpc::services::TestService::TestGrid TestService::echo_grid(::krpc::services::TestService::TestGrid value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  auto _data = this->_connection.invoke("TestService", "EchoGrid", _args, ::krpc::Connection::Returns::value);
+  ::krpc::services::TestService::TestGrid _result{};
   ::krpc::decoder::decode_result(_result, _data, &this->_connection);
   return _result;
 }
@@ -3628,6 +3954,16 @@ inline ::std::optional<::krpc::services::TestService::TestClass> TestService::ec
   _args.push_back(::krpc::encoder::encode_arg(value));
   auto _data = this->_connection.invoke("TestService", "EchoTestObject", _args, ::krpc::Connection::Returns::value);
   ::std::optional<::krpc::services::TestService::TestClass> _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline ::krpc::services::TestService::TestTree TestService::echo_tree(::krpc::services::TestService::TestTree value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  auto _data = this->_connection.invoke("TestService", "EchoTree", _args, ::krpc::Connection::Returns::value);
+  ::krpc::services::TestService::TestTree _result{};
   ::krpc::decoder::decode_result(_result, _data, &this->_connection);
   return _result;
 }
@@ -4611,11 +4947,25 @@ inline ::krpc::Call<::std::string> TestService::dump_expression_tree_call(::krpc
   return ::krpc::Call<::std::string>(this->_connection, ::krpc::Connection::build_call("TestService", "DumpExpressionTree", _args));
 }
 
+inline ::krpc::Call<::krpc::services::TestService::TestBranch> TestService::echo_branch_call(::krpc::services::TestService::TestBranch value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return ::krpc::Call<::krpc::services::TestService::TestBranch>(this->_connection, ::krpc::Connection::build_call("TestService", "EchoBranch", _args));
+}
+
 inline ::krpc::Call<::std::map<::std::string, ::std::optional<::krpc::services::TestService::TestClass> >> TestService::echo_dictionary_of_nullable_objects_call(::std::map<::std::string, ::std::optional<::krpc::services::TestService::TestClass> > d) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(d));
   return ::krpc::Call<::std::map<::std::string, ::std::optional<::krpc::services::TestService::TestClass> >>(this->_connection, ::krpc::Connection::build_call("TestService", "EchoDictionaryOfNullableObjects", _args));
+}
+
+inline ::krpc::Call<::krpc::services::TestService::TestGrid> TestService::echo_grid_call(::krpc::services::TestService::TestGrid value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return ::krpc::Call<::krpc::services::TestService::TestGrid>(this->_connection, ::krpc::Connection::build_call("TestService", "EchoGrid", _args));
 }
 
 inline ::krpc::Call<::std::vector<::std::optional<::std::int32_t> >> TestService::echo_list_of_nullable_ints_call(::std::vector<::std::optional<::std::int32_t> > l) {
@@ -4777,6 +5127,13 @@ inline ::krpc::Call<::std::optional<::krpc::services::TestService::TestClass>> T
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(value));
   return ::krpc::Call<::std::optional<::krpc::services::TestService::TestClass>>(this->_connection, ::krpc::Connection::build_call("TestService", "EchoTestObject", _args));
+}
+
+inline ::krpc::Call<::krpc::services::TestService::TestTree> TestService::echo_tree_call(::krpc::services::TestService::TestTree value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return ::krpc::Call<::krpc::services::TestService::TestTree>(this->_connection, ::krpc::Connection::build_call("TestService", "EchoTree", _args));
 }
 
 inline ::krpc::Call<::std::tuple<::std::int32_t, ::std::optional<::krpc::services::TestService::TestClass> >> TestService::echo_tuple_with_a_nullable_object_call(::std::tuple<::std::int32_t, ::std::optional<::krpc::services::TestService::TestClass> > t) {
@@ -5452,8 +5809,16 @@ inline ::krpc::CallTemplate TestService::dump_expression_tree_call_template() {
   return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DumpExpressionTree"));
 }
 
+inline ::krpc::CallTemplate TestService::echo_branch_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoBranch"));
+}
+
 inline ::krpc::CallTemplate TestService::echo_dictionary_of_nullable_objects_call_template() {
   return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoDictionaryOfNullableObjects"));
+}
+
+inline ::krpc::CallTemplate TestService::echo_grid_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoGrid"));
 }
 
 inline ::krpc::CallTemplate TestService::echo_list_of_nullable_ints_call_template() {
@@ -5546,6 +5911,10 @@ inline ::krpc::CallTemplate TestService::echo_string_set_call_template() {
 
 inline ::krpc::CallTemplate TestService::echo_test_object_call_template() {
   return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoTestObject"));
+}
+
+inline ::krpc::CallTemplate TestService::echo_tree_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoTree"));
 }
 
 inline ::krpc::CallTemplate TestService::echo_tuple_with_a_nullable_object_call_template() {
@@ -7888,8 +8257,29 @@ struct hash<krpc::services::TestService::PartlyDeprecatedStruct> {
 };
 
 template <>
+struct hash<krpc::services::TestService::TestBranch> {
+  std::size_t operator()(const krpc::services::TestService::TestBranch& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
 struct hash<krpc::services::TestService::TestFlagsStruct> {
   std::size_t operator()(const krpc::services::TestService::TestFlagsStruct& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::TestService::TestGrid> {
+  std::size_t operator()(const krpc::services::TestService::TestGrid& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::TestService::TestLeaf> {
+  std::size_t operator()(const krpc::services::TestService::TestLeaf& value) const {
     return krpc::hash_value(value);
   }
 };
@@ -7918,6 +8308,13 @@ struct hash<krpc::services::TestService::TestNestedStruct> {
 template <>
 struct hash<krpc::services::TestService::TestNullableStruct> {
   std::size_t operator()(const krpc::services::TestService::TestNullableStruct& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::TestService::TestTree> {
+  std::size_t operator()(const krpc::services::TestService::TestTree& value) const {
     return krpc::hash_value(value);
   }
 };

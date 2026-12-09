@@ -179,11 +179,35 @@ class PartlyDeprecatedStruct(_NamedTuple):
 _deprecate_attribute(PartlyDeprecatedStruct, "old_value", "TestService.PartlyDeprecatedStruct.old_value is deprecated: Use PartlyDeprecatedStruct.value instead.")
 
 
+class TestBranch(_NamedTuple):
+    """
+    A branch, which holds its leaves.
+    """
+    name: _builtins.str
+    leaves: _List[TestLeaf]
+
+
 class TestFlagsStruct(_NamedTuple):
     """
     Flags struct documentation string.
     """
     flags_field: TestFlags
+
+
+class TestGrid(_NamedTuple):
+    """
+    A grid of cells, each of which is a grid.
+    """
+    name: _builtins.str
+    cells: _List[_List[TestGrid]]
+
+
+class TestLeaf(_NamedTuple):
+    """
+    A leaf, which holds a branch.
+    """
+    value: _builtins.int
+    branch: TestBranch
 
 
 class TestNestedNullableStruct(_NamedTuple):
@@ -225,6 +249,14 @@ class TestNullableStruct(_NamedTuple):
     nullable_enum_field: _Optional[TestEnum]
     nullable_string_field: _Optional[_builtins.str]
     nullable_object_field: _Optional[TestClass]
+
+
+class TestTree(_NamedTuple):
+    """
+    A node of a tree, which holds its children.
+    """
+    value: _builtins.int
+    children: _List[TestTree]
 
 
 class CustomException(krpc.error.ServerError):
@@ -976,11 +1008,15 @@ if TYPE_CHECKING:
     _type_DeprecatedStruct = DeprecatedStruct
     _type_NamesStruct = NamesStruct
     _type_PartlyDeprecatedStruct = PartlyDeprecatedStruct
+    _type_TestBranch = TestBranch
     _type_TestFlagsStruct = TestFlagsStruct
+    _type_TestGrid = TestGrid
+    _type_TestLeaf = TestLeaf
     _type_TestNestedNullableStruct = TestNestedNullableStruct
     _type_TestStruct = TestStruct
     _type_TestNestedStruct = TestNestedStruct
     _type_TestNullableStruct = TestNullableStruct
+    _type_TestTree = TestTree
     _type_CustomException = CustomException
     _type_DeprecatedException = DeprecatedException
     _type_RuntimeError = RuntimeError
@@ -1038,11 +1074,15 @@ class TestService(metaclass=_DeclaredClass):
     DeprecatedStruct: type[_type_DeprecatedStruct] = DeprecatedStruct
     NamesStruct: type[_type_NamesStruct] = NamesStruct
     PartlyDeprecatedStruct: type[_type_PartlyDeprecatedStruct] = PartlyDeprecatedStruct
+    TestBranch: type[_type_TestBranch] = TestBranch
     TestFlagsStruct: type[_type_TestFlagsStruct] = TestFlagsStruct
+    TestGrid: type[_type_TestGrid] = TestGrid
+    TestLeaf: type[_type_TestLeaf] = TestLeaf
     TestNestedNullableStruct: type[_type_TestNestedNullableStruct] = TestNestedNullableStruct
     TestStruct: type[_type_TestStruct] = TestStruct
     TestNestedStruct: type[_type_TestNestedStruct] = TestNestedStruct
     TestNullableStruct: type[_type_TestNullableStruct] = TestNullableStruct
+    TestTree: type[_type_TestTree] = TestTree
     CustomException: type[_type_CustomException] = CustomException
     DeprecatedException: type[_type_DeprecatedException] = DeprecatedException
     RuntimeError: type[_type_RuntimeError] = RuntimeError
@@ -1265,7 +1305,13 @@ class TestService(metaclass=_DeclaredClass):
         """
         raise _declaration("TestService", None)
 
+    def echo_branch(self, value: TestBranch) -> TestBranch:
+        raise _declaration("TestService", None)
+
     def echo_dictionary_of_nullable_objects(self, d: _Dict[_builtins.str, _Optional[TestClass]]) -> _Dict[_builtins.str, _Optional[TestClass]]:
+        raise _declaration("TestService", None)
+
+    def echo_grid(self, value: TestGrid) -> TestGrid:
         raise _declaration("TestService", None)
 
     def echo_list_of_nullable_ints(self, l: _List[_Optional[_builtins.int]]) -> _List[_Optional[_builtins.int]]:
@@ -1348,6 +1394,9 @@ class TestService(metaclass=_DeclaredClass):
         raise _declaration("TestService", None)
 
     def echo_test_object(self, value: _Optional[TestClass]) -> _Optional[TestClass]:
+        raise _declaration("TestService", None)
+
+    def echo_tree(self, value: TestTree) -> TestTree:
         raise _declaration("TestService", None)
 
     def echo_tuple_with_a_nullable_object(self, t: _Tuple[_builtins.int,_Optional[TestClass]]) -> _Tuple[_builtins.int,_Optional[TestClass]]:
@@ -1660,11 +1709,15 @@ _register(
     DeprecatedStruct,
     NamesStruct,
     PartlyDeprecatedStruct,
+    TestBranch,
     TestFlagsStruct,
+    TestGrid,
+    TestLeaf,
     TestNestedNullableStruct,
     TestStruct,
     TestNestedStruct,
     TestNullableStruct,
+    TestTree,
     CustomException,
     DeprecatedException,
     RuntimeError,

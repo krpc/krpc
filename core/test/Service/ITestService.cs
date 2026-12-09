@@ -105,6 +105,8 @@ namespace KRPC.Test.Service
 
         IList<TestService.TestStruct> EchoListOfStructs (IList<TestService.TestStruct> l);
 
+        TestService.TestTreeStruct EchoTree (TestService.TestTreeStruct x);
+
         TestService.TestNestedStruct EchoNestedStruct (TestService.TestNestedStruct x);
 
         TestService.TestStruct StructDefault (TestService.TestStruct x);

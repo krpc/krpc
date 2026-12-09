@@ -181,14 +181,20 @@ class CsharpGenerator(Generator[CsharpLanguage]):
             return list(typ.field_types)
         return []
 
-    def _names_a_position(self, typ):
+    def _names_a_position(self, typ, seen=None):
         """Whether a position inside the type can hold null and cannot say so through its C#
         type, which is every reference-typed position. A structure field says so on the
-        generated field, so only the positions nested inside one count."""
+        generated field, so only the positions nested inside one count. Seen holds the
+        structures already looked inside, as a structure can hold itself."""
+        seen = set() if seen is None else seen
         declared = not isinstance(typ, StructType)
+        if not declared:
+            if typ in seen:
+                return False
+            seen.add(typ)
         return any(
             (declared and t.nullable and not self.language.takes_the_nullable_form(t))
-            or self._names_a_position(t)
+            or self._names_a_position(t, seen)
             for t in self._contained_positions(typ)
         )
 

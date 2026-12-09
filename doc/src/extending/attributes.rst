@@ -496,8 +496,10 @@ to add functionality to the kRPC server.
 
    * A field may be nullable. See :ref:`service-api-null-values`.
 
-   * The structure must not contain itself, whether directly or through the fields of another
-     structure that it contains.
+   * The structure may contain itself only through a list. On each path from the structure back
+     to itself, a list holds a structure as its element type, or through lists only, as in
+     ``IList<Node>`` or ``IList<IList<Node>>``. A tuple or a dictionary may hold that list. A
+     list can be empty, so a value is finite. A path with no such list is an error.
 
    Fields may only be **appended** to a structure. A structure's value is sent as the values of its
    fields in order, so reordering them, removing one, or changing the type of one breaks clients

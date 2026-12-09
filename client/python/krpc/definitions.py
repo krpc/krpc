@@ -10,14 +10,11 @@ import krpc.schema.KRPC_pb2 as KRPC
 from krpc.decoder import Decoder
 from krpc.error import EncodingError
 from krpc.types import (
-    DictionaryType,
     EnumerationType,
-    ListType,
-    SetType,
     StructType,
-    TupleType,
     TypeBase,
     Types,
+    contained_types,
 )
 
 if TYPE_CHECKING:
@@ -86,15 +83,18 @@ def register_all(types: Types, definitions: Iterable[Definition]) -> None:
             raise RuntimeError("%s is defined more than once" % definition)
         index[definition.key] = definition
 
+    # A structure can hold itself through a list. A structure type is created before its
+    # fields are set, so a definition does not wait on a structure it holds in a list
     def dependencies(definition: Definition) -> Iterator[Definition]:
-        for kind, service, name in _referenced_keys(definition.references):
+        for (kind, service, name), in_list in _referenced_keys(definition.references):
             referenced = index.get((kind, service, name))
             if referenced is None:
                 raise RuntimeError(
                     "%s refers to the %s %s.%s, which none of the given service "
                     "definitions define" % (definition, kind, service, name)
                 )
-            yield referenced
+            if not (in_list and kind == STRUCT):
+                yield referenced
 
     for definition in topological_order(index.values(), lambda x: x.key, dependencies):
         definition.register(types)
@@ -153,41 +153,31 @@ def decode_default_value(
 
 def _check_registered(typ: TypeBase, location: str) -> None:
     """Raise a RuntimeError if the given type, or a type it contains, is an enumeration whose
-    values, or a structure whose fields, were never registered and are therefore unknown.
-    """
-    if isinstance(typ, EnumerationType):
-        if not typ.has_values:
-            service = typ.protobuf_type.service
-            raise RuntimeError(
-                "%s has the enumeration %s.%s in its type, but the definitions for service "
-                "%s were not provided"
-                % (location, service, typ.protobuf_type.name, service)
-            )
-    elif isinstance(typ, StructType):
-        if not typ.has_fields:
-            service = typ.protobuf_type.service
-            raise RuntimeError(
-                "%s has the struct %s.%s in its type, but the definitions for service "
-                "%s were not provided"
-                % (location, service, typ.protobuf_type.name, service)
-            )
-        for field_type in typ.field_types:
-            _check_registered(field_type, location)
-    elif isinstance(typ, TupleType):
-        for value_type in typ.value_types:
-            _check_registered(value_type, location)
-    elif isinstance(typ, (ListType, SetType)):
-        _check_registered(typ.value_type, location)
-    elif isinstance(typ, DictionaryType):
-        _check_registered(typ.key_type, location)
-        _check_registered(typ.value_type, location)
+    values, or a structure whose fields, were never registered and are therefore unknown."""
+    for contained in contained_types(typ):
+        if isinstance(contained, EnumerationType) and not contained.has_values:
+            kind = "enumeration"
+        elif isinstance(contained, StructType) and not contained.has_fields:
+            kind = "struct"
+        else:
+            continue
+        service = contained.protobuf_type.service
+        raise RuntimeError(
+            "%s has the %s %s.%s in its type, but the definitions for service "
+            "%s were not provided"
+            % (location, kind, service, contained.protobuf_type.name, service)
+        )
 
 
-def _referenced_keys(protobuf_types: Iterable[KRPC.Type]) -> Iterator[Key]:
+def _referenced_keys(
+    protobuf_types: Iterable[KRPC.Type], in_list: bool = False
+) -> Iterator[tuple[Key, bool]]:
     """The definitions that the given types refer to, including those they refer to through a
-    collection type."""
+    collection type, each with whether it is inside a list."""
     for protobuf_type in protobuf_types:
         kind = _KIND_FROM_CODE.get(protobuf_type.code)
         if kind is not None:
-            yield (kind, protobuf_type.service, protobuf_type.name)
-        yield from _referenced_keys(protobuf_type.types)
+            yield (kind, protobuf_type.service, protobuf_type.name), in_list
+        yield from _referenced_keys(
+            protobuf_type.types, in_list or protobuf_type.code == KRPC.Type.LIST
+        )

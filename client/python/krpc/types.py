@@ -778,26 +778,41 @@ class CallType(MessageType):
         self._string = "Procedure"
 
 
+def contained_types(
+    typ: TypeBase, seen: set[StructType] | None = None
+) -> Iterator[TypeBase]:
+    """The given type and each type it contains. A structure is given before its fields are
+    read, and once only, as a structure can hold itself."""
+    if seen is None:
+        seen = set()
+    if isinstance(typ, StructType):
+        if typ in seen:
+            return
+        seen.add(typ)
+    yield typ
+    if isinstance(typ, StructType):
+        for field_type in typ.field_types:
+            yield from contained_types(field_type, seen)
+    elif isinstance(typ, TupleType):
+        for value_type in typ.value_types:
+            yield from contained_types(value_type, seen)
+    elif isinstance(typ, (ListType, SetType)):
+        yield from contained_types(typ.value_type, seen)
+    elif isinstance(typ, DictionaryType):
+        yield from contained_types(typ.key_type, seen)
+        yield from contained_types(typ.value_type, seen)
+
+
 def check_type_is_known(typ: TypeBase) -> None:
     """Raise an UnknownTypeError if the given type, or a type it contains, is a structure
     whose definition was skipped and whose fields are therefore not known. Whatever names
     such a type cannot be encoded or decoded, and is skipped in turn."""
-    if isinstance(typ, StructType):
-        if not typ.has_fields:
+    for contained in contained_types(typ):
+        if isinstance(contained, StructType) and not contained.has_fields:
             raise UnknownTypeError(
                 "The definition of the struct %s.%s was skipped"
-                % (typ.protobuf_type.service, typ.protobuf_type.name)
+                % (contained.protobuf_type.service, contained.protobuf_type.name)
             )
-        for field_type in typ.field_types:
-            check_type_is_known(field_type)
-    elif isinstance(typ, TupleType):
-        for value_type in typ.value_types:
-            check_type_is_known(value_type)
-    elif isinstance(typ, (ListType, SetType)):
-        check_type_is_known(typ.value_type)
-    elif isinstance(typ, DictionaryType):
-        check_type_is_known(typ.key_type)
-        check_type_is_known(typ.value_type)
 
 
 class DynamicType:

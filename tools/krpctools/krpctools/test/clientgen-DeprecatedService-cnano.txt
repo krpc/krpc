@@ -28,11 +28,15 @@ typedef krpc_object_t krpc_DeprecatedService_ReasonedClass_t;
 KRPC_DEPRECATED("Use TestService instead.")
 typedef krpc_object_t krpc_DeprecatedService_ServiceClass_t;
 
+#ifndef KRPC_TYPEDEF_DEPRECATEDSERVICE_SERVICESTRUCT
+#define KRPC_TYPEDEF_DEPRECATEDSERVICE_SERVICESTRUCT
+KRPC_DEPRECATED("Use TestService instead.")
+typedef struct krpc_DeprecatedService_ServiceStruct_s krpc_DeprecatedService_ServiceStruct_t;
+#endif  // KRPC_TYPEDEF_DEPRECATEDSERVICE_SERVICESTRUCT
+
 #ifndef KRPC_TYPE_DEPRECATEDSERVICE_SERVICESTRUCT
 #define KRPC_TYPE_DEPRECATEDSERVICE_SERVICESTRUCT
 
-KRPC_DEPRECATED("Use TestService instead.")
-typedef struct krpc_DeprecatedService_ServiceStruct_s krpc_DeprecatedService_ServiceStruct_t;
 struct krpc_DeprecatedService_ServiceStruct_s {
   KRPC_DEPRECATED("Use TestService instead.")
   int32_t field;
