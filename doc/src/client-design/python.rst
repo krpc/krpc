@@ -9,7 +9,8 @@ Services and Declarations
 -------------------------
 
 Every service is built at connect from ``GetServices``, by ``create_service``. The client then has
-the members of the server it connects to, including those another mod adds to a shipped class.
+the members of the server it connects to, including those another mod adds to a shipped class. It
+takes each member's kind from the group the ``Services`` message puts it in.
 Each client has its own classes, in its ``Types``, so a static method is a closure over its client.
 
 * A connect registers the types of every service, then builds the services. The types come first as

@@ -33,6 +33,7 @@ from krpc.definiteassignment import (
     nonlocal_names,
     pattern_names,
 )
+from krpc.definitions import GETTER, METHOD, STATIC_METHOD
 from krpc.encoder import Encoder
 from krpc.error import CompilationError
 from krpc.expressionutils import (
@@ -1021,13 +1022,11 @@ class _Compiler:
         if base.ptype is not None and base.ptype.code == KRPC.Type.STRUCT:
             return self._compile_struct_field(node, base)
         service, class_name = self._class_of(node, base)
-        if (service, class_name, node.attr, "method") in self._metadata.members:
+        if (service, class_name, node.attr, METHOD) in self._metadata.members:
             raise self._error(
                 node, "'%s' is a remote method, which needs a call" % node.attr
             )
-        service, procedure = self._member(
-            node, service, class_name, node.attr, "getter"
-        )
+        service, procedure = self._member(node, service, class_name, node.attr, GETTER)
         return self._call_node(node, service, procedure, [base])
 
     def _check_unpacking(self, node: ast.Call) -> None:
@@ -1733,21 +1732,19 @@ class _Compiler:
             # A static class method, called on the class itself
             protobuf_type = self._class_ptype(cast(type, base.value))
             service, procedure = self._member(
-                node, protobuf_type.service, protobuf_type.name, member, "static"
+                node, protobuf_type.service, protobuf_type.name, member, STATIC_METHOD
             )
             instance_args: list[_Result | None] = []
         elif base.is_value and is_service_object(base.value):
             service, procedure = self._member(
-                node, self._service_name(base.value), None, member, "method"
+                node, self._service_name(base.value), None, member, METHOD
             )
             instance_args = []
         else:
             if base.is_value:
                 base = self._to_expression(base)
             service, class_name = self._class_of(node, base)
-            service, procedure = self._member(
-                node, service, class_name, member, "method"
-            )
+            service, procedure = self._member(node, service, class_name, member, METHOD)
             instance_args = [base]
 
         parameters = list(procedure.parameters)[len(instance_args) :]
@@ -2253,7 +2250,7 @@ class _Compiler:
 
     def _stdlib_call(self, node: ast.AST, member: str, args: list[_Result]) -> _Result:
         """Embed a call to a StdLib procedure in the expression."""
-        service, procedure = self._member(node, "StdLib", None, member, "method")
+        service, procedure = self._member(node, "StdLib", None, member, METHOD)
         arguments: list[_Result | None] = list(args)
         return self._call_node(node, service, procedure, arguments)
 

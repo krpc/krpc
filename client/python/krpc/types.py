@@ -13,6 +13,8 @@ from typing import (
     cast,
 )
 
+from google.protobuf.message import Message
+
 import krpc.schema.KRPC_pb2 as KRPC
 from krpc.call import CallTemplate, Procedure
 from krpc.error import ServerError, StreamError
@@ -146,17 +148,21 @@ def _nullable_protobuf_type(protobuf_type: KRPC.Type, nullable: bool) -> KRPC.Ty
 def clear_type_ids(services: KRPC.Services) -> KRPC.Services:
     """Clear the ids of the types in the given service definitions, in place. The client names
     types by their names, and a type is compared with the types it builds itself."""
-    for service in services.services:
-        for procedure in service.procedures:
-            for parameter in procedure.parameters:
-                _clear_ids(parameter.type)
-            # Clearing a field of an unset return type would set it
-            if procedure.HasField("return_type"):
-                _clear_ids(procedure.return_type)
-        for struct in service.structs:
-            for field in struct.fields:
-                _clear_ids(field.type)
+    _clear_all_ids(services)
     return services
+
+
+def _clear_all_ids(message: Message) -> None:
+    """Clear the ids of each type in a message. Only the fields that are set are visited, as
+    clearing a field of an unset message would set it."""
+    for field, value in message.ListFields():
+        if field.type != field.TYPE_MESSAGE:
+            continue
+        for item in [value] if isinstance(value, Message) else value:
+            if isinstance(item, KRPC.Type):
+                _clear_ids(item)
+            else:
+                _clear_all_ids(item)
 
 
 def _clear_ids(protobuf_type: KRPC.Type) -> None:

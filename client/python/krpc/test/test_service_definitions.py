@@ -78,16 +78,15 @@ def add_class(service: KRPC.Service, name: str, base: str = "") -> None:
     """Add a class with a Name property and a Describe method to a service"""
     cls = service.classes.add()
     cls.name = name
-    cls.base = base
-    this = KRPC.Type(code=KRPC.Type.CLASS, service=service.name, name=name)
-    getter = service.procedures.add()
-    getter.name = name + "_get_Name"
-    getter.parameters.add(name="this", type=this)
-    getter.return_type.code = KRPC.Type.STRING
-    method = service.procedures.add()
-    method.name = name + "_Describe"
-    method.parameters.add(name="this", type=this)
-    method.return_type.code = KRPC.Type.STRING
+    if base:
+        base_service, _, base_name = base.partition(".")
+        cls.base_type.code = KRPC.Type.CLASS
+        cls.base_type.service = base_service
+        cls.base_type.name = base_name
+    string = KRPC.Type(code=KRPC.Type.STRING)
+    prop = cls.properties.add(name="Name", type=string)
+    prop.getter.procedure = name + "_get_Name"
+    cls.methods.add(name="Describe", procedure=name + "_Describe", return_type=string)
 
 
 def create_services(
@@ -176,7 +175,7 @@ class TestServiceDefinitions(unittest.TestCase):
         add_class(service, "Circle", "ServiceA.Shape")
         service.classes[1].deprecated = True
         service.classes[1].deprecated_reason = "Use Shape"
-        describe = next(x for x in service.procedures if x.name == "Shape_Describe")
+        describe = next(x for x in service.classes[0].methods if x.name == "Describe")
         describe.deprecated = True
         describe.deprecated_reason = "Use Name"
         for index, cls in enumerate(service.classes):

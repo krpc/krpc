@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
 import krpc.schema.KRPC_pb2 as KRPC
-from krpc.attributes import Attributes
+from krpc.definitions import METHOD, PROCEDURE, members
 from krpc.service import _member_name
 from krpc.types import RemoteObject
 
@@ -107,31 +107,13 @@ class Metadata:
                 self.struct_fields[(service.name, struct.name)] = [
                     field.name for field in struct.fields
                 ]
-            for procedure in service.procedures:
-                name = procedure.name
-                self.procedures[(service.name, name)] = procedure
-                key: tuple[str, str | None, str, str] | None = None
-                if Attributes.is_a_class_member(name):
-                    class_name = Attributes.get_class_name(name)
-                    member = _member_name(Attributes.get_class_member_name(name))
-                    if Attributes.is_a_class_property_getter(name):
-                        key = (service.name, class_name, member, "getter")
-                    elif Attributes.is_a_class_property_setter(name):
-                        key = (service.name, class_name, member, "setter")
-                    elif Attributes.is_a_class_static_method(name):
-                        key = (service.name, class_name, member, "static")
-                    elif Attributes.is_a_class_method(name):
-                        key = (service.name, class_name, member, "method")
-                elif Attributes.is_a_property_getter(name):
-                    member = _member_name(Attributes.get_property_name(name))
-                    key = (service.name, None, member, "getter")
-                elif Attributes.is_a_property_setter(name):
-                    member = _member_name(Attributes.get_property_name(name))
-                    key = (service.name, None, member, "setter")
-                elif Attributes.is_a_procedure(name):
-                    key = (service.name, None, _member_name(name), "method")
-                if key is not None:
-                    self.members[key] = (service.name, procedure)
+            for member in members(service):
+                procedure = member.procedure
+                self.procedures[(service.name, procedure.name)] = procedure
+                # The compiler looks a service procedure up as a method of no class
+                kind = METHOD if member.kind == PROCEDURE else member.kind
+                key = (service.name, member.class_name, _member_name(member.name), kind)
+                self.members[key] = (service.name, procedure)
 
 
 def remote_type(
