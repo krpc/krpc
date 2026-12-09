@@ -1,6 +1,7 @@
 import { create, fromBinary, isMessage } from "@bufbuild/protobuf";
 import { Call, type CallTemplate, templateOf } from "./calls.js";
 import { decode, encode, type ObjectFactory } from "./codec.js";
+import { members as definedMembers, type MemberKind } from "./definitions.js";
 import {
   type Deprecatable,
   Deprecations,
@@ -372,17 +373,24 @@ function remoteClass(
   return cls;
 }
 
-/** Whether a base of a class declares an instance member, named as in the procedure names after
- * the class name, such as get_Name. */
+/** The name of a method, static method or property accessor in the client, such as getName
+ * for the getter of Name. */
+function memberKey(kind: MemberKind, name: string): string {
+  if (kind === "getter" || kind === "setter") {
+    return accessorName(kind === "getter" ? "get" : "set", name);
+  }
+  return memberName(name, kind === "static");
+}
+
+/** Whether a base of a class declares an instance member of the given name. */
 function isInherited(
-  procedures: ReadonlyMap<string, ReadonlySet<string>>,
+  instanceMembers: ReadonlyMap<string, ReadonlySet<string>>,
   types: Types,
   className: string,
   member: string,
 ): boolean {
   for (const base of types.ancestors(className)) {
-    const [service = "", name = ""] = base.split(".");
-    if (procedures.get(service)?.has(`${name}_${member}`)) {
+    if (instanceMembers.get(base)?.has(member)) {
       return true;
     }
   }
@@ -423,11 +431,23 @@ function signature(types: Types, service: string, procedure: Procedure): Signatu
   }
 }
 
+/** The procedures of the KRPC service of each connection, by name. */
+const krpcProcedures = new WeakMap<Context, Map<string, Procedure>>();
+
 /** Calls a procedure of the KRPC service, such as an internal one the services leave out. */
 function callKRPC(context: Context, name: string, args: readonly unknown[]): Promise<unknown> {
-  const procedure = context.services
-    .find((x) => x.name === "KRPC")
-    ?.procedures.find((x) => x.name === name);
+  let procedures = krpcProcedures.get(context);
+  if (procedures === undefined) {
+    const service = context.services.find((x) => x.name === "KRPC");
+    procedures = new Map(
+      (service === undefined ? [] : definedMembers(service)).map((x) => [
+        x.procedure.name,
+        x.procedure,
+      ]),
+    );
+    krpcProcedures.set(context, procedures);
+  }
+  const procedure = procedures.get(name);
   const sig = procedure === undefined ? null : signature(context.types, "KRPC", procedure);
   if (sig === null) {
     return Promise.reject(new TypeError(`The server has no procedure KRPC.${name}`));
@@ -643,15 +663,21 @@ function nameArguments(
 }
 
 /** Adds the methods, static methods and properties of each class, from the procedures of every
- * service. A member of a class can belong to another service. An instance member a base class
+ * service. An instance member a base class
  * declares is left to the base class, which calls it through its own procedure. A deprecated
  * class wraps each member it inherits, so that a use of it warns. */
 function addClassMembers(
   context: Context,
   classes: Map<string, new (id: bigint) => RemoteObject>,
 ): void {
-  const procedures = new Map(
-    context.services.map((x) => [x.name, new Set(x.procedures.map((p) => p.name))]),
+  // The names of the instance members of each class
+  const instanceMembers = new Map(
+    context.services.flatMap((service) =>
+      service.classes.map((x) => [
+        `${service.name}.${x.name}`,
+        new Set([...x.methods, ...x.properties].map((member) => member.name)),
+      ]),
+    ),
   );
   const deprecatedClasses = new Set(
     context.services.flatMap((x) =>
@@ -661,70 +687,38 @@ function addClassMembers(
   // The members deprecated classes inherit, wrapped once every class has its own members
   const inherited: { cls: new (id: bigint) => RemoteObject; key: string; message: string }[] = [];
   for (const service of context.services) {
-    for (const procedure of service.procedures) {
-      const name = procedure.name;
-      if (
-        procedure.internal ||
-        !name.includes("_") ||
-        name.startsWith("get_") ||
-        name.startsWith("set_")
-      ) {
+    for (const { kind, className, name: member, procedure } of definedMembers(service)) {
+      if (procedure.internal || className === null) {
         continue;
       }
       const sig = signature(context.types, service.name, procedure);
       if (sig === null) {
         continue;
       }
-      const className = name.slice(0, name.indexOf("_"));
-      const member = name.slice(name.lastIndexOf("_") + 1);
-      if (name.includes("_static_")) {
-        const cls = classes.get(`${service.name}.${className}`);
-        if (cls !== undefined) {
-          const key = memberName(member, true);
-          const message = deprecationMessage(
-            procedure,
-            service.name,
-            `${service.name}.${typeName(className)}.${key}`,
-          );
-          define(
-            cls,
-            key,
-            procedureMember(context, sig, message, (...args: unknown[]) => {
-              warnOf(context, message);
-              return invoke(context, sig, args);
-            }),
-          );
-        }
-        continue;
-      }
-      const instance = sig.parameters[0]?.type;
-      if (instance?.kind !== "class") {
-        continue;
-      }
-      const cls = classes.get(`${instance.service}.${instance.name}`);
+      const qualified = `${service.name}.${className}`;
+      const cls = classes.get(qualified);
       if (cls === undefined) {
         continue;
       }
-      let key = memberName(member);
-      if (name.includes("_get_")) {
-        key = accessorName("get", member);
-      } else if (name.includes("_set_")) {
-        key = accessorName("set", member);
-      }
+      const key = memberKey(kind, member);
       const message = deprecationMessage(
         procedure,
         service.name,
-        `${instance.service}.${typeName(instance.name)}.${key}`,
+        `${service.name}.${typeName(className)}.${key}`,
       );
-      if (
-        isInherited(
-          procedures,
-          context.types,
-          `${service.name}.${className}`,
-          name.slice(className.length + 1),
-        )
-      ) {
-        if (message !== undefined && deprecatedClasses.has(`${service.name}.${className}`)) {
+      if (kind === "static") {
+        define(
+          cls,
+          key,
+          procedureMember(context, sig, message, (...args: unknown[]) => {
+            warnOf(context, message);
+            return invoke(context, sig, args);
+          }),
+        );
+        continue;
+      }
+      if (isInherited(instanceMembers, context.types, qualified, member)) {
+        if (message !== undefined && deprecatedClasses.has(qualified)) {
           inherited.push({ cls, key, message });
         }
         continue;
@@ -791,16 +785,13 @@ function serviceMembers(
   };
   let hasMembers =
     service.classes.length > 0 || service.enumerations.length > 0 || service.exceptions.length > 0;
-  for (const procedure of service.procedures) {
+  for (const { kind, className, name, procedure } of definedMembers(service)) {
     // An internal procedure is for client libraries only
     if (procedure.internal) {
       continue;
     }
-    const name = procedure.name;
-    const isClassMember =
-      name.includes("_") && !name.startsWith("get_") && !name.startsWith("set_");
-    if (isClassMember) {
-      hasMembers ||= name.includes("_static_");
+    if (className !== null) {
+      hasMembers ||= kind === "static";
       continue;
     }
     hasMembers = true;
@@ -808,12 +799,7 @@ function serviceMembers(
     if (sig === null) {
       continue;
     }
-    let key = memberName(name);
-    if (name.startsWith("get_")) {
-      key = accessorName("get", name.slice(4));
-    } else if (name.startsWith("set_")) {
-      key = accessorName("set", name.slice(4));
-    }
+    const key = memberKey(kind, name);
     const message = deprecationMessage(procedure, service.name, `${service.name}.${key}`);
     members[key] = procedureMember(context, sig, message, (...args: unknown[]) => {
       warnOf(context, message);

@@ -1,3 +1,4 @@
+import { type ServiceMember, members as serviceMembers } from "../definitions.js";
 import { deprecationMessage } from "../deprecation.js";
 import { nativeError } from "../errors.js";
 import { camelCase, memberName, typeName } from "../naming.js";
@@ -63,9 +64,9 @@ export class MemberIndex {
     }
     this.exceptions = exceptions;
     for (const service of services) {
-      for (const procedure of service.procedures) {
-        if (!procedure.internal) {
-          this.#add(service.name, procedure, types);
+      for (const member of serviceMembers(service)) {
+        if (!member.procedure.internal) {
+          this.#add(service.name, member, types);
         }
       }
     }
@@ -112,8 +113,7 @@ export class MemberIndex {
     return this.#services.get(service);
   }
 
-  #add(service: string, procedure: Procedure, types: Types): void {
-    const name = procedure.name;
+  #add(service: string, { kind, className, name, procedure }: ServiceMember, types: Types): void {
     let member: Member;
     try {
       member = {
@@ -136,32 +136,13 @@ export class MemberIndex {
       }
       throw error;
     }
-    const isClassMember =
-      name.includes("_") && !name.startsWith("get_") && !name.startsWith("set_");
-    if (!isClassMember) {
-      const members = this.#services.get(service) as Members;
-      const [map, key] = accessor(members, name);
-      map.set(key, withDeprecation(member, `${service}.${key}`));
-      return;
-    }
-    const className = name.slice(0, name.indexOf("_"));
-    const staticName = name.slice(name.lastIndexOf("_") + 1);
-    if (name.includes("_static_")) {
-      const key = memberName(staticName, true);
-      const members = this.#members(service, className);
-      const qualified = `${service}.${typeName(className)}.${key}`;
-      members.statics.set(key, withDeprecation(member, qualified));
-      return;
-    }
-    // A member of a class can belong to another service, and takes the object first
-    const instance = member.parameters[0]?.type;
-    if (instance?.kind !== "class") {
-      return;
-    }
-    const members = this.#members(instance.service, instance.name);
-    const [map, key] = accessor(members, name.slice(name.indexOf("_") + 1));
-    const qualified = `${instance.service}.${typeName(instance.name)}.${key}`;
-    map.set(key, withDeprecation(member, qualified));
+    const members =
+      className === null
+        ? (this.#services.get(service) as Members)
+        : this.#members(service, className);
+    const prefix = className === null ? service : `${service}.${typeName(className)}`;
+    const [map, key] = memberMap(members, kind, name);
+    map.set(key, withDeprecation(member, `${prefix}.${key}`));
   }
 
   #members(service: string, className: string): Members {
@@ -175,16 +156,22 @@ export class MemberIndex {
   }
 }
 
-/** The map a member goes in, and its key, from its procedure name with any class prefix
- * removed: `get_Name` is the getter `name`. */
-function accessor(members: Members, name: string): [Map<string, Member>, string] {
-  if (name.startsWith("get_")) {
-    return [members.getters, memberName(name.slice(4))];
+/** The map a member goes in, and its key: the getter of `Name` is `name` in the getters. */
+function memberMap(
+  members: Members,
+  kind: ServiceMember["kind"],
+  name: string,
+): [Map<string, Member>, string] {
+  switch (kind) {
+    case "getter":
+      return [members.getters, memberName(name)];
+    case "setter":
+      return [members.setters, memberName(name)];
+    case "static":
+      return [members.statics, memberName(name, true)];
+    default:
+      return [members.methods, memberName(name)];
   }
-  if (name.startsWith("set_")) {
-    return [members.setters, memberName(name.slice(4))];
-  }
-  return [members.methods, memberName(name)];
 }
 
 function withDeprecation(member: Member, qualified: string): Member {

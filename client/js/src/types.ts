@@ -357,8 +357,9 @@ export class Types {
     }
     for (const service of services) {
       for (const x of service.classes) {
-        if (this.#classes.has(x.base)) {
-          this.#bases.set(`${service.name}.${x.name}`, x.base);
+        const base = x.baseType === undefined ? "" : `${x.baseType.service}.${x.baseType.name}`;
+        if (this.#classes.has(base)) {
+          this.#bases.set(`${service.name}.${x.name}`, base);
         }
       }
     }

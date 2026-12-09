@@ -9,10 +9,11 @@ Services and Declarations
 -------------------------
 
 Every service is built at connect from ``GetServices``. The client then has the members of the
-server it connects to.
+server it connects to. ``members`` in ``definitions.ts`` takes each member's kind from the group
+the ``Services`` message puts it in.
 
 * A connect registers the types of every service, then the members of every class, then the
-  services. A member of a class can belong to another service.
+  services.
 * Each member is a property set with ``defineProperty``. A member naming a type the client does not
   know is left out. An internal procedure is left out too.
 * A kRPC property is a ``getX`` and a ``setX`` method. A JavaScript setter cannot return a
