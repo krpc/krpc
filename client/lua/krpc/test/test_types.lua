@@ -71,9 +71,9 @@ end
 
 function TestTypes:test_class_that_derives_from_itself()
   local services = {
-    { name = 'ServiceA', procedures = {}, classes = {
-      { name = 'Shape', base = 'ServiceA.Circle' },
-      { name = 'Circle', base = 'ServiceA.Shape' },
+    { name = 'ServiceA', classes = {
+      { name = 'Shape', base_type = { service = 'ServiceA', name = 'Circle' } },
+      { name = 'Circle', base_type = { service = 'ServiceA', name = 'Shape' } },
     } },
   }
   local ok, err = pcall(Service.class_hierarchy, services)
@@ -84,26 +84,24 @@ end
 -- Shape <- Circle (deprecated) <- Ring, with Ring not deprecated, and Circle <- Oval
 -- (deprecated) <- Ellipse, with Ellipse not deprecated
 local function deprecated_hierarchy()
-  local classes, procedures = {}, {}
+  local classes = {}
   local function add(id, name, base, reason)
     classes[#classes + 1] = {
-      id = id, name = name, base = base, deprecated = reason ~= nil, deprecated_reason = reason
-    }
-    procedures[#procedures + 1] = {
-      name = name .. '_Describe',
-      parameters = {{
-        name = 'this', type = {code = Types.CLASS, service = 'ServiceA', name = name, types = {}}
+      id = id, name = name, deprecated = reason ~= nil, deprecated_reason = reason,
+      base_type = base and { code = Types.CLASS, service = 'ServiceA', name = base, types = {} },
+      methods = {{
+        name = 'Describe', procedure = name .. '_Describe', parameters = {},
+        return_type = {code = Types.STRING, service = '', name = '', types = {}},
       }},
-      return_type = {code = Types.STRING, service = '', name = '', types = {}},
     }
   end
-  add(1, 'Shape', '')
-  add(2, 'Circle', 'ServiceA.Shape', 'Use Shape')
-  add(3, 'Ring', 'ServiceA.Circle')
-  add(4, 'Oval', 'ServiceA.Circle', 'Use Ellipse')
-  add(5, 'Ellipse', 'ServiceA.Oval')
+  add(1, 'Shape')
+  add(2, 'Circle', 'Shape', 'Use Shape')
+  add(3, 'Ring', 'Circle')
+  add(4, 'Oval', 'Circle', 'Use Ellipse')
+  add(5, 'Ellipse', 'Oval')
   local svc = {
-    id = 1, name = 'ServiceA', classes = classes, procedures = procedures,
+    id = 1, name = 'ServiceA', classes = classes,
     enumerations = {}, structs = {}, exceptions = {},
   }
   local connection = {_types = Types(), _procedure_parameters = {}}

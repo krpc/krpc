@@ -1,12 +1,12 @@
 local class = require 'pl.class'
 local seq = require 'pl.seq'
 local stringx = require 'pl.stringx'
+local tablex = require 'pl.tablex'
 local bind1 = require 'pl.func'.bind1
 local List = require 'pl.List'
 local Set = require 'pl.Set'
 local compat = require 'pl.compat'
 local Types = require 'krpc.types'
-local Attributes = require 'krpc.attributes'
 
 local service = {}
 
@@ -179,6 +179,76 @@ local function _construct_func(svc, procedure_name, prefix_param_names, param_na
   return result
 end
 
+-- A new list of the items of two lists
+local function _concat(first, second)
+  return tablex.insertvalues(tablex.copy(first), second)
+end
+
+-- A method as a procedure, named as a call names it, with the instance parameters first
+local function _method_procedure(method, instance)
+  local result = tablex.copy(method)
+  result.name = method.procedure
+  result.parameters = _concat(instance, method.parameters or {})
+  return result
+end
+
+-- A property accessor as a procedure, named as a call names it
+local function _accessor_procedure(prop, accessor, parameters, return_type)
+  return {
+    name = accessor.procedure, procedure = accessor.procedure, id = accessor.id,
+    parameters = parameters, return_type = return_type, game_scenes = accessor.game_scenes,
+    documentation = prop.documentation, deprecated = accessor.deprecated,
+    deprecated_reason = accessor.deprecated_reason, multi_tick = accessor.multi_tick,
+    required_mods = accessor.required_mods
+  }
+end
+
+--- The procedures of a service and of its classes, from the tree of its definitions. Each is
+--- a table of the member's kind, class name and name, and its procedure, named as a call names
+--- it, with the instance as the first parameter of a class member.
+function service.members(svc)
+  local result = {}
+  local function add_members(class_name, methods, static_methods, properties, instance)
+    local function add(kind, name, procedure)
+      result[#result + 1] = { kind = kind, class_name = class_name, name = name, procedure = procedure }
+    end
+    for _, method in ipairs(methods or {}) do
+      add(class_name and 'method' or 'procedure', method.name, _method_procedure(method, instance))
+    end
+    for _, method in ipairs(static_methods or {}) do
+      add('static_method', method.name, _method_procedure(method, {}))
+    end
+    for _, prop in ipairs(properties or {}) do
+      if prop.getter ~= nil then
+        add('getter', prop.name, _accessor_procedure(prop, prop.getter, tablex.copy(instance), prop.type))
+      end
+      if prop.setter ~= nil then
+        local value = { name = 'value', type = prop.type }
+        add('setter', prop.name, _accessor_procedure(prop, prop.setter, _concat(instance, { value })))
+      end
+    end
+  end
+  add_members(nil, svc.service_procedures, {}, svc.properties, {})
+  for _, cls in ipairs(svc.classes or {}) do
+    local this = {
+      name = 'this',
+      type = { code = Types.CLASS, service = svc.name, name = cls.name, types = {}, nullable = false }
+    }
+    add_members(cls.name, cls.methods, cls.static_methods, cls.properties, { this })
+  end
+  return result
+end
+
+-- The methods, static methods and property accessors of a service or class
+local function _procedures(methods, static_methods, properties)
+  local result = _concat(methods or {}, static_methods or {})
+  for _, prop in ipairs(properties or {}) do
+    result[#result + 1] = prop.getter
+    result[#result + 1] = prop.setter
+  end
+  return result
+end
+
 --- Flatten a deprecation reason to plain text. The reason may hold the see-cref markup of
 --- documentation strings. A reference becomes a dotted name, with the prefix of the current
 --- service dropped and a member's name in snake case.
@@ -218,17 +288,15 @@ function service.inherit_deprecation(svc)
     end
   end
   -- A class's reason comes before its service's
-  local classes = {}
+  local procedures = _procedures(svc.service_procedures, {}, svc.properties)
   for _,cls in ipairs(svc.classes) do
-    classes[cls.name] = cls
-  end
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_class_member(procedure.name) then
-      inherit(procedure, classes[Attributes.get_class_name(procedure.name)])
+    for _,member in ipairs(_procedures(cls.methods, cls.static_methods, cls.properties)) do
+      inherit(member, cls)
+      procedures[#procedures + 1] = member
     end
   end
-  for _,kind in ipairs{'classes', 'enumerations', 'structs', 'exceptions', 'procedures'} do
-    for _,member in ipairs(svc[kind]) do
+  for _,members in ipairs{svc.classes, svc.enumerations, svc.structs, svc.exceptions, procedures} do
+    for _,member in ipairs(members) do
       inherit(member, svc)
     end
   end
@@ -444,14 +512,15 @@ end
 
 --- Warn of a use of an instance member that a deprecated class inherits. The class copies the
 --- member from its base, wrapped by the function this records.
-function RemoteService:_deprecate_inherited(procedure)
-  local class_name = Attributes.get_class_name(procedure.name)
+function RemoteService:_deprecate_inherited(member_info)
+  local procedure = member_info.procedure
+  local class_name = member_info.class_name
   local class_cls = self._connection._types:class_type(self._name, class_name).lua_type
-  local member = service.member_name(Attributes.get_class_member_name(procedure.name))
+  local member = service.member_name(member_info.name)
   local name = member
-  if Attributes.is_a_class_property_getter(procedure.name) then
+  if member_info.kind == 'getter' then
     name = 'get_' .. member
-  elseif Attributes.is_a_class_property_setter(procedure.name) then
+  elseif member_info.kind == 'setter' then
     name = 'set_' .. member
   end
   local wrappers = rawget(class_cls, '_inherited_wrappers')
@@ -484,21 +553,27 @@ end
 --- class that derives from itself raises an error.
 function service.class_hierarchy(services)
   local defined = {}
-  local procedures = {}
+  -- The names of the instance members of each class
+  local members = {}
   for _, svc in ipairs(services) do
-    procedures[svc.name] = {}
-    for _, procedure in ipairs(svc.procedures) do
-      procedures[svc.name][procedure.name] = true
-    end
     for _, cls in ipairs(svc.classes) do
+      local names = {}
+      for _, method in ipairs(cls.methods or {}) do
+        names[method.name] = true
+      end
+      for _, prop in ipairs(cls.properties or {}) do
+        names[prop.name] = true
+      end
       defined[svc.name .. '.' .. cls.name] = true
+      members[svc.name .. '.' .. cls.name] = names
     end
   end
   local bases = {}
   for _, svc in ipairs(services) do
     for _, cls in ipairs(svc.classes) do
-      if cls.base ~= nil and defined[cls.base] then
-        bases[svc.name .. '.' .. cls.name] = cls.base
+      local base = cls.base_type
+      if base ~= nil and defined[base.service .. '.' .. base.name] then
+        bases[svc.name .. '.' .. cls.name] = base.service .. '.' .. base.name
       end
     end
   end
@@ -513,16 +588,14 @@ function service.class_hierarchy(services)
       base = bases[base]
     end
   end
-  return { bases = bases, procedures = procedures }
+  return { bases = bases, members = members }
 end
 
---- Whether a base of a class declares an instance member, named as in the procedure names after
---- the class name, such as get_Name
+--- Whether a base of a class declares an instance member of the given name
 local function _is_inherited(hierarchy, service_name, class_name, member)
   local base = hierarchy.bases[service_name .. '.' .. class_name]
   while base ~= nil do
-    local base_service, _, base_class = stringx.partition(base, '.')
-    if hierarchy.procedures[base_service][base_class .. '_' .. member] then
+    if hierarchy.members[base][member] then
       return true
     end
     base = hierarchy.bases[base]
@@ -556,10 +629,10 @@ end
 --- Create a new service type. An instance member a base class declares is left to the base class,
 --- which calls it through its own procedure.
 function service.create_service(connection, svc, hierarchy)
-  local function inherited(procedure)
-    local class_name = Attributes.get_class_name(procedure.name)
-    return _is_inherited(hierarchy, svc.name, class_name, procedure.name:sub(#class_name + 2))
+  local function inherited(member)
+    return _is_inherited(hierarchy, svc.name, member.class_name, member.name)
   end
+  local members = service.members(svc)
   local cls = class(RemoteService)
   cls._connection = connection
   cls._name = svc.name
@@ -596,29 +669,33 @@ function service.create_service(connection, svc, hierarchy)
   end
 
   -- Add procedures. An internal procedure is for client libraries only
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_procedure(procedure.name) and not procedure.internal then
-      _skipping_unknown_types(svc.name .. '.' .. procedure.name, function ()
-        cls:_add_service_procedure(procedure)
+  for _,member in ipairs(members) do
+    if member.kind == 'procedure' and not member.procedure.internal then
+      _skipping_unknown_types(svc.name .. '.' .. member.name, function ()
+        cls:_add_service_procedure(member.procedure)
       end)
     end
   end
 
-  -- Add properties
+  -- The getter and setter of each property, by the property's name, of the service and of
+  -- each class
   local properties = {}
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_property_accessor(procedure.name) then
-      local name = Attributes.get_property_name(procedure.name)
-      if not properties[name] then
-        properties[name] = {}
+  local class_properties = {}
+  for _,member in ipairs(members) do
+    if member.kind == 'getter' or member.kind == 'setter' then
+      local by_name = properties
+      if member.class_name ~= nil then
+        class_properties[member.class_name] = class_properties[member.class_name] or {}
+        by_name = not inherited(member) and class_properties[member.class_name] or nil
       end
-      if Attributes.is_a_property_getter(procedure.name) then
-        properties[name]['get'] = procedure
-      else
-        properties[name]['set'] = procedure
+      if by_name ~= nil then
+        by_name[member.name] = by_name[member.name] or {}
+        by_name[member.name][member.kind == 'getter' and 'get' or 'set'] = member.procedure
       end
     end
   end
+
+  -- Add properties
   for name, procedures in pairs(properties) do
     _skipping_unknown_types(svc.name .. '.' .. name, function ()
       cls:_add_service_property(name, procedures['get'], procedures['set'])
@@ -630,57 +707,38 @@ function service.create_service(connection, svc, hierarchy)
   for _, cls2 in ipairs(svc.classes) do
     deprecated_classes[cls2.name] = cls2.deprecated
   end
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_class_member(procedure.name) and not Attributes.is_a_class_static_method(procedure.name)
-       and deprecated_classes[Attributes.get_class_name(procedure.name)] and inherited(procedure) then
-      cls:_deprecate_inherited(procedure)
+  for _,member in ipairs(members) do
+    if member.class_name ~= nil and member.kind ~= 'static_method'
+       and deprecated_classes[member.class_name] and inherited(member) then
+      cls:_deprecate_inherited(member)
     end
   end
 
   -- Add class methods
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_class_method(procedure.name) and not inherited(procedure) then
-      local class_name = Attributes.get_class_name(procedure.name)
-      local method_name = Attributes.get_class_member_name(procedure.name)
-      _skipping_unknown_types(svc.name .. '.' .. class_name .. '.' .. method_name, function ()
-        cls:_add_service_class_method(class_name, method_name, procedure)
+  for _,member in ipairs(members) do
+    if member.kind == 'method' and not inherited(member) then
+      _skipping_unknown_types(svc.name .. '.' .. member.class_name .. '.' .. member.name, function ()
+        cls:_add_service_class_method(member.class_name, member.name, member.procedure)
       end)
     end
   end
 
   -- Add static class methods
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_class_static_method(procedure.name) then
-      local class_name = Attributes.get_class_name(procedure.name)
-      local method_name = Attributes.get_class_member_name(procedure.name)
-      _skipping_unknown_types(svc.name .. '.' .. class_name .. '.' .. method_name, function ()
-        cls:_add_service_class_static_method(class_name, method_name, procedure)
+  for _,member in ipairs(members) do
+    if member.kind == 'static_method' then
+      _skipping_unknown_types(svc.name .. '.' .. member.class_name .. '.' .. member.name, function ()
+        cls:_add_service_class_static_method(member.class_name, member.name, member.procedure)
       end)
     end
   end
 
   -- Add class properties
-  properties = {}
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_class_property_accessor(procedure.name) and not inherited(procedure) then
-      local class_name = Attributes.get_class_name(procedure.name)
-      local property_name = Attributes.get_class_member_name(procedure.name)
-      local key = class_name..'.'..property_name
-      if not properties[key] then
-        properties[key] = {}
-      end
-      if Attributes.is_a_class_property_getter(procedure.name) then
-        properties[key]['get'] = procedure
-      else
-        properties[key]['set'] = procedure
-      end
+  for class_name, by_name in pairs(class_properties) do
+    for property_name, procedures in pairs(by_name) do
+      _skipping_unknown_types(svc.name .. '.' .. class_name .. '.' .. property_name, function ()
+        cls:_add_service_class_property(class_name, property_name, procedures['get'], procedures['set'])
+      end)
     end
-  end
-  for key, procedures in pairs(properties) do
-    local class_name, _, property_name = stringx.partition(key, '.')
-    _skipping_unknown_types(svc.name .. '.' .. key, function ()
-      cls:_add_service_class_property(class_name, property_name, procedures['get'], procedures['set'])
-    end)
   end
 
   return cls()
