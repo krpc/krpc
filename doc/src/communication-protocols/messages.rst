@@ -514,11 +514,8 @@ The fields of a ``Service`` are:
 
 * ``id`` - The identifier of the service, for the ``service_id`` field of a call.
 
-* ``procedures`` - A list of ``Procedure`` messages, one for each procedure defined by the service
-  and its classes, named as a call names it.
-
-* ``service_procedures`` - A list of ``Procedure`` messages, one for each procedure of the service
-  itself, named as a member.
+* ``procedures`` - A list of ``Procedure`` messages, one for each procedure of the service
+  itself.
 
 * ``properties`` - A list of ``Property`` messages, one for each property of the service.
 
@@ -566,10 +563,10 @@ Details about a procedure are given by a ``Procedure`` message, with the format:
 
 The fields are:
 
-* ``name`` - The name of the procedure in the ``procedures`` list of a service, and the name of
-  the member elsewhere. See :ref:`communication-protocol-procedure-names` for more information.
+* ``name`` - The name of the member, such as ``Describe``.
 
-* ``procedure`` - The name of the procedure, as a call names it.
+* ``procedure`` - The name of the procedure, as a call names it, such as ``Shape_Describe``. See
+  :ref:`communication-protocol-procedure-names` for more information.
 
 * ``id`` - The identifier of the procedure, for the ``procedure_id`` field of a call.
 
@@ -683,11 +680,8 @@ The fields are:
 
 * ``id`` - The identifier of the class.
 
-* ``base`` - The name of the base class, qualified by its service, such as ``EVA.Marker``. Empty for
-  a class with no base.
-
-* ``base_type`` - The :ref:`type <communication-protocol-type>` of the base class. Unset for a
-  class with no base.
+* ``base`` - The :ref:`type <communication-protocol-type>` of the base class. Unset for a class
+  with no base.
 
 * ``methods``, ``static_methods`` and ``properties`` - The members of the class, as ``Procedure``
   and ``Property`` messages, including those it inherits. A method's ``parameters`` leave out the
@@ -819,8 +813,8 @@ The fields are:
 Procedure Names
 ---------------
 
-Procedure names are CamelCase. Whether a procedure is a service procedure, class method, class
-property, and what class (if any) it belongs to is determined by its name:
+Procedure names are CamelCase. The ``Services`` message gives the kind of each procedure, and
+its class, by the list it is in. Its name is formed from them:
 
 * ``ProcedureName`` - a standard procedure that is just part of a service.
 * ``get_PropertyName`` - a procedure that returns the value of a property in a service.
@@ -830,8 +824,7 @@ property, and what class (if any) it belongs to is determined by its name:
 * ``ClassName_get_PropertyName`` - a class property getter.
 * ``ClassName_set_PropertyName`` - a class property setter.
 
-Only letters and numbers are permitted in class, method and property names. Underscores can
-therefore be used to split the name into its constituent parts.
+Only letters and numbers are permitted in class, method and property names.
 
 A class also has a method, getter and setter procedure for each one it inherits from its base
 class. For example, a ``Flag`` derived from ``Marker`` has both ``Marker_get_Label`` and

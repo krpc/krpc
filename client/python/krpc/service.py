@@ -196,7 +196,7 @@ def inherit_deprecation(service: KRPC.Service) -> None:
         service.enumerations,
         service.structs,
         service.exceptions,
-        _procedures(service.service_procedures, [], service.properties),
+        _procedures(service.procedures, [], service.properties),
         class_procedures,
     ):
         for member in group:
@@ -391,8 +391,8 @@ class ClassHierarchy:
         self._members: defaultdict[tuple[str, str], set[str]] = defaultdict(set)
         for service in services:
             for cls in service.classes:
-                base = (cls.base_type.service, cls.base_type.name)
-                if cls.HasField("base_type") and base in classes:
+                base = (cls.base.service, cls.base.name)
+                if cls.HasField("base") and base in classes:
                     self._bases[(service.name, cls.name)] = base
                 self._members[(service.name, cls.name)].update(
                     name for name, _ in _instance_members(cls)

@@ -61,7 +61,7 @@ class Member(NamedTuple):
 
 def members(service: KRPC.Service) -> Iterator[Member]:
     """The procedures of a service and of its classes, from the tree of its definitions"""
-    yield from _members(service.service_procedures, [], service.properties, None, None)
+    yield from _members(service.procedures, [], service.properties, None, None)
     for cls in service.classes:
         this = KRPC.Parameter(
             name="this",

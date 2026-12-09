@@ -69,7 +69,7 @@ function buildMembers(service: Service): ServiceMember[] {
       }
     }
   };
-  add(null, service.serviceProcedures, [], service.properties, []);
+  add(null, service.procedures, [], service.properties, []);
   for (const cls of service.classes) {
     const type = { code: TypeCode.CLASS, service: service.name, name: cls.name };
     const self = create(ParameterSchema, { name: "this", type });

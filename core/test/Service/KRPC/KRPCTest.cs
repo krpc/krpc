@@ -235,13 +235,11 @@ namespace KRPC.Test.Service.KRPC
             Assert.AreEqual (1234, services.First (x => x.Name == "TestService3Name").Id);
             var testService = services.First (x => x.Name == "TestService");
             Assert.AreEqual (global::KRPC.Service.AttributeUtils.GetId ("TestService", 0), testService.Id);
-            Assert.AreEqual (3, testService.Procedures.First (x => x.Name == "TestClass_ObjectToString").Id);
+            var testClass = testService.Classes.First (x => x.Name == "TestClass");
+            Assert.AreEqual (3, testClass.Methods.First (x => x.Name == "ObjectToString").Id);
             var signatures = global::KRPC.Service.Services.Instance.Signatures;
-            foreach (var service in services) {
+            foreach (var service in services)
                 Assert.AreEqual (signatures [service.Name].Id, service.Id);
-                foreach (var procedure in service.Procedures)
-                    Assert.AreEqual (signatures [service.Name].Procedures [procedure.Name].Id, procedure.Id);
-            }
         }
 
         [Test]
@@ -267,15 +265,16 @@ namespace KRPC.Test.Service.KRPC
             }
         }
 
-        static IEnumerable<string> ProcedureNames (IList<ProcedureInfo> procedures, IList<PropertyInfo> properties)
+        // The id of each procedure, by the name a call gives it
+        static IEnumerable<KeyValuePair<string, uint>> ProcedureIds (IList<ProcedureInfo> procedures, IList<PropertyInfo> properties)
         {
-            return procedures.Select (x => x.Procedure).Concat (properties.SelectMany (x => {
-                var names = new List<string> ();
+            return procedures.Select (x => new KeyValuePair<string, uint> (x.Procedure, x.Id)).Concat (properties.SelectMany (x => {
+                var ids = new List<KeyValuePair<string, uint>> ();
                 if (x.Getter.HasValue)
-                    names.Add (x.Getter.Value.Procedure);
+                    ids.Add (new KeyValuePair<string, uint> (x.Getter.Value.Procedure, x.Getter.Value.Id));
                 if (x.Setter.HasValue)
-                    names.Add (x.Setter.Value.Procedure);
-                return names;
+                    ids.Add (new KeyValuePair<string, uint> (x.Setter.Value.Procedure, x.Setter.Value.Id));
+                return ids;
             }));
         }
 
@@ -290,12 +289,12 @@ namespace KRPC.Test.Service.KRPC
                 var signature = signatures [service.Name];
                 Assert.AreEqual (signature.Id, service.Id);
                 // Each procedure appears once, as a member of the service or of a class
-                var names = ProcedureNames (service.Procedures, service.Properties).Concat (
-                    service.Classes.SelectMany (x => ProcedureNames (
+                var ids = ProcedureIds (service.Procedures, service.Properties).Concat (
+                    service.Classes.SelectMany (x => ProcedureIds (
                         x.Methods.Concat (x.StaticMethods).ToList (), x.Properties))).ToList ();
-                CollectionAssert.AreEquivalent (signature.Procedures.Keys, names);
-                foreach (var name in names)
-                    Assert.IsTrue (signature.Procedures.ContainsKey (name));
+                CollectionAssert.AreEquivalent (signature.Procedures.Keys, ids.Select (x => x.Key));
+                foreach (var id in ids)
+                    Assert.AreEqual (signature.Procedures [id.Key].Id, id.Value);
                 CollectionAssert.AreEqual (
                     signature.Classes.Keys.OrderBy (x => x, StringComparer.Ordinal), service.Classes.Select (x => x.Name));
                 CollectionAssert.AreEqual (

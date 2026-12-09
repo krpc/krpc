@@ -34,35 +34,43 @@ namespace KRPC.Test.Server.ProtocolBuffers
                 Encode (GameScene.SpaceCenter | GameScene.AstronautComplex));
         }
 
-        [TestCase ("BlockingProcedureReturns", true)]
-        [TestCase ("get_OperationProperty", true)]
-        [TestCase ("set_OperationProperty", true)]
-        [TestCase ("ProcedureNoArgsReturns", false)]
-        public void EncodeMultiTick (string name, bool multiTick)
+        static Schema.KRPC.Service EncodeService (string name)
         {
-            var procedure = global::KRPC.Service.Services.Instance.Signatures ["TestService"].Procedures [name];
-            Assert.AreEqual (multiTick, procedure.ToProtobufMessage ().MultiTick);
+            return global::KRPC.Service.Services.Instance.Signatures [name].ToProtobufMessage ();
         }
 
-        [TestCase ("get_Available", "")]
-        [TestCase ("get_Number", "TestMod")]
-        [TestCase ("AllModsProcedure", "TestMod and OtherTestMod")]
-        [TestCase ("AnyModProcedure", "OtherTestMod or TestMod")]
-        public void EncodeRequiredMods (string name, string mods)
+        [Test]
+        public void EncodeMultiTick ()
         {
-            var procedure = global::KRPC.Service.Services.Instance.Signatures ["TestServiceMod"].Procedures [name];
-            var wire = procedure.ToProtobufMessage ().RequiredMods
-                .Select (x => string.Join (" and ", x.Mods.ToArray ())).ToArray ();
+            var service = EncodeService ("TestService");
+            Assert.IsTrue (service.Procedures.Single (x => x.Name == "BlockingProcedureReturns").MultiTick);
+            Assert.IsFalse (service.Procedures.Single (x => x.Name == "ProcedureNoArgsReturns").MultiTick);
+            var property = service.Properties.Single (x => x.Name == "OperationProperty");
+            Assert.IsTrue (property.Getter.MultiTick);
+            Assert.IsTrue (property.Setter.MultiTick);
+        }
+
+        [TestCase ("Available", true, "")]
+        [TestCase ("Number", true, "TestMod")]
+        [TestCase ("AllModsProcedure", false, "TestMod and OtherTestMod")]
+        [TestCase ("AnyModProcedure", false, "OtherTestMod or TestMod")]
+        public void EncodeRequiredMods (string name, bool property, string mods)
+        {
+            var service = EncodeService ("TestServiceMod");
+            var requirements = property
+                ? service.Properties.Single (x => x.Name == name).Getter.RequiredMods
+                : service.Procedures.Single (x => x.Name == name).RequiredMods;
+            var wire = requirements.Select (x => string.Join (" and ", x.Mods.ToArray ())).ToArray ();
             Assert.AreEqual (mods, string.Join (" or ", wire));
         }
 
         [Test]
         public void EncodeIds ()
         {
-            var signature = global::KRPC.Service.Services.Instance.Signatures ["TestService3Name"];
-            var service = signature.ToProtobufMessage ();
+            var service = EncodeService ("TestService3Name");
             Assert.AreEqual (1234, service.Id);
-            Assert.AreEqual (10, signature.Procedures ["TestBaseClass3_BaseMethod"].ToProtobufMessage ().Id);
+            var baseClass = service.Classes.Single (x => x.Name == "TestBaseClass3");
+            Assert.AreEqual (10, baseClass.Methods.Single (x => x.Name == "BaseMethod").Id);
             Assert.AreEqual (20, service.Classes.Single (x => x.Name == "TestClassWithAnId3").Id);
             Assert.AreEqual (21, service.Enumerations.Single (x => x.Name == "TestEnumWithAnId3").Id);
             Assert.AreEqual (22, service.Structs.Single (x => x.Name == "TestStructWithAnId3").Id);
@@ -154,14 +162,11 @@ namespace KRPC.Test.Server.ProtocolBuffers
         [Test]
         public void EncodeClassBase ()
         {
-            var classes = global::KRPC.Service.Services.Instance.Signatures ["TestService3Name"]
-                .ToProtobufMessage ().Classes;
-            var baseClass = classes.Single (x => x.Name == "TestBaseClass3");
-            Assert.AreEqual (string.Empty, baseClass.Base);
-            Assert.IsNull (baseClass.BaseType);
-            var derived = classes.Single (x => x.Name == "TestDerivedClass3");
-            Assert.AreEqual ("TestService3Name.TestBaseClass3", derived.Base);
-            Assert.AreEqual ("TestBaseClass3", derived.BaseType.Name);
+            var classes = EncodeService ("TestService3Name").Classes;
+            Assert.IsNull (classes.Single (x => x.Name == "TestBaseClass3").Base);
+            var derived = classes.Single (x => x.Name == "TestDerivedClass3").Base;
+            Assert.AreEqual ("TestService3Name", derived.Service);
+            Assert.AreEqual ("TestBaseClass3", derived.Name);
         }
 
         [Test]
@@ -205,8 +210,7 @@ namespace KRPC.Test.Server.ProtocolBuffers
 
         static Schema.KRPC.Parameter EncodeParameter (string procedure, int position)
         {
-            var service = global::KRPC.Service.Services.Instance.Signatures ["TestService"];
-            return service.Procedures [procedure].Parameters [position].ToProtobufMessage ();
+            return EncodeService ("TestService").Procedures.Single (x => x.Name == procedure).Parameters [position];
         }
 
         [Test]
@@ -313,15 +317,10 @@ namespace KRPC.Test.Server.ProtocolBuffers
 
         // The message fields of the structure fields whose names differ
         static readonly IDictionary<string, string> messageFields = new Dictionary<string, string> {
-            { "ServiceInfo.Procedures", "ServiceProcedures" },
             { "ProcedureInfo.Procedure", "Procedure_" },
-            { "ClassInfo.Base", "BaseType" },
             { "TypeInfo.Kind", "Code" },
             { "TypeInfo.Types", "Types_" }
         };
-
-        // The fields of the flat form, which the tree leaves out
-        static readonly ISet<string> flatFields = new HashSet<string> { "Service.Procedures", "Class.Base" };
 
         [Test]
         public void TreeAgreesWithKRPCServices ()
@@ -346,10 +345,8 @@ namespace KRPC.Test.Server.ProtocolBuffers
                 AssertValuesAgree (property.GetValue (info), messageProperty.GetValue (message), path + "." + property.Name);
             }
             // Every field of the tree has a structure field
-            foreach (var field in message.Descriptor.Fields.InDeclarationOrder ()) {
-                if (!flatFields.Contains (message.Descriptor.Name + "." + field.PropertyName))
-                    Assert.IsTrue (fields.Contains (field.PropertyName), path + ": no structure field for " + field.Name);
-            }
+            foreach (var field in message.Descriptor.Fields.InDeclarationOrder ())
+                Assert.IsTrue (fields.Contains (field.PropertyName), path + ": no structure field for " + field.Name);
         }
 
         static void AssertValuesAgree (object value, object messageValue, string path)

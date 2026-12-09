@@ -20,7 +20,7 @@ namespace KRPC.Server.HTTP
         {
             All = new List<Route> ();
             foreach (var service in services.Services_) {
-                AddMembers (service, null, service.ServiceProcedures, service.Properties);
+                AddMembers (service, null, service.Procedures, service.Properties);
                 foreach (var cls in service.Classes) {
                     AddMembers (service, cls, cls.Methods, cls.Properties);
                     foreach (var method in cls.StaticMethods)

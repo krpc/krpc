@@ -448,7 +448,8 @@ end
 local function result_type(command)
   for _, service in ipairs(conn:_get_services()) do
     if service.name == command.service then
-      for _, procedure in ipairs(service.procedures) do
+      for _, member in ipairs(Service.members(service)) do
+        local procedure = member.procedure
         if procedure.name == command.procedure and procedure.return_type ~= nil then
           return conn._types:as_type(procedure.return_type)
         end

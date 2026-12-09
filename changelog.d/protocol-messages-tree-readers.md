@@ -1,9 +1,9 @@
 ## server
 
-- Add the members of each service, grouped into procedures, properties and the members of each
-  class, to the `Services` message (#1489)
+- **Breaking:** Group the members of each service in the `Services` message into procedures,
+  properties and the members of each class, and give a class's base as a `Type` (#1489)
 
 ## experimental/ksa
 
-- Add the members of each service, grouped into procedures, properties and the members of each
-  class, to the `Services` message (#1489)
+- **Breaking:** Group the members of each service in the `Services` message into procedures,
+  properties and the members of each class, and give a class's base as a `Type` (#1489)

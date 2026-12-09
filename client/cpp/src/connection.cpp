@@ -233,7 +233,7 @@ Connection::ReturnsByProcedure Connection::list_returns() {
       for (const auto& property : properties)
         if (property.has_getter()) add(property.getter().procedure(), property.type());
     };
-    add_members(service.service_procedures(), service.properties());
+    add_members(service.procedures(), service.properties());
     for (const auto& cls : service.classes()) {
       add_members(cls.methods(), cls.properties());
       for (const auto& method : cls.static_methods()) add(method.procedure(), method.return_type());

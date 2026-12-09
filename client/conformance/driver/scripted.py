@@ -13,7 +13,8 @@ import struct
 import tempfile
 import threading
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
+from typing import NamedTuple
 
 import serverprocess
 
@@ -81,67 +82,33 @@ def serve_definitions(
             scripted.answer_each(answer)
 
     scripted = scripted_server(script)
-    services = with_flat_procedures(services)
     scripted.services = services.SerializeToString()
     client.connect(scripted.endpoint())
     return scripted
 
 
-def with_flat_procedures(services: KRPC.Services) -> KRPC.Services:
-    """The definitions, with the flat procedure list of each service that has none filled
-    from its tree, as the server sends both"""
-    result = KRPC.Services()
-    result.CopyFrom(services)
-    for service in result.services:
-        if service.procedures:
-            continue
-        _add_flat(service, service.service_procedures, service.properties, None)
-        for cls in service.classes:
-            this = KRPC.Parameter(
-                name="this",
-                type=KRPC.Type(
-                    code=KRPC.Type.CLASS,
-                    service=service.name,
-                    name=cls.name,
-                    service_id=service.id,
-                    id=cls.id,
-                ),
-            )
-            _add_flat(service, cls.methods, cls.properties, this)
-            _add_flat(service, cls.static_methods, [], None)
-    return result
+class ProcedureCall(NamedTuple):
+    """A procedure of a service, as a call names it, with what it returns"""
+
+    procedure: str
+    id: int
+    return_type: KRPC.Type | None
 
 
-def _add_flat(service, methods, properties, this) -> None:
-    """Add the procedures of methods and properties to the flat list, each named as a call
-    names it, with the instance first for a class member"""
-    for method in methods:
-        flat = service.procedures.add()
-        flat.CopyFrom(method)
-        flat.name = method.procedure
-        if this is not None:
-            del flat.parameters[:]
-            flat.parameters.extend([this, *method.parameters])
-    for prop in properties:
-        instance = [] if this is None else [this]
-        if prop.HasField("getter"):
-            service.procedures.add(
-                name=prop.getter.procedure,
-                procedure=prop.getter.procedure,
-                id=prop.getter.id,
-                parameters=instance,
-                return_type=prop.type,
-                documentation=prop.documentation,
-            )
-        if prop.HasField("setter"):
-            value = KRPC.Parameter(name="value", type=prop.type)
-            service.procedures.add(
-                name=prop.setter.procedure,
-                procedure=prop.setter.procedure,
-                id=prop.setter.id,
-                parameters=[*instance, value],
-                documentation=prop.documentation,
-            )
+def calls(service: KRPC.Service) -> Iterator[ProcedureCall]:
+    """The procedures of a service and of its classes, from the tree of its definitions"""
+    groups = [(service.procedures, service.properties)]
+    for cls in service.classes:
+        groups += [(cls.methods, cls.properties), (cls.static_methods, [])]
+    for methods, properties in groups:
+        for method in methods:
+            returns = method.return_type if method.HasField("return_type") else None
+            yield ProcedureCall(method.procedure, method.id, returns)
+        for prop in properties:
+            if prop.HasField("getter"):
+                yield ProcedureCall(prop.getter.procedure, prop.getter.id, prop.type)
+            if prop.HasField("setter"):
+                yield ProcedureCall(prop.setter.procedure, prop.setter.id, None)
 
 
 def _is_service_call(call: KRPC.ProcedureCall, service: str, procedure: str) -> bool:
@@ -190,9 +157,9 @@ def functions_script(
         KRPC.Type.DICTIONARY: b"",
     }
     returns = {
-        x.name: by_code[x.return_type.code]
-        for x in krpc.procedures
-        if x.return_type.code in by_code
+        x.procedure: by_code[x.return_type.code]
+        for x in calls(krpc)
+        if x.return_type is not None and x.return_type.code in by_code
     }
 
     def result(request: KRPC.Request) -> KRPC.ProcedureResult:
@@ -600,11 +567,11 @@ class ScriptedServer:
         for service in self._parsed_services[1].services:
             if call.service != service.name and call.service_id != service.id:
                 continue
-            for procedure in service.procedures:
-                named = call.procedure == procedure.name
+            for procedure in calls(service):
+                named = call.procedure == procedure.procedure
                 if named or call.procedure_id == procedure.id:
                     typ = procedure.return_type
-                    return typ.code == KRPC.Type.CLASS
+                    return typ is not None and typ.code == KRPC.Type.CLASS
         return False
 
     def answered_calls(self) -> list[KRPC.ProcedureCall]:

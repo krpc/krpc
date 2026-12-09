@@ -72,8 +72,8 @@ end
 function TestTypes:test_class_that_derives_from_itself()
   local services = {
     { name = 'ServiceA', classes = {
-      { name = 'Shape', base_type = { service = 'ServiceA', name = 'Circle' } },
-      { name = 'Circle', base_type = { service = 'ServiceA', name = 'Shape' } },
+      { name = 'Shape', base = { service = 'ServiceA', name = 'Circle' } },
+      { name = 'Circle', base = { service = 'ServiceA', name = 'Shape' } },
     } },
   }
   local ok, err = pcall(Service.class_hierarchy, services)
@@ -88,7 +88,7 @@ local function deprecated_hierarchy()
   local function add(id, name, base, reason)
     classes[#classes + 1] = {
       id = id, name = name, deprecated = reason ~= nil, deprecated_reason = reason,
-      base_type = base and { code = Types.CLASS, service = 'ServiceA', name = base, types = {} },
+      base = base and { code = Types.CLASS, service = 'ServiceA', name = base, types = {} },
       methods = {{
         name = 'Describe', procedure = name .. '_Describe', parameters = {},
         return_type = {code = Types.STRING, service = '', name = '', types = {}},

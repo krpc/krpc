@@ -117,10 +117,8 @@ message Services {
 message Service {
   string name = 1;
   uint32 id = 10;
-  // Every procedure, named as a call names it
-  repeated Procedure procedures = 2;
-  // The procedures of the service itself, named as members
-  repeated Procedure service_procedures = 12;
+  reserved 2;
+  repeated Procedure procedures = 12;
   repeated Property properties = 11;
   repeated Class classes = 3;
   repeated Enumeration enumerations = 4;
@@ -192,8 +190,8 @@ message Parameter {
 message Class {
   string name = 1;
   uint32 id = 5;
-  string base = 6;
-  Type base_type = 10;
+  reserved 6;
+  Type base = 10;
   repeated Procedure methods = 7;
   repeated Procedure static_methods = 8;
   repeated Property properties = 9;

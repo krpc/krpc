@@ -23,7 +23,7 @@ function service(
       return {
         id: index + 1,
         name,
-        baseType:
+        base:
           base === ""
             ? undefined
             : { code: Type_TypeCode.CLASS, service: baseService, name: baseName },

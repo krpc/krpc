@@ -18,7 +18,7 @@ export function inheritDeprecation(service: Service): void {
     }
   };
   // A class's reason comes before its service's
-  const members: Deprecatable[] = procedures(service.serviceProcedures, [], service.properties);
+  const members: Deprecatable[] = procedures(service.procedures, [], service.properties);
   for (const cls of service.classes) {
     for (const member of procedures(cls.methods, cls.staticMethods, cls.properties)) {
       inherit(member, cls);

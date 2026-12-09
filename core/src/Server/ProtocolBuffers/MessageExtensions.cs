@@ -74,14 +74,11 @@ namespace KRPC.Server.ProtocolBuffers
         }
 
         /// <summary>
-        /// A service, with its members grouped as <see cref="Info.ServiceInfo"/> groups them,
-        /// and every procedure in the flat list.
+        /// A service, with its members grouped as <see cref="Info.ServiceInfo"/> groups them.
         /// </summary>
         public static Schema.KRPC.Service ToProtobufMessage (this ServiceSignature service)
         {
-            var result = new Info.ServiceInfo (service).ToProtobufMessage ();
-            result.Procedures.Add (service.Procedures.Values.Select (ToProtobufMessage));
-            return result;
+            return new Info.ServiceInfo (service).ToProtobufMessage ();
         }
 
         static Schema.KRPC.Service ToProtobufMessage (this Info.ServiceInfo service)
@@ -89,7 +86,7 @@ namespace KRPC.Server.ProtocolBuffers
             var result = new Schema.KRPC.Service ();
             result.Name = service.Name;
             result.Id = service.Id;
-            result.ServiceProcedures.Add (service.Procedures.Select (ToProtobufMessage));
+            result.Procedures.Add (service.Procedures.Select (ToProtobufMessage));
             result.Properties.Add (service.Properties.Select (ToProtobufMessage));
             result.Classes.Add (service.Classes.Select (ToProtobufMessage));
             result.Enumerations.Add (service.Enumerations.Select (ToProtobufMessage));
@@ -175,11 +172,8 @@ namespace KRPC.Server.ProtocolBuffers
             var result = new Schema.KRPC.Class ();
             result.Name = cls.Name;
             result.Id = cls.Id;
-            if (cls.Base.HasValue) {
-                var baseType = cls.Base.Value;
-                result.Base = baseType.Service + "." + baseType.Name;
-                result.BaseType = baseType.ToProtobufMessage ();
-            }
+            if (cls.Base.HasValue)
+                result.Base = cls.Base.Value.ToProtobufMessage ();
             result.Methods.Add (cls.Methods.Select (ToProtobufMessage));
             result.StaticMethods.Add (cls.StaticMethods.Select (ToProtobufMessage));
             result.Properties.Add (cls.Properties.Select (ToProtobufMessage));
@@ -258,64 +252,6 @@ namespace KRPC.Server.ProtocolBuffers
             result.Id = type.Id;
             result.Types_.Add (type.Types.Select (ToProtobufMessage));
             result.Nullable = type.Nullable;
-            return result;
-        }
-
-        public static Schema.KRPC.Procedure ToProtobufMessage (this ProcedureSignature procedure)
-        {
-            var result = new Schema.KRPC.Procedure ();
-            result.Name = procedure.Name;
-            result.Procedure_ = procedure.Name;
-            result.Id = procedure.Id;
-            result.Parameters.Add (procedure.Parameters.Select (ToProtobufMessage));
-            if (procedure.HasReturnType)
-                result.ReturnType = procedure.ReturnSpec.ToProtobufMessage ();
-            result.GameScenes.Add (ToProtobufMessage (procedure.GameScene));
-            result.Documentation = procedure.Documentation;
-            result.Deprecated = procedure.Deprecated;
-            result.DeprecatedReason = procedure.DeprecatedReason;
-            result.Internal = procedure.Internal;
-            result.MultiTick = procedure.IsOperation;
-            if (procedure.RequiredMods != null) {
-                foreach (var mods in procedure.RequiredMods.Names ()) {
-                    var requirement = new Schema.KRPC.ModRequirement ();
-                    requirement.Mods.Add (mods);
-                    result.RequiredMods.Add (requirement);
-                }
-            }
-            return result;
-        }
-
-        /// <summary>
-        /// The wire values of a game scene mask, matched by name, or an empty list for every
-        /// scene, as the protocol defines it.
-        /// </summary>
-        internal static IList<Schema.KRPC.Procedure.Types.GameScene> ToProtobufMessage (GameScene scenes)
-        {
-            var result = new List<Schema.KRPC.Procedure.Types.GameScene> ();
-            if (scenes == GameScene.All)
-                return result;
-            var descriptor = Schema.KRPC.Procedure.Descriptor.EnumTypes.Single ();
-            foreach (var name in GameSceneUtils.Serialize (scenes)) {
-                var value = descriptor.FindValueByName (name);
-                if (value != null)
-                    result.Add ((Schema.KRPC.Procedure.Types.GameScene)value.Number);
-            }
-            return result;
-        }
-
-        public static Schema.KRPC.Parameter ToProtobufMessage (this ParameterSignature parameter)
-        {
-            var result = new Schema.KRPC.Parameter ();
-            result.Name = parameter.Name;
-            result.Type = parameter.Spec.ToProtobufMessage ();
-            result.HasDefaultValue = parameter.HasDefaultValue;
-            if (parameter.HasDefaultValue) {
-                if (parameter.DefaultValue == null)
-                    result.DefaultValueIsNull = true;
-                else
-                    result.DefaultValue = Encoder.Encode (parameter.DefaultValue, parameter.Spec);
-            }
             return result;
         }
 

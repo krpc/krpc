@@ -80,9 +80,9 @@ def add_class(service: KRPC.Service, name: str, base: str = "") -> None:
     cls.name = name
     if base:
         base_service, _, base_name = base.partition(".")
-        cls.base_type.code = KRPC.Type.CLASS
-        cls.base_type.service = base_service
-        cls.base_type.name = base_name
+        cls.base.code = KRPC.Type.CLASS
+        cls.base.service = base_service
+        cls.base.name = base_name
     string = KRPC.Type(code=KRPC.Type.STRING)
     prop = cls.properties.add(name="Name", type=string)
     prop.getter.procedure = name + "_get_Name"

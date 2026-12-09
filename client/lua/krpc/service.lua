@@ -228,7 +228,7 @@ function service.members(svc)
       end
     end
   end
-  add_members(nil, svc.service_procedures, {}, svc.properties, {})
+  add_members(nil, svc.procedures, {}, svc.properties, {})
   for _, cls in ipairs(svc.classes or {}) do
     local this = {
       name = 'this',
@@ -288,7 +288,7 @@ function service.inherit_deprecation(svc)
     end
   end
   -- A class's reason comes before its service's
-  local procedures = _procedures(svc.service_procedures, {}, svc.properties)
+  local procedures = _procedures(svc.procedures, {}, svc.properties)
   for _,cls in ipairs(svc.classes) do
     for _,member in ipairs(_procedures(cls.methods, cls.static_methods, cls.properties)) do
       inherit(member, cls)
@@ -571,7 +571,7 @@ function service.class_hierarchy(services)
   local bases = {}
   for _, svc in ipairs(services) do
     for _, cls in ipairs(svc.classes) do
-      local base = cls.base_type
+      local base = cls.base
       if base ~= nil and defined[base.service .. '.' .. base.name] then
         bases[svc.name .. '.' .. cls.name] = base.service .. '.' .. base.name
       end

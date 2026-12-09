@@ -16,6 +16,7 @@ import {
 } from "@bufbuild/protobuf";
 import { decode, encode } from "../dist/codec.js";
 import { type Connection, connect, contextOf, type DynamicConnection } from "../dist/connection.js";
+import { members as definedMembers } from "../dist/definitions.js";
 import {
   ConnectionError,
   EncodingError,
@@ -510,9 +511,10 @@ function endingCall(error: unknown): Call {
 /** The type a procedure returns, or undefined for none. */
 function resultType(conn: Connection, command: Invoke): Type | undefined {
   const context = contextOf(conn);
-  const procedure = context.services
-    .find((x) => x.name === command.service)
-    ?.procedures.find((x) => x.name === command.procedure);
+  const service = context.services.find((x) => x.name === command.service);
+  const procedure = (service === undefined ? [] : definedMembers(service))
+    .map((x) => x.procedure)
+    .find((x) => x.name === command.procedure);
   return procedure?.returnType === undefined ? undefined : context.types.get(procedure.returnType);
 }
 
