@@ -220,26 +220,12 @@ namespace KRPC.Server.ProtocolBuffers
         /// Set the service id and type id of a class, enumeration or structure type, from the
         /// signature of its service. Both stay 0 for a type of a service that did not load.
         /// </summary>
-        static void SetTypeIds (Schema.KRPC.Type result)
+        static void SetTypeIds (Schema.KRPC.Type result, TypeSpec spec)
         {
-            ServiceSignature service;
-            if (!Service.Services.Instance.Signatures.TryGetValue (result.Service, out service))
-                return;
-            ClassSignature cls;
-            EnumerationSignature enumeration;
-            StructSignature str;
-            if (result.Code == Schema.KRPC.Type.Types.TypeCode.Class &&
-                service.Classes.TryGetValue (result.Name, out cls))
-                result.Id = cls.Id;
-            else if (result.Code == Schema.KRPC.Type.Types.TypeCode.Enumeration &&
-                     service.Enumerations.TryGetValue (result.Name, out enumeration))
-                result.Id = enumeration.Id;
-            else if (result.Code == Schema.KRPC.Type.Types.TypeCode.Struct &&
-                     service.Structs.TryGetValue (result.Name, out str))
-                result.Id = str.Id;
-            else
-                return;
-            result.ServiceId = service.Id;
+            uint serviceId, id;
+            Service.Services.Instance.GetTypeIds (spec.Kind, result.Service, result.Name, out serviceId, out id);
+            result.ServiceId = serviceId;
+            result.Id = id;
         }
 
         public static Schema.KRPC.Type ToProtobufMessage (this TypeSpec spec)
@@ -279,19 +265,19 @@ namespace KRPC.Server.ProtocolBuffers
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Class;
                 result.Service = AttributeUtils.GetClassServiceName (type);
                 result.Name = type.Name;
-                SetTypeIds (result);
+                SetTypeIds (result, spec);
                 break;
             case TypeKind.Enum:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Enumeration;
                 result.Service = AttributeUtils.GetEnumServiceName (type);
                 result.Name = type.Name;
-                SetTypeIds (result);
+                SetTypeIds (result, spec);
                 break;
             case TypeKind.Struct:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Struct;
                 result.Service = AttributeUtils.GetStructServiceName (type);
                 result.Name = type.Name;
-                SetTypeIds (result);
+                SetTypeIds (result, spec);
                 break;
             case TypeKind.Tuple:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Tuple;

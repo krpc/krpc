@@ -3,6 +3,7 @@ the client encodes wrongly cannot pass by being decoded wrongly as well."""
 
 import math
 import sys
+from typing import Any
 
 import pytest
 import testee_pb2 as pb
@@ -721,16 +722,141 @@ def test_structure_sorting(connected):
     assert connected.order(third, second) == 1
 
 
-section("Messages")
+section("Service definitions")
 
 
-def test_message_result(connected, server):
-    """A procedure that returns a kRPC protocol message, such as ``KRPC.GetServices``,
-    returns the decoded message."""
-    services = KRPC.Services.FromString(connected.invoke("KRPC", "GetServices"))
-    expected = raw.services(server)
-    assert [s.name for s in services.services] == [s.name for s in expected.services]
-    assert "KRPC" in [s.name for s in services.services]
+def _as_fields(value: Any, typ: KRPC.Type, structs: dict[tuple[str, str], Any]) -> Any:
+    """A value the testee returned, with each struct as a dictionary of its fields by
+    name, from the field types the definitions declare."""
+    if value is None:
+        return None
+    if typ.code == KRPC.Type.STRUCT:
+        fields = structs[(typ.service, typ.name)]
+        return {
+            f.name: _as_fields(v, f.type, structs)
+            for f, v in zip(fields, value.fields, strict=True)
+        }
+    if typ.code == KRPC.Type.LIST:
+        return [_as_fields(x, typ.types[0], structs) for x in value]
+    return value
+
+
+def _services_tree(connected, server) -> list[dict[str, Any]]:
+    """KRPC.Services, called through the testee, as dictionaries."""
+    definitions = raw.services(server)
+    structs = {
+        (service.name, struct.name): list(struct.fields)
+        for service in definitions.services
+        for struct in service.structs
+    }
+    (krpc,) = [x for x in definitions.services if x.name == "KRPC"]
+    (getter,) = [x for x in krpc.procedures if x.name == "get_Services"]
+    return _as_fields(
+        connected.invoke("KRPC", "get_Services"), getter.return_type, structs
+    )
+
+
+def _accessor_names(properties: list[dict[str, Any]]) -> list[str]:
+    return [
+        accessor["Procedure"]
+        for x in properties
+        for accessor in (x["Getter"], x["Setter"])
+        if accessor is not None
+    ]
+
+
+def test_services(connected, server):
+    """``KRPC.Services`` returns each service the server provides, sorted by name, with its
+    procedures, properties, classes, enumerations, structures and exceptions. Each
+    procedure appears once, as a procedure, a method, a static method or the getter or
+    setter of a property, and each list of members is sorted by name."""
+    tree = _services_tree(connected, server)
+    definitions = raw.services(server)
+    assert [x["Name"] for x in tree] == sorted(x.name for x in definitions.services)
+    for service, expected in zip(
+        tree, sorted(definitions.services, key=lambda x: x.name), strict=True
+    ):
+        assert service["Id"] == expected.id
+        assert service["Documentation"] == expected.documentation
+        names = [x["Procedure"] for x in service["Procedures"]]
+        names += _accessor_names(service["Properties"])
+        for cls in service["Classes"]:
+            names += [x["Procedure"] for x in cls["Methods"] + cls["StaticMethods"]]
+            names += _accessor_names(cls["Properties"])
+        assert sorted(names) == sorted(x.name for x in expected.procedures)
+        for kind in ("Classes", "Enumerations", "Structs", "Exceptions"):
+            assert [x["Name"] for x in service[kind]] == sorted(
+                x.name for x in getattr(expected, kind.lower())
+            )
+
+
+def test_services_members(connected, server):
+    """Each member of ``KRPC.Services`` carries its wire details. A property has a getter,
+    a setter or both, each with its own deprecation and multi-tick flag. A method leaves
+    out its instance parameter, and a class names its base class, which can be in another
+    service. A type names its kind, and the types it holds."""
+    tree = {x["Name"]: x for x in _services_tree(connected, server)}
+    service = tree["TestService"]
+    properties = {x["Name"]: x for x in service["Properties"]}
+
+    read_only = properties["StringPropertyPrivateSet"]
+    assert read_only["Getter"]["Procedure"] == "get_StringPropertyPrivateSet"
+    assert read_only["Setter"] is None
+    write_only = properties["StringPropertyPrivateGet"]
+    assert write_only["Getter"] is None
+    assert write_only["Setter"]["Procedure"] == "set_StringPropertyPrivateGet"
+    assert write_only["Type"]["Kind"] == values.Enum(KRPC.Type.STRING)
+    documented = properties["StringProperty"]
+    assert "Property documentation string." in documented["Documentation"]
+
+    operation = properties["SetterOperationProperty"]
+    assert not operation["Getter"]["MultiTick"]
+    assert operation["Setter"]["MultiTick"]
+    deprecated = properties["DeprecatedSetterProperty"]
+    assert not deprecated["Getter"]["Deprecated"]
+    assert deprecated["Setter"]["Deprecated"]
+    assert deprecated["Setter"]["DeprecatedReason"]
+
+    procedures = {x["Name"]: x for x in service["Procedures"]}
+    assert procedures["CreateTestObject"]["ReturnType"] == {
+        "Kind": values.Enum(KRPC.Type.CLASS),
+        "Service": "TestService",
+        "Name": "TestClass",
+        "ServiceId": service["Id"],
+        "Id": next(x["Id"] for x in service["Classes"] if x["Name"] == "TestClass"),
+        "Nullable": False,
+        "Types": [],
+    }
+    assert [x["Name"] for x in procedures["CreateTestObject"]["Parameters"]] == [
+        "value"
+    ]
+    assert procedures["OnTimer"]["ReturnType"]["Kind"] == values.Enum(KRPC.Type.EVENT)
+    listed = procedures["EchoNestedListOfNullableObjects"]["ReturnType"]
+    assert listed["Kind"] == values.Enum(KRPC.Type.LIST)
+    (inner,) = listed["Types"]
+    assert inner["Kind"] == values.Enum(KRPC.Type.LIST)
+    assert inner["Types"][0]["Nullable"]
+
+    classes = {x["Name"]: x for x in service["Classes"]}
+    shape = classes["Shape"]
+    assert shape["Base"] is None
+    methods = {x["Name"]: x for x in shape["Methods"]}
+    assert methods["Describe"]["Procedure"] == "Shape_Describe"
+    assert methods["Describe"]["Parameters"] == []
+    # An extension method is a member of the class it extends
+    assert "Shout" in methods
+    circle = classes["Circle"]
+    assert circle["Base"]["Name"] == "Shape"
+    # A derived class lists the members it inherits, each with a procedure of its own
+    inherited = next(x for x in circle["Methods"] if x["Name"] == "Describe")
+    assert inherited["Procedure"] == "Circle_Describe"
+    square = next(
+        x for x in tree["ConformanceService"]["Classes"] if x["Name"] == "Square"
+    )
+    assert (square["Base"]["Service"], square["Base"]["Name"]) == (
+        "TestService",
+        "Shape",
+    )
 
 
 section("Null")

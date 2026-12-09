@@ -1556,6 +1556,28 @@ public class TestService extends krpc.client.RemoteService {
     }
 
     /**
+     * A property whose setter alone is deprecated.
+     */
+    @java.lang.SuppressWarnings({ "unchecked" })
+    @krpc.client.RPCInfo(service = "TestService", procedure = "get_DeprecatedSetterProperty", types = _Types.class)
+    public int getDeprecatedSetterProperty() {
+        krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "get_DeprecatedSetterProperty");
+        return (int) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32), this.connection);
+    }
+
+    /**
+     * A property whose setter alone is deprecated.
+     */
+    @java.lang.SuppressWarnings({ "unchecked" })
+    @krpc.client.RPCInfo(service = "TestService", procedure = "set_DeprecatedSetterProperty", types = _Types.class)
+    public void setDeprecatedSetterProperty(int value) {
+        com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
+            krpc.client.Encoder.encode(value, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32))
+        };
+        this.connection.invoke("TestService", "set_DeprecatedSetterProperty", _args);
+    }
+
+    /**
      * A property whose C++ helpers are named as the procedures declared after it.
      */
     @java.lang.SuppressWarnings({ "unchecked" })
@@ -4873,6 +4895,10 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("get_DeprecatedProperty", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("set_DeprecatedProperty", null);
             PARAMETER_TYPES.put("set_DeprecatedProperty", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
+            RETURN_TYPES.put("get_DeprecatedSetterProperty", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
+            PARAMETER_TYPES.put("get_DeprecatedSetterProperty", new krpc.schema.KRPC.Type[] {  });
+            RETURN_TYPES.put("set_DeprecatedSetterProperty", null);
+            PARAMETER_TYPES.put("set_DeprecatedSetterProperty", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32) });
             RETURN_TYPES.put("get_Level", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
             PARAMETER_TYPES.put("get_Level", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("set_Level", null);
@@ -4911,13 +4937,13 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("Circle_static_Unit", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
             RETURN_TYPES.put("DeprecatedClass_DeprecatedMethod", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("DeprecatedClass_DeprecatedMethod", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "DeprecatedClass") });
+        }
+
+        private static void initTypes3() {
             RETURN_TYPES.put("DeprecatedClass_InheritedMethod", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("DeprecatedClass_InheritedMethod", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "DeprecatedClass") });
             RETURN_TYPES.put("DeprecatedClass_get_InheritedProperty", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("DeprecatedClass_get_InheritedProperty", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "DeprecatedClass") });
-        }
-
-        private static void initTypes3() {
             RETURN_TYPES.put("DeprecatedClass_set_InheritedProperty", null);
             PARAMETER_TYPES.put("DeprecatedClass_set_InheritedProperty", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "DeprecatedClass"), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
             RETURN_TYPES.put("DeprecatedClass_static_InheritedStaticMethod", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));

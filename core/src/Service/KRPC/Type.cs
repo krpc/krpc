@@ -309,6 +309,18 @@ namespace KRPC.Service.KRPC
                     return TypeCode.Set;
                 case TypeKind.Dictionary:
                     return TypeCode.Dictionary;
+                case TypeKind.Event:
+                    return TypeCode.Event;
+                case TypeKind.Call:
+                    return TypeCode.ProcedureCall;
+                case TypeKind.Stream:
+                    return TypeCode.Stream;
+                case TypeKind.Message:
+                    if (Spec.Type == typeof (Messages.ProcedureCall))
+                        return TypeCode.ProcedureCall;
+                    if (Spec.Type == typeof (Messages.Services))
+                        return TypeCode.Services;
+                    goto default;
                 default:
                     throw new InvalidOperationException (
                         Spec.Type + " is not a type that can be sent to a client");

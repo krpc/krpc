@@ -172,13 +172,18 @@ class Connection:
             self.close()
             raise
 
-    def _load_services(self) -> None:
-        services = clear_type_ids(
+    def _get_services(self) -> KRPC.Services:
+        """The definitions of the services, from the internal KRPC.GetServices, with
+        the type ids cleared"""
+        return clear_type_ids(
             cast(
                 KRPC.Services,
                 self._invoke("KRPC", "GetServices", [], [], self._types.services_type),
             )
-        ).services
+        )
+
+    def _load_services(self) -> None:
+        services = self._get_services().services
         try:
             created = load_services(self, list(services), connection_lookup(type(self)))
         except (RuntimeError, ValueError) as exn:

@@ -221,6 +221,12 @@
 
    
 
+   .. property:: int DeprecatedSetterProperty { get; set; }
+
+      A property whose setter alone is deprecated.
+
+   
+
    .. function:: DeprecatedStruct DeprecatedStructProcedure()
 
       .. warning:: Deprecated. Use :type:`TestStruct` instead.

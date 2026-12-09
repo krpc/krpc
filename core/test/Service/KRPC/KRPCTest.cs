@@ -6,6 +6,9 @@ using KRPC.Service;
 using KRPC.Settings;
 using NUnit.Framework;
 using KRPCGameScene = KRPC.Service.KRPC.GameScene;
+using ProcedureInfo = KRPC.Service.KRPC.ProcedureInfo;
+using PropertyInfo = KRPC.Service.KRPC.PropertyInfo;
+using TypeCode = KRPC.Service.KRPC.TypeCode;
 
 namespace KRPC.Test.Service.KRPC
 {
@@ -50,7 +53,7 @@ namespace KRPC.Test.Service.KRPC
             Assert.AreEqual (10, services.Signatures.Count);
 
             var service = services.Signatures.First (x => x.Name == "KRPC");
-            Assert.AreEqual (182, service.Procedures.Count);
+            Assert.AreEqual (183, service.Procedures.Count);
             Assert.AreEqual (2, service.Classes.Count);
             Assert.AreEqual (2, service.Enumerations.Count);
 
@@ -262,6 +265,103 @@ namespace KRPC.Test.Service.KRPC
                 foreach (var exception in service.Exceptions)
                     Assert.AreEqual (signature.Exceptions [exception.Name].Id, exception.Id);
             }
+        }
+
+        static IEnumerable<string> ProcedureNames (IList<ProcedureInfo> procedures, IList<PropertyInfo> properties)
+        {
+            return procedures.Select (x => x.Procedure).Concat (properties.SelectMany (x => {
+                var names = new List<string> ();
+                if (x.Getter.HasValue)
+                    names.Add (x.Getter.Value.Procedure);
+                if (x.Setter.HasValue)
+                    names.Add (x.Setter.Value.Procedure);
+                return names;
+            }));
+        }
+
+        [Test]
+        public void ServicesMatchTheSignatures ()
+        {
+            var services = global::KRPC.Service.KRPC.KRPC.Services;
+            var signatures = global::KRPC.Service.Services.Instance.Signatures;
+            CollectionAssert.AreEqual (
+                signatures.Keys.OrderBy (x => x, StringComparer.Ordinal), services.Select (x => x.Name));
+            foreach (var service in services) {
+                var signature = signatures [service.Name];
+                Assert.AreEqual (signature.Id, service.Id);
+                // Each procedure appears once, as a member of the service or of a class
+                var names = ProcedureNames (service.Procedures, service.Properties).Concat (
+                    service.Classes.SelectMany (x => ProcedureNames (
+                        x.Methods.Concat (x.StaticMethods).ToList (), x.Properties))).ToList ();
+                CollectionAssert.AreEquivalent (signature.Procedures.Keys, names);
+                foreach (var name in names)
+                    Assert.IsTrue (signature.Procedures.ContainsKey (name));
+                CollectionAssert.AreEqual (
+                    signature.Classes.Keys.OrderBy (x => x, StringComparer.Ordinal), service.Classes.Select (x => x.Name));
+                CollectionAssert.AreEqual (
+                    signature.Enumerations.Keys.OrderBy (x => x, StringComparer.Ordinal), service.Enumerations.Select (x => x.Name));
+                CollectionAssert.AreEqual (
+                    signature.Structs.Keys.OrderBy (x => x, StringComparer.Ordinal), service.Structs.Select (x => x.Name));
+                CollectionAssert.AreEqual (
+                    signature.Exceptions.Keys.OrderBy (x => x, StringComparer.Ordinal), service.Exceptions.Select (x => x.Name));
+            }
+        }
+
+        [Test]
+        public void ServicesMembers ()
+        {
+            var service = global::KRPC.Service.KRPC.KRPC.Services.Single (x => x.Name == "TestService");
+            CollectionAssert.IsOrdered (service.Procedures.Select (x => x.Name).ToList (), StringComparer.Ordinal);
+            var procedure = service.Procedures.Single (x => x.Name == "ProcedureThreeArgsNoReturn");
+            Assert.AreEqual ("ProcedureThreeArgsNoReturn", procedure.Procedure);
+            CollectionAssert.AreEqual (new [] { "x", "y", "z" }, procedure.Parameters.Select (x => x.Name));
+            Assert.AreEqual (TypeCode.SInt32, procedure.Parameters [1].Type.Kind);
+            Assert.IsFalse (procedure.ReturnType.HasValue);
+            Assert.AreEqual (TypeCode.String,
+                service.Procedures.Single (x => x.Name == "ProcedureNoArgsReturns").ReturnType.Value.Kind);
+
+            var both = service.Properties.Single (x => x.Name == "PropertyWithGetAndSet");
+            Assert.AreEqual (TypeCode.String, both.Type.Kind);
+            Assert.AreEqual ("get_PropertyWithGetAndSet", both.Getter.Value.Procedure);
+            Assert.AreEqual (1, both.Getter.Value.Id);
+            Assert.AreEqual ("set_PropertyWithGetAndSet", both.Setter.Value.Procedure);
+            Assert.AreEqual (2, both.Setter.Value.Id);
+            var getOnly = service.Properties.Single (x => x.Name == "PropertyWithGet");
+            Assert.IsTrue (getOnly.Getter.HasValue);
+            Assert.IsFalse (getOnly.Setter.HasValue);
+            var setOnly = service.Properties.Single (x => x.Name == "PropertyWithSet");
+            Assert.IsFalse (setOnly.Getter.HasValue);
+            Assert.IsTrue (setOnly.Setter.HasValue);
+            Assert.AreEqual (TypeCode.String, setOnly.Type.Kind);
+
+            var cls = service.Classes.Single (x => x.Name == "TestClass");
+            Assert.IsFalse (cls.Base.HasValue);
+            CollectionAssert.AreEquivalent (
+                new [] { KRPCGameScene.SpaceCenter, KRPCGameScene.Flight },
+                cls.Methods.Single (x => x.Name == "FloatToString").GameScenes);
+            // A method has no parameter for its instance
+            var method = cls.Methods.Single (x => x.Name == "FloatToString");
+            Assert.AreEqual ("TestClass_FloatToString", method.Procedure);
+            CollectionAssert.AreEqual (new [] { "x" }, method.Parameters.Select (x => x.Name));
+            var withDefault = cls.Methods.Single (x => x.Name == "IntToString").Parameters.Single ();
+            Assert.IsTrue (withDefault.HasDefaultValue);
+            Assert.IsFalse (withDefault.DefaultValueIsNull);
+            Assert.AreEqual (42, Encoder.Decode (
+                Google.Protobuf.ByteString.CopyFrom (withDefault.DefaultValue), TypeSpec.Create (typeof (int))));
+            CollectionAssert.AreEqual (
+                new [] { "StaticMethod", "StaticNullableMethod" }, cls.StaticMethods.Select (x => x.Name));
+
+            var objectType = service.Procedures.Single (x => x.Name == "CreateTestObject").ReturnType.Value;
+            Assert.AreEqual (TypeCode.Class, objectType.Kind);
+            Assert.AreEqual ("TestService", objectType.Service);
+            Assert.AreEqual ("TestClass", objectType.Name);
+            Assert.AreEqual (service.Id, objectType.ServiceId);
+            Assert.AreEqual (cls.Id, objectType.Id);
+            var list = service.Procedures.Single (x => x.Name == "EchoNullableList");
+            Assert.AreEqual (TypeCode.List, list.ReturnType.Value.Kind);
+            Assert.AreEqual (TypeCode.String, list.ReturnType.Value.Types.Single ().Kind);
+            Assert.AreEqual (TypeCode.Event,
+                service.Procedures.Single (x => x.Name == "CreateEvent").ReturnType.Value.Kind);
         }
 
         [TestCase (GameScene.SpaceCenter, KRPCGameScene.SpaceCenter)]

@@ -646,6 +646,16 @@ class TestService : public ::krpc::RemoteService {
   void set_deprecated_property(::std::string value);
 
   /**
+   * A property whose setter alone is deprecated.
+   */
+  ::std::int32_t deprecated_setter_property();
+
+  /**
+   * A property whose setter alone is deprecated.
+   */
+  void set_deprecated_setter_property(::std::int32_t value);
+
+  /**
    * A property whose C++ helpers are named as the procedures declared after it.
    */
   ::std::int32_t level();
@@ -952,6 +962,10 @@ class TestService : public ::krpc::RemoteService {
 
   [[deprecated("Use string_property instead.")]] ::krpc::Call<void> set_deprecated_property_call(::std::string value);
 
+  ::krpc::Call<::std::int32_t> deprecated_setter_property_call();
+
+  ::krpc::Call<void> set_deprecated_setter_property_call(::std::int32_t value);
+
   ::krpc::Call<::std::int32_t> level__call();
 
   ::krpc::Call<void> set_level__call(::std::int32_t value);
@@ -1233,6 +1247,10 @@ class TestService : public ::krpc::RemoteService {
   [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate deprecated_property_call_template();
 
   [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate set_deprecated_property_call_template();
+
+  static ::krpc::CallTemplate deprecated_setter_property_call_template();
+
+  static ::krpc::CallTemplate set_deprecated_setter_property_call_template();
 
   static ::krpc::CallTemplate level_call_template();
 
@@ -4684,6 +4702,20 @@ inline void TestService::set_deprecated_property(::std::string value) {
   this->_connection.invoke("TestService", "set_DeprecatedProperty", _args, ::krpc::Connection::Returns::value);
 }
 
+inline ::std::int32_t TestService::deprecated_setter_property() {
+  auto _data = this->_connection.invoke("TestService", "get_DeprecatedSetterProperty", {}, ::krpc::Connection::Returns::value);
+  ::std::int32_t _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline void TestService::set_deprecated_setter_property(::std::int32_t value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  this->_connection.invoke("TestService", "set_DeprecatedSetterProperty", _args, ::krpc::Connection::Returns::value);
+}
+
 inline ::std::int32_t TestService::level() {
   auto _data = this->_connection.invoke("TestService", "get_Level", {}, ::krpc::Connection::Returns::value);
   ::std::int32_t _result{};
@@ -5639,6 +5671,17 @@ inline ::krpc::Call<void> TestService::set_deprecated_property_call(::std::strin
   return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("TestService", "set_DeprecatedProperty", _args));
 }
 
+inline ::krpc::Call<::std::int32_t> TestService::deprecated_setter_property_call() {
+  return ::krpc::Call<::std::int32_t>(this->_connection, ::krpc::Connection::build_call("TestService", "get_DeprecatedSetterProperty"));
+}
+
+inline ::krpc::Call<void> TestService::set_deprecated_setter_property_call(::std::int32_t value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("TestService", "set_DeprecatedSetterProperty", _args));
+}
+
 inline ::krpc::Call<::std::int32_t> TestService::level__call() {
   return ::krpc::Call<::std::int32_t>(this->_connection, ::krpc::Connection::build_call("TestService", "get_Level"));
 }
@@ -6219,6 +6262,14 @@ inline ::krpc::CallTemplate TestService::deprecated_property_call_template() {
 
 inline ::krpc::CallTemplate TestService::set_deprecated_property_call_template() {
   return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_DeprecatedProperty"));
+}
+
+inline ::krpc::CallTemplate TestService::deprecated_setter_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "get_DeprecatedSetterProperty"));
+}
+
+inline ::krpc::CallTemplate TestService::set_deprecated_setter_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_DeprecatedSetterProperty"));
 }
 
 inline ::krpc::CallTemplate TestService::level_call_template() {

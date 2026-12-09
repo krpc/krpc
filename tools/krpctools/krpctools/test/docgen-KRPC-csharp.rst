@@ -54,14 +54,6 @@
 
    
 
-   .. function:: KRPC.Schema.KRPC.Services GetServices()
-
-      The services the server provides, with their procedures, classes, enumerations,
-      structures and exceptions.
-
-
-   
-
    .. function:: ServerStatus GetStatus()
 
       Returns the status of the server, with its version, settings and performance statistics.
@@ -127,6 +119,13 @@
       Let the game move on from the tick that :meth:`KRPC.HoldTick <KRPC.KRPC.HoldTick>` held it on. Does
       nothing when no tick is held, which is the case once a hold has timed out.
 
+
+   
+
+   .. property:: System.Collections.Generic.IList<ServiceInfo> Services { get; }
+
+      The services the server provides, with their procedures, properties, classes,
+      enumerations, structures and exceptions, sorted by name.
 
    
 
@@ -2352,6 +2351,11 @@
       An enumeration defined by a service.
 
 
+   .. enumerator:: Event
+
+      An event.
+
+
    .. enumerator:: Float
 
       A single precision floating point number.
@@ -2360,6 +2364,11 @@
    .. enumerator:: List
 
       A list, with the type of its values in :prop:`Type.Types`.
+
+
+   .. enumerator:: ProcedureCall
+
+      A call of a procedure.
 
 
    .. enumerator:: SInt32
@@ -2372,9 +2381,19 @@
       A signed 64-bit integer.
 
 
+   .. enumerator:: Services
+
+      The definitions of the services, for client libraries.
+
+
    .. enumerator:: Set
 
       A set, with the type of its values in :prop:`Type.Types`.
+
+
+   .. enumerator:: Stream
+
+      A stream.
 
 
    .. enumerator:: String
@@ -2403,6 +2422,98 @@
 
 
 
+.. struct:: AccessorInfo
+
+   The getter or setter of a property.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: AccessorInfo(string procedure, uint id, System.Collections.Generic.IList<GameScene> gameScenes, bool deprecated, string deprecatedReason, bool multiTick, System.Collections.Generic.IList<ModRequirementInfo> requiredMods)
+
+      Construct a AccessorInfo from the values of its fields.
+
+
+   .. property:: string Procedure { get; }
+
+      The name of the procedure, which a call gives, such as ``Vessel_get_Name``.
+
+   .. property:: uint Id { get; }
+
+      The id of the procedure in its service.
+
+   .. property:: System.Collections.Generic.IList<GameScene> GameScenes { get; }
+
+      The game scenes the accessor is available in, or an empty list for every scene.
+
+   .. property:: bool Deprecated { get; }
+
+      Whether the accessor is deprecated.
+
+   .. property:: string DeprecatedReason { get; }
+
+      The reason the accessor is deprecated, or an empty string.
+
+   .. property:: bool MultiTick { get; }
+
+      Whether a call of the accessor can run over several game ticks.
+
+   .. property:: System.Collections.Generic.IList<ModRequirementInfo> RequiredMods { get; }
+
+      The mods the accessor requires.
+
+
+.. struct:: ClassInfo
+
+   A class of a service.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: ClassInfo(string name, uint id, TypeInfo? base_, System.Collections.Generic.IList<ProcedureInfo> methods, System.Collections.Generic.IList<ProcedureInfo> staticMethods, System.Collections.Generic.IList<PropertyInfo> properties, string documentation, bool deprecated, string deprecatedReason)
+
+      Construct a ClassInfo from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+      The name of the class.
+
+   .. property:: uint Id { get; }
+
+      The id of the class in its service.
+
+   .. property:: TypeInfo? Base { get; }
+
+      The base class, or ``null`` for a class with no base.
+
+   .. property:: System.Collections.Generic.IList<ProcedureInfo> Methods { get; }
+
+      The methods, inherited ones included.
+
+   .. property:: System.Collections.Generic.IList<ProcedureInfo> StaticMethods { get; }
+
+      The static methods.
+
+   .. property:: System.Collections.Generic.IList<PropertyInfo> Properties { get; }
+
+      The properties, inherited ones included.
+
+   .. property:: string Documentation { get; }
+
+      The documentation, as XML.
+
+   .. property:: bool Deprecated { get; }
+
+      Whether the class is deprecated.
+
+   .. property:: string DeprecatedReason { get; }
+
+      The reason the class is deprecated, or an empty string.
+
+
 .. struct:: ClientInfo
 
    A client connected to the server.
@@ -2427,6 +2538,268 @@
    .. property:: string Address { get; }
 
       The address of the client.
+
+
+.. struct:: EnumerationInfo
+
+   An enumeration of a service.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: EnumerationInfo(string name, uint id, System.Collections.Generic.IList<EnumerationValueInfo> values, bool flags, string documentation, bool deprecated, string deprecatedReason)
+
+      Construct a EnumerationInfo from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+      The name of the enumeration.
+
+   .. property:: uint Id { get; }
+
+      The id of the enumeration in its service.
+
+   .. property:: System.Collections.Generic.IList<EnumerationValueInfo> Values { get; }
+
+      The values, in the order they are declared.
+
+   .. property:: bool Flags { get; }
+
+      Whether the values are flags, which combine.
+
+   .. property:: string Documentation { get; }
+
+      The documentation, as XML.
+
+   .. property:: bool Deprecated { get; }
+
+      Whether the enumeration is deprecated.
+
+   .. property:: string DeprecatedReason { get; }
+
+      The reason the enumeration is deprecated, or an empty string.
+
+
+.. struct:: EnumerationValueInfo
+
+   A value of an enumeration.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: EnumerationValueInfo(string name, int value, string documentation, bool deprecated, string deprecatedReason)
+
+      Construct a EnumerationValueInfo from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+      The name of the value.
+
+   .. property:: int Value { get; }
+
+      The number of the value.
+
+   .. property:: string Documentation { get; }
+
+      The documentation, as XML.
+
+   .. property:: bool Deprecated { get; }
+
+      Whether the value is deprecated.
+
+   .. property:: string DeprecatedReason { get; }
+
+      The reason the value is deprecated, or an empty string.
+
+
+.. struct:: ExceptionInfo
+
+   An exception of a service.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: ExceptionInfo(string name, uint id, string mappedType, string documentation, bool deprecated, string deprecatedReason)
+
+      Construct a ExceptionInfo from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+      The name of the exception.
+
+   .. property:: uint Id { get; }
+
+      The id of the exception in its service.
+
+   .. property:: string MappedType { get; }
+
+      The name of the .NET exception the server sends as this one, or an empty string.
+
+   .. property:: string Documentation { get; }
+
+      The documentation, as XML.
+
+   .. property:: bool Deprecated { get; }
+
+      Whether the exception is deprecated.
+
+   .. property:: string DeprecatedReason { get; }
+
+      The reason the exception is deprecated, or an empty string.
+
+
+.. struct:: ModRequirementInfo
+
+   A requirement of a procedure, for one of the named mods to be installed.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: ModRequirementInfo(System.Collections.Generic.IList<string> mods)
+
+      Construct a ModRequirementInfo from the values of its fields.
+
+
+   .. property:: System.Collections.Generic.IList<string> Mods { get; }
+
+      The names of the mods, one of which must be installed.
+
+
+.. struct:: ParameterInfo
+
+   A parameter of a procedure.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: ParameterInfo(string name, TypeInfo type, bool hasDefaultValue, byte[] defaultValue, bool defaultValueIsNull)
+
+      Construct a ParameterInfo from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+      The name of the parameter.
+
+   .. property:: TypeInfo Type { get; }
+
+      The type of the parameter.
+
+   .. property:: bool HasDefaultValue { get; }
+
+      Whether the parameter has a default value.
+
+   .. property:: byte[] DefaultValue { get; }
+
+      The default value, encoded as an argument of the parameter's type.
+
+   .. property:: bool DefaultValueIsNull { get; }
+
+      Whether the default value is null.
+
+
+.. struct:: ProcedureInfo
+
+   A procedure of a service, or a method or static method of a class.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: ProcedureInfo(string name, string procedure, uint id, System.Collections.Generic.IList<ParameterInfo> parameters, TypeInfo? returnType, System.Collections.Generic.IList<GameScene> gameScenes, string documentation, bool deprecated, string deprecatedReason, bool internal_, bool multiTick, System.Collections.Generic.IList<ModRequirementInfo> requiredMods)
+
+      Construct a ProcedureInfo from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+      The name of the member.
+
+   .. property:: string Procedure { get; }
+
+      The name of the procedure, which a call gives, such as ``Vessel_GetPosition``.
+
+   .. property:: uint Id { get; }
+
+      The id of the procedure in its service.
+
+   .. property:: System.Collections.Generic.IList<ParameterInfo> Parameters { get; }
+
+      The parameters, without the instance of a method.
+
+   .. property:: TypeInfo? ReturnType { get; }
+
+      The type of the return value, or ``null`` for none.
+
+   .. property:: System.Collections.Generic.IList<GameScene> GameScenes { get; }
+
+      The game scenes the procedure is available in, or an empty list for every scene.
+
+   .. property:: string Documentation { get; }
+
+      The documentation, as XML.
+
+   .. property:: bool Deprecated { get; }
+
+      Whether the procedure is deprecated.
+
+   .. property:: string DeprecatedReason { get; }
+
+      The reason the procedure is deprecated, or an empty string.
+
+   .. property:: bool Internal { get; }
+
+      Whether the procedure is for client libraries only.
+
+   .. property:: bool MultiTick { get; }
+
+      Whether a call of the procedure can run over several game ticks.
+
+   .. property:: System.Collections.Generic.IList<ModRequirementInfo> RequiredMods { get; }
+
+      The mods the procedure requires.
+
+
+.. struct:: PropertyInfo
+
+   A property of a service or a class.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: PropertyInfo(string name, TypeInfo type, string documentation, AccessorInfo? getter, AccessorInfo? setter)
+
+      Construct a PropertyInfo from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+      The name of the property.
+
+   .. property:: TypeInfo Type { get; }
+
+      The type of the property.
+
+   .. property:: string Documentation { get; }
+
+      The documentation, as XML.
+
+   .. property:: AccessorInfo? Getter { get; }
+
+      The getter, or ``null`` for a property that cannot be read.
+
+   .. property:: AccessorInfo? Setter { get; }
+
+      The setter, or ``null`` for a property that cannot be set.
 
 
 .. struct:: ServerSettings
@@ -2581,6 +2954,179 @@
    .. property:: ServerStatistics Statistics { get; }
 
       The performance statistics of the server.
+
+
+.. struct:: ServiceInfo
+
+   A service, with its procedures, properties, classes, enumerations, structures and
+   exceptions.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: ServiceInfo(string name, uint id, System.Collections.Generic.IList<ProcedureInfo> procedures, System.Collections.Generic.IList<PropertyInfo> properties, System.Collections.Generic.IList<ClassInfo> classes, System.Collections.Generic.IList<EnumerationInfo> enumerations, System.Collections.Generic.IList<StructInfo> structs, System.Collections.Generic.IList<ExceptionInfo> exceptions, string documentation, bool deprecated, string deprecatedReason)
+
+      Construct a ServiceInfo from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+      The name of the service.
+
+   .. property:: uint Id { get; }
+
+      The id of the service.
+
+   .. property:: System.Collections.Generic.IList<ProcedureInfo> Procedures { get; }
+
+      The procedures of the service, internal ones included.
+
+   .. property:: System.Collections.Generic.IList<PropertyInfo> Properties { get; }
+
+      The properties of the service.
+
+   .. property:: System.Collections.Generic.IList<ClassInfo> Classes { get; }
+
+      The classes.
+
+   .. property:: System.Collections.Generic.IList<EnumerationInfo> Enumerations { get; }
+
+      The enumerations.
+
+   .. property:: System.Collections.Generic.IList<StructInfo> Structs { get; }
+
+      The structures.
+
+   .. property:: System.Collections.Generic.IList<ExceptionInfo> Exceptions { get; }
+
+      The exceptions.
+
+   .. property:: string Documentation { get; }
+
+      The documentation, as XML.
+
+   .. property:: bool Deprecated { get; }
+
+      Whether the service is deprecated.
+
+   .. property:: string DeprecatedReason { get; }
+
+      The reason the service is deprecated, or an empty string.
+
+
+.. struct:: StructFieldInfo
+
+   A field of a structure.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: StructFieldInfo(string name, TypeInfo type, string documentation, bool deprecated, string deprecatedReason)
+
+      Construct a StructFieldInfo from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+      The name of the field.
+
+   .. property:: TypeInfo Type { get; }
+
+      The type of the field.
+
+   .. property:: string Documentation { get; }
+
+      The documentation, as XML.
+
+   .. property:: bool Deprecated { get; }
+
+      Whether the field is deprecated.
+
+   .. property:: string DeprecatedReason { get; }
+
+      The reason the field is deprecated, or an empty string.
+
+
+.. struct:: StructInfo
+
+   A structure of a service.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: StructInfo(string name, uint id, System.Collections.Generic.IList<StructFieldInfo> fields, string documentation, bool deprecated, string deprecatedReason)
+
+      Construct a StructInfo from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+      The name of the structure.
+
+   .. property:: uint Id { get; }
+
+      The id of the structure in its service.
+
+   .. property:: System.Collections.Generic.IList<StructFieldInfo> Fields { get; }
+
+      The fields, in the order they are declared and sent in.
+
+   .. property:: string Documentation { get; }
+
+      The documentation, as XML.
+
+   .. property:: bool Deprecated { get; }
+
+      Whether the structure is deprecated.
+
+   .. property:: string DeprecatedReason { get; }
+
+      The reason the structure is deprecated, or an empty string.
+
+
+.. struct:: TypeInfo
+
+   A type in a service definition.
+
+   .. note::
+
+      See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
+
+   .. function:: TypeInfo(TypeCode kind, string service, string name, uint serviceId, uint id, bool nullable, System.Collections.Generic.IList<TypeInfo> types)
+
+      Construct a TypeInfo from the values of its fields.
+
+
+   .. property:: TypeCode Kind { get; }
+
+      The kind of the type.
+
+   .. property:: string Service { get; }
+
+      The service of a class, enumeration or structure, or an empty string.
+
+   .. property:: string Name { get; }
+
+      The name of a class, enumeration or structure, or an empty string.
+
+   .. property:: uint ServiceId { get; }
+
+      The id of the service of a class, enumeration or structure, or 0.
+
+   .. property:: uint Id { get; }
+
+      The id of a class, enumeration or structure in its service, or 0.
+
+   .. property:: bool Nullable { get; }
+
+      Whether a value of the type may be null.
+
+   .. property:: System.Collections.Generic.IList<TypeInfo> Types { get; }
+
+      The value types of a tuple, list, set or dictionary.
 
 
 .. class:: ArgumentException

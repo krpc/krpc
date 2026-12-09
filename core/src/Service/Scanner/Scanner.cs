@@ -578,7 +578,8 @@ namespace KRPC.Service.Scanner
         /// Check that no two members of a scope share a name, compared case-insensitively. The
         /// scopes are the service, each class, enumeration and structure, and the parameters of
         /// each procedure. A property also takes the names of its accessors, so a property Foo
-        /// shares a name with a method GetFoo. Leaves out each member that shares a name, apart
+        /// shares a name with a method GetFoo. An internal procedure takes no name, as clients
+        /// generate no member for it. Leaves out each member that shares a name, apart
         /// from a class's own member that shares one with an extension member. An enumeration
         /// or structure with a shared name is left out, and so is a procedure with one among
         /// its parameters.
@@ -587,7 +588,7 @@ namespace KRPC.Service.Scanner
         {
             // The names each member takes and its procedures, by scope and then by member
             var scopes = new Dictionary<string, Dictionary<string, KeyValuePair<string[], List<string>>>> ();
-            foreach (var procedure in service.Procedures.Values.OrderBy (x => x.Name, StringComparer.Ordinal)) {
+            foreach (var procedure in service.Procedures.Values.Where (x => !x.Internal).OrderBy (x => x.Name, StringComparer.Ordinal)) {
                 var scope = procedure.ClassName == null ? service.Name : service.Name + "." + procedure.ClassName;
                 var member = procedure.MemberName;
                 var property = procedure.IsProperty;

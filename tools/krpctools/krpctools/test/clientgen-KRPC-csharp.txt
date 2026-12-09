@@ -43,9 +43,9 @@ namespace KRPC.Client.Services.KRPC
         internal static readonly global::KRPC.Client.TypeSpec Spec17 = global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.KRPC.Expression));
         internal static readonly global::KRPC.Client.TypeSpec Spec18 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.Type>));
         internal static readonly global::KRPC.Client.TypeSpec Spec19 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.KRPC.GameScene));
-        internal static readonly global::KRPC.Client.TypeSpec Spec20 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Schema.KRPC.Services));
-        internal static readonly global::KRPC.Client.TypeSpec Spec21 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.KRPC.ServerStatus));
-        internal static readonly global::KRPC.Client.TypeSpec Spec22 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ClientInfo>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec20 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.KRPC.ServerStatus));
+        internal static readonly global::KRPC.Client.TypeSpec Spec21 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ClientInfo>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec22 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ServiceInfo>));
         internal static readonly global::KRPC.Client.TypeSpec Spec23 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.KRPC.TypeCode));
 
         // The procedures whose values a C# type cannot describe on its own, which a call
@@ -129,24 +129,13 @@ namespace KRPC.Client.Services.KRPC
         }
 
         /// <summary>
-        /// The services the server provides, with their procedures, classes, enumerations,
-        /// structures and exceptions.
-        /// </summary>
-        [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "GetServices", typeof(_TypeSpecs))]
-        public global::KRPC.Schema.KRPC.Services GetServices ()
-        {
-            var _result = connection.Invoke ("KRPC", "GetServices");
-            return (global::KRPC.Schema.KRPC.Services)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec20, connection);
-        }
-
-        /// <summary>
         /// Returns the status of the server, with its version, settings and performance statistics.
         /// </summary>
         [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "GetStatus", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.KRPC.ServerStatus GetStatus ()
         {
             var _result = connection.Invoke ("KRPC", "GetStatus");
-            return (global::KRPC.Client.Services.KRPC.ServerStatus)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec21, connection);
+            return (global::KRPC.Client.Services.KRPC.ServerStatus)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec20, connection);
         }
 
         /// <summary>
@@ -213,7 +202,7 @@ namespace KRPC.Client.Services.KRPC
         public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ClientInfo> Clients {
             get {
                 var _result = connection.Invoke ("KRPC", "get_Clients");
-                return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ClientInfo>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec22, connection);
+                return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ClientInfo>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec21, connection);
             }
         }
 
@@ -273,6 +262,18 @@ namespace KRPC.Client.Services.KRPC
                     global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec5)
                 };
                 connection.Invoke ("KRPC", "set_Paused", _args);
+            }
+        }
+
+        /// <summary>
+        /// The services the server provides, with their procedures, properties, classes,
+        /// enumerations, structures and exceptions, sorted by name.
+        /// </summary>
+        [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "get_Services", typeof(_TypeSpecs))]
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ServiceInfo> Services {
+            get {
+                var _result = connection.Invoke ("KRPC", "get_Services");
+                return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ServiceInfo>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec22, connection);
             }
         }
     }
@@ -384,6 +385,22 @@ namespace KRPC.Client.Services.KRPC
         /// </summary>
         Struct = 102,
         /// <summary>
+        /// An event.
+        /// </summary>
+        Event = 200,
+        /// <summary>
+        /// A call of a procedure.
+        /// </summary>
+        ProcedureCall = 201,
+        /// <summary>
+        /// A stream.
+        /// </summary>
+        Stream = 202,
+        /// <summary>
+        /// The definitions of the services, for client libraries.
+        /// </summary>
+        Services = 204,
+        /// <summary>
         /// A tuple, with the types of its values in <see cref="global::KRPC.Client.Services.KRPC.Type.Types" />.
         /// </summary>
         Tuple = 300,
@@ -399,6 +416,548 @@ namespace KRPC.Client.Services.KRPC
         /// A dictionary, with the types of its keys and values in <see cref="global::KRPC.Client.Services.KRPC.Type.Types" />.
         /// </summary>
         Dictionary = 303
+    }
+
+    /// <summary>
+    /// The getter or setter of a property.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct AccessorInfo : global::System.IEquatable<AccessorInfo>, global::System.IComparable<AccessorInfo>
+    {
+        /// <summary>
+        /// Construct a AccessorInfo from the values of its fields.
+        /// </summary>
+        public AccessorInfo (string procedure, uint id, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.GameScene> gameScenes, bool deprecated, string deprecatedReason, bool multiTick, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo> requiredMods) : this ()
+        {
+            Procedure = procedure;
+            Id = id;
+            GameScenes = gameScenes;
+            Deprecated = deprecated;
+            DeprecatedReason = deprecatedReason;
+            MultiTick = multiTick;
+            RequiredMods = requiredMods;
+        }
+
+        /// <summary>
+        /// The name of the procedure, which a call gives, such as <c>Vessel_get_Name</c>.
+        /// </summary>
+        public string Procedure { get; private set; }
+
+        /// <summary>
+        /// The id of the procedure in its service.
+        /// </summary>
+        public uint Id { get; private set; }
+
+        /// <summary>
+        /// The game scenes the accessor is available in, or an empty list for every scene.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.GameScene> GameScenes { get; private set; }
+
+        /// <summary>
+        /// Whether the accessor is deprecated.
+        /// </summary>
+        public bool Deprecated { get; private set; }
+
+        /// <summary>
+        /// The reason the accessor is deprecated, or an empty string.
+        /// </summary>
+        public string DeprecatedReason { get; private set; }
+
+        /// <summary>
+        /// Whether a call of the accessor can run over several game ticks.
+        /// </summary>
+        public bool MultiTick { get; private set; }
+
+        /// <summary>
+        /// The mods the accessor requires.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo> RequiredMods { get; private set; }
+
+        /// <summary>
+        /// Returns true if this AccessorInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is AccessorInfo && Equals ((AccessorInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this AccessorInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (AccessorInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Procedure, other.Procedure) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (GameScenes, other.GameScenes) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason) && global::KRPC.Client.ValueUtils.Equal (MultiTick, other.MultiTick) && global::KRPC.Client.ValueUtils.Equal (RequiredMods, other.RequiredMods);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this AccessorInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Procedure);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Id);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (GameScenes);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Deprecated);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DeprecatedReason);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (MultiTick);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (RequiredMods);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two AccessorInfo values are equal.
+        /// </summary>
+        public static bool operator == (AccessorInfo lhs, AccessorInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two AccessorInfo values are not equal.
+        /// </summary>
+        public static bool operator != (AccessorInfo lhs, AccessorInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this AccessorInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two AccessorInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (AccessorInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Procedure, other.Procedure);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<uint>.Default.Compare (Id, other.Id);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.GameScene>>.Default.Compare (GameScenes, other.GameScenes);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Deprecated, other.Deprecated);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (DeprecatedReason, other.DeprecatedReason);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (MultiTick, other.MultiTick);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo>>.Default.Compare (RequiredMods, other.RequiredMods);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first AccessorInfo orders before the second.
+        /// </summary>
+        public static bool operator < (AccessorInfo lhs, AccessorInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first AccessorInfo orders after the second.
+        /// </summary>
+        public static bool operator > (AccessorInfo lhs, AccessorInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first AccessorInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (AccessorInfo lhs, AccessorInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first AccessorInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (AccessorInfo lhs, AccessorInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A type in a service definition.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct TypeInfo : global::System.IEquatable<TypeInfo>, global::System.IComparable<TypeInfo>
+    {
+        /// <summary>
+        /// Construct a TypeInfo from the values of its fields.
+        /// </summary>
+        public TypeInfo (global::KRPC.Client.Services.KRPC.TypeCode kind, string service, string name, uint serviceId, uint id, bool nullable, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.TypeInfo> types) : this ()
+        {
+            Kind = kind;
+            Service = service;
+            Name = name;
+            ServiceId = serviceId;
+            Id = id;
+            Nullable = nullable;
+            Types = types;
+        }
+
+        /// <summary>
+        /// The kind of the type.
+        /// </summary>
+        public global::KRPC.Client.Services.KRPC.TypeCode Kind { get; private set; }
+
+        /// <summary>
+        /// The service of a class, enumeration or structure, or an empty string.
+        /// </summary>
+        public string Service { get; private set; }
+
+        /// <summary>
+        /// The name of a class, enumeration or structure, or an empty string.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// The id of the service of a class, enumeration or structure, or 0.
+        /// </summary>
+        public uint ServiceId { get; private set; }
+
+        /// <summary>
+        /// The id of a class, enumeration or structure in its service, or 0.
+        /// </summary>
+        public uint Id { get; private set; }
+
+        /// <summary>
+        /// Whether a value of the type may be null.
+        /// </summary>
+        public bool Nullable { get; private set; }
+
+        /// <summary>
+        /// The value types of a tuple, list, set or dictionary.
+        /// </summary>
+        /// <remarks>
+        /// The key and value types of a dictionary, and empty for any other type.
+        /// </remarks>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.TypeInfo> Types { get; private set; }
+
+        /// <summary>
+        /// Returns true if this TypeInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is TypeInfo && Equals ((TypeInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this TypeInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (TypeInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Kind, other.Kind) && global::KRPC.Client.ValueUtils.Equal (Service, other.Service) && global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (ServiceId, other.ServiceId) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (Nullable, other.Nullable) && global::KRPC.Client.ValueUtils.Equal (Types, other.Types);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this TypeInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Kind);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Service);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (ServiceId);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Id);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Nullable);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Types);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two TypeInfo values are equal.
+        /// </summary>
+        public static bool operator == (TypeInfo lhs, TypeInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two TypeInfo values are not equal.
+        /// </summary>
+        public static bool operator != (TypeInfo lhs, TypeInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this TypeInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two TypeInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (TypeInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<global::KRPC.Client.Services.KRPC.TypeCode>.Default.Compare (Kind, other.Kind);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Service, other.Service);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<uint>.Default.Compare (ServiceId, other.ServiceId);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<uint>.Default.Compare (Id, other.Id);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Nullable, other.Nullable);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.TypeInfo>>.Default.Compare (Types, other.Types);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TypeInfo orders before the second.
+        /// </summary>
+        public static bool operator < (TypeInfo lhs, TypeInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TypeInfo orders after the second.
+        /// </summary>
+        public static bool operator > (TypeInfo lhs, TypeInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TypeInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (TypeInfo lhs, TypeInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TypeInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (TypeInfo lhs, TypeInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A class of a service.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct ClassInfo : global::System.IEquatable<ClassInfo>, global::System.IComparable<ClassInfo>
+    {
+        /// <summary>
+        /// Construct a ClassInfo from the values of its fields.
+        /// </summary>
+        public ClassInfo (string name, uint id, global::KRPC.Client.Services.KRPC.TypeInfo? base_, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ProcedureInfo> methods, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ProcedureInfo> staticMethods, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.PropertyInfo> properties, string documentation, bool deprecated, string deprecatedReason) : this ()
+        {
+            Name = name;
+            Id = id;
+            Base = base_;
+            Methods = methods;
+            StaticMethods = staticMethods;
+            Properties = properties;
+            Documentation = documentation;
+            Deprecated = deprecated;
+            DeprecatedReason = deprecatedReason;
+        }
+
+        /// <summary>
+        /// The name of the class.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// The id of the class in its service.
+        /// </summary>
+        public uint Id { get; private set; }
+
+        /// <summary>
+        /// The base class, or <c>null</c> for a class with no base.
+        /// </summary>
+        public global::KRPC.Client.Services.KRPC.TypeInfo? Base { get; private set; }
+
+        /// <summary>
+        /// The methods, inherited ones included.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ProcedureInfo> Methods { get; private set; }
+
+        /// <summary>
+        /// The static methods.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ProcedureInfo> StaticMethods { get; private set; }
+
+        /// <summary>
+        /// The properties, inherited ones included.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.PropertyInfo> Properties { get; private set; }
+
+        /// <summary>
+        /// The documentation, as XML.
+        /// </summary>
+        public string Documentation { get; private set; }
+
+        /// <summary>
+        /// Whether the class is deprecated.
+        /// </summary>
+        public bool Deprecated { get; private set; }
+
+        /// <summary>
+        /// The reason the class is deprecated, or an empty string.
+        /// </summary>
+        public string DeprecatedReason { get; private set; }
+
+        /// <summary>
+        /// Returns true if this ClassInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is ClassInfo && Equals ((ClassInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this ClassInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (ClassInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (Base, other.Base) && global::KRPC.Client.ValueUtils.Equal (Methods, other.Methods) && global::KRPC.Client.ValueUtils.Equal (StaticMethods, other.StaticMethods) && global::KRPC.Client.ValueUtils.Equal (Properties, other.Properties) && global::KRPC.Client.ValueUtils.Equal (Documentation, other.Documentation) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this ClassInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Id);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Base);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Methods);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (StaticMethods);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Properties);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Documentation);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Deprecated);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DeprecatedReason);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two ClassInfo values are equal.
+        /// </summary>
+        public static bool operator == (ClassInfo lhs, ClassInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two ClassInfo values are not equal.
+        /// </summary>
+        public static bool operator != (ClassInfo lhs, ClassInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this ClassInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two ClassInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (ClassInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<uint>.Default.Compare (Id, other.Id);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::KRPC.Client.Services.KRPC.TypeInfo?>.Default.Compare (Base, other.Base);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ProcedureInfo>>.Default.Compare (Methods, other.Methods);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ProcedureInfo>>.Default.Compare (StaticMethods, other.StaticMethods);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.PropertyInfo>>.Default.Compare (Properties, other.Properties);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Documentation, other.Documentation);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Deprecated, other.Deprecated);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (DeprecatedReason, other.DeprecatedReason);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ClassInfo orders before the second.
+        /// </summary>
+        public static bool operator < (ClassInfo lhs, ClassInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ClassInfo orders after the second.
+        /// </summary>
+        public static bool operator > (ClassInfo lhs, ClassInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ClassInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (ClassInfo lhs, ClassInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ClassInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (ClassInfo lhs, ClassInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
     }
 
     /// <summary>
@@ -529,6 +1088,1140 @@ namespace KRPC.Client.Services.KRPC
         /// Returns true if the first ClientInfo does not order before the second.
         /// </summary>
         public static bool operator >= (ClientInfo lhs, ClientInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// An enumeration of a service.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct EnumerationInfo : global::System.IEquatable<EnumerationInfo>, global::System.IComparable<EnumerationInfo>
+    {
+        /// <summary>
+        /// Construct a EnumerationInfo from the values of its fields.
+        /// </summary>
+        public EnumerationInfo (string name, uint id, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.EnumerationValueInfo> values, bool flags, string documentation, bool deprecated, string deprecatedReason) : this ()
+        {
+            Name = name;
+            Id = id;
+            Values = values;
+            Flags = flags;
+            Documentation = documentation;
+            Deprecated = deprecated;
+            DeprecatedReason = deprecatedReason;
+        }
+
+        /// <summary>
+        /// The name of the enumeration.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// The id of the enumeration in its service.
+        /// </summary>
+        public uint Id { get; private set; }
+
+        /// <summary>
+        /// The values, in the order they are declared.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.EnumerationValueInfo> Values { get; private set; }
+
+        /// <summary>
+        /// Whether the values are flags, which combine.
+        /// </summary>
+        public bool Flags { get; private set; }
+
+        /// <summary>
+        /// The documentation, as XML.
+        /// </summary>
+        public string Documentation { get; private set; }
+
+        /// <summary>
+        /// Whether the enumeration is deprecated.
+        /// </summary>
+        public bool Deprecated { get; private set; }
+
+        /// <summary>
+        /// The reason the enumeration is deprecated, or an empty string.
+        /// </summary>
+        public string DeprecatedReason { get; private set; }
+
+        /// <summary>
+        /// Returns true if this EnumerationInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is EnumerationInfo && Equals ((EnumerationInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this EnumerationInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (EnumerationInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (Values, other.Values) && global::KRPC.Client.ValueUtils.Equal (Flags, other.Flags) && global::KRPC.Client.ValueUtils.Equal (Documentation, other.Documentation) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this EnumerationInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Id);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Values);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Flags);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Documentation);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Deprecated);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DeprecatedReason);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two EnumerationInfo values are equal.
+        /// </summary>
+        public static bool operator == (EnumerationInfo lhs, EnumerationInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two EnumerationInfo values are not equal.
+        /// </summary>
+        public static bool operator != (EnumerationInfo lhs, EnumerationInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this EnumerationInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two EnumerationInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (EnumerationInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<uint>.Default.Compare (Id, other.Id);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.EnumerationValueInfo>>.Default.Compare (Values, other.Values);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Flags, other.Flags);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Documentation, other.Documentation);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Deprecated, other.Deprecated);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (DeprecatedReason, other.DeprecatedReason);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first EnumerationInfo orders before the second.
+        /// </summary>
+        public static bool operator < (EnumerationInfo lhs, EnumerationInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first EnumerationInfo orders after the second.
+        /// </summary>
+        public static bool operator > (EnumerationInfo lhs, EnumerationInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first EnumerationInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (EnumerationInfo lhs, EnumerationInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first EnumerationInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (EnumerationInfo lhs, EnumerationInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A value of an enumeration.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct EnumerationValueInfo : global::System.IEquatable<EnumerationValueInfo>, global::System.IComparable<EnumerationValueInfo>
+    {
+        /// <summary>
+        /// Construct a EnumerationValueInfo from the values of its fields.
+        /// </summary>
+        public EnumerationValueInfo (string name, int value, string documentation, bool deprecated, string deprecatedReason) : this ()
+        {
+            Name = name;
+            Value = value;
+            Documentation = documentation;
+            Deprecated = deprecated;
+            DeprecatedReason = deprecatedReason;
+        }
+
+        /// <summary>
+        /// The name of the value.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// The number of the value.
+        /// </summary>
+        public int Value { get; private set; }
+
+        /// <summary>
+        /// The documentation, as XML.
+        /// </summary>
+        public string Documentation { get; private set; }
+
+        /// <summary>
+        /// Whether the value is deprecated.
+        /// </summary>
+        public bool Deprecated { get; private set; }
+
+        /// <summary>
+        /// The reason the value is deprecated, or an empty string.
+        /// </summary>
+        public string DeprecatedReason { get; private set; }
+
+        /// <summary>
+        /// Returns true if this EnumerationValueInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is EnumerationValueInfo && Equals ((EnumerationValueInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this EnumerationValueInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (EnumerationValueInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Value, other.Value) && global::KRPC.Client.ValueUtils.Equal (Documentation, other.Documentation) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this EnumerationValueInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Value);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Documentation);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Deprecated);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DeprecatedReason);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two EnumerationValueInfo values are equal.
+        /// </summary>
+        public static bool operator == (EnumerationValueInfo lhs, EnumerationValueInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two EnumerationValueInfo values are not equal.
+        /// </summary>
+        public static bool operator != (EnumerationValueInfo lhs, EnumerationValueInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this EnumerationValueInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two EnumerationValueInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (EnumerationValueInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<int>.Default.Compare (Value, other.Value);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Documentation, other.Documentation);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Deprecated, other.Deprecated);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (DeprecatedReason, other.DeprecatedReason);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first EnumerationValueInfo orders before the second.
+        /// </summary>
+        public static bool operator < (EnumerationValueInfo lhs, EnumerationValueInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first EnumerationValueInfo orders after the second.
+        /// </summary>
+        public static bool operator > (EnumerationValueInfo lhs, EnumerationValueInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first EnumerationValueInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (EnumerationValueInfo lhs, EnumerationValueInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first EnumerationValueInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (EnumerationValueInfo lhs, EnumerationValueInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// An exception of a service.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct ExceptionInfo : global::System.IEquatable<ExceptionInfo>, global::System.IComparable<ExceptionInfo>
+    {
+        /// <summary>
+        /// Construct a ExceptionInfo from the values of its fields.
+        /// </summary>
+        public ExceptionInfo (string name, uint id, string mappedType, string documentation, bool deprecated, string deprecatedReason) : this ()
+        {
+            Name = name;
+            Id = id;
+            MappedType = mappedType;
+            Documentation = documentation;
+            Deprecated = deprecated;
+            DeprecatedReason = deprecatedReason;
+        }
+
+        /// <summary>
+        /// The name of the exception.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// The id of the exception in its service.
+        /// </summary>
+        public uint Id { get; private set; }
+
+        /// <summary>
+        /// The name of the .NET exception the server sends as this one, or an empty string.
+        /// </summary>
+        public string MappedType { get; private set; }
+
+        /// <summary>
+        /// The documentation, as XML.
+        /// </summary>
+        public string Documentation { get; private set; }
+
+        /// <summary>
+        /// Whether the exception is deprecated.
+        /// </summary>
+        public bool Deprecated { get; private set; }
+
+        /// <summary>
+        /// The reason the exception is deprecated, or an empty string.
+        /// </summary>
+        public string DeprecatedReason { get; private set; }
+
+        /// <summary>
+        /// Returns true if this ExceptionInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is ExceptionInfo && Equals ((ExceptionInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this ExceptionInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (ExceptionInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (MappedType, other.MappedType) && global::KRPC.Client.ValueUtils.Equal (Documentation, other.Documentation) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this ExceptionInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Id);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (MappedType);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Documentation);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Deprecated);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DeprecatedReason);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two ExceptionInfo values are equal.
+        /// </summary>
+        public static bool operator == (ExceptionInfo lhs, ExceptionInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two ExceptionInfo values are not equal.
+        /// </summary>
+        public static bool operator != (ExceptionInfo lhs, ExceptionInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this ExceptionInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two ExceptionInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (ExceptionInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<uint>.Default.Compare (Id, other.Id);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (MappedType, other.MappedType);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Documentation, other.Documentation);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Deprecated, other.Deprecated);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (DeprecatedReason, other.DeprecatedReason);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ExceptionInfo orders before the second.
+        /// </summary>
+        public static bool operator < (ExceptionInfo lhs, ExceptionInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ExceptionInfo orders after the second.
+        /// </summary>
+        public static bool operator > (ExceptionInfo lhs, ExceptionInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ExceptionInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (ExceptionInfo lhs, ExceptionInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ExceptionInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (ExceptionInfo lhs, ExceptionInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A requirement of a procedure, for one of the named mods to be installed.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct ModRequirementInfo : global::System.IEquatable<ModRequirementInfo>, global::System.IComparable<ModRequirementInfo>
+    {
+        /// <summary>
+        /// Construct a ModRequirementInfo from the values of its fields.
+        /// </summary>
+        public ModRequirementInfo (global::System.Collections.Generic.IList<string> mods) : this ()
+        {
+            Mods = mods;
+        }
+
+        /// <summary>
+        /// The names of the mods, one of which must be installed.
+        /// </summary>
+        public global::System.Collections.Generic.IList<string> Mods { get; private set; }
+
+        /// <summary>
+        /// Returns true if this ModRequirementInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is ModRequirementInfo && Equals ((ModRequirementInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this ModRequirementInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (ModRequirementInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Mods, other.Mods);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this ModRequirementInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Mods);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two ModRequirementInfo values are equal.
+        /// </summary>
+        public static bool operator == (ModRequirementInfo lhs, ModRequirementInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two ModRequirementInfo values are not equal.
+        /// </summary>
+        public static bool operator != (ModRequirementInfo lhs, ModRequirementInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this ModRequirementInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two ModRequirementInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (ModRequirementInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<string>>.Default.Compare (Mods, other.Mods);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ModRequirementInfo orders before the second.
+        /// </summary>
+        public static bool operator < (ModRequirementInfo lhs, ModRequirementInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ModRequirementInfo orders after the second.
+        /// </summary>
+        public static bool operator > (ModRequirementInfo lhs, ModRequirementInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ModRequirementInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (ModRequirementInfo lhs, ModRequirementInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ModRequirementInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (ModRequirementInfo lhs, ModRequirementInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A parameter of a procedure.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct ParameterInfo : global::System.IEquatable<ParameterInfo>, global::System.IComparable<ParameterInfo>
+    {
+        /// <summary>
+        /// Construct a ParameterInfo from the values of its fields.
+        /// </summary>
+        public ParameterInfo (string name, global::KRPC.Client.Services.KRPC.TypeInfo type, bool hasDefaultValue, byte[] defaultValue, bool defaultValueIsNull) : this ()
+        {
+            Name = name;
+            Type = type;
+            HasDefaultValue = hasDefaultValue;
+            DefaultValue = defaultValue;
+            DefaultValueIsNull = defaultValueIsNull;
+        }
+
+        /// <summary>
+        /// The name of the parameter.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// The type of the parameter.
+        /// </summary>
+        public global::KRPC.Client.Services.KRPC.TypeInfo Type { get; private set; }
+
+        /// <summary>
+        /// Whether the parameter has a default value.
+        /// </summary>
+        public bool HasDefaultValue { get; private set; }
+
+        /// <summary>
+        /// The default value, encoded as an argument of the parameter's type.
+        /// </summary>
+        /// <remarks>
+        /// Empty for a parameter with no default value, or a default value of null.
+        /// </remarks>
+        public byte[] DefaultValue { get; private set; }
+
+        /// <summary>
+        /// Whether the default value is null.
+        /// </summary>
+        public bool DefaultValueIsNull { get; private set; }
+
+        /// <summary>
+        /// Returns true if this ParameterInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is ParameterInfo && Equals ((ParameterInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this ParameterInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (ParameterInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Type, other.Type) && global::KRPC.Client.ValueUtils.Equal (HasDefaultValue, other.HasDefaultValue) && global::KRPC.Client.ValueUtils.Equal (DefaultValue, other.DefaultValue) && global::KRPC.Client.ValueUtils.Equal (DefaultValueIsNull, other.DefaultValueIsNull);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this ParameterInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Type);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (HasDefaultValue);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DefaultValue);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DefaultValueIsNull);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two ParameterInfo values are equal.
+        /// </summary>
+        public static bool operator == (ParameterInfo lhs, ParameterInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two ParameterInfo values are not equal.
+        /// </summary>
+        public static bool operator != (ParameterInfo lhs, ParameterInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this ParameterInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two ParameterInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (ParameterInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::KRPC.Client.Services.KRPC.TypeInfo>.Default.Compare (Type, other.Type);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (HasDefaultValue, other.HasDefaultValue);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<byte[]>.Default.Compare (DefaultValue, other.DefaultValue);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (DefaultValueIsNull, other.DefaultValueIsNull);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ParameterInfo orders before the second.
+        /// </summary>
+        public static bool operator < (ParameterInfo lhs, ParameterInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ParameterInfo orders after the second.
+        /// </summary>
+        public static bool operator > (ParameterInfo lhs, ParameterInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ParameterInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (ParameterInfo lhs, ParameterInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ParameterInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (ParameterInfo lhs, ParameterInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A procedure of a service, or a method or static method of a class.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct ProcedureInfo : global::System.IEquatable<ProcedureInfo>, global::System.IComparable<ProcedureInfo>
+    {
+        /// <summary>
+        /// Construct a ProcedureInfo from the values of its fields.
+        /// </summary>
+        public ProcedureInfo (string name, string procedure, uint id, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ParameterInfo> parameters, global::KRPC.Client.Services.KRPC.TypeInfo? returnType, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.GameScene> gameScenes, string documentation, bool deprecated, string deprecatedReason, bool internal_, bool multiTick, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo> requiredMods) : this ()
+        {
+            Name = name;
+            Procedure = procedure;
+            Id = id;
+            Parameters = parameters;
+            ReturnType = returnType;
+            GameScenes = gameScenes;
+            Documentation = documentation;
+            Deprecated = deprecated;
+            DeprecatedReason = deprecatedReason;
+            Internal = internal_;
+            MultiTick = multiTick;
+            RequiredMods = requiredMods;
+        }
+
+        /// <summary>
+        /// The name of the member.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// The name of the procedure, which a call gives, such as <c>Vessel_GetPosition</c>.
+        /// </summary>
+        public string Procedure { get; private set; }
+
+        /// <summary>
+        /// The id of the procedure in its service.
+        /// </summary>
+        public uint Id { get; private set; }
+
+        /// <summary>
+        /// The parameters, without the instance of a method.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ParameterInfo> Parameters { get; private set; }
+
+        /// <summary>
+        /// The type of the return value, or <c>null</c> for none.
+        /// </summary>
+        public global::KRPC.Client.Services.KRPC.TypeInfo? ReturnType { get; private set; }
+
+        /// <summary>
+        /// The game scenes the procedure is available in, or an empty list for every scene.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.GameScene> GameScenes { get; private set; }
+
+        /// <summary>
+        /// The documentation, as XML.
+        /// </summary>
+        public string Documentation { get; private set; }
+
+        /// <summary>
+        /// Whether the procedure is deprecated.
+        /// </summary>
+        public bool Deprecated { get; private set; }
+
+        /// <summary>
+        /// The reason the procedure is deprecated, or an empty string.
+        /// </summary>
+        public string DeprecatedReason { get; private set; }
+
+        /// <summary>
+        /// Whether the procedure is for client libraries only.
+        /// </summary>
+        public bool Internal { get; private set; }
+
+        /// <summary>
+        /// Whether a call of the procedure can run over several game ticks.
+        /// </summary>
+        public bool MultiTick { get; private set; }
+
+        /// <summary>
+        /// The mods the procedure requires.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo> RequiredMods { get; private set; }
+
+        /// <summary>
+        /// Returns true if this ProcedureInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is ProcedureInfo && Equals ((ProcedureInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this ProcedureInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (ProcedureInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Procedure, other.Procedure) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (Parameters, other.Parameters) && global::KRPC.Client.ValueUtils.Equal (ReturnType, other.ReturnType) && global::KRPC.Client.ValueUtils.Equal (GameScenes, other.GameScenes) && global::KRPC.Client.ValueUtils.Equal (Documentation, other.Documentation) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason) && global::KRPC.Client.ValueUtils.Equal (Internal, other.Internal) && global::KRPC.Client.ValueUtils.Equal (MultiTick, other.MultiTick) && global::KRPC.Client.ValueUtils.Equal (RequiredMods, other.RequiredMods);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this ProcedureInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Procedure);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Id);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Parameters);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (ReturnType);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (GameScenes);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Documentation);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Deprecated);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DeprecatedReason);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Internal);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (MultiTick);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (RequiredMods);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two ProcedureInfo values are equal.
+        /// </summary>
+        public static bool operator == (ProcedureInfo lhs, ProcedureInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two ProcedureInfo values are not equal.
+        /// </summary>
+        public static bool operator != (ProcedureInfo lhs, ProcedureInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this ProcedureInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two ProcedureInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (ProcedureInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Procedure, other.Procedure);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<uint>.Default.Compare (Id, other.Id);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ParameterInfo>>.Default.Compare (Parameters, other.Parameters);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::KRPC.Client.Services.KRPC.TypeInfo?>.Default.Compare (ReturnType, other.ReturnType);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.GameScene>>.Default.Compare (GameScenes, other.GameScenes);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Documentation, other.Documentation);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Deprecated, other.Deprecated);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (DeprecatedReason, other.DeprecatedReason);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Internal, other.Internal);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (MultiTick, other.MultiTick);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo>>.Default.Compare (RequiredMods, other.RequiredMods);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ProcedureInfo orders before the second.
+        /// </summary>
+        public static bool operator < (ProcedureInfo lhs, ProcedureInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ProcedureInfo orders after the second.
+        /// </summary>
+        public static bool operator > (ProcedureInfo lhs, ProcedureInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ProcedureInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (ProcedureInfo lhs, ProcedureInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ProcedureInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (ProcedureInfo lhs, ProcedureInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A property of a service or a class.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct PropertyInfo : global::System.IEquatable<PropertyInfo>, global::System.IComparable<PropertyInfo>
+    {
+        /// <summary>
+        /// Construct a PropertyInfo from the values of its fields.
+        /// </summary>
+        public PropertyInfo (string name, global::KRPC.Client.Services.KRPC.TypeInfo type, string documentation, global::KRPC.Client.Services.KRPC.AccessorInfo? getter, global::KRPC.Client.Services.KRPC.AccessorInfo? setter) : this ()
+        {
+            Name = name;
+            Type = type;
+            Documentation = documentation;
+            Getter = getter;
+            Setter = setter;
+        }
+
+        /// <summary>
+        /// The name of the property.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// The type of the property.
+        /// </summary>
+        public global::KRPC.Client.Services.KRPC.TypeInfo Type { get; private set; }
+
+        /// <summary>
+        /// The documentation, as XML.
+        /// </summary>
+        public string Documentation { get; private set; }
+
+        /// <summary>
+        /// The getter, or <c>null</c> for a property that cannot be read.
+        /// </summary>
+        public global::KRPC.Client.Services.KRPC.AccessorInfo? Getter { get; private set; }
+
+        /// <summary>
+        /// The setter, or <c>null</c> for a property that cannot be set.
+        /// </summary>
+        public global::KRPC.Client.Services.KRPC.AccessorInfo? Setter { get; private set; }
+
+        /// <summary>
+        /// Returns true if this PropertyInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is PropertyInfo && Equals ((PropertyInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this PropertyInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (PropertyInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Type, other.Type) && global::KRPC.Client.ValueUtils.Equal (Documentation, other.Documentation) && global::KRPC.Client.ValueUtils.Equal (Getter, other.Getter) && global::KRPC.Client.ValueUtils.Equal (Setter, other.Setter);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this PropertyInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Type);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Documentation);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Getter);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Setter);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two PropertyInfo values are equal.
+        /// </summary>
+        public static bool operator == (PropertyInfo lhs, PropertyInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two PropertyInfo values are not equal.
+        /// </summary>
+        public static bool operator != (PropertyInfo lhs, PropertyInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this PropertyInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two PropertyInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (PropertyInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::KRPC.Client.Services.KRPC.TypeInfo>.Default.Compare (Type, other.Type);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Documentation, other.Documentation);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::KRPC.Client.Services.KRPC.AccessorInfo?>.Default.Compare (Getter, other.Getter);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::KRPC.Client.Services.KRPC.AccessorInfo?>.Default.Compare (Setter, other.Setter);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first PropertyInfo orders before the second.
+        /// </summary>
+        public static bool operator < (PropertyInfo lhs, PropertyInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first PropertyInfo orders after the second.
+        /// </summary>
+        public static bool operator > (PropertyInfo lhs, PropertyInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first PropertyInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (PropertyInfo lhs, PropertyInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first PropertyInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (PropertyInfo lhs, PropertyInfo rhs)
         {
             return lhs.CompareTo (rhs) >= 0;
         }
@@ -1118,6 +2811,536 @@ namespace KRPC.Client.Services.KRPC
         /// Returns true if the first ServerStatus does not order before the second.
         /// </summary>
         public static bool operator >= (ServerStatus lhs, ServerStatus rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A service, with its procedures, properties, classes, enumerations, structures and
+    /// exceptions.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct ServiceInfo : global::System.IEquatable<ServiceInfo>, global::System.IComparable<ServiceInfo>
+    {
+        /// <summary>
+        /// Construct a ServiceInfo from the values of its fields.
+        /// </summary>
+        public ServiceInfo (string name, uint id, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ProcedureInfo> procedures, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.PropertyInfo> properties, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ClassInfo> classes, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.EnumerationInfo> enumerations, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.StructInfo> structs, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ExceptionInfo> exceptions, string documentation, bool deprecated, string deprecatedReason) : this ()
+        {
+            Name = name;
+            Id = id;
+            Procedures = procedures;
+            Properties = properties;
+            Classes = classes;
+            Enumerations = enumerations;
+            Structs = structs;
+            Exceptions = exceptions;
+            Documentation = documentation;
+            Deprecated = deprecated;
+            DeprecatedReason = deprecatedReason;
+        }
+
+        /// <summary>
+        /// The name of the service.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// The id of the service.
+        /// </summary>
+        public uint Id { get; private set; }
+
+        /// <summary>
+        /// The procedures of the service, internal ones included.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ProcedureInfo> Procedures { get; private set; }
+
+        /// <summary>
+        /// The properties of the service.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.PropertyInfo> Properties { get; private set; }
+
+        /// <summary>
+        /// The classes.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ClassInfo> Classes { get; private set; }
+
+        /// <summary>
+        /// The enumerations.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.EnumerationInfo> Enumerations { get; private set; }
+
+        /// <summary>
+        /// The structures.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.StructInfo> Structs { get; private set; }
+
+        /// <summary>
+        /// The exceptions.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ExceptionInfo> Exceptions { get; private set; }
+
+        /// <summary>
+        /// The documentation, as XML.
+        /// </summary>
+        public string Documentation { get; private set; }
+
+        /// <summary>
+        /// Whether the service is deprecated.
+        /// </summary>
+        public bool Deprecated { get; private set; }
+
+        /// <summary>
+        /// The reason the service is deprecated, or an empty string.
+        /// </summary>
+        public string DeprecatedReason { get; private set; }
+
+        /// <summary>
+        /// Returns true if this ServiceInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is ServiceInfo && Equals ((ServiceInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this ServiceInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (ServiceInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (Procedures, other.Procedures) && global::KRPC.Client.ValueUtils.Equal (Properties, other.Properties) && global::KRPC.Client.ValueUtils.Equal (Classes, other.Classes) && global::KRPC.Client.ValueUtils.Equal (Enumerations, other.Enumerations) && global::KRPC.Client.ValueUtils.Equal (Structs, other.Structs) && global::KRPC.Client.ValueUtils.Equal (Exceptions, other.Exceptions) && global::KRPC.Client.ValueUtils.Equal (Documentation, other.Documentation) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this ServiceInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Id);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Procedures);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Properties);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Classes);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Enumerations);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Structs);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Exceptions);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Documentation);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Deprecated);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DeprecatedReason);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two ServiceInfo values are equal.
+        /// </summary>
+        public static bool operator == (ServiceInfo lhs, ServiceInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two ServiceInfo values are not equal.
+        /// </summary>
+        public static bool operator != (ServiceInfo lhs, ServiceInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this ServiceInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two ServiceInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (ServiceInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<uint>.Default.Compare (Id, other.Id);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ProcedureInfo>>.Default.Compare (Procedures, other.Procedures);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.PropertyInfo>>.Default.Compare (Properties, other.Properties);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ClassInfo>>.Default.Compare (Classes, other.Classes);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.EnumerationInfo>>.Default.Compare (Enumerations, other.Enumerations);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.StructInfo>>.Default.Compare (Structs, other.Structs);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ExceptionInfo>>.Default.Compare (Exceptions, other.Exceptions);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Documentation, other.Documentation);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Deprecated, other.Deprecated);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (DeprecatedReason, other.DeprecatedReason);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ServiceInfo orders before the second.
+        /// </summary>
+        public static bool operator < (ServiceInfo lhs, ServiceInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ServiceInfo orders after the second.
+        /// </summary>
+        public static bool operator > (ServiceInfo lhs, ServiceInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ServiceInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (ServiceInfo lhs, ServiceInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first ServiceInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (ServiceInfo lhs, ServiceInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A field of a structure.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct StructFieldInfo : global::System.IEquatable<StructFieldInfo>, global::System.IComparable<StructFieldInfo>
+    {
+        /// <summary>
+        /// Construct a StructFieldInfo from the values of its fields.
+        /// </summary>
+        public StructFieldInfo (string name, global::KRPC.Client.Services.KRPC.TypeInfo type, string documentation, bool deprecated, string deprecatedReason) : this ()
+        {
+            Name = name;
+            Type = type;
+            Documentation = documentation;
+            Deprecated = deprecated;
+            DeprecatedReason = deprecatedReason;
+        }
+
+        /// <summary>
+        /// The name of the field.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// The type of the field.
+        /// </summary>
+        public global::KRPC.Client.Services.KRPC.TypeInfo Type { get; private set; }
+
+        /// <summary>
+        /// The documentation, as XML.
+        /// </summary>
+        public string Documentation { get; private set; }
+
+        /// <summary>
+        /// Whether the field is deprecated.
+        /// </summary>
+        public bool Deprecated { get; private set; }
+
+        /// <summary>
+        /// The reason the field is deprecated, or an empty string.
+        /// </summary>
+        public string DeprecatedReason { get; private set; }
+
+        /// <summary>
+        /// Returns true if this StructFieldInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is StructFieldInfo && Equals ((StructFieldInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this StructFieldInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (StructFieldInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Type, other.Type) && global::KRPC.Client.ValueUtils.Equal (Documentation, other.Documentation) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this StructFieldInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Type);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Documentation);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Deprecated);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DeprecatedReason);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two StructFieldInfo values are equal.
+        /// </summary>
+        public static bool operator == (StructFieldInfo lhs, StructFieldInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two StructFieldInfo values are not equal.
+        /// </summary>
+        public static bool operator != (StructFieldInfo lhs, StructFieldInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this StructFieldInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two StructFieldInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (StructFieldInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::KRPC.Client.Services.KRPC.TypeInfo>.Default.Compare (Type, other.Type);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Documentation, other.Documentation);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Deprecated, other.Deprecated);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (DeprecatedReason, other.DeprecatedReason);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first StructFieldInfo orders before the second.
+        /// </summary>
+        public static bool operator < (StructFieldInfo lhs, StructFieldInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first StructFieldInfo orders after the second.
+        /// </summary>
+        public static bool operator > (StructFieldInfo lhs, StructFieldInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first StructFieldInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (StructFieldInfo lhs, StructFieldInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first StructFieldInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (StructFieldInfo lhs, StructFieldInfo rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A structure of a service.
+    /// </summary>
+    /// <remarks>
+    /// See <see cref="global::KRPC.Client.Services.KRPC.Service.Services" />.
+    /// </remarks>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct StructInfo : global::System.IEquatable<StructInfo>, global::System.IComparable<StructInfo>
+    {
+        /// <summary>
+        /// Construct a StructInfo from the values of its fields.
+        /// </summary>
+        public StructInfo (string name, uint id, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.StructFieldInfo> fields, string documentation, bool deprecated, string deprecatedReason) : this ()
+        {
+            Name = name;
+            Id = id;
+            Fields = fields;
+            Documentation = documentation;
+            Deprecated = deprecated;
+            DeprecatedReason = deprecatedReason;
+        }
+
+        /// <summary>
+        /// The name of the structure.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// The id of the structure in its service.
+        /// </summary>
+        public uint Id { get; private set; }
+
+        /// <summary>
+        /// The fields, in the order they are declared and sent in.
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.StructFieldInfo> Fields { get; private set; }
+
+        /// <summary>
+        /// The documentation, as XML.
+        /// </summary>
+        public string Documentation { get; private set; }
+
+        /// <summary>
+        /// Whether the structure is deprecated.
+        /// </summary>
+        public bool Deprecated { get; private set; }
+
+        /// <summary>
+        /// The reason the structure is deprecated, or an empty string.
+        /// </summary>
+        public string DeprecatedReason { get; private set; }
+
+        /// <summary>
+        /// Returns true if this StructInfo is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is StructInfo && Equals ((StructInfo)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this StructInfo is equal to the given one.
+        /// </summary>
+        public bool Equals (StructInfo other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (Fields, other.Fields) && global::KRPC.Client.ValueUtils.Equal (Documentation, other.Documentation) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this StructInfo.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Id);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Fields);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Documentation);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Deprecated);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DeprecatedReason);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two StructInfo values are equal.
+        /// </summary>
+        public static bool operator == (StructInfo lhs, StructInfo rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two StructInfo values are not equal.
+        /// </summary>
+        public static bool operator != (StructInfo lhs, StructInfo rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this StructInfo with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two StructInfos that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (StructInfo other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<uint>.Default.Compare (Id, other.Id);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.StructFieldInfo>>.Default.Compare (Fields, other.Fields);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Documentation, other.Documentation);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (Deprecated, other.Deprecated);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (DeprecatedReason, other.DeprecatedReason);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first StructInfo orders before the second.
+        /// </summary>
+        public static bool operator < (StructInfo lhs, StructInfo rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first StructInfo orders after the second.
+        /// </summary>
+        public static bool operator > (StructInfo lhs, StructInfo rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first StructInfo does not order after the second.
+        /// </summary>
+        public static bool operator <= (StructInfo lhs, StructInfo rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first StructInfo does not order before the second.
+        /// </summary>
+        public static bool operator >= (StructInfo lhs, StructInfo rhs)
         {
             return lhs.CompareTo (rhs) >= 0;
         }

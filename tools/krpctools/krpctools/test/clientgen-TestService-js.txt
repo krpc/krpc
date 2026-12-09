@@ -260,6 +260,10 @@ export interface Service extends RemoteService<"TestService"> {
    * @deprecated Use stringProperty instead.
    */
   setDeprecatedProperty(value: string): Promise<void>;
+  /** A property whose setter alone is deprecated. */
+  getDeprecatedSetterProperty(): Promise<number>;
+  /** A property whose setter alone is deprecated. */
+  setDeprecatedSetterProperty(value: number): Promise<void>;
   /** A property whose C++ helpers are named as the procedures declared after it. */
   getLevel(): Promise<number>;
   /** A property whose C++ helpers are named as the procedures declared after it. */
@@ -1319,6 +1323,8 @@ export declare namespace Server {
      * @deprecated Use stringProperty instead.
      */
     deprecatedProperty: string;
+    /** A property whose setter alone is deprecated. */
+    deprecatedSetterProperty: number;
     /** A property whose C++ helpers are named as the procedures declared after it. */
     level: number;
     nullableObject: TestClass | null;

@@ -149,17 +149,6 @@ public class KRPC extends krpc.client.RemoteService {
     }
 
     /**
-     * The services the server provides, with their procedures, classes, enumerations,
-     * structures and exceptions.
-     */
-    @java.lang.SuppressWarnings({ "unchecked" })
-    @krpc.client.RPCInfo(service = "KRPC", procedure = "GetServices", types = _Types.class)
-    public krpc.schema.KRPC.Services getServices() {
-        krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("KRPC", "GetServices");
-        return (krpc.schema.KRPC.Services) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createMessage(krpc.schema.KRPC.Type.TypeCode.SERVICES), this.connection);
-    }
-
-    /**
      * Returns the status of the server, with its version, settings and performance statistics.
      */
     @java.lang.SuppressWarnings({ "unchecked" })
@@ -306,6 +295,17 @@ public class KRPC extends krpc.client.RemoteService {
             krpc.client.Encoder.encode(value, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL))
         };
         this.connection.invoke("KRPC", "set_Paused", _args);
+    }
+
+    /**
+     * The services the server provides, with their procedures, properties, classes,
+     * enumerations, structures and exceptions, sorted by name.
+     */
+    @java.lang.SuppressWarnings({ "unchecked" })
+    @krpc.client.RPCInfo(service = "KRPC", procedure = "get_Services", types = _Types.class)
+    public java.util.List<krpc.client.services.KRPC.ServiceInfo> getServices() {
+        krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("KRPC", "get_Services");
+        return (java.util.List<krpc.client.services.KRPC.ServiceInfo>) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ServiceInfo")), this.connection);
     }
 
     /**
@@ -469,6 +469,26 @@ public class KRPC extends krpc.client.RemoteService {
         STRUCT(102),
 
         /**
+         * An event.
+         */
+        EVENT(200),
+
+        /**
+         * A call of a procedure.
+         */
+        PROCEDURE_CALL(201),
+
+        /**
+         * A stream.
+         */
+        STREAM(202),
+
+        /**
+         * The definitions of the services, for client libraries.
+         */
+        SERVICES(204),
+
+        /**
          * A tuple, with the types of its values in {@link KRPC.Type#getTypes()}.
          */
         TUPLE(300),
@@ -525,6 +545,14 @@ public class KRPC extends krpc.client.RemoteService {
                  return ENUMERATION;
             case 102:
                  return STRUCT;
+            case 200:
+                 return EVENT;
+            case 201:
+                 return PROCEDURE_CALL;
+            case 202:
+                 return STREAM;
+            case 204:
+                 return SERVICES;
             case 300:
                  return TUPLE;
             case 301:
@@ -535,6 +563,547 @@ public class KRPC extends krpc.client.RemoteService {
                  return DICTIONARY;
             }
             return null;
+        }
+    }
+
+    /**
+     * The getter or setter of a property.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class AccessorInfo implements krpc.client.RemoteStruct, java.lang.Comparable<AccessorInfo> {
+        private final java.lang.String procedure;
+        private final int id;
+        private final java.util.List<krpc.client.services.KRPC.GameScene> gameScenes;
+        private final boolean deprecated;
+        private final java.lang.String deprecatedReason;
+        private final boolean multiTick;
+        private final java.util.List<krpc.client.services.KRPC.ModRequirementInfo> requiredMods;
+
+        public AccessorInfo(java.lang.String procedure, int id, java.util.List<krpc.client.services.KRPC.GameScene> gameScenes, boolean deprecated, java.lang.String deprecatedReason, boolean multiTick, java.util.List<krpc.client.services.KRPC.ModRequirementInfo> requiredMods) {
+            this.procedure = procedure;
+            this.id = id;
+            this.gameScenes = gameScenes;
+            this.deprecated = deprecated;
+            this.deprecatedReason = deprecatedReason;
+            this.multiTick = multiTick;
+            this.requiredMods = requiredMods;
+        }
+
+        /**
+         * The name of the procedure, which a call gives, such as {@code Vessel_get_Name}.
+         */
+        public java.lang.String getProcedure() {
+            return procedure;
+        }
+
+        /**
+         * The id of the procedure in its service.
+         */
+        public int getId() {
+            return id;
+        }
+
+        /**
+         * The game scenes the accessor is available in, or an empty list for every scene.
+         */
+        public java.util.List<krpc.client.services.KRPC.GameScene> getGameScenes() {
+            return gameScenes;
+        }
+
+        /**
+         * Whether the accessor is deprecated.
+         */
+        public boolean getDeprecated() {
+            return deprecated;
+        }
+
+        /**
+         * The reason the accessor is deprecated, or an empty string.
+         */
+        public java.lang.String getDeprecatedReason() {
+            return deprecatedReason;
+        }
+
+        /**
+         * Whether a call of the accessor can run over several game ticks.
+         */
+        public boolean getMultiTick() {
+            return multiTick;
+        }
+
+        /**
+         * The mods the accessor requires.
+         */
+        public java.util.List<krpc.client.services.KRPC.ModRequirementInfo> getRequiredMods() {
+            return requiredMods;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.UINT32),
+                krpc.client.Types.createList(krpc.client.Types.createEnumeration("KRPC", "GameScene")),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ModRequirementInfo"))
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a AccessorInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static AccessorInfo fromFieldValues(java.lang.Object[] values) {
+            return new AccessorInfo(
+                (java.lang.String) values[0],
+                (int) values[1],
+                (java.util.List<krpc.client.services.KRPC.GameScene>) values[2],
+                (boolean) values[3],
+                (java.lang.String) values[4],
+                (boolean) values[5],
+                (java.util.List<krpc.client.services.KRPC.ModRequirementInfo>) values[6]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                procedure,
+                id,
+                gameScenes,
+                deprecated,
+                deprecatedReason,
+                multiTick,
+                requiredMods
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof AccessorInfo)) {
+                return false;
+            }
+            AccessorInfo other = (AccessorInfo) obj;
+            return java.util.Objects.deepEquals(this.procedure, other.procedure)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.gameScenes, other.gameScenes)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason)                && java.util.Objects.deepEquals(this.multiTick, other.multiTick)                && java.util.Objects.deepEquals(this.requiredMods, other.requiredMods);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {procedure, id, gameScenes, deprecated, deprecatedReason, multiTick, requiredMods});
+        }
+
+        /**
+         * Compares this AccessorInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(AccessorInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.procedure, other.procedure);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.id, other.id);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.gameScenes, other.gameScenes);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecated, other.deprecated);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecatedReason, other.deprecatedReason);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.multiTick, other.multiTick);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.requiredMods, other.requiredMods);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A type in a service definition.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class TypeInfo implements krpc.client.RemoteStruct, java.lang.Comparable<TypeInfo> {
+        private final krpc.client.services.KRPC.TypeCode kind;
+        private final java.lang.String service;
+        private final java.lang.String name;
+        private final int serviceId;
+        private final int id;
+        private final boolean nullable;
+        private final java.util.List<krpc.client.services.KRPC.TypeInfo> types;
+
+        public TypeInfo(krpc.client.services.KRPC.TypeCode kind, java.lang.String service, java.lang.String name, int serviceId, int id, boolean nullable, java.util.List<krpc.client.services.KRPC.TypeInfo> types) {
+            this.kind = kind;
+            this.service = service;
+            this.name = name;
+            this.serviceId = serviceId;
+            this.id = id;
+            this.nullable = nullable;
+            this.types = types;
+        }
+
+        /**
+         * The kind of the type.
+         */
+        public krpc.client.services.KRPC.TypeCode getKind() {
+            return kind;
+        }
+
+        /**
+         * The service of a class, enumeration or structure, or an empty string.
+         */
+        public java.lang.String getService() {
+            return service;
+        }
+
+        /**
+         * The name of a class, enumeration or structure, or an empty string.
+         */
+        public java.lang.String getName() {
+            return name;
+        }
+
+        /**
+         * The id of the service of a class, enumeration or structure, or 0.
+         */
+        public int getServiceId() {
+            return serviceId;
+        }
+
+        /**
+         * The id of a class, enumeration or structure in its service, or 0.
+         */
+        public int getId() {
+            return id;
+        }
+
+        /**
+         * Whether a value of the type may be null.
+         */
+        public boolean getNullable() {
+            return nullable;
+        }
+
+        /**
+         * The value types of a tuple, list, set or dictionary.
+         *
+         * The key and value types of a dictionary, and empty for any other type.
+         */
+        public java.util.List<krpc.client.services.KRPC.TypeInfo> getTypes() {
+            return types;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createEnumeration("KRPC", "TypeCode"),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.UINT32),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.UINT32),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "TypeInfo"))
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a TypeInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static TypeInfo fromFieldValues(java.lang.Object[] values) {
+            return new TypeInfo(
+                (krpc.client.services.KRPC.TypeCode) values[0],
+                (java.lang.String) values[1],
+                (java.lang.String) values[2],
+                (int) values[3],
+                (int) values[4],
+                (boolean) values[5],
+                (java.util.List<krpc.client.services.KRPC.TypeInfo>) values[6]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                kind,
+                service,
+                name,
+                serviceId,
+                id,
+                nullable,
+                types
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof TypeInfo)) {
+                return false;
+            }
+            TypeInfo other = (TypeInfo) obj;
+            return java.util.Objects.deepEquals(this.kind, other.kind)                && java.util.Objects.deepEquals(this.service, other.service)                && java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.serviceId, other.serviceId)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.nullable, other.nullable)                && java.util.Objects.deepEquals(this.types, other.types);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {kind, service, name, serviceId, id, nullable, types});
+        }
+
+        /**
+         * Compares this TypeInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(TypeInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.kind, other.kind);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.service, other.service);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.serviceId, other.serviceId);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.id, other.id);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.nullable, other.nullable);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.types, other.types);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A class of a service.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class ClassInfo implements krpc.client.RemoteStruct, java.lang.Comparable<ClassInfo> {
+        private final java.lang.String name;
+        private final int id;
+        private final krpc.client.services.KRPC.TypeInfo base;
+        private final java.util.List<krpc.client.services.KRPC.ProcedureInfo> methods;
+        private final java.util.List<krpc.client.services.KRPC.ProcedureInfo> staticMethods;
+        private final java.util.List<krpc.client.services.KRPC.PropertyInfo> properties;
+        private final java.lang.String documentation;
+        private final boolean deprecated;
+        private final java.lang.String deprecatedReason;
+
+        public ClassInfo(java.lang.String name, int id, krpc.client.services.KRPC.TypeInfo base, java.util.List<krpc.client.services.KRPC.ProcedureInfo> methods, java.util.List<krpc.client.services.KRPC.ProcedureInfo> staticMethods, java.util.List<krpc.client.services.KRPC.PropertyInfo> properties, java.lang.String documentation, boolean deprecated, java.lang.String deprecatedReason) {
+            this.name = name;
+            this.id = id;
+            this.base = base;
+            this.methods = methods;
+            this.staticMethods = staticMethods;
+            this.properties = properties;
+            this.documentation = documentation;
+            this.deprecated = deprecated;
+            this.deprecatedReason = deprecatedReason;
+        }
+
+        /**
+         * The name of the class.
+         */
+        public java.lang.String getName() {
+            return name;
+        }
+
+        /**
+         * The id of the class in its service.
+         */
+        public int getId() {
+            return id;
+        }
+
+        /**
+         * The base class, or {@code null} for a class with no base.
+         */
+        public krpc.client.services.KRPC.TypeInfo getBase() {
+            return base;
+        }
+
+        /**
+         * The methods, inherited ones included.
+         */
+        public java.util.List<krpc.client.services.KRPC.ProcedureInfo> getMethods() {
+            return methods;
+        }
+
+        /**
+         * The static methods.
+         */
+        public java.util.List<krpc.client.services.KRPC.ProcedureInfo> getStaticMethods() {
+            return staticMethods;
+        }
+
+        /**
+         * The properties, inherited ones included.
+         */
+        public java.util.List<krpc.client.services.KRPC.PropertyInfo> getProperties() {
+            return properties;
+        }
+
+        /**
+         * The documentation, as XML.
+         */
+        public java.lang.String getDocumentation() {
+            return documentation;
+        }
+
+        /**
+         * Whether the class is deprecated.
+         */
+        public boolean getDeprecated() {
+            return deprecated;
+        }
+
+        /**
+         * The reason the class is deprecated, or an empty string.
+         */
+        public java.lang.String getDeprecatedReason() {
+            return deprecatedReason;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.UINT32),
+                krpc.client.Types.nullable(krpc.client.Types.createStruct("KRPC", "TypeInfo")),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ProcedureInfo")),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ProcedureInfo")),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "PropertyInfo")),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING)
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a ClassInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static ClassInfo fromFieldValues(java.lang.Object[] values) {
+            return new ClassInfo(
+                (java.lang.String) values[0],
+                (int) values[1],
+                (krpc.client.services.KRPC.TypeInfo) values[2],
+                (java.util.List<krpc.client.services.KRPC.ProcedureInfo>) values[3],
+                (java.util.List<krpc.client.services.KRPC.ProcedureInfo>) values[4],
+                (java.util.List<krpc.client.services.KRPC.PropertyInfo>) values[5],
+                (java.lang.String) values[6],
+                (boolean) values[7],
+                (java.lang.String) values[8]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                id,
+                base,
+                methods,
+                staticMethods,
+                properties,
+                documentation,
+                deprecated,
+                deprecatedReason
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof ClassInfo)) {
+                return false;
+            }
+            ClassInfo other = (ClassInfo) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.base, other.base)                && java.util.Objects.deepEquals(this.methods, other.methods)                && java.util.Objects.deepEquals(this.staticMethods, other.staticMethods)                && java.util.Objects.deepEquals(this.properties, other.properties)                && java.util.Objects.deepEquals(this.documentation, other.documentation)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, id, base, methods, staticMethods, properties, documentation, deprecated, deprecatedReason});
+        }
+
+        /**
+         * Compares this ClassInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(ClassInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.id, other.id);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.base, other.base);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.methods, other.methods);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.staticMethods, other.staticMethods);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.properties, other.properties);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.documentation, other.documentation);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecated, other.deprecated);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecatedReason, other.deprecatedReason);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
         }
     }
 
@@ -636,6 +1205,1063 @@ public class KRPC extends krpc.client.RemoteService {
                 return result;
             }
             result = krpc.client.RemoteStruct.compareFields(this.address, other.address);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * An enumeration of a service.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class EnumerationInfo implements krpc.client.RemoteStruct, java.lang.Comparable<EnumerationInfo> {
+        private final java.lang.String name;
+        private final int id;
+        private final java.util.List<krpc.client.services.KRPC.EnumerationValueInfo> values;
+        private final boolean flags;
+        private final java.lang.String documentation;
+        private final boolean deprecated;
+        private final java.lang.String deprecatedReason;
+
+        public EnumerationInfo(java.lang.String name, int id, java.util.List<krpc.client.services.KRPC.EnumerationValueInfo> values, boolean flags, java.lang.String documentation, boolean deprecated, java.lang.String deprecatedReason) {
+            this.name = name;
+            this.id = id;
+            this.values = values;
+            this.flags = flags;
+            this.documentation = documentation;
+            this.deprecated = deprecated;
+            this.deprecatedReason = deprecatedReason;
+        }
+
+        /**
+         * The name of the enumeration.
+         */
+        public java.lang.String getName() {
+            return name;
+        }
+
+        /**
+         * The id of the enumeration in its service.
+         */
+        public int getId() {
+            return id;
+        }
+
+        /**
+         * The values, in the order they are declared.
+         */
+        public java.util.List<krpc.client.services.KRPC.EnumerationValueInfo> getValues() {
+            return values;
+        }
+
+        /**
+         * Whether the values are flags, which combine.
+         */
+        public boolean getFlags() {
+            return flags;
+        }
+
+        /**
+         * The documentation, as XML.
+         */
+        public java.lang.String getDocumentation() {
+            return documentation;
+        }
+
+        /**
+         * Whether the enumeration is deprecated.
+         */
+        public boolean getDeprecated() {
+            return deprecated;
+        }
+
+        /**
+         * The reason the enumeration is deprecated, or an empty string.
+         */
+        public java.lang.String getDeprecatedReason() {
+            return deprecatedReason;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.UINT32),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "EnumerationValueInfo")),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING)
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a EnumerationInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static EnumerationInfo fromFieldValues(java.lang.Object[] values) {
+            return new EnumerationInfo(
+                (java.lang.String) values[0],
+                (int) values[1],
+                (java.util.List<krpc.client.services.KRPC.EnumerationValueInfo>) values[2],
+                (boolean) values[3],
+                (java.lang.String) values[4],
+                (boolean) values[5],
+                (java.lang.String) values[6]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                id,
+                values,
+                flags,
+                documentation,
+                deprecated,
+                deprecatedReason
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof EnumerationInfo)) {
+                return false;
+            }
+            EnumerationInfo other = (EnumerationInfo) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.values, other.values)                && java.util.Objects.deepEquals(this.flags, other.flags)                && java.util.Objects.deepEquals(this.documentation, other.documentation)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, id, values, flags, documentation, deprecated, deprecatedReason});
+        }
+
+        /**
+         * Compares this EnumerationInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(EnumerationInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.id, other.id);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.values, other.values);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.flags, other.flags);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.documentation, other.documentation);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecated, other.deprecated);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecatedReason, other.deprecatedReason);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A value of an enumeration.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class EnumerationValueInfo implements krpc.client.RemoteStruct, java.lang.Comparable<EnumerationValueInfo> {
+        private final java.lang.String name;
+        private final int value;
+        private final java.lang.String documentation;
+        private final boolean deprecated;
+        private final java.lang.String deprecatedReason;
+
+        public EnumerationValueInfo(java.lang.String name, int value, java.lang.String documentation, boolean deprecated, java.lang.String deprecatedReason) {
+            this.name = name;
+            this.value = value;
+            this.documentation = documentation;
+            this.deprecated = deprecated;
+            this.deprecatedReason = deprecatedReason;
+        }
+
+        /**
+         * The name of the value.
+         */
+        public java.lang.String getName() {
+            return name;
+        }
+
+        /**
+         * The number of the value.
+         */
+        public int getValue() {
+            return value;
+        }
+
+        /**
+         * The documentation, as XML.
+         */
+        public java.lang.String getDocumentation() {
+            return documentation;
+        }
+
+        /**
+         * Whether the value is deprecated.
+         */
+        public boolean getDeprecated() {
+            return deprecated;
+        }
+
+        /**
+         * The reason the value is deprecated, or an empty string.
+         */
+        public java.lang.String getDeprecatedReason() {
+            return deprecatedReason;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING)
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a EnumerationValueInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static EnumerationValueInfo fromFieldValues(java.lang.Object[] values) {
+            return new EnumerationValueInfo(
+                (java.lang.String) values[0],
+                (int) values[1],
+                (java.lang.String) values[2],
+                (boolean) values[3],
+                (java.lang.String) values[4]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                value,
+                documentation,
+                deprecated,
+                deprecatedReason
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof EnumerationValueInfo)) {
+                return false;
+            }
+            EnumerationValueInfo other = (EnumerationValueInfo) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.value, other.value)                && java.util.Objects.deepEquals(this.documentation, other.documentation)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, value, documentation, deprecated, deprecatedReason});
+        }
+
+        /**
+         * Compares this EnumerationValueInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(EnumerationValueInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.value, other.value);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.documentation, other.documentation);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecated, other.deprecated);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecatedReason, other.deprecatedReason);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * An exception of a service.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class ExceptionInfo implements krpc.client.RemoteStruct, java.lang.Comparable<ExceptionInfo> {
+        private final java.lang.String name;
+        private final int id;
+        private final java.lang.String mappedType;
+        private final java.lang.String documentation;
+        private final boolean deprecated;
+        private final java.lang.String deprecatedReason;
+
+        public ExceptionInfo(java.lang.String name, int id, java.lang.String mappedType, java.lang.String documentation, boolean deprecated, java.lang.String deprecatedReason) {
+            this.name = name;
+            this.id = id;
+            this.mappedType = mappedType;
+            this.documentation = documentation;
+            this.deprecated = deprecated;
+            this.deprecatedReason = deprecatedReason;
+        }
+
+        /**
+         * The name of the exception.
+         */
+        public java.lang.String getName() {
+            return name;
+        }
+
+        /**
+         * The id of the exception in its service.
+         */
+        public int getId() {
+            return id;
+        }
+
+        /**
+         * The name of the .NET exception the server sends as this one, or an empty string.
+         */
+        public java.lang.String getMappedType() {
+            return mappedType;
+        }
+
+        /**
+         * The documentation, as XML.
+         */
+        public java.lang.String getDocumentation() {
+            return documentation;
+        }
+
+        /**
+         * Whether the exception is deprecated.
+         */
+        public boolean getDeprecated() {
+            return deprecated;
+        }
+
+        /**
+         * The reason the exception is deprecated, or an empty string.
+         */
+        public java.lang.String getDeprecatedReason() {
+            return deprecatedReason;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.UINT32),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING)
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a ExceptionInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static ExceptionInfo fromFieldValues(java.lang.Object[] values) {
+            return new ExceptionInfo(
+                (java.lang.String) values[0],
+                (int) values[1],
+                (java.lang.String) values[2],
+                (java.lang.String) values[3],
+                (boolean) values[4],
+                (java.lang.String) values[5]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                id,
+                mappedType,
+                documentation,
+                deprecated,
+                deprecatedReason
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof ExceptionInfo)) {
+                return false;
+            }
+            ExceptionInfo other = (ExceptionInfo) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.mappedType, other.mappedType)                && java.util.Objects.deepEquals(this.documentation, other.documentation)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, id, mappedType, documentation, deprecated, deprecatedReason});
+        }
+
+        /**
+         * Compares this ExceptionInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(ExceptionInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.id, other.id);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.mappedType, other.mappedType);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.documentation, other.documentation);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecated, other.deprecated);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecatedReason, other.deprecatedReason);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A requirement of a procedure, for one of the named mods to be installed.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class ModRequirementInfo implements krpc.client.RemoteStruct, java.lang.Comparable<ModRequirementInfo> {
+        private final java.util.List<java.lang.String> mods;
+
+        public ModRequirementInfo(java.util.List<java.lang.String> mods) {
+            this.mods = mods;
+        }
+
+        /**
+         * The names of the mods, one of which must be installed.
+         */
+        public java.util.List<java.lang.String> getMods() {
+            return mods;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createList(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING))
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a ModRequirementInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static ModRequirementInfo fromFieldValues(java.lang.Object[] values) {
+            return new ModRequirementInfo(
+                (java.util.List<java.lang.String>) values[0]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                mods
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof ModRequirementInfo)) {
+                return false;
+            }
+            ModRequirementInfo other = (ModRequirementInfo) obj;
+            return java.util.Objects.deepEquals(this.mods, other.mods);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {mods});
+        }
+
+        /**
+         * Compares this ModRequirementInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(ModRequirementInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.mods, other.mods);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A parameter of a procedure.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class ParameterInfo implements krpc.client.RemoteStruct, java.lang.Comparable<ParameterInfo> {
+        private final java.lang.String name;
+        private final krpc.client.services.KRPC.TypeInfo type;
+        private final boolean hasDefaultValue;
+        private final byte[] defaultValue;
+        private final boolean defaultValueIsNull;
+
+        public ParameterInfo(java.lang.String name, krpc.client.services.KRPC.TypeInfo type, boolean hasDefaultValue, byte[] defaultValue, boolean defaultValueIsNull) {
+            this.name = name;
+            this.type = type;
+            this.hasDefaultValue = hasDefaultValue;
+            this.defaultValue = defaultValue;
+            this.defaultValueIsNull = defaultValueIsNull;
+        }
+
+        /**
+         * The name of the parameter.
+         */
+        public java.lang.String getName() {
+            return name;
+        }
+
+        /**
+         * The type of the parameter.
+         */
+        public krpc.client.services.KRPC.TypeInfo getType() {
+            return type;
+        }
+
+        /**
+         * Whether the parameter has a default value.
+         */
+        public boolean getHasDefaultValue() {
+            return hasDefaultValue;
+        }
+
+        /**
+         * The default value, encoded as an argument of the parameter's type.
+         *
+         * Empty for a parameter with no default value, or a default value of null.
+         */
+        public byte[] getDefaultValue() {
+            return defaultValue;
+        }
+
+        /**
+         * Whether the default value is null.
+         */
+        public boolean getDefaultValueIsNull() {
+            return defaultValueIsNull;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createStruct("KRPC", "TypeInfo"),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BYTES),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL)
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a ParameterInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static ParameterInfo fromFieldValues(java.lang.Object[] values) {
+            return new ParameterInfo(
+                (java.lang.String) values[0],
+                (krpc.client.services.KRPC.TypeInfo) values[1],
+                (boolean) values[2],
+                (byte[]) values[3],
+                (boolean) values[4]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                type,
+                hasDefaultValue,
+                defaultValue,
+                defaultValueIsNull
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof ParameterInfo)) {
+                return false;
+            }
+            ParameterInfo other = (ParameterInfo) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.type, other.type)                && java.util.Objects.deepEquals(this.hasDefaultValue, other.hasDefaultValue)                && java.util.Objects.deepEquals(this.defaultValue, other.defaultValue)                && java.util.Objects.deepEquals(this.defaultValueIsNull, other.defaultValueIsNull);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, type, hasDefaultValue, defaultValue, defaultValueIsNull});
+        }
+
+        /**
+         * Compares this ParameterInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(ParameterInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.type, other.type);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.hasDefaultValue, other.hasDefaultValue);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.defaultValue, other.defaultValue);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.defaultValueIsNull, other.defaultValueIsNull);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A procedure of a service, or a method or static method of a class.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class ProcedureInfo implements krpc.client.RemoteStruct, java.lang.Comparable<ProcedureInfo> {
+        private final java.lang.String name;
+        private final java.lang.String procedure;
+        private final int id;
+        private final java.util.List<krpc.client.services.KRPC.ParameterInfo> parameters;
+        private final krpc.client.services.KRPC.TypeInfo returnType;
+        private final java.util.List<krpc.client.services.KRPC.GameScene> gameScenes;
+        private final java.lang.String documentation;
+        private final boolean deprecated;
+        private final java.lang.String deprecatedReason;
+        private final boolean internal;
+        private final boolean multiTick;
+        private final java.util.List<krpc.client.services.KRPC.ModRequirementInfo> requiredMods;
+
+        public ProcedureInfo(java.lang.String name, java.lang.String procedure, int id, java.util.List<krpc.client.services.KRPC.ParameterInfo> parameters, krpc.client.services.KRPC.TypeInfo returnType, java.util.List<krpc.client.services.KRPC.GameScene> gameScenes, java.lang.String documentation, boolean deprecated, java.lang.String deprecatedReason, boolean internal, boolean multiTick, java.util.List<krpc.client.services.KRPC.ModRequirementInfo> requiredMods) {
+            this.name = name;
+            this.procedure = procedure;
+            this.id = id;
+            this.parameters = parameters;
+            this.returnType = returnType;
+            this.gameScenes = gameScenes;
+            this.documentation = documentation;
+            this.deprecated = deprecated;
+            this.deprecatedReason = deprecatedReason;
+            this.internal = internal;
+            this.multiTick = multiTick;
+            this.requiredMods = requiredMods;
+        }
+
+        /**
+         * The name of the member.
+         */
+        public java.lang.String getName() {
+            return name;
+        }
+
+        /**
+         * The name of the procedure, which a call gives, such as {@code Vessel_GetPosition}.
+         */
+        public java.lang.String getProcedure() {
+            return procedure;
+        }
+
+        /**
+         * The id of the procedure in its service.
+         */
+        public int getId() {
+            return id;
+        }
+
+        /**
+         * The parameters, without the instance of a method.
+         */
+        public java.util.List<krpc.client.services.KRPC.ParameterInfo> getParameters() {
+            return parameters;
+        }
+
+        /**
+         * The type of the return value, or {@code null} for none.
+         */
+        public krpc.client.services.KRPC.TypeInfo getReturnType() {
+            return returnType;
+        }
+
+        /**
+         * The game scenes the procedure is available in, or an empty list for every scene.
+         */
+        public java.util.List<krpc.client.services.KRPC.GameScene> getGameScenes() {
+            return gameScenes;
+        }
+
+        /**
+         * The documentation, as XML.
+         */
+        public java.lang.String getDocumentation() {
+            return documentation;
+        }
+
+        /**
+         * Whether the procedure is deprecated.
+         */
+        public boolean getDeprecated() {
+            return deprecated;
+        }
+
+        /**
+         * The reason the procedure is deprecated, or an empty string.
+         */
+        public java.lang.String getDeprecatedReason() {
+            return deprecatedReason;
+        }
+
+        /**
+         * Whether the procedure is for client libraries only.
+         */
+        public boolean getInternal() {
+            return internal;
+        }
+
+        /**
+         * Whether a call of the procedure can run over several game ticks.
+         */
+        public boolean getMultiTick() {
+            return multiTick;
+        }
+
+        /**
+         * The mods the procedure requires.
+         */
+        public java.util.List<krpc.client.services.KRPC.ModRequirementInfo> getRequiredMods() {
+            return requiredMods;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.UINT32),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ParameterInfo")),
+                krpc.client.Types.nullable(krpc.client.Types.createStruct("KRPC", "TypeInfo")),
+                krpc.client.Types.createList(krpc.client.Types.createEnumeration("KRPC", "GameScene")),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ModRequirementInfo"))
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a ProcedureInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static ProcedureInfo fromFieldValues(java.lang.Object[] values) {
+            return new ProcedureInfo(
+                (java.lang.String) values[0],
+                (java.lang.String) values[1],
+                (int) values[2],
+                (java.util.List<krpc.client.services.KRPC.ParameterInfo>) values[3],
+                (krpc.client.services.KRPC.TypeInfo) values[4],
+                (java.util.List<krpc.client.services.KRPC.GameScene>) values[5],
+                (java.lang.String) values[6],
+                (boolean) values[7],
+                (java.lang.String) values[8],
+                (boolean) values[9],
+                (boolean) values[10],
+                (java.util.List<krpc.client.services.KRPC.ModRequirementInfo>) values[11]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                procedure,
+                id,
+                parameters,
+                returnType,
+                gameScenes,
+                documentation,
+                deprecated,
+                deprecatedReason,
+                internal,
+                multiTick,
+                requiredMods
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof ProcedureInfo)) {
+                return false;
+            }
+            ProcedureInfo other = (ProcedureInfo) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.procedure, other.procedure)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.parameters, other.parameters)                && java.util.Objects.deepEquals(this.returnType, other.returnType)                && java.util.Objects.deepEquals(this.gameScenes, other.gameScenes)                && java.util.Objects.deepEquals(this.documentation, other.documentation)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason)                && java.util.Objects.deepEquals(this.internal, other.internal)                && java.util.Objects.deepEquals(this.multiTick, other.multiTick)                && java.util.Objects.deepEquals(this.requiredMods, other.requiredMods);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, procedure, id, parameters, returnType, gameScenes, documentation, deprecated, deprecatedReason, internal, multiTick, requiredMods});
+        }
+
+        /**
+         * Compares this ProcedureInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(ProcedureInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.procedure, other.procedure);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.id, other.id);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.parameters, other.parameters);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.returnType, other.returnType);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.gameScenes, other.gameScenes);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.documentation, other.documentation);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecated, other.deprecated);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecatedReason, other.deprecatedReason);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.internal, other.internal);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.multiTick, other.multiTick);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.requiredMods, other.requiredMods);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A property of a service or a class.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class PropertyInfo implements krpc.client.RemoteStruct, java.lang.Comparable<PropertyInfo> {
+        private final java.lang.String name;
+        private final krpc.client.services.KRPC.TypeInfo type;
+        private final java.lang.String documentation;
+        private final krpc.client.services.KRPC.AccessorInfo getter;
+        private final krpc.client.services.KRPC.AccessorInfo setter;
+
+        public PropertyInfo(java.lang.String name, krpc.client.services.KRPC.TypeInfo type, java.lang.String documentation, krpc.client.services.KRPC.AccessorInfo getter, krpc.client.services.KRPC.AccessorInfo setter) {
+            this.name = name;
+            this.type = type;
+            this.documentation = documentation;
+            this.getter = getter;
+            this.setter = setter;
+        }
+
+        /**
+         * The name of the property.
+         */
+        public java.lang.String getName() {
+            return name;
+        }
+
+        /**
+         * The type of the property.
+         */
+        public krpc.client.services.KRPC.TypeInfo getType() {
+            return type;
+        }
+
+        /**
+         * The documentation, as XML.
+         */
+        public java.lang.String getDocumentation() {
+            return documentation;
+        }
+
+        /**
+         * The getter, or {@code null} for a property that cannot be read.
+         */
+        public krpc.client.services.KRPC.AccessorInfo getGetter() {
+            return getter;
+        }
+
+        /**
+         * The setter, or {@code null} for a property that cannot be set.
+         */
+        public krpc.client.services.KRPC.AccessorInfo getSetter() {
+            return setter;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createStruct("KRPC", "TypeInfo"),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.nullable(krpc.client.Types.createStruct("KRPC", "AccessorInfo")),
+                krpc.client.Types.nullable(krpc.client.Types.createStruct("KRPC", "AccessorInfo"))
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a PropertyInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static PropertyInfo fromFieldValues(java.lang.Object[] values) {
+            return new PropertyInfo(
+                (java.lang.String) values[0],
+                (krpc.client.services.KRPC.TypeInfo) values[1],
+                (java.lang.String) values[2],
+                (krpc.client.services.KRPC.AccessorInfo) values[3],
+                (krpc.client.services.KRPC.AccessorInfo) values[4]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                type,
+                documentation,
+                getter,
+                setter
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof PropertyInfo)) {
+                return false;
+            }
+            PropertyInfo other = (PropertyInfo) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.type, other.type)                && java.util.Objects.deepEquals(this.documentation, other.documentation)                && java.util.Objects.deepEquals(this.getter, other.getter)                && java.util.Objects.deepEquals(this.setter, other.setter);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, type, documentation, getter, setter});
+        }
+
+        /**
+         * Compares this PropertyInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(PropertyInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.type, other.type);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.documentation, other.documentation);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.getter, other.getter);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.setter, other.setter);
             if (result != 0) {
                 return result;
             }
@@ -1247,6 +2873,530 @@ public class KRPC extends krpc.client.RemoteService {
                 return result;
             }
             result = krpc.client.RemoteStruct.compareFields(this.statistics, other.statistics);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A service, with its procedures, properties, classes, enumerations, structures and
+     * exceptions.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class ServiceInfo implements krpc.client.RemoteStruct, java.lang.Comparable<ServiceInfo> {
+        private final java.lang.String name;
+        private final int id;
+        private final java.util.List<krpc.client.services.KRPC.ProcedureInfo> procedures;
+        private final java.util.List<krpc.client.services.KRPC.PropertyInfo> properties;
+        private final java.util.List<krpc.client.services.KRPC.ClassInfo> classes;
+        private final java.util.List<krpc.client.services.KRPC.EnumerationInfo> enumerations;
+        private final java.util.List<krpc.client.services.KRPC.StructInfo> structs;
+        private final java.util.List<krpc.client.services.KRPC.ExceptionInfo> exceptions;
+        private final java.lang.String documentation;
+        private final boolean deprecated;
+        private final java.lang.String deprecatedReason;
+
+        public ServiceInfo(java.lang.String name, int id, java.util.List<krpc.client.services.KRPC.ProcedureInfo> procedures, java.util.List<krpc.client.services.KRPC.PropertyInfo> properties, java.util.List<krpc.client.services.KRPC.ClassInfo> classes, java.util.List<krpc.client.services.KRPC.EnumerationInfo> enumerations, java.util.List<krpc.client.services.KRPC.StructInfo> structs, java.util.List<krpc.client.services.KRPC.ExceptionInfo> exceptions, java.lang.String documentation, boolean deprecated, java.lang.String deprecatedReason) {
+            this.name = name;
+            this.id = id;
+            this.procedures = procedures;
+            this.properties = properties;
+            this.classes = classes;
+            this.enumerations = enumerations;
+            this.structs = structs;
+            this.exceptions = exceptions;
+            this.documentation = documentation;
+            this.deprecated = deprecated;
+            this.deprecatedReason = deprecatedReason;
+        }
+
+        /**
+         * The name of the service.
+         */
+        public java.lang.String getName() {
+            return name;
+        }
+
+        /**
+         * The id of the service.
+         */
+        public int getId() {
+            return id;
+        }
+
+        /**
+         * The procedures of the service, internal ones included.
+         */
+        public java.util.List<krpc.client.services.KRPC.ProcedureInfo> getProcedures() {
+            return procedures;
+        }
+
+        /**
+         * The properties of the service.
+         */
+        public java.util.List<krpc.client.services.KRPC.PropertyInfo> getProperties() {
+            return properties;
+        }
+
+        /**
+         * The classes.
+         */
+        public java.util.List<krpc.client.services.KRPC.ClassInfo> getClasses() {
+            return classes;
+        }
+
+        /**
+         * The enumerations.
+         */
+        public java.util.List<krpc.client.services.KRPC.EnumerationInfo> getEnumerations() {
+            return enumerations;
+        }
+
+        /**
+         * The structures.
+         */
+        public java.util.List<krpc.client.services.KRPC.StructInfo> getStructs() {
+            return structs;
+        }
+
+        /**
+         * The exceptions.
+         */
+        public java.util.List<krpc.client.services.KRPC.ExceptionInfo> getExceptions() {
+            return exceptions;
+        }
+
+        /**
+         * The documentation, as XML.
+         */
+        public java.lang.String getDocumentation() {
+            return documentation;
+        }
+
+        /**
+         * Whether the service is deprecated.
+         */
+        public boolean getDeprecated() {
+            return deprecated;
+        }
+
+        /**
+         * The reason the service is deprecated, or an empty string.
+         */
+        public java.lang.String getDeprecatedReason() {
+            return deprecatedReason;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.UINT32),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ProcedureInfo")),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "PropertyInfo")),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ClassInfo")),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "EnumerationInfo")),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "StructInfo")),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ExceptionInfo")),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING)
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a ServiceInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static ServiceInfo fromFieldValues(java.lang.Object[] values) {
+            return new ServiceInfo(
+                (java.lang.String) values[0],
+                (int) values[1],
+                (java.util.List<krpc.client.services.KRPC.ProcedureInfo>) values[2],
+                (java.util.List<krpc.client.services.KRPC.PropertyInfo>) values[3],
+                (java.util.List<krpc.client.services.KRPC.ClassInfo>) values[4],
+                (java.util.List<krpc.client.services.KRPC.EnumerationInfo>) values[5],
+                (java.util.List<krpc.client.services.KRPC.StructInfo>) values[6],
+                (java.util.List<krpc.client.services.KRPC.ExceptionInfo>) values[7],
+                (java.lang.String) values[8],
+                (boolean) values[9],
+                (java.lang.String) values[10]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                id,
+                procedures,
+                properties,
+                classes,
+                enumerations,
+                structs,
+                exceptions,
+                documentation,
+                deprecated,
+                deprecatedReason
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof ServiceInfo)) {
+                return false;
+            }
+            ServiceInfo other = (ServiceInfo) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.procedures, other.procedures)                && java.util.Objects.deepEquals(this.properties, other.properties)                && java.util.Objects.deepEquals(this.classes, other.classes)                && java.util.Objects.deepEquals(this.enumerations, other.enumerations)                && java.util.Objects.deepEquals(this.structs, other.structs)                && java.util.Objects.deepEquals(this.exceptions, other.exceptions)                && java.util.Objects.deepEquals(this.documentation, other.documentation)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, id, procedures, properties, classes, enumerations, structs, exceptions, documentation, deprecated, deprecatedReason});
+        }
+
+        /**
+         * Compares this ServiceInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(ServiceInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.id, other.id);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.procedures, other.procedures);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.properties, other.properties);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.classes, other.classes);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.enumerations, other.enumerations);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.structs, other.structs);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.exceptions, other.exceptions);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.documentation, other.documentation);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecated, other.deprecated);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecatedReason, other.deprecatedReason);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A field of a structure.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class StructFieldInfo implements krpc.client.RemoteStruct, java.lang.Comparable<StructFieldInfo> {
+        private final java.lang.String name;
+        private final krpc.client.services.KRPC.TypeInfo type;
+        private final java.lang.String documentation;
+        private final boolean deprecated;
+        private final java.lang.String deprecatedReason;
+
+        public StructFieldInfo(java.lang.String name, krpc.client.services.KRPC.TypeInfo type, java.lang.String documentation, boolean deprecated, java.lang.String deprecatedReason) {
+            this.name = name;
+            this.type = type;
+            this.documentation = documentation;
+            this.deprecated = deprecated;
+            this.deprecatedReason = deprecatedReason;
+        }
+
+        /**
+         * The name of the field.
+         */
+        public java.lang.String getName() {
+            return name;
+        }
+
+        /**
+         * The type of the field.
+         */
+        public krpc.client.services.KRPC.TypeInfo getType() {
+            return type;
+        }
+
+        /**
+         * The documentation, as XML.
+         */
+        public java.lang.String getDocumentation() {
+            return documentation;
+        }
+
+        /**
+         * Whether the field is deprecated.
+         */
+        public boolean getDeprecated() {
+            return deprecated;
+        }
+
+        /**
+         * The reason the field is deprecated, or an empty string.
+         */
+        public java.lang.String getDeprecatedReason() {
+            return deprecatedReason;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createStruct("KRPC", "TypeInfo"),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING)
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a StructFieldInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static StructFieldInfo fromFieldValues(java.lang.Object[] values) {
+            return new StructFieldInfo(
+                (java.lang.String) values[0],
+                (krpc.client.services.KRPC.TypeInfo) values[1],
+                (java.lang.String) values[2],
+                (boolean) values[3],
+                (java.lang.String) values[4]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                type,
+                documentation,
+                deprecated,
+                deprecatedReason
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof StructFieldInfo)) {
+                return false;
+            }
+            StructFieldInfo other = (StructFieldInfo) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.type, other.type)                && java.util.Objects.deepEquals(this.documentation, other.documentation)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, type, documentation, deprecated, deprecatedReason});
+        }
+
+        /**
+         * Compares this StructFieldInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(StructFieldInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.type, other.type);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.documentation, other.documentation);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecated, other.deprecated);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecatedReason, other.deprecatedReason);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A structure of a service.
+     *
+     * See {@link KRPC#getServices()}.
+     */
+    public static class StructInfo implements krpc.client.RemoteStruct, java.lang.Comparable<StructInfo> {
+        private final java.lang.String name;
+        private final int id;
+        private final java.util.List<krpc.client.services.KRPC.StructFieldInfo> fields;
+        private final java.lang.String documentation;
+        private final boolean deprecated;
+        private final java.lang.String deprecatedReason;
+
+        public StructInfo(java.lang.String name, int id, java.util.List<krpc.client.services.KRPC.StructFieldInfo> fields, java.lang.String documentation, boolean deprecated, java.lang.String deprecatedReason) {
+            this.name = name;
+            this.id = id;
+            this.fields = fields;
+            this.documentation = documentation;
+            this.deprecated = deprecated;
+            this.deprecatedReason = deprecatedReason;
+        }
+
+        /**
+         * The name of the structure.
+         */
+        public java.lang.String getName() {
+            return name;
+        }
+
+        /**
+         * The id of the structure in its service.
+         */
+        public int getId() {
+            return id;
+        }
+
+        /**
+         * The fields, in the order they are declared and sent in.
+         */
+        public java.util.List<krpc.client.services.KRPC.StructFieldInfo> getFields() {
+            return fields;
+        }
+
+        /**
+         * The documentation, as XML.
+         */
+        public java.lang.String getDocumentation() {
+            return documentation;
+        }
+
+        /**
+         * Whether the structure is deprecated.
+         */
+        public boolean getDeprecated() {
+            return deprecated;
+        }
+
+        /**
+         * The reason the structure is deprecated, or an empty string.
+         */
+        public java.lang.String getDeprecatedReason() {
+            return deprecatedReason;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.UINT32),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "StructFieldInfo")),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING)
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a StructInfo from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static StructInfo fromFieldValues(java.lang.Object[] values) {
+            return new StructInfo(
+                (java.lang.String) values[0],
+                (int) values[1],
+                (java.util.List<krpc.client.services.KRPC.StructFieldInfo>) values[2],
+                (java.lang.String) values[3],
+                (boolean) values[4],
+                (java.lang.String) values[5]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                id,
+                fields,
+                documentation,
+                deprecated,
+                deprecatedReason
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof StructInfo)) {
+                return false;
+            }
+            StructInfo other = (StructInfo) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.fields, other.fields)                && java.util.Objects.deepEquals(this.documentation, other.documentation)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, id, fields, documentation, deprecated, deprecatedReason});
+        }
+
+        /**
+         * Compares this StructInfo with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(StructInfo other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.id, other.id);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.fields, other.fields);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.documentation, other.documentation);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecated, other.deprecated);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.deprecatedReason, other.deprecatedReason);
             if (result != 0) {
                 return result;
             }
@@ -6165,8 +8315,6 @@ public class KRPC extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("GetClientID", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("GetClientName", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("GetClientName", new krpc.schema.KRPC.Type[] {  });
-            RETURN_TYPES.put("GetServices", krpc.client.Types.createMessage(krpc.schema.KRPC.Type.TypeCode.SERVICES));
-            PARAMETER_TYPES.put("GetServices", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("GetStatus", krpc.client.Types.createStruct("KRPC", "ServerStatus"));
             PARAMETER_TYPES.put("GetStatus", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("HoldTick", null);
@@ -6187,6 +8335,8 @@ public class KRPC extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("get_Paused", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("set_Paused", null);
             PARAMETER_TYPES.put("set_Paused", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL) });
+            RETURN_TYPES.put("get_Services", krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ServiceInfo")));
+            PARAMETER_TYPES.put("get_Services", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("Expression_get_HasReturnType", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL));
             PARAMETER_TYPES.put("Expression_get_HasReturnType", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression") });
             RETURN_TYPES.put("Expression_get_ParameterTypes", krpc.client.Types.createList(krpc.client.Types.createClass("KRPC", "Type")));

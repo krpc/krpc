@@ -56,13 +56,6 @@
 
    
 
-   .. method:: krpc.schema.KRPC.Services getServices()
-
-      The services the server provides, with their procedures, classes, enumerations,
-      structures and exceptions.
-
-   
-
    .. method:: ServerStatus getStatus()
 
       Returns the status of the server, with its version, settings and performance statistics.
@@ -126,6 +119,14 @@
 
       Let the game move on from the tick that :meth:`KRPC.holdTick()` held it on. Does
       nothing when no tick is held, which is the case once a hold has timed out.
+
+   
+
+   .. method:: java.util.List<ServiceInfo> getServices()
+
+
+      The services the server provides, with their procedures, properties, classes,
+      enumerations, structures and exceptions, sorted by name.
 
    
 
@@ -1921,6 +1922,11 @@
       An enumeration defined by a service.
 
 
+   .. field:: public TypeCode EVENT
+
+      An event.
+
+
    .. field:: public TypeCode FLOAT
 
       A single precision floating point number.
@@ -1929,6 +1935,11 @@
    .. field:: public TypeCode LIST
 
       A list, with the type of its values in :meth:`Type.getTypes()`.
+
+
+   .. field:: public TypeCode PROCEDURE_CALL
+
+      A call of a procedure.
 
 
    .. field:: public TypeCode SINT32
@@ -1941,9 +1952,19 @@
       A signed 64-bit integer.
 
 
+   .. field:: public TypeCode SERVICES
+
+      The definitions of the services, for client libraries.
+
+
    .. field:: public TypeCode SET
 
       A set, with the type of its values in :meth:`Type.getTypes()`.
+
+
+   .. field:: public TypeCode STREAM
+
+      A stream.
 
 
    .. field:: public TypeCode STRING
@@ -1972,6 +1993,98 @@
 
 
 
+.. type:: public class AccessorInfo
+
+   The getter or setter of a property.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public AccessorInfo(String procedure, int id, java.util.List<GameScene> gameScenes, boolean deprecated, String deprecatedReason, boolean multiTick, java.util.List<ModRequirementInfo> requiredMods)
+
+      Construct a AccessorInfo from the values of its fields.
+
+
+   .. method:: String getProcedure()
+
+      The name of the procedure, which a call gives, such as ``Vessel_get_Name``.
+
+   .. method:: int getId()
+
+      The id of the procedure in its service.
+
+   .. method:: java.util.List<GameScene> getGameScenes()
+
+      The game scenes the accessor is available in, or an empty list for every scene.
+
+   .. method:: boolean getDeprecated()
+
+      Whether the accessor is deprecated.
+
+   .. method:: String getDeprecatedReason()
+
+      The reason the accessor is deprecated, or an empty string.
+
+   .. method:: boolean getMultiTick()
+
+      Whether a call of the accessor can run over several game ticks.
+
+   .. method:: java.util.List<ModRequirementInfo> getRequiredMods()
+
+      The mods the accessor requires.
+
+
+.. type:: public class ClassInfo
+
+   A class of a service.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public ClassInfo(String name, int id, TypeInfo base, java.util.List<ProcedureInfo> methods, java.util.List<ProcedureInfo> staticMethods, java.util.List<PropertyInfo> properties, String documentation, boolean deprecated, String deprecatedReason)
+
+      Construct a ClassInfo from the values of its fields.
+
+
+   .. method:: String getName()
+
+      The name of the class.
+
+   .. method:: int getId()
+
+      The id of the class in its service.
+
+   .. method:: TypeInfo getBase()
+
+      The base class, or ``null`` for a class with no base.
+
+   .. method:: java.util.List<ProcedureInfo> getMethods()
+
+      The methods, inherited ones included.
+
+   .. method:: java.util.List<ProcedureInfo> getStaticMethods()
+
+      The static methods.
+
+   .. method:: java.util.List<PropertyInfo> getProperties()
+
+      The properties, inherited ones included.
+
+   .. method:: String getDocumentation()
+
+      The documentation, as XML.
+
+   .. method:: boolean getDeprecated()
+
+      Whether the class is deprecated.
+
+   .. method:: String getDeprecatedReason()
+
+      The reason the class is deprecated, or an empty string.
+
+
 .. type:: public class ClientInfo
 
    A client connected to the server.
@@ -1996,6 +2109,268 @@
    .. method:: String getAddress()
 
       The address of the client.
+
+
+.. type:: public class EnumerationInfo
+
+   An enumeration of a service.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public EnumerationInfo(String name, int id, java.util.List<EnumerationValueInfo> values, boolean flags, String documentation, boolean deprecated, String deprecatedReason)
+
+      Construct a EnumerationInfo from the values of its fields.
+
+
+   .. method:: String getName()
+
+      The name of the enumeration.
+
+   .. method:: int getId()
+
+      The id of the enumeration in its service.
+
+   .. method:: java.util.List<EnumerationValueInfo> getValues()
+
+      The values, in the order they are declared.
+
+   .. method:: boolean getFlags()
+
+      Whether the values are flags, which combine.
+
+   .. method:: String getDocumentation()
+
+      The documentation, as XML.
+
+   .. method:: boolean getDeprecated()
+
+      Whether the enumeration is deprecated.
+
+   .. method:: String getDeprecatedReason()
+
+      The reason the enumeration is deprecated, or an empty string.
+
+
+.. type:: public class EnumerationValueInfo
+
+   A value of an enumeration.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public EnumerationValueInfo(String name, int value, String documentation, boolean deprecated, String deprecatedReason)
+
+      Construct a EnumerationValueInfo from the values of its fields.
+
+
+   .. method:: String getName()
+
+      The name of the value.
+
+   .. method:: int getValue()
+
+      The number of the value.
+
+   .. method:: String getDocumentation()
+
+      The documentation, as XML.
+
+   .. method:: boolean getDeprecated()
+
+      Whether the value is deprecated.
+
+   .. method:: String getDeprecatedReason()
+
+      The reason the value is deprecated, or an empty string.
+
+
+.. type:: public class ExceptionInfo
+
+   An exception of a service.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public ExceptionInfo(String name, int id, String mappedType, String documentation, boolean deprecated, String deprecatedReason)
+
+      Construct a ExceptionInfo from the values of its fields.
+
+
+   .. method:: String getName()
+
+      The name of the exception.
+
+   .. method:: int getId()
+
+      The id of the exception in its service.
+
+   .. method:: String getMappedType()
+
+      The name of the .NET exception the server sends as this one, or an empty string.
+
+   .. method:: String getDocumentation()
+
+      The documentation, as XML.
+
+   .. method:: boolean getDeprecated()
+
+      Whether the exception is deprecated.
+
+   .. method:: String getDeprecatedReason()
+
+      The reason the exception is deprecated, or an empty string.
+
+
+.. type:: public class ModRequirementInfo
+
+   A requirement of a procedure, for one of the named mods to be installed.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public ModRequirementInfo(java.util.List<String> mods)
+
+      Construct a ModRequirementInfo from the values of its fields.
+
+
+   .. method:: java.util.List<String> getMods()
+
+      The names of the mods, one of which must be installed.
+
+
+.. type:: public class ParameterInfo
+
+   A parameter of a procedure.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public ParameterInfo(String name, TypeInfo type, boolean hasDefaultValue, byte[] defaultValue, boolean defaultValueIsNull)
+
+      Construct a ParameterInfo from the values of its fields.
+
+
+   .. method:: String getName()
+
+      The name of the parameter.
+
+   .. method:: TypeInfo getType()
+
+      The type of the parameter.
+
+   .. method:: boolean getHasDefaultValue()
+
+      Whether the parameter has a default value.
+
+   .. method:: byte[] getDefaultValue()
+
+      The default value, encoded as an argument of the parameter's type.
+
+   .. method:: boolean getDefaultValueIsNull()
+
+      Whether the default value is null.
+
+
+.. type:: public class ProcedureInfo
+
+   A procedure of a service, or a method or static method of a class.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public ProcedureInfo(String name, String procedure, int id, java.util.List<ParameterInfo> parameters, TypeInfo returnType, java.util.List<GameScene> gameScenes, String documentation, boolean deprecated, String deprecatedReason, boolean internal, boolean multiTick, java.util.List<ModRequirementInfo> requiredMods)
+
+      Construct a ProcedureInfo from the values of its fields.
+
+
+   .. method:: String getName()
+
+      The name of the member.
+
+   .. method:: String getProcedure()
+
+      The name of the procedure, which a call gives, such as ``Vessel_GetPosition``.
+
+   .. method:: int getId()
+
+      The id of the procedure in its service.
+
+   .. method:: java.util.List<ParameterInfo> getParameters()
+
+      The parameters, without the instance of a method.
+
+   .. method:: TypeInfo getReturnType()
+
+      The type of the return value, or ``null`` for none.
+
+   .. method:: java.util.List<GameScene> getGameScenes()
+
+      The game scenes the procedure is available in, or an empty list for every scene.
+
+   .. method:: String getDocumentation()
+
+      The documentation, as XML.
+
+   .. method:: boolean getDeprecated()
+
+      Whether the procedure is deprecated.
+
+   .. method:: String getDeprecatedReason()
+
+      The reason the procedure is deprecated, or an empty string.
+
+   .. method:: boolean getInternal()
+
+      Whether the procedure is for client libraries only.
+
+   .. method:: boolean getMultiTick()
+
+      Whether a call of the procedure can run over several game ticks.
+
+   .. method:: java.util.List<ModRequirementInfo> getRequiredMods()
+
+      The mods the procedure requires.
+
+
+.. type:: public class PropertyInfo
+
+   A property of a service or a class.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public PropertyInfo(String name, TypeInfo type, String documentation, AccessorInfo getter, AccessorInfo setter)
+
+      Construct a PropertyInfo from the values of its fields.
+
+
+   .. method:: String getName()
+
+      The name of the property.
+
+   .. method:: TypeInfo getType()
+
+      The type of the property.
+
+   .. method:: String getDocumentation()
+
+      The documentation, as XML.
+
+   .. method:: AccessorInfo getGetter()
+
+      The getter, or ``null`` for a property that cannot be read.
+
+   .. method:: AccessorInfo getSetter()
+
+      The setter, or ``null`` for a property that cannot be set.
 
 
 .. type:: public class ServerSettings
@@ -2150,6 +2525,179 @@
    .. method:: ServerStatistics getStatistics()
 
       The performance statistics of the server.
+
+
+.. type:: public class ServiceInfo
+
+   A service, with its procedures, properties, classes, enumerations, structures and
+   exceptions.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public ServiceInfo(String name, int id, java.util.List<ProcedureInfo> procedures, java.util.List<PropertyInfo> properties, java.util.List<ClassInfo> classes, java.util.List<EnumerationInfo> enumerations, java.util.List<StructInfo> structs, java.util.List<ExceptionInfo> exceptions, String documentation, boolean deprecated, String deprecatedReason)
+
+      Construct a ServiceInfo from the values of its fields.
+
+
+   .. method:: String getName()
+
+      The name of the service.
+
+   .. method:: int getId()
+
+      The id of the service.
+
+   .. method:: java.util.List<ProcedureInfo> getProcedures()
+
+      The procedures of the service, internal ones included.
+
+   .. method:: java.util.List<PropertyInfo> getProperties()
+
+      The properties of the service.
+
+   .. method:: java.util.List<ClassInfo> getClasses()
+
+      The classes.
+
+   .. method:: java.util.List<EnumerationInfo> getEnumerations()
+
+      The enumerations.
+
+   .. method:: java.util.List<StructInfo> getStructs()
+
+      The structures.
+
+   .. method:: java.util.List<ExceptionInfo> getExceptions()
+
+      The exceptions.
+
+   .. method:: String getDocumentation()
+
+      The documentation, as XML.
+
+   .. method:: boolean getDeprecated()
+
+      Whether the service is deprecated.
+
+   .. method:: String getDeprecatedReason()
+
+      The reason the service is deprecated, or an empty string.
+
+
+.. type:: public class StructFieldInfo
+
+   A field of a structure.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public StructFieldInfo(String name, TypeInfo type, String documentation, boolean deprecated, String deprecatedReason)
+
+      Construct a StructFieldInfo from the values of its fields.
+
+
+   .. method:: String getName()
+
+      The name of the field.
+
+   .. method:: TypeInfo getType()
+
+      The type of the field.
+
+   .. method:: String getDocumentation()
+
+      The documentation, as XML.
+
+   .. method:: boolean getDeprecated()
+
+      Whether the field is deprecated.
+
+   .. method:: String getDeprecatedReason()
+
+      The reason the field is deprecated, or an empty string.
+
+
+.. type:: public class StructInfo
+
+   A structure of a service.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public StructInfo(String name, int id, java.util.List<StructFieldInfo> fields, String documentation, boolean deprecated, String deprecatedReason)
+
+      Construct a StructInfo from the values of its fields.
+
+
+   .. method:: String getName()
+
+      The name of the structure.
+
+   .. method:: int getId()
+
+      The id of the structure in its service.
+
+   .. method:: java.util.List<StructFieldInfo> getFields()
+
+      The fields, in the order they are declared and sent in.
+
+   .. method:: String getDocumentation()
+
+      The documentation, as XML.
+
+   .. method:: boolean getDeprecated()
+
+      Whether the structure is deprecated.
+
+   .. method:: String getDeprecatedReason()
+
+      The reason the structure is deprecated, or an empty string.
+
+
+.. type:: public class TypeInfo
+
+   A type in a service definition.
+
+   .. note::
+
+      See :meth:`KRPC.getServices()`.
+
+   .. constructor:: public TypeInfo(TypeCode kind, String service, String name, int serviceId, int id, boolean nullable, java.util.List<TypeInfo> types)
+
+      Construct a TypeInfo from the values of its fields.
+
+
+   .. method:: TypeCode getKind()
+
+      The kind of the type.
+
+   .. method:: String getService()
+
+      The service of a class, enumeration or structure, or an empty string.
+
+   .. method:: String getName()
+
+      The name of a class, enumeration or structure, or an empty string.
+
+   .. method:: int getServiceId()
+
+      The id of the service of a class, enumeration or structure, or 0.
+
+   .. method:: int getId()
+
+      The id of a class, enumeration or structure in its service, or 0.
+
+   .. method:: boolean getNullable()
+
+      Whether a value of the type may be null.
+
+   .. method:: java.util.List<TypeInfo> getTypes()
+
+      The value types of a tuple, list, set or dictionary.
 
 
 .. type:: public class ArgumentException

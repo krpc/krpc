@@ -255,6 +255,17 @@ Service documentation string.
 
 
 
+.. attribute:: deprecated_setter_property
+
+   A property whose setter alone is deprecated.
+
+   :Attribute: Can be read or written
+   :rtype: int
+   
+
+
+
+
 .. staticmethod:: deprecated_struct_procedure()
 
    .. warning:: Deprecated. Use :class:`TestStruct` instead.

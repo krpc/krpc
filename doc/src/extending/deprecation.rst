@@ -11,9 +11,9 @@ enumeration values, structures, structure fields and exceptions. For example:
    :end-before: [/docs]
    :dedent:
 
-The deprecation, along with the message from the attribute, is included in the service definition
-and sent to clients over the wire, as the ``deprecated`` and ``deprecated_reason`` fields returned
-by ``KRPC.GetServices``. Any ``<see cref='...'/>`` references in the message are resolved to the
+The deprecation, along with the message from the attribute, is included in the service
+definitions. A program reads it as the ``Deprecated`` and ``DeprecatedReason`` fields of the
+structures ``KRPC.Services`` returns. Any ``<see cref='...'/>`` references in the message are resolved to the
 name of the referenced member; unqualified names are resolved against the declaring type.
 
 Clients then expose the deprecation using each language's own mechanism: the Python client emits a

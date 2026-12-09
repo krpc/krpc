@@ -76,17 +76,6 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
 
-.. staticmethod:: get_services()
-
-   The services the server provides, with their procedures, classes, enumerations,
-   structures and exceptions.
-
-   :rtype: :class:`krpc.schema.KRPC.Services`
-   
-
-
-
-
 .. staticmethod:: get_status()
 
    Returns the status of the server, with its version, settings and performance statistics.
@@ -164,6 +153,18 @@ Main kRPC service, used by clients to interact with basic server functionality.
    Let the game move on from the tick that :meth:`hold_tick` held it on. Does
    nothing when no tick is held, which is the case once a hold has timed out.
 
+   
+
+
+
+
+.. attribute:: services
+
+   The services the server provides, with their procedures, properties, classes,
+   enumerations, structures and exceptions, sorted by name.
+
+   :Attribute: Read-only, cannot be set
+   :rtype: list(:class:`ServiceInfo`)
    
 
 
@@ -2122,6 +2123,11 @@ Main kRPC service, used by clients to interact with basic server functionality.
       An enumeration defined by a service.
 
 
+   .. data:: event
+
+      An event.
+
+
    .. data:: float
 
       A single precision floating point number.
@@ -2130,6 +2136,11 @@ Main kRPC service, used by clients to interact with basic server functionality.
    .. data:: list
 
       A list, with the type of its values in :attr:`Type.types`.
+
+
+   .. data:: procedure_call
+
+      A call of a procedure.
 
 
    .. data:: sint32
@@ -2142,9 +2153,19 @@ Main kRPC service, used by clients to interact with basic server functionality.
       A signed 64-bit integer.
 
 
+   .. data:: services
+
+      The definitions of the services, for client libraries.
+
+
    .. data:: set
 
       A set, with the type of its values in :attr:`Type.types`.
+
+
+   .. data:: stream
+
+      A stream.
 
 
    .. data:: string
@@ -2173,6 +2194,118 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
 
+.. class:: AccessorInfo(procedure, id, game_scenes, deprecated, deprecated_reason, multi_tick, required_mods)
+
+   The getter or setter of a property.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: procedure
+
+      The name of the procedure, which a call gives, such as ``Vessel_get_Name``.
+
+      :rtype: str
+
+   .. attribute:: id
+
+      The id of the procedure in its service.
+
+      :rtype: int
+
+   .. attribute:: game_scenes
+
+      The game scenes the accessor is available in, or an empty list for every scene.
+
+      :rtype: list(:class:`GameScene`)
+
+   .. attribute:: deprecated
+
+      Whether the accessor is deprecated.
+
+      :rtype: bool
+
+   .. attribute:: deprecated_reason
+
+      The reason the accessor is deprecated, or an empty string.
+
+      :rtype: str
+
+   .. attribute:: multi_tick
+
+      Whether a call of the accessor can run over several game ticks.
+
+      :rtype: bool
+
+   .. attribute:: required_mods
+
+      The mods the accessor requires.
+
+      :rtype: list(:class:`ModRequirementInfo`)
+
+
+.. class:: ClassInfo(name, id, base, methods, static_methods, properties, documentation, deprecated, deprecated_reason)
+
+   A class of a service.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: name
+
+      The name of the class.
+
+      :rtype: str
+
+   .. attribute:: id
+
+      The id of the class in its service.
+
+      :rtype: int
+
+   .. attribute:: base
+
+      The base class, or ``None`` for a class with no base.
+
+      :rtype: :class:`TypeInfo` or None
+
+   .. attribute:: methods
+
+      The methods, inherited ones included.
+
+      :rtype: list(:class:`ProcedureInfo`)
+
+   .. attribute:: static_methods
+
+      The static methods.
+
+      :rtype: list(:class:`ProcedureInfo`)
+
+   .. attribute:: properties
+
+      The properties, inherited ones included.
+
+      :rtype: list(:class:`PropertyInfo`)
+
+   .. attribute:: documentation
+
+      The documentation, as XML.
+
+      :rtype: str
+
+   .. attribute:: deprecated
+
+      Whether the class is deprecated.
+
+      :rtype: bool
+
+   .. attribute:: deprecated_reason
+
+      The reason the class is deprecated, or an empty string.
+
+      :rtype: str
+
+
 .. class:: ClientInfo(id, name, address)
 
    A client connected to the server.
@@ -2197,6 +2330,308 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The address of the client.
 
       :rtype: str
+
+
+.. class:: EnumerationInfo(name, id, values, flags, documentation, deprecated, deprecated_reason)
+
+   An enumeration of a service.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: name
+
+      The name of the enumeration.
+
+      :rtype: str
+
+   .. attribute:: id
+
+      The id of the enumeration in its service.
+
+      :rtype: int
+
+   .. attribute:: values
+
+      The values, in the order they are declared.
+
+      :rtype: list(:class:`EnumerationValueInfo`)
+
+   .. attribute:: flags
+
+      Whether the values are flags, which combine.
+
+      :rtype: bool
+
+   .. attribute:: documentation
+
+      The documentation, as XML.
+
+      :rtype: str
+
+   .. attribute:: deprecated
+
+      Whether the enumeration is deprecated.
+
+      :rtype: bool
+
+   .. attribute:: deprecated_reason
+
+      The reason the enumeration is deprecated, or an empty string.
+
+      :rtype: str
+
+
+.. class:: EnumerationValueInfo(name, value, documentation, deprecated, deprecated_reason)
+
+   A value of an enumeration.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: name
+
+      The name of the value.
+
+      :rtype: str
+
+   .. attribute:: value
+
+      The number of the value.
+
+      :rtype: int
+
+   .. attribute:: documentation
+
+      The documentation, as XML.
+
+      :rtype: str
+
+   .. attribute:: deprecated
+
+      Whether the value is deprecated.
+
+      :rtype: bool
+
+   .. attribute:: deprecated_reason
+
+      The reason the value is deprecated, or an empty string.
+
+      :rtype: str
+
+
+.. class:: ExceptionInfo(name, id, mapped_type, documentation, deprecated, deprecated_reason)
+
+   An exception of a service.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: name
+
+      The name of the exception.
+
+      :rtype: str
+
+   .. attribute:: id
+
+      The id of the exception in its service.
+
+      :rtype: int
+
+   .. attribute:: mapped_type
+
+      The name of the .NET exception the server sends as this one, or an empty string.
+
+      :rtype: str
+
+   .. attribute:: documentation
+
+      The documentation, as XML.
+
+      :rtype: str
+
+   .. attribute:: deprecated
+
+      Whether the exception is deprecated.
+
+      :rtype: bool
+
+   .. attribute:: deprecated_reason
+
+      The reason the exception is deprecated, or an empty string.
+
+      :rtype: str
+
+
+.. class:: ModRequirementInfo(mods)
+
+   A requirement of a procedure, for one of the named mods to be installed.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: mods
+
+      The names of the mods, one of which must be installed.
+
+      :rtype: list(str)
+
+
+.. class:: ParameterInfo(name, type, has_default_value, default_value, default_value_is_null)
+
+   A parameter of a procedure.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: name
+
+      The name of the parameter.
+
+      :rtype: str
+
+   .. attribute:: type
+
+      The type of the parameter.
+
+      :rtype: :class:`TypeInfo`
+
+   .. attribute:: has_default_value
+
+      Whether the parameter has a default value.
+
+      :rtype: bool
+
+   .. attribute:: default_value
+
+      The default value, encoded as an argument of the parameter's type.
+
+      :rtype: bytes
+
+   .. attribute:: default_value_is_null
+
+      Whether the default value is null.
+
+      :rtype: bool
+
+
+.. class:: ProcedureInfo(name, procedure, id, parameters, return_type, game_scenes, documentation, deprecated, deprecated_reason, internal, multi_tick, required_mods)
+
+   A procedure of a service, or a method or static method of a class.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: name
+
+      The name of the member.
+
+      :rtype: str
+
+   .. attribute:: procedure
+
+      The name of the procedure, which a call gives, such as ``Vessel_GetPosition``.
+
+      :rtype: str
+
+   .. attribute:: id
+
+      The id of the procedure in its service.
+
+      :rtype: int
+
+   .. attribute:: parameters
+
+      The parameters, without the instance of a method.
+
+      :rtype: list(:class:`ParameterInfo`)
+
+   .. attribute:: return_type
+
+      The type of the return value, or ``None`` for none.
+
+      :rtype: :class:`TypeInfo` or None
+
+   .. attribute:: game_scenes
+
+      The game scenes the procedure is available in, or an empty list for every scene.
+
+      :rtype: list(:class:`GameScene`)
+
+   .. attribute:: documentation
+
+      The documentation, as XML.
+
+      :rtype: str
+
+   .. attribute:: deprecated
+
+      Whether the procedure is deprecated.
+
+      :rtype: bool
+
+   .. attribute:: deprecated_reason
+
+      The reason the procedure is deprecated, or an empty string.
+
+      :rtype: str
+
+   .. attribute:: internal
+
+      Whether the procedure is for client libraries only.
+
+      :rtype: bool
+
+   .. attribute:: multi_tick
+
+      Whether a call of the procedure can run over several game ticks.
+
+      :rtype: bool
+
+   .. attribute:: required_mods
+
+      The mods the procedure requires.
+
+      :rtype: list(:class:`ModRequirementInfo`)
+
+
+.. class:: PropertyInfo(name, type, documentation, getter, setter)
+
+   A property of a service or a class.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: name
+
+      The name of the property.
+
+      :rtype: str
+
+   .. attribute:: type
+
+      The type of the property.
+
+      :rtype: :class:`TypeInfo`
+
+   .. attribute:: documentation
+
+      The documentation, as XML.
+
+      :rtype: str
+
+   .. attribute:: getter
+
+      The getter, or ``None`` for a property that cannot be read.
+
+      :rtype: :class:`AccessorInfo` or None
+
+   .. attribute:: setter
+
+      The setter, or ``None`` for a property that cannot be set.
+
+      :rtype: :class:`AccessorInfo` or None
 
 
 .. class:: ServerSettings(adaptive_rate_control, target_frame_rate, max_time_per_frame, max_call_wait, tick_hold_timeout)
@@ -2387,6 +2822,213 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The performance statistics of the server.
 
       :rtype: :class:`ServerStatistics`
+
+
+.. class:: ServiceInfo(name, id, procedures, properties, classes, enumerations, structs, exceptions, documentation, deprecated, deprecated_reason)
+
+   A service, with its procedures, properties, classes, enumerations, structures and
+   exceptions.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: name
+
+      The name of the service.
+
+      :rtype: str
+
+   .. attribute:: id
+
+      The id of the service.
+
+      :rtype: int
+
+   .. attribute:: procedures
+
+      The procedures of the service, internal ones included.
+
+      :rtype: list(:class:`ProcedureInfo`)
+
+   .. attribute:: properties
+
+      The properties of the service.
+
+      :rtype: list(:class:`PropertyInfo`)
+
+   .. attribute:: classes
+
+      The classes.
+
+      :rtype: list(:class:`ClassInfo`)
+
+   .. attribute:: enumerations
+
+      The enumerations.
+
+      :rtype: list(:class:`EnumerationInfo`)
+
+   .. attribute:: structs
+
+      The structures.
+
+      :rtype: list(:class:`StructInfo`)
+
+   .. attribute:: exceptions
+
+      The exceptions.
+
+      :rtype: list(:class:`ExceptionInfo`)
+
+   .. attribute:: documentation
+
+      The documentation, as XML.
+
+      :rtype: str
+
+   .. attribute:: deprecated
+
+      Whether the service is deprecated.
+
+      :rtype: bool
+
+   .. attribute:: deprecated_reason
+
+      The reason the service is deprecated, or an empty string.
+
+      :rtype: str
+
+
+.. class:: StructFieldInfo(name, type, documentation, deprecated, deprecated_reason)
+
+   A field of a structure.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: name
+
+      The name of the field.
+
+      :rtype: str
+
+   .. attribute:: type
+
+      The type of the field.
+
+      :rtype: :class:`TypeInfo`
+
+   .. attribute:: documentation
+
+      The documentation, as XML.
+
+      :rtype: str
+
+   .. attribute:: deprecated
+
+      Whether the field is deprecated.
+
+      :rtype: bool
+
+   .. attribute:: deprecated_reason
+
+      The reason the field is deprecated, or an empty string.
+
+      :rtype: str
+
+
+.. class:: StructInfo(name, id, fields, documentation, deprecated, deprecated_reason)
+
+   A structure of a service.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: name
+
+      The name of the structure.
+
+      :rtype: str
+
+   .. attribute:: id
+
+      The id of the structure in its service.
+
+      :rtype: int
+
+   .. attribute:: fields
+
+      The fields, in the order they are declared and sent in.
+
+      :rtype: list(:class:`StructFieldInfo`)
+
+   .. attribute:: documentation
+
+      The documentation, as XML.
+
+      :rtype: str
+
+   .. attribute:: deprecated
+
+      Whether the structure is deprecated.
+
+      :rtype: bool
+
+   .. attribute:: deprecated_reason
+
+      The reason the structure is deprecated, or an empty string.
+
+      :rtype: str
+
+
+.. class:: TypeInfo(kind, service, name, service_id, id, nullable, types)
+
+   A type in a service definition.
+
+   .. note::
+
+      See :attr:`services`.
+   .. attribute:: kind
+
+      The kind of the type.
+
+      :rtype: :class:`TypeCode`
+
+   .. attribute:: service
+
+      The service of a class, enumeration or structure, or an empty string.
+
+      :rtype: str
+
+   .. attribute:: name
+
+      The name of a class, enumeration or structure, or an empty string.
+
+      :rtype: str
+
+   .. attribute:: service_id
+
+      The id of the service of a class, enumeration or structure, or 0.
+
+      :rtype: int
+
+   .. attribute:: id
+
+      The id of a class, enumeration or structure in its service, or 0.
+
+      :rtype: int
+
+   .. attribute:: nullable
+
+      Whether a value of the type may be null.
+
+      :rtype: bool
+
+   .. attribute:: types
+
+      The value types of a tuple, list, set or dictionary.
+
+      :rtype: list(:class:`TypeInfo`)
 
 
 .. class:: ArgumentException

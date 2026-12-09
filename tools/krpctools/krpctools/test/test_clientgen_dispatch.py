@@ -194,16 +194,13 @@ class TestClientGenDispatch(unittest.TestCase):
         self.assertIn(
             "return Result.String (connection.KRPC ().GetClientName ());", content
         )
-        # A protobuf message is returned serialized
-        self.assertIn(
-            "return Result.Message (connection.KRPC ().GetServices ());", content
-        )
         self.assertIn(
             "return Result_KRPC_ServerStatus (connection.KRPC ().GetStatus ());",
             content,
         )
         # An internal procedure has no stub to call
         self.assertNotIn('"AddFunctionStream"', content)
+        self.assertNotIn('"GetServices"', content)
         content = generate("cnano", CnanoDispatchGenerator, "KRPC")
         self.assertIn("return KRPC_ServerStatus::result(result);", content)
         # A protobuf message is never an argument

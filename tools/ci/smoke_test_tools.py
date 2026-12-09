@@ -50,7 +50,7 @@ def test_testserver():
         with krpc.connect(name="smoke-test", address="127.0.0.1", port=port) as conn:
             print("connected, server version %s" % conn.krpc.get_status().version)
             # The documentation of every bundled service is shipped
-            for service in conn.krpc.get_services().services:
+            for service in conn.krpc.services:
                 if not service.documentation:
                     raise RuntimeError("no documentation for service %s" % service.name)
     finally:

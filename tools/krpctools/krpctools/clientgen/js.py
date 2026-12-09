@@ -94,8 +94,6 @@ class JsGenerator(Generator[JsLanguage]):
         self._client_imports = set()
         # The client's functions that declare the module's values
         self._value_imports = set()
-        # The client's namespace of protobuf messages, when the declarations use one
-        self._message_imports = set()
         # The other services whose types the declarations use
         self._service_imports = set()
         # The classes, enumerations, structures and exceptions of the service, which an
@@ -297,7 +295,7 @@ class JsGenerator(Generator[JsLanguage]):
         # The client's types, and the services it ships, come from its package. A service
         # given an include path comes from there.
         imports = []
-        from_package = set(self._client_imports) | self._message_imports
+        from_package = set(self._client_imports)
         for name in sorted(self._service_imports):
             if name in self._includes:
                 imports.append(
@@ -706,8 +704,10 @@ class JsGenerator(Generator[JsLanguage]):
                 return "%s | ((...args: never[]) => unknown)" % procedure
             return procedure
         if isinstance(typ, MessageType):
-            self._message_imports.add("schema")
-            return "schema.%s" % typ.message_type.__name__
+            raise RuntimeError(
+                "%s is a message type, which the client does not export"
+                % typ.message_type.__name__
+            )
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return self._type_ref(
                 typ.protobuf_type.service,

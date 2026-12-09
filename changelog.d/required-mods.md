@@ -1,6 +1,6 @@
 ## server
 
-- Report the mods a procedure requires as `required_mods`, in `KRPC.GetServices` and the
+- Report the mods a procedure requires, as `RequiredMods` in `KRPC.Services` and in the
   service definitions (#1474)
 
 ## tools/krpctools

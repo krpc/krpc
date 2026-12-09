@@ -91,9 +91,6 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
 
-
-
-
 .. http:post:: /krpc/get-status
 
    Returns the status of the server, with its version, settings and performance statistics.
@@ -182,6 +179,17 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
 
+
+
+
+
+.. http:get:: /krpc/services
+
+   The services the server provides, with their procedures, properties, classes,
+   enumerations, structures and exceptions, sorted by name.
+
+
+   :resjson list<KRPC.ServiceInfo> value:
 
 
 
@@ -278,12 +286,20 @@ Passed and returned as the name of one of its values:
    An enumeration defined by a service.
 
 
+``"event"``
+   An event.
+
+
 ``"float"``
    A single precision floating point number.
 
 
 ``"list"``
    A list, with the type of its values in ``Type.Types``.
+
+
+``"procedure_call"``
+   A call of a procedure.
 
 
 ``"sint32"``
@@ -294,8 +310,16 @@ Passed and returned as the name of one of its values:
    A signed 64-bit integer.
 
 
+``"services"``
+   The definitions of the services, for client libraries.
+
+
 ``"set"``
    A set, with the type of its values in ``Type.Types``.
+
+
+``"stream"``
+   A stream.
 
 
 ``"string"``
@@ -319,6 +343,100 @@ Passed and returned as the name of one of its values:
 
 
 
+.. _http-KRPC.AccessorInfo:
+
+.. rubric:: AccessorInfo
+
+The getter or setter of a property.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``procedure`` (``string``)
+   The name of the procedure, which a call gives, such as ``Vessel_get_Name``.
+
+
+``id`` (``uint32``)
+   The id of the procedure in its service.
+
+
+``game_scenes`` (``list<KRPC.GameScene>``)
+   The game scenes the accessor is available in, or an empty list for every scene.
+
+
+``deprecated`` (``bool``)
+   Whether the accessor is deprecated.
+
+
+``deprecated_reason`` (``string``)
+   The reason the accessor is deprecated, or an empty string.
+
+
+``multi_tick`` (``bool``)
+   Whether a call of the accessor can run over several game ticks.
+
+
+``required_mods`` (``list<KRPC.ModRequirementInfo>``)
+   The mods the accessor requires.
+
+
+
+.. _http-KRPC.ClassInfo:
+
+.. rubric:: ClassInfo
+
+A class of a service.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``name`` (``string``)
+   The name of the class.
+
+
+``id`` (``uint32``)
+   The id of the class in its service.
+
+
+``base`` (``KRPC.TypeInfo?``)
+   The base class, or ``null`` for a class with no base.
+
+
+``methods`` (``list<KRPC.ProcedureInfo>``)
+   The methods, inherited ones included.
+
+
+``static_methods`` (``list<KRPC.ProcedureInfo>``)
+   The static methods.
+
+
+``properties`` (``list<KRPC.PropertyInfo>``)
+   The properties, inherited ones included.
+
+
+``documentation`` (``string``)
+   The documentation, as XML.
+
+
+``deprecated`` (``bool``)
+   Whether the class is deprecated.
+
+
+``deprecated_reason`` (``string``)
+   The reason the class is deprecated, or an empty string.
+
+
+
 .. _http-KRPC.ClientInfo:
 
 .. rubric:: ClientInfo
@@ -333,16 +451,285 @@ A client connected to the server.
 Passed and returned as an object with these fields:
 
 
-``id`` (bytes)
+``id`` (``bytes``)
    The identifier of the client.
 
 
-``name`` (string)
+``name`` (``string``)
    The name of the client, or an empty string if it has no name.
 
 
-``address`` (string)
+``address`` (``string``)
    The address of the client.
+
+
+
+.. _http-KRPC.EnumerationInfo:
+
+.. rubric:: EnumerationInfo
+
+An enumeration of a service.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``name`` (``string``)
+   The name of the enumeration.
+
+
+``id`` (``uint32``)
+   The id of the enumeration in its service.
+
+
+``values`` (``list<KRPC.EnumerationValueInfo>``)
+   The values, in the order they are declared.
+
+
+``flags`` (``bool``)
+   Whether the values are flags, which combine.
+
+
+``documentation`` (``string``)
+   The documentation, as XML.
+
+
+``deprecated`` (``bool``)
+   Whether the enumeration is deprecated.
+
+
+``deprecated_reason`` (``string``)
+   The reason the enumeration is deprecated, or an empty string.
+
+
+
+.. _http-KRPC.EnumerationValueInfo:
+
+.. rubric:: EnumerationValueInfo
+
+A value of an enumeration.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``name`` (``string``)
+   The name of the value.
+
+
+``value`` (``int32``)
+   The number of the value.
+
+
+``documentation`` (``string``)
+   The documentation, as XML.
+
+
+``deprecated`` (``bool``)
+   Whether the value is deprecated.
+
+
+``deprecated_reason`` (``string``)
+   The reason the value is deprecated, or an empty string.
+
+
+
+.. _http-KRPC.ExceptionInfo:
+
+.. rubric:: ExceptionInfo
+
+An exception of a service.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``name`` (``string``)
+   The name of the exception.
+
+
+``id`` (``uint32``)
+   The id of the exception in its service.
+
+
+``mapped_type`` (``string``)
+   The name of the .NET exception the server sends as this one, or an empty string.
+
+
+``documentation`` (``string``)
+   The documentation, as XML.
+
+
+``deprecated`` (``bool``)
+   Whether the exception is deprecated.
+
+
+``deprecated_reason`` (``string``)
+   The reason the exception is deprecated, or an empty string.
+
+
+
+.. _http-KRPC.ModRequirementInfo:
+
+.. rubric:: ModRequirementInfo
+
+A requirement of a procedure, for one of the named mods to be installed.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``mods`` (``list<string>``)
+   The names of the mods, one of which must be installed.
+
+
+
+.. _http-KRPC.ParameterInfo:
+
+.. rubric:: ParameterInfo
+
+A parameter of a procedure.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``name`` (``string``)
+   The name of the parameter.
+
+
+``type`` (``KRPC.TypeInfo``)
+   The type of the parameter.
+
+
+``has_default_value`` (``bool``)
+   Whether the parameter has a default value.
+
+
+``default_value`` (``bytes``)
+   The default value, encoded as an argument of the parameter's type.
+
+
+``default_value_is_null`` (``bool``)
+   Whether the default value is null.
+
+
+
+.. _http-KRPC.ProcedureInfo:
+
+.. rubric:: ProcedureInfo
+
+A procedure of a service, or a method or static method of a class.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``name`` (``string``)
+   The name of the member.
+
+
+``procedure`` (``string``)
+   The name of the procedure, which a call gives, such as ``Vessel_GetPosition``.
+
+
+``id`` (``uint32``)
+   The id of the procedure in its service.
+
+
+``parameters`` (``list<KRPC.ParameterInfo>``)
+   The parameters, without the instance of a method.
+
+
+``return_type`` (``KRPC.TypeInfo?``)
+   The type of the return value, or ``null`` for none.
+
+
+``game_scenes`` (``list<KRPC.GameScene>``)
+   The game scenes the procedure is available in, or an empty list for every scene.
+
+
+``documentation`` (``string``)
+   The documentation, as XML.
+
+
+``deprecated`` (``bool``)
+   Whether the procedure is deprecated.
+
+
+``deprecated_reason`` (``string``)
+   The reason the procedure is deprecated, or an empty string.
+
+
+``internal`` (``bool``)
+   Whether the procedure is for client libraries only.
+
+
+``multi_tick`` (``bool``)
+   Whether a call of the procedure can run over several game ticks.
+
+
+``required_mods`` (``list<KRPC.ModRequirementInfo>``)
+   The mods the procedure requires.
+
+
+
+.. _http-KRPC.PropertyInfo:
+
+.. rubric:: PropertyInfo
+
+A property of a service or a class.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``name`` (``string``)
+   The name of the property.
+
+
+``type`` (``KRPC.TypeInfo``)
+   The type of the property.
+
+
+``documentation`` (``string``)
+   The documentation, as XML.
+
+
+``getter`` (``KRPC.AccessorInfo?``)
+   The getter, or ``null`` for a property that cannot be read.
+
+
+``setter`` (``KRPC.AccessorInfo?``)
+   The setter, or ``null`` for a property that cannot be set.
 
 
 
@@ -360,24 +747,24 @@ The settings that control how the server executes calls.
 Passed and returned as an object with these fields:
 
 
-``adaptive_rate_control`` (bool)
+``adaptive_rate_control`` (``bool``)
    Whether the server adapts its time per frame to hold the frame rate at
    ``target_frame_rate``.
 
 
-``target_frame_rate`` (uint32)
+``target_frame_rate`` (``uint32``)
    The lowest frame rate the server's work pushes the game to, in frames per second.
 
 
-``max_time_per_frame`` (uint32)
+``max_time_per_frame`` (``uint32``)
    The server's budget per frame, or its ceiling with adaptive rate control, in microseconds.
 
 
-``max_call_wait`` (uint32)
+``max_call_wait`` (``uint32``)
    The longest the server waits for a client's next call, in microseconds.
 
 
-``tick_hold_timeout`` (uint32)
+``tick_hold_timeout`` (``uint32``)
    The longest time a client may hold the game on one physics tick, in microseconds.
 
 
@@ -396,78 +783,78 @@ The performance statistics of the server.
 Passed and returned as an object with these fields:
 
 
-``bytes_read`` (uint64)
+``bytes_read`` (``uint64``)
    The number of bytes received from clients.
 
 
-``bytes_written`` (uint64)
+``bytes_written`` (``uint64``)
    The number of bytes sent to clients.
 
 
-``bytes_read_rate`` (float)
+``bytes_read_rate`` (``float``)
    The rate bytes are received from clients, in bytes per second.
 
 
-``bytes_written_rate`` (float)
+``bytes_written_rate`` (``float``)
    The rate bytes are sent to clients, in bytes per second.
 
 
-``rpcs_executed`` (uint64)
+``rpcs_executed`` (``uint64``)
    The number of calls executed.
 
 
-``rpc_rate`` (float)
+``rpc_rate`` (``float``)
    The number of calls executed per second.
 
 
-``frame_rate`` (float)
+``frame_rate`` (``float``)
    The game's frame rate, in frames per second.
 
 
-``time_per_frame`` (float)
+``time_per_frame`` (``float``)
    The server's time per frame, in seconds: executing calls, waiting for them and
    updating streams.
 
 
-``exec_time_per_frame`` (float)
+``exec_time_per_frame`` (``float``)
    The time spent executing calls per frame, in seconds.
 
 
-``wait_time_per_frame`` (float)
+``wait_time_per_frame`` (``float``)
    The time spent waiting for calls per frame, in seconds.
 
 
-``stream_time_per_frame`` (float)
+``stream_time_per_frame`` (``float``)
    The time spent updating streams per frame, in seconds.
 
 
-``budget_per_frame`` (float)
+``budget_per_frame`` (``float``)
    The time the server may spend per frame, in seconds.
 
 
-``median_turnaround`` (float)
+``median_turnaround`` (``float``)
    The median time between a response and the client's next call, over the
    clients' recent calls, in seconds.
 
 
-``deferred_calls`` (uint32)
+``deferred_calls`` (``uint32``)
    The number of calls left for the next update, because the update ran out of time
    or the call takes several ticks.
 
 
-``streams`` (uint32)
+``streams`` (``uint32``)
    The number of open streams, events included.
 
 
-``stream_evaluations`` (uint64)
+``stream_evaluations`` (``uint64``)
    The number of stream evaluations, one per stream per update.
 
 
-``stream_evaluation_rate`` (float)
+``stream_evaluation_rate`` (``float``)
    The number of stream evaluations per second.
 
 
-``stream_updates_sent`` (uint64)
+``stream_updates_sent`` (``uint64``)
    The number of stream updates sent to clients.
 
 
@@ -486,20 +873,197 @@ The status of the server.
 Passed and returned as an object with these fields:
 
 
-``version`` (string)
+``version`` (``string``)
    The version of the server, or ``unknown``.
 
 
-``protocol_version`` (uint32)
+``protocol_version`` (``uint32``)
    The protocol version of the connection.
 
 
-``settings`` (KRPC.ServerSettings)
+``settings`` (``KRPC.ServerSettings``)
    The settings of the server.
 
 
-``statistics`` (KRPC.ServerStatistics)
+``statistics`` (``KRPC.ServerStatistics``)
    The performance statistics of the server.
+
+
+
+.. _http-KRPC.ServiceInfo:
+
+.. rubric:: ServiceInfo
+
+A service, with its procedures, properties, classes, enumerations, structures and
+exceptions.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``name`` (``string``)
+   The name of the service.
+
+
+``id`` (``uint32``)
+   The id of the service.
+
+
+``procedures`` (``list<KRPC.ProcedureInfo>``)
+   The procedures of the service, internal ones included.
+
+
+``properties`` (``list<KRPC.PropertyInfo>``)
+   The properties of the service.
+
+
+``classes`` (``list<KRPC.ClassInfo>``)
+   The classes.
+
+
+``enumerations`` (``list<KRPC.EnumerationInfo>``)
+   The enumerations.
+
+
+``structs`` (``list<KRPC.StructInfo>``)
+   The structures.
+
+
+``exceptions`` (``list<KRPC.ExceptionInfo>``)
+   The exceptions.
+
+
+``documentation`` (``string``)
+   The documentation, as XML.
+
+
+``deprecated`` (``bool``)
+   Whether the service is deprecated.
+
+
+``deprecated_reason`` (``string``)
+   The reason the service is deprecated, or an empty string.
+
+
+
+.. _http-KRPC.StructFieldInfo:
+
+.. rubric:: StructFieldInfo
+
+A field of a structure.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``name`` (``string``)
+   The name of the field.
+
+
+``type`` (``KRPC.TypeInfo``)
+   The type of the field.
+
+
+``documentation`` (``string``)
+   The documentation, as XML.
+
+
+``deprecated`` (``bool``)
+   Whether the field is deprecated.
+
+
+``deprecated_reason`` (``string``)
+   The reason the field is deprecated, or an empty string.
+
+
+
+.. _http-KRPC.StructInfo:
+
+.. rubric:: StructInfo
+
+A structure of a service.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``name`` (``string``)
+   The name of the structure.
+
+
+``id`` (``uint32``)
+   The id of the structure in its service.
+
+
+``fields`` (``list<KRPC.StructFieldInfo>``)
+   The fields, in the order they are declared and sent in.
+
+
+``documentation`` (``string``)
+   The documentation, as XML.
+
+
+``deprecated`` (``bool``)
+   Whether the structure is deprecated.
+
+
+``deprecated_reason`` (``string``)
+   The reason the structure is deprecated, or an empty string.
+
+
+
+.. _http-KRPC.TypeInfo:
+
+.. rubric:: TypeInfo
+
+A type in a service definition.
+
+.. note::
+
+   See :http:get:`/krpc/services`.
+
+
+Passed and returned as an object with these fields:
+
+
+``kind`` (``KRPC.TypeCode``)
+   The kind of the type.
+
+
+``service`` (``string``)
+   The service of a class, enumeration or structure, or an empty string.
+
+
+``name`` (``string``)
+   The name of a class, enumeration or structure, or an empty string.
+
+
+``service_id`` (``uint32``)
+   The id of the service of a class, enumeration or structure, or 0.
+
+
+``id`` (``uint32``)
+   The id of a class, enumeration or structure in its service, or 0.
+
+
+``nullable`` (``bool``)
+   Whether a value of the type may be null.
+
+
+``types`` (``list<KRPC.TypeInfo>``)
+   The value types of a tuple, list, set or dictionary.
 
 
 

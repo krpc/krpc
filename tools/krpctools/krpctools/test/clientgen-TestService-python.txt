@@ -1103,6 +1103,17 @@ class TestService(metaclass=_DeclaredClass):
         raise _declaration("TestService", None)
 
     @_builtins.property
+    def deprecated_setter_property(self) -> _builtins.int:
+        """
+        A property whose setter alone is deprecated.
+        """
+        raise _declaration("TestService", None)
+
+    @deprecated_setter_property.setter
+    def deprecated_setter_property(self, value: _builtins.int) -> None:
+        raise _declaration("TestService", None)
+
+    @_builtins.property
     def level(self) -> _builtins.int:
         """
         A property whose C++ helpers are named as the procedures declared after it.

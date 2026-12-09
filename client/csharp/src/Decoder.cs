@@ -181,12 +181,6 @@ namespace KRPC.Client
                 return (value, client) => DecodeSet (value, info, spec, client);
             case TypeKind.Dictionary:
                 return (value, client) => DecodeDictionary (value, info, spec, client);
-            case TypeKind.Message:
-                return (value, client) => {
-                    var message = (IMessage)Activator.CreateInstance (type);
-                    message.MergeFrom (value);
-                    return message;
-                };
             case TypeKind.Event:
                 return (value, client) => new Event ((Connection)client, value.CreateCodedInput ().ReadUInt64 ());
             default:

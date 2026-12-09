@@ -125,6 +125,17 @@ class TestOpenApi(TestCase):
         )
         self.assertNotIn("KRPC.Expression", schemas)
 
+    def test_services_schema(self) -> None:
+        document = self.document()
+        get = document["paths"]["/krpc/services"]["get"]
+        self.assertEqual("KRPC_get_Services", get["operationId"])
+        # A type holds a list of types, which names its own schema
+        type_info = document["components"]["schemas"]["KRPC.TypeInfo"]
+        self.assertEqual(
+            {"$ref": "#/components/schemas/KRPC.TypeInfo"},
+            type_info["properties"]["types"]["items"],
+        )
+
 
 class TestCalls(TestCase):
     def test_service_property(self) -> None:
@@ -331,6 +342,22 @@ class TestValues(TestCase):
             [[3, True]],
             self.client.post(SERVICE + "/dictionary-default", x=[[3, True]]),
         )
+
+    def test_services(self) -> None:
+        services = self.client.get("/krpc/services")
+        names = [x["name"] for x in services]
+        self.assertEqual(sorted(names), names)
+        (service,) = [x for x in services if x["name"] == "TestService"]
+        (procedure,) = [
+            x for x in service["procedures"] if x["name"] == "CreateTestObject"
+        ]
+        self.assertEqual("class", procedure["return_type"]["kind"])
+        self.assertEqual("TestClass", procedure["return_type"]["name"])
+        (prop,) = [
+            x for x in service["properties"] if x["name"] == "StringPropertyPrivateSet"
+        ]
+        self.assertIsNone(prop["setter"])
+        self.assertEqual("get_StringPropertyPrivateSet", prop["getter"]["procedure"])
 
     def test_structure(self) -> None:
         value = {
