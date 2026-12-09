@@ -22,6 +22,7 @@
   <ItemGroup>
     <Compile Include="CallFormsTest.cs" />
     <Compile Include="CallTemplateTest.cs" />
+    <Compile Include="ConnectionErrorsTest.cs" />
     <Compile Include="ConnectionNamesTest.cs" />
     <Compile Include="EncoderTest.cs" />
     <Compile Include="ExpressionTreeTest.cs" />

@@ -475,12 +475,7 @@ public class Connection implements AutoCloseable {
       throw new ConnectionException("Connection failed: " + exn.getMessage(), exn);
     }
     if (message.hasDisconnect()) {
-      KRPC.Disconnect disconnect = message.getDisconnect();
-      String text = "The server ended the connection (" + disconnect.getReason() + ")";
-      if (!disconnect.getMessage().isEmpty()) {
-        text += ": " + disconnect.getMessage();
-      }
-      throw new ConnectionException(text, null, disconnect.getReason());
+      throw Session.disconnected(message.getDisconnect());
     }
     if (!message.hasConnectionResponse()) {
       throw new ConnectionException(
@@ -494,7 +489,8 @@ public class Connection implements AutoCloseable {
       if (!response.getMessage().isEmpty()) {
         text += ": " + response.getMessage();
       }
-      throw new ConnectionException(text, response.getStatus(), null);
+      throw new ConnectionException(
+          text, ConnectionStatus.forNumber(response.getStatusValue()), null);
     }
     if (response.getProtocolVersion() != PROTOCOL_VERSION) {
       throw new ConnectionException(

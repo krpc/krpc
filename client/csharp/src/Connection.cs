@@ -189,12 +189,8 @@ namespace KRPC.Client
             } catch (System.Exception exn) when (exn is System.IO.IOException || exn is SocketException) {
                 throw new ConnectionException ("Connection failed: " + exn.Message, exn);
             }
-            if (message.ContentCase == Message.ContentOneofCase.Disconnect) {
-                var text = "The server ended the connection (" + message.Disconnect.Reason + ")";
-                if (message.Disconnect.Message.Length > 0)
-                    text += ": " + message.Disconnect.Message;
-                throw new ConnectionException (text) { Reason = message.Disconnect.Reason };
-            }
+            if (message.ContentCase == Message.ContentOneofCase.Disconnect)
+                throw Session.Disconnected (message.Disconnect);
             if (message.ContentCase != Message.ContentOneofCase.ConnectionResponse)
                 throw new ConnectionException (
                     "Expected a response to the connection request, got " +
@@ -205,7 +201,7 @@ namespace KRPC.Client
                 var text = "The server refused the connection (" + response.Status + ")";
                 if (response.Message.Length > 0)
                     text += ": " + response.Message;
-                throw new ConnectionException (text) { Status = response.Status };
+                throw new ConnectionException (text) { Status = (ConnectionStatus)response.Status };
             }
             if (response.ProtocolVersion != PROTOCOL_VERSION)
                 throw new ConnectionException (

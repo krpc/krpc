@@ -764,12 +764,12 @@ namespace KRPC.Client
             }
         }
 
-        static System.Exception Disconnected (Disconnect disconnect)
+        internal static System.Exception Disconnected (Disconnect disconnect)
         {
             var text = "The server ended the connection (" + disconnect.Reason + ")";
             if (disconnect.Message.Length > 0)
                 text += ": " + disconnect.Message;
-            return new ConnectionException (text) { Reason = disconnect.Reason };
+            return new ConnectionException (text) { Reason = (DisconnectReason)disconnect.Reason };
         }
 
         /// <summary>

@@ -699,12 +699,13 @@ class Session {
     }
   }
 
-  private static ConnectionException disconnected(KRPC.Disconnect disconnect) {
+  static ConnectionException disconnected(KRPC.Disconnect disconnect) {
     String text = "The server ended the connection (" + disconnect.getReason() + ")";
     if (!disconnect.getMessage().isEmpty()) {
       text += ": " + disconnect.getMessage();
     }
-    return new ConnectionException(text, null, disconnect.getReason());
+    return new ConnectionException(
+        text, null, DisconnectReason.forNumber(disconnect.getReasonValue()));
   }
 
   /**
