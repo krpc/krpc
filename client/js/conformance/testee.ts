@@ -27,12 +27,7 @@ import {
 import { camelCase, memberName, serviceName, typeName } from "../dist/naming.js";
 import { getObjectId, RemoteObject } from "../dist/objects.js";
 import { type Declared, registered } from "../dist/registry.js";
-import {
-  ProcedureCallSchema,
-  ServicesSchema,
-  Type_TypeCode as TypeCode,
-  TypeSchema,
-} from "../dist/schema/krpc_pb.js";
+import { ServicesSchema, Type_TypeCode as TypeCode, TypeSchema } from "../dist/schema/krpc_pb.js";
 import type { Expression } from "../dist/services/KRPC.js";
 // The generated module of the test service, which declares its enumerations and structures
 import * as TestService from "../dist/services/TestService.js";
@@ -310,9 +305,6 @@ function toValueCase(
   }
   if (isMessage(value, ServicesSchema)) {
     return { case: "message", value: toBinary(ServicesSchema, value) };
-  }
-  if (isMessage(value, ProcedureCallSchema)) {
-    return { case: "message", value: toBinary(ProcedureCallSchema, value) };
   }
   if (value instanceof RemoteStruct) {
     const fields = RemoteStruct.structOf(value).fields.map((field, i) =>

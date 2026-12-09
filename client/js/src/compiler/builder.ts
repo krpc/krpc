@@ -1,10 +1,9 @@
-import { create } from "@bufbuild/protobuf";
 import type { Node as SyntaxNode } from "acorn";
+import { templateOf } from "../calls.js";
 import { CompilationError } from "../errors.js";
 import { memberName } from "../naming.js";
 import { RemoteObject } from "../objects.js";
 import { namedOf } from "../registry.js";
-import { ProcedureCallSchema } from "../schema/krpc_pb.js";
 import { RemoteEnum, RemoteStruct, type Type, type Types, UnknownTypeError } from "../types.js";
 import { ClientValue, Collection, Node, type Operand, TypeArgument, type Value } from "./ir.js";
 import type { Member, MemberIndex } from "./members.js";
@@ -791,10 +790,7 @@ export class Builder {
     if (member.service !== "StdLib") {
       this.remoteCalls++;
     }
-    const call = create(ProcedureCallSchema, {
-      service: member.service,
-      procedure: member.procedure.name,
-    });
+    const call = templateOf(member.service, member.procedure.name);
     return this.node("CallWithArguments", [call, expressions], member.result);
   }
 
@@ -805,10 +801,7 @@ export class Builder {
       throw new CompilationError(`The server has no procedure StdLib.${name}`);
     }
     const expressions = new Map<number, Node>(args.map((x, i) => [i, x]));
-    const call = create(ProcedureCallSchema, {
-      service: "StdLib",
-      procedure: member.procedure.name,
-    });
+    const call = templateOf("StdLib", member.procedure.name);
     return this.node("CallWithArguments", [call, expressions], member.result);
   }
 

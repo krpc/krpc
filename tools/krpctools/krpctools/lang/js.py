@@ -1,5 +1,6 @@
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
@@ -113,6 +114,8 @@ class JsLanguage(Language):
             return "number"
         if isinstance(typ, (StreamType, EventType)):
             return "never"
+        if isinstance(typ, CallType):
+            return "Procedure"
         if isinstance(typ, MessageType):
             return "schema.%s" % typ.python_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):

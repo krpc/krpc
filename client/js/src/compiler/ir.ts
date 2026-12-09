@@ -1,5 +1,5 @@
 import type { Node as SyntaxNode } from "acorn";
-import type { ProcedureCall } from "../schema/krpc_pb.js";
+import type { CallTemplate } from "../calls.js";
 import type { Type } from "../types.js";
 
 /** A server type, as an argument of a KRPC.Expression factory. */
@@ -20,7 +20,7 @@ export type Argument =
   | ReadonlySet<Node>
   | ReadonlyMap<number | string, Node>
   | null
-  | ProcedureCall
+  | CallTemplate
   | string
   | number
   | bigint

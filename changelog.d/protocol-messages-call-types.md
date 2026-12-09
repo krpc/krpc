@@ -23,3 +23,11 @@
     `getCallTemplate`, in place of the `ProcedureCall` message (#1486)
   - **Breaking:** Take a `Procedure`, which `Call` and `CallTemplate` extend, in
     `KRPC.Expression.call` and `callWithArguments` (#1486)
+
+## client/js
+
+- Server side functions
+  - **Breaking:** Return a `Call` from `Connection.getCall`, and a `CallTemplate` from
+    `getCallTemplate`, in place of the `ProcedureCall` message (#1486)
+  - **Breaking:** Take a `Procedure`, which `Call` and `CallTemplate` extend, in
+    `KRPC.Expression.call` and `callWithArguments` (#1486)

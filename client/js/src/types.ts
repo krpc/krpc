@@ -4,7 +4,6 @@ import { EncodingError } from "./errors.js";
 import { memberName, typeName } from "./naming.js";
 import { name as nameValue, registered } from "./registry.js";
 import {
-  ProcedureCallSchema,
   type Type as ProtobufType,
   type Service,
   ServicesSchema,
@@ -34,7 +33,7 @@ export type Type = { readonly nullable: boolean } & (
   | { readonly kind: "tuple"; readonly items: readonly Type[] }
   | { readonly kind: "dictionary"; readonly key: Type; readonly value: Type }
   | { readonly kind: "message"; readonly schema: DescMessage }
-  | { readonly kind: "stream" | "event" }
+  | { readonly kind: "stream" | "event" | "call" }
 );
 
 /** The key of the property that tells the values of two enumerations, or two structures,
@@ -318,7 +317,6 @@ const SCALARS: ReadonlyMap<TypeCode, ScalarKind> = new Map([
 ]);
 
 const MESSAGES: ReadonlyMap<TypeCode, DescMessage> = new Map<TypeCode, DescMessage>([
-  [TypeCode.PROCEDURE_CALL, ProcedureCallSchema],
   [TypeCode.SERVICES, ServicesSchema],
 ]);
 
@@ -415,6 +413,8 @@ export class Types {
         return { kind: "stream", nullable };
       case TypeCode.EVENT:
         return { kind: "event", nullable };
+      case TypeCode.PROCEDURE_CALL:
+        return { kind: "call", nullable };
       case TypeCode.CLASS:
         if (!this.#classes.has(key)) {
           throw new UnknownTypeError(`No class ${key}`);

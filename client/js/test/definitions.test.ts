@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { create } from "@bufbuild/protobuf";
+import { type CallTemplate, messageOf } from "../dist/calls.js";
 import { buildConnection } from "../dist/connection.js";
 import { type Service, ServiceSchema, Type_TypeCode } from "../dist/schema/krpc_pb.js";
 import type { Session } from "../dist/session.js";
@@ -70,7 +71,7 @@ async function warningsOf(definitions: Service, name: string): Promise<string[]>
  * a class, on a connection of its own. */
 function templateOf(definitions: Service, name: string): { warnings: string[]; procedure: string } {
   const connection = buildConnection(fakeSession(), [definitions]) as unknown as {
-    getCallTemplate(member: unknown): { procedure: string };
+    getCallTemplate(member: unknown): CallTemplate;
     serviceA: Record<string, { prototype: Record<string, unknown> }>;
   };
   const cls = connection.serviceA[name];
@@ -81,7 +82,7 @@ function templateOf(definitions: Service, name: string): { warnings: string[]; p
     warnings.push(message);
   }) as typeof process.emitWarning;
   try {
-    const { procedure } = connection.getCallTemplate(cls.prototype.describe);
+    const { procedure } = messageOf(connection.getCallTemplate(cls.prototype.describe));
     return { warnings, procedure };
   } finally {
     process.emitWarning = emitWarning;

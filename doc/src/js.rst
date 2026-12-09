@@ -672,7 +672,7 @@ Client API Reference
 
    .. method:: getCall(call)
 
-      The call a function returns, as a ``ProcedureCall`` message for ``KRPC.Expression.call``.
+      The call a function returns, as a :class:`Call` for ``KRPC.Expression.call``.
 
       :param call: A function that returns one call, as for :meth:`addStream`. The client runs it
                    to build the call, which it does not send.
@@ -681,8 +681,8 @@ Client API Reference
 
    .. method:: getCallTemplate(member)
 
-      The call template of a member, a ``ProcedureCall`` message that names the procedure and
-      carries no arguments, for ``KRPC.Expression.callWithArguments`` to supply each one.
+      The call template of a member, a :class:`CallTemplate` that names the procedure and carries
+      no arguments, for ``KRPC.Expression.callWithArguments`` to supply each one.
 
       :param member: A member function, reached through its class or service with no instance,
                      such as ``Engine.prototype.getHasFuel``, ``Engine.staticMethod`` or
@@ -834,6 +834,21 @@ Client API Reference
    .. attribute:: stream
 
       The event's :class:`Stream`, of a ``boolean`` that is ``true`` once the event has fired.
+
+.. class:: Procedure()
+
+   A call of a remote procedure, as a :class:`Call` or a :class:`CallTemplate`, which
+   ``KRPC.Expression.call`` and ``KRPC.Expression.callWithArguments`` take.
+
+.. class:: Call()
+
+   A call of a remote procedure with its arguments, returned by :meth:`Connection.getCall`.
+   Extends :class:`Procedure`.
+
+.. class:: CallTemplate()
+
+   A call of a remote procedure with no arguments, returned by
+   :meth:`Connection.getCallTemplate`. Extends :class:`Procedure`.
 
 .. class:: DynamicConnection()
 
