@@ -2,8 +2,8 @@ import collections
 import itertools
 
 from krpc.declarations import service_attribute, type_name
-from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
@@ -100,6 +100,8 @@ class PythonGenerator(Generator[StubLanguage]):
             spec = "_builtins.int"
         elif isinstance(typ, EventType):
             spec = "_Event"
+        elif isinstance(typ, CallType):
+            spec = "_Procedure"
         elif isinstance(typ, MessageType):
             spec = "KRPC_pb2.%s" % typ.python_type.__name__
         elif isinstance(typ, (ClassType, EnumerationType, StructType)):
@@ -126,11 +128,8 @@ class PythonGenerator(Generator[StubLanguage]):
     def parse_parameter_specification(self, typ):
         """The type of a parameter. A call is also given as a member, which the client
         converts to its call template"""
-        if (
-            isinstance(typ, MessageType)
-            and typ.protobuf_type.code == Type.PROCEDURE_CALL
-        ):
-            spec = "_Union[KRPC_pb2.ProcedureCall, _builtins.property, _Callable[..., _builtins.object]]"
+        if isinstance(typ, CallType):
+            spec = "_Union[_Procedure, _builtins.property, _Callable[..., _builtins.object]]"
             return "_Optional[%s]" % spec if typ.nullable else spec
         return self.parse_type_specification(typ)
 

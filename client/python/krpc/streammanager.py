@@ -12,6 +12,7 @@ from krpc.session import _report, on_dispatcher_thread
 from krpc.types import TypeBase
 
 if TYPE_CHECKING:
+    from krpc.call import Call
     from krpc.connection import Connection
 
 
@@ -515,7 +516,7 @@ class StreamManager:
             self._streams[stream_id] = stream
             self._registered.add(stream)
 
-    def add_stream(self, return_type: TypeBase, call: KRPC.ProcedureCall) -> StreamImpl:
+    def add_stream(self, return_type: TypeBase, call: Call) -> StreamImpl:
         stream_id = self._connection._internal.add_stream(call)
         return self.get_stream(return_type, stream_id)
 

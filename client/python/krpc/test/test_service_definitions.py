@@ -191,7 +191,7 @@ class TestServiceDefinitions(unittest.TestCase):
             with warnings.catch_warnings(record=True) as caught:
                 warnings.simplefilter("always")
                 call = Connection.get_call(circle(connection, 1).describe)
-        self.assertEqual("call", call)
+        self.assertEqual("call", call._message)
         self.assertEqual(
             ["ServiceA.Circle.describe is deprecated: Use Shape"],
             [str(x.message) for x in caught],

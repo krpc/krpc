@@ -73,7 +73,7 @@ class CnanoDomain(Domain[CnanoLanguage]):
         if isinstance(typ, (StreamType, EventType)):
             return self.language.type_name_map[Type.UINT64]
         if isinstance(typ, MessageType):
-            return "message_%s" % typ.python_type.__name__
+            return "message_%s" % typ.message_type.__name__
         if isinstance(typ, ListType):
             return "list_%s" % self.type_name_at_position(typ.value_type)
         if isinstance(typ, SetType):
@@ -106,7 +106,7 @@ class CnanoDomain(Domain[CnanoLanguage]):
             ctype = self.language.type_map[Type.UINT64]
             ptr = False
         elif isinstance(typ, MessageType):
-            ctype = "krpc_schema_%s" % typ.python_type.__name__
+            ctype = "krpc_schema_%s" % typ.message_type.__name__
         elif isinstance(typ, ListType):
             ctype = "krpc_list_%s_t" % self.type_name_at_position(typ.value_type)
         elif isinstance(typ, SetType):

@@ -243,7 +243,7 @@ class JavaLanguage(Language):
         if isinstance(typ, CallType):
             return "krpc.client.Procedure"
         if isinstance(typ, MessageType):
-            return "krpc.schema.KRPC.%s" % typ.python_type.__name__
+            return "krpc.schema.KRPC.%s" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return self.qualified_class(
                 typ.protobuf_type.service, typ.protobuf_type.name

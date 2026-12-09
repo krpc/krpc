@@ -230,7 +230,7 @@ class CnanoLanguage(Language):
             ctype = self.type_map[Type.UINT64]
             ptr = False
         elif isinstance(typ, MessageType):
-            ctype = "krpc_schema_%s" % typ.python_type.__name__
+            ctype = "krpc_schema_%s" % typ.message_type.__name__
         elif isinstance(typ, ListType):
             ctype = "krpc_list_%s_t" % self.parse_type_name(typ.value_type)
         elif isinstance(typ, SetType):
@@ -302,7 +302,7 @@ class CnanoLanguage(Language):
         if isinstance(typ, (StreamType, EventType)):
             return self.type_name_map[Type.UINT64]
         if isinstance(typ, MessageType):
-            return "message_%s" % typ.python_type.__name__
+            return "message_%s" % typ.message_type.__name__
         if isinstance(typ, ListType):
             return "list_%s" % self.parse_type_name(typ.value_type)
         if isinstance(typ, SetType):

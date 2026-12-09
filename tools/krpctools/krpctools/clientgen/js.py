@@ -707,7 +707,7 @@ class JsGenerator(Generator[JsLanguage]):
             return procedure
         if isinstance(typ, MessageType):
             self._message_imports.add("schema")
-            return "schema.%s" % typ.python_type.__name__
+            return "schema.%s" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return self._type_ref(
                 typ.protobuf_type.service,

@@ -72,8 +72,8 @@ strings or as enumerations of the client. C-nano is the exception, as its
 
 A call form returns a type of the client, which ``Expression.Call`` takes and which has no
 accessors. In C++ these are ``Call<T>`` and ``CallTemplate``, each a ``Procedure``, and in C#
-``Call`` and ``CallTemplate``, each a ``Procedure``, and the same in Java and JavaScript. The call
-forms of Python and Lua still return the message, and ``KRPC.GetServices`` returns one in every
+``Call`` and ``CallTemplate``, each a ``Procedure``, and the same in Java, JavaScript and Python.
+The call forms of Lua still return the message, and ``KRPC.GetServices`` returns one in every
 client.
 
 The generated stubs call a runtime API that names messages, such as the encoder and the function

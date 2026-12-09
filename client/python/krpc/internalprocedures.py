@@ -12,6 +12,7 @@ import krpc.schema.KRPC_pb2 as KRPC
 if TYPE_CHECKING:
     from typing_extensions import TypeIs
 
+    from krpc.call import Call
     from krpc.connection import Connection
     from krpc.event import Event
     from krpc.services.krpc import Expression
@@ -38,7 +39,7 @@ class InternalProcedures:
     def _arguments_type(self) -> TypeBase:
         return self._types.list_type(self._types.nullable(self._types.bytes_type))
 
-    def add_stream(self, call: KRPC.ProcedureCall) -> int:
+    def add_stream(self, call: Call) -> int:
         """Add a stream of a call, and return its id"""
         result = self._invoke(
             "AddStream",

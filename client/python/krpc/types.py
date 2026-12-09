@@ -14,6 +14,7 @@ from typing import (
 )
 
 import krpc.schema.KRPC_pb2 as KRPC
+from krpc.call import CallTemplate, Procedure
 from krpc.error import ServerError, StreamError
 
 if TYPE_CHECKING:
@@ -425,6 +426,7 @@ class Types:
             template = call_template(value)
             if template is not None:
                 return template
+            raise ValueError("%s is not a Call or a CallTemplate" % repr(value))
         # An enumeration value of the same service and name, from a definition that differs,
         # converts by its number, as a value inside a collection is sent by its number too
         if (
@@ -761,8 +763,8 @@ class MessageType(TypeBase):
     def __init__(self, protobuf_type: KRPC.Type) -> None:
         if protobuf_type.code not in MESSAGE_TYPES:
             raise ValueError("Not a message type")
-        typ = MESSAGE_TYPES[protobuf_type.code]
-        super().__init__(protobuf_type, typ, typ.__name__)
+        self.message_type = MESSAGE_TYPES[protobuf_type.code]
+        super().__init__(protobuf_type, self.message_type, self.message_type.__name__)
 
 
 class CallType(MessageType):
@@ -772,6 +774,8 @@ class CallType(MessageType):
         if protobuf_type.code != KRPC.Type.PROCEDURE_CALL:
             raise ValueError("Not a call type")
         super().__init__(protobuf_type)
+        self.python_type = Procedure
+        self._string = "Procedure"
 
 
 def check_type_is_known(typ: TypeBase) -> None:
@@ -972,7 +976,7 @@ class DefaultArgument:
         return self._value
 
 
-def call_template(member: object) -> KRPC.ProcedureCall | None:
+def call_template(member: object) -> CallTemplate | None:
     """The call template of a function the client generated for a procedure, or of a
     property's getter, which names the procedure and carries no arguments. None for any other
     value. Warns for a deprecated member."""
@@ -990,7 +994,9 @@ def call_template(member: object) -> KRPC.ProcedureCall | None:
     deprecation = getattr(used, "_deprecation", None)
     if deprecation:
         warn_deprecated(deprecation)
-    return KRPC.ProcedureCall(service=procedure[0], procedure=procedure[1])
+    return CallTemplate(
+        KRPC.ProcedureCall(service=procedure[0], procedure=procedure[1])
+    )
 
 
 def deprecation_message(name: str, reason: str) -> str:

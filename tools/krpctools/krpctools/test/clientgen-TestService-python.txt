@@ -4,6 +4,7 @@ from typing import Callable as _Callable, Tuple as _Tuple, Set as _Set, Dict as 
 import krpc.connection
 import krpc.error
 import krpc.limits as _limits
+from krpc.call import Procedure as _Procedure
 from krpc.declarations import DeclaredClass as _DeclaredClass, DeclaredObject as _DeclaredObject, declaration_error as _declaration, register as _register
 from krpc.event import Event as _Event
 from krpc.schema import KRPC_pb2

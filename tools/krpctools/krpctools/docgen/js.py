@@ -102,7 +102,7 @@ class JsDomain(Domain[JsLanguage]):
         if isinstance(typ, CallType):
             return ":class:`~@krpc-org/krpc.Procedure`"
         if isinstance(typ, MessageType):
-            return "``schema.%s``" % typ.python_type.__name__
+            return "``schema.%s``" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return ":class:`%s`" % self.type(typ)
         if isinstance(typ, ListType):

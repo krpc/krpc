@@ -31,3 +31,11 @@
     `getCallTemplate`, in place of the `ProcedureCall` message (#1486)
   - **Breaking:** Take a `Procedure`, which `Call` and `CallTemplate` extend, in
     `KRPC.Expression.call` and `callWithArguments` (#1486)
+
+## client/python
+
+- Server side functions
+  - **Breaking:** Return a `Call` from `Connection.get_call`, and a `CallTemplate` from
+    `get_call_template`, in place of the `ProcedureCall` message (#1486)
+  - **Breaking:** Take a `Procedure`, which `Call` and `CallTemplate` derive from, in
+    `KRPC.Expression.call` and `call_with_arguments` (#1486)

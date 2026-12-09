@@ -117,7 +117,7 @@ class JsLanguage(Language):
         if isinstance(typ, CallType):
             return "Procedure"
         if isinstance(typ, MessageType):
-            return "schema.%s" % typ.python_type.__name__
+            return "schema.%s" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return "%s.%s" % (
                 typ.protobuf_type.service,
