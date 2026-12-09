@@ -7,7 +7,7 @@ import sys
 import warnings
 from importlib.resources import files
 
-from ..definitions import Definitions
+from ..definitions import Definitions, load_services
 from ..servicedefs import servicedefs
 from ..version import __version__
 from .cnano import CnanoGenerator
@@ -173,19 +173,15 @@ def main():
                 "Expected JSON files or assembly DLLs." % "','".join(others)
             )
         dlls = [path for path in inputs if path.endswith(".dll")]
-        defs = {}
-        # From JSON files, holding the service or the services its types come from
-        for path in inputs:
-            if path.endswith(".json"):
-                with builtins.open(path, encoding="utf-8") as fp:
-                    defs.update(json.load(fp))
+        # The services by name. A file holds the service, or the services its types come from
+        defs = load_services(path for path in inputs if path.endswith(".json"))
         if dlls:
             # From assembly DLLs
             dll_defs = servicedefs(args.service, dlls, _reference_dirs(args))
             if args.output_defs:
                 with builtins.open(args.output_defs, "w", encoding="utf-8") as fp:
                     fp.write(dll_defs)
-            defs.update(json.loads(dll_defs))
+            defs.update((x["name"], x) for x in json.loads(dll_defs))
         elif args.output_defs:
             sys.stderr.write(
                 "Warning: Ignoring --output-defs as the definitions "
@@ -223,7 +219,9 @@ def main():
 
         # Run the generator, over all of the definitions that were loaded: the requested
         # service is the one generated, but the types it refers to may be defined by any of them
-        g = generator(macro_template, args.service, Definitions(defs), includes)
+        g = generator(
+            macro_template, args.service, Definitions(defs.values()), includes
+        )
         if args.client_module:
             g.client_module = args.client_module
         _write_output(g.generate(), args.output, end="\n")

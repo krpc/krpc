@@ -1,7 +1,7 @@
 import unittest
 
 from krpctools.docgen.python import PythonDomain
-from krpctools.test.clientgentest import class_hierarchy
+from krpctools.test.clientgentest import class_hierarchy, without
 from krpctools.test.docgentest import DocGenTestCase
 
 
@@ -34,15 +34,15 @@ class TestDocGenPython(DocGenTestCase, unittest.TestCase):
     def test_base_with_no_instance_members(self):
         # Circle declares no member of its own, so Ring lists none from it
         defs = class_hierarchy()
-        del defs["ServiceA"]["procedures"]["Circle_Radius"]
-        del defs["ServiceB"]["procedures"]["Ring_Radius"]
+        for service in defs:
+            for cls in service["classes"]:
+                cls["methods"] = [x for x in cls["methods"] if x["name"] != "Radius"]
         content = self.generate("ServiceB", defs)
         self.assertNotIn("From :class:`ServiceA.Circle`", content)
         self.assertIn("      * From :class:`ServiceA.Shape`: ", content)
 
     def test_unknown_base_class(self):
-        defs = class_hierarchy()
-        del defs["ServiceA"]
+        defs = without(class_hierarchy(), "ServiceA")
         content = self.generate("ServiceB", defs)
         self.assertNotIn("Inherited Members", content)
         self.assertNotIn("Base class:", content)

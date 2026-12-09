@@ -1,71 +1,124 @@
-{
-  "ServiceA": {
+[
+  {
+    "name": "ServiceA",
     "id": 1,
-    "documentation": "<doc>\n<summary>\nA service whose procedures use another service's enumeration.\n</summary>\n</doc>",
-    "procedures": {
-      "Frob": {
+    "procedures": [
+      {
+        "name": "Frob",
+        "procedure": "Frob",
         "id": 1,
         "parameters": [
           {
             "name": "mode",
             "type": {
-              "code": "ENUMERATION",
+              "kind": "enumeration",
               "service": "ServiceB",
-              "name": "Mode"
+              "name": "Mode",
+              "service_id": 0,
+              "id": 0,
+              "nullable": false,
+              "types": []
             },
-            "default_value": "Ag=="
+            "has_default_value": true,
+            "default_value": "Ag==",
+            "default_value_is_null": false
           }
         ],
-        "documentation": "<doc>\n<summary>\nDefaults to a member of another service's enumeration.\n</summary>\n</doc>"
+        "return_type": null,
+        "game_scenes": [],
+        "documentation": "<doc>\n<summary>\nDefaults to a member of another service's enumeration.\n</summary>\n</doc>",
+        "deprecated": false,
+        "deprecated_reason": "",
+        "internal": false,
+        "multi_tick": false,
+        "required_mods": []
       },
-      "FrobAll": {
+      {
+        "name": "FrobAll",
+        "procedure": "FrobAll",
         "id": 2,
         "parameters": [
           {
             "name": "modes",
             "type": {
-              "code": "LIST",
+              "kind": "list",
+              "service": "",
+              "name": "",
+              "service_id": 0,
+              "id": 0,
+              "nullable": false,
               "types": [
                 {
-                  "code": "ENUMERATION",
+                  "kind": "enumeration",
                   "service": "ServiceB",
-                  "name": "Mode"
+                  "name": "Mode",
+                  "service_id": 0,
+                  "id": 0,
+                  "nullable": false,
+                  "types": []
                 }
               ]
             },
-            "default_value": "CgEC"
+            "has_default_value": true,
+            "default_value": "CgEC",
+            "default_value_is_null": false
           }
         ],
-        "documentation": "<doc>\n<summary>\nDefaults to a collection containing a member of another service's enumeration.\n</summary>\n</doc>"
+        "return_type": null,
+        "game_scenes": [],
+        "documentation": "<doc>\n<summary>\nDefaults to a collection containing a member of another service's enumeration.\n</summary>\n</doc>",
+        "deprecated": false,
+        "deprecated_reason": "",
+        "internal": false,
+        "multi_tick": false,
+        "required_mods": []
       }
-    },
-    "classes": {},
-    "enumerations": {},
-    "exceptions": {}
+    ],
+    "properties": [],
+    "classes": [],
+    "enumerations": [],
+    "structs": [],
+    "exceptions": [],
+    "documentation": "<doc>\n<summary>\nA service whose procedures use another service's enumeration.\n</summary>\n</doc>",
+    "deprecated": false,
+    "deprecated_reason": ""
   },
-  "ServiceB": {
+  {
+    "name": "ServiceB",
     "id": 2,
-    "documentation": "<doc>\n<summary>\nA service defining an enumeration that another service uses.\n</summary>\n</doc>",
-    "procedures": {},
-    "classes": {},
-    "enumerations": {
-      "Mode": {
+    "procedures": [],
+    "properties": [],
+    "classes": [],
+    "enumerations": [
+      {
+        "name": "Mode",
         "id": 1,
-        "documentation": "<doc>\n<summary>\nHow to frob.\n</summary>\n</doc>",
         "values": [
           {
             "name": "Slow",
             "value": 0,
-            "documentation": "<doc>\n<summary>\nFrob slowly.\n</summary>\n</doc>"
+            "documentation": "<doc>\n<summary>\nFrob slowly.\n</summary>\n</doc>",
+            "deprecated": false,
+            "deprecated_reason": ""
           },
           {
             "name": "Fast",
             "value": 1,
-            "documentation": "<doc>\n<summary>\nFrob quickly.\n</summary>\n</doc>"
+            "documentation": "<doc>\n<summary>\nFrob quickly.\n</summary>\n</doc>",
+            "deprecated": false,
+            "deprecated_reason": ""
           }
-        ]
+        ],
+        "flags": false,
+        "documentation": "<doc>\n<summary>\nHow to frob.\n</summary>\n</doc>",
+        "deprecated": false,
+        "deprecated_reason": ""
       }
-    },
-    "exceptions": {}
+    ],
+    "structs": [],
+    "exceptions": [],
+    "documentation": "<doc>\n<summary>\nA service defining an enumeration that another service uses.\n</summary>\n</doc>",
+    "deprecated": false,
+    "deprecated_reason": ""
   }
-}
+]

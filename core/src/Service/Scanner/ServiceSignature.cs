@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Linq;
 using System.Reflection;
 using KRPC.Mods;
@@ -504,42 +503,6 @@ namespace KRPC.Service.Scanner
                 requiredMod: availability.RequiredMods));
             extensionMembers [procedureName] = method.DeclaringType;
             return procedureName;
-        }
-
-        // Sorted by name, as neither a Dictionary nor the reflection that fills it has a specified order
-        static SortedDictionary<string, OrderedDictionary> SerializeSorted<T> (
-            IDictionary<string, T> items, Func<T, OrderedDictionary> serialize)
-        {
-            var result = new SortedDictionary<string, OrderedDictionary> (StringComparer.Ordinal);
-            foreach (var item in items)
-                result [item.Key] = serialize (item.Value);
-            return result;
-        }
-
-        // The deprecation of a member in a service definition, left out when it is not deprecated
-        internal static void SerializeDeprecation (OrderedDictionary result, bool deprecated, string reason)
-        {
-            if (deprecated) {
-                result ["deprecated"] = true;
-                result ["deprecated_reason"] = reason;
-            }
-        }
-
-        /// <summary>
-        /// The values of the signature in a service definition.
-        /// </summary>
-        public OrderedDictionary Serialize ()
-        {
-            var result = new OrderedDictionary ();
-            result ["id"] = Id;
-            result ["documentation"] = Documentation;
-            result ["procedures"] = SerializeSorted (Procedures, x => x.Serialize ());
-            result ["classes"] = SerializeSorted (Classes, x => x.Serialize ());
-            result ["enumerations"] = SerializeSorted (Enumerations, x => x.Serialize ());
-            result ["structs"] = SerializeSorted (Structs, x => x.Serialize ());
-            result ["exceptions"] = SerializeSorted (Exceptions, x => x.Serialize ());
-            SerializeDeprecation (result, Deprecated, DeprecatedReason);
-            return result;
         }
     }
 }

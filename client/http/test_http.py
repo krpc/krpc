@@ -8,6 +8,7 @@ import unittest
 
 from krpc_http import Client, Error
 from openapi_spec_validator import validate
+from python.runfiles import runfiles
 
 PORT = int(os.environ.get("KRPC_TEST_HTTP_PORT", "50003"))
 SERVICE = "/test-service"
@@ -358,6 +359,17 @@ class TestValues(TestCase):
         ]
         self.assertIsNone(prop["setter"])
         self.assertEqual("get_StringPropertyPrivateSet", prop["getter"]["procedure"])
+
+    def test_services_as_servicedefs_writes_them(self) -> None:
+        files = runfiles.Create()
+        assert files is not None
+        services = self.client.get("/krpc/services")
+        for name in ("ConformanceService", "DeprecatedService"):
+            path = files.Rlocation("_main/tools/TestServer/%s.json" % name)
+            assert path is not None
+            with open(path, encoding="utf-8") as fp:
+                definitions = json.load(fp)
+            self.assertEqual(definitions, [x for x in services if x["name"] == name])
 
     def test_structure(self) -> None:
         value = {

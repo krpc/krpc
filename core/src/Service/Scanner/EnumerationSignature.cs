@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Linq;
 
 namespace KRPC.Service.Scanner
@@ -28,19 +27,6 @@ namespace KRPC.Service.Scanner
         {
             Flags = Enumerations.IsFlags (enumType);
             Values = values;
-        }
-
-        /// <summary>
-        /// The values of the signature in a service definition.
-        /// </summary>
-        internal OrderedDictionary Serialize ()
-        {
-            var result = SerializeStart ();
-            result ["values"] = Values.Select (x => x.Serialize ()).ToList ();
-            if (Flags)
-                result ["flags"] = true;
-            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
-            return result;
         }
     }
 }

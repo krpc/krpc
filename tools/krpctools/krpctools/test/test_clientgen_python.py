@@ -6,6 +6,7 @@ import unittest
 import krpc.ksp
 import krpc.services
 from krpctools.clientgen.python import SHIPPED_MODULES, PythonGenerator
+from krpctools.test import fixtures as fx
 from krpctools.test.clientgentest import ClientGenTestCase, class_hierarchy
 
 
@@ -28,35 +29,7 @@ class TestClientGenPython(ClientGenTestCase, unittest.TestCase):
 
     def test_service_imports_are_sorted(self):
         others = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"]
-        empty = {
-            "documentation": "",
-            "procedures": {},
-            "classes": {},
-            "enumerations": {},
-            "exceptions": {},
-            "structs": {},
-        }
-        fields = [
-            {
-                "name": other,
-                "type": {"code": "STRUCT", "service": other, "name": "Thing"},
-                "documentation": "",
-            }
-            for other in others
-        ]
-        defs = {
-            "Main": dict(
-                empty,
-                id=1,
-                structs={"Thing": {"id": 1, "documentation": "", "fields": fields}},
-            )
-        }
-        for i, other in enumerate(others):
-            defs[other] = dict(
-                empty,
-                id=i + 2,
-                structs={"Thing": {"id": 1, "documentation": "", "fields": []}},
-            )
+        defs = with_things("Main", others)
         lines = self.generate("Main", defs).splitlines()
         imports = [x for x in lines if x.startswith("import ") and "_service_" in x]
         self.assertEqual(
@@ -68,44 +41,7 @@ class TestClientGenPython(ClientGenTestCase, unittest.TestCase):
         )
 
     def test_include_names_a_module(self):
-        defs = {
-            "Main": {
-                "id": 1,
-                "documentation": "",
-                "procedures": {},
-                "classes": {},
-                "enumerations": {},
-                "exceptions": {},
-                "structs": {
-                    "Thing": {
-                        "id": 1,
-                        "documentation": "",
-                        "fields": [
-                            {
-                                "name": name,
-                                "type": {
-                                    "code": "STRUCT",
-                                    "service": name,
-                                    "name": "Thing",
-                                },
-                                "documentation": "",
-                            }
-                            for name in ("Other", "Path", "SpaceCenter")
-                        ],
-                    }
-                },
-            }
-        }
-        for i, name in enumerate(("Other", "Path", "SpaceCenter")):
-            defs[name] = {
-                "id": i + 2,
-                "documentation": "",
-                "procedures": {},
-                "classes": {},
-                "enumerations": {},
-                "exceptions": {},
-                "structs": {"Thing": {"id": 1, "documentation": "", "fields": []}},
-            }
+        defs = with_things("Main", ["Other", "Path", "SpaceCenter"])
         includes = {"Other": "other_krpc.other", "Path": "path_krpc/path.py"}
         lines = self.generate("Main", defs, includes).splitlines()
         self.assertIn("import other_krpc.other as _service_other", lines)
@@ -148,25 +84,28 @@ class TestClientGenPython(ClientGenTestCase, unittest.TestCase):
 
     def test_unknown_base(self):
         defs = class_hierarchy()
-        service = defs["ServiceA"]
-        del service["classes"]["Shape"]
-        service["procedures"] = {
-            name: info
-            for name, info in service["procedures"].items()
-            if not name.startswith("Shape_")
-        }
+        service = defs[0]
+        service["classes"] = [x for x in service["classes"] if x["name"] != "Shape"]
         with self.assertRaisesRegex(RuntimeError, "ServiceA do not hold"):
             self.generate("ServiceA", defs)
 
     def test_class_without_members(self):
         defs = class_hierarchy()
-        procedures = defs["ServiceB"]["procedures"]
-        defs["ServiceB"]["procedures"] = {
-            name: info for name, info in procedures.items() if "Width" not in name
-        }
+        (ring,) = defs[1]["classes"]
+        ring["methods"] = [x for x in ring["methods"] if x["name"] != "Width"]
         content = self.generate("ServiceB", defs)
         compile(content, "ServiceB.py", "exec")
         self.assertNotIn("def ", class_body(content, "Ring"))
+
+
+def with_things(name, others):
+    """A service holding a structure Thing, with a field for the structure Thing of each of
+    the other services"""
+    fields = [fx.field(x, fx.struct_type(x, "Thing")) for x in others]
+    defs = [fx.service(name, 1, structs=[fx.struct("Thing", 1, fields)])]
+    for i, other in enumerate(others):
+        defs.append(fx.service(other, i + 2, structs=[fx.struct("Thing", 1)]))
+    return defs
 
 
 def class_body(content, name):

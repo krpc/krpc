@@ -9,7 +9,6 @@ messages and fields it documents are the ones protogen.py generates.
 """
 
 import builtins
-import json
 import os
 import re
 import sys
@@ -25,7 +24,7 @@ from krpc.types import (
     ValueType,
 )
 from krpc.utils import snake_case
-from krpctools.definitions import Definitions
+from krpctools.definitions import Definitions, load_services, services_by_name
 from krpctools.docgen import process_file
 from krpctools.docgen.domain import Domain
 from krpctools.docgen.nodes import (
@@ -40,6 +39,7 @@ from krpctools.docgen.nodes import (
     Service,
     Struct,
     StructField,
+    without_id,
 )
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -93,7 +93,7 @@ class GrpcDomain(Domain):
                 generator.procedure(info)
             except Unsupported:
                 continue
-            holder, method = grpc_name(member.service_name, name)
+            holder, method = grpc_name(member.service_name, info)
             parameters = info.get("parameters", [])
             rpcs.append(
                 {
@@ -310,10 +310,7 @@ def message(name, documentation, fields):
 def main():
     if sys.argv[1] == "--messages":
         service_name, output, *definitions = sys.argv[2:]
-        services_info = {}
-        for path in definitions:
-            with builtins.open(path, encoding="utf-8") as fp:
-                services_info.update(json.load(fp))
+        services_info = services_by_name(load_services(definitions).values())
         os.makedirs(os.path.dirname(os.path.abspath(output)), exist_ok=True)
         with builtins.open(output, "w", encoding="utf-8") as fp:
             fp.write(messages_page(service_name, services_info))
@@ -323,10 +320,8 @@ def main():
     with builtins.open(order_file, encoding="utf-8") as fp:
         ordering = {value.strip(): i for i, value in enumerate(fp.readlines())}
 
-    services_info = {}
-    for path in definitions:
-        with builtins.open(path, encoding="utf-8") as fp:
-            services_info.update(json.load(fp))
+    services = list(load_services(definitions).values())
+    services_info = services_by_name(services)
 
     sort_failed = []
 
@@ -337,13 +332,13 @@ def main():
             return 0
         return key
 
-    definitions = Definitions(services_info)
+    definitions = Definitions(services)
     services = {
         name: Service(
             name,
             sort=sort,
             types=definitions.types,
-            **{k: v for k, v in info.items() if k != "id"},
+            **without_id(info),
         )
         for name, info in services_info.items()
     }

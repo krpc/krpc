@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from ..clientgen.docparser import DocumentationMarkupWarning
 from ..clientgen.generator import Generator
 from ..definitions import Definitions
+from . import fixtures as fx
 from .golden import check_golden
 
 # A mixin, so that the base class is not collected as a test case of its own
@@ -31,50 +32,33 @@ def _services(value):
 def documented_enumeration(summary):
     """A service holding one enumeration, whose value has the given summary"""
     doc = "<doc><summary>%s</summary></doc>" % summary
-    return {
-        "BadService": {
-            "id": 1,
-            "documentation": "",
-            "procedures": {},
-            "classes": {},
-            "enumerations": {
-                "Mode": {
-                    "id": 1,
-                    "documentation": "",
-                    "values": [{"name": "A", "value": 0, "documentation": doc}],
-                }
-            },
-            "exceptions": {},
-            "structs": {},
-        }
-    }
+    return [
+        fx.service(
+            "BadService",
+            1,
+            enumerations=[fx.enumeration("Mode", 1, [fx.value("A", 0, doc)])],
+        )
+    ]
 
 
 def bytes_default():
     """A service holding one procedure, whose bytes parameter defaults to 0xca 0xfe"""
-    return {
-        "ServiceA": {
-            "id": 1,
-            "documentation": "",
-            "procedures": {
-                "Frob": {
-                    "id": 1,
-                    "parameters": [
-                        {
-                            "name": "value",
-                            "type": {"code": "BYTES"},
-                            "default_value": "Asr+",
-                        }
-                    ],
-                    "documentation": "",
-                }
-            },
-            "classes": {},
-            "enumerations": {},
-            "exceptions": {},
-            "structs": {},
-        }
-    }
+    return [
+        fx.service(
+            "ServiceA",
+            1,
+            procedures=[
+                fx.procedure(
+                    "Frob", 1, [fx.parameter("value", fx.typ("bytes"), "Asr+")]
+                )
+            ],
+        )
+    ]
+
+
+def without(defs, name):
+    """The definitions with the named service left out"""
+    return [x for x in defs if x["name"] != name]
 
 
 def has_member(content, member):
@@ -87,63 +71,58 @@ def class_hierarchy():
     """ServiceA.Shape, ServiceA.Circle derived from it, and ServiceB.Ring derived from
     ServiceA.Circle. Each class has the members of its base, and one of its own."""
 
-    def members(service, cls, own):
-        this = {"code": "CLASS", "service": service, "name": cls}
-        procedures = {}
+    def cls(cid, service, name, base, own):
+        string = fx.typ("string")
+        methods = []
+        properties = []
+        number = 0
         for member in own:
+            number += 1
             if member == "Name":
-                procedures[cls + "_get_Name"] = {
-                    "id": len(procedures) + 1,
-                    "parameters": [{"name": "this", "type": this}],
-                    "return_type": {"code": "STRING"},
-                    "documentation": "",
-                }
-                procedures[cls + "_set_Name"] = {
-                    "id": len(procedures) + 1,
-                    "parameters": [
-                        {"name": "this", "type": this},
-                        {"name": "value", "type": {"code": "STRING"}},
-                    ],
-                    "documentation": "",
-                }
+                properties.append(
+                    fx.prop(
+                        "Name",
+                        string,
+                        getter=fx.accessor(name + "_get_Name", number),
+                        setter=fx.accessor(name + "_set_Name", number + 1),
+                    )
+                )
+                number += 1
             else:
-                procedures[cls + "_" + member] = {
-                    "id": len(procedures) + 1,
-                    "parameters": [{"name": "this", "type": this}],
-                    "return_type": {"code": "STRING"},
-                    "documentation": "",
-                }
-        return procedures
+                methods.append(
+                    fx.procedure(member, number, [], string, name + "_" + member)
+                )
+        return fx.cls(name, cid, base, methods, properties=properties)
 
-    def service(sid, classes, procedures):
-        return {
-            "id": sid,
-            "documentation": "",
-            "procedures": procedures,
-            "classes": classes,
-            "enumerations": {},
-            "exceptions": {},
-            "structs": {},
-        }
-
-    return {
-        "ServiceA": service(
+    return [
+        fx.service(
+            "ServiceA",
             1,
-            {
-                "Shape": {"id": 1, "documentation": ""},
-                "Circle": {"id": 2, "documentation": "", "base": "ServiceA.Shape"},
-            },
-            {
-                **members("ServiceA", "Shape", ["Name", "Describe"]),
-                **members("ServiceA", "Circle", ["Name", "Describe", "Radius"]),
-            },
+            classes=[
+                cls(1, "ServiceA", "Shape", None, ["Name", "Describe"]),
+                cls(
+                    2,
+                    "ServiceA",
+                    "Circle",
+                    ("ServiceA", "Shape"),
+                    ["Name", "Describe", "Radius"],
+                ),
+            ],
         ),
-        "ServiceB": service(
+        fx.service(
+            "ServiceB",
             2,
-            {"Ring": {"id": 1, "documentation": "", "base": "ServiceA.Circle"}},
-            members("ServiceB", "Ring", ["Name", "Describe", "Radius", "Width"]),
+            classes=[
+                cls(
+                    1,
+                    "ServiceB",
+                    "Ring",
+                    ("ServiceA", "Circle"),
+                    ["Name", "Describe", "Radius", "Width"],
+                )
+            ],
         ),
-    }
+    ]
 
 
 class ClientGenTestCase(_Base):
@@ -177,10 +156,9 @@ class ClientGenTestCase(_Base):
     @classmethod
     def load_with_deps(cls, name, deps):
         """The definitions in the named file, along with those of the services it depends on"""
-        defs = {}
-        for dep in deps:
-            defs.update(cls.load(dep))
-        defs.update(cls.load(name))
+        defs = []
+        for dep in [*deps, name]:
+            defs.extend(cls.load(dep))
         return defs
 
     def run_test(self, service_name, name, deps=()):
@@ -190,8 +168,7 @@ class ClientGenTestCase(_Base):
 
         # A service may be defined after one that uses its types, so the definitions in the
         # reverse order have to generate the same thing
-        reversed_defs = dict(reversed(list(defs.items())))
-        self.assertEqual(actual, self.generate(service_name, reversed_defs))
+        self.assertEqual(actual, self.generate(service_name, list(reversed(defs))))
 
     def test_empty(self):
         self.run_test("EmptyService", "Empty")
@@ -212,32 +189,10 @@ class ClientGenTestCase(_Base):
     def test_struct_of_the_same_name_in_another_service(self):
         # A field whose type is a structure of the same name in another service refers to
         # that one, not to the structure that holds it
-        struct = {
-            "id": 1,
-            "documentation": "",
-            "fields": [
-                {
-                    "name": "Other",
-                    "type": {"code": "STRUCT", "service": "ServiceB", "name": "Thing"},
-                    "documentation": "",
-                }
-            ],
-        }
-        service = {
-            "id": 1,
-            "documentation": "",
-            "procedures": {},
-            "classes": {},
-            "enumerations": {},
-            "exceptions": {},
-            "structs": {"Thing": struct},
-        }
-        other = dict(
-            service,
-            id=2,
-            structs={"Thing": {"id": 1, "documentation": "", "fields": []}},
-        )
-        self.generate("ServiceA", {"ServiceA": service, "ServiceB": other})
+        other = fx.field("Other", fx.struct_type("ServiceB", "Thing"))
+        service = fx.service("ServiceA", 1, structs=[fx.struct("Thing", 1, [other])])
+        other = fx.service("ServiceB", 2, structs=[fx.struct("Thing", 1)])
+        self.generate("ServiceA", [service, other])
 
     def test_class_hierarchy(self):
         defs = class_hierarchy()
@@ -250,38 +205,26 @@ class ClientGenTestCase(_Base):
             self.assertFalse(has_member(content, "get_name"))
 
     def test_base_in_a_service_that_is_not_defined(self):
-        defs = class_hierarchy()
-        del defs["ServiceA"]
+        defs = without(class_hierarchy(), "ServiceA")
         with self.assertRaisesRegex(RuntimeError, "definitions of service ServiceA"):
             self.generate("ServiceB", defs)
 
     def test_internal_procedure(self):
         # An internal procedure is for client libraries only, so its stub is left out
-        def procedure(pid, internal):
-            info = {"id": pid, "parameters": [], "documentation": ""}
-            if internal:
-                info["internal"] = True
-            return info
-
-        service = {
-            "id": 1,
-            "documentation": "",
-            "procedures": {
-                "Visible": procedure(1, False),
-                "Concealed": procedure(2, True),
-            },
-            "classes": {},
-            "enumerations": {},
-            "exceptions": {},
-            "structs": {},
-        }
-        content = self.generate("ServiceA", {"ServiceA": service}).lower()
+        service = fx.service(
+            "ServiceA",
+            1,
+            procedures=[
+                fx.procedure("Concealed", 2, internal=True),
+                fx.procedure("Visible", 1),
+            ],
+        )
+        content = self.generate("ServiceA", [service]).lower()
         self.assertIn("visible", content)
         self.assertNotIn("concealed", content)
 
     def test_service_that_is_not_defined(self):
-        defs = self.load("Ordering")
-        del defs["ServiceB"]
+        defs = without(self.load("Ordering"), "ServiceB")
         with self.assertRaises(RuntimeError) as cm:
             self.generate("ServiceA", defs)
         self.assertIn("ServiceA.Frob parameter mode", str(cm.exception))

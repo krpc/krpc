@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Specialized;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 
@@ -23,18 +22,6 @@ namespace KRPC.Service.Scanner
         {
             var mappedType = Reflection.GetAttribute<KRPCExceptionAttribute> (exnType).MappedException;
             MappedType = mappedType != null ? mappedType.FullName : string.Empty;
-        }
-
-        /// <summary>
-        /// The values of the signature in a service definition.
-        /// </summary>
-        internal OrderedDictionary Serialize ()
-        {
-            var result = SerializeStart ();
-            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
-            if (MappedType.Length > 0)
-                result ["mapped_type"] = MappedType;
-            return result;
         }
     }
 }

@@ -7,8 +7,9 @@ from typing import TYPE_CHECKING
 from ..definitions import Definitions
 from ..docgen import process_file
 from ..docgen.domain import Domain
-from ..docgen.nodes import Service, link_class_bases
-from .clientgentest import documented_enumeration
+from ..docgen.nodes import Service, link_class_bases, without_id
+from . import fixtures as fx
+from .clientgentest import documented_enumeration, without
 from .golden import check_golden
 
 # A mixin, so that the base class is not collected as a test case of its own
@@ -31,39 +32,23 @@ class DocGenTestCase(_Base):
     @classmethod
     def load_with_deps(cls, name, deps):
         """The definitions in the named file, along with those of the services it depends on"""
-        defs = {}
-        for dep in deps:
-            defs.update(cls.load(dep))
-        defs.update(cls.load(name))
+        defs = []
+        for dep in [*deps, name]:
+            defs.extend(cls.load(dep))
         return defs
 
     def generate(self, service_name, defs):
         def sort(member):
             return member.fullname
 
-        def parse_service_info(info):
-            del info["id"]
-            keys = (
-                "procedures",
-                "classes",
-                "enumerations",
-                "exceptions",
-                "documentation",
-            )
-            for key in keys:
-                if key not in info:
-                    if key == "documentation":
-                        value = ""
-                    else:
-                        value = {}
-                    info[key] = value
-            return info
-
         definitions = Definitions(defs)
 
         services = {
             name: Service(
-                name, sort=sort, types=definitions.types, **parse_service_info(info)
+                name,
+                sort=sort,
+                types=definitions.types,
+                **without_id(info),
             )
             for name, info in definitions.services.items()
         }
@@ -115,8 +100,7 @@ class DocGenTestCase(_Base):
         # A service may be defined after one that uses its types, so the definitions in the
         # reverse order have to generate the same thing
         defs = self.load_with_deps(name, deps)
-        reversed_defs = dict(reversed(list(defs.items())))
-        self.assertEqual(actual, self.generate(service_name, reversed_defs))
+        self.assertEqual(actual, self.generate(service_name, list(reversed(defs))))
 
     def test_empty(self):
         self.run_test("EmptyService", "Empty")
@@ -139,14 +123,20 @@ class DocGenTestCase(_Base):
     def test_mods_the_whole_service_requires(self):
         # A mod service's page describes its mod, so its members leave the mod out
         defs = self.load("RequiredMods")
-        for name, info in defs["ModsService"]["procedures"].items():
-            if name != "get_Available":
-                info["required_mods"] = [["ModA"]]
+        (service,) = defs
+        accessors = [
+            accessor
+            for prop in service["properties"]
+            if prop["name"] != "Available"
+            for accessor in (prop["getter"], prop["setter"])
+            if accessor is not None
+        ]
+        for info in service["procedures"] + accessors:
+            info["required_mods"] = [{"mods": ["ModA"]}]
         self.assertNotIn("|mod ModA|", self.generate("ModsService", defs))
 
     def test_service_that_is_not_defined(self):
-        defs = self.load("Ordering")
-        del defs["ServiceB"]
+        defs = without(self.load("Ordering"), "ServiceB")
         with self.assertRaises(RuntimeError) as cm:
             self.generate("ServiceA", defs)
         self.assertIn("ServiceA.Frob parameter mode", str(cm.exception))
@@ -160,29 +150,16 @@ class DocGenTestCase(_Base):
 
     def test_internal_procedure(self):
         # An internal procedure is for client libraries only, so it is left out of the docs
-        def procedure(pid, internal):
-            info = {
-                "id": pid,
-                "parameters": [],
-                "documentation": "<doc><summary>A procedure.</summary></doc>",
-            }
-            if internal:
-                info["internal"] = True
-            return info
-
-        service = {
-            "id": 1,
-            "documentation": "",
-            "procedures": {
-                "Visible": procedure(1, False),
-                "Concealed": procedure(2, True),
-            },
-            "classes": {},
-            "enumerations": {},
-            "exceptions": {},
-            "structs": {},
-        }
-        content = self.generate("ServiceA", {"ServiceA": service}).lower()
+        doc = "<doc><summary>A procedure.</summary></doc>"
+        service = fx.service(
+            "ServiceA",
+            1,
+            procedures=[
+                fx.procedure("Concealed", 2, documentation=doc, internal=True),
+                fx.procedure("Visible", 1, documentation=doc),
+            ],
+        )
+        content = self.generate("ServiceA", [service]).lower()
         self.assertIn("visible", content)
         self.assertNotIn("concealed", content)
 

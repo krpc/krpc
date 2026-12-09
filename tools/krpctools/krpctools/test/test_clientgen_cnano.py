@@ -1,17 +1,12 @@
 import unittest
 
 from krpctools.clientgen.cnano import CnanoGenerator
+from krpctools.test import fixtures as fx
 from krpctools.test.clientgentest import ClientGenTestCase
 
 
 def _list_of_class(name, class_name):
-    return {
-        "name": name,
-        "type": {
-            "code": "LIST",
-            "types": [{"code": "CLASS", "service": "ServiceA", "name": class_name}],
-        },
-    }
+    return fx.parameter(name, fx.list_type(fx.class_type("ServiceA", class_name)))
 
 
 class TestClientGenCNano(ClientGenTestCase, unittest.TestCase):
@@ -21,28 +16,13 @@ class TestClientGenCNano(ClientGenTestCase, unittest.TestCase):
     def test_collections_of_different_classes_share_one_struct(self):
         # Every class is a krpc_object_t in C, so a list of one class and a list of another
         # are the same struct, which can only be declared once
-        defs = {
-            "ServiceA": {
-                "id": 1,
-                "documentation": "",
-                "procedures": {
-                    "Frob": {
-                        "id": 1,
-                        "parameters": [
-                            _list_of_class("things", "Thing"),
-                            _list_of_class("widgets", "Widget"),
-                        ],
-                        "documentation": "",
-                    }
-                },
-                "classes": {
-                    "Thing": {"id": 1, "documentation": ""},
-                    "Widget": {"id": 2, "documentation": ""},
-                },
-                "enumerations": {},
-                "exceptions": {},
-            }
-        }
+        frob = fx.procedure(
+            "Frob",
+            1,
+            [_list_of_class("things", "Thing"), _list_of_class("widgets", "Widget")],
+        )
+        classes = [fx.cls("Thing", 1), fx.cls("Widget", 2)]
+        defs = [fx.service("ServiceA", 1, procedures=[frob], classes=classes)]
         self.assertEqual(
             1, self.generate("ServiceA", defs).count("struct krpc_list_object_s {")
         )
@@ -62,43 +42,20 @@ class TestClientGenCNano(ClientGenTestCase, unittest.TestCase):
     def test_struct_of_a_service_that_is_not_defined(self):
         # The codec of a structure is generated from its fields, which are in the definitions
         # of the service that defines it
-        thing = {"code": "STRUCT", "service": "ServiceB", "name": "Thing"}
-        procedure = {
-            "id": 1,
-            "parameters": [{"name": "thing", "type": thing}],
-            "documentation": "",
-        }
-        service = {
-            "id": 1,
-            "documentation": "",
-            "procedures": {"Frob": procedure},
-            "classes": {},
-            "enumerations": {},
-            "exceptions": {},
-        }
+        thing = fx.parameter("thing", fx.struct_type("ServiceB", "Thing"))
+        service = fx.service(
+            "ServiceA", 1, procedures=[fx.procedure("Frob", 1, [thing])]
+        )
         with self.assertRaises(RuntimeError) as cm:
-            self.generate("ServiceA", {"ServiceA": service})
+            self.generate("ServiceA", [service])
         self.assertIn("ServiceB.Thing", str(cm.exception))
 
     def test_service_named_as_a_library_prefix(self):
         # The enumeration value macros of a service Error would start as the library's
         # KRPC_ERROR_ macros do
-        service = {
-            "id": 1,
-            "documentation": "",
-            "procedures": {},
-            "classes": {},
-            "enumerations": {
-                "Mode": {
-                    "id": 1,
-                    "documentation": "",
-                    "values": [{"name": "Connection", "value": 0, "documentation": ""}],
-                }
-            },
-            "exceptions": {},
-            "structs": {},
-        }
-        content = self.generate("Error", {"Error": service})
+        mode = fx.enumeration("Mode", 1, [fx.value("Connection", 0)])
+        service = fx.service("Error", 1, enumerations=[mode])
+        content = self.generate("Error", [service])
         self.assertIn("KRPC_ERROR__MODE_CONNECTION = 0", content)
 
 

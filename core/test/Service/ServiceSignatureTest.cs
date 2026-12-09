@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Linq;
 using KRPC.Service;
 using KRPC.Service.Scanner;
@@ -15,19 +14,6 @@ namespace KRPC.Test.Service
             var service = new ServiceSignature (typeof(TestService), 1);
             service.AddTestClass (typeof(TestService.TestClass));
             return service;
-        }
-
-        [Test]
-        public void SerializeKeepsFieldOrderAndSortsMembers ()
-        {
-            var definition = global::KRPC.Service.Services.Instance.Signatures ["TestService"].Serialize ();
-            CollectionAssert.AreEqual (
-                new [] { "id", "documentation", "procedures", "classes", "enumerations", "structs", "exceptions" },
-                definition.Keys);
-            foreach (var member in new [] { "procedures", "classes", "enumerations", "structs", "exceptions" }) {
-                var names = ((IDictionary)definition [member]).Keys.Cast<string> ().ToList ();
-                CollectionAssert.AreEqual (names.OrderBy (x => x, StringComparer.Ordinal), names);
-            }
         }
 
         [Test]

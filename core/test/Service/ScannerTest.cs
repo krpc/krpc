@@ -75,18 +75,6 @@ namespace KRPC.Test.Service
         }
 
         [Test]
-        public void ClassBaseSerialized ()
-        {
-            var definition = global::KRPC.Service.Services.Instance.Signatures ["TestService3Name"].Serialize ();
-            var classes = (System.Collections.IDictionary)definition ["classes"];
-            var derived = (System.Collections.Specialized.OrderedDictionary)classes ["TestDerivedClass3"];
-            CollectionAssert.AreEqual (new [] { "id", "base", "documentation" }, derived.Keys);
-            Assert.AreEqual ("TestService3Name.TestBaseClass3", derived ["base"]);
-            var baseClass = (System.Collections.Specialized.OrderedDictionary)classes ["TestBaseClass3"];
-            CollectionAssert.AreEqual (new [] { "id", "documentation" }, baseClass.Keys);
-        }
-
-        [Test]
         public void SubclassAvailability ()
         {
             var signatures = global::KRPC.Service.Services.Instance.Signatures;

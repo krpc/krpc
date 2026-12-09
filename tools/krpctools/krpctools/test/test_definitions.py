@@ -3,30 +3,65 @@ import unittest
 from krpc.types import Types
 
 from ..definitions import Definitions
+from . import fixtures as fx
 
 
 def enumeration(*values):
-    return {
-        "documentation": "",
-        "values": [
-            {"name": name, "value": value, "documentation": ""}
-            for name, value in values
-        ],
-    }
+    return fx.enumeration("Mode", 1, [fx.value(name, value) for name, value in values])
 
 
 class TestDefinitions(unittest.TestCase):
     def setUp(self):
+        string = fx.typ("string")
+        thing = fx.cls(
+            "Thing",
+            1,
+            methods=[fx.procedure("Frob", 2, [], string, "Thing_Frob")],
+            properties=[
+                fx.prop(
+                    "Name",
+                    string,
+                    getter=fx.accessor("Thing_get_Name", 3),
+                    setter=fx.accessor("Thing_set_Name", 4),
+                )
+            ],
+        )
         self.definitions = Definitions(
-            {
-                "ServiceA": {
-                    "id": 1,
-                    "documentation": "",
-                    "classes": {"Thing": {"documentation": ""}},
-                    "enumerations": {"Mode": enumeration(("Slow", 0), ("Fast", 1))},
-                    "exceptions": {"Failure": {"documentation": ""}},
-                }
-            }
+            [
+                fx.service(
+                    "ServiceA",
+                    1,
+                    procedures=[fx.procedure("Run", 1)],
+                    classes=[thing],
+                    enumerations=[enumeration(("Slow", 0), ("Fast", 1))],
+                    exceptions=[fx.exception("Failure", 1)],
+                )
+            ]
+        )
+
+    def test_members_by_procedure(self):
+        # Each procedure records the member it is, from the group the tree puts it in
+        procedures = self.definitions.services["ServiceA"]["procedures"]
+        self.assertEqual(
+            ["Run", "Thing_Frob", "Thing_get_Name", "Thing_set_Name"],
+            list(procedures),
+        )
+        kinds = [(x["kind"], x["class"], x["member"]) for x in procedures.values()]
+        self.assertEqual(
+            [
+                ("procedure", None, "Run"),
+                ("method", "Thing", "Frob"),
+                ("getter", "Thing", "Name"),
+                ("setter", "Thing", "Name"),
+            ],
+            kinds,
+        )
+        # A member of a class takes its instance first, and a setter its value last
+        setter = procedures["Thing_set_Name"]
+        self.assertEqual(["this", "value"], [x["name"] for x in setter["parameters"]])
+        self.assertEqual(
+            {"code": "CLASS", "service": "ServiceA", "name": "Thing"},
+            setter["parameters"][0]["type"],
         )
 
     def test_enumeration_values_are_registered(self):
@@ -52,13 +87,7 @@ class TestDefinitions(unittest.TestCase):
         # Registering the same enumeration twice in one registry raises, so generating from
         # two sets of definitions in one process must not share one
         other = Definitions(
-            {
-                "ServiceA": {
-                    "id": 1,
-                    "documentation": "",
-                    "enumerations": {"Mode": enumeration(("Slow", 0))},
-                }
-            }
+            [fx.service("ServiceA", 1, enumerations=[enumeration(("Slow", 0))])]
         )
         self.assertNotEqual(self.definitions.types, other.types)
         self.assertFalse(

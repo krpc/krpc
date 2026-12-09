@@ -2,7 +2,6 @@ import collections
 import hashlib
 import itertools
 
-from krpc.attributes import Attributes
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
     ClassType,
@@ -29,10 +28,7 @@ from .generator import Generator
 def _accessor_name(accessor):
     """The name a property accessor takes after get or set: the property's name as the server
     gives it."""
-    name = accessor["remote_name"]
-    if Attributes.is_a_class_member(name):
-        return Attributes.get_class_member_name(name)
-    return Attributes.get_property_name(name)
+    return accessor["procedure"]["member"]
 
 
 # The language name of the ServiceLoader file that lists the class tables of a jar's services

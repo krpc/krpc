@@ -13,3 +13,8 @@
 ## client/js
 
 - **Breaking:** Stop exporting the `schema` protobuf types (#1488)
+
+## tools/krpctools
+
+- **Breaking:** Write the service definitions as the HTTP server's JSON form of `KRPC.Services`,
+  which `krpc-clientgen` and `krpc-docgen` read (#1488)

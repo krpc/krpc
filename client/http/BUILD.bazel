@@ -23,10 +23,16 @@ py_binary(
     name = "httptest",
     testonly = True,
     srcs = ["test_http.py"],
+    # Service definitions servicedefs writes, of services no other assembly extends
+    data = [
+        "//tools/TestServer:ConformanceServiceDefinitions",
+        "//tools/TestServer:DeprecatedServiceDefinitions",
+    ],
     main = "test_http.py",
     deps = [
         ":krpc_http",
         "@krpc_pypi//openapi_spec_validator",
+        "@rules_python//python/runfiles",
     ],
 )
 
@@ -60,5 +66,8 @@ py_pyright_test(
     name = "pyright",
     size = "medium",
     srcs = glob(["*.py"]),
-    deps = ["@krpc_pypi//openapi_spec_validator"],
+    deps = [
+        "@krpc_pypi//openapi_spec_validator",
+        "@rules_python//python/runfiles",
+    ],
 )

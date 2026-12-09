@@ -10,7 +10,6 @@ carries. A testee reports any other procedure as one it cannot call.
 
 from __future__ import annotations
 
-from krpc.attributes import Attributes
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
     ClassType,
@@ -191,7 +190,7 @@ class DispatchGenerator(Generator):
         result = None
         if return_type is not None:
             result = self.result(return_type)
-        member_kind, cls, member_name = _classify(name)
+        member_kind, cls, member_name = _classify(procedure)
         # An event or a stream is a handle to a stream, and a procedure that returns one or a
         # message is not streamed
         streamed = not isinstance(return_type, (MessageType, EventType, StreamType))
@@ -343,25 +342,12 @@ class DispatchGenerator(Generator):
         return None
 
 
-def _classify(name):
+def _classify(procedure):
     """The kind of member a procedure is, its class, and the member's name on the server"""
-    if Attributes.is_a_class_static_method(name):
-        return STATIC_METHOD, Attributes.get_class_name(name), _class_member(name)
-    if Attributes.is_a_class_property_getter(name):
-        return CLASS_GETTER, Attributes.get_class_name(name), _class_member(name)
-    if Attributes.is_a_class_property_setter(name):
-        return CLASS_SETTER, Attributes.get_class_name(name), _class_member(name)
-    if Attributes.is_a_class_method(name):
-        return METHOD, Attributes.get_class_name(name), _class_member(name)
-    if Attributes.is_a_property_getter(name):
-        return GETTER, None, Attributes.get_property_name(name)
-    if Attributes.is_a_property_setter(name):
-        return SETTER, None, Attributes.get_property_name(name)
-    return PROCEDURE, None, name
-
-
-def _class_member(name):
-    return Attributes.get_class_member_name(name)
+    kind, cls = procedure["kind"], procedure["class"]
+    if cls is not None and kind in (GETTER, SETTER):
+        kind = "class_" + kind
+    return kind, cls, procedure["member"]
 
 
 def _arguments(parameters, start=0):
@@ -814,17 +800,15 @@ class CppDispatchGenerator(DispatchGenerator):
         belongs to the class that declares it, so takes the scope of that class"""
         if cls is None:
             scope = set()
-            for procedure_name, _ in self._get_defs("procedures"):
-                other_kind, other_cls, other_name = _classify(procedure_name)
+            for _, procedure in self._get_defs("procedures"):
+                other_kind, other_cls, other_name = _classify(procedure)
                 if other_cls is None:
                     scope.add(self._member_name(other_kind, other_name))
         else:
             service = self._service
             if kind != STATIC_METHOD:
-                prefix = (
-                    "" if kind == METHOD else "set_" if kind == CLASS_SETTER else "get_"
-                )
-                service, cls = self.declaring_class(service, cls, prefix + name)
+                server_kind = kind.removeprefix("class_")
+                service, cls = self.declaring_class(service, cls, server_kind, name)
             scope = self.helper_scope(service, cls)
         return helper_names(self._member_name(kind, name), scope)[suffix]
 

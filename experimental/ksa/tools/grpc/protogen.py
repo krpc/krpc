@@ -9,7 +9,7 @@ grpc/src/ProtoCodec.cs:
  * Class C is `message C { uint64 id = 1; }`, with id 0 for null, in package
    krpc.<s>, where s is the service name S in lower case.
  * A procedure of class C is a method of service CService, and a procedure of the
-   service itself a method of service SService. Its method name M is the procedure's
+   service itself a method of service SService. Its method name M is the member's
    name, prefixed with Get or Set for a property's getter or setter: C_get_Name is
    CService.GetName, C_static_Create is CService.Create and get_UT is SService.GetUT.
  * The method is `rpc M (C.MRequest) returns (C.MResponse)`, with the messages
@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 
 from krpc.docmath import to_text
+from krpctools.definitions import services_by_name
 
 SCALARS = {
     "DOUBLE": "double",
@@ -54,19 +55,11 @@ class Unsupported(Exception):
     """A type with no typed form."""
 
 
-def grpc_name(service_name, procedure_name):
+def grpc_name(service_name, procedure):
     """The message holding a procedure's request and response, and its method name."""
-    parts = procedure_name.split("_")
-    holder = service_name if len(parts) == 1 or parts[0] in ("get", "set") else parts[0]
-    if holder != service_name:
-        parts = parts[1:]
-    if parts[0] == "get":
-        return holder, "Get" + parts[1]
-    if parts[0] == "set":
-        return holder, "Set" + parts[1]
-    if parts[0] == "static":
-        return holder, parts[1]
-    return holder, parts[0]
+    holder = procedure["class"] or service_name
+    prefix = {"getter": "Get", "setter": "Set"}.get(procedure["kind"], "")
+    return holder, prefix + procedure["member"]
 
 
 def snake_case(name):
@@ -223,7 +216,7 @@ class Generator:
             except Unsupported as e:
                 skipped.append(f"{name}: {e}")
                 continue
-            holder, method = grpc_name(self.service_name, name)
+            holder, method = grpc_name(self.service_name, procedure)
             holder_rpcs = rpcs.setdefault(holder, {})
             if method in holder_rpcs:
                 raise ValueError(
@@ -315,7 +308,8 @@ class Generator:
 
 def main():
     definitions, service_name, output = sys.argv[1:]
-    service = json.loads(Path(definitions).read_text(encoding="utf-8"))[service_name]
+    services = json.loads(Path(definitions).read_text(encoding="utf-8"))
+    service = services_by_name(services)[service_name]
     text, skipped = Generator(service_name, service).generate()
     for line in skipped:
         print(f"protogen: skipping {service_name}.{line}", file=sys.stderr)

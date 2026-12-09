@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -290,90 +289,6 @@ namespace KRPC.Service
                 fields = entry.Key;
                 specs = entry.Value;
             }
-        }
-
-        /// <summary>
-        /// Serialize a type into a dictionary for use in a service definition, from the spec
-        /// that carries the nullability of every position inside it.
-        /// </summary>
-        public static object SerializeType (TypeSpec spec)
-        {
-            var type = spec.Type;
-            var result = new OrderedDictionary ();
-            switch (spec.Kind) {
-            case TypeKind.Double:
-                result["code"] = "DOUBLE";
-                break;
-            case TypeKind.Single:
-                result["code"] = "FLOAT";
-                break;
-            case TypeKind.Int32:
-                result["code"] = "SINT32";
-                break;
-            case TypeKind.Int64:
-                result["code"] = "SINT64";
-                break;
-            case TypeKind.UInt32:
-                result["code"] = "UINT32";
-                break;
-            case TypeKind.UInt64:
-                result["code"] = "UINT64";
-                break;
-            case TypeKind.Boolean:
-                result["code"] = "BOOL";
-                break;
-            case TypeKind.String:
-                result["code"] = "STRING";
-                break;
-            case TypeKind.Bytes:
-                result["code"] = "BYTES";
-                break;
-            case TypeKind.Class:
-                result["code"] = "CLASS";
-                result["service"] = AttributeUtils.GetClassServiceName (type);
-                result["name"] = type.Name;
-                break;
-            case TypeKind.Enum:
-                result["code"] = "ENUMERATION";
-                result["service"] = AttributeUtils.GetEnumServiceName (type);
-                result["name"] = type.Name;
-                break;
-            case TypeKind.Struct:
-                result["code"] = "STRUCT";
-                result["service"] = AttributeUtils.GetStructServiceName (type);
-                result["name"] = type.Name;
-                break;
-            case TypeKind.Tuple:
-                result["code"] = "TUPLE";
-                break;
-            case TypeKind.List:
-                result["code"] = "LIST";
-                break;
-            case TypeKind.Set:
-                result["code"] = "SET";
-                break;
-            case TypeKind.Dictionary:
-                result["code"] = "DICTIONARY";
-                break;
-            case TypeKind.Event:
-                result["code"] = "EVENT";
-                break;
-            case TypeKind.Call:
-                result["code"] = "PROCEDURE_CALL";
-                break;
-            case TypeKind.Stream:
-            case TypeKind.Message:
-                result["code"] = Naming.UpperSnakeCase (type.Name);
-                break;
-            default:
-                throw new ArgumentException ("Type " + type + " is not a valid kRPC type");
-            }
-            // The types a collection holds, and none for any other type
-            if (spec.Types.Count > 0)
-                result["types"] = spec.Types.Select (SerializeType).ToList ();
-            if (spec.Nullable)
-                result["nullable"] = true;
-            return result;
         }
     }
 }

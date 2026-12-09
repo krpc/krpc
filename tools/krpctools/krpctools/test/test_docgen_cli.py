@@ -7,28 +7,23 @@ import unittest
 from unittest import mock
 
 from krpctools.docgen import main
+from krpctools.test import fixtures as fx
 
-DEFINITIONS = {
-    "Demo": {
-        "id": 1,
-        "documentation": "<doc><summary>A service.</summary></doc>",
-        "procedures": {
-            "Hello": {
-                "id": 1,
-                "parameters": [],
-                "documentation": "<doc><summary>Say hello.</summary></doc>",
-            },
-            "Goodbye": {
-                "id": 2,
-                "parameters": [],
-                "documentation": "<doc><summary>Say goodbye.</summary></doc>",
-            },
-        },
-        "classes": {},
-        "enumerations": {},
-        "exceptions": {},
-    }
-}
+DEFINITIONS = [
+    fx.service(
+        "Demo",
+        1,
+        procedures=[
+            fx.procedure(
+                "Goodbye", 2, documentation="<doc><summary>Say goodbye.</summary></doc>"
+            ),
+            fx.procedure(
+                "Hello", 1, documentation="<doc><summary>Say hello.</summary></doc>"
+            ),
+        ],
+        documentation="<doc><summary>A service.</summary></doc>",
+    )
+]
 
 TEMPLATE = """{{ domain.currentmodule('Demo') }}
 Page for {{ services['Demo'].name }}
