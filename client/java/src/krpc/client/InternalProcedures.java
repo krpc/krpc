@@ -11,7 +11,6 @@ import krpc.schema.KRPC.Type.TypeCode;
 
 /** Calls the internal procedures of the KRPC service. */
 final class InternalProcedures {
-  private static final Type PROCEDURE_CALL = Types.createMessage(TypeCode.PROCEDURE_CALL);
   private static final Type UINT64 = Types.createValue(TypeCode.UINT64);
   private static final Type FLOAT = Types.createValue(TypeCode.FLOAT);
   private static final Type BYTES = Types.createValue(TypeCode.BYTES);
@@ -22,8 +21,7 @@ final class InternalProcedures {
   private InternalProcedures() {}
 
   static long addStream(Connection connection, ProcedureCall call) {
-    ProcedureResult result =
-        connection.invokeKrpc("AddStream", true, Encoder.encode(call, PROCEDURE_CALL));
+    ProcedureResult result = connection.invokeKrpc("AddStream", true, call.toByteString());
     return (long) decodeNonNull(result, UINT64, connection);
   }
 

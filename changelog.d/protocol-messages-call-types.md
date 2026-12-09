@@ -15,3 +15,11 @@
     `ProcedureCall` message (#1486)
   - **Breaking:** Take a `Procedure`, which `Call` and `CallTemplate` derive, in
     `KRPC.Expression.Call` and `CallWithArguments` (#1486)
+
+## client/java
+
+- Server side functions
+  - **Breaking:** Return a `Call` from `Connection.getCall`, and a `CallTemplate` from
+    `getCallTemplate`, in place of the `ProcedureCall` message (#1486)
+  - **Breaking:** Take a `Procedure`, which `Call` and `CallTemplate` extend, in
+    `KRPC.Expression.call` and `callWithArguments` (#1486)

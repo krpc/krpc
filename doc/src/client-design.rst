@@ -72,8 +72,9 @@ strings or as enumerations of the client. C-nano is the exception, as its
 
 A call form returns a type of the client, which ``Expression.Call`` takes and which has no
 accessors. In C++ these are ``Call<T>`` and ``CallTemplate``, each a ``Procedure``, and in C#
-``Call`` and ``CallTemplate``, each a ``Procedure``. The call forms of Python, Java, JavaScript and
-Lua still return the message, and ``KRPC.GetServices`` returns one in every client.
+``Call`` and ``CallTemplate``, each a ``Procedure``, and the same in Java. The call forms of
+Python, JavaScript and Lua still return the message, and ``KRPC.GetServices`` returns one in every
+client.
 
 The generated stubs call a runtime API that names messages, such as the encoder and the function
 that invokes a procedure. It is public, as the stubs are in another package or assembly, and it is
@@ -378,9 +379,9 @@ A static method takes its connection from one place, the one its language gives 
 * In C#, Java and C++ a class is a type. The connection is the static method's first argument. In
   C-nano, every function takes the connection first.
 
-A stream or call message of a static method never takes the connection a second time. In C# and
-Java, a stream runs on the connection its ``AddStream`` is called on, and the connection named in
-the call is not used. A call message holds no connection.
+A stream or call of a static method never takes the connection a second time. In C# and Java, a
+stream runs on the connection its ``AddStream`` is called on, and the connection named in the call
+is not used. A ``Call`` in C# and Java holds no connection.
 
 C#, Java and C++ also generate ``Bind`` on each class with static methods. It returns a ``Bound``
 object holding the connection, with each static method minus that parameter. It is the counterpart

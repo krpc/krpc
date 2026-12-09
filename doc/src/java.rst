@@ -349,7 +349,7 @@ and the client sends it to the server. The following reads the vessel's altitude
 
 .. literalinclude:: /scripts/java/RunFunction.java
 
-:meth:`~Connection.getCall` turns a call into a message, and the static methods of
+:meth:`~Connection.getCall` turns a call into a :type:`~krpc.client.Call`, and the static methods of
 :type:`~krpc.client.services.KRPC.Expression` build the function from it.
 :meth:`~Connection.getCallTemplate` names a procedure through its class, with no object or
 arguments, for ``Expression.callWithArguments`` to supply each argument, as in
@@ -617,20 +617,20 @@ Client API Reference
       Throws an :type:`~java.lang.IllegalArgumentException` if the function does not evaluate to a
       boolean value, or has parameters.
 
-   .. method:: krpc.schema.KRPC.ProcedureCall getCall(RemoteObject instance, String method, Object... args)
-   .. method:: krpc.schema.KRPC.ProcedureCall getCall(Class<?> clazz, String method, Object... args)
+   .. method:: Call getCall(RemoteObject instance, String method, Object... args)
+   .. method:: Call getCall(Class<?> clazz, String method, Object... args)
 
       Converts a call to a method of a remote object, or of a class as for
-      :meth:`~Connection.addStream`, into a procedure call message. The message is for a server
-      side function built with the expression API. See :std:ref:`server-side-functions-api`.
+      :meth:`~Connection.addStream`, into a :type:`Call`, for a server side function built with
+      the expression API. See :std:ref:`server-side-functions-api`.
 
       Throws an :type:`~java.lang.IllegalArgumentException` if there is no method of that name
       taking the arguments.
 
-   .. method:: krpc.schema.KRPC.ProcedureCall getCallTemplate(Class<?> clazz, String method)
+   .. method:: CallTemplate getCallTemplate(Class<?> clazz, String method)
 
-      The call template of a member, a procedure call message that names the procedure and
-      carries no arguments, for ``Expression.callWithArguments`` to supply each one. The member is
+      The call template of a member, a :type:`CallTemplate` that names the procedure and carries
+      no arguments, for ``Expression.callWithArguments`` to supply each one. The member is
       named through its class or service, with no instance, by the name of its method, such as
       ``getCallTemplate(SpaceCenter.Engine.class, "getHasFuel")``. A property's setter is named
       ``set<Name>``.
@@ -773,6 +773,20 @@ Client API Reference
    .. method:: Stream<Boolean> getStream()
 
       The stream the event is made from.
+
+.. type:: abstract class Procedure
+
+   A call of a remote procedure, as a :type:`Call` or a :type:`CallTemplate`, which
+   ``Expression.call`` and ``Expression.callWithArguments`` take.
+
+.. type:: final class Call extends Procedure
+
+   A call of a remote procedure with its arguments, returned by :meth:`Connection.getCall`.
+
+.. type:: final class CallTemplate extends Procedure
+
+   A call of a remote procedure with no arguments, returned by
+   :meth:`Connection.getCallTemplate`.
 
 .. type:: abstract class RemoteObject
 

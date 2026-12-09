@@ -1,9 +1,10 @@
+import krpc.client.Call;
+import krpc.client.CallTemplate;
 import krpc.client.Connection;
 import krpc.client.services.KRPC.Expression;
 import krpc.client.services.KRPC.Type;
 import krpc.client.services.SpaceCenter;
 import krpc.client.services.SpaceCenter.Vessel;
-import krpc.schema.KRPC.ProcedureCall;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -21,9 +22,9 @@ public class DeployParachutesFunction {
       //   parachute.deploy();
       Expression parachute = e.variable(
           "parachute", t.classType("SpaceCenter", "Parachute"));
-      ProcedureCall deploy = connection.getCallTemplate(
+      CallTemplate deploy = connection.getCallTemplate(
           SpaceCenter.Parachute.class, "deploy");
-      ProcedureCall parachutes =
+      Call parachutes =
           connection.getCall(vessel.getParts(), "getParachutes");
       Expression program = e.blockWithVariables(
           Arrays.asList(parachute),

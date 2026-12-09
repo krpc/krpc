@@ -107,8 +107,6 @@ public class Decoder {
           return decodeSet(data, type.getTypes(0), connection);
         case DICTIONARY:
           return decodeDictionary(data, type.getTypes(0), type.getTypes(1), connection);
-        case PROCEDURE_CALL:
-          return decodeMessage(KRPC.ProcedureCall.newBuilder(), data);
         case SERVICES:
           return decodeMessage(KRPC.Services.newBuilder(), data);
         case STREAM:

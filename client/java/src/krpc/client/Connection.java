@@ -1019,11 +1019,11 @@ public class Connection implements AutoCloseable {
    * @param args
    *            The arguments to pass to the method.
    *
-   * @return A procedure call message.
+   * @return The call.
    */
-  public KRPC.ProcedureCall getCall(Class<?> clazz, String method, Object... args) {
+  public Call getCall(Class<?> clazz, String method, Object... args) {
     MethodMatch match = getMethodByName(clazz, true, method, args);
-    return getCall(match.method, null, match.args);
+    return new Call(getCall(match.method, null, match.args));
   }
 
   /**
@@ -1036,11 +1036,11 @@ public class Connection implements AutoCloseable {
    * @param args
    *            The arguments to pass to the method.
    *
-   * @return A procedure call message.
+   * @return The call.
    */
-  public KRPC.ProcedureCall getCall(RemoteObject instance, String method, Object... args) {
+  public Call getCall(RemoteObject instance, String method, Object... args) {
     MethodMatch match = getMethodByName(instance.getClass(), false, method, args);
-    return getCall(match.method, instance, match.args);
+    return new Call(getCall(match.method, instance, match.args));
   }
 
   private KRPC.ProcedureCall getCall(Method method, Object instance, Object... args) {
@@ -1079,8 +1079,8 @@ public class Connection implements AutoCloseable {
   }
 
   /**
-   * Get the call template of a member, a procedure call message that names the procedure and
-   * carries no arguments, for {@code Expression.callWithArguments} to supply each one. The member
+   * Get the call template of a member, a call that names the procedure and carries no
+   * arguments, for {@code Expression.callWithArguments} to supply each one. The member
    * is named through its class, with no instance, by the name of its method: {@code getHasFuel}
    * for a property's getter and {@code setThrottle} for its setter.
    *
@@ -1089,13 +1089,13 @@ public class Connection implements AutoCloseable {
    * @param method
    *            The name of the method.
    *
-   * @return A procedure call message.
+   * @return The call template.
    */
-  public KRPC.ProcedureCall getCallTemplate(Class<?> clazz, String method) {
+  public CallTemplate getCallTemplate(Class<?> clazz, String method) {
     for (Method candidate : clazz.getMethods()) {
       RPCInfo info = candidate.getAnnotation(RPCInfo.class);
       if (info != null && candidate.getName().equals(method)) {
-        return buildCall(info.service(), info.procedure());
+        return new CallTemplate(buildCall(info.service(), info.procedure()));
       }
     }
     throw new IllegalArgumentException(

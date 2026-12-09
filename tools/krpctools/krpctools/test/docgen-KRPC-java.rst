@@ -282,11 +282,11 @@
 
          A repeated key takes the last of its values.
 
-   .. method:: static Expression call(Connection connection, krpc.schema.KRPC.ProcedureCall call)
+   .. method:: static Expression call(Connection connection, krpc.client.Procedure call)
 
       An RPC call.
 
-      :param krpc.schema.KRPC.ProcedureCall call: The procedure call.
+      :param krpc.client.Procedure call: The procedure call.
    
 
       .. note::
@@ -296,11 +296,11 @@
          evaluated for its effects, as a statement in a :meth:`Expression.block(java.util.List<Expression>)`. A collection the
          procedure returns is copied, as a client would receive it.
 
-   .. method:: static Expression callWithArguments(Connection connection, krpc.schema.KRPC.ProcedureCall call, java.util.Map<Integer,Expression> args)
+   .. method:: static Expression callWithArguments(Connection connection, krpc.client.Procedure call, java.util.Map<Integer,Expression> args)
 
       An RPC call, with its arguments computed by expressions.
 
-      :param krpc.schema.KRPC.ProcedureCall call: The call template.
+      :param krpc.client.Procedure call: The call template.
       :param java.util.Map<Integer,Expression> args: Expressions computing the call's arguments, by position.
    
 

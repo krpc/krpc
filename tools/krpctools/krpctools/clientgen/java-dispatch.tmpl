@@ -83,7 +83,7 @@ final class {{ service_name }}Dispatch {
     }
   }
 
-  static krpc.schema.KRPC.ProcedureCall call(
+  static krpc.client.Call call(
       Connection connection, String procedure, List<Value> args, boolean bound)
       throws Exception {
     switch (procedure) {
@@ -111,7 +111,7 @@ final class {{ service_name }}Dispatch {
     }
   }
 
-  static krpc.schema.KRPC.ProcedureCall callTemplate(Connection connection, String procedure) {
+  static krpc.client.CallTemplate callTemplate(Connection connection, String procedure) {
     switch (procedure) {
       {% for member in members if member.template %}
       case "{{ member.remote_name }}":

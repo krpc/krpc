@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 import krpc.client.Connection;
+import krpc.client.Procedure;
 import krpc.client.services.KRPC.Expression;
 import krpc.client.services.TestService.TestClass;
 import krpc.client.services.TestService.TestEnum;
@@ -30,7 +31,7 @@ final class Functions {
     for (Map.Entry<Integer, Value> argument : command.getArgumentsMap().entrySet()) {
       arguments.put(argument.getKey(), function(argument.getValue()));
     }
-    krpc.schema.KRPC.ProcedureCall call = command.getTemplate()
+    Procedure call = command.getTemplate()
         ? Dispatch.callTemplate(connection, command.getInvoke())
         : Dispatch.call(connection, command.getInvoke());
     return Values.resultObject(Expression.callWithArguments(connection, call, arguments));
