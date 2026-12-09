@@ -403,6 +403,8 @@ namespace KRPC.Server.ProtocolBuffers
                 return DecodeSet (stream, spec);
             case TypeKind.Dictionary:
                 return DecodeDictionary (stream, spec);
+            case TypeKind.Call:
+                return new Service.Call ((ProcedureCall)DecodeMessage (stream, typeof (ProcedureCall)));
             case TypeKind.Message:
                 return DecodeMessage (stream, type);
             }

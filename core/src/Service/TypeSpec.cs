@@ -388,6 +388,8 @@ namespace KRPC.Service
                 return TypeKind.Stream;
             if (type == typeof (Event))
                 return TypeKind.Event;
+            if (type == typeof (Call))
+                return TypeKind.Call;
             if (TypeUtils.IsAMessageType (type))
                 return TypeKind.Message;
             return TypeKind.Unknown;

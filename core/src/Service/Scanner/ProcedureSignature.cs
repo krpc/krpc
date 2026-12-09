@@ -184,6 +184,8 @@ namespace KRPC.Service.Scanner
                     throw new ServiceException ("The return value of " + FullyQualifiedName + " holds a stream or an event inside another value");
                 if (returnType == typeof(Messages.Stream) && !Internal)
                     throw new ServiceException ("The return value of " + FullyQualifiedName + " holds a stream, which only an internal procedure can return");
+                if (TypeUtils.HoldsACall (returnType))
+                    throw new ServiceException ("The return value of " + FullyQualifiedName + " holds a call, which only a parameter can");
                 ReturnSpec = TypeSpec.Create (
                     returnType, handler.ReturnIsNullable, handler.ReturnNullablePaths,
                     "the return value of " + FullyQualifiedName);

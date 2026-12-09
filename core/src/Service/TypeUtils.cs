@@ -66,6 +66,16 @@ namespace KRPC.Service
         }
 
         /// <summary>
+        /// Returns true if a value of the given type holds a call, at any position.
+        /// </summary>
+        public static bool HoldsACall (Type type)
+        {
+            if (type == typeof(Call))
+                return true;
+            return type.IsGenericType && type.GetGenericArguments ().Any (HoldsACall);
+        }
+
+        /// <summary>
         /// Returns true if the given type can be used as a kRPC class type.
         /// </summary>
         public static bool IsAClassType (ICustomAttributeProvider type)
@@ -347,6 +357,9 @@ namespace KRPC.Service
                 break;
             case TypeKind.Event:
                 result["code"] = "EVENT";
+                break;
+            case TypeKind.Call:
+                result["code"] = "PROCEDURE_CALL";
                 break;
             case TypeKind.Stream:
             case TypeKind.Message:

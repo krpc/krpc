@@ -565,6 +565,12 @@ namespace KRPC.Test.Service
             public global::KRPC.Service.Event Field { get; set; }
         }
 
+        public struct StructWithACallField
+        {
+            [KRPCProperty]
+            public Call Field { get; set; }
+        }
+
         public struct StructWithAGameSceneField
         {
             [KRPCProperty (GameScene = GameScene.Flight)]
@@ -590,6 +596,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(StructWithAStreamField))]
         [TestCase (typeof(StructWithStreamsInAListField))]
         [TestCase (typeof(StructWithAnEventField))]
+        [TestCase (typeof(StructWithACallField))]
         public void InvalidStructFields (Type type)
         {
             Assert.Throws<ServiceException> (() => ValidationUtils.ValidateStructFields (type));

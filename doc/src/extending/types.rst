@@ -84,6 +84,9 @@ following types are serializable:
 
 * ``KRPC.Service.Event``, as a return type, described in :doc:`events`
 
+* ``KRPC.Service.Call``, as a parameter type, for a call a client passes, such as the argument of
+  ``KRPC.Expression.Call``
+
 * The protocol buffer message types ``Services``, ``ProcedureCall`` and ``Stream``, from namespace
   ``KRPC.Service.Messages``
 

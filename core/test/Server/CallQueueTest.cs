@@ -10,7 +10,7 @@ namespace KRPC.Test.Server
     [TestFixture]
     public class CallQueueTest
     {
-        sealed class TestCall : Call
+        sealed class TestCall : KRPC.Server.Call
         {
             readonly bool decodes;
 

@@ -29,7 +29,7 @@ namespace KRPC.Test.Service.KRPC
         public void RunFunctionNullValue ()
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("run");
-            var expr = Expression.Call (BuildProcedureCall (
+            var expr = Expression.Call (BuildCall (
                 "TestClass_get_ObjectProperty", new Argument (0, obj)));
             Assert.IsNull (RunFunction (expr));
             // The same function is not null once the property holds a value
@@ -64,7 +64,7 @@ namespace KRPC.Test.Service.KRPC
                 It.IsAny<IList<global::KRPC.Test.Service.TestService.TestClass>> ()))
                 .Returns (new List<global::KRPC.Test.Service.TestService.TestClass> { obj, null });
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var expr = Expression.Call (BuildProcedureCall (
+            var expr = Expression.Call (BuildCall (
                 "EchoListOfNullableObjects",
                 new Argument (0, new List<global::KRPC.Test.Service.TestService.TestClass> ())));
             var bytes = RunFunction (expr);
@@ -89,7 +89,7 @@ namespace KRPC.Test.Service.KRPC
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("run");
             obj.IntProperty = 1;
             var bytes = RunFunction (
-                Expression.Call (BuildProcedureCall (
+                Expression.Call (BuildCall (
                     "TestClass_set_IntProperty", new Argument (0, obj), new Argument (1, 5))));
             Assert.AreEqual (0, bytes.Length);
             Assert.AreEqual (5, obj.IntProperty);
@@ -167,7 +167,7 @@ namespace KRPC.Test.Service.KRPC
             obj.IntProperty = 3;
             var param = Expression.Parameter ("obj", Type.ClassType ("TestService", "TestClass"));
             var function = Expression.Lambda (new List<Expression> { param },
-                Expression.CallWithArguments (BuildProcedureCall ("TestClass_get_IntProperty"),
+                Expression.CallWithArguments (BuildCall ("TestClass_get_IntProperty"),
                     new Dictionary<int, Expression> { { 0, param } }));
             var bytes = RunFunction (function, new List<byte[]> {
                 Encode (obj, typeof (global::KRPC.Test.Service.TestService.TestClass)) });

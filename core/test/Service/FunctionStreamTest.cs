@@ -18,12 +18,12 @@ namespace KRPC.Test.Service
             CallContext.GameScene = GameScene.Flight;
         }
 
-        static ProcedureCall BuildProcedureCall (string procedure, params Argument[] args)
+        static global::KRPC.Service.Call BuildCall (string procedure, params Argument[] args)
         {
             var call = new ProcedureCall ("TestService", procedure);
             foreach (var arg in args)
                 call.Arguments.Add (arg);
-            return call;
+            return new global::KRPC.Service.Call (call);
         }
 
         [Test]
@@ -31,7 +31,7 @@ namespace KRPC.Test.Service
         {
             var obj = new TestService.TestClass ("foo");
             obj.IntProperty = 42;
-            var expr = Expression.Call (BuildProcedureCall (
+            var expr = Expression.Call (BuildCall (
                 "TestClass_get_IntProperty", new Argument (0, obj)));
             var stream = new FunctionStream (expr);
 
@@ -56,7 +56,7 @@ namespace KRPC.Test.Service
         {
             var obj = new TestService.TestClass ("foo");
             obj.IntProperty = 42;
-            var expr = Expression.Lambda (new List<Expression> (), Expression.Call (BuildProcedureCall (
+            var expr = Expression.Lambda (new List<Expression> (), Expression.Call (BuildCall (
                 "TestClass_get_IntProperty", new Argument (0, obj))));
             var stream = new FunctionStream (expr);
             stream.UpdateInternal ();
@@ -69,7 +69,7 @@ namespace KRPC.Test.Service
         {
             var obj = new TestService.TestClass ("foo");
             obj.IntProperty = 42;
-            var expr = Expression.Call (BuildProcedureCall (
+            var expr = Expression.Call (BuildCall (
                 "TestClass_get_IntProperty", new Argument (0, obj)));
             var stream = new FunctionStream (expr);
             stream.UpdateInternal ();
@@ -86,7 +86,7 @@ namespace KRPC.Test.Service
         public void NullValue ()
         {
             var obj = new TestService.TestClass ("foo");
-            var expr = Expression.Call (BuildProcedureCall (
+            var expr = Expression.Call (BuildCall (
                 "TestClass_get_ObjectProperty", new Argument (0, obj)));
             var stream = new FunctionStream (expr);
 
@@ -117,7 +117,7 @@ namespace KRPC.Test.Service
             var obj = new TestService.TestClass ("foo");
             obj.IntProperty = 21;
             var expr = Expression.Multiply (
-                Expression.Call (BuildProcedureCall (
+                Expression.Call (BuildCall (
                     "TestClass_get_IntProperty", new Argument (0, obj))),
                 Expression.ConstantDouble (2));
             var stream = new FunctionStream (expr);
@@ -130,7 +130,7 @@ namespace KRPC.Test.Service
         public void ErrorsAreCaptured ()
         {
             var obj = new TestService.TestClass ("foo");
-            var expr = Expression.Call (BuildProcedureCall (
+            var expr = Expression.Call (BuildCall (
                 "TestClass_MethodAvailableInSpecifiedGameScene", new Argument (0, obj)));
             var stream = new FunctionStream (expr);
             stream.UpdateInternal ();
@@ -148,7 +148,7 @@ namespace KRPC.Test.Service
             mock.Setup (x => x.EchoListOfObjects (It.IsAny<IList<TestService.TestClass>> ()))
                 .Returns (new List<TestService.TestClass> { null });
             TestService.Service = mock.Object;
-            var expr = Expression.Call (BuildProcedureCall (
+            var expr = Expression.Call (BuildCall (
                 "EchoListOfObjects", new Argument (0, new List<TestService.TestClass> ())));
             var stream = new FunctionStream (expr);
             stream.UpdateInternal ();
@@ -166,7 +166,7 @@ namespace KRPC.Test.Service
             mock.Setup (x => x.EchoListOfNullableObjects (It.IsAny<IList<TestService.TestClass>> ()))
                 .Returns (new List<TestService.TestClass> { obj, null });
             TestService.Service = mock.Object;
-            var expr = Expression.Call (BuildProcedureCall (
+            var expr = Expression.Call (BuildCall (
                 "EchoListOfNullableObjects", new Argument (0, new List<TestService.TestClass> ())));
             var stream = new FunctionStream (expr);
             stream.UpdateInternal ();

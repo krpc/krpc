@@ -821,9 +821,9 @@ namespace KRPC.Service.KRPC
         /// </remarks>
         /// <param name="call">The procedure call.</param>
         [KRPCMethod]
-        public static Expression Call(ProcedureCall call)
+        public static Expression Call(Service.Call call)
         {
-            return BuildCall (call, null);
+            return BuildCall (call.Message, null);
         }
 
         /// <summary>
@@ -839,13 +839,14 @@ namespace KRPC.Service.KRPC
         /// <param name="call">The call template.</param>
         /// <param name="args">Expressions computing the call's arguments, by position.</param>
         [KRPCMethod]
-        public static Expression CallWithArguments (ProcedureCall call, IDictionary<int, Expression> args)
+        public static Expression CallWithArguments (Service.Call call, IDictionary<int, Expression> args)
         {
-            if (call.Arguments.Count > 0)
+            var message = call.Message;
+            if (message.Arguments.Count > 0)
                 throw new ArgumentException (
-                    "The call to " + call.Service + "." + call.Procedure + " carries arguments. " +
+                    "The call to " + message.Service + "." + message.Procedure + " carries arguments. " +
                     "CallWithArguments takes a call template, with each argument given as an expression.");
-            return BuildCall (call, args);
+            return BuildCall (message, args);
         }
 
         static Expression BuildCall (ProcedureCall call, IDictionary<int, Expression> args)

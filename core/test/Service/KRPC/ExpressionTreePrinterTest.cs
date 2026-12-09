@@ -15,12 +15,12 @@ namespace KRPC.Test.Service.KRPC
     [TestFixture]
     public class ExpressionTreePrinterTest
     {
-        static ProcedureCall BuildProcedureCall (string procedure, params Argument[] args)
+        static global::KRPC.Service.Call BuildCall (string procedure, params Argument[] args)
         {
             var call = new ProcedureCall ("TestService", procedure);
             foreach (var arg in args)
                 call.Arguments.Add (arg);
-            return call;
+            return new global::KRPC.Service.Call (call);
         }
 
         static void Check (string expected, Expression expression)
@@ -40,7 +40,7 @@ namespace KRPC.Test.Service.KRPC
                 "KRPC.Test.Service.TestService.BlockingProcedureReturns\n" +
                 "      Constant<System.Int32> 1\n" +
                 "      Constant<System.Int32> 0\n",
-                Expression.Call (BuildProcedureCall ("BlockingProcedureReturns", new Argument (0, 1))));
+                Expression.Call (BuildCall ("BlockingProcedureReturns", new Argument (0, 1))));
         }
 
         [Test]
@@ -97,7 +97,7 @@ namespace KRPC.Test.Service.KRPC
                 "    Constant<KRPC.Service.Scanner.ProcedureSignature> TestService.TestClass_get_IntProperty\n" +
                 "  Call<System.Int32> KRPC.Test.Service.TestService.TestClass.get_IntProperty\n" +
                 "    Constant<KRPC.Test.Service.TestService.TestClass> <KRPC.Test.Service.TestService.TestClass>\n",
-                Expression.Call (BuildProcedureCall ("TestClass_get_IntProperty", new Argument (0, obj))));
+                Expression.Call (BuildCall ("TestClass_get_IntProperty", new Argument (0, obj))));
         }
 
         [Test]
@@ -118,7 +118,7 @@ namespace KRPC.Test.Service.KRPC
                 "    Constant<KRPC.Service.Scanner.ProcedureSignature> TestService.TestClass_FloatToString\n" +
                 "    Parameter<System.String> returnValue#0\n" +
                 "  Parameter<System.String> returnValue#0\n",
-                Expression.Call (BuildProcedureCall (
+                Expression.Call (BuildCall (
                     "TestClass_FloatToString", new Argument (0, obj), new Argument (1, 0.5f))));
         }
 
@@ -131,7 +131,7 @@ namespace KRPC.Test.Service.KRPC
                 "    Constant<KRPC.Service.Scanner.ProcedureSignature> TestService.ProcedureSingleOptionalArgNoReturn\n" +
                 "  Call<System.Void> static KRPC.Test.Service.TestService.ProcedureSingleOptionalArgNoReturn\n" +
                 "    Constant<System.String> \"foo\"\n",
-                Expression.Call (BuildProcedureCall ("ProcedureSingleOptionalArgNoReturn")));
+                Expression.Call (BuildCall ("ProcedureSingleOptionalArgNoReturn")));
         }
 
         [Test]
@@ -140,7 +140,7 @@ namespace KRPC.Test.Service.KRPC
             // The function parameter provides the instance argument of the call
             var param = Expression.Parameter ("x", Type.ClassType ("TestService", "TestClass"));
             var call = Expression.CallWithArguments (
-                BuildProcedureCall ("TestClass_FloatToString"),
+                BuildCall ("TestClass_FloatToString"),
                 new Dictionary<int, Expression> { { 0, param }, { 1, Expression.ConstantFloat (0.5f) } });
             Check (
                 "Lambda<System.Func<KRPC.Test.Service.TestService.TestClass, System.String>> (x#0)\n" +
@@ -576,7 +576,7 @@ namespace KRPC.Test.Service.KRPC
                 "    Constant<KRPC.Service.Scanner.ProcedureSignature> TestService.ProcedureEnumArg\n" +
                 "  Call<System.Void> static KRPC.Test.Service.TestService.ProcedureEnumArg\n" +
                 "    Constant<KRPC.Test.Service.TestService.TestEnum> KRPC.Test.Service.TestService.TestEnum.Y\n",
-                Expression.Call (BuildProcedureCall (
+                Expression.Call (BuildCall (
                     "ProcedureEnumArg",
                     new Argument (0, global::KRPC.Test.Service.TestService.TestEnum.Y))));
             Check ("Constant<System.Byte[]> 0x01AB\n", Expression.ConstantBytes (new byte[] { 0x01, 0xab }));

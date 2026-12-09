@@ -46,9 +46,9 @@ namespace KRPC.Test.Service.KRPC
             mock.Setup (x => x.EchoNestedCollection (It.IsAny<IDictionary<int, IList<string>>> ()))
                 .Returns (nested);
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var list = Expression.Call (BuildProcedureCall (
+            var list = Expression.Call (BuildCall (
                 "EchoList", new Argument (0, new List<string> ())));
-            var dictionary = Expression.Call (BuildProcedureCall (
+            var dictionary = Expression.Call (BuildCall (
                 "EchoNestedCollection", new Argument (0, new Dictionary<int, IList<string>> ())));
             var state = Expression.StateVariable ("state", list);
             var b = Expression.ConstantString ("b");

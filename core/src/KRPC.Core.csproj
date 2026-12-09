@@ -187,6 +187,7 @@
     <Compile Include="Service\DocumentationUtils.cs" />
     <Compile Include="Service\Enumerations.cs" />
     <Compile Include="Service\ErrorCategory.cs" />
+    <Compile Include="Service\Call.cs" />
     <Compile Include="Service\Event.cs" />
     <Compile Include="Service\EventStream.cs" />
     <Compile Include="Service\FunctionCondition.cs" />

@@ -28,6 +28,16 @@ namespace KRPC.Test.Service
             return null;
         }
 
+        public static global::KRPC.Service.Call ReturnsACall ()
+        {
+            return null;
+        }
+
+        public static IList<global::KRPC.Service.Call> ReturnsWrappedCallsInAList ()
+        {
+            return null;
+        }
+
         public static Operation ReturnsAnOperation ()
         {
             return null;
@@ -65,6 +75,14 @@ namespace KRPC.Test.Service
             var exn = Assert.Throws<ServiceException> (() => Signature (method, isInternal));
             StringAssert.Contains ("KRPC." + method, exn.Message);
             StringAssert.Contains ("holds a stream", exn.Message);
+        }
+
+        [TestCase ("ReturnsACall")]
+        [TestCase ("ReturnsWrappedCallsInAList")]
+        public void ProcedureReturnsACall (string method)
+        {
+            var exn = Assert.Throws<ServiceException> (() => Signature (method, true));
+            StringAssert.Contains ("holds a call", exn.Message);
         }
 
         [Test]

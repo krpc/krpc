@@ -225,9 +225,9 @@ namespace KRPC.Test.Service.KRPC
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("effects");
             obj.IntProperty = 1;
             var expr = Expression.Block (new List<Expression> {
-                Expression.Call (BuildProcedureCall (
+                Expression.Call (BuildCall (
                     "TestClass_set_IntProperty", new Argument (0, obj), new Argument (1, 42))),
-                Expression.Call (BuildProcedureCall (
+                Expression.Call (BuildCall (
                     "TestClass_get_IntProperty", new Argument (0, obj)))
             });
             Assert.AreEqual (42, Eval<int> (expr));
@@ -267,7 +267,7 @@ namespace KRPC.Test.Service.KRPC
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("run");
             obj.IntProperty = 1;
             var expr = Expression.Block (new List<Expression> {
-                Expression.Call (BuildProcedureCall (
+                Expression.Call (BuildCall (
                     "TestClass_set_IntProperty", new Argument (0, obj), new Argument (1, 5))),
                 Expression.Skip (list, Expression.ConstantInt (1))
             });
@@ -335,7 +335,7 @@ namespace KRPC.Test.Service.KRPC
         [Test]
         public void ReturnOfAValuelessExpression ()
         {
-            var statement = Expression.Call (BuildProcedureCall (
+            var statement = Expression.Call (BuildCall (
                 "ProcedureSingleArgNoReturn", new Argument (0, "foo")));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
                 () => Expression.Return (statement));
@@ -348,7 +348,7 @@ namespace KRPC.Test.Service.KRPC
             var mock = new Mock<global::KRPC.Test.Service.ITestService> (MockBehavior.Strict);
             mock.Setup (x => x.EchoNullableInt (It.IsAny<int?> ())).Returns ((int? x) => x);
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var echo = Expression.Call (BuildProcedureCall ("EchoNullableInt", new Argument (0, 3)));
+            var echo = Expression.Call (BuildCall ("EchoNullableInt", new Argument (0, 3)));
             var variable = Expression.Variable ("x", Type.Double ());
             var assigned = Expression.BlockWithVariables (
                 new List<Expression> { variable },

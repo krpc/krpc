@@ -13,7 +13,7 @@ namespace KRPC.Grpc
     /// <summary>
     /// A call waiting for the server core to run it.
     /// </summary>
-    sealed class PendingCall : Call
+    sealed class PendingCall : KRPC.Server.Call
     {
         readonly TaskCompletionSource<byte[]> result =
             new TaskCompletionSource<byte[]> (TaskCreationOptions.RunContinuationsAsynchronously);

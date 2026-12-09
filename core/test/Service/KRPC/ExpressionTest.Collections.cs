@@ -25,7 +25,7 @@ namespace KRPC.Test.Service.KRPC
                 objs.Select (x => Expression.ConstantObject (AddInstance (x))).ToList ());
             var param = Expression.Parameter ("x", Type.ClassType ("TestService", "TestClass"));
             var getProperty = Expression.CallWithArguments (
-                BuildProcedureCall ("TestClass_get_IntProperty"),
+                BuildCall ("TestClass_get_IntProperty"),
                 new Dictionary<int, Expression> { { 0, param } });
 
             // Select the property value of each object in the list
@@ -276,10 +276,10 @@ namespace KRPC.Test.Service.KRPC
             mock.Setup (x => x.EchoDictionary (It.IsAny<IDictionary<int, string>> ()))
                 .Returns ((IDictionary<int, string> x) => x);
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var values = Expression.Call (BuildProcedureCall (
+            var values = Expression.Call (BuildCall (
                 "EchoList", new Argument (0, new List<string> { "a", "b" })));
             Assert.AreEqual (2, Eval<int> (Expression.Count (values)));
-            var entries = Expression.Call (BuildProcedureCall (
+            var entries = Expression.Call (BuildCall (
                 "EchoDictionary", new Argument (0, new Dictionary<int, string> { { 1, "a" } })));
             Assert.AreEqual (1, Eval<int> (Expression.Count (entries)));
         }
@@ -701,7 +701,7 @@ namespace KRPC.Test.Service.KRPC
                     return x;
                 });
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var source = Expression.Call (BuildProcedureCall (
+            var source = Expression.Call (BuildCall (
                 "ListDefault", new Argument (0, new List<int> { 1, 2 })));
             var value = Expression.Parameter ("x", Type.Int ());
             var func = Expression.Lambda (new List<Expression> { value }, Expression.ConstantBool (true));
@@ -815,7 +815,7 @@ namespace KRPC.Test.Service.KRPC
             var x = Expression.Parameter ("x", Type.Int ());
             var y = Expression.Parameter ("y", Type.Int ());
             var func = Expression.Lambda (new List<Expression> { x, y }, x);
-            var statement = Expression.Call (BuildProcedureCall ("ProcedureNoArgsNoReturn"));
+            var statement = Expression.Call (BuildCall ("ProcedureNoArgsNoReturn"));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
                 () => Expression.AggregateWithSeed (list, statement, func));
             Assert.AreEqual ("The seed given to AggregateWithSeed is an expression with no value", exn.Message);
