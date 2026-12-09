@@ -55,7 +55,7 @@
     <Compile Include="Session.cs" />
     <Compile Include="StreamImpl.cs" />
     <Compile Include="StreamManager.cs" />
-    <Compile Include="TypeInfo.cs" />
+    <Compile Include="TypeEncoding.cs" />
     <Compile Include="TypeSpec.cs" />
     <Compile Include="UnixEndPoint.cs" />
     <Compile Include="ValueUtils.cs" />

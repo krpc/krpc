@@ -85,7 +85,7 @@ namespace KRPC.Client
             var nullable = topLevel || spec.Type.IsValueType ? spec.Nullable : described.Nullable;
             var changed = nullable != spec.Nullable;
             var contained = noTypes;
-            var info = TypeInfo.For (spec.Type);
+            var info = TypeEncoding.For (spec.Type);
             // The server describes a structure by name, and its fields by their declarations
             if (info.Kind != TypeKind.Struct && info.Types != null &&
                 info.Types.Length == described.Types_.Count) {
@@ -106,7 +106,7 @@ namespace KRPC.Client
         /// </summary>
         internal static bool HoldsAReference (Type type)
         {
-            var info = TypeInfo.For (System.Nullable.GetUnderlyingType (type) ?? type);
+            var info = TypeEncoding.For (System.Nullable.GetUnderlyingType (type) ?? type);
             if (info.Kind == TypeKind.Struct || info.Types == null)
                 return false;
             return info.Types.Any (x => !x.Type.IsValueType || HoldsAReference (x.Type));
@@ -130,7 +130,7 @@ namespace KRPC.Client
         {
             if (position < types.Length)
                 return types [position];
-            return TypeInfo.For (Type).Types [position];
+            return TypeEncoding.For (Type).Types [position];
         }
     }
 }

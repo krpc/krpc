@@ -159,7 +159,7 @@ csharp_nunit_test(
         "test/ConnectionNamesTest.cs",
         "test/EncoderTest.cs",
         "test/StructTest.cs",
-        "test/TypeInfoTest.cs",
+        "test/TypeEncodingTest.cs",
         "test/UnixEndPointTest.cs",
         ":TestAssemblyInfo",
         ":services-testservice",

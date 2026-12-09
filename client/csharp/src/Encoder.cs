@@ -134,7 +134,7 @@ namespace KRPC.Client
             default:
                 break;
             }
-            var info = TypeInfo.For (type);
+            var info = TypeEncoding.For (type);
             switch (info.Kind) {
             case TypeKind.Bytes:
                 return value => EncodeBytes ((byte[])value);
@@ -156,7 +156,7 @@ namespace KRPC.Client
             }
         }
 
-        static ByteString EncodeTuple (object value, TypeInfo info, TypeSpec spec)
+        static ByteString EncodeTuple (object value, TypeEncoding info, TypeSpec spec)
         {
             var encodedTuple = new Schema.KRPC.Tuple ();
             for (int i = 0; i < info.Items.Length; i++)
