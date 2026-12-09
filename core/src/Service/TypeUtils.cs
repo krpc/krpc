@@ -52,7 +52,7 @@ namespace KRPC.Service
         public static bool IsAMessageType (Type type)
         {
             return type == typeof(Messages.Services) || type == typeof(ProcedureCall) ||
-                type == typeof(Messages.Stream) || type == typeof(Messages.Event);
+                type == typeof(Messages.Stream);
         }
 
         /// <summary>
@@ -60,7 +60,7 @@ namespace KRPC.Service
         /// </summary>
         public static bool HoldsAStream (Type type)
         {
-            if (type == typeof(Messages.Stream) || type == typeof(Messages.Event))
+            if (type == typeof(Messages.Stream) || type == typeof(Event))
                 return true;
             return type.IsGenericType && type.GetGenericArguments ().Any (HoldsAStream);
         }
@@ -345,8 +345,10 @@ namespace KRPC.Service
             case TypeKind.Dictionary:
                 result["code"] = "DICTIONARY";
                 break;
-            case TypeKind.Stream:
             case TypeKind.Event:
+                result["code"] = "EVENT";
+                break;
+            case TypeKind.Stream:
             case TypeKind.Message:
                 result["code"] = Naming.UpperSnakeCase (type.Name);
                 break;

@@ -18,7 +18,7 @@ namespace KRPC.Service
             if (procedure.Internal)
                 throw new KRPC.InvalidOperationException (name + " is internal, and cannot be streamed.");
             // Each evaluation would create an event
-            if (procedure.HasReturnType && procedure.ReturnSpec.Type == typeof (Messages.Event))
+            if (procedure.HasReturnType && procedure.ReturnSpec.Type == typeof (Event))
                 throw new KRPC.InvalidOperationException (name + " returns an event, and cannot be streamed.");
             if (!procedure.Streamable)
                 throw new KRPC.InvalidOperationException (name + " cannot be streamed.");

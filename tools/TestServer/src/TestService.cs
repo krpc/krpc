@@ -1180,7 +1180,7 @@ namespace TestServer
         }
 
         [KRPCProcedure]
-        public static KRPC.Service.Messages.Event OnTimer (uint milliseconds, uint repeats = 1) {
+        public static KRPC.Service.Event OnTimer (uint milliseconds, uint repeats = 1) {
             // The timer thread counts the intervals, and the event fires for them on the
             // update thread
             int elapsed = 0;
@@ -1200,11 +1200,11 @@ namespace TestServer
                     return true;
                 });
             timer.Start();
-            return evnt.Message;
+            return evnt;
         }
 
         [KRPCProcedure]
-        public static KRPC.Service.Messages.Event RemoveEventAfter (uint milliseconds) {
+        public static KRPC.Service.Event RemoveEventAfter (uint milliseconds) {
             // An event that ends without firing
             int elapsed = 0;
             var timer = new System.Timers.Timer (milliseconds);
@@ -1219,7 +1219,7 @@ namespace TestServer
                     return false;
                 });
             timer.Start();
-            return evnt.Message;
+            return evnt;
         }
 
         /// <summary>

@@ -40,7 +40,7 @@ namespace KRPC.Test.Service
         {
         }
 
-        public static void TakesAnEvent (global::KRPC.Service.Messages.Event x)
+        public static void TakesAnEvent (global::KRPC.Service.Event x)
         {
         }
 

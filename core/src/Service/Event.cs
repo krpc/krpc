@@ -3,11 +3,11 @@ using System;
 namespace KRPC.Service
 {
     /// <summary>
-    /// Stream for an event.
+    /// An event, which a procedure returns to the calling client.
     /// </summary>
     public class Event
     {
-        EventStream stream;
+        readonly EventStream stream;
 
         /// <summary>
         /// Create an event stream.
@@ -22,27 +22,32 @@ namespace KRPC.Service
         /// </summary>
         public Event (Func<Event, bool> func)
         {
-            stream = new EventStream (() => func(this));
-            Message = AddStream (stream);
+            stream = new EventStream (() => func (this));
+            Stream = stream.AddForCaller ();
         }
 
         /// <summary>
         /// Create an event stream, that calls a continuation when it updates to
         /// determine if the event is triggered.
         /// </summary>
-        public Event (Func<bool> continuation)
+        public Event (Func<bool> continuation) : this (new EventStream (continuation))
         {
-            stream = new EventStream (continuation);
-            Message = AddStream (stream);
         }
 
         /// <summary>
-        /// Add the stream of an event for the calling client, and return the message that
-        /// names it.
+        /// Create an event from its stream, and add the stream for the calling client.
         /// </summary>
-        internal static Messages.Event AddStream (EventStream stream)
+        internal Event (EventStream stream) : this (stream, stream.AddForCaller ())
         {
-            return new Messages.Event (stream.AddForCaller ());
+        }
+
+        /// <summary>
+        /// Create an event from its stream and the message that names the stream.
+        /// </summary>
+        internal Event (EventStream stream, Messages.Stream message)
+        {
+            this.stream = stream;
+            Stream = message;
         }
 
         /// <summary>
@@ -66,8 +71,8 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Event message for this event stream.
+        /// The message that names the event's stream on the wire.
         /// </summary>
-        public Messages.Event Message { get; private set; }
+        internal Messages.Stream Stream { get; private set; }
     }
 }

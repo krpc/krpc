@@ -18,12 +18,12 @@ namespace KRPC.Test.Service
             return null;
         }
 
-        public static global::KRPC.Service.Messages.Event ReturnsAnEvent ()
+        public static global::KRPC.Service.Event ReturnsAnEvent ()
         {
             return null;
         }
 
-        public static IList<global::KRPC.Service.Messages.Event> ReturnsEventsInAList ()
+        public static IList<global::KRPC.Service.Event> ReturnsEventsInAList ()
         {
             return null;
         }

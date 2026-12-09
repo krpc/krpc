@@ -231,7 +231,6 @@
     <Compile Include="Service\Messages\Argument.cs" />
     <Compile Include="Service\Messages\Error.cs" />
 
-    <Compile Include="Service\Messages\Event.cs" />
     <Compile Include="Service\Messages\IMessage.cs" />
     <Compile Include="Service\Messages\ProcedureCall.cs" />
     <Compile Include="Service\Messages\ProcedureResult.cs" />

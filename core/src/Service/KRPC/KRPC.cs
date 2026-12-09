@@ -307,9 +307,9 @@ namespace KRPC.Service.KRPC
         /// library has undefined behavior.
         /// </remarks>
         [KRPCProcedure (Internal = true)]
-        public static Messages.Event AddEvent(Expression function)
+        public static Event AddEvent(Expression function)
         {
-            return Event.AddStream (new EventStream (EventCondition (function)));
+            return new Event (new EventStream (EventCondition (function)));
         }
 
         /// <summary>

@@ -109,7 +109,7 @@ namespace KRPC.RasterPropMonitor
         /// </summary>
         /// <param name="name">The name of the variable, without the <c>PERSISTENT_</c> prefix.</param>
         [KRPCMethod]
-        public KRPC.Service.Messages.Event PersistentVariableChanged (string name)
+        public KRPC.Service.Event PersistentVariableChanged (string name)
         {
             return RasterPropMonitor.ChangedEvent (() => PersistentVariable (name));
         }

@@ -386,7 +386,7 @@ namespace KRPC.Service
                 return TypeKind.Dictionary;
             if (type == typeof (Messages.Stream))
                 return TypeKind.Stream;
-            if (type == typeof (Messages.Event))
+            if (type == typeof (Event))
                 return TypeKind.Event;
             if (TypeUtils.IsAMessageType (type))
                 return TypeKind.Message;
