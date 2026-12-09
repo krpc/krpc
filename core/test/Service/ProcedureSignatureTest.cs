@@ -38,6 +38,28 @@ namespace KRPC.Test.Service
             return null;
         }
 
+        public static global::KRPC.Service.Messages.Services ReturnsServices ()
+        {
+            return null;
+        }
+
+        public static IList<global::KRPC.Service.Messages.ProcedureCall> ReturnsCallsInAList ()
+        {
+            return null;
+        }
+
+        public static void TakesAProcedureCall (global::KRPC.Service.Messages.ProcedureCall call)
+        {
+        }
+
+        public static void TakesCallsInADictionary (IDictionary<string, global::KRPC.Service.Messages.ProcedureCall> calls)
+        {
+        }
+
+        public static void TakesACall (global::KRPC.Service.Call call)
+        {
+        }
+
         public static Operation ReturnsAnOperation ()
         {
             return null;
@@ -66,7 +88,6 @@ namespace KRPC.Test.Service
             Assert.DoesNotThrow (() => Signature (method, isInternal));
         }
 
-        [TestCase ("ReturnsAStream", false)]
         [TestCase ("ReturnsStreamsInAList", false)]
         [TestCase ("ReturnsStreamsInAList", true)]
         [TestCase ("ReturnsEventsInAList", false)]
@@ -75,6 +96,34 @@ namespace KRPC.Test.Service
             var exn = Assert.Throws<ServiceException> (() => Signature (method, isInternal));
             StringAssert.Contains ("KRPC." + method, exn.Message);
             StringAssert.Contains ("holds a stream", exn.Message);
+        }
+
+        [TestCase ("ReturnsServices")]
+        [TestCase ("ReturnsAStream")]
+        [TestCase ("ReturnsCallsInAList")]
+        [TestCase ("TakesAProcedureCall")]
+        [TestCase ("TakesCallsInADictionary")]
+        public void PublicProcedureHoldsAMessage (string method)
+        {
+            var exn = Assert.Throws<ServiceException> (() => Signature (method));
+            StringAssert.Contains ("KRPC." + method, exn.Message);
+            StringAssert.Contains ("holds a message type", exn.Message);
+        }
+
+        [TestCase ("ReturnsServices")]
+        [TestCase ("ReturnsCallsInAList")]
+        [TestCase ("TakesAProcedureCall")]
+        [TestCase ("TakesCallsInADictionary")]
+        public void InternalProcedureHoldsAMessage (string method)
+        {
+            Assert.DoesNotThrow (() => Signature (method, true));
+        }
+
+        [TestCase ("TakesACall")]
+        [TestCase ("ReturnsAnEvent")]
+        public void PublicProcedureHoldsAWrapper (string method)
+        {
+            Assert.DoesNotThrow (() => Signature (method));
         }
 
         [TestCase ("ReturnsACall")]

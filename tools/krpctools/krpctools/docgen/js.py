@@ -6,7 +6,6 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
     StreamType,
     StructType,
@@ -101,8 +100,6 @@ class JsDomain(Domain[JsLanguage]):
             return "``never``"
         if isinstance(typ, CallType):
             return ":class:`~@krpc-org/krpc.Procedure`"
-        if isinstance(typ, MessageType):
-            return "``schema.%s``" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return ":class:`%s`" % self.type(typ)
         if isinstance(typ, ListType):

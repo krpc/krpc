@@ -561,6 +561,18 @@ namespace KRPC.Test.Service
             public Call Field { get; set; }
         }
 
+        public struct StructWithAServicesField
+        {
+            [KRPCProperty]
+            public global::KRPC.Service.Messages.Services Field { get; set; }
+        }
+
+        public struct StructWithCallsInAListField
+        {
+            [KRPCProperty]
+            public IList<global::KRPC.Service.Messages.ProcedureCall> Field { get; set; }
+        }
+
         public struct StructWithAGameSceneField
         {
             [KRPCProperty (GameScene = GameScene.Flight)]
@@ -590,6 +602,14 @@ namespace KRPC.Test.Service
         public void InvalidStructFields (Type type)
         {
             Assert.Throws<ServiceException> (() => ValidationUtils.ValidateStructFields (type));
+        }
+
+        [TestCase (typeof(StructWithAServicesField))]
+        [TestCase (typeof(StructWithCallsInAListField))]
+        public void StructFieldHoldsAMessage (Type type)
+        {
+            var exn = Assert.Throws<ServiceException> (() => ValidationUtils.ValidateStructFields (type));
+            StringAssert.Contains ("holds a message type", exn.Message);
         }
 
         // A field marked nullable whose type holds no null of its own

@@ -6,7 +6,6 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
     StreamType,
     StructType,
@@ -84,8 +83,6 @@ class CppDomain(Domain[CppLanguage]):
             return self.language.type_map[Type.UINT64]
         if isinstance(typ, (EventType, CallType)):
             return ":class:`%s`" % self.type(typ)
-        if isinstance(typ, MessageType):
-            return ":class:`krpc::schema::%s`" % typ.python_type.__name__
         if isinstance(typ, ClassType):
             return ":class:`%s`" % self.type(typ)
         if isinstance(typ, EnumerationType):

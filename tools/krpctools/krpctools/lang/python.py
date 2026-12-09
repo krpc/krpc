@@ -11,7 +11,6 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
     StreamType,
     StructType,
@@ -87,8 +86,6 @@ class PythonLanguage(Language):
             return "krpc.event.Event"
         if isinstance(typ, CallType):
             return "krpc.call.Procedure"
-        if isinstance(typ, MessageType):
-            return "krpc.schema.KRPC.%s" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             service = typ.protobuf_type.service
             return self.shorten_ref(

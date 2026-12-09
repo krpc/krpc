@@ -6,7 +6,6 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
     StreamType,
     StructType,
@@ -73,8 +72,6 @@ class CsharpDomain(Domain[CsharpLanguage]):
             return "KRPC.Client.Event"
         if isinstance(typ, CallType):
             return "KRPC.Client.Procedure"
-        if isinstance(typ, MessageType):
-            return "KRPC.Schema.KRPC.%s" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return self.shorten_ref(
                 "%s.%s" % (typ.protobuf_type.service, type_name(typ.protobuf_type.name))

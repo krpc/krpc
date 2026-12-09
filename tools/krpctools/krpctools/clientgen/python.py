@@ -9,7 +9,6 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
     StreamType,
     StructType,
@@ -102,8 +101,6 @@ class PythonGenerator(Generator[StubLanguage]):
             spec = "_Event"
         elif isinstance(typ, CallType):
             spec = "_Procedure"
-        elif isinstance(typ, MessageType):
-            spec = "KRPC_pb2.%s" % typ.python_type.__name__
         elif isinstance(typ, (ClassType, EnumerationType, StructType)):
             spec = self.language.parse_type(typ)
         elif isinstance(typ, TupleType):

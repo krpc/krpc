@@ -55,13 +55,19 @@ namespace KRPC.Service
         }
 
         /// <summary>
+        /// Returns true if a value of the given type holds a kRPC message type, at any position.
+        /// </summary>
+        public static bool HoldsAMessage (Type type)
+        {
+            return Holds (type, IsAMessageType);
+        }
+
+        /// <summary>
         /// Returns true if a value of the given type holds a stream or an event, at any position.
         /// </summary>
         public static bool HoldsAStream (Type type)
         {
-            if (type == typeof(Messages.Stream) || type == typeof(Event))
-                return true;
-            return type.IsGenericType && type.GetGenericArguments ().Any (HoldsAStream);
+            return Holds (type, x => x == typeof(Messages.Stream) || x == typeof(Event));
         }
 
         /// <summary>
@@ -69,9 +75,14 @@ namespace KRPC.Service
         /// </summary>
         public static bool HoldsACall (Type type)
         {
-            if (type == typeof(Call))
-                return true;
-            return type.IsGenericType && type.GetGenericArguments ().Any (HoldsACall);
+            return Holds (type, x => x == typeof(Call));
+        }
+
+        // Whether the type, or any of its generic arguments at any depth, satisfies the predicate
+        static bool Holds (Type type, Func<Type, bool> predicate)
+        {
+            return predicate (type) ||
+                (type.IsGenericType && type.GetGenericArguments ().Any (x => Holds (x, predicate)));
         }
 
         /// <summary>

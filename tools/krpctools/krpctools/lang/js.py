@@ -6,7 +6,6 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
     StreamType,
     StructType,
@@ -116,8 +115,6 @@ class JsLanguage(Language):
             return "never"
         if isinstance(typ, CallType):
             return "Procedure"
-        if isinstance(typ, MessageType):
-            return "schema.%s" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return "%s.%s" % (
                 typ.protobuf_type.service,

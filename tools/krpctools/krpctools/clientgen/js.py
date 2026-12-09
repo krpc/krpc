@@ -9,7 +9,6 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
     StreamType,
     StructType,
@@ -691,11 +690,6 @@ class JsGenerator(Generator[JsLanguage]):
             if argument and not server:
                 return "%s | ((...args: never[]) => unknown)" % procedure
             return procedure
-        if isinstance(typ, MessageType):
-            raise RuntimeError(
-                "%s is a message type, which the client does not export"
-                % typ.message_type.__name__
-            )
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return self._type_ref(
                 typ.protobuf_type.service,

@@ -6,7 +6,6 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
     StreamType,
     StructType,
@@ -240,8 +239,6 @@ class CsharpLanguage(Language):
             return "global::KRPC.Client.Event"
         if isinstance(typ, CallType):
             return "global::KRPC.Client.Procedure"
-        if isinstance(typ, MessageType):
-            return "global::KRPC.Schema.KRPC.%s" % typ.message_type.__name__
         if isinstance(typ, TupleType):
             return "global::System.Tuple<%s>" % ",".join(
                 self._at_position(t) for t in typ.value_types

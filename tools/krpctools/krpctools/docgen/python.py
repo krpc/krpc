@@ -6,7 +6,6 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
     StreamType,
     StructType,
@@ -83,8 +82,6 @@ class PythonDomain(Domain[PythonLanguage]):
             return ":class:`krpc.event.Event`"
         if isinstance(typ, CallType):
             return ":class:`krpc.call.Procedure`"
-        if isinstance(typ, MessageType):
-            return ":class:`krpc.schema.KRPC.%s`" % typ.python_type.__name__
         if isinstance(typ, ClassType):
             return ":class:`%s`" % self.type(typ)
         if isinstance(typ, EnumerationType):
