@@ -514,7 +514,13 @@ The fields of a ``Service`` are:
 
 * ``id`` - The identifier of the service, for the ``service_id`` field of a call.
 
-* ``procedures`` - A list of ``Procedure`` messages, one for each procedure defined by the service.
+* ``procedures`` - A list of ``Procedure`` messages, one for each procedure defined by the service
+  and its classes, named as a call names it.
+
+* ``service_procedures`` - A list of ``Procedure`` messages, one for each procedure of the service
+  itself, named as a member.
+
+* ``properties`` - A list of ``Property`` messages, one for each property of the service.
 
 * ``classes`` - A list of ``Class`` messages, one for each :cs:attr:`KRPCClass` defined by the
   service.
@@ -560,8 +566,10 @@ Details about a procedure are given by a ``Procedure`` message, with the format:
 
 The fields are:
 
-* ``name`` - The name of the procedure. See :ref:`communication-protocol-procedure-names` for more
-  information.
+* ``name`` - The name of the procedure in the ``procedures`` list of a service, and the name of
+  the member elsewhere. See :ref:`communication-protocol-procedure-names` for more information.
+
+* ``procedure`` - The name of the procedure, as a call names it.
 
 * ``id`` - The identifier of the procedure, for the ``procedure_id`` field of a call.
 
@@ -637,6 +645,28 @@ The fields are:
 
   ``mods`` holds the names of the mods, such as ``FAR``.
 
+Properties
+^^^^^^^^^^
+
+Details about a property are given by a ``Property`` message, with the format:
+
+.. literalinclude:: /communication-protocols/krpc.proto
+   :language: protobuf
+   :start-at: message Property {
+   :end-before: message ModRequirement {
+
+The fields are:
+
+* ``name`` - The name of the property.
+
+* ``type`` - The :ref:`type <communication-protocol-type>` of the property's value.
+
+* ``documentation`` - Documentation for the property.
+
+* ``getter`` and ``setter`` - The procedures that get and set the property, as ``Accessor``
+  messages. Each is unset for a property without one. The fields of an ``Accessor`` are those of
+  a ``Procedure`` of the same names, with ``procedure`` the name a call uses.
+
 Classes
 ^^^^^^^
 
@@ -655,6 +685,13 @@ The fields are:
 
 * ``base`` - The name of the base class, qualified by its service, such as ``EVA.Marker``. Empty for
   a class with no base.
+
+* ``base_type`` - The :ref:`type <communication-protocol-type>` of the base class. Unset for a
+  class with no base.
+
+* ``methods``, ``static_methods`` and ``properties`` - The members of the class, as ``Procedure``
+  and ``Property`` messages, including those it inherits. A method's ``parameters`` leave out the
+  instance.
 
 * ``documentation`` - Documentation for the class.
 

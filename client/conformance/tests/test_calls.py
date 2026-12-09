@@ -16,7 +16,13 @@ from driver.errors import (
 )
 from driver.framing import encode_sint32, encode_size
 from driver.helpers import create, to_string
-from driver.scripted import ScriptedServer, definitions, is_call, serve_definitions
+from driver.scripted import (
+    ScriptedServer,
+    definitions,
+    is_call,
+    serve_definitions,
+    with_flat_procedures,
+)
 from driver.testee import TesteeError, wait_until
 
 import krpc.schema.KRPC_pb2 as KRPC
@@ -669,6 +675,11 @@ section(
 )
 
 
+def tree_procedure(name, **fields):
+    """A procedure of a service, as the tree of the definitions holds it"""
+    return KRPC.Procedure(name=name, procedure=name, **fields)
+
+
 def with_definitions(client, server, scripted_server, *added):
     """Connect the client to a scripted server whose definitions are the KRPC service's and
     the added services, in order. Every call but GetServices gets a zero value."""
@@ -726,7 +737,7 @@ def test_service_named_as_a_connection_member(client, server, scripted_server):
     """A service named as a member of the client's connection, such as ``Close``, takes a
     trailing ``_``, as ``close_``. A type named as a declaration the client makes beside the
     service's types does too, as the exposed members of ``TestService`` show."""
-    service = KRPC.Service(name="Close", procedures=[KRPC.Procedure(name="Ping")])
+    service = KRPC.Service(name="Close", service_procedures=[tree_procedure("Ping")])
     with_definitions(client, server, scripted_server, service)
     try:
         style = client.conventions.naming
@@ -743,9 +754,9 @@ def test_internal_procedure(client, server, scripted_server):
     an internal procedure itself, to implement streams, events and server side functions."""
     service = KRPC.Service(
         name="Internals",
-        procedures=[
-            KRPC.Procedure(name="Visible"),
-            KRPC.Procedure(name="Concealed", internal=True),
+        service_procedures=[
+            tree_procedure("Visible"),
+            tree_procedure("Concealed", internal=True),
         ],
     )
     with_definitions(client, server, scripted_server, service)
@@ -775,21 +786,25 @@ def test_unknown_type(client, server, scripted_server):
     service.structs.add(name="Holder").fields.add(
         name="Thing", type=struct_type("Later", "Thing")
     )
-    service.procedures.add(name="Unknown").parameters.add(name="x", type=UNKNOWN_TYPE)
-    service.procedures.add(name="UsesThing").parameters.add(
-        name="thing", type=struct_type("Later", "Thing")
+    service.service_procedures.add(name="Unknown", procedure="Unknown").parameters.add(
+        name="x", type=UNKNOWN_TYPE
     )
-    service.procedures.add(name="DefaultsThing").parameters.add(
+    service.service_procedures.add(
+        name="UsesThing", procedure="UsesThing"
+    ).parameters.add(name="thing", type=struct_type("Later", "Thing"))
+    service.service_procedures.add(
+        name="DefaultsThing", procedure="DefaultsThing"
+    ).parameters.add(
         name="thing",
         type=struct_type("Later", "Thing"),
         has_default_value=True,
         default_value=KRPC.Tuple().SerializeToString(),
     )
-    service.procedures.add(
-        name="UsesHolder", return_type=struct_type("Later", "Holder")
+    service.service_procedures.append(
+        tree_procedure("UsesHolder", return_type=struct_type("Later", "Holder"))
     )
-    known = service.procedures.add(
-        name="Known", return_type=KRPC.Type(code=KRPC.Type.STRING)
+    known = service.service_procedures.add(
+        name="Known", procedure="Known", return_type=KRPC.Type(code=KRPC.Type.STRING)
     )
     known.parameters.add(name="x", type=KRPC.Type(code=KRPC.Type.SINT32))
     with_definitions(client, server, scripted_server, service)
@@ -822,14 +837,16 @@ def test_undefined_type(client, server, scripted_server, case):
     owner = "Later" if case == "wrong-kind" else "Missing"
     if case == "wrong-kind":
         service.enumerations.add(name="Thing").values.add(name="One", value=1)
-    parameter = service.procedures.add(name="UsesThing").parameters.add(
+    parameter = service.service_procedures.add(
+        name="UsesThing", procedure="UsesThing"
+    ).parameters.add(
         name="thing", type=KRPC.Type(code=code, service=owner, name="Thing")
     )
     if case == "enumeration-default":
         parameter.has_default_value = True
         parameter.default_value = encode_sint32(1)
-    known = service.procedures.add(
-        name="Known", return_type=KRPC.Type(code=KRPC.Type.STRING)
+    known = service.service_procedures.add(
+        name="Known", procedure="Known", return_type=KRPC.Type(code=KRPC.Type.STRING)
     )
     known.parameters.add(name="x", type=KRPC.Type(code=KRPC.Type.SINT32))
     with_definitions(client, server, scripted_server, service)
@@ -851,8 +868,9 @@ def test_malformed_definitions(client, server, scripted_server, case):
     service = KRPC.Service(name="Later")
     sint32 = KRPC.Type(code=KRPC.Type.SINT32)
     if case == "list-element-types":
-        service.procedures.add(
+        service.service_procedures.add(
             name="Broken",
+            procedure="Broken",
             return_type=KRPC.Type(code=KRPC.Type.LIST, types=[sint32] * 2),
         )
     else:
@@ -884,7 +902,7 @@ def test_enumeration_default(client, server, scripted_server, case):
     if case == "in-a-list":
         typ = KRPC.Type(code=KRPC.Type.LIST, types=[typ])
         default = KRPC.List(items=[default]).SerializeToString()
-    user.procedures.add(name="Frob").parameters.add(
+    user.service_procedures.add(name="Frob", procedure="Frob").parameters.add(
         name="mode", type=typ, has_default_value=True, default_value=default
     )
     order = [modes, user] if case == "defined-before" else [user, modes]
@@ -912,7 +930,7 @@ def test_structure_default(client, server, scripted_server, case):
         name="Inner", type=struct_type("Inners", "Inner")
     )
     inner = KRPC.Tuple(items=[encode_sint32(5)]).SerializeToString()
-    user.procedures.add(name="Frob").parameters.add(
+    user.service_procedures.add(name="Frob", procedure="Frob").parameters.add(
         name="outer",
         type=struct_type("User", "Outer"),
         has_default_value=True,
@@ -948,7 +966,8 @@ def test_long_request(client, server, scripted_server):
     """A call whose service name, procedure name and argument are longer than 127 bytes,
     with 200 arguments, arrives intact."""
     service = KRPC.Service(name="Service" + "x" * 200)
-    procedure = service.procedures.add(name="Procedure" + "x" * 200)
+    name = "Procedure" + "x" * 200
+    procedure = service.service_procedures.add(name=name, procedure=name)
     procedure.parameters.add(name="text", type=KRPC.Type(code=KRPC.Type.STRING))
     for i in range(199):
         procedure.parameters.add(name="x%d" % i, type=KRPC.Type(code=KRPC.Type.SINT32))
@@ -960,7 +979,7 @@ def test_long_request(client, server, scripted_server):
         scripted.serve()
 
     scripted = scripted_server(script)
-    scripted.services = services.SerializeToString()
+    scripted.services = with_flat_procedures(services).SerializeToString()
     client.connect(scripted.endpoint())
     try:
         text = "t" * 300

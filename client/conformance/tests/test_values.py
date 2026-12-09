@@ -1306,15 +1306,23 @@ def add_struct_field(service: KRPC.Service) -> None:
     default value is a TestStruct go, as the default has the generated fields."""
     struct = next(x for x in service.structs if x.name == "TestStruct")
     struct.fields.add(name="Appended", type=KRPC.Type(code=KRPC.Type.SINT32))
-    kept = [
-        x
-        for x in service.procedures
-        if not any(
-            p.has_default_value and p.type.name == "TestStruct" for p in x.parameters
-        )
-    ]
+    groups = [service.service_procedures]
+    groups.extend(
+        group for x in service.classes for group in (x.methods, x.static_methods)
+    )
+    for group in groups:
+        kept = [
+            x
+            for x in group
+            if not any(
+                p.has_default_value and p.type.name == "TestStruct"
+                for p in x.parameters
+            )
+        ]
+        del group[:]
+        group.extend(kept)
+    # The flat list is filled again from the tree
     del service.procedures[:]
-    service.procedures.extend(kept)
 
 
 @profile("declarations", "definitions")

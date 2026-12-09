@@ -661,6 +661,7 @@ def test_unknown_base_class(client, server, scripted_server):
         for cls in service.classes:
             if cls.name == "Circle":
                 cls.base = "MissingService.Shape"
+                cls.base_type.service = "MissingService"
 
     with scripted_connection(
         client, server, scripted_server, services=services

@@ -81,9 +81,67 @@ def serve_definitions(
             scripted.answer_each(answer)
 
     scripted = scripted_server(script)
+    services = with_flat_procedures(services)
     scripted.services = services.SerializeToString()
     client.connect(scripted.endpoint())
     return scripted
+
+
+def with_flat_procedures(services: KRPC.Services) -> KRPC.Services:
+    """The definitions, with the flat procedure list of each service that has none filled
+    from its tree, as the server sends both"""
+    result = KRPC.Services()
+    result.CopyFrom(services)
+    for service in result.services:
+        if service.procedures:
+            continue
+        _add_flat(service, service.service_procedures, service.properties, None)
+        for cls in service.classes:
+            this = KRPC.Parameter(
+                name="this",
+                type=KRPC.Type(
+                    code=KRPC.Type.CLASS,
+                    service=service.name,
+                    name=cls.name,
+                    service_id=service.id,
+                    id=cls.id,
+                ),
+            )
+            _add_flat(service, cls.methods, cls.properties, this)
+            _add_flat(service, cls.static_methods, [], None)
+    return result
+
+
+def _add_flat(service, methods, properties, this) -> None:
+    """Add the procedures of methods and properties to the flat list, each named as a call
+    names it, with the instance first for a class member"""
+    for method in methods:
+        flat = service.procedures.add()
+        flat.CopyFrom(method)
+        flat.name = method.procedure
+        if this is not None:
+            del flat.parameters[:]
+            flat.parameters.extend([this, *method.parameters])
+    for prop in properties:
+        instance = [] if this is None else [this]
+        if prop.HasField("getter"):
+            service.procedures.add(
+                name=prop.getter.procedure,
+                procedure=prop.getter.procedure,
+                id=prop.getter.id,
+                parameters=instance,
+                return_type=prop.type,
+                documentation=prop.documentation,
+            )
+        if prop.HasField("setter"):
+            value = KRPC.Parameter(name="value", type=prop.type)
+            service.procedures.add(
+                name=prop.setter.procedure,
+                procedure=prop.setter.procedure,
+                id=prop.setter.id,
+                parameters=[*instance, value],
+                documentation=prop.documentation,
+            )
 
 
 def _is_service_call(call: KRPC.ProcedureCall, service: str, procedure: str) -> bool:

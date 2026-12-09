@@ -100,6 +100,15 @@ class TestOpenApi(TestCase):
         body = path["put"]["requestBody"]["content"]["application/json"]["schema"]
         self.assertEqual(["value"], body["required"])
 
+    def test_deprecated_property(self) -> None:
+        paths = self.document()["paths"]
+        path = paths["/test-service/deprecated-property"]
+        self.assertTrue(path["get"]["deprecated"])
+        self.assertTrue(path["put"]["deprecated"])
+        path = paths["/test-service/deprecated-setter-property"]
+        self.assertNotIn("deprecated", path["get"])
+        self.assertTrue(path["put"]["deprecated"])
+
     def test_optional_parameters(self) -> None:
         post = self.document()["paths"]["/test-service/optional-arguments"]["post"]
         body = post["requestBody"]["content"]["application/json"]["schema"]
