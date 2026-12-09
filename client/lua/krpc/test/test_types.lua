@@ -1,5 +1,6 @@
 local luaunit = require 'luaunit'
 local class = require 'pl.class'
+local tablex = require 'pl.tablex'
 local Types = require 'krpc.types'
 local Service = require 'krpc.service'
 
@@ -76,7 +77,7 @@ function TestTypes:test_class_that_derives_from_itself()
       { name = 'Circle', base = { service = 'ServiceA', name = 'Shape' } },
     } },
   }
-  local ok, err = pcall(Service.class_hierarchy, services)
+  local ok, err = pcall(Service.class_hierarchy, services, {ServiceA = {}})
   luaunit.assertFalse(ok)
   luaunit.assertStrContains(err, 'derives from itself')
 end
@@ -126,6 +127,79 @@ function TestTypes:test_member_a_deprecated_class_inherits()
   luaunit.assertEquals(warnings_of('Shape'), {})
   luaunit.assertEquals(warnings_of('Oval'), {'ServiceA.Oval.describe is deprecated: Use Ellipse'})
   luaunit.assertEquals(warnings_of('Ellipse'), {})
+end
+
+-- A definition that counts the reads of the given member groups, by the name of the definition
+-- and the group
+local function counting(definition, groups, counts, path)
+  local hidden = {}
+  for _, group in ipairs(groups) do
+    hidden[group] = definition[group]
+    definition[group] = nil
+  end
+  return setmetatable(definition, { __index = function(_, key)
+    if tablex.find(groups, key) then
+      counts[path .. '.' .. key] = (counts[path .. '.' .. key] or 0) + 1
+      return hidden[key]
+    end
+  end })
+end
+
+function TestTypes:test_one_walk_of_each_group_at_connect()
+  -- Circle (deprecated, so its inherited members are wrapped) derives from Shape, in another
+  -- service that also has a procedure and a property
+  local string_type = {code = Types.STRING, service = '', name = '', types = {}}
+  local function class_definition(id, name, base)
+    return {
+      id = id, name = name, deprecated = base ~= nil,
+      base = base and { code = Types.CLASS, service = 'ServiceB', name = base, types = {} },
+      methods = {{
+        name = 'Describe', procedure = name .. '_Describe', parameters = {},
+        return_type = string_type,
+      }},
+      static_methods = {{
+        name = 'Make', procedure = name .. '_static_Make', parameters = {},
+      }},
+      properties = {{
+        name = 'Name', type = string_type, getter = { procedure = name .. '_get_Name' },
+      }},
+    }
+  end
+  local counts = {}
+  local class_groups = {'methods', 'static_methods', 'properties'}
+  local service_groups = {'procedures', 'properties'}
+  local function service_definition(name, cls, extra)
+    local svc = {
+      id = 1, name = name, enumerations = {}, structs = {}, exceptions = {},
+      classes = { counting(cls, class_groups, counts, name .. '.' .. cls.name) },
+    }
+    for key, value in pairs(extra) do
+      svc[key] = value
+    end
+    return counting(svc, service_groups, counts, name)
+  end
+  local derived = service_definition('ServiceA', class_definition(1, 'Circle', 'Shape'), {})
+  local base = service_definition('ServiceB', class_definition(2, 'Shape'), {
+    procedures = {{ name = 'Run', procedure = 'Run', parameters = {} }},
+    properties = {{
+      name = 'Size', type = string_type, getter = { procedure = 'get_Size' },
+    }},
+  })
+  local connection = {_types = Types(), _procedure_parameters = {}}
+  connection._invoke = function() return 'value' end
+  Service.create_services(connection, {derived, base})
+  luaunit.assertEquals(counts, {
+    ['ServiceA.procedures'] = 1,
+    ['ServiceA.properties'] = 1,
+    ['ServiceA.Circle.methods'] = 1,
+    ['ServiceA.Circle.static_methods'] = 1,
+    ['ServiceA.Circle.properties'] = 1,
+    ['ServiceB.procedures'] = 1,
+    ['ServiceB.properties'] = 1,
+    ['ServiceB.Shape.methods'] = 1,
+    ['ServiceB.Shape.static_methods'] = 1,
+    ['ServiceB.Shape.properties'] = 1,
+  })
 end
 
 return TestTypes

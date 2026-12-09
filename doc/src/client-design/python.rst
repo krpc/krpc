@@ -10,8 +10,10 @@ Services and Declarations
 
 Every service is built at connect from ``GetServices``, by ``create_service``. The client then has
 the members of the server it connects to, including those another mod adds to a shipped class. It
-takes each method, static method and property from its group in the ``Services`` message.
-Each client has its own classes, in its ``Types``, so a static method is a closure over its client.
+takes each method, static method and property from its group in the ``Services`` message. One walk
+of each service's groups lists its members, and the deprecation pass, the class hierarchy and the
+builders read that list. Each client has its own classes, in its ``Types``, so a static method is a
+closure over its client.
 
 * A connect registers the types of every service, then builds the services. The types come first as
   a procedure can use a type from any service. A parameter's default value can also be an

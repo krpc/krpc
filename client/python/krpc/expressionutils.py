@@ -8,7 +8,7 @@ from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING, NamedTuple
 
 import krpc.schema.KRPC_pb2 as KRPC
-from krpc.service import _member_name
+from krpc.service import METHOD, STATIC_METHOD, _member_name
 from krpc.types import RemoteObject
 
 if TYPE_CHECKING:
@@ -74,9 +74,7 @@ def build_ptype(code: int, types: list[KRPC.Type] | None = None) -> KRPC.Type:
     return typ
 
 
-# The kinds of member the index keys a procedure by
-METHOD = "method"
-STATIC_METHOD = "static_method"
+# The kinds of accessor the index keys a procedure by, with METHOD and STATIC_METHOD
 GETTER = "getter"
 SETTER = "setter"
 
