@@ -11,7 +11,10 @@ import java.util.Set;
 import krpc.schema.KRPC;
 import org.javatuples.Tuple;
 
-/** Encodes values for kRPC procedure calls. */
+/**
+ * Encodes values for kRPC procedure calls.
+ * For generated service code only, outside the client's compatibility guarantee.
+ */
 public class Encoder {
   // The presence bool a nullable position carries ahead of its value, written exactly as a
   // bool value is

@@ -23,6 +23,8 @@ namespace krpc {
 template <typename T>
 class RemoteObject;
 
+/** The encoding of values. For generated service code only, outside the client's compatibility
+    guarantee. */
 namespace encoder {
 
 std::string encode(float value);

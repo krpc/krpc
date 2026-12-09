@@ -45,6 +45,8 @@ template <typename T>
 class Stream {
  public:
   Stream();
+  /** A stream of a call. For generated service code only, outside the client's compatibility
+      guarantee. */
   Stream(Connection& connection, const schema::ProcedureCall& call);
   Stream(const Stream<T>& other);
   Stream(Stream<T>&& other) noexcept;

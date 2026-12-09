@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using Google.Protobuf;
@@ -9,13 +10,14 @@ namespace KRPC.Client
 {
     /// <summary>
     /// Decodes values from the protocol buffer messages of kRPC.
+    /// For generated service code only, outside the client's compatibility guarantee.
     /// </summary>
+    [EditorBrowsable (EditorBrowsableState.Never)]
     public static class Decoder
     {
         /// <summary>
         /// Decode a value at a slot, of the type the given spec describes. The counterpart of
         /// <see cref="Encoder.Encode"/>.
-        /// Should not be called directly. This interface is used by service client stubs.
         /// </summary>
         public static object Decode (ByteString value, TypeSpec spec, IConnection client)
         {

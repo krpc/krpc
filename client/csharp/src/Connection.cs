@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Linq.Expressions;
@@ -909,8 +910,9 @@ namespace KRPC.Client
 
         /// <summary>
         /// Invoke a remote procedure.
-        /// Should not be called directly. This interface is used by service client stubs.
+        /// For generated service code only, outside the client's compatibility guarantee.
         /// </summary>
+        [EditorBrowsable (EditorBrowsableState.Never)]
         public ProcedureResult Invoke (string service, string procedure, IList<ByteString> arguments = null)
         {
             return Invoke (service, procedure, arguments, global::KRPC.Schema.KRPC.Type.Types.TypeCode.None);
@@ -918,8 +920,9 @@ namespace KRPC.Client
 
         /// <summary>
         /// Invoke a remote procedure that returns a value with the given type code.
-        /// Should not be called directly. This interface is used by service client stubs.
+        /// For generated service code only, outside the client's compatibility guarantee.
         /// </summary>
+        [EditorBrowsable (EditorBrowsableState.Never)]
         public ProcedureResult Invoke (string service, string procedure, IList<ByteString> arguments, global::KRPC.Schema.KRPC.Type.Types.TypeCode returnCode)
         {
             CheckDisposed ();
@@ -1395,8 +1398,9 @@ namespace KRPC.Client
 
         /// <summary>
         /// Add the function that creates the exception for a server exception, from its message.
-        /// Should only be called by generated client stubs.
+        /// For generated service code only, outside the client's compatibility guarantee.
         /// </summary>
+        [EditorBrowsable (EditorBrowsableState.Never)]
         public void AddExceptionType (string service, string name, Func<string, System.Exception> create)
         {
             CheckDisposed ();

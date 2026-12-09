@@ -518,8 +518,8 @@ public class Connection implements AutoCloseable {
   }
 
   /**
-   * Invoke a remote procedure call. Should not be called directly. This
-   * interface is for generated service code.
+   * Invoke a remote procedure call.
+   * For generated service code only, outside the client's compatibility guarantee.
    */
   public KRPC.ProcedureResult invoke(String service, String procedure, ByteString... arguments) {
     return invoke(buildCall(service, procedure, arguments));
@@ -696,7 +696,7 @@ public class Connection implements AutoCloseable {
 
   /**
    * Add an exception type.
-   * Should only be called by generated client stubs.
+   * For generated service code only, outside the client's compatibility guarantee.
    */
   public <T> void addExceptionType(String service, String name, Class<T> exnType) {
     exceptionTypes.put(service + "." + name, exnType);

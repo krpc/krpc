@@ -64,11 +64,14 @@ class Connection {
 
   /** Invoke the calls of a request, and return the result of the first. The first call fetches
       the server's list of services, to find the procedures that return a new stream or event.
-      A failed fetch is not retried. */
+      A failed fetch is not retried. For generated service code only, outside the client's
+      compatibility guarantee. */
   schema::ProcedureResult invoke(const schema::Request& request);
-  /** Invoke a call, as invoke(const schema::Request&) does. */
+  /** Invoke a call, as invoke(const schema::Request&) does. For generated service code only,
+      outside the client's compatibility guarantee. */
   schema::ProcedureResult invoke(const schema::ProcedureCall& call);
-  /** Invoke a procedure, as invoke(const schema::Request&) does. */
+  /** Invoke a procedure, as invoke(const schema::Request&) does. For generated service code only,
+      outside the client's compatibility guarantee. */
   schema::ProcedureResult invoke(
       std::string_view service, std::string_view procedure,
       const std::vector<encoder::Value>& args = std::vector<encoder::Value>());
@@ -76,8 +79,9 @@ class Connection {
   /** The kind of value a procedure returns: the id of a new stream, which for an event is the id
       of its stream, or any other value. */
   enum class Returns : uint8_t { value, stream };
-  /** Invoke a procedure that returns what returns says, as generated stubs do. A new stream or
-      event is registered with the stream manager. */
+  /** Invoke a procedure that returns what returns says. A new stream or event is registered with
+      the stream manager. For generated service code only, outside the client's compatibility
+      guarantee. */
   schema::ProcedureResult invoke(std::string_view service, std::string_view procedure,
                                  const std::vector<encoder::Value>& args, Returns returns);
 
@@ -86,12 +90,18 @@ class Connection {
       connected. */
   void close();
 
+  /** Build a request of one call. For generated service code only, outside the client's
+      compatibility guarantee. */
   static schema::Request build_request(
       std::string_view service, std::string_view procedure,
       const std::vector<encoder::Value>& args = std::vector<encoder::Value>());
+  /** Build a call. For generated service code only, outside the client's compatibility
+      guarantee. */
   static schema::ProcedureCall build_call(
       std::string_view service, std::string_view procedure,
       const std::vector<encoder::Value>& args = std::vector<encoder::Value>());
+  /** Add the function that throws a service's exception type. For generated service code only,
+      outside the client's compatibility guarantee. */
   void add_exception_thrower(const std::string& service, const std::string& name,
                              const std::function<void(std::string)>& thrower);
 
@@ -121,7 +131,11 @@ class Connection {
  public:
   /** Throw a ConnectionError if the client is not connected to a server. */
   void check_connected() const;
+  /** Add a stream of a call. For generated service code only, outside the client's compatibility
+      guarantee. */
   std::shared_ptr<StreamImpl> add_stream(const schema::ProcedureCall& call);
+  /** The stream with the given id. For generated service code only, outside the client's
+      compatibility guarantee. */
   std::shared_ptr<StreamImpl> get_stream(uint64_t id);
 
   /**
