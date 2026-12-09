@@ -25,7 +25,7 @@ namespace KRPC.Client.Services.KRPC
     {
         internal static readonly global::KRPC.Client.TypeSpec Spec0 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.KRPC.Expression));
         internal static readonly global::KRPC.Client.TypeSpec Spec1 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.Expression>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec2 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Schema.KRPC.ProcedureCall));
+        internal static readonly global::KRPC.Client.TypeSpec Spec2 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Procedure));
         internal static readonly global::KRPC.Client.TypeSpec Spec3 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IDictionary<int,global::KRPC.Client.Services.KRPC.Expression>));
         internal static readonly global::KRPC.Client.TypeSpec Spec4 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.KRPC.Type));
         internal static readonly global::KRPC.Client.TypeSpec Spec5 = global::KRPC.Client.TypeSpec.For (typeof(bool));
@@ -1583,7 +1583,7 @@ namespace KRPC.Client.Services.KRPC
         /// <param name="call">The procedure call.</param>
         /// <param name="connection">A connection object.</param>
         [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "Expression_static_Call", typeof(_TypeSpecs))]
-        public static global::KRPC.Client.Services.KRPC.Expression Call (global::KRPC.Client.IConnection connection, global::KRPC.Schema.KRPC.ProcedureCall call)
+        public static global::KRPC.Client.Services.KRPC.Expression Call (global::KRPC.Client.IConnection connection, global::KRPC.Client.Procedure call)
         {
             if (connection == null)
                 throw new global::System.ArgumentNullException (nameof (connection));
@@ -1608,7 +1608,7 @@ namespace KRPC.Client.Services.KRPC
         /// <param name="args">Expressions computing the call's arguments, by position.</param>
         /// <param name="connection">A connection object.</param>
         [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "Expression_static_CallWithArguments", typeof(_TypeSpecs))]
-        public static global::KRPC.Client.Services.KRPC.Expression CallWithArguments (global::KRPC.Client.IConnection connection, global::KRPC.Schema.KRPC.ProcedureCall call, global::System.Collections.Generic.IDictionary<int,global::KRPC.Client.Services.KRPC.Expression> args)
+        public static global::KRPC.Client.Services.KRPC.Expression CallWithArguments (global::KRPC.Client.IConnection connection, global::KRPC.Client.Procedure call, global::System.Collections.Generic.IDictionary<int,global::KRPC.Client.Services.KRPC.Expression> args)
         {
             if (connection == null)
                 throw new global::System.ArgumentNullException (nameof (connection));
@@ -4336,7 +4336,7 @@ namespace KRPC.Client.Services.KRPC
             /// </remarks>
             /// <param name="call">The procedure call.</param>
             [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "Expression_static_Call", typeof(_TypeSpecs))]
-            public global::KRPC.Client.Services.KRPC.Expression Call (global::KRPC.Schema.KRPC.ProcedureCall call)
+            public global::KRPC.Client.Services.KRPC.Expression Call (global::KRPC.Client.Procedure call)
             {
                 return global::KRPC.Client.Services.KRPC.Expression.Call (connection, call);
             }
@@ -4354,7 +4354,7 @@ namespace KRPC.Client.Services.KRPC
             /// <param name="call">The call template.</param>
             /// <param name="args">Expressions computing the call's arguments, by position.</param>
             [global::KRPC.Client.Attributes.RPCAttribute ("KRPC", "Expression_static_CallWithArguments", typeof(_TypeSpecs))]
-            public global::KRPC.Client.Services.KRPC.Expression CallWithArguments (global::KRPC.Schema.KRPC.ProcedureCall call, global::System.Collections.Generic.IDictionary<int,global::KRPC.Client.Services.KRPC.Expression> args)
+            public global::KRPC.Client.Services.KRPC.Expression CallWithArguments (global::KRPC.Client.Procedure call, global::System.Collections.Generic.IDictionary<int,global::KRPC.Client.Services.KRPC.Expression> args)
             {
                 return global::KRPC.Client.Services.KRPC.Expression.CallWithArguments (connection, call, args);
             }

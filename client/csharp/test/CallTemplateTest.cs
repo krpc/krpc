@@ -7,8 +7,9 @@ namespace KRPC.Client.Test
     [TestFixture]
     public class CallTemplateTest
     {
-        static void AssertTemplate (string procedure, Schema.KRPC.ProcedureCall call)
+        static void AssertTemplate (string procedure, CallTemplate template)
         {
+            var call = template.Message;
             Assert.AreEqual ("TestService", call.Service);
             Assert.AreEqual (procedure, call.Procedure);
             Assert.IsEmpty (call.Arguments);

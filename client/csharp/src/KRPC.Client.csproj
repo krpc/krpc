@@ -38,6 +38,8 @@
     <Compile Include="EncodingException.cs" />
     <Compile Include="Event.cs" />
     <Compile Include="ExpressionUtils.cs" />
+    <Compile Include="Call.cs" />
+    <Compile Include="CallTemplate.cs" />
     <Compile Include="CompilationException.cs" />
     <Compile Include="DisconnectReason.cs" />
     <Compile Include="Function.cs" />
@@ -47,6 +49,7 @@
     <Compile Include="Transport.cs" />
     <Compile Include="TCPIPTransport.cs" />
     <Compile Include="LocalTransport.cs" />
+    <Compile Include="Procedure.cs" />
     <Compile Include="ProcedureSpecs.cs" />
     <Compile Include="RemoteException.cs" />
     <Compile Include="ServerException.cs" />

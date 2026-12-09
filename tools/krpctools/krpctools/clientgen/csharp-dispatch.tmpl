@@ -77,7 +77,7 @@ namespace KRPC.Client.Conformance
             }
         }
 
-        static global::KRPC.Schema.KRPC.ProcedureCall Call{{ service_name }} (Connection connection, string procedure, global::System.Collections.Generic.IList<Value> args, bool bound)
+        static global::KRPC.Client.Call Call{{ service_name }} (Connection connection, string procedure, global::System.Collections.Generic.IList<Value> args, bool bound)
         {
             switch (procedure) {
             {% for member in members if member.stream %}
@@ -101,7 +101,7 @@ namespace KRPC.Client.Conformance
             }
         }
 
-        static global::KRPC.Schema.KRPC.ProcedureCall CallTemplate{{ service_name }} (Connection connection, string procedure)
+        static global::KRPC.Client.CallTemplate CallTemplate{{ service_name }} (Connection connection, string procedure)
         {
             switch (procedure) {
             {% for member in members if member.template %}

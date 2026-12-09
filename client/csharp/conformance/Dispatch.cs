@@ -45,7 +45,7 @@ namespace KRPC.Client.Conformance
             }
         }
 
-        public static global::KRPC.Schema.KRPC.ProcedureCall CallTemplate (Connection connection, Invoke invoke)
+        public static CallTemplate CallTemplate (Connection connection, Invoke invoke)
         {
             switch (invoke.Service) {
             case "KRPC":
@@ -59,7 +59,7 @@ namespace KRPC.Client.Conformance
             }
         }
 
-        public static global::KRPC.Schema.KRPC.ProcedureCall Call (Connection connection, Invoke invoke)
+        public static Call Call (Connection connection, Invoke invoke)
         {
             var args = invoke.Arguments;
             switch (invoke.Service) {

@@ -1,5 +1,6 @@
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
@@ -237,6 +238,8 @@ class CsharpLanguage(Language):
             return self.type_map[Type.UINT64]
         if isinstance(typ, EventType):
             return "global::KRPC.Client.Event"
+        if isinstance(typ, CallType):
+            return "global::KRPC.Client.Procedure"
         if isinstance(typ, MessageType):
             return "global::KRPC.Schema.KRPC.%s" % typ.python_type.__name__
         if isinstance(typ, TupleType):

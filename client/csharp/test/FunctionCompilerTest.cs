@@ -1343,11 +1343,8 @@ namespace KRPC.Client.Test
         {
             var obj = Connection.TestService ().CreateTestObject ("runeffect");
             obj.IntProperty = 1;
-            var call = new KRPC.Schema.KRPC.ProcedureCall ();
-            call.Service = "TestService";
-            call.Procedure = "TestClass_set_IntProperty";
             var expression = Expr.CallWithArguments (
-                Connection, call,
+                Connection, Connection.GetSetCallTemplate<TestClass> (nameof (TestClass.IntProperty)),
                 new Dictionary<int, Expr> {
                     { 0, Expr.ConstantObject (Connection, RemoteObject.GetObjectId (obj)) },
                     { 1, Expr.ConstantInt (Connection, 42) }

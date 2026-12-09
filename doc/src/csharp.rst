@@ -852,84 +852,101 @@ Client API Reference
       Compiles a server side function built with the expression API on the server, so that its
       first run is as fast as later ones, and returns the function.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetCall<TResult>(Expression<Func<TResult>> expression)
+   .. function:: static Call GetCall<TResult>(Expression<Func<TResult>> expression)
 
-      Converts a lambda expression that makes one remote procedure call into a
-      ``KRPC.Schema.KRPC.ProcedureCall`` message, for use in a server side function built with the
-      expression API. See :ref:`server-side-functions-api`. Throws an
-      :type:`System.ArgumentException` if the lambda does more than make one call, or calls a
-      member that is not a remote procedure.
+      Converts a lambda expression that makes one remote procedure call into a :type:`Call`, for
+      use in a server side function built with the expression API. See
+      :ref:`server-side-functions-api`. Throws an :type:`System.ArgumentException` if the lambda
+      does more than make one call, or calls a member that is not a remote procedure.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetCall(Expression<Action> expression)
+   .. function:: static Call GetCall(Expression<Action> expression)
 
       Converts a lambda expression that makes one call to a procedure with no return value, as
       the overload above does.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetCall(LambdaExpression expression)
+   .. function:: static Call GetCall(LambdaExpression expression)
 
       Converts a lambda expression of any delegate type, as the overload above does.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetCall(object instance, string property)
+   .. function:: static Call GetCall(object instance, string property)
 
       Converts a read of a property of an object or service, named as
       ``nameof (Flight.MeanAltitude)``. Throws an :type:`System.ArgumentException` if the object
       has no such property.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetSetCall<TValue>(Expression<Func<TValue>> property, TValue value)
+   .. function:: static Call GetSetCall<TValue>(Expression<Func<TValue>> property, TValue value)
 
       Converts a call of a property's setter, named by a lambda that reads the property, such as
-      ``() => control.Pitch``, into a ``KRPC.Schema.KRPC.ProcedureCall`` message that sets it to the
-      value. The object is evaluated, and the property is not read. Throws an
-      :type:`System.ArgumentException` if the lambda does more than read a property, or the
-      property has no setter that is a remote procedure.
+      ``() => control.Pitch``, into a :type:`Call` that sets it to the value. The object is
+      evaluated, and the property is not read. Throws an :type:`System.ArgumentException` if the
+      lambda does more than read a property, or the property has no setter that is a remote
+      procedure.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetSetCall<TValue>(object instance, string property, TValue value)
+   .. function:: static Call GetSetCall<TValue>(object instance, string property, TValue value)
 
       Converts a call of the setter of a property of an object or service, named as
       ``nameof (Control.Pitch)``, as the overload above does. Throws an
       :type:`System.ArgumentException` if the value is not of the property's type.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetCallTemplate<T, TResult>(Expression<Func<T, TResult>> expression)
+   .. function:: static CallTemplate GetCallTemplate<T, TResult>(Expression<Func<T, TResult>> expression)
 
-      The call template of a member of a class, a ``KRPC.Schema.KRPC.ProcedureCall`` message that
-      names the procedure and carries no arguments, for
+      The call template of a member of a class, a :type:`CallTemplate` that names the procedure
+      and carries no arguments, for
       :meth:`~KRPC.Client.Services.KRPC.Expression.CallWithArguments` to supply each one. The
       lambda reads a property or calls a method of its parameter, such as
       ``(Engine e) => e.HasFuel``, and is not evaluated. Throws an
       :type:`System.ArgumentException` if the lambda does more than that, or names a member that
       is not a remote procedure.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetCallTemplate<T>(Expression<Action<T>> expression)
+   .. function:: static CallTemplate GetCallTemplate<T>(Expression<Action<T>> expression)
 
       The call template of a method with no return value, as the overload above.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetCallTemplate<TResult>(Expression<Func<TResult>> expression)
+   .. function:: static CallTemplate GetCallTemplate<TResult>(Expression<Func<TResult>> expression)
 
       The call template of a member of a service, or of a static method. The lambda takes no
       parameter, such as ``() => connection.SpaceCenter ().UT``, and its arguments are not
       evaluated. Throws an :type:`System.ArgumentException` if the lambda names a member of an
       object, which takes the overload above.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetCallTemplate(Expression<Action> expression)
+   .. function:: static CallTemplate GetCallTemplate(Expression<Action> expression)
 
       The call template of a procedure with no return value, as the overload above.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetSetCallTemplate<T>(string property)
+   .. function:: static CallTemplate GetSetCallTemplate<T>(string property)
 
       The call template of a property's setter, on a class or on a service's ``Service`` class,
       named as ``nameof (Engine.Throttle)``. Throws an :type:`System.ArgumentException` if the
       property has no setter that is a remote procedure.
       :ref:`server-side-functions-collections` uses a call template.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetSetCallTemplate<T, TValue>(Expression<Func<T, TValue>> property)
+   .. function:: static CallTemplate GetSetCallTemplate<T, TValue>(Expression<Func<T, TValue>> property)
 
       The call template of a property's setter on a class, named by a lambda that reads it from
       its parameter, such as ``(Engine e) => e.Throttle``. The lambda is not evaluated.
 
-   .. function:: static KRPC.Schema.KRPC.ProcedureCall GetSetCallTemplate<TValue>(Expression<Func<TValue>> property)
+   .. function:: static CallTemplate GetSetCallTemplate<TValue>(Expression<Func<TValue>> property)
 
       The call template of a property's setter on a service, named by a lambda that reads it, such
       as ``() => connection.SpaceCenter ().TargetVessel``.
+
+.. class:: Procedure
+
+   A call of a remote procedure, as a :type:`Call` or a :type:`CallTemplate`, which
+   :meth:`~KRPC.Client.Services.KRPC.Expression.Call` and
+   :meth:`~KRPC.Client.Services.KRPC.Expression.CallWithArguments` take.
+
+.. class:: Call
+
+   A call of a remote procedure with its arguments, returned by
+   :meth:`~KRPC.Client.Connection.GetCall` and :meth:`~KRPC.Client.Connection.GetSetCall`.
+   Derives :type:`Procedure`.
+
+.. class:: CallTemplate
+
+   A call of a remote procedure with no arguments, returned by
+   :meth:`~KRPC.Client.Connection.GetCallTemplate` and
+   :meth:`~KRPC.Client.Connection.GetSetCallTemplate`. Derives :type:`Procedure`.
 
 .. class:: RemoteObject
 

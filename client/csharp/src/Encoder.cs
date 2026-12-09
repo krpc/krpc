@@ -153,6 +153,8 @@ namespace KRPC.Client
                 return value => EncodeDictionary (value, spec);
             case TypeKind.Message:
                 return value => ((IMessage)value).ToByteString ();
+            case TypeKind.Procedure:
+                return value => ((Procedure)value).Message.ToByteString ();
             default:
                 throw new ArgumentException (type + " is not a serializable type");
             }
