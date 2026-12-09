@@ -10,6 +10,7 @@
 #include <utility>
 #include <vector>
 
+#include "krpc/codec_message.hpp"
 #include "krpc/krpc.pb.hpp"
 
 namespace google {
@@ -72,51 +73,40 @@ inline std::string encode(const RemoteObject<T>& object) {
   return message.SerializeAsString();
 }
 
-// A collection is sent as a message holding its items, one encoded value each. That message is
-// kept between calls: clearing it reuses the storage the items it held last time have, where a
-// message made for the call goes to the allocator for every item and gives it all back again.
-// It is one per thread, as a stream is added from the thread that reads stream updates while
-// the program is making calls of its own. It is one per element type, which makes it safe to
-// reuse: reaching this function again while it is running takes a collection of itself, which
-// is not a type that can be written.
+// A collection is sent as a message holding its items, one encoded value each
 template <typename T>
 inline std::string encode(const std::vector<T>& list) {
-  static thread_local krpc::schema::List listMessage;
-  listMessage.Clear();
+  CodecMessage<schema::List> message;
   for (typename std::vector<T>::const_iterator x = list.begin(); x != list.end(); ++x)
-    listMessage.add_items(encode_item(*x));
-  return encode(listMessage);
+    message->add_items(encode_item(*x));
+  return encode(*message);
 }
 
 template <typename K, typename V>
 inline std::string encode(const std::map<K, V>& dictionary) {
-  static thread_local krpc::schema::Dictionary dictionaryMessage;
-  dictionaryMessage.Clear();
+  CodecMessage<schema::Dictionary> message;
   for (typename std::map<K, V>::const_iterator x = dictionary.begin(); x != dictionary.end(); ++x) {
-    schema::DictionaryEntry* entry = dictionaryMessage.add_entries();
+    schema::DictionaryEntry* entry = message->add_entries();
     entry->set_key(encode(x->first));
     entry->set_value(encode_item(x->second));
   }
-  return encode(dictionaryMessage);
+  return encode(*message);
 }
 
 template <typename T>
 inline std::string encode(const std::set<T>& set) {
-  static thread_local krpc::schema::Set setMessage;
-  setMessage.Clear();
+  CodecMessage<schema::Set> message;
   for (typename std::set<T>::const_iterator x = set.begin(); x != set.end(); ++x)
-    setMessage.add_items(encode(*x));
-  return encode(setMessage);
+    message->add_items(encode(*x));
+  return encode(*message);
 }
 
 template <typename... Ts>
 inline std::string encode(const std::tuple<Ts...>& tuple) {
-  // See the note on the list above for why the message this is sent in is kept between calls.
-  static thread_local krpc::schema::Tuple tupleMessage;
-  tupleMessage.Clear();
-  // The message is not captured: it lives for the thread, not for this call.
-  std::apply([](const Ts&... args) { (tupleMessage.add_items(encode_item(args)), ...); }, tuple);
-  return encode(tupleMessage);
+  CodecMessage<schema::Tuple> message;
+  std::apply([&message](const Ts&... args) { (message->add_items(encode_item(args)), ...); },
+             tuple);
+  return encode(*message);
 }
 
 // Encode one of the values a collection or a structure holds. A nullable position is a

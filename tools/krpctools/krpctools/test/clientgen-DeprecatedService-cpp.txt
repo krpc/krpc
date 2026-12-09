@@ -288,13 +288,11 @@ namespace encoder {
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::DeprecatedService::ServiceStruct& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.field));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.field));
+    return krpc::encoder::encode(*message);
   }
 
 }  // namespace encoder
@@ -310,11 +308,11 @@ namespace decoder {
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::DeprecatedService::ServiceStruct& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 1)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 1)
       throw EncodingError("Value for ServiceStruct does not have all of its fields");
-    decode_item(value.field, structMessage.items(0), connection);
+    decode_item(value.field, message->items(0), connection);
   }
 
 }  // namespace decoder

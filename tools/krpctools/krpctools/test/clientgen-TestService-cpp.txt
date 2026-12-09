@@ -2825,100 +2825,84 @@ namespace encoder {
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::TestService::DeprecatedStruct& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.value));
-    structMessage.add_items(encode_item(value.old_value));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.value));
+    message->add_items(encode_item(value.old_value));
+    return krpc::encoder::encode(*message);
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::TestService::NamesStruct& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.other));
-    structMessage.add_items(encode_item(value.result));
-    structMessage.add_items(encode_item(value.java));
-    structMessage.add_items(encode_item(value.krpc));
-    structMessage.add_items(encode_item(value.class_));
-    structMessage.add_items(encode_item(value.bound));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.other));
+    message->add_items(encode_item(value.result));
+    message->add_items(encode_item(value.java));
+    message->add_items(encode_item(value.krpc));
+    message->add_items(encode_item(value.class_));
+    message->add_items(encode_item(value.bound));
+    return krpc::encoder::encode(*message);
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::TestService::PartlyDeprecatedStruct& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.value));
-    structMessage.add_items(encode_item(value.old_value));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.value));
+    message->add_items(encode_item(value.old_value));
+    return krpc::encoder::encode(*message);
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::TestService::TestFlagsStruct& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.flags_field));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.flags_field));
+    return krpc::encoder::encode(*message);
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::TestService::TestNestedNullableStruct& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.list_field));
-    structMessage.add_items(encode_item(value.string_field));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.list_field));
+    message->add_items(encode_item(value.string_field));
+    return krpc::encoder::encode(*message);
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::TestService::TestStruct& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.int_field));
-    structMessage.add_items(encode_item(value.string_field));
-    structMessage.add_items(encode_item(value.enum_field));
-    structMessage.add_items(encode_item(value.list_field));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.int_field));
+    message->add_items(encode_item(value.string_field));
+    message->add_items(encode_item(value.enum_field));
+    message->add_items(encode_item(value.list_field));
+    return krpc::encoder::encode(*message);
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::TestService::TestNestedStruct& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.struct_field));
-    structMessage.add_items(encode_item(value.object_field));
-    structMessage.add_items(encode_item(value.string_field));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.struct_field));
+    message->add_items(encode_item(value.object_field));
+    message->add_items(encode_item(value.string_field));
+    return krpc::encoder::encode(*message);
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::TestService::TestNullableStruct& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.int_field));
-    structMessage.add_items(encode_item(value.nullable_int_field));
-    structMessage.add_items(encode_item(value.nullable_enum_field));
-    structMessage.add_items(encode_item(value.nullable_string_field));
-    structMessage.add_items(encode_item(value.nullable_object_field));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.int_field));
+    message->add_items(encode_item(value.nullable_int_field));
+    message->add_items(encode_item(value.nullable_enum_field));
+    message->add_items(encode_item(value.nullable_string_field));
+    message->add_items(encode_item(value.nullable_object_field));
+    return krpc::encoder::encode(*message);
   }
 
 }  // namespace encoder
@@ -2964,98 +2948,98 @@ namespace decoder {
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::TestService::DeprecatedStruct& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 2)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 2)
       throw EncodingError("Value for DeprecatedStruct does not have all of its fields");
-    decode_item(value.value, structMessage.items(0), connection);
-    decode_item(value.old_value, structMessage.items(1), connection);
+    decode_item(value.value, message->items(0), connection);
+    decode_item(value.old_value, message->items(1), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::TestService::NamesStruct& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 6)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 6)
       throw EncodingError("Value for NamesStruct does not have all of its fields");
-    decode_item(value.other, structMessage.items(0), connection);
-    decode_item(value.result, structMessage.items(1), connection);
-    decode_item(value.java, structMessage.items(2), connection);
-    decode_item(value.krpc, structMessage.items(3), connection);
-    decode_item(value.class_, structMessage.items(4), connection);
-    decode_item(value.bound, structMessage.items(5), connection);
+    decode_item(value.other, message->items(0), connection);
+    decode_item(value.result, message->items(1), connection);
+    decode_item(value.java, message->items(2), connection);
+    decode_item(value.krpc, message->items(3), connection);
+    decode_item(value.class_, message->items(4), connection);
+    decode_item(value.bound, message->items(5), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::TestService::PartlyDeprecatedStruct& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 2)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 2)
       throw EncodingError("Value for PartlyDeprecatedStruct does not have all of its fields");
-    decode_item(value.value, structMessage.items(0), connection);
-    decode_item(value.old_value, structMessage.items(1), connection);
+    decode_item(value.value, message->items(0), connection);
+    decode_item(value.old_value, message->items(1), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::TestService::TestFlagsStruct& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 1)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 1)
       throw EncodingError("Value for TestFlagsStruct does not have all of its fields");
-    decode_item(value.flags_field, structMessage.items(0), connection);
+    decode_item(value.flags_field, message->items(0), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::TestService::TestNestedNullableStruct& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 2)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 2)
       throw EncodingError("Value for TestNestedNullableStruct does not have all of its fields");
-    decode_item(value.list_field, structMessage.items(0), connection);
-    decode_item(value.string_field, structMessage.items(1), connection);
+    decode_item(value.list_field, message->items(0), connection);
+    decode_item(value.string_field, message->items(1), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::TestService::TestStruct& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 4)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 4)
       throw EncodingError("Value for TestStruct does not have all of its fields");
-    decode_item(value.int_field, structMessage.items(0), connection);
-    decode_item(value.string_field, structMessage.items(1), connection);
-    decode_item(value.enum_field, structMessage.items(2), connection);
-    decode_item(value.list_field, structMessage.items(3), connection);
+    decode_item(value.int_field, message->items(0), connection);
+    decode_item(value.string_field, message->items(1), connection);
+    decode_item(value.enum_field, message->items(2), connection);
+    decode_item(value.list_field, message->items(3), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::TestService::TestNestedStruct& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 3)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 3)
       throw EncodingError("Value for TestNestedStruct does not have all of its fields");
-    decode_item(value.struct_field, structMessage.items(0), connection);
-    decode_item(value.object_field, structMessage.items(1), connection);
-    decode_item(value.string_field, structMessage.items(2), connection);
+    decode_item(value.struct_field, message->items(0), connection);
+    decode_item(value.object_field, message->items(1), connection);
+    decode_item(value.string_field, message->items(2), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::TestService::TestNullableStruct& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 5)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 5)
       throw EncodingError("Value for TestNullableStruct does not have all of its fields");
-    decode_item(value.int_field, structMessage.items(0), connection);
-    decode_item(value.nullable_int_field, structMessage.items(1), connection);
-    decode_item(value.nullable_enum_field, structMessage.items(2), connection);
-    decode_item(value.nullable_string_field, structMessage.items(3), connection);
-    decode_item(value.nullable_object_field, structMessage.items(4), connection);
+    decode_item(value.int_field, message->items(0), connection);
+    decode_item(value.nullable_int_field, message->items(1), connection);
+    decode_item(value.nullable_enum_field, message->items(2), connection);
+    decode_item(value.nullable_string_field, message->items(3), connection);
+    decode_item(value.nullable_object_field, message->items(4), connection);
   }
 
 }  // namespace decoder
