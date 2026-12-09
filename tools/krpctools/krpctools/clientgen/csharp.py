@@ -205,7 +205,7 @@ class CsharpGenerator(Generator[CsharpLanguage]):
         spec is looked up by procedure name.
         """
         specs = []
-        for name, procedure in self._get_defs("procedures"):
+        for name, procedure in self._calls.items():
             return_type = self.get_return_type(procedure)
             parameter_types = [
                 as_type(self.types, x["type"]) for x in procedure["parameters"]

@@ -2,7 +2,7 @@ import unittest
 
 from krpc.types import Types
 
-from ..definitions import Definitions
+from ..definitions import Definitions, calls
 from . import fixtures as fx
 
 
@@ -39,9 +39,20 @@ class TestDefinitions(unittest.TestCase):
             ]
         )
 
-    def test_members_by_procedure(self):
-        # Each procedure records the member it is, from the group the tree puts it in
-        procedures = self.definitions.services["ServiceA"]["procedures"]
+    def test_members_by_group(self):
+        # The service and each class hold their members by name, in the groups of the tree
+        service = self.definitions.services["ServiceA"]
+        self.assertEqual(["Run"], list(service["procedures"]))
+        thing = service["classes"]["Thing"]
+        self.assertEqual(["Frob"], list(thing["methods"]))
+        self.assertEqual(["Name"], list(thing["properties"]))
+        self.assertEqual(
+            "Thing_set_Name", thing["properties"]["Name"]["setter"]["procedure"]
+        )
+
+    def test_calls(self):
+        # Each procedure as a call reaches it, by the name a call gives it
+        procedures = calls("ServiceA", self.definitions.services["ServiceA"])
         self.assertEqual(
             ["Run", "Thing_Frob", "Thing_get_Name", "Thing_set_Name"],
             list(procedures),

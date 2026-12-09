@@ -17,6 +17,7 @@ from krpc.types import (
 )
 from krpc.utils import lower_camel_case, snake_case
 
+from ..definitions import ACCESSORS, calls, members, procedure_of
 from ..lang.language import Language
 from ..utils import (
     as_type,
@@ -49,12 +50,19 @@ def inherit_deprecation(defs):
             if not member.get("deprecated_reason"):
                 member["deprecated_reason"] = container.get("deprecated_reason", "")
 
+    def procedures(cls):
+        """The methods, static methods and property accessors of the service or a class"""
+        return [procedure_of(kind, x) for kind, _, x in members(defs, cls)]
+
     defs = copy.deepcopy(defs)
     # A class's reason comes before its service's
-    for procedure in defs.get("procedures", {}).values():
-        if procedure["class"] is not None:
-            inherit(procedure, defs["classes"][procedure["class"]])
-    for kind in ("classes", "enumerations", "structs", "exceptions", "procedures"):
+    for name, cls in defs["classes"].items():
+        for procedure in procedures(name):
+            inherit(procedure, cls)
+            inherit(procedure, defs)
+    for procedure in procedures(None):
+        inherit(procedure, defs)
+    for kind in ("classes", "enumerations", "structs", "exceptions"):
         for member in defs.get(kind, {}).values():
             inherit(member, defs)
     for enumeration in defs.get("enumerations", {}).values():
@@ -76,6 +84,8 @@ class Generator(Generic[LanguageT]):
         self._service = service
         self._definitions = definitions
         self._defs = inherit_deprecation(definitions.services[service])
+        # The procedures of the service by the name a call gives them
+        self._calls = calls(service, self._defs)
         # The path the generated code of another service is included by, keyed by service
         self._includes = includes or {}
         # The registry every service in the definitions was registered in, so that a type
@@ -197,7 +207,7 @@ class Generator(Generic[LanguageT]):
             for value_type in typ.get("types", []):
                 add(value_type)
 
-        for _, procedure in self._get_defs("procedures"):
+        for procedure in self._calls.values():
             for parameter in procedure["parameters"]:
                 add(parameter["type"])
             if "return_type" in procedure:
@@ -265,11 +275,11 @@ class Generator(Generic[LanguageT]):
         those it inherits"""
         key = (service, class_name)
         if key not in self._class_procedures:
-            procedures = self._definitions.services[service].get("procedures", {})
             self._class_procedures[key] = [
-                (x["kind"], x["member"])
-                for x in procedures.values()
-                if x["class"] == class_name
+                (kind, member)
+                for kind, member, _ in members(
+                    self._definitions.services[service], class_name
+                )
             ]
         return self._class_procedures[key]
 
@@ -350,10 +360,8 @@ class Generator(Generic[LanguageT]):
             for name in topological_order(list(classes), lambda x: x, dependencies)
         )
 
-    def is_inherited(self, class_name, procedure):
-        """Whether a base of a class declares the method, or the property accessor, of a
-        procedure"""
-        kind, member = procedure["kind"], procedure["member"]
+    def is_inherited(self, class_name, kind, member):
+        """Whether a base of a class declares a method, or a property accessor, of the class"""
         return self.declaring_class(self._service, class_name, kind, member) != (
             self._service,
             class_name,
@@ -459,156 +467,10 @@ class Generator(Generic[LanguageT]):
                 ),
             }
 
-        for name, procedure in self._get_defs("procedures"):
-            return_type = self.get_return_type(procedure)
-            kind, class_name, member = (
-                procedure["kind"],
-                procedure["class"],
-                procedure["member"],
-            )
-            if kind == "procedure":
-                context["procedures"][self.parse_name(name)] = {
-                    "procedure": procedure,
-                    "remote_name": name,
-                    "remote_id": procedure["id"],
-                    "parameters": self.generate_context_parameters(name, procedure),
-                    "return_type": self.parse_return_type(return_type),
-                    "return_is_nullable": is_nullable(return_type),
-                    "returns": returns_kind(return_type),
-                    "documentation": self.parse_documentation(
-                        procedure["documentation"]
-                    ),
-                    "deprecated": procedure.get("deprecated", False),
-                    "deprecated_reason": self.parse_deprecation_reason(
-                        procedure.get("deprecated_reason", "")
-                    ),
-                }
-
-            elif kind == "getter" and class_name is None:
-                property_name = self.parse_name(member)
-                if property_name not in context["properties"]:
-                    context["properties"][property_name] = {
-                        "type": self.parse_return_type(return_type),
-                        "return_is_nullable": is_nullable(return_type),
-                        "getter": None,
-                        "setter": None,
-                        **self.parse_property_documentation(procedure),
-                        "deprecated": procedure.get("deprecated", False),
-                        "deprecated_reason": self.parse_deprecation_reason(
-                            procedure.get("deprecated_reason", "")
-                        ),
-                    }
-                context["properties"][property_name]["getter"] = {
-                    "procedure": procedure,
-                    "remote_name": name,
-                    "remote_id": procedure["id"],
-                    "returns": returns_kind(return_type),
-                }
-
-            elif kind == "setter" and class_name is None:
-                property_name = self.parse_name(member)
-                params = self.generate_context_parameters(name, procedure)
-                if property_name not in context["properties"]:
-                    context["properties"][property_name] = {
-                        "type": params[0]["type"],
-                        "return_is_nullable": params[0]["nullable"],
-                        "getter": None,
-                        "setter": None,
-                        **self.parse_property_documentation(procedure),
-                        "deprecated": procedure.get("deprecated", False),
-                        "deprecated_reason": self.parse_deprecation_reason(
-                            procedure.get("deprecated_reason", "")
-                        ),
-                    }
-                context["properties"][property_name]["setter"] = {
-                    "procedure": procedure,
-                    "remote_name": name,
-                    "remote_id": procedure["id"],
-                }
-
-            elif kind == "method":
-                method_name = self.parse_name(member)
-                params = self.generate_context_parameters(name, procedure)
-                context["classes"][class_name]["methods"][method_name] = {
-                    "procedure": procedure,
-                    "remote_name": name,
-                    "remote_id": procedure["id"],
-                    "parameters": params[1:],
-                    "return_type": self.parse_return_type(return_type),
-                    "return_is_nullable": is_nullable(return_type),
-                    "returns": returns_kind(return_type),
-                    "documentation": self.parse_documentation(
-                        procedure["documentation"]
-                    ),
-                    "deprecated": procedure.get("deprecated", False),
-                    "deprecated_reason": self.parse_deprecation_reason(
-                        procedure.get("deprecated_reason", "")
-                    ),
-                }
-
-            elif kind == "static_method":
-                cls = context["classes"][class_name]
-                method_name = self.parse_name(member)
-                cls["static_methods"][method_name] = {
-                    "procedure": procedure,
-                    "remote_name": name,
-                    "remote_id": procedure["id"],
-                    "parameters": self.generate_context_parameters(name, procedure),
-                    "return_type": self.parse_return_type(return_type),
-                    "return_is_nullable": is_nullable(return_type),
-                    "returns": returns_kind(return_type),
-                    "documentation": self.parse_documentation(
-                        procedure["documentation"]
-                    ),
-                    "deprecated": procedure.get("deprecated", False),
-                    "deprecated_reason": self.parse_deprecation_reason(
-                        procedure.get("deprecated_reason", "")
-                    ),
-                }
-
-            elif kind == "getter":
-                cls = context["classes"][class_name]
-                property_name = self.parse_name(member)
-                if property_name not in cls["properties"]:
-                    cls["properties"][property_name] = {
-                        "type": self.parse_return_type(return_type),
-                        "return_is_nullable": is_nullable(return_type),
-                        "getter": None,
-                        "setter": None,
-                        **self.parse_property_documentation(procedure),
-                        "deprecated": procedure.get("deprecated", False),
-                        "deprecated_reason": self.parse_deprecation_reason(
-                            procedure.get("deprecated_reason", "")
-                        ),
-                    }
-                cls["properties"][property_name]["getter"] = {
-                    "procedure": procedure,
-                    "remote_name": name,
-                    "remote_id": procedure["id"],
-                    "returns": returns_kind(return_type),
-                }
-
-            else:
-                cls = context["classes"][class_name]
-                property_name = self.parse_name(member)
-                if property_name not in cls["properties"]:
-                    params = self.generate_context_parameters(name, procedure)
-                    cls["properties"][property_name] = {
-                        "type": params[1]["type"],
-                        "return_is_nullable": params[1]["nullable"],
-                        "getter": None,
-                        "setter": None,
-                        **self.parse_property_documentation(procedure),
-                        "deprecated": procedure.get("deprecated", False),
-                        "deprecated_reason": self.parse_deprecation_reason(
-                            procedure.get("deprecated_reason", "")
-                        ),
-                    }
-                cls["properties"][property_name]["setter"] = {
-                    "procedure": procedure,
-                    "remote_name": name,
-                    "remote_id": procedure["id"],
-                }
+        # In order of the name a call gives each procedure, which the order of the type
+        # specifications the C# stubs number follows
+        for name, procedure in self._calls.items():
+            self._add_member(context, name, procedure)
 
         # Sort the context
         def sort_dict(x):
@@ -622,14 +484,6 @@ class Generator(Generic[LanguageT]):
         )
         context["classes"] = sort_dict(context["classes"])
         context["exceptions"] = sort_dict(context["exceptions"])
-        # Mark the instance members a base class declares
-        for class_name, cls in context["classes"].items():
-            for method in cls["methods"].values():
-                method["inherited"] = self.is_inherited(class_name, method["procedure"])
-            for prop in cls["properties"].values():
-                accessor = prop["getter"] or prop["setter"]
-                prop["inherited"] = self.is_inherited(class_name, accessor["procedure"])
-
         for cls in context["classes"].values():
             cls["methods"] = sort_dict(cls["methods"])
             cls["static_methods"] = sort_dict(cls["static_methods"])
@@ -637,6 +491,78 @@ class Generator(Generic[LanguageT]):
 
         context["includes"] = self.includes()
         return context
+
+    def _add_member(self, context, name, procedure):
+        """Add a method, static method or property accessor of the service, or of one of its
+        classes, to the context. An instance member of a class records whether a base class
+        declares it."""
+        kind, class_name, member = (
+            procedure["kind"],
+            procedure["class"],
+            procedure["member"],
+        )
+        return_type = self.get_return_type(procedure)
+        owner = context if class_name is None else context["classes"][class_name]
+        entry = {
+            "procedure": procedure,
+            "remote_name": name,
+            "remote_id": procedure["id"],
+        }
+        if kind in ACCESSORS:
+            property_name = self.parse_name(member)
+            known = property_name in owner["properties"]
+            # The type specifications the C# stubs number follow these calls
+            value = None
+            if kind == "setter" and (class_name is None or not known):
+                value = self.generate_context_parameters(name, procedure)[-1]
+            if not known:
+                owner["properties"][property_name] = {
+                    "type": (
+                        self.parse_return_type(return_type)
+                        if value is None
+                        else value["type"]
+                    ),
+                    "return_is_nullable": (
+                        is_nullable(return_type) if value is None else value["nullable"]
+                    ),
+                    "getter": None,
+                    "setter": None,
+                    **self.parse_property_documentation(procedure),
+                    "deprecated": procedure.get("deprecated", False),
+                    "deprecated_reason": self.parse_deprecation_reason(
+                        procedure.get("deprecated_reason", "")
+                    ),
+                }
+                if class_name is not None:
+                    owner["properties"][property_name]["inherited"] = self.is_inherited(
+                        class_name, kind, member
+                    )
+            if kind == "getter":
+                entry["returns"] = returns_kind(return_type)
+            owner["properties"][property_name][kind] = entry
+            return
+        parameters = self.generate_context_parameters(name, procedure)
+        entry.update(
+            {
+                # The instance is the first parameter of a method's procedure
+                "parameters": parameters[1:] if kind == "method" else parameters,
+                "return_type": self.parse_return_type(return_type),
+                "return_is_nullable": is_nullable(return_type),
+                "returns": returns_kind(return_type),
+                "documentation": self.parse_documentation(procedure["documentation"]),
+                "deprecated": procedure.get("deprecated", False),
+                "deprecated_reason": self.parse_deprecation_reason(
+                    procedure.get("deprecated_reason", "")
+                ),
+            }
+        )
+        if kind == "procedure":
+            context["procedures"][self.parse_name(member)] = entry
+        elif kind == "method":
+            entry["inherited"] = self.is_inherited(class_name, kind, member)
+            owner["methods"][self.parse_name(member)] = entry
+        else:
+            owner["static_methods"][self.parse_name(member)] = entry
 
     def as_type(self, type_info):
         """Convert a type parsed from the service definitions into a type object"""

@@ -25,6 +25,7 @@ from krpc.types import (
 )
 from krpc.utils import snake_case
 
+from ..definitions import ACCESSORS, members
 from ..lang.cnano import enum_value_macro
 from ..lang.cpp import CppLanguage, helper_names
 from ..lang.csharp import CsharpLanguage, service_accessor
@@ -74,14 +75,14 @@ class DispatchGenerator(Generator):
     def generate_context(self):
         # The structs the covered members carry, each after the structs it holds
         self._structs = []
-        members = []
-        for name, procedure in sorted(self._get_defs("procedures")):
+        converted = []
+        for name, procedure in self._calls.items():
             member = self._member(name, procedure)
             if member is not None:
-                members.append(member)
+                converted.append(member)
         return {
             "service_name": self._service,
-            "members": members,
+            "members": converted,
             "structs": self._structs,
             # An exception whose name is an alias has no type of its own to name an error by
             "exceptions": [
@@ -185,7 +186,14 @@ class DispatchGenerator(Generator):
         result = None
         if return_type is not None:
             result = self.result(return_type)
-        member_kind, cls, member_name = _classify(procedure)
+        member_kind, cls, member_name = (
+            procedure["kind"],
+            procedure["class"],
+            procedure["member"],
+        )
+        # A class's property accessor is called through an object
+        if cls is not None and member_kind in ACCESSORS:
+            member_kind = "class_" + member_kind
         # An event is a handle to a stream, and a procedure that returns one is not streamed
         streamed = not isinstance(return_type, EventType)
         # A call for each number of arguments, where the stub fills in the defaults of the
@@ -329,14 +337,6 @@ class DispatchGenerator(Generator):
     def stream(self, kind, cls, name, parameters) -> str | None:
         """The code that streams a member, or None where the client has no streams"""
         return None
-
-
-def _classify(procedure):
-    """The kind of member a procedure is, its class, and the member's name on the server"""
-    kind, cls = procedure["kind"], procedure["class"]
-    if cls is not None and kind in (GETTER, SETTER):
-        kind = "class_" + kind
-    return kind, cls, procedure["member"]
 
 
 def _arguments(parameters, start=0):
@@ -780,10 +780,8 @@ class CppDispatchGenerator(DispatchGenerator):
         belongs to the class that declares it, so takes the scope of that class"""
         if cls is None:
             scope = set()
-            for _, procedure in self._get_defs("procedures"):
-                other_kind, other_cls, other_name = _classify(procedure)
-                if other_cls is None:
-                    scope.add(self._member_name(other_kind, other_name))
+            for other_kind, other_name, _ in members(self._defs):
+                scope.add(self._member_name(other_kind, other_name))
         else:
             service = self._service
             if kind != STATIC_METHOD:

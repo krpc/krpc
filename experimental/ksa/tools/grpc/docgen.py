@@ -24,7 +24,12 @@ from krpc.types import (
     ValueType,
 )
 from krpc.utils import snake_case
-from krpctools.definitions import Definitions, load_services, services_by_name
+from krpctools.definitions import (
+    Definitions,
+    calls,
+    load_services,
+    services_by_name,
+)
 from krpctools.docgen import process_file
 from krpctools.docgen.domain import Domain
 from krpctools.docgen.nodes import (
@@ -57,6 +62,15 @@ class GrpcDomain(Domain):
     def __init__(self, macros, services_info):
         super().__init__(macros)
         self.services_info = services_info
+        self._calls = {}
+
+    def calls(self, service_name):
+        """The procedures of a service by the name a call gives them, built once"""
+        if service_name not in self._calls:
+            self._calls[service_name] = calls(
+                service_name, self.services_info[service_name]
+            )
+        return self._calls[service_name]
 
     def package(self, service_name=None):
         return "krpc.%s" % (service_name or self.module).lower()
@@ -68,27 +82,22 @@ class GrpcDomain(Domain):
     def rpcs(self, member):
         """The methods of a service or class member, one for each of its procedures, with
         the name and type of each request field and of the response field."""
+        service_info = self.services_info[member.service_name]
         if isinstance(member, (Property, ClassProperty)):
             procedures = [
                 (x.name, x.parameters)
                 for x in (member.getter, member.setter)
                 if x is not None
             ]
-        elif isinstance(member, ClassStaticMethod):
-            procedures = [
-                ("%s_static_%s" % (member.class_name, member.name), member.parameters)
-            ]
-        elif isinstance(member, ClassMethod):
-            procedures = [
-                ("%s_%s" % (member.class_name, member.name), member.parameters)
-            ]
+        elif isinstance(member, (ClassStaticMethod, ClassMethod)):
+            procedures = [(member.procedure_name, member.parameters)]
         else:
             procedures = [(member.name, member.parameters)]
-        service_info = self.services_info[member.service_name]
         generator = Generator(member.service_name, service_info)
+        infos = self.calls(member.service_name)
         rpcs = []
         for name, nodes in procedures:
-            info = service_info["procedures"][name]
+            info = infos[name]
             try:
                 generator.procedure(info)
             except Unsupported:
@@ -271,7 +280,7 @@ def messages_page(service_name, services_info):
         for x in typ.get("types", []):
             walk(x)
 
-    for procedure in service_info["procedures"].values():
+    for procedure in calls(service_name, service_info).values():
         for parameter in procedure.get("parameters", []):
             walk(parameter["type"])
         if "return_type" in procedure:

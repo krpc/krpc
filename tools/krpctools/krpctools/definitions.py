@@ -20,8 +20,9 @@ class Definitions:
 
     The definitions are the value of ``KRPC.Services`` in its HTTP encoding, the form
     ``servicedefs`` writes: a list of services. Each service is held as a dictionary of its
-    members by name, and each procedure records its kind, class and member, from the group
-    the tree puts it in.
+    procedures, properties and other definitions by name, and each class as a dictionary of
+    its methods, static methods and properties. ``calls`` gives the procedures as calls reach
+    them.
 
     The registry belongs to the run rather than to the process, so that generating from one set
     of definitions does not see the types of another. An internal procedure is for client
@@ -107,22 +108,15 @@ def _parameter(info):
     return result
 
 
-def _procedure(info, documentation, kind, cls, member, parameters, return_type):
-    """A procedure, of the kind a member of the given class, or of the service for none"""
-    result = {
-        "id": info["id"],
-        "kind": kind,
-        "class": cls,
-        "member": member,
-        "parameters": parameters,
-    }
-    if return_type is not None:
-        result["return_type"] = _type(return_type)
+def _scenes_and_mods(result, info):
     if info["game_scenes"]:
         result["game_scenes"] = [x.upper() for x in info["game_scenes"]]
     if info["required_mods"]:
         result["required_mods"] = [x["mods"] for x in info["required_mods"]]
-    result["documentation"] = documentation
+
+
+def _flags(result, info):
+    """Whether a method or property accessor is deprecated, internal or takes several ticks"""
     _deprecation(result, info)
     if info.get("internal"):
         result["internal"] = True
@@ -131,67 +125,128 @@ def _procedure(info, documentation, kind, cls, member, parameters, return_type):
     return result
 
 
-def _members(procedures, service, cls, info):
-    """Add the procedures of the methods, static methods and properties of a service, or of
-    one of its classes"""
-    if cls is None:
-        instance = []
-        kinds = [("procedure", "procedures")]
-    else:
+def _method(info):
+    """A method or static method, with the name a call gives its procedure"""
+    result = {
+        "procedure": info["procedure"],
+        "id": info["id"],
+        "parameters": [_parameter(x) for x in info["parameters"]],
+    }
+    if info["return_type"] is not None:
+        result["return_type"] = _type(info["return_type"])
+    _scenes_and_mods(result, info)
+    result["documentation"] = info["documentation"]
+    return _flags(result, info)
+
+
+def _accessor(info):
+    """A property's getter or setter, with the name a call gives its procedure"""
+    result = {"procedure": info["procedure"], "id": info["id"]}
+    _scenes_and_mods(result, info)
+    return _flags(result, info)
+
+
+def _property(info):
+    result = {"type": _type(info["type"]), "documentation": info["documentation"]}
+    for kind in ACCESSORS:
+        if info[kind] is not None:
+            result[kind] = _accessor(info[kind])
+    return result
+
+
+def _named(items, convert):
+    """The given definitions by name, in order of name"""
+    return {x["name"]: convert(x) for x in sorted(items, key=lambda x: x["name"])}
+
+
+# The accessors of a property, by their kind of member
+ACCESSORS = ("getter", "setter")
+
+
+def procedure_of(kind, definition):
+    """The method, or the accessor of the given kind of a property, that a call reaches"""
+    return definition[kind] if kind in ACCESSORS else definition
+
+
+def call(service, cls, kind, member, definition):
+    """A member of a service, or of one of its classes, as a call reaches its procedure: the
+    kind of member, its class or None, the member's name and the procedure's parameters, with
+    the instance of a class member first. The definition is a method, or a property for its
+    getter or setter."""
+    instance = []
+    if cls is not None and kind != "static_method":
         this = {"code": "CLASS", "service": service, "name": cls}
         instance = [{"name": "this", "type": this}]
-        kinds = [("method", "methods"), ("static_method", "static_methods")]
-    for kind, key in kinds:
-        for method in info[key]:
-            parameters = [_parameter(x) for x in method["parameters"]]
-            if kind == "method":
-                parameters = instance + parameters
-            procedures[method["procedure"]] = _procedure(
-                method,
-                method["documentation"],
-                kind,
-                cls,
-                method["name"],
-                parameters,
-                method["return_type"],
+    source = procedure_of(kind, definition)
+    if kind in ACCESSORS:
+        parameters = instance
+        return_type = definition["type"]
+        if kind == "setter":
+            parameters = instance + [{"name": "value", "type": definition["type"]}]
+            return_type = None
+    else:
+        parameters = instance + definition["parameters"]
+        return_type = definition.get("return_type")
+    result = {
+        "id": source["id"],
+        "kind": kind,
+        "class": cls,
+        "member": member,
+        "parameters": parameters,
+    }
+    if return_type is not None:
+        result["return_type"] = return_type
+    for key in ("game_scenes", "required_mods"):
+        if key in source:
+            result[key] = source[key]
+    result["documentation"] = definition["documentation"]
+    for key in ("deprecated", "deprecated_reason", "internal", "multi_tick"):
+        if key in source:
+            result[key] = source[key]
+    return result
+
+
+def members(service, cls=None):
+    """The methods, static methods and property accessors of a service, or of one of its
+    classes, as (kind, member name, definition), where the definition of an accessor is its
+    property"""
+    group = service if cls is None else service["classes"][cls]
+    methods = group["procedures" if cls is None else "methods"]
+    for name, method in methods.items():
+        yield ("procedure" if cls is None else "method"), name, method
+    for name, method in group.get("static_methods", {}).items():
+        yield "static_method", name, method
+    for name, prop in group["properties"].items():
+        for kind in ACCESSORS:
+            if kind in prop:
+                yield kind, name, prop
+
+
+def calls(service_name, service):
+    """The procedures of a service and of its classes, by the name a call gives them, in order
+    of that name, each as a call reaches it"""
+    result = {}
+    for cls in [None, *service["classes"]]:
+        for kind, member, definition in members(service, cls):
+            result[procedure_of(kind, definition)["procedure"]] = call(
+                service_name, cls, kind, member, definition
             )
-    for prop in info["properties"]:
-        if prop["getter"] is not None:
-            procedures[prop["getter"]["procedure"]] = _procedure(
-                prop["getter"],
-                prop["documentation"],
-                "getter",
-                cls,
-                prop["name"],
-                list(instance),
-                prop["type"],
-            )
-        if prop["setter"] is not None:
-            value = {"name": "value", "type": _type(prop["type"])}
-            procedures[prop["setter"]["procedure"]] = _procedure(
-                prop["setter"],
-                prop["documentation"],
-                "setter",
-                cls,
-                prop["name"],
-                instance + [value],
-                None,
-            )
+    return dict(sorted(result.items()))
 
 
 def _service(info):
-    """A service, with its members by name, and its procedures by the name a call gives"""
-    name = info["name"]
-    procedures = {}
-    _members(procedures, name, None, info)
+    """A service, with its members, and the members of each of its classes, by name"""
     classes = {}
-    for cls in info["classes"]:
-        _members(procedures, name, cls["name"], cls)
+    for cls in sorted(info["classes"], key=lambda x: x["name"]):
         result = {"id": cls["id"]}
         if cls["base"] is not None:
             result["base"] = cls["base"]["service"] + "." + cls["base"]["name"]
         result["documentation"] = cls["documentation"]
-        classes[cls["name"]] = _deprecation(result, cls)
+        _deprecation(result, cls)
+        result["methods"] = _named(cls["methods"], _method)
+        result["static_methods"] = _named(cls["static_methods"], _method)
+        result["properties"] = _named(cls["properties"], _property)
+        classes[cls["name"]] = result
     enumerations = {}
     for enumeration in info["enumerations"]:
         result = {
@@ -240,8 +295,9 @@ def _service(info):
     result = {
         "id": info["id"],
         "documentation": info["documentation"],
-        "procedures": dict(sorted(procedures.items())),
-        "classes": dict(sorted(classes.items())),
+        "procedures": _named(info["procedures"], _method),
+        "properties": _named(info["properties"], _property),
+        "classes": classes,
         "enumerations": dict(sorted(enumerations.items())),
         "structs": dict(sorted(structs.items())),
         "exceptions": dict(sorted(exceptions.items())),
@@ -250,15 +306,18 @@ def _service(info):
 
 
 def _without_internal_procedures(info):
-    procedures = info.get("procedures", {})
-    return {
-        **info,
-        "procedures": {
-            name: procedure
-            for name, procedure in procedures.items()
-            if not procedure.get("internal", False)
-        },
+    def public(methods):
+        return {k: v for k, v in methods.items() if not v.get("internal", False)}
+
+    classes = {
+        name: {
+            **cls,
+            "methods": public(cls["methods"]),
+            "static_methods": public(cls["static_methods"]),
+        }
+        for name, cls in info["classes"].items()
     }
+    return {**info, "procedures": public(info["procedures"]), "classes": classes}
 
 
 def _definitions(services_info):
