@@ -7,7 +7,6 @@ from krpc.types import (
     EventType,
     ListType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -76,8 +75,6 @@ class PythonDomain(Domain[PythonLanguage]):
     def _type_description(self, typ):
         if isinstance(typ, ValueType):
             return self.language.parse_type(typ)
-        if isinstance(typ, StreamType):
-            return "int"
         if isinstance(typ, EventType):
             return ":class:`krpc.event.Event`"
         if isinstance(typ, CallType):

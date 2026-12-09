@@ -27,7 +27,6 @@ from krpc.types import (
     DictionaryType,
     EnumerationType,
     ListType,
-    MessageType,
     SetType,
     StructType,
     TupleType,
@@ -92,10 +91,8 @@ class Encoder:
         # path of every remote procedure call
         if isinstance(typ, ValueType):
             return cls._encode_value(x, typ)
-        if isinstance(typ, MessageType):
-            if isinstance(typ, CallType):
-                return cast(Procedure, x)._message.SerializeToString()
-            return cast(google.protobuf.message.Message, x).SerializeToString()
+        if isinstance(typ, CallType):
+            return cast(Procedure, x)._message.SerializeToString()
         if isinstance(typ, EnumerationType):
             return cls._encode_value(cast(Enum, x).value, cls._types.sint32_type)
         if isinstance(typ, ClassType):

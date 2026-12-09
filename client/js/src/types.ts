@@ -1,4 +1,3 @@
-import type { DescMessage } from "@bufbuild/protobuf";
 import { deprecationMessage } from "./deprecation.js";
 import { EncodingError } from "./errors.js";
 import { memberName, typeName } from "./naming.js";
@@ -6,7 +5,6 @@ import { name as nameValue, registered } from "./registry.js";
 import {
   type Type as ProtobufType,
   type Service,
-  ServicesSchema,
   Type_TypeCode as TypeCode,
 } from "./schema/krpc_pb.js";
 
@@ -32,8 +30,7 @@ export type Type = { readonly nullable: boolean } & (
   | { readonly kind: "list" | "set"; readonly item: Type }
   | { readonly kind: "tuple"; readonly items: readonly Type[] }
   | { readonly kind: "dictionary"; readonly key: Type; readonly value: Type }
-  | { readonly kind: "message"; readonly schema: DescMessage }
-  | { readonly kind: "stream" | "event" | "call" }
+  | { readonly kind: "event" | "call" }
 );
 
 /** The key of the property that tells the values of two enumerations, or two structures,
@@ -316,10 +313,6 @@ const SCALARS: ReadonlyMap<TypeCode, ScalarKind> = new Map([
   [TypeCode.BYTES, "bytes"],
 ]);
 
-const MESSAGES: ReadonlyMap<TypeCode, DescMessage> = new Map<TypeCode, DescMessage>([
-  [TypeCode.SERVICES, ServicesSchema],
-]);
-
 /** The types the services of a server define, and the types built from them. */
 export class Types {
   readonly #classes = new Set<string>();
@@ -404,14 +397,8 @@ export class Types {
     if (scalar !== undefined) {
       return { kind: scalar, nullable };
     }
-    const schema = MESSAGES.get(type.code);
-    if (schema !== undefined) {
-      return { kind: "message", schema, nullable };
-    }
     const key = `${type.service}.${type.name}`;
     switch (type.code) {
-      case TypeCode.STREAM:
-        return { kind: "stream", nullable };
       case TypeCode.EVENT:
         return { kind: "event", nullable };
       case TypeCode.PROCEDURE_CALL:

@@ -4,14 +4,13 @@ import itertools
 
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -70,7 +69,7 @@ class JavaGenerator(Generator[JavaLanguage]):
                 + "krpc.schema.KRPC.Type.TypeCode.%s)"
                 % Type.TypeCode.Name(typ.protobuf_type.code)
             )
-        if isinstance(typ, (MessageType, StreamType, EventType)):
+        if isinstance(typ, (CallType, EventType)):
             return (
                 "krpc.client.Types.createMessage("
                 + "krpc.schema.KRPC.Type.TypeCode.%s)"

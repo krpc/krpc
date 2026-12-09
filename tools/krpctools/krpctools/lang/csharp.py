@@ -7,7 +7,6 @@ from krpc.types import (
     EventType,
     ListType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -233,8 +232,6 @@ class CsharpLanguage(Language):
             return "void"
         if isinstance(typ, ValueType):
             return self.type_map[typ.protobuf_type.code]
-        if isinstance(typ, StreamType):
-            return self.type_map[Type.UINT64]
         if isinstance(typ, EventType):
             return "global::KRPC.Client.Event"
         if isinstance(typ, CallType):
@@ -287,7 +284,7 @@ class CsharpLanguage(Language):
     def takes_the_nullable_form(typ):
         """Whether a value at a nullable position is written T?, which a C# value type is
         and a reference type is not."""
-        if isinstance(typ, (EnumerationType, StructType, StreamType)):
+        if isinstance(typ, (EnumerationType, StructType)):
             return True
         return isinstance(typ, ValueType) and typ.protobuf_type.code not in (
             Type.STRING,

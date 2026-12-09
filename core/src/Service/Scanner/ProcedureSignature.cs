@@ -163,10 +163,6 @@ namespace KRPC.Service.Scanner
             if (Internal && serviceName != "KRPC")
                 throw new ServiceException (FullyQualifiedName + " is internal, which only a procedure of the KRPC service can be");
             Parameters = handler.Parameters.Select (x => new ParameterSignature (FullyQualifiedName, x)).ToList ();
-            // A message type is an implementation detail of the client libraries
-            var messageParameter = handler.Parameters.FirstOrDefault (x => TypeUtils.HoldsAMessage (x.Type));
-            if (!Internal && messageParameter != null)
-                throw new ServiceException ("Parameter " + messageParameter.Name + " of " + FullyQualifiedName + " holds a message type, which only an internal procedure can take");
 
             var returnType = handler.Method.ReturnType;
             if (typeof (Operation).IsAssignableFrom (returnType)) {
@@ -180,14 +176,11 @@ namespace KRPC.Service.Scanner
             if (HasReturnType) {
                 if (!TypeUtils.IsAValidType (returnType))
                     throw new ServiceException (returnType + " is not a valid Procedure return type, " + "in " + FullyQualifiedName);
-                // A stream or an event is returned only as the whole value
-                if (TypeUtils.HoldsAStream (returnType) &&
-                    returnType != typeof(Messages.Stream) && returnType != typeof(Event))
-                    throw new ServiceException ("The return value of " + FullyQualifiedName + " holds a stream or an event inside another value");
+                // An event is returned only as the whole value
+                if (TypeUtils.HoldsAnEvent (returnType) && returnType != typeof(Event))
+                    throw new ServiceException ("The return value of " + FullyQualifiedName + " holds an event inside another value");
                 if (TypeUtils.HoldsACall (returnType))
                     throw new ServiceException ("The return value of " + FullyQualifiedName + " holds a call, which only a parameter can");
-                if (TypeUtils.HoldsAMessage (returnType) && !Internal)
-                    throw new ServiceException ("The return value of " + FullyQualifiedName + " holds a message type, which only an internal procedure can return");
                 ReturnSpec = TypeSpec.Create (
                     returnType, handler.ReturnIsNullable, handler.ReturnNullablePaths,
                     "the return value of " + FullyQualifiedName);

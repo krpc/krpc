@@ -97,12 +97,6 @@ An event.
     procedure_call = 201, """
 A call of a procedure.
 """
-    stream = 202, """
-A stream.
-"""
-    services = 204, """
-The definitions of the services, for client libraries.
-"""
     tuple = 300, """
 A tuple, with the types of its values in :attr:`krpc.services.krpc.Type.types`.
 """

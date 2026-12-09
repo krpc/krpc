@@ -2390,19 +2390,9 @@
       A signed 64-bit integer.
 
 
-   .. enumerator:: services
-
-      The definitions of the services, for client libraries.
-
-
    .. enumerator:: set
 
       A set, with the type of its values in :func:`Type::types`.
-
-
-   .. enumerator:: stream
-
-      A stream.
 
 
    .. enumerator:: string

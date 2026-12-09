@@ -21,7 +21,6 @@ from typing import IO, Any
 
 import testee_pb2 as pb
 from google.protobuf import json_format
-from google.protobuf.message import Message
 
 import krpc
 import krpc.error
@@ -828,8 +827,6 @@ class Testee:
             result.string = value
         elif isinstance(value, bytes):
             result.bytes = value
-        elif isinstance(value, Message):
-            result.message = value.SerializeToString()
         elif isinstance(value, Event):
             # Events share the table of streams, as both end and are removed alike
             result.event = self._add_handle(self._streams, value)

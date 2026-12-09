@@ -1952,19 +1952,9 @@
       A signed 64-bit integer.
 
 
-   .. field:: public TypeCode SERVICES
-
-      The definitions of the services, for client libraries.
-
-
    .. field:: public TypeCode SET
 
       A set, with the type of its values in :meth:`Type.getTypes()`.
-
-
-   .. field:: public TypeCode STREAM
-
-      A stream.
 
 
    .. field:: public TypeCode STRING

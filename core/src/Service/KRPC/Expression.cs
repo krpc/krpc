@@ -359,12 +359,6 @@ namespace KRPC.Service.KRPC
             if (type == typeof (void))
                 throw new InvalidOperationException (
                     "The function does not evaluate to a value");
-            // A protocol buffer message type, such as Services, has no type code to
-            // describe it to a client
-            if (TypeUtils.IsAMessageType (type))
-                throw new InvalidOperationException (
-                    "The function evaluates to a protocol buffer message of type " +
-                    type.Name + ", which cannot be sent to a client.");
             if (!TypeUtils.IsAValidType (type))
                 throw new InvalidOperationException (
                     "The function evaluates to a value of type " + type + ", " +

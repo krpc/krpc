@@ -9,7 +9,6 @@ from krpc.types import (
     EventType,
     ListType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -256,8 +255,6 @@ class CppLanguage(Language):
             return "void"
         if isinstance(typ, ValueType):
             return self.type_map[typ.protobuf_type.code]
-        if isinstance(typ, StreamType):
-            return self.type_map[Type.UINT64]
         if isinstance(typ, EventType):
             return "::krpc::Event"
         if isinstance(typ, CallType):

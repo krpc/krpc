@@ -23,18 +23,11 @@ namespace KRPC.Test.Server.ProtocolBuffers
         }
 
         [Test]
-        public void EncodeStream ()
-        {
-            var data = Encode (new KRPC.Service.Messages.Stream (300));
-            Assert.AreEqual ("ac02", data.ToHexString ());
-        }
-
-        [Test]
         public void EncodeEvent ()
         {
             var data = Encode (new KRPC.Service.Event (
                 new KRPC.Service.EventStream (() => false),
-                new KRPC.Service.Messages.Stream (300)));
+                300));
             Assert.AreEqual ("ac02", data.ToHexString ());
         }
 
@@ -117,10 +110,10 @@ namespace KRPC.Test.Server.ProtocolBuffers
         }
 
         [Test]
-        public void DecodeMessage ()
+        public void DecodeCall ()
         {
             var message = "0a0b5465737453657276696365121750726f6365647572654e6f417267734e6f52657475726e".ToByteString ();
-            var call = (ProcedureCall)Encoder.Decode (message, TypeSpec.Create (typeof(ProcedureCall)));
+            var call = ((KRPC.Service.Call)Encoder.Decode (message, TypeSpec.Create (typeof(KRPC.Service.Call)))).Message;
             Assert.AreEqual ("TestService", call.Service);
             Assert.AreEqual ("ProcedureNoArgsNoReturn", call.Procedure);
         }

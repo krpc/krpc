@@ -66,10 +66,13 @@ namespace KRPC.Server.ProtocolBuffers
             };
         }
 
-        public static Schema.KRPC.Services ToProtobufMessage (this Service.Messages.Services services)
+        /// <summary>
+        /// The service definitions message for the given services.
+        /// </summary>
+        public static Schema.KRPC.Services ServicesMessage (IEnumerable<ServiceSignature> services)
         {
             var result = new Schema.KRPC.Services ();
-            result.Services_.Add (services.Signatures.Select (ToProtobufMessage));
+            result.Services_.Add (services.Select (ToProtobufMessage));
             return result;
         }
 

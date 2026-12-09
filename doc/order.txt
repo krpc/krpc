@@ -332,8 +332,6 @@ KRPC.TypeCode.Enumeration
 KRPC.TypeCode.Struct
 KRPC.TypeCode.Event
 KRPC.TypeCode.ProcedureCall
-KRPC.TypeCode.Stream
-KRPC.TypeCode.Services
 KRPC.TypeCode.Tuple
 KRPC.TypeCode.List
 KRPC.TypeCode.Set

@@ -7,7 +7,6 @@ from krpc.types import (
     EventType,
     ListType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -57,7 +56,7 @@ class LuaLanguage(Language):
     def parse_type(self, typ):
         if isinstance(typ, ValueType):
             return self.type_map[typ.protobuf_type.code]
-        if isinstance(typ, (StreamType, EventType)):
+        if isinstance(typ, EventType):
             return self.type_map[Type.UINT64]
         if isinstance(typ, CallType):
             return "krpc.Procedure"

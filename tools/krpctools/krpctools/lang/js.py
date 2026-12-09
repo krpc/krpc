@@ -7,7 +7,6 @@ from krpc.types import (
     EventType,
     ListType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -111,7 +110,7 @@ class JsLanguage(Language):
             if code == Type.BYTES:
                 return "Uint8Array"
             return "number"
-        if isinstance(typ, (StreamType, EventType)):
+        if isinstance(typ, EventType):
             return "never"
         if isinstance(typ, CallType):
             return "Procedure"

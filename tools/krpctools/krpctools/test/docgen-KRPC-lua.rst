@@ -1800,19 +1800,9 @@ Main kRPC service, used by clients to interact with basic server functionality.
       A signed 64-bit integer.
 
 
-   .. data:: services
-
-      The definitions of the services, for client libraries.
-
-
    .. data:: set
 
       A set, with the type of its values in :attr:`KRPC.Type.types`.
-
-
-   .. data:: stream
-
-      A stream.
 
 
    .. data:: string

@@ -57,8 +57,7 @@ krpc_error_t krpc_decode_enum(pb_istream_t* stream, krpc_enum_t* value);
 // [[[end]]]
 
 /*[[[cog
-types = ['Tuple', 'List', 'Set', 'Dictionary', 'DictionaryEntry',
-         'Services']
+types = ['Tuple', 'List', 'Set', 'Dictionary', 'DictionaryEntry']
 for typ in types:
   cog.outl("""krpc_error_t krpc_decode_message_%s(
   pb_istream_t * stream, krpc_schema_%s * value);""" % (typ, typ))
@@ -69,7 +68,6 @@ krpc_error_t krpc_decode_message_Set(pb_istream_t* stream, krpc_schema_Set* valu
 krpc_error_t krpc_decode_message_Dictionary(pb_istream_t* stream, krpc_schema_Dictionary* value);
 krpc_error_t krpc_decode_message_DictionaryEntry(pb_istream_t* stream,
                                                  krpc_schema_DictionaryEntry* value);
-krpc_error_t krpc_decode_message_Services(pb_istream_t* stream, krpc_schema_Services* value);
 // [[[end]]]
 
 #ifdef __cplusplus

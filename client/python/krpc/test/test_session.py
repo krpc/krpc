@@ -77,9 +77,9 @@ class ScriptedServer:
     def answer_get_services(self) -> None:
         message = self.receive()
         assert message is not None
-        services = KRPC.Services()
         response = KRPC.Response(id=message.request.id)
-        response.results.add(value=services.SerializeToString())
+        # An empty Services message, as a bytes value
+        response.results.add(value=b"\x00")
         self.send(KRPC.Message(response=response))
 
     def answer_until_close(self) -> None:

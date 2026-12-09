@@ -597,6 +597,7 @@ message Decode {
 // its client's encoder, so a bug in the encoder cannot cancel out a bug in the decoder. A Value
 // with no case set is the result of a call that returns nothing.
 message Value {
+  reserved 19;
   oneof value {
     bool null = 1;
     double double = 2;
@@ -617,8 +618,6 @@ message Value {
     Struct struct = 17;
     // An event handle the testee holds, for an event a call returns
     uint64 event = 18;
-    // A protobuf message a call returns, serialized by the protobuf library
-    bytes message = 19;
     // An argument of an Invoke skipped by position, for a testee with the skipped-arguments
     // profile
     bool skipped = 20;

@@ -10,7 +10,6 @@ from krpc.types import (
     EventType,
     ListType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -681,8 +680,6 @@ class JsGenerator(Generator[JsLanguage]):
             return self.language.parse_type(typ)
         if isinstance(typ, EventType):
             return self._client_type("Event")
-        if isinstance(typ, StreamType):
-            return "never"
         if isinstance(typ, CallType):
             procedure = self._client_type("Procedure")
             # A call is also given as a member function, which the client converts to its

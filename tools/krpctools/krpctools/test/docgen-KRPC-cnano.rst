@@ -2432,19 +2432,9 @@ Main kRPC service, used by clients to interact with basic server functionality.
       A signed 64-bit integer.
 
 
-   .. macro:: KRPC_KRPC_TYPECODE_SERVICES
-
-      The definitions of the services, for client libraries.
-
-
    .. macro:: KRPC_KRPC_TYPECODE_SET
 
       A set, with the type of its values in :func:`krpc_KRPC_Type_Types`.
-
-
-   .. macro:: KRPC_KRPC_TYPECODE_STREAM
-
-      A stream.
 
 
    .. macro:: KRPC_KRPC_TYPECODE_STRING

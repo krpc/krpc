@@ -8,16 +8,6 @@ namespace KRPC.Test.Service
     [TestFixture]
     public class ProcedureSignatureTest
     {
-        public static global::KRPC.Service.Messages.Stream ReturnsAStream ()
-        {
-            return null;
-        }
-
-        public static IList<global::KRPC.Service.Messages.Stream> ReturnsStreamsInAList ()
-        {
-            return null;
-        }
-
         public static global::KRPC.Service.Event ReturnsAnEvent ()
         {
             return null;
@@ -38,7 +28,7 @@ namespace KRPC.Test.Service
             return null;
         }
 
-        public static global::KRPC.Service.Messages.Services ReturnsServices ()
+        public static global::KRPC.Service.Messages.ProcedureCall ReturnsAProcedureCall ()
         {
             return null;
         }
@@ -80,43 +70,35 @@ namespace KRPC.Test.Service
                 isInternal);
         }
 
-        [TestCase ("ReturnsAStream", true)]
-        [TestCase ("ReturnsAnEvent", false)]
-        [TestCase ("ReturnsAnEvent", true)]
-        public void ProcedureReturnsAStreamAsItsWholeValue (string method, bool isInternal)
+        [TestCase (false)]
+        [TestCase (true)]
+        public void ProcedureReturnsAnEventAsItsWholeValue (bool isInternal)
         {
-            Assert.DoesNotThrow (() => Signature (method, isInternal));
+            Assert.DoesNotThrow (() => Signature ("ReturnsAnEvent", isInternal));
         }
 
-        [TestCase ("ReturnsStreamsInAList", false)]
-        [TestCase ("ReturnsStreamsInAList", true)]
         [TestCase ("ReturnsEventsInAList", false)]
-        public void ProcedureReturnsAStream (string method, bool isInternal)
+        [TestCase ("ReturnsEventsInAList", true)]
+        public void ProcedureReturnsAnEventInsideAValue (string method, bool isInternal)
         {
             var exn = Assert.Throws<ServiceException> (() => Signature (method, isInternal));
             StringAssert.Contains ("KRPC." + method, exn.Message);
-            StringAssert.Contains ("holds a stream", exn.Message);
+            StringAssert.Contains ("holds an event", exn.Message);
         }
 
-        [TestCase ("ReturnsServices")]
-        [TestCase ("ReturnsAStream")]
-        [TestCase ("ReturnsCallsInAList")]
-        [TestCase ("TakesAProcedureCall")]
-        [TestCase ("TakesCallsInADictionary")]
-        public void PublicProcedureHoldsAMessage (string method)
+        [TestCase ("ReturnsAProcedureCall", false)]
+        [TestCase ("ReturnsAProcedureCall", true)]
+        [TestCase ("ReturnsCallsInAList", false)]
+        [TestCase ("ReturnsCallsInAList", true)]
+        [TestCase ("TakesAProcedureCall", false)]
+        [TestCase ("TakesAProcedureCall", true)]
+        [TestCase ("TakesCallsInADictionary", false)]
+        [TestCase ("TakesCallsInADictionary", true)]
+        public void ProcedureHoldsAMessage (string method, bool isInternal)
         {
-            var exn = Assert.Throws<ServiceException> (() => Signature (method));
+            var exn = Assert.Throws<ServiceException> (() => Signature (method, isInternal));
             StringAssert.Contains ("KRPC." + method, exn.Message);
-            StringAssert.Contains ("holds a message type", exn.Message);
-        }
-
-        [TestCase ("ReturnsServices")]
-        [TestCase ("ReturnsCallsInAList")]
-        [TestCase ("TakesAProcedureCall")]
-        [TestCase ("TakesCallsInADictionary")]
-        public void InternalProcedureHoldsAMessage (string method)
-        {
-            Assert.DoesNotThrow (() => Signature (method, true));
+            StringAssert.Contains ("not a valid Procedure", exn.Message);
         }
 
         [TestCase ("TakesACall")]
@@ -137,8 +119,8 @@ namespace KRPC.Test.Service
         [Test]
         public void InternalProcedureOutsideTheKRPCService ()
         {
-            var exn = Assert.Throws<ServiceException> (() => Signature ("ReturnsAStream", true, "TestService"));
-            StringAssert.Contains ("TestService.ReturnsAStream is internal", exn.Message);
+            var exn = Assert.Throws<ServiceException> (() => Signature ("ReturnsAnEvent", true, "TestService"));
+            StringAssert.Contains ("TestService.ReturnsAnEvent is internal", exn.Message);
         }
 
         [Test]

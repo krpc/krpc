@@ -60,11 +60,6 @@ VALUE_TYPES = {
     KRPC.Type.BYTES: bytes,
 }
 
-MESSAGE_TYPES = {
-    KRPC.Type.PROCEDURE_CALL: KRPC.ProcedureCall,
-    KRPC.Type.SERVICES: KRPC.Services,
-}
-
 # The builtin each .NET exception a server maps onto a kRPC exception stands for, keyed by the
 # exception's mapped type. The kRPC exception's only base is the builtin. One without a
 # builtin is a subclass of ServerError
@@ -94,22 +89,18 @@ STREAM_REMOVED = ("KRPC", "StreamRemovedException")
 
 # Every type code a type object can be built for. A definition from a newer server may name
 # a type code outside this set, which leaves the definition partly unusable
-_KNOWN_TYPE_CODES = (
-    set(VALUE_TYPES)
-    | set(MESSAGE_TYPES)
-    | {
-        KRPC.Type.NONE,
-        KRPC.Type.CLASS,
-        KRPC.Type.STREAM,
-        KRPC.Type.EVENT,
-        KRPC.Type.ENUMERATION,
-        KRPC.Type.STRUCT,
-        KRPC.Type.TUPLE,
-        KRPC.Type.LIST,
-        KRPC.Type.SET,
-        KRPC.Type.DICTIONARY,
-    }
-)
+_KNOWN_TYPE_CODES = set(VALUE_TYPES) | {
+    KRPC.Type.NONE,
+    KRPC.Type.CLASS,
+    KRPC.Type.EVENT,
+    KRPC.Type.PROCEDURE_CALL,
+    KRPC.Type.ENUMERATION,
+    KRPC.Type.STRUCT,
+    KRPC.Type.TUPLE,
+    KRPC.Type.LIST,
+    KRPC.Type.SET,
+    KRPC.Type.DICTIONARY,
+}
 
 
 def is_a_known_type(protobuf_type: KRPC.Type) -> bool:
@@ -202,9 +193,6 @@ class Types:
         self.bool_type = self._value_type(KRPC.Type.BOOL)
         self.string_type = self._value_type(KRPC.Type.STRING)
         self.bytes_type = self._value_type(KRPC.Type.BYTES)
-        self.stream_type = cast(
-            StreamType, self.as_type(_protobuf_type(KRPC.Type.STREAM))
-        )
         self.event_type = cast(EventType, self.as_type(_protobuf_type(KRPC.Type.EVENT)))
         self.no_value_type = NoValueType()
 
@@ -244,14 +232,10 @@ class Types:
             typ = SetType(protobuf_type, self)
         elif protobuf_type.code == KRPC.Type.DICTIONARY:
             typ = DictionaryType(protobuf_type, self)
-        elif protobuf_type.code == KRPC.Type.STREAM:
-            typ = StreamType(protobuf_type)
         elif protobuf_type.code == KRPC.Type.EVENT:
             typ = EventType(protobuf_type)
         elif protobuf_type.code == KRPC.Type.PROCEDURE_CALL:
             typ = CallType(protobuf_type)
-        elif protobuf_type.code in MESSAGE_TYPES:
-            typ = MessageType(protobuf_type)
         else:
             raise UnknownTypeError("Unknown type code %d" % protobuf_type.code)
 
@@ -413,11 +397,6 @@ class Types:
     def procedure_call_type(self) -> CallType:
         """Get a ProcedureCall message type"""
         return cast(CallType, self.as_type(_protobuf_type(KRPC.Type.PROCEDURE_CALL)))
-
-    @property
-    def services_type(self) -> MessageType:
-        """Get a Services message type"""
-        return cast(MessageType, self.as_type(_protobuf_type(KRPC.Type.SERVICES)))
 
     def coerce_to(self, value: object, typ: TypeBase) -> object:
         """Coerce a value to the specified type (specified by a type object).
@@ -737,15 +716,6 @@ class DictionaryType(TypeBase):
         super().__init__(protobuf_type, dict, string)
 
 
-class StreamType(TypeBase):
-    """A stream, represented by a uint64 identifier"""
-
-    def __init__(self, protobuf_type: KRPC.Type) -> None:
-        if protobuf_type.code != KRPC.Type.STREAM:
-            raise ValueError("Not a stream type")
-        super().__init__(protobuf_type, int, "Stream")
-
-
 class EventType(TypeBase):
     """An event, represented by the uint64 identifier of its stream. The client wraps
     the identifier in an Event."""
@@ -763,25 +733,13 @@ class NoValueType(TypeBase):
         super().__init__(_protobuf_type(KRPC.Type.NONE), type(None), "None")
 
 
-class MessageType(TypeBase):
-    """A protocol buffer message type"""
-
-    def __init__(self, protobuf_type: KRPC.Type) -> None:
-        if protobuf_type.code not in MESSAGE_TYPES:
-            raise ValueError("Not a message type")
-        self.message_type = MESSAGE_TYPES[protobuf_type.code]
-        super().__init__(protobuf_type, self.message_type, self.message_type.__name__)
-
-
-class CallType(MessageType):
+class CallType(TypeBase):
     """A call, carried as a ProcedureCall message. The client passes it as a Procedure."""
 
     def __init__(self, protobuf_type: KRPC.Type) -> None:
         if protobuf_type.code != KRPC.Type.PROCEDURE_CALL:
             raise ValueError("Not a call type")
-        super().__init__(protobuf_type)
-        self.python_type = Procedure
-        self._string = "Procedure"
+        super().__init__(protobuf_type, Procedure, "Procedure")
 
 
 def contained_types(

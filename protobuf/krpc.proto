@@ -254,7 +254,7 @@ message Type {
   bool nullable = 5;
 
   enum TypeCode {
-    reserved 203;
+    reserved 202 to 204;
     NONE = 0;
 
     // Values
@@ -273,11 +273,9 @@ message Type {
     ENUMERATION = 101;
     STRUCT = 102;
 
-    // Messages, except an EVENT or STREAM value, which is the uint64 id of its stream
+    // An EVENT value is the uint64 id of its stream, a PROCEDURE_CALL value a message
     EVENT = 200;
     PROCEDURE_CALL = 201;
-    STREAM = 202;
-    SERVICES = 204;
 
     // Collections
     TUPLE = 300;

@@ -310,16 +310,8 @@ Passed and returned as the name of one of its values:
    A signed 64-bit integer.
 
 
-``"services"``
-   The definitions of the services, for client libraries.
-
-
 ``"set"``
    A set, with the type of its values in ``Type.Types``.
-
-
-``"stream"``
-   A stream.
 
 
 ``"string"``

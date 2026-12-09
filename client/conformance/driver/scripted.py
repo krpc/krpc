@@ -23,6 +23,7 @@ from driver import localsocket, raw
 from driver.framing import (
     CLIENT_IDENTIFIER,
     PROTOCOL_VERSION,
+    encode_bytes,
     encode_object,
     encode_sint32,
     encode_size,
@@ -519,7 +520,7 @@ class ScriptedServer:
                 return
             response = KRPC.Response(id=message.request.id)
             if _is_service_call(message.request.calls[0], "KRPC", "GetServices"):
-                response.results.add(value=self.services)
+                response.results.add(value=encode_bytes(self.services))
             else:
                 response.results.append(result(message.request))
             self.send(KRPC.Message(response=response))
@@ -541,7 +542,7 @@ class ScriptedServer:
 
     def _result(self, call: KRPC.ProcedureCall) -> bytes:
         if _is_service_call(call, "KRPC", "GetServices"):
-            return self.services
+            return encode_bytes(self.services)
         if _is_service_call(call, "KRPC", "AddStream"):
             stream_id = self._next_stream_id
             self._next_stream_id += 1

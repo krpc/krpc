@@ -12,7 +12,6 @@ from krpc.types import (
     DictionaryType,
     EventType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
 )
@@ -668,12 +667,10 @@ class Generator(Generic[LanguageT]):
 
 
 def returns_kind(typ):
-    """What a call returns: "event" or "stream" for a call that adds a stream, whose id the
+    """What a call returns: "event" for a call that adds an event, whose stream id the
     client registers before it reads the stream's first update, and "value" otherwise"""
     if isinstance(typ, EventType):
         return "event"
-    if isinstance(typ, StreamType):
-        return "stream"
     return "value"
 
 

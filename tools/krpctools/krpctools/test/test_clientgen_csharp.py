@@ -63,21 +63,6 @@ class TestClientGenCsharp(ClientGenTestCase, unittest.TestCase):
         )
         self.assertIn("TypeSpec.Null (typeof(global::KRPC.Client", content)
 
-    def test_nullable_stream(self):
-        # A stream id is a ulong, a value type, so a nullable one takes the nullable form
-        nullable_stream = fx.typ("stream", nullable=True)
-        service = fx.service(
-            "ServiceA",
-            1,
-            procedures=[
-                fx.procedure("GetStream", 1, [], nullable_stream),
-                fx.procedure("GetStreams", 2, [], fx.list_type(nullable_stream)),
-            ],
-        )
-        content = self.generate("ServiceA", [service])
-        self.assertIn("public ulong? GetStream ()", content)
-        self.assertIn("IList<ulong?> GetStreams ()", content)
-
     def test_service_named_as_a_connection_member(self):
         # Connection.Dispose takes no arguments, so conn.Dispose () would call it in place of
         # the extension method

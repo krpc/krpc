@@ -10,7 +10,6 @@ from krpc.types import (
     EventType,
     ListType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -71,7 +70,7 @@ class StubLanguage(PythonLanguage):
             return _type_ref(
                 self.module, typ.protobuf_type.service, typ.protobuf_type.name
             )
-        if isinstance(typ, (ValueType, StreamType)):
+        if isinstance(typ, ValueType):
             return "_builtins." + super().parse_type(typ)
         return super().parse_type(typ)
 
@@ -95,8 +94,6 @@ class PythonGenerator(Generator[StubLanguage]):
             return "None"
         if isinstance(typ, ValueType):
             spec = self.language.parse_type(typ)
-        elif isinstance(typ, StreamType):
-            spec = "_builtins.int"
         elif isinstance(typ, EventType):
             spec = "_Event"
         elif isinstance(typ, CallType):

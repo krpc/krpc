@@ -7,7 +7,7 @@ import socket
 
 import krpc.schema.KRPC_pb2 as KRPC
 from driver import localsocket
-from driver.framing import PROTOCOL_VERSION, frame, receive_frame
+from driver.framing import PROTOCOL_VERSION, decode_bytes, frame, receive_frame
 from driver.testee import REPLY_TIMEOUT, Endpoint
 
 
@@ -44,7 +44,7 @@ def services(endpoint: Endpoint) -> KRPC.Services:
     if key not in _services:
         result = call(endpoint, "KRPC", "GetServices")
         assert not result.HasField("error"), result.error
-        _services[key] = result.value
+        _services[key] = decode_bytes(result.value)
     return KRPC.Services.FromString(_services[key])
 
 

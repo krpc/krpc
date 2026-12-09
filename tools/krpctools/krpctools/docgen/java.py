@@ -1,4 +1,3 @@
-from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
     CallType,
     ClassType,
@@ -6,9 +5,7 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -85,10 +82,6 @@ class JavaDomain(Domain[JavaLanguage]):
             return self.language.type_map[typ.protobuf_type.code]
         if generic and isinstance(typ, ValueType):
             return self.language.type_map_classes[typ.protobuf_type.code]
-        if isinstance(typ, StreamType):
-            if generic:
-                return self.language.type_map_classes[Type.UINT64]
-            return self.language.type_map[Type.UINT64]
         if isinstance(typ, EventType):
             return "krpc.client.Event"
         if isinstance(typ, CallType):
@@ -115,9 +108,9 @@ class JavaDomain(Domain[JavaLanguage]):
         raise RuntimeError("Unknown type '%s'" % str(typ))
 
     def type_description(self, typ):
-        if isinstance(typ, (ValueType, StreamType)):
+        if isinstance(typ, ValueType):
             return self._type(typ)
-        if isinstance(typ, (MessageType, EventType)):
+        if isinstance(typ, (CallType, EventType)):
             return ":type:`%s`" % self._type(typ)
         if isinstance(typ, ClassType):
             return ":type:`%s`" % self.type(typ)

@@ -49,11 +49,11 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Add the stream for the calling client, and return the message that names it.
+        /// Add the stream for the calling client, and return its identifier.
         /// </summary>
-        internal Messages.Stream AddForCaller ()
+        internal ulong AddForCaller ()
         {
-            return new Messages.Stream (Core.Instance.AddStream (CallContext.Client, this));
+            return Core.Instance.AddStream (CallContext.Client, this);
         }
 
         /// <summary>

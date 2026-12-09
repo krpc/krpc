@@ -23,7 +23,7 @@ namespace KRPC.Service
         public Event (Func<Event, bool> func)
         {
             stream = new EventStream (() => func (this));
-            Stream = stream.AddForCaller ();
+            StreamId = stream.AddForCaller ();
         }
 
         /// <summary>
@@ -42,12 +42,12 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Create an event from its stream and the message that names the stream.
+        /// Create an event from its stream and the stream's identifier.
         /// </summary>
-        internal Event (EventStream stream, Messages.Stream message)
+        internal Event (EventStream stream, ulong streamId)
         {
             this.stream = stream;
-            Stream = message;
+            StreamId = streamId;
         }
 
         /// <summary>
@@ -71,8 +71,8 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// The message that names the event's stream on the wire.
+        /// The identifier of the event's stream, which names the event on the wire.
         /// </summary>
-        internal Messages.Stream Stream { get; private set; }
+        internal ulong StreamId { get; private set; }
     }
 }

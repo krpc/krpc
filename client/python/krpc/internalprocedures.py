@@ -45,7 +45,8 @@ class InternalProcedures:
             "AddStream",
             [call],
             [self._types.procedure_call_type],
-            self._types.stream_type,
+            self._types.uint64_type,
+            adds_stream=True,
         )
         return cast(int, result)
 
@@ -77,7 +78,8 @@ class InternalProcedures:
             "AddFunctionStream",
             [function],
             [self.expression_type],
-            self._types.stream_type,
+            self._types.uint64_type,
+            adds_stream=True,
         )
         return cast(int, result)
 
@@ -112,7 +114,8 @@ class InternalProcedures:
         args: Iterable[object],
         param_types: Iterable[TypeBase],
         return_type: TypeBase | None = None,
+        adds_stream: bool = False,
     ) -> object:
         return self._connection._invoke(
-            "KRPC", procedure, args, param_types, return_type
+            "KRPC", procedure, args, param_types, return_type, adds_stream
         )

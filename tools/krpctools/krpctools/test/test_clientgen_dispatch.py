@@ -9,7 +9,6 @@ from ..clientgen.dispatch import (
     JavaDispatchGenerator,
 )
 from ..definitions import Definitions
-from . import fixtures as fx
 
 
 def generate_from(language, generator, service, defs):
@@ -204,19 +203,8 @@ class TestClientGenDispatch(unittest.TestCase):
         self.assertNotIn('"GetServices"', content)
         content = generate("cnano", CnanoDispatchGenerator, "KRPC")
         self.assertIn("return KRPC_ServerStatus::result(result);", content)
-        # A protobuf message is never an argument
+        # A call is never an argument
         self.assertNotIn('"AddStream"', content)
-
-    def test_stream(self):
-        # A stream is returned as its id
-        stream = fx.procedure("GetStream", 1, [], fx.typ("stream"))
-        service = fx.service("ServiceA", 1, procedures=[stream])
-        content = generate_from(
-            "csharp", CsharpDispatchGenerator, "ServiceA", [service]
-        )
-        self.assertIn(
-            "return Result.Uint64 (connection.ServiceA ().GetStream ());", content
-        )
 
 
 if __name__ == "__main__":

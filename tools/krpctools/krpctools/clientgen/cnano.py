@@ -2,14 +2,13 @@ import collections
 
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -72,11 +71,11 @@ class CnanoGenerator(Generator[CnanoLanguage]):
         if isinstance(typ, ValueType):
             ctype = self.language.type_map[typ.protobuf_type.code]
             ptr = False
-        elif isinstance(typ, (StreamType, EventType)):
+        elif isinstance(typ, EventType):
             ctype = self.language.type_map[Type.UINT64]
             ptr = False
-        elif isinstance(typ, MessageType):
-            ctype = "krpc_schema_%s" % typ.message_type.__name__
+        elif isinstance(typ, CallType):
+            ctype = "krpc_schema_ProcedureCall"
         elif isinstance(typ, ListType):
             ctype = "krpc_list_%s_t" % self.parse_type_name_at_position(typ.value_type)
         elif isinstance(typ, SetType):
@@ -202,10 +201,10 @@ class CnanoGenerator(Generator[CnanoLanguage]):
     def parse_type_name(self, typ):
         if isinstance(typ, ValueType):
             return self.language.type_name_map[typ.protobuf_type.code]
-        if isinstance(typ, (StreamType, EventType)):
+        if isinstance(typ, EventType):
             return self.language.type_name_map[Type.UINT64]
-        if isinstance(typ, MessageType):
-            return "message_%s" % typ.message_type.__name__
+        if isinstance(typ, CallType):
+            return "message_ProcedureCall"
         if isinstance(typ, ListType):
             return "list_%s" % self.parse_type_name_at_position(typ.value_type)
         if isinstance(typ, SetType):

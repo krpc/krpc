@@ -22,10 +22,8 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     NoValueType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     TypeBase,
@@ -154,15 +152,11 @@ class Decoder:
         # of every remote procedure call
         if isinstance(typ, ValueType):
             return cls._decode_value(data, typ)
-        if isinstance(typ, MessageType):
-            return cls.decode_message(data, typ.message_type)
         if isinstance(typ, EnumerationType):
             value = cls._decode_value(data, cls._types.sint32_type)
             return _enum_value(typ.python_type, cast(int, value))
         if isinstance(typ, ClassType):
             return _decode_object(connection, data, typ.python_type)
-        if isinstance(typ, StreamType):
-            return cls._decode_value(data, cls._types.uint64_type)
         if isinstance(typ, EventType):
             stream_id = cast(int, cls._decode_value(data, cls._types.uint64_type))
             return Event(cast("Connection", connection), stream_id)

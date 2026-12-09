@@ -210,7 +210,7 @@ Connection::Returns Connection::lookup_returns(const std::string& service,
   return returns == state->listed.end() ? Returns::value : returns->second;
 }
 
-// The procedures the server lists that return a new stream or event
+// The procedures the server lists that return a new event
 Connection::ReturnsByProcedure Connection::list_returns() {
   ReturnsByProcedure result;
   schema::Response response;
@@ -221,11 +221,17 @@ Connection::ReturnsByProcedure Connection::list_returns() {
   }
   if (response.has_error() || response.results_size() == 0 || response.results(0).has_error())
     return result;
+  std::string data;
+  try {
+    decoder::decode(data, response.results(0).value());
+  } catch (const EncodingError&) {
+    return result;
+  }
   schema::Services services;
-  if (!services.ParseFromString(response.results(0).value())) return result;
+  if (!services.ParseFromString(data)) return result;
   for (const auto& service : services.services()) {
     auto add = [&](const std::string& procedure, const schema::Type& type) {
-      if (type.code() == schema::Type::STREAM || type.code() == schema::Type::EVENT)
+      if (type.code() == schema::Type::EVENT)
         result[std::make_pair(service.name(), procedure)] = Returns::stream;
     };
     auto add_members = [&](const auto& methods, const auto& properties) {

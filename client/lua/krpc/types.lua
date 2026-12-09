@@ -35,8 +35,6 @@ Types.SET = _type_code('SET')
 Types.DICTIONARY = _type_code('DICTIONARY')
 Types.EVENT = _type_code('EVENT')
 Types.PROCEDURE_CALL = _type_code('PROCEDURE_CALL')
-Types.STREAM = _type_code('STREAM')
-Types.SERVICES = _type_code('SERVICES')
 
 local VALUE_TYPES = Map{}
 VALUE_TYPES:set(Types.DOUBLE, 'number')
@@ -49,22 +47,14 @@ VALUE_TYPES:set(Types.BOOL, 'boolean')
 VALUE_TYPES:set(Types.STRING, 'string')
 VALUE_TYPES:set(Types.BYTES, 'string')
 
--- The name of the message each message type code is carried as, in the krpc.schema package
-local MESSAGE_TYPES = Map{}
-MESSAGE_TYPES:set(Types.PROCEDURE_CALL, 'ProcedureCall')
-MESSAGE_TYPES:set(Types.SERVICES, 'Services')
-
 -- Every type code a type object can be built for. A definition from a newer server may name a
 -- type code that is not among them, which is what makes a definition partly unusable rather
 -- than malformed
 local KNOWN_TYPE_CODES = Set{
-  Types.CLASS, Types.ENUMERATION, Types.STRUCT, Types.STREAM, Types.EVENT,
+  Types.CLASS, Types.ENUMERATION, Types.STRUCT, Types.EVENT, Types.PROCEDURE_CALL,
   Types.TUPLE, Types.LIST, Types.SET, Types.DICTIONARY
 }
 for code in VALUE_TYPES:iter() do
-  KNOWN_TYPE_CODES[code] = true
-end
-for code in MESSAGE_TYPES:iter() do
   KNOWN_TYPE_CODES[code] = true
 end
 
@@ -84,8 +74,6 @@ CODE_TO_STRING:set(Types.STRING, 'string')
 CODE_TO_STRING:set(Types.BYTES, 'bytes')
 CODE_TO_STRING:set(Types.EVENT, 'Event')
 CODE_TO_STRING:set(Types.PROCEDURE_CALL, 'ProcedureCall')
-CODE_TO_STRING:set(Types.STREAM, 'Stream')
-CODE_TO_STRING:set(Types.SERVICES, 'Services')
 
 function Types:_init()
   self._types = Map{}
@@ -179,12 +167,10 @@ function Types:as_type(protobuf_type)
     typ = Types.SetType(protobuf_type, self)
   elseif protobuf_type.code == Types.DICTIONARY then
     typ = Types.DictionaryType(protobuf_type, self)
-  elseif protobuf_type.code == Types.STREAM or protobuf_type.code == Types.EVENT then
-    typ = Types.StreamType(protobuf_type)
+  elseif protobuf_type.code == Types.EVENT then
+    typ = Types.EventType(protobuf_type)
   elseif protobuf_type.code == Types.PROCEDURE_CALL then
     typ = Types.CallType(protobuf_type)
-  elseif MESSAGE_TYPES:get(protobuf_type.code) then
-    typ = Types.MessageType(protobuf_type)
   else
     error(Types.UNKNOWN_TYPE_ERROR .. ' code ' .. tostring(protobuf_type.code))
   end
@@ -275,21 +261,6 @@ function Types:dictionary_type(key_type, value_type)
   -- Get a dictionary type
   return self:as_type(_protobuf_type(Types.DICTIONARY, nil, nil,
                                      { key_type.protobuf_type, value_type.protobuf_type }))
-end
-
-function Types:procedure_call_type()
-  -- Get a StreamMessage message type
-  return self:as_type(_protobuf_type(Types.PROCEDURE_CALL))
-end
-
-function Types:stream_type()
-  -- Get a stream type
-  return self:as_type(_protobuf_type(Types.STREAM))
-end
-
-function Types:services_type()
-  -- Get a Services message type
-  return self:as_type(_protobuf_type(Types.SERVICES))
 end
 
 function Types:nullable(typ)
@@ -691,34 +662,25 @@ function Types.DictionaryType:_init(protobuf_type, types)
   self:super(protobuf_type, Map, type_string)
 end
 
--- A stream, or an event, which is the uint64 id of its stream
-Types.StreamType = class(Types.TypeBase)
+-- An event, which is the uint64 id of its stream
+Types.EventType = class(Types.TypeBase)
 
-function Types.StreamType:_init(protobuf_type)
-  if protobuf_type.code ~= Types.STREAM and protobuf_type.code ~= Types.EVENT then
-    error('Not a stream type', 0)
+function Types.EventType:_init(protobuf_type)
+  if protobuf_type.code ~= Types.EVENT then
+    error('Not an event type', 0)
   end
   self:super(protobuf_type, 'number', CODE_TO_STRING:get(protobuf_type.code))
 end
 
-Types.MessageType = class(Types.TypeBase)
-
-function Types.MessageType:_init(protobuf_type)
-  if not MESSAGE_TYPES:get(protobuf_type.code) then
-    error('Not a message type', 0)
-  end
-  -- A message is a table, of the named type in the krpc.schema package
-  self.message_type = MESSAGE_TYPES:get(protobuf_type.code)
-  self:super(protobuf_type, 'table', CODE_TO_STRING:get(protobuf_type.code))
-end
-
 --- A call, carried as a ProcedureCall message. The client passes it as a krpc.Procedure that
 --- holds the message.
-Types.CallType = class(Types.MessageType)
+Types.CallType = class(Types.TypeBase)
 
 function Types.CallType:_init(protobuf_type)
-  self:super(protobuf_type)
-  self.lua_type = calls.Procedure
+  if protobuf_type.code ~= Types.PROCEDURE_CALL then
+    error('Not a call type', 0)
+  end
+  self:super(protobuf_type, calls.Procedure, CODE_TO_STRING:get(protobuf_type.code))
 end
 
 --- Whether a type object can be built for the given protocol buffer type. It cannot when the

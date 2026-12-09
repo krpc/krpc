@@ -106,8 +106,6 @@ public class Decoder {
           return decodeSet(data, type.getTypes(0), connection);
         case DICTIONARY:
           return decodeDictionary(data, type.getTypes(0), type.getTypes(1), connection);
-        case STREAM:
-          return decodeUint64(data);
         case EVENT:
           return new Event(connection, decodeUint64(data));
         default:

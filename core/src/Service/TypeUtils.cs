@@ -46,28 +46,11 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Returns true if the given type is a kRPC message type that the encoder carries.
+        /// Returns true if a value of the given type holds an event, at any position.
         /// </summary>
-        public static bool IsAMessageType (Type type)
+        public static bool HoldsAnEvent (Type type)
         {
-            return type == typeof(Messages.Services) || type == typeof(ProcedureCall) ||
-                type == typeof(Messages.Stream);
-        }
-
-        /// <summary>
-        /// Returns true if a value of the given type holds a kRPC message type, at any position.
-        /// </summary>
-        public static bool HoldsAMessage (Type type)
-        {
-            return Holds (type, IsAMessageType);
-        }
-
-        /// <summary>
-        /// Returns true if a value of the given type holds a stream or an event, at any position.
-        /// </summary>
-        public static bool HoldsAStream (Type type)
-        {
-            return Holds (type, x => x == typeof(Messages.Stream) || x == typeof(Event));
+            return Holds (type, x => x == typeof(Event));
         }
 
         /// <summary>

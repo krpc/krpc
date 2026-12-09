@@ -1,6 +1,6 @@
-import { create, fromBinary, isMessage } from "@bufbuild/protobuf";
+import { create, fromBinary } from "@bufbuild/protobuf";
 import { Call, type CallTemplate, templateOf } from "./calls.js";
-import { decode, encode, type ObjectFactory } from "./codec.js";
+import { decode, encode, NO_OBJECTS, type ObjectFactory } from "./codec.js";
 import { members as definedMembers, type MemberKind } from "./definitions.js";
 import {
   type Deprecatable,
@@ -102,9 +102,9 @@ export class Connection {
     }
     const captured = capture(call as () => Promise<unknown>);
     const kind = captured.signature.result?.kind;
-    if (kind === "event" || kind === "stream") {
+    if (kind === "event") {
       throw new StreamError(
-        `${captured.signature.procedure} returns a ${kind}, which has a stream of its own`,
+        `${captured.signature.procedure} returns an event, which has a stream of its own`,
       );
     }
     return await context.streams.add(captured.call, captured.signature.result);
@@ -240,7 +240,8 @@ export async function connect(options: ConnectOptions = {}): Promise<Connection>
   const session = await Session.open(url, options.name ?? "", timeout);
   try {
     const result = await session.call("KRPC", "GetServices", []);
-    return buildConnection(session, fromBinary(ServicesSchema, result.value).services);
+    const data = decode({ kind: "bytes", nullable: false }, result.value, NO_OBJECTS) as Uint8Array;
+    return buildConnection(session, parseServices(data));
   } catch (error) {
     await session.close();
     if (error instanceof MalformedDefinitionsError) {
@@ -250,6 +251,15 @@ export async function connect(options: ConnectOptions = {}): Promise<Connection>
       );
     }
     throw error;
+  }
+}
+
+/** The service definitions in the bytes of a `Services` message. */
+function parseServices(data: Uint8Array): Service[] {
+  try {
+    return fromBinary(ServicesSchema, data).services;
+  } catch (error) {
+    throw new MalformedDefinitionsError((error as Error).message, { cause: error });
   }
 }
 
@@ -608,9 +618,6 @@ function encodeArguments(
 /** Sends a call, and returns its result. */
 async function send(context: Context, signature: Signature, encoded: Argument[]): Promise<unknown> {
   const resultKind = signature.result?.kind;
-  if (resultKind === "stream") {
-    throw new TypeError(`${signature.procedure} returns a stream, which is not a value`);
-  }
   if (resultKind === "event") {
     // The event's stream is registered before its first update
     const event = context.streams.event();
@@ -634,9 +641,9 @@ async function send(context: Context, signature: Signature, encoded: Argument[])
 }
 
 /** Whether a value is a plain object, which only arguments by name are. Every value of a
- * parameter is a primitive, an instance of a class or a protobuf message. */
+ * parameter is a primitive or an instance of a class. */
 function isPlainObject(value: unknown): boolean {
-  if (typeof value !== "object" || value === null || isMessage(value)) {
+  if (typeof value !== "object" || value === null) {
     return false;
   }
   const prototype = Object.getPrototypeOf(value);

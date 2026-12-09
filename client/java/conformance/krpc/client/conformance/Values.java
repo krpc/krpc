@@ -1,7 +1,6 @@
 package krpc.client.conformance;
 
 import com.google.protobuf.ByteString;
-import com.google.protobuf.Message;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -401,10 +400,6 @@ final class Values {
 
   static Value resultEvent(Event value) {
     return Value.newBuilder().setEvent(addHandle(value)).build();
-  }
-
-  static Value resultMessage(Message value) {
-    return Value.newBuilder().setMessage(value.toByteString()).build();
   }
 
   static Value resultObject(RemoteObject value) {

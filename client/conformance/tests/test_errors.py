@@ -11,6 +11,7 @@ from driver.errors import (
     message_prefix,
     native_type,
 )
+from driver.framing import encode_bytes
 from driver.scripted import ScriptedServer, definitions
 from driver.testee import TesteeError
 
@@ -108,7 +109,7 @@ def erroring_server(server, scripted_server, response_error=None, result_error=N
                 return
             response = KRPC.Response(id=message.request.id)
             if message.request.calls[0].procedure == "GetServices":
-                response.results.add(value=krpc)
+                response.results.add(value=encode_bytes(krpc))
             elif response_error is not None:
                 response.error.CopyFrom(response_error)
             else:

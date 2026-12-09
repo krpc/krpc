@@ -16,7 +16,6 @@ local Connection = require 'krpc.connection'
 local Types = require 'krpc.types'
 local encoder = require 'krpc.encoder'
 local decoder = require 'krpc.decoder'
-local protobuf = require 'krpc.protobuf'
 local TCPIPTransport = require 'krpc.tcpiptransport'
 local LocalTransport = require 'krpc.localtransport'
 
@@ -518,13 +517,6 @@ local function dispatch(command)
     local result = invoke(command.invoke)
     if result == nil then
       return {}
-    end
-    -- A decoded message is a table with no class
-    if type(result) == 'table' and getmetatable(result) == nil then
-      local typ = result_type(command.invoke)
-      if typ ~= nil and typ:is_a(Types.MessageType) then
-        return { message = protobuf.encode(typ.message_type, result) }
-      end
     end
     -- The types are looked up, at the cost of a call, only for a result that may need them
     if holds_negative_integer(result) then

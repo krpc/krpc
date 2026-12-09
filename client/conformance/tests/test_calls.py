@@ -859,6 +859,23 @@ def test_malformed_definitions(client, server, scripted_server, case):
 
 
 @profile("definitions")
+def test_unparseable_definitions(client, scripted_server):
+    """Service definitions whose bytes do not parse as a ``Services`` message make the
+    connect raise the connection error."""
+
+    def script(scripted: ScriptedServer) -> None:
+        scripted.accept()
+        scripted.serve()
+
+    scripted = scripted_server(script)
+    # A field with wire type 7, which protobuf does not define
+    scripted.services = b"\x0f"
+    with pytest.raises(TesteeError) as info:
+        client.connect(scripted.endpoint())
+    assert_error_kind(client, info.value.error, pb.Error.CONNECTION)
+
+
+@profile("definitions")
 @pytest.mark.parametrize(
     "case", ["defined-before", "defined-after", "in-a-list", "same-service", "flags"]
 )

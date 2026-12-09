@@ -5,6 +5,8 @@ from __future__ import annotations
 
 from typing import Protocol
 
+from google.protobuf.internal.decoder import _DecodeVarint
+
 import krpc.schema.KRPC_pb2 as KRPC
 
 # The protocol version the driver speaks
@@ -37,6 +39,17 @@ def encode_object(object_id: int, service_id: int = 0, class_id: int = 0) -> byt
 
 def frame(data: bytes) -> bytes:
     return encode_size(len(data)) + data
+
+
+def encode_bytes(data: bytes) -> bytes:
+    """A bytes value as the kRPC encoder writes it: its size, then the bytes."""
+    return frame(data)
+
+
+def decode_bytes(value: bytes) -> bytes:
+    """The bytes of a bytes value."""
+    size, start = _DecodeVarint(value, 0)
+    return value[start : start + size]
 
 
 class Receiver(Protocol):

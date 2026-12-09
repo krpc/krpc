@@ -103,7 +103,6 @@ local _value_decoders = {
     end
     return obj
   end,
-  [Types.STREAM] = _decode_uint64,
   [Types.EVENT] = _decode_uint64,
 }
 
@@ -252,8 +251,6 @@ function _decode(data, typ)
       values[i] = _decode_item(items[i], field_types[i])
     end
     return typ.lua_type(utils.unpack(values))
-  elseif typ:is_a(Types.MessageType) then
-    return _decode_message(typ.message_type, data)
   end
   error('Cannot decode type ' .. tostring(typ), 0)
 end

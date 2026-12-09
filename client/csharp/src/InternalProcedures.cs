@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using KRPC.Schema.KRPC;
-using TypeCode = KRPC.Schema.KRPC.Type.Types.TypeCode;
 
 namespace KRPC.Client
 {
@@ -21,7 +20,7 @@ namespace KRPC.Client
         internal static ulong AddStream (Connection connection, ProcedureCall call)
         {
             var args = new [] { Encoder.Encode (call, procedureCallSpec) };
-            var result = connection.Invoke ("KRPC", "AddStream", args, TypeCode.Stream);
+            var result = connection.Invoke ("KRPC", "AddStream", args, addsStream: true);
             return (ulong)DecodeNonNull (connection, result, uint64Spec);
         }
 
@@ -39,7 +38,7 @@ namespace KRPC.Client
         internal static ulong AddFunctionStream (Connection connection, Services.KRPC.Expression function)
         {
             var args = new [] { Encoder.Encode (function, expressionSpec) };
-            var result = connection.Invoke ("KRPC", "AddFunctionStream", args, TypeCode.Stream);
+            var result = connection.Invoke ("KRPC", "AddFunctionStream", args, addsStream: true);
             return (ulong)DecodeNonNull (connection, result, uint64Spec);
         }
 
@@ -67,7 +66,7 @@ namespace KRPC.Client
         internal static Event AddEvent (Connection connection, Services.KRPC.Expression function)
         {
             var args = new [] { Encoder.Encode (function, expressionSpec) };
-            var result = connection.Invoke ("KRPC", "AddEvent", args, TypeCode.Event);
+            var result = connection.Invoke ("KRPC", "AddEvent", args, addsStream: true);
             return (Event)DecodeNonNull (connection, result, eventSpec);
         }
 

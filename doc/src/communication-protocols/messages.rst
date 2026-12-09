@@ -275,15 +275,16 @@ An argument or a return value is encoded according to its
      - The value, encoded as a ``SINT32``.
    * - ``CLASS``
      - An ``Object`` message. See :ref:`communication-protocol-proxy-objects`.
-   * - ``STREAM``, ``EVENT``
-     - The stream's identifier, encoded as a ``UINT64``. See :ref:`communication-protocol-streams`.
+   * - ``EVENT``
+     - The identifier of the event's stream, encoded as a ``UINT64``. See
+       :ref:`communication-protocol-events`.
    * - ``STRUCT``
      - A ``Tuple`` message. See :ref:`communication-protocol-structures`.
    * - ``TUPLE``, ``LIST``, ``SET``, ``DICTIONARY``
      - The ``Tuple``, ``List``, ``Set`` or ``Dictionary`` message, with each item encoded according
        to its own type.
-   * - ``PROCEDURE_CALL``, ``SERVICES``
-     - The serialized message of the same name.
+   * - ``PROCEDURE_CALL``
+     - The serialized ``ProcedureCall`` message.
 
 An argument's encoding fills its bytes exactly. The call fails with an error if:
 
@@ -327,8 +328,8 @@ receives the values without a call for each one.
 
 :ref:`communication-protocol-add-stream` adds a stream of a remote procedure, and
 :ref:`communication-protocol-add-function-stream` adds a stream of a server side function. Both
-return a ``STREAM`` value, which is the stream's identifier as a ``UINT64``. An
-:ref:`event <communication-protocol-events>` is also a stream.
+return the stream's identifier as a ``UINT64``. An :ref:`event <communication-protocol-events>` is
+also a stream.
 
 Each stream belongs to the client that created it. :ref:`communication-protocol-remove-stream`
 removes a stream, and the server removes a client's streams when the client disconnects.
@@ -363,7 +364,8 @@ changed:
 
 The fields are:
 
-* ``id`` - The identifier of the stream, from the ``STREAM`` or ``EVENT`` value that added it.
+* ``id`` - The identifier of the stream, as ``AddStream`` or ``AddFunctionStream`` returns it, or
+  as an ``EVENT`` value holds it.
 
 * ``result`` - The result of the stream's procedure, as the same ``ProcedureResult`` a call to it
   returns. See :ref:`communication-protocol-anatomy-of-a-response`.
@@ -405,8 +407,8 @@ GetServices
 
 The internal ``GetServices`` procedure describes every service the server provides. The Python, Lua
 and JavaScript clients call it to build their API when they connect. The C++ and Java clients call
-it to find the procedures that return a stream or an event. It returns a ``Services``
-message, described under
+it to find the procedures that return a stream or an event. It returns a ``BYTES`` value that holds
+a serialized ``Services`` message, described under
 :ref:`communication-protocol-service-description-message`.
 
 .. _communication-protocol-add-stream:
@@ -414,8 +416,8 @@ message, described under
 AddStream
 ^^^^^^^^^
 
-The ``AddStream`` procedure adds a stream of a remote procedure. Its argument is the call, as a
-``ProcedureCall`` message. See :ref:`communication-protocol-anatomy-of-a-request`. It returns the
+The ``AddStream`` procedure adds a stream of a remote procedure. Its argument is the call, a
+``PROCEDURE_CALL`` value. See :ref:`communication-protocol-anatomy-of-a-request`. It returns the
 stream's identifier, described under :ref:`communication-protocol-streams`.
 
 A procedure with no return value runs on each update for its effects. Its first run sends a
@@ -500,8 +502,8 @@ The ``RemoveStream`` procedure removes a stream. Its argument is the stream's id
 Service Description Message
 ---------------------------
 
-The :ref:`GetServices procedure <communication-protocol-get-services>` returns a ``Services``
-message, holding a ``Service`` message for each service the server provides:
+The :ref:`GetServices procedure <communication-protocol-get-services>` returns a serialized
+``Services`` message, holding a ``Service`` message for each service the server provides:
 
 .. literalinclude:: /communication-protocols/krpc.proto
    :language: protobuf
