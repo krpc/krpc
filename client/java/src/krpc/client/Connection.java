@@ -644,8 +644,26 @@ public class Connection implements AutoCloseable {
     for (KRPC.Service service : services.getServicesList()) {
       Map<String, KRPC.Type.TypeCode> codes = returnTypeCodes.computeIfAbsent(
           service.getName(), key -> new HashMap<String, KRPC.Type.TypeCode>());
-      for (KRPC.Procedure procedure : service.getProceduresList()) {
-        codes.putIfAbsent(procedure.getName(), procedure.getReturnType().getCode());
+      storeReturnTypeCodes(
+          codes, service.getServiceProceduresList(), service.getPropertiesList());
+      for (KRPC.Class cls : service.getClassesList()) {
+        storeReturnTypeCodes(codes, cls.getMethodsList(), cls.getPropertiesList());
+        storeReturnTypeCodes(codes, cls.getStaticMethodsList(), List.of());
+      }
+    }
+  }
+
+  /** Store the return type codes of methods and of property getters, by call name. */
+  private static void storeReturnTypeCodes(
+      Map<String, KRPC.Type.TypeCode> codes,
+      List<KRPC.Procedure> methods,
+      List<KRPC.Property> properties) {
+    for (KRPC.Procedure method : methods) {
+      codes.putIfAbsent(method.getProcedure(), method.getReturnType().getCode());
+    }
+    for (KRPC.Property property : properties) {
+      if (property.hasGetter()) {
+        codes.putIfAbsent(property.getGetter().getProcedure(), property.getType().getCode());
       }
     }
   }

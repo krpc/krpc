@@ -224,10 +224,19 @@ Connection::ReturnsByProcedure Connection::list_returns() {
   schema::Services services;
   if (!services.ParseFromString(response.results(0).value())) return result;
   for (const auto& service : services.services()) {
-    for (const auto& procedure : service.procedures()) {
-      auto code = procedure.return_type().code();
-      if (code != schema::Type::STREAM && code != schema::Type::EVENT) continue;
-      result[std::make_pair(service.name(), procedure.name())] = Returns::stream;
+    auto add = [&](const std::string& procedure, const schema::Type& type) {
+      if (type.code() == schema::Type::STREAM || type.code() == schema::Type::EVENT)
+        result[std::make_pair(service.name(), procedure)] = Returns::stream;
+    };
+    auto add_members = [&](const auto& methods, const auto& properties) {
+      for (const auto& method : methods) add(method.procedure(), method.return_type());
+      for (const auto& property : properties)
+        if (property.has_getter()) add(property.getter().procedure(), property.type());
+    };
+    add_members(service.service_procedures(), service.properties());
+    for (const auto& cls : service.classes()) {
+      add_members(cls.methods(), cls.properties());
+      for (const auto& method : cls.static_methods()) add(method.procedure(), method.return_type());
     }
   }
   return result;
