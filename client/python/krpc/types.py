@@ -241,6 +241,8 @@ class Types:
             typ = StreamType(protobuf_type)
         elif protobuf_type.code == KRPC.Type.EVENT:
             typ = EventType(protobuf_type)
+        elif protobuf_type.code == KRPC.Type.PROCEDURE_CALL:
+            typ = CallType(protobuf_type)
         elif protobuf_type.code in MESSAGE_TYPES:
             typ = MessageType(protobuf_type)
         else:
@@ -401,9 +403,9 @@ class Types:
         return cast(DictionaryType, typ)
 
     @property
-    def procedure_call_type(self) -> MessageType:
+    def procedure_call_type(self) -> CallType:
         """Get a ProcedureCall message type"""
-        return cast(MessageType, self.as_type(_protobuf_type(KRPC.Type.PROCEDURE_CALL)))
+        return cast(CallType, self.as_type(_protobuf_type(KRPC.Type.PROCEDURE_CALL)))
 
     @property
     def services_type(self) -> MessageType:
@@ -419,10 +421,7 @@ class Types:
         if isinstance(value, typ.python_type):
             return value
         # A member of a class or service, passed for a call, is its call template
-        if (
-            isinstance(typ, MessageType)
-            and typ.protobuf_type.code == KRPC.Type.PROCEDURE_CALL
-        ):
+        if isinstance(typ, CallType):
             template = call_template(value)
             if template is not None:
                 return template
@@ -764,6 +763,15 @@ class MessageType(TypeBase):
             raise ValueError("Not a message type")
         typ = MESSAGE_TYPES[protobuf_type.code]
         super().__init__(protobuf_type, typ, typ.__name__)
+
+
+class CallType(MessageType):
+    """A call, carried as a ProcedureCall message. The client passes it as a Procedure."""
+
+    def __init__(self, protobuf_type: KRPC.Type) -> None:
+        if protobuf_type.code != KRPC.Type.PROCEDURE_CALL:
+            raise ValueError("Not a call type")
+        super().__init__(protobuf_type)
 
 
 def check_type_is_known(typ: TypeBase) -> None:

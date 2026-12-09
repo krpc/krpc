@@ -960,281 +960,281 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Call<::std::string> string_property_private_set_call();
 
-  static ::krpc::schema::ProcedureCall add_multiple_values_call_template();
+  static ::krpc::CallTemplate add_multiple_values_call_template();
 
-  static ::krpc::schema::ProcedureCall add_to_object_dictionary_call_template();
+  static ::krpc::CallTemplate add_to_object_dictionary_call_template();
 
-  static ::krpc::schema::ProcedureCall add_to_object_list_call_template();
+  static ::krpc::CallTemplate add_to_object_list_call_template();
 
-  static ::krpc::schema::ProcedureCall add_to_object_set_call_template();
+  static ::krpc::CallTemplate add_to_object_set_call_template();
 
-  static ::krpc::schema::ProcedureCall blocking_procedure_call_template();
+  static ::krpc::CallTemplate blocking_procedure_call_template();
 
-  static ::krpc::schema::ProcedureCall bool_to_string_call_template();
+  static ::krpc::CallTemplate bool_to_string_call_template();
 
-  static ::krpc::schema::ProcedureCall bytes_default_call_template();
+  static ::krpc::CallTemplate bytes_default_call_template();
 
-  static ::krpc::schema::ProcedureCall bytes_to_hex_string_call_template();
+  static ::krpc::CallTemplate bytes_to_hex_string_call_template();
 
-  static ::krpc::schema::ProcedureCall count__call_template();
+  static ::krpc::CallTemplate count__call_template();
 
-  static ::krpc::schema::ProcedureCall count_call_call_template();
+  static ::krpc::CallTemplate count_call_call_template();
 
-  static ::krpc::schema::ProcedureCall count_call_template_call_template();
+  static ::krpc::CallTemplate count_call_template_call_template();
 
-  static ::krpc::schema::ProcedureCall counter_call_template();
+  static ::krpc::CallTemplate counter_call_template();
 
-  static ::krpc::schema::ProcedureCall counter_struct_call_template();
+  static ::krpc::CallTemplate counter_struct_call_template();
 
-  static ::krpc::schema::ProcedureCall create_circle_call_template();
+  static ::krpc::CallTemplate create_circle_call_template();
 
-  [[deprecated("Use create_test_object instead.")]] static ::krpc::schema::ProcedureCall create_deprecated_class_call_template();
+  [[deprecated("Use create_test_object instead.")]] static ::krpc::CallTemplate create_deprecated_class_call_template();
 
-  static ::krpc::schema::ProcedureCall create_object_call_template();
+  static ::krpc::CallTemplate create_object_call_template();
 
-  static ::krpc::schema::ProcedureCall create_test_object_call_template();
+  static ::krpc::CallTemplate create_test_object_call_template();
 
-  static ::krpc::schema::ProcedureCall create_triangle_call_template();
+  static ::krpc::CallTemplate create_triangle_call_template();
 
-  [[deprecated("Use float_to_string instead.")]] static ::krpc::schema::ProcedureCall deprecated_procedure_call_template();
+  [[deprecated("Use float_to_string instead.")]] static ::krpc::CallTemplate deprecated_procedure_call_template();
 
-  [[deprecated]] static ::krpc::schema::ProcedureCall deprecated_procedure_no_message_call_template();
+  [[deprecated]] static ::krpc::CallTemplate deprecated_procedure_no_message_call_template();
 
-  [[deprecated("Use TestStruct instead.")]] static ::krpc::schema::ProcedureCall deprecated_struct_procedure_call_template();
+  [[deprecated("Use TestStruct instead.")]] static ::krpc::CallTemplate deprecated_struct_procedure_call_template();
 
-  static ::krpc::schema::ProcedureCall describe_shape_call_template();
+  static ::krpc::CallTemplate describe_shape_call_template();
 
-  static ::krpc::schema::ProcedureCall dictionary_default_call_template();
+  static ::krpc::CallTemplate dictionary_default_call_template();
 
-  static ::krpc::schema::ProcedureCall double_special_defaults_call_template();
+  static ::krpc::CallTemplate double_special_defaults_call_template();
 
-  static ::krpc::schema::ProcedureCall double_to_string_call_template();
+  static ::krpc::CallTemplate double_to_string_call_template();
 
-  static ::krpc::schema::ProcedureCall dump_expression_tree_call_template();
+  static ::krpc::CallTemplate dump_expression_tree_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_dictionary_of_nullable_objects_call_template();
+  static ::krpc::CallTemplate echo_dictionary_of_nullable_objects_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_list_of_nullable_ints_call_template();
+  static ::krpc::CallTemplate echo_list_of_nullable_ints_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_list_of_nullable_objects_call_template();
+  static ::krpc::CallTemplate echo_list_of_nullable_objects_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nested_list_of_nullable_objects_call_template();
+  static ::krpc::CallTemplate echo_nested_list_of_nullable_objects_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nested_nullable_struct_call_template();
+  static ::krpc::CallTemplate echo_nested_nullable_struct_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_bool_call_template();
+  static ::krpc::CallTemplate echo_nullable_bool_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_bytes_call_template();
+  static ::krpc::CallTemplate echo_nullable_bytes_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_dictionary_call_template();
+  static ::krpc::CallTemplate echo_nullable_dictionary_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_double_call_template();
+  static ::krpc::CallTemplate echo_nullable_double_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_enum_call_template();
+  static ::krpc::CallTemplate echo_nullable_enum_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_flags_call_template();
+  static ::krpc::CallTemplate echo_nullable_flags_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_float_call_template();
+  static ::krpc::CallTemplate echo_nullable_float_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_int_call_template();
+  static ::krpc::CallTemplate echo_nullable_int_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_list_call_template();
+  static ::krpc::CallTemplate echo_nullable_list_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_long_call_template();
+  static ::krpc::CallTemplate echo_nullable_long_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_set_call_template();
+  static ::krpc::CallTemplate echo_nullable_set_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_string_call_template();
+  static ::krpc::CallTemplate echo_nullable_string_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_tuple_call_template();
+  static ::krpc::CallTemplate echo_nullable_tuple_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_uint_call_template();
+  static ::krpc::CallTemplate echo_nullable_uint_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_nullable_ulong_call_template();
+  static ::krpc::CallTemplate echo_nullable_ulong_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_shape_call_template();
+  static ::krpc::CallTemplate echo_shape_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_shapes_call_template();
+  static ::krpc::CallTemplate echo_shapes_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_string_set_call_template();
+  static ::krpc::CallTemplate echo_string_set_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_test_object_call_template();
+  static ::krpc::CallTemplate echo_test_object_call_template();
 
-  static ::krpc::schema::ProcedureCall echo_tuple_with_a_nullable_object_call_template();
+  static ::krpc::CallTemplate echo_tuple_with_a_nullable_object_call_template();
 
-  static ::krpc::schema::ProcedureCall empty_list_default_call_template();
+  static ::krpc::CallTemplate empty_list_default_call_template();
 
-  static ::krpc::schema::ProcedureCall enum_default_call_template();
+  static ::krpc::CallTemplate enum_default_call_template();
 
-  static ::krpc::schema::ProcedureCall enum_echo_call_template();
+  static ::krpc::CallTemplate enum_echo_call_template();
 
-  static ::krpc::schema::ProcedureCall enum_list_default_call_template();
+  static ::krpc::CallTemplate enum_list_default_call_template();
 
-  static ::krpc::schema::ProcedureCall enum_to_string_call_template();
+  static ::krpc::CallTemplate enum_to_string_call_template();
 
-  static ::krpc::schema::ProcedureCall flags_default_call_template();
+  static ::krpc::CallTemplate flags_default_call_template();
 
-  static ::krpc::schema::ProcedureCall flags_echo_call_template();
+  static ::krpc::CallTemplate flags_echo_call_template();
 
-  static ::krpc::schema::ProcedureCall flags_list_echo_call_template();
+  static ::krpc::CallTemplate flags_list_echo_call_template();
 
-  static ::krpc::schema::ProcedureCall flags_struct_echo_call_template();
+  static ::krpc::CallTemplate flags_struct_echo_call_template();
 
-  static ::krpc::schema::ProcedureCall flags_to_int_call_template();
+  static ::krpc::CallTemplate flags_to_int_call_template();
 
-  static ::krpc::schema::ProcedureCall float_special_defaults_call_template();
+  static ::krpc::CallTemplate float_special_defaults_call_template();
 
-  static ::krpc::schema::ProcedureCall float_to_string_call_template();
+  static ::krpc::CallTemplate float_to_string_call_template();
 
-  static ::krpc::schema::ProcedureCall hex_string_to_bytes_call_template();
+  static ::krpc::CallTemplate hex_string_to_bytes_call_template();
 
-  static ::krpc::schema::ProcedureCall increment_dictionary_call_template();
+  static ::krpc::CallTemplate increment_dictionary_call_template();
 
-  static ::krpc::schema::ProcedureCall increment_list_call_template();
+  static ::krpc::CallTemplate increment_list_call_template();
 
-  static ::krpc::schema::ProcedureCall increment_list_of_structs_call_template();
+  static ::krpc::CallTemplate increment_list_of_structs_call_template();
 
-  static ::krpc::schema::ProcedureCall increment_nested_collection_call_template();
+  static ::krpc::CallTemplate increment_nested_collection_call_template();
 
-  static ::krpc::schema::ProcedureCall increment_set_call_template();
+  static ::krpc::CallTemplate increment_set_call_template();
 
-  static ::krpc::schema::ProcedureCall increment_tuple_call_template();
+  static ::krpc::CallTemplate increment_tuple_call_template();
 
-  static ::krpc::schema::ProcedureCall int32_special_defaults_call_template();
+  static ::krpc::CallTemplate int32_special_defaults_call_template();
 
-  static ::krpc::schema::ProcedureCall int32_to_string_call_template();
+  static ::krpc::CallTemplate int32_to_string_call_template();
 
-  static ::krpc::schema::ProcedureCall int64_special_defaults_call_template();
+  static ::krpc::CallTemplate int64_special_defaults_call_template();
 
-  static ::krpc::schema::ProcedureCall int64_to_string_call_template();
+  static ::krpc::CallTemplate int64_to_string_call_template();
 
-  static ::krpc::schema::ProcedureCall int_to_flags_call_template();
+  static ::krpc::CallTemplate int_to_flags_call_template();
 
-  static ::krpc::schema::ProcedureCall int_to_sparse_enum_call_template();
+  static ::krpc::CallTemplate int_to_sparse_enum_call_template();
 
-  static ::krpc::schema::ProcedureCall join_with_at_sign_call_template();
+  static ::krpc::CallTemplate join_with_at_sign_call_template();
 
-  static ::krpc::schema::ProcedureCall level_call_call_template();
+  static ::krpc::CallTemplate level_call_call_template();
 
-  static ::krpc::schema::ProcedureCall list_default_call_template();
+  static ::krpc::CallTemplate list_default_call_template();
 
-  static ::krpc::schema::ProcedureCall nested_struct_echo_call_template();
+  static ::krpc::CallTemplate nested_struct_echo_call_template();
 
-  static ::krpc::schema::ProcedureCall not_nullable_object_call_template();
+  static ::krpc::CallTemplate not_nullable_object_call_template();
 
-  static ::krpc::schema::ProcedureCall null_default_call_template();
+  static ::krpc::CallTemplate null_default_call_template();
 
-  static ::krpc::schema::ProcedureCall nullable_struct_echo_call_template();
+  static ::krpc::CallTemplate nullable_struct_echo_call_template();
 
-  static ::krpc::schema::ProcedureCall on_timer_call_template();
+  static ::krpc::CallTemplate on_timer_call_template();
 
-  static ::krpc::schema::ProcedureCall optional_arguments_call_template();
+  static ::krpc::CallTemplate optional_arguments_call_template();
 
-  static ::krpc::schema::ProcedureCall partly_deprecated_struct_procedure_call_template();
+  static ::krpc::CallTemplate partly_deprecated_struct_procedure_call_template();
 
-  static ::krpc::schema::ProcedureCall remove_event_after_call_template();
+  static ::krpc::CallTemplate remove_event_after_call_template();
 
-  static ::krpc::schema::ProcedureCall remove_test_object_call_template();
+  static ::krpc::CallTemplate remove_test_object_call_template();
 
-  static ::krpc::schema::ProcedureCall reset_custom_exception_later_call_template();
+  static ::krpc::CallTemplate reset_custom_exception_later_call_template();
 
-  static ::krpc::schema::ProcedureCall reset_invalid_operation_exception_later_call_template();
+  static ::krpc::CallTemplate reset_invalid_operation_exception_later_call_template();
 
-  static ::krpc::schema::ProcedureCall return_null_when_not_allowed_call_template();
+  static ::krpc::CallTemplate return_null_when_not_allowed_call_template();
 
-  static ::krpc::schema::ProcedureCall scalar_default_call_template();
+  static ::krpc::CallTemplate scalar_default_call_template();
 
-  static ::krpc::schema::ProcedureCall service_call_template();
+  static ::krpc::CallTemplate service_call_template();
 
-  static ::krpc::schema::ProcedureCall set_default_call_template();
+  static ::krpc::CallTemplate set_default_call_template();
 
-  static ::krpc::schema::ProcedureCall set_level_call_call_template();
+  static ::krpc::CallTemplate set_level_call_call_template();
 
-  static ::krpc::schema::ProcedureCall some_game_scenes_procedure_call_template();
+  static ::krpc::CallTemplate some_game_scenes_procedure_call_template();
 
-  static ::krpc::schema::ProcedureCall sparse_enum_to_int_call_template();
+  static ::krpc::CallTemplate sparse_enum_to_int_call_template();
 
-  static ::krpc::schema::ProcedureCall string_default_call_template();
+  static ::krpc::CallTemplate string_default_call_template();
 
-  static ::krpc::schema::ProcedureCall string_to_bool_call_template();
+  static ::krpc::CallTemplate string_to_bool_call_template();
 
-  static ::krpc::schema::ProcedureCall string_to_double_call_template();
+  static ::krpc::CallTemplate string_to_double_call_template();
 
-  static ::krpc::schema::ProcedureCall string_to_enum_call_template();
+  static ::krpc::CallTemplate string_to_enum_call_template();
 
-  static ::krpc::schema::ProcedureCall string_to_float_call_template();
+  static ::krpc::CallTemplate string_to_float_call_template();
 
-  static ::krpc::schema::ProcedureCall string_to_int32_call_template();
+  static ::krpc::CallTemplate string_to_int32_call_template();
 
-  static ::krpc::schema::ProcedureCall string_to_int64_call_template();
+  static ::krpc::CallTemplate string_to_int64_call_template();
 
-  static ::krpc::schema::ProcedureCall string_to_uint32_call_template();
+  static ::krpc::CallTemplate string_to_uint32_call_template();
 
-  static ::krpc::schema::ProcedureCall string_to_uint64_call_template();
+  static ::krpc::CallTemplate string_to_uint64_call_template();
 
-  static ::krpc::schema::ProcedureCall struct_default_call_template();
+  static ::krpc::CallTemplate struct_default_call_template();
 
-  static ::krpc::schema::ProcedureCall struct_echo_call_template();
+  static ::krpc::CallTemplate struct_echo_call_template();
 
-  static ::krpc::schema::ProcedureCall struct_echo_nullable_call_template();
+  static ::krpc::CallTemplate struct_echo_nullable_call_template();
 
-  static ::krpc::schema::ProcedureCall swap_object_tuple_call_template();
+  static ::krpc::CallTemplate swap_object_tuple_call_template();
 
-  static ::krpc::schema::ProcedureCall throw_argument_exception_call_template();
+  static ::krpc::CallTemplate throw_argument_exception_call_template();
 
-  static ::krpc::schema::ProcedureCall throw_argument_null_exception_call_template();
+  static ::krpc::CallTemplate throw_argument_null_exception_call_template();
 
-  static ::krpc::schema::ProcedureCall throw_argument_out_of_range_exception_call_template();
+  static ::krpc::CallTemplate throw_argument_out_of_range_exception_call_template();
 
-  static ::krpc::schema::ProcedureCall throw_custom_exception_call_template();
+  static ::krpc::CallTemplate throw_custom_exception_call_template();
 
-  static ::krpc::schema::ProcedureCall throw_custom_exception_after_yielding_call_template();
+  static ::krpc::CallTemplate throw_custom_exception_after_yielding_call_template();
 
-  static ::krpc::schema::ProcedureCall throw_custom_exception_later_call_template();
+  static ::krpc::CallTemplate throw_custom_exception_later_call_template();
 
-  static ::krpc::schema::ProcedureCall throw_invalid_operation_exception_call_template();
+  static ::krpc::CallTemplate throw_invalid_operation_exception_call_template();
 
-  static ::krpc::schema::ProcedureCall throw_invalid_operation_exception_later_call_template();
+  static ::krpc::CallTemplate throw_invalid_operation_exception_later_call_template();
 
-  static ::krpc::schema::ProcedureCall throw_mapped_exception_call_template();
+  static ::krpc::CallTemplate throw_mapped_exception_call_template();
 
-  static ::krpc::schema::ProcedureCall tuple_default_call_template();
+  static ::krpc::CallTemplate tuple_default_call_template();
 
-  static ::krpc::schema::ProcedureCall uint32_special_defaults_call_template();
+  static ::krpc::CallTemplate uint32_special_defaults_call_template();
 
-  static ::krpc::schema::ProcedureCall uint32_to_string_call_template();
+  static ::krpc::CallTemplate uint32_to_string_call_template();
 
-  static ::krpc::schema::ProcedureCall uint64_special_defaults_call_template();
+  static ::krpc::CallTemplate uint64_special_defaults_call_template();
 
-  static ::krpc::schema::ProcedureCall uint64_to_string_call_template();
+  static ::krpc::CallTemplate uint64_to_string_call_template();
 
-  [[deprecated("Use string_property instead.")]] static ::krpc::schema::ProcedureCall deprecated_property_call_template();
+  [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate deprecated_property_call_template();
 
-  [[deprecated("Use string_property instead.")]] static ::krpc::schema::ProcedureCall set_deprecated_property_call_template();
+  [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate set_deprecated_property_call_template();
 
-  static ::krpc::schema::ProcedureCall level_call_template();
+  static ::krpc::CallTemplate level_call_template();
 
-  static ::krpc::schema::ProcedureCall set_level_call_template();
+  static ::krpc::CallTemplate set_level_call_template();
 
-  static ::krpc::schema::ProcedureCall nullable_object_call_template();
+  static ::krpc::CallTemplate nullable_object_call_template();
 
-  static ::krpc::schema::ProcedureCall set_nullable_object_call_template();
+  static ::krpc::CallTemplate set_nullable_object_call_template();
 
-  static ::krpc::schema::ProcedureCall object_property_call_template();
+  static ::krpc::CallTemplate object_property_call_template();
 
-  static ::krpc::schema::ProcedureCall set_object_property_call_template();
+  static ::krpc::CallTemplate set_object_property_call_template();
 
-  static ::krpc::schema::ProcedureCall setter_operation_property_call_template();
+  static ::krpc::CallTemplate setter_operation_property_call_template();
 
-  static ::krpc::schema::ProcedureCall set_setter_operation_property_call_template();
+  static ::krpc::CallTemplate set_setter_operation_property_call_template();
 
-  static ::krpc::schema::ProcedureCall string_property_call_template();
+  static ::krpc::CallTemplate string_property_call_template();
 
-  static ::krpc::schema::ProcedureCall set_string_property_call_template();
+  static ::krpc::CallTemplate set_string_property_call_template();
 
-  static ::krpc::schema::ProcedureCall set_string_property_private_get_call_template();
+  static ::krpc::CallTemplate set_string_property_private_get_call_template();
 
-  static ::krpc::schema::ProcedureCall string_property_private_set_call_template();
+  static ::krpc::CallTemplate string_property_private_set_call_template();
 
   /**
    * A class named after the class a class with static methods nests.
@@ -1254,7 +1254,7 @@ class TestService : public ::krpc::RemoteService {
 
     static ::krpc::Call<::std::int32_t> make_call(::krpc::Connection& connection);
 
-    static ::krpc::schema::ProcedureCall make_call_template();
+    static ::krpc::CallTemplate make_call_template();
 
     /**
      * The static methods of TestService::Bound_, bound to a connection.
@@ -1340,15 +1340,15 @@ class TestService : public ::krpc::RemoteService {
 
     static ::krpc::Call<::std::string> kind_of_call(::krpc::Connection& connection, ::krpc::services::TestService::Shape shape);
 
-    static ::krpc::schema::ProcedureCall area_call_call_template();
+    static ::krpc::CallTemplate area_call_call_template();
 
-    static ::krpc::schema::ProcedureCall describe_call_template();
+    static ::krpc::CallTemplate describe_call_template();
 
-    static ::krpc::schema::ProcedureCall kind_of_call_template();
+    static ::krpc::CallTemplate kind_of_call_template();
 
-    static ::krpc::schema::ProcedureCall name_call_template();
+    static ::krpc::CallTemplate name_call_template();
 
-    static ::krpc::schema::ProcedureCall set_name_call_template();
+    static ::krpc::CallTemplate set_name_call_template();
 
     /**
      * The static methods of TestService::Shape, bound to a connection.
@@ -1425,15 +1425,15 @@ class TestService : public ::krpc::RemoteService {
 
     static ::krpc::Call<::krpc::services::TestService::Circle> unit_call(::krpc::Connection& connection, ::std::string name);
 
-    static ::krpc::schema::ProcedureCall area_call_template();
+    static ::krpc::CallTemplate area_call_template();
 
-    static ::krpc::schema::ProcedureCall describe_call_call_template();
+    static ::krpc::CallTemplate describe_call_call_template();
 
-    static ::krpc::schema::ProcedureCall unit_call_template();
+    static ::krpc::CallTemplate unit_call_template();
 
-    static ::krpc::schema::ProcedureCall radius_call_template();
+    static ::krpc::CallTemplate radius_call_template();
 
-    static ::krpc::schema::ProcedureCall set_radius_call_template();
+    static ::krpc::CallTemplate set_radius_call_template();
 
     /**
      * The static methods of TestService::Circle, bound to a connection.
@@ -1571,15 +1571,15 @@ class TestService : public ::krpc::RemoteService {
 
     [[deprecated("Use TestClass instead.")]] static ::krpc::Call<::std::string> inherited_static_method_call(::krpc::Connection& connection);
 
-    [[deprecated("Use TestClass::get_value instead.")]] static ::krpc::schema::ProcedureCall deprecated_method_call_template();
+    [[deprecated("Use TestClass::get_value instead.")]] static ::krpc::CallTemplate deprecated_method_call_template();
 
-    [[deprecated("Use TestClass instead.")]] static ::krpc::schema::ProcedureCall inherited_method_call_template();
+    [[deprecated("Use TestClass instead.")]] static ::krpc::CallTemplate inherited_method_call_template();
 
-    [[deprecated("Use TestClass instead.")]] static ::krpc::schema::ProcedureCall inherited_static_method_call_template();
+    [[deprecated("Use TestClass instead.")]] static ::krpc::CallTemplate inherited_static_method_call_template();
 
-    [[deprecated("Use TestClass instead.")]] static ::krpc::schema::ProcedureCall inherited_property_call_template();
+    [[deprecated("Use TestClass instead.")]] static ::krpc::CallTemplate inherited_property_call_template();
 
-    [[deprecated("Use TestClass instead.")]] static ::krpc::schema::ProcedureCall set_inherited_property_call_template();
+    [[deprecated("Use TestClass instead.")]] static ::krpc::CallTemplate set_inherited_property_call_template();
 
     /**
      * The static methods of TestService::DeprecatedClass, bound to a connection.
@@ -1906,55 +1906,55 @@ class TestService : public ::krpc::RemoteService {
 
     static ::krpc::Call<::std::int32_t> uint_64t_call(::krpc::Connection& connection);
 
-    static ::krpc::schema::ProcedureCall bound_call_template();
+    static ::krpc::CallTemplate bound_call_template();
 
-    static ::krpc::schema::ProcedureCall class_of_call_template();
+    static ::krpc::CallTemplate class_of_call_template();
 
-    static ::krpc::schema::ProcedureCall float__call_template();
+    static ::krpc::CallTemplate float__call_template();
 
-    static ::krpc::schema::ProcedureCall hash_code_call_template();
+    static ::krpc::CallTemplate hash_code_call_template();
 
-    static ::krpc::schema::ProcedureCall instance_parameters_call_template();
+    static ::krpc::CallTemplate instance_parameters_call_template();
 
-    static ::krpc::schema::ProcedureCall krpc_call_template();
+    static ::krpc::CallTemplate krpc_call_template();
 
-    static ::krpc::schema::ProcedureCall set_size_call_call_template();
+    static ::krpc::CallTemplate set_size_call_call_template();
 
-    static ::krpc::schema::ProcedureCall size_call_call_template();
+    static ::krpc::CallTemplate size_call_call_template();
 
-    static ::krpc::schema::ProcedureCall to_string_call_template();
+    static ::krpc::CallTemplate to_string_call_template();
 
-    static ::krpc::schema::ProcedureCall total__call_template();
+    static ::krpc::CallTemplate total__call_template();
 
-    static ::krpc::schema::ProcedureCall total_call_call_template();
+    static ::krpc::CallTemplate total_call_call_template();
 
-    static ::krpc::schema::ProcedureCall total_call_template_call_template();
+    static ::krpc::CallTemplate total_call_template_call_template();
 
-    static ::krpc::schema::ProcedureCall with_defaults_call_template();
+    static ::krpc::CallTemplate with_defaults_call_template();
 
-    static ::krpc::schema::ProcedureCall bind__call_template();
+    static ::krpc::CallTemplate bind__call_template();
 
-    static ::krpc::schema::ProcedureCall create_call_template();
+    static ::krpc::CallTemplate create_call_template();
 
-    static ::krpc::schema::ProcedureCall create_call_call_template();
+    static ::krpc::CallTemplate create_call_call_template();
 
-    static ::krpc::schema::ProcedureCall make_struct_call_template();
+    static ::krpc::CallTemplate make_struct_call_template();
 
-    static ::krpc::schema::ProcedureCall parameters_call_template();
+    static ::krpc::CallTemplate parameters_call_template();
 
-    static ::krpc::schema::ProcedureCall uint_64t_call_template();
+    static ::krpc::CallTemplate uint_64t_call_template();
 
-    static ::krpc::schema::ProcedureCall property_call_template();
+    static ::krpc::CallTemplate property_call_template();
 
-    static ::krpc::schema::ProcedureCall set_property_call_template();
+    static ::krpc::CallTemplate set_property_call_template();
 
-    static ::krpc::schema::ProcedureCall size_call_template();
+    static ::krpc::CallTemplate size_call_template();
 
-    static ::krpc::schema::ProcedureCall set_size_call_template();
+    static ::krpc::CallTemplate set_size_call_template();
 
-    static ::krpc::schema::ProcedureCall value_call_template();
+    static ::krpc::CallTemplate value_call_template();
 
-    static ::krpc::schema::ProcedureCall set_value_call_template();
+    static ::krpc::CallTemplate set_value_call_template();
 
     /**
      * The static methods of TestService::Names, bound to a connection.
@@ -2037,7 +2037,7 @@ class TestService : public ::krpc::RemoteService {
 
     ::krpc::Call<::std::string> name_call();
 
-    static ::krpc::schema::ProcedureCall name_call_template();
+    static ::krpc::CallTemplate name_call_template();
   };
 
   /**
@@ -2238,33 +2238,33 @@ class TestService : public ::krpc::RemoteService {
 
     static ::krpc::Call<::std::string> static_optional_arguments_call(::krpc::Connection& connection, ::std::string x, ::std::string y, ::std::string z, ::std::optional<::krpc::services::TestService::TestClass> obj);
 
-    static ::krpc::schema::ProcedureCall echo_nullable_object_call_template();
+    static ::krpc::CallTemplate echo_nullable_object_call_template();
 
-    static ::krpc::schema::ProcedureCall float_to_string_call_template();
+    static ::krpc::CallTemplate float_to_string_call_template();
 
-    static ::krpc::schema::ProcedureCall get_value_call_template();
+    static ::krpc::CallTemplate get_value_call_template();
 
-    static ::krpc::schema::ProcedureCall object_to_string_call_template();
+    static ::krpc::CallTemplate object_to_string_call_template();
 
-    static ::krpc::schema::ProcedureCall optional_arguments_call_template();
+    static ::krpc::CallTemplate optional_arguments_call_template();
 
-    static ::krpc::schema::ProcedureCall static_method_call_template();
+    static ::krpc::CallTemplate static_method_call_template();
 
-    static ::krpc::schema::ProcedureCall static_nullable_object_call_template();
+    static ::krpc::CallTemplate static_nullable_object_call_template();
 
-    static ::krpc::schema::ProcedureCall static_optional_arguments_call_template();
+    static ::krpc::CallTemplate static_optional_arguments_call_template();
 
-    static ::krpc::schema::ProcedureCall int_property_call_template();
+    static ::krpc::CallTemplate int_property_call_template();
 
-    static ::krpc::schema::ProcedureCall set_int_property_call_template();
+    static ::krpc::CallTemplate set_int_property_call_template();
 
-    static ::krpc::schema::ProcedureCall object_property_call_template();
+    static ::krpc::CallTemplate object_property_call_template();
 
-    static ::krpc::schema::ProcedureCall set_object_property_call_template();
+    static ::krpc::CallTemplate set_object_property_call_template();
 
-    static ::krpc::schema::ProcedureCall set_string_property_private_get_call_template();
+    static ::krpc::CallTemplate set_string_property_private_get_call_template();
 
-    static ::krpc::schema::ProcedureCall string_property_private_set_call_template();
+    static ::krpc::CallTemplate string_property_private_set_call_template();
 
     /**
      * The static methods of TestService::TestClass, bound to a connection.
@@ -5364,556 +5364,556 @@ inline ::krpc::Call<::std::string> TestService::string_property_private_set_call
   return ::krpc::Call<::std::string>(this->_connection, ::krpc::Connection::build_call("TestService", "get_StringPropertyPrivateSet"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::add_multiple_values_call_template() {
-  return ::krpc::Connection::build_call("TestService", "AddMultipleValues");
+inline ::krpc::CallTemplate TestService::add_multiple_values_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "AddMultipleValues"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::add_to_object_dictionary_call_template() {
-  return ::krpc::Connection::build_call("TestService", "AddToObjectDictionary");
+inline ::krpc::CallTemplate TestService::add_to_object_dictionary_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "AddToObjectDictionary"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::add_to_object_list_call_template() {
-  return ::krpc::Connection::build_call("TestService", "AddToObjectList");
+inline ::krpc::CallTemplate TestService::add_to_object_list_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "AddToObjectList"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::add_to_object_set_call_template() {
-  return ::krpc::Connection::build_call("TestService", "AddToObjectSet");
+inline ::krpc::CallTemplate TestService::add_to_object_set_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "AddToObjectSet"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::blocking_procedure_call_template() {
-  return ::krpc::Connection::build_call("TestService", "BlockingProcedure");
+inline ::krpc::CallTemplate TestService::blocking_procedure_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "BlockingProcedure"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::bool_to_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "BoolToString");
+inline ::krpc::CallTemplate TestService::bool_to_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "BoolToString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::bytes_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "BytesDefault");
+inline ::krpc::CallTemplate TestService::bytes_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "BytesDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::bytes_to_hex_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "BytesToHexString");
+inline ::krpc::CallTemplate TestService::bytes_to_hex_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "BytesToHexString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::count__call_template() {
-  return ::krpc::Connection::build_call("TestService", "Count");
+inline ::krpc::CallTemplate TestService::count__call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Count"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::count_call_call_template() {
-  return ::krpc::Connection::build_call("TestService", "CountCall");
+inline ::krpc::CallTemplate TestService::count_call_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "CountCall"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::count_call_template_call_template() {
-  return ::krpc::Connection::build_call("TestService", "CountCallTemplate");
+inline ::krpc::CallTemplate TestService::count_call_template_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "CountCallTemplate"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::counter_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Counter");
+inline ::krpc::CallTemplate TestService::counter_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Counter"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::counter_struct_call_template() {
-  return ::krpc::Connection::build_call("TestService", "CounterStruct");
+inline ::krpc::CallTemplate TestService::counter_struct_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "CounterStruct"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::create_circle_call_template() {
-  return ::krpc::Connection::build_call("TestService", "CreateCircle");
+inline ::krpc::CallTemplate TestService::create_circle_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "CreateCircle"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::create_deprecated_class_call_template() {
-  return ::krpc::Connection::build_call("TestService", "CreateDeprecatedClass");
+inline ::krpc::CallTemplate TestService::create_deprecated_class_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "CreateDeprecatedClass"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::create_object_call_template() {
-  return ::krpc::Connection::build_call("TestService", "CreateObject");
+inline ::krpc::CallTemplate TestService::create_object_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "CreateObject"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::create_test_object_call_template() {
-  return ::krpc::Connection::build_call("TestService", "CreateTestObject");
+inline ::krpc::CallTemplate TestService::create_test_object_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "CreateTestObject"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::create_triangle_call_template() {
-  return ::krpc::Connection::build_call("TestService", "CreateTriangle");
+inline ::krpc::CallTemplate TestService::create_triangle_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "CreateTriangle"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::deprecated_procedure_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DeprecatedProcedure");
+inline ::krpc::CallTemplate TestService::deprecated_procedure_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DeprecatedProcedure"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::deprecated_procedure_no_message_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DeprecatedProcedureNoMessage");
+inline ::krpc::CallTemplate TestService::deprecated_procedure_no_message_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DeprecatedProcedureNoMessage"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::deprecated_struct_procedure_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DeprecatedStructProcedure");
+inline ::krpc::CallTemplate TestService::deprecated_struct_procedure_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DeprecatedStructProcedure"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::describe_shape_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DescribeShape");
+inline ::krpc::CallTemplate TestService::describe_shape_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DescribeShape"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::dictionary_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DictionaryDefault");
+inline ::krpc::CallTemplate TestService::dictionary_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DictionaryDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::double_special_defaults_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DoubleSpecialDefaults");
+inline ::krpc::CallTemplate TestService::double_special_defaults_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DoubleSpecialDefaults"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::double_to_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DoubleToString");
+inline ::krpc::CallTemplate TestService::double_to_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DoubleToString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::dump_expression_tree_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DumpExpressionTree");
+inline ::krpc::CallTemplate TestService::dump_expression_tree_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DumpExpressionTree"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_dictionary_of_nullable_objects_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoDictionaryOfNullableObjects");
+inline ::krpc::CallTemplate TestService::echo_dictionary_of_nullable_objects_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoDictionaryOfNullableObjects"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_list_of_nullable_ints_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoListOfNullableInts");
+inline ::krpc::CallTemplate TestService::echo_list_of_nullable_ints_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoListOfNullableInts"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_list_of_nullable_objects_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoListOfNullableObjects");
+inline ::krpc::CallTemplate TestService::echo_list_of_nullable_objects_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoListOfNullableObjects"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nested_list_of_nullable_objects_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNestedListOfNullableObjects");
+inline ::krpc::CallTemplate TestService::echo_nested_list_of_nullable_objects_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNestedListOfNullableObjects"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nested_nullable_struct_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNestedNullableStruct");
+inline ::krpc::CallTemplate TestService::echo_nested_nullable_struct_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNestedNullableStruct"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_bool_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableBool");
+inline ::krpc::CallTemplate TestService::echo_nullable_bool_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableBool"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_bytes_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableBytes");
+inline ::krpc::CallTemplate TestService::echo_nullable_bytes_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableBytes"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_dictionary_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableDictionary");
+inline ::krpc::CallTemplate TestService::echo_nullable_dictionary_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableDictionary"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_double_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableDouble");
+inline ::krpc::CallTemplate TestService::echo_nullable_double_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableDouble"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_enum_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableEnum");
+inline ::krpc::CallTemplate TestService::echo_nullable_enum_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableEnum"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_flags_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableFlags");
+inline ::krpc::CallTemplate TestService::echo_nullable_flags_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableFlags"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_float_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableFloat");
+inline ::krpc::CallTemplate TestService::echo_nullable_float_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableFloat"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_int_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableInt");
+inline ::krpc::CallTemplate TestService::echo_nullable_int_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableInt"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_list_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableList");
+inline ::krpc::CallTemplate TestService::echo_nullable_list_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableList"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_long_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableLong");
+inline ::krpc::CallTemplate TestService::echo_nullable_long_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableLong"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_set_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableSet");
+inline ::krpc::CallTemplate TestService::echo_nullable_set_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableSet"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableString");
+inline ::krpc::CallTemplate TestService::echo_nullable_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_tuple_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableTuple");
+inline ::krpc::CallTemplate TestService::echo_nullable_tuple_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableTuple"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_uint_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableUInt");
+inline ::krpc::CallTemplate TestService::echo_nullable_uint_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableUInt"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_nullable_ulong_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoNullableULong");
+inline ::krpc::CallTemplate TestService::echo_nullable_ulong_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoNullableULong"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_shape_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoShape");
+inline ::krpc::CallTemplate TestService::echo_shape_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoShape"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_shapes_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoShapes");
+inline ::krpc::CallTemplate TestService::echo_shapes_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoShapes"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_string_set_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoStringSet");
+inline ::krpc::CallTemplate TestService::echo_string_set_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoStringSet"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_test_object_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoTestObject");
+inline ::krpc::CallTemplate TestService::echo_test_object_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoTestObject"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::echo_tuple_with_a_nullable_object_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EchoTupleWithANullableObject");
+inline ::krpc::CallTemplate TestService::echo_tuple_with_a_nullable_object_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EchoTupleWithANullableObject"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::empty_list_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EmptyListDefault");
+inline ::krpc::CallTemplate TestService::empty_list_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EmptyListDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::enum_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EnumDefault");
+inline ::krpc::CallTemplate TestService::enum_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EnumDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::enum_echo_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EnumEcho");
+inline ::krpc::CallTemplate TestService::enum_echo_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EnumEcho"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::enum_list_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EnumListDefault");
+inline ::krpc::CallTemplate TestService::enum_list_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EnumListDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::enum_to_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "EnumToString");
+inline ::krpc::CallTemplate TestService::enum_to_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "EnumToString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::flags_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "FlagsDefault");
+inline ::krpc::CallTemplate TestService::flags_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "FlagsDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::flags_echo_call_template() {
-  return ::krpc::Connection::build_call("TestService", "FlagsEcho");
+inline ::krpc::CallTemplate TestService::flags_echo_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "FlagsEcho"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::flags_list_echo_call_template() {
-  return ::krpc::Connection::build_call("TestService", "FlagsListEcho");
+inline ::krpc::CallTemplate TestService::flags_list_echo_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "FlagsListEcho"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::flags_struct_echo_call_template() {
-  return ::krpc::Connection::build_call("TestService", "FlagsStructEcho");
+inline ::krpc::CallTemplate TestService::flags_struct_echo_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "FlagsStructEcho"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::flags_to_int_call_template() {
-  return ::krpc::Connection::build_call("TestService", "FlagsToInt");
+inline ::krpc::CallTemplate TestService::flags_to_int_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "FlagsToInt"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::float_special_defaults_call_template() {
-  return ::krpc::Connection::build_call("TestService", "FloatSpecialDefaults");
+inline ::krpc::CallTemplate TestService::float_special_defaults_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "FloatSpecialDefaults"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::float_to_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "FloatToString");
+inline ::krpc::CallTemplate TestService::float_to_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "FloatToString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::hex_string_to_bytes_call_template() {
-  return ::krpc::Connection::build_call("TestService", "HexStringToBytes");
+inline ::krpc::CallTemplate TestService::hex_string_to_bytes_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "HexStringToBytes"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::increment_dictionary_call_template() {
-  return ::krpc::Connection::build_call("TestService", "IncrementDictionary");
+inline ::krpc::CallTemplate TestService::increment_dictionary_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "IncrementDictionary"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::increment_list_call_template() {
-  return ::krpc::Connection::build_call("TestService", "IncrementList");
+inline ::krpc::CallTemplate TestService::increment_list_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "IncrementList"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::increment_list_of_structs_call_template() {
-  return ::krpc::Connection::build_call("TestService", "IncrementListOfStructs");
+inline ::krpc::CallTemplate TestService::increment_list_of_structs_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "IncrementListOfStructs"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::increment_nested_collection_call_template() {
-  return ::krpc::Connection::build_call("TestService", "IncrementNestedCollection");
+inline ::krpc::CallTemplate TestService::increment_nested_collection_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "IncrementNestedCollection"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::increment_set_call_template() {
-  return ::krpc::Connection::build_call("TestService", "IncrementSet");
+inline ::krpc::CallTemplate TestService::increment_set_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "IncrementSet"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::increment_tuple_call_template() {
-  return ::krpc::Connection::build_call("TestService", "IncrementTuple");
+inline ::krpc::CallTemplate TestService::increment_tuple_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "IncrementTuple"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::int32_special_defaults_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Int32SpecialDefaults");
+inline ::krpc::CallTemplate TestService::int32_special_defaults_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Int32SpecialDefaults"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::int32_to_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Int32ToString");
+inline ::krpc::CallTemplate TestService::int32_to_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Int32ToString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::int64_special_defaults_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Int64SpecialDefaults");
+inline ::krpc::CallTemplate TestService::int64_special_defaults_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Int64SpecialDefaults"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::int64_to_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Int64ToString");
+inline ::krpc::CallTemplate TestService::int64_to_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Int64ToString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::int_to_flags_call_template() {
-  return ::krpc::Connection::build_call("TestService", "IntToFlags");
+inline ::krpc::CallTemplate TestService::int_to_flags_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "IntToFlags"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::int_to_sparse_enum_call_template() {
-  return ::krpc::Connection::build_call("TestService", "IntToSparseEnum");
+inline ::krpc::CallTemplate TestService::int_to_sparse_enum_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "IntToSparseEnum"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::join_with_at_sign_call_template() {
-  return ::krpc::Connection::build_call("TestService", "JoinWithAtSign");
+inline ::krpc::CallTemplate TestService::join_with_at_sign_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "JoinWithAtSign"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::level_call_call_template() {
-  return ::krpc::Connection::build_call("TestService", "LevelCall");
+inline ::krpc::CallTemplate TestService::level_call_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "LevelCall"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::list_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ListDefault");
+inline ::krpc::CallTemplate TestService::list_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ListDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::nested_struct_echo_call_template() {
-  return ::krpc::Connection::build_call("TestService", "NestedStructEcho");
+inline ::krpc::CallTemplate TestService::nested_struct_echo_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "NestedStructEcho"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::not_nullable_object_call_template() {
-  return ::krpc::Connection::build_call("TestService", "NotNullableObject");
+inline ::krpc::CallTemplate TestService::not_nullable_object_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "NotNullableObject"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::null_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "NullDefault");
+inline ::krpc::CallTemplate TestService::null_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "NullDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::nullable_struct_echo_call_template() {
-  return ::krpc::Connection::build_call("TestService", "NullableStructEcho");
+inline ::krpc::CallTemplate TestService::nullable_struct_echo_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "NullableStructEcho"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::on_timer_call_template() {
-  return ::krpc::Connection::build_call("TestService", "OnTimer");
+inline ::krpc::CallTemplate TestService::on_timer_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "OnTimer"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::optional_arguments_call_template() {
-  return ::krpc::Connection::build_call("TestService", "OptionalArguments");
+inline ::krpc::CallTemplate TestService::optional_arguments_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "OptionalArguments"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::partly_deprecated_struct_procedure_call_template() {
-  return ::krpc::Connection::build_call("TestService", "PartlyDeprecatedStructProcedure");
+inline ::krpc::CallTemplate TestService::partly_deprecated_struct_procedure_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "PartlyDeprecatedStructProcedure"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::remove_event_after_call_template() {
-  return ::krpc::Connection::build_call("TestService", "RemoveEventAfter");
+inline ::krpc::CallTemplate TestService::remove_event_after_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "RemoveEventAfter"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::remove_test_object_call_template() {
-  return ::krpc::Connection::build_call("TestService", "RemoveTestObject");
+inline ::krpc::CallTemplate TestService::remove_test_object_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "RemoveTestObject"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::reset_custom_exception_later_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ResetCustomExceptionLater");
+inline ::krpc::CallTemplate TestService::reset_custom_exception_later_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ResetCustomExceptionLater"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::reset_invalid_operation_exception_later_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ResetInvalidOperationExceptionLater");
+inline ::krpc::CallTemplate TestService::reset_invalid_operation_exception_later_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ResetInvalidOperationExceptionLater"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::return_null_when_not_allowed_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ReturnNullWhenNotAllowed");
+inline ::krpc::CallTemplate TestService::return_null_when_not_allowed_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ReturnNullWhenNotAllowed"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::scalar_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ScalarDefault");
+inline ::krpc::CallTemplate TestService::scalar_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ScalarDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::service_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Service");
+inline ::krpc::CallTemplate TestService::service_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Service"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::set_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "SetDefault");
+inline ::krpc::CallTemplate TestService::set_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "SetDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::set_level_call_call_template() {
-  return ::krpc::Connection::build_call("TestService", "SetLevelCall");
+inline ::krpc::CallTemplate TestService::set_level_call_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "SetLevelCall"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::some_game_scenes_procedure_call_template() {
-  return ::krpc::Connection::build_call("TestService", "SomeGameScenesProcedure");
+inline ::krpc::CallTemplate TestService::some_game_scenes_procedure_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "SomeGameScenesProcedure"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::sparse_enum_to_int_call_template() {
-  return ::krpc::Connection::build_call("TestService", "SparseEnumToInt");
+inline ::krpc::CallTemplate TestService::sparse_enum_to_int_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "SparseEnumToInt"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::string_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StringDefault");
+inline ::krpc::CallTemplate TestService::string_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StringDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::string_to_bool_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StringToBool");
+inline ::krpc::CallTemplate TestService::string_to_bool_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StringToBool"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::string_to_double_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StringToDouble");
+inline ::krpc::CallTemplate TestService::string_to_double_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StringToDouble"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::string_to_enum_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StringToEnum");
+inline ::krpc::CallTemplate TestService::string_to_enum_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StringToEnum"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::string_to_float_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StringToFloat");
+inline ::krpc::CallTemplate TestService::string_to_float_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StringToFloat"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::string_to_int32_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StringToInt32");
+inline ::krpc::CallTemplate TestService::string_to_int32_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StringToInt32"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::string_to_int64_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StringToInt64");
+inline ::krpc::CallTemplate TestService::string_to_int64_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StringToInt64"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::string_to_uint32_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StringToUInt32");
+inline ::krpc::CallTemplate TestService::string_to_uint32_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StringToUInt32"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::string_to_uint64_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StringToUInt64");
+inline ::krpc::CallTemplate TestService::string_to_uint64_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StringToUInt64"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::struct_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StructDefault");
+inline ::krpc::CallTemplate TestService::struct_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StructDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::struct_echo_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StructEcho");
+inline ::krpc::CallTemplate TestService::struct_echo_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StructEcho"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::struct_echo_nullable_call_template() {
-  return ::krpc::Connection::build_call("TestService", "StructEchoNullable");
+inline ::krpc::CallTemplate TestService::struct_echo_nullable_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "StructEchoNullable"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::swap_object_tuple_call_template() {
-  return ::krpc::Connection::build_call("TestService", "SwapObjectTuple");
+inline ::krpc::CallTemplate TestService::swap_object_tuple_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "SwapObjectTuple"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::throw_argument_exception_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ThrowArgumentException");
+inline ::krpc::CallTemplate TestService::throw_argument_exception_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ThrowArgumentException"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::throw_argument_null_exception_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ThrowArgumentNullException");
+inline ::krpc::CallTemplate TestService::throw_argument_null_exception_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ThrowArgumentNullException"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::throw_argument_out_of_range_exception_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ThrowArgumentOutOfRangeException");
+inline ::krpc::CallTemplate TestService::throw_argument_out_of_range_exception_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ThrowArgumentOutOfRangeException"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::throw_custom_exception_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ThrowCustomException");
+inline ::krpc::CallTemplate TestService::throw_custom_exception_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ThrowCustomException"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::throw_custom_exception_after_yielding_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ThrowCustomExceptionAfterYielding");
+inline ::krpc::CallTemplate TestService::throw_custom_exception_after_yielding_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ThrowCustomExceptionAfterYielding"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::throw_custom_exception_later_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ThrowCustomExceptionLater");
+inline ::krpc::CallTemplate TestService::throw_custom_exception_later_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ThrowCustomExceptionLater"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::throw_invalid_operation_exception_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ThrowInvalidOperationException");
+inline ::krpc::CallTemplate TestService::throw_invalid_operation_exception_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ThrowInvalidOperationException"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::throw_invalid_operation_exception_later_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ThrowInvalidOperationExceptionLater");
+inline ::krpc::CallTemplate TestService::throw_invalid_operation_exception_later_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ThrowInvalidOperationExceptionLater"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::throw_mapped_exception_call_template() {
-  return ::krpc::Connection::build_call("TestService", "ThrowMappedException");
+inline ::krpc::CallTemplate TestService::throw_mapped_exception_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "ThrowMappedException"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::tuple_default_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TupleDefault");
+inline ::krpc::CallTemplate TestService::tuple_default_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TupleDefault"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::uint32_special_defaults_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Uint32SpecialDefaults");
+inline ::krpc::CallTemplate TestService::uint32_special_defaults_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Uint32SpecialDefaults"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::uint32_to_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "UInt32ToString");
+inline ::krpc::CallTemplate TestService::uint32_to_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "UInt32ToString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::uint64_special_defaults_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Uint64SpecialDefaults");
+inline ::krpc::CallTemplate TestService::uint64_special_defaults_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Uint64SpecialDefaults"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::uint64_to_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "UInt64ToString");
+inline ::krpc::CallTemplate TestService::uint64_to_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "UInt64ToString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::deprecated_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "get_DeprecatedProperty");
+inline ::krpc::CallTemplate TestService::deprecated_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "get_DeprecatedProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::set_deprecated_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "set_DeprecatedProperty");
+inline ::krpc::CallTemplate TestService::set_deprecated_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_DeprecatedProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::level_call_template() {
-  return ::krpc::Connection::build_call("TestService", "get_Level");
+inline ::krpc::CallTemplate TestService::level_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "get_Level"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::set_level_call_template() {
-  return ::krpc::Connection::build_call("TestService", "set_Level");
+inline ::krpc::CallTemplate TestService::set_level_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_Level"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::nullable_object_call_template() {
-  return ::krpc::Connection::build_call("TestService", "get_NullableObject");
+inline ::krpc::CallTemplate TestService::nullable_object_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "get_NullableObject"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::set_nullable_object_call_template() {
-  return ::krpc::Connection::build_call("TestService", "set_NullableObject");
+inline ::krpc::CallTemplate TestService::set_nullable_object_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_NullableObject"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::object_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "get_ObjectProperty");
+inline ::krpc::CallTemplate TestService::object_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "get_ObjectProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::set_object_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "set_ObjectProperty");
+inline ::krpc::CallTemplate TestService::set_object_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_ObjectProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::setter_operation_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "get_SetterOperationProperty");
+inline ::krpc::CallTemplate TestService::setter_operation_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "get_SetterOperationProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::set_setter_operation_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "set_SetterOperationProperty");
+inline ::krpc::CallTemplate TestService::set_setter_operation_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_SetterOperationProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::string_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "get_StringProperty");
+inline ::krpc::CallTemplate TestService::string_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "get_StringProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::set_string_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "set_StringProperty");
+inline ::krpc::CallTemplate TestService::set_string_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_StringProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::set_string_property_private_get_call_template() {
-  return ::krpc::Connection::build_call("TestService", "set_StringPropertyPrivateGet");
+inline ::krpc::CallTemplate TestService::set_string_property_private_get_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_StringPropertyPrivateGet"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::string_property_private_set_call_template() {
-  return ::krpc::Connection::build_call("TestService", "get_StringPropertyPrivateSet");
+inline ::krpc::CallTemplate TestService::string_property_private_set_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "get_StringPropertyPrivateSet"));
 }
 
 inline TestService::Bound_::Bound_() {
@@ -5945,8 +5945,8 @@ inline ::krpc::Call<::std::int32_t> TestService::Bound_::make_call(::krpc::Conne
   return ::krpc::Call<::std::int32_t>(_connection, ::krpc::Connection::build_call("TestService", "Bound_static_Make"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Bound_::make_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Bound_static_Make");
+inline ::krpc::CallTemplate TestService::Bound_::make_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Bound_static_Make"));
 }
 
 inline TestService::Bound_::Bound::Bound(const ::krpc::Connection& connection):
@@ -6080,24 +6080,24 @@ inline ::krpc::Call<::std::string> TestService::Shape::kind_of_call(::krpc::Conn
   return ::krpc::Call<::std::string>(_connection, ::krpc::Connection::build_call("TestService", "Shape_static_KindOf", _args));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Shape::area_call_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Shape_AreaCall");
+inline ::krpc::CallTemplate TestService::Shape::area_call_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Shape_AreaCall"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Shape::describe_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Shape_Describe");
+inline ::krpc::CallTemplate TestService::Shape::describe_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Shape_Describe"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Shape::kind_of_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Shape_static_KindOf");
+inline ::krpc::CallTemplate TestService::Shape::kind_of_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Shape_static_KindOf"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Shape::name_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Shape_get_Name");
+inline ::krpc::CallTemplate TestService::Shape::name_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Shape_get_Name"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Shape::set_name_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Shape_set_Name");
+inline ::krpc::CallTemplate TestService::Shape::set_name_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Shape_set_Name"));
 }
 
 inline TestService::Shape::Bound::Bound(const ::krpc::Connection& connection):
@@ -6213,24 +6213,24 @@ inline ::krpc::Call<::krpc::services::TestService::Circle> TestService::Circle::
   return ::krpc::Call<::krpc::services::TestService::Circle>(_connection, ::krpc::Connection::build_call("TestService", "Circle_static_Unit", _args));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Circle::area_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Circle_Area");
+inline ::krpc::CallTemplate TestService::Circle::area_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Circle_Area"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Circle::describe_call_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Circle_DescribeCall");
+inline ::krpc::CallTemplate TestService::Circle::describe_call_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Circle_DescribeCall"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Circle::unit_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Circle_static_Unit");
+inline ::krpc::CallTemplate TestService::Circle::unit_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Circle_static_Unit"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Circle::radius_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Circle_get_Radius");
+inline ::krpc::CallTemplate TestService::Circle::radius_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Circle_get_Radius"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Circle::set_radius_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Circle_set_Radius");
+inline ::krpc::CallTemplate TestService::Circle::set_radius_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Circle_set_Radius"));
 }
 
 inline TestService::Circle::Bound::Bound(const ::krpc::Connection& connection):
@@ -6412,24 +6412,24 @@ inline ::krpc::Call<::std::string> TestService::DeprecatedClass::inherited_stati
   return ::krpc::Call<::std::string>(_connection, ::krpc::Connection::build_call("TestService", "DeprecatedClass_static_InheritedStaticMethod"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::DeprecatedClass::deprecated_method_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DeprecatedClass_DeprecatedMethod");
+inline ::krpc::CallTemplate TestService::DeprecatedClass::deprecated_method_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DeprecatedClass_DeprecatedMethod"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::DeprecatedClass::inherited_method_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DeprecatedClass_InheritedMethod");
+inline ::krpc::CallTemplate TestService::DeprecatedClass::inherited_method_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DeprecatedClass_InheritedMethod"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::DeprecatedClass::inherited_static_method_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DeprecatedClass_static_InheritedStaticMethod");
+inline ::krpc::CallTemplate TestService::DeprecatedClass::inherited_static_method_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DeprecatedClass_static_InheritedStaticMethod"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::DeprecatedClass::inherited_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DeprecatedClass_get_InheritedProperty");
+inline ::krpc::CallTemplate TestService::DeprecatedClass::inherited_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DeprecatedClass_get_InheritedProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::DeprecatedClass::set_inherited_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "DeprecatedClass_set_InheritedProperty");
+inline ::krpc::CallTemplate TestService::DeprecatedClass::set_inherited_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "DeprecatedClass_set_InheritedProperty"));
 }
 
 inline TestService::DeprecatedClass::Bound::Bound(const ::krpc::Connection& connection):
@@ -7085,104 +7085,104 @@ inline ::krpc::Call<::std::int32_t> TestService::Names::uint_64t_call(::krpc::Co
   return ::krpc::Call<::std::int32_t>(_connection, ::krpc::Connection::build_call("TestService", "Names_static_Uint64T"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::bound_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_Bound");
+inline ::krpc::CallTemplate TestService::Names::bound_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_Bound"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::class_of_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_ClassOf");
+inline ::krpc::CallTemplate TestService::Names::class_of_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_ClassOf"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::float__call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_Float");
+inline ::krpc::CallTemplate TestService::Names::float__call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_Float"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::hash_code_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_HashCode");
+inline ::krpc::CallTemplate TestService::Names::hash_code_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_HashCode"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::instance_parameters_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_InstanceParameters");
+inline ::krpc::CallTemplate TestService::Names::instance_parameters_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_InstanceParameters"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::krpc_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_Krpc");
+inline ::krpc::CallTemplate TestService::Names::krpc_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_Krpc"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::set_size_call_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_SetSizeCall");
+inline ::krpc::CallTemplate TestService::Names::set_size_call_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_SetSizeCall"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::size_call_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_SizeCall");
+inline ::krpc::CallTemplate TestService::Names::size_call_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_SizeCall"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::to_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_ToString");
+inline ::krpc::CallTemplate TestService::Names::to_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_ToString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::total__call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_Total");
+inline ::krpc::CallTemplate TestService::Names::total__call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_Total"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::total_call_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_TotalCall");
+inline ::krpc::CallTemplate TestService::Names::total_call_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_TotalCall"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::total_call_template_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_TotalCallTemplate");
+inline ::krpc::CallTemplate TestService::Names::total_call_template_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_TotalCallTemplate"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::with_defaults_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_WithDefaults");
+inline ::krpc::CallTemplate TestService::Names::with_defaults_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_WithDefaults"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::bind__call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_static_Bind");
+inline ::krpc::CallTemplate TestService::Names::bind__call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_static_Bind"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::create_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_static_Create");
+inline ::krpc::CallTemplate TestService::Names::create_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_static_Create"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::create_call_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_static_CreateCall");
+inline ::krpc::CallTemplate TestService::Names::create_call_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_static_CreateCall"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::make_struct_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_static_MakeStruct");
+inline ::krpc::CallTemplate TestService::Names::make_struct_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_static_MakeStruct"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::parameters_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_static_Parameters");
+inline ::krpc::CallTemplate TestService::Names::parameters_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_static_Parameters"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::uint_64t_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_static_Uint64T");
+inline ::krpc::CallTemplate TestService::Names::uint_64t_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_static_Uint64T"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_get_Property");
+inline ::krpc::CallTemplate TestService::Names::property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_get_Property"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::set_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_set_Property");
+inline ::krpc::CallTemplate TestService::Names::set_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_set_Property"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::size_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_get_Size");
+inline ::krpc::CallTemplate TestService::Names::size_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_get_Size"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::set_size_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_set_Size");
+inline ::krpc::CallTemplate TestService::Names::set_size_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_set_Size"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::value_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_get_Value");
+inline ::krpc::CallTemplate TestService::Names::value_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_get_Value"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Names::set_value_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Names_set_Value");
+inline ::krpc::CallTemplate TestService::Names::set_value_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Names_set_Value"));
 }
 
 inline TestService::Names::Bound::Bound(const ::krpc::Connection& connection):
@@ -7269,8 +7269,8 @@ inline ::krpc::Call<::std::string> TestService::Object::name_call() {
   return ::krpc::Call<::std::string>(this->_connection, ::krpc::Connection::build_call("TestService", "Object_get_Name", _args));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::Object::name_call_template() {
-  return ::krpc::Connection::build_call("TestService", "Object_get_Name");
+inline ::krpc::CallTemplate TestService::Object::name_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "Object_get_Name"));
 }
 
 inline TestService::Optional::Optional() {
@@ -7710,60 +7710,60 @@ inline ::krpc::Call<::std::string> TestService::TestClass::static_optional_argum
   return ::krpc::Call<::std::string>(_connection, ::krpc::Connection::build_call("TestService", "TestClass_static_StaticOptionalArguments", _args));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::echo_nullable_object_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_EchoNullableObject");
+inline ::krpc::CallTemplate TestService::TestClass::echo_nullable_object_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_EchoNullableObject"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::float_to_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_FloatToString");
+inline ::krpc::CallTemplate TestService::TestClass::float_to_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_FloatToString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::get_value_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_GetValue");
+inline ::krpc::CallTemplate TestService::TestClass::get_value_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_GetValue"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::object_to_string_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_ObjectToString");
+inline ::krpc::CallTemplate TestService::TestClass::object_to_string_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_ObjectToString"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::optional_arguments_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_OptionalArguments");
+inline ::krpc::CallTemplate TestService::TestClass::optional_arguments_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_OptionalArguments"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::static_method_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_static_StaticMethod");
+inline ::krpc::CallTemplate TestService::TestClass::static_method_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_static_StaticMethod"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::static_nullable_object_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_static_StaticNullableObject");
+inline ::krpc::CallTemplate TestService::TestClass::static_nullable_object_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_static_StaticNullableObject"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::static_optional_arguments_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_static_StaticOptionalArguments");
+inline ::krpc::CallTemplate TestService::TestClass::static_optional_arguments_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_static_StaticOptionalArguments"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::int_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_get_IntProperty");
+inline ::krpc::CallTemplate TestService::TestClass::int_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_get_IntProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::set_int_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_set_IntProperty");
+inline ::krpc::CallTemplate TestService::TestClass::set_int_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_set_IntProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::object_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_get_ObjectProperty");
+inline ::krpc::CallTemplate TestService::TestClass::object_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_get_ObjectProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::set_object_property_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_set_ObjectProperty");
+inline ::krpc::CallTemplate TestService::TestClass::set_object_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_set_ObjectProperty"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::set_string_property_private_get_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_set_StringPropertyPrivateGet");
+inline ::krpc::CallTemplate TestService::TestClass::set_string_property_private_get_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_set_StringPropertyPrivateGet"));
 }
 
-inline ::krpc::schema::ProcedureCall TestService::TestClass::string_property_private_set_call_template() {
-  return ::krpc::Connection::build_call("TestService", "TestClass_get_StringPropertyPrivateSet");
+inline ::krpc::CallTemplate TestService::TestClass::string_property_private_set_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "TestClass_get_StringPropertyPrivateSet"));
 }
 
 inline TestService::TestClass::Bound::Bound(const ::krpc::Connection& connection):

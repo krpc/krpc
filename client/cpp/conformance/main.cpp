@@ -1001,7 +1001,7 @@ class Testee {
     throw std::invalid_argument("The testee cannot stream service " + command.service());
   }
 
-  static krpc::schema::ProcedureCall call_template(const krpc::conformance::Invoke& command) {
+  static krpc::Procedure call_template(const krpc::conformance::Invoke& command) {
     if (command.service() == "KRPC") return call_template_krpc(command.procedure());
     if (command.service() == "TestService") return call_template_test_service(command.procedure());
     if (command.service() == "ConformanceService")
@@ -1010,7 +1010,7 @@ class Testee {
                                 command.service());
   }
 
-  krpc::schema::ProcedureCall call(const krpc::conformance::Invoke& command) {
+  krpc::Procedure call(const krpc::conformance::Invoke& command) {
     if (command.bound()) throw Unsupported("A bound class has no call forms");
     if (command.service() == "KRPC")
       return call_krpc(connected(), command.procedure(), command.arguments());

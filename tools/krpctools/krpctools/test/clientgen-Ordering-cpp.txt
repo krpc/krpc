@@ -53,9 +53,9 @@ class ServiceA : public ::krpc::RemoteService {
 
   ::krpc::Call<void> frob_all_call(::std::vector<::krpc::services::ServiceB::Mode> modes);
 
-  static ::krpc::schema::ProcedureCall frob_call_template();
+  static ::krpc::CallTemplate frob_call_template();
 
-  static ::krpc::schema::ProcedureCall frob_all_call_template();
+  static ::krpc::CallTemplate frob_all_call_template();
 };
 
 }  // namespace services
@@ -94,12 +94,12 @@ inline ::krpc::Call<void> ServiceA::frob_all_call(::std::vector<::krpc::services
   return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("ServiceA", "FrobAll", _args));
 }
 
-inline ::krpc::schema::ProcedureCall ServiceA::frob_call_template() {
-  return ::krpc::Connection::build_call("ServiceA", "Frob");
+inline ::krpc::CallTemplate ServiceA::frob_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("ServiceA", "Frob"));
 }
 
-inline ::krpc::schema::ProcedureCall ServiceA::frob_all_call_template() {
-  return ::krpc::Connection::build_call("ServiceA", "FrobAll");
+inline ::krpc::CallTemplate ServiceA::frob_all_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("ServiceA", "FrobAll"));
 }
 }  // namespace services
 

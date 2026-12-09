@@ -2,6 +2,7 @@ import re
 
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
@@ -260,6 +261,8 @@ class CppLanguage(Language):
             return self.type_map[Type.UINT64]
         if isinstance(typ, EventType):
             return "::krpc::Event"
+        if isinstance(typ, CallType):
+            return "::krpc::Procedure"
         if isinstance(typ, MessageType):
             return "krpc::schema::%s" % typ.python_type.__name__
         if isinstance(typ, ListType):

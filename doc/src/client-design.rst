@@ -70,8 +70,10 @@ runtime leaves the client's API as it is. A connection error carries its status 
 strings or as enumerations of the client. C-nano is the exception, as its
 :doc:`design page <client-design/cnano>` describes.
 
-Two parts of the API still name a message: ``KRPC.GetServices``, and the call that
-``Expression.Call`` takes and the call forms return.
+A call form returns a type of the client, which ``Expression.Call`` takes and which has no
+accessors. In C++ these are ``Call<T>`` and ``CallTemplate``, each a ``Procedure``. The call forms
+of Python, C#, Java, JavaScript and Lua still return the message, and ``KRPC.GetServices`` returns
+one in every client.
 
 The generated stubs call a runtime API that names messages, such as the encoder and the function
 that invokes a procedure. It is public, as the stubs are in another package or assembly, and it is

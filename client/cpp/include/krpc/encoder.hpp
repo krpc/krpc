@@ -20,6 +20,7 @@ class MessageLite;
 
 namespace krpc {
 
+class Procedure;
 template <typename T>
 class RemoteObject;
 
@@ -37,6 +38,7 @@ std::string encode(bool value);
 std::string encode(const char* value);
 std::string encode(const std::string& value);
 std::string encode(const google::protobuf::MessageLite& message);
+std::string encode(const Procedure& procedure);
 template <typename T>
 std::string encode(const RemoteObject<T>& object);
 
