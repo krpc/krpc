@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Google.Protobuf;
 using KRPC.Service.Attributes;
 using KRPC.Service.Messages;
 
@@ -79,8 +78,7 @@ namespace KRPC.Service.KRPC
         [KRPCProcedure (Internal = true)]
         public static byte[] GetServices ()
         {
-            return Server.ProtocolBuffers.MessageExtensions.ServicesMessage (
-                global::KRPC.Service.Services.Instance.Signatures.Values).ToByteArray ();
+            return global::KRPC.Service.Services.Instance.EncodedDefinitions;
         }
 
         /// <summary>

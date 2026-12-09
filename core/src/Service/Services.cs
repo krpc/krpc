@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Google.Protobuf;
 using KRPC.Service.Messages;
 using KRPC.Service.Scanner;
 using KRPC.Utils;
@@ -28,6 +29,7 @@ namespace KRPC.Service
         // The class of each KRPCClass type, and the cache of the class of each type of object
         readonly IDictionary<Type, ClassSignature> classes;
         readonly IDictionary<Type, ClassSignature> objectClasses = new Dictionary<Type, ClassSignature> ();
+        byte[] encodedDefinitions;
 
         static Services instance;
 
@@ -45,10 +47,23 @@ namespace KRPC.Service
         }
 
         /// <summary>
+        /// The definitions of the services, as an encoded Services message. Built on first
+        /// use, as the signatures do not change once scanned.
+        /// </summary>
+        internal byte[] EncodedDefinitions {
+            get {
+                if (encodedDefinitions == null)
+                    encodedDefinitions = Server.ProtocolBuffers.MessageExtensions
+                        .ServicesMessage (Signatures.Values).ToByteArray ();
+                return encodedDefinitions;
+            }
+        }
+
+        /// <summary>
         /// Create a Services instance. Scans the loaded assemblies for services, procedures etc.
         /// A member with an error is left out, and the problems are logged.
         /// </summary>
-        Services ()
+        internal Services ()
         {
             var errors = new List<ScanError> ();
             var warnings = new List<string> ();

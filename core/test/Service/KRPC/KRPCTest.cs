@@ -220,6 +220,14 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
+        public void GetServicesBuildsTheDefinitionsOnce ()
+        {
+            var services = global::KRPC.Service.KRPC.KRPC.GetServices ();
+            Assert.AreSame (services, global::KRPC.Service.KRPC.KRPC.GetServices ());
+            Assert.AreNotSame (services, new global::KRPC.Service.Services ().EncodedDefinitions);
+        }
+
+        [Test]
         public void GetServicesExceptionMappedTypes ()
         {
             var exceptions = global::KRPC.Service.Services.Instance.Signatures ["KRPC"].Exceptions.Values;
