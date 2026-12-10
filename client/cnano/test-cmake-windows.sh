@@ -15,7 +15,7 @@ scenario="${1:-all}"
 scriptroot="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 # Extract the release archive, over any tree an earlier scenario left behind
-unzip -o -q krpc-cnano-*.zip
+cmake -E tar xf krpc-cnano-*.zip
 src=$(ls -d krpc-cnano-*/)
 
 root=$(pwd)
