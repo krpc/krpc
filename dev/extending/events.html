@@ -608,7 +608,7 @@ is created by calling the default constructor for type <code class="docutils lit
 <p>For example, the following example is a procedure that returns an event that triggers after a given
 number of milliseconds. When the event triggers it is removed.</p>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[KRPCProcedure]</span>
-<span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">KRPC</span><span class="p">.</span><span class="n">Service</span><span class="p">.</span><span class="n">Messages</span><span class="p">.</span><span class="n">Event</span><span class="w"> </span><span class="n">OnTimer</span><span class="p">(</span>
+<span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">KRPC</span><span class="p">.</span><span class="n">Service</span><span class="p">.</span><span class="n">Event</span><span class="w"> </span><span class="n">OnTimer</span><span class="p">(</span>
 <span class="w">    </span><span class="kt">uint</span><span class="w"> </span><span class="n">milliseconds</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Create the event</span>
 <span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">evnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">KRPC</span><span class="p">.</span><span class="n">Service</span><span class="p">.</span><span class="n">Event</span><span class="w"> </span><span class="p">();</span>
@@ -622,8 +622,8 @@ number of milliseconds. When the event triggers it is removed.</p>
 <span class="w">    </span><span class="p">};</span>
 <span class="w">    </span><span class="n">timer</span><span class="p">.</span><span class="n">Start</span><span class="p">();</span>
 
-<span class="w">    </span><span class="c1">// Return the message describing the event to the client</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">evnt</span><span class="p">.</span><span class="n">Message</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Return the event to the client</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">evnt</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -641,7 +641,7 @@ The event object is passed to the function so that it can manipulate it as desir
 <p>For example the following creates an event that triggers when the active vessel reaches the given
 altitude. The event is removed the first time it triggers.</p>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[KRPCProcedure]</span>
-<span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">KRPC</span><span class="p">.</span><span class="n">Service</span><span class="p">.</span><span class="n">Messages</span><span class="p">.</span><span class="n">Event</span><span class="w"> </span><span class="n">OnAltitudeReached</span><span class="p">(</span>
+<span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">KRPC</span><span class="p">.</span><span class="n">Service</span><span class="p">.</span><span class="n">Event</span><span class="w"> </span><span class="n">OnAltitudeReached</span><span class="p">(</span>
 <span class="w">    </span><span class="kt">uint</span><span class="w"> </span><span class="n">altitude</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Create the event</span>
 <span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">evnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">KRPC</span><span class="p">.</span><span class="n">Service</span><span class="p">.</span><span class="n">Event</span><span class="w"> </span><span class="p">((</span><span class="n">KRPC</span><span class="p">.</span><span class="n">Service</span><span class="p">.</span><span class="n">Event</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -652,8 +652,8 @@ altitude. The event is removed the first time it triggers.</p>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
 <span class="w">    </span><span class="p">});</span>
 
-<span class="w">    </span><span class="c1">// Return the message describing the event to the client</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">evnt</span><span class="p">.</span><span class="n">Message</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Return the event to the client</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">evnt</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>

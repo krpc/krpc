@@ -10,7 +10,7 @@ namespace Extending
     public static class Timers {
         // [docs]
         [KRPCProcedure]
-        public static KRPC.Service.Messages.Event OnTimer(
+        public static KRPC.Service.Event OnTimer(
             uint milliseconds) {
             // Create the event
             var evnt = new KRPC.Service.Event ();
@@ -24,8 +24,8 @@ namespace Extending
             };
             timer.Start();
 
-            // Return the message describing the event to the client
-            return evnt.Message;
+            // Return the event to the client
+            return evnt;
         }
         // [/docs]
     }

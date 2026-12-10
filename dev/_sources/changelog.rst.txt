@@ -50,6 +50,8 @@ Server
   * Write a property getter that takes several ticks as an ``Operation<T>`` (:issue:`1468`)
   * Add ``KRPCPropertySetter``, for a property setter that takes several ticks (:issue:`1468`)
   * Run the ``finally`` blocks of an operation when its client disconnects (:issue:`1468`)
+  * :breaking:`Breaking` Return ``KRPC.Service.Event`` from a procedure that returns an event, in place of ``Event.Message``, which is removed (:issue:`1485`)
+  * Add ``KRPC.Service.Call``, the parameter type of a call a client passes, such as the argument of ``KRPC.Expression.Call`` (:issue:`1485`)
 
 * HTTP and WebSockets
 
