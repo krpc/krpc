@@ -14,6 +14,9 @@ is ``static inline``, so a header can be included from several translation units
 A stub calls by service and procedure id, and ``src/krpc.options`` removes the name fields. This
 keeps names out of flash and off the wire.
 
+A call is ``krpc_schema_ProcedureCall``, the nanopb structure generated from ``krpc.proto``. The
+structure is already plain C, so the library adds no type of its own for it.
+
 Each procedure also has a ``_call`` function and a ``_call_template`` function, for server side
 functions. An unused one adds compile time and no code.
 

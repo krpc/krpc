@@ -22,6 +22,7 @@
   <ItemGroup>
     <Compile Include="CallFormsTest.cs" />
     <Compile Include="CallTemplateTest.cs" />
+    <Compile Include="ConnectionErrorsTest.cs" />
     <Compile Include="ConnectionNamesTest.cs" />
     <Compile Include="EncoderTest.cs" />
     <Compile Include="ExpressionTreeTest.cs" />
@@ -30,7 +31,7 @@
     <Compile Include="ServerTestCase.cs" />
     <Compile Include="StreamTest.cs" />
     <Compile Include="StructTest.cs" />
-    <Compile Include="TypeInfoTest.cs" />
+    <Compile Include="TypeEncodingTest.cs" />
     <Compile Include="UnixEndPointTest.cs" />
     <Compile Include="$(bazel-bin)\client\csharp\Services\TestService.cs">
       <Link>Services\TestService.cs</Link>

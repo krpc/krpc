@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.ComponentModel;
 using System.Text;
 using Google.Protobuf;
 
@@ -7,7 +8,9 @@ namespace KRPC.Client
 {
     /// <summary>
     /// Encodes values for the protocol buffer messages of kRPC.
+    /// For generated service code only, outside the client's compatibility guarantee.
     /// </summary>
+    [EditorBrowsable (EditorBrowsableState.Never)]
     public static class Encoder
     {
         // The presence bool a null carries at a nullable position, written exactly as a bool
@@ -16,7 +19,6 @@ namespace KRPC.Client
 
         /// <summary>
         /// Encode a value at a slot, of the type the given spec describes.
-        /// Should not be called directly. This interface is used by service client stubs.
         /// </summary>
         /// <remarks>
         /// A slot carries its null beside the encoded bytes, in the is_null flag of the message
@@ -134,7 +136,7 @@ namespace KRPC.Client
             default:
                 break;
             }
-            var info = TypeInfo.For (type);
+            var info = TypeEncoding.For (type);
             switch (info.Kind) {
             case TypeKind.Bytes:
                 return value => EncodeBytes ((byte[])value);
@@ -156,7 +158,7 @@ namespace KRPC.Client
             }
         }
 
-        static ByteString EncodeTuple (object value, TypeInfo info, TypeSpec spec)
+        static ByteString EncodeTuple (object value, TypeEncoding info, TypeSpec spec)
         {
             var encodedTuple = new Schema.KRPC.Tuple ();
             for (int i = 0; i < info.Items.Length; i++)

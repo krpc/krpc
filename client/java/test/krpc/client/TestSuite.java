@@ -7,6 +7,7 @@ import org.junit.runners.Suite;
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
   ClassIndexTest.class,
+  ConnectionErrorsTest.class,
   ConnectionTest.class,
   FunctionStreamTest.class,
   RemoteFlagsTest.class,

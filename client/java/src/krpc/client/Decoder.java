@@ -28,7 +28,10 @@ import org.javatuples.Triplet;
 import org.javatuples.Tuple;
 import org.javatuples.Unit;
 
-/** Decodes values from kRPC procedure results. */
+/**
+ * Decodes values from kRPC procedure results.
+ * For generated service code only, outside the client's compatibility guarantee.
+ */
 public class Decoder {
 
   // The classes the generated code nests: Bound in a class with static methods, and Classes in a

@@ -34,13 +34,13 @@ namespace KRPC.Client
         /// The status of the server's response when it refused the connection, such as
         /// <c>Denied</c>, or null.
         /// </summary>
-        public Schema.KRPC.ConnectionResponse.Types.Status? Status { get; internal set; }
+        public ConnectionStatus? Status { get; internal set; }
 
         /// <summary>
         /// The reason the server gave when it ended the connection, such as
         /// <c>ServerStopped</c>, or null.
         /// </summary>
-        public Schema.KRPC.Disconnect.Types.Reason? Reason { get; internal set; }
+        public DisconnectReason? Reason { get; internal set; }
 
 #if !NET
         /// <summary>

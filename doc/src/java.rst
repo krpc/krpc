@@ -794,14 +794,24 @@ Client API Reference
 
    Thrown when connecting fails, and by each call once the connection has closed or failed.
 
-   .. method:: ConnectionResponse.Status getStatus()
+   .. method:: ConnectionStatus getStatus()
 
       The status the server refused the connection with, such as ``DENIED``, or ``null``.
 
-   .. method:: Disconnect.Reason getReason()
+   .. method:: DisconnectReason getReason()
 
       The reason the server gave for ending the connection, such as ``SERVER_STOPPED``, or
       ``null``.
+
+.. type:: public enum ConnectionStatus
+
+   The status of the server's response to a connection request: ``OK``,
+   ``MALFORMED_MESSAGE``, ``TIMEOUT``, ``WRONG_PROTOCOL_VERSION`` or ``DENIED``.
+
+.. type:: public enum DisconnectReason
+
+   The reason the server gave when it ended a connection: ``CLOSED``, ``SERVER_STOPPED``,
+   ``REMOVED``, ``MALFORMED_MESSAGE``, ``PROTOCOL_ERROR`` or ``TIMEOUT``.
 
 .. type:: class ServerException extends RemoteException
 

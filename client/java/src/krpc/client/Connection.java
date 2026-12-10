@@ -475,12 +475,7 @@ public class Connection implements AutoCloseable {
       throw new ConnectionException("Connection failed: " + exn.getMessage(), exn);
     }
     if (message.hasDisconnect()) {
-      KRPC.Disconnect disconnect = message.getDisconnect();
-      String text = "The server ended the connection (" + disconnect.getReason() + ")";
-      if (!disconnect.getMessage().isEmpty()) {
-        text += ": " + disconnect.getMessage();
-      }
-      throw new ConnectionException(text, null, disconnect.getReason());
+      throw Session.disconnected(message.getDisconnect());
     }
     if (!message.hasConnectionResponse()) {
       throw new ConnectionException(
@@ -494,7 +489,8 @@ public class Connection implements AutoCloseable {
       if (!response.getMessage().isEmpty()) {
         text += ": " + response.getMessage();
       }
-      throw new ConnectionException(text, response.getStatus(), null);
+      throw new ConnectionException(
+          text, ConnectionStatus.forNumber(response.getStatusValue()), null);
     }
     if (response.getProtocolVersion() != PROTOCOL_VERSION) {
       throw new ConnectionException(
@@ -522,8 +518,8 @@ public class Connection implements AutoCloseable {
   }
 
   /**
-   * Invoke a remote procedure call. Should not be called directly. This
-   * interface is for generated service code.
+   * Invoke a remote procedure call.
+   * For generated service code only, outside the client's compatibility guarantee.
    */
   public KRPC.ProcedureResult invoke(String service, String procedure, ByteString... arguments) {
     return invoke(buildCall(service, procedure, arguments));
@@ -700,7 +696,7 @@ public class Connection implements AutoCloseable {
 
   /**
    * Add an exception type.
-   * Should only be called by generated client stubs.
+   * For generated service code only, outside the client's compatibility guarantee.
    */
   public <T> void addExceptionType(String service, String name, Class<T> exnType) {
     exceptionTypes.put(service + "." + name, exnType);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using Google.Protobuf;
@@ -9,13 +10,14 @@ namespace KRPC.Client
 {
     /// <summary>
     /// Decodes values from the protocol buffer messages of kRPC.
+    /// For generated service code only, outside the client's compatibility guarantee.
     /// </summary>
+    [EditorBrowsable (EditorBrowsableState.Never)]
     public static class Decoder
     {
         /// <summary>
         /// Decode a value at a slot, of the type the given spec describes. The counterpart of
         /// <see cref="Encoder.Encode"/>.
-        /// Should not be called directly. This interface is used by service client stubs.
         /// </summary>
         public static object Decode (ByteString value, TypeSpec spec, IConnection client)
         {
@@ -58,7 +60,7 @@ namespace KRPC.Client
             if (!built.Add (spec))
                 return;
             ItemDecoderFor (spec);
-            var types = TypeInfo.For (spec.Type).Types;
+            var types = TypeEncoding.For (spec.Type).Types;
             if (types == null)
                 return;
             for (int i = 0; i < types.Length; i++)
@@ -160,7 +162,7 @@ namespace KRPC.Client
             default:
                 break;
             }
-            var info = TypeInfo.For (type);
+            var info = TypeEncoding.For (type);
             switch (info.Kind) {
             case TypeKind.Bytes:
                 return (value, client) => value.CreateCodedInput ().ReadBytes ().ToByteArray ();
@@ -200,7 +202,7 @@ namespace KRPC.Client
         /// given a value.
         /// </remarks>
         static object DecodeTuple (
-            ByteString data, TypeInfo info, TypeSpec spec, IConnection client)
+            ByteString data, TypeEncoding info, TypeSpec spec, IConnection client)
         {
             var encodedTuple = Schema.KRPC.Tuple.Parser.ParseFrom (data);
             var values = new object [info.Items.Length];
@@ -214,7 +216,7 @@ namespace KRPC.Client
         }
 
         static object DecodeList (
-            ByteString data, TypeInfo info, TypeSpec spec, IConnection client)
+            ByteString data, TypeEncoding info, TypeSpec spec, IConnection client)
         {
             var encodedList = Schema.KRPC.List.Parser.ParseFrom (data);
             var list = (IList)info.New ();
@@ -225,7 +227,7 @@ namespace KRPC.Client
         }
 
         static object DecodeSet (
-            ByteString data, TypeInfo info, TypeSpec spec, IConnection client)
+            ByteString data, TypeEncoding info, TypeSpec spec, IConnection client)
         {
             var encodedSet = Schema.KRPC.Set.Parser.ParseFrom (data);
             var decodeItem = ItemDecoderFor (spec.At (0));
@@ -236,7 +238,7 @@ namespace KRPC.Client
         }
 
         static object DecodeDictionary (
-            ByteString data, TypeInfo info, TypeSpec spec, IConnection client)
+            ByteString data, TypeEncoding info, TypeSpec spec, IConnection client)
         {
             var encodedDictionary = Schema.KRPC.Dictionary.Parser.ParseFrom (data);
             var decodeKey = ItemDecoderFor (spec.At (0));
@@ -250,17 +252,17 @@ namespace KRPC.Client
         // An object from an Object message. The object is of its own class when the message
         // names a class this program has. A class that does not derive from the declared class
         // is an error, as a server never sends one
-        static RemoteObject DecodeObject (ByteString data, TypeInfo declared, IConnection client)
+        static RemoteObject DecodeObject (ByteString data, TypeEncoding declared, IConnection client)
         {
             var message = Schema.KRPC.Object.Parser.ParseFrom (data);
             var info = declared;
             if (message.ServiceId != 0) {
-                var own = TypeInfo.ForClass (message.ServiceId, message.ClassId);
+                var own = TypeEncoding.ForClass (message.ServiceId, message.ClassId);
                 if (own.Count > 0) {
                     info = null;
                     foreach (var type in own) {
                         if (declared.Type.IsAssignableFrom (type)) {
-                            info = TypeInfo.For (type);
+                            info = TypeEncoding.For (type);
                             break;
                         }
                     }

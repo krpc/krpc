@@ -28,6 +28,8 @@ class Event;
 template <typename T>
 class RemoteObject;
 
+/** The decoding of values. For generated service code only, outside the client's compatibility
+    guarantee. */
 namespace decoder {
 
 void decode(double& value, const std::string& data, Connection* connection = nullptr);

@@ -43,20 +43,20 @@ namespace KRPC.Client
     /// The delegates below are compiled from expression trees, as the client already does to
     /// turn a call into a procedure to invoke.
     /// </remarks>
-    sealed class TypeInfo
+    sealed class TypeEncoding
     {
-        static readonly ConcurrentDictionary<Type, TypeInfo> cache =
-            new ConcurrentDictionary<Type, TypeInfo> ();
+        static readonly ConcurrentDictionary<Type, TypeEncoding> cache =
+            new ConcurrentDictionary<Type, TypeEncoding> ();
 
         /// <summary>
         /// What is known about the given type.
         /// </summary>
-        public static TypeInfo For (Type type)
+        public static TypeEncoding For (Type type)
         {
-            TypeInfo info;
+            TypeEncoding info;
             if (cache.TryGetValue (type, out info))
                 return info;
-            return cache.GetOrAdd (type, new TypeInfo (type));
+            return cache.GetOrAdd (type, new TypeEncoding (type));
         }
 
         // The classes of each pair of a service id and a class id, found among the loaded
@@ -82,7 +82,7 @@ namespace KRPC.Client
         static readonly Type[] noClasses = new Type[0];
         static int loads;
 
-        static TypeInfo ()
+        static TypeEncoding ()
         {
             AppDomain.CurrentDomain.AssemblyLoad += (sender, args) => Interlocked.Increment (ref loads);
         }
@@ -175,7 +175,7 @@ namespace KRPC.Client
         /// </summary>
         public Type Type { get; private set; }
 
-        TypeInfo (Type type)
+        TypeEncoding (Type type)
         {
             Type = type;
             if (type.Equals (typeof(byte[]))) {

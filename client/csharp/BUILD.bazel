@@ -156,10 +156,11 @@ csharp_nunit_test(
     size = "small",
     srcs = [
         "test/CallTemplateTest.cs",
+        "test/ConnectionErrorsTest.cs",
         "test/ConnectionNamesTest.cs",
         "test/EncoderTest.cs",
         "test/StructTest.cs",
-        "test/TypeInfoTest.cs",
+        "test/TypeEncodingTest.cs",
         "test/UnixEndPointTest.cs",
         ":TestAssemblyInfo",
         ":services-testservice",

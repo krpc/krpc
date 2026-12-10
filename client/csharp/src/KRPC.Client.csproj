@@ -31,6 +31,7 @@
     <Compile Include="Attributes\RPCSetterAttribute.cs" />
     <Compile Include="Connection.cs" />
     <Compile Include="ConnectionException.cs" />
+    <Compile Include="ConnectionStatus.cs" />
     <Compile Include="Encoder.cs" />
     <Compile Include="Decoder.cs" />
     <Compile Include="Single32.cs" />
@@ -38,6 +39,7 @@
     <Compile Include="Event.cs" />
     <Compile Include="ExpressionUtils.cs" />
     <Compile Include="CompilationException.cs" />
+    <Compile Include="DisconnectReason.cs" />
     <Compile Include="Function.cs" />
     <Compile Include="FunctionCompiler.cs" />
     <Compile Include="IConnection.cs" />
@@ -55,7 +57,7 @@
     <Compile Include="Session.cs" />
     <Compile Include="StreamImpl.cs" />
     <Compile Include="StreamManager.cs" />
-    <Compile Include="TypeInfo.cs" />
+    <Compile Include="TypeEncoding.cs" />
     <Compile Include="TypeSpec.cs" />
     <Compile Include="UnixEndPoint.cs" />
     <Compile Include="ValueUtils.cs" />

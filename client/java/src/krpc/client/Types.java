@@ -3,7 +3,10 @@ package krpc.client;
 import krpc.schema.KRPC.Type;
 import krpc.schema.KRPC.Type.TypeCode;
 
-/** Factory methods for kRPC type descriptors. */
+/**
+ * Factory methods for kRPC type descriptors.
+ * For generated service code only, outside the client's compatibility guarantee.
+ */
 public class Types {
 
   /** Create a value type with the given type code. */

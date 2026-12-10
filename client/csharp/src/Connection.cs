@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Linq.Expressions;
@@ -189,12 +190,8 @@ namespace KRPC.Client
             } catch (System.Exception exn) when (exn is System.IO.IOException || exn is SocketException) {
                 throw new ConnectionException ("Connection failed: " + exn.Message, exn);
             }
-            if (message.ContentCase == Message.ContentOneofCase.Disconnect) {
-                var text = "The server ended the connection (" + message.Disconnect.Reason + ")";
-                if (message.Disconnect.Message.Length > 0)
-                    text += ": " + message.Disconnect.Message;
-                throw new ConnectionException (text) { Reason = message.Disconnect.Reason };
-            }
+            if (message.ContentCase == Message.ContentOneofCase.Disconnect)
+                throw Session.Disconnected (message.Disconnect);
             if (message.ContentCase != Message.ContentOneofCase.ConnectionResponse)
                 throw new ConnectionException (
                     "Expected a response to the connection request, got " +
@@ -205,7 +202,7 @@ namespace KRPC.Client
                 var text = "The server refused the connection (" + response.Status + ")";
                 if (response.Message.Length > 0)
                     text += ": " + response.Message;
-                throw new ConnectionException (text) { Status = response.Status };
+                throw new ConnectionException (text) { Status = (ConnectionStatus)response.Status };
             }
             if (response.ProtocolVersion != PROTOCOL_VERSION)
                 throw new ConnectionException (
@@ -913,8 +910,9 @@ namespace KRPC.Client
 
         /// <summary>
         /// Invoke a remote procedure.
-        /// Should not be called directly. This interface is used by service client stubs.
+        /// For generated service code only, outside the client's compatibility guarantee.
         /// </summary>
+        [EditorBrowsable (EditorBrowsableState.Never)]
         public ProcedureResult Invoke (string service, string procedure, IList<ByteString> arguments = null)
         {
             return Invoke (service, procedure, arguments, global::KRPC.Schema.KRPC.Type.Types.TypeCode.None);
@@ -922,8 +920,9 @@ namespace KRPC.Client
 
         /// <summary>
         /// Invoke a remote procedure that returns a value with the given type code.
-        /// Should not be called directly. This interface is used by service client stubs.
+        /// For generated service code only, outside the client's compatibility guarantee.
         /// </summary>
+        [EditorBrowsable (EditorBrowsableState.Never)]
         public ProcedureResult Invoke (string service, string procedure, IList<ByteString> arguments, global::KRPC.Schema.KRPC.Type.Types.TypeCode returnCode)
         {
             CheckDisposed ();
@@ -1399,8 +1398,9 @@ namespace KRPC.Client
 
         /// <summary>
         /// Add the function that creates the exception for a server exception, from its message.
-        /// Should only be called by generated client stubs.
+        /// For generated service code only, outside the client's compatibility guarantee.
         /// </summary>
+        [EditorBrowsable (EditorBrowsableState.Never)]
         public void AddExceptionType (string service, string name, Func<string, System.Exception> create)
         {
             CheckDisposed ();

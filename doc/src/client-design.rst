@@ -59,6 +59,25 @@ The base class of each kind of generated type is named ``Remote<Kind>``: ``Remot
 language's own form where it has one, such as an enum and a struct in C++ and C#, and a
 ``NamedTuple`` for a Python structure.
 
+.. _client-design-protocol-messages:
+
+Protocol Messages
+-----------------
+
+The API a program uses names none of the protocol's messages, the types generated from
+``krpc.proto``. A program then depends on the client alone, and a major release of a protobuf
+runtime leaves the client's API as it is. A connection error carries its status and reason as
+strings or as enumerations of the client. C-nano is the exception, as its
+:doc:`design page <client-design/cnano>` describes.
+
+Two parts of the API still name a message: ``KRPC.GetServices``, and the call that
+``Expression.Call`` takes and the call forms return.
+
+The generated stubs call a runtime API that names messages, such as the encoder and the function
+that invokes a procedure. It is public, as the stubs are in another package or assembly, and it is
+outside the client's compatibility guarantee. C# marks it with ``[EditorBrowsable(Never)]``, and
+every client says so in its doc comments. The API reference leaves it out.
+
 .. _client-design-name-case:
 
 Case Conversion
