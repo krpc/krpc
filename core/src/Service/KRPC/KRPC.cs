@@ -72,13 +72,13 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// The services the server provides, as the message a client library builds its
-        /// services from.
+        /// The services the server provides, as the encoded <c>Services</c> message a client
+        /// library builds its services from.
         /// </summary>
         [KRPCProcedure (Internal = true)]
-        public static Messages.Services GetServices ()
+        public static byte[] GetServices ()
         {
-            return new Messages.Services (global::KRPC.Service.Services.Instance.Signatures.Values.ToList ());
+            return global::KRPC.Service.Services.Instance.EncodedDefinitions;
         }
 
         /// <summary>
@@ -185,9 +185,9 @@ namespace KRPC.Service.KRPC
         /// undefined behavior.
         /// </remarks>
         [KRPCProcedure (Internal = true)]
-        public static Messages.Stream AddStream (ProcedureCall call)
+        public static ulong AddStream (Call call)
         {
-            return new ProcedureCallStream (call).AddForCaller ();
+            return new ProcedureCallStream (call.Message).AddForCaller ();
         }
 
         /// <summary>
@@ -231,7 +231,7 @@ namespace KRPC.Service.KRPC
         /// using a client library has undefined behavior.
         /// </remarks>
         [KRPCProcedure (Internal = true)]
-        public static Messages.Stream AddFunctionStream (Expression function)
+        public static ulong AddFunctionStream (Expression function)
         {
             return new FunctionStream (function).AddForCaller ();
         }

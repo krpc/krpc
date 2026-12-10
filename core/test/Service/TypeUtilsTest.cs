@@ -33,10 +33,8 @@ namespace KRPC.Test.Service
 
         [TestCase (typeof(string))]
         [TestCase (typeof(long))]
-        [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase (typeof(global::KRPC.Service.Event))]
-        [TestCase (typeof(global::KRPC.Service.Messages.Services))]
-        [TestCase (typeof(global::KRPC.Service.Messages.ProcedureCall))]
+        [TestCase (typeof(global::KRPC.Service.Call))]
         [TestCase (typeof(TestService.TestClass))]
         [TestCase (typeof(TestService.TestEnum))]
         [TestCase (typeof(IList<string>))]
@@ -74,7 +72,8 @@ namespace KRPC.Test.Service
         // so a Nullable<T> at either one is not a type a service can declare
         [TestCase (typeof(HashSet<int?>))]
         [TestCase (typeof(IDictionary<int?,string>))]
-        // Only the messages that the encoder carries are valid
+        // A protocol buffer message is not a type a procedure can declare
+        [TestCase (typeof(global::KRPC.Service.Messages.ProcedureCall))]
         [TestCase (typeof(global::KRPC.Service.Messages.Argument))]
         [TestCase (typeof(global::KRPC.Service.Messages.Request))]
         [TestCase (typeof(IList<global::KRPC.Service.Messages.Response>))]
@@ -96,7 +95,6 @@ namespace KRPC.Test.Service
 
         [TestCase (typeof(float))]
         [TestCase (typeof(double))]
-        [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase (typeof(TestService.TestClass))]
         [TestCase (typeof(TestService.TestEnum))]
         [TestCase (typeof(TestService.TestEnumWithoutAttribute))]
@@ -127,7 +125,6 @@ namespace KRPC.Test.Service
 
         [TestCase (typeof(string))]
         [TestCase (typeof(long))]
-        [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase (typeof(TestService.TestEnum))]
         [TestCase (typeof(TestService.TestEnumWithoutAttribute))]
         [TestCase (typeof(TestService))]
@@ -150,7 +147,6 @@ namespace KRPC.Test.Service
 
         [TestCase (typeof(string))]
         [TestCase (typeof(long))]
-        [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase (typeof(TestService.TestClass))]
         [TestCase (typeof(TestService.TestEnumWithoutAttribute))]
         [TestCase (typeof(TestService))]
@@ -181,7 +177,6 @@ namespace KRPC.Test.Service
 
         [TestCase (typeof(string))]
         [TestCase (typeof(long))]
-        [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase (typeof(TestService.TestClass))]
         [TestCase (typeof(TestService.TestEnum))]
         [TestCase (typeof(TestService.TestEnumWithoutAttribute))]
@@ -206,7 +201,6 @@ namespace KRPC.Test.Service
 
         [TestCase (typeof(string))]
         [TestCase (typeof(long))]
-        [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase (typeof(TestService.TestClass))]
         [TestCase (typeof(TestService.TestEnum))]
         [TestCase (typeof(TestService.TestEnumWithoutAttribute))]
@@ -233,7 +227,6 @@ namespace KRPC.Test.Service
 
         [TestCase (typeof(string))]
         [TestCase (typeof(long))]
-        [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase (typeof(TestService.TestClass))]
         [TestCase (typeof(TestService.TestEnum))]
         [TestCase (typeof(TestService.TestEnumWithoutAttribute))]
@@ -266,7 +259,6 @@ namespace KRPC.Test.Service
 
         [TestCase (typeof(string))]
         [TestCase (typeof(long))]
-        [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase (typeof(TestService.TestClass))]
         [TestCase (typeof(TestService.TestEnum))]
         [TestCase (typeof(TestService.TestEnumWithoutAttribute))]
@@ -472,7 +464,6 @@ namespace KRPC.Test.Service
 
         [TestCase (typeof(string))]
         [TestCase (typeof(long))]
-        [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase (typeof(TestService.TestClass))]
         [TestCase (typeof(TestService.TestEnum))]
         [TestCase (typeof(StructWithoutFields))]
@@ -537,18 +528,6 @@ namespace KRPC.Test.Service
             }
         }
 
-        public struct StructWithAStreamField
-        {
-            [KRPCProperty]
-            public global::KRPC.Service.Messages.Stream Field { get; set; }
-        }
-
-        public struct StructWithStreamsInAListField
-        {
-            [KRPCProperty]
-            public IList<global::KRPC.Service.Messages.Stream> Field { get; set; }
-        }
-
         public struct StructWithAnEventField
         {
             [KRPCProperty]
@@ -559,6 +538,18 @@ namespace KRPC.Test.Service
         {
             [KRPCProperty]
             public Call Field { get; set; }
+        }
+
+        public struct StructWithCallsInAListField
+        {
+            [KRPCProperty]
+            public IList<Call> Field { get; set; }
+        }
+
+        public struct StructWithAMessageField
+        {
+            [KRPCProperty]
+            public global::KRPC.Service.Messages.ProcedureCall Field { get; set; }
         }
 
         public struct StructWithAGameSceneField
@@ -583,10 +574,10 @@ namespace KRPC.Test.Service
         [TestCase (typeof(StructWithAnInvalidFieldType))]
         [TestCase (typeof(StructWithAFieldWithoutASetter))]
         [TestCase (typeof(StructWithAGameSceneField))]
-        [TestCase (typeof(StructWithAStreamField))]
-        [TestCase (typeof(StructWithStreamsInAListField))]
         [TestCase (typeof(StructWithAnEventField))]
         [TestCase (typeof(StructWithACallField))]
+        [TestCase (typeof(StructWithCallsInAListField))]
+        [TestCase (typeof(StructWithAMessageField))]
         public void InvalidStructFields (Type type)
         {
             Assert.Throws<ServiceException> (() => ValidationUtils.ValidateStructFields (type));

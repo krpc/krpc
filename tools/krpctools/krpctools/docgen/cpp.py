@@ -1,4 +1,3 @@
-from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
     CallType,
     ClassType,
@@ -6,9 +5,7 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -67,8 +64,6 @@ class CppDomain(Domain[CppLanguage]):
         return self.language.parse_name(name)
 
     def type(self, typ):
-        if isinstance(typ, StreamType):
-            return self.language.type_map[Type.UINT64]
         if isinstance(typ, EventType):
             return "krpc::Event"
         if isinstance(typ, CallType):
@@ -80,12 +75,8 @@ class CppDomain(Domain[CppLanguage]):
             return "void"
         if isinstance(typ, ValueType):
             return self.language.type_map[typ.protobuf_type.code]
-        if isinstance(typ, StreamType):
-            return self.language.type_map[Type.UINT64]
         if isinstance(typ, (EventType, CallType)):
             return ":class:`%s`" % self.type(typ)
-        if isinstance(typ, MessageType):
-            return ":class:`krpc::schema::%s`" % typ.python_type.__name__
         if isinstance(typ, ClassType):
             return ":class:`%s`" % self.type(typ)
         if isinstance(typ, EnumerationType):

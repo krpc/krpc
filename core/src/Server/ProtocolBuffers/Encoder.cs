@@ -111,14 +111,8 @@ namespace KRPC.Server.ProtocolBuffers
             case TypeKind.Dictionary:
                 WriteDictionary (value, spec, stream);
                 break;
-            case TypeKind.Stream:
-                stream.WriteUInt64 (((Service.Messages.Stream)value).Id);
-                break;
             case TypeKind.Event:
-                stream.WriteUInt64 (((Service.Event)value).Stream.Id);
-                break;
-            case TypeKind.Message:
-                WriteMessage (value, stream);
+                stream.WriteUInt64 (((Service.Event)value).StreamId);
                 break;
             default:
                 throw new ArgumentException (spec.Type + " is not a serializable type");
@@ -273,14 +267,6 @@ namespace KRPC.Server.ProtocolBuffers
             }
         }
 
-        static void WriteMessage (object value, CodedOutputStream stream)
-        {
-            var services = value as Service.Messages.Services;
-            if (services == null)
-                throw new ArgumentException ("Cannot convert a " + value.GetType () + " to a protobuf message");
-            services.ToProtobufMessage ().WriteTo (stream);
-        }
-
         /// <summary>
         /// Decode a value of the type the given spec describes, which says which of the
         /// positions inside it can hold null. Throws an exception if bytes are left over, as
@@ -404,9 +390,7 @@ namespace KRPC.Server.ProtocolBuffers
             case TypeKind.Dictionary:
                 return DecodeDictionary (stream, spec);
             case TypeKind.Call:
-                return new Service.Call ((ProcedureCall)DecodeMessage (stream, typeof (ProcedureCall)));
-            case TypeKind.Message:
-                return DecodeMessage (stream, type);
+                return DecodeCall (stream);
             }
             throw new ArgumentException (type + " is not a serializable type");
         }
@@ -555,14 +539,11 @@ namespace KRPC.Server.ProtocolBuffers
             return dictionary;
         }
 
-        static object DecodeMessage (CodedInputStream stream, Type type)
+        static Service.Call DecodeCall (CodedInputStream stream)
         {
-            if (type == typeof(ProcedureCall)) {
-                var message = new Schema.KRPC.ProcedureCall ();
-                message.MergeFrom (stream);
-                return message.ToMessage ();
-            }
-            throw new ArgumentException ("Cannot decode protocol buffer messages of type " + type);
+            var message = new Schema.KRPC.ProcedureCall ();
+            message.MergeFrom (stream);
+            return new Service.Call (message.ToMessage ());
         }
     }
 }

@@ -6,14 +6,7 @@
 // and chains interleave at each await.
 
 import * as readline from "node:readline";
-import {
-  create,
-  fromJsonString,
-  isMessage,
-  type MessageInitShape,
-  toBinary,
-  toJson,
-} from "@bufbuild/protobuf";
+import { create, fromJsonString, type MessageInitShape, toJson } from "@bufbuild/protobuf";
 import { decode, encode } from "../dist/codec.js";
 import { type Connection, connect, contextOf, type DynamicConnection } from "../dist/connection.js";
 import {
@@ -27,12 +20,18 @@ import {
 import { camelCase, memberName, serviceName, typeName } from "../dist/naming.js";
 import { getObjectId, RemoteObject } from "../dist/objects.js";
 import { type Declared, registered } from "../dist/registry.js";
-import { ServicesSchema, Type_TypeCode as TypeCode, TypeSchema } from "../dist/schema/krpc_pb.js";
+import { Type_TypeCode as TypeCode, TypeSchema } from "../dist/schema/krpc_pb.js";
 import type { Expression } from "../dist/services/KRPC.js";
 // The generated module of the test service, which declares its enumerations and structures
 import * as TestService from "../dist/services/TestService.js";
 import { Event, Stream } from "../dist/streams.js";
-import { RemoteEnum, RemoteFlags, RemoteStruct, type Type } from "../dist/types.js";
+import {
+  RemoteEnum,
+  RemoteFlags,
+  RemoteStruct,
+  serviceCallables,
+  type Type,
+} from "../dist/types.js";
 import { equals } from "../dist/values.js";
 import {
   type AddFunctionStream,
@@ -229,8 +228,7 @@ function fromValue(conn: DynamicConnection, value: Value | undefined): unknown {
       return new struct.valueClass(values);
     }
     case "event":
-    case "message":
-      throw new Unsupported(`No ${content.case} arguments`);
+      throw new Unsupported("No event arguments");
     default:
       return content.value;
   }
@@ -302,9 +300,6 @@ function toValueCase(
         entries: [...value].map(([k, v]) => ({ key: toValue(k, key), value: toValue(v, item) })),
       },
     };
-  }
-  if (isMessage(value, ServicesSchema)) {
-    return { case: "message", value: toBinary(ServicesSchema, value) };
   }
   if (value instanceof RemoteStruct) {
     const fields = RemoteStruct.structOf(value).fields.map((field, i) =>
@@ -510,10 +505,14 @@ function endingCall(error: unknown): Call {
 /** The type a procedure returns, or undefined for none. */
 function resultType(conn: Connection, command: Invoke): Type | undefined {
   const context = contextOf(conn);
-  const procedure = context.services
-    .find((x) => x.name === command.service)
-    ?.procedures.find((x) => x.name === command.procedure);
-  return procedure?.returnType === undefined ? undefined : context.types.get(procedure.returnType);
+  const service = context.services.find((x) => x.name === command.service);
+  if (service === undefined) {
+    return undefined;
+  }
+  const found = serviceCallables(context.types, service).find(
+    ([, x]) => x.procedure === command.procedure,
+  );
+  return found?.[1].types?.result ?? undefined;
 }
 
 /** Calls a procedure, given the name the server gives it. The arguments include the instance of

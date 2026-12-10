@@ -9,9 +9,7 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -682,8 +680,6 @@ class JsGenerator(Generator[JsLanguage]):
             return self.language.parse_type(typ)
         if isinstance(typ, EventType):
             return self._client_type("Event")
-        if isinstance(typ, StreamType):
-            return "never"
         if isinstance(typ, CallType):
             procedure = self._client_type("Procedure")
             # A call is also given as a member function, which the client converts to its
@@ -691,11 +687,6 @@ class JsGenerator(Generator[JsLanguage]):
             if argument and not server:
                 return "%s | ((...args: never[]) => unknown)" % procedure
             return procedure
-        if isinstance(typ, MessageType):
-            raise RuntimeError(
-                "%s is a message type, which the client does not export"
-                % typ.message_type.__name__
-            )
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return self._type_ref(
                 typ.protobuf_type.service,

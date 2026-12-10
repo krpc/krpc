@@ -1,5 +1,6 @@
 from collections import OrderedDict, defaultdict
 
+from ..definitions import call, calls, members, procedure_of
 from ..utils import as_type, decode_default_value
 
 
@@ -56,6 +57,7 @@ class Service(Appendable):
         self,
         name,
         procedures,
+        properties,
         classes,
         enumerations,
         exceptions,
@@ -75,49 +77,55 @@ class Service(Appendable):
         self.deprecated_reason = deprecated_reason
         self.cref = "T:%s" % name
 
-        members = []
-        cprocedures = defaultdict(dict)
-        properties = defaultdict(dict)
-
+        service = {
+            "procedures": procedures,
+            "properties": properties,
+            "classes": classes,
+        }
         # A mod service's page describes its mod, so its members leave the mod out
-        service_mods = _service_required_mods(procedures)
-        for pname, info in procedures.items():
-            info = without_id(info)
+        service_mods = _service_required_mods(calls(name, service))
 
-            if "required_mods" in info:
-                requirement = info.pop("required_mods")
-                if requirement != service_mods:
-                    info["required_mods"] = _required_mods(requirement)
+        def procedures_of(cls):
+            """Each procedure of the service or a class, as its kind, member name, the name a
+            call gives it, and the arguments of its node"""
+            for kind, member, definition in members(service, cls):
+                info = without_id(call(name, cls, kind, member, definition))
+                for key in ("kind", "class", "member"):
+                    del info[key]
+                if "required_mods" in info:
+                    requirement = info.pop("required_mods")
+                    if requirement != service_mods:
+                        info["required_mods"] = _required_mods(requirement)
+                if "game_scenes" in info:
+                    info["game_scenes"] = ", ".join(
+                        x.replace("_", " ").title() for x in info["game_scenes"]
+                    )
+                else:
+                    info["game_scenes"] = "All"
+                yield kind, member, procedure_of(kind, definition)["procedure"], info
 
-            if "game_scenes" in info:
-                info["game_scenes"] = ", ".join(
-                    x.replace("_", " ").title() for x in info["game_scenes"]
-                )
+        service_members = []
+        accessors = defaultdict(dict)
+        for kind, member, pname, info in procedures_of(None):
+            procedure = Procedure(name, pname, types=types, **info)
+            if kind == "procedure":
+                service_members.append(procedure)
             else:
-                info["game_scenes"] = "All"
-
-            kind = info.pop("kind")
-            cname = info.pop("class")
-            member = info.pop("member")
-            if cname is not None:
-                cprocedures[cname][pname] = dict(info, kind=kind, member=member)
-            elif kind == "procedure":
-                members.append(Procedure(name, pname, types=types, **info))
-            else:
-                procedure = Procedure(name, pname, types=types, **info)
-                properties[member][kind] = procedure
-
-        for propname, prop in properties.items():
-            members.append(Property(name, propname, **prop))
+                accessors[member][kind] = procedure
+        for propname, prop in accessors.items():
+            service_members.append(Property(name, propname, **prop))
 
         self.classes = {
             cname: Class(
                 name,
                 cname,
-                cprocedures[cname],
+                list(procedures_of(cname)),
+                documentation=cinfo["documentation"],
                 sort=sort,
                 types=types,
-                **without_id(cinfo),
+                deprecated=cinfo.get("deprecated", False),
+                deprecated_reason=cinfo.get("deprecated_reason", ""),
+                base=cinfo.get("base", ""),
             )
             for (cname, cinfo) in classes.items()
         }
@@ -135,7 +143,7 @@ class Service(Appendable):
         }
 
         self.members = OrderedDict(
-            (member.name, member) for member in sorted(members, key=sort)
+            (member.name, member) for member in sorted(service_members, key=sort)
         )
 
     def remove(self, member_name):
@@ -177,16 +185,16 @@ class Class(Appendable):
         members = []
         properties = defaultdict(dict)
 
-        for pname, pinfo in procedures.items():
-            kind = pinfo.pop("kind")
-            member = pinfo.pop("member")
+        for kind, member, pname, pinfo in procedures:
             if kind == "method":
                 members.append(
-                    ClassMethod(service_name, name, member, types=types, **pinfo)
+                    ClassMethod(service_name, name, member, pname, types=types, **pinfo)
                 )
             elif kind == "static_method":
                 members.append(
-                    ClassStaticMethod(service_name, name, member, types=types, **pinfo)
+                    ClassStaticMethod(
+                        service_name, name, member, pname, types=types, **pinfo
+                    )
                 )
             else:
                 proc = Procedure(service_name, pname, types=types, **pinfo)
@@ -381,6 +389,7 @@ class ClassMethod(Appendable):
         service_name,
         class_name,
         name,
+        procedure_name,
         parameters,
         documentation,
         types,
@@ -396,6 +405,8 @@ class ClassMethod(Appendable):
         self.service_name = service_name
         self.class_name = class_name
         self.name = name
+        # The name a call gives the method's procedure
+        self.procedure_name = procedure_name
         self.fullname = service_name + "." + class_name + "." + name
         if return_type is not None:
             self.return_type = as_type(self.types, return_type)
@@ -428,6 +439,7 @@ class ClassStaticMethod(Appendable):
         service_name,
         class_name,
         name,
+        procedure_name,
         parameters,
         documentation,
         types,
@@ -443,6 +455,8 @@ class ClassStaticMethod(Appendable):
         self.service_name = service_name
         self.class_name = class_name
         self.name = name
+        # The name a call gives the method's procedure
+        self.procedure_name = procedure_name
         self.fullname = service_name + "." + class_name + "." + name
         if return_type is not None:
             self.return_type = as_type(self.types, return_type)

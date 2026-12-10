@@ -1,4 +1,4 @@
-import { create, fromBinary, isMessage, type Message, toBinary } from "@bufbuild/protobuf";
+import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
 import { BinaryReader, BinaryWriter, WireType } from "@bufbuild/protobuf/wire";
 import { messageOf, Procedure } from "./calls.js";
 import { EncodingError } from "./errors.js";
@@ -33,6 +33,13 @@ export interface ObjectFactory {
   ): RemoteObject;
 }
 
+/** The object factory for a value that holds no object, such as a stream id. */
+export const NO_OBJECTS: ObjectFactory = {
+  object() {
+    throw new EncodingError("The value holds no object");
+  },
+};
+
 const RANGES = {
   sint32: [-(2n ** 31n), 2n ** 31n - 1n],
   uint32: [0n, 2n ** 32n - 1n],
@@ -46,9 +53,6 @@ const utf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 /** Encodes a value of a type that is not null. Throws a TypeError for a value of another
  * type, and a RangeError for a number outside the range of the type. */
 export function encode(type: Type, value: unknown): Uint8Array {
-  if (type.kind === "message") {
-    return toBinary(type.schema, message(type.schema.typeName, value));
-  }
   const writer = new BinaryWriter();
   write(writer, type, value);
   return writer.finish();
@@ -164,18 +168,14 @@ function write(writer: BinaryWriter, type: Type, value: unknown): void {
         writer.tag(1, WireType.LengthDelimited).bytes(entry.finish());
       }
       return;
-    case "message":
-      writer.raw(encode(type, value));
-      return;
     case "call":
       if (!(value instanceof Procedure)) {
         throw new TypeError(`${describe(value)} is not a Call or a CallTemplate`);
       }
       writer.raw(toBinary(ProcedureCallSchema, messageOf(value)));
       return;
-    case "stream":
     case "event":
-      throw new TypeError(`A ${type.kind} is not an argument`);
+      throw new TypeError("An event is not an argument");
   }
 }
 
@@ -242,8 +242,6 @@ function read(type: Type, data: Uint8Array, objects: ObjectFactory): unknown {
       return utf8.decode(readScalar(data, (reader) => reader.bytes()));
     case "bytes":
       return readScalar(data, (reader) => reader.bytes());
-    case "message":
-      return fromBinary(type.schema, data);
     case "class":
       return readObject(type.service, type.name, data, objects);
     case "list":
@@ -385,13 +383,6 @@ function toInteger(value: unknown, kind: keyof typeof RANGES): bigint {
     throw new RangeError(`${result} is outside the range of a ${kind}`);
   }
   return result;
-}
-
-function message(typeName: string, value: unknown): Message {
-  if (!isMessage(value) || value.$typeName !== typeName) {
-    throw new TypeError(`${describe(value)} is not a ${typeName} message`);
-  }
-  return value;
 }
 
 function describe(value: unknown): string {

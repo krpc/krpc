@@ -214,9 +214,7 @@ function encoder.encode(x, typ)
     end
     return _concat(parts)
   elseif typ:is_a(Types.CallType) then
-    return protobuf.encode(typ.message_type, x._message)
-  elseif typ:is_a(Types.MessageType) then
-    return protobuf.encode(typ.message_type, x)
+    return protobuf.encode('ProcedureCall', x._message)
   end
   error('Cannot encode object of type ' .. tostring(typ))
 end

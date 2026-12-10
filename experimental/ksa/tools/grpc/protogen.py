@@ -34,7 +34,7 @@ import sys
 from pathlib import Path
 
 from krpc.docmath import to_text
-from krpctools.definitions import services_by_name
+from krpctools.definitions import calls, services_by_name
 
 SCALARS = {
     "DOUBLE": "double",
@@ -210,7 +210,7 @@ class Generator:
         out = []
         # The methods and nested messages of each holder: a class, or the service
         rpcs, messages, skipped = {}, {}, []
-        for name, procedure in self.service["procedures"].items():
+        for name, procedure in calls(self.service_name, self.service).items():
             try:
                 request, response = self.procedure(procedure)
             except Unsupported as e:

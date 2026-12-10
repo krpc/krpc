@@ -16,11 +16,15 @@ from driver.errors import (
 )
 from driver.framing import encode_sint32, encode_size
 from driver.helpers import create, to_string
-from driver.scripted import ScriptedServer, definitions, is_call, serve_definitions
+from driver.scripted import (
+    ScriptedServer,
+    definitions,
+    is_call,
+    serve_definitions,
+)
 from driver.testee import TesteeError, wait_until
 
 import krpc.schema.KRPC_pb2 as KRPC
-from krpc.attributes import Attributes
 
 
 def argument_count_call(connected, kind, count):
@@ -154,21 +158,19 @@ with open(
     NAMES = json.load(names_file)
 
 
-def member_name(procedure, style):
-    """The name of the member a procedure is, in the client's case. A property is named after
+def member_names(methods, properties, style):
+    """The names of methods and properties in the client's case. A property is named after
     itself, or after each accessor."""
-    convert = style.convert
-    if Attributes.is_a_class_member(procedure):
-        base = Attributes.get_class_member_name(procedure)
-        is_property = Attributes.is_a_class_property_accessor(procedure)
-        prefix = "set" if Attributes.is_a_class_property_setter(procedure) else "get"
-    else:
-        is_property = Attributes.is_a_property_accessor(procedure)
-        base = Attributes.get_property_name(procedure) if is_property else procedure
-        prefix = procedure[: len("get")]
-    if is_property and style.accessors:
-        return style.accessor(prefix, base)
-    return convert(base)
+    names = {style.convert(x.name) for x in methods if not x.internal}
+    for prop in properties:
+        if not style.accessors:
+            names.add(style.convert(prop.name))
+            continue
+        if prop.HasField("getter"):
+            names.add(style.accessor("get", prop.name))
+        if prop.HasField("setter"):
+            names.add(style.accessor("set", prop.name))
+    return names
 
 
 def expected_members(services, service_name, name, style):
@@ -179,28 +181,11 @@ def expected_members(services, service_name, name, style):
     if name in [x.name for x in service.enumerations]:
         enumeration = next(x for x in service.enumerations if x.name == name)
         return {style.convert(x.name) for x in enumeration.values}
-    names = set()
     if name:
-        # A class member, which may be added by another service, takes the class as its
-        # instance or is a static method of it
-        for other in services.services:
-            for procedure in other.procedures:
-                if not Attributes.is_a_class_member(procedure.name):
-                    continue
-                if Attributes.get_class_name(procedure.name) != name:
-                    continue
-                static = Attributes.is_a_class_static_method(procedure.name)
-                if static and other.name != service_name:
-                    continue
-                if not static:
-                    instance = procedure.parameters[0].type
-                    if (instance.service, instance.name) != (service_name, name):
-                        continue
-                names.add(member_name(procedure.name, style))
-        return names
-    for procedure in service.procedures:
-        if not Attributes.is_a_class_member(procedure.name) and not procedure.internal:
-            names.add(member_name(procedure.name, style))
+        cls = next(x for x in service.classes if x.name == name)
+        methods = [*cls.methods, *cls.static_methods]
+        return member_names(methods, cls.properties, style)
+    names = member_names(service.procedures, service.properties, style)
     types = [service.classes, service.enumerations, service.structs]
     if style.exceptions:
         types.append(service.exceptions)
@@ -211,12 +196,10 @@ def expected_members(services, service_name, name, style):
 
 def exposes_a_service(services, service):
     """Whether a client exposes a service: whether it has a type, or a procedure of its
-    own. A member a service adds to another service's class belongs to that class."""
+    own"""
     if service.classes or service.enumerations or service.exceptions or service.structs:
         return True
-    return any(
-        not Attributes.is_a_class_member(x.name) for x in service.procedures
-    ) or any(Attributes.is_a_class_static_method(x.name) for x in service.procedures)
+    return bool(service.procedures or service.properties)
 
 
 ROSTERS = {
@@ -669,6 +652,11 @@ section(
 )
 
 
+def service_procedure(name, **fields):
+    """A procedure of a service, named as its member and as a call names it"""
+    return KRPC.Procedure(name=name, procedure=name, **fields)
+
+
 def with_definitions(client, server, scripted_server, *added):
     """Connect the client to a scripted server whose definitions are the KRPC service's and
     the added services, in order. Every call but GetServices gets a zero value."""
@@ -726,7 +714,7 @@ def test_service_named_as_a_connection_member(client, server, scripted_server):
     """A service named as a member of the client's connection, such as ``Close``, takes a
     trailing ``_``, as ``close_``. A type named as a declaration the client makes beside the
     service's types does too, as the exposed members of ``TestService`` show."""
-    service = KRPC.Service(name="Close", procedures=[KRPC.Procedure(name="Ping")])
+    service = KRPC.Service(name="Close", procedures=[service_procedure("Ping")])
     with_definitions(client, server, scripted_server, service)
     try:
         style = client.conventions.naming
@@ -744,8 +732,8 @@ def test_internal_procedure(client, server, scripted_server):
     service = KRPC.Service(
         name="Internals",
         procedures=[
-            KRPC.Procedure(name="Visible"),
-            KRPC.Procedure(name="Concealed", internal=True),
+            service_procedure("Visible"),
+            service_procedure("Concealed", internal=True),
         ],
     )
     with_definitions(client, server, scripted_server, service)
@@ -775,27 +763,31 @@ def test_unknown_type(client, server, scripted_server):
     service.structs.add(name="Holder").fields.add(
         name="Thing", type=struct_type("Later", "Thing")
     )
-    service.procedures.add(name="Unknown").parameters.add(name="x", type=UNKNOWN_TYPE)
-    service.procedures.add(name="UsesThing").parameters.add(
+    service.procedures.add(name="Unknown", procedure="Unknown").parameters.add(
+        name="x", type=UNKNOWN_TYPE
+    )
+    service.procedures.add(name="UsesThing", procedure="UsesThing").parameters.add(
         name="thing", type=struct_type("Later", "Thing")
     )
-    service.procedures.add(name="DefaultsThing").parameters.add(
+    service.procedures.add(
+        name="DefaultsThing", procedure="DefaultsThing"
+    ).parameters.add(
         name="thing",
         type=struct_type("Later", "Thing"),
         has_default_value=True,
         default_value=KRPC.Tuple().SerializeToString(),
     )
-    service.procedures.add(
-        name="UsesHolder", return_type=struct_type("Later", "Holder")
+    service.procedures.append(
+        service_procedure("UsesHolder", return_type=struct_type("Later", "Holder"))
     )
     known = service.procedures.add(
-        name="Known", return_type=KRPC.Type(code=KRPC.Type.STRING)
+        name="Known", procedure="Known", return_type=KRPC.Type(code=KRPC.Type.STRING)
     )
     known.parameters.add(name="x", type=KRPC.Type(code=KRPC.Type.SINT32))
     with_definitions(client, server, scripted_server, service)
     try:
         style = client.conventions.naming
-        assert client.members("Later") == {member_name("Known", style)}
+        assert client.members("Later") == {style.convert("Known")}
         assert client.invoke("Later", "Known", values.sint32(1)) == ""
     finally:
         client.close()
@@ -822,21 +814,23 @@ def test_undefined_type(client, server, scripted_server, case):
     owner = "Later" if case == "wrong-kind" else "Missing"
     if case == "wrong-kind":
         service.enumerations.add(name="Thing").values.add(name="One", value=1)
-    parameter = service.procedures.add(name="UsesThing").parameters.add(
+    parameter = service.procedures.add(
+        name="UsesThing", procedure="UsesThing"
+    ).parameters.add(
         name="thing", type=KRPC.Type(code=code, service=owner, name="Thing")
     )
     if case == "enumeration-default":
         parameter.has_default_value = True
         parameter.default_value = encode_sint32(1)
     known = service.procedures.add(
-        name="Known", return_type=KRPC.Type(code=KRPC.Type.STRING)
+        name="Known", procedure="Known", return_type=KRPC.Type(code=KRPC.Type.STRING)
     )
     known.parameters.add(name="x", type=KRPC.Type(code=KRPC.Type.SINT32))
     with_definitions(client, server, scripted_server, service)
     try:
         style = client.conventions.naming
-        assert member_name("UsesThing", style) not in client.members("Later")
-        assert member_name("Known", style) in client.members("Later")
+        assert style.convert("UsesThing") not in client.members("Later")
+        assert style.convert("Known") in client.members("Later")
         assert client.invoke("Later", "Known", values.sint32(1)) == ""
     finally:
         client.close()
@@ -853,6 +847,7 @@ def test_malformed_definitions(client, server, scripted_server, case):
     if case == "list-element-types":
         service.procedures.add(
             name="Broken",
+            procedure="Broken",
             return_type=KRPC.Type(code=KRPC.Type.LIST, types=[sint32] * 2),
         )
     else:
@@ -860,6 +855,23 @@ def test_malformed_definitions(client, server, scripted_server, case):
         service.structs.add(name="Thing").fields.add(name="Other", type=sint32)
     with pytest.raises(TesteeError) as info:
         with_definitions(client, server, scripted_server, service)
+    assert_error_kind(client, info.value.error, pb.Error.CONNECTION)
+
+
+@profile("definitions")
+def test_unparseable_definitions(client, scripted_server):
+    """Service definitions whose bytes do not parse as a ``Services`` message make the
+    connect raise the connection error."""
+
+    def script(scripted: ScriptedServer) -> None:
+        scripted.accept()
+        scripted.serve()
+
+    scripted = scripted_server(script)
+    # A field with wire type 7, which protobuf does not define
+    scripted.services = b"\x0f"
+    with pytest.raises(TesteeError) as info:
+        client.connect(scripted.endpoint())
     assert_error_kind(client, info.value.error, pb.Error.CONNECTION)
 
 
@@ -884,7 +896,7 @@ def test_enumeration_default(client, server, scripted_server, case):
     if case == "in-a-list":
         typ = KRPC.Type(code=KRPC.Type.LIST, types=[typ])
         default = KRPC.List(items=[default]).SerializeToString()
-    user.procedures.add(name="Frob").parameters.add(
+    user.procedures.add(name="Frob", procedure="Frob").parameters.add(
         name="mode", type=typ, has_default_value=True, default_value=default
     )
     order = [modes, user] if case == "defined-before" else [user, modes]
@@ -912,7 +924,7 @@ def test_structure_default(client, server, scripted_server, case):
         name="Inner", type=struct_type("Inners", "Inner")
     )
     inner = KRPC.Tuple(items=[encode_sint32(5)]).SerializeToString()
-    user.procedures.add(name="Frob").parameters.add(
+    user.procedures.add(name="Frob", procedure="Frob").parameters.add(
         name="outer",
         type=struct_type("User", "Outer"),
         has_default_value=True,
@@ -948,7 +960,8 @@ def test_long_request(client, server, scripted_server):
     """A call whose service name, procedure name and argument are longer than 127 bytes,
     with 200 arguments, arrives intact."""
     service = KRPC.Service(name="Service" + "x" * 200)
-    procedure = service.procedures.add(name="Procedure" + "x" * 200)
+    name = "Procedure" + "x" * 200
+    procedure = service.procedures.add(name=name, procedure=name)
     procedure.parameters.add(name="text", type=KRPC.Type(code=KRPC.Type.STRING))
     for i in range(199):
         procedure.parameters.add(name="x%d" % i, type=KRPC.Type(code=KRPC.Type.SINT32))

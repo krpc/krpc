@@ -790,7 +790,7 @@ export class Builder {
     if (member.service !== "StdLib") {
       this.remoteCalls++;
     }
-    const call = templateOf(member.service, member.procedure.name);
+    const call = templateOf(member.service, member.procedure);
     return this.node("CallWithArguments", [call, expressions], member.result);
   }
 
@@ -801,7 +801,7 @@ export class Builder {
       throw new CompilationError(`The server has no procedure StdLib.${name}`);
     }
     const expressions = new Map<number, Node>(args.map((x, i) => [i, x]));
-    const call = templateOf("StdLib", member.procedure.name);
+    const call = templateOf("StdLib", member.procedure);
     return this.node("CallWithArguments", [call, expressions], member.result);
   }
 

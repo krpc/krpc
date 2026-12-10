@@ -1,5 +1,6 @@
 import unittest
 import warnings
+from collections import Counter
 from typing import Any, NamedTuple
 from unittest import mock
 
@@ -78,16 +79,15 @@ def add_class(service: KRPC.Service, name: str, base: str = "") -> None:
     """Add a class with a Name property and a Describe method to a service"""
     cls = service.classes.add()
     cls.name = name
-    cls.base = base
-    this = KRPC.Type(code=KRPC.Type.CLASS, service=service.name, name=name)
-    getter = service.procedures.add()
-    getter.name = name + "_get_Name"
-    getter.parameters.add(name="this", type=this)
-    getter.return_type.code = KRPC.Type.STRING
-    method = service.procedures.add()
-    method.name = name + "_Describe"
-    method.parameters.add(name="this", type=this)
-    method.return_type.code = KRPC.Type.STRING
+    if base:
+        base_service, _, base_name = base.partition(".")
+        cls.base.code = KRPC.Type.CLASS
+        cls.base.service = base_service
+        cls.base.name = base_name
+    string = KRPC.Type(code=KRPC.Type.STRING)
+    prop = cls.properties.add(name="Name", type=string)
+    prop.getter.procedure = name + "_get_Name"
+    cls.methods.add(name="Describe", procedure=name + "_Describe", return_type=string)
 
 
 def create_services(
@@ -97,6 +97,32 @@ def create_services(
     for service, created in load_services(connection, services, lookup):  # pyright: ignore[reportArgumentType]
         setattr(connection, service.name, created)
     return connection
+
+
+class CountingDefinition:
+    """A service or class definition that counts the reads of its member groups, by the name
+    of the definition and the group"""
+
+    GROUPS = ("procedures", "properties", "methods", "static_methods")
+
+    def __init__(self, message: Any, counts: Counter[str], path: str) -> None:
+        object.__setattr__(self, "_message", message)
+        object.__setattr__(self, "_counts", counts)
+        object.__setattr__(self, "_path", path)
+        if hasattr(message, "classes"):
+            classes = [
+                CountingDefinition(x, counts, path + "." + x.name)
+                for x in message.classes
+            ]
+            object.__setattr__(self, "classes", classes)
+
+    def __getattr__(self, name: str) -> Any:
+        if name in self.GROUPS:
+            self._counts[self._path + "." + name] += 1
+        return getattr(self._message, name)
+
+    def __setattr__(self, name: str, value: object) -> None:
+        setattr(self._message, name, value)
 
 
 class TestServiceDefinitions(unittest.TestCase):
@@ -176,7 +202,7 @@ class TestServiceDefinitions(unittest.TestCase):
         add_class(service, "Circle", "ServiceA.Shape")
         service.classes[1].deprecated = True
         service.classes[1].deprecated_reason = "Use Shape"
-        describe = next(x for x in service.procedures if x.name == "Shape_Describe")
+        describe = next(x for x in service.classes[0].methods if x.name == "Describe")
         describe.deprecated = True
         describe.deprecated_reason = "Use Name"
         for index, cls in enumerate(service.classes):
@@ -195,6 +221,39 @@ class TestServiceDefinitions(unittest.TestCase):
         self.assertEqual(
             ["ServiceA.Circle.describe is deprecated: Use Shape"],
             [str(x.message) for x in caught],
+        )
+
+    def test_one_walk_of_each_group_at_connect(self) -> None:
+        # Circle (deprecated, so its inherited members are wrapped) derives from Shape, in
+        # another service that also has a procedure and a property
+        derived = KRPC.Service(name="ServiceA")
+        add_class(derived, "Circle", "ServiceB.Shape")
+        derived.classes[0].deprecated = True
+        derived.classes[0].static_methods.add(
+            name="Make", procedure="Circle_static_Make"
+        )
+        base = KRPC.Service(name="ServiceB")
+        add_class(base, "Shape")
+        base.procedures.add(name="Run", procedure="Run")
+        base.properties.add(name="Size", type=KRPC.Type(code=KRPC.Type.SINT32))
+        base.properties[0].getter.procedure = "get_Size"
+        counts: Counter[str] = Counter()
+        services = [CountingDefinition(x, counts, x.name) for x in (derived, base)]
+        create_services(services)  # pyright: ignore[reportArgumentType]
+        self.assertEqual(
+            {
+                "ServiceA.procedures": 1,
+                "ServiceA.properties": 1,
+                "ServiceA.Circle.methods": 1,
+                "ServiceA.Circle.static_methods": 1,
+                "ServiceA.Circle.properties": 1,
+                "ServiceB.procedures": 1,
+                "ServiceB.properties": 1,
+                "ServiceB.Shape.methods": 1,
+                "ServiceB.Shape.static_methods": 1,
+                "ServiceB.Shape.properties": 1,
+            },
+            dict(counts),
         )
 
     def test_unknown_base_class(self) -> None:

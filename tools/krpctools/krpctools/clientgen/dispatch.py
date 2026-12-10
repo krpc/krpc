@@ -12,20 +12,20 @@ from __future__ import annotations
 
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
 )
 from krpc.utils import snake_case
 
+from ..definitions import ACCESSORS, members
 from ..lang.cnano import enum_value_macro
 from ..lang.cpp import CppLanguage, helper_names
 from ..lang.csharp import CsharpLanguage, service_accessor
@@ -61,11 +61,9 @@ class Unsupported(Exception):
 
 
 def _kind(typ):
-    """The kind of value a scalar, string, bytes or stream type converts as"""
+    """The kind of value a scalar, string or bytes type converts as"""
     if isinstance(typ, ValueType) and typ.protobuf_type.code in VALUE_KINDS:
         return VALUE_KINDS[typ.protobuf_type.code]
-    if isinstance(typ, StreamType):
-        return VALUE_KINDS[Type.UINT64]
     raise Unsupported()
 
 
@@ -77,14 +75,14 @@ class DispatchGenerator(Generator):
     def generate_context(self):
         # The structs the covered members carry, each after the structs it holds
         self._structs = []
-        members = []
-        for name, procedure in sorted(self._get_defs("procedures")):
+        converted = []
+        for name, procedure in self._calls.items():
             member = self._member(name, procedure)
             if member is not None:
-                members.append(member)
+                converted.append(member)
         return {
             "service_name": self._service,
-            "members": members,
+            "members": converted,
             "structs": self._structs,
             # An exception whose name is an alias has no type of its own to name an error by
             "exceptions": [
@@ -142,8 +140,6 @@ class DispatchGenerator(Generator):
             return self.tuple(typ, [self.convert(t) for t in typ.value_types])
         if isinstance(typ, EventType):
             return self.event(typ)
-        if isinstance(typ, MessageType):
-            return self.message(typ)
         return self.scalar(typ, _kind(typ))
 
     def _struct(self, typ):
@@ -190,10 +186,16 @@ class DispatchGenerator(Generator):
         result = None
         if return_type is not None:
             result = self.result(return_type)
-        member_kind, cls, member_name = _classify(procedure)
-        # An event or a stream is a handle to a stream, and a procedure that returns one or a
-        # message is not streamed
-        streamed = not isinstance(return_type, (MessageType, EventType, StreamType))
+        member_kind, cls, member_name = (
+            procedure["kind"],
+            procedure["class"],
+            procedure["member"],
+        )
+        # A class's property accessor is called through an object
+        if cls is not None and member_kind in ACCESSORS:
+            member_kind = "class_" + member_kind
+        # An event is a handle to a stream, and a procedure that returns one is not streamed
+        streamed = not isinstance(return_type, EventType)
         # A call for each number of arguments, where the stub fills in the defaults of the
         # arguments left off the end
         counts = [len(parameters)]
@@ -255,7 +257,7 @@ class DispatchGenerator(Generator):
 
     def parameter(self, typ):
         """The conversion of an argument"""
-        if isinstance(typ, (MessageType, EventType, StreamType)):
+        if isinstance(typ, (CallType, EventType)):
             raise Unsupported()
         return self.convert(typ)
 
@@ -290,11 +292,6 @@ class DispatchGenerator(Generator):
     def event(self, typ) -> dict:
         """The conversion of an event, which is only ever returned. Unsupported where the
         client has no events."""
-        raise Unsupported()
-
-    def message(self, typ) -> dict:
-        """The conversion of a protobuf message, which is only ever returned. Unsupported
-        where the testee cannot serialize one."""
         raise Unsupported()
 
     def list(self, typ, item):
@@ -342,14 +339,6 @@ class DispatchGenerator(Generator):
         return None
 
 
-def _classify(procedure):
-    """The kind of member a procedure is, its class, and the member's name on the server"""
-    kind, cls = procedure["kind"], procedure["class"]
-    if cls is not None and kind in (GETTER, SETTER):
-        kind = "class_" + kind
-    return kind, cls, procedure["member"]
-
-
 def _arguments(parameters, start=0):
     return ", ".join(x["name"] for x in parameters[start:])
 
@@ -389,9 +378,6 @@ class CsharpDispatchGenerator(DispatchGenerator):
 
     def event(self, typ) -> dict:
         return {"result": "Result.Event", "type": "global::KRPC.Client.Event"}
-
-    def message(self, typ) -> dict:
-        return {"result": "Result.Message", "type": self.language.parse_type(typ)}
 
     def enum(self, typ):
         cls = self.language.parse_type(typ)
@@ -590,9 +576,6 @@ class JavaDispatchGenerator(DispatchGenerator):
     def event(self, typ) -> dict:
         return {"result": "Values::resultEvent", "boxed": "krpc.client.Event"}
 
-    def message(self, typ) -> dict:
-        return {"result": "Values::resultMessage", "boxed": self._boxed(typ)}
-
     def enum(self, typ):
         cls = self.class_type(typ.protobuf_type.service, typ.protobuf_type.name)
         return {
@@ -765,9 +748,6 @@ class CppDispatchGenerator(DispatchGenerator):
     def event(self, typ) -> dict:
         return {"tag": "EventHandle"}
 
-    def message(self, typ) -> dict:
-        return {"tag": "Message<%s>" % self.language.parse_type(typ)}
-
     def enum(self, typ):
         cls = self.class_type(typ.protobuf_type.service, typ.protobuf_type.name)
         return self._nullable(typ, "Enum<%s>" % cls)
@@ -800,10 +780,8 @@ class CppDispatchGenerator(DispatchGenerator):
         belongs to the class that declares it, so takes the scope of that class"""
         if cls is None:
             scope = set()
-            for _, procedure in self._get_defs("procedures"):
-                other_kind, other_cls, other_name = _classify(procedure)
-                if other_cls is None:
-                    scope.add(self._member_name(other_kind, other_name))
+            for other_kind, other_name, _ in members(self._defs):
+                scope.add(self._member_name(other_kind, other_name))
         else:
             service = self._service
             if kind != STATIC_METHOD:
@@ -914,10 +892,6 @@ class CnanoDispatchGenerator(DispatchGenerator, CnanoGenerator):
             )
         if isinstance(typ, TupleType):
             return self._tuple_tag(typ)
-        if isinstance(typ, MessageType):
-            # A nanopb struct, encoded again with its field descriptions
-            ctype = self.parse_type(typ)["ctype"]
-            return "Message<%s, %s_fields>" % (ctype, ctype)
         return _kind(typ).capitalize()
 
     def _struct_tag(self, struct):
@@ -938,7 +912,7 @@ class CnanoDispatchGenerator(DispatchGenerator, CnanoGenerator):
     def parameter(self, typ):
         """How the client function takes an argument: a collection, struct or tuple by
         pointer, and a nullable scalar or enum by pointer, which is NULL for null"""
-        if isinstance(typ, (MessageType, EventType, StreamType)):
+        if isinstance(typ, (CallType, EventType)):
             raise Unsupported()
         conversion = self.convert(typ)
         by_pointer = isinstance(

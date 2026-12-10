@@ -74,8 +74,6 @@ namespace KRPC.Server.HTTP
             case TypeCode.None:
             case TypeCode.Event:
             case TypeCode.ProcedureCall:
-            case TypeCode.Stream:
-            case TypeCode.Services:
                 return false;
             case TypeCode.Class:
                 return !Excluded (type.Service, type.Name);

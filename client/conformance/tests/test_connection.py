@@ -20,7 +20,13 @@ from driver import (
     values,
 )
 from driver.errors import assert_error_kind
-from driver.framing import CLIENT_IDENTIFIER, PROTOCOL_VERSION, encode_size, frame
+from driver.framing import (
+    CLIENT_IDENTIFIER,
+    PROTOCOL_VERSION,
+    decode_bytes,
+    encode_size,
+    frame,
+)
 from driver.scripted import ScriptedServer, definitions, is_call
 from driver.testee import (
     AT_ONCE,
@@ -29,7 +35,6 @@ from driver.testee import (
     TesteeError,
     invocation,
 )
-from google.protobuf.internal.decoder import _DecodeVarint
 
 import krpc.schema.KRPC_pb2 as KRPC
 
@@ -455,8 +460,7 @@ def test_handshake_status(client, server):
     status = client.invoke("KRPC", "GetStatus")
     assert isinstance(status, values.Struct)
     expected = KRPC.Tuple.FromString(raw.call(server, "KRPC", "GetStatus").value)
-    size, start = _DecodeVarint(expected.items[0], 0)
-    assert status.fields[0] == expected.items[0][start : start + size].decode("utf-8")
+    assert status.fields[0] == decode_bytes(expected.items[0]).decode("utf-8")
     assert status.fields[1] == PROTOCOL_VERSION
 
 

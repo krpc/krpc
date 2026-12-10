@@ -32,11 +32,7 @@ namespace KRPC.Test.Service
         {
         }
 
-        public static void TakesAStream (global::KRPC.Service.Messages.Stream x)
-        {
-        }
-
-        public static void TakesStreamsInADictionary (IDictionary<string,global::KRPC.Service.Messages.Stream> x)
+        public static void TakesEventsInADictionary (IDictionary<string,global::KRPC.Service.Event> x)
         {
         }
 
@@ -118,14 +114,13 @@ namespace KRPC.Test.Service
             StringAssert.Contains ("TestFlags", exn.Message);
         }
 
-        [TestCase ("TakesAStream")]
-        [TestCase ("TakesStreamsInADictionary")]
         [TestCase ("TakesAnEvent")]
-        public void ParameterHoldsAStream (string method)
+        [TestCase ("TakesEventsInADictionary")]
+        public void ParameterHoldsAnEvent (string method)
         {
             var exn = Assert.Throws<ServiceException> (() => Signature (method));
             StringAssert.Contains ("TestService." + method, exn.Message);
-            StringAssert.Contains ("holds a stream", exn.Message);
+            StringAssert.Contains ("holds an event", exn.Message);
         }
     }
 }

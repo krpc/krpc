@@ -62,25 +62,25 @@ def _resolve_type(service, parts):
 
 def _resolve_service_member(service, parts):
     service_name, name = parts
-    procedures = service.get("procedures", {})
-    if name in procedures:
+    if name in service.get("procedures", {}):
         return Cref(PROCEDURE, service_name, member=name)
-    getter = "get_" + name in procedures
-    if getter or "set_" + name in procedures:
-        return Cref(PROPERTY, service_name, member=name, getter=getter)
+    prop = service.get("properties", {}).get(name)
+    if prop is not None:
+        return Cref(PROPERTY, service_name, member=name, getter="getter" in prop)
     return None
 
 
 def _resolve_type_member(service, parts):
     service_name, name, member = parts
-    if name in service.get("classes", {}):
-        procedures = service.get("procedures", {})
-        if name + "_" + member in procedures:
+    cls = service.get("classes", {}).get(name)
+    if cls is not None:
+        if member in cls["methods"]:
             return Cref(CLASS_METHOD, service_name, name, member)
-        if name + "_static_" + member in procedures:
+        if member in cls["static_methods"]:
             return Cref(CLASS_STATIC_METHOD, service_name, name, member)
-        getter = name + "_get_" + member in procedures
-        if getter or name + "_set_" + member in procedures:
+        prop = cls["properties"].get(member)
+        if prop is not None:
+            getter = "getter" in prop
             return Cref(CLASS_PROPERTY, service_name, name, member, getter=getter)
         return None
     enumeration = service.get("enumerations", {}).get(name)

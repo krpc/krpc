@@ -550,11 +550,10 @@ public class Connection implements AutoCloseable {
   }
 
   KRPC.Response invokeInternal(KRPC.ProcedureCall call) {
-    // The reader registers a stream or an event the call adds before it reads the stream's
+    // The reader registers the stream of an event the call adds before it reads the stream's
     // first update
     KRPC.Type.TypeCode code = getReturnTypeCode(call.getService(), call.getProcedure());
-    boolean addsStream = code == KRPC.Type.TypeCode.STREAM || code == KRPC.Type.TypeCode.EVENT;
-    return invokeInternal(call, addsStream);
+    return invokeInternal(call, code == KRPC.Type.TypeCode.EVENT);
   }
 
   private KRPC.Response invokeInternal(KRPC.ProcedureCall call, boolean addsStream) {
@@ -630,8 +629,9 @@ public class Connection implements AutoCloseable {
       return null;
     }
     try {
-      return KRPC.Services.parseFrom(getResultFromResponse(response).getValue());
-    } catch (InvalidProtocolBufferException exn) {
+      byte[] data = Decoder.decodeBytes(getResultFromResponse(response).getValue());
+      return KRPC.Services.parseFrom(data);
+    } catch (IOException exn) {
       throw new EncodingException("Failed to decode the services: " + exn.getMessage(), exn);
     }
   }
@@ -644,8 +644,26 @@ public class Connection implements AutoCloseable {
     for (KRPC.Service service : services.getServicesList()) {
       Map<String, KRPC.Type.TypeCode> codes = returnTypeCodes.computeIfAbsent(
           service.getName(), key -> new HashMap<String, KRPC.Type.TypeCode>());
-      for (KRPC.Procedure procedure : service.getProceduresList()) {
-        codes.putIfAbsent(procedure.getName(), procedure.getReturnType().getCode());
+      storeReturnTypeCodes(
+          codes, service.getProceduresList(), service.getPropertiesList());
+      for (KRPC.Class cls : service.getClassesList()) {
+        storeReturnTypeCodes(codes, cls.getMethodsList(), cls.getPropertiesList());
+        storeReturnTypeCodes(codes, cls.getStaticMethodsList(), List.of());
+      }
+    }
+  }
+
+  /** Store the return type codes of methods and of property getters, by call name. */
+  private static void storeReturnTypeCodes(
+      Map<String, KRPC.Type.TypeCode> codes,
+      List<KRPC.Procedure> methods,
+      List<KRPC.Property> properties) {
+    for (KRPC.Procedure method : methods) {
+      codes.putIfAbsent(method.getProcedure(), method.getReturnType().getCode());
+    }
+    for (KRPC.Property property : properties) {
+      if (property.hasGetter()) {
+        codes.putIfAbsent(property.getGetter().getProcedure(), property.getType().getCode());
       }
     }
   }

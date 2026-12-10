@@ -45,14 +45,19 @@ namespace KRPC.Test.Service.KRPC
             Assert.AreEqual (config.TickHoldTimeout, settings.TickHoldTimeout);
         }
 
+        // The services in the message GetServices encodes
+        static Google.Protobuf.Collections.RepeatedField<Schema.KRPC.Service> ServicesMessage ()
+        {
+            return Schema.KRPC.Services.Parser.ParseFrom (
+                global::KRPC.Service.KRPC.KRPC.GetServices ()).Services_;
+        }
+
         [Test]
         public void GetServices ()
         {
-            var services = global::KRPC.Service.KRPC.KRPC.GetServices ();
-            Assert.IsNotNull (services);
-            Assert.AreEqual (10, services.Signatures.Count);
+            Assert.AreEqual (10, ServicesMessage ().Count);
 
-            var service = services.Signatures.First (x => x.Name == "KRPC");
+            var service = global::KRPC.Service.Services.Instance.Signatures ["KRPC"];
             Assert.AreEqual (183, service.Procedures.Count);
             Assert.AreEqual (2, service.Classes.Count);
             Assert.AreEqual (2, service.Enumerations.Count);
@@ -72,13 +77,13 @@ namespace KRPC.Test.Service.KRPC
                     MessageAssert.HasNoParameters (proc);
                     MessageAssert.HasDocumentation (proc);
                 } else if (proc.Name == "GetServices") {
-                    MessageAssert.HasReturnType (proc, typeof(global::KRPC.Service.Messages.Services));
+                    MessageAssert.HasReturnType (proc, typeof(byte[]));
                     MessageAssert.HasNoParameters (proc);
                     MessageAssert.HasDocumentation (proc);
                 } else if (proc.Name == "AddStream") {
-                    MessageAssert.HasReturnType (proc, typeof(global::KRPC.Service.Messages.Stream));
+                    MessageAssert.HasReturnType (proc, typeof(ulong));
                     MessageAssert.HasParameters (proc, 1);
-                    MessageAssert.HasParameter (proc, 0, typeof (global::KRPC.Service.Messages.ProcedureCall), "call");
+                    MessageAssert.HasParameter (proc, 0, typeof (global::KRPC.Service.Call), "call");
                     MessageAssert.HasDocumentation (proc);
                 } else if (proc.Name == "SetStreamRate") {
                     MessageAssert.HasNoReturnType(proc);
@@ -215,10 +220,17 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
-        public void GetServicesExceptionMappedTypes ()
+        public void GetServicesBuildsTheDefinitionsOnce ()
         {
             var services = global::KRPC.Service.KRPC.KRPC.GetServices ();
-            var exceptions = services.Signatures.First (x => x.Name == "KRPC").Exceptions.Values;
+            Assert.AreSame (services, global::KRPC.Service.KRPC.KRPC.GetServices ());
+            Assert.AreNotSame (services, new global::KRPC.Service.Services ().EncodedDefinitions);
+        }
+
+        [Test]
+        public void GetServicesExceptionMappedTypes ()
+        {
+            var exceptions = global::KRPC.Service.Services.Instance.Signatures ["KRPC"].Exceptions.Values;
             Assert.AreEqual ("System.ArgumentException", exceptions.First (x => x.Name == "ArgumentException").MappedType);
             Assert.AreEqual ("System.Collections.Generic.KeyNotFoundException", exceptions.First (x => x.Name == "KeyNotFoundException").MappedType);
             Assert.AreEqual (string.Empty, exceptions.First (x => x.Name == "Error").MappedType);
@@ -228,26 +240,24 @@ namespace KRPC.Test.Service.KRPC
         [Test]
         public void GetServicesIds ()
         {
-            var services = global::KRPC.Service.KRPC.KRPC.GetServices ().ToProtobufMessage ().Services_;
+            var services = ServicesMessage ();
             var krpc = services.First (x => x.Name == "KRPC");
             Assert.AreEqual (1, krpc.Id);
             Assert.AreEqual (2007570979, krpc.Procedures.First (x => x.Name == "GetStatus").Id);
             Assert.AreEqual (1234, services.First (x => x.Name == "TestService3Name").Id);
             var testService = services.First (x => x.Name == "TestService");
             Assert.AreEqual (global::KRPC.Service.AttributeUtils.GetId ("TestService", 0), testService.Id);
-            Assert.AreEqual (3, testService.Procedures.First (x => x.Name == "TestClass_ObjectToString").Id);
+            var testClass = testService.Classes.First (x => x.Name == "TestClass");
+            Assert.AreEqual (3, testClass.Methods.First (x => x.Name == "ObjectToString").Id);
             var signatures = global::KRPC.Service.Services.Instance.Signatures;
-            foreach (var service in services) {
+            foreach (var service in services)
                 Assert.AreEqual (signatures [service.Name].Id, service.Id);
-                foreach (var procedure in service.Procedures)
-                    Assert.AreEqual (signatures [service.Name].Procedures [procedure.Name].Id, procedure.Id);
-            }
         }
 
         [Test]
         public void GetServicesTypeIds ()
         {
-            var services = global::KRPC.Service.KRPC.KRPC.GetServices ().ToProtobufMessage ().Services_;
+            var services = ServicesMessage ();
             var service3 = services.First (x => x.Name == "TestService3Name");
             Assert.AreEqual (20, service3.Classes.First (x => x.Name == "TestClassWithAnId3").Id);
             Assert.AreEqual (21, service3.Enumerations.First (x => x.Name == "TestEnumWithAnId3").Id);
@@ -267,15 +277,16 @@ namespace KRPC.Test.Service.KRPC
             }
         }
 
-        static IEnumerable<string> ProcedureNames (IList<ProcedureInfo> procedures, IList<PropertyInfo> properties)
+        // The id of each procedure, by the name a call gives it
+        static IEnumerable<KeyValuePair<string, uint>> ProcedureIds (IList<ProcedureInfo> procedures, IList<PropertyInfo> properties)
         {
-            return procedures.Select (x => x.Procedure).Concat (properties.SelectMany (x => {
-                var names = new List<string> ();
+            return procedures.Select (x => new KeyValuePair<string, uint> (x.Procedure, x.Id)).Concat (properties.SelectMany (x => {
+                var ids = new List<KeyValuePair<string, uint>> ();
                 if (x.Getter.HasValue)
-                    names.Add (x.Getter.Value.Procedure);
+                    ids.Add (new KeyValuePair<string, uint> (x.Getter.Value.Procedure, x.Getter.Value.Id));
                 if (x.Setter.HasValue)
-                    names.Add (x.Setter.Value.Procedure);
-                return names;
+                    ids.Add (new KeyValuePair<string, uint> (x.Setter.Value.Procedure, x.Setter.Value.Id));
+                return ids;
             }));
         }
 
@@ -290,12 +301,12 @@ namespace KRPC.Test.Service.KRPC
                 var signature = signatures [service.Name];
                 Assert.AreEqual (signature.Id, service.Id);
                 // Each procedure appears once, as a member of the service or of a class
-                var names = ProcedureNames (service.Procedures, service.Properties).Concat (
-                    service.Classes.SelectMany (x => ProcedureNames (
+                var ids = ProcedureIds (service.Procedures, service.Properties).Concat (
+                    service.Classes.SelectMany (x => ProcedureIds (
                         x.Methods.Concat (x.StaticMethods).ToList (), x.Properties))).ToList ();
-                CollectionAssert.AreEquivalent (signature.Procedures.Keys, names);
-                foreach (var name in names)
-                    Assert.IsTrue (signature.Procedures.ContainsKey (name));
+                CollectionAssert.AreEquivalent (signature.Procedures.Keys, ids.Select (x => x.Key));
+                foreach (var id in ids)
+                    Assert.AreEqual (signature.Procedures [id.Key].Id, id.Value);
                 CollectionAssert.AreEqual (
                     signature.Classes.Keys.OrderBy (x => x, StringComparer.Ordinal), service.Classes.Select (x => x.Name));
                 CollectionAssert.AreEqual (

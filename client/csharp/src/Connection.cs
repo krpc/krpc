@@ -925,13 +925,19 @@ namespace KRPC.Client
         [EditorBrowsable (EditorBrowsableState.Never)]
         public ProcedureResult Invoke (string service, string procedure, IList<ByteString> arguments, global::KRPC.Schema.KRPC.Type.Types.TypeCode returnCode)
         {
+            return Invoke (service, procedure, arguments,
+                returnCode == global::KRPC.Schema.KRPC.Type.Types.TypeCode.Event);
+        }
+
+        /// <summary>
+        /// Invoke a remote procedure. The reader registers a stream or an event the call adds
+        /// before it reads the stream's first update.
+        /// </summary>
+        internal ProcedureResult Invoke (string service, string procedure, IList<ByteString> arguments, bool addsStream)
+        {
             CheckDisposed ();
             var request = new Request ();
             request.Calls.Add (GetCall (service, procedure, arguments));
-            // The reader registers a stream or an event the call adds before it reads the
-            // stream's first update
-            var addsStream = returnCode == global::KRPC.Schema.KRPC.Type.Types.TypeCode.Stream ||
-                returnCode == global::KRPC.Schema.KRPC.Type.Types.TypeCode.Event;
             var response = session.Call (request, addsStream);
             if (response.Error != null)
                 throw GetException(response.Error);

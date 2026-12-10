@@ -1121,14 +1121,6 @@ typedef enum {
    */
   KRPC_KRPC_TYPECODE_PROCEDURECALL = 201,
   /**
-   * A stream.
-   */
-  KRPC_KRPC_TYPECODE_STREAM = 202,
-  /**
-   * The definitions of the services, for client libraries.
-   */
-  KRPC_KRPC_TYPECODE_SERVICES = 204,
-  /**
    * A tuple, with the types of its values in krpc_KRPC_Type_Types().
    */
   KRPC_KRPC_TYPECODE_TUPLE = 300,

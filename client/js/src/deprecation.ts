@@ -1,3 +1,4 @@
+import { procedures } from "./definitions.js";
 import { memberName } from "./naming.js";
 import type { Service } from "./schema/krpc_pb.js";
 
@@ -17,14 +18,11 @@ export function inheritDeprecation(service: Service): void {
     }
   };
   // A class's reason comes before its service's
-  const classes = new Map(service.classes.map((x) => [x.name, x]));
-  for (const procedure of service.procedures) {
-    const name = procedure.name;
-    if (name.includes("_") && !name.startsWith("get_") && !name.startsWith("set_")) {
-      const cls = classes.get(name.slice(0, name.indexOf("_")));
-      if (cls !== undefined) {
-        inherit(procedure, cls);
-      }
+  const members: Deprecatable[] = procedures(service.procedures, [], service.properties);
+  for (const cls of service.classes) {
+    for (const member of procedures(cls.methods, cls.staticMethods, cls.properties)) {
+      inherit(member, cls);
+      members.push(member);
     }
   }
   for (const member of [
@@ -32,7 +30,7 @@ export function inheritDeprecation(service: Service): void {
     ...service.enumerations,
     ...service.structs,
     ...service.exceptions,
-    ...service.procedures,
+    ...members,
   ]) {
     inherit(member, service);
   }

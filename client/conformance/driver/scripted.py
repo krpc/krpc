@@ -13,7 +13,8 @@ import struct
 import tempfile
 import threading
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
+from typing import NamedTuple
 
 import serverprocess
 
@@ -22,6 +23,7 @@ from driver import localsocket, raw
 from driver.framing import (
     CLIENT_IDENTIFIER,
     PROTOCOL_VERSION,
+    encode_bytes,
     encode_object,
     encode_sint32,
     encode_size,
@@ -86,6 +88,30 @@ def serve_definitions(
     return scripted
 
 
+class ProcedureCall(NamedTuple):
+    """A procedure of a service, as a call names it, with what it returns"""
+
+    procedure: str
+    id: int
+    return_type: KRPC.Type | None
+
+
+def calls(service: KRPC.Service) -> Iterator[ProcedureCall]:
+    """The procedures of a service and of its classes, from the tree of its definitions"""
+    groups = [(service.procedures, service.properties)]
+    for cls in service.classes:
+        groups += [(cls.methods, cls.properties), (cls.static_methods, [])]
+    for methods, properties in groups:
+        for method in methods:
+            returns = method.return_type if method.HasField("return_type") else None
+            yield ProcedureCall(method.procedure, method.id, returns)
+        for prop in properties:
+            if prop.HasField("getter"):
+                yield ProcedureCall(prop.getter.procedure, prop.getter.id, prop.type)
+            if prop.HasField("setter"):
+                yield ProcedureCall(prop.setter.procedure, prop.setter.id, None)
+
+
 def _is_service_call(call: KRPC.ProcedureCall, service: str, procedure: str) -> bool:
     # Note: a call by id is matched on its procedure alone, as the KRPC service id is set by hand
     return (not call.service or call.service == service) and is_call(call, procedure)
@@ -132,9 +158,9 @@ def functions_script(
         KRPC.Type.DICTIONARY: b"",
     }
     returns = {
-        x.name: by_code[x.return_type.code]
-        for x in krpc.procedures
-        if x.return_type.code in by_code
+        x.procedure: by_code[x.return_type.code]
+        for x in calls(krpc)
+        if x.return_type is not None and x.return_type.code in by_code
     }
 
     def result(request: KRPC.Request) -> KRPC.ProcedureResult:
@@ -494,7 +520,7 @@ class ScriptedServer:
                 return
             response = KRPC.Response(id=message.request.id)
             if _is_service_call(message.request.calls[0], "KRPC", "GetServices"):
-                response.results.add(value=self.services)
+                response.results.add(value=encode_bytes(self.services))
             else:
                 response.results.append(result(message.request))
             self.send(KRPC.Message(response=response))
@@ -516,7 +542,7 @@ class ScriptedServer:
 
     def _result(self, call: KRPC.ProcedureCall) -> bytes:
         if _is_service_call(call, "KRPC", "GetServices"):
-            return self.services
+            return encode_bytes(self.services)
         if _is_service_call(call, "KRPC", "AddStream"):
             stream_id = self._next_stream_id
             self._next_stream_id += 1
@@ -542,11 +568,11 @@ class ScriptedServer:
         for service in self._parsed_services[1].services:
             if call.service != service.name and call.service_id != service.id:
                 continue
-            for procedure in service.procedures:
-                named = call.procedure == procedure.name
+            for procedure in calls(service):
+                named = call.procedure == procedure.procedure
                 if named or call.procedure_id == procedure.id:
                     typ = procedure.return_type
-                    return typ.code == KRPC.Type.CLASS
+                    return typ is not None and typ.code == KRPC.Type.CLASS
         return False
 
     def answered_calls(self) -> list[KRPC.ProcedureCall]:

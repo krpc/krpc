@@ -250,8 +250,6 @@
     <Compile Include="Service\Messages\ProcedureResult.cs" />
     <Compile Include="Service\Messages\Request.cs" />
     <Compile Include="Service\Messages\Response.cs" />
-    <Compile Include="Service\Messages\Services.cs" />
-    <Compile Include="Service\Messages\Stream.cs" />
     <Compile Include="Service\Messages\StreamResult.cs" />
     <Compile Include="Service\Messages\StreamUpdate.cs" />
     <Compile Include="Service\ObjectStore.cs" />

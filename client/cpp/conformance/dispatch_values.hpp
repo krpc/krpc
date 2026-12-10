@@ -243,17 +243,6 @@ struct EventHandle {
   }
 };
 
-/** A protobuf message, which is only ever returned. */
-template <typename T>
-struct Message {
-  using type = T;
-  static Value result(const type& x) {
-    Value value;
-    value.set_message(x.SerializeAsString());
-    return value;
-  }
-};
-
 // The members of an enum by the names the server gives them, which the dispatch of the enum's
 // service specializes
 template <typename T>

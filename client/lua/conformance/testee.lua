@@ -10,13 +10,11 @@ local List = require 'pl.List'
 local Set = require 'pl.Set'
 local Map = require 'pl.Map'
 local krpc = require 'krpc.init'
-local Attributes = require 'krpc.attributes'
 local Service = require 'krpc.service'
 local Connection = require 'krpc.connection'
 local Types = require 'krpc.types'
 local encoder = require 'krpc.encoder'
 local decoder = require 'krpc.decoder'
-local protobuf = require 'krpc.protobuf'
 local TCPIPTransport = require 'krpc.tcpiptransport'
 local LocalTransport = require 'krpc.localtransport'
 
@@ -278,71 +276,85 @@ local function members(command)
   return { list = { items = items } }
 end
 
--- The function the client builds for a procedure, given the name the server gives it, then the
--- arguments to call it with and their number, as an argument can be nil. A property's getter or
--- setter takes the object or the service as its first argument.
-local function resolve(command)
-  -- An instance member is called through its instance, so only the other members need the
-  -- service object
-  local function service()
-    local result = conn[service_name(command.service)]
-    if result == nil then
-      error('The testee cannot call service ' .. command.service, 0)
-    end
-    return result
+-- The kind, class name or nil, and name of the member a procedure name gives, by the naming
+-- convention of procedures. A test can name a member the server has no procedure for, such as
+-- a member a class inherits, which the client reaches through its base class.
+local function parse_procedure(name)
+  local prefix = name:sub(1, 4)
+  if prefix == 'get_' or prefix == 'set_' then
+    return name:sub(1, 3) .. 'ter', nil, name:sub(5)
   end
-  local name = command.procedure
+  local class_name = name:match('^([^_]*)_')
+  if class_name == nil then
+    return 'method', nil, name
+  end
+  local member = name:match('([^_]*)$')
+  if name:find('_static_', 1, true) then
+    return 'static_method', class_name, member
+  elseif name:find('_get_', 1, true) then
+    return 'getter', class_name, member
+  elseif name:find('_set_', 1, true) then
+    return 'setter', class_name, member
+  end
+  return 'method', class_name, member
+end
+
+-- The service of a procedure, or its class
+local function owner(command, class_name)
+  local svc = conn[service_name(command.service)]
+  if svc == nil then
+    error('The testee cannot call service ' .. command.service, 0)
+  end
+  if class_name ~= nil then
+    return svc[class_name]
+  end
+  return svc
+end
+
+-- The function the client builds for a procedure, then the arguments to call it with and their
+-- number, as an argument can be nil. A property's getter or setter takes the object or the
+-- service as its first argument.
+local function resolve(command)
+  local kind, class_name, name = parse_procedure(command.procedure)
+  local member = member_name(name)
   local args = {}
   local count = #(command.arguments or {})
   for i, arg in ipairs(command.arguments or {}) do
     args[i] = from_value(arg)
   end
-  if Attributes.is_a_class_member(name) then
-    local member = member_name(Attributes.get_class_member_name(name))
-    if Attributes.is_a_class_static_method(name) then
-      if command.through ~= nil then
-        return from_value(command.through)[member], args, count
-      end
-      return service()[Attributes.get_class_name(name)][member], args, count
-    elseif Attributes.is_a_class_property_getter(name) then
+  if kind == 'static_method' and command.through ~= nil then
+    return from_value(command.through)[member], args, count
+  end
+  -- An instance member is called through its instance, so only the other members need the
+  -- service object
+  if class_name ~= nil and kind ~= 'static_method' then
+    if kind == 'getter' then
       return args[1]['get_' .. member], args, count
-    elseif Attributes.is_a_class_property_setter(name) then
+    elseif kind == 'setter' then
       return args[1]['set_' .. member], args, count
     end
     return args[1][member], args, count
-  elseif Attributes.is_a_property_getter(name) then
-    local svc = service()
-    return svc['get_' .. member_name(Attributes.get_property_name(name))], { svc }, 1
-  elseif Attributes.is_a_property_setter(name) then
-    local svc = service()
-    return svc['set_' .. member_name(Attributes.get_property_name(name))], { svc, args[1] }, 2
   end
-  return service()[member_name(name)], args, count
+  local obj = owner(command, class_name)
+  if kind == 'getter' then
+    return obj['get_' .. member], { obj }, 1
+  elseif kind == 'setter' then
+    return obj['set_' .. member], { obj, args[1] }, 2
+  end
+  return obj[member], args, count
 end
 
--- The procedure of a call template, reached through its class or service, given the name the
--- server gives it
+-- The procedure of a call template, reached through its class or service
 local function resolve_template(command)
-  local svc = conn[service_name(command.service)]
-  if svc == nil then
-    error('The testee cannot call service ' .. command.service, 0)
+  local kind, class_name, name = parse_procedure(command.procedure)
+  local member = member_name(name)
+  local obj = owner(command, class_name)
+  if kind == 'getter' then
+    return obj['get_' .. member]
+  elseif kind == 'setter' then
+    return obj['set_' .. member]
   end
-  local name = command.procedure
-  if Attributes.is_a_class_member(name) then
-    local member = member_name(Attributes.get_class_member_name(name))
-    local class = svc[Attributes.get_class_name(name)]
-    if Attributes.is_a_class_property_getter(name) then
-      return class['get_' .. member]
-    elseif Attributes.is_a_class_property_setter(name) then
-      return class['set_' .. member]
-    end
-    return class[member]
-  elseif Attributes.is_a_property_getter(name) then
-    return svc['get_' .. member_name(Attributes.get_property_name(name))]
-  elseif Attributes.is_a_property_setter(name) then
-    return svc['set_' .. member_name(Attributes.get_property_name(name))]
-  end
-  return svc[member_name(name)]
+  return obj[member]
 end
 
 -- Call a procedure, given the name the server gives it
@@ -448,9 +460,21 @@ end
 local function result_type(command)
   for _, service in ipairs(conn:_get_services()) do
     if service.name == command.service then
-      for _, procedure in ipairs(service.procedures) do
-        if procedure.name == command.procedure and procedure.return_type ~= nil then
-          return conn._types:as_type(procedure.return_type)
+      local groups = { { service.procedures, service.properties } }
+      for _, cls in ipairs(service.classes or {}) do
+        groups[#groups + 1] = { cls.methods, cls.properties }
+        groups[#groups + 1] = { cls.static_methods, {} }
+      end
+      for _, group in ipairs(groups) do
+        for _, method in ipairs(group[1] or {}) do
+          if method.procedure == command.procedure then
+            return method.return_type and conn._types:as_type(method.return_type)
+          end
+        end
+        for _, prop in ipairs(group[2] or {}) do
+          if prop.getter ~= nil and prop.getter.procedure == command.procedure then
+            return conn._types:as_type(prop.type)
+          end
         end
       end
     end
@@ -517,13 +541,6 @@ local function dispatch(command)
     local result = invoke(command.invoke)
     if result == nil then
       return {}
-    end
-    -- A decoded message is a table with no class
-    if type(result) == 'table' and getmetatable(result) == nil then
-      local typ = result_type(command.invoke)
-      if typ ~= nil and typ:is_a(Types.MessageType) then
-        return { message = protobuf.encode(typ.message_type, result) }
-      end
     end
     -- The types are looked up, at the cost of a call, only for a result that may need them
     if holds_negative_integer(result) then

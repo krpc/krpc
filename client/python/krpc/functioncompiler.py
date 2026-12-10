@@ -36,9 +36,13 @@ from krpc.definiteassignment import (
 from krpc.encoder import Encoder
 from krpc.error import CompilationError
 from krpc.expressionutils import (
+    GETTER,
+    METHOD,
     NUMERIC_CODES,
     NUMERIC_NAMES,
+    STATIC_METHOD,
     Metadata,
+    Signature,
     build_ptype,
     common_numeric_code,
     common_ptype,
@@ -1004,7 +1008,7 @@ class _Compiler:
                 procedure = self._metadata.procedures.get(
                     (message.service, message.procedure)
                 )
-                if procedure is not None and procedure.HasField("return_type"):
+                if procedure is not None and procedure.return_type is not None:
                     ptype = procedure.return_type
                 else:
                     return_type = cast(
@@ -1021,13 +1025,11 @@ class _Compiler:
         if base.ptype is not None and base.ptype.code == KRPC.Type.STRUCT:
             return self._compile_struct_field(node, base)
         service, class_name = self._class_of(node, base)
-        if (service, class_name, node.attr, "method") in self._metadata.members:
+        if (service, class_name, node.attr, METHOD) in self._metadata.members:
             raise self._error(
                 node, "'%s' is a remote method, which needs a call" % node.attr
             )
-        service, procedure = self._member(
-            node, service, class_name, node.attr, "getter"
-        )
+        service, procedure = self._member(node, service, class_name, node.attr, GETTER)
         return self._call_node(node, service, procedure, [base])
 
     def _check_unpacking(self, node: ast.Call) -> None:
@@ -1733,21 +1735,19 @@ class _Compiler:
             # A static class method, called on the class itself
             protobuf_type = self._class_ptype(cast(type, base.value))
             service, procedure = self._member(
-                node, protobuf_type.service, protobuf_type.name, member, "static"
+                node, protobuf_type.service, protobuf_type.name, member, STATIC_METHOD
             )
             instance_args: list[_Result | None] = []
         elif base.is_value and is_service_object(base.value):
             service, procedure = self._member(
-                node, self._service_name(base.value), None, member, "method"
+                node, self._service_name(base.value), None, member, METHOD
             )
             instance_args = []
         else:
             if base.is_value:
                 base = self._to_expression(base)
             service, class_name = self._class_of(node, base)
-            service, procedure = self._member(
-                node, service, class_name, member, "method"
-            )
+            service, procedure = self._member(node, service, class_name, member, METHOD)
             instance_args = [base]
 
         parameters = list(procedure.parameters)[len(instance_args) :]
@@ -2253,7 +2253,7 @@ class _Compiler:
 
     def _stdlib_call(self, node: ast.AST, member: str, args: list[_Result]) -> _Result:
         """Embed a call to a StdLib procedure in the expression."""
-        service, procedure = self._member(node, "StdLib", None, member, "method")
+        service, procedure = self._member(node, "StdLib", None, member, METHOD)
         arguments: list[_Result | None] = list(args)
         return self._call_node(node, service, procedure, arguments)
 
@@ -4699,7 +4699,7 @@ class _Compiler:
         self,
         node: ast.AST | None,
         service: str,
-        procedure: KRPC.Procedure,
+        procedure: Signature,
         args: list[_Result | None],
     ) -> _Result:
         # A StdLib call computes the same value from the same arguments
@@ -4725,7 +4725,7 @@ class _Compiler:
                 node, arg, procedure, parameter
             )
         expression = self._expr.call_with_arguments(call, expressions)
-        if not procedure.HasField("return_type"):
+        if procedure.return_type is None:
             self._valueless_calls.append(expression)
             return _Result(expression=expression)
         return _Result(expression=expression, ptype=procedure.return_type)
@@ -4734,7 +4734,7 @@ class _Compiler:
         self,
         node: ast.AST | None,
         result: _Result,
-        procedure: KRPC.Procedure,
+        procedure: Signature,
         parameter: KRPC.Parameter | None,
     ) -> Expression:
         if parameter is None:
@@ -4891,7 +4891,7 @@ class _Compiler:
         class_name: str | None,
         member: str,
         kind: str,
-    ) -> tuple[str, KRPC.Procedure]:
+    ) -> tuple[str, Signature]:
         entry = self._metadata.members.get((service, class_name, member, kind))
         if entry is None and class_name is not None:
             # An extension member of a base class has a procedure of the base class alone

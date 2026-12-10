@@ -822,11 +822,11 @@ namespace KRPC.Test.Service.KRPC
         [Test]
         public void ReturnTypeOfAMessage ()
         {
-            var stream = new Expression (
-                System.Linq.Expressions.Expression.Constant (new global::KRPC.Service.Messages.Stream (1)));
+            var call = new Expression (System.Linq.Expressions.Expression.Constant (
+                new global::KRPC.Service.Messages.ProcedureCall ("TestService", "ProcedureNoArgsNoReturn")));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => { var type = stream.ReturnType; });
-            StringAssert.Contains ("protocol buffer message of type Stream", exn.Message);
+                () => { var type = call.ReturnType; });
+            StringAssert.Contains ("which cannot be sent to a client", exn.Message);
         }
 
         sealed class EquatableObject : global::KRPC.Utils.Equatable<EquatableObject>

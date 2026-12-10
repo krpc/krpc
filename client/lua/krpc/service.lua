@@ -1,12 +1,10 @@
 local class = require 'pl.class'
-local seq = require 'pl.seq'
 local stringx = require 'pl.stringx'
 local bind1 = require 'pl.func'.bind1
 local List = require 'pl.List'
 local Set = require 'pl.Set'
 local compat = require 'pl.compat'
 local Types = require 'krpc.types'
-local Attributes = require 'krpc.attributes'
 
 local service = {}
 
@@ -179,6 +177,43 @@ local function _construct_func(svc, procedure_name, prefix_param_names, param_na
   return result
 end
 
+--- The members of a service and of its classes, from one walk of the service's groups. Each
+--- entry holds ``cls`` (nil for a member of the service), ``kind`` and ``definition``. The
+--- passes that build the services at connect each read this list.
+function service.members(svc)
+  local members = {}
+  local function add(cls, kind, group)
+    for _, definition in ipairs(group or {}) do
+      members[#members + 1] = { cls = cls, kind = kind, definition = definition }
+    end
+  end
+  add(nil, 'procedure', svc.procedures)
+  add(nil, 'property', svc.properties)
+  for _, cls in ipairs(svc.classes) do
+    add(cls, 'method', cls.methods)
+    add(cls, 'static_method', cls.static_methods)
+    add(cls, 'property', cls.properties)
+  end
+  return members
+end
+
+-- Whether a member is called on an object of its class
+local function _is_instance(member)
+  return member.cls ~= nil and member.kind ~= 'static_method'
+end
+
+-- The procedure of a method, or the accessors of a property
+local function _procedures(member)
+  local definition = member.definition
+  if member.kind ~= 'property' then
+    return { definition }
+  end
+  local result = {}
+  result[#result + 1] = definition.getter
+  result[#result + 1] = definition.setter
+  return result
+end
+
 --- Flatten a deprecation reason to plain text. The reason may hold the see-cref markup of
 --- documentation strings. A reference becomes a dotted name, with the prefix of the current
 --- service dropped and a member's name in snake case.
@@ -208,7 +243,7 @@ end
 
 --- Deprecate each member of a deprecated service, class, enumeration or structure. A member
 --- with no reason of its own takes the reason of its container.
-function service.inherit_deprecation(svc)
+function service.inherit_deprecation(svc, members)
   local function inherit(member, container)
     if container.deprecated then
       member.deprecated = true
@@ -218,18 +253,17 @@ function service.inherit_deprecation(svc)
     end
   end
   -- A class's reason comes before its service's
-  local classes = {}
-  for _,cls in ipairs(svc.classes) do
-    classes[cls.name] = cls
-  end
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_class_member(procedure.name) then
-      inherit(procedure, classes[Attributes.get_class_name(procedure.name)])
+  for _,member in ipairs(members) do
+    for _,procedure in ipairs(_procedures(member)) do
+      if member.cls ~= nil then
+        inherit(procedure, member.cls)
+      end
+      inherit(procedure, svc)
     end
   end
-  for _,kind in ipairs{'classes', 'enumerations', 'structs', 'exceptions', 'procedures'} do
-    for _,member in ipairs(svc[kind]) do
-      inherit(member, svc)
+  for _,group in ipairs{svc.classes, svc.enumerations, svc.structs, svc.exceptions} do
+    for _,definition in ipairs(group) do
+      inherit(definition, svc)
     end
   end
   for _,enum in ipairs(svc.enumerations) do
@@ -287,23 +321,35 @@ function RemoteService:_add_service_type(member, lua_type)
   end
 end
 
-function RemoteService:_parse_procedure(procedure)
+--- The type of a parameter, return value or property. Raises an error before anything is
+--- built from the type, so that a member naming a structure whose definition was skipped is
+--- skipped along with it.
+function RemoteService:_known_type(protobuf_type)
+  local typ = self._connection._types:as_type(protobuf_type)
+  Types.check_type_is_known(typ)
+  return typ
+end
 
-  local param_names = seq.copy(seq.map(function (x) return service.to_snake_case(x.name) end, procedure.parameters))
-  local param_types = seq.copy(seq.map(function (x) return self._connection._types:as_type(x.type) end, procedure.parameters))
+--- The names, types and whether required of the parameters a call of a method takes, and its
+--- return type. A class member takes the instance first.
+function RemoteService:_parse_procedure(method, instance)
+  local param_names = List{}
+  local param_types = List{}
+  local param_required = List{}
+  if instance ~= nil then
+    param_names:append('this')
+    param_types:append(self:_known_type(instance))
+    param_required:append(true)
+  end
+  for _, param in ipairs(method.parameters or {}) do
+    param_names:append(service.to_snake_case(param.name))
+    param_types:append(self:_known_type(param.type))
+    param_required:append(not param.has_default_value)
+  end
   local return_type = nil
-  if procedure.return_type ~= nil then
-    return_type = self._connection._types:as_type(procedure.return_type)
+  if method.return_type ~= nil then
+    return_type = self:_known_type(method.return_type)
   end
-  -- Checked before anything is built from the types, so that a procedure naming a structure
-  -- whose definition was skipped is skipped along with it
-  for _,typ in ipairs(param_types) do
-    Types.check_type_is_known(typ)
-  end
-  if return_type ~= nil then
-    Types.check_type_is_known(return_type)
-  end
-  local param_required = seq.copy(seq.map(function (x) return not x.has_default_value end, procedure.parameters))
   return param_names, param_types, param_required, return_type
 end
 
@@ -371,89 +417,72 @@ function RemoteService:_add_service_struct(struct)
 end
 
 --- Add a procedure
-function RemoteService:_add_service_procedure(procedure)
-  local param_names, param_types, param_required, return_type = self:_parse_procedure(procedure)
-  local func = _construct_func(self, procedure.name, List{}, param_names, param_types, param_required, return_type)
-  --build_request = ...
-  local name = service.member_name(procedure.name)
-  return self:_add_static_method(name, self:_deprecating(procedure, name, func))
+function RemoteService:_add_service_procedure(method)
+  local param_names, param_types, param_required, return_type = self:_parse_procedure(method)
+  local func = _construct_func(self, method.procedure, List{}, param_names, param_types, param_required, return_type)
+  local name = service.member_name(method.name)
+  return self:_add_static_method(name, self:_deprecating(method, name, func))
 end
 
-function RemoteService:_add_service_property(name, getter, setter)
-  name = service.member_name(name)
-  if getter then
-    local getter_name = getter.name
-    local _,_,_,return_type = self:_parse_procedure(getter)
-    getter = self:_deprecating(getter, name,
-      _construct_func(self, getter_name, List{'self'}, nil, nil, nil, return_type))
+function RemoteService:_add_service_property(prop)
+  local name = service.member_name(prop.name)
+  local value_type = self:_known_type(prop.type)
+  local getter, setter
+  if prop.getter ~= nil then
+    getter = self:_deprecating(prop.getter, name,
+      _construct_func(self, prop.getter.procedure, List{'self'}, nil, nil, nil, value_type))
   end
-  if setter then
-    local setter_name = setter.name
-    local param_names, param_types, param_required = self:_parse_procedure(setter)
-    setter = self:_deprecating(setter, name,
-      _construct_func(self, setter_name, List{'self'}, param_names, param_types, param_required, nil))
+  if prop.setter ~= nil then
+    setter = self:_deprecating(prop.setter, name,
+      _construct_func(self, prop.setter.procedure, List{'self'}, List{'value'}, List{value_type}, List{true}, nil))
   end
   return self:_add_property(name, getter, setter)
 end
 
 --- Add a method to a class
-function RemoteService:_add_service_class_method(class_name, method_name, procedure)
+function RemoteService:_add_service_class_method(class_name, method, instance)
   local class_cls = self._connection._types:class_type(self._name, class_name).lua_type
-  local param_names, param_types, param_required, return_type = self:_parse_procedure(procedure)
-  -- Rename this to self if it doesn't cause a name clash
-  --if 'self' not in param_names:
-  --    param_names[0] = 'self'
-  local func = _construct_func(self, procedure.name, nil, param_names, param_types, param_required, return_type)
-  --build_request = ...
-  local name = service.member_name(method_name)
-  class_cls:_add_method(name, self:_deprecating(procedure, class_name .. '.' .. name, func))
+  local param_names, param_types, param_required, return_type = self:_parse_procedure(method, instance)
+  local func = _construct_func(self, method.procedure, nil, param_names, param_types, param_required, return_type)
+  local name = service.member_name(method.name)
+  class_cls:_add_method(name, self:_deprecating(method, class_name .. '.' .. name, func))
 end
 
 --- Add a static method to a class
-function RemoteService:_add_service_class_static_method(class_name, method_name, procedure)
+function RemoteService:_add_service_class_static_method(class_name, method)
   local class_cls = self._connection._types:class_type(self._name, class_name).lua_type
-  local param_names, param_types, param_required, return_type = self:_parse_procedure(procedure)
-  local func = _construct_func(self, procedure.name, nil, param_names, param_types, param_required, return_type)
-  --local build_request = ...
-  local name = service.member_name(method_name)
-  class_cls:_add_static_method(name, self:_deprecating(procedure, class_name .. '.' .. name, func))
+  local param_names, param_types, param_required, return_type = self:_parse_procedure(method)
+  local func = _construct_func(self, method.procedure, nil, param_names, param_types, param_required, return_type)
+  local name = service.member_name(method.name)
+  class_cls:_add_static_method(name, self:_deprecating(method, class_name .. '.' .. name, func))
 end
 
 --- Add a property to a class
-function RemoteService:_add_service_class_property(class_name, property_name, getter, setter)
+function RemoteService:_add_service_class_property(class_name, prop, instance)
   local class_cls = self._connection._types:class_type(self._name, class_name).lua_type
-  local qualified_name = class_name .. '.' .. service.member_name(property_name)
-  if getter then
-    local getter_name = getter.name
-    local param_names, param_types, param_required, return_type = self:_parse_procedure(getter)
-    -- Rename this to self if it doesn't cause a name clash
-    --if 'self' not in param_names:
-    --  param_names[0] = 'self'
-    getter = self:_deprecating(getter, qualified_name,
-      _construct_func(self, getter_name, nil, param_names, param_types, param_required, return_type))
-    --local build_request = ...
+  local name = service.member_name(prop.name)
+  local qualified_name = class_name .. '.' .. name
+  local instance_type = self:_known_type(instance)
+  local value_type = self:_known_type(prop.type)
+  local getter, setter
+  if prop.getter ~= nil then
+    getter = self:_deprecating(prop.getter, qualified_name,
+      _construct_func(self, prop.getter.procedure, nil, List{'this'}, List{instance_type}, List{true}, value_type))
   end
-  if setter then
-    local param_names, param_types, param_required = self:_parse_procedure(setter)
-    setter = self:_deprecating(setter, qualified_name,
-      _construct_func(self, setter.name, nil, param_names, param_types, param_required, nil))
+  if prop.setter ~= nil then
+    setter = self:_deprecating(prop.setter, qualified_name,
+      _construct_func(self, prop.setter.procedure, nil, List{'this', 'value'}, List{instance_type, value_type},
+                      List{true, true}, nil))
   end
-  property_name = service.member_name(property_name)
-  return class_cls:_add_property(property_name, getter, setter)
+  return class_cls:_add_property(name, getter, setter)
 end
 
 --- Warn of a use of an instance member that a deprecated class inherits. The class copies the
---- member from its base, wrapped by the function this records.
-function RemoteService:_deprecate_inherited(procedure)
-  local class_name = Attributes.get_class_name(procedure.name)
+--- member from its base, wrapped by the function this records. The member is the member's name,
+--- the name is the name of its function in the class, and the procedure is its method or property
+--- accessor.
+function RemoteService:_deprecate_inherited(class_name, member, name, procedure)
   local class_cls = self._connection._types:class_type(self._name, class_name).lua_type
-  local member = service.member_name(Attributes.get_class_member_name(procedure.name))
-  local name = member
-  if Attributes.is_a_class_property_getter(procedure.name) then
-    name = 'get_' .. member
-  elseif Attributes.is_a_class_property_setter(procedure.name) then
-    name = 'set_' .. member
-  end
   local wrappers = rawget(class_cls, '_inherited_wrappers')
   if wrappers == nil then
     wrappers = {}
@@ -480,25 +509,30 @@ local function _skipping_unknown_types(what, build)
   end
 end
 
---- The classes of the services and their bases. A base that no service defines is left out. A
---- class that derives from itself raises an error.
-function service.class_hierarchy(services)
+--- The classes of the services and their bases, from the members of each service by service
+--- name. A base that no service defines is left out. A class that derives from itself raises an
+--- error.
+function service.class_hierarchy(services, service_members)
   local defined = {}
-  local procedures = {}
+  -- The names of the instance members of each class
+  local members = {}
   for _, svc in ipairs(services) do
-    procedures[svc.name] = {}
-    for _, procedure in ipairs(svc.procedures) do
-      procedures[svc.name][procedure.name] = true
-    end
     for _, cls in ipairs(svc.classes) do
       defined[svc.name .. '.' .. cls.name] = true
+      members[svc.name .. '.' .. cls.name] = {}
+    end
+    for _, member in ipairs(service_members[svc.name]) do
+      if _is_instance(member) then
+        members[svc.name .. '.' .. member.cls.name][member.definition.name] = true
+      end
     end
   end
   local bases = {}
   for _, svc in ipairs(services) do
     for _, cls in ipairs(svc.classes) do
-      if cls.base ~= nil and defined[cls.base] then
-        bases[svc.name .. '.' .. cls.name] = cls.base
+      local base = cls.base
+      if base ~= nil and defined[base.service .. '.' .. base.name] then
+        bases[svc.name .. '.' .. cls.name] = base.service .. '.' .. base.name
       end
     end
   end
@@ -513,16 +547,14 @@ function service.class_hierarchy(services)
       base = bases[base]
     end
   end
-  return { bases = bases, procedures = procedures }
+  return { bases = bases, members = members }
 end
 
---- Whether a base of a class declares an instance member, named as in the procedure names after
---- the class name, such as get_Name
+--- Whether a base of a class declares an instance member of the given name
 local function _is_inherited(hierarchy, service_name, class_name, member)
   local base = hierarchy.bases[service_name .. '.' .. class_name]
   while base ~= nil do
-    local base_service, _, base_class = stringx.partition(base, '.')
-    if hierarchy.procedures[base_service][base_class .. '_' .. member] then
+    if hierarchy.members[base][member] then
       return true
     end
     base = hierarchy.bases[base]
@@ -553,13 +585,41 @@ function service.derive_classes(types, hierarchy)
   end
 end
 
---- Create a new service type. An instance member a base class declares is left to the base class,
---- which calls it through its own procedure.
-function service.create_service(connection, svc, hierarchy)
-  local function inherited(procedure)
-    local class_name = Attributes.get_class_name(procedure.name)
-    return _is_inherited(hierarchy, svc.name, class_name, procedure.name:sub(#class_name + 2))
+--- Add a member of a class of a service. An instance member a base class declares is left to
+--- the base class, which calls it through its own procedure. A deprecated class warns of a use
+--- of a member it inherits. ``instance_type`` gives, for a class, the type of the object an
+--- instance member is called on.
+local function _add_class_member(svc_cls, svc, member, hierarchy, instance_type)
+  local cls, definition, kind = member.cls, member.definition, member.kind
+  local function add(build)
+    _skipping_unknown_types(svc.name .. '.' .. cls.name .. '.' .. definition.name, build)
   end
+  if kind == 'static_method' then
+    add(function () svc_cls:_add_service_class_static_method(cls.name, definition) end)
+  elseif not _is_inherited(hierarchy, svc.name, cls.name, definition.name) then
+    local this = instance_type(cls)
+    if kind == 'method' then
+      add(function () svc_cls:_add_service_class_method(cls.name, definition, this) end)
+    else
+      add(function () svc_cls:_add_service_class_property(cls.name, definition, this) end)
+    end
+  elseif cls.deprecated then
+    local name = service.member_name(definition.name)
+    if kind == 'method' then
+      svc_cls:_deprecate_inherited(cls.name, name, name, definition)
+      return
+    end
+    if definition.getter ~= nil then
+      svc_cls:_deprecate_inherited(cls.name, name, 'get_' .. name, definition.getter)
+    end
+    if definition.setter ~= nil then
+      svc_cls:_deprecate_inherited(cls.name, name, 'set_' .. name, definition.setter)
+    end
+  end
+end
+
+--- Create a new service type
+function service.create_service(connection, svc, members, hierarchy)
   local cls = class(RemoteService)
   cls._connection = connection
   cls._name = svc.name
@@ -595,92 +655,29 @@ function service.create_service(connection, svc, hierarchy)
     end
   end
 
-  -- Add procedures. An internal procedure is for client libraries only
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_procedure(procedure.name) and not procedure.internal then
-      _skipping_unknown_types(svc.name .. '.' .. procedure.name, function ()
-        cls:_add_service_procedure(procedure)
+  -- Add the members. An internal procedure is for client libraries only
+  local instance_types = {}
+  local function instance_type(cls2)
+    if instance_types[cls2.name] == nil then
+      instance_types[cls2.name] = {
+        code = Types.CLASS, service = svc.name, name = cls2.name, types = {}, nullable = false
+      }
+    end
+    return instance_types[cls2.name]
+  end
+  for _,member in ipairs(members) do
+    local definition = member.definition
+    if member.cls ~= nil then
+      _add_class_member(cls, svc, member, hierarchy, instance_type)
+    elseif member.kind == 'property' then
+      _skipping_unknown_types(svc.name .. '.' .. definition.name, function ()
+        cls:_add_service_property(definition)
+      end)
+    elseif not definition.internal then
+      _skipping_unknown_types(svc.name .. '.' .. definition.name, function ()
+        cls:_add_service_procedure(definition)
       end)
     end
-  end
-
-  -- Add properties
-  local properties = {}
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_property_accessor(procedure.name) then
-      local name = Attributes.get_property_name(procedure.name)
-      if not properties[name] then
-        properties[name] = {}
-      end
-      if Attributes.is_a_property_getter(procedure.name) then
-        properties[name]['get'] = procedure
-      else
-        properties[name]['set'] = procedure
-      end
-    end
-  end
-  for name, procedures in pairs(properties) do
-    _skipping_unknown_types(svc.name .. '.' .. name, function ()
-      cls:_add_service_property(name, procedures['get'], procedures['set'])
-    end)
-  end
-
-  -- A deprecated class warns of a use of a member it inherits
-  local deprecated_classes = {}
-  for _, cls2 in ipairs(svc.classes) do
-    deprecated_classes[cls2.name] = cls2.deprecated
-  end
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_class_member(procedure.name) and not Attributes.is_a_class_static_method(procedure.name)
-       and deprecated_classes[Attributes.get_class_name(procedure.name)] and inherited(procedure) then
-      cls:_deprecate_inherited(procedure)
-    end
-  end
-
-  -- Add class methods
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_class_method(procedure.name) and not inherited(procedure) then
-      local class_name = Attributes.get_class_name(procedure.name)
-      local method_name = Attributes.get_class_member_name(procedure.name)
-      _skipping_unknown_types(svc.name .. '.' .. class_name .. '.' .. method_name, function ()
-        cls:_add_service_class_method(class_name, method_name, procedure)
-      end)
-    end
-  end
-
-  -- Add static class methods
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_class_static_method(procedure.name) then
-      local class_name = Attributes.get_class_name(procedure.name)
-      local method_name = Attributes.get_class_member_name(procedure.name)
-      _skipping_unknown_types(svc.name .. '.' .. class_name .. '.' .. method_name, function ()
-        cls:_add_service_class_static_method(class_name, method_name, procedure)
-      end)
-    end
-  end
-
-  -- Add class properties
-  properties = {}
-  for _,procedure in ipairs(svc.procedures) do
-    if Attributes.is_a_class_property_accessor(procedure.name) and not inherited(procedure) then
-      local class_name = Attributes.get_class_name(procedure.name)
-      local property_name = Attributes.get_class_member_name(procedure.name)
-      local key = class_name..'.'..property_name
-      if not properties[key] then
-        properties[key] = {}
-      end
-      if Attributes.is_a_class_property_getter(procedure.name) then
-        properties[key]['get'] = procedure
-      else
-        properties[key]['set'] = procedure
-      end
-    end
-  end
-  for key, procedures in pairs(properties) do
-    local class_name, _, property_name = stringx.partition(key, '.')
-    _skipping_unknown_types(svc.name .. '.' .. key, function ()
-      cls:_add_service_class_property(class_name, property_name, procedures['get'], procedures['set'])
-    end)
   end
 
   return cls()
@@ -690,14 +687,16 @@ end
 --- registered before any service is created, as a service's procedures are built from types
 --- that any service may define.
 function service.create_services(connection, services)
+  local members = {}
   for _, svc in ipairs(services) do
-    service.inherit_deprecation(svc)
+    members[svc.name] = service.members(svc)
+    service.inherit_deprecation(svc, members[svc.name])
     service.register_definitions(connection._types, svc)
   end
-  local hierarchy = service.class_hierarchy(services)
+  local hierarchy = service.class_hierarchy(services, members)
   local created = {}
   for i, svc in ipairs(services) do
-    created[i] = service.create_service(connection, svc, hierarchy)
+    created[i] = service.create_service(connection, svc, members[svc.name], hierarchy)
   end
   service.derive_classes(connection._types, hierarchy)
   return created

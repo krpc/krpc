@@ -1,5 +1,5 @@
 import { create, toBinary } from "@bufbuild/protobuf";
-import { decode, encode, type ObjectFactory } from "./codec.js";
+import { decode, encode, NO_OBJECTS, type ObjectFactory } from "./codec.js";
 import { ConnectionError, EncodingError, StreamError } from "./errors.js";
 import {
   type Argument,
@@ -453,19 +453,13 @@ export class StreamManager implements StreamHandler {
   }
 }
 
-/** The id of the stream in a result, which is a STREAM or EVENT value. */
+/** The id of the stream in a result, which is a UINT64 or EVENT value. */
 function streamId(result: ProcedureResult): bigint {
   if (result.isNull) {
     throw new EncodingError("The server returned no stream");
   }
   return decode(UINT64, result.value, NO_OBJECTS) as bigint;
 }
-
-const NO_OBJECTS: ObjectFactory = {
-  object() {
-    throw new EncodingError("A stream id is not an object");
-  },
-};
 
 /** The state of a stream, for its event. */
 let stateOf: (stream: Stream<unknown>) => StreamState;

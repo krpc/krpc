@@ -180,12 +180,10 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
-        public void MessageTypes ()
+        public void CallType ()
         {
-            Assert.AreEqual (TypeCode.Services,
-                new Type (typeof (global::KRPC.Service.Messages.Services)).Code);
             Assert.AreEqual (TypeCode.ProcedureCall,
-                new Type (typeof (global::KRPC.Service.Messages.ProcedureCall)).Code);
+                new Type (typeof (global::KRPC.Service.Call)).Code);
         }
 
         [Test]

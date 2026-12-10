@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 
 namespace KRPC.Service
@@ -91,34 +90,6 @@ namespace KRPC.Service
         /// </summary>
         public static string Name(GameScene scene) {
             return string.Join(", ", scene.ToString().Split(new char[] { ',' }).Where(x => x != "Inherit").Select(x => x.Trim()).ToArray());
-        }
-
-        /// <summary>
-        /// The names of the scenes in the service definitions.
-        /// </summary>
-        public static IList<string> Serialize(GameScene scene) {
-            IList<string> result = new List<string>();
-            if ((scene & GameScene.SpaceCenter) != 0)
-                result.Add("SPACE_CENTER");
-            if ((scene & GameScene.Flight) != 0)
-                result.Add("FLIGHT");
-            if ((scene & GameScene.TrackingStation) != 0)
-                result.Add("TRACKING_STATION");
-            if ((scene & GameScene.EditorVAB) != 0)
-                result.Add("EDITOR_VAB");
-            if ((scene & GameScene.EditorSPH) != 0)
-                result.Add("EDITOR_SPH");
-            if ((scene & GameScene.MissionBuilder) != 0)
-                result.Add("MISSION_BUILDER");
-            if ((scene & GameScene.AstronautComplex) != 0)
-                result.Add("ASTRONAUT_COMPLEX");
-            if ((scene & GameScene.MissionControl) != 0)
-                result.Add("MISSION_CONTROL");
-            if ((scene & GameScene.ResearchAndDevelopment) != 0)
-                result.Add("RESEARCH_AND_DEVELOPMENT");
-            if ((scene & GameScene.Administration) != 0)
-                result.Add("ADMINISTRATION");
-            return result;
         }
     };
 }

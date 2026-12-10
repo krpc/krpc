@@ -80,20 +80,12 @@ namespace KRPC.Service
         /// </summary>
         Dictionary,
         /// <summary>
-        /// A stream, encoded as its identifier.
-        /// </summary>
-        Stream,
-        /// <summary>
         /// An event, encoded as the identifier of its stream.
         /// </summary>
         Event,
         /// <summary>
         /// A call to a procedure, encoded as a ProcedureCall message.
         /// </summary>
-        Call,
-        /// <summary>
-        /// A protocol buffer message the protocol itself defines.
-        /// </summary>
-        Message
+        Call
     }
 }

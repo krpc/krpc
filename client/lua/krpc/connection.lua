@@ -173,7 +173,12 @@ end
 
 --- The definitions of the services, from the internal KRPC.GetServices
 function Connection:_get_services()
-  return self:_invoke('KRPC', 'GetServices', nil, nil, self._types:services_type()).services
+  local data = self:_invoke('KRPC', 'GetServices', nil, nil, self._types:bytes_type())
+  local ok, message = pcall(decoder.decode_message, data, 'Services')
+  if not ok then
+    error(errors.ConnectionError("The server's service definitions are malformed", message), 0)
+  end
+  return message.services
 end
 
 --- Execute an RPC. A nil argument is left out, so that the parameter takes its default. At a

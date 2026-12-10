@@ -8,9 +8,7 @@ from krpc.types import (
     EnumerationType,
     EventType,
     ListType,
-    MessageType,
     SetType,
-    StreamType,
     StructType,
     TupleType,
     ValueType,
@@ -257,14 +255,10 @@ class CppLanguage(Language):
             return "void"
         if isinstance(typ, ValueType):
             return self.type_map[typ.protobuf_type.code]
-        if isinstance(typ, StreamType):
-            return self.type_map[Type.UINT64]
         if isinstance(typ, EventType):
             return "::krpc::Event"
         if isinstance(typ, CallType):
             return "::krpc::Procedure"
-        if isinstance(typ, MessageType):
-            return "krpc::schema::%s" % typ.message_type.__name__
         if isinstance(typ, ListType):
             return "std::vector<%s>" % self._parse_nullable_type(typ.value_type)
         if isinstance(typ, SetType):

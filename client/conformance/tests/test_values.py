@@ -11,7 +11,7 @@ from driver import profile, raw, section, should, values
 from driver.errors import assert_error_kind, error_types
 from driver.framing import encode_object, encode_sint32
 from driver.helpers import enum_value, ids, struct_value
-from driver.scripted import ScriptedServer, definitions, serve_definitions
+from driver.scripted import ScriptedServer, calls, definitions, serve_definitions
 from driver.testee import TesteeError
 
 import krpc.schema.KRPC_pb2 as KRPC
@@ -750,10 +750,8 @@ def _services_tree(connected, server) -> list[dict[str, Any]]:
         for struct in service.structs
     }
     (krpc,) = [x for x in definitions.services if x.name == "KRPC"]
-    (getter,) = [x for x in krpc.procedures if x.name == "get_Services"]
-    return _as_fields(
-        connected.invoke("KRPC", "get_Services"), getter.return_type, structs
-    )
+    (prop,) = [x for x in krpc.properties if x.name == "Services"]
+    return _as_fields(connected.invoke("KRPC", "get_Services"), prop.type, structs)
 
 
 def _accessor_names(properties: list[dict[str, Any]]) -> list[str]:
@@ -783,7 +781,7 @@ def test_services(connected, server):
         for cls in service["Classes"]:
             names += [x["Procedure"] for x in cls["Methods"] + cls["StaticMethods"]]
             names += _accessor_names(cls["Properties"])
-        assert sorted(names) == sorted(x.name for x in expected.procedures)
+        assert sorted(names) == sorted(x.procedure for x in calls(expected))
         for kind in ("Classes", "Enumerations", "Structs", "Exceptions"):
             assert [x["Name"] for x in service[kind]] == sorted(
                 x.name for x in getattr(expected, kind.lower())
@@ -1306,15 +1304,21 @@ def add_struct_field(service: KRPC.Service) -> None:
     default value is a TestStruct go, as the default has the generated fields."""
     struct = next(x for x in service.structs if x.name == "TestStruct")
     struct.fields.add(name="Appended", type=KRPC.Type(code=KRPC.Type.SINT32))
-    kept = [
-        x
-        for x in service.procedures
-        if not any(
-            p.has_default_value and p.type.name == "TestStruct" for p in x.parameters
-        )
-    ]
-    del service.procedures[:]
-    service.procedures.extend(kept)
+    groups = [service.procedures]
+    groups.extend(
+        group for x in service.classes for group in (x.methods, x.static_methods)
+    )
+    for group in groups:
+        kept = [
+            x
+            for x in group
+            if not any(
+                p.has_default_value and p.type.name == "TestStruct"
+                for p in x.parameters
+            )
+        ]
+        del group[:]
+        group.extend(kept)
 
 
 @profile("declarations", "definitions")

@@ -423,8 +423,8 @@ namespace KRPC.Service
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " does not have both a getter and a setter");
                 if (!TypeUtils.IsAValidType (property.PropertyType))
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " has type " + property.PropertyType + ", which is not a valid kRPC type");
-                if (TypeUtils.HoldsAStream (property.PropertyType))
-                    throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " holds a stream or an event, which a struct field cannot");
+                if (TypeUtils.HoldsAnEvent (property.PropertyType))
+                    throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " holds an event, which a struct field cannot");
                 if (TypeUtils.HoldsACall (property.PropertyType))
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " holds a call, which a struct field cannot");
                 var propertyAttribute = Reflection.GetAttribute<KRPCPropertyAttribute> (property);

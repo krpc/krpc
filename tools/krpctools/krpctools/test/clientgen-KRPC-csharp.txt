@@ -393,14 +393,6 @@ namespace KRPC.Client.Services.KRPC
         /// </summary>
         ProcedureCall = 201,
         /// <summary>
-        /// A stream.
-        /// </summary>
-        Stream = 202,
-        /// <summary>
-        /// The definitions of the services, for client libraries.
-        /// </summary>
-        Services = 204,
-        /// <summary>
         /// A tuple, with the types of its values in <see cref="global::KRPC.Client.Services.KRPC.Type.Types" />.
         /// </summary>
         Tuple = 300,

@@ -7,6 +7,8 @@ from collections.abc import Callable, Iterable
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, TypeGuard, TypeVar, cast
 
+import google.protobuf.message
+
 import krpc.schema.KRPC_pb2 as KRPC
 import krpc.stream
 from krpc import limits
@@ -41,7 +43,6 @@ from krpc.types import (
     EnumerationValueError,
     EventType,
     RemoteObject,
-    StreamType,
     TypeBase,
     Types,
     call_template,
@@ -175,12 +176,14 @@ class Connection:
     def _get_services(self) -> KRPC.Services:
         """The definitions of the services, from the internal KRPC.GetServices, with
         the type ids cleared"""
-        return clear_type_ids(
-            cast(
-                KRPC.Services,
-                self._invoke("KRPC", "GetServices", [], [], self._types.services_type),
-            )
-        )
+        data = self._invoke("KRPC", "GetServices", [], [], self._types.bytes_type)
+        try:
+            services = KRPC.Services.FromString(cast(bytes, data))
+        except google.protobuf.message.DecodeError as exn:
+            raise ConnectionError(
+                "The server's service definitions are malformed: %s" % exn
+            ) from exn
+        return clear_type_ids(services)
 
     def _load_services(self) -> None:
         services = self._get_services().services
@@ -621,8 +624,10 @@ class Connection:
         args: Iterable[object],
         param_types: Iterable[TypeBase],
         return_type: TypeBase | None,
+        adds_stream: bool = False,
     ) -> object:
-        """Execute an RPC"""
+        """Execute an RPC. adds_stream is whether the call adds a stream, which a call
+        that returns an event does too."""
 
         # Build the request. A request carries exactly one call, so the call is filled in
         # where it belongs
@@ -632,7 +637,7 @@ class Connection:
 
         # Send the request, and wait for its response. The reader registers a stream
         # or an event the call adds before it reads the stream's first update
-        adds_stream = isinstance(return_type, (StreamType, EventType))
+        adds_stream = adds_stream or isinstance(return_type, EventType)
         response = self._session.call(request, adds_stream)
 
         # Check for an error response

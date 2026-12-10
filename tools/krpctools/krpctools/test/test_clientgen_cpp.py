@@ -22,7 +22,7 @@ class TestClientGenCpp(ClientGenTestCase, unittest.TestCase):
         self.assertIn('::std::string value = ::std::string("\\xca\\xfe", 2)', content)
 
     def test_invoke_returns(self):
-        # A nullable stream or event is invoked with the same Returns kind as a non-nullable one
+        # A nullable event is invoked with the same Returns kind as a non-nullable one
         def procedure(name, pid, kind, nullable):
             return fx.procedure(name, pid, [], fx.typ(kind, nullable=nullable))
 
@@ -32,8 +32,6 @@ class TestClientGenCpp(ClientGenTestCase, unittest.TestCase):
             procedures=[
                 procedure("GetEvent", 1, "event", False),
                 procedure("GetNullableEvent", 2, "event", True),
-                procedure("GetNullableStream", 4, "stream", True),
-                procedure("GetStream", 3, "stream", False),
                 procedure("GetValue", 5, "sint32", True),
             ],
         )
@@ -41,8 +39,6 @@ class TestClientGenCpp(ClientGenTestCase, unittest.TestCase):
         for name, returns in (
             ("GetEvent", "stream"),
             ("GetNullableEvent", "stream"),
-            ("GetStream", "stream"),
-            ("GetNullableStream", "stream"),
             ("GetValue", "value"),
         ):
             self.assertIn(
@@ -51,7 +47,6 @@ class TestClientGenCpp(ClientGenTestCase, unittest.TestCase):
                 actual,
             )
         self.assertIn("::std::optional<::krpc::Event>", actual)
-        self.assertIn("::std::optional<::std::uint64_t>", actual)
 
     def test_includes_the_services_it_uses(self):
         # ServiceA uses an enumeration of ServiceB only

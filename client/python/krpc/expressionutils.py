@@ -4,12 +4,11 @@ for working with protocol buffer type messages."""
 
 from __future__ import annotations
 
-from collections.abc import Sequence
-from typing import TYPE_CHECKING
+from collections.abc import Iterable, Sequence
+from typing import TYPE_CHECKING, NamedTuple
 
 import krpc.schema.KRPC_pb2 as KRPC
-from krpc.attributes import Attributes
-from krpc.service import _member_name
+from krpc.service import METHOD, STATIC_METHOD, _member_name
 from krpc.types import RemoteObject
 
 if TYPE_CHECKING:
@@ -75,6 +74,25 @@ def build_ptype(code: int, types: list[KRPC.Type] | None = None) -> KRPC.Type:
     return typ
 
 
+# The kinds of accessor the index keys a procedure by, with METHOD and STATIC_METHOD
+GETTER = "getter"
+SETTER = "setter"
+
+
+class Signature(NamedTuple):
+    """A procedure as a call sees it: the name the call gives it, its parameters with the
+    instance of a class member first, and its return type"""
+
+    name: str
+    parameters: list[KRPC.Parameter]
+    return_type: KRPC.Type | None
+
+
+def _signature(method: KRPC.Procedure, instance: list[KRPC.Parameter]) -> Signature:
+    return_type = method.return_type if method.HasField("return_type") else None
+    return Signature(method.procedure, [*instance, *method.parameters], return_type)
+
+
 class Metadata:
     """An index of the procedures provided by the server, keyed by service,
     class and pythonic member name. Built from the service definitions
@@ -82,10 +100,9 @@ class Metadata:
 
     def __init__(self, connection: Connection):
         # (service, class name or None, Python member name, kind) -> procedure
-        # where kind is 'getter', 'setter', 'method' or 'static'
-        self.members: dict[
-            tuple[str, str | None, str, str], tuple[str, KRPC.Procedure]
-        ] = {}
+        # where kind is 'getter', 'setter', 'method' or 'static_method'. A service
+        # procedure is a method of no class
+        self.members: dict[tuple[str, str | None, str, str], tuple[str, Signature]] = {}
         # (service, structure name) -> the names the structure declares its fields
         # with, in order. A field is named to the server by the name it is declared
         # with, which can differ from the pythonic name of a value's attribute
@@ -95,7 +112,7 @@ class Metadata:
         # (service, exception name) -> the exception's mapped type, where it has one
         self.mapped_types: dict[tuple[str, str], str] = {}
         # (service, procedure name) -> procedure
-        self.procedures: dict[tuple[str, str], KRPC.Procedure] = {}
+        self.procedures: dict[tuple[str, str], Signature] = {}
         for service in connection._get_services().services:
             for exception in service.exceptions:
                 self.exceptions.append((service.name, exception.name))
@@ -107,31 +124,66 @@ class Metadata:
                 self.struct_fields[(service.name, struct.name)] = [
                     field.name for field in struct.fields
                 ]
-            for procedure in service.procedures:
-                name = procedure.name
-                self.procedures[(service.name, name)] = procedure
-                key: tuple[str, str | None, str, str] | None = None
-                if Attributes.is_a_class_member(name):
-                    class_name = Attributes.get_class_name(name)
-                    member = _member_name(Attributes.get_class_member_name(name))
-                    if Attributes.is_a_class_property_getter(name):
-                        key = (service.name, class_name, member, "getter")
-                    elif Attributes.is_a_class_property_setter(name):
-                        key = (service.name, class_name, member, "setter")
-                    elif Attributes.is_a_class_static_method(name):
-                        key = (service.name, class_name, member, "static")
-                    elif Attributes.is_a_class_method(name):
-                        key = (service.name, class_name, member, "method")
-                elif Attributes.is_a_property_getter(name):
-                    member = _member_name(Attributes.get_property_name(name))
-                    key = (service.name, None, member, "getter")
-                elif Attributes.is_a_property_setter(name):
-                    member = _member_name(Attributes.get_property_name(name))
-                    key = (service.name, None, member, "setter")
-                elif Attributes.is_a_procedure(name):
-                    key = (service.name, None, _member_name(name), "method")
-                if key is not None:
-                    self.members[key] = (service.name, procedure)
+            self._add_members(service.name, None, service.procedures, [], [])
+            self._add_properties(service.name, None, service.properties, [])
+            for cls in service.classes:
+                this = KRPC.Parameter(
+                    name="this",
+                    type=KRPC.Type(
+                        code=KRPC.Type.CLASS, service=service.name, name=cls.name
+                    ),
+                )
+                self._add_members(
+                    service.name, cls.name, cls.methods, cls.static_methods, [this]
+                )
+                self._add_properties(service.name, cls.name, cls.properties, [this])
+
+    def _add(
+        self,
+        service: str,
+        class_name: str | None,
+        name: str,
+        kind: str,
+        signature: Signature,
+    ) -> None:
+        self.procedures[(service, signature.name)] = signature
+        self.members[(service, class_name, _member_name(name), kind)] = (
+            service,
+            signature,
+        )
+
+    def _add_members(
+        self,
+        service: str,
+        class_name: str | None,
+        methods: Iterable[KRPC.Procedure],
+        static_methods: Iterable[KRPC.Procedure],
+        instance: list[KRPC.Parameter],
+    ) -> None:
+        for method in methods:
+            self._add(
+                service, class_name, method.name, METHOD, _signature(method, instance)
+            )
+        for method in static_methods:
+            self._add(
+                service, class_name, method.name, STATIC_METHOD, _signature(method, [])
+            )
+
+    def _add_properties(
+        self,
+        service: str,
+        class_name: str | None,
+        properties: Iterable[KRPC.Property],
+        instance: list[KRPC.Parameter],
+    ) -> None:
+        for prop in properties:
+            if prop.HasField("getter"):
+                signature = Signature(prop.getter.procedure, instance, prop.type)
+                self._add(service, class_name, prop.name, GETTER, signature)
+            if prop.HasField("setter"):
+                value = KRPC.Parameter(name="value", type=prop.type)
+                signature = Signature(prop.setter.procedure, [*instance, value], None)
+                self._add(service, class_name, prop.name, SETTER, signature)
 
 
 def remote_type(

@@ -210,7 +210,7 @@ Connection::Returns Connection::lookup_returns(const std::string& service,
   return returns == state->listed.end() ? Returns::value : returns->second;
 }
 
-// The procedures the server lists that return a new stream or event
+// The procedures the server lists that return a new event
 Connection::ReturnsByProcedure Connection::list_returns() {
   ReturnsByProcedure result;
   schema::Response response;
@@ -221,13 +221,28 @@ Connection::ReturnsByProcedure Connection::list_returns() {
   }
   if (response.has_error() || response.results_size() == 0 || response.results(0).has_error())
     return result;
+  std::string data;
+  try {
+    decoder::decode(data, response.results(0).value());
+  } catch (const EncodingError&) {
+    return result;
+  }
   schema::Services services;
-  if (!services.ParseFromString(response.results(0).value())) return result;
+  if (!services.ParseFromString(data)) return result;
   for (const auto& service : services.services()) {
-    for (const auto& procedure : service.procedures()) {
-      auto code = procedure.return_type().code();
-      if (code != schema::Type::STREAM && code != schema::Type::EVENT) continue;
-      result[std::make_pair(service.name(), procedure.name())] = Returns::stream;
+    auto add = [&](const std::string& procedure, const schema::Type& type) {
+      if (type.code() == schema::Type::EVENT)
+        result[std::make_pair(service.name(), procedure)] = Returns::stream;
+    };
+    auto add_members = [&](const auto& methods, const auto& properties) {
+      for (const auto& method : methods) add(method.procedure(), method.return_type());
+      for (const auto& property : properties)
+        if (property.has_getter()) add(property.getter().procedure(), property.type());
+    };
+    add_members(service.procedures(), service.properties());
+    for (const auto& cls : service.classes()) {
+      add_members(cls.methods(), cls.properties());
+      for (const auto& method : cls.static_methods()) add(method.procedure(), method.return_type());
     }
   }
   return result;

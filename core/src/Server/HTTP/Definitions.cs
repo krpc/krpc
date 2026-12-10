@@ -26,7 +26,7 @@ namespace KRPC.Server.HTTP
 
         Definitions ()
         {
-            var services = global::KRPC.Service.KRPC.KRPC.GetServices ().ToProtobufMessage ();
+            var services = MessageExtensions.ServicesMessage (Service.Services.Instance.Signatures.Values);
             Routes = new Routes (services);
             Codec = new Codec (services);
             OpenApi = HTTP.OpenApi.Document (services, Routes.All, Core.Instance.Version);
@@ -47,7 +47,7 @@ namespace KRPC.Server.HTTP
         /// </summary>
         public static string ServicesJson (string service)
         {
-            var message = global::KRPC.Service.KRPC.KRPC.GetServices ().ToProtobufMessage ();
+            var message = MessageExtensions.ServicesMessage (Service.Services.Instance.Signatures.Values);
             var spec = TypeSpec.Create (typeof (IList<ServiceInfo>));
             var value = new List<ServiceInfo> { new ServiceInfo (Service.Services.Instance.Signatures [service]) };
             return Json.Write (new Codec (message).Decode (Encoder.Encode (value, spec), spec.ToProtobufMessage ()));

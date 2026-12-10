@@ -10,12 +10,12 @@ from enum import Enum, Flag
 from typing import (
     TYPE_CHECKING,
     Any,
+    NamedTuple,
     cast,
 )
 from xml.etree import ElementTree
 
 import krpc.schema.KRPC_pb2 as KRPC
-from krpc.attributes import Attributes
 from krpc.declarations import Lookup, registered, type_name
 from krpc.definitions import (
     CLASS,
@@ -167,7 +167,50 @@ def _parse_deprecation_reason(reason: str, service_name: str) -> str:
     return _parse_documentation_content(node, parse_cref)
 
 
-def inherit_deprecation(service: KRPC.Service) -> None:
+# The kinds of member of a service or class
+PROCEDURE = "procedure"
+METHOD = "method"
+STATIC_METHOD = "static_method"
+PROPERTY = "property"
+
+
+class Member(NamedTuple):
+    """A procedure or property of a service, or a method, static method or property of one of
+    its classes"""
+
+    cls: KRPC.Class | None
+    kind: str
+    definition: Any
+
+    @property
+    def instance_class(self) -> KRPC.Class | None:
+        """The class of a member called on an object of the class, or None"""
+        return None if self.kind == STATIC_METHOD else self.cls
+
+    def procedures(self) -> list[KRPC.Procedure | KRPC.Accessor]:
+        """The procedure of a method, or the accessors of a property, getter first"""
+        if self.kind != PROPERTY:
+            return [self.definition]
+        return [
+            getattr(self.definition, x)
+            for x in ("getter", "setter")
+            if self.definition.HasField(x)
+        ]
+
+
+def service_members(service: KRPC.Service) -> list[Member]:
+    """The members of a service and of its classes, from one walk of the service's groups. The
+    passes that build the services at connect each read this list."""
+    members = [Member(None, PROCEDURE, x) for x in service.procedures]
+    members.extend(Member(None, PROPERTY, x) for x in service.properties)
+    for cls in service.classes:
+        members.extend(Member(cls, METHOD, x) for x in cls.methods)
+        members.extend(Member(cls, STATIC_METHOD, x) for x in cls.static_methods)
+        members.extend(Member(cls, PROPERTY, x) for x in cls.properties)
+    return members
+
+
+def inherit_deprecation(service: KRPC.Service, members: list[Member]) -> None:
     """Deprecate each member of a deprecated service, class, enumeration or structure. A member
     with no reason of its own takes the reason of its container."""
 
@@ -179,19 +222,19 @@ def inherit_deprecation(service: KRPC.Service) -> None:
             )
 
     # A class's reason comes before its service's
-    classes = {cls.name: cls for cls in service.classes}
-    for procedure in service.procedures:
-        if Attributes.is_a_class_member(procedure.name):
-            inherit(procedure, classes[Attributes.get_class_name(procedure.name)])
-    for members in (
+    for member in members:
+        for procedure in member.procedures():
+            if member.cls is not None:
+                inherit(procedure, member.cls)
+            inherit(procedure, service)
+    for group in (
         service.classes,
         service.enumerations,
         service.structs,
         service.exceptions,
-        service.procedures,
     ):
-        for member in members:
-            inherit(member, service)
+        for definition in group:
+            inherit(definition, service)
     for enumeration in service.enumerations:
         for value in enumeration.values:
             inherit(value, enumeration)
@@ -344,11 +387,13 @@ def deprecation_warning(member: Any, service_name: str, qualified_name: str) -> 
     return deprecation_message(qualified_name, reason)
 
 
-def _is_instance_member(name: str) -> bool:
-    """Whether a procedure is a method or a property accessor of a class"""
-    return Attributes.is_a_class_method(
-        name
-    ) or Attributes.is_a_class_property_accessor(name)
+def _instance_members(members: list[Member], cls: KRPC.Class) -> list[tuple[str, str]]:
+    """The name of each method and property of a class, with its deprecation reason"""
+    return [
+        (x.definition.name, x.procedures()[0].deprecated_reason)
+        for x in members
+        if (owner := x.instance_class) is not None and owner.name == cls.name
+    ]
 
 
 class ClassHierarchy:
@@ -356,8 +401,9 @@ class ClassHierarchy:
     declares. A base that names a class no service defines is left out, so that the class
     keeps every member and derives from no other class."""
 
-    def __init__(self, services: Iterable[KRPC.Service]) -> None:
-        services = list(services)
+    def __init__(
+        self, services: list[KRPC.Service], members: dict[str, list[Member]]
+    ) -> None:
         classes = {
             (service.name, cls.name) for service in services for cls in service.classes
         }
@@ -365,14 +411,14 @@ class ClassHierarchy:
         self._members: defaultdict[tuple[str, str], set[str]] = defaultdict(set)
         for service in services:
             for cls in service.classes:
-                base_service, _, base_name = cls.base.partition(".")
-                if (base_service, base_name) in classes:
-                    self._bases[(service.name, cls.name)] = (base_service, base_name)
-            for procedure in service.procedures:
-                if _is_instance_member(procedure.name):
-                    key = (service.name, Attributes.get_class_name(procedure.name))
-                    self._members[key].add(
-                        Attributes.get_class_member_name(procedure.name)
+                base = (cls.base.service, cls.base.name)
+                if cls.HasField("base") and base in classes:
+                    self._bases[(service.name, cls.name)] = base
+            for member in members[service.name]:
+                owner = member.instance_class
+                if owner is not None:
+                    self._members[(service.name, owner.name)].add(
+                        member.definition.name
                     )
 
     def base(self, service: str, name: str) -> tuple[str, str] | None:
@@ -605,55 +651,60 @@ def _wrap_inherited_deprecated(
     return wrapper
 
 
-def deprecate_inherited_members(types: Types, services: Iterable[KRPC.Service]) -> None:
+def deprecate_inherited_members(
+    types: Types, services: list[KRPC.Service], members: dict[str, list[Member]]
+) -> None:
     """Make each instance member that a deprecated class inherits warn when used through that
     class. Runs once every service has its members, as a base class can be in another
     service."""
     for service in services:
-        deprecated = {x.name for x in service.classes if x.deprecated}
-        for procedure in service.procedures:
-            if not _is_instance_member(procedure.name):
-                continue
-            class_name = Attributes.get_class_name(procedure.name)
-            if class_name not in deprecated:
-                continue
-            python_type = types.class_type(service.name, class_name).python_type
-            name = _member_name(Attributes.get_class_member_name(procedure.name))
-            # The getter and setter of a property are wrapped together
-            if name in python_type.__dict__:
-                continue
-            owner = next(
-                (x for x in python_type.__mro__[1:] if name in x.__dict__), None
+        for cls in service.classes:
+            if cls.deprecated:
+                _deprecate_inherited_members(
+                    types, service.name, cls, members[service.name]
+                )
+
+
+def _deprecate_inherited_members(
+    types: Types, service_name: str, cls: KRPC.Class, members: list[Member]
+) -> None:
+    """Make each instance member that a deprecated class inherits warn when used through it"""
+    class_name = cls.name
+    python_type = types.class_type(service_name, class_name).python_type
+    for member_name, reason in _instance_members(members, cls):
+        name = _member_name(member_name)
+        if name in python_type.__dict__:
+            continue
+        owner = next((x for x in python_type.__mro__[1:] if name in x.__dict__), None)
+        if owner is None:
+            continue
+        inherited = owner.__dict__[name]
+        original = _undecorated(inherited)
+        wrap = functools.partial(
+            _wrap_inherited_deprecated,
+            qualified_name="%s.%s.%s"
+            % (service_name, type_name(service_name, class_name), name),
+            reason=reason,
+            service_name=service_name,
+        )
+        if isinstance(original, property):
+            wrapped = property(
+                original.fget and wrap(original.fget, original.fget),
+                original.fset and wrap(original.fset, original.fset),
+                doc=original.__doc__,
             )
-            if owner is None:
-                continue
-            inherited = owner.__dict__[name]
-            original = _undecorated(inherited)
-            wrap = functools.partial(
-                _wrap_inherited_deprecated,
-                qualified_name="%s.%s.%s"
-                % (service.name, type_name(service.name, class_name), name),
-                reason=procedure.deprecated_reason,
-                service_name=service.name,
+            member: _InheritedDeprecated = _InheritedDeprecatedProperty(
+                python_type, inherited, wrapped, original
             )
-            if isinstance(original, property):
-                wrapped = property(
-                    original.fget and wrap(original.fget, original.fget),
-                    original.fset and wrap(original.fset, original.fset),
-                    doc=original.__doc__,
-                )
-                member: _InheritedDeprecated = _InheritedDeprecatedProperty(
-                    python_type, inherited, wrapped, original
-                )
-            else:
-                named = (
-                    inherited._wrapped
-                    if isinstance(inherited, _InheritedDeprecated)
-                    else inherited
-                )
-                wrapped = wrap(original, named)
-                member = _InheritedDeprecated(python_type, inherited, wrapped, original)
-            setattr(python_type, name, member)
+        else:
+            named = (
+                inherited._wrapped
+                if isinstance(inherited, _InheritedDeprecated)
+                else inherited
+            )
+            wrapped = wrap(original, named)
+            member = _InheritedDeprecated(python_type, inherited, wrapped, original)
+        setattr(python_type, name, member)
 
 
 def load_services(
@@ -664,23 +715,25 @@ def load_services(
     The types of every service are registered before any service is created: a service's
     procedures are built from types that any service may define, and a default value cannot be
     decoded before the definition of the enumeration it belongs to has been registered."""
-    hierarchy = ClassHierarchy(services)
+    members = {service.name: service_members(service) for service in services}
+    hierarchy = ClassHierarchy(services, members)
     definitions = []
     for service in services:
-        inherit_deprecation(service)
+        inherit_deprecation(service, members[service.name])
         definitions.extend(service_definitions(service, hierarchy, lookup))
     register_all(connection._types, definitions)
     created = [
-        (service, create_service(connection, service, hierarchy))
+        (service, create_service(connection, service, members[service.name], hierarchy))
         for service in services
     ]
-    deprecate_inherited_members(connection._types, services)
+    deprecate_inherited_members(connection._types, services, members)
     return created
 
 
 def create_service(
     connection: Connection,
     service: KRPC.Service,
+    members: list[Member],
     hierarchy: ClassHierarchy,
 ) -> object:
     """Create a new service type"""
@@ -719,109 +772,57 @@ def create_service(
         if connection._types.struct_type(service.name, struct.name).has_fields:
             cls._add_service_struct(struct)
 
-    # Add procedures. An internal procedure is for the client library only, which calls it
-    # directly
-    for procedure in service.procedures:
-        if Attributes.is_a_procedure(procedure.name) and not procedure.internal:
-            _skipping_unknown_types(
-                "%s.%s" % (service.name, procedure.name),
-                cls._add_service_procedure,
-                procedure,
-            )
-
-    # Add properties
-    properties: defaultdict[str, list[KRPC.Procedure | None]] = defaultdict(
-        lambda: [None, None]
-    )
-    for procedure in service.procedures:
-        if Attributes.is_a_property_accessor(procedure.name):
-            name = Attributes.get_property_name(procedure.name)
-            if Attributes.is_a_property_getter(procedure.name):
-                properties[name][0] = procedure
-            else:
-                properties[name][1] = procedure
-    for name, procedures in properties.items():
-        _skipping_unknown_types(
-            "%s.%s" % (service.name, name),
-            cls._add_service_property,
-            name,
-            procedures[0],
-            procedures[1],
-        )
-
-    _add_class_members(cls, service, hierarchy)
+    _add_members(cls, service, members, hierarchy)
 
     return cls()  # pyright: ignore[reportCallIssue]
 
 
-def _add_class_members(
+def _add_members(
     cls: RemoteService,
     service: KRPC.Service,
+    members: list[Member],
     hierarchy: ClassHierarchy,
 ) -> None:
-    """Attach the members that a service declares for its classes to the class types. An
-    instance member that a base class declares is left to the base class, so that a call goes
-    through the base class's procedure."""
-
-    def attach(
-        class_name: str,
-        member_name: str,
-        add: Callable[..., None],
-        *args: object,
-        instance: bool = True,
-    ) -> None:
-        if instance and hierarchy.is_inherited(service.name, class_name, member_name):
-            return
+    """Attach the members of a service to the service type, and those of its classes to the
+    class types. An internal procedure is for the client library only, which calls it
+    directly. An instance member that a base class declares is left to the base class, so that
+    a call goes through the base class's procedure."""
+    add_class_member = {
+        METHOD: cls._add_service_class_method,
+        STATIC_METHOD: cls._add_service_class_static_method,
+        PROPERTY: cls._add_service_class_property,
+    }
+    # The type of the instance an instance member is called on, by class name
+    instance_types: dict[str, KRPC.Type] = {}
+    for member in members:
+        definition = member.definition
+        if member.cls is None:
+            if member.kind == PROCEDURE and definition.internal:
+                continue
+            add = (
+                cls._add_service_procedure
+                if member.kind == PROCEDURE
+                else cls._add_service_property
+            )
+            _skipping_unknown_types(
+                "%s.%s" % (service.name, definition.name), add, definition
+            )
+            continue
+        class_name = member.cls.name
+        args: list[object] = [definition]
+        if member.instance_class is not None:
+            if hierarchy.is_inherited(service.name, class_name, definition.name):
+                continue
+            if class_name not in instance_types:
+                instance_types[class_name] = KRPC.Type(
+                    code=KRPC.Type.CLASS, service=service.name, name=class_name
+                )
+            args.append(instance_types[class_name])
         _skipping_unknown_types(
-            "%s.%s.%s" % (service.name, class_name, member_name),
-            add,
+            "%s.%s.%s" % (service.name, class_name, definition.name),
+            add_class_member[member.kind],
             class_name,
-            member_name,
             *args,
-        )
-
-    # Add class methods
-    for procedure in service.procedures:
-        if Attributes.is_a_class_method(procedure.name):
-            attach(
-                Attributes.get_class_name(procedure.name),
-                Attributes.get_class_member_name(procedure.name),
-                cls._add_service_class_method,
-                procedure,
-            )
-
-    # Add static class methods
-    for procedure in service.procedures:
-        if Attributes.is_a_class_static_method(procedure.name):
-            attach(
-                Attributes.get_class_name(procedure.name),
-                Attributes.get_class_member_name(procedure.name),
-                cls._add_service_class_static_method,
-                procedure,
-                instance=False,
-            )
-
-    # Add class properties
-    class_properties: defaultdict[tuple[str, str], list[KRPC.Procedure | None]] = (
-        defaultdict(lambda: [None, None])
-    )
-    for procedure in service.procedures:
-        if Attributes.is_a_class_property_accessor(procedure.name):
-            key = (
-                Attributes.get_class_name(procedure.name),
-                Attributes.get_class_member_name(procedure.name),
-            )
-            if Attributes.is_a_class_property_getter(procedure.name):
-                class_properties[key][0] = procedure
-            else:
-                class_properties[key][1] = procedure
-    for (class_name, property_name), procedures in class_properties.items():
-        attach(
-            class_name,
-            property_name,
-            cls._add_service_class_property,
-            procedures[0],
-            procedures[1],
         )
 
 
@@ -875,8 +876,17 @@ class RemoteService(DynamicType):
         cls._add_service_type(exception, exception_type)
 
     @classmethod
+    def _known_type(cls, protobuf_type: KRPC.Type) -> TypeBase:
+        """The type of a parameter, return value or property. Raises an UnknownTypeError
+        before anything is built from the type, so that a member naming a structure whose
+        definition was skipped is skipped along with it"""
+        typ = cls._connection._types.as_type(protobuf_type)
+        check_type_is_known(typ)
+        return typ
+
+    @classmethod
     def _parse_procedure(
-        cls, procedure: KRPC.Procedure
+        cls, method: KRPC.Procedure, instance: KRPC.Type | None = None
     ) -> tuple[
         list[str],
         list[TypeBase],
@@ -884,26 +894,21 @@ class RemoteService(DynamicType):
         list[object | None],
         TypeBase | None,
     ]:
-        param_names = [snake_case(param.name) for param in procedure.parameters]
-        param_types = [
-            cls._connection._types.as_type(param.type) for param in procedure.parameters
-        ]
+        """The names, types, whether required and default values of the parameters a call of
+        a method takes, and its return type. A class member takes the instance first, as
+        self."""
+        param_names = [snake_case(param.name) for param in method.parameters]
+        param_types = [cls._known_type(param.type) for param in method.parameters]
         return_type: TypeBase | None = None
-        if not Types.is_none_type(procedure.return_type):
-            return_type = cls._connection._types.as_type(procedure.return_type)
-        # Checked before anything is built from the types, so that a procedure naming a
-        # structure whose definition was skipped is skipped along with it
-        for typ in param_types:
-            check_type_is_known(typ)
-        if return_type is not None:
-            check_type_is_known(return_type)
-        param_required = [not param.has_default_value for param in procedure.parameters]
+        if not Types.is_none_type(method.return_type):
+            return_type = cls._known_type(method.return_type)
+        param_required = [not param.has_default_value for param in method.parameters]
         param_default: list[object | None] = []
-        for param, typ in zip(procedure.parameters, param_types):
+        for param, typ in zip(method.parameters, param_types):
             if param.has_default_value and not param.default_value_is_null:
                 location = "%s.%s parameter %s" % (
                     cls._name,
-                    procedure.name,
+                    method.procedure,
                     snake_case(param.name),
                 )
                 param_default.append(
@@ -913,18 +918,23 @@ class RemoteService(DynamicType):
                 )
             else:
                 param_default.append(None)
+        if instance is not None:
+            param_names.insert(0, "self")
+            param_types.insert(0, cls._known_type(instance))
+            param_required.insert(0, True)
+            param_default.insert(0, None)
         return param_names, param_types, param_required, param_default, return_type
 
     @classmethod
-    def _add_service_procedure(cls, procedure: KRPC.Procedure) -> None:
+    def _add_service_procedure(cls, method: KRPC.Procedure) -> None:
         """Add a procedure"""
         param_names, param_types, param_required, param_default, return_type = (
-            cls._parse_procedure(procedure)
+            cls._parse_procedure(method)
         )
         func = _construct_func(
             cls._connection._invoke,
             cls._name,
-            procedure.name,
+            method.procedure,
             ["cls"],
             param_names,
             param_types,
@@ -935,7 +945,7 @@ class RemoteService(DynamicType):
         build_call = _construct_func(
             cls._connection._build_call,
             cls._name,
-            procedure.name,
+            method.procedure,
             ["cls"],
             param_names,
             param_types,
@@ -943,51 +953,47 @@ class RemoteService(DynamicType):
             param_default,
             return_type,
         )
-        name = _member_name(procedure.name)
-        doc = _parse_documentation(procedure.documentation)
-        if procedure.deprecated:
+        name = _member_name(method.name)
+        doc = _parse_documentation(method.documentation)
+        if method.deprecated:
             func = _wrap_deprecated(
-                func, cls._name + "." + name, procedure.deprecated_reason, cls._name
+                func, cls._name + "." + name, method.deprecated_reason, cls._name
             )
-            doc = _deprecated_doc(doc, procedure.deprecated_reason, cls._name)
+            doc = _deprecated_doc(doc, method.deprecated_reason, cls._name)
         cls._add_class_method(name, func, doc=doc)
         cls._add_class_method("_build_call__" + name, build_call)
         cls._add_class_method("_return_type__" + name, lambda cls: return_type)
 
     @classmethod
-    def _add_service_property(
-        cls,
-        name: str,
-        getter: KRPC.Procedure | None = None,
-        setter: KRPC.Procedure | None = None,
-    ) -> None:
+    def _property_doc(cls, prop: KRPC.Property) -> str:
+        """The documentation of a property, with a notice when an accessor is deprecated"""
+        doc = _parse_documentation(prop.documentation)
+        for field in ("getter", "setter"):
+            accessor = getattr(prop, field)
+            if prop.HasField(field) and accessor.deprecated:
+                return _deprecated_doc(doc, accessor.deprecated_reason, cls._name)
+        return doc
+
+    @classmethod
+    def _add_service_property(cls, prop: KRPC.Property) -> None:
         """Add a property"""
-        member_name = _member_name(name)
+        member_name = _member_name(prop.name)
         qualified_name = cls._name + "." + member_name
-        doc = None
-        if getter:
-            doc = _parse_documentation(getter.documentation)
-        elif setter:
-            doc = _parse_documentation(setter.documentation)
-        if getter and getter.deprecated:
-            doc = _deprecated_doc(doc or "", getter.deprecated_reason, cls._name)
-        elif setter and setter.deprecated:
-            doc = _deprecated_doc(doc or "", setter.deprecated_reason, cls._name)
+        value_type = cls._known_type(prop.type)
         getter_fn = None
         setter_fn = None
-        if getter:
-            getter_name = getter.name
-            _, _, _, _, return_type = cls._parse_procedure(getter)
+        if prop.HasField("getter"):
+            getter = prop.getter
             getter_fn = _construct_func(
                 cls._connection._invoke,
                 cls._name,
-                getter_name,
+                getter.procedure,
                 ["self"],
                 [],
                 [],
                 [],
                 [],
-                return_type,
+                value_type,
             )
             if getter.deprecated:
                 getter_fn = _wrap_deprecated(
@@ -996,28 +1002,25 @@ class RemoteService(DynamicType):
             build_call = _construct_func(
                 cls._connection._build_call,
                 cls._name,
-                getter_name,
+                getter.procedure,
                 ["self"],
                 [],
                 [],
                 [],
                 [],
-                return_type,
+                value_type,
             )
-            getter_return_type = return_type
             cls._add_method("_build_call__" + member_name, build_call)
-            cls._add_method(
-                "_return_type__" + member_name, lambda self: getter_return_type
-            )
-        if setter:
-            param_names, param_types, _, _, _ = cls._parse_procedure(setter)
+            cls._add_method("_return_type__" + member_name, lambda self: value_type)
+        if prop.HasField("setter"):
+            setter = prop.setter
             setter_fn = _construct_func(
                 cls._connection._invoke,
                 cls._name,
-                setter.name,
+                setter.procedure,
                 ["self"],
-                param_names,
-                param_types,
+                ["value"],
+                [value_type],
                 [True],
                 [None],
                 None,
@@ -1029,20 +1032,22 @@ class RemoteService(DynamicType):
             build_set_call = _construct_func(
                 cls._connection._build_call,
                 cls._name,
-                setter.name,
+                setter.procedure,
                 ["self"],
-                param_names,
-                param_types,
+                ["value"],
+                [value_type],
                 [True],
                 [None],
                 None,
             )
             cls._add_method("_build_call_set__" + member_name, build_set_call)
-        cls._add_property(member_name, getter_fn, setter_fn, doc=doc)
+        cls._add_property(
+            member_name, getter_fn, setter_fn, doc=cls._property_doc(prop)
+        )
 
     @classmethod
     def _add_service_class_method(
-        cls, class_name: str, method_name: str, procedure: KRPC.Procedure
+        cls, class_name: str, method: KRPC.Procedure, instance: KRPC.Type
     ) -> None:
         """Add a method to a class"""
         class_cls = cast(
@@ -1050,15 +1055,12 @@ class RemoteService(DynamicType):
             cls._connection._types.class_type(cls._name, class_name).python_type,
         )
         param_names, param_types, param_required, param_default, return_type = (
-            cls._parse_procedure(procedure)
+            cls._parse_procedure(method, instance)
         )
-        # The instance is self, as a parameter of the procedure named self takes a trailing
-        # underscore
-        param_names[0] = "self"
         func = _construct_func(
             cls._connection._invoke,
             cls._name,
-            procedure.name,
+            method.procedure,
             [],
             param_names,
             param_types,
@@ -1070,7 +1072,7 @@ class RemoteService(DynamicType):
         build_call = _construct_func(
             cls._connection._build_call,
             cls._name,
-            procedure.name,
+            method.procedure,
             [],
             param_names,
             param_types,
@@ -1079,23 +1081,23 @@ class RemoteService(DynamicType):
             return_type,
             instance=True,
         )
-        name = _member_name(method_name)
-        doc = _parse_documentation(procedure.documentation)
-        if procedure.deprecated:
+        name = _member_name(method.name)
+        doc = _parse_documentation(method.documentation)
+        if method.deprecated:
             func = _wrap_deprecated(
                 func,
                 cls._name + "." + type_name(cls._name, class_name) + "." + name,
-                procedure.deprecated_reason,
+                method.deprecated_reason,
                 cls._name,
             )
-            doc = _deprecated_doc(doc, procedure.deprecated_reason, cls._name)
+            doc = _deprecated_doc(doc, method.deprecated_reason, cls._name)
         class_cls._add_method(name, func, doc=doc)
         class_cls._add_method("_build_call__" + name, build_call)
         class_cls._add_method("_return_type__" + name, lambda self: return_type)
 
     @classmethod
     def _add_service_class_static_method(
-        cls, class_name: str, method_name: str, procedure: KRPC.Procedure
+        cls, class_name: str, method: KRPC.Procedure
     ) -> None:
         """Add a static method to a class"""
         class_cls = cast(
@@ -1103,12 +1105,12 @@ class RemoteService(DynamicType):
             cls._connection._types.class_type(cls._name, class_name).python_type,
         )
         param_names, param_types, param_required, param_default, return_type = (
-            cls._parse_procedure(procedure)
+            cls._parse_procedure(method)
         )
         func = _construct_func(
             cls._connection._invoke,
             cls._name,
-            procedure.name,
+            method.procedure,
             ["cls"],
             param_names,
             param_types,
@@ -1119,7 +1121,7 @@ class RemoteService(DynamicType):
         build_call = _construct_func(
             cls._connection._build_call,
             cls._name,
-            procedure.name,
+            method.procedure,
             ["cls"],
             param_names,
             param_types,
@@ -1127,62 +1129,49 @@ class RemoteService(DynamicType):
             param_default,
             return_type,
         )
-        name = _member_name(method_name)
-        doc = _parse_documentation(procedure.documentation)
-        if procedure.deprecated:
+        name = _member_name(method.name)
+        doc = _parse_documentation(method.documentation)
+        if method.deprecated:
             func = _wrap_deprecated(
                 func,
                 cls._name + "." + type_name(cls._name, class_name) + "." + name,
-                procedure.deprecated_reason,
+                method.deprecated_reason,
                 cls._name,
             )
-            doc = _deprecated_doc(doc, procedure.deprecated_reason, cls._name)
+            doc = _deprecated_doc(doc, method.deprecated_reason, cls._name)
         class_cls._add_class_method(name, func, doc=doc)
         class_cls._add_class_method("_build_call__" + name, build_call)
         class_cls._add_class_method("_return_type__" + name, lambda cls: return_type)
 
     @classmethod
     def _add_service_class_property(
-        cls,
-        class_name: str,
-        property_name: str,
-        getter: KRPC.Procedure | None = None,
-        setter: KRPC.Procedure | None = None,
+        cls, class_name: str, prop: KRPC.Property, instance: KRPC.Type
     ) -> None:
         """Add a property to a class"""
         class_cls = cast(
             DynamicRemoteObject,
             cls._connection._types.class_type(cls._name, class_name).python_type,
         )
-        member_name = _member_name(property_name)
+        member_name = _member_name(prop.name)
         qualified_name = (
             cls._name + "." + type_name(cls._name, class_name) + "." + member_name
         )
-        doc = None
-        if getter:
-            doc = _parse_documentation(getter.documentation)
-        elif setter:
-            doc = _parse_documentation(setter.documentation)
-        if getter and getter.deprecated:
-            doc = _deprecated_doc(doc or "", getter.deprecated_reason, cls._name)
-        elif setter and setter.deprecated:
-            doc = _deprecated_doc(doc or "", setter.deprecated_reason, cls._name)
+        instance_type = cls._known_type(instance)
+        value_type = cls._known_type(prop.type)
         getter_fn: Callable | None = None
         setter_fn: Callable | None = None
-        if getter:
-            getter_name = getter.name
-            param_names, param_types, _, _, return_type = cls._parse_procedure(getter)
-            param_names[0] = "self"
+        if prop.HasField("getter"):
+            getter = prop.getter
             getter_fn = _construct_func(
                 cls._connection._invoke,
                 cls._name,
-                getter_name,
+                getter.procedure,
                 [],
-                param_names,
-                param_types,
+                ["self"],
+                [instance_type],
                 [True],
                 [None],
-                return_type,
+                value_type,
                 instance=True,
             )
             if getter.deprecated:
@@ -1192,30 +1181,28 @@ class RemoteService(DynamicType):
             build_call = _construct_func(
                 cls._connection._build_call,
                 cls._name,
-                getter_name,
+                getter.procedure,
                 [],
-                param_names,
-                param_types,
+                ["self"],
+                [instance_type],
                 [True],
                 [None],
-                return_type,
+                value_type,
                 instance=True,
             )
-            getter_return_type = return_type
             class_cls._add_method("_build_call__" + member_name, build_call)
             class_cls._add_method(
-                "_return_type__" + member_name, lambda self: getter_return_type
+                "_return_type__" + member_name, lambda self: value_type
             )
-        if setter:
-            param_names, param_types, _, _, return_type = cls._parse_procedure(setter)
-            param_names[0] = "self"
+        if prop.HasField("setter"):
+            setter = prop.setter
             setter_fn = _construct_func(
                 cls._connection._invoke,
                 cls._name,
-                setter.name,
+                setter.procedure,
                 [],
-                param_names,
-                param_types,
+                ["self", "value"],
+                [instance_type, value_type],
                 [True, True],
                 [None, None],
                 None,
@@ -1228,14 +1215,16 @@ class RemoteService(DynamicType):
             build_set_call = _construct_func(
                 cls._connection._build_call,
                 cls._name,
-                setter.name,
+                setter.procedure,
                 [],
-                param_names,
-                param_types,
+                ["self", "value"],
+                [instance_type, value_type],
                 [True, True],
                 [None, None],
                 None,
                 instance=True,
             )
             class_cls._add_method("_build_call_set__" + member_name, build_set_call)
-        class_cls._add_property(member_name, getter_fn, setter_fn, doc=doc)
+        class_cls._add_property(
+            member_name, getter_fn, setter_fn, doc=cls._property_doc(prop)
+        )

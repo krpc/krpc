@@ -282,14 +282,6 @@ class KRPC : public ::krpc::RemoteService {
      */
     procedure_call = 201,
     /**
-     * A stream.
-     */
-    stream = 202,
-    /**
-     * The definitions of the services, for client libraries.
-     */
-    services = 204,
-    /**
      * A tuple, with the types of its values in krpc::services::KRPC::Type::types().
      */
     tuple = 300,

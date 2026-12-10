@@ -210,11 +210,6 @@ namespace KRPC.Client.Conformance
             return new Value { Event = Handles.Add (value) };
         }
 
-        public static Value Message (IMessage value)
-        {
-            return new Value { Message = value.ToByteString () };
-        }
-
         public static Value Object (RemoteObject value)
         {
             if (value == null)

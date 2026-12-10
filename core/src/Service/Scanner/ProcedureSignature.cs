@@ -176,13 +176,9 @@ namespace KRPC.Service.Scanner
             if (HasReturnType) {
                 if (!TypeUtils.IsAValidType (returnType))
                     throw new ServiceException (returnType + " is not a valid Procedure return type, " + "in " + FullyQualifiedName);
-                // A stream or an event is returned only as the whole value, and a stream only by an
-                // internal procedure
-                if (TypeUtils.HoldsAStream (returnType) &&
-                    returnType != typeof(Messages.Stream) && returnType != typeof(Event))
-                    throw new ServiceException ("The return value of " + FullyQualifiedName + " holds a stream or an event inside another value");
-                if (returnType == typeof(Messages.Stream) && !Internal)
-                    throw new ServiceException ("The return value of " + FullyQualifiedName + " holds a stream, which only an internal procedure can return");
+                // An event is returned only as the whole value
+                if (TypeUtils.HoldsAnEvent (returnType) && returnType != typeof(Event))
+                    throw new ServiceException ("The return value of " + FullyQualifiedName + " holds an event inside another value");
                 if (TypeUtils.HoldsACall (returnType))
                     throw new ServiceException ("The return value of " + FullyQualifiedName + " holds a call, which only a parameter can");
                 ReturnSpec = TypeSpec.Create (

@@ -479,16 +479,6 @@ public class KRPC extends krpc.client.RemoteService {
         PROCEDURE_CALL(201),
 
         /**
-         * A stream.
-         */
-        STREAM(202),
-
-        /**
-         * The definitions of the services, for client libraries.
-         */
-        SERVICES(204),
-
-        /**
          * A tuple, with the types of its values in {@link KRPC.Type#getTypes()}.
          */
         TUPLE(300),
@@ -549,10 +539,6 @@ public class KRPC extends krpc.client.RemoteService {
                  return EVENT;
             case 201:
                  return PROCEDURE_CALL;
-            case 202:
-                 return STREAM;
-            case 204:
-                 return SERVICES;
             case 300:
                  return TUPLE;
             case 301:

@@ -1631,10 +1631,6 @@ export interface Service extends RemoteService<"KRPC"> {
     readonly event: TypeCode;
     /** A call of a procedure. */
     readonly procedureCall: TypeCode;
-    /** A stream. */
-    readonly stream: TypeCode;
-    /** The definitions of the services, for client libraries. */
-    readonly services: TypeCode;
     /** A tuple, with the types of its values in {@link Type.getTypes}. */
     readonly tuple: TypeCode;
     /** A list, with the type of its values in {@link Type.getTypes}. */
@@ -1942,7 +1938,7 @@ export const GameScene = declareEnumeration<Service["GameScene"]>("KRPC", "GameS
 
 /** The kind of a type, with the values of the communication protocol's type codes. */
 export type TypeCode = RemoteEnum<"KRPC.TypeCode">;
-export const TypeCode = declareEnumeration<Service["TypeCode"]>("KRPC", "TypeCode", [["double", 1], ["float", 2], ["sint32", 3], ["sint64", 4], ["uint32", 5], ["uint64", 6], ["bool", 7], ["string", 8], ["bytes", 9], ["class", 100], ["enumeration", 101], ["struct", 102], ["event", 200], ["procedureCall", 201], ["stream", 202], ["services", 204], ["tuple", 300], ["list", 301], ["set", 302], ["dictionary", 303]]);
+export const TypeCode = declareEnumeration<Service["TypeCode"]>("KRPC", "TypeCode", [["double", 1], ["float", 2], ["sint32", 3], ["sint64", 4], ["uint32", 5], ["uint64", 6], ["bool", 7], ["string", 8], ["bytes", 9], ["class", 100], ["enumeration", 101], ["struct", 102], ["event", 200], ["procedureCall", 201], ["tuple", 300], ["list", 301], ["set", 302], ["dictionary", 303]]);
 
 /**
  * The getter or setter of a property.

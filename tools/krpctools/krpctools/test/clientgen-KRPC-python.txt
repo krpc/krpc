@@ -7,7 +7,6 @@ import krpc.limits as _limits
 from krpc.call import Procedure as _Procedure
 from krpc.declarations import DeclaredClass as _DeclaredClass, DeclaredObject as _DeclaredObject, declaration_error as _declaration, register as _register
 from krpc.event import Event as _Event
-from krpc.schema import KRPC_pb2
 from krpc.types import RemoteEnum as _RemoteEnum, RemoteFlags as _RemoteFlags, deprecate_attribute as _deprecate_attribute, deprecated as _deprecated
 
 
@@ -97,12 +96,6 @@ An event.
 """
     procedure_call = 201, """
 A call of a procedure.
-"""
-    stream = 202, """
-A stream.
-"""
-    services = 204, """
-The definitions of the services, for client libraries.
 """
     tuple = 300, """
 A tuple, with the types of its values in :attr:`krpc.services.krpc.Type.types`.

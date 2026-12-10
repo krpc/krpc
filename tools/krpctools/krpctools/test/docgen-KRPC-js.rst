@@ -2413,19 +2413,9 @@ Main kRPC service, used by clients to interact with basic server functionality.
       A signed 64-bit integer.
 
 
-   .. attribute:: services
-
-      The definitions of the services, for client libraries.
-
-
    .. attribute:: set
 
       A set, with the type of its values in :meth:`KRPC.Type.getTypes`.
-
-
-   .. attribute:: stream
-
-      A stream.
 
 
    .. attribute:: string

@@ -15,7 +15,7 @@ namespace KRPC.Test.Server.ProtocolBuffers
     {
         static IList<WireGameScene> Encode (GameScene scenes)
         {
-            return MessageExtensions.ToProtobufMessage (scenes);
+            return MessageExtensions.ToProtobufMessage (global::KRPC.Service.KRPC.ProcedureInfo.GameScenesOf (scenes));
         }
 
         [Test]
@@ -34,38 +34,47 @@ namespace KRPC.Test.Server.ProtocolBuffers
                 Encode (GameScene.SpaceCenter | GameScene.AstronautComplex));
         }
 
-        [TestCase ("BlockingProcedureReturns", true)]
-        [TestCase ("get_OperationProperty", true)]
-        [TestCase ("set_OperationProperty", true)]
-        [TestCase ("ProcedureNoArgsReturns", false)]
-        public void EncodeMultiTick (string name, bool multiTick)
+        static Schema.KRPC.Service EncodeService (string name)
         {
-            var procedure = global::KRPC.Service.Services.Instance.Signatures ["TestService"].Procedures [name];
-            Assert.AreEqual (multiTick, procedure.ToProtobufMessage ().MultiTick);
+            return global::KRPC.Service.Services.Instance.Signatures [name].ToProtobufMessage ();
         }
 
-        [TestCase ("get_Available", "")]
-        [TestCase ("get_Number", "TestMod")]
-        [TestCase ("AllModsProcedure", "TestMod and OtherTestMod")]
-        [TestCase ("AnyModProcedure", "OtherTestMod or TestMod")]
-        public void EncodeRequiredMods (string name, string mods)
+        [Test]
+        public void EncodeMultiTick ()
         {
-            var procedure = global::KRPC.Service.Services.Instance.Signatures ["TestServiceMod"].Procedures [name];
-            var wire = procedure.ToProtobufMessage ().RequiredMods
-                .Select (x => string.Join (" and ", x.Mods.ToArray ())).ToArray ();
+            var service = EncodeService ("TestService");
+            Assert.IsTrue (service.Procedures.Single (x => x.Name == "BlockingProcedureReturns").MultiTick);
+            Assert.IsFalse (service.Procedures.Single (x => x.Name == "ProcedureNoArgsReturns").MultiTick);
+            var property = service.Properties.Single (x => x.Name == "OperationProperty");
+            Assert.IsTrue (property.Getter.MultiTick);
+            Assert.IsTrue (property.Setter.MultiTick);
+        }
+
+        [TestCase ("Available", true, "")]
+        [TestCase ("Number", true, "TestMod")]
+        [TestCase ("AllModsProcedure", false, "TestMod and OtherTestMod")]
+        [TestCase ("AnyModProcedure", false, "OtherTestMod or TestMod")]
+        public void EncodeRequiredMods (string name, bool property, string mods)
+        {
+            var service = EncodeService ("TestServiceMod");
+            var requirements = property
+                ? service.Properties.Single (x => x.Name == name).Getter.RequiredMods
+                : service.Procedures.Single (x => x.Name == name).RequiredMods;
+            var wire = requirements.Select (x => string.Join (" and ", x.Mods.ToArray ())).ToArray ();
             Assert.AreEqual (mods, string.Join (" or ", wire));
         }
 
         [Test]
         public void EncodeIds ()
         {
-            var service = global::KRPC.Service.Services.Instance.Signatures ["TestService3Name"];
-            Assert.AreEqual (1234, service.ToProtobufMessage ().Id);
-            Assert.AreEqual (10, service.Procedures ["TestBaseClass3_BaseMethod"].ToProtobufMessage ().Id);
-            Assert.AreEqual (20, service.Classes ["TestClassWithAnId3"].ToProtobufMessage ().Id);
-            Assert.AreEqual (21, service.Enumerations ["TestEnumWithAnId3"].ToProtobufMessage ().Id);
-            Assert.AreEqual (22, service.Structs ["TestStructWithAnId3"].ToProtobufMessage ().Id);
-            Assert.AreEqual (23, service.Exceptions ["TestExceptionWithAnId3"].ToProtobufMessage ().Id);
+            var service = EncodeService ("TestService3Name");
+            Assert.AreEqual (1234, service.Id);
+            var baseClass = service.Classes.Single (x => x.Name == "TestBaseClass3");
+            Assert.AreEqual (10, baseClass.Methods.Single (x => x.Name == "BaseMethod").Id);
+            Assert.AreEqual (20, service.Classes.Single (x => x.Name == "TestClassWithAnId3").Id);
+            Assert.AreEqual (21, service.Enumerations.Single (x => x.Name == "TestEnumWithAnId3").Id);
+            Assert.AreEqual (22, service.Structs.Single (x => x.Name == "TestStructWithAnId3").Id);
+            Assert.AreEqual (23, service.Exceptions.Single (x => x.Name == "TestExceptionWithAnId3").Id);
             var error = new Error ("ServiceName", "ExceptionName", 12, 13, "Description", string.Empty).ToProtobufMessage ();
             Assert.AreEqual (12, error.ServiceId);
             Assert.AreEqual (13, error.ExceptionId);
@@ -100,9 +109,7 @@ namespace KRPC.Test.Server.ProtocolBuffers
             yield return new TestCaseData (typeof(TestEnumWithAnId3), TypeCode.Enumeration);
             yield return new TestCaseData (typeof(TestStructWithAnId3), TypeCode.Struct);
             yield return new TestCaseData (typeof(KRPC.Service.Event), TypeCode.Event);
-            yield return new TestCaseData (typeof(ProcedureCall), TypeCode.ProcedureCall);
-            yield return new TestCaseData (typeof(KRPC.Service.Messages.Stream), TypeCode.Stream);
-            yield return new TestCaseData (typeof(KRPC.Service.Messages.Services), TypeCode.Services);
+            yield return new TestCaseData (typeof(KRPC.Service.Call), TypeCode.ProcedureCall);
             yield return new TestCaseData (typeof(System.Tuple<int, string>), TypeCode.Tuple);
             yield return new TestCaseData (typeof(IList<int>), TypeCode.List);
             yield return new TestCaseData (typeof(HashSet<int>), TypeCode.Set);
@@ -153,12 +160,11 @@ namespace KRPC.Test.Server.ProtocolBuffers
         [Test]
         public void EncodeClassBase ()
         {
-            var baseClass = new global::KRPC.Service.Scanner.ClassSignature (
-                "TestService3Name", 1, typeof(global::KRPC.Test.Service.TestBaseClass3), GameScene.All, null);
-            Assert.AreEqual (string.Empty, baseClass.ToProtobufMessage ().Base);
-            var derived = new global::KRPC.Service.Scanner.ClassSignature (
-                "TestService3Name", 1, typeof(global::KRPC.Test.Service.TestDerivedClass3), GameScene.All, null);
-            Assert.AreEqual ("TestService3Name.TestBaseClass3", derived.ToProtobufMessage ().Base);
+            var classes = EncodeService ("TestService3Name").Classes;
+            Assert.IsNull (classes.Single (x => x.Name == "TestBaseClass3").Base);
+            var derived = classes.Single (x => x.Name == "TestDerivedClass3").Base;
+            Assert.AreEqual ("TestService3Name", derived.Service);
+            Assert.AreEqual ("TestBaseClass3", derived.Name);
         }
 
         [Test]
@@ -202,8 +208,7 @@ namespace KRPC.Test.Server.ProtocolBuffers
 
         static Schema.KRPC.Parameter EncodeParameter (string procedure, int position)
         {
-            var service = global::KRPC.Service.Services.Instance.Signatures ["TestService"];
-            return service.Procedures [procedure].Parameters [position].ToProtobufMessage ();
+            return EncodeService ("TestService").Procedures.Single (x => x.Name == procedure).Parameters [position];
         }
 
         [Test]
@@ -306,6 +311,74 @@ namespace KRPC.Test.Server.ProtocolBuffers
             Assert.AreEqual (
                 request.ToMessage ().Calls [0].DecodeException.Message,
                 decoded.Calls [0].DecodeException.Message);
+        }
+
+        // The message fields of the structure fields whose names differ
+        static readonly IDictionary<string, string> messageFields = new Dictionary<string, string> {
+            { "ProcedureInfo.Procedure", "Procedure_" },
+            { "TypeInfo.Kind", "Code" },
+            { "TypeInfo.Types", "Types_" }
+        };
+
+        [Test]
+        public void TreeAgreesWithKRPCServices ()
+        {
+            var signatures = global::KRPC.Service.Services.Instance.Signatures;
+            foreach (var service in global::KRPC.Service.KRPC.KRPC.Services)
+                AssertAgree (service, signatures [service.Name].ToProtobufMessage (), service.Name);
+        }
+
+        // Assert that a structure value and a message hold the same values, field by field
+        static void AssertAgree (object info, Google.Protobuf.IMessage message, string path)
+        {
+            var infoType = info.GetType ();
+            var fields = new HashSet<string> ();
+            foreach (var property in infoType.GetProperties ()) {
+                string name;
+                if (!messageFields.TryGetValue (infoType.Name + "." + property.Name, out name))
+                    name = property.Name;
+                fields.Add (name);
+                var messageProperty = message.GetType ().GetProperty (name);
+                Assert.IsNotNull (messageProperty, path + ": no message field for " + property.Name);
+                AssertValuesAgree (property.GetValue (info), messageProperty.GetValue (message), path + "." + property.Name);
+            }
+            // Every field of the tree has a structure field
+            foreach (var field in message.Descriptor.Fields.InDeclarationOrder ())
+                Assert.IsTrue (fields.Contains (field.PropertyName), path + ": no structure field for " + field.Name);
+        }
+
+        static void AssertValuesAgree (object value, object messageValue, string path)
+        {
+            if (value == null) {
+                Assert.IsTrue (messageValue == null || messageValue as string == string.Empty, path);
+                return;
+            }
+            var bytes = value as byte[];
+            if (bytes != null) {
+                CollectionAssert.AreEqual (bytes, ((Google.Protobuf.ByteString)messageValue).ToByteArray (), path);
+                return;
+            }
+            var list = value as System.Collections.IList;
+            if (list != null) {
+                var messageList = ((System.Collections.IEnumerable)messageValue).Cast<object> ().ToList ();
+                Assert.AreEqual (list.Count, messageList.Count, path);
+                for (int i = 0; i < list.Count; i++)
+                    AssertValuesAgree (list [i], messageList [i], path + "[" + i + "]");
+                return;
+            }
+            var message = messageValue as Google.Protobuf.IMessage;
+            if (message != null) {
+                AssertAgree (value, message, path);
+                return;
+            }
+            // The type codes agree by value, and the game scenes by name, such as EditorVAB and
+            // the generated EditorVab
+            if (value is global::KRPC.Service.KRPC.TypeCode)
+                Assert.AreEqual ((int)value, (int)(TypeCode)messageValue, path);
+            else if (value.GetType ().IsEnum)
+                Assert.That (messageValue.ToString (), Is.EqualTo (value.ToString ()).IgnoreCase, path);
+            else
+                Assert.AreEqual (value, messageValue, path);
         }
     }
 }

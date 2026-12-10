@@ -2381,19 +2381,9 @@
       A signed 64-bit integer.
 
 
-   .. enumerator:: Services
-
-      The definitions of the services, for client libraries.
-
-
    .. enumerator:: Set
 
       A set, with the type of its values in :prop:`Type.Types`.
-
-
-   .. enumerator:: Stream
-
-      A stream.
 
 
    .. enumerator:: String

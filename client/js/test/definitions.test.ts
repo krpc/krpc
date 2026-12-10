@@ -18,22 +18,28 @@ function service(
   return create(ServiceSchema, {
     id: 1,
     name: "ServiceA",
-    classes: classes.map(([name, base, reason], index) => ({
-      id: index + 1,
-      name,
-      base,
-      deprecated: reason !== undefined,
-      deprecatedReason: reason ?? "",
-    })),
-    procedures: classes.map(([name]) => ({
-      name: `${name}_Describe`,
-      parameters: [
-        { name: "this", type: { code: Type_TypeCode.CLASS, service: "ServiceA", name } },
-      ],
-      returnType: { code: Type_TypeCode.STRING },
-      deprecated: deprecatedMembers.includes(name),
-      deprecatedReason: deprecatedMembers.includes(name) ? "Use Name" : "",
-    })),
+    classes: classes.map(([name, base, reason], index) => {
+      const [baseService = "", baseName = ""] = base.split(".");
+      return {
+        id: index + 1,
+        name,
+        base:
+          base === ""
+            ? undefined
+            : { code: Type_TypeCode.CLASS, service: baseService, name: baseName },
+        deprecated: reason !== undefined,
+        deprecatedReason: reason ?? "",
+        methods: [
+          {
+            name: "Describe",
+            procedure: `${name}_Describe`,
+            returnType: { code: Type_TypeCode.STRING },
+            deprecated: deprecatedMembers.includes(name),
+            deprecatedReason: deprecatedMembers.includes(name) ? "Use Name" : "",
+          },
+        ],
+      };
+    }),
   });
 }
 
