@@ -839,6 +839,16 @@
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">Function.WaitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">Function.WaitUntil</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
 </ul>
 </li>
+<li><p>Connections</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Give <code class="docutils literal notranslate"><span class="pre">ConnectionException.Status</span></code> and <code class="docutils literal notranslate"><span class="pre">Reason</span></code> the client’s own <code class="docutils literal notranslate"><span class="pre">ConnectionStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">DisconnectReason</span></code> enumerations (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1484">#1484</a>)</p></li>
+</ul>
+</li>
+<li><p>Services and types</p>
+<ul>
+<li><p>Hide the API that generated code calls, such as <code class="docutils literal notranslate"><span class="pre">Connection.Invoke</span></code>, <code class="docutils literal notranslate"><span class="pre">Encoder</span></code> and <code class="docutils literal notranslate"><span class="pre">Decoder</span></code>, from IntelliSense (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1484">#1484</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="id1">
@@ -865,6 +875,11 @@
 <li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Compare an object of a class and an object of its base class with the same id as equal (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Derive the <code class="docutils literal notranslate"><span class="pre">Bound</span></code> of a class from the <code class="docutils literal notranslate"><span class="pre">Bound</span></code> of its nearest base class with static methods (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Connections</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Give <code class="docutils literal notranslate"><span class="pre">ConnectionException.getStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">getReason</span></code> the client’s own <code class="docutils literal notranslate"><span class="pre">ConnectionStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">DisconnectReason</span></code> enumerations (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1484">#1484</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="javascript-client">

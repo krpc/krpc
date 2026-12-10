@@ -3401,15 +3401,82 @@ A failed connection throws no exception.</p>
 connection has closed or failed. Derives <a class="reference internal" href="#class-KRPC.Client.RemoteException" title="class: KRPC.Client.RemoteException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">RemoteException</span></code></a>.</p>
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.ConnectionException.Status">
-<span class="pre">KRPC.Schema.KRPC.ConnectionResponse.Types.Status</span><span class="p"><span class="pre">?</span></span><span class="w"> </span><span class="sig-name descname"><span class="pre">Status</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.ConnectionException.Status" title="Link to this definition">#</a></dt>
+<a class="reference internal" href="#enum-KRPC.Client.ConnectionStatus" title="enum: KRPC.Client.ConnectionStatus"><span class="pre">ConnectionStatus</span></a><span class="p"><span class="pre">?</span></span><span class="w"> </span><span class="sig-name descname"><span class="pre">Status</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.ConnectionException.Status" title="Link to this definition">#</a></dt>
 <dd><p>The status the server refused the connection with, such as <code class="docutils literal notranslate"><span class="pre">Denied</span></code>, or null.</p>
 </dd></dl>
 
 <dl class="cs property">
 <dt class="sig sig-object cs" id="property-KRPC.Client.ConnectionException.Reason">
-<span class="pre">KRPC.Schema.KRPC.Disconnect.Types.Reason</span><span class="p"><span class="pre">?</span></span><span class="w"> </span><span class="sig-name descname"><span class="pre">Reason</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.ConnectionException.Reason" title="Link to this definition">#</a></dt>
+<a class="reference internal" href="#enum-KRPC.Client.DisconnectReason" title="enum: KRPC.Client.DisconnectReason"><span class="pre">DisconnectReason</span></a><span class="p"><span class="pre">?</span></span><span class="w"> </span><span class="sig-name descname"><span class="pre">Reason</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="property"><span class="w"> </span><span class="k"><span class="pre">get</span></span><span class="p"><span class="pre">;</span></span></span><span class="w"> </span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#property-KRPC.Client.ConnectionException.Reason" title="Link to this definition">#</a></dt>
 <dd><p>The reason the server gave for ending the connection, such as <code class="docutils literal notranslate"><span class="pre">ServerStopped</span></code>, or null.</p>
 </dd></dl>
+
+</dd></dl>
+
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-KRPC.Client.ConnectionStatus">
+<span class="property"><span class="k"><span class="pre">enum</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ConnectionStatus</span></span><a class="headerlink" href="#enum-KRPC.Client.ConnectionStatus" title="Link to this definition">#</a></dt>
+<dd><p>The status of the server’s response to a connection request.</p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Client.ConnectionStatus.Ok">
+<span class="sig-name descname"><span class="pre">Ok</span></span><a class="headerlink" href="#enumerator-KRPC.Client.ConnectionStatus.Ok" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Client.ConnectionStatus.MalformedMessage">
+<span class="sig-name descname"><span class="pre">MalformedMessage</span></span><a class="headerlink" href="#enumerator-KRPC.Client.ConnectionStatus.MalformedMessage" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Client.ConnectionStatus.Timeout">
+<span class="sig-name descname"><span class="pre">Timeout</span></span><a class="headerlink" href="#enumerator-KRPC.Client.ConnectionStatus.Timeout" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Client.ConnectionStatus.WrongProtocolVersion">
+<span class="sig-name descname"><span class="pre">WrongProtocolVersion</span></span><a class="headerlink" href="#enumerator-KRPC.Client.ConnectionStatus.WrongProtocolVersion" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Client.ConnectionStatus.Denied">
+<span class="sig-name descname"><span class="pre">Denied</span></span><a class="headerlink" href="#enumerator-KRPC.Client.ConnectionStatus.Denied" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-KRPC.Client.DisconnectReason">
+<span class="property"><span class="k"><span class="pre">enum</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DisconnectReason</span></span><a class="headerlink" href="#enum-KRPC.Client.DisconnectReason" title="Link to this definition">#</a></dt>
+<dd><p>The reason the server gave when it ended a connection.</p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Client.DisconnectReason.Closed">
+<span class="sig-name descname"><span class="pre">Closed</span></span><a class="headerlink" href="#enumerator-KRPC.Client.DisconnectReason.Closed" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Client.DisconnectReason.ServerStopped">
+<span class="sig-name descname"><span class="pre">ServerStopped</span></span><a class="headerlink" href="#enumerator-KRPC.Client.DisconnectReason.ServerStopped" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Client.DisconnectReason.Removed">
+<span class="sig-name descname"><span class="pre">Removed</span></span><a class="headerlink" href="#enumerator-KRPC.Client.DisconnectReason.Removed" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Client.DisconnectReason.MalformedMessage">
+<span class="sig-name descname"><span class="pre">MalformedMessage</span></span><a class="headerlink" href="#enumerator-KRPC.Client.DisconnectReason.MalformedMessage" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Client.DisconnectReason.ProtocolError">
+<span class="sig-name descname"><span class="pre">ProtocolError</span></span><a class="headerlink" href="#enumerator-KRPC.Client.DisconnectReason.ProtocolError" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-KRPC.Client.DisconnectReason.Timeout">
+<span class="sig-name descname"><span class="pre">Timeout</span></span><a class="headerlink" href="#enumerator-KRPC.Client.DisconnectReason.Timeout" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 

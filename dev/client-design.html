@@ -656,6 +656,20 @@ lists where it departs from this page.</p>
 <code class="docutils literal notranslate"><span class="pre">RemoteEnum</span></code>, <code class="docutils literal notranslate"><span class="pre">RemoteFlags</span></code>, <code class="docutils literal notranslate"><span class="pre">RemoteStruct</span></code> and <code class="docutils literal notranslate"><span class="pre">RemoteService</span></code>. A client keeps its
 language’s own form where it has one, such as an enum and a struct in C++ and C#, and a
 <code class="docutils literal notranslate"><span class="pre">NamedTuple</span></code> for a Python structure.</p>
+</section>
+<section id="protocol-messages">
+<span id="client-design-protocol-messages"></span><h2>Protocol Messages<a class="headerlink" href="#protocol-messages" title="Link to this heading">#</a></h2>
+<p>The API a program uses names none of the protocol’s messages, the types generated from
+<code class="docutils literal notranslate"><span class="pre">krpc.proto</span></code>. A program then depends on the client alone, and a major release of a protobuf
+runtime leaves the client’s API as it is. A connection error carries its status and reason as
+strings or as enumerations of the client. C-nano is the exception, as its
+<a class="reference internal" href="client-design/cnano.html"><span class="doc">design page</span></a> describes.</p>
+<p>Two parts of the API still name a message: <code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code>, and the call that
+<code class="docutils literal notranslate"><span class="pre">Expression.Call</span></code> takes and the call forms return.</p>
+<p>The generated stubs call a runtime API that names messages, such as the encoder and the function
+that invokes a procedure. It is public, as the stubs are in another package or assembly, and it is
+outside the client’s compatibility guarantee. C# marks it with <code class="docutils literal notranslate"><span class="pre">[EditorBrowsable(Never)]</span></code>, and
+every client says so in its doc comments. The API reference leaves it out.</p>
 <section id="case-conversion">
 <span id="client-design-name-case"></span><h3>Case Conversion<a class="headerlink" href="#case-conversion" title="Link to this heading">#</a></h3>
 <p>Each client converts the names in a service definition to its own case. Every client splits a name
@@ -1420,7 +1434,8 @@ waiting for that condition.</p></li>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#clients">Clients</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#names">Names</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#names">Names</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#protocol-messages">Protocol Messages</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#case-conversion">Case Conversion</a></li>
 </ul>
 </li>

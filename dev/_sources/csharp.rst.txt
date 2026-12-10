@@ -1084,13 +1084,34 @@ Client API Reference
    Thrown when connecting fails or the server refuses the connection, and by each call once the
    connection has closed or failed. Derives :type:`RemoteException`.
 
-   .. property:: KRPC.Schema.KRPC.ConnectionResponse.Types.Status? Status { get; }
+   .. property:: ConnectionStatus? Status { get; }
 
       The status the server refused the connection with, such as ``Denied``, or null.
 
-   .. property:: KRPC.Schema.KRPC.Disconnect.Types.Reason? Reason { get; }
+   .. property:: DisconnectReason? Reason { get; }
 
       The reason the server gave for ending the connection, such as ``ServerStopped``, or null.
+
+.. enum:: ConnectionStatus
+
+   The status of the server's response to a connection request.
+
+   .. enumerator:: Ok
+   .. enumerator:: MalformedMessage
+   .. enumerator:: Timeout
+   .. enumerator:: WrongProtocolVersion
+   .. enumerator:: Denied
+
+.. enum:: DisconnectReason
+
+   The reason the server gave when it ended a connection.
+
+   .. enumerator:: Closed
+   .. enumerator:: ServerStopped
+   .. enumerator:: Removed
+   .. enumerator:: MalformedMessage
+   .. enumerator:: ProtocolError
+   .. enumerator:: Timeout
 
 .. class:: ServerException
 

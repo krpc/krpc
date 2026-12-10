@@ -304,6 +304,14 @@ C# client
 
   * Add ``Function.WaitTicks`` and ``Function.WaitUntil``, for a function to wait on the server (:issue:`1470`)
 
+* Connections
+
+  * :breaking:`Breaking` Give ``ConnectionException.Status`` and ``Reason`` the client's own ``ConnectionStatus`` and ``DisconnectReason`` enumerations (:issue:`1484`)
+
+* Services and types
+
+  * Hide the API that generated code calls, such as ``Connection.Invoke``, ``Encoder`` and ``Decoder``, from IntelliSense (:issue:`1484`)
+
 
 
 C++ client
@@ -329,6 +337,10 @@ Java client
 * Give an object returned as its base class its own class (:issue:`1459`)
 * Compare an object of a class and an object of its base class with the same id as equal (:issue:`1459`)
 * Derive the ``Bound`` of a class from the ``Bound`` of its nearest base class with static methods (:issue:`1459`)
+* Connections
+
+  * :breaking:`Breaking` Give ``ConnectionException.getStatus`` and ``getReason`` the client's own ``ConnectionStatus`` and ``DisconnectReason`` enumerations (:issue:`1484`)
+
 
 
 JavaScript client

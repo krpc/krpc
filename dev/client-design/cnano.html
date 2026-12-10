@@ -604,6 +604,8 @@ the <a class="reference internal" href="../cnano.html"><span class="doc">C-nano 
 is <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">inline</span></code>, so a header can be included from several translation units.</p>
 <p>A stub calls by service and procedure id, and <code class="docutils literal notranslate"><span class="pre">src/krpc.options</span></code> removes the name fields. This
 keeps names out of flash and off the wire.</p>
+<p>A call is <code class="docutils literal notranslate"><span class="pre">krpc_schema_ProcedureCall</span></code>, the nanopb structure generated from <code class="docutils literal notranslate"><span class="pre">krpc.proto</span></code>. The
+structure is already plain C, so the library adds no type of its own for it.</p>
 <p>Each procedure also has a <code class="docutils literal notranslate"><span class="pre">_call</span></code> function and a <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> function, for server side
 functions. An unused one adds compile time and no code.</p>
 <p>A parameter named as one the function adds, such as <code class="docutils literal notranslate"><span class="pre">connection</span></code> or <code class="docutils literal notranslate"><span class="pre">returnValue</span></code>, takes a

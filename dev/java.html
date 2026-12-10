@@ -3218,17 +3218,31 @@ ids, compared as unsigned integers.</p>
 <dd><p>Thrown when connecting fails, and by each call once the connection has closed or failed.</p>
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.ConnectionException.getStatus()">
-<span class="pre">ConnectionResponse</span><span class="pre">.</span><span class="pre">Status</span> <span class="sig-name descname"><span class="pre">getStatus</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.ConnectionException.getStatus()" title="Link to this definition">#</a></dt>
+<a class="reference internal" href="#krpc.client.ConnectionStatus" title="krpc.client.ConnectionStatus"><span class="pre">ConnectionStatus</span></a> <span class="sig-name descname"><span class="pre">getStatus</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.ConnectionException.getStatus()" title="Link to this definition">#</a></dt>
 <dd><p>The status the server refused the connection with, such as <code class="docutils literal notranslate"><span class="pre">DENIED</span></code>, or <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.ConnectionException.getReason()">
-<span class="pre">Disconnect</span><span class="pre">.</span><span class="pre">Reason</span> <span class="sig-name descname"><span class="pre">getReason</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.ConnectionException.getReason()" title="Link to this definition">#</a></dt>
+<a class="reference internal" href="#krpc.client.DisconnectReason" title="krpc.client.DisconnectReason"><span class="pre">DisconnectReason</span></a> <span class="sig-name descname"><span class="pre">getReason</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.ConnectionException.getReason()" title="Link to this definition">#</a></dt>
 <dd><p>The reason the server gave for ending the connection, such as <code class="docutils literal notranslate"><span class="pre">SERVER_STOPPED</span></code>, or
 <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="java type">
+<dt class="sig sig-object java" id="krpc.client.ConnectionStatus">
+<span class="pre">public</span> <span class="pre">enum</span> <span class="sig-name descname"><span class="pre">ConnectionStatus</span></span><a class="headerlink" href="#krpc.client.ConnectionStatus" title="Link to this definition">#</a></dt>
+<dd><p>The status of the server’s response to a connection request: <code class="docutils literal notranslate"><span class="pre">OK</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MALFORMED_MESSAGE</span></code>, <code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code>, <code class="docutils literal notranslate"><span class="pre">WRONG_PROTOCOL_VERSION</span></code> or <code class="docutils literal notranslate"><span class="pre">DENIED</span></code>.</p>
+</dd></dl>
+
+<dl class="java type">
+<dt class="sig sig-object java" id="krpc.client.DisconnectReason">
+<span class="pre">public</span> <span class="pre">enum</span> <span class="sig-name descname"><span class="pre">DisconnectReason</span></span><a class="headerlink" href="#krpc.client.DisconnectReason" title="Link to this definition">#</a></dt>
+<dd><p>The reason the server gave when it ended a connection: <code class="docutils literal notranslate"><span class="pre">CLOSED</span></code>, <code class="docutils literal notranslate"><span class="pre">SERVER_STOPPED</span></code>,
+<code class="docutils literal notranslate"><span class="pre">REMOVED</span></code>, <code class="docutils literal notranslate"><span class="pre">MALFORMED_MESSAGE</span></code>, <code class="docutils literal notranslate"><span class="pre">PROTOCOL_ERROR</span></code> or <code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code>.</p>
 </dd></dl>
 
 <dl class="java type">
