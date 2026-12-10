@@ -73,7 +73,7 @@ program compares:
 
 Structures are classes, so a plain object is never a value. A trailing plain object, with the
 prototype ``Object.prototype`` or ``null``, then holds arguments by name. A protobuf message, such
-as a ``ProcedureCall``, is a plain object too, and ``isMessage`` tells it apart.
+as ``Services``, is a plain object too, and ``isMessage`` tells it apart.
 
 ``codec.ts`` encodes values with the ``BinaryReader`` and ``BinaryWriter`` of
 ``@bufbuild/protobuf``. Its 64-bit integers are ``bigint``, so a ``uint64`` above 2^53 round
@@ -256,7 +256,8 @@ Server Side Functions
 ``compiler/`` compiles a JavaScript function into one.
 
 * ``getCall`` takes a function returning one call, as ``addStream`` does, and returns the
-  ``ProcedureCall`` it captures. It is synchronous, as the capture sends nothing.
+  ``Call`` that holds the ``ProcedureCall`` it captures. It is synchronous, as the capture sends
+  nothing.
 * ``getCallTemplate`` takes a member function itself, such as ``Engine.prototype.getHasFuel``.
   A ``WeakMap`` holds the procedure of each member function the connection builds. A capture
   would need an object to call the member on, and arguments it cannot encode. The declarations

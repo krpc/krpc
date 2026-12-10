@@ -436,12 +436,12 @@ altitude and speed together:
 
 .. literalinclude:: /scripts/cpp/RunFunction.cpp
 
-A procedure's ``_call`` function, such as ``mean_altitude_call``, returns a :class:`~krpc::Call`.
-It converts to the message :func:`~krpc::services::KRPC::Expression::call` embeds in the
-function. A static function with ``_call_template`` added to the name, such as
-``Engine::has_fuel_call_template()``, returns the call template. It names the procedure and
-carries no arguments, for :func:`~krpc::services::KRPC::Expression::call_with_arguments` to
-supply each one, as in :ref:`server-side-functions-collections`. Either function takes ``__``
+A procedure's ``_call`` function, such as ``mean_altitude_call``, returns a :class:`~krpc::Call`,
+which :func:`~krpc::services::KRPC::Expression::call` embeds in the function. A static function
+with ``_call_template`` added to the name, such as ``Engine::has_fuel_call_template()``, returns a
+:class:`~krpc::CallTemplate`. It names the procedure and carries no arguments, for
+:func:`~krpc::services::KRPC::Expression::call_with_arguments` to supply each one, as in
+:ref:`server-side-functions-collections`. Either function takes ``__``
 in place of ``_`` where a member already has its name.
 :ref:`server-side-functions-api` in the :ref:`server side functions guide
 <server-side-functions>` describes how to build functions.
@@ -711,15 +711,25 @@ Client API Reference
    Throws ``std::bad_cast`` if :func:`is_a` gives false. A default-constructed object casts to a
    default-constructed ``U``.
 
+.. class:: Procedure
+
+   A call of a remote procedure, as a :class:`Call` or a :class:`CallTemplate`, which
+   :func:`~krpc::services::KRPC::Expression::call` and
+   :func:`~krpc::services::KRPC::Expression::call_with_arguments` take.
+
 .. class:: template <typename T> Call
 
    A call of a remote procedure that returns a ``T``, with its arguments, returned by a
-   procedure's ``_call`` function. It converts to the ``krpc::schema::ProcedureCall`` message it
-   holds.
+   procedure's ``_call`` function. Derives :class:`Procedure`.
 
    .. function:: Stream<T> stream() const
 
       Create a stream of the call. See :ref:`cpp-client-streams`.
+
+.. class:: CallTemplate
+
+   A call of a remote procedure with no arguments, returned by a procedure's ``_call_template``
+   function. Derives :class:`Procedure`.
 
 .. class:: template <typename T> Stream
 

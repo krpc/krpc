@@ -3098,8 +3098,8 @@ returns it.</p>
 <dt class="sig sig-object py" id="krpc.Connection.get_call">
 <span class="sig-name descname"><span class="pre">get_call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.get_call" title="Link to this definition">#</a></dt>
 <dd><p>Converts a call to the remote procedure <em>func</em> with arguments <em>args</em> and <em>kwargs</em> into a
-<code class="docutils literal notranslate"><span class="pre">KRPC.ProcedureCall</span></code> message, for use in a server side function built with the
-expression API. See <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-api"><span class="std std-ref">The Expression API</span></a>. Takes the forms of
+<a class="reference internal" href="#krpc.call.Call" title="krpc.call.Call"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.Call</span></code></a>, for use in a server side function built with the expression
+API. See <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-api"><span class="std std-ref">The Expression API</span></a>. Takes the forms of
 <a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> that are one call: a lambda of one remote call, a <code class="docutils literal notranslate"><span class="pre">def</span></code> of one
 assignment to a property then its value, or <code class="docutils literal notranslate"><span class="pre">getattr</span></code> or <code class="docutils literal notranslate"><span class="pre">setattr</span></code>. Raises
 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a function that is not one call, and <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for arguments the
@@ -3109,7 +3109,7 @@ call does not take.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="krpc.Connection.get_call_template">
 <span class="sig-name descname"><span class="pre">get_call_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.get_call_template" title="Link to this definition">#</a></dt>
-<dd><p>The call template of the remote procedure <em>func</em>, a <code class="docutils literal notranslate"><span class="pre">KRPC.ProcedureCall</span></code> message that
+<dd><p>The call template of the remote procedure <em>func</em>, a <a class="reference internal" href="#krpc.call.CallTemplate" title="krpc.call.CallTemplate"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.CallTemplate</span></code></a> that
 names the procedure and carries no arguments, for
 <code class="docutils literal notranslate"><span class="pre">Expression.call_with_arguments</span></code> to supply each one. Takes the forms of
 <a class="reference internal" href="#krpc.Connection.get_call" title="krpc.Connection.get_call"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_call()</span></code></a>, with a class in place of the instance and no arguments, such as
@@ -3121,6 +3121,28 @@ property gives its getter’s. Raises a <code class="docutils literal notranslat
 object. <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-collections"><span class="std std-ref">Functions and Collections</span></a> uses a call template.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krpc.call.Procedure">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">krpc.call.</span></span><span class="sig-name descname"><span class="pre">Procedure</span></span><a class="headerlink" href="#krpc.call.Procedure" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure, as a <a class="reference internal" href="#krpc.call.Call" title="krpc.call.Call"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.Call</span></code></a> or a
+<a class="reference internal" href="#krpc.call.CallTemplate" title="krpc.call.CallTemplate"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.CallTemplate</span></code></a>, which <code class="docutils literal notranslate"><span class="pre">Expression.call</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Expression.call_with_arguments</span></code> take.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krpc.call.Call">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">krpc.call.</span></span><span class="sig-name descname"><span class="pre">Call</span></span><a class="headerlink" href="#krpc.call.Call" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure with its arguments, returned by
+<a class="reference internal" href="#krpc.Connection.get_call" title="krpc.Connection.get_call"><code class="xref py py-meth docutils literal notranslate"><span class="pre">krpc.Connection.get_call()</span></code></a>. Derives from <a class="reference internal" href="#krpc.call.Procedure" title="krpc.call.Procedure"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.Procedure</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krpc.call.CallTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">krpc.call.</span></span><span class="sig-name descname"><span class="pre">CallTemplate</span></span><a class="headerlink" href="#krpc.call.CallTemplate" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure with no arguments, returned by
+<a class="reference internal" href="#krpc.Connection.get_call_template" title="krpc.Connection.get_call_template"><code class="xref py py-meth docutils literal notranslate"><span class="pre">krpc.Connection.get_call_template()</span></code></a>. Derives from <a class="reference internal" href="#krpc.call.Procedure" title="krpc.call.Procedure"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.Procedure</span></code></a>.</p>
 </dd></dl>
 
 <dl class="py class">

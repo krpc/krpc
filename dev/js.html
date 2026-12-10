@@ -2679,7 +2679,7 @@ compile that returns a <code class="docutils literal notranslate"><span class="p
 <dl class="js method">
 <dt class="sig sig-object js" id="krpc-org-krpc.Connection.getCall">
 <span class="sig-prename descclassname"><span class="n"><span class="pre">Connection</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getCall</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">call</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc-org-krpc.Connection.getCall" title="Link to this definition">#</a></dt>
-<dd><p>The call a function returns, as a <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message for <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code>.</p>
+<dd><p>The call a function returns, as a <a class="reference internal" href="#krpc-org-krpc.Call" title="&#64;krpc-org/krpc.Call"><code class="xref js js-class docutils literal notranslate"><span class="pre">Call</span></code></a> for <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Arguments<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2694,8 +2694,8 @@ to build the call, which it does not send.</p></li>
 <dl class="js method">
 <dt class="sig sig-object js" id="krpc-org-krpc.Connection.getCallTemplate">
 <span class="sig-prename descclassname"><span class="n"><span class="pre">Connection</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getCallTemplate</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">member</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc-org-krpc.Connection.getCallTemplate" title="Link to this definition">#</a></dt>
-<dd><p>The call template of a member, a <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message that names the procedure and
-carries no arguments, for <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.callWithArguments</span></code> to supply each one.</p>
+<dd><p>The call template of a member, a <a class="reference internal" href="#krpc-org-krpc.CallTemplate" title="&#64;krpc-org/krpc.CallTemplate"><code class="xref js js-class docutils literal notranslate"><span class="pre">CallTemplate</span></code></a> that names the procedure and carries
+no arguments, for <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.callWithArguments</span></code> to supply each one.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Arguments<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2936,6 +2936,27 @@ firing since the last wait that no callback has been called for.</p>
 <dd><p>The event’s <a class="reference internal" href="#krpc-org-krpc.Stream" title="&#64;krpc-org/krpc.Stream"><code class="xref js js-class docutils literal notranslate"><span class="pre">Stream</span></code></a>, of a <code class="docutils literal notranslate"><span class="pre">boolean</span></code> that is <code class="docutils literal notranslate"><span class="pre">true</span></code> once the event has fired.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="krpc-org-krpc.Procedure">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">&#64;krpc-org/krpc</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Procedure</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc-org-krpc.Procedure" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure, as a <a class="reference internal" href="#krpc-org-krpc.Call" title="&#64;krpc-org/krpc.Call"><code class="xref js js-class docutils literal notranslate"><span class="pre">Call</span></code></a> or a <a class="reference internal" href="#krpc-org-krpc.CallTemplate" title="&#64;krpc-org/krpc.CallTemplate"><code class="xref js js-class docutils literal notranslate"><span class="pre">CallTemplate</span></code></a>, which
+<code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.callWithArguments</span></code> take.</p>
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="krpc-org-krpc.Call">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">&#64;krpc-org/krpc</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Call</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc-org-krpc.Call" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure with its arguments, returned by <a class="reference internal" href="#krpc-org-krpc.Connection.getCall" title="&#64;krpc-org/krpc.Connection.getCall"><code class="xref js js-meth docutils literal notranslate"><span class="pre">Connection.getCall()</span></code></a>.
+Extends <a class="reference internal" href="#krpc-org-krpc.Procedure" title="&#64;krpc-org/krpc.Procedure"><code class="xref js js-class docutils literal notranslate"><span class="pre">Procedure</span></code></a>.</p>
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="krpc-org-krpc.CallTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">&#64;krpc-org/krpc</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">CallTemplate</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc-org-krpc.CallTemplate" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure with no arguments, returned by
+<a class="reference internal" href="#krpc-org-krpc.Connection.getCallTemplate" title="&#64;krpc-org/krpc.Connection.getCallTemplate"><code class="xref js js-meth docutils literal notranslate"><span class="pre">Connection.getCallTemplate()</span></code></a>. Extends <a class="reference internal" href="#krpc-org-krpc.Procedure" title="&#64;krpc-org/krpc.Procedure"><code class="xref js js-class docutils literal notranslate"><span class="pre">Procedure</span></code></a>.</p>
 </dd></dl>
 
 <dl class="js class">

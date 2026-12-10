@@ -839,6 +839,8 @@
 <li><p>Server side functions</p>
 <ul>
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">Function.WaitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">Function.WaitUntil</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection.GetCall</span></code> and <code class="docutils literal notranslate"><span class="pre">GetSetCall</span></code>, and a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">GetCallTemplate</span></code> and <code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallWithArguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 </ul>
 </li>
 <li><p>Connections</p>
@@ -867,6 +869,12 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Replace the <code class="docutils literal notranslate"><span class="pre">_stream</span></code> function of each member with <code class="docutils literal notranslate"><span class="pre">stream()</span></code> on the <code class="docutils literal notranslate"><span class="pre">krpc::Call&lt;T&gt;</span></code> its <code class="docutils literal notranslate"><span class="pre">_call</span></code> function returns (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1464">#1464</a>)</p></li>
 </ul>
 </li>
+<li><p>Server side functions</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> from the <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> functions, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive, in <code class="docutils literal notranslate"><span class="pre">KRPC::Expression::call</span></code> and <code class="docutils literal notranslate"><span class="pre">call_with_arguments</span></code>. <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code> no longer converts to the message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="java-client">
@@ -880,6 +888,12 @@
 <li><p>Connections</p>
 <ul>
 <li><p><span class="changelog-marker breaking">Breaking</span> Give <code class="docutils literal notranslate"><span class="pre">ConnectionException.getStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">getReason</span></code> the client’s own <code class="docutils literal notranslate"><span class="pre">ConnectionStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">DisconnectReason</span></code> enumerations (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1484">#1484</a>)</p></li>
+</ul>
+</li>
+<li><p>Server side functions</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection.getCall</span></code>, and a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">getCallTemplate</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> extend, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">callWithArguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 </ul>
 </li>
 </ul>
@@ -899,6 +913,8 @@
 <li><p>Server side functions</p>
 <ul>
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">waitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">waitUntil</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection.getCall</span></code>, and a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">getCallTemplate</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> extend, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">callWithArguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 </ul>
 </li>
 </ul>
@@ -912,6 +928,12 @@
 <li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Server side functions</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">krpc.Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection:get_call</span></code>, and a <code class="docutils literal notranslate"><span class="pre">krpc.CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">get_call_template</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message table (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">krpc.Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive from, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">call_with_arguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="python-client">
@@ -939,6 +961,8 @@
 <li><p>Server side functions</p>
 <ul>
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">krpc.wait_ticks</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc.wait_until</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection.get_call</span></code>, and a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">get_call_template</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive from, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">call_with_arguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 </ul>
 </li>
 </ul>

@@ -2468,12 +2468,12 @@ when the stream ends:</p>
 <p>A server side function runs inside the game. You build it in your program with the expression API,
 and the client sends it to the server. The following reads the vessel’s altitude and speed together:</p>
 <div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Arrays</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Call</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Connection</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.KRPC.Expression</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.SpaceCenter</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.SpaceCenter.Flight</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.SpaceCenter.Vessel</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">krpc.schema.KRPC.ProcedureCall</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">org.javatuples.Pair</span><span class="p">;</span>
 
 <span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">RunFunction</span><span class="w"> </span><span class="p">{</span>
@@ -2483,11 +2483,11 @@ and the client sends it to the server. The following reads the vessel’s altitu
 <span class="w">      </span><span class="n">Flight</span><span class="w"> </span><span class="n">flight</span><span class="w"> </span><span class="o">=</span>
 <span class="w">          </span><span class="n">vessel</span><span class="p">.</span><span class="na">flight</span><span class="p">(</span><span class="n">vessel</span><span class="p">.</span><span class="na">getOrbit</span><span class="p">().</span><span class="na">getBody</span><span class="p">().</span><span class="na">getReferenceFrame</span><span class="p">());</span>
 
-<span class="w">      </span><span class="c1">// Get the remote procedure calls as message objects,</span>
+<span class="w">      </span><span class="c1">// Get the remote procedure calls,</span>
 <span class="w">      </span><span class="c1">// so they can be passed to the server</span>
-<span class="w">      </span><span class="n">ProcedureCall</span><span class="w"> </span><span class="n">meanAltitude</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">Call</span><span class="w"> </span><span class="n">meanAltitude</span><span class="w"> </span><span class="o">=</span>
 <span class="w">          </span><span class="n">connection</span><span class="p">.</span><span class="na">getCall</span><span class="p">(</span><span class="n">flight</span><span class="p">,</span><span class="w"> </span><span class="s">"getMeanAltitude"</span><span class="p">);</span>
-<span class="w">      </span><span class="n">ProcedureCall</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">connection</span><span class="p">.</span><span class="na">getCall</span><span class="p">(</span><span class="n">flight</span><span class="p">,</span><span class="w"> </span><span class="s">"getSpeed"</span><span class="p">);</span>
+<span class="w">      </span><span class="n">Call</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">connection</span><span class="p">.</span><span class="na">getCall</span><span class="p">(</span><span class="n">flight</span><span class="p">,</span><span class="w"> </span><span class="s">"getSpeed"</span><span class="p">);</span>
 
 <span class="w">      </span><span class="c1">// Build a function that reads the altitude and the speed</span>
 <span class="w">      </span><span class="n">Expression</span><span class="p">.</span><span class="na">Bound</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Expression</span><span class="p">.</span><span class="na">bind</span><span class="p">(</span><span class="n">connection</span><span class="p">);</span>
@@ -2503,7 +2503,7 @@ and the client sends it to the server. The following reads the vessel’s altitu
 <span class="p">}</span>
 </pre></div>
 </div>
-<p><a class="reference internal" href="#krpc.client.Connection.getCall(Class, String, Object)" title="krpc.client.Connection.getCall(Class, String, Object)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">getCall</span></code></a> turns a call into a message, and the static methods of
+<p><a class="reference internal" href="#krpc.client.Connection.getCall(Class, String, Object)" title="krpc.client.Connection.getCall(Class, String, Object)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">getCall</span></code></a> turns a call into a <a class="reference internal" href="#krpc.client.Call" title="krpc.client.Call"><code class="xref java java-type docutils literal notranslate"><span class="pre">Call</span></code></a>, and the static methods of
 <a class="reference internal" href="java/api/krpc/expressions.html#krpc.client.services.KRPC.Expression" title="krpc.client.services.KRPC.Expression"><code class="xref java java-type docutils literal notranslate"><span class="pre">Expression</span></code></a> build the function from it.
 <a class="reference internal" href="#krpc.client.Connection.getCallTemplate(Class, String)" title="krpc.client.Connection.getCallTemplate(Class, String)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">getCallTemplate</span></code></a> names a procedure through its class, with no object or
 arguments, for <code class="docutils literal notranslate"><span class="pre">Expression.callWithArguments</span></code> to supply each argument, as in
@@ -2586,12 +2586,12 @@ repeat its effects. To keep a function running through a load, catch the excepti
 altitude. An <em>event</em> does this efficiently. The server checks a condition, written as a server side
 function, and sends your program an update when it becomes true. The following waits until the
 vessel’s altitude exceeds 1000 meters:</p>
-<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Connection</span><span class="p">;</span>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Call</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Connection</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Event</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.KRPC.Expression</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.SpaceCenter</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.SpaceCenter.Flight</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">krpc.schema.KRPC.ProcedureCall</span><span class="p">;</span>
 
 
 <span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CustomEvent</span><span class="w"> </span><span class="p">{</span>
@@ -2600,9 +2600,9 @@ vessel’s altitude exceeds 1000 meters:</p>
 <span class="w">      </span><span class="n">SpaceCenter</span><span class="w"> </span><span class="n">spaceCenter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SpaceCenter</span><span class="p">.</span><span class="na">newInstance</span><span class="p">(</span><span class="n">connection</span><span class="p">);</span>
 <span class="w">      </span><span class="n">Flight</span><span class="w"> </span><span class="n">flight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spaceCenter</span><span class="p">.</span><span class="na">getActiveVessel</span><span class="p">().</span><span class="na">flight</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
 
-<span class="w">      </span><span class="c1">// Get the remote procedure call as a message object,</span>
+<span class="w">      </span><span class="c1">// Get the remote procedure call,</span>
 <span class="w">      </span><span class="c1">// so it can be passed to the server</span>
-<span class="w">      </span><span class="n">ProcedureCall</span><span class="w"> </span><span class="n">meanAltitude</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">Call</span><span class="w"> </span><span class="n">meanAltitude</span><span class="w"> </span><span class="o">=</span>
 <span class="w">          </span><span class="n">connection</span><span class="p">.</span><span class="na">getCall</span><span class="p">(</span><span class="n">flight</span><span class="p">,</span><span class="w"> </span><span class="s">"getMeanAltitude"</span><span class="p">);</span>
 
 <span class="w">      </span><span class="c1">// Build the function on the server</span>
@@ -2983,24 +2983,24 @@ boolean value, or has parameters.</p>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.Connection.getCall(RemoteObject, String, Object)">
-<span class="pre">krpc.schema</span><span class="pre">.</span><span class="pre">KRPC</span><span class="pre">.</span><span class="pre">ProcedureCall</span> <span class="sig-name descname"><span class="pre">getCall</span></span><span class="sig-paren">(</span><a class="reference internal" href="#krpc.client.RemoteObject" title="krpc.client.RemoteObject"><span class="pre">RemoteObject</span></a><em> <span class="pre">instance</span></em>, <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><em> <span class="pre">method</span></em>, <a class="reference internal" href="java/api/ui/object.html#krpc.client.services.UI.Object" title="krpc.client.services.UI.Object"><span class="pre">Object</span></a><span class="pre">...</span><em> <span class="pre">args</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.Connection.getCall(RemoteObject, String, Object)" title="Link to this definition">#</a></dt>
+<a class="reference internal" href="#krpc.client.Call" title="krpc.client.Call"><span class="pre">Call</span></a> <span class="sig-name descname"><span class="pre">getCall</span></span><span class="sig-paren">(</span><a class="reference internal" href="#krpc.client.RemoteObject" title="krpc.client.RemoteObject"><span class="pre">RemoteObject</span></a><em> <span class="pre">instance</span></em>, <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><em> <span class="pre">method</span></em>, <a class="reference internal" href="java/api/ui/object.html#krpc.client.services.UI.Object" title="krpc.client.services.UI.Object"><span class="pre">Object</span></a><span class="pre">...</span><em> <span class="pre">args</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.Connection.getCall(RemoteObject, String, Object)" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.Connection.getCall(Class, String, Object)">
-<span class="pre">krpc.schema</span><span class="pre">.</span><span class="pre">KRPC</span><span class="pre">.</span><span class="pre">ProcedureCall</span> <span class="sig-name descname"><span class="pre">getCall</span></span><span class="sig-paren">(</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="java.lang.Class"><span class="pre">Class</span></a><span class="pre">&lt;</span><span class="pre">?</span><span class="pre">&gt;</span><em> <span class="pre">clazz</span></em>, <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><em> <span class="pre">method</span></em>, <a class="reference internal" href="java/api/ui/object.html#krpc.client.services.UI.Object" title="krpc.client.services.UI.Object"><span class="pre">Object</span></a><span class="pre">...</span><em> <span class="pre">args</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.Connection.getCall(Class, String, Object)" title="Link to this definition">#</a></dt>
+<a class="reference internal" href="#krpc.client.Call" title="krpc.client.Call"><span class="pre">Call</span></a> <span class="sig-name descname"><span class="pre">getCall</span></span><span class="sig-paren">(</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="java.lang.Class"><span class="pre">Class</span></a><span class="pre">&lt;</span><span class="pre">?</span><span class="pre">&gt;</span><em> <span class="pre">clazz</span></em>, <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><em> <span class="pre">method</span></em>, <a class="reference internal" href="java/api/ui/object.html#krpc.client.services.UI.Object" title="krpc.client.services.UI.Object"><span class="pre">Object</span></a><span class="pre">...</span><em> <span class="pre">args</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.Connection.getCall(Class, String, Object)" title="Link to this definition">#</a></dt>
 <dd><p>Converts a call to a method of a remote object, or of a class as for
-<a class="reference internal" href="#krpc.client.Connection.addStream(Class, String, Object)" title="krpc.client.Connection.addStream(Class, String, Object)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">addStream</span></code></a>, into a procedure call message. The message is for a server
-side function built with the expression API. See <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-api"><span class="std std-ref">The Expression API</span></a>.</p>
+<a class="reference internal" href="#krpc.client.Connection.addStream(Class, String, Object)" title="krpc.client.Connection.addStream(Class, String, Object)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">addStream</span></code></a>, into a <a class="reference internal" href="#krpc.client.Call" title="krpc.client.Call"><code class="xref java java-type docutils literal notranslate"><span class="pre">Call</span></code></a>, for a server side function built with
+the expression API. See <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-api"><span class="std std-ref">The Expression API</span></a>.</p>
 <p>Throws an <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">IllegalArgumentException</span></code></a> if there is no method of that name
 taking the arguments.</p>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.Connection.getCallTemplate(Class, String)">
-<span class="pre">krpc.schema</span><span class="pre">.</span><span class="pre">KRPC</span><span class="pre">.</span><span class="pre">ProcedureCall</span> <span class="sig-name descname"><span class="pre">getCallTemplate</span></span><span class="sig-paren">(</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="java.lang.Class"><span class="pre">Class</span></a><span class="pre">&lt;</span><span class="pre">?</span><span class="pre">&gt;</span><em> <span class="pre">clazz</span></em>, <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><em> <span class="pre">method</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.Connection.getCallTemplate(Class, String)" title="Link to this definition">#</a></dt>
-<dd><p>The call template of a member, a procedure call message that names the procedure and
-carries no arguments, for <code class="docutils literal notranslate"><span class="pre">Expression.callWithArguments</span></code> to supply each one. The member is
+<a class="reference internal" href="#krpc.client.CallTemplate" title="krpc.client.CallTemplate"><span class="pre">CallTemplate</span></a> <span class="sig-name descname"><span class="pre">getCallTemplate</span></span><span class="sig-paren">(</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="java.lang.Class"><span class="pre">Class</span></a><span class="pre">&lt;</span><span class="pre">?</span><span class="pre">&gt;</span><em> <span class="pre">clazz</span></em>, <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><em> <span class="pre">method</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.Connection.getCallTemplate(Class, String)" title="Link to this definition">#</a></dt>
+<dd><p>The call template of a member, a <a class="reference internal" href="#krpc.client.CallTemplate" title="krpc.client.CallTemplate"><code class="xref java java-type docutils literal notranslate"><span class="pre">CallTemplate</span></code></a> that names the procedure and carries
+no arguments, for <code class="docutils literal notranslate"><span class="pre">Expression.callWithArguments</span></code> to supply each one. The member is
 named through its class or service, with no instance, by the name of its method, such as
 <code class="docutils literal notranslate"><span class="pre">getCallTemplate(SpaceCenter.Engine.class,</span> <span class="pre">&quot;getHasFuel&quot;)</span></code>. A property’s setter is named
 <code class="docutils literal notranslate"><span class="pre">set&lt;Name&gt;</span></code>.</p>
@@ -3188,6 +3188,26 @@ returns a tag for it. It is called straight away if the event has already ended.
 <dd><p>The stream the event is made from.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="java type">
+<dt class="sig sig-object java" id="krpc.client.Procedure">
+<span class="pre">abstract</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">Procedure</span></span><a class="headerlink" href="#krpc.client.Procedure" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure, as a <a class="reference internal" href="#krpc.client.Call" title="krpc.client.Call"><code class="xref java java-type docutils literal notranslate"><span class="pre">Call</span></code></a> or a <a class="reference internal" href="#krpc.client.CallTemplate" title="krpc.client.CallTemplate"><code class="xref java java-type docutils literal notranslate"><span class="pre">CallTemplate</span></code></a>, which
+<code class="docutils literal notranslate"><span class="pre">Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">Expression.callWithArguments</span></code> take.</p>
+</dd></dl>
+
+<dl class="java type">
+<dt class="sig sig-object java" id="krpc.client.Call">
+<span class="pre">final</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">Call</span></span> <span class="pre">extends</span> <a class="reference internal" href="#krpc.client.Procedure" title="krpc.client.Procedure"><span class="pre">Procedure</span></a><a class="headerlink" href="#krpc.client.Call" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure with its arguments, returned by <a class="reference internal" href="#krpc.client.Connection.getCall(Class, String, Object)" title="krpc.client.Connection.getCall(Class, String, Object)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Connection.getCall</span></code></a>.</p>
+</dd></dl>
+
+<dl class="java type">
+<dt class="sig sig-object java" id="krpc.client.CallTemplate">
+<span class="pre">final</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">CallTemplate</span></span> <span class="pre">extends</span> <a class="reference internal" href="#krpc.client.Procedure" title="krpc.client.Procedure"><span class="pre">Procedure</span></a><a class="headerlink" href="#krpc.client.CallTemplate" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure with no arguments, returned by
+<a class="reference internal" href="#krpc.client.Connection.getCallTemplate(Class, String)" title="krpc.client.Connection.getCallTemplate(Class, String)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Connection.getCallTemplate</span></code></a>.</p>
 </dd></dl>
 
 <dl class="java type">

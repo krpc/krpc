@@ -1,3 +1,4 @@
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.Event;
 import krpc.client.Stream;
@@ -7,7 +8,6 @@ import krpc.client.services.SpaceCenter.Flight;
 import krpc.client.services.SpaceCenter.Node;
 import krpc.client.services.SpaceCenter.ReferenceFrame;
 import krpc.client.services.SpaceCenter.Resources;
-import krpc.schema.KRPC.ProcedureCall;
 
 import org.javatuples.Triplet;
 
@@ -51,7 +51,7 @@ public class LaunchIntoOrbit {
         String[] names = {"First", "Second"};
         for (int i = 0; i < stages.length; i++) {
             String name = names[i];
-            ProcedureCall amount =
+            Call amount =
                 connection.getCall(stages[i], "amount", fuels[i]);
             Event event = connection.addEvent(
                 e.lessThan(e.call(amount), e.constantFloat(0.1f)));
@@ -87,7 +87,7 @@ public class LaunchIntoOrbit {
         // Fine tune the apoapsis at 25% thrust
         vessel.getControl().setThrottle(0.25f);
         {
-            ProcedureCall apoapsisAltitude = connection.getCall(
+            Call apoapsisAltitude = connection.getCall(
                 vessel.getOrbit(), "getApoapsisAltitude");
             Expression expr = e.greaterThanOrEqual(
                 e.call(apoapsisAltitude), e.constantDouble(targetAltitude));
@@ -102,7 +102,7 @@ public class LaunchIntoOrbit {
         // Wait until out of atmosphere
         System.out.println("Coasting out of atmosphere");
         {
-            ProcedureCall meanAltitude =
+            Call meanAltitude =
                 connection.getCall(vessel.flight(null), "getMeanAltitude");
             Expression expr = e.greaterThanOrEqual(
                 e.call(meanAltitude), e.constantDouble(70500));
@@ -152,7 +152,7 @@ public class LaunchIntoOrbit {
         // Execute burn
         System.out.println("Ready to execute burn");
         {
-            ProcedureCall timeToApoapsis =
+            Call timeToApoapsis =
                 connection.getCall(vessel.getOrbit(), "getTimeToApoapsis");
             Expression expr = e.lessThanOrEqual(
                 e.call(timeToApoapsis), e.constantDouble(burnTime / 2.0));

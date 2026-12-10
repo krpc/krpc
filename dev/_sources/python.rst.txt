@@ -994,8 +994,8 @@ Client API Reference
    .. method:: get_call(func, *args, **kwargs)
 
       Converts a call to the remote procedure *func* with arguments *args* and *kwargs* into a
-      ``KRPC.ProcedureCall`` message, for use in a server side function built with the
-      expression API. See :ref:`server-side-functions-api`. Takes the forms of
+      :class:`krpc.call.Call`, for use in a server side function built with the expression
+      API. See :ref:`server-side-functions-api`. Takes the forms of
       :meth:`add_stream` that are one call: a lambda of one remote call, a ``def`` of one
       assignment to a property then its value, or ``getattr`` or ``setattr``. Raises
       ``ValueError`` for a function that is not one call, and ``TypeError`` for arguments the
@@ -1003,7 +1003,7 @@ Client API Reference
 
    .. method:: get_call_template(func, *args)
 
-      The call template of the remote procedure *func*, a ``KRPC.ProcedureCall`` message that
+      The call template of the remote procedure *func*, a :class:`krpc.call.CallTemplate` that
       names the procedure and carries no arguments, for
       ``Expression.call_with_arguments`` to supply each one. Takes the forms of
       :meth:`get_call`, with a class in place of the instance and no arguments, such as
@@ -1013,6 +1013,22 @@ Client API Reference
       ``Engine.has_fuel`` or ``Engine.toggle_mode``, is converted to its call template, and a
       property gives its getter's. Raises a ``TypeError`` for a member reached through an
       object. :ref:`server-side-functions-collections` uses a call template.
+
+.. class:: krpc.call.Procedure
+
+   A call of a remote procedure, as a :class:`krpc.call.Call` or a
+   :class:`krpc.call.CallTemplate`, which ``Expression.call`` and
+   ``Expression.call_with_arguments`` take.
+
+.. class:: krpc.call.Call
+
+   A call of a remote procedure with its arguments, returned by
+   :meth:`krpc.Connection.get_call`. Derives from :class:`krpc.call.Procedure`.
+
+.. class:: krpc.call.CallTemplate
+
+   A call of a remote procedure with no arguments, returned by
+   :meth:`krpc.Connection.get_call_template`. Derives from :class:`krpc.call.Procedure`.
 
 .. class:: krpc.stream.Stream
 

@@ -2521,12 +2521,12 @@ altitude and speed together:</p>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>A procedure’s <code class="docutils literal notranslate"><span class="pre">_call</span></code> function, such as <code class="docutils literal notranslate"><span class="pre">mean_altitude_call</span></code>, returns a <a class="reference internal" href="#_CPPv4I0EN4krpc4CallE" title="krpc::Call"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Call</span></code></a>.
-It converts to the message <a class="reference internal" href="cpp/api/krpc/expressions.html#_CPPv4N4krpc8services4KRPC10Expression4callERN4krpc10ConnectionEN4krpc6schema13ProcedureCallE" title="krpc::services::KRPC::Expression::call"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">call()</span></code></a> embeds in the
-function. A static function with <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> added to the name, such as
-<code class="docutils literal notranslate"><span class="pre">Engine::has_fuel_call_template()</span></code>, returns the call template. It names the procedure and
-carries no arguments, for <a class="reference internal" href="cpp/api/krpc/expressions.html#_CPPv4N4krpc8services4KRPC10Expression19call_with_argumentsERN4krpc10ConnectionEN4krpc6schema13ProcedureCallENSt3mapI7int32_t10ExpressionEE" title="krpc::services::KRPC::Expression::call_with_arguments"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">call_with_arguments()</span></code></a> to
-supply each one, as in <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-collections"><span class="std std-ref">Functions and Collections</span></a>. Either function takes <code class="docutils literal notranslate"><span class="pre">__</span></code>
+<p>A procedure’s <code class="docutils literal notranslate"><span class="pre">_call</span></code> function, such as <code class="docutils literal notranslate"><span class="pre">mean_altitude_call</span></code>, returns a <a class="reference internal" href="#_CPPv4I0EN4krpc4CallE" title="krpc::Call"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Call</span></code></a>,
+which <a class="reference internal" href="cpp/api/krpc/expressions.html#_CPPv4N4krpc8services4KRPC10Expression4callERN4krpc10ConnectionEN4krpc9ProcedureE" title="krpc::services::KRPC::Expression::call"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">call()</span></code></a> embeds in the function. A static function
+with <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> added to the name, such as <code class="docutils literal notranslate"><span class="pre">Engine::has_fuel_call_template()</span></code>, returns a
+<a class="reference internal" href="#_CPPv4N4krpc12CallTemplateE" title="krpc::CallTemplate"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">CallTemplate</span></code></a>. It names the procedure and carries no arguments, for
+<a class="reference internal" href="cpp/api/krpc/expressions.html#_CPPv4N4krpc8services4KRPC10Expression19call_with_argumentsERN4krpc10ConnectionEN4krpc9ProcedureENSt3mapI7int32_t10ExpressionEE" title="krpc::services::KRPC::Expression::call_with_arguments"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">call_with_arguments()</span></code></a> to supply each one, as in
+<a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-collections"><span class="std std-ref">Functions and Collections</span></a>. Either function takes <code class="docutils literal notranslate"><span class="pre">__</span></code>
 in place of <code class="docutils literal notranslate"><span class="pre">_</span></code> where a member already has its name.
 <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-api"><span class="std std-ref">The Expression API</span></a> in the <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions"><span class="std std-ref">server side functions guide</span></a> describes how to build functions.</p>
 <p><a class="reference internal" href="#_CPPv4I0DpEN4krpc3runE1TRKN8services4KRPC10ExpressionEDpRK4Args" title="krpc::run"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">run()</span></code></a>, <a class="reference internal" href="#_CPPv4N4krpc7compileERKN8services4KRPC10ExpressionE" title="krpc::compile"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">compile()</span></code></a>, <a class="reference internal" href="#_CPPv4I0EN4krpc10add_streamE6StreamI1TERKN8services4KRPC10ExpressionE" title="krpc::add_stream"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_stream()</span></code></a> and <a class="reference internal" href="#_CPPv4N4krpc9add_eventERKN8services4KRPC10ExpressionE" title="krpc::add_event"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_event()</span></code></a>
@@ -2932,17 +2932,31 @@ default-constructed <code class="docutils literal notranslate"><span class="pre"
 </dd></dl>
 
 <dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc9ProcedureE">
+<span id="_CPPv3N4krpc9ProcedureE"></span><span id="_CPPv2N4krpc9ProcedureE"></span><span id="krpc::Procedure"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Procedure</span></span></span><a class="headerlink" href="#_CPPv4N4krpc9ProcedureE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A call of a remote procedure, as a <a class="reference internal" href="#_CPPv4I0EN4krpc4CallE" title="krpc::Call"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Call</span></code></a> or a <a class="reference internal" href="#_CPPv4N4krpc12CallTemplateE" title="krpc::CallTemplate"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">CallTemplate</span></code></a>, which
+<a class="reference internal" href="cpp/api/krpc/expressions.html#_CPPv4N4krpc8services4KRPC10Expression4callERN4krpc10ConnectionEN4krpc9ProcedureE" title="krpc::services::KRPC::Expression::call"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">call()</span></code></a> and
+<a class="reference internal" href="cpp/api/krpc/expressions.html#_CPPv4N4krpc8services4KRPC10Expression19call_with_argumentsERN4krpc10ConnectionEN4krpc9ProcedureENSt3mapI7int32_t10ExpressionEE" title="krpc::services::KRPC::Expression::call_with_arguments"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">call_with_arguments()</span></code></a> take.</p>
+</dd></dl>
+
+<dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4I0EN4krpc4CallE">
 <span id="_CPPv3I0EN4krpc4CallE"></span><span id="_CPPv2I0EN4krpc4CallE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Call</span></span></span><a class="headerlink" href="#_CPPv4I0EN4krpc4CallE" title="Link to this definition">#</a><br /></dt>
 <dd><p>A call of a remote procedure that returns a <code class="docutils literal notranslate"><span class="pre">T</span></code>, with its arguments, returned by a
-procedure’s <code class="docutils literal notranslate"><span class="pre">_call</span></code> function. It converts to the <code class="docutils literal notranslate"><span class="pre">krpc::schema::ProcedureCall</span></code> message it
-holds.</p>
+procedure’s <code class="docutils literal notranslate"><span class="pre">_call</span></code> function. Derives <a class="reference internal" href="#_CPPv4N4krpc9ProcedureE" title="krpc::Procedure"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Procedure</span></code></a>.</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK4krpc4Call6streamEv">
 <span id="_CPPv3NK4krpc4Call6streamEv"></span><span id="_CPPv2NK4krpc4Call6streamEv"></span><span id="krpc::Call::streamC"></span><a class="reference internal" href="#_CPPv4I0EN4krpc6StreamE" title="krpc::Stream"><span class="n"><span class="pre">Stream</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN4krpc4CallE" title="krpc::Call::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stream</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4krpc4Call6streamEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Create a stream of the call. See <a class="reference internal" href="#cpp-client-streams"><span class="std std-ref">Streaming Data</span></a>.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc12CallTemplateE">
+<span id="_CPPv3N4krpc12CallTemplateE"></span><span id="_CPPv2N4krpc12CallTemplateE"></span><span id="krpc::CallTemplate"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CallTemplate</span></span></span><a class="headerlink" href="#_CPPv4N4krpc12CallTemplateE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A call of a remote procedure with no arguments, returned by a procedure’s <code class="docutils literal notranslate"><span class="pre">_call_template</span></code>
+function. Derives <a class="reference internal" href="#_CPPv4N4krpc9ProcedureE" title="krpc::Procedure"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Procedure</span></code></a>.</p>
 </dd></dl>
 
 <dl class="cpp class">

@@ -664,8 +664,9 @@ language’s own form where it has one, such as an enum and a struct in C++ and 
 runtime leaves the client’s API as it is. A connection error carries its status and reason as
 strings or as enumerations of the client. C-nano is the exception, as its
 <a class="reference internal" href="client-design/cnano.html"><span class="doc">design page</span></a> describes.</p>
-<p>Two parts of the API still name a message: <code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code>, and the call that
-<code class="docutils literal notranslate"><span class="pre">Expression.Call</span></code> takes and the call forms return.</p>
+<p>A call form returns a <code class="docutils literal notranslate"><span class="pre">Call</span></code> or a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> of the client, each a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>.
+<code class="docutils literal notranslate"><span class="pre">Expression.Call</span></code> takes a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which has no accessors. The C++ <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code> also
+carries its result type. <code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code> still returns a message in every client.</p>
 <p>The generated stubs call a runtime API that names messages, such as the encoder and the function
 that invokes a procedure. It is public, as the stubs are in another package or assembly, and it is
 outside the client’s compatibility guarantee. C# marks it with <code class="docutils literal notranslate"><span class="pre">[EditorBrowsable(Never)]</span></code>, and
@@ -1017,9 +1018,9 @@ method runs on the connection of the service the class is reached through.</p></
 <li><p>In C#, Java and C++ a class is a type. The connection is the static method’s first argument. In
 C-nano, every function takes the connection first.</p></li>
 </ul>
-<p>A stream or call message of a static method never takes the connection a second time. In C# and
-Java, a stream runs on the connection its <code class="docutils literal notranslate"><span class="pre">AddStream</span></code> is called on, and the connection named in
-the call is not used. A call message holds no connection.</p>
+<p>A stream or call of a static method never takes the connection a second time. In C# and Java, a
+stream runs on the connection its <code class="docutils literal notranslate"><span class="pre">AddStream</span></code> is called on, and the connection named in the call
+is not used. A <code class="docutils literal notranslate"><span class="pre">Call</span></code> in C# and Java holds no connection.</p>
 <p>C#, Java and C++ also generate <code class="docutils literal notranslate"><span class="pre">Bind</span></code> on each class with static methods. It returns a <code class="docutils literal notranslate"><span class="pre">Bound</span></code>
 object holding the connection, with each static method minus that parameter. It is the counterpart
 of <code class="docutils literal notranslate"><span class="pre">conn.krpc.Expression</span></code> in Python, and shortens an expression tree that passes the connection

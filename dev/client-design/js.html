@@ -664,7 +664,7 @@ false.</p></li>
 </ul>
 <p>Structures are classes, so a plain object is never a value. A trailing plain object, with the
 prototype <code class="docutils literal notranslate"><span class="pre">Object.prototype</span></code> or <code class="docutils literal notranslate"><span class="pre">null</span></code>, then holds arguments by name. A protobuf message, such
-as a <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code>, is a plain object too, and <code class="docutils literal notranslate"><span class="pre">isMessage</span></code> tells it apart.</p>
+as <code class="docutils literal notranslate"><span class="pre">Services</span></code>, is a plain object too, and <code class="docutils literal notranslate"><span class="pre">isMessage</span></code> tells it apart.</p>
 <p><code class="docutils literal notranslate"><span class="pre">codec.ts</span></code> encodes values with the <code class="docutils literal notranslate"><span class="pre">BinaryReader</span></code> and <code class="docutils literal notranslate"><span class="pre">BinaryWriter</span></code> of
 <code class="docutils literal notranslate"><span class="pre">&#64;bufbuild/protobuf</span></code>. Its 64-bit integers are <code class="docutils literal notranslate"><span class="pre">bigint</span></code>, so a <code class="docutils literal notranslate"><span class="pre">uint64</span></code> above 2^53 round
 trips.</p>
@@ -829,7 +829,8 @@ value that arrives during the call is dropped.</p>
 <code class="docutils literal notranslate"><span class="pre">compiler/</span></code> compiles a JavaScript function into one.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">getCall</span></code> takes a function returning one call, as <code class="docutils literal notranslate"><span class="pre">addStream</span></code> does, and returns the
-<code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> it captures. It is synchronous, as the capture sends nothing.</p></li>
+<code class="docutils literal notranslate"><span class="pre">Call</span></code> that holds the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> it captures. It is synchronous, as the capture sends
+nothing.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">getCallTemplate</span></code> takes a member function itself, such as <code class="docutils literal notranslate"><span class="pre">Engine.prototype.getHasFuel</span></code>.
 A <code class="docutils literal notranslate"><span class="pre">WeakMap</span></code> holds the procedure of each member function the connection builds. A capture
 would need an object to call the member on, and arguments it cannot encode. The declarations

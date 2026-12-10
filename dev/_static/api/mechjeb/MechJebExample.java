@@ -1,3 +1,4 @@
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.Event;
 import krpc.client.services.KRPC.Expression;
@@ -5,7 +6,6 @@ import krpc.client.services.MechJeb;
 import krpc.client.services.MechJeb.AscentGuidance;
 import krpc.client.services.SpaceCenter;
 import krpc.client.services.SpaceCenter.Vessel;
-import krpc.schema.KRPC.ProcedureCall;
 
 public class MechJebExample {
     public static void main(String[] args) {
@@ -22,7 +22,7 @@ public class MechJebExample {
 
         vessel.getControl().activateNextStage();
 
-        ProcedureCall enabled = connection.getCall(ascent, "getEnabled");
+        Call enabled = connection.getCall(ascent, "getEnabled");
         Expression.Bound e = Expression.bind(connection);
         Expression expr = e.equal(e.call(enabled), e.constantBool(false));
         Event event = connection.addEvent(expr);

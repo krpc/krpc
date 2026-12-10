@@ -2088,8 +2088,7 @@ altitude and speed together:</p>
 <span class="kd">local</span><span class="w"> </span><span class="nv">vessel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">conn</span><span class="p">.</span><span class="py">space_center</span><span class="p">.</span><span class="py">active_vessel</span>
 <span class="kd">local</span><span class="w"> </span><span class="nv">flight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">vessel</span><span class="p">:</span><span class="nf">flight</span><span class="p">(</span><span class="nv">vessel</span><span class="p">.</span><span class="py">orbit</span><span class="p">.</span><span class="py">body</span><span class="p">.</span><span class="py">reference_frame</span><span class="p">)</span>
 
-<span class="c1">-- Get the remote procedure calls as messages, so they can be passed to the</span>
-<span class="c1">-- server</span>
+<span class="c1">-- Get the remote procedure calls, so they can be passed to the server</span>
 <span class="kd">local</span><span class="w"> </span><span class="nv">mean_altitude_call</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">conn</span><span class="p">:</span><span class="nf">get_call</span><span class="p">(</span><span class="nv">flight</span><span class="p">.</span><span class="py">get_mean_altitude</span><span class="p">,</span><span class="w"> </span><span class="nv">flight</span><span class="p">)</span>
 <span class="kd">local</span><span class="w"> </span><span class="nv">speed_call</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">conn</span><span class="p">:</span><span class="nf">get_call</span><span class="p">(</span><span class="nv">flight</span><span class="p">.</span><span class="py">get_speed</span><span class="p">,</span><span class="w"> </span><span class="nv">flight</span><span class="p">)</span>
 
@@ -2106,7 +2105,7 @@ altitude and speed together:</p>
 <span class="w">                   </span><span class="nv">value</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">value</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
 </pre></div>
 </div>
-<p><a class="reference internal" href="#lua-krpc.Connection.get_call" title="krpc.Connection.get_call"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">get_call()</span></code></a> returns the call a procedure makes, as a message for
+<p><a class="reference internal" href="#lua-krpc.Connection.get_call" title="krpc.Connection.get_call"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">get_call()</span></code></a> returns the call a procedure makes, as a <a class="reference internal" href="#lua-krpc.Call" title="krpc.Call"><code class="xref lua lua-class docutils literal notranslate"><span class="pre">Call</span></code></a> for
 <a class="reference internal" href="lua/api/krpc/expressions.html#lua-KRPC.Expression.call" title="KRPC.Expression.call"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">call()</span></code></a> to embed in the function. A property is read through its getter,
 such as <code class="docutils literal notranslate"><span class="pre">flight.get_speed</span></code>, with the object as the first argument.
 <a class="reference internal" href="#lua-krpc.Connection.get_call_template" title="krpc.Connection.get_call_template"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">get_call_template()</span></code></a> names a procedure through its class, with no object or
@@ -2287,9 +2286,9 @@ calling <a class="reference internal" href="#lua-krpc.connect" title="krpc.conne
 
 <dl class="lua method">
 <dt class="sig sig-object lua" id="lua-krpc.Connection.get_call">
-<span class="sig-name descname"><span class="pre">get_call</span></span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">procedure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">function</span></code><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">...</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">table</span></code><a class="headerlink" href="#lua-krpc.Connection.get_call" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">get_call</span></span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">procedure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">function</span></code><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">...</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lua-krpc.Call" title="krpc.Call"><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">krpc.Call</span></code></a><a class="headerlink" href="#lua-krpc.Connection.get_call" title="Link to this definition">#</a></dt>
 <dd><p>The call a procedure of a service or a class makes with the given arguments, as a
-<code class="docutils literal notranslate"><span class="pre">KRPC.ProcedureCall</span></code> message for <a class="reference internal" href="lua/api/krpc/expressions.html#lua-KRPC.Expression.call" title="KRPC.Expression.call"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">call()</span></code></a>. A property is read
+<a class="reference internal" href="#lua-krpc.Call" title="krpc.Call"><code class="xref lua lua-class docutils literal notranslate"><span class="pre">Call</span></code></a> for <a class="reference internal" href="lua/api/krpc/expressions.html#lua-KRPC.Expression.call" title="KRPC.Expression.call"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">call()</span></code></a>. A property is read
 through its getter, <code class="docutils literal notranslate"><span class="pre">get_&lt;name&gt;</span></code>, and set through its setter, <code class="docutils literal notranslate"><span class="pre">set_&lt;name&gt;</span></code>, each with
 the object or the service as the first argument.</p>
 <p>Raises an error if a service’s property is not given the service.</p>
@@ -2297,9 +2296,9 @@ the object or the service as the first argument.</p>
 
 <dl class="lua method">
 <dt class="sig sig-object lua" id="lua-krpc.Connection.get_call_template">
-<span class="sig-name descname"><span class="pre">get_call_template</span></span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">procedure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">function</span></code><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">table</span></code><a class="headerlink" href="#lua-krpc.Connection.get_call_template" title="Link to this definition">#</a></dt>
-<dd><p>The call template of a procedure of a service or a class, a <code class="docutils literal notranslate"><span class="pre">KRPC.ProcedureCall</span></code> message
-that names the procedure and carries no arguments, for
+<span class="sig-name descname"><span class="pre">get_call_template</span></span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">procedure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">function</span></code><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lua-krpc.CallTemplate" title="krpc.CallTemplate"><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">krpc.CallTemplate</span></code></a><a class="headerlink" href="#lua-krpc.Connection.get_call_template" title="Link to this definition">#</a></dt>
+<dd><p>The call template of a procedure of a service or a class, a <a class="reference internal" href="#lua-krpc.CallTemplate" title="krpc.CallTemplate"><code class="xref lua lua-class docutils literal notranslate"><span class="pre">CallTemplate</span></code></a> that
+names the procedure and carries no arguments, for
 <a class="reference internal" href="lua/api/krpc/expressions.html#lua-KRPC.Expression.call_with_arguments" title="KRPC.Expression.call_with_arguments"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">call_with_arguments()</span></code></a> to supply each one. The procedure is reached
 through its class or service, such as <code class="docutils literal notranslate"><span class="pre">conn.space_center.Engine.get_has_fuel</span></code>. The
 procedure itself, passed where a call is expected, is converted to its call template.</p>
@@ -2330,6 +2329,27 @@ argument does not match its parameter.</p>
 other services is a field too, such as <code class="docutils literal notranslate"><span class="pre">space_center</span></code>.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="lua class">
+<dt class="sig sig-object lua" id="lua-krpc.Procedure">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">krpc.</span></span><span class="sig-name descname"><span class="pre">Procedure</span></span><a class="headerlink" href="#lua-krpc.Procedure" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure, as a <a class="reference internal" href="#lua-krpc.Call" title="krpc.Call"><code class="xref lua lua-class docutils literal notranslate"><span class="pre">Call</span></code></a> or a <a class="reference internal" href="#lua-krpc.CallTemplate" title="krpc.CallTemplate"><code class="xref lua lua-class docutils literal notranslate"><span class="pre">CallTemplate</span></code></a>, which
+<a class="reference internal" href="lua/api/krpc/expressions.html#lua-KRPC.Expression.call" title="KRPC.Expression.call"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">call()</span></code></a> and <a class="reference internal" href="lua/api/krpc/expressions.html#lua-KRPC.Expression.call_with_arguments" title="KRPC.Expression.call_with_arguments"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">call_with_arguments()</span></code></a> take.</p>
+</dd></dl>
+
+<dl class="lua class">
+<dt class="sig sig-object lua" id="lua-krpc.Call">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">krpc.</span></span><span class="sig-name descname"><span class="pre">Call</span></span><a class="headerlink" href="#lua-krpc.Call" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure with its arguments, returned by <a class="reference internal" href="#lua-krpc.Connection.get_call" title="krpc.Connection.get_call"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">Connection:get_call()</span></code></a>.
+Derives from <a class="reference internal" href="#lua-krpc.Procedure" title="krpc.Procedure"><code class="xref lua lua-class docutils literal notranslate"><span class="pre">Procedure</span></code></a>.</p>
+</dd></dl>
+
+<dl class="lua class">
+<dt class="sig sig-object lua" id="lua-krpc.CallTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">krpc.</span></span><span class="sig-name descname"><span class="pre">CallTemplate</span></span><a class="headerlink" href="#lua-krpc.CallTemplate" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure with no arguments, returned by
+<a class="reference internal" href="#lua-krpc.Connection.get_call_template" title="krpc.Connection.get_call_template"><code class="xref lua lua-meth docutils literal notranslate"><span class="pre">Connection:get_call_template()</span></code></a>. Derives from <a class="reference internal" href="#lua-krpc.Procedure" title="krpc.Procedure"><code class="xref lua lua-class docutils literal notranslate"><span class="pre">Procedure</span></code></a>.</p>
 </dd></dl>
 
 <dl class="lua data">

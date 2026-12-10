@@ -18,8 +18,9 @@ Each member ``foo`` has two helpers, ``foo_call`` and the static ``foo_call_temp
 ``foo_call`` returns a ``Call<T>``, typed by the member's return type, so a stream is added with
 ``foo_call().stream()`` and the program never writes ``T``. A ``_stream`` helper per member would
 double the functions in each header and in the API reference, for a shorthand of one call.
-``Call<T>`` converts to ``schema::ProcedureCall``, so it passes to ``Expression::call`` unchanged.
-It holds the connection strongly, as a service or object does.
+``Call<T>`` and ``CallTemplate`` derive ``Procedure``, the parameter type of ``Expression::call``.
+A ``Procedure`` holds the message and has no accessors. ``Call<T>`` holds the connection
+strongly, as a service or object does.
 
 The helpers of a member ``foo`` take ``__`` in place of ``_`` where the scope has a member of
 that name, as in ``foo__call`` beside a method ``foo_call``. Server names hold only letters and

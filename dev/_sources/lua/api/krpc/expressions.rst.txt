@@ -142,7 +142,7 @@ assembled and run.
 
          The object is given by its object identifier.
 
-   .. staticmethod:: call(call: krpc.schema.ProcedureCall): KRPC.Expression
+   .. staticmethod:: call(call: krpc.Procedure): KRPC.Expression
 
       An RPC call.
 
@@ -155,7 +155,7 @@ assembled and run.
          evaluated for its effects, as a statement in a :meth:`KRPC.Expression.block`. A collection the
          procedure returns is copied, as a client would receive it.
 
-   .. staticmethod:: call_with_arguments(call: krpc.schema.ProcedureCall, args: Map): KRPC.Expression
+   .. staticmethod:: call_with_arguments(call: krpc.Procedure, args: Map): KRPC.Expression
 
       An RPC call, with its arguments computed by expressions.
 

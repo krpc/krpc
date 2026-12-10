@@ -1,3 +1,4 @@
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.Event;
 import krpc.client.RemoteObject;
@@ -6,7 +7,6 @@ import krpc.client.services.KRPC.Type;
 import krpc.client.services.SpaceCenter;
 import krpc.client.services.SpaceCenter.Flight;
 import krpc.client.services.SpaceCenter.Vessel;
-import krpc.schema.KRPC.ProcedureCall;
 
 
 public class TargetEvent {
@@ -16,7 +16,7 @@ public class TargetEvent {
       Vessel someVessel = spaceCenter.getVessels().get(0);
       // [docs]
       Expression.Bound e = Expression.bind(connection);
-      ProcedureCall target =
+      Call target =
           connection.getCall(SpaceCenter.class, "getTargetVessel");
       Expression expr = e.equal(
           e.call(target),

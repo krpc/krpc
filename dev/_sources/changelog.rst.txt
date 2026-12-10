@@ -305,6 +305,8 @@ C# client
 * Server side functions
 
   * Add ``Function.WaitTicks`` and ``Function.WaitUntil``, for a function to wait on the server (:issue:`1470`)
+  * :breaking:`Breaking` Return a ``Call`` from ``Connection.GetCall`` and ``GetSetCall``, and a ``CallTemplate`` from ``GetCallTemplate`` and ``GetSetCallTemplate``, in place of the ``ProcedureCall`` message (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` derive, in ``KRPC.Expression.Call`` and ``CallWithArguments`` (:issue:`1486`)
 
 * Connections
 
@@ -329,6 +331,11 @@ C++ client
 
   * :breaking:`Breaking` Replace the ``_stream`` function of each member with ``stream()`` on the ``krpc::Call<T>`` its ``_call`` function returns (:issue:`1464`)
 
+* Server side functions
+
+  * :breaking:`Breaking` Return a ``CallTemplate`` from the ``_call_template`` functions, in place of the ``ProcedureCall`` message (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``Procedure``, which ``Call<T>`` and ``CallTemplate`` derive, in ``KRPC::Expression::call`` and ``call_with_arguments``. ``Call<T>`` no longer converts to the message (:issue:`1486`)
+
 
 
 Java client
@@ -342,6 +349,11 @@ Java client
 * Connections
 
   * :breaking:`Breaking` Give ``ConnectionException.getStatus`` and ``getReason`` the client's own ``ConnectionStatus`` and ``DisconnectReason`` enumerations (:issue:`1484`)
+
+* Server side functions
+
+  * :breaking:`Breaking` Return a ``Call`` from ``Connection.getCall``, and a ``CallTemplate`` from ``getCallTemplate``, in place of the ``ProcedureCall`` message (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` extend, in ``KRPC.Expression.call`` and ``callWithArguments`` (:issue:`1486`)
 
 
 
@@ -360,6 +372,8 @@ JavaScript client
 * Server side functions
 
   * Add ``waitTicks`` and ``waitUntil``, for a function to wait on the server (:issue:`1470`)
+  * :breaking:`Breaking` Return a ``Call`` from ``Connection.getCall``, and a ``CallTemplate`` from ``getCallTemplate``, in place of the ``ProcedureCall`` message (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` extend, in ``KRPC.Expression.call`` and ``callWithArguments`` (:issue:`1486`)
 
 
 
@@ -372,6 +386,11 @@ Lua client
 * Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
 * :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
 * Give an object returned as its base class its own class (:issue:`1459`)
+* Server side functions
+
+  * :breaking:`Breaking` Return a ``krpc.Call`` from ``Connection:get_call``, and a ``krpc.CallTemplate`` from ``get_call_template``, in place of the ``ProcedureCall`` message table (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``krpc.Procedure``, which ``Call`` and ``CallTemplate`` derive from, in ``KRPC.Expression.call`` and ``call_with_arguments`` (:issue:`1486`)
+
 
 
 Python client
@@ -398,6 +417,8 @@ Python client
 * Server side functions
 
   * Add ``krpc.wait_ticks`` and ``krpc.wait_until``, for a function to wait on the server (:issue:`1470`)
+  * :breaking:`Breaking` Return a ``Call`` from ``Connection.get_call``, and a ``CallTemplate`` from ``get_call_template``, in place of the ``ProcedureCall`` message (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` derive from, in ``KRPC.Expression.call`` and ``call_with_arguments`` (:issue:`1486`)
 
 
 

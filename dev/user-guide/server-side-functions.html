@@ -1793,7 +1793,7 @@ and a comparison:</p>
         <span class="n">var</span> <span class="n">spaceCenter</span> <span class="o">=</span> <span class="n">connection</span><span class="o">.</span><span class="n">SpaceCenter</span><span class="p">();</span>
         <span class="n">var</span> <span class="n">flight</span> <span class="o">=</span> <span class="n">spaceCenter</span><span class="o">.</span><span class="n">ActiveVessel</span><span class="o">.</span><span class="n">Flight</span><span class="p">();</span>
 
-        <span class="o">//</span> <span class="n">Get</span> <span class="n">the</span> <span class="n">remote</span> <span class="n">procedure</span> <span class="n">call</span> <span class="k">as</span> <span class="n">a</span> <span class="n">message</span> <span class="nb">object</span><span class="p">,</span>
+        <span class="o">//</span> <span class="n">Get</span> <span class="n">the</span> <span class="n">remote</span> <span class="n">procedure</span> <span class="n">call</span><span class="p">,</span>
         <span class="o">//</span> <span class="n">so</span> <span class="n">it</span> <span class="n">can</span> <span class="n">be</span> <span class="n">passed</span> <span class="n">to</span> <span class="n">the</span> <span class="n">server</span>
         <span class="n">var</span> <span class="n">meanAltitude</span> <span class="o">=</span> <span class="n">Connection</span><span class="o">.</span><span class="n">GetCall</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="n">flight</span><span class="o">.</span><span class="n">MeanAltitude</span><span class="p">);</span>
 
@@ -1880,12 +1880,12 @@ and a comparison:</p>
 <span class="p">}</span>
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-21-SmF2YQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-21-SmF2YQ==" name="SmF2YQ==" role="tabpanel" tabindex="0"><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Connection</span><span class="p">;</span>
+</div><div aria-labelledby="tab-21-SmF2YQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-21-SmF2YQ==" name="SmF2YQ==" role="tabpanel" tabindex="0"><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Call</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Connection</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Event</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.KRPC.Expression</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.SpaceCenter</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.SpaceCenter.Flight</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">krpc.schema.KRPC.ProcedureCall</span><span class="p">;</span>
 
 
 <span class="n">public</span> <span class="k">class</span><span class="w"> </span><span class="nc">CustomEvent</span> <span class="p">{</span>
@@ -1894,9 +1894,9 @@ and a comparison:</p>
       <span class="n">SpaceCenter</span> <span class="n">spaceCenter</span> <span class="o">=</span> <span class="n">SpaceCenter</span><span class="o">.</span><span class="n">newInstance</span><span class="p">(</span><span class="n">connection</span><span class="p">);</span>
       <span class="n">Flight</span> <span class="n">flight</span> <span class="o">=</span> <span class="n">spaceCenter</span><span class="o">.</span><span class="n">getActiveVessel</span><span class="p">()</span><span class="o">.</span><span class="n">flight</span><span class="p">(</span><span class="n">null</span><span class="p">);</span>
 
-      <span class="o">//</span> <span class="n">Get</span> <span class="n">the</span> <span class="n">remote</span> <span class="n">procedure</span> <span class="n">call</span> <span class="k">as</span> <span class="n">a</span> <span class="n">message</span> <span class="nb">object</span><span class="p">,</span>
+      <span class="o">//</span> <span class="n">Get</span> <span class="n">the</span> <span class="n">remote</span> <span class="n">procedure</span> <span class="n">call</span><span class="p">,</span>
       <span class="o">//</span> <span class="n">so</span> <span class="n">it</span> <span class="n">can</span> <span class="n">be</span> <span class="n">passed</span> <span class="n">to</span> <span class="n">the</span> <span class="n">server</span>
-      <span class="n">ProcedureCall</span> <span class="n">meanAltitude</span> <span class="o">=</span>
+      <span class="n">Call</span> <span class="n">meanAltitude</span> <span class="o">=</span>
           <span class="n">connection</span><span class="o">.</span><span class="n">getCall</span><span class="p">(</span><span class="n">flight</span><span class="p">,</span> <span class="s2">"getMeanAltitude"</span><span class="p">);</span>
 
       <span class="o">//</span> <span class="n">Build</span> <span class="n">the</span> <span class="n">function</span> <span class="n">on</span> <span class="n">the</span> <span class="n">server</span>
@@ -1918,7 +1918,7 @@ and a comparison:</p>
 <span class="n">local</span> <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">local</span> <span class="n">flight</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span><span class="p">:</span><span class="n">flight</span><span class="p">()</span>
 
-<span class="o">--</span> <span class="n">Get</span> <span class="n">the</span> <span class="n">remote</span> <span class="n">procedure</span> <span class="n">call</span> <span class="k">as</span> <span class="n">a</span> <span class="n">message</span><span class="p">,</span>
+<span class="o">--</span> <span class="n">Get</span> <span class="n">the</span> <span class="n">remote</span> <span class="n">procedure</span> <span class="n">call</span><span class="p">,</span>
 <span class="o">--</span> <span class="n">so</span> <span class="n">it</span> <span class="n">can</span> <span class="n">be</span> <span class="n">passed</span> <span class="n">to</span> <span class="n">the</span> <span class="n">server</span>
 <span class="n">local</span> <span class="n">mean_altitude</span> <span class="o">=</span> <span class="n">conn</span><span class="p">:</span><span class="n">get_call</span><span class="p">(</span><span class="n">flight</span><span class="o">.</span><span class="n">get_mean_altitude</span><span class="p">,</span> <span class="n">flight</span><span class="p">)</span>
 
@@ -1937,7 +1937,7 @@ and a comparison:</p>
 <span class="kd">const</span><span class="w"> </span><span class="nx">vessel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">conn</span><span class="p">.</span><span class="nx">spaceCenter</span><span class="p">.</span><span class="nx">getActiveVessel</span><span class="p">();</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">flight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">vessel</span><span class="p">.</span><span class="nx">flight</span><span class="p">();</span>
 
-<span class="c1">// Get the remote procedure call as a message,</span>
+<span class="c1">// Get the remote procedure call,</span>
 <span class="c1">// so it can be passed to the server</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">meanAltitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">conn</span><span class="p">.</span><span class="nx">getCall</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">flight</span><span class="p">.</span><span class="nx">getMeanAltitude</span><span class="p">());</span>
 
@@ -1956,14 +1956,13 @@ and a comparison:</p>
 </div></div>
 <p>Two kinds of object appear here:</p>
 <ul class="simple">
-<li><p>A <strong>procedure call message</strong> describes an RPC without invoking it. Each client builds one
-from a call written in its own language, as the examples show. Building a call message is a
-local operation.</p></li>
-<li><p>An <strong>expression object</strong> is a node of the tree. <a class="reference internal" href="../python/api/krpc/expressions.html#KRPC.Expression.call" title="KRPC.Expression.call"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.call()</span></code></a> embeds a procedure
-call message, which the server invokes on each evaluation. A procedure with no return value
+<li><p>A <strong>call</strong> describes an RPC without invoking it. Each client builds one from a call written in
+its own language, as the examples show. Building a call is a local operation.</p></li>
+<li><p>An <strong>expression object</strong> is a node of the tree. <a class="reference internal" href="../python/api/krpc/expressions.html#KRPC.Expression.call" title="KRPC.Expression.call"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.call()</span></code></a> embeds a call, which
+the server invokes on each evaluation. A procedure with no return value
 embeds as a statement.</p></li>
 </ul>
-<p>A call message carries its arguments, as the call for a stream does. A call template carries none,
+<p>A call carries its arguments, as the call for a stream does. A call template carries none,
 for <a class="reference internal" href="../python/api/krpc/expressions.html#KRPC.Expression.call_with_arguments" title="KRPC.Expression.call_with_arguments"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.call_with_arguments()</span></code></a> to give each one as an expression. See
 <a class="reference internal" href="#server-side-functions-collections"><span class="std std-ref">Functions and Collections</span></a>.</p>
 <p>Each factory method is an RPC that creates one node on the server and returns a handle to it.</p>
@@ -2420,12 +2419,13 @@ the <code class="docutils literal notranslate"><span class="pre">Engine</span></
 <span class="p">}</span>
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-25-SmF2YQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-25-SmF2YQ==" name="SmF2YQ==" role="tabpanel" tabindex="0"><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Connection</span><span class="p">;</span>
+</div><div aria-labelledby="tab-25-SmF2YQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-25-SmF2YQ==" name="SmF2YQ==" role="tabpanel" tabindex="0"><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Call</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.CallTemplate</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Connection</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Event</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.KRPC.Expression</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.KRPC.Type</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.SpaceCenter</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">krpc.schema.KRPC.ProcedureCall</span><span class="p">;</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Arrays</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Collections</span><span class="p">;</span>
@@ -2441,14 +2441,14 @@ the <code class="docutils literal notranslate"><span class="pre">Engine</span></
       <span class="o">//</span> <span class="n">A</span> <span class="n">function</span> <span class="n">taking</span> <span class="n">an</span> <span class="n">engine</span><span class="p">,</span> <span class="n">returning</span> <span class="n">true</span> <span class="k">if</span> <span class="n">it</span> <span class="ow">is</span> <span class="n">out</span> <span class="n">of</span> <span class="n">fuel</span>
       <span class="n">Expression</span> <span class="n">engine</span> <span class="o">=</span>
         <span class="n">e</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s2">"engine"</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">classType</span><span class="p">(</span><span class="s2">"SpaceCenter"</span><span class="p">,</span> <span class="s2">"Engine"</span><span class="p">));</span>
-      <span class="n">ProcedureCall</span> <span class="n">hasFuel</span> <span class="o">=</span> <span class="n">connection</span><span class="o">.</span><span class="n">getCallTemplate</span><span class="p">(</span>
+      <span class="n">CallTemplate</span> <span class="n">hasFuel</span> <span class="o">=</span> <span class="n">connection</span><span class="o">.</span><span class="n">getCallTemplate</span><span class="p">(</span>
         <span class="n">SpaceCenter</span><span class="o">.</span><span class="n">Engine</span><span class="o">.</span><span class="n">class</span><span class="p">,</span> <span class="s2">"getHasFuel"</span><span class="p">);</span>
       <span class="n">Expression</span> <span class="n">outOfFuel</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="k">lambda</span><span class="p">(</span><span class="n">Arrays</span><span class="o">.</span><span class="n">asList</span><span class="p">(</span><span class="n">engine</span><span class="p">),</span>
         <span class="n">e</span><span class="o">.</span><span class="ow">not</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">callWithArguments</span><span class="p">(</span>
           <span class="n">hasFuel</span><span class="p">,</span> <span class="n">Collections</span><span class="o">.</span><span class="n">singletonMap</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">engine</span><span class="p">))));</span>
 
       <span class="o">//</span> <span class="n">Whether</span> <span class="nb">any</span> <span class="n">engine</span> <span class="n">satisfies</span> <span class="n">it</span>
-      <span class="n">ProcedureCall</span> <span class="n">engines</span> <span class="o">=</span>
+      <span class="n">Call</span> <span class="n">engines</span> <span class="o">=</span>
         <span class="n">connection</span><span class="o">.</span><span class="n">getCall</span><span class="p">(</span><span class="n">vessel</span><span class="o">.</span><span class="n">getParts</span><span class="p">(),</span> <span class="s2">"getEngines"</span><span class="p">);</span>
       <span class="n">Expression</span> <span class="n">expr</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">engines</span><span class="p">),</span> <span class="n">outOfFuel</span><span class="p">);</span>
 
@@ -3332,7 +3332,7 @@ particular vessel:</p>
 </pre></div>
 </div>
 </div><div aria-labelledby="tab-30-SmF2YQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-30-SmF2YQ==" name="SmF2YQ==" role="tabpanel" tabindex="0"><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="n">Expression</span><span class="p">.</span><span class="na">Bound</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Expression</span><span class="p">.</span><span class="na">bind</span><span class="p">(</span><span class="n">connection</span><span class="p">);</span>
-<span class="n">ProcedureCall</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span>
+<span class="n">Call</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span>
 <span class="w">    </span><span class="n">connection</span><span class="p">.</span><span class="na">getCall</span><span class="p">(</span><span class="n">SpaceCenter</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="s">"getTargetVessel"</span><span class="p">);</span>
 <span class="n">Expression</span><span class="w"> </span><span class="n">expr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">equal</span><span class="p">(</span>
 <span class="w">    </span><span class="n">e</span><span class="p">.</span><span class="na">call</span><span class="p">(</span><span class="n">target</span><span class="p">),</span>
@@ -3418,7 +3418,7 @@ fuel check from <a class="reference internal" href="#server-side-functions-excep
 </pre></div>
 </div>
 </div><div aria-labelledby="tab-31-SmF2YQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-31-SmF2YQ==" name="SmF2YQ==" role="tabpanel" tabindex="0"><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="n">Expression</span><span class="p">.</span><span class="na">Bound</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Expression</span><span class="p">.</span><span class="na">bind</span><span class="p">(</span><span class="n">connection</span><span class="p">);</span>
-<span class="n">ProcedureCall</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">connection</span><span class="p">.</span><span class="na">getCall</span><span class="p">(</span>
+<span class="n">Call</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">connection</span><span class="p">.</span><span class="na">getCall</span><span class="p">(</span>
 <span class="w">    </span><span class="n">vessel</span><span class="p">.</span><span class="na">getResources</span><span class="p">(),</span><span class="w"> </span><span class="s">"amount"</span><span class="p">,</span><span class="w"> </span><span class="s">"LiquidFuel"</span><span class="p">);</span>
 <span class="n">Expression</span><span class="w"> </span><span class="n">expr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">ifThen</span><span class="p">(</span>
 <span class="w">    </span><span class="n">e</span><span class="p">.</span><span class="na">lessThan</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">call</span><span class="p">(</span><span class="n">amount</span><span class="p">),</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">constantDouble</span><span class="p">(</span><span class="mi">100</span><span class="p">)),</span>

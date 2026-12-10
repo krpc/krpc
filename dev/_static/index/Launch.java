@@ -1,8 +1,8 @@
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.Event;
 import krpc.client.services.KRPC.Expression;
 import krpc.client.services.SpaceCenter;
-import krpc.schema.KRPC.ProcedureCall;
 
 
 public class Launch {
@@ -18,7 +18,7 @@ public class Launch {
       vessel.getControl().activateNextStage();
       System.out.println(vessel.getName() + " has launched");
 
-      ProcedureCall meanAltitude =
+      Call meanAltitude =
           connection.getCall(flight, "getMeanAltitude");
       Expression.Bound e = Expression.bind(connection);
       Expression expr = e.greaterThan(

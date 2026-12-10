@@ -4,7 +4,7 @@ const conn = await connect();
 const vessel = await conn.spaceCenter.getActiveVessel();
 const flight = await vessel.flight();
 
-// Get the remote procedure call as a message,
+// Get the remote procedure call,
 // so it can be passed to the server
 const meanAltitude = conn.getCall(() => flight.getMeanAltitude());
 
