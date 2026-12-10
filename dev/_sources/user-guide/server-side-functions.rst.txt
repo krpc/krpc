@@ -459,6 +459,8 @@ serves many inputs. This computes how long a burn takes, for several changes in 
 
 An event or a stream runs its function with no arguments.
 
+.. _server-side-functions-state:
+
 State Between Updates
 ^^^^^^^^^^^^^^^^^^^^^
 
@@ -484,7 +486,8 @@ counts the stream updates in which the engines are firing:
 
       A C# lambda is an expression tree, which cannot assign to a variable. Build the function
       with the :ref:`expression API <server-side-functions-api>`, and create the variable with
-      :meth:`Expression.state_variable`.
+      :meth:`Expression.state_variable`, as in :ref:`this example
+      <server-side-functions-state-variables>`.
 
    .. group-tab:: JavaScript
 
@@ -1414,6 +1417,71 @@ climbs past 1000 m, then reads its altitude:
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
+
+.. _server-side-functions-state-variables:
+
+A state variable keeps its value from one evaluation of a function to the next, as in
+:ref:`server-side-functions-state`. :meth:`Expression.state_variable` creates one from a name
+and an initial value. This stream counts the updates in which the engines are firing:
+
+.. tabs::
+
+   .. group-tab:: Python
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/StateVariable.py
+         :language: python
+         :start-after: [docs]
+         :end-before: [/docs]
+
+   .. group-tab:: C#
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/StateVariable.cs
+         :language: csharp
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: C++
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/StateVariable.cpp
+         :language: cpp
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: C
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/StateVariable.c
+         :language: c
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Java
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/StateVariable.java
+         :language: java
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Lua
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/StateVariable.lua
+         :language: lua
+         :start-after: [docs]
+         :end-before: [/docs]
+
+   .. group-tab:: JavaScript
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/StateVariable.js
+         :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+
+The server evaluates the initial value once, when it creates the variable, and the value gives the
+variable its type. Every function that holds the variable shares its value. C-nano and Lua have no
+streams, so their examples run the function in a loop and count the runs.
 
 Match and Switch Statements
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
