@@ -1026,31 +1026,36 @@ namespace KRPC.Service.KRPC
         /// </summary>
         static LinqExpression CopyOfResult (LinqExpression value, TypeSpec spec)
         {
-            return CopyOf (value, spec) ?? value;
+            return CopyOf (value, spec, new HashSet<System.Type> ()) ?? value;
         }
 
         /// <summary>
         /// A copy of a value, of the value's type, with each list, set and dictionary in it
-        /// rebuilt. Null when the value holds no collection, and needs no copy.
+        /// rebuilt. Null when the value holds no collection, and needs no copy. Inside holds
+        /// the structures whose copies the expression is inside of.
         /// </summary>
-        static LinqExpression CopyOf (LinqExpression value, TypeSpec spec)
+        static LinqExpression CopyOf (LinqExpression value, TypeSpec spec, ISet<System.Type> inside)
         {
             LinqExpression copy;
             switch (spec.Kind) {
             case TypeKind.List:
-                copy = CopyCall (nameof (CopyList), value, spec.Types [0]);
+                copy = CopyCall (nameof (CopyList), value, spec.Types [0], inside);
                 break;
             case TypeKind.Set:
-                copy = CopyCall (nameof (CopySet), value, spec.Types [0]);
+                copy = CopyCall (nameof (CopySet), value, spec.Types [0], inside);
                 break;
             case TypeKind.Dictionary:
-                copy = CopyCall (nameof (CopyDictionary), value, spec.Types [1], spec.Types [0].DeclaredType);
+                copy = CopyCall (nameof (CopyDictionary), value, spec.Types [1], inside, spec.Types [0].DeclaredType);
                 break;
             case TypeKind.Tuple:
-                copy = CopyOfTuple (value, spec);
+                copy = CopyOfTuple (value, spec, inside);
                 break;
             case TypeKind.Struct:
-                copy = CopyOfStruct (value, spec.Type);
+                // A structure inside its own copy, through a list, is copied by a call, as
+                // its copy written out would never end
+                copy = inside.Contains (spec.Type)
+                    ? LinqExpression.Call (Helper (nameof (CopyStruct), value.Type), value)
+                    : CopyOfStruct (value, spec.Type, inside);
                 break;
             default:
                 return null;
@@ -1064,11 +1069,12 @@ namespace KRPC.Service.KRPC
         /// type of its keys, which need no copy.
         /// </summary>
         static LinqExpression CopyCall (
-            string helper, LinqExpression collection, TypeSpec element, System.Type keyType = null)
+            string helper, LinqExpression collection, TypeSpec element, ISet<System.Type> inside,
+            System.Type keyType = null)
         {
             var type = element.DeclaredType;
             var x = LinqExpression.Parameter (type, "value");
-            var copy = CopyOf (x, element);
+            var copy = CopyOf (x, element, inside);
             var function = typeof (Func<,>).MakeGenericType (type, type);
             var method = Helper (helper, keyType == null ? new [] { type } : new [] { keyType, type });
             return LinqExpression.Call (
@@ -1104,11 +1110,11 @@ namespace KRPC.Service.KRPC
         /// A copy of a tuple with a collection in it, with a null kept. Null when the tuple
         /// holds no collection.
         /// </summary>
-        static LinqExpression CopyOfTuple (LinqExpression tuple, TypeSpec spec)
+        static LinqExpression CopyOfTuple (LinqExpression tuple, TypeSpec spec, ISet<System.Type> inside)
         {
             var copied = false;
             var copy = RebuildTuple (tuple, (item, i) => {
-                var element = CopyOf (item, spec.Types [i]);
+                var element = CopyOf (item, spec.Types [i], inside);
                 copied |= element != null;
                 return element ?? item;
             });
@@ -1119,7 +1125,7 @@ namespace KRPC.Service.KRPC
         /// A copy of a structure with a collection in a field, with a null kept. Null when no
         /// field holds a collection.
         /// </summary>
-        static LinqExpression CopyOfStruct (LinqExpression structure, System.Type type)
+        static LinqExpression CopyOfStruct (LinqExpression structure, System.Type type, ISet<System.Type> inside)
         {
             var nullable = structure.Type != type;
             var variable = LinqExpression.Variable (structure.Type);
@@ -1129,12 +1135,14 @@ namespace KRPC.Service.KRPC
             TypeUtils.GetStructFieldsAndSpecs (type, out fields, out specs);
             var bindings = new MemberBinding [fields.Count];
             var copied = false;
+            inside.Add (type);
             for (int i = 0; i < fields.Count; i++) {
                 var field = LinqExpression.Property (value, fields [i]);
-                var copy = CopyOf (field, specs [i]);
+                var copy = CopyOf (field, specs [i], inside);
                 copied |= copy != null;
                 bindings [i] = LinqExpression.Bind (fields [i], copy ?? field);
             }
+            inside.Remove (type);
             if (!copied)
                 return null;
             LinqExpression result = LinqExpression.MemberInit (LinqExpression.New (type), bindings);
@@ -1144,6 +1152,28 @@ namespace KRPC.Service.KRPC
                     LinqExpression.Convert (result, structure.Type), variable);
             return LinqExpression.Block (
                 new [] { variable }, LinqExpression.Assign (variable, structure), result);
+        }
+
+        static T CopyStruct<T> (T value)
+        {
+            return StructCopy<T>.Copy (value);
+        }
+
+        /// <summary>
+        /// The copy of a structure that holds itself, compiled once per type.
+        /// </summary>
+        static class StructCopy<T>
+        {
+            internal static readonly Func<T, T> Copy = Build ();
+
+            static Func<T, T> Build ()
+            {
+                var x = LinqExpression.Parameter (typeof (T), "value");
+                var type = System.Nullable.GetUnderlyingType (typeof (T)) ?? typeof (T);
+                // The structure holds a list, so the copy is never null
+                var copy = CopyOfStruct (x, type, new HashSet<System.Type> ());
+                return LinqExpression.Lambda<Func<T, T>> (copy, x).Compile ();
+            }
         }
 
         // Check a reference passed to a parameter that is not nullable

@@ -350,6 +350,18 @@ Service documentation string.
 
 
 
+.. http:post:: /test-service/echo-branch
+
+
+
+
+   :reqjson TestService.TestBranch value:
+   :resjson TestService.TestBranch value:
+
+
+
+
+
 .. http:post:: /test-service/echo-dictionary-of-nullable-objects
 
 
@@ -357,6 +369,18 @@ Service documentation string.
 
    :reqjson dictionary<string, TestService.TestClass?> d:
    :resjson dictionary<string, TestService.TestClass?> value:
+
+
+
+
+
+.. http:post:: /test-service/echo-grid
+
+
+
+
+   :reqjson TestService.TestGrid value:
+   :resjson TestService.TestGrid value:
 
 
 
@@ -633,6 +657,18 @@ Service documentation string.
 
    :reqjson TestService.TestClass? value:
    :resjson TestService.TestClass? value:
+
+
+
+
+
+.. http:post:: /test-service/echo-tree
+
+
+
+
+   :reqjson TestService.TestTree value:
+   :resjson TestService.TestTree value:
 
 
 
@@ -3103,6 +3139,24 @@ Passed and returned as an object with these fields:
 
 
 
+.. _http-TestService.TestBranch:
+
+.. rubric:: TestBranch
+
+A branch, which holds its leaves.
+
+Passed and returned as an object with these fields:
+
+
+``name`` (string)
+
+
+
+``leaves`` (list<TestService.TestLeaf>)
+
+
+
+
 .. _http-TestService.TestFlagsStruct:
 
 .. rubric:: TestFlagsStruct
@@ -3113,6 +3167,42 @@ Passed and returned as an object with these fields:
 
 
 ``flags_field`` (TestService.TestFlags)
+
+
+
+
+.. _http-TestService.TestGrid:
+
+.. rubric:: TestGrid
+
+A grid of cells, each of which is a grid.
+
+Passed and returned as an object with these fields:
+
+
+``name`` (string)
+
+
+
+``cells`` (list<list<TestService.TestGrid>>)
+
+
+
+
+.. _http-TestService.TestLeaf:
+
+.. rubric:: TestLeaf
+
+A leaf, which holds a branch.
+
+Passed and returned as an object with these fields:
+
+
+``value`` (int32)
+
+
+
+``branch`` (TestService.TestBranch)
 
 
 
@@ -3209,6 +3299,24 @@ Passed and returned as an object with these fields:
 
 
 ``list_field`` (list<int32>)
+
+
+
+
+.. _http-TestService.TestTree:
+
+.. rubric:: TestTree
+
+A node of a tree, which holds its children.
+
+Passed and returned as an object with these fields:
+
+
+``value`` (int32)
+
+
+
+``children`` (list<TestService.TestTree>)
 
 
 

@@ -423,6 +423,16 @@ public class TestService extends krpc.client.RemoteService {
     }
 
     @java.lang.SuppressWarnings({ "unchecked" })
+    @krpc.client.RPCInfo(service = "TestService", procedure = "EchoBranch", types = _Types.class)
+    public krpc.client.services.TestService.TestBranch echoBranch(krpc.client.services.TestService.TestBranch value) {
+        com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
+            krpc.client.Encoder.encode(value, krpc.client.Types.createStruct("TestService", "TestBranch"))
+        };
+        krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "EchoBranch", _args);
+        return (krpc.client.services.TestService.TestBranch) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createStruct("TestService", "TestBranch"), this.connection);
+    }
+
+    @java.lang.SuppressWarnings({ "unchecked" })
     @krpc.client.RPCInfo(service = "TestService", procedure = "EchoDictionaryOfNullableObjects", types = _Types.class)
     public java.util.Map<java.lang.String,krpc.client.services.TestService.TestClass> echoDictionaryOfNullableObjects(java.util.Map<java.lang.String,krpc.client.services.TestService.TestClass> d) {
         com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
@@ -430,6 +440,16 @@ public class TestService extends krpc.client.RemoteService {
         };
         krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "EchoDictionaryOfNullableObjects", _args);
         return (java.util.Map<java.lang.String,krpc.client.services.TestService.TestClass>) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createDictionary(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), krpc.client.Types.nullable(krpc.client.Types.createClass("TestService", "TestClass"))), this.connection);
+    }
+
+    @java.lang.SuppressWarnings({ "unchecked" })
+    @krpc.client.RPCInfo(service = "TestService", procedure = "EchoGrid", types = _Types.class)
+    public krpc.client.services.TestService.TestGrid echoGrid(krpc.client.services.TestService.TestGrid value) {
+        com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
+            krpc.client.Encoder.encode(value, krpc.client.Types.createStruct("TestService", "TestGrid"))
+        };
+        krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "EchoGrid", _args);
+        return (krpc.client.services.TestService.TestGrid) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createStruct("TestService", "TestGrid"), this.connection);
     }
 
     @java.lang.SuppressWarnings({ "unchecked" })
@@ -719,6 +739,16 @@ public class TestService extends krpc.client.RemoteService {
           return null;
         }
         return (krpc.client.services.TestService.TestClass) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createClass("TestService", "TestClass"), this.connection);
+    }
+
+    @java.lang.SuppressWarnings({ "unchecked" })
+    @krpc.client.RPCInfo(service = "TestService", procedure = "EchoTree", types = _Types.class)
+    public krpc.client.services.TestService.TestTree echoTree(krpc.client.services.TestService.TestTree value) {
+        com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
+            krpc.client.Encoder.encode(value, krpc.client.Types.createStruct("TestService", "TestTree"))
+        };
+        krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "EchoTree", _args);
+        return (krpc.client.services.TestService.TestTree) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createStruct("TestService", "TestTree"), this.connection);
     }
 
     @java.lang.SuppressWarnings({ "unchecked" })
@@ -2250,6 +2280,87 @@ public class TestService extends krpc.client.RemoteService {
     }
 
     /**
+     * A branch, which holds its leaves.
+     */
+    public static class TestBranch implements krpc.client.RemoteStruct, java.lang.Comparable<TestBranch> {
+        private final java.lang.String name;
+        private final java.util.List<krpc.client.services.TestService.TestLeaf> leaves;
+
+        public TestBranch(java.lang.String name, java.util.List<krpc.client.services.TestService.TestLeaf> leaves) {
+            this.name = name;
+            this.leaves = leaves;
+        }
+
+        public java.lang.String getName() {
+            return name;
+        }
+
+        public java.util.List<krpc.client.services.TestService.TestLeaf> getLeaves() {
+            return leaves;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("TestService", "TestLeaf"))
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a TestBranch from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static TestBranch fromFieldValues(java.lang.Object[] values) {
+            return new TestBranch(
+                (java.lang.String) values[0],
+                (java.util.List<krpc.client.services.TestService.TestLeaf>) values[1]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                leaves
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof TestBranch)) {
+                return false;
+            }
+            TestBranch other = (TestBranch) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.leaves, other.leaves);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, leaves});
+        }
+
+        /**
+         * Compares this TestBranch with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(TestBranch other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.leaves, other.leaves);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
      * Flags struct documentation string.
      */
     public static class TestFlagsStruct implements krpc.client.RemoteStruct, java.lang.Comparable<TestFlagsStruct> {
@@ -2310,6 +2421,168 @@ public class TestService extends krpc.client.RemoteService {
         public int compareTo(TestFlagsStruct other) {
             int result;
             result = krpc.client.RemoteStruct.compareFields(this.flagsField, other.flagsField);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A grid of cells, each of which is a grid.
+     */
+    public static class TestGrid implements krpc.client.RemoteStruct, java.lang.Comparable<TestGrid> {
+        private final java.lang.String name;
+        private final java.util.List<java.util.List<krpc.client.services.TestService.TestGrid>> cells;
+
+        public TestGrid(java.lang.String name, java.util.List<java.util.List<krpc.client.services.TestService.TestGrid>> cells) {
+            this.name = name;
+            this.cells = cells;
+        }
+
+        public java.lang.String getName() {
+            return name;
+        }
+
+        public java.util.List<java.util.List<krpc.client.services.TestService.TestGrid>> getCells() {
+            return cells;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
+                krpc.client.Types.createList(krpc.client.Types.createList(krpc.client.Types.createStruct("TestService", "TestGrid")))
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a TestGrid from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static TestGrid fromFieldValues(java.lang.Object[] values) {
+            return new TestGrid(
+                (java.lang.String) values[0],
+                (java.util.List<java.util.List<krpc.client.services.TestService.TestGrid>>) values[1]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                name,
+                cells
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof TestGrid)) {
+                return false;
+            }
+            TestGrid other = (TestGrid) obj;
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.cells, other.cells);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, cells});
+        }
+
+        /**
+         * Compares this TestGrid with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(TestGrid other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.name, other.name);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.cells, other.cells);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A leaf, which holds a branch.
+     */
+    public static class TestLeaf implements krpc.client.RemoteStruct, java.lang.Comparable<TestLeaf> {
+        private final int value;
+        private final krpc.client.services.TestService.TestBranch branch;
+
+        public TestLeaf(int value, krpc.client.services.TestService.TestBranch branch) {
+            this.value = value;
+            this.branch = branch;
+        }
+
+        public int getValue() {
+            return value;
+        }
+
+        public krpc.client.services.TestService.TestBranch getBranch() {
+            return branch;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32),
+                krpc.client.Types.createStruct("TestService", "TestBranch")
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a TestLeaf from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static TestLeaf fromFieldValues(java.lang.Object[] values) {
+            return new TestLeaf(
+                (int) values[0],
+                (krpc.client.services.TestService.TestBranch) values[1]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                value,
+                branch
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof TestLeaf)) {
+                return false;
+            }
+            TestLeaf other = (TestLeaf) obj;
+            return java.util.Objects.deepEquals(this.value, other.value)                && java.util.Objects.deepEquals(this.branch, other.branch);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {value, branch});
+        }
+
+        /**
+         * Compares this TestLeaf with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(TestLeaf other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.value, other.value);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.branch, other.branch);
             if (result != 0) {
                 return result;
             }
@@ -2715,6 +2988,87 @@ public class TestService extends krpc.client.RemoteService {
                 return result;
             }
             result = krpc.client.RemoteStruct.compareFields(this.nullableObjectField, other.nullableObjectField);
+            if (result != 0) {
+                return result;
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * A node of a tree, which holds its children.
+     */
+    public static class TestTree implements krpc.client.RemoteStruct, java.lang.Comparable<TestTree> {
+        private final int value;
+        private final java.util.List<krpc.client.services.TestService.TestTree> children;
+
+        public TestTree(int value, java.util.List<krpc.client.services.TestService.TestTree> children) {
+            this.value = value;
+            this.children = children;
+        }
+
+        public int getValue() {
+            return value;
+        }
+
+        public java.util.List<krpc.client.services.TestService.TestTree> getChildren() {
+            return children;
+        }
+
+        private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
+            java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32),
+                krpc.client.Types.createList(krpc.client.Types.createStruct("TestService", "TestTree"))
+            ));
+
+        /** The types of the fields, in the order they are encoded in. */
+        public static java.util.List<krpc.schema.KRPC.Type> fieldTypes() {
+            return FIELD_TYPES;
+        }
+
+        /** Build a TestTree from the values of its fields. */
+        @java.lang.SuppressWarnings("unchecked")
+        public static TestTree fromFieldValues(java.lang.Object[] values) {
+            return new TestTree(
+                (int) values[0],
+                (java.util.List<krpc.client.services.TestService.TestTree>) values[1]
+            );
+        }
+
+        @java.lang.Override
+        public java.lang.Object[] fieldValues() {
+            return new java.lang.Object[] {
+                value,
+                children
+            };
+        }
+
+        @java.lang.Override
+        public boolean equals(java.lang.Object obj) {
+            if (!(obj instanceof TestTree)) {
+                return false;
+            }
+            TestTree other = (TestTree) obj;
+            return java.util.Objects.deepEquals(this.value, other.value)                && java.util.Objects.deepEquals(this.children, other.children);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {value, children});
+        }
+
+        /**
+         * Compares this TestTree with the given one, by its fields in turn, which is
+         * how a tuple of the same values compares.
+         */
+        @java.lang.Override
+        public int compareTo(TestTree other) {
+            int result;
+            result = krpc.client.RemoteStruct.compareFields(this.value, other.value);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.children, other.children);
             if (result != 0) {
                 return result;
             }
@@ -4307,8 +4661,12 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("DoubleToString", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.DOUBLE) });
             RETURN_TYPES.put("DumpExpressionTree", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("DumpExpressionTree", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("KRPC", "Expression") });
+            RETURN_TYPES.put("EchoBranch", krpc.client.Types.createStruct("TestService", "TestBranch"));
+            PARAMETER_TYPES.put("EchoBranch", new krpc.schema.KRPC.Type[] { krpc.client.Types.createStruct("TestService", "TestBranch") });
             RETURN_TYPES.put("EchoDictionaryOfNullableObjects", krpc.client.Types.createDictionary(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), krpc.client.Types.nullable(krpc.client.Types.createClass("TestService", "TestClass"))));
             PARAMETER_TYPES.put("EchoDictionaryOfNullableObjects", new krpc.schema.KRPC.Type[] { krpc.client.Types.createDictionary(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), krpc.client.Types.nullable(krpc.client.Types.createClass("TestService", "TestClass"))) });
+            RETURN_TYPES.put("EchoGrid", krpc.client.Types.createStruct("TestService", "TestGrid"));
+            PARAMETER_TYPES.put("EchoGrid", new krpc.schema.KRPC.Type[] { krpc.client.Types.createStruct("TestService", "TestGrid") });
             RETURN_TYPES.put("EchoListOfNullableInts", krpc.client.Types.createList(krpc.client.Types.nullable(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32))));
             PARAMETER_TYPES.put("EchoListOfNullableInts", new krpc.schema.KRPC.Type[] { krpc.client.Types.createList(krpc.client.Types.nullable(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32))) });
             RETURN_TYPES.put("EchoListOfNullableObjects", krpc.client.Types.createList(krpc.client.Types.nullable(krpc.client.Types.createClass("TestService", "TestClass"))));
@@ -4351,13 +4709,15 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("EchoShape", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Shape") });
             RETURN_TYPES.put("EchoShapes", krpc.client.Types.createList(krpc.client.Types.createClass("TestService", "Shape")));
             PARAMETER_TYPES.put("EchoShapes", new krpc.schema.KRPC.Type[] { krpc.client.Types.createList(krpc.client.Types.createClass("TestService", "Shape")) });
+        }
+
+        private static void initTypes1() {
             RETURN_TYPES.put("EchoStringSet", krpc.client.Types.createSet(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING)));
             PARAMETER_TYPES.put("EchoStringSet", new krpc.schema.KRPC.Type[] { krpc.client.Types.createSet(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING)) });
             RETURN_TYPES.put("EchoTestObject", krpc.client.Types.createClass("TestService", "TestClass"));
             PARAMETER_TYPES.put("EchoTestObject", new krpc.schema.KRPC.Type[] { krpc.client.Types.nullable(krpc.client.Types.createClass("TestService", "TestClass")) });
-        }
-
-        private static void initTypes1() {
+            RETURN_TYPES.put("EchoTree", krpc.client.Types.createStruct("TestService", "TestTree"));
+            PARAMETER_TYPES.put("EchoTree", new krpc.schema.KRPC.Type[] { krpc.client.Types.createStruct("TestService", "TestTree") });
             RETURN_TYPES.put("EchoTupleWithANullableObject", krpc.client.Types.createTuple(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32),krpc.client.Types.nullable(krpc.client.Types.createClass("TestService", "TestClass"))));
             PARAMETER_TYPES.put("EchoTupleWithANullableObject", new krpc.schema.KRPC.Type[] { krpc.client.Types.createTuple(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32),krpc.client.Types.nullable(krpc.client.Types.createClass("TestService", "TestClass"))) });
             RETURN_TYPES.put("EmptyListDefault", krpc.client.Types.createList(krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING)));
@@ -4452,15 +4812,15 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("SomeGameScenesProcedure", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("SparseEnumToInt", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
             PARAMETER_TYPES.put("SparseEnumToInt", new krpc.schema.KRPC.Type[] { krpc.client.Types.createEnumeration("TestService", "SparseEnum") });
+        }
+
+        private static void initTypes2() {
             RETURN_TYPES.put("StringDefault", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("StringDefault", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
             RETURN_TYPES.put("StringToBool", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL));
             PARAMETER_TYPES.put("StringToBool", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
             RETURN_TYPES.put("StringToDouble", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.DOUBLE));
             PARAMETER_TYPES.put("StringToDouble", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
-        }
-
-        private static void initTypes2() {
             RETURN_TYPES.put("StringToEnum", krpc.client.Types.createEnumeration("TestService", "TestEnum"));
             PARAMETER_TYPES.put("StringToEnum", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
             RETURN_TYPES.put("StringToFloat", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.FLOAT));
@@ -4555,15 +4915,15 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("DeprecatedClass_InheritedMethod", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "DeprecatedClass") });
             RETURN_TYPES.put("DeprecatedClass_get_InheritedProperty", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("DeprecatedClass_get_InheritedProperty", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "DeprecatedClass") });
+        }
+
+        private static void initTypes3() {
             RETURN_TYPES.put("DeprecatedClass_set_InheritedProperty", null);
             PARAMETER_TYPES.put("DeprecatedClass_set_InheritedProperty", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "DeprecatedClass"), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
             RETURN_TYPES.put("DeprecatedClass_static_InheritedStaticMethod", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("DeprecatedClass_static_InheritedStaticMethod", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("Names_Bound", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
             PARAMETER_TYPES.put("Names_Bound", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Names") });
-        }
-
-        private static void initTypes3() {
             RETURN_TYPES.put("Names_ClassOf", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
             PARAMETER_TYPES.put("Names_ClassOf", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Names") });
             RETURN_TYPES.put("Names_Float", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));

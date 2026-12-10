@@ -62,12 +62,12 @@ namespace KRPC.Grpc
         public static bool IsSupported (ProcedureSignature procedure, out string reason)
         {
             foreach (var parameter in procedure.Parameters) {
-                if (!IsSupported (parameter.Spec, true)) {
+                if (!IsSupported (parameter.Spec, true, new HashSet<Type> ())) {
                     reason = "parameter " + parameter.Name + " has type " + parameter.Spec.Type;
                     return false;
                 }
             }
-            if (procedure.HasReturnType && !IsSupported (procedure.ReturnSpec, true)) {
+            if (procedure.HasReturnType && !IsSupported (procedure.ReturnSpec, true, new HashSet<Type> ())) {
                 reason = "returns " + procedure.ReturnSpec.Type;
                 return false;
             }
@@ -75,7 +75,9 @@ namespace KRPC.Grpc
             return true;
         }
 
-        static bool IsSupported (TypeSpec spec, bool topLevel)
+        // Inside holds the structures the check is inside of, as a structure can hold itself
+        // through a list
+        static bool IsSupported (TypeSpec spec, bool topLevel, ISet<Type> inside)
         {
             switch (spec.Kind) {
             case TypeKind.Double:
@@ -93,25 +95,33 @@ namespace KRPC.Grpc
             case TypeKind.Class:
                 return true;
             case TypeKind.Tuple:
-                return !spec.Nullable && spec.Types.All (x => IsSupported (x, false));
-            case TypeKind.Struct:
+                return !spec.Nullable && spec.Types.All (x => IsSupported (x, false, inside));
+            case TypeKind.Struct: {
+                if (!topLevel && spec.Nullable)
+                    return false;
+                // A structure inside itself is supported if the outer one is
+                if (!inside.Add (spec.Type))
+                    return true;
                 // A structure's fields are the fields of its own message, as a request's are
-                return (topLevel || !spec.Nullable) &&
-                    Struct (spec) is { } signature && signature.Fields.All (x => IsSupported (x.Spec, true));
+                var supported = Struct (spec) is { } signature &&
+                    signature.Fields.All (x => IsSupported (x.Spec, true, inside));
+                inside.Remove (spec.Type);
+                return supported;
+            }
             case TypeKind.List:
             case TypeKind.Set:
-                return !spec.Nullable && IsElement (spec.Types [0]);
+                return !spec.Nullable && IsElement (spec.Types [0], inside);
             case TypeKind.Dictionary:
-                return !spec.Nullable && IsMapKey (spec.Types [0]) && IsElement (spec.Types [1]);
+                return !spec.Nullable && IsMapKey (spec.Types [0]) && IsElement (spec.Types [1], inside);
             default:
                 return false;
             }
         }
 
         // Nested containers would need wrapper messages
-        static bool IsElement (TypeSpec spec)
+        static bool IsElement (TypeSpec spec, ISet<Type> inside)
         {
-            return !IsContainer (spec) && IsSupported (spec, false);
+            return !IsContainer (spec) && IsSupported (spec, false, inside);
         }
 
         static bool IsContainer (TypeSpec spec)

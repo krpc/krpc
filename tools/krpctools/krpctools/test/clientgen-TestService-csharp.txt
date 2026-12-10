@@ -38,143 +38,146 @@ namespace KRPC.Client.Services.TestService
         internal static readonly global::KRPC.Client.TypeSpec Spec12 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Shape));
         internal static readonly global::KRPC.Client.TypeSpec Spec13 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IDictionary<int,bool>));
         internal static readonly global::KRPC.Client.TypeSpec Spec14 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.KRPC.Expression));
-        internal static readonly global::KRPC.Client.TypeSpec Spec15 = new global::KRPC.Client.TypeSpec (typeof(global::System.Collections.Generic.IDictionary<string,global::KRPC.Client.Services.TestService.TestClass>), global::KRPC.Client.TypeSpec.For (typeof(string)), global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass)));
-        internal static readonly global::KRPC.Client.TypeSpec Spec16 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<int?>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec17 = new global::KRPC.Client.TypeSpec (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>), global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass)));
-        internal static readonly global::KRPC.Client.TypeSpec Spec18 = new global::KRPC.Client.TypeSpec (typeof(global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>>), new global::KRPC.Client.TypeSpec (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>), global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass))));
-        internal static readonly global::KRPC.Client.TypeSpec Spec19 = new global::KRPC.Client.TypeSpec (typeof(global::KRPC.Client.Services.TestService.TestNestedNullableStruct), new global::KRPC.Client.TypeSpec (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>), global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass))));
-        internal static readonly global::KRPC.Client.TypeSpec Spec20 = global::KRPC.Client.TypeSpec.Null (typeof(bool));
-        internal static readonly global::KRPC.Client.TypeSpec Spec21 = global::KRPC.Client.TypeSpec.Null (typeof(byte[]));
-        internal static readonly global::KRPC.Client.TypeSpec Spec22 = global::KRPC.Client.TypeSpec.Null (typeof(global::System.Collections.Generic.IDictionary<string,int>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec23 = global::KRPC.Client.TypeSpec.Null (typeof(double));
-        internal static readonly global::KRPC.Client.TypeSpec Spec24 = global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestEnum));
-        internal static readonly global::KRPC.Client.TypeSpec Spec25 = global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestFlags));
-        internal static readonly global::KRPC.Client.TypeSpec Spec26 = global::KRPC.Client.TypeSpec.Null (typeof(float));
-        internal static readonly global::KRPC.Client.TypeSpec Spec27 = global::KRPC.Client.TypeSpec.Null (typeof(int));
-        internal static readonly global::KRPC.Client.TypeSpec Spec28 = global::KRPC.Client.TypeSpec.Null (typeof(global::System.Collections.Generic.IList<int>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec29 = global::KRPC.Client.TypeSpec.Null (typeof(long));
-        internal static readonly global::KRPC.Client.TypeSpec Spec30 = global::KRPC.Client.TypeSpec.Null (typeof(global::System.Collections.Generic.ISet<int>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec31 = global::KRPC.Client.TypeSpec.Null (typeof(string));
-        internal static readonly global::KRPC.Client.TypeSpec Spec32 = global::KRPC.Client.TypeSpec.Null (typeof(global::System.Tuple<int,long>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec33 = global::KRPC.Client.TypeSpec.Null (typeof(uint));
-        internal static readonly global::KRPC.Client.TypeSpec Spec34 = global::KRPC.Client.TypeSpec.Null (typeof(ulong));
-        internal static readonly global::KRPC.Client.TypeSpec Spec35 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.Shape>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec36 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.ISet<string>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec37 = global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass));
-        internal static readonly global::KRPC.Client.TypeSpec Spec38 = new global::KRPC.Client.TypeSpec (typeof(global::System.Tuple<int,global::KRPC.Client.Services.TestService.TestClass>), global::KRPC.Client.TypeSpec.For (typeof(int)), global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass)));
-        internal static readonly global::KRPC.Client.TypeSpec Spec39 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<string>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec40 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestEnum));
-        internal static readonly global::KRPC.Client.TypeSpec Spec41 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestEnum>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec42 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestFlags));
-        internal static readonly global::KRPC.Client.TypeSpec Spec43 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestFlags>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec44 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestFlagsStruct));
-        internal static readonly global::KRPC.Client.TypeSpec Spec45 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IDictionary<string,int>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec46 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<int>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec47 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestStruct>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec48 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IDictionary<string,global::System.Collections.Generic.IList<int>>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec49 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.ISet<int>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec50 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Tuple<int,long>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec51 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Names));
-        internal static readonly global::KRPC.Client.TypeSpec Spec52 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestNestedStruct));
-        internal static readonly global::KRPC.Client.TypeSpec Spec53 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestClass));
-        internal static readonly global::KRPC.Client.TypeSpec Spec54 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestNullableStruct));
-        internal static readonly global::KRPC.Client.TypeSpec Spec55 = global::KRPC.Client.TypeSpec.For (typeof(uint));
-        internal static readonly global::KRPC.Client.TypeSpec Spec56 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.SparseEnum));
-        internal static readonly global::KRPC.Client.TypeSpec Spec57 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestStruct));
-        internal static readonly global::KRPC.Client.TypeSpec Spec58 = global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestStruct));
-        internal static readonly global::KRPC.Client.TypeSpec Spec59 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Tuple<global::KRPC.Client.Services.TestService.TestClass,global::KRPC.Client.Services.TestService.TestClass>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec60 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Triangle));
-        internal static readonly global::KRPC.Client.TypeSpec Spec61 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Tuple<int,bool>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec62 = global::KRPC.Client.TypeSpec.For (typeof(ulong));
-        internal static readonly global::KRPC.Client.TypeSpec Spec63 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Object));
-        internal static readonly global::KRPC.Client.TypeSpec Spec64 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.DeprecatedStruct));
-        internal static readonly global::KRPC.Client.TypeSpec Spec65 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<double>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec66 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<float>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec67 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<long>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec68 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Event));
-        internal static readonly global::KRPC.Client.TypeSpec Spec69 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.PartlyDeprecatedStruct));
-        internal static readonly global::KRPC.Client.TypeSpec Spec70 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<uint>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec71 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<ulong>));
-        internal static readonly global::KRPC.Client.TypeSpec Spec72 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Bound_));
-        internal static readonly global::KRPC.Client.TypeSpec Spec73 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.ByteString));
-        internal static readonly global::KRPC.Client.TypeSpec Spec74 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.ClassBase));
-        internal static readonly global::KRPC.Client.TypeSpec Spec75 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Client));
-        internal static readonly global::KRPC.Client.TypeSpec Spec76 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.ClientService));
-        internal static readonly global::KRPC.Client.TypeSpec Spec77 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Connection));
-        internal static readonly global::KRPC.Client.TypeSpec Spec78 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.DocEnum));
-        internal static readonly global::KRPC.Client.TypeSpec Spec79 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Encoder));
-        internal static readonly global::KRPC.Client.TypeSpec Spec80 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Event));
-        internal static readonly global::KRPC.Client.TypeSpec Spec81 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Exception));
-        internal static readonly global::KRPC.Client.TypeSpec Spec82 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.ExtensionMethods_));
-        internal static readonly global::KRPC.Client.TypeSpec Spec83 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.IConnection));
-        internal static readonly global::KRPC.Client.TypeSpec Spec84 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.IEquatable));
-        internal static readonly global::KRPC.Client.TypeSpec Spec85 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.List));
-        internal static readonly global::KRPC.Client.TypeSpec Spec86 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.NamedTuple));
-        internal static readonly global::KRPC.Client.TypeSpec Spec87 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.NamesStruct));
-        internal static readonly global::KRPC.Client.TypeSpec Spec88 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.None));
-        internal static readonly global::KRPC.Client.TypeSpec Spec89 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Optional));
-        internal static readonly global::KRPC.Client.TypeSpec Spec90 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Override));
-        internal static readonly global::KRPC.Client.TypeSpec Spec91 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.RPCException));
-        internal static readonly global::KRPC.Client.TypeSpec Spec92 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.RemoteObject));
-        internal static readonly global::KRPC.Client.TypeSpec Spec93 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Serializable));
-        internal static readonly global::KRPC.Client.TypeSpec Spec94 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Server));
-        internal static readonly global::KRPC.Client.TypeSpec Spec95 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Service_));
-        internal static readonly global::KRPC.Client.TypeSpec Spec96 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Stream));
-        internal static readonly global::KRPC.Client.TypeSpec Spec97 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.String));
-        internal static readonly global::KRPC.Client.TypeSpec Spec98 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestServiceConnection));
-        internal static readonly global::KRPC.Client.TypeSpec Spec99 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Tuple));
-        internal static readonly global::KRPC.Client.TypeSpec Spec100 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TypeSpecs));
-        internal static readonly global::KRPC.Client.TypeSpec Spec101 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.UInt64));
+        internal static readonly global::KRPC.Client.TypeSpec Spec15 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestBranch));
+        internal static readonly global::KRPC.Client.TypeSpec Spec16 = new global::KRPC.Client.TypeSpec (typeof(global::System.Collections.Generic.IDictionary<string,global::KRPC.Client.Services.TestService.TestClass>), global::KRPC.Client.TypeSpec.For (typeof(string)), global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass)));
+        internal static readonly global::KRPC.Client.TypeSpec Spec17 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestGrid));
+        internal static readonly global::KRPC.Client.TypeSpec Spec18 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<int?>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec19 = new global::KRPC.Client.TypeSpec (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>), global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass)));
+        internal static readonly global::KRPC.Client.TypeSpec Spec20 = new global::KRPC.Client.TypeSpec (typeof(global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>>), new global::KRPC.Client.TypeSpec (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>), global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass))));
+        internal static readonly global::KRPC.Client.TypeSpec Spec21 = new global::KRPC.Client.TypeSpec (typeof(global::KRPC.Client.Services.TestService.TestNestedNullableStruct), new global::KRPC.Client.TypeSpec (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>), global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass))));
+        internal static readonly global::KRPC.Client.TypeSpec Spec22 = global::KRPC.Client.TypeSpec.Null (typeof(bool));
+        internal static readonly global::KRPC.Client.TypeSpec Spec23 = global::KRPC.Client.TypeSpec.Null (typeof(byte[]));
+        internal static readonly global::KRPC.Client.TypeSpec Spec24 = global::KRPC.Client.TypeSpec.Null (typeof(global::System.Collections.Generic.IDictionary<string,int>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec25 = global::KRPC.Client.TypeSpec.Null (typeof(double));
+        internal static readonly global::KRPC.Client.TypeSpec Spec26 = global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestEnum));
+        internal static readonly global::KRPC.Client.TypeSpec Spec27 = global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestFlags));
+        internal static readonly global::KRPC.Client.TypeSpec Spec28 = global::KRPC.Client.TypeSpec.Null (typeof(float));
+        internal static readonly global::KRPC.Client.TypeSpec Spec29 = global::KRPC.Client.TypeSpec.Null (typeof(int));
+        internal static readonly global::KRPC.Client.TypeSpec Spec30 = global::KRPC.Client.TypeSpec.Null (typeof(global::System.Collections.Generic.IList<int>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec31 = global::KRPC.Client.TypeSpec.Null (typeof(long));
+        internal static readonly global::KRPC.Client.TypeSpec Spec32 = global::KRPC.Client.TypeSpec.Null (typeof(global::System.Collections.Generic.ISet<int>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec33 = global::KRPC.Client.TypeSpec.Null (typeof(string));
+        internal static readonly global::KRPC.Client.TypeSpec Spec34 = global::KRPC.Client.TypeSpec.Null (typeof(global::System.Tuple<int,long>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec35 = global::KRPC.Client.TypeSpec.Null (typeof(uint));
+        internal static readonly global::KRPC.Client.TypeSpec Spec36 = global::KRPC.Client.TypeSpec.Null (typeof(ulong));
+        internal static readonly global::KRPC.Client.TypeSpec Spec37 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.Shape>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec38 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.ISet<string>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec39 = global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass));
+        internal static readonly global::KRPC.Client.TypeSpec Spec40 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestTree));
+        internal static readonly global::KRPC.Client.TypeSpec Spec41 = new global::KRPC.Client.TypeSpec (typeof(global::System.Tuple<int,global::KRPC.Client.Services.TestService.TestClass>), global::KRPC.Client.TypeSpec.For (typeof(int)), global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestClass)));
+        internal static readonly global::KRPC.Client.TypeSpec Spec42 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<string>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec43 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestEnum));
+        internal static readonly global::KRPC.Client.TypeSpec Spec44 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestEnum>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec45 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestFlags));
+        internal static readonly global::KRPC.Client.TypeSpec Spec46 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestFlags>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec47 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestFlagsStruct));
+        internal static readonly global::KRPC.Client.TypeSpec Spec48 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IDictionary<string,int>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec49 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<int>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec50 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestStruct>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec51 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IDictionary<string,global::System.Collections.Generic.IList<int>>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec52 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.ISet<int>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec53 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Tuple<int,long>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec54 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Names));
+        internal static readonly global::KRPC.Client.TypeSpec Spec55 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestNestedStruct));
+        internal static readonly global::KRPC.Client.TypeSpec Spec56 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestClass));
+        internal static readonly global::KRPC.Client.TypeSpec Spec57 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestNullableStruct));
+        internal static readonly global::KRPC.Client.TypeSpec Spec58 = global::KRPC.Client.TypeSpec.For (typeof(uint));
+        internal static readonly global::KRPC.Client.TypeSpec Spec59 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.SparseEnum));
+        internal static readonly global::KRPC.Client.TypeSpec Spec60 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestStruct));
+        internal static readonly global::KRPC.Client.TypeSpec Spec61 = global::KRPC.Client.TypeSpec.Null (typeof(global::KRPC.Client.Services.TestService.TestStruct));
+        internal static readonly global::KRPC.Client.TypeSpec Spec62 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Tuple<global::KRPC.Client.Services.TestService.TestClass,global::KRPC.Client.Services.TestService.TestClass>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec63 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Triangle));
+        internal static readonly global::KRPC.Client.TypeSpec Spec64 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Tuple<int,bool>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec65 = global::KRPC.Client.TypeSpec.For (typeof(ulong));
+        internal static readonly global::KRPC.Client.TypeSpec Spec66 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Object));
+        internal static readonly global::KRPC.Client.TypeSpec Spec67 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.DeprecatedStruct));
+        internal static readonly global::KRPC.Client.TypeSpec Spec68 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<double>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec69 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<float>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec70 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<long>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec71 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Event));
+        internal static readonly global::KRPC.Client.TypeSpec Spec72 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.PartlyDeprecatedStruct));
+        internal static readonly global::KRPC.Client.TypeSpec Spec73 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<uint>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec74 = global::KRPC.Client.TypeSpec.For (typeof(global::System.Collections.Generic.IList<ulong>));
+        internal static readonly global::KRPC.Client.TypeSpec Spec75 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Bound_));
+        internal static readonly global::KRPC.Client.TypeSpec Spec76 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.ByteString));
+        internal static readonly global::KRPC.Client.TypeSpec Spec77 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.ClassBase));
+        internal static readonly global::KRPC.Client.TypeSpec Spec78 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Client));
+        internal static readonly global::KRPC.Client.TypeSpec Spec79 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.ClientService));
+        internal static readonly global::KRPC.Client.TypeSpec Spec80 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Connection));
+        internal static readonly global::KRPC.Client.TypeSpec Spec81 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.DocEnum));
+        internal static readonly global::KRPC.Client.TypeSpec Spec82 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Encoder));
+        internal static readonly global::KRPC.Client.TypeSpec Spec83 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Event));
+        internal static readonly global::KRPC.Client.TypeSpec Spec84 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Exception));
+        internal static readonly global::KRPC.Client.TypeSpec Spec85 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.ExtensionMethods_));
+        internal static readonly global::KRPC.Client.TypeSpec Spec86 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.IConnection));
+        internal static readonly global::KRPC.Client.TypeSpec Spec87 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.IEquatable));
+        internal static readonly global::KRPC.Client.TypeSpec Spec88 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.List));
+        internal static readonly global::KRPC.Client.TypeSpec Spec89 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.NamedTuple));
+        internal static readonly global::KRPC.Client.TypeSpec Spec90 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.NamesStruct));
+        internal static readonly global::KRPC.Client.TypeSpec Spec91 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.None));
+        internal static readonly global::KRPC.Client.TypeSpec Spec92 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Optional));
+        internal static readonly global::KRPC.Client.TypeSpec Spec93 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Override));
+        internal static readonly global::KRPC.Client.TypeSpec Spec94 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.RPCException));
+        internal static readonly global::KRPC.Client.TypeSpec Spec95 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.RemoteObject));
+        internal static readonly global::KRPC.Client.TypeSpec Spec96 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Serializable));
+        internal static readonly global::KRPC.Client.TypeSpec Spec97 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Server));
+        internal static readonly global::KRPC.Client.TypeSpec Spec98 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Service_));
+        internal static readonly global::KRPC.Client.TypeSpec Spec99 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Stream));
+        internal static readonly global::KRPC.Client.TypeSpec Spec100 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.String));
+        internal static readonly global::KRPC.Client.TypeSpec Spec101 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TestServiceConnection));
+        internal static readonly global::KRPC.Client.TypeSpec Spec102 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.Tuple));
+        internal static readonly global::KRPC.Client.TypeSpec Spec103 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.TypeSpecs));
+        internal static readonly global::KRPC.Client.TypeSpec Spec104 = global::KRPC.Client.TypeSpec.For (typeof(global::KRPC.Client.Services.TestService.UInt64));
 
         // The procedures whose values a C# type cannot describe on its own, which a call
         // built from an expression looks up by name
         static readonly global::System.Collections.Generic.Dictionary<string, global::KRPC.Client.TypeSpec> returnSpecs =
             new global::System.Collections.Generic.Dictionary<string, global::KRPC.Client.TypeSpec> {
-                { "EchoDictionaryOfNullableObjects", _TypeSpecs.Spec15 },
-                { "EchoListOfNullableObjects", _TypeSpecs.Spec17 },
-                { "EchoNestedListOfNullableObjects", _TypeSpecs.Spec18 },
-                { "EchoNestedNullableStruct", _TypeSpecs.Spec19 },
-                { "EchoNullableBytes", _TypeSpecs.Spec21 },
-                { "EchoNullableDictionary", _TypeSpecs.Spec22 },
-                { "EchoNullableList", _TypeSpecs.Spec28 },
-                { "EchoNullableSet", _TypeSpecs.Spec30 },
-                { "EchoNullableString", _TypeSpecs.Spec31 },
-                { "EchoNullableTuple", _TypeSpecs.Spec32 },
-                { "EchoTestObject", _TypeSpecs.Spec37 },
-                { "EchoTupleWithANullableObject", _TypeSpecs.Spec38 },
+                { "EchoDictionaryOfNullableObjects", _TypeSpecs.Spec16 },
+                { "EchoListOfNullableObjects", _TypeSpecs.Spec19 },
+                { "EchoNestedListOfNullableObjects", _TypeSpecs.Spec20 },
+                { "EchoNestedNullableStruct", _TypeSpecs.Spec21 },
+                { "EchoNullableBytes", _TypeSpecs.Spec23 },
+                { "EchoNullableDictionary", _TypeSpecs.Spec24 },
+                { "EchoNullableList", _TypeSpecs.Spec30 },
+                { "EchoNullableSet", _TypeSpecs.Spec32 },
+                { "EchoNullableString", _TypeSpecs.Spec33 },
+                { "EchoNullableTuple", _TypeSpecs.Spec34 },
+                { "EchoTestObject", _TypeSpecs.Spec39 },
+                { "EchoTupleWithANullableObject", _TypeSpecs.Spec41 },
                 { "NullDefault", _TypeSpecs.Spec4 },
                 { "OptionalArguments", _TypeSpecs.Spec4 },
-                { "TestClass_EchoNullableObject", _TypeSpecs.Spec37 },
+                { "TestClass_EchoNullableObject", _TypeSpecs.Spec39 },
                 { "TestClass_ObjectToString", _TypeSpecs.Spec4 },
                 { "TestClass_OptionalArguments", _TypeSpecs.Spec4 },
-                { "TestClass_static_StaticNullableObject", _TypeSpecs.Spec37 },
+                { "TestClass_static_StaticNullableObject", _TypeSpecs.Spec39 },
                 { "TestClass_static_StaticOptionalArguments", _TypeSpecs.Spec4 },
             };
 
         static readonly global::System.Collections.Generic.Dictionary<string, global::KRPC.Client.TypeSpec[]> parameterSpecs =
             new global::System.Collections.Generic.Dictionary<string, global::KRPC.Client.TypeSpec[]> {
-                { "EchoDictionaryOfNullableObjects", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec15 } },
-                { "EchoListOfNullableObjects", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec17 } },
-                { "EchoNestedListOfNullableObjects", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec18 } },
-                { "EchoNestedNullableStruct", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec19 } },
-                { "EchoNullableBytes", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec21 } },
-                { "EchoNullableDictionary", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec22 } },
-                { "EchoNullableList", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec28 } },
-                { "EchoNullableSet", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec30 } },
-                { "EchoNullableString", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec31 } },
-                { "EchoNullableTuple", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec32 } },
-                { "EchoTestObject", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec37 } },
-                { "EchoTupleWithANullableObject", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec38 } },
-                { "NullDefault", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec37 } },
-                { "OptionalArguments", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec37 } },
-                { "TestClass_EchoNullableObject", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec53, _TypeSpecs.Spec37 } },
-                { "TestClass_ObjectToString", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec53, _TypeSpecs.Spec37 } },
-                { "TestClass_OptionalArguments", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec53, _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec37 } },
-                { "TestClass_set_ObjectProperty", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec53, _TypeSpecs.Spec37 } },
-                { "TestClass_static_StaticNullableObject", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec37 } },
-                { "TestClass_static_StaticOptionalArguments", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec37 } },
-                { "set_NullableObject", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec37 } },
-                { "set_ObjectProperty", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec37 } },
+                { "EchoDictionaryOfNullableObjects", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec16 } },
+                { "EchoListOfNullableObjects", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec19 } },
+                { "EchoNestedListOfNullableObjects", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec20 } },
+                { "EchoNestedNullableStruct", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec21 } },
+                { "EchoNullableBytes", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec23 } },
+                { "EchoNullableDictionary", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec24 } },
+                { "EchoNullableList", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec30 } },
+                { "EchoNullableSet", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec32 } },
+                { "EchoNullableString", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec33 } },
+                { "EchoNullableTuple", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec34 } },
+                { "EchoTestObject", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec39 } },
+                { "EchoTupleWithANullableObject", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec41 } },
+                { "NullDefault", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec39 } },
+                { "OptionalArguments", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec39 } },
+                { "TestClass_EchoNullableObject", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec56, _TypeSpecs.Spec39 } },
+                { "TestClass_ObjectToString", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec56, _TypeSpecs.Spec39 } },
+                { "TestClass_OptionalArguments", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec56, _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec39 } },
+                { "TestClass_set_ObjectProperty", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec56, _TypeSpecs.Spec39 } },
+                { "TestClass_static_StaticNullableObject", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec39 } },
+                { "TestClass_static_StaticOptionalArguments", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec4, _TypeSpecs.Spec39 } },
+                { "set_NullableObject", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec39 } },
+                { "set_ObjectProperty", new global::KRPC.Client.TypeSpec[] { _TypeSpecs.Spec39 } },
             };
 
         public static global::KRPC.Client.TypeSpec ReturnSpec (string procedure)
@@ -345,7 +348,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (id, _TypeSpecs.Spec4)
             };
             var _result = connection.Invoke ("TestService", "CounterStruct", _args);
-            return (global::KRPC.Client.Services.TestService.TestStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec57, connection);
+            return (global::KRPC.Client.Services.TestService.TestStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec60, connection);
         }
 
         /// <summary>
@@ -385,7 +388,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (name, _TypeSpecs.Spec4)
             };
             var _result = connection.Invoke ("TestService", "CreateObject", _args);
-            return (global::KRPC.Client.Services.TestService.Object)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec63, connection);
+            return (global::KRPC.Client.Services.TestService.Object)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec66, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "CreateTestObject", typeof(_TypeSpecs))]
@@ -395,7 +398,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec4)
             };
             var _result = connection.Invoke ("TestService", "CreateTestObject", _args);
-            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec53, connection);
+            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec56, connection);
         }
 
         /// <summary>
@@ -408,7 +411,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (name, _TypeSpecs.Spec4)
             };
             var _result = connection.Invoke ("TestService", "CreateTriangle", _args);
-            return (global::KRPC.Client.Services.TestService.Triangle)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec60, connection);
+            return (global::KRPC.Client.Services.TestService.Triangle)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec63, connection);
         }
 
         /// <summary>
@@ -447,7 +450,7 @@ namespace KRPC.Client.Services.TestService
         public global::KRPC.Client.Services.TestService.DeprecatedStruct DeprecatedStructProcedure ()
         {
             var _result = connection.Invoke ("TestService", "DeprecatedStructProcedure");
-            return (global::KRPC.Client.Services.TestService.DeprecatedStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec64, connection);
+            return (global::KRPC.Client.Services.TestService.DeprecatedStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec67, connection);
         }
 
         /// <summary>
@@ -487,7 +490,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (lowest, _TypeSpecs.Spec10)
             };
             var _result = connection.Invoke ("TestService", "DoubleSpecialDefaults", _args);
-            return (global::System.Collections.Generic.IList<double>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec65, connection);
+            return (global::System.Collections.Generic.IList<double>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec68, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "DoubleToString", typeof(_TypeSpecs))]
@@ -513,138 +516,158 @@ namespace KRPC.Client.Services.TestService
             return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
         }
 
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoBranch", typeof(_TypeSpecs))]
+        public global::KRPC.Client.Services.TestService.TestBranch EchoBranch (global::KRPC.Client.Services.TestService.TestBranch value)
+        {
+            var _args = new global::Google.Protobuf.ByteString[] {
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec15)
+            };
+            var _result = connection.Invoke ("TestService", "EchoBranch", _args);
+            return (global::KRPC.Client.Services.TestService.TestBranch)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec15, connection);
+        }
+
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoDictionaryOfNullableObjects", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IDictionary<string,global::KRPC.Client.Services.TestService.TestClass> EchoDictionaryOfNullableObjects (global::System.Collections.Generic.IDictionary<string,global::KRPC.Client.Services.TestService.TestClass> d)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (d, _TypeSpecs.Spec15)
+                global::KRPC.Client.Encoder.Encode (d, _TypeSpecs.Spec16)
             };
             var _result = connection.Invoke ("TestService", "EchoDictionaryOfNullableObjects", _args);
-            return (global::System.Collections.Generic.IDictionary<string,global::KRPC.Client.Services.TestService.TestClass>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec15, connection);
+            return (global::System.Collections.Generic.IDictionary<string,global::KRPC.Client.Services.TestService.TestClass>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec16, connection);
+        }
+
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoGrid", typeof(_TypeSpecs))]
+        public global::KRPC.Client.Services.TestService.TestGrid EchoGrid (global::KRPC.Client.Services.TestService.TestGrid value)
+        {
+            var _args = new global::Google.Protobuf.ByteString[] {
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec17)
+            };
+            var _result = connection.Invoke ("TestService", "EchoGrid", _args);
+            return (global::KRPC.Client.Services.TestService.TestGrid)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec17, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoListOfNullableInts", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IList<int?> EchoListOfNullableInts (global::System.Collections.Generic.IList<int?> l)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec16)
+                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec18)
             };
             var _result = connection.Invoke ("TestService", "EchoListOfNullableInts", _args);
-            return (global::System.Collections.Generic.IList<int?>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec16, connection);
+            return (global::System.Collections.Generic.IList<int?>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec18, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoListOfNullableObjects", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass> EchoListOfNullableObjects (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass> l)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec17)
+                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec19)
             };
             var _result = connection.Invoke ("TestService", "EchoListOfNullableObjects", _args);
-            return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec17, connection);
+            return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec19, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNestedListOfNullableObjects", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>> EchoNestedListOfNullableObjects (global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>> l)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec18)
+                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec20)
             };
             var _result = connection.Invoke ("TestService", "EchoNestedListOfNullableObjects", _args);
-            return (global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec18, connection);
+            return (global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestClass>>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec20, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNestedNullableStruct", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestNestedNullableStruct EchoNestedNullableStruct (global::KRPC.Client.Services.TestService.TestNestedNullableStruct value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec19)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec21)
             };
             var _result = connection.Invoke ("TestService", "EchoNestedNullableStruct", _args);
-            return (global::KRPC.Client.Services.TestService.TestNestedNullableStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec19, connection);
+            return (global::KRPC.Client.Services.TestService.TestNestedNullableStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec21, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableBool", typeof(_TypeSpecs))]
         public bool? EchoNullableBool (bool? value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec20)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec22)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableBool", _args);
             if (_result.IsNull)
                 return null;
-            return (bool?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec20, connection);
+            return (bool?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec22, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableBytes", typeof(_TypeSpecs))]
         public byte[] EchoNullableBytes (byte[] value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec21)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec23)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableBytes", _args);
             if (_result.IsNull)
                 return null;
-            return (byte[])global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec21, connection);
+            return (byte[])global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec23, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableDictionary", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IDictionary<string,int> EchoNullableDictionary (global::System.Collections.Generic.IDictionary<string,int> d)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (d, _TypeSpecs.Spec22)
+                global::KRPC.Client.Encoder.Encode (d, _TypeSpecs.Spec24)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableDictionary", _args);
             if (_result.IsNull)
                 return null;
-            return (global::System.Collections.Generic.IDictionary<string,int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec22, connection);
+            return (global::System.Collections.Generic.IDictionary<string,int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec24, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableDouble", typeof(_TypeSpecs))]
         public double? EchoNullableDouble (double? value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec23)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec25)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableDouble", _args);
             if (_result.IsNull)
                 return null;
-            return (double?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec23, connection);
+            return (double?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec25, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableEnum", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestEnum? EchoNullableEnum (global::KRPC.Client.Services.TestService.TestEnum? x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec24)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec26)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableEnum", _args);
             if (_result.IsNull)
                 return null;
-            return (global::KRPC.Client.Services.TestService.TestEnum?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec24, connection);
+            return (global::KRPC.Client.Services.TestService.TestEnum?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec26, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableFlags", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestFlags? EchoNullableFlags (global::KRPC.Client.Services.TestService.TestFlags? x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec25)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec27)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableFlags", _args);
             if (_result.IsNull)
                 return null;
-            return (global::KRPC.Client.Services.TestService.TestFlags?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec25, connection);
+            return (global::KRPC.Client.Services.TestService.TestFlags?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec27, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableFloat", typeof(_TypeSpecs))]
         public float? EchoNullableFloat (float? value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec26)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec28)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableFloat", _args);
             if (_result.IsNull)
                 return null;
-            return (float?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec26, connection);
+            return (float?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec28, connection);
         }
 
         /// <summary>
@@ -656,96 +679,96 @@ namespace KRPC.Client.Services.TestService
         public int? EchoNullableInt (int? value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec27)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec29)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableInt", _args);
             if (_result.IsNull)
                 return null;
-            return (int?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec27, connection);
+            return (int?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec29, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableList", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IList<int> EchoNullableList (global::System.Collections.Generic.IList<int> l)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec28)
+                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec30)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableList", _args);
             if (_result.IsNull)
                 return null;
-            return (global::System.Collections.Generic.IList<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec28, connection);
+            return (global::System.Collections.Generic.IList<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec30, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableLong", typeof(_TypeSpecs))]
         public long? EchoNullableLong (long? value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec29)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec31)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableLong", _args);
             if (_result.IsNull)
                 return null;
-            return (long?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec29, connection);
+            return (long?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec31, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableSet", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.ISet<int> EchoNullableSet (global::System.Collections.Generic.ISet<int> h)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (h, _TypeSpecs.Spec30)
+                global::KRPC.Client.Encoder.Encode (h, _TypeSpecs.Spec32)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableSet", _args);
             if (_result.IsNull)
                 return null;
-            return (global::System.Collections.Generic.ISet<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec30, connection);
+            return (global::System.Collections.Generic.ISet<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec32, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableString", typeof(_TypeSpecs))]
         public string EchoNullableString (string value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec31)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec33)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableString", _args);
             if (_result.IsNull)
                 return null;
-            return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec31, connection);
+            return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec33, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableTuple", typeof(_TypeSpecs))]
         public global::System.Tuple<int,long> EchoNullableTuple (global::System.Tuple<int,long> t)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (t, _TypeSpecs.Spec32)
+                global::KRPC.Client.Encoder.Encode (t, _TypeSpecs.Spec34)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableTuple", _args);
             if (_result.IsNull)
                 return null;
-            return (global::System.Tuple<int,long>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec32, connection);
+            return (global::System.Tuple<int,long>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec34, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableUInt", typeof(_TypeSpecs))]
         public uint? EchoNullableUInt (uint? value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec33)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec35)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableUInt", _args);
             if (_result.IsNull)
                 return null;
-            return (uint?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec33, connection);
+            return (uint?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec35, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoNullableULong", typeof(_TypeSpecs))]
         public ulong? EchoNullableULong (ulong? value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec34)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec36)
             };
             var _result = connection.Invoke ("TestService", "EchoNullableULong", _args);
             if (_result.IsNull)
                 return null;
-            return (ulong?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec34, connection);
+            return (ulong?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec36, connection);
         }
 
         /// <summary>
@@ -768,89 +791,99 @@ namespace KRPC.Client.Services.TestService
         public global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.Shape> EchoShapes (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.Shape> shapes)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (shapes, _TypeSpecs.Spec35)
+                global::KRPC.Client.Encoder.Encode (shapes, _TypeSpecs.Spec37)
             };
             var _result = connection.Invoke ("TestService", "EchoShapes", _args);
-            return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.Shape>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec35, connection);
+            return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.Shape>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec37, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoStringSet", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.ISet<string> EchoStringSet (global::System.Collections.Generic.ISet<string> h)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (h, _TypeSpecs.Spec36)
+                global::KRPC.Client.Encoder.Encode (h, _TypeSpecs.Spec38)
             };
             var _result = connection.Invoke ("TestService", "EchoStringSet", _args);
-            return (global::System.Collections.Generic.ISet<string>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec36, connection);
+            return (global::System.Collections.Generic.ISet<string>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec38, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoTestObject", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestClass EchoTestObject (global::KRPC.Client.Services.TestService.TestClass value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec37)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec39)
             };
             var _result = connection.Invoke ("TestService", "EchoTestObject", _args);
             if (_result.IsNull)
                 return null;
-            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec37, connection);
+            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec39, connection);
+        }
+
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoTree", typeof(_TypeSpecs))]
+        public global::KRPC.Client.Services.TestService.TestTree EchoTree (global::KRPC.Client.Services.TestService.TestTree value)
+        {
+            var _args = new global::Google.Protobuf.ByteString[] {
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec40)
+            };
+            var _result = connection.Invoke ("TestService", "EchoTree", _args);
+            return (global::KRPC.Client.Services.TestService.TestTree)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec40, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EchoTupleWithANullableObject", typeof(_TypeSpecs))]
         public global::System.Tuple<int,global::KRPC.Client.Services.TestService.TestClass> EchoTupleWithANullableObject (global::System.Tuple<int,global::KRPC.Client.Services.TestService.TestClass> t)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (t, _TypeSpecs.Spec38)
+                global::KRPC.Client.Encoder.Encode (t, _TypeSpecs.Spec41)
             };
             var _result = connection.Invoke ("TestService", "EchoTupleWithANullableObject", _args);
-            return (global::System.Tuple<int,global::KRPC.Client.Services.TestService.TestClass>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec38, connection);
+            return (global::System.Tuple<int,global::KRPC.Client.Services.TestService.TestClass>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec41, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EmptyListDefault", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IList<string> EmptyListDefault (global::System.Collections.Generic.IList<string> x = null)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x ?? new global::System.Collections.Generic.List<string> {  }, _TypeSpecs.Spec39)
+                global::KRPC.Client.Encoder.Encode (x ?? new global::System.Collections.Generic.List<string> {  }, _TypeSpecs.Spec42)
             };
             var _result = connection.Invoke ("TestService", "EmptyListDefault", _args);
-            return (global::System.Collections.Generic.IList<string>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec39, connection);
+            return (global::System.Collections.Generic.IList<string>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec42, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EnumDefault", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestEnum EnumDefault (global::KRPC.Client.Services.TestService.TestEnum x = global::KRPC.Client.Services.TestService.TestEnum.ValueC)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec40)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec43)
             };
             var _result = connection.Invoke ("TestService", "EnumDefault", _args);
-            return (global::KRPC.Client.Services.TestService.TestEnum)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec40, connection);
+            return (global::KRPC.Client.Services.TestService.TestEnum)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec43, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EnumEcho", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestEnum EnumEcho (global::KRPC.Client.Services.TestService.TestEnum x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec40)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec43)
             };
             var _result = connection.Invoke ("TestService", "EnumEcho", _args);
-            return (global::KRPC.Client.Services.TestService.TestEnum)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec40, connection);
+            return (global::KRPC.Client.Services.TestService.TestEnum)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec43, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EnumListDefault", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestEnum> EnumListDefault (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestEnum> x = null)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x ?? new global::System.Collections.Generic.List<global::KRPC.Client.Services.TestService.TestEnum> { global::KRPC.Client.Services.TestService.TestEnum.ValueB, global::KRPC.Client.Services.TestService.TestEnum.ValueC }, _TypeSpecs.Spec41)
+                global::KRPC.Client.Encoder.Encode (x ?? new global::System.Collections.Generic.List<global::KRPC.Client.Services.TestService.TestEnum> { global::KRPC.Client.Services.TestService.TestEnum.ValueB, global::KRPC.Client.Services.TestService.TestEnum.ValueC }, _TypeSpecs.Spec44)
             };
             var _result = connection.Invoke ("TestService", "EnumListDefault", _args);
-            return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestEnum>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec41, connection);
+            return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestEnum>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec44, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "EnumToString", typeof(_TypeSpecs))]
         public string EnumToString (global::KRPC.Client.Services.TestService.TestEnum x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec40)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec43)
             };
             var _result = connection.Invoke ("TestService", "EnumToString", _args);
             return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
@@ -860,47 +893,47 @@ namespace KRPC.Client.Services.TestService
         public global::KRPC.Client.Services.TestService.TestFlags FlagsDefault (global::KRPC.Client.Services.TestService.TestFlags x = global::KRPC.Client.Services.TestService.TestFlags.ValueA | global::KRPC.Client.Services.TestService.TestFlags.ValueC)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec42)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec45)
             };
             var _result = connection.Invoke ("TestService", "FlagsDefault", _args);
-            return (global::KRPC.Client.Services.TestService.TestFlags)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec42, connection);
+            return (global::KRPC.Client.Services.TestService.TestFlags)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec45, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "FlagsEcho", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestFlags FlagsEcho (global::KRPC.Client.Services.TestService.TestFlags x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec42)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec45)
             };
             var _result = connection.Invoke ("TestService", "FlagsEcho", _args);
-            return (global::KRPC.Client.Services.TestService.TestFlags)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec42, connection);
+            return (global::KRPC.Client.Services.TestService.TestFlags)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec45, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "FlagsListEcho", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestFlags> FlagsListEcho (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestFlags> x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec43)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec46)
             };
             var _result = connection.Invoke ("TestService", "FlagsListEcho", _args);
-            return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestFlags>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec43, connection);
+            return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestFlags>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec46, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "FlagsStructEcho", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestFlagsStruct FlagsStructEcho (global::KRPC.Client.Services.TestService.TestFlagsStruct x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec44)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec47)
             };
             var _result = connection.Invoke ("TestService", "FlagsStructEcho", _args);
-            return (global::KRPC.Client.Services.TestService.TestFlagsStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec44, connection);
+            return (global::KRPC.Client.Services.TestService.TestFlagsStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec47, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "FlagsToInt", typeof(_TypeSpecs))]
         public int FlagsToInt (global::KRPC.Client.Services.TestService.TestFlags x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec42)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec45)
             };
             var _result = connection.Invoke ("TestService", "FlagsToInt", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -923,7 +956,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (whole, _TypeSpecs.Spec0)
             };
             var _result = connection.Invoke ("TestService", "FloatSpecialDefaults", _args);
-            return (global::System.Collections.Generic.IList<float>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec66, connection);
+            return (global::System.Collections.Generic.IList<float>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec69, connection);
         }
 
         /// <summary>
@@ -953,60 +986,60 @@ namespace KRPC.Client.Services.TestService
         public global::System.Collections.Generic.IDictionary<string,int> IncrementDictionary (global::System.Collections.Generic.IDictionary<string,int> d)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (d, _TypeSpecs.Spec45)
+                global::KRPC.Client.Encoder.Encode (d, _TypeSpecs.Spec48)
             };
             var _result = connection.Invoke ("TestService", "IncrementDictionary", _args);
-            return (global::System.Collections.Generic.IDictionary<string,int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec45, connection);
+            return (global::System.Collections.Generic.IDictionary<string,int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec48, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "IncrementList", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IList<int> IncrementList (global::System.Collections.Generic.IList<int> l)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec46)
+                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec49)
             };
             var _result = connection.Invoke ("TestService", "IncrementList", _args);
-            return (global::System.Collections.Generic.IList<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec46, connection);
+            return (global::System.Collections.Generic.IList<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec49, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "IncrementListOfStructs", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestStruct> IncrementListOfStructs (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestStruct> l)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec47)
+                global::KRPC.Client.Encoder.Encode (l, _TypeSpecs.Spec50)
             };
             var _result = connection.Invoke ("TestService", "IncrementListOfStructs", _args);
-            return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestStruct>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec47, connection);
+            return (global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestStruct>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec50, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "IncrementNestedCollection", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.IDictionary<string,global::System.Collections.Generic.IList<int>> IncrementNestedCollection (global::System.Collections.Generic.IDictionary<string,global::System.Collections.Generic.IList<int>> d)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (d, _TypeSpecs.Spec48)
+                global::KRPC.Client.Encoder.Encode (d, _TypeSpecs.Spec51)
             };
             var _result = connection.Invoke ("TestService", "IncrementNestedCollection", _args);
-            return (global::System.Collections.Generic.IDictionary<string,global::System.Collections.Generic.IList<int>>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec48, connection);
+            return (global::System.Collections.Generic.IDictionary<string,global::System.Collections.Generic.IList<int>>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec51, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "IncrementSet", typeof(_TypeSpecs))]
         public global::System.Collections.Generic.ISet<int> IncrementSet (global::System.Collections.Generic.ISet<int> h)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (h, _TypeSpecs.Spec49)
+                global::KRPC.Client.Encoder.Encode (h, _TypeSpecs.Spec52)
             };
             var _result = connection.Invoke ("TestService", "IncrementSet", _args);
-            return (global::System.Collections.Generic.ISet<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec49, connection);
+            return (global::System.Collections.Generic.ISet<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec52, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "IncrementTuple", typeof(_TypeSpecs))]
         public global::System.Tuple<int,long> IncrementTuple (global::System.Tuple<int,long> t)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (t, _TypeSpecs.Spec50)
+                global::KRPC.Client.Encoder.Encode (t, _TypeSpecs.Spec53)
             };
             var _result = connection.Invoke ("TestService", "IncrementTuple", _args);
-            return (global::System.Tuple<int,long>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec50, connection);
+            return (global::System.Tuple<int,long>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec53, connection);
         }
 
         /// <summary>
@@ -1020,7 +1053,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (minimum, _TypeSpecs.Spec1)
             };
             var _result = connection.Invoke ("TestService", "Int32SpecialDefaults", _args);
-            return (global::System.Collections.Generic.IList<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec46, connection);
+            return (global::System.Collections.Generic.IList<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec49, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Int32ToString", typeof(_TypeSpecs))]
@@ -1044,7 +1077,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (minimum, _TypeSpecs.Spec2)
             };
             var _result = connection.Invoke ("TestService", "Int64SpecialDefaults", _args);
-            return (global::System.Collections.Generic.IList<long>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec67, connection);
+            return (global::System.Collections.Generic.IList<long>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec70, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "Int64ToString", typeof(_TypeSpecs))]
@@ -1064,7 +1097,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec1)
             };
             var _result = connection.Invoke ("TestService", "IntToFlags", _args);
-            return (global::KRPC.Client.Services.TestService.TestFlags)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec42, connection);
+            return (global::KRPC.Client.Services.TestService.TestFlags)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec45, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "IntToSparseEnum", typeof(_TypeSpecs))]
@@ -1074,7 +1107,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec1)
             };
             var _result = connection.Invoke ("TestService", "IntToSparseEnum", _args);
-            return (global::KRPC.Client.Services.TestService.SparseEnum)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec56, connection);
+            return (global::KRPC.Client.Services.TestService.SparseEnum)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec59, connection);
         }
 
         /// <summary>
@@ -1109,37 +1142,37 @@ namespace KRPC.Client.Services.TestService
         public global::System.Collections.Generic.IList<int> ListDefault (global::System.Collections.Generic.IList<int> x = null)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x ?? new global::System.Collections.Generic.List<int> { 1, 2, 3 }, _TypeSpecs.Spec46)
+                global::KRPC.Client.Encoder.Encode (x ?? new global::System.Collections.Generic.List<int> { 1, 2, 3 }, _TypeSpecs.Spec49)
             };
             var _result = connection.Invoke ("TestService", "ListDefault", _args);
-            return (global::System.Collections.Generic.IList<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec46, connection);
+            return (global::System.Collections.Generic.IList<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec49, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "NestedStructEcho", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestNestedStruct NestedStructEcho (global::KRPC.Client.Services.TestService.TestNestedStruct x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec52)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec55)
             };
             var _result = connection.Invoke ("TestService", "NestedStructEcho", _args);
-            return (global::KRPC.Client.Services.TestService.TestNestedStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec52, connection);
+            return (global::KRPC.Client.Services.TestService.TestNestedStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec55, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "NotNullableObject", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestClass NotNullableObject (global::KRPC.Client.Services.TestService.TestClass value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec53)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec56)
             };
             var _result = connection.Invoke ("TestService", "NotNullableObject", _args);
-            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec53, connection);
+            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec56, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "NullDefault", typeof(_TypeSpecs))]
         public string NullDefault (global::KRPC.Client.Services.TestService.TestClass obj = null)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (obj, _TypeSpecs.Spec37)
+                global::KRPC.Client.Encoder.Encode (obj, _TypeSpecs.Spec39)
             };
             var _result = connection.Invoke ("TestService", "NullDefault", _args);
             return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
@@ -1149,21 +1182,21 @@ namespace KRPC.Client.Services.TestService
         public global::KRPC.Client.Services.TestService.TestNullableStruct NullableStructEcho (global::KRPC.Client.Services.TestService.TestNullableStruct x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec54)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec57)
             };
             var _result = connection.Invoke ("TestService", "NullableStructEcho", _args);
-            return (global::KRPC.Client.Services.TestService.TestNullableStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec54, connection);
+            return (global::KRPC.Client.Services.TestService.TestNullableStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec57, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "OnTimer", typeof(_TypeSpecs))]
         public global::KRPC.Client.Event OnTimer (uint milliseconds, uint repeats = 1)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (milliseconds, _TypeSpecs.Spec55),
-                global::KRPC.Client.Encoder.Encode (repeats, _TypeSpecs.Spec55)
+                global::KRPC.Client.Encoder.Encode (milliseconds, _TypeSpecs.Spec58),
+                global::KRPC.Client.Encoder.Encode (repeats, _TypeSpecs.Spec58)
             };
             var _result = connection.Invoke ("TestService", "OnTimer", _args, global::KRPC.Schema.KRPC.Type.Types.TypeCode.Event);
-            return (global::KRPC.Client.Event)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec68, connection);
+            return (global::KRPC.Client.Event)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec71, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "OptionalArguments", typeof(_TypeSpecs))]
@@ -1173,7 +1206,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec4),
                 global::KRPC.Client.Encoder.Encode (y, _TypeSpecs.Spec4),
                 global::KRPC.Client.Encoder.Encode (z, _TypeSpecs.Spec4),
-                global::KRPC.Client.Encoder.Encode (obj, _TypeSpecs.Spec37)
+                global::KRPC.Client.Encoder.Encode (obj, _TypeSpecs.Spec39)
             };
             var _result = connection.Invoke ("TestService", "OptionalArguments", _args);
             return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
@@ -1186,24 +1219,24 @@ namespace KRPC.Client.Services.TestService
         public global::KRPC.Client.Services.TestService.PartlyDeprecatedStruct PartlyDeprecatedStructProcedure ()
         {
             var _result = connection.Invoke ("TestService", "PartlyDeprecatedStructProcedure");
-            return (global::KRPC.Client.Services.TestService.PartlyDeprecatedStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec69, connection);
+            return (global::KRPC.Client.Services.TestService.PartlyDeprecatedStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec72, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "RemoveEventAfter", typeof(_TypeSpecs))]
         public global::KRPC.Client.Event RemoveEventAfter (uint milliseconds)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (milliseconds, _TypeSpecs.Spec55)
+                global::KRPC.Client.Encoder.Encode (milliseconds, _TypeSpecs.Spec58)
             };
             var _result = connection.Invoke ("TestService", "RemoveEventAfter", _args, global::KRPC.Schema.KRPC.Type.Types.TypeCode.Event);
-            return (global::KRPC.Client.Event)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec68, connection);
+            return (global::KRPC.Client.Event)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec71, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "RemoveTestObject", typeof(_TypeSpecs))]
         public void RemoveTestObject (global::KRPC.Client.Services.TestService.TestClass value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec53)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec56)
             };
             connection.Invoke ("TestService", "RemoveTestObject", _args);
         }
@@ -1224,7 +1257,7 @@ namespace KRPC.Client.Services.TestService
         public global::KRPC.Client.Services.TestService.TestClass ReturnNullWhenNotAllowed ()
         {
             var _result = connection.Invoke ("TestService", "ReturnNullWhenNotAllowed");
-            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec53, connection);
+            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec56, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "ScalarDefault", typeof(_TypeSpecs))]
@@ -1251,10 +1284,10 @@ namespace KRPC.Client.Services.TestService
         public global::System.Collections.Generic.ISet<int> SetDefault (global::System.Collections.Generic.ISet<int> x = null)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x ?? new global::System.Collections.Generic.HashSet<int> { 1, 2, 3 }, _TypeSpecs.Spec49)
+                global::KRPC.Client.Encoder.Encode (x ?? new global::System.Collections.Generic.HashSet<int> { 1, 2, 3 }, _TypeSpecs.Spec52)
             };
             var _result = connection.Invoke ("TestService", "SetDefault", _args);
-            return (global::System.Collections.Generic.ISet<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec49, connection);
+            return (global::System.Collections.Generic.ISet<int>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec52, connection);
         }
 
         /// <summary>
@@ -1280,7 +1313,7 @@ namespace KRPC.Client.Services.TestService
         public int SparseEnumToInt (global::KRPC.Client.Services.TestService.SparseEnum x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec56)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec59)
             };
             var _result = connection.Invoke ("TestService", "SparseEnumToInt", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -1323,7 +1356,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec4)
             };
             var _result = connection.Invoke ("TestService", "StringToEnum", _args);
-            return (global::KRPC.Client.Services.TestService.TestEnum)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec40, connection);
+            return (global::KRPC.Client.Services.TestService.TestEnum)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec43, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "StringToFloat", typeof(_TypeSpecs))]
@@ -1363,7 +1396,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec4)
             };
             var _result = connection.Invoke ("TestService", "StringToUInt32", _args);
-            return (uint)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec55, connection);
+            return (uint)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec58, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "StringToUInt64", typeof(_TypeSpecs))]
@@ -1373,49 +1406,49 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec4)
             };
             var _result = connection.Invoke ("TestService", "StringToUInt64", _args);
-            return (ulong)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec62, connection);
+            return (ulong)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec65, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "StructDefault", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestStruct StructDefault (global::KRPC.Client.Services.TestService.TestStruct? x = null)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x ?? new global::KRPC.Client.Services.TestService.TestStruct (42, "alpha", global::KRPC.Client.Services.TestService.TestEnum.ValueB, new global::System.Collections.Generic.List<int> { 1, 2, 3 }), _TypeSpecs.Spec57)
+                global::KRPC.Client.Encoder.Encode (x ?? new global::KRPC.Client.Services.TestService.TestStruct (42, "alpha", global::KRPC.Client.Services.TestService.TestEnum.ValueB, new global::System.Collections.Generic.List<int> { 1, 2, 3 }), _TypeSpecs.Spec60)
             };
             var _result = connection.Invoke ("TestService", "StructDefault", _args);
-            return (global::KRPC.Client.Services.TestService.TestStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec57, connection);
+            return (global::KRPC.Client.Services.TestService.TestStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec60, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "StructEcho", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestStruct StructEcho (global::KRPC.Client.Services.TestService.TestStruct x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec57)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec60)
             };
             var _result = connection.Invoke ("TestService", "StructEcho", _args);
-            return (global::KRPC.Client.Services.TestService.TestStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec57, connection);
+            return (global::KRPC.Client.Services.TestService.TestStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec60, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "StructEchoNullable", typeof(_TypeSpecs))]
         public global::KRPC.Client.Services.TestService.TestStruct? StructEchoNullable (global::KRPC.Client.Services.TestService.TestStruct? x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec58)
+                global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec61)
             };
             var _result = connection.Invoke ("TestService", "StructEchoNullable", _args);
             if (_result.IsNull)
                 return null;
-            return (global::KRPC.Client.Services.TestService.TestStruct?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec58, connection);
+            return (global::KRPC.Client.Services.TestService.TestStruct?)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec61, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "SwapObjectTuple", typeof(_TypeSpecs))]
         public global::System.Tuple<global::KRPC.Client.Services.TestService.TestClass,global::KRPC.Client.Services.TestService.TestClass> SwapObjectTuple (global::System.Tuple<global::KRPC.Client.Services.TestService.TestClass,global::KRPC.Client.Services.TestService.TestClass> t)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (t, _TypeSpecs.Spec59)
+                global::KRPC.Client.Encoder.Encode (t, _TypeSpecs.Spec62)
             };
             var _result = connection.Invoke ("TestService", "SwapObjectTuple", _args);
-            return (global::System.Tuple<global::KRPC.Client.Services.TestService.TestClass,global::KRPC.Client.Services.TestService.TestClass>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec59, connection);
+            return (global::System.Tuple<global::KRPC.Client.Services.TestService.TestClass,global::KRPC.Client.Services.TestService.TestClass>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec62, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "ThrowArgumentException", typeof(_TypeSpecs))]
@@ -1516,17 +1549,17 @@ namespace KRPC.Client.Services.TestService
         public global::System.Tuple<int,bool> TupleDefault (global::System.Tuple<int,bool> x = null)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (x ?? new global::System.Tuple<int,bool> (1, false), _TypeSpecs.Spec61)
+                global::KRPC.Client.Encoder.Encode (x ?? new global::System.Tuple<int,bool> (1, false), _TypeSpecs.Spec64)
             };
             var _result = connection.Invoke ("TestService", "TupleDefault", _args);
-            return (global::System.Tuple<int,bool>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec61, connection);
+            return (global::System.Tuple<int,bool>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec64, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "UInt32ToString", typeof(_TypeSpecs))]
         public string UInt32ToString (uint value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec55)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec58)
             };
             var _result = connection.Invoke ("TestService", "UInt32ToString", _args);
             return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
@@ -1536,7 +1569,7 @@ namespace KRPC.Client.Services.TestService
         public string UInt64ToString (ulong value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec62)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec65)
             };
             var _result = connection.Invoke ("TestService", "UInt64ToString", _args);
             return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
@@ -1549,10 +1582,10 @@ namespace KRPC.Client.Services.TestService
         public global::System.Collections.Generic.IList<uint> Uint32SpecialDefaults (uint maximum = uint.MaxValue)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (maximum, _TypeSpecs.Spec55)
+                global::KRPC.Client.Encoder.Encode (maximum, _TypeSpecs.Spec58)
             };
             var _result = connection.Invoke ("TestService", "Uint32SpecialDefaults", _args);
-            return (global::System.Collections.Generic.IList<uint>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec70, connection);
+            return (global::System.Collections.Generic.IList<uint>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec73, connection);
         }
 
         /// <summary>
@@ -1562,10 +1595,10 @@ namespace KRPC.Client.Services.TestService
         public global::System.Collections.Generic.IList<ulong> Uint64SpecialDefaults (ulong maximum = ulong.MaxValue)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (maximum, _TypeSpecs.Spec62)
+                global::KRPC.Client.Encoder.Encode (maximum, _TypeSpecs.Spec65)
             };
             var _result = connection.Invoke ("TestService", "Uint64SpecialDefaults", _args);
-            return (global::System.Collections.Generic.IList<ulong>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec71, connection);
+            return (global::System.Collections.Generic.IList<ulong>)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec74, connection);
         }
 
         /// <summary>
@@ -1612,11 +1645,11 @@ namespace KRPC.Client.Services.TestService
                 var _result = connection.Invoke ("TestService", "get_NullableObject");
                 if (_result.IsNull)
                     return null;
-                return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec37, connection);
+                return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec39, connection);
             }
             set {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec37)
+                    global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec39)
                 };
                 connection.Invoke ("TestService", "set_NullableObject", _args);
             }
@@ -1633,11 +1666,11 @@ namespace KRPC.Client.Services.TestService
                 var _result = connection.Invoke ("TestService", "get_ObjectProperty");
                 if (_result.IsNull)
                     return null;
-                return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec37, connection);
+                return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec39, connection);
             }
             set {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec37)
+                    global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec39)
                 };
                 connection.Invoke ("TestService", "set_ObjectProperty", _args);
             }
@@ -2216,6 +2249,120 @@ namespace KRPC.Client.Services.TestService
     }
 
     /// <summary>
+    /// A branch, which holds its leaves.
+    /// </summary>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct TestBranch : global::System.IEquatable<TestBranch>, global::System.IComparable<TestBranch>
+    {
+        /// <summary>
+        /// Construct a TestBranch from the values of its fields.
+        /// </summary>
+        public TestBranch (string name, global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestLeaf> leaves) : this ()
+        {
+            Name = name;
+            Leaves = leaves;
+        }
+
+        public string Name { get; private set; }
+
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestLeaf> Leaves { get; private set; }
+
+        /// <summary>
+        /// Returns true if this TestBranch is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is TestBranch && Equals ((TestBranch)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this TestBranch is equal to the given one.
+        /// </summary>
+        public bool Equals (TestBranch other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Leaves, other.Leaves);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this TestBranch.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Leaves);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two TestBranch values are equal.
+        /// </summary>
+        public static bool operator == (TestBranch lhs, TestBranch rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two TestBranch values are not equal.
+        /// </summary>
+        public static bool operator != (TestBranch lhs, TestBranch rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this TestBranch with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two TestBranchs that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (TestBranch other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestLeaf>>.Default.Compare (Leaves, other.Leaves);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestBranch orders before the second.
+        /// </summary>
+        public static bool operator < (TestBranch lhs, TestBranch rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestBranch orders after the second.
+        /// </summary>
+        public static bool operator > (TestBranch lhs, TestBranch rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestBranch does not order after the second.
+        /// </summary>
+        public static bool operator <= (TestBranch lhs, TestBranch rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestBranch does not order before the second.
+        /// </summary>
+        public static bool operator >= (TestBranch lhs, TestBranch rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
     /// Flags struct documentation string.
     /// </summary>
     [global::System.Serializable]
@@ -2317,6 +2464,234 @@ namespace KRPC.Client.Services.TestService
         /// Returns true if the first TestFlagsStruct does not order before the second.
         /// </summary>
         public static bool operator >= (TestFlagsStruct lhs, TestFlagsStruct rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A grid of cells, each of which is a grid.
+    /// </summary>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct TestGrid : global::System.IEquatable<TestGrid>, global::System.IComparable<TestGrid>
+    {
+        /// <summary>
+        /// Construct a TestGrid from the values of its fields.
+        /// </summary>
+        public TestGrid (string name, global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestGrid>> cells) : this ()
+        {
+            Name = name;
+            Cells = cells;
+        }
+
+        public string Name { get; private set; }
+
+        public global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestGrid>> Cells { get; private set; }
+
+        /// <summary>
+        /// Returns true if this TestGrid is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is TestGrid && Equals ((TestGrid)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this TestGrid is equal to the given one.
+        /// </summary>
+        public bool Equals (TestGrid other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Cells, other.Cells);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this TestGrid.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Name);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Cells);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two TestGrid values are equal.
+        /// </summary>
+        public static bool operator == (TestGrid lhs, TestGrid rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two TestGrid values are not equal.
+        /// </summary>
+        public static bool operator != (TestGrid lhs, TestGrid rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this TestGrid with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two TestGrids that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (TestGrid other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<string>.Default.Compare (Name, other.Name);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestGrid>>>.Default.Compare (Cells, other.Cells);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestGrid orders before the second.
+        /// </summary>
+        public static bool operator < (TestGrid lhs, TestGrid rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestGrid orders after the second.
+        /// </summary>
+        public static bool operator > (TestGrid lhs, TestGrid rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestGrid does not order after the second.
+        /// </summary>
+        public static bool operator <= (TestGrid lhs, TestGrid rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestGrid does not order before the second.
+        /// </summary>
+        public static bool operator >= (TestGrid lhs, TestGrid rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A leaf, which holds a branch.
+    /// </summary>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct TestLeaf : global::System.IEquatable<TestLeaf>, global::System.IComparable<TestLeaf>
+    {
+        /// <summary>
+        /// Construct a TestLeaf from the values of its fields.
+        /// </summary>
+        public TestLeaf (int value, global::KRPC.Client.Services.TestService.TestBranch branch) : this ()
+        {
+            Value = value;
+            Branch = branch;
+        }
+
+        public int Value { get; private set; }
+
+        public global::KRPC.Client.Services.TestService.TestBranch Branch { get; private set; }
+
+        /// <summary>
+        /// Returns true if this TestLeaf is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is TestLeaf && Equals ((TestLeaf)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this TestLeaf is equal to the given one.
+        /// </summary>
+        public bool Equals (TestLeaf other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Value, other.Value) && global::KRPC.Client.ValueUtils.Equal (Branch, other.Branch);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this TestLeaf.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Value);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Branch);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two TestLeaf values are equal.
+        /// </summary>
+        public static bool operator == (TestLeaf lhs, TestLeaf rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two TestLeaf values are not equal.
+        /// </summary>
+        public static bool operator != (TestLeaf lhs, TestLeaf rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this TestLeaf with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two TestLeafs that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (TestLeaf other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<int>.Default.Compare (Value, other.Value);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::KRPC.Client.Services.TestService.TestBranch>.Default.Compare (Branch, other.Branch);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestLeaf orders before the second.
+        /// </summary>
+        public static bool operator < (TestLeaf lhs, TestLeaf rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestLeaf orders after the second.
+        /// </summary>
+        public static bool operator > (TestLeaf lhs, TestLeaf rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestLeaf does not order after the second.
+        /// </summary>
+        public static bool operator <= (TestLeaf lhs, TestLeaf rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestLeaf does not order before the second.
+        /// </summary>
+        public static bool operator >= (TestLeaf lhs, TestLeaf rhs)
         {
             return lhs.CompareTo (rhs) >= 0;
         }
@@ -2820,6 +3195,120 @@ namespace KRPC.Client.Services.TestService
         /// Returns true if the first TestNullableStruct does not order before the second.
         /// </summary>
         public static bool operator >= (TestNullableStruct lhs, TestNullableStruct rhs)
+        {
+            return lhs.CompareTo (rhs) >= 0;
+        }
+    }
+
+    /// <summary>
+    /// A node of a tree, which holds its children.
+    /// </summary>
+    [global::System.Serializable]
+    [global::KRPC.Client.Attributes.KRPCStruct]
+    public struct TestTree : global::System.IEquatable<TestTree>, global::System.IComparable<TestTree>
+    {
+        /// <summary>
+        /// Construct a TestTree from the values of its fields.
+        /// </summary>
+        public TestTree (int value, global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestTree> children) : this ()
+        {
+            Value = value;
+            Children = children;
+        }
+
+        public int Value { get; private set; }
+
+        public global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestTree> Children { get; private set; }
+
+        /// <summary>
+        /// Returns true if this TestTree is equal to the given object.
+        /// </summary>
+        public override bool Equals (object obj)
+        {
+            return obj is TestTree && Equals ((TestTree)obj);
+        }
+
+        /// <summary>
+        /// Returns true if this TestTree is equal to the given one.
+        /// </summary>
+        public bool Equals (TestTree other)
+        {
+            return global::KRPC.Client.ValueUtils.Equal (Value, other.Value) && global::KRPC.Client.ValueUtils.Equal (Children, other.Children);
+        }
+
+        /// <summary>
+        /// Returns a hash code for this TestTree.
+        /// </summary>
+        public override int GetHashCode ()
+        {
+            int hash = 17;
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Value);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Children);
+            return hash;
+        }
+
+        /// <summary>
+        /// Returns true if the two TestTree values are equal.
+        /// </summary>
+        public static bool operator == (TestTree lhs, TestTree rhs)
+        {
+            return lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Returns true if the two TestTree values are not equal.
+        /// </summary>
+        public static bool operator != (TestTree lhs, TestTree rhs)
+        {
+            return !lhs.Equals (rhs);
+        }
+
+        /// <summary>
+        /// Compares this TestTree with the given one, by its fields in turn, which is
+        /// how a tuple of the same values compares. A field whose type has no ordering, such as
+        /// a collection, throws unless the two values are the same object, as it does in a
+        /// tuple, so two TestTrees that are equal can still throw here.
+        /// </summary>
+        public int CompareTo (TestTree other)
+        {
+            int result;
+            result = global::System.Collections.Generic.Comparer<int>.Default.Compare (Value, other.Value);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.TestService.TestTree>>.Default.Compare (Children, other.Children);
+            if (result != 0)
+                return result;
+            return 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestTree orders before the second.
+        /// </summary>
+        public static bool operator < (TestTree lhs, TestTree rhs)
+        {
+            return lhs.CompareTo (rhs) < 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestTree orders after the second.
+        /// </summary>
+        public static bool operator > (TestTree lhs, TestTree rhs)
+        {
+            return lhs.CompareTo (rhs) > 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestTree does not order after the second.
+        /// </summary>
+        public static bool operator <= (TestTree lhs, TestTree rhs)
+        {
+            return lhs.CompareTo (rhs) <= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the first TestTree does not order before the second.
+        /// </summary>
+        public static bool operator >= (TestTree lhs, TestTree rhs)
         {
             return lhs.CompareTo (rhs) >= 0;
         }
@@ -3442,7 +3931,7 @@ namespace KRPC.Client.Services.TestService
         public int Bound_ ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
             };
             var _result = connection.Invoke ("TestService", "Names_Bound", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -3455,7 +3944,7 @@ namespace KRPC.Client.Services.TestService
         public int ClassOf ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
             };
             var _result = connection.Invoke ("TestService", "Names_ClassOf", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -3468,7 +3957,7 @@ namespace KRPC.Client.Services.TestService
         public int Float ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
             };
             var _result = connection.Invoke ("TestService", "Names_Float", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -3481,7 +3970,7 @@ namespace KRPC.Client.Services.TestService
         public int HashCode ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
             };
             var _result = connection.Invoke ("TestService", "Names_HashCode", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -3494,7 +3983,7 @@ namespace KRPC.Client.Services.TestService
         public int InstanceParameters (int client, int connection_, int instance, int returnValue, int returnValueIsNull, int NULL, int krpc, int java, int com, int org, int nameof_, int self, int cls, int invoke, int procedureCall)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51),
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54),
                 global::KRPC.Client.Encoder.Encode (client, _TypeSpecs.Spec1),
                 global::KRPC.Client.Encoder.Encode (connection_, _TypeSpecs.Spec1),
                 global::KRPC.Client.Encoder.Encode (instance, _TypeSpecs.Spec1),
@@ -3522,7 +4011,7 @@ namespace KRPC.Client.Services.TestService
         public int Krpc ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
             };
             var _result = connection.Invoke ("TestService", "Names_Krpc", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -3535,7 +4024,7 @@ namespace KRPC.Client.Services.TestService
         public int SetSizeCall ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
             };
             var _result = connection.Invoke ("TestService", "Names_SetSizeCall", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -3548,7 +4037,7 @@ namespace KRPC.Client.Services.TestService
         public int SizeCall ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
             };
             var _result = connection.Invoke ("TestService", "Names_SizeCall", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -3561,7 +4050,7 @@ namespace KRPC.Client.Services.TestService
         public string ToString_ (int value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51),
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54),
                 global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec1)
             };
             var _result = connection.Invoke ("TestService", "Names_ToString", _args);
@@ -3575,7 +4064,7 @@ namespace KRPC.Client.Services.TestService
         public int Total ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
             };
             var _result = connection.Invoke ("TestService", "Names_Total", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -3588,7 +4077,7 @@ namespace KRPC.Client.Services.TestService
         public int TotalCall ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
             };
             var _result = connection.Invoke ("TestService", "Names_TotalCall", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -3601,7 +4090,7 @@ namespace KRPC.Client.Services.TestService
         public int TotalCallTemplate ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
             };
             var _result = connection.Invoke ("TestService", "Names_TotalCallTemplate", _args);
             return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
@@ -3615,7 +4104,7 @@ namespace KRPC.Client.Services.TestService
         public double WithDefaults (double x = double.NaN, int y = int.MaxValue)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51),
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54),
                 global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec10),
                 global::KRPC.Client.Encoder.Encode (y, _TypeSpecs.Spec1)
             };
@@ -3677,7 +4166,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (bound, _TypeSpecs.Spec1)
             };
             var _result = connection.Invoke ("TestService", "Names_static_MakeStruct", _args);
-            return (global::KRPC.Client.Services.TestService.NamesStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec87, connection);
+            return (global::KRPC.Client.Services.TestService.NamesStruct)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec90, connection);
         }
 
         /// <summary>
@@ -3812,14 +4301,14 @@ namespace KRPC.Client.Services.TestService
         public int Property {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
                 };
                 var _result = connection.Invoke ("TestService", "Names_get_Property", _args);
                 return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
             }
             set {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51),
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54),
                     global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec1)
                 };
                 connection.Invoke ("TestService", "Names_set_Property", _args);
@@ -3834,14 +4323,14 @@ namespace KRPC.Client.Services.TestService
         public int Size {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
                 };
                 var _result = connection.Invoke ("TestService", "Names_get_Size", _args);
                 return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
             }
             set {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51),
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54),
                     global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec1)
                 };
                 connection.Invoke ("TestService", "Names_set_Size", _args);
@@ -3856,14 +4345,14 @@ namespace KRPC.Client.Services.TestService
         public int Value {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51)
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54)
                 };
                 var _result = connection.Invoke ("TestService", "Names_get_Value", _args);
                 return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
             }
             set {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec51),
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec54),
                     global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec1)
                 };
                 connection.Invoke ("TestService", "Names_set_Value", _args);
@@ -3905,7 +4394,7 @@ namespace KRPC.Client.Services.TestService
         public string Name {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec63)
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec66)
                 };
                 var _result = connection.Invoke ("TestService", "Object_get_Name", _args);
                 return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
@@ -4170,20 +4659,20 @@ namespace KRPC.Client.Services.TestService
         public global::KRPC.Client.Services.TestService.TestClass EchoNullableObject (global::KRPC.Client.Services.TestService.TestClass value)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec53),
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec37)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec56),
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec39)
             };
             var _result = connection.Invoke ("TestService", "TestClass_EchoNullableObject", _args);
             if (_result.IsNull)
                 return null;
-            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec37, connection);
+            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec39, connection);
         }
 
         [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "TestClass_FloatToString", typeof(_TypeSpecs))]
         public string FloatToString (float x)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec53),
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec56),
                 global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec0)
             };
             var _result = connection.Invoke ("TestService", "TestClass_FloatToString", _args);
@@ -4197,7 +4686,7 @@ namespace KRPC.Client.Services.TestService
         public string GetValue ()
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec53)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec56)
             };
             var _result = connection.Invoke ("TestService", "TestClass_GetValue", _args);
             return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
@@ -4207,8 +4696,8 @@ namespace KRPC.Client.Services.TestService
         public string ObjectToString (global::KRPC.Client.Services.TestService.TestClass other)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec53),
-                global::KRPC.Client.Encoder.Encode (other, _TypeSpecs.Spec37)
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec56),
+                global::KRPC.Client.Encoder.Encode (other, _TypeSpecs.Spec39)
             };
             var _result = connection.Invoke ("TestService", "TestClass_ObjectToString", _args);
             return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
@@ -4218,11 +4707,11 @@ namespace KRPC.Client.Services.TestService
         public string OptionalArguments (string x, string y = "foo", string z = "bar", global::KRPC.Client.Services.TestService.TestClass obj = null)
         {
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec53),
+                global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec56),
                 global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec4),
                 global::KRPC.Client.Encoder.Encode (y, _TypeSpecs.Spec4),
                 global::KRPC.Client.Encoder.Encode (z, _TypeSpecs.Spec4),
-                global::KRPC.Client.Encoder.Encode (obj, _TypeSpecs.Spec37)
+                global::KRPC.Client.Encoder.Encode (obj, _TypeSpecs.Spec39)
             };
             var _result = connection.Invoke ("TestService", "TestClass_OptionalArguments", _args);
             return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
@@ -4255,12 +4744,12 @@ namespace KRPC.Client.Services.TestService
             if (connection == null)
                 throw new global::System.ArgumentNullException (nameof (connection));
             var _args = new global::Google.Protobuf.ByteString[] {
-                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec37)
+                global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec39)
             };
             var _result = connection.Invoke ("TestService", "TestClass_static_StaticNullableObject", _args);
             if (_result.IsNull)
                 return null;
-            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec37, connection);
+            return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec39, connection);
         }
 
         /// <param name="connection">A connection object.</param>
@@ -4273,7 +4762,7 @@ namespace KRPC.Client.Services.TestService
                 global::KRPC.Client.Encoder.Encode (x, _TypeSpecs.Spec4),
                 global::KRPC.Client.Encoder.Encode (y, _TypeSpecs.Spec4),
                 global::KRPC.Client.Encoder.Encode (z, _TypeSpecs.Spec4),
-                global::KRPC.Client.Encoder.Encode (obj, _TypeSpecs.Spec37)
+                global::KRPC.Client.Encoder.Encode (obj, _TypeSpecs.Spec39)
             };
             var _result = connection.Invoke ("TestService", "TestClass_static_StaticOptionalArguments", _args);
             return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);
@@ -4336,14 +4825,14 @@ namespace KRPC.Client.Services.TestService
         public int IntProperty {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec53)
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec56)
                 };
                 var _result = connection.Invoke ("TestService", "TestClass_get_IntProperty", _args);
                 return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
             }
             set {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec53),
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec56),
                     global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec1)
                 };
                 connection.Invoke ("TestService", "TestClass_set_IntProperty", _args);
@@ -4359,17 +4848,17 @@ namespace KRPC.Client.Services.TestService
         public global::KRPC.Client.Services.TestService.TestClass ObjectProperty {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec53)
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec56)
                 };
                 var _result = connection.Invoke ("TestService", "TestClass_get_ObjectProperty", _args);
                 if (_result.IsNull)
                     return null;
-                return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec37, connection);
+                return (global::KRPC.Client.Services.TestService.TestClass)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec39, connection);
             }
             set {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec53),
-                    global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec37)
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec56),
+                    global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec39)
                 };
                 connection.Invoke ("TestService", "TestClass_set_ObjectProperty", _args);
             }
@@ -4379,7 +4868,7 @@ namespace KRPC.Client.Services.TestService
         public string StringPropertyPrivateGet {
             set {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec53),
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec56),
                     global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec4)
                 };
                 connection.Invoke ("TestService", "TestClass_set_StringPropertyPrivateGet", _args);
@@ -4390,7 +4879,7 @@ namespace KRPC.Client.Services.TestService
         public string StringPropertyPrivateSet {
             get {
                 var _args = new global::Google.Protobuf.ByteString[] {
-                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec53)
+                    global::KRPC.Client.Encoder.Encode (this, _TypeSpecs.Spec56)
                 };
                 var _result = connection.Invoke ("TestService", "TestClass_get_StringPropertyPrivateSet", _args);
                 return (string)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec4, connection);

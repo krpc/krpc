@@ -284,7 +284,27 @@
 
    
 
+   .. function:: TestBranch EchoBranch(TestBranch value)
+
+
+
+      :parameters:
+
+
+
+   
+
    .. function:: System.Collections.Generic.IDictionary<string,TestClass> EchoDictionaryOfNullableObjects(System.Collections.Generic.IDictionary<string,TestClass> d)
+
+
+
+      :parameters:
+
+
+
+   
+
+   .. function:: TestGrid EchoGrid(TestGrid value)
 
 
 
@@ -516,6 +536,16 @@
    
 
    .. function:: TestClass EchoTestObject(TestClass value)
+
+
+
+      :parameters:
+
+
+
+   
+
+   .. function:: TestTree EchoTree(TestTree value)
 
 
 
@@ -2156,6 +2186,24 @@
       Partly deprecated struct OldValue documentation string.
 
 
+.. struct:: TestBranch
+
+   A branch, which holds its leaves.
+
+   .. function:: TestBranch(string name, System.Collections.Generic.IList<TestLeaf> leaves)
+
+      Construct a TestBranch from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+
+
+   .. property:: System.Collections.Generic.IList<TestLeaf> Leaves { get; }
+
+
+
+
 .. struct:: TestFlagsStruct
 
    Flags struct documentation string.
@@ -2166,6 +2214,42 @@
 
 
    .. property:: TestFlags FlagsField { get; }
+
+
+
+
+.. struct:: TestGrid
+
+   A grid of cells, each of which is a grid.
+
+   .. function:: TestGrid(string name, System.Collections.Generic.IList<System.Collections.Generic.IList<TestGrid>> cells)
+
+      Construct a TestGrid from the values of its fields.
+
+
+   .. property:: string Name { get; }
+
+
+
+   .. property:: System.Collections.Generic.IList<System.Collections.Generic.IList<TestGrid>> Cells { get; }
+
+
+
+
+.. struct:: TestLeaf
+
+   A leaf, which holds a branch.
+
+   .. function:: TestLeaf(int value, TestBranch branch)
+
+      Construct a TestLeaf from the values of its fields.
+
+
+   .. property:: int Value { get; }
+
+
+
+   .. property:: TestBranch Branch { get; }
 
 
 
@@ -2262,6 +2346,24 @@
 
 
    .. property:: System.Collections.Generic.IList<int> ListField { get; }
+
+
+
+
+.. struct:: TestTree
+
+   A node of a tree, which holds its children.
+
+   .. function:: TestTree(int value, System.Collections.Generic.IList<TestTree> children)
+
+      Construct a TestTree from the values of its fields.
+
+
+   .. property:: int Value { get; }
+
+
+
+   .. property:: System.Collections.Generic.IList<TestTree> Children { get; }
 
 
 

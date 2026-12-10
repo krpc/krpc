@@ -165,11 +165,70 @@ typedef krpc_object_t krpc_TestService_TypeSpecs_t;
  */
 typedef krpc_object_t krpc_TestService_UInt64_t;
 
+#ifndef KRPC_TYPEDEF_TESTSERVICE_DEPRECATEDSTRUCT
+#define KRPC_TYPEDEF_TESTSERVICE_DEPRECATEDSTRUCT
+KRPC_DEPRECATED("Use TestStruct instead.")
+typedef struct krpc_TestService_DeprecatedStruct_s krpc_TestService_DeprecatedStruct_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_DEPRECATEDSTRUCT
+
+#ifndef KRPC_TYPEDEF_TESTSERVICE_NAMESSTRUCT
+#define KRPC_TYPEDEF_TESTSERVICE_NAMESSTRUCT
+typedef struct krpc_TestService_NamesStruct_s krpc_TestService_NamesStruct_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_NAMESSTRUCT
+
+#ifndef KRPC_TYPEDEF_TESTSERVICE_PARTLYDEPRECATEDSTRUCT
+#define KRPC_TYPEDEF_TESTSERVICE_PARTLYDEPRECATEDSTRUCT
+typedef struct krpc_TestService_PartlyDeprecatedStruct_s krpc_TestService_PartlyDeprecatedStruct_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_PARTLYDEPRECATEDSTRUCT
+
+#ifndef KRPC_TYPEDEF_TESTSERVICE_TESTBRANCH
+#define KRPC_TYPEDEF_TESTSERVICE_TESTBRANCH
+typedef struct krpc_TestService_TestBranch_s krpc_TestService_TestBranch_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_TESTBRANCH
+
+#ifndef KRPC_TYPEDEF_TESTSERVICE_TESTLEAF
+#define KRPC_TYPEDEF_TESTSERVICE_TESTLEAF
+typedef struct krpc_TestService_TestLeaf_s krpc_TestService_TestLeaf_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_TESTLEAF
+
+#ifndef KRPC_TYPEDEF_TESTSERVICE_TESTFLAGSSTRUCT
+#define KRPC_TYPEDEF_TESTSERVICE_TESTFLAGSSTRUCT
+typedef struct krpc_TestService_TestFlagsStruct_s krpc_TestService_TestFlagsStruct_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_TESTFLAGSSTRUCT
+
+#ifndef KRPC_TYPEDEF_TESTSERVICE_TESTGRID
+#define KRPC_TYPEDEF_TESTSERVICE_TESTGRID
+typedef struct krpc_TestService_TestGrid_s krpc_TestService_TestGrid_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_TESTGRID
+
+#ifndef KRPC_TYPEDEF_TESTSERVICE_TESTNESTEDNULLABLESTRUCT
+#define KRPC_TYPEDEF_TESTSERVICE_TESTNESTEDNULLABLESTRUCT
+typedef struct krpc_TestService_TestNestedNullableStruct_s krpc_TestService_TestNestedNullableStruct_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_TESTNESTEDNULLABLESTRUCT
+
+#ifndef KRPC_TYPEDEF_TESTSERVICE_TESTSTRUCT
+#define KRPC_TYPEDEF_TESTSERVICE_TESTSTRUCT
+typedef struct krpc_TestService_TestStruct_s krpc_TestService_TestStruct_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_TESTSTRUCT
+
+#ifndef KRPC_TYPEDEF_TESTSERVICE_TESTNESTEDSTRUCT
+#define KRPC_TYPEDEF_TESTSERVICE_TESTNESTEDSTRUCT
+typedef struct krpc_TestService_TestNestedStruct_s krpc_TestService_TestNestedStruct_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_TESTNESTEDSTRUCT
+
+#ifndef KRPC_TYPEDEF_TESTSERVICE_TESTNULLABLESTRUCT
+#define KRPC_TYPEDEF_TESTSERVICE_TESTNULLABLESTRUCT
+typedef struct krpc_TestService_TestNullableStruct_s krpc_TestService_TestNullableStruct_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_TESTNULLABLESTRUCT
+
+#ifndef KRPC_TYPEDEF_TESTSERVICE_TESTTREE
+#define KRPC_TYPEDEF_TESTSERVICE_TESTTREE
+typedef struct krpc_TestService_TestTree_s krpc_TestService_TestTree_t;
+#endif  // KRPC_TYPEDEF_TESTSERVICE_TESTTREE
+
 #ifndef KRPC_TYPE_TESTSERVICE_DEPRECATEDSTRUCT
 #define KRPC_TYPE_TESTSERVICE_DEPRECATEDSTRUCT
 
-KRPC_DEPRECATED("Use TestStruct instead.")
-typedef struct krpc_TestService_DeprecatedStruct_s krpc_TestService_DeprecatedStruct_t;
 struct krpc_TestService_DeprecatedStruct_s {
   KRPC_DEPRECATED("Use TestStruct instead.")
   int32_t value;
@@ -191,7 +250,6 @@ static inline krpc_error_t krpc_decode_TestService_DeprecatedStruct(
 #ifndef KRPC_TYPE_TESTSERVICE_NAMESSTRUCT
 #define KRPC_TYPE_TESTSERVICE_NAMESSTRUCT
 
-typedef struct krpc_TestService_NamesStruct_s krpc_TestService_NamesStruct_t;
 struct krpc_TestService_NamesStruct_s {
   int32_t other;
   int32_t result;
@@ -215,7 +273,6 @@ static inline krpc_error_t krpc_decode_TestService_NamesStruct(
 #ifndef KRPC_TYPE_TESTSERVICE_PARTLYDEPRECATEDSTRUCT
 #define KRPC_TYPE_TESTSERVICE_PARTLYDEPRECATEDSTRUCT
 
-typedef struct krpc_TestService_PartlyDeprecatedStruct_s krpc_TestService_PartlyDeprecatedStruct_t;
 struct krpc_TestService_PartlyDeprecatedStruct_s {
   int32_t value;
   KRPC_DEPRECATED("Use PartlyDeprecatedStruct.Value instead.")
@@ -233,10 +290,67 @@ static inline krpc_error_t krpc_decode_TestService_PartlyDeprecatedStruct(
 
 #endif  // KRPC_TYPE_TESTSERVICE_PARTLYDEPRECATEDSTRUCT
 
+#ifndef KRPC_TYPE_LIST_TESTSERVICE_TESTLEAF
+#define KRPC_TYPE_LIST_TESTSERVICE_TESTLEAF
+
+typedef struct krpc_list_TestService_TestLeaf_s krpc_list_TestService_TestLeaf_t;
+struct krpc_list_TestService_TestLeaf_s {
+  size_t size;
+  krpc_TestService_TestLeaf_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_TestService_TestLeaf(
+  pb_ostream_t * stream, const krpc_list_TestService_TestLeaf_t * value);
+static inline krpc_error_t krpc_encode_size_list_TestService_TestLeaf(
+  size_t * size, const krpc_list_TestService_TestLeaf_t * value);
+static inline bool krpc_encode_callback_list_TestService_TestLeaf(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_TestService_TestLeaf(
+  pb_istream_t * stream, krpc_list_TestService_TestLeaf_t * value);
+
+#endif  // KRPC_TYPE_LIST_TESTSERVICE_TESTLEAF
+
+#ifndef KRPC_TYPE_TESTSERVICE_TESTBRANCH
+#define KRPC_TYPE_TESTSERVICE_TESTBRANCH
+
+struct krpc_TestService_TestBranch_s {
+  char * name;
+  krpc_list_TestService_TestLeaf_t leaves;
+};
+
+static inline krpc_error_t krpc_encode_TestService_TestBranch(
+  pb_ostream_t * stream, const krpc_TestService_TestBranch_t * value);
+static inline krpc_error_t krpc_encode_size_TestService_TestBranch(
+  size_t * size, const krpc_TestService_TestBranch_t * value);
+static inline bool krpc_encode_callback_TestService_TestBranch(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_TestService_TestBranch(
+  pb_istream_t * stream, krpc_TestService_TestBranch_t * value);
+
+#endif  // KRPC_TYPE_TESTSERVICE_TESTBRANCH
+
+#ifndef KRPC_TYPE_TESTSERVICE_TESTLEAF
+#define KRPC_TYPE_TESTSERVICE_TESTLEAF
+
+struct krpc_TestService_TestLeaf_s {
+  int32_t value;
+  krpc_TestService_TestBranch_t branch;
+};
+
+static inline krpc_error_t krpc_encode_TestService_TestLeaf(
+  pb_ostream_t * stream, const krpc_TestService_TestLeaf_t * value);
+static inline krpc_error_t krpc_encode_size_TestService_TestLeaf(
+  size_t * size, const krpc_TestService_TestLeaf_t * value);
+static inline bool krpc_encode_callback_TestService_TestLeaf(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_TestService_TestLeaf(
+  pb_istream_t * stream, krpc_TestService_TestLeaf_t * value);
+
+#endif  // KRPC_TYPE_TESTSERVICE_TESTLEAF
+
 #ifndef KRPC_TYPE_TESTSERVICE_TESTFLAGSSTRUCT
 #define KRPC_TYPE_TESTSERVICE_TESTFLAGSSTRUCT
 
-typedef struct krpc_TestService_TestFlagsStruct_s krpc_TestService_TestFlagsStruct_t;
 struct krpc_TestService_TestFlagsStruct_s {
   krpc_enum_t flags_field;
 };
@@ -251,6 +365,65 @@ static inline krpc_error_t krpc_decode_TestService_TestFlagsStruct(
   pb_istream_t * stream, krpc_TestService_TestFlagsStruct_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_TESTFLAGSSTRUCT
+
+#ifndef KRPC_TYPE_LIST_TESTSERVICE_TESTGRID
+#define KRPC_TYPE_LIST_TESTSERVICE_TESTGRID
+
+typedef struct krpc_list_TestService_TestGrid_s krpc_list_TestService_TestGrid_t;
+struct krpc_list_TestService_TestGrid_s {
+  size_t size;
+  krpc_TestService_TestGrid_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_TestService_TestGrid(
+  pb_ostream_t * stream, const krpc_list_TestService_TestGrid_t * value);
+static inline krpc_error_t krpc_encode_size_list_TestService_TestGrid(
+  size_t * size, const krpc_list_TestService_TestGrid_t * value);
+static inline bool krpc_encode_callback_list_TestService_TestGrid(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_TestService_TestGrid(
+  pb_istream_t * stream, krpc_list_TestService_TestGrid_t * value);
+
+#endif  // KRPC_TYPE_LIST_TESTSERVICE_TESTGRID
+
+#ifndef KRPC_TYPE_LIST_LIST_TESTSERVICE_TESTGRID
+#define KRPC_TYPE_LIST_LIST_TESTSERVICE_TESTGRID
+
+typedef struct krpc_list_list_TestService_TestGrid_s krpc_list_list_TestService_TestGrid_t;
+struct krpc_list_list_TestService_TestGrid_s {
+  size_t size;
+  krpc_list_TestService_TestGrid_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_list_TestService_TestGrid(
+  pb_ostream_t * stream, const krpc_list_list_TestService_TestGrid_t * value);
+static inline krpc_error_t krpc_encode_size_list_list_TestService_TestGrid(
+  size_t * size, const krpc_list_list_TestService_TestGrid_t * value);
+static inline bool krpc_encode_callback_list_list_TestService_TestGrid(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_list_TestService_TestGrid(
+  pb_istream_t * stream, krpc_list_list_TestService_TestGrid_t * value);
+
+#endif  // KRPC_TYPE_LIST_LIST_TESTSERVICE_TESTGRID
+
+#ifndef KRPC_TYPE_TESTSERVICE_TESTGRID
+#define KRPC_TYPE_TESTSERVICE_TESTGRID
+
+struct krpc_TestService_TestGrid_s {
+  char * name;
+  krpc_list_list_TestService_TestGrid_t cells;
+};
+
+static inline krpc_error_t krpc_encode_TestService_TestGrid(
+  pb_ostream_t * stream, const krpc_TestService_TestGrid_t * value);
+static inline krpc_error_t krpc_encode_size_TestService_TestGrid(
+  size_t * size, const krpc_TestService_TestGrid_t * value);
+static inline bool krpc_encode_callback_TestService_TestGrid(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_TestService_TestGrid(
+  pb_istream_t * stream, krpc_TestService_TestGrid_t * value);
+
+#endif  // KRPC_TYPE_TESTSERVICE_TESTGRID
 
 #ifndef KRPC_TYPE_NULLABLE_OBJECT
 #define KRPC_TYPE_NULLABLE_OBJECT
@@ -295,7 +468,6 @@ static inline krpc_error_t krpc_decode_list_nullable_object(
 #ifndef KRPC_TYPE_TESTSERVICE_TESTNESTEDNULLABLESTRUCT
 #define KRPC_TYPE_TESTSERVICE_TESTNESTEDNULLABLESTRUCT
 
-typedef struct krpc_TestService_TestNestedNullableStruct_s krpc_TestService_TestNestedNullableStruct_t;
 struct krpc_TestService_TestNestedNullableStruct_s {
   krpc_list_nullable_object_t list_field;
   char * string_field;
@@ -335,7 +507,6 @@ static inline krpc_error_t krpc_decode_list_int32(
 #ifndef KRPC_TYPE_TESTSERVICE_TESTSTRUCT
 #define KRPC_TYPE_TESTSERVICE_TESTSTRUCT
 
-typedef struct krpc_TestService_TestStruct_s krpc_TestService_TestStruct_t;
 struct krpc_TestService_TestStruct_s {
   int32_t int_field;
   char * string_field;
@@ -357,7 +528,6 @@ static inline krpc_error_t krpc_decode_TestService_TestStruct(
 #ifndef KRPC_TYPE_TESTSERVICE_TESTNESTEDSTRUCT
 #define KRPC_TYPE_TESTSERVICE_TESTNESTEDSTRUCT
 
-typedef struct krpc_TestService_TestNestedStruct_s krpc_TestService_TestNestedStruct_t;
 struct krpc_TestService_TestNestedStruct_s {
   krpc_TestService_TestStruct_t struct_field;
   krpc_object_t object_field;
@@ -438,7 +608,6 @@ static inline krpc_error_t krpc_decode_nullable_string(
 #ifndef KRPC_TYPE_TESTSERVICE_TESTNULLABLESTRUCT
 #define KRPC_TYPE_TESTSERVICE_TESTNULLABLESTRUCT
 
-typedef struct krpc_TestService_TestNullableStruct_s krpc_TestService_TestNullableStruct_t;
 struct krpc_TestService_TestNullableStruct_s {
   int32_t int_field;
   krpc_nullable_int32_t nullable_int_field;
@@ -457,6 +626,45 @@ static inline krpc_error_t krpc_decode_TestService_TestNullableStruct(
   pb_istream_t * stream, krpc_TestService_TestNullableStruct_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_TESTNULLABLESTRUCT
+
+#ifndef KRPC_TYPE_LIST_TESTSERVICE_TESTTREE
+#define KRPC_TYPE_LIST_TESTSERVICE_TESTTREE
+
+typedef struct krpc_list_TestService_TestTree_s krpc_list_TestService_TestTree_t;
+struct krpc_list_TestService_TestTree_s {
+  size_t size;
+  krpc_TestService_TestTree_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_TestService_TestTree(
+  pb_ostream_t * stream, const krpc_list_TestService_TestTree_t * value);
+static inline krpc_error_t krpc_encode_size_list_TestService_TestTree(
+  size_t * size, const krpc_list_TestService_TestTree_t * value);
+static inline bool krpc_encode_callback_list_TestService_TestTree(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_TestService_TestTree(
+  pb_istream_t * stream, krpc_list_TestService_TestTree_t * value);
+
+#endif  // KRPC_TYPE_LIST_TESTSERVICE_TESTTREE
+
+#ifndef KRPC_TYPE_TESTSERVICE_TESTTREE
+#define KRPC_TYPE_TESTSERVICE_TESTTREE
+
+struct krpc_TestService_TestTree_s {
+  int32_t value;
+  krpc_list_TestService_TestTree_t children;
+};
+
+static inline krpc_error_t krpc_encode_TestService_TestTree(
+  pb_ostream_t * stream, const krpc_TestService_TestTree_t * value);
+static inline krpc_error_t krpc_encode_size_TestService_TestTree(
+  size_t * size, const krpc_TestService_TestTree_t * value);
+static inline bool krpc_encode_callback_TestService_TestTree(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_TestService_TestTree(
+  pb_istream_t * stream, krpc_TestService_TestTree_t * value);
+
+#endif  // KRPC_TYPE_TESTSERVICE_TESTTREE
 
 #ifndef KRPC_TYPE_DICTIONARY_INT32_BOOL
 #define KRPC_TYPE_DICTIONARY_INT32_BOOL
@@ -1100,8 +1308,17 @@ typedef enum {
 #define KRPC_STRUCT_TESTSERVICE_PARTLYDEPRECATEDSTRUCT 857051661u, 218837123u
 #define KRPC_FIELD_TESTSERVICE_PARTLYDEPRECATEDSTRUCT_VALUE 0
 #define KRPC_FIELD_TESTSERVICE_PARTLYDEPRECATEDSTRUCT_OLDVALUE 1
+#define KRPC_STRUCT_TESTSERVICE_TESTBRANCH 857051661u, 4024691239u
+#define KRPC_FIELD_TESTSERVICE_TESTBRANCH_NAME 0
+#define KRPC_FIELD_TESTSERVICE_TESTBRANCH_LEAVES 1
 #define KRPC_STRUCT_TESTSERVICE_TESTFLAGSSTRUCT 857051661u, 1386607314u
 #define KRPC_FIELD_TESTSERVICE_TESTFLAGSSTRUCT_FLAGSFIELD 0
+#define KRPC_STRUCT_TESTSERVICE_TESTGRID 857051661u, 3780896405u
+#define KRPC_FIELD_TESTSERVICE_TESTGRID_NAME 0
+#define KRPC_FIELD_TESTSERVICE_TESTGRID_CELLS 1
+#define KRPC_STRUCT_TESTSERVICE_TESTLEAF 857051661u, 1296082087u
+#define KRPC_FIELD_TESTSERVICE_TESTLEAF_VALUE 0
+#define KRPC_FIELD_TESTSERVICE_TESTLEAF_BRANCH 1
 #define KRPC_STRUCT_TESTSERVICE_TESTNESTEDNULLABLESTRUCT 857051661u, 1875877982u
 #define KRPC_FIELD_TESTSERVICE_TESTNESTEDNULLABLESTRUCT_LISTFIELD 0
 #define KRPC_FIELD_TESTSERVICE_TESTNESTEDNULLABLESTRUCT_STRINGFIELD 1
@@ -1120,6 +1337,9 @@ typedef enum {
 #define KRPC_FIELD_TESTSERVICE_TESTNULLABLESTRUCT_NULLABLEENUMFIELD 2
 #define KRPC_FIELD_TESTSERVICE_TESTNULLABLESTRUCT_NULLABLESTRINGFIELD 3
 #define KRPC_FIELD_TESTSERVICE_TESTNULLABLESTRUCT_NULLABLEOBJECTFIELD 4
+#define KRPC_STRUCT_TESTSERVICE_TESTTREE 857051661u, 349530738u
+#define KRPC_FIELD_TESTSERVICE_TESTTREE_VALUE 0
+#define KRPC_FIELD_TESTSERVICE_TESTTREE_CHILDREN 1
 
 #define KRPC_EXCEPTION_TESTSERVICE_CUSTOMEXCEPTION 857051661u, 3140445924u
 
@@ -1581,6 +1801,21 @@ static inline krpc_error_t krpc_TestService_DumpExpressionTree_call(krpc_schema_
  */
 static inline krpc_error_t krpc_TestService_DumpExpressionTree_call_template(krpc_schema_ProcedureCall * procedureCall);
 
+static inline krpc_error_t krpc_TestService_EchoBranch(krpc_connection_t connection, krpc_TestService_TestBranch_t * returnValue, const krpc_TestService_TestBranch_t * value);
+
+/**
+ * Fills in the call krpc_TestService_EchoBranch() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_EchoBranch_call(krpc_schema_ProcedureCall * procedureCall, const krpc_TestService_TestBranch_t * value);
+
+/**
+ * Fills in the call template of krpc_TestService_EchoBranch(), which names the procedure and carries no
+ * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_EchoBranch_call_template(krpc_schema_ProcedureCall * procedureCall);
+
 static inline krpc_error_t krpc_TestService_EchoDictionaryOfNullableObjects(krpc_connection_t connection, krpc_dictionary_string_nullable_object_t * returnValue, const krpc_dictionary_string_nullable_object_t * d);
 
 /**
@@ -1595,6 +1830,21 @@ static inline krpc_error_t krpc_TestService_EchoDictionaryOfNullableObjects_call
  * krpc_free_procedure_call().
  */
 static inline krpc_error_t krpc_TestService_EchoDictionaryOfNullableObjects_call_template(krpc_schema_ProcedureCall * procedureCall);
+
+static inline krpc_error_t krpc_TestService_EchoGrid(krpc_connection_t connection, krpc_TestService_TestGrid_t * returnValue, const krpc_TestService_TestGrid_t * value);
+
+/**
+ * Fills in the call krpc_TestService_EchoGrid() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_EchoGrid_call(krpc_schema_ProcedureCall * procedureCall, const krpc_TestService_TestGrid_t * value);
+
+/**
+ * Fills in the call template of krpc_TestService_EchoGrid(), which names the procedure and carries no
+ * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_EchoGrid_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 static inline krpc_error_t krpc_TestService_EchoListOfNullableInts(krpc_connection_t connection, krpc_list_nullable_int32_t * returnValue, const krpc_list_nullable_int32_t * l);
 
@@ -1953,6 +2203,21 @@ static inline krpc_error_t krpc_TestService_EchoTestObject_call(krpc_schema_Proc
  * krpc_free_procedure_call().
  */
 static inline krpc_error_t krpc_TestService_EchoTestObject_call_template(krpc_schema_ProcedureCall * procedureCall);
+
+static inline krpc_error_t krpc_TestService_EchoTree(krpc_connection_t connection, krpc_TestService_TestTree_t * returnValue, const krpc_TestService_TestTree_t * value);
+
+/**
+ * Fills in the call krpc_TestService_EchoTree() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_EchoTree_call(krpc_schema_ProcedureCall * procedureCall, const krpc_TestService_TestTree_t * value);
+
+/**
+ * Fills in the call template of krpc_TestService_EchoTree(), which names the procedure and carries no
+ * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_TestService_EchoTree_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 static inline krpc_error_t krpc_TestService_EchoTupleWithANullableObject(krpc_connection_t connection, krpc_tuple_int32_nullable_object_t * returnValue, const krpc_tuple_int32_nullable_object_t * t);
 
@@ -4873,6 +5138,277 @@ static inline krpc_error_t krpc_decode_TestService_PartlyDeprecatedStruct(
 
 #endif  // KRPC_IMPL_TYPE_TESTSERVICE_PARTLYDEPRECATEDSTRUCT
 
+#ifndef KRPC_IMPL_TYPE_LIST_TESTSERVICE_TESTLEAF
+#define KRPC_IMPL_TYPE_LIST_TESTSERVICE_TESTLEAF
+
+static inline bool krpc_encode_callback_items_list_TestService_TestLeaf(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_TestService_TestLeaf_t * value = (const krpc_list_TestService_TestLeaf_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_TestService_TestLeaf(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_TestService_TestLeaf(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_TestService_TestLeaf(
+  pb_ostream_t * stream, const krpc_list_TestService_TestLeaf_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_TestService_TestLeaf;
+  message.items.arg = (krpc_list_TestService_TestLeaf_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_TestService_TestLeaf(
+  size_t * size, const krpc_list_TestService_TestLeaf_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_TestService_TestLeaf(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_TestService_TestLeaf(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_TestService_TestLeaf");
+  krpc_list_TestService_TestLeaf_t * value = (krpc_list_TestService_TestLeaf_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_TestService_TestLeaf(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_TestService_TestLeaf");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_TestService_TestLeaf(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_TestService_TestLeaf(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_TestService_TestLeaf_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_TestService_TestLeaf_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_TestService_TestLeaf_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_TestService_TestLeaf(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_TestService_TestLeaf(
+  pb_istream_t * stream, krpc_list_TestService_TestLeaf_t * value) {
+  typedef struct State { size_t capacity; krpc_list_TestService_TestLeaf_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_TestService_TestLeaf_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_TestService_TestLeaf_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_TestService_TestLeaf;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_TESTSERVICE_TESTLEAF
+
+#ifndef KRPC_IMPL_TYPE_TESTSERVICE_TESTBRANCH
+#define KRPC_IMPL_TYPE_TESTSERVICE_TESTBRANCH
+
+static inline bool krpc_encode_callback_items_TestService_TestBranch(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_TestService_TestBranch_t * value = (const krpc_TestService_TestBranch_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_TestService_TestLeaf(&size, &value->leaves));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_TestService_TestLeaf(stream, &value->leaves));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_TestService_TestBranch(
+  pb_ostream_t * stream, const krpc_TestService_TestBranch_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_TestService_TestBranch;
+  message.items.arg = (krpc_TestService_TestBranch_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_TestService_TestBranch(
+  size_t * size, const krpc_TestService_TestBranch_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_TestService_TestBranch(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_TestService_TestBranch(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for TestService_TestBranch");
+  krpc_TestService_TestBranch_t * value = (krpc_TestService_TestBranch_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_TestService_TestBranch(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for TestService_TestBranch");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_TestService_TestBranch(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_TestService_TestBranch(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_TestService_TestBranch_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_TestService_TestBranch_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_TestService_TestLeaf(stream, &value->leaves));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_TestService_TestBranch(
+  pb_istream_t * stream, krpc_TestService_TestBranch_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_TestService_TestBranch;
+  typedef struct State { size_t pos; krpc_TestService_TestBranch_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 2)
+    KRPC_FAIL(ENCODING, "Too few fields for a TestService_TestBranch");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_TESTSERVICE_TESTBRANCH
+
+#ifndef KRPC_IMPL_TYPE_TESTSERVICE_TESTLEAF
+#define KRPC_IMPL_TYPE_TESTSERVICE_TESTLEAF
+
+static inline bool krpc_encode_callback_items_TestService_TestLeaf(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_TestService_TestLeaf_t * value = (const krpc_TestService_TestLeaf_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_int32(&size, value->value));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_int32(stream, value->value));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_TestService_TestBranch(&size, &value->branch));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_TestService_TestBranch(stream, &value->branch));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_TestService_TestLeaf(
+  pb_ostream_t * stream, const krpc_TestService_TestLeaf_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_TestService_TestLeaf;
+  message.items.arg = (krpc_TestService_TestLeaf_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_TestService_TestLeaf(
+  size_t * size, const krpc_TestService_TestLeaf_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_TestService_TestLeaf(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_TestService_TestLeaf(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for TestService_TestLeaf");
+  krpc_TestService_TestLeaf_t * value = (krpc_TestService_TestLeaf_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_TestService_TestLeaf(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for TestService_TestLeaf");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_TestService_TestLeaf(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_TestService_TestLeaf(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_TestService_TestLeaf_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_TestService_TestLeaf_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_int32(stream, &value->value));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_TestService_TestBranch(stream, &value->branch));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_TestService_TestLeaf(
+  pb_istream_t * stream, krpc_TestService_TestLeaf_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_TestService_TestLeaf;
+  typedef struct State { size_t pos; krpc_TestService_TestLeaf_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 2)
+    KRPC_FAIL(ENCODING, "Too few fields for a TestService_TestLeaf");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_TESTSERVICE_TESTLEAF
+
 #ifndef KRPC_IMPL_TYPE_TESTSERVICE_TESTFLAGSSTRUCT
 #define KRPC_IMPL_TYPE_TESTSERVICE_TESTFLAGSSTRUCT
 
@@ -4955,6 +5491,263 @@ static inline krpc_error_t krpc_decode_TestService_TestFlagsStruct(
 }
 
 #endif  // KRPC_IMPL_TYPE_TESTSERVICE_TESTFLAGSSTRUCT
+
+#ifndef KRPC_IMPL_TYPE_LIST_TESTSERVICE_TESTGRID
+#define KRPC_IMPL_TYPE_LIST_TESTSERVICE_TESTGRID
+
+static inline bool krpc_encode_callback_items_list_TestService_TestGrid(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_TestService_TestGrid_t * value = (const krpc_list_TestService_TestGrid_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_TestService_TestGrid(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_TestService_TestGrid(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_TestService_TestGrid(
+  pb_ostream_t * stream, const krpc_list_TestService_TestGrid_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_TestService_TestGrid;
+  message.items.arg = (krpc_list_TestService_TestGrid_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_TestService_TestGrid(
+  size_t * size, const krpc_list_TestService_TestGrid_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_TestService_TestGrid(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_TestService_TestGrid(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_TestService_TestGrid");
+  krpc_list_TestService_TestGrid_t * value = (krpc_list_TestService_TestGrid_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_TestService_TestGrid(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_TestService_TestGrid");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_TestService_TestGrid(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_TestService_TestGrid(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_TestService_TestGrid_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_TestService_TestGrid_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_TestService_TestGrid_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_TestService_TestGrid(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_TestService_TestGrid(
+  pb_istream_t * stream, krpc_list_TestService_TestGrid_t * value) {
+  typedef struct State { size_t capacity; krpc_list_TestService_TestGrid_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_TestService_TestGrid_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_TestService_TestGrid_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_TestService_TestGrid;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_TESTSERVICE_TESTGRID
+
+#ifndef KRPC_IMPL_TYPE_LIST_LIST_TESTSERVICE_TESTGRID
+#define KRPC_IMPL_TYPE_LIST_LIST_TESTSERVICE_TESTGRID
+
+static inline bool krpc_encode_callback_items_list_list_TestService_TestGrid(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_list_TestService_TestGrid_t * value = (const krpc_list_list_TestService_TestGrid_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_TestService_TestGrid(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_TestService_TestGrid(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_list_TestService_TestGrid(
+  pb_ostream_t * stream, const krpc_list_list_TestService_TestGrid_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_list_TestService_TestGrid;
+  message.items.arg = (krpc_list_list_TestService_TestGrid_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_list_TestService_TestGrid(
+  size_t * size, const krpc_list_list_TestService_TestGrid_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_list_TestService_TestGrid(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_list_TestService_TestGrid(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_list_TestService_TestGrid");
+  krpc_list_list_TestService_TestGrid_t * value = (krpc_list_list_TestService_TestGrid_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_list_TestService_TestGrid(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_list_TestService_TestGrid");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_list_TestService_TestGrid(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_list_TestService_TestGrid(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_list_TestService_TestGrid_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_list_TestService_TestGrid_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_list_TestService_TestGrid_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_TestService_TestGrid(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_list_TestService_TestGrid(
+  pb_istream_t * stream, krpc_list_list_TestService_TestGrid_t * value) {
+  typedef struct State { size_t capacity; krpc_list_list_TestService_TestGrid_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_list_TestService_TestGrid_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_list_TestService_TestGrid_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_list_TestService_TestGrid;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_LIST_TESTSERVICE_TESTGRID
+
+#ifndef KRPC_IMPL_TYPE_TESTSERVICE_TESTGRID
+#define KRPC_IMPL_TYPE_TESTSERVICE_TESTGRID
+
+static inline bool krpc_encode_callback_items_TestService_TestGrid(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_TestService_TestGrid_t * value = (const krpc_TestService_TestGrid_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_list_TestService_TestGrid(&size, &value->cells));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_list_TestService_TestGrid(stream, &value->cells));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_TestService_TestGrid(
+  pb_ostream_t * stream, const krpc_TestService_TestGrid_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_TestService_TestGrid;
+  message.items.arg = (krpc_TestService_TestGrid_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_TestService_TestGrid(
+  size_t * size, const krpc_TestService_TestGrid_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_TestService_TestGrid(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_TestService_TestGrid(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for TestService_TestGrid");
+  krpc_TestService_TestGrid_t * value = (krpc_TestService_TestGrid_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_TestService_TestGrid(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for TestService_TestGrid");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_TestService_TestGrid(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_TestService_TestGrid(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_TestService_TestGrid_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_TestService_TestGrid_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_list_TestService_TestGrid(stream, &value->cells));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_TestService_TestGrid(
+  pb_istream_t * stream, krpc_TestService_TestGrid_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_TestService_TestGrid;
+  typedef struct State { size_t pos; krpc_TestService_TestGrid_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 2)
+    KRPC_FAIL(ENCODING, "Too few fields for a TestService_TestGrid");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_TESTSERVICE_TESTGRID
 
 #ifndef KRPC_IMPL_TYPE_NULLABLE_OBJECT
 #define KRPC_IMPL_TYPE_NULLABLE_OBJECT
@@ -5793,6 +6586,182 @@ static inline krpc_error_t krpc_decode_TestService_TestNullableStruct(
 }
 
 #endif  // KRPC_IMPL_TYPE_TESTSERVICE_TESTNULLABLESTRUCT
+
+#ifndef KRPC_IMPL_TYPE_LIST_TESTSERVICE_TESTTREE
+#define KRPC_IMPL_TYPE_LIST_TESTSERVICE_TESTTREE
+
+static inline bool krpc_encode_callback_items_list_TestService_TestTree(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_TestService_TestTree_t * value = (const krpc_list_TestService_TestTree_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_TestService_TestTree(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_TestService_TestTree(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_TestService_TestTree(
+  pb_ostream_t * stream, const krpc_list_TestService_TestTree_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_TestService_TestTree;
+  message.items.arg = (krpc_list_TestService_TestTree_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_TestService_TestTree(
+  size_t * size, const krpc_list_TestService_TestTree_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_TestService_TestTree(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_TestService_TestTree(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_TestService_TestTree");
+  krpc_list_TestService_TestTree_t * value = (krpc_list_TestService_TestTree_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_TestService_TestTree(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_TestService_TestTree");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_TestService_TestTree(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_TestService_TestTree(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_TestService_TestTree_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_TestService_TestTree_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_TestService_TestTree_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_TestService_TestTree(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_TestService_TestTree(
+  pb_istream_t * stream, krpc_list_TestService_TestTree_t * value) {
+  typedef struct State { size_t capacity; krpc_list_TestService_TestTree_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_TestService_TestTree_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_TestService_TestTree_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_TestService_TestTree;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_TESTSERVICE_TESTTREE
+
+#ifndef KRPC_IMPL_TYPE_TESTSERVICE_TESTTREE
+#define KRPC_IMPL_TYPE_TESTSERVICE_TESTTREE
+
+static inline bool krpc_encode_callback_items_TestService_TestTree(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_TestService_TestTree_t * value = (const krpc_TestService_TestTree_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_int32(&size, value->value));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_int32(stream, value->value));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_TestService_TestTree(&size, &value->children));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_TestService_TestTree(stream, &value->children));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_TestService_TestTree(
+  pb_ostream_t * stream, const krpc_TestService_TestTree_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_TestService_TestTree;
+  message.items.arg = (krpc_TestService_TestTree_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_TestService_TestTree(
+  size_t * size, const krpc_TestService_TestTree_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_TestService_TestTree(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_TestService_TestTree(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for TestService_TestTree");
+  krpc_TestService_TestTree_t * value = (krpc_TestService_TestTree_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_TestService_TestTree(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for TestService_TestTree");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_TestService_TestTree(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_TestService_TestTree(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_TestService_TestTree_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_TestService_TestTree_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_int32(stream, &value->value));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_TestService_TestTree(stream, &value->children));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_TestService_TestTree(
+  pb_istream_t * stream, krpc_TestService_TestTree_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_TestService_TestTree;
+  typedef struct State { size_t pos; krpc_TestService_TestTree_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 2)
+    KRPC_FAIL(ENCODING, "Too few fields for a TestService_TestTree");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_TESTSERVICE_TESTTREE
 
 #ifndef KRPC_IMPL_TYPE_DICTIONARY_INT32_BOOL
 #define KRPC_IMPL_TYPE_DICTIONARY_INT32_BOOL
@@ -8727,6 +9696,35 @@ static inline krpc_error_t krpc_TestService_DumpExpressionTree_call_template(krp
   return krpc_procedure_call(procedureCall, 857051661, 44497750, 0);
 }
 
+static inline krpc_error_t krpc_TestService_EchoBranch(krpc_connection_t connection, krpc_TestService_TestBranch_t * returnValue, const krpc_TestService_TestBranch_t * value) {
+  krpc_call_t _call;
+  krpc_argument_t _arguments[1];
+  KRPC_CHECK(krpc_call(&_call, 857051661, 3052535724, 1, _arguments));
+  KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_TestService_TestBranch, value));
+  krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
+  KRPC_CHECK(krpc_init_result(&_result));
+  KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  if (returnValue) {
+    if (_result.message.is_null)
+      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
+    pb_istream_t _stream;
+    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
+    KRPC_CHECK(krpc_decode_TestService_TestBranch(&_stream, returnValue));
+  }
+  KRPC_CHECK(krpc_free_result(&_result));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_EchoBranch_call(krpc_schema_ProcedureCall * procedureCall, const krpc_TestService_TestBranch_t * value) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 3052535724, 1));
+  KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_TestService_TestBranch, value));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_EchoBranch_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 3052535724, 0);
+}
+
 static inline krpc_error_t krpc_TestService_EchoDictionaryOfNullableObjects(krpc_connection_t connection, krpc_dictionary_string_nullable_object_t * returnValue, const krpc_dictionary_string_nullable_object_t * d) {
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
@@ -8754,6 +9752,35 @@ static inline krpc_error_t krpc_TestService_EchoDictionaryOfNullableObjects_call
 
 static inline krpc_error_t krpc_TestService_EchoDictionaryOfNullableObjects_call_template(krpc_schema_ProcedureCall * procedureCall) {
   return krpc_procedure_call(procedureCall, 857051661, 787324152, 0);
+}
+
+static inline krpc_error_t krpc_TestService_EchoGrid(krpc_connection_t connection, krpc_TestService_TestGrid_t * returnValue, const krpc_TestService_TestGrid_t * value) {
+  krpc_call_t _call;
+  krpc_argument_t _arguments[1];
+  KRPC_CHECK(krpc_call(&_call, 857051661, 657795385, 1, _arguments));
+  KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_TestService_TestGrid, value));
+  krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
+  KRPC_CHECK(krpc_init_result(&_result));
+  KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  if (returnValue) {
+    if (_result.message.is_null)
+      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
+    pb_istream_t _stream;
+    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
+    KRPC_CHECK(krpc_decode_TestService_TestGrid(&_stream, returnValue));
+  }
+  KRPC_CHECK(krpc_free_result(&_result));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_EchoGrid_call(krpc_schema_ProcedureCall * procedureCall, const krpc_TestService_TestGrid_t * value) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 657795385, 1));
+  KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_TestService_TestGrid, value));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_EchoGrid_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 657795385, 0);
 }
 
 static inline krpc_error_t krpc_TestService_EchoListOfNullableInts(krpc_connection_t connection, krpc_list_nullable_int32_t * returnValue, const krpc_list_nullable_int32_t * l) {
@@ -9626,6 +10653,35 @@ static inline krpc_error_t krpc_TestService_EchoTestObject_call(krpc_schema_Proc
 
 static inline krpc_error_t krpc_TestService_EchoTestObject_call_template(krpc_schema_ProcedureCall * procedureCall) {
   return krpc_procedure_call(procedureCall, 857051661, 195872474, 0);
+}
+
+static inline krpc_error_t krpc_TestService_EchoTree(krpc_connection_t connection, krpc_TestService_TestTree_t * returnValue, const krpc_TestService_TestTree_t * value) {
+  krpc_call_t _call;
+  krpc_argument_t _arguments[1];
+  KRPC_CHECK(krpc_call(&_call, 857051661, 3972341331, 1, _arguments));
+  KRPC_CHECK(krpc_add_argument(&_call, 0, &krpc_encode_callback_TestService_TestTree, value));
+  krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
+  KRPC_CHECK(krpc_init_result(&_result));
+  KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  if (returnValue) {
+    if (_result.message.is_null)
+      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
+    pb_istream_t _stream;
+    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
+    KRPC_CHECK(krpc_decode_TestService_TestTree(&_stream, returnValue));
+  }
+  KRPC_CHECK(krpc_free_result(&_result));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_EchoTree_call(krpc_schema_ProcedureCall * procedureCall, const krpc_TestService_TestTree_t * value) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 857051661, 3972341331, 1));
+  KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_TestService_TestTree, value));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_TestService_EchoTree_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 857051661, 3972341331, 0);
 }
 
 static inline krpc_error_t krpc_TestService_EchoTupleWithANullableObject(krpc_connection_t connection, krpc_tuple_int32_nullable_object_t * returnValue, const krpc_tuple_int32_nullable_object_t * t) {

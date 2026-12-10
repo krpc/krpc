@@ -290,7 +290,27 @@
 
    
 
+   .. function:: TestBranch echo_branch(TestBranch value)
+
+
+
+      :Parameters:
+
+
+
+   
+
    .. function:: std::map<std::string, std::optional<TestClass>> echo_dictionary_of_nullable_objects(std::map<std::string, std::optional<TestClass>> d)
+
+
+
+      :Parameters:
+
+
+
+   
+
+   .. function:: TestGrid echo_grid(TestGrid value)
 
 
 
@@ -522,6 +542,16 @@
    
 
    .. function:: std::optional<TestClass> echo_test_object(std::optional<TestClass> value)
+
+
+
+      :Parameters:
+
+
+
+   
+
+   .. function:: TestTree echo_tree(TestTree value)
 
 
 
@@ -2173,12 +2203,57 @@
 
 
 .. namespace:: krpc::services::TestService
+.. struct:: TestBranch
+
+   A branch, which holds its leaves.
+
+
+   .. member:: std::string name
+
+
+
+   .. member:: std::vector<TestLeaf> leaves
+
+
+
+
+.. namespace:: krpc::services::TestService
 .. struct:: TestFlagsStruct
 
    Flags struct documentation string.
 
 
    .. member:: TestFlags flags_field
+
+
+
+
+.. namespace:: krpc::services::TestService
+.. struct:: TestGrid
+
+   A grid of cells, each of which is a grid.
+
+
+   .. member:: std::string name
+
+
+
+   .. member:: std::vector<std::vector<TestGrid>> cells
+
+
+
+
+.. namespace:: krpc::services::TestService
+.. struct:: TestLeaf
+
+   A leaf, which holds a branch.
+
+
+   .. member:: int32_t value
+
+
+
+   .. member:: TestBranch branch
 
 
 
@@ -2263,6 +2338,21 @@
 
 
    .. member:: std::vector<int32_t> list_field
+
+
+
+
+.. namespace:: krpc::services::TestService
+.. struct:: TestTree
+
+   A node of a tree, which holds its children.
+
+
+   .. member:: int32_t value
+
+
+
+   .. member:: std::vector<TestTree> children
 
 
 

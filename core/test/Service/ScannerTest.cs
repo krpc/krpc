@@ -33,10 +33,10 @@ namespace KRPC.Test.Service
         public void TestService ()
         {
             var service = services ["TestService"];
-            Assert.AreEqual (87, service.Procedures.Count);
+            Assert.AreEqual (88, service.Procedures.Count);
             Assert.AreEqual (3, service.Classes.Count);
             Assert.AreEqual (3, service.Enumerations.Count);
-            Assert.AreEqual (3, service.Structs.Count);
+            Assert.AreEqual (5, service.Structs.Count);
             Assert.AreEqual ("<doc>\n<summary>\nTest service documentation.\n</summary>\n</doc>", service.Documentation);
             MessageAssert.IsNotDeprecated (service);
         }
@@ -1261,6 +1261,12 @@ namespace KRPC.Test.Service
                     MessageAssert.HasReturnType (proc, typeof(IList<TestService.TestStruct>));
                     MessageAssert.HasGameScene (proc, global::KRPC.Service.GameScene.Flight);
                     MessageAssert.HasNoDocumentation (proc);
+                } else if (proc.Name == "EchoTree") {
+                    MessageAssert.HasParameters (proc, 1);
+                    MessageAssert.HasParameter (proc, 0, typeof(TestService.TestTreeStruct), "x");
+                    MessageAssert.HasReturnType (proc, typeof(TestService.TestTreeStruct));
+                    MessageAssert.HasGameScene (proc, global::KRPC.Service.GameScene.Flight);
+                    MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "EchoNestedStruct") {
                     MessageAssert.HasParameters (proc, 1);
                     MessageAssert.HasParameter (proc, 0, typeof(TestService.TestNestedStruct), "x");
@@ -1371,8 +1377,8 @@ namespace KRPC.Test.Service
                 }
                 foundProcedures++;
             }
-            Assert.AreEqual (87, foundProcedures);
-            Assert.AreEqual (87, service.Procedures.Count);
+            Assert.AreEqual (88, foundProcedures);
+            Assert.AreEqual (88, service.Procedures.Count);
         }
 
         [Test]
@@ -1468,13 +1474,21 @@ namespace KRPC.Test.Service
                     MessageAssert.HasNullableField (str, 3, "NullableStringField", typeof(string));
                     MessageAssert.HasNullableField (str, 4, "NullableObjectField", typeof(TestService.TestClass));
                     MessageAssert.IsNotDeprecated (str);
+                } else if (str.Name == "TestTreeStruct") {
+                    MessageAssert.HasFields (str, 2);
+                    MessageAssert.HasField (str, 0, "Value", typeof(int));
+                    MessageAssert.HasField (str, 1, "Children", typeof(IList<TestService.TestTreeStruct>));
+                } else if (str.Name == "TestObjectTreeStruct") {
+                    MessageAssert.HasFields (str, 2);
+                    MessageAssert.HasNullableField (str, 0, "Object", typeof(TestService.TestClass));
+                    MessageAssert.HasField (str, 1, "Children", typeof(IList<TestService.TestObjectTreeStruct>));
                 } else {
                     Assert.Fail ();
                 }
                 foundStructs++;
             }
-            Assert.AreEqual (3, foundStructs);
-            Assert.AreEqual (3, service.Structs.Count);
+            Assert.AreEqual (5, foundStructs);
+            Assert.AreEqual (5, service.Structs.Count);
         }
 
         [Test]

@@ -137,6 +137,16 @@ KRPC_DEPRECATED_USES_BEGIN
 typedef krpc_object_t krpc_{{ service_name }}_{{ class_name }}_t;
 {% endfor %}
 {% endif %}
+{# A structure is named before it is defined, as a list can hold a structure that holds the list #}
+{% for typ in collection_types if typ.kind == 'struct' %}
+
+#ifndef KRPC_TYPEDEF_{{ typ.name | upper }}
+#define KRPC_TYPEDEF_{{ typ.name | upper }}
+{% if typ.get('deprecated') %}KRPC_DEPRECATED("{{ typ.deprecated_reason | string_literal }}")
+{% endif %}
+typedef struct krpc_{{ typ.name }}_s krpc_{{ typ.name }}_t;
+#endif  // KRPC_TYPEDEF_{{ typ.name | upper }}
+{% endfor %}
 {% for typ in collection_types %}
 
 #ifndef KRPC_TYPE_{{ typ.name | upper }}
@@ -149,9 +159,9 @@ struct krpc_{{ typ.name }}_s {
   bool has_value;
 };
 {% elif typ.kind in ('tuple', 'struct') %}
-{% if typ.get('deprecated') %}KRPC_DEPRECATED("{{ typ.deprecated_reason | string_literal }}")
-{% endif %}
+{% if typ.kind == 'tuple' %}
 typedef struct krpc_{{ typ.name }}_s krpc_{{ typ.name }}_t;
+{% endif %}
 struct krpc_{{ typ.name }}_s {
 {% for value_type in typ.value_types %}
 {% if value_type.get('deprecated') %}

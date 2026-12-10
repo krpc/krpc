@@ -117,6 +117,19 @@ class TestRegisterAll(unittest.TestCase):
             register_all(self.types, [definitions[name] for name in order])
             self.assertEqual(["A", "B"], self.registered)
 
+    def test_struct_cycle_through_a_list(self) -> None:
+        # A holds B in a list, which does not wait on B, and B holds A
+        register_all(
+            self.types,
+            [
+                self.definition(
+                    "A", [list_type(struct_type("ServiceA", "B"))], kind=STRUCT
+                ),
+                self.definition("B", [struct_type("ServiceA", "A")], kind=STRUCT),
+            ],
+        )
+        self.assertEqual(["A", "B"], self.registered)
+
     def test_struct_cycle(self) -> None:
         # Neither struct can be registered first, as each has a field whose type is the
         # other. The server rejects this, but definitions can come from anywhere
@@ -124,9 +137,7 @@ class TestRegisterAll(unittest.TestCase):
             register_all(
                 self.types,
                 [
-                    self.definition(
-                        "A", [list_type(struct_type("ServiceA", "B"))], kind=STRUCT
-                    ),
+                    self.definition("A", [struct_type("ServiceA", "B")], kind=STRUCT),
                     self.definition("B", [struct_type("ServiceA", "A")], kind=STRUCT),
                 ],
             )

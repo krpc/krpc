@@ -158,17 +158,17 @@ class DispatchGenerator(Generator):
         defs = dict(self._get_defs("structs"))
         if service != self._service or name not in defs:
             raise Unsupported()
-        fields = []
-        for field in defs[name]["fields"]:
-            conversion = self.convert(self.as_type(field["type"]))
-            conversion["remote_name"] = field["name"]
-            fields.append(conversion)
+        # Recorded before its fields are converted, as a field can hold the struct itself
         struct = {
             "name": name,
             "class": self.class_type(service, name),
-            "fields": fields,
+            "fields": [],
         }
         self._structs.append(struct)
+        for field in defs[name]["fields"]:
+            conversion = self.convert(self.as_type(field["type"]))
+            conversion["remote_name"] = field["name"]
+            struct["fields"].append(conversion)
         return struct
 
     def _member(self, name, procedure):

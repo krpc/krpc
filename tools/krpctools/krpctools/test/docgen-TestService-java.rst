@@ -218,11 +218,25 @@
       :param KRPC.Expression expression:
    
 
+   .. method:: TestBranch echoBranch(TestBranch value)
+
+
+
+      :param TestBranch value:
+   
+
    .. method:: java.util.Map<String,TestClass> echoDictionaryOfNullableObjects(java.util.Map<String,TestClass> d)
 
 
 
       :param java.util.Map<String,TestClass> d:
+   
+
+   .. method:: TestGrid echoGrid(TestGrid value)
+
+
+
+      :param TestGrid value:
    
 
    .. method:: java.util.List<Integer> echoListOfNullableInts(java.util.List<Integer> l)
@@ -385,6 +399,13 @@
 
 
       :param TestClass value:
+   
+
+   .. method:: TestTree echoTree(TestTree value)
+
+
+
+      :param TestTree value:
    
 
    .. method:: org.javatuples.Pair<Integer,TestClass> echoTupleWithANullableObject(org.javatuples.Pair<Integer,TestClass> t)
@@ -1786,6 +1807,24 @@
       Partly deprecated struct OldValue documentation string.
 
 
+.. type:: public class TestBranch
+
+   A branch, which holds its leaves.
+
+   .. constructor:: public TestBranch(String name, java.util.List<TestLeaf> leaves)
+
+      Construct a TestBranch from the values of its fields.
+
+
+   .. method:: String getName()
+
+
+
+   .. method:: java.util.List<TestLeaf> getLeaves()
+
+
+
+
 .. type:: public class TestFlagsStruct
 
    Flags struct documentation string.
@@ -1796,6 +1835,42 @@
 
 
    .. method:: TestFlags getFlagsField()
+
+
+
+
+.. type:: public class TestGrid
+
+   A grid of cells, each of which is a grid.
+
+   .. constructor:: public TestGrid(String name, java.util.List<java.util.List<TestGrid>> cells)
+
+      Construct a TestGrid from the values of its fields.
+
+
+   .. method:: String getName()
+
+
+
+   .. method:: java.util.List<java.util.List<TestGrid>> getCells()
+
+
+
+
+.. type:: public class TestLeaf
+
+   A leaf, which holds a branch.
+
+   .. constructor:: public TestLeaf(int value, TestBranch branch)
+
+      Construct a TestLeaf from the values of its fields.
+
+
+   .. method:: int getValue()
+
+
+
+   .. method:: TestBranch getBranch()
 
 
 
@@ -1892,6 +1967,24 @@
 
 
    .. method:: java.util.List<Integer> getListField()
+
+
+
+
+.. type:: public class TestTree
+
+   A node of a tree, which holds its children.
+
+   .. constructor:: public TestTree(int value, java.util.List<TestTree> children)
+
+      Construct a TestTree from the values of its fields.
+
+
+   .. method:: int getValue()
+
+
+
+   .. method:: java.util.List<TestTree> getChildren()
 
 
 

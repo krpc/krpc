@@ -240,6 +240,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(IDictionary<string, IList<double>>))]
         [TestCase (typeof(Tuple<int, string>))]
         [TestCase (typeof(TestStructWithAnId3))]
+        [TestCase (typeof(TestService.TestTreeStruct))]
         public void HoldsOnlyValues (Type type)
         {
             Assert.IsTrue (TypeSpec.Create (type).HoldsOnlyValues);
@@ -251,6 +252,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(Tuple<int, TestService.TestClass>))]
         [TestCase (typeof(TestService.TestStruct))]
         [TestCase (typeof(TestService.TestNestedStruct))]
+        [TestCase (typeof(TestService.TestObjectTreeStruct))]
         [TestCase (typeof(global::KRPC.Service.Messages.ProcedureCall))]
         public void HoldsAnObject (Type type)
         {

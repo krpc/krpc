@@ -326,12 +326,34 @@ Service documentation string.
 
 
 
+.. staticmethod:: echo_branch(value)
+
+
+
+   :param TestBranch value:
+   :rtype: :class:`TestBranch`
+   
+
+
+
+
 .. staticmethod:: echo_dictionary_of_nullable_objects(d)
 
 
 
    :param dict d:
    :rtype: dict(str, :class:`TestClass` or None)
+   
+
+
+
+
+.. staticmethod:: echo_grid(value)
+
+
+
+   :param TestGrid value:
+   :rtype: :class:`TestGrid`
    
 
 
@@ -586,6 +608,17 @@ Service documentation string.
 
    :param TestClass or None value:
    :rtype: :class:`TestClass` or None
+   
+
+
+
+
+.. staticmethod:: echo_tree(value)
+
+
+
+   :param TestTree value:
+   :rtype: :class:`TestTree`
    
 
 
@@ -2355,6 +2388,24 @@ Service documentation string.
       :rtype: int
 
 
+.. class:: TestBranch(name, leaves)
+
+   A branch, which holds its leaves.
+
+
+   .. attribute:: name
+
+
+
+      :rtype: str
+
+   .. attribute:: leaves
+
+
+
+      :rtype: list(:class:`TestLeaf`)
+
+
 .. class:: TestFlagsStruct(flags_field)
 
    Flags struct documentation string.
@@ -2365,6 +2416,42 @@ Service documentation string.
 
 
       :rtype: :class:`TestFlags`
+
+
+.. class:: TestGrid(name, cells)
+
+   A grid of cells, each of which is a grid.
+
+
+   .. attribute:: name
+
+
+
+      :rtype: str
+
+   .. attribute:: cells
+
+
+
+      :rtype: list(list(:class:`TestGrid`))
+
+
+.. class:: TestLeaf(value, branch)
+
+   A leaf, which holds a branch.
+
+
+   .. attribute:: value
+
+
+
+      :rtype: int
+
+   .. attribute:: branch
+
+
+
+      :rtype: :class:`TestBranch`
 
 
 .. class:: TestNestedNullableStruct(list_field, string_field)
@@ -2473,6 +2560,24 @@ Service documentation string.
 
 
       :rtype: list(int)
+
+
+.. class:: TestTree(value, children)
+
+   A node of a tree, which holds its children.
+
+
+   .. attribute:: value
+
+
+
+      :rtype: int
+
+   .. attribute:: children
+
+
+
+      :rtype: list(:class:`TestTree`)
 
 
 .. class:: CustomException

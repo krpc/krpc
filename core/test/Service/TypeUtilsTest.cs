@@ -615,9 +615,124 @@ namespace KRPC.Test.Service
         [TestCase (typeof(TestService.TestStruct))]
         [TestCase (typeof(TestService.TestNestedStruct))]
         [TestCase (typeof(TestService.TestNullableStruct))]
+        [TestCase (typeof(TestService.TestTreeStruct))]
+        [TestCase (typeof(TestService.TestObjectTreeStruct))]
         public void ValidStructFields (Type type)
         {
             Assert.DoesNotThrow (() => ValidationUtils.ValidateStructFields (type));
+        }
+
+        // Structures that hold themselves. They do not carry the KRPCStruct attribute, so the
+        // check is given the structure types
+
+        public struct RecursiveThroughAList
+        {
+            [KRPCProperty]
+            public IList<RecursiveThroughAList> Field { get; set; }
+        }
+
+        public struct RecursiveThroughAListOfLists
+        {
+            [KRPCProperty]
+            public IList<IList<RecursiveThroughAListOfLists>> Field { get; set; }
+        }
+
+        public struct RecursiveThroughATupleOfAList
+        {
+            [KRPCProperty]
+            public Tuple<int, IList<RecursiveThroughATupleOfAList>> Field { get; set; }
+        }
+
+        public struct RecursiveThroughAListInAnotherStruct
+        {
+            [KRPCProperty]
+            public RecursiveThroughAListInAnotherStructInner Field { get; set; }
+        }
+
+        public struct RecursiveThroughAListInAnotherStructInner
+        {
+            [KRPCProperty]
+            public IList<RecursiveThroughAListInAnotherStruct> Field { get; set; }
+        }
+
+        public struct RecursiveThroughATuple
+        {
+            [KRPCProperty]
+            public Tuple<int, RecursiveThroughATuple> Field { get; set; }
+        }
+
+        public struct RecursiveThroughASet
+        {
+            [KRPCProperty]
+            public HashSet<RecursiveThroughASet> Field { get; set; }
+        }
+
+        public struct RecursiveThroughADictionary
+        {
+            [KRPCProperty]
+            public IDictionary<string, RecursiveThroughADictionary> Field { get; set; }
+        }
+
+        public struct RecursiveThroughAListOfDictionaries
+        {
+            [KRPCProperty]
+            public IList<IDictionary<string, RecursiveThroughAListOfDictionaries>> Field { get; set; }
+        }
+
+        public struct RecursiveThroughAListOfTuples
+        {
+            [KRPCProperty]
+            public IList<Tuple<int, RecursiveThroughAListOfTuples>> Field { get; set; }
+        }
+
+        public struct RecursiveThroughATupleInAnotherStruct
+        {
+            [KRPCProperty]
+            public IList<RecursiveThroughATupleInAnotherStructInner> Field { get; set; }
+        }
+
+        public struct RecursiveThroughATupleInAnotherStructInner
+        {
+            [KRPCProperty]
+            public Tuple<int, RecursiveThroughATupleInAnotherStruct> Field { get; set; }
+        }
+
+        public struct RecursiveThroughAnotherStructInATuple
+        {
+            [KRPCProperty]
+            public Tuple<int, RecursiveThroughAnotherStructInATupleInner> Field { get; set; }
+        }
+
+        public struct RecursiveThroughAnotherStructInATupleInner
+        {
+            [KRPCProperty]
+            public RecursiveThroughAnotherStructInATuple Field { get; set; }
+        }
+
+        static bool IsARecursiveStruct (Type type)
+        {
+            return type.Name.StartsWith ("Recursive", StringComparison.Ordinal);
+        }
+
+        [TestCase (typeof(RecursiveThroughAList))]
+        [TestCase (typeof(RecursiveThroughAListOfLists))]
+        [TestCase (typeof(RecursiveThroughATupleOfAList))]
+        [TestCase (typeof(RecursiveThroughAListInAnotherStruct))]
+        [TestCase (typeof(RecursiveThroughATupleInAnotherStruct))]
+        public void StructHoldsItselfThroughAList (Type type)
+        {
+            Assert.DoesNotThrow (() => ValidationUtils.CheckStructIsNotRecursive (type, IsARecursiveStruct));
+        }
+
+        [TestCase (typeof(RecursiveThroughATuple))]
+        [TestCase (typeof(RecursiveThroughASet))]
+        [TestCase (typeof(RecursiveThroughADictionary))]
+        [TestCase (typeof(RecursiveThroughAListOfDictionaries))]
+        [TestCase (typeof(RecursiveThroughAListOfTuples))]
+        [TestCase (typeof(RecursiveThroughAnotherStructInATuple))]
+        public void StructHoldsItselfOtherThanThroughAList (Type type)
+        {
+            Assert.Throws<ServiceException> (() => ValidationUtils.CheckStructIsNotRecursive (type, IsARecursiveStruct));
         }
 
         static MethodInfo Extension (Type type, string name)

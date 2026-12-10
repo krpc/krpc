@@ -601,6 +601,78 @@ def test_structures(connected, kind):
         ]
 
 
+# The depth of the recursive structures, from the outermost to the innermost
+RECURSION_DEPTH = 4
+
+
+def tree(depth):
+    """A TestService.TestTree, and the value it arrives as. A node at depth d has d % 2 + 1
+    children, each one level shallower."""
+    children = [tree(depth - 1) for _ in range(depth % 2 + 1)] if depth > 0 else []
+    argument = values.struct(
+        "TestService",
+        "TestTree",
+        values.sint32(depth),
+        values.list_of([x[0] for x in children]),
+    )
+    return argument, values.Struct((depth, [x[1] for x in children]))
+
+
+def grid(depth):
+    """A TestService.TestGrid, and the value it arrives as. Its cells are one row of one
+    grid, one level shallower, and an empty row."""
+    rows = [[grid(depth - 1)], []] if depth > 0 else []
+    name = "grid%d" % depth
+    argument = values.struct(
+        "TestService",
+        "TestGrid",
+        values.string(name),
+        values.list_of([values.list_of([x[0] for x in row]) for row in rows]),
+    )
+    return argument, values.Struct((name, [[x[1] for x in row] for row in rows]))
+
+
+def branch(depth):
+    """A TestService.TestBranch, and the value it arrives as. Its one leaf holds a branch one
+    level shallower."""
+    leaves = []
+    if depth > 0:
+        inner = branch(depth - 1)
+        leaves = [
+            (
+                values.struct(
+                    "TestService", "TestLeaf", values.sint32(depth), inner[0]
+                ),
+                values.Struct((depth, inner[1])),
+            )
+        ]
+    name = "branch%d" % depth
+    argument = values.struct(
+        "TestService",
+        "TestBranch",
+        values.string(name),
+        values.list_of([x[0] for x in leaves]),
+    )
+    return argument, values.Struct((name, [x[1] for x in leaves]))
+
+
+RECURSIVE_STRUCTURES = {
+    "list": ("EchoTree", tree),
+    "list of lists": ("EchoGrid", grid),
+    "another structure": ("EchoBranch", branch),
+}
+
+
+@pytest.mark.parametrize("kind", list(RECURSIVE_STRUCTURES))
+def test_recursive_structures(connected, kind):
+    """A structure that holds itself through a list, through a list of lists, or through
+    another structure held in a list, arrives intact in both directions, nested several
+    levels deep."""
+    procedure, build = RECURSIVE_STRUCTURES[kind]
+    argument, expected = build(RECURSION_DEPTH)
+    assert connected.invoke("TestService", procedure, argument) == expected
+
+
 section("Equality and Ordering")
 
 

@@ -77,7 +77,9 @@ export interface Service extends RemoteService<"TestService"> {
   doubleToString(value: number): Promise<string>;
   /** The expression tree of a function, as text. */
   dumpExpressionTree(expression: KRPC.Expression): Promise<string>;
+  echoBranch(value: TestBranch): Promise<TestBranch>;
   echoDictionaryOfNullableObjects(d: ReadonlyMap<string, TestClass | null>): Promise<Map<string, TestClass | null>>;
+  echoGrid(value: TestGrid): Promise<TestGrid>;
   echoListOfNullableInts(l: readonly (number | null)[]): Promise<(number | null)[]>;
   echoListOfNullableObjects(l: readonly (TestClass | null)[]): Promise<(TestClass | null)[]>;
   echoNestedListOfNullableObjects(l: readonly (readonly (TestClass | null)[])[]): Promise<(TestClass | null)[][]>;
@@ -110,6 +112,7 @@ export interface Service extends RemoteService<"TestService"> {
   echoShapes(shapes: readonly Shape[]): Promise<Shape[]>;
   echoStringSet(h: ReadonlySet<string>): Promise<Set<string>>;
   echoTestObject(value: TestClass | null): Promise<TestClass | null>;
+  echoTree(value: TestTree): Promise<TestTree>;
   echoTupleWithANullableObject(t: readonly [number, TestClass | null]): Promise<[number, TestClass | null]>;
   emptyListDefault(x?: readonly string[]): Promise<string[]>;
   emptyListDefault(options: { x?: readonly string[] }): Promise<string[]>;
@@ -605,10 +608,25 @@ export interface Service extends RemoteService<"TestService"> {
     new (fields: { readonly value: number; readonly oldValue: number }): PartlyDeprecatedStruct;
     [Symbol.hasInstance](value: unknown): value is PartlyDeprecatedStruct;
   };
+  /** A branch, which holds its leaves. */
+  readonly TestBranch: {
+    new (fields: { readonly name: string; readonly leaves: readonly TestLeaf[] }): TestBranch;
+    [Symbol.hasInstance](value: unknown): value is TestBranch;
+  };
   /** Flags struct documentation string. */
   readonly TestFlagsStruct: {
     new (fields: { readonly flagsField: TestFlags }): TestFlagsStruct;
     [Symbol.hasInstance](value: unknown): value is TestFlagsStruct;
+  };
+  /** A grid of cells, each of which is a grid. */
+  readonly TestGrid: {
+    new (fields: { readonly name: string; readonly cells: readonly (readonly TestGrid[])[] }): TestGrid;
+    [Symbol.hasInstance](value: unknown): value is TestGrid;
+  };
+  /** A leaf, which holds a branch. */
+  readonly TestLeaf: {
+    new (fields: { readonly value: number; readonly branch: TestBranch }): TestLeaf;
+    [Symbol.hasInstance](value: unknown): value is TestLeaf;
   };
   /** Nested nullable struct documentation string. */
   readonly TestNestedNullableStruct: {
@@ -629,6 +647,11 @@ export interface Service extends RemoteService<"TestService"> {
   readonly TestNullableStruct: {
     new (fields: { readonly intField: number; readonly nullableIntField: number | null; readonly nullableEnumField: TestEnum | null; readonly nullableStringField: string | null; readonly nullableObjectField: TestClass | null }): TestNullableStruct;
     [Symbol.hasInstance](value: unknown): value is TestNullableStruct;
+  };
+  /** A node of a tree, which holds its children. */
+  readonly TestTree: {
+    new (fields: { readonly value: number; readonly children: readonly TestTree[] }): TestTree;
+    [Symbol.hasInstance](value: unknown): value is TestTree;
   };
   readonly CustomException: {
     [Symbol.hasInstance](value: unknown): value is ServerError;
@@ -957,11 +980,32 @@ export interface PartlyDeprecatedStruct extends RemoteStruct<"TestService.Partly
 }
 export const PartlyDeprecatedStruct = declareStruct<Service["PartlyDeprecatedStruct"]>("TestService", "PartlyDeprecatedStruct", [["value"], ["oldValue", "TestService.PartlyDeprecatedStruct.oldValue is deprecated: Use PartlyDeprecatedStruct.value instead."]]);
 
+/** A branch, which holds its leaves. */
+export interface TestBranch extends RemoteStruct<"TestService.TestBranch"> {
+  readonly name: string;
+  readonly leaves: TestLeaf[];
+}
+export const TestBranch = declareStruct<Service["TestBranch"]>("TestService", "TestBranch", [["name"], ["leaves"]]);
+
 /** Flags struct documentation string. */
 export interface TestFlagsStruct extends RemoteStruct<"TestService.TestFlagsStruct"> {
   readonly flagsField: TestFlags;
 }
 export const TestFlagsStruct = declareStruct<Service["TestFlagsStruct"]>("TestService", "TestFlagsStruct", [["flagsField"]]);
+
+/** A grid of cells, each of which is a grid. */
+export interface TestGrid extends RemoteStruct<"TestService.TestGrid"> {
+  readonly name: string;
+  readonly cells: TestGrid[][];
+}
+export const TestGrid = declareStruct<Service["TestGrid"]>("TestService", "TestGrid", [["name"], ["cells"]]);
+
+/** A leaf, which holds a branch. */
+export interface TestLeaf extends RemoteStruct<"TestService.TestLeaf"> {
+  readonly value: number;
+  readonly branch: TestBranch;
+}
+export const TestLeaf = declareStruct<Service["TestLeaf"]>("TestService", "TestLeaf", [["value"], ["branch"]]);
 
 /** Nested nullable struct documentation string. */
 export interface TestNestedNullableStruct extends RemoteStruct<"TestService.TestNestedNullableStruct"> {
@@ -997,6 +1041,13 @@ export interface TestNullableStruct extends RemoteStruct<"TestService.TestNullab
   readonly nullableObjectField: TestClass | null;
 }
 export const TestNullableStruct = declareStruct<Service["TestNullableStruct"]>("TestService", "TestNullableStruct", [["intField"], ["nullableIntField"], ["nullableEnumField"], ["nullableStringField"], ["nullableObjectField"]]);
+
+/** A node of a tree, which holds its children. */
+export interface TestTree extends RemoteStruct<"TestService.TestTree"> {
+  readonly value: number;
+  readonly children: TestTree[];
+}
+export const TestTree = declareStruct<Service["TestTree"]>("TestService", "TestTree", [["value"], ["children"]]);
 
 export type CustomException = ServerError;
 export const CustomException = declareException<Service["CustomException"]>("TestService", "CustomException");
@@ -1091,7 +1142,9 @@ export declare namespace Server {
     doubleToString(value: number): string;
     /** The expression tree of a function, as text. */
     dumpExpressionTree(expression: KRPC.Server.Expression): string;
+    echoBranch(value: TestBranch): TestBranch;
     echoDictionaryOfNullableObjects(d: ReadonlyMap<string, TestClass | null>): Map<string, TestClass | null>;
+    echoGrid(value: TestGrid): TestGrid;
     echoListOfNullableInts(l: readonly (number | null)[]): (number | null)[];
     echoListOfNullableObjects(l: readonly (TestClass | null)[]): (TestClass | null)[];
     echoNestedListOfNullableObjects(l: readonly (readonly (TestClass | null)[])[]): (TestClass | null)[][];
@@ -1124,6 +1177,7 @@ export declare namespace Server {
     echoShapes(shapes: readonly Shape[]): Shape[];
     echoStringSet(h: ReadonlySet<string>): Set<string>;
     echoTestObject(value: TestClass | null): TestClass | null;
+    echoTree(value: TestTree): TestTree;
     echoTupleWithANullableObject(t: readonly [number, TestClass | null]): [number, TestClass | null];
     emptyListDefault(x?: readonly string[]): string[];
     emptyListDefault(options: { x?: readonly string[] }): string[];
@@ -1507,8 +1561,14 @@ export declare namespace Server {
     readonly NamesStruct: ClientService["NamesStruct"];
     /** Partly deprecated struct documentation string. */
     readonly PartlyDeprecatedStruct: ClientService["PartlyDeprecatedStruct"];
+    /** A branch, which holds its leaves. */
+    readonly TestBranch: ClientService["TestBranch"];
     /** Flags struct documentation string. */
     readonly TestFlagsStruct: ClientService["TestFlagsStruct"];
+    /** A grid of cells, each of which is a grid. */
+    readonly TestGrid: ClientService["TestGrid"];
+    /** A leaf, which holds a branch. */
+    readonly TestLeaf: ClientService["TestLeaf"];
     /** Nested nullable struct documentation string. */
     readonly TestNestedNullableStruct: ClientService["TestNestedNullableStruct"];
     /** Struct documentation string. */
@@ -1517,6 +1577,8 @@ export declare namespace Server {
     readonly TestNestedStruct: ClientService["TestNestedStruct"];
     /** Nullable struct documentation string. */
     readonly TestNullableStruct: ClientService["TestNullableStruct"];
+    /** A node of a tree, which holds its children. */
+    readonly TestTree: ClientService["TestTree"];
     readonly CustomException: ClientService["CustomException"];
     /**
      * Deprecated exception documentation string.

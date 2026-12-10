@@ -700,6 +700,76 @@ namespace TestServer
             return x;
         }
 
+        /// <summary>
+        /// A node of a tree, which holds its children.
+        /// </summary>
+        [KRPCStruct]
+        public struct TestTree
+        {
+            [KRPCProperty]
+            public int Value { get; set; }
+
+            [KRPCProperty]
+            public IList<TestTree> Children { get; set; }
+        }
+
+        /// <summary>
+        /// A grid of cells, each of which is a grid.
+        /// </summary>
+        [KRPCStruct]
+        public struct TestGrid
+        {
+            [KRPCProperty]
+            public string Name { get; set; }
+
+            [KRPCProperty]
+            public IList<IList<TestGrid>> Cells { get; set; }
+        }
+
+        /// <summary>
+        /// A branch, which holds its leaves.
+        /// </summary>
+        [KRPCStruct]
+        public struct TestBranch
+        {
+            [KRPCProperty]
+            public string Name { get; set; }
+
+            [KRPCProperty]
+            public IList<TestLeaf> Leaves { get; set; }
+        }
+
+        /// <summary>
+        /// A leaf, which holds a branch.
+        /// </summary>
+        [KRPCStruct]
+        public struct TestLeaf
+        {
+            [KRPCProperty]
+            public int Value { get; set; }
+
+            [KRPCProperty]
+            public TestBranch Branch { get; set; }
+        }
+
+        [KRPCProcedure]
+        public static TestTree EchoTree (TestTree value)
+        {
+            return value;
+        }
+
+        [KRPCProcedure]
+        public static TestGrid EchoGrid (TestGrid value)
+        {
+            return value;
+        }
+
+        [KRPCProcedure]
+        public static TestBranch EchoBranch (TestBranch value)
+        {
+            return value;
+        }
+
         [KRPCProcedure]
         public static IList<TestStruct> IncrementListOfStructs (IList<TestStruct> l)
         {

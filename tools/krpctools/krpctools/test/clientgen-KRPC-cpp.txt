@@ -4367,69 +4367,61 @@ namespace encoder {
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::KRPC::ClientInfo& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.id));
-    structMessage.add_items(encode_item(value.name));
-    structMessage.add_items(encode_item(value.address));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.id));
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.address));
+    return krpc::encoder::encode(*message);
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::KRPC::ServerSettings& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.adaptive_rate_control));
-    structMessage.add_items(encode_item(value.target_frame_rate));
-    structMessage.add_items(encode_item(value.max_time_per_frame));
-    structMessage.add_items(encode_item(value.max_call_wait));
-    structMessage.add_items(encode_item(value.tick_hold_timeout));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.adaptive_rate_control));
+    message->add_items(encode_item(value.target_frame_rate));
+    message->add_items(encode_item(value.max_time_per_frame));
+    message->add_items(encode_item(value.max_call_wait));
+    message->add_items(encode_item(value.tick_hold_timeout));
+    return krpc::encoder::encode(*message);
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::KRPC::ServerStatistics& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.bytes_read));
-    structMessage.add_items(encode_item(value.bytes_written));
-    structMessage.add_items(encode_item(value.bytes_read_rate));
-    structMessage.add_items(encode_item(value.bytes_written_rate));
-    structMessage.add_items(encode_item(value.rpcs_executed));
-    structMessage.add_items(encode_item(value.rpc_rate));
-    structMessage.add_items(encode_item(value.frame_rate));
-    structMessage.add_items(encode_item(value.time_per_frame));
-    structMessage.add_items(encode_item(value.exec_time_per_frame));
-    structMessage.add_items(encode_item(value.wait_time_per_frame));
-    structMessage.add_items(encode_item(value.stream_time_per_frame));
-    structMessage.add_items(encode_item(value.budget_per_frame));
-    structMessage.add_items(encode_item(value.median_turnaround));
-    structMessage.add_items(encode_item(value.deferred_calls));
-    structMessage.add_items(encode_item(value.streams));
-    structMessage.add_items(encode_item(value.stream_evaluations));
-    structMessage.add_items(encode_item(value.stream_evaluation_rate));
-    structMessage.add_items(encode_item(value.stream_updates_sent));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.bytes_read));
+    message->add_items(encode_item(value.bytes_written));
+    message->add_items(encode_item(value.bytes_read_rate));
+    message->add_items(encode_item(value.bytes_written_rate));
+    message->add_items(encode_item(value.rpcs_executed));
+    message->add_items(encode_item(value.rpc_rate));
+    message->add_items(encode_item(value.frame_rate));
+    message->add_items(encode_item(value.time_per_frame));
+    message->add_items(encode_item(value.exec_time_per_frame));
+    message->add_items(encode_item(value.wait_time_per_frame));
+    message->add_items(encode_item(value.stream_time_per_frame));
+    message->add_items(encode_item(value.budget_per_frame));
+    message->add_items(encode_item(value.median_turnaround));
+    message->add_items(encode_item(value.deferred_calls));
+    message->add_items(encode_item(value.streams));
+    message->add_items(encode_item(value.stream_evaluations));
+    message->add_items(encode_item(value.stream_evaluation_rate));
+    message->add_items(encode_item(value.stream_updates_sent));
+    return krpc::encoder::encode(*message);
   }
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
-  // a tuple of those values. See the note on the collection encoders for why the message it
-  // is sent in is kept between calls.
+  // a tuple of those values
   inline std::string encode(const services::KRPC::ServerStatus& value) {
-    static thread_local krpc::schema::Tuple structMessage;
-    structMessage.Clear();
-    structMessage.add_items(encode_item(value.version));
-    structMessage.add_items(encode_item(value.protocol_version));
-    structMessage.add_items(encode_item(value.settings));
-    structMessage.add_items(encode_item(value.statistics));
-    return krpc::encoder::encode(structMessage);
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.version));
+    message->add_items(encode_item(value.protocol_version));
+    message->add_items(encode_item(value.settings));
+    message->add_items(encode_item(value.statistics));
+    return krpc::encoder::encode(*message);
   }
 
 }  // namespace encoder
@@ -4451,67 +4443,67 @@ namespace decoder {
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::KRPC::ClientInfo& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 3)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 3)
       throw EncodingError("Value for ClientInfo does not have all of its fields");
-    decode_item(value.id, structMessage.items(0), connection);
-    decode_item(value.name, structMessage.items(1), connection);
-    decode_item(value.address, structMessage.items(2), connection);
+    decode_item(value.id, message->items(0), connection);
+    decode_item(value.name, message->items(1), connection);
+    decode_item(value.address, message->items(2), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::KRPC::ServerSettings& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 5)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 5)
       throw EncodingError("Value for ServerSettings does not have all of its fields");
-    decode_item(value.adaptive_rate_control, structMessage.items(0), connection);
-    decode_item(value.target_frame_rate, structMessage.items(1), connection);
-    decode_item(value.max_time_per_frame, structMessage.items(2), connection);
-    decode_item(value.max_call_wait, structMessage.items(3), connection);
-    decode_item(value.tick_hold_timeout, structMessage.items(4), connection);
+    decode_item(value.adaptive_rate_control, message->items(0), connection);
+    decode_item(value.target_frame_rate, message->items(1), connection);
+    decode_item(value.max_time_per_frame, message->items(2), connection);
+    decode_item(value.max_call_wait, message->items(3), connection);
+    decode_item(value.tick_hold_timeout, message->items(4), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::KRPC::ServerStatistics& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 18)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 18)
       throw EncodingError("Value for ServerStatistics does not have all of its fields");
-    decode_item(value.bytes_read, structMessage.items(0), connection);
-    decode_item(value.bytes_written, structMessage.items(1), connection);
-    decode_item(value.bytes_read_rate, structMessage.items(2), connection);
-    decode_item(value.bytes_written_rate, structMessage.items(3), connection);
-    decode_item(value.rpcs_executed, structMessage.items(4), connection);
-    decode_item(value.rpc_rate, structMessage.items(5), connection);
-    decode_item(value.frame_rate, structMessage.items(6), connection);
-    decode_item(value.time_per_frame, structMessage.items(7), connection);
-    decode_item(value.exec_time_per_frame, structMessage.items(8), connection);
-    decode_item(value.wait_time_per_frame, structMessage.items(9), connection);
-    decode_item(value.stream_time_per_frame, structMessage.items(10), connection);
-    decode_item(value.budget_per_frame, structMessage.items(11), connection);
-    decode_item(value.median_turnaround, structMessage.items(12), connection);
-    decode_item(value.deferred_calls, structMessage.items(13), connection);
-    decode_item(value.streams, structMessage.items(14), connection);
-    decode_item(value.stream_evaluations, structMessage.items(15), connection);
-    decode_item(value.stream_evaluation_rate, structMessage.items(16), connection);
-    decode_item(value.stream_updates_sent, structMessage.items(17), connection);
+    decode_item(value.bytes_read, message->items(0), connection);
+    decode_item(value.bytes_written, message->items(1), connection);
+    decode_item(value.bytes_read_rate, message->items(2), connection);
+    decode_item(value.bytes_written_rate, message->items(3), connection);
+    decode_item(value.rpcs_executed, message->items(4), connection);
+    decode_item(value.rpc_rate, message->items(5), connection);
+    decode_item(value.frame_rate, message->items(6), connection);
+    decode_item(value.time_per_frame, message->items(7), connection);
+    decode_item(value.exec_time_per_frame, message->items(8), connection);
+    decode_item(value.wait_time_per_frame, message->items(9), connection);
+    decode_item(value.stream_time_per_frame, message->items(10), connection);
+    decode_item(value.budget_per_frame, message->items(11), connection);
+    decode_item(value.median_turnaround, message->items(12), connection);
+    decode_item(value.deferred_calls, message->items(13), connection);
+    decode_item(value.streams, message->items(14), connection);
+    decode_item(value.stream_evaluations, message->items(15), connection);
+    decode_item(value.stream_evaluation_rate, message->items(16), connection);
+    decode_item(value.stream_updates_sent, message->items(17), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
   inline void decode(services::KRPC::ServerStatus& value, const std::string& data, ::krpc::Connection* connection) {
-    static thread_local krpc::schema::Tuple structMessage;
-    if (!structMessage.ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (structMessage.items_size() < 4)
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 4)
       throw EncodingError("Value for ServerStatus does not have all of its fields");
-    decode_item(value.version, structMessage.items(0), connection);
-    decode_item(value.protocol_version, structMessage.items(1), connection);
-    decode_item(value.settings, structMessage.items(2), connection);
-    decode_item(value.statistics, structMessage.items(3), connection);
+    decode_item(value.version, message->items(0), connection);
+    decode_item(value.protocol_version, message->items(1), connection);
+    decode_item(value.settings, message->items(2), connection);
+    decode_item(value.statistics, message->items(3), connection);
   }
 
 }  // namespace decoder

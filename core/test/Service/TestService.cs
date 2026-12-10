@@ -523,6 +523,32 @@ namespace KRPC.Test.Service
             public TestClass NullableObjectField { get; set; }
         }
 
+        /// <summary>
+        /// A node of a tree, which holds its children.
+        /// </summary>
+        [KRPCStruct]
+        public struct TestTreeStruct
+        {
+            [KRPCProperty]
+            public int Value { get; set; }
+
+            [KRPCProperty]
+            public IList<TestTreeStruct> Children { get; set; }
+        }
+
+        /// <summary>
+        /// A node of a tree of objects, which holds its children.
+        /// </summary>
+        [KRPCStruct]
+        public struct TestObjectTreeStruct
+        {
+            [KRPCProperty (Nullable = true)]
+            public TestClass Object { get; set; }
+
+            [KRPCProperty]
+            public IList<TestObjectTreeStruct> Children { get; set; }
+        }
+
         [KRPCProcedure]
         public static TestStruct EchoStruct (TestStruct x)
         {
@@ -533,6 +559,12 @@ namespace KRPC.Test.Service
         public static IList<TestStruct> EchoListOfStructs (IList<TestStruct> l)
         {
             return Service.EchoListOfStructs (l);
+        }
+
+        [KRPCProcedure]
+        public static TestTreeStruct EchoTree (TestTreeStruct x)
+        {
+            return Service.EchoTree (x);
         }
 
         [KRPCProcedure]

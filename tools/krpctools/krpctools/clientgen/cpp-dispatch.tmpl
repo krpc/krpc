@@ -19,29 +19,36 @@ struct EnumMembers<{{ enum.class }}> {
   };
 };
 {% endfor %}
+{# Every conversion is declared before any is defined, as structures can hold each other #}
 {% for struct in structs %}
 
 struct {{ service_name }}_{{ struct.name }} {
   using type = {{ struct.class }};
-  static type arg(::krpc::Connection& connection, const Value& value) {
-    const auto& fields = not_null(value).struct_().fields();
-    return type(
-      {% for field in struct.fields %}
-      {{ field.tag }}::arg(connection, fields.Get({{ loop.index0 }})){% if not loop.last %},{% endif %}
-
-      {% endfor %}
-    );
-  }
-  static Value result(const type& x) {
-    Value value;
-    auto* fields = value.mutable_struct_();
-    fields->set_name("{{ struct.name }}");
-    {% for field in struct.fields %}
-    *fields->add_fields() = {{ field.tag }}::result(x.{{ struct.field_names[loop.index0] }});
-    {% endfor %}
-    return value;
-  }
+  static type arg(::krpc::Connection& connection, const Value& value);
+  static Value result(const type& x);
 };
+{% endfor %}
+{% for struct in structs %}
+
+inline {{ service_name }}_{{ struct.name }}::type {{ service_name }}_{{ struct.name }}::arg(::krpc::Connection& connection, const Value& value) {
+  const auto& fields = not_null(value).struct_().fields();
+  return type(
+    {% for field in struct.fields %}
+    {{ field.tag }}::arg(connection, fields.Get({{ loop.index0 }})){% if not loop.last %},{% endif %}
+
+    {% endfor %}
+  );
+}
+
+inline Value {{ service_name }}_{{ struct.name }}::result(const type& x) {
+  Value value;
+  auto* fields = value.mutable_struct_();
+  fields->set_name("{{ struct.name }}");
+  {% for field in struct.fields %}
+  *fields->add_fields() = {{ field.tag }}::result(x.{{ struct.field_names[loop.index0] }});
+  {% endfor %}
+  return value;
+}
 {% endfor %}
 
 inline Value invoke_{{ service_name | snake_case }}(::krpc::Connection& connection, const std::string& procedure,

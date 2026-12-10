@@ -737,25 +737,31 @@ end
 
 --- Raise an error if the given type, or a type it contains, is a structure whose definition
 --- was skipped and whose fields are therefore not known. Whatever names such a type cannot be
---- encoded or decoded, and is skipped in turn.
-function Types.check_type_is_known(typ)
+--- encoded or decoded, and is skipped in turn. seen holds the structures already checked, as a
+--- structure can hold itself.
+function Types.check_type_is_known(typ, seen)
+  seen = seen or {}
   if typ:is_a(Types.StructType) then
     if typ.lua_type == nil then
       error(Types.UNKNOWN_TYPE_ERROR .. ': the definition of the struct ' ..
             typ._service_name .. '.' .. typ._struct_name .. ' was skipped')
     end
+    if seen[typ] then
+      return
+    end
+    seen[typ] = true
     for _, field_type in ipairs(typ.field_types) do
-      Types.check_type_is_known(field_type)
+      Types.check_type_is_known(field_type, seen)
     end
   elseif typ:is_a(Types.TupleType) then
     for _, value_type in ipairs(typ.value_types) do
-      Types.check_type_is_known(value_type)
+      Types.check_type_is_known(value_type, seen)
     end
   elseif typ:is_a(Types.ListType) or typ:is_a(Types.SetType) then
-    Types.check_type_is_known(typ.value_type)
+    Types.check_type_is_known(typ.value_type, seen)
   elseif typ:is_a(Types.DictionaryType) then
-    Types.check_type_is_known(typ.key_type)
-    Types.check_type_is_known(typ.value_type)
+    Types.check_type_is_known(typ.key_type, seen)
+    Types.check_type_is_known(typ.value_type, seen)
   end
 end
 

@@ -361,6 +361,18 @@ Service documentation string.
 
 
 
+.. function:: echoBranch(value)
+
+
+
+   :param value:
+   :type value: :class:`TestService.TestBranch`
+   :rtype: :class:`TestService.TestBranch`
+   
+
+
+
+
 .. function:: echoDictionaryOfNullableObjects(d)
 
 
@@ -368,6 +380,18 @@ Service documentation string.
    :param d:
    :type d: ``Map`` from ``string`` to :class:`TestService.TestClass` or ``null``
    :rtype: ``Map`` from ``string`` to :class:`TestService.TestClass` or ``null``
+   
+
+
+
+
+.. function:: echoGrid(value)
+
+
+
+   :param value:
+   :type value: :class:`TestService.TestGrid`
+   :rtype: :class:`TestService.TestGrid`
    
 
 
@@ -645,6 +669,18 @@ Service documentation string.
    :param value:
    :type value: :class:`TestService.TestClass` or ``null``
    :rtype: :class:`TestService.TestClass` or ``null``
+   
+
+
+
+
+.. function:: echoTree(value)
+
+
+
+   :param value:
+   :type value: :class:`TestService.TestTree`
+   :rtype: :class:`TestService.TestTree`
    
 
 
@@ -2551,6 +2587,24 @@ Service documentation string.
       :Type: ``number``
 
 
+.. class:: TestBranch(fields)
+
+   A branch, which holds its leaves.
+
+
+   .. attribute:: name
+
+
+
+      :Type: ``string``
+
+   .. attribute:: leaves
+
+
+
+      :Type: ``Array`` of :class:`TestService.TestLeaf`
+
+
 .. class:: TestFlagsStruct(fields)
 
    Flags struct documentation string.
@@ -2561,6 +2615,42 @@ Service documentation string.
 
 
       :Type: :class:`TestService.TestFlags`
+
+
+.. class:: TestGrid(fields)
+
+   A grid of cells, each of which is a grid.
+
+
+   .. attribute:: name
+
+
+
+      :Type: ``string``
+
+   .. attribute:: cells
+
+
+
+      :Type: ``Array`` of ``Array`` of :class:`TestService.TestGrid`
+
+
+.. class:: TestLeaf(fields)
+
+   A leaf, which holds a branch.
+
+
+   .. attribute:: value
+
+
+
+      :Type: ``number``
+
+   .. attribute:: branch
+
+
+
+      :Type: :class:`TestService.TestBranch`
 
 
 .. class:: TestNestedNullableStruct(fields)
@@ -2669,6 +2759,24 @@ Service documentation string.
 
 
       :Type: ``Array`` of ``number``
+
+
+.. class:: TestTree(fields)
+
+   A node of a tree, which holds its children.
+
+
+   .. attribute:: value
+
+
+
+      :Type: ``number``
+
+   .. attribute:: children
+
+
+
+      :Type: ``Array`` of :class:`TestService.TestTree`
 
 
 .. class:: CustomException
