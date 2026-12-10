@@ -1606,16 +1606,6 @@ assembled and run.
       A call of a procedure.
 
 
-   .. data:: stream
-
-      A stream.
-
-
-   .. data:: services
-
-      The definitions of the services, for client libraries.
-
-
    .. data:: tuple
 
       A tuple, with the types of its values in :attr:`KRPC.Type.types`.

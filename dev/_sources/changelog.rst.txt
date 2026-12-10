@@ -53,6 +53,7 @@ Server
   * :breaking:`Breaking` Return ``KRPC.Service.Event`` from a procedure that returns an event, in place of ``Event.Message``, which is removed (:issue:`1485`)
   * Add ``KRPC.Service.Call``, the parameter type of a call a client passes, such as the argument of ``KRPC.Expression.Call`` (:issue:`1485`)
   * Allow a structure to contain itself through a list, as a tree does (:issue:`1487`)
+  * :breaking:`Breaking` Reject a procedure or structure field that takes or returns a type from ``KRPC.Service.Messages`` (:issue:`1489`)
 
 * HTTP and WebSockets
 
@@ -179,7 +180,10 @@ Server
 * Report a procedure that may take more than one game update, as ``MultiTick`` in ``KRPC.Services`` and in the service definitions (:issue:`1472`)
 * Report the mods a procedure requires, as ``RequiredMods`` in ``KRPC.Services`` and in the service definitions (:issue:`1474`)
 * :breaking:`Breaking` Add ``KRPC.Services``, which returns the service definitions as structures, and make ``KRPC.GetServices`` internal (:issue:`1488`)
-* Add ``Event``, ``ProcedureCall``, ``Stream`` and ``Services`` to ``KRPC.TypeCode`` (:issue:`1488`)
+* Add ``Event`` and ``ProcedureCall`` to ``KRPC.TypeCode`` (:issue:`1488`)
+* :breaking:`Breaking` Group the members of each service in the ``Services`` message into procedures, properties and the members of each class, and give a class's base as a ``Type`` (:issue:`1489`)
+* :breaking:`Breaking` Return the service definitions from ``KRPC.GetServices`` as the bytes of a ``Services`` message, and a stream id from ``KRPC.AddStream`` and ``KRPC.AddFunctionStream`` as a ``uint64`` (:issue:`1489`)
+* :breaking:`Breaking` Remove the ``STREAM`` and ``SERVICES`` type codes (:issue:`1489`)
 
 
 SpaceCenter service
@@ -379,6 +383,7 @@ JavaScript client
   * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` extend, in ``KRPC.Expression.call`` and ``callWithArguments`` (:issue:`1486`)
 
 * :breaking:`Breaking` Stop exporting the ``schema`` protobuf types (:issue:`1488`)
+* Raise ``ConnectionError`` when the service definitions do not parse (:issue:`1489`)
 
 
 Lua client

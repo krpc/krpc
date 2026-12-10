@@ -622,8 +622,9 @@ name.</p></li>
 service passes the JVM’s 64 KB method limit.</p></li>
 <li><p>A service’s exception types register on the connection in its <code class="docutils literal notranslate"><span class="pre">newInstance</span></code>. The <code class="docutils literal notranslate"><span class="pre">Connection</span></code>
 constructor does this for <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> only.</p></li>
-<li><p>A stream registers before its first update. The return type in <code class="docutils literal notranslate"><span class="pre">_Types</span></code> shows that a call adds
-one, or one <code class="docutils literal notranslate"><span class="pre">GetServices</span></code> call if the stubs are not loaded.</p></li>
+<li><p>A stream registers before its first update. The client marks its own calls that add a stream.
+The return type in <code class="docutils literal notranslate"><span class="pre">_Types</span></code> shows that a call returns an event, or one <code class="docutils literal notranslate"><span class="pre">GetServices</span></code> call if
+the stubs are not loaded.</p></li>
 </ul>
 </section>
 <section id="class-hierarchies">

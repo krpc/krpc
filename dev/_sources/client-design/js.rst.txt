@@ -9,17 +9,18 @@ Services and Declarations
 -------------------------
 
 Every service is built at connect from ``GetServices``. The client then has the members of the
-server it connects to.
+server it connects to. ``serviceCallables`` in ``types.ts`` lists the methods and property
+accessors of a service and its classes, from their groups in the ``Services`` message, with the
+types of each call. A class member's instance comes first. The connection and the function
+compiler build their members from it.
 
 * A connect registers the types of every service, then the members of every class, then the
-  services. A member of a class can belong to another service.
+  services.
 * Each member is a property set with ``defineProperty``. A member naming a type the client does not
   know is left out. An internal procedure is left out too.
 * A kRPC property is a ``getX`` and a ``setX`` method. A JavaScript setter cannot return a
   ``Promise``, so ``vessel.name = "x"`` would drop the server's error.
-* A procedure returning an event resolves with an ``Event``. One returning a stream, such as
-  ``KRPC.AddStream``, rejects with a ``TypeError`` when called, as ``addStream`` makes that call
-  itself.
+* A procedure returning an event resolves with an ``Event``.
 * ``clientgen`` and ``js.tmpl`` in ``krpctools`` generate a TypeScript module per service, in
   ``src/services/``. Its classes and service are declarations. Its enumerations, structures and
   exceptions are values, made by ``declareEnumeration``, ``declareStruct`` and
@@ -72,8 +73,7 @@ program compares:
   false.
 
 Structures are classes, so a plain object is never a value. A trailing plain object, with the
-prototype ``Object.prototype`` or ``null``, then holds arguments by name. A protobuf message, such
-as ``Services``, is a plain object too, and ``isMessage`` tells it apart.
+prototype ``Object.prototype`` or ``null``, then holds arguments by name.
 
 ``codec.ts`` encodes values with the ``BinaryReader`` and ``BinaryWriter`` of
 ``@bufbuild/protobuf``. Its 64-bit integers are ``bigint``, so a ``uint64`` above 2^53 round

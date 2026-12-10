@@ -668,8 +668,8 @@ strings or as enumerations of the client. C-nano is the exception, as its
 <code class="docutils literal notranslate"><span class="pre">Expression.Call</span></code> takes a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which has no accessors. The C++ <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code> also
 carries its result type.</p>
 <p><code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code> gives user code the service definitions as structures of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service.
-<code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code> returns the same definitions as a <code class="docutils literal notranslate"><span class="pre">Services</span></code> message. It is internal, as a
-client needs the layout of the structures before it can decode them.</p>
+<code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code> returns the same definitions as the bytes of a <code class="docutils literal notranslate"><span class="pre">Services</span></code> message. It is
+internal, as a client needs the layout of the structures before it can decode them.</p>
 <p>The generated stubs call a runtime API that names messages, such as the encoder and the function
 that invokes a procedure. It is public, as the stubs are in another package or assembly, and it is
 outside the client’s compatibility guarantee. C# marks it with <code class="docutils literal notranslate"><span class="pre">[EditorBrowsable(Never)]</span></code>, and
@@ -1329,9 +1329,9 @@ has fired since then.</p>
 <p>A remove or a close discards an unseen firing, so the wait raises an error. When the server ends the
 stream, a wait returns an unseen firing before it raises the error.</p>
 <p>A stream’s first update can arrive straight after the response to the call that added it. A call
-returning a stream or an event therefore marks its slot, and the role’s holder registers the stream
-before it reads the next message. The first update then always finds the stream. It stays undecoded
-until a handle gives the value’s type.</p>
+that adds a stream or returns an event therefore marks its slot, and the role’s holder registers
+the stream before it reads the next message. The first update then always finds the stream. It
+stays undecoded until a handle gives the value’s type.</p>
 </section>
 <section id="callbacks">
 <h3>Callbacks<a class="headerlink" href="#callbacks" title="Link to this heading">#</a></h3>

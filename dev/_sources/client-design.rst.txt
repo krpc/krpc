@@ -75,8 +75,8 @@ A call form returns a ``Call`` or a ``CallTemplate`` of the client, each a ``Pro
 carries its result type.
 
 ``KRPC.Services`` gives user code the service definitions as structures of the ``KRPC`` service.
-``KRPC.GetServices`` returns the same definitions as a ``Services`` message. It is internal, as a
-client needs the layout of the structures before it can decode them.
+``KRPC.GetServices`` returns the same definitions as the bytes of a ``Services`` message. It is
+internal, as a client needs the layout of the structures before it can decode them.
 
 The generated stubs call a runtime API that names messages, such as the encoder and the function
 that invokes a procedure. It is public, as the stubs are in another package or assembly, and it is
@@ -675,9 +675,9 @@ A remove or a close discards an unseen firing, so the wait raises an error. When
 stream, a wait returns an unseen firing before it raises the error.
 
 A stream's first update can arrive straight after the response to the call that added it. A call
-returning a stream or an event therefore marks its slot, and the role's holder registers the stream
-before it reads the next message. The first update then always finds the stream. It stays undecoded
-until a handle gives the value's type.
+that adds a stream or returns an event therefore marks its slot, and the role's holder registers
+the stream before it reads the next message. The first update then always finds the stream. It
+stays undecoded until a handle gives the value's type.
 
 Callbacks
 ^^^^^^^^^

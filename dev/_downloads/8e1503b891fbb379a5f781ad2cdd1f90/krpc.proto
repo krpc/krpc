@@ -117,7 +117,9 @@ message Services {
 message Service {
   string name = 1;
   uint32 id = 10;
-  repeated Procedure procedures = 2;
+  reserved 2;
+  repeated Procedure procedures = 12;
+  repeated Property properties = 11;
   repeated Class classes = 3;
   repeated Enumeration enumerations = 4;
   repeated Struct structs = 9;
@@ -129,6 +131,7 @@ message Service {
 
 message Procedure {
   string name = 1;
+  string procedure = 13;
   uint32 id = 9;
   repeated Parameter parameters = 2;
   Type return_type = 3;
@@ -154,6 +157,24 @@ message Procedure {
   };
 }
 
+message Property {
+  string name = 1;
+  Type type = 2;
+  string documentation = 3;
+  Accessor getter = 4;
+  Accessor setter = 5;
+}
+
+message Accessor {
+  string procedure = 1;
+  uint32 id = 2;
+  repeated Procedure.GameScene game_scenes = 3;
+  bool deprecated = 4;
+  string deprecated_reason = 5;
+  bool multi_tick = 6;
+  repeated ModRequirement required_mods = 7;
+}
+
 message ModRequirement {
   repeated string mods = 1;
 }
@@ -169,7 +190,11 @@ message Parameter {
 message Class {
   string name = 1;
   uint32 id = 5;
-  string base = 6;
+  reserved 6;
+  Type base = 10;
+  repeated Procedure methods = 7;
+  repeated Procedure static_methods = 8;
+  repeated Property properties = 9;
   string documentation = 2;
   bool deprecated = 3;
   string deprecated_reason = 4;
@@ -229,7 +254,7 @@ message Type {
   bool nullable = 5;
 
   enum TypeCode {
-    reserved 203;
+    reserved 202 to 204;
     NONE = 0;
 
     // Values
@@ -248,11 +273,9 @@ message Type {
     ENUMERATION = 101;
     STRUCT = 102;
 
-    // Messages, except an EVENT or STREAM value, which is the uint64 id of its stream
+    // An EVENT value is the uint64 id of its stream, a PROCEDURE_CALL value a message
     EVENT = 200;
     PROCEDURE_CALL = 201;
-    STREAM = 202;
-    SERVICES = 204;
 
     // Collections
     TUPLE = 300;

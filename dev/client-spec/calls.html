@@ -784,6 +784,11 @@ with two element types or a structure defined twice, make the connect raise the
 connection error.</p>
 </dd>
 </dl>
+<dl class="simple" id="spec-calls-unparseable-definitions">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-unparseable-definitions</span> <span class="pre">[definitions]</span> <span class="pre">[MUST]</span></code></dt><dd><p>Service definitions whose bytes do not parse as a <code class="docutils literal notranslate"><span class="pre">Services</span></code> message make the
+connect raise the connection error.</p>
+</dd>
+</dl>
 <dl class="simple" id="spec-calls-enumeration-default">
 <dt><code class="docutils literal notranslate"><span class="pre">calls-enumeration-default</span> <span class="pre">[definitions]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A procedure’s parameter defaults to a value of an enumeration, alone or in a
 collection, or to a combination of the values of a flags enumeration. The client calls

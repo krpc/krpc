@@ -31,8 +31,9 @@ jar includes the stubs of the shipped services.
   service passes the JVM's 64 KB method limit.
 * A service's exception types register on the connection in its ``newInstance``. The ``Connection``
   constructor does this for ``KRPC`` only.
-* A stream registers before its first update. The return type in ``_Types`` shows that a call adds
-  one, or one ``GetServices`` call if the stubs are not loaded.
+* A stream registers before its first update. The client marks its own calls that add a stream.
+  The return type in ``_Types`` shows that a call returns an event, or one ``GetServices`` call if
+  the stubs are not loaded.
 
 Class Hierarchies
 -----------------

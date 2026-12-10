@@ -611,7 +611,11 @@ doubles of 5.1, 5.2 and LuaJIT are described in the guide’s Numeric Limits.</p
 <section id="dynamic-stubs">
 <h2>Dynamic Stubs<a class="headerlink" href="#dynamic-stubs" title="Link to this heading">#</a></h2>
 <p>The client has no generated code. <code class="docutils literal notranslate"><span class="pre">Connection:_init</span></code> calls <code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code>, registers the
-types of every service, then builds each service, as a procedure can name a type from any service.</p>
+types of every service, then builds each service, as a procedure can name a type from any service.
+The builders take each method, static method and property from its group in the <code class="docutils literal notranslate"><span class="pre">Services</span></code>
+message. A class member’s instance parameter comes from its class. One walk of each service’s
+groups lists its members, and the deprecation pass, the class hierarchy and the builders read
+that list.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">_construct_func</span></code> compiles each procedure with <code class="docutils literal notranslate"><span class="pre">load</span></code>, into a function with fixed parameters.
 Arguments are read by position, so a <code class="docutils literal notranslate"><span class="pre">nil</span></code> leaves a hole and the later ones are still sent.</p></li>

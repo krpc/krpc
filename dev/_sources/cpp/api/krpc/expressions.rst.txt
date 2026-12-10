@@ -2211,16 +2211,6 @@ assembled and run.
       A call of a procedure.
 
 
-   .. enumerator:: stream
-
-      A stream.
-
-
-   .. enumerator:: services
-
-      The definitions of the services, for client libraries.
-
-
    .. enumerator:: tuple
 
       A tuple, with the types of its values in :func:`Type::types`.

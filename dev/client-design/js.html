@@ -601,17 +601,18 @@ the <a class="reference internal" href="../js.html"><span class="doc">JavaScript
 <section id="services-and-declarations">
 <h2>Services and Declarations<a class="headerlink" href="#services-and-declarations" title="Link to this heading">#</a></h2>
 <p>Every service is built at connect from <code class="docutils literal notranslate"><span class="pre">GetServices</span></code>. The client then has the members of the
-server it connects to.</p>
+server it connects to. <code class="docutils literal notranslate"><span class="pre">serviceCallables</span></code> in <code class="docutils literal notranslate"><span class="pre">types.ts</span></code> lists the methods and property
+accessors of a service and its classes, from their groups in the <code class="docutils literal notranslate"><span class="pre">Services</span></code> message, with the
+types of each call. A class member’s instance comes first. The connection and the function
+compiler build their members from it.</p>
 <ul class="simple">
 <li><p>A connect registers the types of every service, then the members of every class, then the
-services. A member of a class can belong to another service.</p></li>
+services.</p></li>
 <li><p>Each member is a property set with <code class="docutils literal notranslate"><span class="pre">defineProperty</span></code>. A member naming a type the client does not
 know is left out. An internal procedure is left out too.</p></li>
 <li><p>A kRPC property is a <code class="docutils literal notranslate"><span class="pre">getX</span></code> and a <code class="docutils literal notranslate"><span class="pre">setX</span></code> method. A JavaScript setter cannot return a
 <code class="docutils literal notranslate"><span class="pre">Promise</span></code>, so <code class="docutils literal notranslate"><span class="pre">vessel.name</span> <span class="pre">=</span> <span class="pre">&quot;x&quot;</span></code> would drop the server’s error.</p></li>
-<li><p>A procedure returning an event resolves with an <code class="docutils literal notranslate"><span class="pre">Event</span></code>. One returning a stream, such as
-<code class="docutils literal notranslate"><span class="pre">KRPC.AddStream</span></code>, rejects with a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> when called, as <code class="docutils literal notranslate"><span class="pre">addStream</span></code> makes that call
-itself.</p></li>
+<li><p>A procedure returning an event resolves with an <code class="docutils literal notranslate"><span class="pre">Event</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">clientgen</span></code> and <code class="docutils literal notranslate"><span class="pre">js.tmpl</span></code> in <code class="docutils literal notranslate"><span class="pre">krpctools</span></code> generate a TypeScript module per service, in
 <code class="docutils literal notranslate"><span class="pre">src/services/</span></code>. Its classes and service are declarations. Its enumerations, structures and
 exceptions are values, made by <code class="docutils literal notranslate"><span class="pre">declareEnumeration</span></code>, <code class="docutils literal notranslate"><span class="pre">declareStruct</span></code> and
@@ -663,8 +664,7 @@ argument by its number. <code class="docutils literal notranslate"><span class="
 false.</p></li>
 </ul>
 <p>Structures are classes, so a plain object is never a value. A trailing plain object, with the
-prototype <code class="docutils literal notranslate"><span class="pre">Object.prototype</span></code> or <code class="docutils literal notranslate"><span class="pre">null</span></code>, then holds arguments by name. A protobuf message, such
-as <code class="docutils literal notranslate"><span class="pre">Services</span></code>, is a plain object too, and <code class="docutils literal notranslate"><span class="pre">isMessage</span></code> tells it apart.</p>
+prototype <code class="docutils literal notranslate"><span class="pre">Object.prototype</span></code> or <code class="docutils literal notranslate"><span class="pre">null</span></code>, then holds arguments by name.</p>
 <p><code class="docutils literal notranslate"><span class="pre">codec.ts</span></code> encodes values with the <code class="docutils literal notranslate"><span class="pre">BinaryReader</span></code> and <code class="docutils literal notranslate"><span class="pre">BinaryWriter</span></code> of
 <code class="docutils literal notranslate"><span class="pre">&#64;bufbuild/protobuf</span></code>. Its 64-bit integers are <code class="docutils literal notranslate"><span class="pre">bigint</span></code>, so a <code class="docutils literal notranslate"><span class="pre">uint64</span></code> above 2^53 round
 trips.</p>

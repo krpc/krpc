@@ -955,8 +955,9 @@ the script, shown under <a class="reference internal" href="tcpip.html"><span cl
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CLASS</span></code></p></td>
 <td><p>An <code class="docutils literal notranslate"><span class="pre">Object</span></code> message. See <a class="reference internal" href="#communication-protocol-proxy-objects"><span class="std std-ref">Proxy Objects</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STREAM</span></code>, <code class="docutils literal notranslate"><span class="pre">EVENT</span></code></p></td>
-<td><p>The stream’s identifier, encoded as a <code class="docutils literal notranslate"><span class="pre">UINT64</span></code>. See <a class="reference internal" href="#communication-protocol-streams"><span class="std std-ref">Streams</span></a>.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EVENT</span></code></p></td>
+<td><p>The identifier of the event’s stream, encoded as a <code class="docutils literal notranslate"><span class="pre">UINT64</span></code>. See
+<a class="reference internal" href="#communication-protocol-events"><span class="std std-ref">Events</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STRUCT</span></code></p></td>
 <td><p>A <code class="docutils literal notranslate"><span class="pre">Tuple</span></code> message. See <a class="reference internal" href="#communication-protocol-structures"><span class="std std-ref">Structures</span></a>.</p></td>
@@ -965,8 +966,8 @@ the script, shown under <a class="reference internal" href="tcpip.html"><span cl
 <td><p>The <code class="docutils literal notranslate"><span class="pre">Tuple</span></code>, <code class="docutils literal notranslate"><span class="pre">List</span></code>, <code class="docutils literal notranslate"><span class="pre">Set</span></code> or <code class="docutils literal notranslate"><span class="pre">Dictionary</span></code> message, with each item encoded according
 to its own type.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PROCEDURE_CALL</span></code>, <code class="docutils literal notranslate"><span class="pre">SERVICES</span></code></p></td>
-<td><p>The serialized message of the same name.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PROCEDURE_CALL</span></code></p></td>
+<td><p>The serialized <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1006,8 +1007,8 @@ true. A position that is not nullable is encoded as its value alone, and a null 
 receives the values without a call for each one.</p>
 <p><a class="reference internal" href="#communication-protocol-add-stream"><span class="std std-ref">AddStream</span></a> adds a stream of a remote procedure, and
 <a class="reference internal" href="#communication-protocol-add-function-stream"><span class="std std-ref">AddFunctionStream</span></a> adds a stream of a server side function. Both
-return a <code class="docutils literal notranslate"><span class="pre">STREAM</span></code> value, which is the stream’s identifier as a <code class="docutils literal notranslate"><span class="pre">UINT64</span></code>. An
-<a class="reference internal" href="#communication-protocol-events"><span class="std std-ref">event</span></a> is also a stream.</p>
+return the stream’s identifier as a <code class="docutils literal notranslate"><span class="pre">UINT64</span></code>. An <a class="reference internal" href="#communication-protocol-events"><span class="std std-ref">event</span></a> is
+also a stream.</p>
 <p>Each stream belongs to the client that created it. <a class="reference internal" href="#communication-protocol-remove-stream"><span class="std std-ref">RemoveStream</span></a>
 removes a stream, and the server removes a client’s streams when the client disconnects.
 Removing a stream, or setting its rate, does nothing once the stream has ended. An identifier the
@@ -1036,7 +1037,8 @@ changed:</p>
 </div>
 <p>The fields are:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> - The identifier of the stream, from the <code class="docutils literal notranslate"><span class="pre">STREAM</span></code> or <code class="docutils literal notranslate"><span class="pre">EVENT</span></code> value that added it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> - The identifier of the stream, as <code class="docutils literal notranslate"><span class="pre">AddStream</span></code> or <code class="docutils literal notranslate"><span class="pre">AddFunctionStream</span></code> returns it, or
+as an <code class="docutils literal notranslate"><span class="pre">EVENT</span></code> value holds it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">result</span></code> - The result of the stream’s procedure, as the same <code class="docutils literal notranslate"><span class="pre">ProcedureResult</span></code> a call to it
 returns. See <a class="reference internal" href="#communication-protocol-anatomy-of-a-response"><span class="std std-ref">Anatomy of a Response</span></a>.</p></li>
 </ul>
@@ -1067,14 +1069,14 @@ each client’s API reference, such as the <a class="reference internal" href=".
 <span id="communication-protocol-get-services"></span><h3>GetServices<a class="headerlink" href="#getservices" title="Link to this heading">#</a></h3>
 <p>The internal <code class="docutils literal notranslate"><span class="pre">GetServices</span></code> procedure describes every service the server provides. The Python, Lua
 and JavaScript clients call it to build their API when they connect. The C++ and Java clients call
-it to find the procedures that return a stream or an event. It returns a <code class="docutils literal notranslate"><span class="pre">Services</span></code>
-message, described under
+it to find the procedures that return a stream or an event. It returns a <code class="docutils literal notranslate"><span class="pre">BYTES</span></code> value that holds
+a serialized <code class="docutils literal notranslate"><span class="pre">Services</span></code> message, described under
 <a class="reference internal" href="#communication-protocol-service-description-message"><span class="std std-ref">Service Description Message</span></a>.</p>
 </section>
 <section id="addstream">
 <span id="communication-protocol-add-stream"></span><h3>AddStream<a class="headerlink" href="#addstream" title="Link to this heading">#</a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">AddStream</span></code> procedure adds a stream of a remote procedure. Its argument is the call, as a
-<code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message. See <a class="reference internal" href="#communication-protocol-anatomy-of-a-request"><span class="std std-ref">Anatomy of a Request</span></a>. It returns the
+<p>The <code class="docutils literal notranslate"><span class="pre">AddStream</span></code> procedure adds a stream of a remote procedure. Its argument is the call, a
+<code class="docutils literal notranslate"><span class="pre">PROCEDURE_CALL</span></code> value. See <a class="reference internal" href="#communication-protocol-anatomy-of-a-request"><span class="std std-ref">Anatomy of a Request</span></a>. It returns the
 stream’s identifier, described under <a class="reference internal" href="#communication-protocol-streams"><span class="std std-ref">Streams</span></a>.</p>
 <p>A procedure with no return value runs on each update for its effects. Its first run sends a
 result with an empty value. Later runs send nothing, unless an error ends the stream.</p>
@@ -1133,8 +1135,8 @@ the stream on every physics tick. A negative rate, or one that is not a number, 
 </section>
 <section id="service-description-message">
 <span id="communication-protocol-service-description-message"></span><h2>Service Description Message<a class="headerlink" href="#service-description-message" title="Link to this heading">#</a></h2>
-<p>The <a class="reference internal" href="#communication-protocol-get-services"><span class="std std-ref">GetServices procedure</span></a> returns a <code class="docutils literal notranslate"><span class="pre">Services</span></code>
-message, holding a <code class="docutils literal notranslate"><span class="pre">Service</span></code> message for each service the server provides:</p>
+<p>The <a class="reference internal" href="#communication-protocol-get-services"><span class="std std-ref">GetServices procedure</span></a> returns a serialized
+<code class="docutils literal notranslate"><span class="pre">Services</span></code> message, holding a <code class="docutils literal notranslate"><span class="pre">Service</span></code> message for each service the server provides:</p>
 <div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">Services</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Service</span><span class="w"> </span><span class="na">services</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="p">}</span>
@@ -1142,7 +1144,9 @@ message, holding a <code class="docutils literal notranslate"><span class="pre">
 <span class="kd">message</span><span class="w"> </span><span class="nc">Service</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">uint32</span><span class="w"> </span><span class="na">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
-<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Procedure</span><span class="w"> </span><span class="na">procedures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">  </span><span class="k">reserved</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Procedure</span><span class="w"> </span><span class="na">procedures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Property</span><span class="w"> </span><span class="na">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span><span class="p">;</span>
 <span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Class</span><span class="w"> </span><span class="na">classes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
 <span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Enumeration</span><span class="w"> </span><span class="na">enumerations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
 <span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Struct</span><span class="w"> </span><span class="na">structs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
@@ -1157,7 +1161,9 @@ message, holding a <code class="docutils literal notranslate"><span class="pre">
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> - The name of the service.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> - The identifier of the service, for the <code class="docutils literal notranslate"><span class="pre">service_id</span></code> field of a call.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">procedures</span></code> - A list of <code class="docutils literal notranslate"><span class="pre">Procedure</span></code> messages, one for each procedure defined by the service.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">procedures</span></code> - A list of <code class="docutils literal notranslate"><span class="pre">Procedure</span></code> messages, one for each procedure of the service
+itself.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">properties</span></code> - A list of <code class="docutils literal notranslate"><span class="pre">Property</span></code> messages, one for each property of the service.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">classes</span></code> - A list of <code class="docutils literal notranslate"><span class="pre">Class</span></code> messages, one for each <a class="reference internal" href="../extending/attributes.html#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a> defined by the
 service.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">enumerations</span></code> - A list of <code class="docutils literal notranslate"><span class="pre">Enumeration</span></code> messages, one for each <a class="reference internal" href="../extending/attributes.html#attribute-KRPCEnum" title="attribute: KRPCEnum"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCEnum</span></code></a>
@@ -1183,6 +1189,7 @@ and <a class="reference internal" href="../extending/attributes.html#attribute-K
 <p>Details about a procedure are given by a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code> message, with the format:</p>
 <div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">Procedure</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">procedure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">uint32</span><span class="w"> </span><span class="na">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
 <span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Parameter</span><span class="w"> </span><span class="na">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
 <span class="w">  </span><span class="n">Type</span><span class="w"> </span><span class="na">return_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
@@ -1207,8 +1214,9 @@ and <a class="reference internal" href="../extending/attributes.html#attribute-K
 </div>
 <p>The fields are:</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> - The name of the procedure. See <a class="reference internal" href="#communication-protocol-procedure-names"><span class="std std-ref">Procedure Names</span></a> for more
-information.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> - The name of the member, such as <code class="docutils literal notranslate"><span class="pre">Describe</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">procedure</span></code> - The name of the procedure, as a call names it, such as <code class="docutils literal notranslate"><span class="pre">Shape_Describe</span></code>. See
+<a class="reference internal" href="#communication-protocol-procedure-names"><span class="std std-ref">Procedure Names</span></a> for more information.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> - The identifier of the procedure, for the <code class="docutils literal notranslate"><span class="pre">procedure_id</span></code> field of a call.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">parameters</span></code> - A list of <code class="docutils literal notranslate"><span class="pre">Parameter</span></code> messages containing details of the
 procedure’s parameters, with the following fields:</p>
@@ -1278,13 +1286,49 @@ mod. Each alternative is a <code class="docutils literal notranslate"><span clas
 </li>
 </ul>
 </section>
+<section id="properties">
+<h3>Properties<a class="headerlink" href="#properties" title="Link to this heading">#</a></h3>
+<p>Details about a property are given by a <code class="docutils literal notranslate"><span class="pre">Property</span></code> message, with the format:</p>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">Property</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Type</span><span class="w"> </span><span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">documentation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Accessor</span><span class="w"> </span><span class="na">getter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Accessor</span><span class="w"> </span><span class="na">setter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">Accessor</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">procedure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">uint32</span><span class="w"> </span><span class="na">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Procedure.GameScene</span><span class="w"> </span><span class="na">game_scenes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">deprecated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">deprecated_reason</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">multi_tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">ModRequirement</span><span class="w"> </span><span class="na">required_mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The fields are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> - The name of the property.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code> - The <a class="reference internal" href="#communication-protocol-type"><span class="std std-ref">type</span></a> of the property’s value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">documentation</span></code> - Documentation for the property.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getter</span></code> and <code class="docutils literal notranslate"><span class="pre">setter</span></code> - The procedures that get and set the property, as <code class="docutils literal notranslate"><span class="pre">Accessor</span></code>
+messages. Each is unset for a property without one. The fields of an <code class="docutils literal notranslate"><span class="pre">Accessor</span></code> are those of
+a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code> of the same names, with <code class="docutils literal notranslate"><span class="pre">procedure</span></code> the name a call uses.</p></li>
+</ul>
+</section>
 <section id="classes">
 <h3>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h3>
 <p>Details about each <a class="reference internal" href="../extending/attributes.html#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a> are specified in a <code class="docutils literal notranslate"><span class="pre">Class</span></code> message, with the format:</p>
 <div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">Class</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">uint32</span><span class="w"> </span><span class="na">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
-<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="w">  </span><span class="k">reserved</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Type</span><span class="w"> </span><span class="na">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Procedure</span><span class="w"> </span><span class="na">methods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Procedure</span><span class="w"> </span><span class="na">static_methods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">Property</span><span class="w"> </span><span class="na">properties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">documentation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">deprecated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">deprecated_reason</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
@@ -1295,8 +1339,11 @@ mod. Each alternative is a <code class="docutils literal notranslate"><span clas
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> - The name of the class.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> - The identifier of the class.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">base</span></code> - The name of the base class, qualified by its service, such as <code class="docutils literal notranslate"><span class="pre">EVA.Marker</span></code>. Empty for
-a class with no base.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base</span></code> - The <a class="reference internal" href="#communication-protocol-type"><span class="std std-ref">type</span></a> of the base class. Unset for a class
+with no base.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">methods</span></code>, <code class="docutils literal notranslate"><span class="pre">static_methods</span></code> and <code class="docutils literal notranslate"><span class="pre">properties</span></code> - The members of the class, as <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>
+and <code class="docutils literal notranslate"><span class="pre">Property</span></code> messages, including those it inherits. A method’s <code class="docutils literal notranslate"><span class="pre">parameters</span></code> leave out the
+instance.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">documentation</span></code> - Documentation for the class.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">deprecated</span></code> - Whether the class is deprecated.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> - The reason for the deprecation.</p></li>
@@ -1424,8 +1471,8 @@ example <code class="docutils literal notranslate"><span class="pre">System.Argu
 </section>
 <section id="procedure-names">
 <span id="communication-protocol-procedure-names"></span><h2>Procedure Names<a class="headerlink" href="#procedure-names" title="Link to this heading">#</a></h2>
-<p>Procedure names are CamelCase. Whether a procedure is a service procedure, class method, class
-property, and what class (if any) it belongs to is determined by its name:</p>
+<p>Procedure names are CamelCase. The <code class="docutils literal notranslate"><span class="pre">Services</span></code> message gives the kind of each procedure, and
+its class, by the list it is in. Its name is formed from them:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">ProcedureName</span></code> - a standard procedure that is just part of a service.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_PropertyName</span></code> - a procedure that returns the value of a property in a service.</p></li>
@@ -1435,8 +1482,7 @@ property, and what class (if any) it belongs to is determined by its name:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ClassName_get_PropertyName</span></code> - a class property getter.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ClassName_set_PropertyName</span></code> - a class property setter.</p></li>
 </ul>
-<p>Only letters and numbers are permitted in class, method and property names. Underscores can
-therefore be used to split the name into its constituent parts.</p>
+<p>Only letters and numbers are permitted in class, method and property names.</p>
 <p>A class also has a method, getter and setter procedure for each one it inherits from its base
 class. For example, a <code class="docutils literal notranslate"><span class="pre">Flag</span></code> derived from <code class="docutils literal notranslate"><span class="pre">Marker</span></code> has both <code class="docutils literal notranslate"><span class="pre">Marker_get_Label</span></code> and
 <code class="docutils literal notranslate"><span class="pre">Flag_get_Label</span></code>. A client that models the base class calls <code class="docutils literal notranslate"><span class="pre">Marker_get_Label</span></code> on a <code class="docutils literal notranslate"><span class="pre">Flag</span></code>,
@@ -1457,7 +1503,7 @@ An extension member, which a mod adds to a base class, has a procedure of the ba
 <span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">nullable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
 
 <span class="w">  </span><span class="kd">enum</span><span class="w"> </span><span class="n">TypeCode</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">reserved</span><span class="w"> </span><span class="mi">203</span><span class="p">;</span>
+<span class="w">    </span><span class="k">reserved</span><span class="w"> </span><span class="mi">202</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="mi">204</span><span class="p">;</span>
 <span class="w">    </span><span class="na">NONE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 
 <span class="w">    </span><span class="c1">// Values</span>
@@ -1476,11 +1522,9 @@ An extension member, which a mod adds to a base class, has a procedure of the ba
 <span class="w">    </span><span class="na">ENUMERATION</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span><span class="p">;</span>
 <span class="w">    </span><span class="na">STRUCT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">102</span><span class="p">;</span>
 
-<span class="w">    </span><span class="c1">// Messages, except an EVENT or STREAM value, which is the uint64 id of its stream</span>
+<span class="w">    </span><span class="c1">// An EVENT value is the uint64 id of its stream, a PROCEDURE_CALL value a message</span>
 <span class="w">    </span><span class="na">EVENT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="p">;</span>
 <span class="w">    </span><span class="na">PROCEDURE_CALL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">201</span><span class="p">;</span>
-<span class="w">    </span><span class="na">STREAM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">202</span><span class="p">;</span>
-<span class="w">    </span><span class="na">SERVICES</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">204</span><span class="p">;</span>
 
 <span class="w">    </span><span class="c1">// Collections</span>
 <span class="w">    </span><span class="na">TUPLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span><span class="p">;</span>
@@ -1644,6 +1688,7 @@ clients represent an object that refers to nothing in their own APIs as an objec
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#service-description-message">Service Description Message</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#procedures">Procedures</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#properties">Properties</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enumerations">Enumerations</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#structures">Structures</a></li>

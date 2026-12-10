@@ -601,8 +601,11 @@ the <a class="reference internal" href="../python.html"><span class="doc">Python
 <section id="services-and-declarations">
 <h2>Services and Declarations<a class="headerlink" href="#services-and-declarations" title="Link to this heading">#</a></h2>
 <p>Every service is built at connect from <code class="docutils literal notranslate"><span class="pre">GetServices</span></code>, by <code class="docutils literal notranslate"><span class="pre">create_service</span></code>. The client then has
-the members of the server it connects to, including those another mod adds to a shipped class.
-Each client has its own classes, in its <code class="docutils literal notranslate"><span class="pre">Types</span></code>, so a static method is a closure over its client.</p>
+the members of the server it connects to, including those another mod adds to a shipped class. It
+takes each method, static method and property from its group in the <code class="docutils literal notranslate"><span class="pre">Services</span></code> message. One walk
+of each service’s groups lists its members, and the deprecation pass, the class hierarchy and the
+builders read that list. Each client has its own classes, in its <code class="docutils literal notranslate"><span class="pre">Types</span></code>, so a static method is a
+closure over its client.</p>
 <ul class="simple">
 <li><p>A connect registers the types of every service, then builds the services. The types come first as
 a procedure can use a type from any service. A parameter’s default value can also be an
