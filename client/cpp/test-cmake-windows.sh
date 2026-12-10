@@ -11,7 +11,7 @@ set -x
 scriptroot="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 # Extract the release archive
-unzip -q krpc-cpp-*.zip
+cmake -E tar xf krpc-cpp-*.zip
 src=$(ls -d krpc-cpp-*/)
 
 toolchain="C:/vcpkg/scripts/buildsystems/vcpkg.cmake"
