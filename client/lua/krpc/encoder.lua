@@ -213,6 +213,8 @@ function encoder.encode(x, typ)
       parts[i] = _delimited(_ITEMS, _encode_item(x[field_names[i]], field_types[i]))
     end
     return _concat(parts)
+  elseif typ:is_a(Types.CallType) then
+    return protobuf.encode(typ.message_type, x._message)
   elseif typ:is_a(Types.MessageType) then
     return protobuf.encode(typ.message_type, x)
   end

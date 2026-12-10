@@ -85,6 +85,7 @@ public class Encoder {
         case DICTIONARY:
           return encodeDictionary((Map<?, ?>) value, type.getTypes(0), type.getTypes(1));
         case PROCEDURE_CALL:
+          return encodeMessage(((Procedure) value).message);
         case SERVICES:
           return encodeMessage((Message) value);
         default:

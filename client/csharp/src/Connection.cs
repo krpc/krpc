@@ -382,7 +382,7 @@ namespace KRPC.Client
         public Stream AddSetStream<TValue> (Expression<Func<TValue>> property, TValue value)
         {
             CheckDisposed ();
-            return new Stream (this, GetSetCall (property, value));
+            return new Stream (this, GetSetCall (property, value).Message);
         }
 
         /// <summary>
@@ -395,7 +395,7 @@ namespace KRPC.Client
         public Stream AddSetStream<TValue> (object instance, string property, TValue value)
         {
             CheckDisposed ();
-            return new Stream (this, GetSetCall (instance, property, value));
+            return new Stream (this, GetSetCall (instance, property, value).Message);
         }
 
         /// <summary>
@@ -574,7 +574,7 @@ namespace KRPC.Client
             var call = GetCall (instance, property, out info, out attribute);
             if (info.PropertyType != typeof(bool))
                 throw new ArgumentException ("The property " + property + " is not a boolean.");
-            return AddEvent (Services.KRPC.Expression.Call (this, call));
+            return AddEvent (Services.KRPC.Expression.Call (this, new Call (call)));
         }
 
         /// <summary>
@@ -967,46 +967,46 @@ namespace KRPC.Client
         }
 
         /// <summary>
-        /// Return the procedure call message for a remote procedure call.
+        /// Return the call of a remote procedure call.
         /// </summary>
-        public static ProcedureCall GetCall<TResult> (Expression<Func<TResult>> expression)
+        public static Call GetCall<TResult> (Expression<Func<TResult>> expression)
         {
             return GetCall ((LambdaExpression) expression);
         }
 
         /// <summary>
-        /// Return the procedure call message for a remote procedure call with no value.
+        /// Return the call of a remote procedure call with no value.
         /// </summary>
-        public static ProcedureCall GetCall (Expression<Action> expression)
+        public static Call GetCall (Expression<Action> expression)
         {
             return GetCall ((LambdaExpression) expression);
         }
 
         /// <summary>
-        /// Return the procedure call message for a remote procedure call.
+        /// Return the call of a remote procedure call.
         /// </summary>
-        public static ProcedureCall GetCall (LambdaExpression expression)
+        public static Call GetCall (LambdaExpression expression)
         {
             Expression rpc;
-            return GetCall (expression, out rpc);
+            return new Call (GetCall (expression, out rpc));
         }
 
         /// <summary>
-        /// Return the procedure call message for a read of a property of an object or service,
+        /// Return the call of a read of a property of an object or service,
         /// named as <c>nameof (Flight.MeanAltitude)</c>.
         /// </summary>
         /// <remarks>
         /// Throws an exception if the object has no such property.
         /// </remarks>
-        public static ProcedureCall GetCall (object instance, string property)
+        public static Call GetCall (object instance, string property)
         {
             PropertyInfo info;
             RPCAttribute attribute;
-            return GetCall (instance, property, out info, out attribute);
+            return new Call (GetCall (instance, property, out info, out attribute));
         }
 
         /// <summary>
-        /// Return the procedure call message for a call of the setter of a property, named by a
+        /// Return the call of a call of the setter of a property, named by a
         /// lambda that reads it, such as <c>() =&gt; control.Pitch</c>, with the value to set.
         /// The object is evaluated, and the property is not read.
         /// </summary>
@@ -1014,7 +1014,7 @@ namespace KRPC.Client
         /// Throws an exception if the property has no setter backed by a RPC, or if the value is
         /// not of the property's type.
         /// </remarks>
-        public static ProcedureCall GetSetCall<TValue> (Expression<Func<TValue>> property, TValue value)
+        public static Call GetSetCall<TValue> (Expression<Func<TValue>> property, TValue value)
         {
             if (ReferenceEquals (property, null))
                 throw new ArgumentNullException (nameof (property));
@@ -1035,14 +1035,14 @@ namespace KRPC.Client
         }
 
         /// <summary>
-        /// Return the procedure call message for a call of the setter of a property of an object
+        /// Return the call of a call of the setter of a property of an object
         /// or service, named as <c>nameof (Control.Pitch)</c>, with the value to set.
         /// </summary>
         /// <remarks>
         /// Throws an exception if the property has no setter backed by a RPC, or if the value is
         /// not of the property's type.
         /// </remarks>
-        public static ProcedureCall GetSetCall<TValue> (object instance, string property, TValue value)
+        public static Call GetSetCall<TValue> (object instance, string property, TValue value)
         {
             if (ReferenceEquals (instance, null))
                 throw new ArgumentNullException (nameof (instance));
@@ -1051,7 +1051,7 @@ namespace KRPC.Client
             return GetSetCall (info, SetterAttribute (info, type, property), instance, value);
         }
 
-        static ProcedureCall GetSetCall (
+        static Call GetSetCall (
             PropertyInfo info, RPCSetterAttribute attribute, object instance, object value)
         {
             if (value != null && !info.PropertyType.IsInstanceOfType (value))
@@ -1061,7 +1061,7 @@ namespace KRPC.Client
             var arguments = PropertyArguments (attribute.Types, attribute.Procedure, info, instance);
             arguments.Add (Encoder.Encode (value, ProcedureSpecs.ParameterSpec (
                 attribute.Types, attribute.Procedure, arguments.Count, info.PropertyType)));
-            return GetCall (attribute.Service, attribute.Procedure, arguments);
+            return new Call (GetCall (attribute.Service, attribute.Procedure, arguments));
         }
 
         /// <summary>
@@ -1118,12 +1118,12 @@ namespace KRPC.Client
         }
 
         /// <summary>
-        /// Return the call template of a member of a class, a procedure call message that names
-        /// the procedure and carries no arguments, for <c>Expression.CallWithArguments</c> to
+        /// Return the call template of a member of a class, a call that names the procedure and
+        /// carries no arguments, for <c>Expression.CallWithArguments</c> to
         /// supply each one. The lambda reads a property or calls a method of its parameter, such as
         /// <c>(Engine e) =&gt; e.HasFuel</c>, and is not evaluated.
         /// </summary>
-        public static ProcedureCall GetCallTemplate<T, TResult> (Expression<Func<T, TResult>> expression)
+        public static CallTemplate GetCallTemplate<T, TResult> (Expression<Func<T, TResult>> expression)
         {
             return GetCallTemplate ((LambdaExpression)expression);
         }
@@ -1132,7 +1132,7 @@ namespace KRPC.Client
         /// Return the call template of a method of a class with no value.
         /// See <see cref="GetCallTemplate{T, TResult}(Expression{Func{T, TResult}})"/>.
         /// </summary>
-        public static ProcedureCall GetCallTemplate<T> (Expression<Action<T>> expression)
+        public static CallTemplate GetCallTemplate<T> (Expression<Action<T>> expression)
         {
             return GetCallTemplate ((LambdaExpression)expression);
         }
@@ -1142,7 +1142,7 @@ namespace KRPC.Client
         /// takes no parameter, and its arguments are not evaluated, so <c>default</c> can stand
         /// for each one. See <see cref="GetCallTemplate{T, TResult}(Expression{Func{T, TResult}})"/>.
         /// </summary>
-        public static ProcedureCall GetCallTemplate<TResult> (Expression<Func<TResult>> expression)
+        public static CallTemplate GetCallTemplate<TResult> (Expression<Func<TResult>> expression)
         {
             return GetCallTemplate ((LambdaExpression)expression);
         }
@@ -1151,7 +1151,7 @@ namespace KRPC.Client
         /// Return the call template of a procedure of a service, or of a static method, with no
         /// value. See <see cref="GetCallTemplate{TResult}(Expression{Func{TResult}})"/>.
         /// </summary>
-        public static ProcedureCall GetCallTemplate (Expression<Action> expression)
+        public static CallTemplate GetCallTemplate (Expression<Action> expression)
         {
             return GetCallTemplate ((LambdaExpression)expression);
         }
@@ -1161,10 +1161,10 @@ namespace KRPC.Client
         /// class <c>Service</c>, named as <c>nameof (Engine.Throttle)</c>.
         /// See <see cref="GetCallTemplate{T, TResult}(Expression{Func{T, TResult}})"/>.
         /// </summary>
-        public static ProcedureCall GetSetCallTemplate<T> (string property)
+        public static CallTemplate GetSetCallTemplate<T> (string property)
         {
             var attribute = SetterAttribute (NamedProperty (typeof(T), property), typeof(T), property);
-            return GetCall (attribute.Service, attribute.Procedure);
+            return new CallTemplate (GetCall (attribute.Service, attribute.Procedure));
         }
 
         /// <summary>
@@ -1172,7 +1172,7 @@ namespace KRPC.Client
         /// that reads it from its parameter, such as <c>(Control c) =&gt; c.Pitch</c>.
         /// See <see cref="GetCallTemplate{T, TResult}(Expression{Func{T, TResult}})"/>.
         /// </summary>
-        public static ProcedureCall GetSetCallTemplate<T, TValue> (Expression<Func<T, TValue>> property)
+        public static CallTemplate GetSetCallTemplate<T, TValue> (Expression<Func<T, TValue>> property)
         {
             return GetSetCallTemplate ((LambdaExpression)property);
         }
@@ -1181,27 +1181,27 @@ namespace KRPC.Client
         /// Return the call template of the setter of a property of a service, named by a lambda
         /// that reads it. See <see cref="GetSetCallTemplate{T, TValue}(Expression{Func{T, TValue}})"/>.
         /// </summary>
-        public static ProcedureCall GetSetCallTemplate<TValue> (Expression<Func<TValue>> property)
+        public static CallTemplate GetSetCallTemplate<TValue> (Expression<Func<TValue>> property)
         {
             return GetSetCallTemplate ((LambdaExpression)property);
         }
 
-        static ProcedureCall GetSetCallTemplate (LambdaExpression expression)
+        static CallTemplate GetSetCallTemplate (LambdaExpression expression)
         {
             var info = TemplateMember (expression) as PropertyInfo;
             if (info == null)
                 throw new ArgumentException (
                     "Invalid expression. Must read a property, such as (Control c) => c.Pitch.");
             var attribute = SetterAttribute (info, info.DeclaringType, info.Name);
-            return GetCall (attribute.Service, attribute.Procedure);
+            return new CallTemplate (GetCall (attribute.Service, attribute.Procedure));
         }
 
-        static ProcedureCall GetCallTemplate (LambdaExpression expression)
+        static CallTemplate GetCallTemplate (LambdaExpression expression)
         {
             var member = TemplateMember (expression);
             var attribute = GetRPCAttribute (
                 member, member is MethodInfo ? "Method called" : "Property accessed");
-            return GetCall (attribute.Service, attribute.Procedure);
+            return new CallTemplate (GetCall (attribute.Service, attribute.Procedure));
         }
 
         /// <summary>

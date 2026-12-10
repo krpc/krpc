@@ -1,5 +1,7 @@
 package krpc.client.conformance;
 
+import krpc.client.Call;
+import krpc.client.CallTemplate;
 import krpc.client.Connection;
 import krpc.conformance.Testee.Invoke;
 import krpc.conformance.Testee.Value;
@@ -47,7 +49,7 @@ final class Dispatch {
     }
   }
 
-  static krpc.schema.KRPC.ProcedureCall callTemplate(Connection connection, Invoke invoke) {
+  static CallTemplate callTemplate(Connection connection, Invoke invoke) {
     switch (invoke.getService()) {
       case "KRPC":
         return KRPCDispatch.callTemplate(connection, invoke.getProcedure());
@@ -61,7 +63,7 @@ final class Dispatch {
     }
   }
 
-  static krpc.schema.KRPC.ProcedureCall call(Connection connection, Invoke invoke)
+  static Call call(Connection connection, Invoke invoke)
       throws Exception {
     switch (invoke.getService()) {
       case "KRPC":

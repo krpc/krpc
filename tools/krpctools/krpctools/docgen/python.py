@@ -1,5 +1,6 @@
 from krpc.declarations import type_name
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
@@ -80,6 +81,8 @@ class PythonDomain(Domain[PythonLanguage]):
             return "int"
         if isinstance(typ, EventType):
             return ":class:`krpc.event.Event`"
+        if isinstance(typ, CallType):
+            return ":class:`krpc.call.Procedure`"
         if isinstance(typ, MessageType):
             return ":class:`krpc.schema.KRPC.%s`" % typ.python_type.__name__
         if isinstance(typ, ClassType):

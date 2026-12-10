@@ -6,12 +6,12 @@ import time
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-import krpc.schema.KRPC_pb2 as KRPC
 from krpc.types import TypeBase
 
 if TYPE_CHECKING:
     from types import TracebackType
 
+    from krpc.call import Call
     from krpc.connection import Connection
     from krpc.streammanager import StreamImpl
 
@@ -44,7 +44,7 @@ class Stream:
 
     @classmethod
     def from_call(
-        cls, connection: Connection, return_type: TypeBase, call: KRPC.ProcedureCall
+        cls, connection: Connection, return_type: TypeBase, call: Call
     ) -> Stream:
         """Create a stream from a remote procedure call"""
         stream = connection._stream_manager.add_stream(return_type, call)

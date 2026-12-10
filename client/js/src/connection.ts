@@ -1,4 +1,5 @@
 import { create, fromBinary, isMessage } from "@bufbuild/protobuf";
+import { Call, type CallTemplate, templateOf } from "./calls.js";
 import { decode, encode, type ObjectFactory } from "./codec.js";
 import {
   type Deprecatable,
@@ -120,15 +121,15 @@ export class Connection {
   /** Returns the call the function returns, such as
    * `conn.getCall(() => flight.getMeanAltitude())`, for `KRPC.Expression.call`. The function is
    * run to build the call, which it does not send. */
-  getCall(call: () => Promise<unknown>): ProcedureCall {
-    return capture(call).call;
+  getCall(call: () => Promise<unknown>): Call {
+    return new Call(capture(call).call);
   }
 
   /** Returns the call template of a member, a call that names the procedure and carries no
    * arguments, for `KRPC.Expression.callWithArguments` to supply each one. The member is reached
    * through its class or service, with no instance, such as `Engine.prototype.getHasFuel`,
    * `Engine.staticMethod` or `conn.spaceCenter.launchVessel`. */
-  getCallTemplate(member: (...args: never[]) => unknown): ProcedureCall {
+  getCallTemplate(member: (...args: never[]) => unknown): CallTemplate {
     const template = callTemplate(member);
     if (template === undefined) {
       throw new TypeError(
@@ -467,16 +468,13 @@ function procedureMember<F extends (...args: never[]) => unknown>(
 
 /** The call template of a member function, which names its procedure and carries no arguments,
  * or undefined for any other value. Warns for a deprecated member. */
-function callTemplate(member: unknown): ProcedureCall | undefined {
+function callTemplate(member: unknown): CallTemplate | undefined {
   const procedure = typeof member === "function" ? memberProcedures.get(member) : undefined;
   if (procedure === undefined) {
     return undefined;
   }
   warnOf(procedure.context, procedure.message);
-  return create(ProcedureCallSchema, {
-    service: procedure.service,
-    procedure: procedure.procedure,
-  });
+  return templateOf(procedure.service, procedure.procedure);
 }
 
 /** A call built by a member while addStream or getCall runs its function, which the member does
@@ -568,11 +566,7 @@ function encodeArguments(
   parameters.forEach((parameter, position) => {
     let value = values[position];
     // A member function, passed for a call, is its call template
-    if (
-      typeof value === "function" &&
-      parameter.type.kind === "message" &&
-      parameter.type.schema === ProcedureCallSchema
-    ) {
+    if (typeof value === "function" && parameter.type.kind === "call") {
       value = callTemplate(value) ?? value;
     }
     if (value === undefined) {

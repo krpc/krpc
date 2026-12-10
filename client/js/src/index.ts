@@ -1,3 +1,4 @@
+export { Call, CallTemplate, Procedure } from "./calls.js";
 export { Connection, type ConnectOptions, connect, type DynamicConnection } from "./connection.js";
 export { declareEnumeration, declareException, declareStruct } from "./declarations.js";
 export {

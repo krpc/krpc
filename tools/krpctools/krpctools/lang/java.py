@@ -1,5 +1,6 @@
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
@@ -239,8 +240,10 @@ class JavaLanguage(Language):
             return self.type_map[Type.UINT64]
         if isinstance(typ, EventType):
             return "krpc.client.Event"
+        if isinstance(typ, CallType):
+            return "krpc.client.Procedure"
         if isinstance(typ, MessageType):
-            return "krpc.schema.KRPC.%s" % typ.python_type.__name__
+            return "krpc.schema.KRPC.%s" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return self.qualified_class(
                 typ.protobuf_type.service, typ.protobuf_type.name

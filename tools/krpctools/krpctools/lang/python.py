@@ -5,6 +5,7 @@ from krpc.schema.KRPC_pb2 import Type
 from krpc.service import RESERVED_ENUM_VALUE_NAMES, RESERVED_PARAMETER_NAMES
 from krpc.types import (
     NATIVE_EXCEPTIONS,
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
@@ -84,8 +85,10 @@ class PythonLanguage(Language):
             return "int"
         if isinstance(typ, EventType):
             return "krpc.event.Event"
+        if isinstance(typ, CallType):
+            return "krpc.call.Procedure"
         if isinstance(typ, MessageType):
-            return "krpc.schema.KRPC.%s" % typ.python_type.__name__
+            return "krpc.schema.KRPC.%s" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             service = typ.protobuf_type.service
             return self.shorten_ref(

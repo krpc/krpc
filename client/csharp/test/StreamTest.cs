@@ -57,7 +57,7 @@ namespace KRPC.Client.Test
             }
             var call = Connection.GetCall (() => obj.IntProperty * 1);
             Assert.AreEqual (
-                Connection.GetCall (() => obj.IntProperty).Procedure, call.Procedure);
+                Connection.GetCall (() => obj.IntProperty).Message.Procedure, call.Message.Procedure);
             Assert.Throws<ArgumentException> (
                 () => Connection.GetCall (() => obj.IntProperty * 2));
         }

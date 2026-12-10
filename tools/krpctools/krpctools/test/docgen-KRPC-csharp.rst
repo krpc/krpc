@@ -320,7 +320,7 @@
 
          A repeated key takes the last of its values.
 
-   .. function:: static Expression Call(IConnection connection, KRPC.Schema.KRPC.ProcedureCall call)
+   .. function:: static Expression Call(IConnection connection, KRPC.Client.Procedure call)
 
       An RPC call.
 
@@ -337,7 +337,7 @@
          evaluated for its effects, as a statement in a :meth:`Expression.Block`. A collection the
          procedure returns is copied, as a client would receive it.
 
-   .. function:: static Expression CallWithArguments(IConnection connection, KRPC.Schema.KRPC.ProcedureCall call, System.Collections.Generic.IDictionary<int,Expression> args)
+   .. function:: static Expression CallWithArguments(IConnection connection, KRPC.Client.Procedure call, System.Collections.Generic.IDictionary<int,Expression> args)
 
       An RPC call, with its arguments computed by expressions.
 

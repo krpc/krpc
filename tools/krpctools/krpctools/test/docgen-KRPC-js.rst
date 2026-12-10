@@ -366,7 +366,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       An RPC call.
 
       :param call: The procedure call.
-      :type call: ``schema.ProcedureCall``
+      :type call: :class:`~@krpc-org/krpc.Procedure`
       :rtype: :class:`KRPC.Expression`
    
 
@@ -382,7 +382,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       An RPC call, with its arguments computed by expressions.
 
       :param call: The call template.
-      :type call: ``schema.ProcedureCall``
+      :type call: :class:`~@krpc-org/krpc.Procedure`
       :param args: Expressions computing the call's arguments, by position.
       :type args: ``Map`` from ``number`` to :class:`KRPC.Expression`
       :rtype: :class:`KRPC.Expression`

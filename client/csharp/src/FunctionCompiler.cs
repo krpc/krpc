@@ -1018,13 +1018,11 @@ namespace KRPC.Client
 
         ServerExpression StdLibCall (string procedure, IList<ServerExpression> arguments)
         {
-            var call = new Schema.KRPC.ProcedureCall ();
-            call.Service = "StdLib";
-            call.Procedure = procedure;
             var args = new Dictionary<int, ServerExpression> ();
             foreach (var argument in arguments)
                 args [args.Count] = argument;
-            return ServerExpression.CallWithArguments (connection, call, args);
+            return ServerExpression.CallWithArguments (
+                connection, new CallTemplate (Connection.GetCall ("StdLib", procedure)), args);
         }
 
         // Console.WriteLine is a call of StdLib.Print, so it is never evaluated on the client
@@ -2335,9 +2333,7 @@ namespace KRPC.Client
             RPCAttribute attribute, IList<Result> arguments, IList<Type> types,
             IList<ParameterInfo> parameters = null)
         {
-            var call = new Schema.KRPC.ProcedureCall ();
-            call.Service = attribute.Service;
-            call.Procedure = attribute.Procedure;
+            var call = new CallTemplate (Connection.GetCall (attribute.Service, attribute.Procedure));
             var expressions = new Dictionary<int, ServerExpression> ();
             for (int position = 0; position < arguments.Count; position++) {
                 var argument = arguments [position];

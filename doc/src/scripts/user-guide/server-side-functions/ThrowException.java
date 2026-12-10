@@ -1,3 +1,4 @@
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.Event;
 import krpc.client.services.KRPC.Expression;
@@ -5,7 +6,6 @@ import krpc.client.services.KRPC.Type;
 import krpc.client.services.SpaceCenter;
 import krpc.client.services.SpaceCenter.Flight;
 import krpc.client.services.SpaceCenter.Vessel;
-import krpc.schema.KRPC.ProcedureCall;
 
 
 public class ThrowException {
@@ -15,7 +15,7 @@ public class ThrowException {
       Vessel vessel = spaceCenter.getActiveVessel();
       // [docs]
       Expression.Bound e = Expression.bind(connection);
-      ProcedureCall amount = connection.getCall(
+      Call amount = connection.getCall(
           vessel.getResources(), "amount", "LiquidFuel");
       Expression expr = e.ifThen(
           e.lessThan(e.call(amount), e.constantDouble(100)),

@@ -1,11 +1,13 @@
 import { create, fromBinary, isMessage, type Message, toBinary } from "@bufbuild/protobuf";
 import { BinaryReader, BinaryWriter, WireType } from "@bufbuild/protobuf/wire";
+import { messageOf, Procedure } from "./calls.js";
 import { EncodingError } from "./errors.js";
 import { RemoteObject } from "./objects.js";
 import {
   DictionarySchema,
   ListSchema,
   ObjectSchema,
+  ProcedureCallSchema,
   SetSchema,
   TupleSchema,
 } from "./schema/krpc_pb.js";
@@ -164,6 +166,12 @@ function write(writer: BinaryWriter, type: Type, value: unknown): void {
       return;
     case "message":
       writer.raw(encode(type, value));
+      return;
+    case "call":
+      if (!(value instanceof Procedure)) {
+        throw new TypeError(`${describe(value)} is not a Call or a CallTemplate`);
+      }
+      writer.raw(toBinary(ProcedureCallSchema, messageOf(value)));
       return;
     case "stream":
     case "event":

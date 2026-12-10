@@ -1570,7 +1570,7 @@ public class KRPC extends krpc.client.RemoteService {
          */
         @java.lang.SuppressWarnings({ "unchecked" })
         @krpc.client.RPCInfo(service = "KRPC", procedure = "Expression_static_Call", types = _Types.class)
-        public static krpc.client.services.KRPC.Expression call(krpc.client.Connection connection, krpc.schema.KRPC.ProcedureCall call)
+        public static krpc.client.services.KRPC.Expression call(krpc.client.Connection connection, krpc.client.Procedure call)
         {
             com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
                 krpc.client.Encoder.encode(call, krpc.client.Types.createMessage(krpc.schema.KRPC.Type.TypeCode.PROCEDURE_CALL))
@@ -1592,7 +1592,7 @@ public class KRPC extends krpc.client.RemoteService {
          */
         @java.lang.SuppressWarnings({ "unchecked" })
         @krpc.client.RPCInfo(service = "KRPC", procedure = "Expression_static_CallWithArguments", types = _Types.class)
-        public static krpc.client.services.KRPC.Expression callWithArguments(krpc.client.Connection connection, krpc.schema.KRPC.ProcedureCall call, java.util.Map<java.lang.Integer,krpc.client.services.KRPC.Expression> args)
+        public static krpc.client.services.KRPC.Expression callWithArguments(krpc.client.Connection connection, krpc.client.Procedure call, java.util.Map<java.lang.Integer,krpc.client.services.KRPC.Expression> args)
         {
             com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
                 krpc.client.Encoder.encode(call, krpc.client.Types.createMessage(krpc.schema.KRPC.Type.TypeCode.PROCEDURE_CALL)),
@@ -4007,7 +4007,7 @@ public class KRPC extends krpc.client.RemoteService {
              * @param call The procedure call.
              */
             @krpc.client.RPCInfo(service = "KRPC", procedure = "Expression_static_Call", types = _Types.class)
-            public krpc.client.services.KRPC.Expression call(krpc.schema.KRPC.ProcedureCall call)
+            public krpc.client.services.KRPC.Expression call(krpc.client.Procedure call)
             {
                 return krpc.client.services.KRPC.Expression.call(connection, call);
             }
@@ -4024,7 +4024,7 @@ public class KRPC extends krpc.client.RemoteService {
              * @param args Expressions computing the call's arguments, by position.
              */
             @krpc.client.RPCInfo(service = "KRPC", procedure = "Expression_static_CallWithArguments", types = _Types.class)
-            public krpc.client.services.KRPC.Expression callWithArguments(krpc.schema.KRPC.ProcedureCall call, java.util.Map<java.lang.Integer,krpc.client.services.KRPC.Expression> args)
+            public krpc.client.services.KRPC.Expression callWithArguments(krpc.client.Procedure call, java.util.Map<java.lang.Integer,krpc.client.services.KRPC.Expression> args)
             {
                 return krpc.client.services.KRPC.Expression.callWithArguments(connection, call, args);
             }

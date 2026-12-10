@@ -25,6 +25,7 @@ from typing import (
 )
 
 import krpc.schema.KRPC_pb2 as KRPC
+from krpc.call import CallTemplate
 from krpc.declarations import is_class_type
 from krpc.definiteassignment import (
     assigned_names,
@@ -998,9 +999,10 @@ class _Compiler:
                         node, "'%s' is a remote method, which needs a call" % node.attr
                     )
                 call = self._connection.get_call(getattr, value, node.attr)
+                message = call._message
                 # The service definitions say where the value can be None
                 procedure = self._metadata.procedures.get(
-                    (call.service, call.procedure)
+                    (message.service, message.procedure)
                 )
                 if procedure is not None and procedure.HasField("return_type"):
                     ptype = procedure.return_type
@@ -1010,7 +1012,7 @@ class _Compiler:
                     )
                     ptype = return_type.protobuf_type
                 # A StdLib property has the same value on every evaluation
-                if call.service != "StdLib":
+                if message.service != "StdLib":
                     self._remote_calls += 1
                 return _Result(expression=self._expr.call(call), ptype=ptype)
             return self._fold(node, getattr, value, node.attr)
@@ -4703,9 +4705,9 @@ class _Compiler:
         # A StdLib call computes the same value from the same arguments
         if service != "StdLib":
             self._remote_calls += 1
-        call = KRPC.ProcedureCall()
-        call.service = service
-        call.procedure = procedure.name
+        call = CallTemplate(
+            KRPC.ProcedureCall(service=service, procedure=procedure.name)
+        )
         parameters = list(procedure.parameters)
         # Arguments are keyed by position. The server gives a position a keyword
         # argument skips the parameter's default

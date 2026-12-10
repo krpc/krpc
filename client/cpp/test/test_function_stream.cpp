@@ -137,11 +137,8 @@ TEST_F(test_function_stream, test_run_function_with_arguments_for_its_effects) {
 TEST_F(test_function_stream, test_a_template_type_for_a_function_with_no_value_throws) {
   auto obj = test_service.create_test_object("runcheck");
   obj.set_int_property(3);
-  krpc::schema::ProcedureCall call;
-  call.set_service("TestService");
-  call.set_procedure("TestClass_set_IntProperty");
   auto effect = Expr::call_with_arguments(
-      conn, call,
+      conn, krpc::services::TestService::TestClass::set_int_property_call_template(),
       std::map<int32_t, Expr>({{0, Expr::constant_object(conn, krpc::get_object_id(obj))},
                                {1, Expr::constant_int(conn, 4)}}));
   ASSERT_THROW(krpc::run<int32_t>(effect), std::invalid_argument);

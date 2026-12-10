@@ -9,6 +9,7 @@ local to_snake_case = Service.to_snake_case
 local protobuf = require 'krpc.protobuf'
 local Transport = require 'krpc.transport'
 local errors = require 'krpc.error'
+local calls = require 'krpc.call'
 
 local Connection = class()
 
@@ -245,7 +246,7 @@ function Connection:_encode_arguments(service, procedure, args, param_types, par
       arguments[i] = Types.none
     elseif value ~= nil then
       -- A procedure of a class or service, passed for a call, is its call template
-      if typ.protobuf_type.code == Types.PROCEDURE_CALL and Service.procedures[value] ~= nil then
+      if Service.procedures[value] ~= nil and typ:is_a(Types.CallType) then
         value = self:get_call_template(value)
       end
       local valid = false
@@ -277,7 +278,7 @@ function Connection:_build_request(id, service, procedure, args, param_types, pa
 end
 
 --- The call a procedure of a service or a class makes when called with the given arguments, as
---- a KRPC.ProcedureCall message to pass to KRPC.Expression.call. A property is read through its
+--- a krpc.Call to pass to KRPC.Expression.call. A property is read through its
 --- getter, get_<name>, and set through its setter, set_<name>, each given the object or the
 --- service as its first argument.
 function Connection:get_call(procedure, ...)
@@ -311,11 +312,11 @@ function Connection:get_call(procedure, ...)
       arguments[#arguments+1] = { position = i-1, value = value }
     end
   end
-  return { service = info.service, procedure = info.procedure, arguments = arguments }
+  return calls.Call({ service = info.service, procedure = info.procedure, arguments = arguments })
 end
 
---- The call template of a procedure of a service or a class, a KRPC.ProcedureCall message that
---- names the procedure and carries no arguments, to pass to KRPC.Expression.call_with_arguments.
+--- The call template of a procedure of a service or a class, a krpc.CallTemplate that names the
+--- procedure and carries no arguments, to pass to KRPC.Expression.call_with_arguments.
 --- The procedure is reached through its class or service, such as Engine.get_has_fuel, with no
 --- instance.
 function Connection:get_call_template(procedure)
@@ -326,7 +327,7 @@ function Connection:get_call_template(procedure)
   if info.deprecation ~= nil then
     self._types:warn_deprecated(info.deprecation)
   end
-  return { service = info.service, procedure = info.procedure, arguments = {} }
+  return calls.CallTemplate({ service = info.service, procedure = info.procedure, arguments = {} })
 end
 
 --- The type of a server side function, a KRPC.Expression object

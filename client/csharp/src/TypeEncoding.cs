@@ -26,7 +26,8 @@ namespace KRPC.Client
         Set,
         Dictionary,
         Message,
-        Event
+        Event,
+        Procedure
     }
 
     /// <summary>
@@ -216,6 +217,8 @@ namespace KRPC.Client
                 Kind = TypeKind.Message;
             } else if (type.Equals (typeof(Event))) {
                 Kind = TypeKind.Event;
+            } else if (typeof(Procedure).IsAssignableFrom (type)) {
+                Kind = TypeKind.Procedure;
             } else {
                 Kind = TypeKind.Unsupported;
             }

@@ -4,6 +4,7 @@ import re
 from krpc.attributes import Attributes
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
@@ -697,17 +698,16 @@ class JsGenerator(Generator[JsLanguage]):
             return self._client_type("Event")
         if isinstance(typ, StreamType):
             return "never"
-        if isinstance(typ, MessageType):
-            self._message_imports.add("schema")
+        if isinstance(typ, CallType):
+            procedure = self._client_type("Procedure")
             # A call is also given as a member function, which the client converts to its
             # call template
-            if (
-                argument
-                and not server
-                and typ.protobuf_type.code == Type.PROCEDURE_CALL
-            ):
-                return "schema.ProcedureCall | ((...args: never[]) => unknown)"
-            return "schema.%s" % typ.python_type.__name__
+            if argument and not server:
+                return "%s | ((...args: never[]) => unknown)" % procedure
+            return procedure
+        if isinstance(typ, MessageType):
+            self._message_imports.add("schema")
+            return "schema.%s" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return self._type_ref(
                 typ.protobuf_type.service,

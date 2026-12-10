@@ -163,7 +163,7 @@ class {% if service_deprecated %}[[deprecated{% if service_deprecated_reason %}(
   {% endfor %}
   {% for procedure_name,procedure in procedures.items()|list + properties.items()|list %}
 
-  {{ deprecated_attribute(procedure) }}static ::krpc::schema::ProcedureCall {{ procedure.helpers.call_template }}();
+  {{ deprecated_attribute(procedure) }}static ::krpc::CallTemplate {{ procedure.helpers.call_template }}();
   {% endfor %}
   {% for class_name,cls in classes.items() %}
 
@@ -210,7 +210,7 @@ class {% if service_deprecated %}[[deprecated{% if service_deprecated_reason %}(
     {% endfor %}
     {% for method_name,method in cls.methods.items()|list + cls.static_methods.items()|list + cls.properties.items()|list %}
 
-    {{ deprecated_attribute(method) }}static ::krpc::schema::ProcedureCall {{ method.helpers.call_template }}();
+    {{ deprecated_attribute(method) }}static ::krpc::CallTemplate {{ method.helpers.call_template }}();
     {% endfor %}
     {% if cls.static_methods %}
 
@@ -403,8 +403,8 @@ inline ::krpc::Call<{{ procedure.return_type }}> {{ service_name }}::{{ procedur
 {% endfor %}
 {% for procedure_name,procedure in procedures.items()|list + properties.items()|list %}
 
-inline ::krpc::schema::ProcedureCall {{ service_name }}::{{ procedure.helpers.call_template }}() {
-  return ::krpc::Connection::build_call("{{ service_name }}", "{{ procedure.remote_name }}");
+inline ::krpc::CallTemplate {{ service_name }}::{{ procedure.helpers.call_template }}() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("{{ service_name }}", "{{ procedure.remote_name }}"));
 }
 {% endfor %}
 {% for class_name,cls in classes.items() %}
@@ -462,8 +462,8 @@ inline ::krpc::Call<{{ method.return_type }}> {{ service_name }}::{{ class_name 
 {% endfor %}
 {% for method_name,method in cls.methods.items()|list + cls.static_methods.items()|list + cls.properties.items()|list %}
 
-inline ::krpc::schema::ProcedureCall {{ service_name }}::{{ class_name }}::{{ method.helpers.call_template }}() {
-  return ::krpc::Connection::build_call("{{ service_name }}", "{{ method.remote_name }}");
+inline ::krpc::CallTemplate {{ service_name }}::{{ class_name }}::{{ method.helpers.call_template }}() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("{{ service_name }}", "{{ method.remote_name }}"));
 }
 {% endfor %}
 {% if cls.static_methods %}

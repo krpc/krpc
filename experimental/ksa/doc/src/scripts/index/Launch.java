@@ -1,8 +1,8 @@
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.Event;
 import krpc.client.services.KRPC.Expression;
 import krpc.client.services.KSA;
-import krpc.schema.KRPC.ProcedureCall;
 
 public class Launch {
   public static void main(String[] args) {
@@ -18,7 +18,7 @@ public class Launch {
       vehicle.getControl().setEngineOn(true);
       System.out.println(vehicle.getName() + " has launched");
 
-      ProcedureCall meanAltitude =
+      Call meanAltitude =
           connection.getCall(flight, "getMeanAltitude");
       Expression.Bound e = Expression.bind(connection);
       Expression expr = e.greaterThan(

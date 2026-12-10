@@ -1,6 +1,7 @@
 // Members passed where a call is expected
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
+import { messageOf } from "../dist/calls.js";
 import type { DynamicConnection } from "../dist/connection.js";
 import { connectToServer } from "./harness.js";
 
@@ -44,8 +45,8 @@ describe("calls", () => {
     );
     assert.equal(await conn.run(procedure), "3");
     assert.deepEqual(
-      conn.getCallTemplate(TestClass.prototype.getIntProperty),
-      conn.getCallTemplate(TestClass.prototype.getIntProperty),
+      messageOf(conn.getCallTemplate(TestClass.prototype.getIntProperty)),
+      messageOf(conn.getCallTemplate(TestClass.prototype.getIntProperty)),
     );
     assert.throws(() => conn.getCallTemplate(() => 1), TypeError);
   });

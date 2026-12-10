@@ -108,13 +108,13 @@ class [[deprecated("Use TestService instead.")]] DeprecatedService : public ::kr
 
   [[deprecated("Use TestService instead.")]] ::krpc::Call<void> set_property_call(::std::string value);
 
-  [[deprecated("Use TestService instead.")]] static ::krpc::schema::ProcedureCall procedure_call_template();
+  [[deprecated("Use TestService instead.")]] static ::krpc::CallTemplate procedure_call_template();
 
-  [[deprecated("Use TestService instead.")]] static ::krpc::schema::ProcedureCall struct_procedure_call_template();
+  [[deprecated("Use TestService instead.")]] static ::krpc::CallTemplate struct_procedure_call_template();
 
-  [[deprecated("Use TestService instead.")]] static ::krpc::schema::ProcedureCall property_call_template();
+  [[deprecated("Use TestService instead.")]] static ::krpc::CallTemplate property_call_template();
 
-  [[deprecated("Use TestService instead.")]] static ::krpc::schema::ProcedureCall set_property_call_template();
+  [[deprecated("Use TestService instead.")]] static ::krpc::CallTemplate set_property_call_template();
 
   /**
    * A class deprecated with a reason of its own.
@@ -139,7 +139,7 @@ class [[deprecated("Use TestService instead.")]] DeprecatedService : public ::kr
 
     [[deprecated("Use \"TestService.TestClass\" instead.")]] static ::krpc::Call<::std::string> static_method_call(::krpc::Connection& connection);
 
-    [[deprecated("Use \"TestService.TestClass\" instead.")]] static ::krpc::schema::ProcedureCall static_method_call_template();
+    [[deprecated("Use \"TestService.TestClass\" instead.")]] static ::krpc::CallTemplate static_method_call_template();
 
     /**
      * The static methods of DeprecatedService::ReasonedClass, bound to a connection.
@@ -201,9 +201,9 @@ class [[deprecated("Use TestService instead.")]] DeprecatedService : public ::kr
 
     [[deprecated("Use TestService instead.")]] static ::krpc::Call<::std::string> static_method_call(::krpc::Connection& connection);
 
-    [[deprecated("Use TestService instead.")]] static ::krpc::schema::ProcedureCall method_call_template();
+    [[deprecated("Use TestService instead.")]] static ::krpc::CallTemplate method_call_template();
 
-    [[deprecated("Use TestService instead.")]] static ::krpc::schema::ProcedureCall static_method_call_template();
+    [[deprecated("Use TestService instead.")]] static ::krpc::CallTemplate static_method_call_template();
 
     /**
      * The static methods of DeprecatedService::ServiceClass, bound to a connection.
@@ -392,20 +392,20 @@ inline ::krpc::Call<void> DeprecatedService::set_property_call(::std::string val
   return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("DeprecatedService", "set_Property", _args));
 }
 
-inline ::krpc::schema::ProcedureCall DeprecatedService::procedure_call_template() {
-  return ::krpc::Connection::build_call("DeprecatedService", "Procedure");
+inline ::krpc::CallTemplate DeprecatedService::procedure_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("DeprecatedService", "Procedure"));
 }
 
-inline ::krpc::schema::ProcedureCall DeprecatedService::struct_procedure_call_template() {
-  return ::krpc::Connection::build_call("DeprecatedService", "StructProcedure");
+inline ::krpc::CallTemplate DeprecatedService::struct_procedure_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("DeprecatedService", "StructProcedure"));
 }
 
-inline ::krpc::schema::ProcedureCall DeprecatedService::property_call_template() {
-  return ::krpc::Connection::build_call("DeprecatedService", "get_Property");
+inline ::krpc::CallTemplate DeprecatedService::property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("DeprecatedService", "get_Property"));
 }
 
-inline ::krpc::schema::ProcedureCall DeprecatedService::set_property_call_template() {
-  return ::krpc::Connection::build_call("DeprecatedService", "set_Property");
+inline ::krpc::CallTemplate DeprecatedService::set_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("DeprecatedService", "set_Property"));
 }
 
 inline DeprecatedService::ReasonedClass::ReasonedClass() {
@@ -437,8 +437,8 @@ inline ::krpc::Call<::std::string> DeprecatedService::ReasonedClass::static_meth
   return ::krpc::Call<::std::string>(_connection, ::krpc::Connection::build_call("DeprecatedService", "ReasonedClass_static_StaticMethod"));
 }
 
-inline ::krpc::schema::ProcedureCall DeprecatedService::ReasonedClass::static_method_call_template() {
-  return ::krpc::Connection::build_call("DeprecatedService", "ReasonedClass_static_StaticMethod");
+inline ::krpc::CallTemplate DeprecatedService::ReasonedClass::static_method_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("DeprecatedService", "ReasonedClass_static_StaticMethod"));
 }
 
 inline DeprecatedService::ReasonedClass::Bound::Bound(const ::krpc::Connection& connection):
@@ -498,12 +498,12 @@ inline ::krpc::Call<::std::string> DeprecatedService::ServiceClass::static_metho
   return ::krpc::Call<::std::string>(_connection, ::krpc::Connection::build_call("DeprecatedService", "ServiceClass_static_StaticMethod"));
 }
 
-inline ::krpc::schema::ProcedureCall DeprecatedService::ServiceClass::method_call_template() {
-  return ::krpc::Connection::build_call("DeprecatedService", "ServiceClass_Method");
+inline ::krpc::CallTemplate DeprecatedService::ServiceClass::method_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("DeprecatedService", "ServiceClass_Method"));
 }
 
-inline ::krpc::schema::ProcedureCall DeprecatedService::ServiceClass::static_method_call_template() {
-  return ::krpc::Connection::build_call("DeprecatedService", "ServiceClass_static_StaticMethod");
+inline ::krpc::CallTemplate DeprecatedService::ServiceClass::static_method_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("DeprecatedService", "ServiceClass_static_StaticMethod"));
 }
 
 inline DeprecatedService::ServiceClass::Bound::Bound(const ::krpc::Connection& connection):

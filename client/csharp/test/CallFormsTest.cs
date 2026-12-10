@@ -8,7 +8,7 @@ namespace KRPC.Client.Test
     [TestFixture]
     public class CallFormsTest : ServerTestCase
     {
-        void Run (Schema.KRPC.ProcedureCall call)
+        void Run (Procedure call)
         {
             Connection.Run (KRPCExpression.Call (Connection, call));
         }
@@ -19,11 +19,11 @@ namespace KRPC.Client.Test
             var service = Connection.TestService ();
             var obj = service.CreateTestObject ("jeb");
             Assert.AreEqual (
-                Connection.GetCall (() => obj.IntProperty),
-                Connection.GetCall (obj, nameof (TestClass.IntProperty)));
+                Connection.GetCall (() => obj.IntProperty).Message,
+                Connection.GetCall (obj, nameof (TestClass.IntProperty)).Message);
             Assert.AreEqual (
-                Connection.GetCall (() => service.StringProperty),
-                Connection.GetCall (service, nameof (Service.StringProperty)));
+                Connection.GetCall (() => service.StringProperty).Message,
+                Connection.GetCall (service, nameof (Service.StringProperty)).Message);
         }
 
         [Test]
@@ -51,8 +51,9 @@ namespace KRPC.Client.Test
         {
             var obj = Connection.TestService ().CreateTestObject ("jeb");
             var call = Connection.GetSetCall (() => obj.IntProperty, 7);
-            Assert.AreEqual (call, Connection.GetSetCall (obj, nameof (TestClass.IntProperty), 7));
-            Assert.AreEqual ("TestClass_set_IntProperty", call.Procedure);
+            Assert.AreEqual (
+                call.Message, Connection.GetSetCall (obj, nameof (TestClass.IntProperty), 7).Message);
+            Assert.AreEqual ("TestClass_set_IntProperty", call.Message.Procedure);
             Run (call);
             Assert.AreEqual (7, obj.IntProperty);
         }
@@ -62,7 +63,8 @@ namespace KRPC.Client.Test
         {
             var service = Connection.TestService ();
             var call = Connection.GetSetCall (() => service.StringProperty, "foo");
-            Assert.AreEqual (call, Connection.GetSetCall (service, nameof (Service.StringProperty), "foo"));
+            Assert.AreEqual (
+                call.Message, Connection.GetSetCall (service, nameof (Service.StringProperty), "foo").Message);
             Run (call);
             Assert.AreEqual ("foo", service.StringProperty);
         }

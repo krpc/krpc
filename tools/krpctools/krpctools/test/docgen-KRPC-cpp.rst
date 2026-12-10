@@ -327,7 +327,7 @@
 
          A repeated key takes the last of its values.
 
-   .. function:: static Expression call(krpc::Connection& connection, krpc::schema::ProcedureCall call)
+   .. function:: static Expression call(krpc::Connection& connection, krpc::Procedure call)
 
       An RPC call.
 
@@ -344,7 +344,7 @@
          evaluated for its effects, as a statement in a :func:`Expression::block`. A collection the
          procedure returns is copied, as a client would receive it.
 
-   .. function:: static Expression call_with_arguments(krpc::Connection& connection, krpc::schema::ProcedureCall call, std::map<int32_t, Expression> args)
+   .. function:: static Expression call_with_arguments(krpc::Connection& connection, krpc::Procedure call, std::map<int32_t, Expression> args)
 
       An RPC call, with its arguments computed by expressions.
 

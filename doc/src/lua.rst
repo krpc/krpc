@@ -242,7 +242,7 @@ altitude and speed together:
 
 .. literalinclude:: /scripts/lua/RunFunction.lua
 
-:meth:`~krpc.Connection.get_call` returns the call a procedure makes, as a message for
+:meth:`~krpc.Connection.get_call` returns the call a procedure makes, as a :class:`~krpc.Call` for
 :meth:`~KRPC.Expression.call` to embed in the function. A property is read through its getter,
 such as ``flight.get_speed``, with the object as the first argument.
 :meth:`~krpc.Connection.get_call_template` names a procedure through its class, with no object or
@@ -385,19 +385,19 @@ Client API Reference
 
       Closes the connection. Closing a connection that is already closed does nothing.
 
-   .. method:: get_call(procedure: function, ...): table
+   .. method:: get_call(procedure: function, ...): krpc.Call
 
       The call a procedure of a service or a class makes with the given arguments, as a
-      ``KRPC.ProcedureCall`` message for :meth:`~KRPC.Expression.call`. A property is read
+      :class:`Call` for :meth:`~KRPC.Expression.call`. A property is read
       through its getter, ``get_<name>``, and set through its setter, ``set_<name>``, each with
       the object or the service as the first argument.
 
       Raises an error if a service's property is not given the service.
 
-   .. method:: get_call_template(procedure: function): table
+   .. method:: get_call_template(procedure: function): krpc.CallTemplate
 
-      The call template of a procedure of a service or a class, a ``KRPC.ProcedureCall`` message
-      that names the procedure and carries no arguments, for
+      The call template of a procedure of a service or a class, a :class:`CallTemplate` that
+      names the procedure and carries no arguments, for
       :meth:`~KRPC.Expression.call_with_arguments` to supply each one. The procedure is reached
       through its class or service, such as ``conn.space_center.Engine.get_has_fuel``. The
       procedure itself, passed where a call is expected, is converted to its call template.
@@ -422,6 +422,21 @@ Client API Reference
 
       The :mod:`KRPC` service, providing the server's basic functionality. Each of the server's
       other services is a field too, such as ``space_center``.
+
+.. class:: Procedure
+
+   A call of a remote procedure, as a :class:`Call` or a :class:`CallTemplate`, which
+   :meth:`~KRPC.Expression.call` and :meth:`~KRPC.Expression.call_with_arguments` take.
+
+.. class:: Call
+
+   A call of a remote procedure with its arguments, returned by :meth:`Connection.get_call`.
+   Derives from :class:`Procedure`.
+
+.. class:: CallTemplate
+
+   A call of a remote procedure with no arguments, returned by
+   :meth:`Connection.get_call_template`. Derives from :class:`Procedure`.
 
 .. data:: Types.none
 

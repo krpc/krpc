@@ -155,7 +155,7 @@ class Decoder:
         if isinstance(typ, ValueType):
             return cls._decode_value(data, typ)
         if isinstance(typ, MessageType):
-            return cls.decode_message(data, typ.python_type)
+            return cls.decode_message(data, typ.message_type)
         if isinstance(typ, EnumerationType):
             value = cls._decode_value(data, cls._types.sint32_type)
             return _enum_value(typ.python_type, cast(int, value))

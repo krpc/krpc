@@ -7,6 +7,7 @@ local stringx = require 'pl.stringx'
 local utils = require 'pl.utils'
 local compat = require 'krpc.compat'
 local protobuf = require 'krpc.protobuf'
+local calls = require 'krpc.call'
 
 local Types = class()
 
@@ -180,6 +181,8 @@ function Types:as_type(protobuf_type)
     typ = Types.DictionaryType(protobuf_type, self)
   elseif protobuf_type.code == Types.STREAM or protobuf_type.code == Types.EVENT then
     typ = Types.StreamType(protobuf_type)
+  elseif protobuf_type.code == Types.PROCEDURE_CALL then
+    typ = Types.CallType(protobuf_type)
   elseif MESSAGE_TYPES:get(protobuf_type.code) then
     typ = Types.MessageType(protobuf_type)
   else
@@ -707,6 +710,15 @@ function Types.MessageType:_init(protobuf_type)
   -- A message is a table, of the named type in the krpc.schema package
   self.message_type = MESSAGE_TYPES:get(protobuf_type.code)
   self:super(protobuf_type, 'table', CODE_TO_STRING:get(protobuf_type.code))
+end
+
+--- A call, carried as a ProcedureCall message. The client passes it as a krpc.Procedure that
+--- holds the message.
+Types.CallType = class(Types.MessageType)
+
+function Types.CallType:_init(protobuf_type)
+  self:super(protobuf_type)
+  self.lua_type = calls.Procedure
 end
 
 --- Whether a type object can be built for the given protocol buffer type. It cannot when the

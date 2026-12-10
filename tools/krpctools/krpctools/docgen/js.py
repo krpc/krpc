@@ -1,5 +1,6 @@
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
+    CallType,
     ClassType,
     DictionaryType,
     EnumerationType,
@@ -98,8 +99,10 @@ class JsDomain(Domain[JsLanguage]):
             return ":class:`~@krpc-org/krpc.Event`"
         if isinstance(typ, StreamType):
             return "``never``"
+        if isinstance(typ, CallType):
+            return ":class:`~@krpc-org/krpc.Procedure`"
         if isinstance(typ, MessageType):
-            return "``schema.%s``" % typ.python_type.__name__
+            return "``schema.%s``" % typ.message_type.__name__
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return ":class:`%s`" % self.type(typ)
         if isinstance(typ, ListType):

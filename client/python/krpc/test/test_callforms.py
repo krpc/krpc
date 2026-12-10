@@ -2,6 +2,7 @@ import unittest
 import warnings
 from unittest import mock
 
+from krpc.call import Call
 from krpc.test.servertestcase import ServerTestCase
 
 # A module global, as a lambda in a test can read one
@@ -13,23 +14,26 @@ class TestCallForms(ServerTestCase, unittest.TestCase):
         self.service = self.conn.test_service
         self.obj = self.service.create_test_object("jeb")
 
+    def assertSameCall(self, first: Call, second: Call) -> None:
+        self.assertEqual(first._message, second._message)
+
     def test_lambda_of_a_service_property(self) -> None:
         service = self.service
-        self.assertEqual(
+        self.assertSameCall(
             self.conn.get_call(getattr, service, "string_property"),
             self.conn.get_call(lambda: service.string_property),
         )
 
     def test_lambda_of_an_object_property(self) -> None:
         obj = self.obj
-        self.assertEqual(
+        self.assertSameCall(
             self.conn.get_call(getattr, obj, "int_property"),
             self.conn.get_call(lambda: obj.int_property),
         )
 
     def test_lambda_of_a_service_of_a_captured_connection(self) -> None:
         conn = self.conn
-        self.assertEqual(
+        self.assertSameCall(
             self.conn.get_call(getattr, conn.test_service, "string_property"),
             self.conn.get_call(lambda: conn.test_service.string_property),
         )
@@ -38,18 +42,18 @@ class TestCallForms(ServerTestCase, unittest.TestCase):
         service = self.service
         obj = self.obj
         y = 1
-        self.assertEqual(
+        self.assertSameCall(
             self.conn.get_call(service.add_multiple_values, VALUE, 1, -2),
             self.conn.get_call(lambda: service.add_multiple_values(VALUE, y, -2)),
         )
-        self.assertEqual(
+        self.assertSameCall(
             self.conn.get_call(obj.float_to_string, 3.5),
             self.conn.get_call(lambda: obj.float_to_string(x=3.5)),
         )
 
     def test_lambda_of_a_method_given_a_value_the_client_holds(self) -> None:
         service = self.service
-        self.assertEqual(
+        self.assertSameCall(
             self.conn.get_call(service.enum_echo, service.TestEnum.value_b),
             self.conn.get_call(lambda: service.enum_echo(service.TestEnum.value_b)),
         )
@@ -60,7 +64,7 @@ class TestCallForms(ServerTestCase, unittest.TestCase):
         def set_int(value: int) -> None:
             obj.int_property = value
 
-        self.assertEqual(
+        self.assertSameCall(
             self.conn.get_call(setattr, obj, "int_property", 7),
             self.conn.get_call(set_int, 7),
         )
@@ -72,7 +76,7 @@ class TestCallForms(ServerTestCase, unittest.TestCase):
             """Sets the property to a constant"""
             obj.int_property = 7
 
-        self.assertEqual(
+        self.assertSameCall(
             self.conn.get_call(setattr, obj, "int_property", 7),
             self.conn.get_call(set_int),
         )
@@ -136,6 +140,11 @@ class TestCallForms(ServerTestCase, unittest.TestCase):
         obj = self.obj
         with self.assertRaisesRegex(ValueError, "one assignment"):
             self.conn.add_stream(lambda: obj.int_property + 1, 1)
+
+    def test_a_call_is_not_its_message(self) -> None:
+        call = self.conn.get_call(getattr, self.service, "string_property")
+        with self.assertRaisesRegex(TypeError, "Procedure"):
+            self.conn.krpc.Expression.call(call._message)
 
     def test_a_lambda_of_a_deprecated_property_warns(self) -> None:
         service = self.service

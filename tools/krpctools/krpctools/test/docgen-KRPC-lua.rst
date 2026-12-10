@@ -290,7 +290,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
          A repeated key takes the last of its values.
 
-   .. staticmethod:: call(call: krpc.schema.ProcedureCall): KRPC.Expression
+   .. staticmethod:: call(call: krpc.Procedure): KRPC.Expression
 
       An RPC call.
 
@@ -303,7 +303,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          evaluated for its effects, as a statement in a :meth:`KRPC.Expression.block`. A collection the
          procedure returns is copied, as a client would receive it.
 
-   .. staticmethod:: call_with_arguments(call: krpc.schema.ProcedureCall, args: Map): KRPC.Expression
+   .. staticmethod:: call_with_arguments(call: krpc.Procedure, args: Map): KRPC.Expression
 
       An RPC call, with its arguments computed by expressions.
 

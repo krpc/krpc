@@ -39,8 +39,8 @@ public class ConnectionTest {
   public void testGetCallWithNonInternedMethodName() {
     String name = new StringBuilder("floatToString").toString();
     assertEquals(
-        connection.getCall(TestService.class, "floatToString", 3.14159f),
-        connection.getCall(TestService.class, name, 3.14159f));
+        connection.getCall(TestService.class, "floatToString", 3.14159f).message,
+        connection.getCall(TestService.class, name, 3.14159f).message);
   }
 
   // Arguments of the wrong type do not match, so a method of the same name taking the same

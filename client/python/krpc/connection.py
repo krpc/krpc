@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any, TypeGuard, TypeVar, cast
 import krpc.schema.KRPC_pb2 as KRPC
 import krpc.stream
 from krpc import limits
+from krpc.call import Call, CallTemplate
 from krpc.callforms import call_form
 from krpc.declarations import (
     DeclaredClass,
@@ -507,8 +508,8 @@ class Connection:
         func: Callable,
         *args: object,
         **kwargs: object,
-    ) -> KRPC.ProcedureCall:
-        """Convert a remote procedure call to a KRPC.ProcedureCall message. Takes a
+    ) -> Call:
+        """Convert a remote procedure call to a Call. Takes a
         lambda of one remote call, such as lambda: flight.mean_altitude, or a def
         whose body is one assignment to a property, then the value. Also takes a
         remote procedure and its arguments, or getattr or setattr then the
@@ -544,11 +545,11 @@ class Connection:
         deprecation = getattr(used, "_deprecation", None)
         if deprecation:
             warn_deprecated(deprecation)
-        return cast(KRPC.ProcedureCall, builder(*args, **kwargs))
+        return Call(cast(KRPC.ProcedureCall, builder(*args, **kwargs)))
 
     @staticmethod
-    def get_call_template(func: Callable, *args: object) -> KRPC.ProcedureCall:
-        """The call template of a member, a KRPC.ProcedureCall that names the procedure and
+    def get_call_template(func: Callable, *args: object) -> CallTemplate:
+        """The call template of a member, a CallTemplate that names the procedure and
         carries no arguments, for Expression.call_with_arguments. Takes the forms of get_call,
         with the class in place of an instance, and no arguments: getattr or setattr, then the
         class or service and the property's name, or else the method."""
