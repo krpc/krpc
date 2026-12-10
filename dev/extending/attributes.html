@@ -1113,8 +1113,10 @@ parameter set to the name of the service it is part of.</p></li>
 <li><p>A field must not restrict the game scenes it is available in, so the <code class="docutils literal notranslate"><span class="pre">GameScene</span></code> parameter
 of its <a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a> attribute must not be set.</p></li>
 <li><p>A field may be nullable. See <a class="reference internal" href="types.html#service-api-null-values"><span class="std std-ref">Null Values</span></a>.</p></li>
-<li><p>The structure must not contain itself, whether directly or through the fields of another
-structure that it contains.</p></li>
+<li><p>The structure may contain itself only through a list. On each path from the structure back
+to itself, a list holds a structure as its element type, or through lists only, as in
+<code class="docutils literal notranslate"><span class="pre">IList&lt;Node&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">IList&lt;IList&lt;Node&gt;&gt;</span></code>. A tuple or a dictionary may hold that list. A
+list can be empty, so a value is finite. A path with no such list is an error.</p></li>
 </ul>
 <p>Fields may only be <strong>appended</strong> to a structure. A structure’s value is sent as the values of its
 fields in order, so reordering them, removing one, or changing the type of one breaks clients
