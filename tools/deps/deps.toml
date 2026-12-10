@@ -151,12 +151,42 @@ source = "node"
 below = "23"
 at = ['MODULE.bazel: node.toolchain(node_version = "{version}")']
 
+# The oldest CMake the C++ and C-nano release packages build with
+[[dep]]
+name = "cmake-floor"
+version = "3.15"
+hold = "the oldest supported CMake"
+at = [
+  "client/cpp/CMakeLists.txt.tmpl: cmake_minimum_required(VERSION {version})",
+  "client/cpp/test-consumer/CMakeLists.txt: cmake_minimum_required(VERSION {version})",
+  "client/cnano/CMakeLists.txt.tmpl: cmake_minimum_required(VERSION {version})",
+  "client/cnano/test-consumer/CMakeLists.txt: cmake_minimum_required(VERSION {version})",
+  { file = "doc/src/cpp.rst", text = "CMake {version} or later is required", strict = false },
+  "doc/src/cnano.rst: requires CMake {version} or later",
+]
+
+# The .NET Standard the C# client targets
+[[dep]]
+name = "csharp-client-framework"
+version = "2.0"
+hold = "the .NET Standard the C# client targets"
+at = [
+  'client/csharp/BUILD.bazel: framework = "netstandard{version}"',
+  'client/csharp/BUILD.bazel: target_frameworks = ["netstandard{version}"]',
+  "client/csharp/src/KRPC.Client.csproj: <TargetFramework>netstandard{version}</TargetFramework>",
+  "doc/src/csharp.rst: It targets .NET Standard {version}",
+]
+
 # The oldest Node.js the JavaScript client supports
 [[dep]]
 name = "node-floor"
 version = "22"
 hold = "the oldest supported Node.js"
-at = ['client/js/package.json: "node": ">={version}"']
+at = [
+  'client/js/package.json: "node": ">={version}"',
+  "doc/src/js.rst: in Node.js {version} or later",
+  "doc/src/client-design/js.rst: which Node.js {version} and browsers",
+]
 
 # The minor version, here and in the hermetic toolchain. A new major is a new buildenv
 # image, as its apt packages carry the major.
@@ -214,6 +244,7 @@ at = [
   'tools/krpctools/pyproject.toml: requires-python = ">={version}"',
   'ruff.toml: target-version = "py{version:}"',
   'pyrightconfig.json: "pythonVersion": "{version}"',
+  "doc/src/getting-started.rst: needs Python {version} or later",
 ]
 
 [[dep]]
@@ -225,6 +256,8 @@ at = [
   ".bazelrc: build --tool_java_language_version={version}",
   'tools/build/java/BUILD.bazel: source_version = "{version}"',
   'tools/build/java/BUILD.bazel: target_version = "{version}"',
+  "doc/src/java.rst: requires Java {version} or later",
+  "doc/src/client-design/java.rst: compiles for and requires Java {version}",
 ]
 
 # The JDK: the one Bazel downloads for a local build, and the installed one CI uses
