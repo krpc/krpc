@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Specialized;
 using KRPC.Mods;
 
 namespace KRPC.Service.Scanner
@@ -47,22 +46,6 @@ namespace KRPC.Service.Scanner
             BaseType = TypeUtils.GetClassBase (classType);
             GameScene = gameScene;
             RequiredMods = requiredMods;
-        }
-
-        internal override void SerializeAfterId (OrderedDictionary result)
-        {
-            if (Base.Length > 0)
-                result ["base"] = Base;
-        }
-
-        /// <summary>
-        /// The values of the signature in a service definition.
-        /// </summary>
-        internal OrderedDictionary Serialize ()
-        {
-            var result = SerializeStart ();
-            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
-            return result;
         }
     }
 }

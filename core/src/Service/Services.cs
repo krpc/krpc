@@ -175,6 +175,38 @@ namespace KRPC.Service
             return signature;
         }
 
+        /// <summary>
+        /// The ids of the service of a class, enumeration or structure type, named by its
+        /// service and name, and of the type in it. Both are 0 for any other type, and for a
+        /// type of a service that did not load.
+        /// </summary>
+        internal void GetTypeIds (TypeKind kind, string serviceName, string name, out uint serviceId, out uint id)
+        {
+            serviceId = 0;
+            id = 0;
+            ServiceSignature service;
+            if (!Signatures.TryGetValue (serviceName, out service))
+                return;
+            TypeSignature signature;
+            switch (kind) {
+            case TypeKind.Class:
+                signature = DictionaryExtensions.GetValueOrDefault (service.Classes, name, null);
+                break;
+            case TypeKind.Enum:
+                signature = DictionaryExtensions.GetValueOrDefault (service.Enumerations, name, null);
+                break;
+            case TypeKind.Struct:
+                signature = DictionaryExtensions.GetValueOrDefault (service.Structs, name, null);
+                break;
+            default:
+                return;
+            }
+            if (signature == null)
+                return;
+            serviceId = service.Id;
+            id = signature.Id;
+        }
+
         IList<Type> GetExceptionTypes (ExceptionSignature exception)
         {
             var type = exception.UnderlyingType;

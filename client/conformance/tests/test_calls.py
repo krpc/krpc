@@ -689,7 +689,7 @@ def test_exposed_members(connected, control, roster):
     style = connected.conventions.naming
     exposed = connected.members(service, name)
     assert exposed is not None
-    services = control.krpc.get_services()
+    services = control._get_services()
     if not service:
         expected = {
             style.service(x.name)

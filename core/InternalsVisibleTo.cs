@@ -12,3 +12,5 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("TestService")]
 // The Benchmark service runs a call through Services, the server's own dispatch path
 [assembly: InternalsVisibleTo("KRPC.Benchmark")]
+// servicedefs writes the definitions with the HTTP server's codec
+[assembly: InternalsVisibleTo("ServiceDefinitions")]

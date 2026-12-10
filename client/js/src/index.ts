@@ -11,7 +11,6 @@ export {
   StreamError,
 } from "./errors.js";
 export { type DerivedObject, getObjectId, RemoteObject, RemoteService } from "./objects.js";
-export type * as schema from "./schema/krpc_pb.js";
 export type {
   ArgumentOf,
   ArgumentsOf,

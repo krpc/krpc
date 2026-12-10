@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Specialized;
 
 namespace KRPC.Service.Scanner
 {
@@ -59,26 +58,6 @@ namespace KRPC.Service.Scanner
             Id = AttributeUtils.GetTypeId (type);
             UnderlyingType = type;
             Documentation = DocumentationUtils.ResolveCrefs (type.GetDocumentation ());
-        }
-
-        /// <summary>
-        /// The id and documentation of the type in a service definition, which the values of
-        /// every kind of type start with.
-        /// </summary>
-        internal OrderedDictionary SerializeStart ()
-        {
-            var result = new OrderedDictionary ();
-            result ["id"] = Id;
-            SerializeAfterId (result);
-            result ["documentation"] = Documentation;
-            return result;
-        }
-
-        /// <summary>
-        /// Add the values a kind of type has between its id and its documentation.
-        /// </summary>
-        internal virtual void SerializeAfterId (OrderedDictionary result)
-        {
         }
     }
 }

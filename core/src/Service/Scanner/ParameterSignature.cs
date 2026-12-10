@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Specialized;
 using System.Globalization;
 
 namespace KRPC.Service.Scanner
@@ -65,23 +64,6 @@ namespace KRPC.Service.Scanner
                     Convert.ToInt64 (item, CultureInfo.InvariantCulture).ToString (CultureInfo.InvariantCulture) +
                     ", which is not a value of the enumeration " + itemSpec.Type.Name);
             });
-        }
-
-        /// <summary>
-        /// The values of the signature in a service definition.
-        /// </summary>
-        internal OrderedDictionary Serialize ()
-        {
-            var result = new OrderedDictionary ();
-            result ["name"] = Name;
-            result ["type"] = TypeUtils.SerializeType (Spec);
-            if (HasDefaultValue) {
-                if (DefaultValue == null)
-                    result ["default_value"] = null;
-                else
-                    result ["default_value"] = Server.ProtocolBuffers.Encoder.Encode (DefaultValue, Spec).ToByteArray ();
-            }
-            return result;
         }
     }
 }

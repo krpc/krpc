@@ -1202,7 +1202,7 @@ namespace KRPC.Service.KRPC
         /// interface type, which declares nothing itself and inherits the property
         /// from ICollection, so the interfaces have to be searched as well.
         /// </summary>
-        static PropertyInfo GetCountProperty (System.Type type)
+        static System.Reflection.PropertyInfo GetCountProperty (System.Type type)
         {
             return type.GetProperty ("Count") ??
                 type.GetInterfaces ()

@@ -403,9 +403,10 @@ each client's API reference, such as the :doc:`Python one </python/api/krpc/krpc
 GetServices
 ^^^^^^^^^^^
 
-The ``GetServices`` procedure describes every service the server provides. A client can use it to
-introspect the services, as the Python and Lua clients do to build their API when they connect. It
-returns a ``Services`` message, described under
+The internal ``GetServices`` procedure describes every service the server provides. The Python, Lua
+and JavaScript clients call it to build their API when they connect. The C++ and Java clients call
+it to find the procedures that return a stream or an event. It returns a ``Services``
+message, described under
 :ref:`communication-protocol-service-description-message`.
 
 .. _communication-protocol-add-stream:

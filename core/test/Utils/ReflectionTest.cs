@@ -35,7 +35,7 @@ namespace KRPC.Test.Utils
         {
             Assert.AreEqual (10, Reflection.GetTypesWith<KRPCServiceAttribute> ().Count ());
             Assert.AreEqual (21, Reflection.GetTypesWith<KRPCClassAttribute> ().Count ());
-            Assert.AreEqual (13, Reflection.GetTypesWith<KRPCStructAttribute> ().Count ());
+            Assert.AreEqual (26, Reflection.GetTypesWith<KRPCStructAttribute> ().Count ());
             Assert.AreEqual (0, Reflection.GetTypesWith<KRPCPropertyAttribute> ().Count ());
         }
 

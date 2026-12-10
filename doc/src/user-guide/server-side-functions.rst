@@ -1110,7 +1110,7 @@ service defines. Each type of constant has its own factory method, such as
 
 A class, an enumeration, a structure or an exception is named by its service and its name, such
 as ``"SpaceCenter", "Engine"``. Each procedure that takes the names has a variant that takes the
-ids :meth:`KRPC.get_services` reports, such as :meth:`Type.class_type_by_id`. The C examples
+ids :attr:`KRPC.services` reports, such as :meth:`Type.class_type_by_id`. The C examples
 use them.
 
 Each operator has a factory method, such as :meth:`Expression.add`.

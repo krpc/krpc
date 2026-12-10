@@ -8,6 +8,8 @@ using System.Runtime.Loader;
 using System.Security;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Nodes;
+using KRPC.Server.HTTP;
 using KRPC.Tools;
 using KRPC.Utils;
 
@@ -97,18 +99,17 @@ namespace ServiceDefinitions
                     return 1;
                 }
             }
-            var services = KRPC.Service.Scanner.Scanner.GetServices ();
-            if (!services.ContainsKey (service)) {
+            if (!KRPC.Service.Services.Instance.Signatures.ContainsKey (service)) {
                 Console.Error.WriteLine ("Service " + service + " not found");
                 return 1;
             }
-            var definitions = new Dictionary<string, object> { { service, services [service].Serialize () } };
             var jsonOptions = new JsonSerializerOptions {
                 // The documentation holds XML, and is read as JSON rather than embedded in HTML
                 Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
                 WriteIndented = true
             };
-            string output = JsonSerializer.Serialize (definitions, jsonOptions);
+            // The HTTP codec writes the JSON on one line
+            string output = JsonNode.Parse (Definitions.ServicesJson (service)).ToJsonString (jsonOptions);
             if (outputPath != null)
                 File.WriteAllText (outputPath, output);
             else

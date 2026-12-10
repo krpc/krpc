@@ -66,15 +66,6 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
 
-.. staticmethod:: get_services(): krpc.schema.Services
-
-   The services the server provides, with their procedures, classes, enumerations,
-   structures and exceptions.
-
-
-
-
-
 .. staticmethod:: get_status(): KRPC.ServerStatus
 
    Returns the status of the server, with its version, settings and performance statistics.
@@ -148,6 +139,16 @@ Main kRPC service, used by clients to interact with basic server functionality.
    Let the game move on from the tick that :meth:`KRPC.hold_tick` held it on. Does
    nothing when no tick is held, which is the case once a hold has timed out.
 
+
+
+
+
+.. attribute:: services: List
+
+   The services the server provides, with their procedures, properties, classes,
+   enumerations, structures and exceptions, sorted by name.
+
+   :Attribute: Read-only, cannot be set
 
 
 
@@ -1769,6 +1770,11 @@ Main kRPC service, used by clients to interact with basic server functionality.
       An enumeration defined by a service.
 
 
+   .. data:: event
+
+      An event.
+
+
    .. data:: float
 
       A single precision floating point number.
@@ -1777,6 +1783,11 @@ Main kRPC service, used by clients to interact with basic server functionality.
    .. data:: list
 
       A list, with the type of its values in :attr:`KRPC.Type.types`.
+
+
+   .. data:: procedure_call
+
+      A call of a procedure.
 
 
    .. data:: sint32
@@ -1789,9 +1800,19 @@ Main kRPC service, used by clients to interact with basic server functionality.
       A signed 64-bit integer.
 
 
+   .. data:: services
+
+      The definitions of the services, for client libraries.
+
+
    .. data:: set
 
       A set, with the type of its values in :attr:`KRPC.Type.types`.
+
+
+   .. data:: stream
+
+      A stream.
 
 
    .. data:: string
@@ -1820,6 +1841,102 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
 
+.. class:: AccessorInfo
+
+   The getter or setter of a property.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: procedure: string
+
+      The name of the procedure, which a call gives, such as ``Vessel_get_Name``.
+
+
+   .. attribute:: id: number
+
+      The id of the procedure in its service.
+
+
+   .. attribute:: game_scenes: List
+
+      The game scenes the accessor is available in, or an empty list for every scene.
+
+
+   .. attribute:: deprecated: boolean
+
+      Whether the accessor is deprecated.
+
+
+   .. attribute:: deprecated_reason: string
+
+      The reason the accessor is deprecated, or an empty string.
+
+
+   .. attribute:: multi_tick: boolean
+
+      Whether a call of the accessor can run over several game ticks.
+
+
+   .. attribute:: required_mods: List
+
+      The mods the accessor requires.
+
+
+
+.. class:: ClassInfo
+
+   A class of a service.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: name: string
+
+      The name of the class.
+
+
+   .. attribute:: id: number
+
+      The id of the class in its service.
+
+
+   .. attribute:: base: KRPC.TypeInfo | Types.none
+
+      The base class, or ``nil`` for a class with no base.
+
+
+   .. attribute:: methods: List
+
+      The methods, inherited ones included.
+
+
+   .. attribute:: static_methods: List
+
+      The static methods.
+
+
+   .. attribute:: properties: List
+
+      The properties, inherited ones included.
+
+
+   .. attribute:: documentation: string
+
+      The documentation, as XML.
+
+
+   .. attribute:: deprecated: boolean
+
+      Whether the class is deprecated.
+
+
+   .. attribute:: deprecated_reason: string
+
+      The reason the class is deprecated, or an empty string.
+
+
+
 .. class:: ClientInfo
 
    A client connected to the server.
@@ -1840,6 +1957,267 @@ Main kRPC service, used by clients to interact with basic server functionality.
    .. attribute:: address: string
 
       The address of the client.
+
+
+
+.. class:: EnumerationInfo
+
+   An enumeration of a service.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: name: string
+
+      The name of the enumeration.
+
+
+   .. attribute:: id: number
+
+      The id of the enumeration in its service.
+
+
+   .. attribute:: values: List
+
+      The values, in the order they are declared.
+
+
+   .. attribute:: flags: boolean
+
+      Whether the values are flags, which combine.
+
+
+   .. attribute:: documentation: string
+
+      The documentation, as XML.
+
+
+   .. attribute:: deprecated: boolean
+
+      Whether the enumeration is deprecated.
+
+
+   .. attribute:: deprecated_reason: string
+
+      The reason the enumeration is deprecated, or an empty string.
+
+
+
+.. class:: EnumerationValueInfo
+
+   A value of an enumeration.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: name: string
+
+      The name of the value.
+
+
+   .. attribute:: value: number
+
+      The number of the value.
+
+
+   .. attribute:: documentation: string
+
+      The documentation, as XML.
+
+
+   .. attribute:: deprecated: boolean
+
+      Whether the value is deprecated.
+
+
+   .. attribute:: deprecated_reason: string
+
+      The reason the value is deprecated, or an empty string.
+
+
+
+.. class:: ExceptionInfo
+
+   An exception of a service.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: name: string
+
+      The name of the exception.
+
+
+   .. attribute:: id: number
+
+      The id of the exception in its service.
+
+
+   .. attribute:: mapped_type: string
+
+      The name of the .NET exception the server sends as this one, or an empty string.
+
+
+   .. attribute:: documentation: string
+
+      The documentation, as XML.
+
+
+   .. attribute:: deprecated: boolean
+
+      Whether the exception is deprecated.
+
+
+   .. attribute:: deprecated_reason: string
+
+      The reason the exception is deprecated, or an empty string.
+
+
+
+.. class:: ModRequirementInfo
+
+   A requirement of a procedure, for one of the named mods to be installed.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: mods: List
+
+      The names of the mods, one of which must be installed.
+
+
+
+.. class:: ParameterInfo
+
+   A parameter of a procedure.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: name: string
+
+      The name of the parameter.
+
+
+   .. attribute:: type: KRPC.TypeInfo
+
+      The type of the parameter.
+
+
+   .. attribute:: has_default_value: boolean
+
+      Whether the parameter has a default value.
+
+
+   .. attribute:: default_value: string
+
+      The default value, encoded as an argument of the parameter's type.
+
+
+   .. attribute:: default_value_is_null: boolean
+
+      Whether the default value is null.
+
+
+
+.. class:: ProcedureInfo
+
+   A procedure of a service, or a method or static method of a class.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: name: string
+
+      The name of the member.
+
+
+   .. attribute:: procedure: string
+
+      The name of the procedure, which a call gives, such as ``Vessel_GetPosition``.
+
+
+   .. attribute:: id: number
+
+      The id of the procedure in its service.
+
+
+   .. attribute:: parameters: List
+
+      The parameters, without the instance of a method.
+
+
+   .. attribute:: return_type: KRPC.TypeInfo | Types.none
+
+      The type of the return value, or ``nil`` for none.
+
+
+   .. attribute:: game_scenes: List
+
+      The game scenes the procedure is available in, or an empty list for every scene.
+
+
+   .. attribute:: documentation: string
+
+      The documentation, as XML.
+
+
+   .. attribute:: deprecated: boolean
+
+      Whether the procedure is deprecated.
+
+
+   .. attribute:: deprecated_reason: string
+
+      The reason the procedure is deprecated, or an empty string.
+
+
+   .. attribute:: internal: boolean
+
+      Whether the procedure is for client libraries only.
+
+
+   .. attribute:: multi_tick: boolean
+
+      Whether a call of the procedure can run over several game ticks.
+
+
+   .. attribute:: required_mods: List
+
+      The mods the procedure requires.
+
+
+
+.. class:: PropertyInfo
+
+   A property of a service or a class.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: name: string
+
+      The name of the property.
+
+
+   .. attribute:: type: KRPC.TypeInfo
+
+      The type of the property.
+
+
+   .. attribute:: documentation: string
+
+      The documentation, as XML.
+
+
+   .. attribute:: getter: KRPC.AccessorInfo | Types.none
+
+      The getter, or ``nil`` for a property that cannot be read.
+
+
+   .. attribute:: setter: KRPC.AccessorInfo | Types.none
+
+      The setter, or ``nil`` for a property that cannot be set.
 
 
 
@@ -2003,6 +2381,184 @@ Main kRPC service, used by clients to interact with basic server functionality.
    .. attribute:: statistics: KRPC.ServerStatistics
 
       The performance statistics of the server.
+
+
+
+.. class:: ServiceInfo
+
+   A service, with its procedures, properties, classes, enumerations, structures and
+   exceptions.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: name: string
+
+      The name of the service.
+
+
+   .. attribute:: id: number
+
+      The id of the service.
+
+
+   .. attribute:: procedures: List
+
+      The procedures of the service, internal ones included.
+
+
+   .. attribute:: properties: List
+
+      The properties of the service.
+
+
+   .. attribute:: classes: List
+
+      The classes.
+
+
+   .. attribute:: enumerations: List
+
+      The enumerations.
+
+
+   .. attribute:: structs: List
+
+      The structures.
+
+
+   .. attribute:: exceptions: List
+
+      The exceptions.
+
+
+   .. attribute:: documentation: string
+
+      The documentation, as XML.
+
+
+   .. attribute:: deprecated: boolean
+
+      Whether the service is deprecated.
+
+
+   .. attribute:: deprecated_reason: string
+
+      The reason the service is deprecated, or an empty string.
+
+
+
+.. class:: StructFieldInfo
+
+   A field of a structure.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: name: string
+
+      The name of the field.
+
+
+   .. attribute:: type: KRPC.TypeInfo
+
+      The type of the field.
+
+
+   .. attribute:: documentation: string
+
+      The documentation, as XML.
+
+
+   .. attribute:: deprecated: boolean
+
+      Whether the field is deprecated.
+
+
+   .. attribute:: deprecated_reason: string
+
+      The reason the field is deprecated, or an empty string.
+
+
+
+.. class:: StructInfo
+
+   A structure of a service.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: name: string
+
+      The name of the structure.
+
+
+   .. attribute:: id: number
+
+      The id of the structure in its service.
+
+
+   .. attribute:: fields: List
+
+      The fields, in the order they are declared and sent in.
+
+
+   .. attribute:: documentation: string
+
+      The documentation, as XML.
+
+
+   .. attribute:: deprecated: boolean
+
+      Whether the structure is deprecated.
+
+
+   .. attribute:: deprecated_reason: string
+
+      The reason the structure is deprecated, or an empty string.
+
+
+
+.. class:: TypeInfo
+
+   A type in a service definition.
+
+   .. note::
+
+      See :attr:`KRPC.services`.
+   .. attribute:: kind: KRPC.TypeCode
+
+      The kind of the type.
+
+
+   .. attribute:: service: string
+
+      The service of a class, enumeration or structure, or an empty string.
+
+
+   .. attribute:: name: string
+
+      The name of a class, enumeration or structure, or an empty string.
+
+
+   .. attribute:: service_id: number
+
+      The id of the service of a class, enumeration or structure, or 0.
+
+
+   .. attribute:: id: number
+
+      The id of a class, enumeration or structure in its service, or 0.
+
+
+   .. attribute:: nullable: boolean
+
+      Whether a value of the type may be null.
+
+
+   .. attribute:: types: List
+
+      The value types of a tuple, list, set or dictionary.
 
 
 

@@ -69,17 +69,6 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
 
-.. function:: krpc_error_t krpc_KRPC_GetServices(krpc_connection_t connection, krpc_schema_Services * returnValue)
-
-   The services the server provides, with their procedures, classes, enumerations,
-   structures and exceptions.
-
-
-   
-
-
-
-
 .. function:: krpc_error_t krpc_KRPC_GetStatus(krpc_connection_t connection, krpc_KRPC_ServerStatus_t * returnValue)
 
    Returns the status of the server, with its version, settings and performance statistics.
@@ -158,6 +147,16 @@ Main kRPC service, used by clients to interact with basic server functionality.
    Let the game move on from the tick that :func:`krpc_KRPC_HoldTick` held it on. Does
    nothing when no tick is held, which is the case once a hold has timed out.
 
+
+   
+
+
+
+
+.. function:: krpc_error_t krpc_KRPC_Services(krpc_connection_t connection, krpc_list_KRPC_ServiceInfo_t * returnValue)
+
+   The services the server provides, with their procedures, properties, classes,
+   enumerations, structures and exceptions, sorted by name.
 
    
 
@@ -2403,6 +2402,11 @@ Main kRPC service, used by clients to interact with basic server functionality.
       An enumeration defined by a service.
 
 
+   .. macro:: KRPC_KRPC_TYPECODE_EVENT
+
+      An event.
+
+
    .. macro:: KRPC_KRPC_TYPECODE_FLOAT
 
       A single precision floating point number.
@@ -2411,6 +2415,11 @@ Main kRPC service, used by clients to interact with basic server functionality.
    .. macro:: KRPC_KRPC_TYPECODE_LIST
 
       A list, with the type of its values in :func:`krpc_KRPC_Type_Types`.
+
+
+   .. macro:: KRPC_KRPC_TYPECODE_PROCEDURECALL
+
+      A call of a procedure.
 
 
    .. macro:: KRPC_KRPC_TYPECODE_SINT32
@@ -2423,9 +2432,19 @@ Main kRPC service, used by clients to interact with basic server functionality.
       A signed 64-bit integer.
 
 
+   .. macro:: KRPC_KRPC_TYPECODE_SERVICES
+
+      The definitions of the services, for client libraries.
+
+
    .. macro:: KRPC_KRPC_TYPECODE_SET
 
       A set, with the type of its values in :func:`krpc_KRPC_Type_Types`.
+
+
+   .. macro:: KRPC_KRPC_TYPECODE_STREAM
+
+      A stream.
 
 
    .. macro:: KRPC_KRPC_TYPECODE_STRING
@@ -2451,6 +2470,174 @@ Main kRPC service, used by clients to interact with basic server functionality.
    .. macro:: KRPC_KRPC_TYPECODE_UINT64
 
       An unsigned 64-bit integer.
+
+
+
+.. type:: krpc_KRPC_AccessorInfo_t
+
+   The getter or setter of a property.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_ACCESSORINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * procedure
+
+      The name of the procedure, which a call gives, such as ``Vessel_get_Name``.
+
+      .. macro:: KRPC_FIELD_KRPC_ACCESSORINFO_PROCEDURE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: uint32_t id
+
+      The id of the procedure in its service.
+
+      .. macro:: KRPC_FIELD_KRPC_ACCESSORINFO_ID
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_enum_t game_scenes
+
+      The game scenes the accessor is available in, or an empty list for every scene.
+
+      .. macro:: KRPC_FIELD_KRPC_ACCESSORINFO_GAMESCENES
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool deprecated
+
+      Whether the accessor is deprecated.
+
+      .. macro:: KRPC_FIELD_KRPC_ACCESSORINFO_DEPRECATED
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * deprecated_reason
+
+      The reason the accessor is deprecated, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_ACCESSORINFO_DEPRECATEDREASON
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool multi_tick
+
+      Whether a call of the accessor can run over several game ticks.
+
+      .. macro:: KRPC_FIELD_KRPC_ACCESSORINFO_MULTITICK
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_ModRequirementInfo_t required_mods
+
+      The mods the accessor requires.
+
+      .. macro:: KRPC_FIELD_KRPC_ACCESSORINFO_REQUIREDMODS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_ClassInfo_t
+
+   A class of a service.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_CLASSINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+      The name of the class.
+
+      .. macro:: KRPC_FIELD_KRPC_CLASSINFO_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: uint32_t id
+
+      The id of the class in its service.
+
+      .. macro:: KRPC_FIELD_KRPC_CLASSINFO_ID
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_nullable_KRPC_TypeInfo_t base
+
+      The base class, or ``nullptr`` for a class with no base.
+
+      .. macro:: KRPC_FIELD_KRPC_CLASSINFO_BASE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_ProcedureInfo_t methods
+
+      The methods, inherited ones included.
+
+      .. macro:: KRPC_FIELD_KRPC_CLASSINFO_METHODS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_ProcedureInfo_t static_methods
+
+      The static methods.
+
+      .. macro:: KRPC_FIELD_KRPC_CLASSINFO_STATICMETHODS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_PropertyInfo_t properties
+
+      The properties, inherited ones included.
+
+      .. macro:: KRPC_FIELD_KRPC_CLASSINFO_PROPERTIES
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * documentation
+
+      The documentation, as XML.
+
+      .. macro:: KRPC_FIELD_KRPC_CLASSINFO_DOCUMENTATION
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool deprecated
+
+      Whether the class is deprecated.
+
+      .. macro:: KRPC_FIELD_KRPC_CLASSINFO_DEPRECATED
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * deprecated_reason
+
+      The reason the class is deprecated, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_CLASSINFO_DEPRECATEDREASON
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
 
@@ -2488,6 +2675,459 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The address of the client.
 
       .. macro:: KRPC_FIELD_KRPC_CLIENTINFO_ADDRESS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_EnumerationInfo_t
+
+   An enumeration of a service.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_ENUMERATIONINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+      The name of the enumeration.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONINFO_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: uint32_t id
+
+      The id of the enumeration in its service.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONINFO_ID
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_EnumerationValueInfo_t values
+
+      The values, in the order they are declared.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONINFO_VALUES
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool flags
+
+      Whether the values are flags, which combine.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONINFO_FLAGS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * documentation
+
+      The documentation, as XML.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONINFO_DOCUMENTATION
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool deprecated
+
+      Whether the enumeration is deprecated.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONINFO_DEPRECATED
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * deprecated_reason
+
+      The reason the enumeration is deprecated, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONINFO_DEPRECATEDREASON
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_EnumerationValueInfo_t
+
+   A value of an enumeration.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_ENUMERATIONVALUEINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+      The name of the value.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: int32_t value
+
+      The number of the value.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_VALUE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * documentation
+
+      The documentation, as XML.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DOCUMENTATION
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool deprecated
+
+      Whether the value is deprecated.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DEPRECATED
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * deprecated_reason
+
+      The reason the value is deprecated, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DEPRECATEDREASON
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_ExceptionInfo_t
+
+   An exception of a service.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_EXCEPTIONINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+      The name of the exception.
+
+      .. macro:: KRPC_FIELD_KRPC_EXCEPTIONINFO_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: uint32_t id
+
+      The id of the exception in its service.
+
+      .. macro:: KRPC_FIELD_KRPC_EXCEPTIONINFO_ID
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * mapped_type
+
+      The name of the .NET exception the server sends as this one, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_EXCEPTIONINFO_MAPPEDTYPE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * documentation
+
+      The documentation, as XML.
+
+      .. macro:: KRPC_FIELD_KRPC_EXCEPTIONINFO_DOCUMENTATION
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool deprecated
+
+      Whether the exception is deprecated.
+
+      .. macro:: KRPC_FIELD_KRPC_EXCEPTIONINFO_DEPRECATED
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * deprecated_reason
+
+      The reason the exception is deprecated, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_EXCEPTIONINFO_DEPRECATEDREASON
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_ModRequirementInfo_t
+
+   A requirement of a procedure, for one of the named mods to be installed.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_MODREQUIREMENTINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: krpc_list_string_t mods
+
+      The names of the mods, one of which must be installed.
+
+      .. macro:: KRPC_FIELD_KRPC_MODREQUIREMENTINFO_MODS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_ParameterInfo_t
+
+   A parameter of a procedure.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_PARAMETERINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+      The name of the parameter.
+
+      .. macro:: KRPC_FIELD_KRPC_PARAMETERINFO_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_KRPC_TypeInfo_t type
+
+      The type of the parameter.
+
+      .. macro:: KRPC_FIELD_KRPC_PARAMETERINFO_TYPE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool has_default_value
+
+      Whether the parameter has a default value.
+
+      .. macro:: KRPC_FIELD_KRPC_PARAMETERINFO_HASDEFAULTVALUE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_bytes_t default_value
+
+      The default value, encoded as an argument of the parameter's type.
+
+      .. macro:: KRPC_FIELD_KRPC_PARAMETERINFO_DEFAULTVALUE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool default_value_is_null
+
+      Whether the default value is null.
+
+      .. macro:: KRPC_FIELD_KRPC_PARAMETERINFO_DEFAULTVALUEISNULL
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_ProcedureInfo_t
+
+   A procedure of a service, or a method or static method of a class.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_PROCEDUREINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+      The name of the member.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * procedure
+
+      The name of the procedure, which a call gives, such as ``Vessel_GetPosition``.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_PROCEDURE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: uint32_t id
+
+      The id of the procedure in its service.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_ID
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_ParameterInfo_t parameters
+
+      The parameters, without the instance of a method.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_PARAMETERS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_nullable_KRPC_TypeInfo_t return_type
+
+      The type of the return value, or ``nullptr`` for none.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_RETURNTYPE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_enum_t game_scenes
+
+      The game scenes the procedure is available in, or an empty list for every scene.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_GAMESCENES
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * documentation
+
+      The documentation, as XML.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_DOCUMENTATION
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool deprecated
+
+      Whether the procedure is deprecated.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_DEPRECATED
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * deprecated_reason
+
+      The reason the procedure is deprecated, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_DEPRECATEDREASON
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool internal
+
+      Whether the procedure is for client libraries only.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_INTERNAL
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool multi_tick
+
+      Whether a call of the procedure can run over several game ticks.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_MULTITICK
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_ModRequirementInfo_t required_mods
+
+      The mods the procedure requires.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_REQUIREDMODS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_PropertyInfo_t
+
+   A property of a service or a class.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_PROPERTYINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+      The name of the property.
+
+      .. macro:: KRPC_FIELD_KRPC_PROPERTYINFO_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_KRPC_TypeInfo_t type
+
+      The type of the property.
+
+      .. macro:: KRPC_FIELD_KRPC_PROPERTYINFO_TYPE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * documentation
+
+      The documentation, as XML.
+
+      .. macro:: KRPC_FIELD_KRPC_PROPERTYINFO_DOCUMENTATION
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_nullable_KRPC_AccessorInfo_t getter
+
+      The getter, or ``nullptr`` for a property that cannot be read.
+
+      .. macro:: KRPC_FIELD_KRPC_PROPERTYINFO_GETTER
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_nullable_KRPC_AccessorInfo_t setter
+
+      The setter, or ``nullptr`` for a property that cannot be set.
+
+      .. macro:: KRPC_FIELD_KRPC_PROPERTYINFO_SETTER
 
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
@@ -2771,6 +3411,316 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The performance statistics of the server.
 
       .. macro:: KRPC_FIELD_KRPC_SERVERSTATUS_STATISTICS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_ServiceInfo_t
+
+   A service, with its procedures, properties, classes, enumerations, structures and
+   exceptions.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_SERVICEINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+      The name of the service.
+
+      .. macro:: KRPC_FIELD_KRPC_SERVICEINFO_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: uint32_t id
+
+      The id of the service.
+
+      .. macro:: KRPC_FIELD_KRPC_SERVICEINFO_ID
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_ProcedureInfo_t procedures
+
+      The procedures of the service, internal ones included.
+
+      .. macro:: KRPC_FIELD_KRPC_SERVICEINFO_PROCEDURES
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_PropertyInfo_t properties
+
+      The properties of the service.
+
+      .. macro:: KRPC_FIELD_KRPC_SERVICEINFO_PROPERTIES
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_ClassInfo_t classes
+
+      The classes.
+
+      .. macro:: KRPC_FIELD_KRPC_SERVICEINFO_CLASSES
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_EnumerationInfo_t enumerations
+
+      The enumerations.
+
+      .. macro:: KRPC_FIELD_KRPC_SERVICEINFO_ENUMERATIONS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_StructInfo_t structs
+
+      The structures.
+
+      .. macro:: KRPC_FIELD_KRPC_SERVICEINFO_STRUCTS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_ExceptionInfo_t exceptions
+
+      The exceptions.
+
+      .. macro:: KRPC_FIELD_KRPC_SERVICEINFO_EXCEPTIONS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * documentation
+
+      The documentation, as XML.
+
+      .. macro:: KRPC_FIELD_KRPC_SERVICEINFO_DOCUMENTATION
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool deprecated
+
+      Whether the service is deprecated.
+
+      .. macro:: KRPC_FIELD_KRPC_SERVICEINFO_DEPRECATED
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * deprecated_reason
+
+      The reason the service is deprecated, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_SERVICEINFO_DEPRECATEDREASON
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_StructFieldInfo_t
+
+   A field of a structure.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_STRUCTFIELDINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+      The name of the field.
+
+      .. macro:: KRPC_FIELD_KRPC_STRUCTFIELDINFO_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_KRPC_TypeInfo_t type
+
+      The type of the field.
+
+      .. macro:: KRPC_FIELD_KRPC_STRUCTFIELDINFO_TYPE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * documentation
+
+      The documentation, as XML.
+
+      .. macro:: KRPC_FIELD_KRPC_STRUCTFIELDINFO_DOCUMENTATION
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool deprecated
+
+      Whether the field is deprecated.
+
+      .. macro:: KRPC_FIELD_KRPC_STRUCTFIELDINFO_DEPRECATED
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * deprecated_reason
+
+      The reason the field is deprecated, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_STRUCTFIELDINFO_DEPRECATEDREASON
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_StructInfo_t
+
+   A structure of a service.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_STRUCTINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: char * name
+
+      The name of the structure.
+
+      .. macro:: KRPC_FIELD_KRPC_STRUCTINFO_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: uint32_t id
+
+      The id of the structure in its service.
+
+      .. macro:: KRPC_FIELD_KRPC_STRUCTINFO_ID
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_StructFieldInfo_t fields
+
+      The fields, in the order they are declared and sent in.
+
+      .. macro:: KRPC_FIELD_KRPC_STRUCTINFO_FIELDS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * documentation
+
+      The documentation, as XML.
+
+      .. macro:: KRPC_FIELD_KRPC_STRUCTINFO_DOCUMENTATION
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool deprecated
+
+      Whether the structure is deprecated.
+
+      .. macro:: KRPC_FIELD_KRPC_STRUCTINFO_DEPRECATED
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * deprecated_reason
+
+      The reason the structure is deprecated, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_STRUCTINFO_DEPRECATEDREASON
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. type:: krpc_KRPC_TypeInfo_t
+
+   A type in a service definition.
+
+   .. note::
+
+      See :func:`krpc_KRPC_Services`.   .. macro:: KRPC_STRUCT_KRPC_TYPEINFO
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: krpc_KRPC_TypeCode_t kind
+
+      The kind of the type.
+
+      .. macro:: KRPC_FIELD_KRPC_TYPEINFO_KIND
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * service
+
+      The service of a class, enumeration or structure, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_TYPEINFO_SERVICE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: char * name
+
+      The name of a class, enumeration or structure, or an empty string.
+
+      .. macro:: KRPC_FIELD_KRPC_TYPEINFO_NAME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: uint32_t service_id
+
+      The id of the service of a class, enumeration or structure, or 0.
+
+      .. macro:: KRPC_FIELD_KRPC_TYPEINFO_SERVICEID
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: uint32_t id
+
+      The id of a class, enumeration or structure in its service, or 0.
+
+      .. macro:: KRPC_FIELD_KRPC_TYPEINFO_ID
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool nullable
+
+      Whether a value of the type may be null.
+
+      .. macro:: KRPC_FIELD_KRPC_TYPEINFO_NULLABLE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_KRPC_TypeInfo_t types
+
+      The value types of a tuple, list, set or dictionary.
+
+      .. macro:: KRPC_FIELD_KRPC_TYPEINFO_TYPES
 
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 

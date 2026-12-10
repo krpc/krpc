@@ -180,14 +180,23 @@ namespace KRPC.Test.Service.KRPC
         }
 
         [Test]
+        public void MessageTypes ()
+        {
+            Assert.AreEqual (TypeCode.Services,
+                new Type (typeof (global::KRPC.Service.Messages.Services)).Code);
+            Assert.AreEqual (TypeCode.ProcedureCall,
+                new Type (typeof (global::KRPC.Service.Messages.ProcedureCall)).Code);
+        }
+
+        [Test]
         public void TypeThatCannotBeSent ()
         {
-            var type = new Type (typeof (global::KRPC.Service.Messages.Services));
+            var type = new Type (typeof (global::KRPC.Service.Messages.Response));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (() => {
                 var unused = type.Code;
             });
             Assert.AreEqual (
-                "KRPC.Service.Messages.Services is not a type that can be sent to a client",
+                "KRPC.Service.Messages.Response is not a type that can be sent to a client",
                 exn.Message);
             Assert.AreEqual (string.Empty, type.Service);
             Assert.AreEqual (string.Empty, type.Name);

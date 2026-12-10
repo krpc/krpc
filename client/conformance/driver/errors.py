@@ -86,7 +86,7 @@ def assert_interrupt_error(client: Client, error: pb.Error) -> None:
 @functools.cache
 def mapped_type(control: Any, name: str) -> str:
     """The mapped type of a KRPC exception, as the server reports it."""
-    services = control.krpc.get_services()
+    services = control._get_services()
     (service,) = [x for x in services.services if x.name == "KRPC"]
     (exception,) = [x for x in service.exceptions if x.name == name]
     return exception.mapped_type

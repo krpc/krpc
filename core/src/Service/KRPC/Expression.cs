@@ -1130,7 +1130,7 @@ namespace KRPC.Service.KRPC
             var nullable = structure.Type != type;
             var variable = LinqExpression.Variable (structure.Type);
             LinqExpression value = nullable ? (LinqExpression)LinqExpression.Property (variable, "Value") : variable;
-            IList<PropertyInfo> fields;
+            IList<System.Reflection.PropertyInfo> fields;
             IList<TypeSpec> specs;
             TypeUtils.GetStructFieldsAndSpecs (type, out fields, out specs);
             var bindings = new MemberBinding [fields.Count];

@@ -227,6 +227,13 @@
 
    
 
+   .. function:: int32_t deprecated_setter_property()
+   .. function:: void set_deprecated_setter_property(int32_t value)
+
+      A property whose setter alone is deprecated.
+
+   
+
    .. function:: DeprecatedStruct deprecated_struct_procedure()
 
       .. warning:: Deprecated. Use :struct:`TestStruct` instead.

@@ -854,6 +854,16 @@ namespace TestServer
             setterOperationProperty = value;
         }
 
+        /// <summary>
+        /// A property whose setter alone is deprecated.
+        /// </summary>
+        [KRPCProperty]
+        public static int DeprecatedSetterProperty {
+            get;
+            [Obsolete ("Use <see cref='StringProperty'/> instead.")]
+            set;
+        }
+
         [KRPCProcedure]
         public static Operation<int> BlockingProcedure (int n, int sum = 0)
         {

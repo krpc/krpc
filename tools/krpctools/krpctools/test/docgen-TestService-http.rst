@@ -282,6 +282,23 @@ Service documentation string.
 
 
 
+.. http:get:: /test-service/deprecated-setter-property
+
+   A property whose setter alone is deprecated.
+
+
+   :resjson int32 value:
+
+.. http:put:: /test-service/deprecated-setter-property
+
+   A property whose setter alone is deprecated.
+
+
+   :reqjson int32 value: The new value.
+
+
+
+
 .. http:post:: /test-service/deprecated-struct-procedure
 
    .. warning:: Deprecated. Use :ref:`TestStruct <http-TestService.TestStruct>` instead.
@@ -3074,11 +3091,11 @@ Deprecated struct documentation string.
 Passed and returned as an object with these fields:
 
 
-``value`` (int32)
+``value`` (``int32``)
    Deprecated struct Value documentation string.
 
 
-``old_value`` (int32)
+``old_value`` (``int32``)
    .. warning:: Deprecated. Use ``value`` instead.
 
    Deprecated struct OldValue documentation string.
@@ -3094,27 +3111,27 @@ A structure whose fields are named after names in the generated code.
 Passed and returned as an object with these fields:
 
 
-``other`` (int32)
+``other`` (``int32``)
    A value.
 
 
-``result`` (int32)
+``result`` (``int32``)
    A value.
 
 
-``java`` (int32)
+``java`` (``int32``)
    A value.
 
 
-``krpc`` (int32)
+``krpc`` (``int32``)
    A value.
 
 
-``class`` (int32)
+``class`` (``int32``)
    A value.
 
 
-``bound`` (int32)
+``bound`` (``int32``)
    A value named after the class of static methods bound to a connection.
 
 
@@ -3128,11 +3145,11 @@ Partly deprecated struct documentation string.
 Passed and returned as an object with these fields:
 
 
-``value`` (int32)
+``value`` (``int32``)
    Partly deprecated struct Value documentation string.
 
 
-``old_value`` (int32)
+``old_value`` (``int32``)
    .. warning:: Deprecated. Use ``value`` instead.
 
    Partly deprecated struct OldValue documentation string.
@@ -3148,11 +3165,11 @@ A branch, which holds its leaves.
 Passed and returned as an object with these fields:
 
 
-``name`` (string)
+``name`` (``string``)
 
 
 
-``leaves`` (list<TestService.TestLeaf>)
+``leaves`` (``list<TestService.TestLeaf>``)
 
 
 
@@ -3166,7 +3183,7 @@ Flags struct documentation string.
 Passed and returned as an object with these fields:
 
 
-``flags_field`` (TestService.TestFlags)
+``flags_field`` (``TestService.TestFlags``)
 
 
 
@@ -3180,11 +3197,11 @@ A grid of cells, each of which is a grid.
 Passed and returned as an object with these fields:
 
 
-``name`` (string)
+``name`` (``string``)
 
 
 
-``cells`` (list<list<TestService.TestGrid>>)
+``cells`` (``list<list<TestService.TestGrid>>``)
 
 
 
@@ -3198,11 +3215,11 @@ A leaf, which holds a branch.
 Passed and returned as an object with these fields:
 
 
-``value`` (int32)
+``value`` (``int32``)
 
 
 
-``branch`` (TestService.TestBranch)
+``branch`` (``TestService.TestBranch``)
 
 
 
@@ -3216,11 +3233,11 @@ Nested nullable struct documentation string.
 Passed and returned as an object with these fields:
 
 
-``list_field`` (list<TestService.TestClass?>)
+``list_field`` (``list<TestService.TestClass?>``)
 
 
 
-``string_field`` (string)
+``string_field`` (``string``)
 
 
 
@@ -3234,15 +3251,15 @@ Nested struct documentation string.
 Passed and returned as an object with these fields:
 
 
-``struct_field`` (TestService.TestStruct)
+``struct_field`` (``TestService.TestStruct``)
 
 
 
-``object_field`` (TestService.TestClass)
+``object_field`` (``TestService.TestClass``)
 
 
 
-``string_field`` (string)
+``string_field`` (``string``)
 
 
 
@@ -3256,23 +3273,23 @@ Nullable struct documentation string.
 Passed and returned as an object with these fields:
 
 
-``int_field`` (int32)
+``int_field`` (``int32``)
 
 
 
-``nullable_int_field`` (int32?)
+``nullable_int_field`` (``int32?``)
 
 
 
-``nullable_enum_field`` (TestService.TestEnum?)
+``nullable_enum_field`` (``TestService.TestEnum?``)
 
 
 
-``nullable_string_field`` (string?)
+``nullable_string_field`` (``string?``)
 
 
 
-``nullable_object_field`` (TestService.TestClass?)
+``nullable_object_field`` (``TestService.TestClass?``)
 
 
 
@@ -3286,19 +3303,19 @@ Struct documentation string.
 Passed and returned as an object with these fields:
 
 
-``int_field`` (int32)
+``int_field`` (``int32``)
    Struct IntField documentation string.
 
 
-``string_field`` (string)
+``string_field`` (``string``)
 
 
 
-``enum_field`` (TestService.TestEnum)
+``enum_field`` (``TestService.TestEnum``)
 
 
 
-``list_field`` (list<int32>)
+``list_field`` (``list<int32>``)
 
 
 
@@ -3312,11 +3329,11 @@ A node of a tree, which holds its children.
 Passed and returned as an object with these fields:
 
 
-``value`` (int32)
+``value`` (``int32``)
 
 
 
-``children`` (list<TestService.TestTree>)
+``children`` (``list<TestService.TestTree>``)
 
 
 

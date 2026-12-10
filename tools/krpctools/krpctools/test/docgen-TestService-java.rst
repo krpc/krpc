@@ -171,6 +171,14 @@
 
    
 
+   .. method:: int getDeprecatedSetterProperty()
+
+   .. method:: void setDeprecatedSetterProperty(int value)
+
+      A property whose setter alone is deprecated.
+
+   
+
    .. method:: DeprecatedStruct deprecatedStructProcedure()
 
       .. warning:: Deprecated. Use :type:`TestStruct` instead.

@@ -1,44 +1,71 @@
-{
-  "FlagsService": {
+[
+  {
+    "name": "FlagsService",
     "id": 1,
-    "documentation": "",
-    "procedures": {
-      "Frob": {
+    "procedures": [
+      {
+        "name": "Frob",
+        "procedure": "Frob",
         "id": 1,
         "parameters": [
           {
             "name": "mode",
             "type": {
-              "code": "ENUMERATION",
+              "kind": "enumeration",
               "service": "FlagsService",
-              "name": "Mode"
+              "name": "Mode",
+              "service_id": 0,
+              "id": 0,
+              "nullable": false,
+              "types": []
             },
-            "default_value": "Bg=="
+            "has_default_value": true,
+            "default_value": "Bg==",
+            "default_value_is_null": false
           }
         ],
-        "documentation": ""
-      }
-    },
-    "classes": {},
-    "enumerations": {
-      "Mode": {
-        "id": 1,
+        "return_type": null,
+        "game_scenes": [],
         "documentation": "",
+        "deprecated": false,
+        "deprecated_reason": "",
+        "internal": false,
+        "multi_tick": false,
+        "required_mods": []
+      }
+    ],
+    "properties": [],
+    "classes": [],
+    "enumerations": [
+      {
+        "name": "Mode",
+        "id": 1,
         "values": [
           {
             "name": "Slow",
             "value": 1,
-            "documentation": ""
+            "documentation": "",
+            "deprecated": false,
+            "deprecated_reason": ""
           },
           {
             "name": "Fast",
             "value": 2,
-            "documentation": ""
+            "documentation": "",
+            "deprecated": false,
+            "deprecated_reason": ""
           }
         ],
-        "flags": true
+        "flags": true,
+        "documentation": "",
+        "deprecated": false,
+        "deprecated_reason": ""
       }
-    },
-    "exceptions": {}
+    ],
+    "structs": [],
+    "exceptions": [],
+    "documentation": "",
+    "deprecated": false,
+    "deprecated_reason": ""
   }
-}
+]

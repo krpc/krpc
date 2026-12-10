@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.clientgen.cpp import CppGenerator
+from krpctools.test import fixtures as fx
 from krpctools.test.clientgentest import ClientGenTestCase, bytes_default
 
 
@@ -22,32 +23,21 @@ class TestClientGenCpp(ClientGenTestCase, unittest.TestCase):
 
     def test_invoke_returns(self):
         # A nullable stream or event is invoked with the same Returns kind as a non-nullable one
-        def procedure(pid, code, nullable):
-            typ = {"code": code}
-            if nullable:
-                typ["nullable"] = True
-            return {
-                "id": pid,
-                "parameters": [],
-                "return_type": typ,
-                "documentation": "",
-            }
+        def procedure(name, pid, kind, nullable):
+            return fx.procedure(name, pid, [], fx.typ(kind, nullable=nullable))
 
-        service = {
-            "id": 1,
-            "documentation": "",
-            "procedures": {
-                "GetEvent": procedure(1, "EVENT", False),
-                "GetNullableEvent": procedure(2, "EVENT", True),
-                "GetStream": procedure(3, "STREAM", False),
-                "GetNullableStream": procedure(4, "STREAM", True),
-                "GetValue": procedure(5, "SINT32", True),
-            },
-            "classes": {},
-            "enumerations": {},
-            "exceptions": {},
-        }
-        actual = self.generate("ServiceA", {"ServiceA": service})
+        service = fx.service(
+            "ServiceA",
+            1,
+            procedures=[
+                procedure("GetEvent", 1, "event", False),
+                procedure("GetNullableEvent", 2, "event", True),
+                procedure("GetNullableStream", 4, "stream", True),
+                procedure("GetStream", 3, "stream", False),
+                procedure("GetValue", 5, "sint32", True),
+            ],
+        )
+        actual = self.generate("ServiceA", [service])
         for name, returns in (
             ("GetEvent", "stream"),
             ("GetNullableEvent", "stream"),
@@ -73,30 +63,17 @@ class TestClientGenCpp(ClientGenTestCase, unittest.TestCase):
     def test_helper_apart_from_a_derived_class_member(self):
         # Circle's AreaCall would hide the call helper of Shape's Area named area_call
         def method(pid, cls, name):
-            this = {"code": "CLASS", "service": "ServiceA", "name": cls}
-            return {
-                "id": pid,
-                "parameters": [{"name": "this", "type": this}],
-                "return_type": {"code": "DOUBLE"},
-                "documentation": "",
-            }
+            return fx.procedure(name, pid, [], fx.typ("double"), cls + "_" + name)
 
-        service = {
-            "id": 1,
-            "documentation": "",
-            "procedures": {
-                "Shape_Area": method(1, "Shape", "Area"),
-                "Circle_AreaCall": method(2, "Circle", "AreaCall"),
-            },
-            "classes": {
-                "Shape": {"id": 1, "documentation": ""},
-                "Circle": {"id": 2, "documentation": "", "base": "ServiceA.Shape"},
-            },
-            "enumerations": {},
-            "exceptions": {},
-            "structs": {},
-        }
-        actual = self.generate("ServiceA", {"ServiceA": service})
+        shape = fx.cls("Shape", 1, methods=[method(1, "Shape", "Area")])
+        circle = fx.cls(
+            "Circle",
+            2,
+            ("ServiceA", "Shape"),
+            methods=[method(2, "Circle", "AreaCall")],
+        )
+        service = fx.service("ServiceA", 1, classes=[circle, shape])
+        actual = self.generate("ServiceA", [service])
         self.assertIn("::krpc::Call<double> area__call();", actual)
         self.assertNotIn("::krpc::Call<double> area_call();", actual)
 

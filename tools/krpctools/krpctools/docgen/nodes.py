@@ -1,12 +1,10 @@
 from collections import OrderedDict, defaultdict
 
-from krpc.attributes import Attributes
-
 from ..utils import as_type, decode_default_value
 
 
-def _without_id(info):
-    """The definition of a type, without its id, which the docs leave out"""
+def without_id(info):
+    """A definition without its id, which the docs leave out"""
     return {key: value for key, value in info.items() if key != "id"}
 
 
@@ -84,7 +82,7 @@ class Service(Appendable):
         # A mod service's page describes its mod, so its members leave the mod out
         service_mods = _service_required_mods(procedures)
         for pname, info in procedures.items():
-            del info["id"]
+            info = without_id(info)
 
             if "required_mods" in info:
                 requirement = info.pop("required_mods")
@@ -98,20 +96,16 @@ class Service(Appendable):
             else:
                 info["game_scenes"] = "All"
 
-            if Attributes.is_a_procedure(pname):
+            kind = info.pop("kind")
+            cname = info.pop("class")
+            member = info.pop("member")
+            if cname is not None:
+                cprocedures[cname][pname] = dict(info, kind=kind, member=member)
+            elif kind == "procedure":
                 members.append(Procedure(name, pname, types=types, **info))
-
-            elif Attributes.is_a_property_accessor(pname):
-                propname = Attributes.get_property_name(pname)
+            else:
                 procedure = Procedure(name, pname, types=types, **info)
-                if Attributes.is_a_property_getter(pname):
-                    properties[propname]["getter"] = procedure
-                else:
-                    properties[propname]["setter"] = procedure
-
-            elif Attributes.is_a_class_member(pname):
-                cname = Attributes.get_class_name(pname)
-                cprocedures[cname][pname] = info
+                properties[member][kind] = procedure
 
         for propname, prop in properties.items():
             members.append(Property(name, propname, **prop))
@@ -123,20 +117,20 @@ class Service(Appendable):
                 cprocedures[cname],
                 sort=sort,
                 types=types,
-                **_without_id(cinfo),
+                **without_id(cinfo),
             )
             for (cname, cinfo) in classes.items()
         }
         self.enumerations = {
-            ename: Enumeration(name, ename, sort=sort, **_without_id(einfo))
+            ename: Enumeration(name, ename, sort=sort, **without_id(einfo))
             for (ename, einfo) in enumerations.items()
         }
         self.structs = {
-            sname: Struct(name, sname, types=types, **_without_id(sinfo))
+            sname: Struct(name, sname, types=types, **without_id(sinfo))
             for (sname, sinfo) in (structs or {}).items()
         }
         self.exceptions = {
-            ename: ExceptionNode(name, ename, **_without_id(einfo))
+            ename: ExceptionNode(name, ename, **without_id(einfo))
             for (ename, einfo) in exceptions.items()
         }
 
@@ -184,26 +178,19 @@ class Class(Appendable):
         properties = defaultdict(dict)
 
         for pname, pinfo in procedures.items():
-            if "id" in pinfo:
-                del pinfo["id"]
-
-            if Attributes.is_a_class_method(pname):
+            kind = pinfo.pop("kind")
+            member = pinfo.pop("member")
+            if kind == "method":
                 members.append(
-                    ClassMethod(service_name, name, pname, types=types, **pinfo)
+                    ClassMethod(service_name, name, member, types=types, **pinfo)
                 )
-
-            elif Attributes.is_a_class_static_method(pname):
+            elif kind == "static_method":
                 members.append(
-                    ClassStaticMethod(service_name, name, pname, types=types, **pinfo)
+                    ClassStaticMethod(service_name, name, member, types=types, **pinfo)
                 )
-
-            elif Attributes.is_a_class_property_accessor(pname):
-                propname = Attributes.get_class_member_name(pname)
+            else:
                 proc = Procedure(service_name, pname, types=types, **pinfo)
-                if Attributes.is_a_class_property_getter(pname):
-                    properties[propname]["getter"] = proc
-                else:
-                    properties[propname]["setter"] = proc
+                properties[member][kind] = proc
 
         for propname, prop in properties.items():
             members.append(ClassProperty(service_name, name, propname, **prop))
@@ -406,7 +393,6 @@ class ClassMethod(Appendable):
     ):
         super().__init__()
         self.types = types
-        name = Attributes.get_class_member_name(name)
         self.service_name = service_name
         self.class_name = class_name
         self.name = name
@@ -454,7 +440,6 @@ class ClassStaticMethod(Appendable):
     ):
         super().__init__()
         self.types = types
-        name = Attributes.get_class_member_name(name)
         self.service_name = service_name
         self.class_name = class_name
         self.name = name

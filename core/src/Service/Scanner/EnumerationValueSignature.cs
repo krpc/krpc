@@ -1,4 +1,3 @@
-using System.Collections.Specialized;
 
 namespace KRPC.Service.Scanner
 {
@@ -50,19 +49,6 @@ namespace KRPC.Service.Scanner
             Documentation = DocumentationUtils.ResolveCrefs (documentation);
             Deprecated = deprecated;
             DeprecatedReason = deprecatedReason;
-        }
-
-        /// <summary>
-        /// The values of the signature in a service definition.
-        /// </summary>
-        internal OrderedDictionary Serialize ()
-        {
-            var result = new OrderedDictionary ();
-            result ["name"] = Name;
-            result ["value"] = Value;
-            result ["documentation"] = Documentation;
-            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
-            return result;
         }
     }
 }

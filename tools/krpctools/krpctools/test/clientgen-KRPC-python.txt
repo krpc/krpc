@@ -92,6 +92,18 @@ An enumeration defined by a service.
     struct = 102, """
 A structure defined by a service.
 """
+    event = 200, """
+An event.
+"""
+    procedure_call = 201, """
+A call of a procedure.
+"""
+    stream = 202, """
+A stream.
+"""
+    services = 204, """
+The definitions of the services, for client libraries.
+"""
     tuple = 300, """
 A tuple, with the types of its values in :attr:`krpc.services.krpc.Type.types`.
 """
@@ -104,6 +116,124 @@ A set, with the type of its values in :attr:`krpc.services.krpc.Type.types`.
     dictionary = 303, """
 A dictionary, with the types of its keys and values in :attr:`krpc.services.krpc.Type.types`.
 """
+
+
+class AccessorInfo(_NamedTuple):
+    """
+    The getter or setter of a property.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    procedure: _builtins.str
+    """
+    The name of the procedure, which a call gives, such as ``Vessel_get_Name``.
+    """
+    id: _builtins.int
+    """
+    The id of the procedure in its service.
+    """
+    game_scenes: _List[GameScene]
+    """
+    The game scenes the accessor is available in, or an empty list for every scene.
+    """
+    deprecated: _builtins.bool
+    """
+    Whether the accessor is deprecated.
+    """
+    deprecated_reason: _builtins.str
+    """
+    The reason the accessor is deprecated, or an empty string.
+    """
+    multi_tick: _builtins.bool
+    """
+    Whether a call of the accessor can run over several game ticks.
+    """
+    required_mods: _List[ModRequirementInfo]
+    """
+    The mods the accessor requires.
+    """
+
+
+class TypeInfo(_NamedTuple):
+    """
+    A type in a service definition.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    kind: TypeCode
+    """
+    The kind of the type.
+    """
+    service: _builtins.str
+    """
+    The service of a class, enumeration or structure, or an empty string.
+    """
+    name: _builtins.str
+    """
+    The name of a class, enumeration or structure, or an empty string.
+    """
+    service_id: _builtins.int
+    """
+    The id of the service of a class, enumeration or structure, or 0.
+    """
+    id: _builtins.int
+    """
+    The id of a class, enumeration or structure in its service, or 0.
+    """
+    nullable: _builtins.bool
+    """
+    Whether a value of the type may be null.
+    """
+    types: _List[TypeInfo]
+    """
+    The value types of a tuple, list, set or dictionary.
+
+    The key and value types of a dictionary, and empty for any other type.
+    """
+
+
+class ClassInfo(_NamedTuple):
+    """
+    A class of a service.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    name: _builtins.str
+    """
+    The name of the class.
+    """
+    id: _builtins.int
+    """
+    The id of the class in its service.
+    """
+    base: _Optional[TypeInfo]
+    """
+    The base class, or ``None`` for a class with no base.
+    """
+    methods: _List[ProcedureInfo]
+    """
+    The methods, inherited ones included.
+    """
+    static_methods: _List[ProcedureInfo]
+    """
+    The static methods.
+    """
+    properties: _List[PropertyInfo]
+    """
+    The properties, inherited ones included.
+    """
+    documentation: _builtins.str
+    """
+    The documentation, as XML.
+    """
+    deprecated: _builtins.bool
+    """
+    Whether the class is deprecated.
+    """
+    deprecated_reason: _builtins.str
+    """
+    The reason the class is deprecated, or an empty string.
+    """
 
 
 class ClientInfo(_NamedTuple):
@@ -123,6 +253,228 @@ class ClientInfo(_NamedTuple):
     address: _builtins.str
     """
     The address of the client.
+    """
+
+
+class EnumerationInfo(_NamedTuple):
+    """
+    An enumeration of a service.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    name: _builtins.str
+    """
+    The name of the enumeration.
+    """
+    id: _builtins.int
+    """
+    The id of the enumeration in its service.
+    """
+    values: _List[EnumerationValueInfo]
+    """
+    The values, in the order they are declared.
+    """
+    flags: _builtins.bool
+    """
+    Whether the values are flags, which combine.
+    """
+    documentation: _builtins.str
+    """
+    The documentation, as XML.
+    """
+    deprecated: _builtins.bool
+    """
+    Whether the enumeration is deprecated.
+    """
+    deprecated_reason: _builtins.str
+    """
+    The reason the enumeration is deprecated, or an empty string.
+    """
+
+
+class EnumerationValueInfo(_NamedTuple):
+    """
+    A value of an enumeration.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    name: _builtins.str
+    """
+    The name of the value.
+    """
+    value: _builtins.int
+    """
+    The number of the value.
+    """
+    documentation: _builtins.str
+    """
+    The documentation, as XML.
+    """
+    deprecated: _builtins.bool
+    """
+    Whether the value is deprecated.
+    """
+    deprecated_reason: _builtins.str
+    """
+    The reason the value is deprecated, or an empty string.
+    """
+
+
+class ExceptionInfo(_NamedTuple):
+    """
+    An exception of a service.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    name: _builtins.str
+    """
+    The name of the exception.
+    """
+    id: _builtins.int
+    """
+    The id of the exception in its service.
+    """
+    mapped_type: _builtins.str
+    """
+    The name of the .NET exception the server sends as this one, or an empty string.
+    """
+    documentation: _builtins.str
+    """
+    The documentation, as XML.
+    """
+    deprecated: _builtins.bool
+    """
+    Whether the exception is deprecated.
+    """
+    deprecated_reason: _builtins.str
+    """
+    The reason the exception is deprecated, or an empty string.
+    """
+
+
+class ModRequirementInfo(_NamedTuple):
+    """
+    A requirement of a procedure, for one of the named mods to be installed.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    mods: _List[_builtins.str]
+    """
+    The names of the mods, one of which must be installed.
+    """
+
+
+class ParameterInfo(_NamedTuple):
+    """
+    A parameter of a procedure.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    name: _builtins.str
+    """
+    The name of the parameter.
+    """
+    type: TypeInfo
+    """
+    The type of the parameter.
+    """
+    has_default_value: _builtins.bool
+    """
+    Whether the parameter has a default value.
+    """
+    default_value: _builtins.bytes
+    """
+    The default value, encoded as an argument of the parameter's type.
+
+    Empty for a parameter with no default value, or a default value of null.
+    """
+    default_value_is_null: _builtins.bool
+    """
+    Whether the default value is null.
+    """
+
+
+class ProcedureInfo(_NamedTuple):
+    """
+    A procedure of a service, or a method or static method of a class.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    name: _builtins.str
+    """
+    The name of the member.
+    """
+    procedure: _builtins.str
+    """
+    The name of the procedure, which a call gives, such as ``Vessel_GetPosition``.
+    """
+    id: _builtins.int
+    """
+    The id of the procedure in its service.
+    """
+    parameters: _List[ParameterInfo]
+    """
+    The parameters, without the instance of a method.
+    """
+    return_type: _Optional[TypeInfo]
+    """
+    The type of the return value, or ``None`` for none.
+    """
+    game_scenes: _List[GameScene]
+    """
+    The game scenes the procedure is available in, or an empty list for every scene.
+    """
+    documentation: _builtins.str
+    """
+    The documentation, as XML.
+    """
+    deprecated: _builtins.bool
+    """
+    Whether the procedure is deprecated.
+    """
+    deprecated_reason: _builtins.str
+    """
+    The reason the procedure is deprecated, or an empty string.
+    """
+    internal: _builtins.bool
+    """
+    Whether the procedure is for client libraries only.
+    """
+    multi_tick: _builtins.bool
+    """
+    Whether a call of the procedure can run over several game ticks.
+    """
+    required_mods: _List[ModRequirementInfo]
+    """
+    The mods the procedure requires.
+    """
+
+
+class PropertyInfo(_NamedTuple):
+    """
+    A property of a service or a class.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    name: _builtins.str
+    """
+    The name of the property.
+    """
+    type: TypeInfo
+    """
+    The type of the property.
+    """
+    documentation: _builtins.str
+    """
+    The documentation, as XML.
+    """
+    getter: _Optional[AccessorInfo]
+    """
+    The getter, or ``None`` for a property that cannot be read.
+    """
+    setter: _Optional[AccessorInfo]
+    """
+    The setter, or ``None`` for a property that cannot be set.
     """
 
 
@@ -263,6 +615,119 @@ class ServerStatus(_NamedTuple):
     statistics: ServerStatistics
     """
     The performance statistics of the server.
+    """
+
+
+class ServiceInfo(_NamedTuple):
+    """
+    A service, with its procedures, properties, classes, enumerations, structures and
+    exceptions.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    name: _builtins.str
+    """
+    The name of the service.
+    """
+    id: _builtins.int
+    """
+    The id of the service.
+    """
+    procedures: _List[ProcedureInfo]
+    """
+    The procedures of the service, internal ones included.
+    """
+    properties: _List[PropertyInfo]
+    """
+    The properties of the service.
+    """
+    classes: _List[ClassInfo]
+    """
+    The classes.
+    """
+    enumerations: _List[EnumerationInfo]
+    """
+    The enumerations.
+    """
+    structs: _List[StructInfo]
+    """
+    The structures.
+    """
+    exceptions: _List[ExceptionInfo]
+    """
+    The exceptions.
+    """
+    documentation: _builtins.str
+    """
+    The documentation, as XML.
+    """
+    deprecated: _builtins.bool
+    """
+    Whether the service is deprecated.
+    """
+    deprecated_reason: _builtins.str
+    """
+    The reason the service is deprecated, or an empty string.
+    """
+
+
+class StructFieldInfo(_NamedTuple):
+    """
+    A field of a structure.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    name: _builtins.str
+    """
+    The name of the field.
+    """
+    type: TypeInfo
+    """
+    The type of the field.
+    """
+    documentation: _builtins.str
+    """
+    The documentation, as XML.
+    """
+    deprecated: _builtins.bool
+    """
+    Whether the field is deprecated.
+    """
+    deprecated_reason: _builtins.str
+    """
+    The reason the field is deprecated, or an empty string.
+    """
+
+
+class StructInfo(_NamedTuple):
+    """
+    A structure of a service.
+
+    See :attr:`krpc.services.krpc.KRPC.services`.
+    """
+    name: _builtins.str
+    """
+    The name of the structure.
+    """
+    id: _builtins.int
+    """
+    The id of the structure in its service.
+    """
+    fields: _List[StructFieldInfo]
+    """
+    The fields, in the order they are declared and sent in.
+    """
+    documentation: _builtins.str
+    """
+    The documentation, as XML.
+    """
+    deprecated: _builtins.bool
+    """
+    Whether the structure is deprecated.
+    """
+    deprecated_reason: _builtins.str
+    """
+    The reason the structure is deprecated, or an empty string.
     """
 
 
@@ -2408,10 +2873,23 @@ if TYPE_CHECKING:
     _type_Type = Type
     _type_GameScene = GameScene
     _type_TypeCode = TypeCode
+    _type_AccessorInfo = AccessorInfo
+    _type_TypeInfo = TypeInfo
+    _type_ClassInfo = ClassInfo
     _type_ClientInfo = ClientInfo
+    _type_EnumerationInfo = EnumerationInfo
+    _type_EnumerationValueInfo = EnumerationValueInfo
+    _type_ExceptionInfo = ExceptionInfo
+    _type_ModRequirementInfo = ModRequirementInfo
+    _type_ParameterInfo = ParameterInfo
+    _type_ProcedureInfo = ProcedureInfo
+    _type_PropertyInfo = PropertyInfo
     _type_ServerSettings = ServerSettings
     _type_ServerStatistics = ServerStatistics
     _type_ServerStatus = ServerStatus
+    _type_ServiceInfo = ServiceInfo
+    _type_StructFieldInfo = StructFieldInfo
+    _type_StructInfo = StructInfo
     _type_ArgumentException = ArgumentException
     _type_ArgumentNullException = ArgumentNullException
     _type_ArgumentOutOfRangeException = ArgumentOutOfRangeException
@@ -2441,10 +2919,23 @@ class KRPC(metaclass=_DeclaredClass):
     Type: type[_type_Type] = Type
     GameScene: type[_type_GameScene] = GameScene
     TypeCode: type[_type_TypeCode] = TypeCode
+    AccessorInfo: type[_type_AccessorInfo] = AccessorInfo
+    TypeInfo: type[_type_TypeInfo] = TypeInfo
+    ClassInfo: type[_type_ClassInfo] = ClassInfo
     ClientInfo: type[_type_ClientInfo] = ClientInfo
+    EnumerationInfo: type[_type_EnumerationInfo] = EnumerationInfo
+    EnumerationValueInfo: type[_type_EnumerationValueInfo] = EnumerationValueInfo
+    ExceptionInfo: type[_type_ExceptionInfo] = ExceptionInfo
+    ModRequirementInfo: type[_type_ModRequirementInfo] = ModRequirementInfo
+    ParameterInfo: type[_type_ParameterInfo] = ParameterInfo
+    ProcedureInfo: type[_type_ProcedureInfo] = ProcedureInfo
+    PropertyInfo: type[_type_PropertyInfo] = PropertyInfo
     ServerSettings: type[_type_ServerSettings] = ServerSettings
     ServerStatistics: type[_type_ServerStatistics] = ServerStatistics
     ServerStatus: type[_type_ServerStatus] = ServerStatus
+    ServiceInfo: type[_type_ServiceInfo] = ServiceInfo
+    StructFieldInfo: type[_type_StructFieldInfo] = StructFieldInfo
+    StructInfo: type[_type_StructInfo] = StructInfo
     ArgumentException: type[_type_ArgumentException] = ArgumentException
     ArgumentNullException: type[_type_ArgumentNullException] = ArgumentNullException
     ArgumentOutOfRangeException: type[_type_ArgumentOutOfRangeException] = ArgumentOutOfRangeException
@@ -2509,6 +3000,14 @@ class KRPC(metaclass=_DeclaredClass):
     def paused(self, value: _builtins.bool) -> None:
         raise _declaration("KRPC", None)
 
+    @_builtins.property
+    def services(self) -> _List[ServiceInfo]:
+        """
+        The services the server provides, with their procedures, properties, classes,
+        enumerations, structures and exceptions, sorted by name.
+        """
+        raise _declaration("KRPC", None)
+
     def get_client_id(self) -> _builtins.bytes:
         """
         Returns the identifier for the current client.
@@ -2519,13 +3018,6 @@ class KRPC(metaclass=_DeclaredClass):
         """
         Returns the name of the current client.
         This is an empty string if the client has no name.
-        """
-        raise _declaration("KRPC", None)
-
-    def get_services(self) -> KRPC_pb2.Services:
-        """
-        The services the server provides, with their procedures, classes, enumerations,
-        structures and exceptions.
         """
         raise _declaration("KRPC", None)
 
@@ -2597,10 +3089,23 @@ _register(
     "KRPC",
     GameScene,
     TypeCode,
+    AccessorInfo,
+    TypeInfo,
+    ClassInfo,
     ClientInfo,
+    EnumerationInfo,
+    EnumerationValueInfo,
+    ExceptionInfo,
+    ModRequirementInfo,
+    ParameterInfo,
+    ProcedureInfo,
+    PropertyInfo,
     ServerSettings,
     ServerStatistics,
     ServerStatus,
+    ServiceInfo,
+    StructFieldInfo,
+    StructInfo,
     ArgumentException,
     ArgumentNullException,
     ArgumentOutOfRangeException,

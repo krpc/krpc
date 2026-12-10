@@ -42,7 +42,7 @@ port settings and the log level.
 Services
 --------
 
-The server has the services below. The ``KRPC.GetServices`` procedure returns their definitions,
+The server has the services below. The ``KRPC.Services`` property returns their definitions,
 with documentation.
 
 .. list-table::

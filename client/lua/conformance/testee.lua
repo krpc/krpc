@@ -446,7 +446,7 @@ end
 
 -- The return type of the procedure an invoke command calls, or nil
 local function result_type(command)
-  for _, service in ipairs(conn.krpc:get_services().services) do
+  for _, service in ipairs(conn:_get_services()) do
     if service.name == command.service then
       for _, procedure in ipairs(service.procedures) do
         if procedure.name == command.procedure and procedure.return_type ~= nil then

@@ -284,6 +284,16 @@ Service documentation string.
 
 
 
+.. function:: krpc_error_t krpc_TestService_DeprecatedSetterProperty(krpc_connection_t connection, int32_t * returnValue)
+.. function:: krpc_error_t krpc_TestService_set_DeprecatedSetterProperty(krpc_connection_t connection, int32_t value)
+
+   A property whose setter alone is deprecated.
+
+   
+
+
+
+
 .. function:: krpc_error_t krpc_TestService_DeprecatedStructProcedure(krpc_connection_t connection, krpc_TestService_DeprecatedStruct_t * returnValue)
 
    .. warning:: Deprecated. Use :type:`krpc_TestService_TestStruct_t` instead.

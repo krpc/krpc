@@ -1,7 +1,6 @@
 import json
 import re
 
-from krpc.attributes import Attributes
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import (
     CallType,
@@ -94,8 +93,6 @@ class JsGenerator(Generator[JsLanguage]):
         self._client_imports = set()
         # The client's functions that declare the module's values
         self._value_imports = set()
-        # The client's namespace of protobuf messages, when the declarations use one
-        self._message_imports = set()
         # The other services whose types the declarations use
         self._service_imports = set()
         # The classes, enumerations, structures and exceptions of the service, which an
@@ -297,7 +294,7 @@ class JsGenerator(Generator[JsLanguage]):
         # The client's types, and the services it ships, come from its package. A service
         # given an include path comes from there.
         imports = []
-        from_package = set(self._client_imports) | self._message_imports
+        from_package = set(self._client_imports)
         for name in sorted(self._service_imports):
             if name in self._includes:
                 imports.append(
@@ -440,8 +437,7 @@ class JsGenerator(Generator[JsLanguage]):
     @staticmethod
     def _static_name(method):
         """The name of a static method, clear of the members of the class that holds it"""
-        remote = Attributes.get_class_member_name(method["remote_name"])
-        return member_name(remote, static=True)
+        return member_name(method["procedure"]["member"], static=True)
 
     def _client_type(self, name):
         """The name a type the client exports takes in the module, which imports it"""
@@ -602,15 +598,13 @@ class JsGenerator(Generator[JsLanguage]):
         getter = info["getter"]
         setter = info["setter"]
         if getter is not None:
-            remote = getter["remote_name"]
             documentation = getter["procedure"]["documentation"]
             value = self._result_type(getter["procedure"], True)
         else:
-            remote = setter["remote_name"]
             documentation = setter["procedure"]["documentation"]
             parameter = setter["procedure"]["parameters"][-1]
             value = self.ts_type(self.as_type(parameter["type"]), True, True)
-        name = member_name(self._property_name(remote))
+        name = member_name((getter or setter)["procedure"]["member"])
         if getter is None:
             # A property with no getter cannot be read
             lines = ["set %s(value: %s);" % (name, value)]
@@ -647,8 +641,7 @@ class JsGenerator(Generator[JsLanguage]):
         """The getter and setter methods of a property"""
         result = []
         if info["getter"] is not None:
-            remote = info["getter"]["remote_name"]
-            name = accessor_name("get", self._property_name(remote))
+            name = accessor_name("get", info["getter"]["procedure"]["member"])
             result.append(
                 self._member(
                     info["documentation"],
@@ -660,8 +653,7 @@ class JsGenerator(Generator[JsLanguage]):
                 )
             )
         if info["setter"] is not None:
-            remote = info["setter"]["remote_name"]
-            name = accessor_name("set", self._property_name(remote))
+            name = accessor_name("set", info["setter"]["procedure"]["member"])
             parameter = info["setter"]["procedure"]["parameters"][-1]
             value = self.ts_type(self.as_type(parameter["type"]), True)
             result.append(
@@ -672,12 +664,6 @@ class JsGenerator(Generator[JsLanguage]):
                 )
             )
         return result
-
-    @staticmethod
-    def _property_name(remote):
-        if not Attributes.is_a_class_member(remote):
-            return Attributes.get_property_name(remote)
-        return Attributes.get_class_member_name(remote)
 
     def ts_type(self, typ, argument, server=False):
         """The TypeScript type of a value. An argument takes a wider type than a result, such
@@ -706,8 +692,10 @@ class JsGenerator(Generator[JsLanguage]):
                 return "%s | ((...args: never[]) => unknown)" % procedure
             return procedure
         if isinstance(typ, MessageType):
-            self._message_imports.add("schema")
-            return "schema.%s" % typ.message_type.__name__
+            raise RuntimeError(
+                "%s is a message type, which the client does not export"
+                % typ.message_type.__name__
+            )
         if isinstance(typ, (ClassType, EnumerationType, StructType)):
             return self._type_ref(
                 typ.protobuf_type.service,

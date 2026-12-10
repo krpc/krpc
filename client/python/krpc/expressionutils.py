@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 import krpc.schema.KRPC_pb2 as KRPC
 from krpc.attributes import Attributes
 from krpc.service import _member_name
-from krpc.types import RemoteObject, clear_type_ids
+from krpc.types import RemoteObject
 
 if TYPE_CHECKING:
     from krpc.connection import Connection
@@ -96,7 +96,7 @@ class Metadata:
         self.mapped_types: dict[tuple[str, str], str] = {}
         # (service, procedure name) -> procedure
         self.procedures: dict[tuple[str, str], KRPC.Procedure] = {}
-        for service in clear_type_ids(connection._krpc.get_services()).services:
+        for service in connection._get_services().services:
             for exception in service.exceptions:
                 self.exceptions.append((service.name, exception.name))
                 if exception.mapped_type:

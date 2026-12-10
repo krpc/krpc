@@ -281,6 +281,18 @@ Service documentation string.
 
 
 
+.. function:: getDeprecatedSetterProperty()
+              setDeprecatedSetterProperty(value)
+
+   A property whose setter alone is deprecated.
+
+   :Property: Can be read or written
+   :rtype: ``number``
+   
+
+
+
+
 .. function:: deprecatedStructProcedure()
 
    .. warning:: Deprecated. Use :class:`TestService.TestStruct` instead.

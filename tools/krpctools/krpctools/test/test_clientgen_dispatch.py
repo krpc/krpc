@@ -9,6 +9,7 @@ from ..clientgen.dispatch import (
     JavaDispatchGenerator,
 )
 from ..definitions import Definitions
+from . import fixtures as fx
 
 
 def generate_from(language, generator, service, defs):
@@ -21,9 +22,9 @@ def generate_from(language, generator, service, defs):
 
 
 def generate(language, generator, service):
-    defs = {}
+    defs = []
     for name in ("KRPC", "TestService"):
-        defs.update(
+        defs.extend(
             json.loads(
                 files("krpctools.test")
                 .joinpath(name + ".json")
@@ -194,16 +195,13 @@ class TestClientGenDispatch(unittest.TestCase):
         self.assertIn(
             "return Result.String (connection.KRPC ().GetClientName ());", content
         )
-        # A protobuf message is returned serialized
-        self.assertIn(
-            "return Result.Message (connection.KRPC ().GetServices ());", content
-        )
         self.assertIn(
             "return Result_KRPC_ServerStatus (connection.KRPC ().GetStatus ());",
             content,
         )
         # An internal procedure has no stub to call
         self.assertNotIn('"AddFunctionStream"', content)
+        self.assertNotIn('"GetServices"', content)
         content = generate("cnano", CnanoDispatchGenerator, "KRPC")
         self.assertIn("return KRPC_ServerStatus::result(result);", content)
         # A protobuf message is never an argument
@@ -211,24 +209,10 @@ class TestClientGenDispatch(unittest.TestCase):
 
     def test_stream(self):
         # A stream is returned as its id
-        service = {
-            "id": 1,
-            "documentation": "",
-            "procedures": {
-                "GetStream": {
-                    "id": 1,
-                    "parameters": [],
-                    "return_type": {"code": "STREAM"},
-                    "documentation": "",
-                }
-            },
-            "classes": {},
-            "enumerations": {},
-            "exceptions": {},
-            "structs": {},
-        }
+        stream = fx.procedure("GetStream", 1, [], fx.typ("stream"))
+        service = fx.service("ServiceA", 1, procedures=[stream])
         content = generate_from(
-            "csharp", CsharpDispatchGenerator, "ServiceA", {"ServiceA": service}
+            "csharp", CsharpDispatchGenerator, "ServiceA", [service]
         )
         self.assertIn(
             "return Result.Uint64 (connection.ServiceA ().GetStream ());", content

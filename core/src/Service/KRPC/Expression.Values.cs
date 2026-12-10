@@ -286,7 +286,7 @@ namespace KRPC.Service.KRPC
             return structure;
         }
 
-        static Expression GetField (LinqExpression structure, PropertyInfo field)
+        static Expression GetField (LinqExpression structure, System.Reflection.PropertyInfo field)
         {
             return new Expression (
                 LinqExpression.Property (structure, field),

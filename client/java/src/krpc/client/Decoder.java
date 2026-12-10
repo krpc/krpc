@@ -2,7 +2,6 @@ package krpc.client;
 
 import com.google.protobuf.ByteString;
 import com.google.protobuf.CodedInputStream;
-import com.google.protobuf.Message;
 import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
@@ -107,8 +106,6 @@ public class Decoder {
           return decodeSet(data, type.getTypes(0), connection);
         case DICTIONARY:
           return decodeDictionary(data, type.getTypes(0), type.getTypes(1), connection);
-        case SERVICES:
-          return decodeMessage(KRPC.Services.newBuilder(), data);
         case STREAM:
           return decodeUint64(data);
         case EVENT:
@@ -366,10 +363,5 @@ public class Decoder {
       dictionary.put(key, value);
     }
     return dictionary;
-  }
-
-  static Message decodeMessage(Message.Builder builder, ByteString data) throws IOException {
-    builder.mergeFrom(data);
-    return builder.build();
   }
 }

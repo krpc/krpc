@@ -196,6 +196,15 @@ Service documentation string.
 
 
 
+.. attribute:: deprecated_setter_property: number
+
+   A property whose setter alone is deprecated.
+
+   :Attribute: Can be read or written
+
+
+
+
 .. staticmethod:: deprecated_struct_procedure(): TestService.DeprecatedStruct
 
    .. warning:: Deprecated. Use :class:`TestService.TestStruct` instead.

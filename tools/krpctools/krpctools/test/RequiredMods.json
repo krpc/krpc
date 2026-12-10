@@ -1,150 +1,255 @@
-{
-  "ModsService": {
+[
+  {
+    "name": "ModsService",
     "id": 1,
-    "documentation": "<doc>\n<summary>\nA service whose members require mods.\n</summary>\n</doc>",
-    "procedures": {
-      "get_Available": {
-        "id": 1,
-        "parameters": [],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "documentation": "<doc>\n<summary>\nWhether the mods are installed.\n</summary>\n</doc>"
-      },
-      "Plain": {
-        "id": 2,
-        "parameters": [],
-        "documentation": "<doc>\n<summary>\nA procedure that requires no mod.\n</summary>\n</doc>"
-      },
-      "OneMod": {
-        "id": 3,
-        "parameters": [],
-        "required_mods": [
-          [
-            "ModA"
-          ]
-        ],
-        "documentation": "<doc>\n<summary>\nA procedure that requires one mod.\n</summary>\n</doc>"
-      },
-      "AllMods": {
+    "procedures": [
+      {
+        "name": "AllMods",
+        "procedure": "AllMods",
         "id": 4,
         "parameters": [],
+        "return_type": null,
+        "game_scenes": [],
+        "documentation": "<doc>\n<summary>\nA procedure that requires two mods.\n</summary>\n</doc>",
+        "deprecated": false,
+        "deprecated_reason": "",
+        "internal": false,
+        "multi_tick": false,
         "required_mods": [
-          [
-            "ModA",
-            "ModB"
-          ]
-        ],
-        "documentation": "<doc>\n<summary>\nA procedure that requires two mods.\n</summary>\n</doc>"
+          {
+            "mods": [
+              "ModA",
+              "ModB"
+            ]
+          }
+        ]
       },
-      "AnyMod": {
+      {
+        "name": "AnyMod",
+        "procedure": "AnyMod",
         "id": 5,
         "parameters": [],
+        "return_type": null,
+        "game_scenes": [],
+        "documentation": "<doc>\n<summary>\nA procedure that requires either of two mods.\n</summary>\n</doc>",
+        "deprecated": false,
+        "deprecated_reason": "",
+        "internal": false,
+        "multi_tick": false,
         "required_mods": [
-          [
-            "ModA"
-          ],
-          [
-            "ModB"
-          ]
-        ],
-        "documentation": "<doc>\n<summary>\nA procedure that requires either of two mods.\n</summary>\n</doc>"
+          {
+            "mods": [
+              "ModA"
+            ]
+          },
+          {
+            "mods": [
+              "ModB"
+            ]
+          }
+        ]
       },
-      "get_Tag": {
-        "id": 6,
+      {
+        "name": "OneMod",
+        "procedure": "OneMod",
+        "id": 3,
         "parameters": [],
-        "return_type": {
-          "code": "STRING"
-        },
+        "return_type": null,
+        "game_scenes": [],
+        "documentation": "<doc>\n<summary>\nA procedure that requires one mod.\n</summary>\n</doc>",
+        "deprecated": false,
+        "deprecated_reason": "",
+        "internal": false,
+        "multi_tick": false,
         "required_mods": [
-          [
-            "ModB"
-          ]
-        ],
-        "documentation": "<doc>\n<summary>\nA property that requires a mod.\n</summary>\n</doc>"
-      },
-      "set_Tag": {
-        "id": 7,
-        "parameters": [
           {
-            "name": "value",
-            "type": {
-              "code": "STRING"
-            }
+            "mods": [
+              "ModA"
+            ]
           }
-        ],
-        "required_mods": [
-          [
-            "ModB"
-          ]
-        ],
-        "documentation": ""
+        ]
       },
-      "Antenna_Point": {
-        "id": 8,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "ModsService",
-              "name": "Antenna"
-            }
-          }
-        ],
-        "required_mods": [
-          [
-            "ModA"
-          ]
-        ],
-        "documentation": "<doc>\n<summary>\nA method that requires a mod.\n</summary>\n</doc>"
-      },
-      "Antenna_get_Enabled": {
-        "id": 9,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "ModsService",
-              "name": "Antenna"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "required_mods": [
-          [
-            "ModA"
-          ]
-        ],
-        "documentation": "<doc>\n<summary>\nA property that requires a mod.\n</summary>\n</doc>"
-      },
-      "Antenna_static_Find": {
-        "id": 10,
-        "parameters": [],
-        "return_type": {
-          "code": "CLASS",
-          "service": "ModsService",
-          "name": "Antenna"
-        },
-        "required_mods": [
-          [
-            "ModA"
-          ]
-        ],
-        "documentation": "<doc>\n<summary>\nA static method that requires a mod.\n</summary>\n</doc>"
-      }
-    },
-    "classes": {
-      "Antenna": {
+      {
+        "name": "Plain",
+        "procedure": "Plain",
         "id": 2,
-        "documentation": "<doc>\n<summary>\nA class whose members require a mod.\n</summary>\n</doc>"
+        "parameters": [],
+        "return_type": null,
+        "game_scenes": [],
+        "documentation": "<doc>\n<summary>\nA procedure that requires no mod.\n</summary>\n</doc>",
+        "deprecated": false,
+        "deprecated_reason": "",
+        "internal": false,
+        "multi_tick": false,
+        "required_mods": []
       }
-    },
-    "enumerations": {},
-    "exceptions": {},
-    "structs": {}
+    ],
+    "properties": [
+      {
+        "name": "Available",
+        "type": {
+          "kind": "bool",
+          "service": "",
+          "name": "",
+          "service_id": 0,
+          "id": 0,
+          "nullable": false,
+          "types": []
+        },
+        "documentation": "<doc>\n<summary>\nWhether the mods are installed.\n</summary>\n</doc>",
+        "getter": {
+          "procedure": "get_Available",
+          "id": 1,
+          "game_scenes": [],
+          "deprecated": false,
+          "deprecated_reason": "",
+          "multi_tick": false,
+          "required_mods": []
+        },
+        "setter": null
+      },
+      {
+        "name": "Tag",
+        "type": {
+          "kind": "string",
+          "service": "",
+          "name": "",
+          "service_id": 0,
+          "id": 0,
+          "nullable": false,
+          "types": []
+        },
+        "documentation": "<doc>\n<summary>\nA property that requires a mod.\n</summary>\n</doc>",
+        "getter": {
+          "procedure": "get_Tag",
+          "id": 6,
+          "game_scenes": [],
+          "deprecated": false,
+          "deprecated_reason": "",
+          "multi_tick": false,
+          "required_mods": [
+            {
+              "mods": [
+                "ModB"
+              ]
+            }
+          ]
+        },
+        "setter": {
+          "procedure": "set_Tag",
+          "id": 7,
+          "game_scenes": [],
+          "deprecated": false,
+          "deprecated_reason": "",
+          "multi_tick": false,
+          "required_mods": [
+            {
+              "mods": [
+                "ModB"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "classes": [
+      {
+        "name": "Antenna",
+        "id": 2,
+        "base": null,
+        "methods": [
+          {
+            "name": "Point",
+            "procedure": "Antenna_Point",
+            "id": 8,
+            "parameters": [],
+            "return_type": null,
+            "game_scenes": [],
+            "documentation": "<doc>\n<summary>\nA method that requires a mod.\n</summary>\n</doc>",
+            "deprecated": false,
+            "deprecated_reason": "",
+            "internal": false,
+            "multi_tick": false,
+            "required_mods": [
+              {
+                "mods": [
+                  "ModA"
+                ]
+              }
+            ]
+          }
+        ],
+        "static_methods": [
+          {
+            "name": "Find",
+            "procedure": "Antenna_static_Find",
+            "id": 10,
+            "parameters": [],
+            "return_type": {
+              "kind": "class",
+              "service": "ModsService",
+              "name": "Antenna",
+              "service_id": 0,
+              "id": 0,
+              "nullable": false,
+              "types": []
+            },
+            "game_scenes": [],
+            "documentation": "<doc>\n<summary>\nA static method that requires a mod.\n</summary>\n</doc>",
+            "deprecated": false,
+            "deprecated_reason": "",
+            "internal": false,
+            "multi_tick": false,
+            "required_mods": [
+              {
+                "mods": [
+                  "ModA"
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": [
+          {
+            "name": "Enabled",
+            "type": {
+              "kind": "bool",
+              "service": "",
+              "name": "",
+              "service_id": 0,
+              "id": 0,
+              "nullable": false,
+              "types": []
+            },
+            "documentation": "<doc>\n<summary>\nA property that requires a mod.\n</summary>\n</doc>",
+            "getter": {
+              "procedure": "Antenna_get_Enabled",
+              "id": 9,
+              "game_scenes": [],
+              "deprecated": false,
+              "deprecated_reason": "",
+              "multi_tick": false,
+              "required_mods": [
+                {
+                  "mods": [
+                    "ModA"
+                  ]
+                }
+              ]
+            },
+            "setter": null
+          }
+        ],
+        "documentation": "<doc>\n<summary>\nA class whose members require a mod.\n</summary>\n</doc>",
+        "deprecated": false,
+        "deprecated_reason": ""
+      }
+    ],
+    "enumerations": [],
+    "structs": [],
+    "exceptions": [],
+    "documentation": "<doc>\n<summary>\nA service whose members require mods.\n</summary>\n</doc>",
+    "deprecated": false,
+    "deprecated_reason": ""
   }
-}
+]

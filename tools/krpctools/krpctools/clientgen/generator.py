@@ -7,7 +7,6 @@ from typing import Generic, TypeVar
 
 import jinja2
 
-from krpc.attributes import Attributes
 from krpc.definitions import topological_order
 from krpc.types import (
     DictionaryType,
@@ -53,9 +52,9 @@ def inherit_deprecation(defs):
 
     defs = copy.deepcopy(defs)
     # A class's reason comes before its service's
-    for name, procedure in defs.get("procedures", {}).items():
-        if Attributes.is_a_class_member(name):
-            inherit(procedure, defs["classes"][Attributes.get_class_name(name)])
+    for procedure in defs.get("procedures", {}).values():
+        if procedure["class"] is not None:
+            inherit(procedure, defs["classes"][procedure["class"]])
     for kind in ("classes", "enumerations", "structs", "exceptions", "procedures"):
         for member in defs.get(kind, {}).values():
             inherit(member, defs)
@@ -263,30 +262,31 @@ class Generator(Generic[LanguageT]):
             base = self.class_base(*base)
 
     def class_procedures(self, service, class_name):
-        """The procedures of a class's members, including those it inherits"""
+        """The kind and member name of each procedure of a class's members, including
+        those it inherits"""
         key = (service, class_name)
         if key not in self._class_procedures:
+            procedures = self._definitions.services[service].get("procedures", {})
             self._class_procedures[key] = [
-                name
-                for name in self._definitions.services[service].get("procedures", {})
-                if Attributes.is_a_class_member(name)
-                and Attributes.get_class_name(name) == class_name
+                (x["kind"], x["member"])
+                for x in procedures.values()
+                if x["class"] == class_name
             ]
         return self._class_procedures[key]
 
     def has_static_methods(self, service, class_name):
         """Whether a class has a static method"""
         return any(
-            Attributes.is_a_class_static_method(name)
-            for name in self.class_procedures(service, class_name)
+            kind == "static_method"
+            for kind, _ in self.class_procedures(service, class_name)
         )
 
-    def declaring_class(self, service, class_name, member):
-        """The service and name of the class that declares an instance member of a class,
-        named as in the procedure names after the class name, such as get_Label"""
+    def declaring_class(self, service, class_name, kind, member):
+        """The service and name of the class that declares a method, or a property's getter
+        or setter, of a class"""
         declaring = (service, class_name)
         for base in self.class_ancestors(service, class_name):
-            if "%s_%s" % (base[1], member) in self.class_procedures(*base):
+            if (kind, member) in self.class_procedures(*base):
                 declaring = base
         return declaring
 
@@ -301,9 +301,9 @@ class Generator(Generic[LanguageT]):
             if (service, class_name) in self.class_ancestors(service, other)
         )
         return set(
-            self.parse_name(Attributes.get_class_member_name(procedure))
+            self.parse_name(member)
             for cls in classes
-            for procedure in self.class_procedures(*cls)
+            for _, member in self.class_procedures(*cls)
         )
 
     def derive_class_bases(self, context, spec, root):
@@ -351,10 +351,11 @@ class Generator(Generic[LanguageT]):
             for name in topological_order(list(classes), lambda x: x, dependencies)
         )
 
-    def is_inherited(self, class_name, member):
-        """Whether a base of a class declares an instance member, named as in the procedure
-        names after the class name, such as get_Label"""
-        return self.declaring_class(self._service, class_name, member) != (
+    def is_inherited(self, class_name, procedure):
+        """Whether a base of a class declares the method, or the property accessor, of a
+        procedure"""
+        kind, member = procedure["kind"], procedure["member"]
+        return self.declaring_class(self._service, class_name, kind, member) != (
             self._service,
             class_name,
         )
@@ -461,7 +462,12 @@ class Generator(Generic[LanguageT]):
 
         for name, procedure in self._get_defs("procedures"):
             return_type = self.get_return_type(procedure)
-            if Attributes.is_a_procedure(name):
+            kind, class_name, member = (
+                procedure["kind"],
+                procedure["class"],
+                procedure["member"],
+            )
+            if kind == "procedure":
                 context["procedures"][self.parse_name(name)] = {
                     "procedure": procedure,
                     "remote_name": name,
@@ -479,8 +485,8 @@ class Generator(Generic[LanguageT]):
                     ),
                 }
 
-            elif Attributes.is_a_property_getter(name):
-                property_name = self.parse_name(Attributes.get_property_name(name))
+            elif kind == "getter" and class_name is None:
+                property_name = self.parse_name(member)
                 if property_name not in context["properties"]:
                     context["properties"][property_name] = {
                         "type": self.parse_return_type(return_type),
@@ -500,8 +506,8 @@ class Generator(Generic[LanguageT]):
                     "returns": returns_kind(return_type),
                 }
 
-            elif Attributes.is_a_property_setter(name):
-                property_name = self.parse_name(Attributes.get_property_name(name))
+            elif kind == "setter" and class_name is None:
+                property_name = self.parse_name(member)
                 params = self.generate_context_parameters(name, procedure)
                 if property_name not in context["properties"]:
                     context["properties"][property_name] = {
@@ -521,9 +527,8 @@ class Generator(Generic[LanguageT]):
                     "remote_id": procedure["id"],
                 }
 
-            elif Attributes.is_a_class_method(name):
-                class_name = Attributes.get_class_name(name)
-                method_name = self.parse_name(Attributes.get_class_member_name(name))
+            elif kind == "method":
+                method_name = self.parse_name(member)
                 params = self.generate_context_parameters(name, procedure)
                 context["classes"][class_name]["methods"][method_name] = {
                     "procedure": procedure,
@@ -542,10 +547,9 @@ class Generator(Generic[LanguageT]):
                     ),
                 }
 
-            elif Attributes.is_a_class_static_method(name):
-                class_name = Attributes.get_class_name(name)
+            elif kind == "static_method":
                 cls = context["classes"][class_name]
-                method_name = self.parse_name(Attributes.get_class_member_name(name))
+                method_name = self.parse_name(member)
                 cls["static_methods"][method_name] = {
                     "procedure": procedure,
                     "remote_name": name,
@@ -563,10 +567,9 @@ class Generator(Generic[LanguageT]):
                     ),
                 }
 
-            elif Attributes.is_a_class_property_getter(name):
-                class_name = Attributes.get_class_name(name)
+            elif kind == "getter":
                 cls = context["classes"][class_name]
-                property_name = self.parse_name(Attributes.get_class_member_name(name))
+                property_name = self.parse_name(member)
                 if property_name not in cls["properties"]:
                     cls["properties"][property_name] = {
                         "type": self.parse_return_type(return_type),
@@ -586,10 +589,9 @@ class Generator(Generic[LanguageT]):
                     "returns": returns_kind(return_type),
                 }
 
-            elif Attributes.is_a_class_property_setter(name):
-                class_name = Attributes.get_class_name(name)
+            else:
                 cls = context["classes"][class_name]
-                property_name = self.parse_name(Attributes.get_class_member_name(name))
+                property_name = self.parse_name(member)
                 if property_name not in cls["properties"]:
                     params = self.generate_context_parameters(name, procedure)
                     cls["properties"][property_name] = {
@@ -623,16 +625,11 @@ class Generator(Generic[LanguageT]):
         context["exceptions"] = sort_dict(context["exceptions"])
         # Mark the instance members a base class declares
         for class_name, cls in context["classes"].items():
-            prefix = len(class_name) + 1
             for method in cls["methods"].values():
-                method["inherited"] = self.is_inherited(
-                    class_name, method["remote_name"][prefix:]
-                )
+                method["inherited"] = self.is_inherited(class_name, method["procedure"])
             for prop in cls["properties"].values():
                 accessor = prop["getter"] or prop["setter"]
-                prop["inherited"] = self.is_inherited(
-                    class_name, accessor["remote_name"][prefix:]
-                )
+                prop["inherited"] = self.is_inherited(class_name, accessor["procedure"])
 
         for cls in context["classes"].values():
             cls["methods"] = sort_dict(cls["methods"])

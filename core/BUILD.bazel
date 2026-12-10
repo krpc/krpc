@@ -49,6 +49,8 @@ internals_visible_to = [
     # The Benchmark service runs a call through Services, the server's own dispatch path
     "KRPC.Benchmark",
     "KRPC.Core.ScanTest",
+    # servicedefs writes the definitions with the HTTP server's codec
+    "ServiceDefinitions",
 ]
 
 csharp_library(

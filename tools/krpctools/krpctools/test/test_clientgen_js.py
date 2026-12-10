@@ -3,6 +3,7 @@ from importlib.resources import files
 
 from krpctools.clientgen.js import JsGenerator
 from krpctools.definitions import Definitions
+from krpctools.test import fixtures as fx
 from krpctools.test.clientgentest import ClientGenTestCase
 
 
@@ -34,29 +35,14 @@ class TestClientGenJs(ClientGenTestCase, unittest.TestCase):
 
     def test_parameter_named_options(self):
         # The parameter of the named arguments takes another name than a parameter's
-        defs = {
-            "Service": {
-                "id": 1,
-                "documentation": "",
-                "procedures": {
-                    "Choose": {
-                        "id": 1,
-                        "parameters": [
-                            {"name": "options", "type": {"code": "STRING"}},
-                            {
-                                "name": "label",
-                                "type": {"code": "STRING"},
-                                "default_value": "AA==",
-                            },
-                        ],
-                        "documentation": "",
-                    }
-                },
-                "classes": {},
-                "enumerations": {},
-                "exceptions": {},
-            }
-        }
+        string = fx.typ("string")
+        parameters = [
+            fx.parameter("options", string),
+            fx.parameter("label", string, "AA=="),
+        ]
+        defs = [
+            fx.service("Service", 1, procedures=[fx.procedure("Choose", 1, parameters)])
+        ]
         actual = self.generate("Service", defs)
         self.assertIn(
             "choose(options: string, options_: { label?: string }): Promise<void>;",

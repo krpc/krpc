@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Linq;
 
 namespace KRPC.Service.Scanner
@@ -23,17 +22,6 @@ namespace KRPC.Service.Scanner
             base (serviceName, structType)
         {
             Fields = fields;
-        }
-
-        /// <summary>
-        /// The values of the signature in a service definition.
-        /// </summary>
-        internal OrderedDictionary Serialize ()
-        {
-            var result = SerializeStart ();
-            result ["fields"] = Fields.Select (x => x.Serialize ()).ToList ();
-            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
-            return result;
         }
     }
 }

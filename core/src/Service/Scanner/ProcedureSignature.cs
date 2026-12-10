@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Linq;
 using KRPC.Mods;
 using KRPC.Service.Attributes;
@@ -217,29 +216,6 @@ namespace KRPC.Service.Scanner
             get {
                 return Kind == ProcedureKind.Getter || Kind == ProcedureKind.Setter;
             }
-        }
-
-        /// <summary>
-        /// The values of the signature in a service definition.
-        /// </summary>
-        internal OrderedDictionary Serialize ()
-        {
-            var result = new OrderedDictionary ();
-            result ["id"] = Id;
-            result ["parameters"] = Parameters.Select (x => x.Serialize ()).ToList ();
-            if (HasReturnType)
-                result ["return_type"] = TypeUtils.SerializeType (ReturnSpec);
-            if (GameScene != GameScene.All)
-                result ["game_scenes"] = GameSceneUtils.Serialize(GameScene);
-            if (RequiredMods != null)
-                result ["required_mods"] = RequiredMods.Names ();
-            result ["documentation"] = Documentation;
-            ServiceSignature.SerializeDeprecation (result, Deprecated, DeprecatedReason);
-            if (Internal)
-                result ["internal"] = true;
-            if (IsOperation)
-                result ["multi_tick"] = true;
-            return result;
         }
     }
 }

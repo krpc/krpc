@@ -99,6 +99,9 @@ the same way:
    $ krpc-servicedefs --reference-dir=/path/to/ksp/KSP_Data/Managed \
        -o LaunchControl.json LaunchControl LaunchControl.dll
 
+The file holds the value of ``KRPC.Services`` for the service, as JSON in the form of
+:ref:`http-values`.
+
 Example
 -------
 

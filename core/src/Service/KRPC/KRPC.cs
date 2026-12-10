@@ -72,13 +72,26 @@ namespace KRPC.Service.KRPC
         }
 
         /// <summary>
-        /// The services the server provides, with their procedures, classes, enumerations,
-        /// structures and exceptions.
+        /// The services the server provides, as the message a client library builds its
+        /// services from.
         /// </summary>
-        [KRPCProcedure]
+        [KRPCProcedure (Internal = true)]
         public static Messages.Services GetServices ()
         {
-            return new Messages.Services (Services.Instance.Signatures.Values.ToList ());
+            return new Messages.Services (global::KRPC.Service.Services.Instance.Signatures.Values.ToList ());
+        }
+
+        /// <summary>
+        /// The services the server provides, with their procedures, properties, classes,
+        /// enumerations, structures and exceptions, sorted by name.
+        /// </summary>
+        [KRPCProperty]
+        public static IList<ServiceInfo> Services {
+            get {
+                return global::KRPC.Service.Services.Instance.Signatures.Values
+                    .OrderBy (x => x.Name, StringComparer.Ordinal)
+                    .Select (x => new ServiceInfo (x)).ToList ();
+            }
         }
 
         /// <summary>

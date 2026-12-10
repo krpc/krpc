@@ -7,7 +7,6 @@ using KRPC.Service.Attributes;
 using KRPC.Service.Messages;
 using KRPC.Service.Scanner;
 using NUnit.Framework;
-using System.Text.Json;
 
 namespace KRPC.Test.Service
 {
@@ -61,15 +60,6 @@ namespace KRPC.Test.Service
         public void IsAValidType (Type type)
         {
             Assert.IsTrue (TypeUtils.IsAValidType (type));
-        }
-
-        [Test]
-        public void SerializeNullableType ()
-        {
-            var spec = TypeSpec.Create (typeof(TestService.TestClass), true, null, null);
-            Assert.AreEqual (
-                "{\"code\":\"CLASS\",\"service\":\"TestService\",\"name\":\"TestClass\",\"nullable\":true}",
-                JsonSerializer.Serialize (TypeUtils.SerializeType (spec)));
         }
 
         [TestCase (typeof(TestService.TestEnumWithoutAttribute))]
@@ -814,63 +804,6 @@ namespace KRPC.Test.Service
         public void InvalidIdentifier (string identifier)
         {
             Assert.Throws<ServiceException> (() => ValidationUtils.ValidateIdentifier (identifier));
-        }
-
-        [TestCase ("{\"code\":\"STRING\"}", typeof(string))]
-        [TestCase ("{\"code\":\"SINT64\"}", typeof(long))]
-        [TestCase ("{\"code\":\"DOUBLE\"}", typeof(double))]
-        [TestCase ("{\"code\":\"FLOAT\"}", typeof(float))]
-        [TestCase ("{\"code\":\"SINT32\"}", typeof(int))]
-        [TestCase ("{\"code\":\"UINT32\"}", typeof(uint))]
-        [TestCase ("{\"code\":\"UINT64\"}", typeof(ulong))]
-        [TestCase ("{\"code\":\"BOOL\"}", typeof(bool))]
-        [TestCase ("{\"code\":\"BYTES\"}", typeof(byte[]))]
-        [TestCase ("{\"code\":\"SINT32\",\"nullable\":true}", typeof(int?))]
-        [TestCase ("{\"code\":\"LIST\",\"types\":[{\"code\":\"DOUBLE\",\"nullable\":true}]}",
-                   typeof(IList<double?>))]
-        [TestCase ("{\"code\":\"STREAM\"}", typeof(global::KRPC.Service.Messages.Stream))]
-        [TestCase ("{\"code\":\"PROCEDURE_CALL\"}", typeof(global::KRPC.Service.Messages.ProcedureCall))]
-        [TestCase ("{\"code\":\"SERVICES\"}", typeof(global::KRPC.Service.Messages.Services))]
-        [TestCase ("{\"code\":\"EVENT\"}", typeof(global::KRPC.Service.Event))]
-        [TestCase ("{\"code\":\"CLASS\",\"service\":\"TestService\",\"name\":\"TestClass\"}",
-                   typeof(TestService.TestClass))]
-        [TestCase ("{\"code\":\"ENUMERATION\",\"service\":\"TestService\",\"name\":\"TestEnum\"}",
-                   typeof(TestService.TestEnum))]
-        [TestCase ("{\"code\":\"LIST\",\"types\":[{\"code\":\"STRING\"}]}", typeof(IList<string>))]
-        [TestCase ("{\"code\":\"DICTIONARY\",\"types\":[{\"code\":\"SINT32\"},{\"code\":\"STRING\"}]}",
-                   typeof(IDictionary<int,string>))]
-        [TestCase ("{\"code\":\"SET\",\"types\":[{\"code\":\"SINT64\"}]}", typeof(HashSet<long>))]
-        [TestCase ("{\"code\":\"TUPLE\",\"types\":[{\"code\":\"SINT64\"}]}", typeof(Tuple<long>))]
-        [TestCase ("{\"code\":\"TUPLE\",\"types\":[{\"code\":\"SINT64\"},{\"code\":\"SINT32\"}]}",
-                   typeof(Tuple<long,int>))]
-        [TestCase ("{\"code\":\"TUPLE\",\"types\":[{\"code\":\"SINT64\"}," +
-                   "{\"code\":\"SINT32\"},{\"code\":\"STRING\"}]}",
-                   typeof(Tuple<long,int,string>))]
-        [TestCase ("{\"code\":\"LIST\",\"types\":[" +
-                   "{\"code\":\"DICTIONARY\",\"types\":[{\"code\":\"SINT32\"},{\"code\":\"STRING\"}]}" +
-                   "]}", typeof(IList<IDictionary<int,string>>))]
-        [TestCase ("{\"code\":\"LIST\",\"types\":[" +
-                   "{\"code\":\"CLASS\",\"service\":\"TestService\",\"name\":\"TestClass\"}" +
-                   "]}", typeof(IList<TestService.TestClass>))]
-        [TestCase ("{\"code\":\"LIST\",\"types\":[" +
-                   "{\"code\":\"ENUMERATION\",\"service\":\"TestService\",\"name\":\"TestEnum\"}" +
-                   "]}", typeof(IList<TestService.TestEnum>))]
-        [TestCase ("{\"code\":\"STRUCT\",\"service\":\"TestService\",\"name\":\"TestStruct\"}",
-                   typeof(TestService.TestStruct))]
-        [TestCase ("{\"code\":\"LIST\",\"types\":[" +
-                   "{\"code\":\"STRUCT\",\"service\":\"TestService\",\"name\":\"TestStruct\"}" +
-                   "]}", typeof(IList<TestService.TestStruct>))]
-        public void SerializeType (string name, Type type)
-        {
-            Assert.AreEqual (name, JsonSerializer.Serialize (TypeUtils.SerializeType (TypeSpec.Create (type))));
-        }
-
-        [TestCase (typeof(TestService.TestEnumWithoutAttribute))]
-        [TestCase (typeof(TestService))]
-        [TestCase (typeof(IDictionary<double,string>))]
-        public void InvalidSerializeType (Type type)
-        {
-            Assert.Throws<ArgumentException> (() => TypeUtils.SerializeType (TypeSpec.Create (type)));
         }
     }
 }

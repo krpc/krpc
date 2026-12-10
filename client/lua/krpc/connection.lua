@@ -44,7 +44,7 @@ function Connection:_init(transport)
   self._procedure_parameters = {}
 
   -- Set up the main KRPC service
-  local services = self:_invoke('KRPC', 'GetServices', nil, nil, self._types:services_type()).services
+  local services = self:_get_services()
 
   -- The exceptions the services define, by qualified name
   self._exceptions = {}
@@ -169,6 +169,11 @@ function Connection:_receive_response(id, return_type)
     end
     -- A case this client does not know is skipped
   end
+end
+
+--- The definitions of the services, from the internal KRPC.GetServices
+function Connection:_get_services()
+  return self:_invoke('KRPC', 'GetServices', nil, nil, self._types:services_type()).services
 end
 
 --- Execute an RPC. A nil argument is left out, so that the parameter takes its default. At a

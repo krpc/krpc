@@ -190,7 +190,6 @@ nitpick_ignore = [
     ('c:identifier', 'krpc_connection_t'),
     ('c:identifier', 'krpc_error_t'),
     ('c:identifier', 'krpc_schema_ProcedureCall'),
-    ('c:identifier', 'krpc_schema_Services'),
     ('c:identifier', 'krpc_nullable_object_t'),
     ('c:identifier', 'krpc_nullable_string_t'),
     ('c:identifier', 'krpc_tuple_double_double_t'),
@@ -211,6 +210,20 @@ nitpick_ignore = [
     ('c:identifier', 'krpc_list_StdLib_ColorRGB_t'),
     ('c:identifier', 'krpc_list_SpaceCenter_FlightLogEntry_t'),
     ('c:identifier', 'krpc_list_KRPC_ClientInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_ClassInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_EnumerationInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_EnumerationValueInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_ExceptionInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_ModRequirementInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_ParameterInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_ProcedureInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_PropertyInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_ServiceInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_StructFieldInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_StructInfo_t'),
+    ('c:identifier', 'krpc_list_KRPC_TypeInfo_t'),
+    ('c:identifier', 'krpc_nullable_KRPC_AccessorInfo_t'),
+    ('c:identifier', 'krpc_nullable_KRPC_TypeInfo_t'),
     ('c:identifier', 'krpc_list_SpaceCenter_LaunchSite_t'),
     ('c:identifier', 'krpc_list_SpaceCenter_RoboticAxis_t'),
     ('c:identifier', 'krpc_list_SpaceCenter_ScienceData_t'),
@@ -229,7 +242,6 @@ nitpick_ignore = [
     ('c:identifier', 'krpc_list_nullable_bytes_t'),
 
     ('cs:type', 'ReturnType'),
-    ('cs:type', 'KRPC.Schema.KRPC.Services'),
     ('cs:type', 'KRPC.Schema.KRPC.ConnectionResponse.Types.Status'),
     ('cs:type', 'KRPC.Schema.KRPC.Disconnect.Types.Reason'),
 
@@ -249,7 +261,6 @@ nitpick_ignore = [
     ('cpp:identifier', 'std::unique_lock'),
     ('cpp:identifier', 'krpc'),
     ('cpp:identifier', 'krpc::schema'),
-    ('cpp:identifier', 'krpc::schema::Services'),
     ('cpp:identifier', 'krpc::RemoteService'),
     ('cpp:identifier', 'krpc::services'),
     ('cpp:identifier', 'krpc::services::KRPC'),
@@ -263,7 +274,6 @@ nitpick_ignore = [
     ('java:type', 'Disconnect'),
     ('java:type', 'Disconnect.Reason'),
     ('java:type', 'krpc.schema.KRPC'),
-    ('java:type', 'krpc.schema.KRPC.Services'),
 
     ('py:class', 'bool'),
     ('py:class', 'float'),
@@ -276,7 +286,6 @@ nitpick_ignore = [
     ('py:class', 'list'),
     ('py:class', 'set'),
     ('py:class', 'dict'),
-    ('py:class', 'krpc.schema.KRPC.Services')
 ]
 
 # The builtin type names above are meant to render as plain text, since there

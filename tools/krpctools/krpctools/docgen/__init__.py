@@ -10,7 +10,7 @@ import jinja2
 
 from krpc.utils import lower_camel_case, snake_case
 
-from ..definitions import Definitions
+from ..definitions import Definitions, load_services
 from ..utils import indent, single_line
 from ..version import __version__
 from .cnano import CnanoDomain
@@ -22,7 +22,7 @@ from .http import HttpDomain
 from .java import JavaDomain
 from .js import JsDomain
 from .lua import LuaDomain
-from .nodes import Service, link_class_bases
+from .nodes import Service, link_class_bases, without_id
 from .python import PythonDomain
 from .utils import lookup_cref
 
@@ -113,15 +113,12 @@ DOMAINS = {
 
 
 def load_definitions(paths):
-    """The service definitions in the given files, merged into one dictionary"""
-    services_info = {}
-    for path in paths:
-        with builtins.open(path, encoding="utf-8") as fp:
-            services_info.update(json.load(fp))
+    """The services in the given files, the last definition of each"""
+    services_info = load_services(paths)
     if not services_info:
         print("No services found in services definition files")
         sys.exit(1)
-    return services_info
+    return list(services_info.values())
 
 
 def load_ordering(path):
@@ -143,15 +140,17 @@ def build_services(services_info, ordering):
             return 0
         return key
 
-    for info in services_info.values():
-        del info["id"]
-
     # Register everything the services define before building any documentation node, as a node
     # for a procedure's default value is built from the type the value decodes through
     definitions = Definitions(services_info)
 
     services = {
-        name: Service(name, sort=sort, types=definitions.types, **info)
+        name: Service(
+            name,
+            sort=sort,
+            types=definitions.types,
+            **without_id(info),
+        )
         for name, info in definitions.services.items()
     }
 

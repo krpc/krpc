@@ -201,7 +201,7 @@ Passed and returned as the name of one of its values:
 Passed and returned as an object with these fields:
 
 {% for field in x.fields.values() %}{{ mark_documented(field) }}
-``{{ field.name | snakecase }}`` ({{ domain.field_type(field) }})
+``{{ field.name | snakecase }}`` (``{{ domain.field_type(field) }}``)
 {% if field.deprecated %}{{ deprecated(field) | indent }}
 
 {% endif %}

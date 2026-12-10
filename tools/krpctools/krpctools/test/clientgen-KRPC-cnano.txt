@@ -28,6 +28,16 @@ typedef krpc_object_t krpc_KRPC_Expression_t;
  */
 typedef krpc_object_t krpc_KRPC_Type_t;
 
+#ifndef KRPC_TYPEDEF_KRPC_ACCESSORINFO
+#define KRPC_TYPEDEF_KRPC_ACCESSORINFO
+typedef struct krpc_KRPC_AccessorInfo_s krpc_KRPC_AccessorInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_ACCESSORINFO
+
+#ifndef KRPC_TYPEDEF_KRPC_MODREQUIREMENTINFO
+#define KRPC_TYPEDEF_KRPC_MODREQUIREMENTINFO
+typedef struct krpc_KRPC_ModRequirementInfo_s krpc_KRPC_ModRequirementInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_MODREQUIREMENTINFO
+
 #ifndef KRPC_TYPEDEF_KRPC_SERVERSETTINGS
 #define KRPC_TYPEDEF_KRPC_SERVERSETTINGS
 typedef struct krpc_KRPC_ServerSettings_s krpc_KRPC_ServerSettings_t;
@@ -43,10 +53,167 @@ typedef struct krpc_KRPC_ServerStatistics_s krpc_KRPC_ServerStatistics_t;
 typedef struct krpc_KRPC_ServerStatus_s krpc_KRPC_ServerStatus_t;
 #endif  // KRPC_TYPEDEF_KRPC_SERVERSTATUS
 
+#ifndef KRPC_TYPEDEF_KRPC_TYPEINFO
+#define KRPC_TYPEDEF_KRPC_TYPEINFO
+typedef struct krpc_KRPC_TypeInfo_s krpc_KRPC_TypeInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_TYPEINFO
+
+#ifndef KRPC_TYPEDEF_KRPC_CLASSINFO
+#define KRPC_TYPEDEF_KRPC_CLASSINFO
+typedef struct krpc_KRPC_ClassInfo_s krpc_KRPC_ClassInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_CLASSINFO
+
+#ifndef KRPC_TYPEDEF_KRPC_PROCEDUREINFO
+#define KRPC_TYPEDEF_KRPC_PROCEDUREINFO
+typedef struct krpc_KRPC_ProcedureInfo_s krpc_KRPC_ProcedureInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_PROCEDUREINFO
+
+#ifndef KRPC_TYPEDEF_KRPC_PARAMETERINFO
+#define KRPC_TYPEDEF_KRPC_PARAMETERINFO
+typedef struct krpc_KRPC_ParameterInfo_s krpc_KRPC_ParameterInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_PARAMETERINFO
+
+#ifndef KRPC_TYPEDEF_KRPC_PROPERTYINFO
+#define KRPC_TYPEDEF_KRPC_PROPERTYINFO
+typedef struct krpc_KRPC_PropertyInfo_s krpc_KRPC_PropertyInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_PROPERTYINFO
+
 #ifndef KRPC_TYPEDEF_KRPC_CLIENTINFO
 #define KRPC_TYPEDEF_KRPC_CLIENTINFO
 typedef struct krpc_KRPC_ClientInfo_s krpc_KRPC_ClientInfo_t;
 #endif  // KRPC_TYPEDEF_KRPC_CLIENTINFO
+
+#ifndef KRPC_TYPEDEF_KRPC_ENUMERATIONINFO
+#define KRPC_TYPEDEF_KRPC_ENUMERATIONINFO
+typedef struct krpc_KRPC_EnumerationInfo_s krpc_KRPC_EnumerationInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_ENUMERATIONINFO
+
+#ifndef KRPC_TYPEDEF_KRPC_ENUMERATIONVALUEINFO
+#define KRPC_TYPEDEF_KRPC_ENUMERATIONVALUEINFO
+typedef struct krpc_KRPC_EnumerationValueInfo_s krpc_KRPC_EnumerationValueInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_ENUMERATIONVALUEINFO
+
+#ifndef KRPC_TYPEDEF_KRPC_EXCEPTIONINFO
+#define KRPC_TYPEDEF_KRPC_EXCEPTIONINFO
+typedef struct krpc_KRPC_ExceptionInfo_s krpc_KRPC_ExceptionInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_EXCEPTIONINFO
+
+#ifndef KRPC_TYPEDEF_KRPC_SERVICEINFO
+#define KRPC_TYPEDEF_KRPC_SERVICEINFO
+typedef struct krpc_KRPC_ServiceInfo_s krpc_KRPC_ServiceInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_SERVICEINFO
+
+#ifndef KRPC_TYPEDEF_KRPC_STRUCTINFO
+#define KRPC_TYPEDEF_KRPC_STRUCTINFO
+typedef struct krpc_KRPC_StructInfo_s krpc_KRPC_StructInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_STRUCTINFO
+
+#ifndef KRPC_TYPEDEF_KRPC_STRUCTFIELDINFO
+#define KRPC_TYPEDEF_KRPC_STRUCTFIELDINFO
+typedef struct krpc_KRPC_StructFieldInfo_s krpc_KRPC_StructFieldInfo_t;
+#endif  // KRPC_TYPEDEF_KRPC_STRUCTFIELDINFO
+
+#ifndef KRPC_TYPE_LIST_ENUM
+#define KRPC_TYPE_LIST_ENUM
+
+typedef struct krpc_list_enum_s krpc_list_enum_t;
+struct krpc_list_enum_s {
+  size_t size;
+  krpc_enum_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_enum(
+  pb_ostream_t * stream, const krpc_list_enum_t * value);
+static inline krpc_error_t krpc_encode_size_list_enum(
+  size_t * size, const krpc_list_enum_t * value);
+static inline bool krpc_encode_callback_list_enum(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_enum(
+  pb_istream_t * stream, krpc_list_enum_t * value);
+
+#endif  // KRPC_TYPE_LIST_ENUM
+
+#ifndef KRPC_TYPE_LIST_KRPC_MODREQUIREMENTINFO
+#define KRPC_TYPE_LIST_KRPC_MODREQUIREMENTINFO
+
+typedef struct krpc_list_KRPC_ModRequirementInfo_s krpc_list_KRPC_ModRequirementInfo_t;
+struct krpc_list_KRPC_ModRequirementInfo_s {
+  size_t size;
+  krpc_KRPC_ModRequirementInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_ModRequirementInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ModRequirementInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_ModRequirementInfo(
+  size_t * size, const krpc_list_KRPC_ModRequirementInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_ModRequirementInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_ModRequirementInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ModRequirementInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_MODREQUIREMENTINFO
+
+#ifndef KRPC_TYPE_KRPC_ACCESSORINFO
+#define KRPC_TYPE_KRPC_ACCESSORINFO
+
+struct krpc_KRPC_AccessorInfo_s {
+  char * procedure;
+  uint32_t id;
+  krpc_list_enum_t game_scenes;
+  bool deprecated;
+  char * deprecated_reason;
+  bool multi_tick;
+  krpc_list_KRPC_ModRequirementInfo_t required_mods;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_AccessorInfo(
+  pb_ostream_t * stream, const krpc_KRPC_AccessorInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_AccessorInfo(
+  size_t * size, const krpc_KRPC_AccessorInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_AccessorInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_AccessorInfo(
+  pb_istream_t * stream, krpc_KRPC_AccessorInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_ACCESSORINFO
+
+#ifndef KRPC_TYPE_LIST_STRING
+#define KRPC_TYPE_LIST_STRING
+
+typedef struct krpc_list_string_s krpc_list_string_t;
+struct krpc_list_string_s {
+  size_t size;
+  char * * items;
+};
+
+static inline krpc_error_t krpc_encode_list_string(
+  pb_ostream_t * stream, const krpc_list_string_t * value);
+static inline krpc_error_t krpc_encode_size_list_string(
+  size_t * size, const krpc_list_string_t * value);
+static inline bool krpc_encode_callback_list_string(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_string(
+  pb_istream_t * stream, krpc_list_string_t * value);
+
+#endif  // KRPC_TYPE_LIST_STRING
+
+#ifndef KRPC_TYPE_KRPC_MODREQUIREMENTINFO
+#define KRPC_TYPE_KRPC_MODREQUIREMENTINFO
+
+struct krpc_KRPC_ModRequirementInfo_s {
+  krpc_list_string_t mods;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_ModRequirementInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ModRequirementInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_ModRequirementInfo(
+  size_t * size, const krpc_KRPC_ModRequirementInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_ModRequirementInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_ModRequirementInfo(
+  pb_istream_t * stream, krpc_KRPC_ModRequirementInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_MODREQUIREMENTINFO
 
 #ifndef KRPC_TYPE_KRPC_SERVERSETTINGS
 #define KRPC_TYPE_KRPC_SERVERSETTINGS
@@ -126,6 +293,50 @@ static inline krpc_error_t krpc_decode_KRPC_ServerStatus(
 
 #endif  // KRPC_TYPE_KRPC_SERVERSTATUS
 
+#ifndef KRPC_TYPE_LIST_KRPC_TYPEINFO
+#define KRPC_TYPE_LIST_KRPC_TYPEINFO
+
+typedef struct krpc_list_KRPC_TypeInfo_s krpc_list_KRPC_TypeInfo_t;
+struct krpc_list_KRPC_TypeInfo_s {
+  size_t size;
+  krpc_KRPC_TypeInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_TypeInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_TypeInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_TypeInfo(
+  size_t * size, const krpc_list_KRPC_TypeInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_TypeInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_TypeInfo(
+  pb_istream_t * stream, krpc_list_KRPC_TypeInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_TYPEINFO
+
+#ifndef KRPC_TYPE_KRPC_TYPEINFO
+#define KRPC_TYPE_KRPC_TYPEINFO
+
+struct krpc_KRPC_TypeInfo_s {
+  krpc_enum_t kind;
+  char * service;
+  char * name;
+  uint32_t service_id;
+  uint32_t id;
+  bool nullable;
+  krpc_list_KRPC_TypeInfo_t types;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_TypeInfo(
+  pb_ostream_t * stream, const krpc_KRPC_TypeInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_TypeInfo(
+  size_t * size, const krpc_KRPC_TypeInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_TypeInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_TypeInfo(
+  pb_istream_t * stream, krpc_KRPC_TypeInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_TYPEINFO
+
 #ifndef KRPC_TYPE_DICTIONARY_INT32_OBJECT
 #define KRPC_TYPE_DICTIONARY_INT32_OBJECT
 
@@ -178,6 +389,225 @@ static inline krpc_error_t krpc_decode_dictionary_string_object(
 
 #endif  // KRPC_TYPE_DICTIONARY_STRING_OBJECT
 
+#ifndef KRPC_TYPE_LIST_KRPC_CLASSINFO
+#define KRPC_TYPE_LIST_KRPC_CLASSINFO
+
+typedef struct krpc_list_KRPC_ClassInfo_s krpc_list_KRPC_ClassInfo_t;
+struct krpc_list_KRPC_ClassInfo_s {
+  size_t size;
+  krpc_KRPC_ClassInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_ClassInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ClassInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_ClassInfo(
+  size_t * size, const krpc_list_KRPC_ClassInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_ClassInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_ClassInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ClassInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_CLASSINFO
+
+#ifndef KRPC_TYPE_LIST_KRPC_PROCEDUREINFO
+#define KRPC_TYPE_LIST_KRPC_PROCEDUREINFO
+
+typedef struct krpc_list_KRPC_ProcedureInfo_s krpc_list_KRPC_ProcedureInfo_t;
+struct krpc_list_KRPC_ProcedureInfo_s {
+  size_t size;
+  krpc_KRPC_ProcedureInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_ProcedureInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ProcedureInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_ProcedureInfo(
+  size_t * size, const krpc_list_KRPC_ProcedureInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_ProcedureInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_ProcedureInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ProcedureInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_PROCEDUREINFO
+
+#ifndef KRPC_TYPE_LIST_KRPC_PROPERTYINFO
+#define KRPC_TYPE_LIST_KRPC_PROPERTYINFO
+
+typedef struct krpc_list_KRPC_PropertyInfo_s krpc_list_KRPC_PropertyInfo_t;
+struct krpc_list_KRPC_PropertyInfo_s {
+  size_t size;
+  krpc_KRPC_PropertyInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_PropertyInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_PropertyInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_PropertyInfo(
+  size_t * size, const krpc_list_KRPC_PropertyInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_PropertyInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_PropertyInfo(
+  pb_istream_t * stream, krpc_list_KRPC_PropertyInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_PROPERTYINFO
+
+#ifndef KRPC_TYPE_NULLABLE_KRPC_TYPEINFO
+#define KRPC_TYPE_NULLABLE_KRPC_TYPEINFO
+
+typedef struct krpc_nullable_KRPC_TypeInfo_s krpc_nullable_KRPC_TypeInfo_t;
+struct krpc_nullable_KRPC_TypeInfo_s {
+  krpc_KRPC_TypeInfo_t value;
+  bool has_value;
+};
+
+static inline krpc_error_t krpc_encode_nullable_KRPC_TypeInfo(
+  pb_ostream_t * stream, const krpc_nullable_KRPC_TypeInfo_t * value);
+static inline krpc_error_t krpc_encode_size_nullable_KRPC_TypeInfo(
+  size_t * size, const krpc_nullable_KRPC_TypeInfo_t * value);
+static inline bool krpc_encode_callback_nullable_KRPC_TypeInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_nullable_KRPC_TypeInfo(
+  pb_istream_t * stream, krpc_nullable_KRPC_TypeInfo_t * value);
+
+#endif  // KRPC_TYPE_NULLABLE_KRPC_TYPEINFO
+
+#ifndef KRPC_TYPE_KRPC_CLASSINFO
+#define KRPC_TYPE_KRPC_CLASSINFO
+
+struct krpc_KRPC_ClassInfo_s {
+  char * name;
+  uint32_t id;
+  krpc_nullable_KRPC_TypeInfo_t base;
+  krpc_list_KRPC_ProcedureInfo_t methods;
+  krpc_list_KRPC_ProcedureInfo_t static_methods;
+  krpc_list_KRPC_PropertyInfo_t properties;
+  char * documentation;
+  bool deprecated;
+  char * deprecated_reason;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_ClassInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ClassInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_ClassInfo(
+  size_t * size, const krpc_KRPC_ClassInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_ClassInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_ClassInfo(
+  pb_istream_t * stream, krpc_KRPC_ClassInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_CLASSINFO
+
+#ifndef KRPC_TYPE_LIST_KRPC_PARAMETERINFO
+#define KRPC_TYPE_LIST_KRPC_PARAMETERINFO
+
+typedef struct krpc_list_KRPC_ParameterInfo_s krpc_list_KRPC_ParameterInfo_t;
+struct krpc_list_KRPC_ParameterInfo_s {
+  size_t size;
+  krpc_KRPC_ParameterInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_ParameterInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ParameterInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_ParameterInfo(
+  size_t * size, const krpc_list_KRPC_ParameterInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_ParameterInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_ParameterInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ParameterInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_PARAMETERINFO
+
+#ifndef KRPC_TYPE_KRPC_PROCEDUREINFO
+#define KRPC_TYPE_KRPC_PROCEDUREINFO
+
+struct krpc_KRPC_ProcedureInfo_s {
+  char * name;
+  char * procedure;
+  uint32_t id;
+  krpc_list_KRPC_ParameterInfo_t parameters;
+  krpc_nullable_KRPC_TypeInfo_t return_type;
+  krpc_list_enum_t game_scenes;
+  char * documentation;
+  bool deprecated;
+  char * deprecated_reason;
+  bool internal;
+  bool multi_tick;
+  krpc_list_KRPC_ModRequirementInfo_t required_mods;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_ProcedureInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ProcedureInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_ProcedureInfo(
+  size_t * size, const krpc_KRPC_ProcedureInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_ProcedureInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_ProcedureInfo(
+  pb_istream_t * stream, krpc_KRPC_ProcedureInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_PROCEDUREINFO
+
+#ifndef KRPC_TYPE_KRPC_PARAMETERINFO
+#define KRPC_TYPE_KRPC_PARAMETERINFO
+
+struct krpc_KRPC_ParameterInfo_s {
+  char * name;
+  krpc_KRPC_TypeInfo_t type;
+  bool has_default_value;
+  krpc_bytes_t default_value;
+  bool default_value_is_null;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_ParameterInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ParameterInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_ParameterInfo(
+  size_t * size, const krpc_KRPC_ParameterInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_ParameterInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_ParameterInfo(
+  pb_istream_t * stream, krpc_KRPC_ParameterInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_PARAMETERINFO
+
+#ifndef KRPC_TYPE_NULLABLE_KRPC_ACCESSORINFO
+#define KRPC_TYPE_NULLABLE_KRPC_ACCESSORINFO
+
+typedef struct krpc_nullable_KRPC_AccessorInfo_s krpc_nullable_KRPC_AccessorInfo_t;
+struct krpc_nullable_KRPC_AccessorInfo_s {
+  krpc_KRPC_AccessorInfo_t value;
+  bool has_value;
+};
+
+static inline krpc_error_t krpc_encode_nullable_KRPC_AccessorInfo(
+  pb_ostream_t * stream, const krpc_nullable_KRPC_AccessorInfo_t * value);
+static inline krpc_error_t krpc_encode_size_nullable_KRPC_AccessorInfo(
+  size_t * size, const krpc_nullable_KRPC_AccessorInfo_t * value);
+static inline bool krpc_encode_callback_nullable_KRPC_AccessorInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_nullable_KRPC_AccessorInfo(
+  pb_istream_t * stream, krpc_nullable_KRPC_AccessorInfo_t * value);
+
+#endif  // KRPC_TYPE_NULLABLE_KRPC_ACCESSORINFO
+
+#ifndef KRPC_TYPE_KRPC_PROPERTYINFO
+#define KRPC_TYPE_KRPC_PROPERTYINFO
+
+struct krpc_KRPC_PropertyInfo_s {
+  char * name;
+  krpc_KRPC_TypeInfo_t type;
+  char * documentation;
+  krpc_nullable_KRPC_AccessorInfo_t getter;
+  krpc_nullable_KRPC_AccessorInfo_t setter;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_PropertyInfo(
+  pb_ostream_t * stream, const krpc_KRPC_PropertyInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_PropertyInfo(
+  size_t * size, const krpc_KRPC_PropertyInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_PropertyInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_PropertyInfo(
+  pb_istream_t * stream, krpc_KRPC_PropertyInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_PROPERTYINFO
+
 #ifndef KRPC_TYPE_LIST_KRPC_CLIENTINFO
 #define KRPC_TYPE_LIST_KRPC_CLIENTINFO
 
@@ -217,6 +647,268 @@ static inline krpc_error_t krpc_decode_KRPC_ClientInfo(
   pb_istream_t * stream, krpc_KRPC_ClientInfo_t * value);
 
 #endif  // KRPC_TYPE_KRPC_CLIENTINFO
+
+#ifndef KRPC_TYPE_LIST_KRPC_ENUMERATIONINFO
+#define KRPC_TYPE_LIST_KRPC_ENUMERATIONINFO
+
+typedef struct krpc_list_KRPC_EnumerationInfo_s krpc_list_KRPC_EnumerationInfo_t;
+struct krpc_list_KRPC_EnumerationInfo_s {
+  size_t size;
+  krpc_KRPC_EnumerationInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_EnumerationInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_EnumerationInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_EnumerationInfo(
+  size_t * size, const krpc_list_KRPC_EnumerationInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_EnumerationInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_EnumerationInfo(
+  pb_istream_t * stream, krpc_list_KRPC_EnumerationInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_ENUMERATIONINFO
+
+#ifndef KRPC_TYPE_LIST_KRPC_ENUMERATIONVALUEINFO
+#define KRPC_TYPE_LIST_KRPC_ENUMERATIONVALUEINFO
+
+typedef struct krpc_list_KRPC_EnumerationValueInfo_s krpc_list_KRPC_EnumerationValueInfo_t;
+struct krpc_list_KRPC_EnumerationValueInfo_s {
+  size_t size;
+  krpc_KRPC_EnumerationValueInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_EnumerationValueInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_EnumerationValueInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_EnumerationValueInfo(
+  size_t * size, const krpc_list_KRPC_EnumerationValueInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_EnumerationValueInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_EnumerationValueInfo(
+  pb_istream_t * stream, krpc_list_KRPC_EnumerationValueInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_ENUMERATIONVALUEINFO
+
+#ifndef KRPC_TYPE_KRPC_ENUMERATIONINFO
+#define KRPC_TYPE_KRPC_ENUMERATIONINFO
+
+struct krpc_KRPC_EnumerationInfo_s {
+  char * name;
+  uint32_t id;
+  krpc_list_KRPC_EnumerationValueInfo_t values;
+  bool flags;
+  char * documentation;
+  bool deprecated;
+  char * deprecated_reason;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_EnumerationInfo(
+  pb_ostream_t * stream, const krpc_KRPC_EnumerationInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_EnumerationInfo(
+  size_t * size, const krpc_KRPC_EnumerationInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_EnumerationInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_EnumerationInfo(
+  pb_istream_t * stream, krpc_KRPC_EnumerationInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_ENUMERATIONINFO
+
+#ifndef KRPC_TYPE_KRPC_ENUMERATIONVALUEINFO
+#define KRPC_TYPE_KRPC_ENUMERATIONVALUEINFO
+
+struct krpc_KRPC_EnumerationValueInfo_s {
+  char * name;
+  int32_t value;
+  char * documentation;
+  bool deprecated;
+  char * deprecated_reason;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_EnumerationValueInfo(
+  pb_ostream_t * stream, const krpc_KRPC_EnumerationValueInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_EnumerationValueInfo(
+  size_t * size, const krpc_KRPC_EnumerationValueInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_EnumerationValueInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_EnumerationValueInfo(
+  pb_istream_t * stream, krpc_KRPC_EnumerationValueInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_ENUMERATIONVALUEINFO
+
+#ifndef KRPC_TYPE_LIST_KRPC_EXCEPTIONINFO
+#define KRPC_TYPE_LIST_KRPC_EXCEPTIONINFO
+
+typedef struct krpc_list_KRPC_ExceptionInfo_s krpc_list_KRPC_ExceptionInfo_t;
+struct krpc_list_KRPC_ExceptionInfo_s {
+  size_t size;
+  krpc_KRPC_ExceptionInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_ExceptionInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ExceptionInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_ExceptionInfo(
+  size_t * size, const krpc_list_KRPC_ExceptionInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_ExceptionInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_ExceptionInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ExceptionInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_EXCEPTIONINFO
+
+#ifndef KRPC_TYPE_KRPC_EXCEPTIONINFO
+#define KRPC_TYPE_KRPC_EXCEPTIONINFO
+
+struct krpc_KRPC_ExceptionInfo_s {
+  char * name;
+  uint32_t id;
+  char * mapped_type;
+  char * documentation;
+  bool deprecated;
+  char * deprecated_reason;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_ExceptionInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ExceptionInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_ExceptionInfo(
+  size_t * size, const krpc_KRPC_ExceptionInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_ExceptionInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_ExceptionInfo(
+  pb_istream_t * stream, krpc_KRPC_ExceptionInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_EXCEPTIONINFO
+
+#ifndef KRPC_TYPE_LIST_KRPC_SERVICEINFO
+#define KRPC_TYPE_LIST_KRPC_SERVICEINFO
+
+typedef struct krpc_list_KRPC_ServiceInfo_s krpc_list_KRPC_ServiceInfo_t;
+struct krpc_list_KRPC_ServiceInfo_s {
+  size_t size;
+  krpc_KRPC_ServiceInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_ServiceInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ServiceInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_ServiceInfo(
+  size_t * size, const krpc_list_KRPC_ServiceInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_ServiceInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_ServiceInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ServiceInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_SERVICEINFO
+
+#ifndef KRPC_TYPE_LIST_KRPC_STRUCTINFO
+#define KRPC_TYPE_LIST_KRPC_STRUCTINFO
+
+typedef struct krpc_list_KRPC_StructInfo_s krpc_list_KRPC_StructInfo_t;
+struct krpc_list_KRPC_StructInfo_s {
+  size_t size;
+  krpc_KRPC_StructInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_StructInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_StructInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_StructInfo(
+  size_t * size, const krpc_list_KRPC_StructInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_StructInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_StructInfo(
+  pb_istream_t * stream, krpc_list_KRPC_StructInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_STRUCTINFO
+
+#ifndef KRPC_TYPE_KRPC_SERVICEINFO
+#define KRPC_TYPE_KRPC_SERVICEINFO
+
+struct krpc_KRPC_ServiceInfo_s {
+  char * name;
+  uint32_t id;
+  krpc_list_KRPC_ProcedureInfo_t procedures;
+  krpc_list_KRPC_PropertyInfo_t properties;
+  krpc_list_KRPC_ClassInfo_t classes;
+  krpc_list_KRPC_EnumerationInfo_t enumerations;
+  krpc_list_KRPC_StructInfo_t structs;
+  krpc_list_KRPC_ExceptionInfo_t exceptions;
+  char * documentation;
+  bool deprecated;
+  char * deprecated_reason;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_ServiceInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ServiceInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_ServiceInfo(
+  size_t * size, const krpc_KRPC_ServiceInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_ServiceInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_ServiceInfo(
+  pb_istream_t * stream, krpc_KRPC_ServiceInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_SERVICEINFO
+
+#ifndef KRPC_TYPE_LIST_KRPC_STRUCTFIELDINFO
+#define KRPC_TYPE_LIST_KRPC_STRUCTFIELDINFO
+
+typedef struct krpc_list_KRPC_StructFieldInfo_s krpc_list_KRPC_StructFieldInfo_t;
+struct krpc_list_KRPC_StructFieldInfo_s {
+  size_t size;
+  krpc_KRPC_StructFieldInfo_t * items;
+};
+
+static inline krpc_error_t krpc_encode_list_KRPC_StructFieldInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_StructFieldInfo_t * value);
+static inline krpc_error_t krpc_encode_size_list_KRPC_StructFieldInfo(
+  size_t * size, const krpc_list_KRPC_StructFieldInfo_t * value);
+static inline bool krpc_encode_callback_list_KRPC_StructFieldInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_list_KRPC_StructFieldInfo(
+  pb_istream_t * stream, krpc_list_KRPC_StructFieldInfo_t * value);
+
+#endif  // KRPC_TYPE_LIST_KRPC_STRUCTFIELDINFO
+
+#ifndef KRPC_TYPE_KRPC_STRUCTINFO
+#define KRPC_TYPE_KRPC_STRUCTINFO
+
+struct krpc_KRPC_StructInfo_s {
+  char * name;
+  uint32_t id;
+  krpc_list_KRPC_StructFieldInfo_t fields;
+  char * documentation;
+  bool deprecated;
+  char * deprecated_reason;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_StructInfo(
+  pb_ostream_t * stream, const krpc_KRPC_StructInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_StructInfo(
+  size_t * size, const krpc_KRPC_StructInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_StructInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_StructInfo(
+  pb_istream_t * stream, krpc_KRPC_StructInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_STRUCTINFO
+
+#ifndef KRPC_TYPE_KRPC_STRUCTFIELDINFO
+#define KRPC_TYPE_KRPC_STRUCTFIELDINFO
+
+struct krpc_KRPC_StructFieldInfo_s {
+  char * name;
+  krpc_KRPC_TypeInfo_t type;
+  char * documentation;
+  bool deprecated;
+  char * deprecated_reason;
+};
+
+static inline krpc_error_t krpc_encode_KRPC_StructFieldInfo(
+  pb_ostream_t * stream, const krpc_KRPC_StructFieldInfo_t * value);
+static inline krpc_error_t krpc_encode_size_KRPC_StructFieldInfo(
+  size_t * size, const krpc_KRPC_StructFieldInfo_t * value);
+static inline bool krpc_encode_callback_KRPC_StructFieldInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
+static inline krpc_error_t krpc_decode_KRPC_StructFieldInfo(
+  pb_istream_t * stream, krpc_KRPC_StructFieldInfo_t * value);
+
+#endif  // KRPC_TYPE_KRPC_STRUCTFIELDINFO
 
 #ifndef KRPC_TYPE_LIST_OBJECT
 #define KRPC_TYPE_LIST_OBJECT
@@ -421,6 +1113,22 @@ typedef enum {
    */
   KRPC_KRPC_TYPECODE_STRUCT = 102,
   /**
+   * An event.
+   */
+  KRPC_KRPC_TYPECODE_EVENT = 200,
+  /**
+   * A call of a procedure.
+   */
+  KRPC_KRPC_TYPECODE_PROCEDURECALL = 201,
+  /**
+   * A stream.
+   */
+  KRPC_KRPC_TYPECODE_STREAM = 202,
+  /**
+   * The definitions of the services, for client libraries.
+   */
+  KRPC_KRPC_TYPECODE_SERVICES = 204,
+  /**
    * A tuple, with the types of its values in krpc_KRPC_Type_Types().
    */
   KRPC_KRPC_TYPECODE_TUPLE = 300,
@@ -442,10 +1150,84 @@ typedef enum {
 #define KRPC_CLASS_KRPC_TYPE 1u, 1893707194u
 #define KRPC_ENUMERATION_KRPC_GAMESCENE 1u, 4251095244u
 #define KRPC_ENUMERATION_KRPC_TYPECODE 1u, 1337448176u
+#define KRPC_STRUCT_KRPC_ACCESSORINFO 1u, 2041771729u
+#define KRPC_FIELD_KRPC_ACCESSORINFO_PROCEDURE 0
+#define KRPC_FIELD_KRPC_ACCESSORINFO_ID 1
+#define KRPC_FIELD_KRPC_ACCESSORINFO_GAMESCENES 2
+#define KRPC_FIELD_KRPC_ACCESSORINFO_DEPRECATED 3
+#define KRPC_FIELD_KRPC_ACCESSORINFO_DEPRECATEDREASON 4
+#define KRPC_FIELD_KRPC_ACCESSORINFO_MULTITICK 5
+#define KRPC_FIELD_KRPC_ACCESSORINFO_REQUIREDMODS 6
+#define KRPC_STRUCT_KRPC_TYPEINFO 1u, 2726561271u
+#define KRPC_FIELD_KRPC_TYPEINFO_KIND 0
+#define KRPC_FIELD_KRPC_TYPEINFO_SERVICE 1
+#define KRPC_FIELD_KRPC_TYPEINFO_NAME 2
+#define KRPC_FIELD_KRPC_TYPEINFO_SERVICEID 3
+#define KRPC_FIELD_KRPC_TYPEINFO_ID 4
+#define KRPC_FIELD_KRPC_TYPEINFO_NULLABLE 5
+#define KRPC_FIELD_KRPC_TYPEINFO_TYPES 6
+#define KRPC_STRUCT_KRPC_CLASSINFO 1u, 2819608512u
+#define KRPC_FIELD_KRPC_CLASSINFO_NAME 0
+#define KRPC_FIELD_KRPC_CLASSINFO_ID 1
+#define KRPC_FIELD_KRPC_CLASSINFO_BASE 2
+#define KRPC_FIELD_KRPC_CLASSINFO_METHODS 3
+#define KRPC_FIELD_KRPC_CLASSINFO_STATICMETHODS 4
+#define KRPC_FIELD_KRPC_CLASSINFO_PROPERTIES 5
+#define KRPC_FIELD_KRPC_CLASSINFO_DOCUMENTATION 6
+#define KRPC_FIELD_KRPC_CLASSINFO_DEPRECATED 7
+#define KRPC_FIELD_KRPC_CLASSINFO_DEPRECATEDREASON 8
 #define KRPC_STRUCT_KRPC_CLIENTINFO 1u, 1266781925u
 #define KRPC_FIELD_KRPC_CLIENTINFO_ID 0
 #define KRPC_FIELD_KRPC_CLIENTINFO_NAME 1
 #define KRPC_FIELD_KRPC_CLIENTINFO_ADDRESS 2
+#define KRPC_STRUCT_KRPC_ENUMERATIONINFO 1u, 3328410826u
+#define KRPC_FIELD_KRPC_ENUMERATIONINFO_NAME 0
+#define KRPC_FIELD_KRPC_ENUMERATIONINFO_ID 1
+#define KRPC_FIELD_KRPC_ENUMERATIONINFO_VALUES 2
+#define KRPC_FIELD_KRPC_ENUMERATIONINFO_FLAGS 3
+#define KRPC_FIELD_KRPC_ENUMERATIONINFO_DOCUMENTATION 4
+#define KRPC_FIELD_KRPC_ENUMERATIONINFO_DEPRECATED 5
+#define KRPC_FIELD_KRPC_ENUMERATIONINFO_DEPRECATEDREASON 6
+#define KRPC_STRUCT_KRPC_ENUMERATIONVALUEINFO 1u, 2216044563u
+#define KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_NAME 0
+#define KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_VALUE 1
+#define KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DOCUMENTATION 2
+#define KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DEPRECATED 3
+#define KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DEPRECATEDREASON 4
+#define KRPC_STRUCT_KRPC_EXCEPTIONINFO 1u, 2087363753u
+#define KRPC_FIELD_KRPC_EXCEPTIONINFO_NAME 0
+#define KRPC_FIELD_KRPC_EXCEPTIONINFO_ID 1
+#define KRPC_FIELD_KRPC_EXCEPTIONINFO_MAPPEDTYPE 2
+#define KRPC_FIELD_KRPC_EXCEPTIONINFO_DOCUMENTATION 3
+#define KRPC_FIELD_KRPC_EXCEPTIONINFO_DEPRECATED 4
+#define KRPC_FIELD_KRPC_EXCEPTIONINFO_DEPRECATEDREASON 5
+#define KRPC_STRUCT_KRPC_MODREQUIREMENTINFO 1u, 528198369u
+#define KRPC_FIELD_KRPC_MODREQUIREMENTINFO_MODS 0
+#define KRPC_STRUCT_KRPC_PARAMETERINFO 1u, 2963698509u
+#define KRPC_FIELD_KRPC_PARAMETERINFO_NAME 0
+#define KRPC_FIELD_KRPC_PARAMETERINFO_TYPE 1
+#define KRPC_FIELD_KRPC_PARAMETERINFO_HASDEFAULTVALUE 2
+#define KRPC_FIELD_KRPC_PARAMETERINFO_DEFAULTVALUE 3
+#define KRPC_FIELD_KRPC_PARAMETERINFO_DEFAULTVALUEISNULL 4
+#define KRPC_STRUCT_KRPC_PROCEDUREINFO 1u, 216035458u
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_NAME 0
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_PROCEDURE 1
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_ID 2
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_PARAMETERS 3
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_RETURNTYPE 4
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_GAMESCENES 5
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_DOCUMENTATION 6
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_DEPRECATED 7
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_DEPRECATEDREASON 8
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_INTERNAL 9
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_MULTITICK 10
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_REQUIREDMODS 11
+#define KRPC_STRUCT_KRPC_PROPERTYINFO 1u, 3287851901u
+#define KRPC_FIELD_KRPC_PROPERTYINFO_NAME 0
+#define KRPC_FIELD_KRPC_PROPERTYINFO_TYPE 1
+#define KRPC_FIELD_KRPC_PROPERTYINFO_DOCUMENTATION 2
+#define KRPC_FIELD_KRPC_PROPERTYINFO_GETTER 3
+#define KRPC_FIELD_KRPC_PROPERTYINFO_SETTER 4
 #define KRPC_STRUCT_KRPC_SERVERSETTINGS 1u, 1855283781u
 #define KRPC_FIELD_KRPC_SERVERSETTINGS_ADAPTIVERATECONTROL 0
 #define KRPC_FIELD_KRPC_SERVERSETTINGS_TARGETFRAMERATE 1
@@ -476,6 +1258,31 @@ typedef enum {
 #define KRPC_FIELD_KRPC_SERVERSTATUS_PROTOCOLVERSION 1
 #define KRPC_FIELD_KRPC_SERVERSTATUS_SETTINGS 2
 #define KRPC_FIELD_KRPC_SERVERSTATUS_STATISTICS 3
+#define KRPC_STRUCT_KRPC_SERVICEINFO 1u, 689971425u
+#define KRPC_FIELD_KRPC_SERVICEINFO_NAME 0
+#define KRPC_FIELD_KRPC_SERVICEINFO_ID 1
+#define KRPC_FIELD_KRPC_SERVICEINFO_PROCEDURES 2
+#define KRPC_FIELD_KRPC_SERVICEINFO_PROPERTIES 3
+#define KRPC_FIELD_KRPC_SERVICEINFO_CLASSES 4
+#define KRPC_FIELD_KRPC_SERVICEINFO_ENUMERATIONS 5
+#define KRPC_FIELD_KRPC_SERVICEINFO_STRUCTS 6
+#define KRPC_FIELD_KRPC_SERVICEINFO_EXCEPTIONS 7
+#define KRPC_FIELD_KRPC_SERVICEINFO_DOCUMENTATION 8
+#define KRPC_FIELD_KRPC_SERVICEINFO_DEPRECATED 9
+#define KRPC_FIELD_KRPC_SERVICEINFO_DEPRECATEDREASON 10
+#define KRPC_STRUCT_KRPC_STRUCTFIELDINFO 1u, 1528711588u
+#define KRPC_FIELD_KRPC_STRUCTFIELDINFO_NAME 0
+#define KRPC_FIELD_KRPC_STRUCTFIELDINFO_TYPE 1
+#define KRPC_FIELD_KRPC_STRUCTFIELDINFO_DOCUMENTATION 2
+#define KRPC_FIELD_KRPC_STRUCTFIELDINFO_DEPRECATED 3
+#define KRPC_FIELD_KRPC_STRUCTFIELDINFO_DEPRECATEDREASON 4
+#define KRPC_STRUCT_KRPC_STRUCTINFO 1u, 2763185679u
+#define KRPC_FIELD_KRPC_STRUCTINFO_NAME 0
+#define KRPC_FIELD_KRPC_STRUCTINFO_ID 1
+#define KRPC_FIELD_KRPC_STRUCTINFO_FIELDS 2
+#define KRPC_FIELD_KRPC_STRUCTINFO_DOCUMENTATION 3
+#define KRPC_FIELD_KRPC_STRUCTINFO_DEPRECATED 4
+#define KRPC_FIELD_KRPC_STRUCTINFO_DEPRECATEDREASON 5
 
 /**
  * A method was invoked where at least one of the passed arguments does not
@@ -603,25 +1410,6 @@ static inline krpc_error_t krpc_KRPC_GetClientName_call(krpc_schema_ProcedureCal
  * krpc_free_procedure_call().
  */
 static inline krpc_error_t krpc_KRPC_GetClientName_call_template(krpc_schema_ProcedureCall * procedureCall);
-
-/**
- * The services the server provides, with their procedures, classes, enumerations,
- * structures and exceptions.
- */
-static inline krpc_error_t krpc_KRPC_GetServices(krpc_connection_t connection, krpc_schema_Services * returnValue);
-
-/**
- * Fills in the call krpc_KRPC_GetServices() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
- * krpc_free_procedure_call().
- */
-static inline krpc_error_t krpc_KRPC_GetServices_call(krpc_schema_ProcedureCall * procedureCall);
-
-/**
- * Fills in the call template of krpc_KRPC_GetServices(), which names the procedure and carries no
- * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
- * krpc_free_procedure_call().
- */
-static inline krpc_error_t krpc_KRPC_GetServices_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
  * Returns the status of the server, with its version, settings and performance statistics.
@@ -850,6 +1638,25 @@ static inline krpc_error_t krpc_KRPC_set_Paused_call(krpc_schema_ProcedureCall *
  * krpc_free_procedure_call().
  */
 static inline krpc_error_t krpc_KRPC_set_Paused_call_template(krpc_schema_ProcedureCall * procedureCall);
+
+/**
+ * The services the server provides, with their procedures, properties, classes,
+ * enumerations, structures and exceptions, sorted by name.
+ */
+static inline krpc_error_t krpc_KRPC_Services(krpc_connection_t connection, krpc_list_KRPC_ServiceInfo_t * returnValue);
+
+/**
+ * Fills in the call krpc_KRPC_Services() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_KRPC_Services_call(krpc_schema_ProcedureCall * procedureCall);
+
+/**
+ * Fills in the call template of krpc_KRPC_Services(), which names the procedure and carries no
+ * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
+ * krpc_free_procedure_call().
+ */
+static inline krpc_error_t krpc_KRPC_Services_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
  * Numerical addition.
@@ -4532,6 +5339,487 @@ static inline krpc_error_t krpc_KRPC_Type_Types_call_template(krpc_schema_Proced
 
 // Implementation
 
+#ifndef KRPC_IMPL_TYPE_LIST_ENUM
+#define KRPC_IMPL_TYPE_LIST_ENUM
+
+static inline bool krpc_encode_callback_items_list_enum(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_enum_t * value = (const krpc_list_enum_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_enum(&size, value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_enum(stream, value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_enum(
+  pb_ostream_t * stream, const krpc_list_enum_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_enum;
+  message.items.arg = (krpc_list_enum_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_enum(
+  size_t * size, const krpc_list_enum_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_enum(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_enum(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_enum");
+  krpc_list_enum_t * value = (krpc_list_enum_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_enum(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_enum");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_enum(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_enum(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_enum_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_enum_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_enum_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_enum(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_enum(
+  pb_istream_t * stream, krpc_list_enum_t * value) {
+  typedef struct State { size_t capacity; krpc_list_enum_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_enum_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_enum_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_enum;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_ENUM
+
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_MODREQUIREMENTINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_MODREQUIREMENTINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_ModRequirementInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_ModRequirementInfo_t * value = (const krpc_list_KRPC_ModRequirementInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ModRequirementInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ModRequirementInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_ModRequirementInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ModRequirementInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_ModRequirementInfo;
+  message.items.arg = (krpc_list_KRPC_ModRequirementInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_ModRequirementInfo(
+  size_t * size, const krpc_list_KRPC_ModRequirementInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_ModRequirementInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_ModRequirementInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_ModRequirementInfo");
+  krpc_list_KRPC_ModRequirementInfo_t * value = (krpc_list_KRPC_ModRequirementInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ModRequirementInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_ModRequirementInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ModRequirementInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_ModRequirementInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ModRequirementInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_ModRequirementInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ModRequirementInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ModRequirementInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_ModRequirementInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ModRequirementInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ModRequirementInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_ModRequirementInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ModRequirementInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ModRequirementInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_MODREQUIREMENTINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_ACCESSORINFO
+#define KRPC_IMPL_TYPE_KRPC_ACCESSORINFO
+
+static inline bool krpc_encode_callback_items_KRPC_AccessorInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_AccessorInfo_t * value = (const krpc_KRPC_AccessorInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->procedure));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->procedure));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_uint32(&size, value->id));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_uint32(stream, value->id));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_enum(&size, &value->game_scenes));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_enum(stream, &value->game_scenes));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->deprecated));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->deprecated));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->deprecated_reason));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->deprecated_reason));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->multi_tick));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->multi_tick));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ModRequirementInfo(&size, &value->required_mods));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ModRequirementInfo(stream, &value->required_mods));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_AccessorInfo(
+  pb_ostream_t * stream, const krpc_KRPC_AccessorInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_AccessorInfo;
+  message.items.arg = (krpc_KRPC_AccessorInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_AccessorInfo(
+  size_t * size, const krpc_KRPC_AccessorInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_AccessorInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_AccessorInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_AccessorInfo");
+  krpc_KRPC_AccessorInfo_t * value = (krpc_KRPC_AccessorInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_AccessorInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_AccessorInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_AccessorInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_AccessorInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_AccessorInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_AccessorInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->procedure));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_uint32(stream, &value->id));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_enum(stream, &value->game_scenes));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->deprecated));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->deprecated_reason));
+    break;
+  case 5:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->multi_tick));
+    break;
+  case 6:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_ModRequirementInfo(stream, &value->required_mods));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_AccessorInfo(
+  pb_istream_t * stream, krpc_KRPC_AccessorInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_AccessorInfo;
+  typedef struct State { size_t pos; krpc_KRPC_AccessorInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 7)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_AccessorInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_ACCESSORINFO
+
+#ifndef KRPC_IMPL_TYPE_LIST_STRING
+#define KRPC_IMPL_TYPE_LIST_STRING
+
+static inline bool krpc_encode_callback_items_list_string(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_string_t * value = (const krpc_list_string_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_string(
+  pb_ostream_t * stream, const krpc_list_string_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_string;
+  message.items.arg = (krpc_list_string_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_string(
+  size_t * size, const krpc_list_string_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_string(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_string(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_string");
+  krpc_list_string_t * value = (krpc_list_string_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_string(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_string");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_string(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_string(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_string_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (char **)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(char *));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_string(
+  pb_istream_t * stream, krpc_list_string_t * value) {
+  typedef struct State { size_t capacity; krpc_list_string_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (char **)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(char *));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_string;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_STRING
+
+#ifndef KRPC_IMPL_TYPE_KRPC_MODREQUIREMENTINFO
+#define KRPC_IMPL_TYPE_KRPC_MODREQUIREMENTINFO
+
+static inline bool krpc_encode_callback_items_KRPC_ModRequirementInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_ModRequirementInfo_t * value = (const krpc_KRPC_ModRequirementInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_string(&size, &value->mods));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_string(stream, &value->mods));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_ModRequirementInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ModRequirementInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_ModRequirementInfo;
+  message.items.arg = (krpc_KRPC_ModRequirementInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_ModRequirementInfo(
+  size_t * size, const krpc_KRPC_ModRequirementInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_ModRequirementInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_ModRequirementInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_ModRequirementInfo");
+  krpc_KRPC_ModRequirementInfo_t * value = (krpc_KRPC_ModRequirementInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ModRequirementInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_ModRequirementInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ModRequirementInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_ModRequirementInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_ModRequirementInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_ModRequirementInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_string(stream, &value->mods));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_ModRequirementInfo(
+  pb_istream_t * stream, krpc_KRPC_ModRequirementInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_ModRequirementInfo;
+  typedef struct State { size_t pos; krpc_KRPC_ModRequirementInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 1)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_ModRequirementInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_MODREQUIREMENTINFO
+
 #ifndef KRPC_IMPL_TYPE_KRPC_SERVERSETTINGS
 #define KRPC_IMPL_TYPE_KRPC_SERVERSETTINGS
 
@@ -5069,6 +6357,242 @@ static inline krpc_error_t krpc_decode_KRPC_ServerStatus(
 
 #endif  // KRPC_IMPL_TYPE_KRPC_SERVERSTATUS
 
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_TYPEINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_TYPEINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_TypeInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_TypeInfo_t * value = (const krpc_list_KRPC_TypeInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_TypeInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_TypeInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_TypeInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_TypeInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_TypeInfo;
+  message.items.arg = (krpc_list_KRPC_TypeInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_TypeInfo(
+  size_t * size, const krpc_list_KRPC_TypeInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_TypeInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_TypeInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_TypeInfo");
+  krpc_list_KRPC_TypeInfo_t * value = (krpc_list_KRPC_TypeInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_TypeInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_TypeInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_TypeInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_TypeInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_TypeInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_TypeInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_TypeInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_TypeInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_TypeInfo(
+  pb_istream_t * stream, krpc_list_KRPC_TypeInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_TypeInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_TypeInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_TypeInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_TypeInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_TYPEINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_TYPEINFO
+#define KRPC_IMPL_TYPE_KRPC_TYPEINFO
+
+static inline bool krpc_encode_callback_items_KRPC_TypeInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_TypeInfo_t * value = (const krpc_KRPC_TypeInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_enum(&size, value->kind));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_enum(stream, value->kind));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->service));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->service));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_uint32(&size, value->service_id));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_uint32(stream, value->service_id));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_uint32(&size, value->id));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_uint32(stream, value->id));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->nullable));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->nullable));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_TypeInfo(&size, &value->types));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_TypeInfo(stream, &value->types));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_TypeInfo(
+  pb_ostream_t * stream, const krpc_KRPC_TypeInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_TypeInfo;
+  message.items.arg = (krpc_KRPC_TypeInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_TypeInfo(
+  size_t * size, const krpc_KRPC_TypeInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_TypeInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_TypeInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_TypeInfo");
+  krpc_KRPC_TypeInfo_t * value = (krpc_KRPC_TypeInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_TypeInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_TypeInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_TypeInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_TypeInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_TypeInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_TypeInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_enum(stream, &value->kind));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->service));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_uint32(stream, &value->service_id));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_uint32(stream, &value->id));
+    break;
+  case 5:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->nullable));
+    break;
+  case 6:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_TypeInfo(stream, &value->types));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_TypeInfo(
+  pb_istream_t * stream, krpc_KRPC_TypeInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_TypeInfo;
+  typedef struct State { size_t pos; krpc_KRPC_TypeInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 7)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_TypeInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_TYPEINFO
+
 #ifndef KRPC_IMPL_TYPE_DICTIONARY_INT32_OBJECT
 #define KRPC_IMPL_TYPE_DICTIONARY_INT32_OBJECT
 
@@ -5333,6 +6857,1098 @@ static inline krpc_error_t krpc_decode_dictionary_string_object(
 
 #endif  // KRPC_IMPL_TYPE_DICTIONARY_STRING_OBJECT
 
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_CLASSINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_CLASSINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_ClassInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_ClassInfo_t * value = (const krpc_list_KRPC_ClassInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ClassInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ClassInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_ClassInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ClassInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_ClassInfo;
+  message.items.arg = (krpc_list_KRPC_ClassInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_ClassInfo(
+  size_t * size, const krpc_list_KRPC_ClassInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_ClassInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_ClassInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_ClassInfo");
+  krpc_list_KRPC_ClassInfo_t * value = (krpc_list_KRPC_ClassInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ClassInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_ClassInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ClassInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_ClassInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ClassInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_ClassInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClassInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ClassInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_ClassInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ClassInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ClassInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_ClassInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClassInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ClassInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_CLASSINFO
+
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_PROCEDUREINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_PROCEDUREINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_ProcedureInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_ProcedureInfo_t * value = (const krpc_list_KRPC_ProcedureInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ProcedureInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ProcedureInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_ProcedureInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ProcedureInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_ProcedureInfo;
+  message.items.arg = (krpc_list_KRPC_ProcedureInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_ProcedureInfo(
+  size_t * size, const krpc_list_KRPC_ProcedureInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_ProcedureInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_ProcedureInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_ProcedureInfo");
+  krpc_list_KRPC_ProcedureInfo_t * value = (krpc_list_KRPC_ProcedureInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ProcedureInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_ProcedureInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ProcedureInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_ProcedureInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ProcedureInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_ProcedureInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ProcedureInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ProcedureInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_ProcedureInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ProcedureInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ProcedureInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_ProcedureInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ProcedureInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ProcedureInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_PROCEDUREINFO
+
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_PROPERTYINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_PROPERTYINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_PropertyInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_PropertyInfo_t * value = (const krpc_list_KRPC_PropertyInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_PropertyInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_PropertyInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_PropertyInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_PropertyInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_PropertyInfo;
+  message.items.arg = (krpc_list_KRPC_PropertyInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_PropertyInfo(
+  size_t * size, const krpc_list_KRPC_PropertyInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_PropertyInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_PropertyInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_PropertyInfo");
+  krpc_list_KRPC_PropertyInfo_t * value = (krpc_list_KRPC_PropertyInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_PropertyInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_PropertyInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_PropertyInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_PropertyInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_PropertyInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_PropertyInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_PropertyInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_PropertyInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_PropertyInfo(
+  pb_istream_t * stream, krpc_list_KRPC_PropertyInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_PropertyInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_PropertyInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_PropertyInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_PropertyInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_PROPERTYINFO
+
+#ifndef KRPC_IMPL_TYPE_NULLABLE_KRPC_TYPEINFO
+#define KRPC_IMPL_TYPE_NULLABLE_KRPC_TYPEINFO
+
+
+static inline krpc_error_t krpc_encode_nullable_KRPC_TypeInfo(
+  pb_ostream_t * stream, const krpc_nullable_KRPC_TypeInfo_t * value) {
+  // A nullable position carries a presence bool before its value, and holds nothing else
+  // when that bool is false
+  KRPC_RETURN_ON_ERROR(krpc_encode_bool(stream, value->has_value));
+  if (value->has_value)
+    KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_TypeInfo(stream, &value->value));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_nullable_KRPC_TypeInfo(
+  size_t * size, const krpc_nullable_KRPC_TypeInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_nullable_KRPC_TypeInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_nullable_KRPC_TypeInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for nullable_KRPC_TypeInfo");
+  krpc_nullable_KRPC_TypeInfo_t * value = (krpc_nullable_KRPC_TypeInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_nullable_KRPC_TypeInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for nullable_KRPC_TypeInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_nullable_KRPC_TypeInfo(stream, value));
+  return true;
+}
+
+
+static inline krpc_error_t krpc_decode_nullable_KRPC_TypeInfo(
+  pb_istream_t * stream, krpc_nullable_KRPC_TypeInfo_t * value) {
+  // An absent value is left zeroed, so the member is defined whatever the caller passed in
+  memset(&value->value, 0, sizeof(value->value));
+  uint32_t present;
+  if (!pb_decode_varint32(stream, &present))
+    KRPC_FAIL_STREAM(ENCODING, "A nullable value carries no presence bool", stream);
+  if (present > 1)
+    KRPC_FAIL(ENCODING, "A presence bool is neither 0 nor 1");
+  value->has_value = present == 1;
+  if (value->has_value) {
+    KRPC_RETURN_ON_ERROR(krpc_decode_KRPC_TypeInfo(stream, &value->value));
+  } else if (stream->bytes_left > 0) {
+    KRPC_FAIL(ENCODING, "A null value carries data");
+  }
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_NULLABLE_KRPC_TYPEINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_CLASSINFO
+#define KRPC_IMPL_TYPE_KRPC_CLASSINFO
+
+static inline bool krpc_encode_callback_items_KRPC_ClassInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_ClassInfo_t * value = (const krpc_KRPC_ClassInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_uint32(&size, value->id));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_uint32(stream, value->id));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_nullable_KRPC_TypeInfo(&size, &value->base));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_nullable_KRPC_TypeInfo(stream, &value->base));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ProcedureInfo(&size, &value->methods));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ProcedureInfo(stream, &value->methods));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ProcedureInfo(&size, &value->static_methods));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ProcedureInfo(stream, &value->static_methods));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_PropertyInfo(&size, &value->properties));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_PropertyInfo(stream, &value->properties));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->documentation));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->documentation));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->deprecated));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->deprecated));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->deprecated_reason));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->deprecated_reason));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_ClassInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ClassInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_ClassInfo;
+  message.items.arg = (krpc_KRPC_ClassInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_ClassInfo(
+  size_t * size, const krpc_KRPC_ClassInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_ClassInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_ClassInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_ClassInfo");
+  krpc_KRPC_ClassInfo_t * value = (krpc_KRPC_ClassInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ClassInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_ClassInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ClassInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_ClassInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_ClassInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_ClassInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_uint32(stream, &value->id));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_nullable_KRPC_TypeInfo(stream, &value->base));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_ProcedureInfo(stream, &value->methods));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_ProcedureInfo(stream, &value->static_methods));
+    break;
+  case 5:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_PropertyInfo(stream, &value->properties));
+    break;
+  case 6:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->documentation));
+    break;
+  case 7:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->deprecated));
+    break;
+  case 8:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->deprecated_reason));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_ClassInfo(
+  pb_istream_t * stream, krpc_KRPC_ClassInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_ClassInfo;
+  typedef struct State { size_t pos; krpc_KRPC_ClassInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 9)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_ClassInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_CLASSINFO
+
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_PARAMETERINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_PARAMETERINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_ParameterInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_ParameterInfo_t * value = (const krpc_list_KRPC_ParameterInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ParameterInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ParameterInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_ParameterInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ParameterInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_ParameterInfo;
+  message.items.arg = (krpc_list_KRPC_ParameterInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_ParameterInfo(
+  size_t * size, const krpc_list_KRPC_ParameterInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_ParameterInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_ParameterInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_ParameterInfo");
+  krpc_list_KRPC_ParameterInfo_t * value = (krpc_list_KRPC_ParameterInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ParameterInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_ParameterInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ParameterInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_ParameterInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ParameterInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_ParameterInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ParameterInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ParameterInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_ParameterInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ParameterInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ParameterInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_ParameterInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ParameterInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ParameterInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_PARAMETERINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_PROCEDUREINFO
+#define KRPC_IMPL_TYPE_KRPC_PROCEDUREINFO
+
+static inline bool krpc_encode_callback_items_KRPC_ProcedureInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_ProcedureInfo_t * value = (const krpc_KRPC_ProcedureInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->procedure));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->procedure));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_uint32(&size, value->id));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_uint32(stream, value->id));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ParameterInfo(&size, &value->parameters));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ParameterInfo(stream, &value->parameters));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_nullable_KRPC_TypeInfo(&size, &value->return_type));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_nullable_KRPC_TypeInfo(stream, &value->return_type));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_enum(&size, &value->game_scenes));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_enum(stream, &value->game_scenes));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->documentation));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->documentation));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->deprecated));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->deprecated));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->deprecated_reason));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->deprecated_reason));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->internal));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->internal));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->multi_tick));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->multi_tick));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ModRequirementInfo(&size, &value->required_mods));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ModRequirementInfo(stream, &value->required_mods));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_ProcedureInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ProcedureInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_ProcedureInfo;
+  message.items.arg = (krpc_KRPC_ProcedureInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_ProcedureInfo(
+  size_t * size, const krpc_KRPC_ProcedureInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_ProcedureInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_ProcedureInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_ProcedureInfo");
+  krpc_KRPC_ProcedureInfo_t * value = (krpc_KRPC_ProcedureInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ProcedureInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_ProcedureInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ProcedureInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_ProcedureInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_ProcedureInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_ProcedureInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->procedure));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_uint32(stream, &value->id));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_ParameterInfo(stream, &value->parameters));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_nullable_KRPC_TypeInfo(stream, &value->return_type));
+    break;
+  case 5:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_enum(stream, &value->game_scenes));
+    break;
+  case 6:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->documentation));
+    break;
+  case 7:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->deprecated));
+    break;
+  case 8:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->deprecated_reason));
+    break;
+  case 9:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->internal));
+    break;
+  case 10:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->multi_tick));
+    break;
+  case 11:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_ModRequirementInfo(stream, &value->required_mods));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_ProcedureInfo(
+  pb_istream_t * stream, krpc_KRPC_ProcedureInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_ProcedureInfo;
+  typedef struct State { size_t pos; krpc_KRPC_ProcedureInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 12)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_ProcedureInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_PROCEDUREINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_PARAMETERINFO
+#define KRPC_IMPL_TYPE_KRPC_PARAMETERINFO
+
+static inline bool krpc_encode_callback_items_KRPC_ParameterInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_ParameterInfo_t * value = (const krpc_KRPC_ParameterInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_TypeInfo(&size, &value->type));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_TypeInfo(stream, &value->type));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->has_default_value));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->has_default_value));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bytes(&size, value->default_value));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bytes(stream, value->default_value));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->default_value_is_null));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->default_value_is_null));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_ParameterInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ParameterInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_ParameterInfo;
+  message.items.arg = (krpc_KRPC_ParameterInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_ParameterInfo(
+  size_t * size, const krpc_KRPC_ParameterInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_ParameterInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_ParameterInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_ParameterInfo");
+  krpc_KRPC_ParameterInfo_t * value = (krpc_KRPC_ParameterInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ParameterInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_ParameterInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ParameterInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_ParameterInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_ParameterInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_ParameterInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_TypeInfo(stream, &value->type));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->has_default_value));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bytes(stream, &value->default_value));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->default_value_is_null));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_ParameterInfo(
+  pb_istream_t * stream, krpc_KRPC_ParameterInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_ParameterInfo;
+  typedef struct State { size_t pos; krpc_KRPC_ParameterInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 5)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_ParameterInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_PARAMETERINFO
+
+#ifndef KRPC_IMPL_TYPE_NULLABLE_KRPC_ACCESSORINFO
+#define KRPC_IMPL_TYPE_NULLABLE_KRPC_ACCESSORINFO
+
+
+static inline krpc_error_t krpc_encode_nullable_KRPC_AccessorInfo(
+  pb_ostream_t * stream, const krpc_nullable_KRPC_AccessorInfo_t * value) {
+  // A nullable position carries a presence bool before its value, and holds nothing else
+  // when that bool is false
+  KRPC_RETURN_ON_ERROR(krpc_encode_bool(stream, value->has_value));
+  if (value->has_value)
+    KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_AccessorInfo(stream, &value->value));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_nullable_KRPC_AccessorInfo(
+  size_t * size, const krpc_nullable_KRPC_AccessorInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_nullable_KRPC_AccessorInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_nullable_KRPC_AccessorInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for nullable_KRPC_AccessorInfo");
+  krpc_nullable_KRPC_AccessorInfo_t * value = (krpc_nullable_KRPC_AccessorInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_nullable_KRPC_AccessorInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for nullable_KRPC_AccessorInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_nullable_KRPC_AccessorInfo(stream, value));
+  return true;
+}
+
+
+static inline krpc_error_t krpc_decode_nullable_KRPC_AccessorInfo(
+  pb_istream_t * stream, krpc_nullable_KRPC_AccessorInfo_t * value) {
+  // An absent value is left zeroed, so the member is defined whatever the caller passed in
+  memset(&value->value, 0, sizeof(value->value));
+  uint32_t present;
+  if (!pb_decode_varint32(stream, &present))
+    KRPC_FAIL_STREAM(ENCODING, "A nullable value carries no presence bool", stream);
+  if (present > 1)
+    KRPC_FAIL(ENCODING, "A presence bool is neither 0 nor 1");
+  value->has_value = present == 1;
+  if (value->has_value) {
+    KRPC_RETURN_ON_ERROR(krpc_decode_KRPC_AccessorInfo(stream, &value->value));
+  } else if (stream->bytes_left > 0) {
+    KRPC_FAIL(ENCODING, "A null value carries data");
+  }
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_NULLABLE_KRPC_ACCESSORINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_PROPERTYINFO
+#define KRPC_IMPL_TYPE_KRPC_PROPERTYINFO
+
+static inline bool krpc_encode_callback_items_KRPC_PropertyInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_PropertyInfo_t * value = (const krpc_KRPC_PropertyInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_TypeInfo(&size, &value->type));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_TypeInfo(stream, &value->type));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->documentation));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->documentation));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_nullable_KRPC_AccessorInfo(&size, &value->getter));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_nullable_KRPC_AccessorInfo(stream, &value->getter));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_nullable_KRPC_AccessorInfo(&size, &value->setter));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_nullable_KRPC_AccessorInfo(stream, &value->setter));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_PropertyInfo(
+  pb_ostream_t * stream, const krpc_KRPC_PropertyInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_PropertyInfo;
+  message.items.arg = (krpc_KRPC_PropertyInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_PropertyInfo(
+  size_t * size, const krpc_KRPC_PropertyInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_PropertyInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_PropertyInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_PropertyInfo");
+  krpc_KRPC_PropertyInfo_t * value = (krpc_KRPC_PropertyInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_PropertyInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_PropertyInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_PropertyInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_PropertyInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_PropertyInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_PropertyInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_TypeInfo(stream, &value->type));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->documentation));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_nullable_KRPC_AccessorInfo(stream, &value->getter));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_nullable_KRPC_AccessorInfo(stream, &value->setter));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_PropertyInfo(
+  pb_istream_t * stream, krpc_KRPC_PropertyInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_PropertyInfo;
+  typedef struct State { size_t pos; krpc_KRPC_PropertyInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 5)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_PropertyInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_PROPERTYINFO
+
 #ifndef KRPC_IMPL_TYPE_LIST_KRPC_CLIENTINFO
 #define KRPC_IMPL_TYPE_LIST_KRPC_CLIENTINFO
 
@@ -5520,6 +8136,1398 @@ static inline krpc_error_t krpc_decode_KRPC_ClientInfo(
 }
 
 #endif  // KRPC_IMPL_TYPE_KRPC_CLIENTINFO
+
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_ENUMERATIONINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_ENUMERATIONINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_EnumerationInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_EnumerationInfo_t * value = (const krpc_list_KRPC_EnumerationInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_EnumerationInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_EnumerationInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_EnumerationInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_EnumerationInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_EnumerationInfo;
+  message.items.arg = (krpc_list_KRPC_EnumerationInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_EnumerationInfo(
+  size_t * size, const krpc_list_KRPC_EnumerationInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_EnumerationInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_EnumerationInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_EnumerationInfo");
+  krpc_list_KRPC_EnumerationInfo_t * value = (krpc_list_KRPC_EnumerationInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_EnumerationInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_EnumerationInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_EnumerationInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_EnumerationInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_EnumerationInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_EnumerationInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_EnumerationInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_EnumerationInfo(
+  pb_istream_t * stream, krpc_list_KRPC_EnumerationInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_EnumerationInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_EnumerationInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_EnumerationInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_ENUMERATIONINFO
+
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_ENUMERATIONVALUEINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_ENUMERATIONVALUEINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_EnumerationValueInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_EnumerationValueInfo_t * value = (const krpc_list_KRPC_EnumerationValueInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_EnumerationValueInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_EnumerationValueInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_EnumerationValueInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_EnumerationValueInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_EnumerationValueInfo;
+  message.items.arg = (krpc_list_KRPC_EnumerationValueInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_EnumerationValueInfo(
+  size_t * size, const krpc_list_KRPC_EnumerationValueInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_EnumerationValueInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_EnumerationValueInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_EnumerationValueInfo");
+  krpc_list_KRPC_EnumerationValueInfo_t * value = (krpc_list_KRPC_EnumerationValueInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_EnumerationValueInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_EnumerationValueInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_EnumerationValueInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_EnumerationValueInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_EnumerationValueInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_EnumerationValueInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationValueInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_EnumerationValueInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_EnumerationValueInfo(
+  pb_istream_t * stream, krpc_list_KRPC_EnumerationValueInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_EnumerationValueInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_EnumerationValueInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationValueInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_EnumerationValueInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_ENUMERATIONVALUEINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_ENUMERATIONINFO
+#define KRPC_IMPL_TYPE_KRPC_ENUMERATIONINFO
+
+static inline bool krpc_encode_callback_items_KRPC_EnumerationInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_EnumerationInfo_t * value = (const krpc_KRPC_EnumerationInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_uint32(&size, value->id));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_uint32(stream, value->id));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_EnumerationValueInfo(&size, &value->values));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_EnumerationValueInfo(stream, &value->values));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->flags));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->flags));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->documentation));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->documentation));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->deprecated));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->deprecated));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->deprecated_reason));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->deprecated_reason));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_EnumerationInfo(
+  pb_ostream_t * stream, const krpc_KRPC_EnumerationInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_EnumerationInfo;
+  message.items.arg = (krpc_KRPC_EnumerationInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_EnumerationInfo(
+  size_t * size, const krpc_KRPC_EnumerationInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_EnumerationInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_EnumerationInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_EnumerationInfo");
+  krpc_KRPC_EnumerationInfo_t * value = (krpc_KRPC_EnumerationInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_EnumerationInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_EnumerationInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_EnumerationInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_EnumerationInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_EnumerationInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_EnumerationInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_uint32(stream, &value->id));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_EnumerationValueInfo(stream, &value->values));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->flags));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->documentation));
+    break;
+  case 5:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->deprecated));
+    break;
+  case 6:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->deprecated_reason));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_EnumerationInfo(
+  pb_istream_t * stream, krpc_KRPC_EnumerationInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_EnumerationInfo;
+  typedef struct State { size_t pos; krpc_KRPC_EnumerationInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 7)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_EnumerationInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_ENUMERATIONINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_ENUMERATIONVALUEINFO
+#define KRPC_IMPL_TYPE_KRPC_ENUMERATIONVALUEINFO
+
+static inline bool krpc_encode_callback_items_KRPC_EnumerationValueInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_EnumerationValueInfo_t * value = (const krpc_KRPC_EnumerationValueInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_int32(&size, value->value));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_int32(stream, value->value));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->documentation));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->documentation));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->deprecated));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->deprecated));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->deprecated_reason));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->deprecated_reason));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_EnumerationValueInfo(
+  pb_ostream_t * stream, const krpc_KRPC_EnumerationValueInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_EnumerationValueInfo;
+  message.items.arg = (krpc_KRPC_EnumerationValueInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_EnumerationValueInfo(
+  size_t * size, const krpc_KRPC_EnumerationValueInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_EnumerationValueInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_EnumerationValueInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_EnumerationValueInfo");
+  krpc_KRPC_EnumerationValueInfo_t * value = (krpc_KRPC_EnumerationValueInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_EnumerationValueInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_EnumerationValueInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_EnumerationValueInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_EnumerationValueInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_EnumerationValueInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_EnumerationValueInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_int32(stream, &value->value));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->documentation));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->deprecated));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->deprecated_reason));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_EnumerationValueInfo(
+  pb_istream_t * stream, krpc_KRPC_EnumerationValueInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_EnumerationValueInfo;
+  typedef struct State { size_t pos; krpc_KRPC_EnumerationValueInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 5)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_EnumerationValueInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_ENUMERATIONVALUEINFO
+
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_EXCEPTIONINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_EXCEPTIONINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_ExceptionInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_ExceptionInfo_t * value = (const krpc_list_KRPC_ExceptionInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ExceptionInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ExceptionInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_ExceptionInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ExceptionInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_ExceptionInfo;
+  message.items.arg = (krpc_list_KRPC_ExceptionInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_ExceptionInfo(
+  size_t * size, const krpc_list_KRPC_ExceptionInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_ExceptionInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_ExceptionInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_ExceptionInfo");
+  krpc_list_KRPC_ExceptionInfo_t * value = (krpc_list_KRPC_ExceptionInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ExceptionInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_ExceptionInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ExceptionInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_ExceptionInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ExceptionInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_ExceptionInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ExceptionInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ExceptionInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_ExceptionInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ExceptionInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ExceptionInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_ExceptionInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ExceptionInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ExceptionInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_EXCEPTIONINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_EXCEPTIONINFO
+#define KRPC_IMPL_TYPE_KRPC_EXCEPTIONINFO
+
+static inline bool krpc_encode_callback_items_KRPC_ExceptionInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_ExceptionInfo_t * value = (const krpc_KRPC_ExceptionInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_uint32(&size, value->id));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_uint32(stream, value->id));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->mapped_type));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->mapped_type));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->documentation));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->documentation));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->deprecated));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->deprecated));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->deprecated_reason));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->deprecated_reason));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_ExceptionInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ExceptionInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_ExceptionInfo;
+  message.items.arg = (krpc_KRPC_ExceptionInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_ExceptionInfo(
+  size_t * size, const krpc_KRPC_ExceptionInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_ExceptionInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_ExceptionInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_ExceptionInfo");
+  krpc_KRPC_ExceptionInfo_t * value = (krpc_KRPC_ExceptionInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ExceptionInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_ExceptionInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ExceptionInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_ExceptionInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_ExceptionInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_ExceptionInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_uint32(stream, &value->id));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->mapped_type));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->documentation));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->deprecated));
+    break;
+  case 5:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->deprecated_reason));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_ExceptionInfo(
+  pb_istream_t * stream, krpc_KRPC_ExceptionInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_ExceptionInfo;
+  typedef struct State { size_t pos; krpc_KRPC_ExceptionInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 6)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_ExceptionInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_EXCEPTIONINFO
+
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_SERVICEINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_SERVICEINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_ServiceInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_ServiceInfo_t * value = (const krpc_list_KRPC_ServiceInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ServiceInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ServiceInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_ServiceInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_ServiceInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_ServiceInfo;
+  message.items.arg = (krpc_list_KRPC_ServiceInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_ServiceInfo(
+  size_t * size, const krpc_list_KRPC_ServiceInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_ServiceInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_ServiceInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_ServiceInfo");
+  krpc_list_KRPC_ServiceInfo_t * value = (krpc_list_KRPC_ServiceInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ServiceInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_ServiceInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ServiceInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_ServiceInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ServiceInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_ServiceInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ServiceInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ServiceInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_ServiceInfo(
+  pb_istream_t * stream, krpc_list_KRPC_ServiceInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_ServiceInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_ServiceInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ServiceInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ServiceInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_SERVICEINFO
+
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_STRUCTINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_STRUCTINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_StructInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_StructInfo_t * value = (const krpc_list_KRPC_StructInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_StructInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_StructInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_StructInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_StructInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_StructInfo;
+  message.items.arg = (krpc_list_KRPC_StructInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_StructInfo(
+  size_t * size, const krpc_list_KRPC_StructInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_StructInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_StructInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_StructInfo");
+  krpc_list_KRPC_StructInfo_t * value = (krpc_list_KRPC_StructInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_StructInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_StructInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_StructInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_StructInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_StructInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_StructInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_StructInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_StructInfo(
+  pb_istream_t * stream, krpc_list_KRPC_StructInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_StructInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_StructInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_StructInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_STRUCTINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_SERVICEINFO
+#define KRPC_IMPL_TYPE_KRPC_SERVICEINFO
+
+static inline bool krpc_encode_callback_items_KRPC_ServiceInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_ServiceInfo_t * value = (const krpc_KRPC_ServiceInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_uint32(&size, value->id));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_uint32(stream, value->id));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ProcedureInfo(&size, &value->procedures));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ProcedureInfo(stream, &value->procedures));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_PropertyInfo(&size, &value->properties));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_PropertyInfo(stream, &value->properties));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ClassInfo(&size, &value->classes));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ClassInfo(stream, &value->classes));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_EnumerationInfo(&size, &value->enumerations));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_EnumerationInfo(stream, &value->enumerations));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_StructInfo(&size, &value->structs));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_StructInfo(stream, &value->structs));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_ExceptionInfo(&size, &value->exceptions));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ExceptionInfo(stream, &value->exceptions));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->documentation));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->documentation));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->deprecated));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->deprecated));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->deprecated_reason));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->deprecated_reason));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_ServiceInfo(
+  pb_ostream_t * stream, const krpc_KRPC_ServiceInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_ServiceInfo;
+  message.items.arg = (krpc_KRPC_ServiceInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_ServiceInfo(
+  size_t * size, const krpc_KRPC_ServiceInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_ServiceInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_ServiceInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_ServiceInfo");
+  krpc_KRPC_ServiceInfo_t * value = (krpc_KRPC_ServiceInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_ServiceInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_ServiceInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_ServiceInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_ServiceInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_ServiceInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_ServiceInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_uint32(stream, &value->id));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_ProcedureInfo(stream, &value->procedures));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_PropertyInfo(stream, &value->properties));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_ClassInfo(stream, &value->classes));
+    break;
+  case 5:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_EnumerationInfo(stream, &value->enumerations));
+    break;
+  case 6:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_StructInfo(stream, &value->structs));
+    break;
+  case 7:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_ExceptionInfo(stream, &value->exceptions));
+    break;
+  case 8:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->documentation));
+    break;
+  case 9:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->deprecated));
+    break;
+  case 10:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->deprecated_reason));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_ServiceInfo(
+  pb_istream_t * stream, krpc_KRPC_ServiceInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_ServiceInfo;
+  typedef struct State { size_t pos; krpc_KRPC_ServiceInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 11)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_ServiceInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_SERVICEINFO
+
+#ifndef KRPC_IMPL_TYPE_LIST_KRPC_STRUCTFIELDINFO
+#define KRPC_IMPL_TYPE_LIST_KRPC_STRUCTFIELDINFO
+
+static inline bool krpc_encode_callback_items_list_KRPC_StructFieldInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_list_KRPC_StructFieldInfo_t * value = (const krpc_list_KRPC_StructFieldInfo_t*)(*arg);
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for list item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_StructFieldInfo(&size, &value->items[i]));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for list item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_StructFieldInfo(stream, &value->items[i]));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_list_KRPC_StructFieldInfo(
+  pb_ostream_t * stream, const krpc_list_KRPC_StructFieldInfo_t * value) {
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_list_KRPC_StructFieldInfo;
+  message.items.arg = (krpc_list_KRPC_StructFieldInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_list_KRPC_StructFieldInfo(
+  size_t * size, const krpc_list_KRPC_StructFieldInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_list_KRPC_StructFieldInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_list_KRPC_StructFieldInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for list_KRPC_StructFieldInfo");
+  krpc_list_KRPC_StructFieldInfo_t * value = (krpc_list_KRPC_StructFieldInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_StructFieldInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for list_KRPC_StructFieldInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_StructFieldInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_list_KRPC_StructFieldInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_StructFieldInfo_t * value; } State;
+  State * state = (State*)(*arg);
+  size_t i = state->value->size;
+  state->value->size++;
+  if (state->capacity > 0 && state->value->size > state->capacity) {
+    state->value->items = (krpc_KRPC_StructFieldInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructFieldInfo_t));
+    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  }
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_StructFieldInfo(stream, &state->value->items[i]));
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_list_KRPC_StructFieldInfo(
+  pb_istream_t * stream, krpc_list_KRPC_StructFieldInfo_t * value) {
+  typedef struct State { size_t capacity; krpc_list_KRPC_StructFieldInfo_t * value; } State;
+  State state = { 0, value };
+  value->size = 0;
+  if (value->items == NULL) {
+    value->items = (krpc_KRPC_StructFieldInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructFieldInfo_t));
+    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  }
+  krpc_schema_List message = krpc_schema_List_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_StructFieldInfo;
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_LIST_KRPC_STRUCTFIELDINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_STRUCTINFO
+#define KRPC_IMPL_TYPE_KRPC_STRUCTINFO
+
+static inline bool krpc_encode_callback_items_KRPC_StructInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_StructInfo_t * value = (const krpc_KRPC_StructInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_uint32(&size, value->id));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_uint32(stream, value->id));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_list_KRPC_StructFieldInfo(&size, &value->fields));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_StructFieldInfo(stream, &value->fields));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->documentation));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->documentation));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->deprecated));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->deprecated));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->deprecated_reason));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->deprecated_reason));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_StructInfo(
+  pb_ostream_t * stream, const krpc_KRPC_StructInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_StructInfo;
+  message.items.arg = (krpc_KRPC_StructInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_StructInfo(
+  size_t * size, const krpc_KRPC_StructInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_StructInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_StructInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_StructInfo");
+  krpc_KRPC_StructInfo_t * value = (krpc_KRPC_StructInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_StructInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_StructInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_StructInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_StructInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_StructInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_StructInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_uint32(stream, &value->id));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_StructFieldInfo(stream, &value->fields));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->documentation));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->deprecated));
+    break;
+  case 5:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->deprecated_reason));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_StructInfo(
+  pb_istream_t * stream, krpc_KRPC_StructInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_StructInfo;
+  typedef struct State { size_t pos; krpc_KRPC_StructInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 6)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_StructInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_STRUCTINFO
+
+#ifndef KRPC_IMPL_TYPE_KRPC_STRUCTFIELDINFO
+#define KRPC_IMPL_TYPE_KRPC_STRUCTFIELDINFO
+
+static inline bool krpc_encode_callback_items_KRPC_StructFieldInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  const krpc_KRPC_StructFieldInfo_t * value = (const krpc_KRPC_StructFieldInfo_t*)(*arg);
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->name));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->name));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_TypeInfo(&size, &value->type));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_TypeInfo(stream, &value->type));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->documentation));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->documentation));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->deprecated));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->deprecated));
+  }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value->deprecated_reason));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value->deprecated_reason));
+  }
+  return true;
+}
+
+static inline krpc_error_t krpc_encode_KRPC_StructFieldInfo(
+  pb_ostream_t * stream, const krpc_KRPC_StructFieldInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.encode = &krpc_encode_callback_items_KRPC_StructFieldInfo;
+  message.items.arg = (krpc_KRPC_StructFieldInfo_t*)value;
+  KRPC_RETURN_ON_ERROR(krpc_encode_message_Tuple(stream, &message));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_encode_size_KRPC_StructFieldInfo(
+  size_t * size, const krpc_KRPC_StructFieldInfo_t * value) {
+  pb_ostream_t stream = PB_OSTREAM_SIZING;
+  KRPC_RETURN_ON_ERROR(krpc_encode_KRPC_StructFieldInfo(&stream, value));
+  *size = stream.bytes_written;
+  return KRPC_OK;
+}
+
+static inline bool krpc_encode_callback_KRPC_StructFieldInfo(
+  pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
+  if (!pb_encode_tag_for_field(stream, field))
+    KRPC_CALLBACK_RETURN_ERROR("encoding tag for KRPC_StructFieldInfo");
+  krpc_KRPC_StructFieldInfo_t * value = (krpc_KRPC_StructFieldInfo_t*)(*arg);
+  size_t size;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_KRPC_StructFieldInfo(&size, value));
+  if (!pb_encode_varint(stream, size))
+    KRPC_CALLBACK_RETURN_ERROR("encoding size for KRPC_StructFieldInfo");
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_KRPC_StructFieldInfo(stream, value));
+  return true;
+}
+
+static inline bool krpc_decode_callback_item_KRPC_StructFieldInfo(
+  pb_istream_t * stream, const pb_field_t * field, void ** arg) {
+  typedef struct State {size_t pos; krpc_KRPC_StructFieldInfo_t * value;} State;
+  State * state = (State*)(*arg);
+  krpc_KRPC_StructFieldInfo_t * value = state->value;
+  switch (state->pos) {
+  case 0:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->name));
+    break;
+  case 1:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_TypeInfo(stream, &value->type));
+    break;
+  case 2:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->documentation));
+    break;
+  case 3:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->deprecated));
+    break;
+  case 4:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->deprecated_reason));
+    break;
+  default:
+    // Fields are only ever appended to a structure, so a value from a newer server may
+    // carry more items than this client knows about, and those are skipped
+    if (!pb_read(stream, NULL, stream->bytes_left))
+      KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
+    break;
+  }
+  state->pos++;
+  return true;
+}
+
+static inline krpc_error_t krpc_decode_KRPC_StructFieldInfo(
+  pb_istream_t * stream, krpc_KRPC_StructFieldInfo_t * value) {
+  krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
+  message.items.funcs.decode = &krpc_decode_callback_item_KRPC_StructFieldInfo;
+  typedef struct State { size_t pos; krpc_KRPC_StructFieldInfo_t * value; } State;
+  State state = { 0, value };
+  message.items.arg = &state;
+  KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
+  if (state.pos < 5)
+    KRPC_FAIL(ENCODING, "Too few fields for a KRPC_StructFieldInfo");
+  return KRPC_OK;
+}
+
+#endif  // KRPC_IMPL_TYPE_KRPC_STRUCTFIELDINFO
 
 #ifndef KRPC_IMPL_TYPE_LIST_OBJECT
 #define KRPC_IMPL_TYPE_LIST_OBJECT
@@ -5953,32 +9961,6 @@ static inline krpc_error_t krpc_KRPC_GetClientName_call_template(krpc_schema_Pro
   return krpc_procedure_call(procedureCall, 1, 3449758574, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_GetServices(krpc_connection_t connection, krpc_schema_Services * returnValue) {
-  krpc_call_t _call;
-  KRPC_CHECK(krpc_call(&_call, 1, 668146451, 0, NULL));
-  krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
-  KRPC_CHECK(krpc_init_result(&_result));
-  KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
-  if (returnValue) {
-    if (_result.message.is_null)
-      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
-    pb_istream_t _stream;
-    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_message_Services(&_stream, returnValue));
-  }
-  KRPC_CHECK(krpc_free_result(&_result));
-  return KRPC_OK;
-}
-
-static inline krpc_error_t krpc_KRPC_GetServices_call(krpc_schema_ProcedureCall * procedureCall) {
-  KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 668146451, 0));
-  return KRPC_OK;
-}
-
-static inline krpc_error_t krpc_KRPC_GetServices_call_template(krpc_schema_ProcedureCall * procedureCall) {
-  return krpc_procedure_call(procedureCall, 1, 668146451, 0);
-}
-
 static inline krpc_error_t krpc_KRPC_GetStatus(krpc_connection_t connection, krpc_KRPC_ServerStatus_t * returnValue) {
   krpc_call_t _call;
   KRPC_CHECK(krpc_call(&_call, 1, 2007570979, 0, NULL));
@@ -6208,6 +10190,32 @@ static inline krpc_error_t krpc_KRPC_set_Paused_call(krpc_schema_ProcedureCall *
 
 static inline krpc_error_t krpc_KRPC_set_Paused_call_template(krpc_schema_ProcedureCall * procedureCall) {
   return krpc_procedure_call(procedureCall, 1, 2938665290, 0);
+}
+
+static inline krpc_error_t krpc_KRPC_Services(krpc_connection_t connection, krpc_list_KRPC_ServiceInfo_t * returnValue) {
+  krpc_call_t _call;
+  KRPC_CHECK(krpc_call(&_call, 1, 601561468, 0, NULL));
+  krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
+  KRPC_CHECK(krpc_init_result(&_result));
+  KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  if (returnValue) {
+    if (_result.message.is_null)
+      KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
+    pb_istream_t _stream;
+    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
+    KRPC_CHECK(krpc_decode_list_KRPC_ServiceInfo(&_stream, returnValue));
+  }
+  KRPC_CHECK(krpc_free_result(&_result));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_KRPC_Services_call(krpc_schema_ProcedureCall * procedureCall) {
+  KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 601561468, 0));
+  return KRPC_OK;
+}
+
+static inline krpc_error_t krpc_KRPC_Services_call_template(krpc_schema_ProcedureCall * procedureCall) {
+  return krpc_procedure_call(procedureCall, 1, 601561468, 0);
 }
 
 static inline krpc_error_t krpc_KRPC_Expression_HasReturnType(krpc_connection_t connection, bool * returnValue, krpc_KRPC_Expression_t instance) {

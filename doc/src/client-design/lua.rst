@@ -174,8 +174,6 @@ Mapping the Spec to Lua
      - Unsupported. ``nil`` skips a position
    * - List, tuple, set, dictionary
      - ``pl.List``, ``pl.List``, ``pl.Set``, ``pl.Map``. A table key compares by identity
-   * - Protobuf message result
-     - A plain table
    * - Getting a call as a value
      - ``Connection:get_call``, given a stub, or ``get_call_template`` for a call template
    * - Value type of a server side function

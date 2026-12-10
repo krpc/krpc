@@ -42,7 +42,6 @@ namespace KRPC.Test.Server.ProtocolBuffers
         {
             var procedure = global::KRPC.Service.Services.Instance.Signatures ["TestService"].Procedures [name];
             Assert.AreEqual (multiTick, procedure.ToProtobufMessage ().MultiTick);
-            Assert.AreEqual (multiTick, procedure.Serialize ().Contains ("multi_tick"));
         }
 
         [TestCase ("get_Available", "")]
@@ -55,10 +54,6 @@ namespace KRPC.Test.Server.ProtocolBuffers
             var wire = procedure.ToProtobufMessage ().RequiredMods
                 .Select (x => string.Join (" and ", x.Mods.ToArray ())).ToArray ();
             Assert.AreEqual (mods, string.Join (" or ", wire));
-            var definition = procedure.Serialize () ["required_mods"] as IList<IList<string>>;
-            var names = definition == null ? new string [0] :
-                definition.Select (x => string.Join (" and ", x.ToArray ())).ToArray ();
-            Assert.AreEqual (mods, string.Join (" or ", names));
         }
 
         [Test]

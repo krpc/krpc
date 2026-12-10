@@ -1,4 +1,8 @@
+using System.Collections.Generic;
+using System.Linq;
 using KRPC.Server.ProtocolBuffers;
+using KRPC.Service;
+using KRPC.Service.KRPC;
 
 namespace KRPC.Server.HTTP
 {
@@ -36,5 +40,17 @@ namespace KRPC.Server.HTTP
         /// The OpenAPI document, as JSON.
         /// </summary>
         public string OpenApi { get; private set; }
+
+        /// <summary>
+        /// The definitions of a service as JSON, the value of the reply of
+        /// <c>GET /krpc/services</c> with that service alone. Builds a codec of its own, so needs no server.
+        /// </summary>
+        public static string ServicesJson (string service)
+        {
+            var message = global::KRPC.Service.KRPC.KRPC.GetServices ().ToProtobufMessage ();
+            var spec = TypeSpec.Create (typeof (IList<ServiceInfo>));
+            var value = new List<ServiceInfo> { new ServiceInfo (Service.Services.Instance.Signatures [service]) };
+            return Json.Write (new Codec (message).Decode (Encoder.Encode (value, spec), spec.ToProtobufMessage ()));
+        }
     }
 }

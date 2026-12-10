@@ -1,5 +1,15 @@
-{
-  "EmptyService": {
-    "id": 1
+[
+  {
+    "name": "EmptyService",
+    "id": 1,
+    "procedures": [],
+    "properties": [],
+    "classes": [],
+    "enumerations": [],
+    "structs": [],
+    "exceptions": [],
+    "documentation": "",
+    "deprecated": false,
+    "deprecated_reason": ""
   }
-}
+]

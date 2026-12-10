@@ -42,10 +42,23 @@ class KRPC : public ::krpc::RemoteService {
   class Type;
 
   // Structure forward declarations
+  struct AccessorInfo;
+  struct TypeInfo;
+  struct ClassInfo;
   struct ClientInfo;
+  struct EnumerationInfo;
+  struct EnumerationValueInfo;
+  struct ExceptionInfo;
+  struct ModRequirementInfo;
+  struct ParameterInfo;
+  struct ProcedureInfo;
+  struct PropertyInfo;
   struct ServerSettings;
   struct ServerStatistics;
   struct ServerStatus;
+  struct ServiceInfo;
+  struct StructFieldInfo;
+  struct StructInfo;
 
   /**
    * A method was invoked where at least one of the passed arguments does not
@@ -261,6 +274,22 @@ class KRPC : public ::krpc::RemoteService {
      */
     struct_ = 102,
     /**
+     * An event.
+     */
+    event = 200,
+    /**
+     * A call of a procedure.
+     */
+    procedure_call = 201,
+    /**
+     * A stream.
+     */
+    stream = 202,
+    /**
+     * The definitions of the services, for client libraries.
+     */
+    services = 204,
+    /**
      * A tuple, with the types of its values in krpc::services::KRPC::Type::types().
      */
     tuple = 300,
@@ -288,12 +317,6 @@ class KRPC : public ::krpc::RemoteService {
    * This is an empty string if the client has no name.
    */
   ::std::string get_client_name();
-
-  /**
-   * The services the server provides, with their procedures, classes, enumerations,
-   * structures and exceptions.
-   */
-  ::krpc::schema::Services get_services();
 
   /**
    * Returns the status of the server, with its version, settings and performance statistics.
@@ -393,11 +416,15 @@ class KRPC : public ::krpc::RemoteService {
    */
   void set_paused(bool value);
 
+  /**
+   * The services the server provides, with their procedures, properties, classes,
+   * enumerations, structures and exceptions, sorted by name.
+   */
+  ::std::vector<::krpc::services::KRPC::ServiceInfo> services();
+
   ::krpc::Call<::std::string> get_client_id_call();
 
   ::krpc::Call<::std::string> get_client_name_call();
-
-  ::krpc::Call<::krpc::schema::Services> get_services_call();
 
   ::krpc::Call<::krpc::services::KRPC::ServerStatus> get_status_call();
 
@@ -419,11 +446,11 @@ class KRPC : public ::krpc::RemoteService {
 
   ::krpc::Call<void> set_paused_call(bool value);
 
+  ::krpc::Call<::std::vector<::krpc::services::KRPC::ServiceInfo>> services_call();
+
   static ::krpc::CallTemplate get_client_id_call_template();
 
   static ::krpc::CallTemplate get_client_name_call_template();
-
-  static ::krpc::CallTemplate get_services_call_template();
 
   static ::krpc::CallTemplate get_status_call_template();
 
@@ -444,6 +471,8 @@ class KRPC : public ::krpc::RemoteService {
   static ::krpc::CallTemplate paused_call_template();
 
   static ::krpc::CallTemplate set_paused_call_template();
+
+  static ::krpc::CallTemplate services_call_template();
 
   /**
    * A server side expression.
@@ -3962,6 +3991,300 @@ class KRPC : public ::krpc::RemoteService {
   };
 
   /**
+   * The getter or setter of a property.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct AccessorInfo {
+    /**
+     * The name of the procedure, which a call gives, such as `Vessel_get_Name`.
+     */
+    ::std::string procedure;
+    /**
+     * The id of the procedure in its service.
+     */
+    ::std::uint32_t id;
+    /**
+     * The game scenes the accessor is available in, or an empty list for every scene.
+     */
+    ::std::vector<::krpc::services::KRPC::GameScene> game_scenes;
+    /**
+     * Whether the accessor is deprecated.
+     */
+    bool deprecated;
+    /**
+     * The reason the accessor is deprecated, or an empty string.
+     */
+    ::std::string deprecated_reason;
+    /**
+     * Whether a call of the accessor can run over several game ticks.
+     */
+    bool multi_tick;
+    /**
+     * The mods the accessor requires.
+     */
+    ::std::vector<::krpc::services::KRPC::ModRequirementInfo> required_mods;
+
+    AccessorInfo() : procedure(), id(), game_scenes(), deprecated(), deprecated_reason(), multi_tick(), required_mods() {}
+
+    AccessorInfo(::std::string procedure, ::std::uint32_t id, ::std::vector<::krpc::services::KRPC::GameScene> game_scenes, bool deprecated, ::std::string deprecated_reason, bool multi_tick, ::std::vector<::krpc::services::KRPC::ModRequirementInfo> required_mods) :
+procedure(procedure), id(id), game_scenes(game_scenes), deprecated(deprecated), deprecated_reason(deprecated_reason), multi_tick(multi_tick), required_mods(required_mods) {}
+
+    bool operator==(const AccessorInfo& other) const {
+      return this->procedure == other.procedure && this->id == other.id && this->game_scenes == other.game_scenes && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason && this->multi_tick == other.multi_tick && this->required_mods == other.required_mods;
+    }
+
+    bool operator!=(const AccessorInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const AccessorInfo& other) const {
+      if (this->procedure < other.procedure)
+        return true;
+      if (other.procedure < this->procedure)
+        return false;
+      if (this->id < other.id)
+        return true;
+      if (other.id < this->id)
+        return false;
+      if (this->game_scenes < other.game_scenes)
+        return true;
+      if (other.game_scenes < this->game_scenes)
+        return false;
+      if (this->deprecated < other.deprecated)
+        return true;
+      if (other.deprecated < this->deprecated)
+        return false;
+      if (this->deprecated_reason < other.deprecated_reason)
+        return true;
+      if (other.deprecated_reason < this->deprecated_reason)
+        return false;
+      if (this->multi_tick < other.multi_tick)
+        return true;
+      if (other.multi_tick < this->multi_tick)
+        return false;
+      if (this->required_mods < other.required_mods)
+        return true;
+      return false;
+    }
+
+    bool operator>(const AccessorInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const AccessorInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const AccessorInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * A type in a service definition.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct TypeInfo {
+    /**
+     * The kind of the type.
+     */
+    ::krpc::services::KRPC::TypeCode kind;
+    /**
+     * The service of a class, enumeration or structure, or an empty string.
+     */
+    ::std::string service;
+    /**
+     * The name of a class, enumeration or structure, or an empty string.
+     */
+    ::std::string name;
+    /**
+     * The id of the service of a class, enumeration or structure, or 0.
+     */
+    ::std::uint32_t service_id;
+    /**
+     * The id of a class, enumeration or structure in its service, or 0.
+     */
+    ::std::uint32_t id;
+    /**
+     * Whether a value of the type may be null.
+     */
+    bool nullable;
+    /**
+     * The value types of a tuple, list, set or dictionary.
+     *
+     * The key and value types of a dictionary, and empty for any other type.
+     */
+    ::std::vector<::krpc::services::KRPC::TypeInfo> types;
+
+    TypeInfo() : kind(), service(), name(), service_id(), id(), nullable(), types() {}
+
+    TypeInfo(::krpc::services::KRPC::TypeCode kind, ::std::string service, ::std::string name, ::std::uint32_t service_id, ::std::uint32_t id, bool nullable, ::std::vector<::krpc::services::KRPC::TypeInfo> types) :
+kind(kind), service(service), name(name), service_id(service_id), id(id), nullable(nullable), types(types) {}
+
+    bool operator==(const TypeInfo& other) const {
+      return this->kind == other.kind && this->service == other.service && this->name == other.name && this->service_id == other.service_id && this->id == other.id && this->nullable == other.nullable && this->types == other.types;
+    }
+
+    bool operator!=(const TypeInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const TypeInfo& other) const {
+      if (this->kind < other.kind)
+        return true;
+      if (other.kind < this->kind)
+        return false;
+      if (this->service < other.service)
+        return true;
+      if (other.service < this->service)
+        return false;
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->service_id < other.service_id)
+        return true;
+      if (other.service_id < this->service_id)
+        return false;
+      if (this->id < other.id)
+        return true;
+      if (other.id < this->id)
+        return false;
+      if (this->nullable < other.nullable)
+        return true;
+      if (other.nullable < this->nullable)
+        return false;
+      if (this->types < other.types)
+        return true;
+      return false;
+    }
+
+    bool operator>(const TypeInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const TypeInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const TypeInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * A class of a service.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct ClassInfo {
+    /**
+     * The name of the class.
+     */
+    ::std::string name;
+    /**
+     * The id of the class in its service.
+     */
+    ::std::uint32_t id;
+    /**
+     * The base class, or `null` for a class with no base.
+     */
+    ::std::optional<::krpc::services::KRPC::TypeInfo> base;
+    /**
+     * The methods, inherited ones included.
+     */
+    ::std::vector<::krpc::services::KRPC::ProcedureInfo> methods;
+    /**
+     * The static methods.
+     */
+    ::std::vector<::krpc::services::KRPC::ProcedureInfo> static_methods;
+    /**
+     * The properties, inherited ones included.
+     */
+    ::std::vector<::krpc::services::KRPC::PropertyInfo> properties;
+    /**
+     * The documentation, as XML.
+     */
+    ::std::string documentation;
+    /**
+     * Whether the class is deprecated.
+     */
+    bool deprecated;
+    /**
+     * The reason the class is deprecated, or an empty string.
+     */
+    ::std::string deprecated_reason;
+
+    ClassInfo() : name(), id(), base(), methods(), static_methods(), properties(), documentation(), deprecated(), deprecated_reason() {}
+
+    ClassInfo(::std::string name, ::std::uint32_t id, ::std::optional<::krpc::services::KRPC::TypeInfo> base, ::std::vector<::krpc::services::KRPC::ProcedureInfo> methods, ::std::vector<::krpc::services::KRPC::ProcedureInfo> static_methods, ::std::vector<::krpc::services::KRPC::PropertyInfo> properties, ::std::string documentation, bool deprecated, ::std::string deprecated_reason) :
+name(name), id(id), base(base), methods(methods), static_methods(static_methods), properties(properties), documentation(documentation), deprecated(deprecated), deprecated_reason(deprecated_reason) {}
+
+    bool operator==(const ClassInfo& other) const {
+      return this->name == other.name && this->id == other.id && this->base == other.base && this->methods == other.methods && this->static_methods == other.static_methods && this->properties == other.properties && this->documentation == other.documentation && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason;
+    }
+
+    bool operator!=(const ClassInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const ClassInfo& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->id < other.id)
+        return true;
+      if (other.id < this->id)
+        return false;
+      if (this->base < other.base)
+        return true;
+      if (other.base < this->base)
+        return false;
+      if (this->methods < other.methods)
+        return true;
+      if (other.methods < this->methods)
+        return false;
+      if (this->static_methods < other.static_methods)
+        return true;
+      if (other.static_methods < this->static_methods)
+        return false;
+      if (this->properties < other.properties)
+        return true;
+      if (other.properties < this->properties)
+        return false;
+      if (this->documentation < other.documentation)
+        return true;
+      if (other.documentation < this->documentation)
+        return false;
+      if (this->deprecated < other.deprecated)
+        return true;
+      if (other.deprecated < this->deprecated)
+        return false;
+      if (this->deprecated_reason < other.deprecated_reason)
+        return true;
+      return false;
+    }
+
+    bool operator>(const ClassInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const ClassInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const ClassInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
    * A client connected to the server.
    *
    * See krpc::services::KRPC::clients().
@@ -4017,6 +4340,588 @@ id(id), name(name), address(address) {}
     }
 
     bool operator>=(const ClientInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * An enumeration of a service.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct EnumerationInfo {
+    /**
+     * The name of the enumeration.
+     */
+    ::std::string name;
+    /**
+     * The id of the enumeration in its service.
+     */
+    ::std::uint32_t id;
+    /**
+     * The values, in the order they are declared.
+     */
+    ::std::vector<::krpc::services::KRPC::EnumerationValueInfo> values;
+    /**
+     * Whether the values are flags, which combine.
+     */
+    bool flags;
+    /**
+     * The documentation, as XML.
+     */
+    ::std::string documentation;
+    /**
+     * Whether the enumeration is deprecated.
+     */
+    bool deprecated;
+    /**
+     * The reason the enumeration is deprecated, or an empty string.
+     */
+    ::std::string deprecated_reason;
+
+    EnumerationInfo() : name(), id(), values(), flags(), documentation(), deprecated(), deprecated_reason() {}
+
+    EnumerationInfo(::std::string name, ::std::uint32_t id, ::std::vector<::krpc::services::KRPC::EnumerationValueInfo> values, bool flags, ::std::string documentation, bool deprecated, ::std::string deprecated_reason) :
+name(name), id(id), values(values), flags(flags), documentation(documentation), deprecated(deprecated), deprecated_reason(deprecated_reason) {}
+
+    bool operator==(const EnumerationInfo& other) const {
+      return this->name == other.name && this->id == other.id && this->values == other.values && this->flags == other.flags && this->documentation == other.documentation && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason;
+    }
+
+    bool operator!=(const EnumerationInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const EnumerationInfo& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->id < other.id)
+        return true;
+      if (other.id < this->id)
+        return false;
+      if (this->values < other.values)
+        return true;
+      if (other.values < this->values)
+        return false;
+      if (this->flags < other.flags)
+        return true;
+      if (other.flags < this->flags)
+        return false;
+      if (this->documentation < other.documentation)
+        return true;
+      if (other.documentation < this->documentation)
+        return false;
+      if (this->deprecated < other.deprecated)
+        return true;
+      if (other.deprecated < this->deprecated)
+        return false;
+      if (this->deprecated_reason < other.deprecated_reason)
+        return true;
+      return false;
+    }
+
+    bool operator>(const EnumerationInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const EnumerationInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const EnumerationInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * A value of an enumeration.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct EnumerationValueInfo {
+    /**
+     * The name of the value.
+     */
+    ::std::string name;
+    /**
+     * The number of the value.
+     */
+    ::std::int32_t value;
+    /**
+     * The documentation, as XML.
+     */
+    ::std::string documentation;
+    /**
+     * Whether the value is deprecated.
+     */
+    bool deprecated;
+    /**
+     * The reason the value is deprecated, or an empty string.
+     */
+    ::std::string deprecated_reason;
+
+    EnumerationValueInfo() : name(), value(), documentation(), deprecated(), deprecated_reason() {}
+
+    EnumerationValueInfo(::std::string name, ::std::int32_t value, ::std::string documentation, bool deprecated, ::std::string deprecated_reason) :
+name(name), value(value), documentation(documentation), deprecated(deprecated), deprecated_reason(deprecated_reason) {}
+
+    bool operator==(const EnumerationValueInfo& other) const {
+      return this->name == other.name && this->value == other.value && this->documentation == other.documentation && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason;
+    }
+
+    bool operator!=(const EnumerationValueInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const EnumerationValueInfo& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->value < other.value)
+        return true;
+      if (other.value < this->value)
+        return false;
+      if (this->documentation < other.documentation)
+        return true;
+      if (other.documentation < this->documentation)
+        return false;
+      if (this->deprecated < other.deprecated)
+        return true;
+      if (other.deprecated < this->deprecated)
+        return false;
+      if (this->deprecated_reason < other.deprecated_reason)
+        return true;
+      return false;
+    }
+
+    bool operator>(const EnumerationValueInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const EnumerationValueInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const EnumerationValueInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * An exception of a service.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct ExceptionInfo {
+    /**
+     * The name of the exception.
+     */
+    ::std::string name;
+    /**
+     * The id of the exception in its service.
+     */
+    ::std::uint32_t id;
+    /**
+     * The name of the .NET exception the server sends as this one, or an empty string.
+     */
+    ::std::string mapped_type;
+    /**
+     * The documentation, as XML.
+     */
+    ::std::string documentation;
+    /**
+     * Whether the exception is deprecated.
+     */
+    bool deprecated;
+    /**
+     * The reason the exception is deprecated, or an empty string.
+     */
+    ::std::string deprecated_reason;
+
+    ExceptionInfo() : name(), id(), mapped_type(), documentation(), deprecated(), deprecated_reason() {}
+
+    ExceptionInfo(::std::string name, ::std::uint32_t id, ::std::string mapped_type, ::std::string documentation, bool deprecated, ::std::string deprecated_reason) :
+name(name), id(id), mapped_type(mapped_type), documentation(documentation), deprecated(deprecated), deprecated_reason(deprecated_reason) {}
+
+    bool operator==(const ExceptionInfo& other) const {
+      return this->name == other.name && this->id == other.id && this->mapped_type == other.mapped_type && this->documentation == other.documentation && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason;
+    }
+
+    bool operator!=(const ExceptionInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const ExceptionInfo& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->id < other.id)
+        return true;
+      if (other.id < this->id)
+        return false;
+      if (this->mapped_type < other.mapped_type)
+        return true;
+      if (other.mapped_type < this->mapped_type)
+        return false;
+      if (this->documentation < other.documentation)
+        return true;
+      if (other.documentation < this->documentation)
+        return false;
+      if (this->deprecated < other.deprecated)
+        return true;
+      if (other.deprecated < this->deprecated)
+        return false;
+      if (this->deprecated_reason < other.deprecated_reason)
+        return true;
+      return false;
+    }
+
+    bool operator>(const ExceptionInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const ExceptionInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const ExceptionInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * A requirement of a procedure, for one of the named mods to be installed.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct ModRequirementInfo {
+    /**
+     * The names of the mods, one of which must be installed.
+     */
+    ::std::vector<::std::string> mods;
+
+    ModRequirementInfo() : mods() {}
+
+    ModRequirementInfo(::std::vector<::std::string> mods) :
+mods(mods) {}
+
+    bool operator==(const ModRequirementInfo& other) const {
+      return this->mods == other.mods;
+    }
+
+    bool operator!=(const ModRequirementInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const ModRequirementInfo& other) const {
+      if (this->mods < other.mods)
+        return true;
+      return false;
+    }
+
+    bool operator>(const ModRequirementInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const ModRequirementInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const ModRequirementInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * A parameter of a procedure.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct ParameterInfo {
+    /**
+     * The name of the parameter.
+     */
+    ::std::string name;
+    /**
+     * The type of the parameter.
+     */
+    ::krpc::services::KRPC::TypeInfo type;
+    /**
+     * Whether the parameter has a default value.
+     */
+    bool has_default_value;
+    /**
+     * The default value, encoded as an argument of the parameter's type.
+     *
+     * Empty for a parameter with no default value, or a default value of null.
+     */
+    ::std::string default_value;
+    /**
+     * Whether the default value is null.
+     */
+    bool default_value_is_null;
+
+    ParameterInfo() : name(), type(), has_default_value(), default_value(), default_value_is_null() {}
+
+    ParameterInfo(::std::string name, ::krpc::services::KRPC::TypeInfo type, bool has_default_value, ::std::string default_value, bool default_value_is_null) :
+name(name), type(type), has_default_value(has_default_value), default_value(default_value), default_value_is_null(default_value_is_null) {}
+
+    bool operator==(const ParameterInfo& other) const {
+      return this->name == other.name && this->type == other.type && this->has_default_value == other.has_default_value && this->default_value == other.default_value && this->default_value_is_null == other.default_value_is_null;
+    }
+
+    bool operator!=(const ParameterInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const ParameterInfo& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->type < other.type)
+        return true;
+      if (other.type < this->type)
+        return false;
+      if (this->has_default_value < other.has_default_value)
+        return true;
+      if (other.has_default_value < this->has_default_value)
+        return false;
+      if (this->default_value < other.default_value)
+        return true;
+      if (other.default_value < this->default_value)
+        return false;
+      if (this->default_value_is_null < other.default_value_is_null)
+        return true;
+      return false;
+    }
+
+    bool operator>(const ParameterInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const ParameterInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const ParameterInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * A procedure of a service, or a method or static method of a class.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct ProcedureInfo {
+    /**
+     * The name of the member.
+     */
+    ::std::string name;
+    /**
+     * The name of the procedure, which a call gives, such as `Vessel_GetPosition`.
+     */
+    ::std::string procedure;
+    /**
+     * The id of the procedure in its service.
+     */
+    ::std::uint32_t id;
+    /**
+     * The parameters, without the instance of a method.
+     */
+    ::std::vector<::krpc::services::KRPC::ParameterInfo> parameters;
+    /**
+     * The type of the return value, or `null` for none.
+     */
+    ::std::optional<::krpc::services::KRPC::TypeInfo> return_type;
+    /**
+     * The game scenes the procedure is available in, or an empty list for every scene.
+     */
+    ::std::vector<::krpc::services::KRPC::GameScene> game_scenes;
+    /**
+     * The documentation, as XML.
+     */
+    ::std::string documentation;
+    /**
+     * Whether the procedure is deprecated.
+     */
+    bool deprecated;
+    /**
+     * The reason the procedure is deprecated, or an empty string.
+     */
+    ::std::string deprecated_reason;
+    /**
+     * Whether the procedure is for client libraries only.
+     */
+    bool internal;
+    /**
+     * Whether a call of the procedure can run over several game ticks.
+     */
+    bool multi_tick;
+    /**
+     * The mods the procedure requires.
+     */
+    ::std::vector<::krpc::services::KRPC::ModRequirementInfo> required_mods;
+
+    ProcedureInfo() : name(), procedure(), id(), parameters(), return_type(), game_scenes(), documentation(), deprecated(), deprecated_reason(), internal(), multi_tick(), required_mods() {}
+
+    ProcedureInfo(::std::string name, ::std::string procedure, ::std::uint32_t id, ::std::vector<::krpc::services::KRPC::ParameterInfo> parameters, ::std::optional<::krpc::services::KRPC::TypeInfo> return_type, ::std::vector<::krpc::services::KRPC::GameScene> game_scenes, ::std::string documentation, bool deprecated, ::std::string deprecated_reason, bool internal, bool multi_tick, ::std::vector<::krpc::services::KRPC::ModRequirementInfo> required_mods) :
+name(name), procedure(procedure), id(id), parameters(parameters), return_type(return_type), game_scenes(game_scenes), documentation(documentation), deprecated(deprecated), deprecated_reason(deprecated_reason), internal(internal), multi_tick(multi_tick), required_mods(required_mods) {}
+
+    bool operator==(const ProcedureInfo& other) const {
+      return this->name == other.name && this->procedure == other.procedure && this->id == other.id && this->parameters == other.parameters && this->return_type == other.return_type && this->game_scenes == other.game_scenes && this->documentation == other.documentation && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason && this->internal == other.internal && this->multi_tick == other.multi_tick && this->required_mods == other.required_mods;
+    }
+
+    bool operator!=(const ProcedureInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const ProcedureInfo& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->procedure < other.procedure)
+        return true;
+      if (other.procedure < this->procedure)
+        return false;
+      if (this->id < other.id)
+        return true;
+      if (other.id < this->id)
+        return false;
+      if (this->parameters < other.parameters)
+        return true;
+      if (other.parameters < this->parameters)
+        return false;
+      if (this->return_type < other.return_type)
+        return true;
+      if (other.return_type < this->return_type)
+        return false;
+      if (this->game_scenes < other.game_scenes)
+        return true;
+      if (other.game_scenes < this->game_scenes)
+        return false;
+      if (this->documentation < other.documentation)
+        return true;
+      if (other.documentation < this->documentation)
+        return false;
+      if (this->deprecated < other.deprecated)
+        return true;
+      if (other.deprecated < this->deprecated)
+        return false;
+      if (this->deprecated_reason < other.deprecated_reason)
+        return true;
+      if (other.deprecated_reason < this->deprecated_reason)
+        return false;
+      if (this->internal < other.internal)
+        return true;
+      if (other.internal < this->internal)
+        return false;
+      if (this->multi_tick < other.multi_tick)
+        return true;
+      if (other.multi_tick < this->multi_tick)
+        return false;
+      if (this->required_mods < other.required_mods)
+        return true;
+      return false;
+    }
+
+    bool operator>(const ProcedureInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const ProcedureInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const ProcedureInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * A property of a service or a class.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct PropertyInfo {
+    /**
+     * The name of the property.
+     */
+    ::std::string name;
+    /**
+     * The type of the property.
+     */
+    ::krpc::services::KRPC::TypeInfo type;
+    /**
+     * The documentation, as XML.
+     */
+    ::std::string documentation;
+    /**
+     * The getter, or `null` for a property that cannot be read.
+     */
+    ::std::optional<::krpc::services::KRPC::AccessorInfo> getter;
+    /**
+     * The setter, or `null` for a property that cannot be set.
+     */
+    ::std::optional<::krpc::services::KRPC::AccessorInfo> setter;
+
+    PropertyInfo() : name(), type(), documentation(), getter(), setter() {}
+
+    PropertyInfo(::std::string name, ::krpc::services::KRPC::TypeInfo type, ::std::string documentation, ::std::optional<::krpc::services::KRPC::AccessorInfo> getter, ::std::optional<::krpc::services::KRPC::AccessorInfo> setter) :
+name(name), type(type), documentation(documentation), getter(getter), setter(setter) {}
+
+    bool operator==(const PropertyInfo& other) const {
+      return this->name == other.name && this->type == other.type && this->documentation == other.documentation && this->getter == other.getter && this->setter == other.setter;
+    }
+
+    bool operator!=(const PropertyInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const PropertyInfo& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->type < other.type)
+        return true;
+      if (other.type < this->type)
+        return false;
+      if (this->documentation < other.documentation)
+        return true;
+      if (other.documentation < this->documentation)
+        return false;
+      if (this->getter < other.getter)
+        return true;
+      if (other.getter < this->getter)
+        return false;
+      if (this->setter < other.setter)
+        return true;
+      return false;
+    }
+
+    bool operator>(const PropertyInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const PropertyInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const PropertyInfo& other) const {
       return !(*this < other);
     }
   };
@@ -4352,6 +5257,291 @@ version(version), protocol_version(protocol_version), settings(settings), statis
       return !(*this < other);
     }
   };
+
+  /**
+   * A service, with its procedures, properties, classes, enumerations, structures and
+   * exceptions.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct ServiceInfo {
+    /**
+     * The name of the service.
+     */
+    ::std::string name;
+    /**
+     * The id of the service.
+     */
+    ::std::uint32_t id;
+    /**
+     * The procedures of the service, internal ones included.
+     */
+    ::std::vector<::krpc::services::KRPC::ProcedureInfo> procedures;
+    /**
+     * The properties of the service.
+     */
+    ::std::vector<::krpc::services::KRPC::PropertyInfo> properties;
+    /**
+     * The classes.
+     */
+    ::std::vector<::krpc::services::KRPC::ClassInfo> classes;
+    /**
+     * The enumerations.
+     */
+    ::std::vector<::krpc::services::KRPC::EnumerationInfo> enumerations;
+    /**
+     * The structures.
+     */
+    ::std::vector<::krpc::services::KRPC::StructInfo> structs;
+    /**
+     * The exceptions.
+     */
+    ::std::vector<::krpc::services::KRPC::ExceptionInfo> exceptions;
+    /**
+     * The documentation, as XML.
+     */
+    ::std::string documentation;
+    /**
+     * Whether the service is deprecated.
+     */
+    bool deprecated;
+    /**
+     * The reason the service is deprecated, or an empty string.
+     */
+    ::std::string deprecated_reason;
+
+    ServiceInfo() : name(), id(), procedures(), properties(), classes(), enumerations(), structs(), exceptions(), documentation(), deprecated(), deprecated_reason() {}
+
+    ServiceInfo(::std::string name, ::std::uint32_t id, ::std::vector<::krpc::services::KRPC::ProcedureInfo> procedures, ::std::vector<::krpc::services::KRPC::PropertyInfo> properties, ::std::vector<::krpc::services::KRPC::ClassInfo> classes, ::std::vector<::krpc::services::KRPC::EnumerationInfo> enumerations, ::std::vector<::krpc::services::KRPC::StructInfo> structs, ::std::vector<::krpc::services::KRPC::ExceptionInfo> exceptions, ::std::string documentation, bool deprecated, ::std::string deprecated_reason) :
+name(name), id(id), procedures(procedures), properties(properties), classes(classes), enumerations(enumerations), structs(structs), exceptions(exceptions), documentation(documentation), deprecated(deprecated), deprecated_reason(deprecated_reason) {}
+
+    bool operator==(const ServiceInfo& other) const {
+      return this->name == other.name && this->id == other.id && this->procedures == other.procedures && this->properties == other.properties && this->classes == other.classes && this->enumerations == other.enumerations && this->structs == other.structs && this->exceptions == other.exceptions && this->documentation == other.documentation && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason;
+    }
+
+    bool operator!=(const ServiceInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const ServiceInfo& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->id < other.id)
+        return true;
+      if (other.id < this->id)
+        return false;
+      if (this->procedures < other.procedures)
+        return true;
+      if (other.procedures < this->procedures)
+        return false;
+      if (this->properties < other.properties)
+        return true;
+      if (other.properties < this->properties)
+        return false;
+      if (this->classes < other.classes)
+        return true;
+      if (other.classes < this->classes)
+        return false;
+      if (this->enumerations < other.enumerations)
+        return true;
+      if (other.enumerations < this->enumerations)
+        return false;
+      if (this->structs < other.structs)
+        return true;
+      if (other.structs < this->structs)
+        return false;
+      if (this->exceptions < other.exceptions)
+        return true;
+      if (other.exceptions < this->exceptions)
+        return false;
+      if (this->documentation < other.documentation)
+        return true;
+      if (other.documentation < this->documentation)
+        return false;
+      if (this->deprecated < other.deprecated)
+        return true;
+      if (other.deprecated < this->deprecated)
+        return false;
+      if (this->deprecated_reason < other.deprecated_reason)
+        return true;
+      return false;
+    }
+
+    bool operator>(const ServiceInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const ServiceInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const ServiceInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * A field of a structure.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct StructFieldInfo {
+    /**
+     * The name of the field.
+     */
+    ::std::string name;
+    /**
+     * The type of the field.
+     */
+    ::krpc::services::KRPC::TypeInfo type;
+    /**
+     * The documentation, as XML.
+     */
+    ::std::string documentation;
+    /**
+     * Whether the field is deprecated.
+     */
+    bool deprecated;
+    /**
+     * The reason the field is deprecated, or an empty string.
+     */
+    ::std::string deprecated_reason;
+
+    StructFieldInfo() : name(), type(), documentation(), deprecated(), deprecated_reason() {}
+
+    StructFieldInfo(::std::string name, ::krpc::services::KRPC::TypeInfo type, ::std::string documentation, bool deprecated, ::std::string deprecated_reason) :
+name(name), type(type), documentation(documentation), deprecated(deprecated), deprecated_reason(deprecated_reason) {}
+
+    bool operator==(const StructFieldInfo& other) const {
+      return this->name == other.name && this->type == other.type && this->documentation == other.documentation && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason;
+    }
+
+    bool operator!=(const StructFieldInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const StructFieldInfo& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->type < other.type)
+        return true;
+      if (other.type < this->type)
+        return false;
+      if (this->documentation < other.documentation)
+        return true;
+      if (other.documentation < this->documentation)
+        return false;
+      if (this->deprecated < other.deprecated)
+        return true;
+      if (other.deprecated < this->deprecated)
+        return false;
+      if (this->deprecated_reason < other.deprecated_reason)
+        return true;
+      return false;
+    }
+
+    bool operator>(const StructFieldInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const StructFieldInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const StructFieldInfo& other) const {
+      return !(*this < other);
+    }
+  };
+
+  /**
+   * A structure of a service.
+   *
+   * See krpc::services::KRPC::services().
+   */
+  struct StructInfo {
+    /**
+     * The name of the structure.
+     */
+    ::std::string name;
+    /**
+     * The id of the structure in its service.
+     */
+    ::std::uint32_t id;
+    /**
+     * The fields, in the order they are declared and sent in.
+     */
+    ::std::vector<::krpc::services::KRPC::StructFieldInfo> fields;
+    /**
+     * The documentation, as XML.
+     */
+    ::std::string documentation;
+    /**
+     * Whether the structure is deprecated.
+     */
+    bool deprecated;
+    /**
+     * The reason the structure is deprecated, or an empty string.
+     */
+    ::std::string deprecated_reason;
+
+    StructInfo() : name(), id(), fields(), documentation(), deprecated(), deprecated_reason() {}
+
+    StructInfo(::std::string name, ::std::uint32_t id, ::std::vector<::krpc::services::KRPC::StructFieldInfo> fields, ::std::string documentation, bool deprecated, ::std::string deprecated_reason) :
+name(name), id(id), fields(fields), documentation(documentation), deprecated(deprecated), deprecated_reason(deprecated_reason) {}
+
+    bool operator==(const StructInfo& other) const {
+      return this->name == other.name && this->id == other.id && this->fields == other.fields && this->documentation == other.documentation && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason;
+    }
+
+    bool operator!=(const StructInfo& other) const {
+      return !(*this == other);
+    }
+
+    // Ordered by the fields in turn, which is how a tuple of the same values orders
+    bool operator<(const StructInfo& other) const {
+      if (this->name < other.name)
+        return true;
+      if (other.name < this->name)
+        return false;
+      if (this->id < other.id)
+        return true;
+      if (other.id < this->id)
+        return false;
+      if (this->fields < other.fields)
+        return true;
+      if (other.fields < this->fields)
+        return false;
+      if (this->documentation < other.documentation)
+        return true;
+      if (other.documentation < this->documentation)
+        return false;
+      if (this->deprecated < other.deprecated)
+        return true;
+      if (other.deprecated < this->deprecated)
+        return false;
+      if (this->deprecated_reason < other.deprecated_reason)
+        return true;
+      return false;
+    }
+
+    bool operator>(const StructInfo& other) const {
+      return other < *this;
+    }
+
+    bool operator<=(const StructInfo& other) const {
+      return !(other < *this);
+    }
+
+    bool operator>=(const StructInfo& other) const {
+      return !(*this < other);
+    }
+  };
 };
 
 }  // namespace services
@@ -4368,11 +5558,145 @@ namespace encoder {
 
   // A structure is sent as the values of its fields in order, which is the same encoding as
   // a tuple of those values
+  inline std::string encode(const services::KRPC::AccessorInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.procedure));
+    message->add_items(encode_item(value.id));
+    message->add_items(encode_item(value.game_scenes));
+    message->add_items(encode_item(value.deprecated));
+    message->add_items(encode_item(value.deprecated_reason));
+    message->add_items(encode_item(value.multi_tick));
+    message->add_items(encode_item(value.required_mods));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::TypeInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.kind));
+    message->add_items(encode_item(value.service));
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.service_id));
+    message->add_items(encode_item(value.id));
+    message->add_items(encode_item(value.nullable));
+    message->add_items(encode_item(value.types));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::ClassInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.id));
+    message->add_items(encode_item(value.base));
+    message->add_items(encode_item(value.methods));
+    message->add_items(encode_item(value.static_methods));
+    message->add_items(encode_item(value.properties));
+    message->add_items(encode_item(value.documentation));
+    message->add_items(encode_item(value.deprecated));
+    message->add_items(encode_item(value.deprecated_reason));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
   inline std::string encode(const services::KRPC::ClientInfo& value) {
     ::krpc::CodecMessage<::krpc::schema::Tuple> message;
     message->add_items(encode_item(value.id));
     message->add_items(encode_item(value.name));
     message->add_items(encode_item(value.address));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::EnumerationInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.id));
+    message->add_items(encode_item(value.values));
+    message->add_items(encode_item(value.flags));
+    message->add_items(encode_item(value.documentation));
+    message->add_items(encode_item(value.deprecated));
+    message->add_items(encode_item(value.deprecated_reason));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::EnumerationValueInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.value));
+    message->add_items(encode_item(value.documentation));
+    message->add_items(encode_item(value.deprecated));
+    message->add_items(encode_item(value.deprecated_reason));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::ExceptionInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.id));
+    message->add_items(encode_item(value.mapped_type));
+    message->add_items(encode_item(value.documentation));
+    message->add_items(encode_item(value.deprecated));
+    message->add_items(encode_item(value.deprecated_reason));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::ModRequirementInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.mods));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::ParameterInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.type));
+    message->add_items(encode_item(value.has_default_value));
+    message->add_items(encode_item(value.default_value));
+    message->add_items(encode_item(value.default_value_is_null));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::ProcedureInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.procedure));
+    message->add_items(encode_item(value.id));
+    message->add_items(encode_item(value.parameters));
+    message->add_items(encode_item(value.return_type));
+    message->add_items(encode_item(value.game_scenes));
+    message->add_items(encode_item(value.documentation));
+    message->add_items(encode_item(value.deprecated));
+    message->add_items(encode_item(value.deprecated_reason));
+    message->add_items(encode_item(value.internal));
+    message->add_items(encode_item(value.multi_tick));
+    message->add_items(encode_item(value.required_mods));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::PropertyInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.type));
+    message->add_items(encode_item(value.documentation));
+    message->add_items(encode_item(value.getter));
+    message->add_items(encode_item(value.setter));
     return krpc::encoder::encode(*message);
   }
 
@@ -4424,6 +5748,49 @@ namespace encoder {
     return krpc::encoder::encode(*message);
   }
 
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::ServiceInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.id));
+    message->add_items(encode_item(value.procedures));
+    message->add_items(encode_item(value.properties));
+    message->add_items(encode_item(value.classes));
+    message->add_items(encode_item(value.enumerations));
+    message->add_items(encode_item(value.structs));
+    message->add_items(encode_item(value.exceptions));
+    message->add_items(encode_item(value.documentation));
+    message->add_items(encode_item(value.deprecated));
+    message->add_items(encode_item(value.deprecated_reason));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::StructFieldInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.type));
+    message->add_items(encode_item(value.documentation));
+    message->add_items(encode_item(value.deprecated));
+    message->add_items(encode_item(value.deprecated_reason));
+    return krpc::encoder::encode(*message);
+  }
+
+  // A structure is sent as the values of its fields in order, which is the same encoding as
+  // a tuple of those values
+  inline std::string encode(const services::KRPC::StructInfo& value) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    message->add_items(encode_item(value.name));
+    message->add_items(encode_item(value.id));
+    message->add_items(encode_item(value.fields));
+    message->add_items(encode_item(value.documentation));
+    message->add_items(encode_item(value.deprecated));
+    message->add_items(encode_item(value.deprecated_reason));
+    return krpc::encoder::encode(*message);
+  }
+
 }  // namespace encoder
 
 namespace decoder {
@@ -4442,6 +5809,56 @@ namespace decoder {
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
   // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::AccessorInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 7)
+      throw EncodingError("Value for AccessorInfo does not have all of its fields");
+    decode_item(value.procedure, message->items(0), connection);
+    decode_item(value.id, message->items(1), connection);
+    decode_item(value.game_scenes, message->items(2), connection);
+    decode_item(value.deprecated, message->items(3), connection);
+    decode_item(value.deprecated_reason, message->items(4), connection);
+    decode_item(value.multi_tick, message->items(5), connection);
+    decode_item(value.required_mods, message->items(6), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::TypeInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 7)
+      throw EncodingError("Value for TypeInfo does not have all of its fields");
+    decode_item(value.kind, message->items(0), connection);
+    decode_item(value.service, message->items(1), connection);
+    decode_item(value.name, message->items(2), connection);
+    decode_item(value.service_id, message->items(3), connection);
+    decode_item(value.id, message->items(4), connection);
+    decode_item(value.nullable, message->items(5), connection);
+    decode_item(value.types, message->items(6), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::ClassInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 9)
+      throw EncodingError("Value for ClassInfo does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.id, message->items(1), connection);
+    decode_item(value.base, message->items(2), connection);
+    decode_item(value.methods, message->items(3), connection);
+    decode_item(value.static_methods, message->items(4), connection);
+    decode_item(value.properties, message->items(5), connection);
+    decode_item(value.documentation, message->items(6), connection);
+    decode_item(value.deprecated, message->items(7), connection);
+    decode_item(value.deprecated_reason, message->items(8), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
   inline void decode(services::KRPC::ClientInfo& value, const std::string& data, ::krpc::Connection* connection) {
     ::krpc::CodecMessage<::krpc::schema::Tuple> message;
     if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
@@ -4450,6 +5867,110 @@ namespace decoder {
     decode_item(value.id, message->items(0), connection);
     decode_item(value.name, message->items(1), connection);
     decode_item(value.address, message->items(2), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::EnumerationInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 7)
+      throw EncodingError("Value for EnumerationInfo does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.id, message->items(1), connection);
+    decode_item(value.values, message->items(2), connection);
+    decode_item(value.flags, message->items(3), connection);
+    decode_item(value.documentation, message->items(4), connection);
+    decode_item(value.deprecated, message->items(5), connection);
+    decode_item(value.deprecated_reason, message->items(6), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::EnumerationValueInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 5)
+      throw EncodingError("Value for EnumerationValueInfo does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.value, message->items(1), connection);
+    decode_item(value.documentation, message->items(2), connection);
+    decode_item(value.deprecated, message->items(3), connection);
+    decode_item(value.deprecated_reason, message->items(4), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::ExceptionInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 6)
+      throw EncodingError("Value for ExceptionInfo does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.id, message->items(1), connection);
+    decode_item(value.mapped_type, message->items(2), connection);
+    decode_item(value.documentation, message->items(3), connection);
+    decode_item(value.deprecated, message->items(4), connection);
+    decode_item(value.deprecated_reason, message->items(5), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::ModRequirementInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 1)
+      throw EncodingError("Value for ModRequirementInfo does not have all of its fields");
+    decode_item(value.mods, message->items(0), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::ParameterInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 5)
+      throw EncodingError("Value for ParameterInfo does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.type, message->items(1), connection);
+    decode_item(value.has_default_value, message->items(2), connection);
+    decode_item(value.default_value, message->items(3), connection);
+    decode_item(value.default_value_is_null, message->items(4), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::ProcedureInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 12)
+      throw EncodingError("Value for ProcedureInfo does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.procedure, message->items(1), connection);
+    decode_item(value.id, message->items(2), connection);
+    decode_item(value.parameters, message->items(3), connection);
+    decode_item(value.return_type, message->items(4), connection);
+    decode_item(value.game_scenes, message->items(5), connection);
+    decode_item(value.documentation, message->items(6), connection);
+    decode_item(value.deprecated, message->items(7), connection);
+    decode_item(value.deprecated_reason, message->items(8), connection);
+    decode_item(value.internal, message->items(9), connection);
+    decode_item(value.multi_tick, message->items(10), connection);
+    decode_item(value.required_mods, message->items(11), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::PropertyInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 5)
+      throw EncodingError("Value for PropertyInfo does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.type, message->items(1), connection);
+    decode_item(value.documentation, message->items(2), connection);
+    decode_item(value.getter, message->items(3), connection);
+    decode_item(value.setter, message->items(4), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
@@ -4506,13 +6027,176 @@ namespace decoder {
     decode_item(value.statistics, message->items(3), connection);
   }
 
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::ServiceInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 11)
+      throw EncodingError("Value for ServiceInfo does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.id, message->items(1), connection);
+    decode_item(value.procedures, message->items(2), connection);
+    decode_item(value.properties, message->items(3), connection);
+    decode_item(value.classes, message->items(4), connection);
+    decode_item(value.enumerations, message->items(5), connection);
+    decode_item(value.structs, message->items(6), connection);
+    decode_item(value.exceptions, message->items(7), connection);
+    decode_item(value.documentation, message->items(8), connection);
+    decode_item(value.deprecated, message->items(9), connection);
+    decode_item(value.deprecated_reason, message->items(10), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::StructFieldInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 5)
+      throw EncodingError("Value for StructFieldInfo does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.type, message->items(1), connection);
+    decode_item(value.documentation, message->items(2), connection);
+    decode_item(value.deprecated, message->items(3), connection);
+    decode_item(value.deprecated_reason, message->items(4), connection);
+  }
+
+  // Fields are only ever appended to a structure, so a value from a newer server may carry
+  // more items than this client knows about, and those are ignored.
+  inline void decode(services::KRPC::StructInfo& value, const std::string& data, ::krpc::Connection* connection) {
+    ::krpc::CodecMessage<::krpc::schema::Tuple> message;
+    if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
+    if (message->items_size() < 6)
+      throw EncodingError("Value for StructInfo does not have all of its fields");
+    decode_item(value.name, message->items(0), connection);
+    decode_item(value.id, message->items(1), connection);
+    decode_item(value.fields, message->items(2), connection);
+    decode_item(value.documentation, message->items(3), connection);
+    decode_item(value.deprecated, message->items(4), connection);
+    decode_item(value.deprecated_reason, message->items(5), connection);
+  }
+
 }  // namespace decoder
+
+inline std::size_t hash_value(const services::KRPC::AccessorInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.procedure));
+  hash_combine(&seed, hash_value(value.id));
+  hash_combine(&seed, hash_value(value.game_scenes));
+  hash_combine(&seed, hash_value(value.deprecated));
+  hash_combine(&seed, hash_value(value.deprecated_reason));
+  hash_combine(&seed, hash_value(value.multi_tick));
+  hash_combine(&seed, hash_value(value.required_mods));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::TypeInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.kind));
+  hash_combine(&seed, hash_value(value.service));
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.service_id));
+  hash_combine(&seed, hash_value(value.id));
+  hash_combine(&seed, hash_value(value.nullable));
+  hash_combine(&seed, hash_value(value.types));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::ClassInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.id));
+  hash_combine(&seed, hash_value(value.base));
+  hash_combine(&seed, hash_value(value.methods));
+  hash_combine(&seed, hash_value(value.static_methods));
+  hash_combine(&seed, hash_value(value.properties));
+  hash_combine(&seed, hash_value(value.documentation));
+  hash_combine(&seed, hash_value(value.deprecated));
+  hash_combine(&seed, hash_value(value.deprecated_reason));
+  return seed;
+}
 
 inline std::size_t hash_value(const services::KRPC::ClientInfo& value) {
   std::size_t seed = 0;
   hash_combine(&seed, hash_value(value.id));
   hash_combine(&seed, hash_value(value.name));
   hash_combine(&seed, hash_value(value.address));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::EnumerationInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.id));
+  hash_combine(&seed, hash_value(value.values));
+  hash_combine(&seed, hash_value(value.flags));
+  hash_combine(&seed, hash_value(value.documentation));
+  hash_combine(&seed, hash_value(value.deprecated));
+  hash_combine(&seed, hash_value(value.deprecated_reason));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::EnumerationValueInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.value));
+  hash_combine(&seed, hash_value(value.documentation));
+  hash_combine(&seed, hash_value(value.deprecated));
+  hash_combine(&seed, hash_value(value.deprecated_reason));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::ExceptionInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.id));
+  hash_combine(&seed, hash_value(value.mapped_type));
+  hash_combine(&seed, hash_value(value.documentation));
+  hash_combine(&seed, hash_value(value.deprecated));
+  hash_combine(&seed, hash_value(value.deprecated_reason));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::ModRequirementInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.mods));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::ParameterInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.type));
+  hash_combine(&seed, hash_value(value.has_default_value));
+  hash_combine(&seed, hash_value(value.default_value));
+  hash_combine(&seed, hash_value(value.default_value_is_null));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::ProcedureInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.procedure));
+  hash_combine(&seed, hash_value(value.id));
+  hash_combine(&seed, hash_value(value.parameters));
+  hash_combine(&seed, hash_value(value.return_type));
+  hash_combine(&seed, hash_value(value.game_scenes));
+  hash_combine(&seed, hash_value(value.documentation));
+  hash_combine(&seed, hash_value(value.deprecated));
+  hash_combine(&seed, hash_value(value.deprecated_reason));
+  hash_combine(&seed, hash_value(value.internal));
+  hash_combine(&seed, hash_value(value.multi_tick));
+  hash_combine(&seed, hash_value(value.required_mods));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::PropertyInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.type));
+  hash_combine(&seed, hash_value(value.documentation));
+  hash_combine(&seed, hash_value(value.getter));
+  hash_combine(&seed, hash_value(value.setter));
   return seed;
 }
 
@@ -4555,6 +6239,43 @@ inline std::size_t hash_value(const services::KRPC::ServerStatus& value) {
   hash_combine(&seed, hash_value(value.protocol_version));
   hash_combine(&seed, hash_value(value.settings));
   hash_combine(&seed, hash_value(value.statistics));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::ServiceInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.id));
+  hash_combine(&seed, hash_value(value.procedures));
+  hash_combine(&seed, hash_value(value.properties));
+  hash_combine(&seed, hash_value(value.classes));
+  hash_combine(&seed, hash_value(value.enumerations));
+  hash_combine(&seed, hash_value(value.structs));
+  hash_combine(&seed, hash_value(value.exceptions));
+  hash_combine(&seed, hash_value(value.documentation));
+  hash_combine(&seed, hash_value(value.deprecated));
+  hash_combine(&seed, hash_value(value.deprecated_reason));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::StructFieldInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.type));
+  hash_combine(&seed, hash_value(value.documentation));
+  hash_combine(&seed, hash_value(value.deprecated));
+  hash_combine(&seed, hash_value(value.deprecated_reason));
+  return seed;
+}
+
+inline std::size_t hash_value(const services::KRPC::StructInfo& value) {
+  std::size_t seed = 0;
+  hash_combine(&seed, hash_value(value.name));
+  hash_combine(&seed, hash_value(value.id));
+  hash_combine(&seed, hash_value(value.fields));
+  hash_combine(&seed, hash_value(value.documentation));
+  hash_combine(&seed, hash_value(value.deprecated));
+  hash_combine(&seed, hash_value(value.deprecated_reason));
   return seed;
 }
 
@@ -4637,13 +6358,6 @@ inline ::std::string KRPC::get_client_name() {
   return _result;
 }
 
-inline ::krpc::schema::Services KRPC::get_services() {
-  auto _data = this->_connection.invoke("KRPC", "GetServices", {}, ::krpc::Connection::Returns::value);
-  ::krpc::schema::Services _result{};
-  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
-  return _result;
-}
-
 inline ::krpc::services::KRPC::ServerStatus KRPC::get_status() {
   auto _data = this->_connection.invoke("KRPC", "GetStatus", {}, ::krpc::Connection::Returns::value);
   ::krpc::services::KRPC::ServerStatus _result{};
@@ -4705,16 +6419,19 @@ inline void KRPC::set_paused(bool value) {
   this->_connection.invoke("KRPC", "set_Paused", _args, ::krpc::Connection::Returns::value);
 }
 
+inline ::std::vector<::krpc::services::KRPC::ServiceInfo> KRPC::services() {
+  auto _data = this->_connection.invoke("KRPC", "get_Services", {}, ::krpc::Connection::Returns::value);
+  ::std::vector<::krpc::services::KRPC::ServiceInfo> _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
 inline ::krpc::Call<::std::string> KRPC::get_client_id_call() {
   return ::krpc::Call<::std::string>(this->_connection, ::krpc::Connection::build_call("KRPC", "GetClientID"));
 }
 
 inline ::krpc::Call<::std::string> KRPC::get_client_name_call() {
   return ::krpc::Call<::std::string>(this->_connection, ::krpc::Connection::build_call("KRPC", "GetClientName"));
-}
-
-inline ::krpc::Call<::krpc::schema::Services> KRPC::get_services_call() {
-  return ::krpc::Call<::krpc::schema::Services>(this->_connection, ::krpc::Connection::build_call("KRPC", "GetServices"));
 }
 
 inline ::krpc::Call<::krpc::services::KRPC::ServerStatus> KRPC::get_status_call() {
@@ -4763,16 +6480,16 @@ inline ::krpc::Call<void> KRPC::set_paused_call(bool value) {
   return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("KRPC", "set_Paused", _args));
 }
 
+inline ::krpc::Call<::std::vector<::krpc::services::KRPC::ServiceInfo>> KRPC::services_call() {
+  return ::krpc::Call<::std::vector<::krpc::services::KRPC::ServiceInfo>>(this->_connection, ::krpc::Connection::build_call("KRPC", "get_Services"));
+}
+
 inline ::krpc::CallTemplate KRPC::get_client_id_call_template() {
   return ::krpc::CallTemplate(::krpc::Connection::build_call("KRPC", "GetClientID"));
 }
 
 inline ::krpc::CallTemplate KRPC::get_client_name_call_template() {
   return ::krpc::CallTemplate(::krpc::Connection::build_call("KRPC", "GetClientName"));
-}
-
-inline ::krpc::CallTemplate KRPC::get_services_call_template() {
-  return ::krpc::CallTemplate(::krpc::Connection::build_call("KRPC", "GetServices"));
 }
 
 inline ::krpc::CallTemplate KRPC::get_status_call_template() {
@@ -4813,6 +6530,10 @@ inline ::krpc::CallTemplate KRPC::paused_call_template() {
 
 inline ::krpc::CallTemplate KRPC::set_paused_call_template() {
   return ::krpc::CallTemplate(::krpc::Connection::build_call("KRPC", "set_Paused"));
+}
+
+inline ::krpc::CallTemplate KRPC::services_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("KRPC", "get_Services"));
 }
 
 inline KRPC::Expression::Expression() {
@@ -9049,8 +10770,78 @@ inline KRPC::Type::Bound KRPC::Type::bind(const ::krpc::Connection& connection) 
 namespace std {
 
 template <>
+struct hash<krpc::services::KRPC::AccessorInfo> {
+  std::size_t operator()(const krpc::services::KRPC::AccessorInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::TypeInfo> {
+  std::size_t operator()(const krpc::services::KRPC::TypeInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::ClassInfo> {
+  std::size_t operator()(const krpc::services::KRPC::ClassInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
 struct hash<krpc::services::KRPC::ClientInfo> {
   std::size_t operator()(const krpc::services::KRPC::ClientInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::EnumerationInfo> {
+  std::size_t operator()(const krpc::services::KRPC::EnumerationInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::EnumerationValueInfo> {
+  std::size_t operator()(const krpc::services::KRPC::EnumerationValueInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::ExceptionInfo> {
+  std::size_t operator()(const krpc::services::KRPC::ExceptionInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::ModRequirementInfo> {
+  std::size_t operator()(const krpc::services::KRPC::ModRequirementInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::ParameterInfo> {
+  std::size_t operator()(const krpc::services::KRPC::ParameterInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::ProcedureInfo> {
+  std::size_t operator()(const krpc::services::KRPC::ProcedureInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::PropertyInfo> {
+  std::size_t operator()(const krpc::services::KRPC::PropertyInfo& value) const {
     return krpc::hash_value(value);
   }
 };
@@ -9072,6 +10863,27 @@ struct hash<krpc::services::KRPC::ServerStatistics> {
 template <>
 struct hash<krpc::services::KRPC::ServerStatus> {
   std::size_t operator()(const krpc::services::KRPC::ServerStatus& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::ServiceInfo> {
+  std::size_t operator()(const krpc::services::KRPC::ServiceInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::StructFieldInfo> {
+  std::size_t operator()(const krpc::services::KRPC::StructFieldInfo& value) const {
+    return krpc::hash_value(value);
+  }
+};
+
+template <>
+struct hash<krpc::services::KRPC::StructInfo> {
+  std::size_t operator()(const krpc::services::KRPC::StructInfo& value) const {
     return krpc::hash_value(value);
   }
 };

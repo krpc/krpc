@@ -1,46 +1,27 @@
 import unittest
 
 from krpctools.clientgen.csharp import CsharpGenerator
+from krpctools.test import fixtures as fx
 from krpctools.test.clientgentest import ClientGenTestCase, bytes_default
 
 
 def nullable_class(name):
-    return {"code": "CLASS", "service": "ServiceA", "name": name, "nullable": True}
+    return fx.class_type("ServiceA", name, nullable=True)
 
 
-def service_with_a_parameter(typ):
-    return {
-        "ServiceA": {
-            "id": 1,
-            "documentation": "",
-            "procedures": {
-                "Frob": {
-                    "id": 1,
-                    "parameters": [{"name": "value", "type": typ}],
-                    "documentation": "",
-                }
-            },
-            "classes": {"Thing": {"id": 1, "documentation": ""}},
-            "enumerations": {},
-            "exceptions": {},
-            "structs": {
-                "Holder": {
-                    "id": 2,
-                    "documentation": "",
-                    "fields": [
-                        {
-                            "name": "Things",
-                            "type": {
-                                "code": "LIST",
-                                "types": [nullable_class("Thing")],
-                            },
-                            "documentation": "",
-                        }
-                    ],
-                }
-            },
-        }
-    }
+def service_with_a_parameter(type_info):
+    holder = fx.struct(
+        "Holder", 2, [fx.field("Things", fx.list_type(nullable_class("Thing")))]
+    )
+    return [
+        fx.service(
+            "ServiceA",
+            1,
+            procedures=[fx.procedure("Frob", 1, [fx.parameter("value", type_info)])],
+            classes=[fx.cls("Thing", 1)],
+            structs=[holder],
+        )
+    ]
 
 
 class TestClientGenCsharp(ClientGenTestCase, unittest.TestCase):
@@ -68,9 +49,7 @@ class TestClientGenCsharp(ClientGenTestCase, unittest.TestCase):
     def test_nullable_position_inside_a_list(self):
         content = self.generate(
             "ServiceA",
-            service_with_a_parameter(
-                {"code": "LIST", "types": [nullable_class("Thing")]}
-            ),
+            service_with_a_parameter(fx.list_type(nullable_class("Thing"))),
         )
         self.assertIn("TypeSpec.Null (typeof(global::KRPC.Client", content)
 
@@ -79,57 +58,30 @@ class TestClientGenCsharp(ClientGenTestCase, unittest.TestCase):
         content = self.generate(
             "ServiceA",
             service_with_a_parameter(
-                {
-                    "code": "SET",
-                    "types": [
-                        {"code": "STRUCT", "service": "ServiceA", "name": "Holder"}
-                    ],
-                }
+                fx.typ("set", types=[fx.struct_type("ServiceA", "Holder")])
             ),
         )
         self.assertIn("TypeSpec.Null (typeof(global::KRPC.Client", content)
 
     def test_nullable_stream(self):
         # A stream id is a ulong, a value type, so a nullable one takes the nullable form
-        def procedure(pid, typ):
-            return {
-                "id": pid,
-                "parameters": [],
-                "return_type": typ,
-                "documentation": "",
-            }
-
-        nullable_stream = {"code": "STREAM", "nullable": True}
-        service = {
-            "id": 1,
-            "documentation": "",
-            "procedures": {
-                "GetStream": procedure(1, nullable_stream),
-                "GetStreams": procedure(
-                    2, {"code": "LIST", "types": [nullable_stream]}
-                ),
-            },
-            "classes": {},
-            "enumerations": {},
-            "exceptions": {},
-        }
-        content = self.generate("ServiceA", {"ServiceA": service})
+        nullable_stream = fx.typ("stream", nullable=True)
+        service = fx.service(
+            "ServiceA",
+            1,
+            procedures=[
+                fx.procedure("GetStream", 1, [], nullable_stream),
+                fx.procedure("GetStreams", 2, [], fx.list_type(nullable_stream)),
+            ],
+        )
+        content = self.generate("ServiceA", [service])
         self.assertIn("public ulong? GetStream ()", content)
         self.assertIn("IList<ulong?> GetStreams ()", content)
 
     def test_service_named_as_a_connection_member(self):
         # Connection.Dispose takes no arguments, so conn.Dispose () would call it in place of
         # the extension method
-        service = {
-            "id": 1,
-            "documentation": "",
-            "procedures": {},
-            "classes": {},
-            "enumerations": {},
-            "exceptions": {},
-            "structs": {},
-        }
-        content = self.generate("Dispose", {"Dispose": service})
+        content = self.generate("Dispose", [fx.service("Dispose", 1)])
         self.assertIn(
             "Service Dispose_ (this global::KRPC.Client.IConnection connection)",
             content,
@@ -138,16 +90,7 @@ class TestClientGenCsharp(ClientGenTestCase, unittest.TestCase):
     def test_service_named_as_the_class_of_its_accessor(self):
         # The accessor is a method of the class ExtensionMethods, which C# forbids to have a
         # member of its own name
-        service = {
-            "id": 1,
-            "documentation": "",
-            "procedures": {},
-            "classes": {},
-            "enumerations": {},
-            "exceptions": {},
-            "structs": {},
-        }
-        content = self.generate("ExtensionMethods", {"ExtensionMethods": service})
+        content = self.generate("ExtensionMethods", [fx.service("ExtensionMethods", 1)])
         self.assertIn(
             "Service ExtensionMethods_ (this global::KRPC.Client.IConnection connection)",
             content,
