@@ -115,7 +115,7 @@ namespace KRPC.Server.ProtocolBuffers
                 stream.WriteUInt64 (((Service.Messages.Stream)value).Id);
                 break;
             case TypeKind.Event:
-                stream.WriteUInt64 (((Service.Messages.Event)value).Stream.Id);
+                stream.WriteUInt64 (((Service.Event)value).Stream.Id);
                 break;
             case TypeKind.Message:
                 WriteMessage (value, stream);
@@ -403,6 +403,8 @@ namespace KRPC.Server.ProtocolBuffers
                 return DecodeSet (stream, spec);
             case TypeKind.Dictionary:
                 return DecodeDictionary (stream, spec);
+            case TypeKind.Call:
+                return new Service.Call ((ProcedureCall)DecodeMessage (stream, typeof (ProcedureCall)));
             case TypeKind.Message:
                 return DecodeMessage (stream, type);
             }

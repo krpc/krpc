@@ -136,7 +136,7 @@ namespace KRPC.Test.Service
         }
 
         [KRPCProcedure]
-        public static global::KRPC.Service.Messages.Event CreateEvent ()
+        public static global::KRPC.Service.Event CreateEvent ()
         {
             return Service.CreateEvent ();
         }

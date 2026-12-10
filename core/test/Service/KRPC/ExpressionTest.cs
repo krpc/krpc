@@ -36,12 +36,17 @@ namespace KRPC.Test.Service.KRPC
             return global::KRPC.Service.ObjectStore.Instance.AddInstance (obj);
         }
 
-        static ProcedureCall BuildProcedureCall (string procedure, params Argument[] args)
+        static global::KRPC.Service.Call BuildCall (string procedure, params Argument[] args)
         {
-            var call = new ProcedureCall ("TestService", procedure);
+            return BuildCall ("TestService", procedure, args);
+        }
+
+        static global::KRPC.Service.Call BuildCall (string service, string procedure, params Argument[] args)
+        {
+            var call = new ProcedureCall (service, procedure);
             foreach (var arg in args)
                 call.Arguments.Add (arg);
-            return call;
+            return new global::KRPC.Service.Call (call);
         }
 
         [SetUp]
@@ -68,9 +73,9 @@ namespace KRPC.Test.Service.KRPC
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
             obj.IntProperty = 42;
-            var expr = Expression.Call (BuildProcedureCall ("TestClass_get_IntProperty", new Argument (0, obj)));
+            var expr = Expression.Call (BuildCall ("TestClass_get_IntProperty", new Argument (0, obj)));
             Assert.AreEqual (42, Eval<int> (expr));
-            var method = Expression.Call (BuildProcedureCall (
+            var method = Expression.Call (BuildCall (
                 "TestClass_FloatToString", new Argument (0, obj), new Argument (1, 0.5f)));
             Assert.AreEqual ("foo0.5", Eval<string> (method));
         }
@@ -79,7 +84,7 @@ namespace KRPC.Test.Service.KRPC
         public void CallDefaultArgument ()
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
-            var expr = Expression.Call (BuildProcedureCall ("TestClass_IntToString", new Argument (0, obj)));
+            var expr = Expression.Call (BuildCall ("TestClass_IntToString", new Argument (0, obj)));
             Assert.AreEqual ("foo42", Eval<string> (expr));
         }
 
@@ -97,16 +102,16 @@ namespace KRPC.Test.Service.KRPC
             mock.Setup (x => x.EchoStruct (It.IsAny<global::KRPC.Test.Service.TestService.TestStruct> ()))
                 .Returns (structure);
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var list = Eval<IList<string>> (Expression.Call (BuildProcedureCall (
+            var list = Eval<IList<string>> (Expression.Call (BuildCall (
                 "EchoList", new Argument (0, new List<string> ()))));
             Assert.AreNotSame (held, list);
             CollectionAssert.AreEqual (held, list);
-            var dictionary = Eval<IDictionary<int, IList<string>>> (Expression.Call (BuildProcedureCall (
+            var dictionary = Eval<IDictionary<int, IList<string>>> (Expression.Call (BuildCall (
                 "EchoNestedCollection", new Argument (0, new Dictionary<int, IList<string>> ()))));
             Assert.AreNotSame (nested, dictionary);
             Assert.AreNotSame (held, dictionary [1]);
             CollectionAssert.AreEqual (held, dictionary [1]);
-            var copy = Eval<global::KRPC.Test.Service.TestService.TestStruct> (Expression.Call (BuildProcedureCall (
+            var copy = Eval<global::KRPC.Test.Service.TestService.TestStruct> (Expression.Call (BuildCall (
                 "EchoStruct", new Argument (0, new global::KRPC.Test.Service.TestService.TestStruct ()))));
             Assert.AreNotSame (held, copy.ListField);
             CollectionAssert.AreEqual (held, copy.ListField);
@@ -121,7 +126,7 @@ namespace KRPC.Test.Service.KRPC
             mock.Setup (x => x.EchoNullableTupleOfAList (It.IsAny<System.Tuple<int, IList<string>>> ()))
                 .Returns (() => returned);
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var call = Expression.Call (BuildProcedureCall (
+            var call = Expression.Call (BuildCall (
                 "EchoNullableTupleOfAList", new Argument (0, null)));
             var copy = Eval<System.Tuple<int, IList<string>>> (call);
             Assert.AreNotSame (held, copy);
@@ -137,14 +142,14 @@ namespace KRPC.Test.Service.KRPC
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
             Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
-                () => Expression.Call (BuildProcedureCall ("TestClass_FloatToString", new Argument (0, obj))));
+                () => Expression.Call (BuildCall ("TestClass_FloatToString", new Argument (0, obj))));
         }
 
         [Test]
         public void CallWrongGameScene ()
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
-            var expr = Expression.Call (BuildProcedureCall (
+            var expr = Expression.Call (BuildCall (
                 "TestClass_MethodAvailableInSpecifiedGameScene", new Argument (0, obj)));
             Assert.Throws<global::KRPC.Service.RPCException> (() => Eval<string> (expr));
         }
@@ -153,11 +158,9 @@ namespace KRPC.Test.Service.KRPC
         public void CallBaseClassMemberGameSceneOfTheInstance ()
         {
             global::KRPC.Service.CallContext.GameScene = global::KRPC.Service.GameScene.EditorVAB;
-            var call = new ProcedureCall ("TestService3Name", "TestBaseClass3_VirtualMethod");
-            call.Arguments.Add (new Argument (0, new TestDerivedClass3 ()));
+            var call = BuildCall ("TestService3Name", "TestBaseClass3_VirtualMethod", new Argument (0, new TestDerivedClass3 ()));
             Assert.AreEqual ("base", Eval<string> (Expression.Call (call)));
-            call = new ProcedureCall ("TestService3Name", "TestBaseClass3_VirtualMethod");
-            call.Arguments.Add (new Argument (0, new TestFlightDerivedClass3 ()));
+            call = BuildCall ("TestService3Name", "TestBaseClass3_VirtualMethod", new Argument (0, new TestFlightDerivedClass3 ()));
             var expr = Expression.Call (call);
             Assert.Throws<global::KRPC.Service.RPCException> (() => Eval<string> (expr));
         }
@@ -217,11 +220,9 @@ namespace KRPC.Test.Service.KRPC
         public void CallBaseClassExtensionMemberGameSceneOfTheInstance ()
         {
             global::KRPC.Service.CallContext.GameScene = global::KRPC.Service.GameScene.EditorVAB;
-            var call = new ProcedureCall ("TestService3Name", "TestBaseClass3_ExtensionMethodOnABaseClass");
-            call.Arguments.Add (new Argument (0, new TestDerivedClass3 ()));
+            var call = BuildCall ("TestService3Name", "TestBaseClass3_ExtensionMethodOnABaseClass", new Argument (0, new TestDerivedClass3 ()));
             Assert.DoesNotThrow (() => Eval<string> (Expression.Call (call)));
-            call = new ProcedureCall ("TestService3Name", "TestBaseClass3_ExtensionMethodOnABaseClass");
-            call.Arguments.Add (new Argument (0, new TestFlightDerivedClass3 ()));
+            call = BuildCall ("TestService3Name", "TestBaseClass3_ExtensionMethodOnABaseClass", new Argument (0, new TestFlightDerivedClass3 ()));
             var expr = Expression.Call (call);
             Assert.Throws<global::KRPC.Service.RPCException> (() => Eval<string> (expr));
         }
@@ -230,7 +231,7 @@ namespace KRPC.Test.Service.KRPC
         public void CallNullReturnAllowed ()
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
-            var expr = Expression.Call (BuildProcedureCall (
+            var expr = Expression.Call (BuildCall (
                 "TestClass_get_ObjectProperty", new Argument (0, obj)));
             Assert.IsNull (Eval<global::KRPC.Test.Service.TestService.TestClass> (expr));
         }
@@ -242,7 +243,7 @@ namespace KRPC.Test.Service.KRPC
             mock.Setup (x => x.ReturnNullWhenNotAllowed ())
                 .Returns ((global::KRPC.Test.Service.TestService.TestClass)null);
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var expr = Expression.Call (BuildProcedureCall ("ReturnNullWhenNotAllowed"));
+            var expr = Expression.Call (BuildCall ("ReturnNullWhenNotAllowed"));
             Assert.Throws<global::KRPC.Service.RPCException> (
                 () => Eval<global::KRPC.Test.Service.TestService.TestClass> (expr));
         }
@@ -253,13 +254,13 @@ namespace KRPC.Test.Service.KRPC
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
             var objId = AddInstance (obj);
             var nullObject = Expression.CallWithArguments (
-                BuildProcedureCall ("TestClass_EchoNullableObject"),
+                BuildCall ("TestClass_EchoNullableObject"),
                 new Dictionary<int, Expression> {
                     { 0, Expression.ConstantObject (objId) },
                     { 1, Expression.ConstantNull (Type.ClassType ("TestService", "TestClass")) }
                 });
             var asArgument = Expression.CallWithArguments (
-                BuildProcedureCall ("TestClass_ObjectToString"),
+                BuildCall ("TestClass_ObjectToString"),
                 new Dictionary<int, Expression> {
                     { 0, Expression.ConstantObject (objId) },
                     { 1, nullObject }
@@ -268,7 +269,7 @@ namespace KRPC.Test.Service.KRPC
                 () => Eval<string> (asArgument));
             StringAssert.Contains ("parameter other", exn.Message);
             var asInstance = Expression.CallWithArguments (
-                BuildProcedureCall ("TestClass_FloatToString"),
+                BuildCall ("TestClass_FloatToString"),
                 new Dictionary<int, Expression> { { 0, nullObject }, { 1, Expression.ConstantFloat (1f) } });
             exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => Eval<string> (asInstance));
@@ -283,7 +284,7 @@ namespace KRPC.Test.Service.KRPC
             var nullObject = Expression.ConstantNull (Type.ClassType ("TestService", "TestClass"));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
                 () => Expression.CallWithArguments (
-                    BuildProcedureCall ("TestClass_ObjectToString"),
+                    BuildCall ("TestClass_ObjectToString"),
                     new Dictionary<int, Expression> {
                         { 0, Expression.ConstantObject (objId) },
                         { 1, nullObject }
@@ -291,7 +292,7 @@ namespace KRPC.Test.Service.KRPC
             StringAssert.Contains ("parameter other", exn.Message);
             exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
                 () => Expression.CallWithArguments (
-                    BuildProcedureCall ("TestClass_FloatToString"),
+                    BuildCall ("TestClass_FloatToString"),
                     new Dictionary<int, Expression> { { 0, nullObject }, { 1, Expression.ConstantFloat (1f) } }));
             StringAssert.Contains ("got null", exn.Message);
         }
@@ -302,12 +303,12 @@ namespace KRPC.Test.Service.KRPC
             var obj = Expression.ConstantObject (AddInstance (new global::KRPC.Test.Service.TestService.TestClass ("foo")));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
                 () => Expression.CallWithArguments (
-                    BuildProcedureCall ("TestClass_FloatToString"),
+                    BuildCall ("TestClass_FloatToString"),
                     new Dictionary<int, Expression> { { 0, obj }, { 1, Expression.ConstantNull (Type.Int ()) } }));
             StringAssert.Contains ("parameter x", exn.Message);
             StringAssert.Contains ("got null", exn.Message);
             var value = Expression.CallWithArguments (
-                BuildProcedureCall ("TestClass_FloatToString"),
+                BuildCall ("TestClass_FloatToString"),
                 new Dictionary<int, Expression> {
                     { 0, obj },
                     { 1, Expression.Cast (Expression.ConstantInt (2), Type.NullableType (Type.Int ())) } });
@@ -319,7 +320,7 @@ namespace KRPC.Test.Service.KRPC
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
             var expr = Expression.CallWithArguments (
-                BuildProcedureCall ("TestClass_FloatToString"),
+                BuildCall ("TestClass_FloatToString"),
                 new Dictionary<int, Expression> {
                     { 0, Expression.ConstantObject (AddInstance (obj)) },
                     { 1, Expression.ConstantFloat (3.5f) }
@@ -333,13 +334,13 @@ namespace KRPC.Test.Service.KRPC
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
             Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
                 () => Expression.CallWithArguments (
-                    BuildProcedureCall ("TestClass_FloatToString", new Argument (1, 0.5f)),
+                    BuildCall ("TestClass_FloatToString", new Argument (1, 0.5f)),
                     new Dictionary<int, Expression> {
                         { 0, Expression.ConstantObject (AddInstance (obj)) }
                     }));
             Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
                 () => Expression.CallWithArguments (
-                    BuildProcedureCall ("TestClass_FloatToString", new Argument (0, obj)),
+                    BuildCall ("TestClass_FloatToString", new Argument (0, obj)),
                     new Dictionary<int, Expression> ()));
         }
 
@@ -348,7 +349,7 @@ namespace KRPC.Test.Service.KRPC
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
             var expr = Expression.CallWithArguments (
-                BuildProcedureCall ("TestClass_IntToString"),
+                BuildCall ("TestClass_IntToString"),
                 new Dictionary<int, Expression> {
                     { 0, Expression.ConstantObject (AddInstance (obj)) }
                 });
@@ -361,7 +362,7 @@ namespace KRPC.Test.Service.KRPC
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
             // int expression implicitly converted to the float parameter
             var expr = Expression.CallWithArguments (
-                BuildProcedureCall ("TestClass_FloatToString"),
+                BuildCall ("TestClass_FloatToString"),
                 new Dictionary<int, Expression> {
                     { 0, Expression.ConstantObject (AddInstance (obj)) },
                     { 1, Expression.ConstantInt (3) }
@@ -375,7 +376,7 @@ namespace KRPC.Test.Service.KRPC
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
             Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
                 () => Expression.CallWithArguments (
-                    BuildProcedureCall ("TestClass_FloatToString"),
+                    BuildCall ("TestClass_FloatToString"),
                     new Dictionary<int, Expression> {
                         { 0, Expression.ConstantObject (AddInstance (obj)) },
                         { 1, Expression.ConstantString ("nope") }
@@ -447,7 +448,7 @@ namespace KRPC.Test.Service.KRPC
         public void CallReturningAMessageIsRejected ()
         {
             var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => Expression.Call (BuildProcedureCall ("CreateEvent")));
+                () => Expression.Call (BuildCall ("CreateEvent")));
             StringAssert.Contains ("returns a value of type Event, which adds a stream", exn.Message);
         }
 
@@ -548,7 +549,7 @@ namespace KRPC.Test.Service.KRPC
         public void IsNull ()
         {
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
-            var property = Expression.Call (BuildProcedureCall (
+            var property = Expression.Call (BuildCall (
                 "TestClass_get_ObjectProperty", new Argument (0, obj)));
             Assert.IsTrue (Eval<bool> (Expression.IsNull (property)));
             obj.ObjectProperty = obj;
@@ -560,10 +561,10 @@ namespace KRPC.Test.Service.KRPC
                 .Returns ((int? x) => x == 0 ? null : x);
             global::KRPC.Test.Service.TestService.Service = mock.Object;
             var echo = Expression.CallWithArguments (
-                BuildProcedureCall ("EchoNullableInt"),
+                BuildCall ("EchoNullableInt"),
                 new Dictionary<int, Expression> { { 0, Expression.ConstantInt (3) } });
             Assert.IsFalse (Eval<bool> (Expression.IsNull (echo)));
-            var echoNull = Expression.Call (BuildProcedureCall ("EchoNullableInt", new Argument (0, 0)));
+            var echoNull = Expression.Call (BuildCall ("EchoNullableInt", new Argument (0, 0)));
             Assert.IsTrue (Eval<bool> (Expression.IsNull (echoNull)));
         }
 
@@ -579,7 +580,7 @@ namespace KRPC.Test.Service.KRPC
         // A string from a procedure that can return null
         static Expression NullableString (string value)
         {
-            return Expression.Call (BuildProcedureCall (
+            return Expression.Call (BuildCall (
                 "TestClass_static_StaticNullableMethod", new Argument (0, value)));
         }
 
@@ -642,7 +643,7 @@ namespace KRPC.Test.Service.KRPC
                 It.IsAny<IList<global::KRPC.Test.Service.TestService.TestClass>> ()))
                 .Returns ((IList<global::KRPC.Test.Service.TestService.TestClass> x) => x);
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var call = Expression.Call (BuildProcedureCall (
+            var call = Expression.Call (BuildCall (
                 "EchoListOfNullableObjects",
                 new Argument (0, new List<global::KRPC.Test.Service.TestService.TestClass> { obj, null })));
             var type = call.ReturnType;
@@ -759,14 +760,14 @@ namespace KRPC.Test.Service.KRPC
             Assert.AreEqual (TypeCode.Bool, Expression.Equal (
                 Expression.ConstantInt (1), Expression.ConstantInt (2)).ReturnType.Code);
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
-            var call = Expression.Call (BuildProcedureCall ("TestClass_get_IntProperty", new Argument (0, obj)));
+            var call = Expression.Call (BuildCall ("TestClass_get_IntProperty", new Argument (0, obj)));
             Assert.AreEqual (TypeCode.SInt32, call.ReturnType.Code);
             var objConstant = Expression.ConstantObject (AddInstance (obj));
             var objType = objConstant.ReturnType;
             Assert.AreEqual (TypeCode.Class, objType.Code);
             Assert.AreEqual ("TestService", objType.Service);
             Assert.AreEqual ("TestClass", objType.Name);
-            var echoed = Expression.Call (BuildProcedureCall (
+            var echoed = Expression.Call (BuildCall (
                 "EchoList", new Argument (0, new List<string> ())));
             Assert.AreEqual (TypeCode.List, echoed.ReturnType.Code);
             Assert.AreEqual (TypeCode.String, echoed.ReturnType.Types [0].Code);
@@ -775,9 +776,9 @@ namespace KRPC.Test.Service.KRPC
         [Test]
         public void HasReturnType ()
         {
-            var value = Expression.Call (BuildProcedureCall ("ProcedureNoArgsReturns"));
+            var value = Expression.Call (BuildCall ("ProcedureNoArgsReturns"));
             Assert.IsTrue (value.HasReturnType);
-            var valueless = Expression.Call (BuildProcedureCall ("ProcedureNoArgsNoReturn"));
+            var valueless = Expression.Call (BuildCall ("ProcedureNoArgsNoReturn"));
             Assert.IsFalse (valueless.HasReturnType);
             var exn = Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
                 () => { var unused = valueless.ReturnType; });
@@ -787,10 +788,10 @@ namespace KRPC.Test.Service.KRPC
         [Test]
         public void ReturnTypeOfNullableValue ()
         {
-            var expr = Expression.Call (BuildProcedureCall (
+            var expr = Expression.Call (BuildCall (
                 "EchoNullableInt", new Argument (0, 3)));
             Assert.AreEqual (TypeCode.SInt32, expr.ReturnType.Code);
-            var values = Expression.Call (BuildProcedureCall (
+            var values = Expression.Call (BuildCall (
                 "EchoListOfNullableInts",
                 new Argument (0, new List<int?> { 1, null })));
             Assert.AreEqual (TypeCode.List, values.ReturnType.Code);
@@ -875,25 +876,25 @@ namespace KRPC.Test.Service.KRPC
             mock.Setup (x => x.EchoNullableInt (It.IsAny<int?> ()))
                 .Returns ((int? x) => x == 0 ? null : x);
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            var echo = Expression.Call (BuildProcedureCall ("EchoNullableInt", new Argument (0, 3)));
+            var echo = Expression.Call (BuildCall ("EchoNullableInt", new Argument (0, 3)));
             Assert.AreEqual (4.5, Eval<double> (Expression.Add (echo, Expression.ConstantDouble (1.5))));
             Assert.IsTrue (Eval<bool> (Expression.Equal (echo, Expression.ConstantInt (3))));
             Assert.AreEqual (-3, Eval<int> (Expression.Negate (echo)));
             // Passed on to a nullable parameter as it is, including its nulls
-            var echoNull = Expression.Call (BuildProcedureCall ("EchoNullableInt", new Argument (0, 0)));
+            var echoNull = Expression.Call (BuildCall ("EchoNullableInt", new Argument (0, 0)));
             var echoAgain = Expression.CallWithArguments (
-                BuildProcedureCall ("EchoNullableInt"),
+                BuildCall ("EchoNullableInt"),
                 new Dictionary<int, Expression> { { 0, echoNull } });
             Assert.IsTrue (Eval<bool> (Expression.IsNull (echoAgain)));
             // Widened to a nullable parameter of another number type
             mock.Setup (x => x.EchoNullableDouble (It.IsAny<double?> ()))
                 .Returns ((double? x) => x);
             var widened = Expression.CallWithArguments (
-                BuildProcedureCall ("EchoNullableDouble"),
+                BuildCall ("EchoNullableDouble"),
                 new Dictionary<int, Expression> { { 0, echoNull } });
             Assert.IsTrue (Eval<bool> (Expression.IsNull (widened)));
             widened = Expression.CallWithArguments (
-                BuildProcedureCall ("EchoNullableDouble"),
+                BuildCall ("EchoNullableDouble"),
                 new Dictionary<int, Expression> { { 0, echo } });
             Assert.AreEqual (3.0, Eval<double?> (widened));
             // A null number throws when it is used as a number
@@ -1027,7 +1028,7 @@ namespace KRPC.Test.Service.KRPC
                 .Returns ((System.Tuple<int, bool> x) => System.Tuple.Create (x.Item1, x.Item2));
             global::KRPC.Test.Service.TestService.Service = mock.Object;
             System.Func<string, object, Expression> echo = (procedure, value) =>
-                Expression.Call (BuildProcedureCall (procedure, new Argument (0, value)));
+                Expression.Call (BuildCall (procedure, new Argument (0, value)));
             var list = new List<string> { "a", "b" };
             Assert.IsTrue (Eval<bool> (Expression.Equal (
                 echo ("EchoList", list), echo ("EchoList", list))));
@@ -1353,7 +1354,7 @@ namespace KRPC.Test.Service.KRPC
             Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
                 () => Expression.Conditional (
                     Expression.ConstantBool (true),
-                    Expression.Call (BuildProcedureCall ("ProcedureNoArgsNoReturn")),
+                    Expression.Call (BuildCall ("ProcedureNoArgsNoReturn")),
                     Expression.ConstantInt (1)));
         }
 
@@ -1484,7 +1485,7 @@ namespace KRPC.Test.Service.KRPC
             var mock = new Mock<global::KRPC.Test.Service.ITestService> (MockBehavior.Strict);
             mock.Setup (x => x.ListDefault (It.IsAny<IList<int>> ())).Returns ((IList<int> x) => x);
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            return Expression.Call (BuildProcedureCall ("ListDefault", new Argument (0, values.ToList ())));
+            return Expression.Call (BuildCall ("ListDefault", new Argument (0, values.ToList ())));
         }
 
         [Test]
@@ -1568,7 +1569,7 @@ namespace KRPC.Test.Service.KRPC
         {
             var x = Expression.Parameter ("x", Type.Int ());
             var function = Expression.Lambda (new List<Expression> { x }, x);
-            var statement = Expression.Call (BuildProcedureCall ("ProcedureNoArgsNoReturn"));
+            var statement = Expression.Call (BuildCall ("ProcedureNoArgsNoReturn"));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
                 () => Expression.Invoke (function, new Dictionary<string, Expression> { { "x", statement } }));
             Assert.AreEqual ("The argument for parameter x is an expression with no value", exn.Message);
@@ -1651,11 +1652,11 @@ namespace KRPC.Test.Service.KRPC
         public void KRPCServiceIsNotAvailableToAFunction ()
         {
             Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => Expression.Call (new ProcedureCall ("KRPC", "GetStatus")));
+                () => Expression.Call (new global::KRPC.Service.Call (new ProcedureCall ("KRPC", "GetStatus"))));
             var byId = new ProcedureCall (
                 string.Empty, global::KRPC.Service.Services.Instance.Signatures ["KRPC"].Id, "GetStatus", 0);
             Assert.Throws<global::KRPC.Service.KRPC.InvalidOperationException> (
-                () => Expression.Call (byId));
+                () => Expression.Call (new global::KRPC.Service.Call (byId)));
             var function = Expression.ConstantInt (1);
             var id = global::KRPC.Service.ObjectStore.Instance.AddInstance (function);
             Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (

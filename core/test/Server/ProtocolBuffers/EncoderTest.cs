@@ -32,7 +32,9 @@ namespace KRPC.Test.Server.ProtocolBuffers
         [Test]
         public void EncodeEvent ()
         {
-            var data = Encode (new KRPC.Service.Messages.Event (new KRPC.Service.Messages.Stream (300)));
+            var data = Encode (new KRPC.Service.Event (
+                new KRPC.Service.EventStream (() => false),
+                new KRPC.Service.Messages.Stream (300)));
             Assert.AreEqual ("ac02", data.ToHexString ());
         }
 

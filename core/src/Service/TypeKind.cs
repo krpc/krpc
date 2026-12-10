@@ -88,6 +88,10 @@ namespace KRPC.Service
         /// </summary>
         Event,
         /// <summary>
+        /// A call to a procedure, encoded as a ProcedureCall message.
+        /// </summary>
+        Call,
+        /// <summary>
         /// A protocol buffer message the protocol itself defines.
         /// </summary>
         Message

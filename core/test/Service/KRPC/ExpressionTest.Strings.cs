@@ -99,7 +99,7 @@ namespace KRPC.Test.Service.KRPC
         public void ConvertToStringOfAStatement ()
         {
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
-                () => Expression.ConvertToString (Expression.Call (BuildProcedureCall ("ProcedureNoArgsNoReturn"))));
+                () => Expression.ConvertToString (Expression.Call (BuildCall ("ProcedureNoArgsNoReturn"))));
             Assert.AreEqual ("The argument of ConvertToString is an expression with no value", exn.Message);
         }
 

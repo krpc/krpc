@@ -162,7 +162,7 @@ namespace KRPC.Test.Service
             TestService.Service = mock.Object;
             var call = new ProcedureCall ("TestService", "ProcedureNoArgsReturns");
             var stream = new EventStream (global::KRPC.Service.KRPC.KRPC.EventCondition (
-                Expression.Equal (Expression.Call (call), Expression.ConstantString ("on"))));
+                Expression.Equal (Expression.Call (new global::KRPC.Service.Call (call)), Expression.ConstantString ("on"))));
             // True at the first update
             stream.UpdateInternal ();
             Assert.IsTrue (stream.Changed);

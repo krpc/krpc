@@ -157,14 +157,14 @@ namespace KRPC.RasterPropMonitor
         /// <param name="vessel">The vessel.</param>
         /// <param name="name">The name of the variable, without the <c>PERSISTENT_</c> prefix.</param>
         [KRPCProcedure (GameScene = GameScene.Flight)]
-        public static KRPC.Service.Messages.Event GlobalPersistentVariableChanged (SpaceCenter.Services.Vessel vessel, string name)
+        public static KRPC.Service.Event GlobalPersistentVariableChanged (SpaceCenter.Services.Vessel vessel, string name)
         {
             VesselComputer (vessel);
             return ChangedEvent (() => GlobalPersistentVariable (vessel, name));
         }
 
         // An event that fires on each update in which the value differs from the last one
-        internal static KRPC.Service.Messages.Event ChangedEvent (Func<double?> value)
+        internal static KRPC.Service.Event ChangedEvent (Func<double?> value)
         {
             var last = value ();
             return new Event (() => {
@@ -173,7 +173,7 @@ namespace KRPC.RasterPropMonitor
                     return false;
                 last = current;
                 return true;
-            }).Message;
+            });
         }
     }
 }

@@ -999,7 +999,7 @@ namespace KRPC.Test.Service
                     MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "CreateEvent") {
                     MessageAssert.HasNoParameters (proc);
-                    MessageAssert.HasReturnType (proc, typeof(global::KRPC.Service.Messages.Event));
+                    MessageAssert.HasReturnType (proc, typeof(global::KRPC.Service.Event));
                     MessageAssert.HasGameScene (proc, global::KRPC.Service.GameScene.Flight);
                     MessageAssert.HasNoDocumentation (proc);
                 } else if (proc.Name == "EchoNullableList") {

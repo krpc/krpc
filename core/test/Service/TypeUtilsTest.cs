@@ -35,7 +35,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(string))]
         [TestCase (typeof(long))]
         [TestCase (typeof(global::KRPC.Service.Messages.Stream))]
-        [TestCase (typeof(global::KRPC.Service.Messages.Event))]
+        [TestCase (typeof(global::KRPC.Service.Event))]
         [TestCase (typeof(global::KRPC.Service.Messages.Services))]
         [TestCase (typeof(global::KRPC.Service.Messages.ProcedureCall))]
         [TestCase (typeof(TestService.TestClass))]
@@ -562,7 +562,13 @@ namespace KRPC.Test.Service
         public struct StructWithAnEventField
         {
             [KRPCProperty]
-            public global::KRPC.Service.Messages.Event Field { get; set; }
+            public global::KRPC.Service.Event Field { get; set; }
+        }
+
+        public struct StructWithACallField
+        {
+            [KRPCProperty]
+            public Call Field { get; set; }
         }
 
         public struct StructWithAGameSceneField
@@ -590,6 +596,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(StructWithAStreamField))]
         [TestCase (typeof(StructWithStreamsInAListField))]
         [TestCase (typeof(StructWithAnEventField))]
+        [TestCase (typeof(StructWithACallField))]
         public void InvalidStructFields (Type type)
         {
             Assert.Throws<ServiceException> (() => ValidationUtils.ValidateStructFields (type));
@@ -709,7 +716,7 @@ namespace KRPC.Test.Service
         [TestCase ("{\"code\":\"STREAM\"}", typeof(global::KRPC.Service.Messages.Stream))]
         [TestCase ("{\"code\":\"PROCEDURE_CALL\"}", typeof(global::KRPC.Service.Messages.ProcedureCall))]
         [TestCase ("{\"code\":\"SERVICES\"}", typeof(global::KRPC.Service.Messages.Services))]
-        [TestCase ("{\"code\":\"EVENT\"}", typeof(global::KRPC.Service.Messages.Event))]
+        [TestCase ("{\"code\":\"EVENT\"}", typeof(global::KRPC.Service.Event))]
         [TestCase ("{\"code\":\"CLASS\",\"service\":\"TestService\",\"name\":\"TestClass\"}",
                    typeof(TestService.TestClass))]
         [TestCase ("{\"code\":\"ENUMERATION\",\"service\":\"TestService\",\"name\":\"TestEnum\"}",

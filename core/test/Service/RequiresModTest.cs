@@ -86,7 +86,7 @@ namespace KRPC.Test.Service
             var instance = new TestModDerivedClass ();
             var id = ObjectStore.Instance.AddInstance (instance);
             var expression = Expression.CallWithArguments (
-                new ProcedureCall ("TestService3Name", "TestBaseClass3_get_BaseProperty"),
+                new global::KRPC.Service.Call (new ProcedureCall ("TestService3Name", "TestBaseClass3_get_BaseProperty")),
                 new Dictionary<int, Expression> { { 0, Expression.ConstantObject (id) } });
             var function = LinqExpression.Lambda<Func<int>> (expression).Compile ();
             TestMod.Load (true);
@@ -164,7 +164,7 @@ namespace KRPC.Test.Service
         public void ServerSideFunction ()
         {
             TestMod.Load (true);
-            var expression = Expression.Call (new ProcedureCall ("TestServiceMod", "get_Number"));
+            var expression = Expression.Call (new global::KRPC.Service.Call (new ProcedureCall ("TestServiceMod", "get_Number")));
             var function = LinqExpression.Lambda<Func<int>> (expression).Compile ();
             Assert.AreEqual (42, function ());
             TestMod.Load (false);

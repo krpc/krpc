@@ -99,7 +99,7 @@ namespace KRPC.RasterPropMonitor
         /// </summary>
         /// <param name="id">The button's index in <see cref="Monitor.Buttons"/>.</param>
         [KRPCMethod]
-        public KRPC.Service.Messages.Event ButtonPressed (int id)
+        public KRPC.Service.Event ButtonPressed (int id)
         {
             return CountEvent (() => state.Presses (id));
         }
@@ -110,13 +110,13 @@ namespace KRPC.RasterPropMonitor
         /// </summary>
         /// <param name="id">The button's index in <see cref="Monitor.Buttons"/>.</param>
         [KRPCMethod]
-        public KRPC.Service.Messages.Event ButtonReleased (int id)
+        public KRPC.Service.Event ButtonReleased (int id)
         {
             return CountEvent (() => state.Releases (id));
         }
 
         // An event that fires on each update in which the count has grown
-        internal static KRPC.Service.Messages.Event CountEvent (Func<int> count)
+        internal static KRPC.Service.Event CountEvent (Func<int> count)
         {
             var last = count ();
             return new Event (() => {
@@ -125,7 +125,7 @@ namespace KRPC.RasterPropMonitor
                     return false;
                 last = current;
                 return true;
-            }).Message;
+            });
         }
     }
 }

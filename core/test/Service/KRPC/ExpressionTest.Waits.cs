@@ -30,7 +30,7 @@ namespace KRPC.Test.Service.KRPC
 
         static Expression Blocking (int n)
         {
-            return Expression.Call (BuildProcedureCall ("BlockingProcedureReturns", new Argument (0, n)));
+            return Expression.Call (BuildCall ("BlockingProcedureReturns", new Argument (0, n)));
         }
 
         // Runs a function that completes on the given update, counting the call as the
@@ -60,7 +60,7 @@ namespace KRPC.Test.Service.KRPC
             mock.Setup (x => x.BlockingProcedureNoReturn (It.IsAny<int> ()))
                 .Returns (() => Operation.Of (Step.Next));
             TestService.Service = mock.Object;
-            var function = Expression.Call (BuildProcedureCall ("BlockingProcedureNoReturn", new Argument (0, 1)));
+            var function = Expression.Call (BuildCall ("BlockingProcedureNoReturn", new Argument (0, 1)));
             Assert.AreEqual (0, RunFunctionOver (2, function).Length);
         }
 
@@ -70,7 +70,7 @@ namespace KRPC.Test.Service.KRPC
             var mock = new Mock<ITestService> (MockBehavior.Strict);
             mock.Setup (x => x.OperationProperty).Returns (() => Operation.Return ("text"));
             TestService.Service = mock.Object;
-            var function = Expression.Call (BuildProcedureCall ("get_OperationProperty"));
+            var function = Expression.Call (BuildCall ("get_OperationProperty"));
             Assert.AreEqual ("text", Decode (RunFunctionOver (1, function), typeof (string)));
         }
 
@@ -84,7 +84,7 @@ namespace KRPC.Test.Service.KRPC
                 .Returns (() => Operation.Of<int> (SetThenReturn (obj)));
             TestService.Service = mock.Object;
             var function = Expression.Add (
-                Expression.Call (BuildProcedureCall ("TestClass_get_IntProperty", new Argument (0, obj))),
+                Expression.Call (BuildCall ("TestClass_get_IntProperty", new Argument (0, obj))),
                 Blocking (1));
             Assert.AreEqual (6, Decode (RunFunctionOver (2, function), typeof (int)));
             Assert.AreEqual (10, obj.IntProperty);
@@ -206,7 +206,7 @@ namespace KRPC.Test.Service.KRPC
             var mock = MockOperations ();
             mock.Setup (x => x.EchoNullableInt (It.IsAny<int?> ())).Returns ((int? x) => x);
             var function = Expression.CallWithArguments (
-                BuildProcedureCall ("EchoNullableInt"), new Dictionary<int, Expression> { { 0, Blocking (2) } });
+                BuildCall ("EchoNullableInt"), new Dictionary<int, Expression> { { 0, Blocking (2) } });
             Assert.AreEqual (2, Decode (RunFunctionOver (3, function), typeof (int?)));
         }
 
@@ -489,7 +489,7 @@ namespace KRPC.Test.Service.KRPC
             var mock = MockFailingOperations ();
             mock.Setup (x => x.ProcedureNoArgsNoReturn ());
             var function = Expression.TryFinally (
-                Blocking (-1), Expression.Call (BuildProcedureCall ("ProcedureNoArgsNoReturn")));
+                Blocking (-1), Expression.Call (BuildCall ("ProcedureNoArgsNoReturn")));
             var operation = global::KRPC.Service.KRPC.KRPC.RunFunction (function);
             Assert.IsFalse (operation.Run ());
             mock.Verify (x => x.ProcedureNoArgsNoReturn (), Times.Never ());
@@ -503,7 +503,7 @@ namespace KRPC.Test.Service.KRPC
             var mock = MockOperations ();
             mock.Setup (x => x.ProcedureNoArgsNoReturn ());
             var function = Expression.TryFinally (
-                Blocking (1), Expression.Call (BuildProcedureCall ("ProcedureNoArgsNoReturn")));
+                Blocking (1), Expression.Call (BuildCall ("ProcedureNoArgsNoReturn")));
             var operation = global::KRPC.Service.KRPC.KRPC.RunFunction (function);
             Assert.IsFalse (operation.Run ());
             mock.Verify (x => x.ProcedureNoArgsNoReturn (), Times.Never ());
@@ -548,7 +548,7 @@ namespace KRPC.Test.Service.KRPC
         public void WaitUntil ()
         {
             var obj = new TestService.TestClass ("waits");
-            var value = Expression.Call (BuildProcedureCall ("TestClass_get_IntProperty", new Argument (0, obj)));
+            var value = Expression.Call (BuildCall ("TestClass_get_IntProperty", new Argument (0, obj)));
             var function = Expression.Block (new List<Expression> {
                 Expression.WaitUntil (
                     Expression.GreaterThan (value, Expression.ConstantInt (0)), Expression.ConstantInt (0)),

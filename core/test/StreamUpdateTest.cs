@@ -214,7 +214,7 @@ namespace KRPC.Test
             });
             TestService.Service = mock.Object;
             var function = global::KRPC.Service.KRPC.Expression.Call (
-                new ProcedureCall ("TestService", "ProcedureNoArgsNoReturn"));
+                new global::KRPC.Service.Call (new ProcedureCall ("TestService", "ProcedureNoArgsNoReturn")));
             var id = Add (new FunctionStream (function));
 
             var result = ResultFor (Update (), id);
@@ -609,7 +609,7 @@ namespace KRPC.Test
         [Test]
         public void AFailedRunEndsTheFunctionStream ()
         {
-            AssertAFailedRunEnds (call => new FunctionStream (global::KRPC.Service.KRPC.Expression.Call (call)));
+            AssertAFailedRunEnds (call => new FunctionStream (global::KRPC.Service.KRPC.Expression.Call (new global::KRPC.Service.Call (call))));
         }
 
         // A stream over a call of OperationProperty, whose run times out, ends with the timeout
@@ -637,7 +637,7 @@ namespace KRPC.Test
                 .Returns (() => Operation.Of<string> (OperationSteps (ready, value)));
             TestService.Service = mock.Object;
             return global::KRPC.Service.KRPC.Expression.Call (
-                new ProcedureCall ("TestService", "get_OperationProperty"));
+                new global::KRPC.Service.Call (new ProcedureCall ("TestService", "get_OperationProperty")));
         }
 
         [Test]

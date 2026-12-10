@@ -104,7 +104,7 @@ namespace KRPC.Test.Server.ProtocolBuffers
             yield return new TestCaseData (typeof(TestClassWithAnId3), TypeCode.Class);
             yield return new TestCaseData (typeof(TestEnumWithAnId3), TypeCode.Enumeration);
             yield return new TestCaseData (typeof(TestStructWithAnId3), TypeCode.Struct);
-            yield return new TestCaseData (typeof(KRPC.Service.Messages.Event), TypeCode.Event);
+            yield return new TestCaseData (typeof(KRPC.Service.Event), TypeCode.Event);
             yield return new TestCaseData (typeof(ProcedureCall), TypeCode.ProcedureCall);
             yield return new TestCaseData (typeof(KRPC.Service.Messages.Stream), TypeCode.Stream);
             yield return new TestCaseData (typeof(KRPC.Service.Messages.Services), TypeCode.Services);

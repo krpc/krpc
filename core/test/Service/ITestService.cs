@@ -44,7 +44,7 @@ namespace KRPC.Test.Service
 
         TestService.TestEnum? EchoNullableEnum (TestService.TestEnum? x);
 
-        global::KRPC.Service.Messages.Event CreateEvent ();
+        global::KRPC.Service.Event CreateEvent ();
 
         IList<string> EchoNullableList (IList<string> l);
 

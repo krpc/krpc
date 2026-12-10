@@ -311,6 +311,9 @@ namespace KRPC.Server.ProtocolBuffers
             case TypeKind.Event:
                 result.Code = Schema.KRPC.Type.Types.TypeCode.Event;
                 break;
+            case TypeKind.Call:
+                result.Code = Schema.KRPC.Type.Types.TypeCode.ProcedureCall;
+                break;
             case TypeKind.Message:
                 if (type == typeof(ProcedureCall))
                     result.Code = Schema.KRPC.Type.Types.TypeCode.ProcedureCall;

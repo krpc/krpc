@@ -95,7 +95,7 @@ namespace TestServer
         /// <see cref="RemoveEvent"/> once its firings are sent.
         /// </summary>
         [KRPCProcedure]
-        public static KRPC.Service.Messages.Event CreateEvent (string name)
+        public static KRPC.Service.Event CreateEvent (string name)
         {
             var state = new EventState ();
             events [name] = state;
@@ -109,7 +109,7 @@ namespace TestServer
                         e.Remove ();
                     return false;
                 });
-            return evnt.Message;
+            return evnt;
         }
 
         /// <summary>

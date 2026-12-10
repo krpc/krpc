@@ -121,7 +121,7 @@ namespace KRPC.Test.Service.KRPC
         [Test]
         public void CreateWithAnElementOfNoValue ()
         {
-            var none = Expression.Call (BuildProcedureCall ("ProcedureNoArgsNoReturn"));
+            var none = Expression.Call (BuildCall ("ProcedureNoArgsNoReturn"));
             var one = Expression.ConstantInt (1);
             var cases = new Dictionary<string, System.Func<Expression>> {
                 { "An element of a tuple", () => Expression.CreateTuple (new List<Expression> { one, none }) },

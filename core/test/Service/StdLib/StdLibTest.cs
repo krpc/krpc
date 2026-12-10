@@ -468,7 +468,7 @@ namespace KRPC.Test.Service.StdLib
             var arguments = new Dictionary<int, Expression> ();
             for (int i = 0; i < args.Length; i++)
                 arguments [i] = args [i];
-            return Expression.CallWithArguments (new ProcedureCall ("StdLib", procedure), arguments);
+            return Expression.CallWithArguments (new global::KRPC.Service.Call (new ProcedureCall ("StdLib", procedure)), arguments);
         }
 
         static Expression Vector (int x, int y, int z)

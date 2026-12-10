@@ -339,7 +339,7 @@ namespace KRPC.RasterPropMonitor
         /// </summary>
         /// <param name="name">The name of the button.</param>
         [KRPCMethod]
-        public KRPC.Service.Messages.Event CapturedButtonPressed (string name)
+        public KRPC.Service.Event CapturedButtonPressed (string name)
         {
             var captures = Captures;
             return Display.CountEvent (() => captures.Presses (name));

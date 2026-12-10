@@ -123,7 +123,7 @@ namespace KRPC.Test.Service.KRPC
             mock.Setup (x => x.ProcedureSingleArgReturns (It.IsAny<string> ()))
                 .Throws (new System.ArgumentOutOfRangeException ("x"));
             global::KRPC.Test.Service.TestService.Service = mock.Object;
-            return Expression.Call (BuildProcedureCall ("ProcedureSingleArgReturns", new Argument (0, "a")));
+            return Expression.Call (BuildCall ("ProcedureSingleArgReturns", new Argument (0, "a")));
         }
 
         [Test]
