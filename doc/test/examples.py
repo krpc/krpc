@@ -490,6 +490,13 @@ USER_GUIDE = [
         run=Loop(),
     ),
     Example(
+        "user-guide/server-side-functions/StateVariable",
+        # A vessel of its own, whose engines fire so the function adds to the variable
+        "orbit-fresh",
+        prepare=_fire_engines,
+        run=Loop(),
+    ),
+    Example(
         "user-guide/server-side-functions/compiled/CompiledStep",
         "orbit",
         run=Interactive(checks.toggles_action_group, then=Loop(prints=False)),
